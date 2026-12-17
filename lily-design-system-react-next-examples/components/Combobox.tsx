@@ -54,6 +54,8 @@
 //   - Generates a unique listboxId for the aria-controls relationship
 //   - Consumer is responsible for filtering options based on value
 //   - combobox-keys.ts owns the keys, typing, blur and pointer: the one module the catalogs share
+//   - The opening that typing asks for is applied with React's onChange, in the same render as the new text, so the
+//     keystroke that opens the list is kept in a controlled field (tasks.md P96-T53)
 //
 // References:
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
@@ -166,20 +168,50 @@ export default function Combobox({
         };
     }, [name, form]);
 
-    React.useEffect(
-        () =>
-            attachCombobox(inputRef.current!, listboxRef.current!, {
-                open: () => latest.current.open,
-                setOpen: (next) => latest.current.onOpenChange?.(next),
-                choose: (chosen) => {
-                    setSelectedState(chosen);
-                    latest.current.onSelectedChange?.(chosen);
-                    latest.current.onChange?.(chosen);
-                    latest.current.onSelect?.(chosen);
-                },
-            }),
-        [],
-    );
+    // Typing opens the list, but combobox-keys.ts asks from its own input listener, which runs before React's onChange.
+    // Applied there, the open state would render with the old text, and React would put the old text back into the field
+    // and lose the keystroke (tasks.md P96-T53). So while an input event is being dispatched the opening waits for
+    // onChange, which applies it with the new text in one render; a timer applies it if onChange never comes.
+    const typing = React.useRef(false);
+    const pendingOpen = React.useRef(false);
+    const applyPendingOpen = () => {
+        typing.current = false;
+        if (!pendingOpen.current) return;
+        pendingOpen.current = false;
+        if (!latest.current.open) latest.current.onOpenChange?.(true);
+    };
+    React.useEffect(() => {
+        const input = inputRef.current!;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        // Added before combobox-keys' listener, so it runs first.
+        const onInput = () => {
+            typing.current = true;
+            clearTimeout(timer);
+            timer = setTimeout(applyPendingOpen, 0);
+        };
+        input.addEventListener("input", onInput);
+        const detach = attachCombobox(input, listboxRef.current!, {
+            open: () => latest.current.open,
+            setOpen: (next) => {
+                if (next && typing.current) pendingOpen.current = true;
+                else {
+                    if (!next) pendingOpen.current = false;
+                    latest.current.onOpenChange?.(next);
+                }
+            },
+            choose: (chosen) => {
+                setSelectedState(chosen);
+                latest.current.onSelectedChange?.(chosen);
+                latest.current.onChange?.(chosen);
+                latest.current.onSelect?.(chosen);
+            },
+        });
+        return () => {
+            clearTimeout(timer);
+            input.removeEventListener("input", onInput);
+            detach();
+        };
+    }, []);
 
     // The count, or "no matches", in the consumer's words, after typing pauses (P34-T2).
     const [status, setStatus] = React.useState("");
@@ -224,6 +256,7 @@ export default function Combobox({
                 onChange={(e) => {
                     if (selected !== "") setSelected("");
                     onChange?.(e.target.value);
+                    applyPendingOpen();
                 }}
             />
             {name ? (

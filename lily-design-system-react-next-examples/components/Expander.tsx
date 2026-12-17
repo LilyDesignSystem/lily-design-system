@@ -9,6 +9,12 @@
 //   className — string, optional. CSS class name.
 //   label — string, required. Button text and accessible name for both the button and content region.
 //   expanded — boolean, default false. Whether the content is visible; bindable.
+//   focusOnOpen — boolean, default false. On opening, move focus to the first control in the region.
+//   trigger — ReactNode, optional. The button's content in place of label (a translated summary, a count, a decorative
+//     chevron): phrasing content only, no controls; its text is the button's name.
+//   actions — ReactNode, optional. Controls beside the button, never inside it, in .expander-actions.
+//   region — boolean, default true. Whether the content is a labelled role="region"; false when it names itself, such as
+//     a fieldset with a legend.
 //   children — ReactNode, required. Expandable content rendered when expanded is true.
 //   ...restProps — additional HTML attributes spread onto the outer <div> wrapper.
 //
@@ -43,18 +49,22 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Generates unique contentId via useId() for aria-controls/id link
-//   - Content removed from DOM when collapsed (not just hidden)
+//   - Content removed from DOM when collapsed (not just hidden); focus inside it returns to the trigger on collapse
+//   - Sub-classes: expander-trigger, expander-actions, expander-content (tasks.md P96-T53, as in the Svelte catalog)
 //   - Uses controlled on expanded for two-way state binding
 //
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 // The controls focusOnOpen looks for, in order (tasks.md P85-T7).
 const FOCUSABLE =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 import { warnMissingName } from "./dev-warning";
+
+// Focus goes back to the trigger before paint; useEffect on the server, where neither runs.
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface ExpanderProps {
     className?: string;
@@ -64,6 +74,12 @@ export interface ExpanderProps {
     expanded?: boolean;
     /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
     focusOnOpen?: boolean;
+    /** The button's content in place of label: phrasing content only, no controls; its text is the button's name. */
+    trigger?: React.ReactNode;
+    /** Controls beside the button, never inside it: `.expander-actions`, after the button and before the region. */
+    actions?: React.ReactNode;
+    /** Whether the content is a labelled role="region" (default); false when the content names itself. */
+    region?: boolean;
     /** Expandable content. */
     children: React.ReactNode;
     /** Callback when expanded changes. */
@@ -76,21 +92,43 @@ export default function Expander({
     label,
     expanded: expandedProp = false,
     focusOnOpen = false,
+    trigger,
+    actions,
+    region = true,
     onChange,
     children,
     ...restProps
 }: ExpanderProps) {
     warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const [expanded, setExpanded] = useState(expandedProp);
-    const contentId = useId();
-    const region = useRef<HTMLDivElement>(null);
+    // Follow a changed expanded prop in the same render.
+    const [seenProp, setSeenProp] = useState(expandedProp);
+    if (seenProp !== expandedProp) {
+        setSeenProp(expandedProp);
+        setExpanded(expandedProp);
+    }
+    const contentId = `expander-${useId()}`;
+    const triggerButton = useRef<HTMLButtonElement>(null);
+    const content = useRef<HTMLDivElement | null>(null);
+    const returnFocus = useRef(false);
+    // Collapsing unmounts the content, so focus inside it would fall to the body: React detaches this ref before it
+    // takes the element out, so note it then and give focus back to the trigger (tasks.md P96-T53, as in Svelte).
+    const contentRef = useCallback((node: HTMLDivElement | null) => {
+        if (!node && content.current?.contains(document.activeElement)) returnFocus.current = true;
+        content.current = node;
+    }, []);
     const wasExpanded = useRef(expanded);
     // Opening moves focus into the region with focusOnOpen; the first render never moves focus.
     useEffect(() => {
         const opened = expanded && !wasExpanded.current;
         wasExpanded.current = expanded;
-        if (opened && focusOnOpen) region.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        if (opened && focusOnOpen) content.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     }, [expanded, focusOnOpen]);
+    useBeforePaint(() => {
+        if (expanded || !returnFocus.current) return;
+        returnFocus.current = false;
+        triggerButton.current?.focus();
+    }, [expanded]);
 
     const handleClick = () => {
         const newExpanded = !expanded;
@@ -104,19 +142,23 @@ export default function Expander({
             {...restProps}
         >
             <button
+                ref={triggerButton}
                 type="button"
+                className="expander-trigger"
                 aria-expanded={expanded}
                 aria-controls={expanded ? contentId : undefined}
                 onClick={handleClick}
             >
-                {label}
+                {trigger ?? label}
             </button>
+            {actions ? <div className="expander-actions">{actions}</div> : null}
             {expanded && (
                 <div
                     id={contentId}
-                    ref={region}
-                    role="region"
-                    aria-label={label}
+                    ref={contentRef}
+                    className="expander-content"
+                    role={region ? "region" : undefined}
+                    aria-label={region ? label : undefined}
                 >
                     {children}
                 </div>

@@ -91,6 +91,7 @@ export default function ExpandableRows() {
                 rows={items}
                 expanded={open}
                 onExpandedChange={setOpen}
+                rowLabel={(item) => item.title}
                 summary={(item) => (
                     <>
                         <span className="expandable-rows-title">{item.title}</span>

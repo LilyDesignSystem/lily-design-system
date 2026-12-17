@@ -13,11 +13,16 @@ This component is useful for progressive disclosure patterns such as FAQ section
 - Supports controlled component usage for the `expanded` prop
 - Content is conditionally rendered, removing it from the DOM when collapsed
 - Uses `ReactNode` for the `children` prop
+- Sub-classes: `expander-trigger` (the button), `expander-actions`, `expander-content`; focus inside the content returns to the trigger when it collapses (tasks.md P96-T53)
 
 ## Props
 
 - `label`: string (required) -- button text and accessible name for both the button and the content region
 - `expanded`: boolean (default: false) -- controlled boolean controlling whether the content is visible
+- `focusOnOpen`: boolean (default: false) -- on opening, move focus to the first control in the region
+- `trigger`: ReactNode (optional) -- the button's content in place of `label` (phrasing content only, no controls); its text is the button's name
+- `actions`: ReactNode (optional) -- controls beside the button, never inside it, in `.expander-actions`
+- `region`: boolean (default: true) -- whether the content is a labelled `role="region"`; false when it names itself, such as a fieldset with a legend
 - `children`: ReactNode (required) -- expandable content rendered when expanded is true
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
 

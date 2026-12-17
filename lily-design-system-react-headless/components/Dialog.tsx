@@ -13,6 +13,10 @@
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
 //   dismissible — boolean, default true. When false, Escape and the native cancel request leave the dialog open,
 //     for a mandatory action; the caller closes it by setting open to false.
+//   initialFocus — HTMLElement or () => HTMLElement, optional. Where focus goes on opening, instead of the first
+//     focusable element.
+//   returnFocus — HTMLElement or () => HTMLElement, optional. Where focus goes on closing, instead of the element that
+//     opened it (tasks.md P96-T53, as in the Svelte catalog).
 //   children — ReactNode, required. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
@@ -46,7 +50,8 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Uses controlled on open for two-way state binding
+//   - Uses controlled on open for two-way state binding; a changed open prop is applied in the same render, and the
+//     dialog is shown before paint (useLayoutEffect), so the key press after opening is the dialog's (P96-T53)
 //   - Dialog is removed from DOM entirely when open is false
 //   - A modal dialog is opened with .showModal() (useModalDialog): top layer, inert page, Tab trapped; a
 //     non-modal one (modal={false}) with the open attribute. The native cancel (Escape) and close events keep
@@ -57,9 +62,41 @@
 //   - MDN dialog element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { warnMissingName } from "./dev-warning";
 import { popModal, pushModal } from "./modal-stack";
+
+// Before paint, so a dialog opened by a render is modal and holds focus when that render's commit ends: the next key
+// press is the dialog's, never the page's behind it (tasks.md P96-T53). useEffect on the server, where neither runs.
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** An element to focus, or a function that finds one when it is needed (the Svelte catalog's Dialog/modal.ts). */
+export type FocusTarget = HTMLElement | null | undefined | (() => HTMLElement | null | undefined);
+
+export interface ModalFocusOptions {
+    /** Where focus goes when the dialog opens, instead of the first focusable element. */
+    initialFocus?: FocusTarget;
+    /** Where focus goes when the dialog closes, instead of the element that opened it. */
+    returnFocus?: FocusTarget;
+}
+
+const resolve = (target: FocusTarget): HTMLElement | null | undefined =>
+    typeof target === "function" ? target() : target;
+
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+// The element that opened the dialog. Safari does not focus a button on click, so there the active element is the body
+// when the dialog opens; React opens it while the click is still being dispatched, so the event is still `window.event`:
+// its target's nearest focusable ancestor is the opener (as the Svelte catalog's modal.ts).
+function openerOf(active: Element | null): HTMLElement | null {
+    if (active && active !== document.body && active !== document.documentElement)
+        return active as HTMLElement;
+    const from = (globalThis as { event?: Event }).event?.target;
+    return (
+        (from instanceof Element && (from.closest(FOCUSABLE) as HTMLElement | null)) ||
+        (active as HTMLElement | null)
+    );
+}
 
 /**
  * Open a `<dialog>` while `active`: with `showModal()` when `modal` (top layer, inert page behind, Tab trapped,
@@ -72,37 +109,75 @@ export function useModalDialog(
     ref: React.RefObject<HTMLDialogElement | null>,
     active: boolean,
     modal = true,
+    focus: ModalFocusOptions = {},
 ): void {
-    useEffect(() => {
-        const node = ref.current;
-        if (!active || !node) return;
-        const opener = document.activeElement as HTMLElement | null;
-        const native = modal && typeof node.showModal === "function";
+    // The latest targets: a function given inline is a new one each render, and must not reopen the dialog.
+    const targets = useRef(focus);
+    targets.current = focus;
+    // What the latest render asked for, read by the clean-up to tell a reconfiguration from a closing.
+    const latest = useRef({ active, modal });
+    latest.current = { active, modal };
+    // The element that had focus when the dialog opened, noted before showModal() moves it.
+    const opened = useRef<{ opener: HTMLElement | null; openerId: string | undefined }>({
+        opener: null,
+        openerId: undefined,
+    });
+
+    function show(node: HTMLDialogElement, asModal: boolean): void {
+        const native = asModal && typeof node.showModal === "function";
         if (!node.open) {
             if (native) node.showModal();
             else node.setAttribute("open", "");
         }
         // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert and
         // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
-        if (modal) pushModal(node, native);
+        if (asModal) pushModal(node, native);
+        const chosen = resolve(targets.current.initialFocus);
+        if (chosen && node.contains(chosen)) chosen.focus();
         // showModal() focuses the first focusable descendant itself; where it is missing do the same, else the dialog.
-        if (!node.contains(document.activeElement)) {
-            const first = node.querySelector<HTMLElement>(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-            );
+        else if (!node.contains(document.activeElement)) {
+            const first = node.querySelector<HTMLElement>(FOCUSABLE);
             (first ?? node).focus();
         }
+    }
+
+    // Opening, before paint, so the key press after the render that opened it is the dialog's (tasks.md P96-T53).
+    useBeforePaint(() => {
+        const node = ref.current;
+        if (!active || !node || node.open) return;
+        const opener = openerOf(document.activeElement);
+        opened.current = { opener, openerId: opener?.id || undefined };
+        show(node, modal);
+    }, [ref, active, modal]);
+
+    // Closing, as a passive effect's clean-up, after the commit that closed it: a layout clean-up runs in the middle of
+    // that commit, while an opener the same render takes away (a menu button gone at a wider viewport) is still in the
+    // page, and the browser's close() would hand focus to it.
+    useEffect(() => {
+        const node = ref.current;
+        if (!active || !node) return;
         return () => {
             if (modal) popModal(node);
             if (node.open) {
                 if (typeof node.close === "function") node.close();
                 else node.removeAttribute("open");
             }
-            if (!opener || opener === document.body || !opener.isConnected) return;
+            // Still wanted, with another modal setting: open it again the new way, and leave focus in it.
+            if (node.isConnected && latest.current.active && ref.current === node) {
+                show(node, latest.current.modal);
+                return;
+            }
+            const { opener, openerId } = opened.current;
+            // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row
+            // replaced) is found again by its id.
+            let target = resolve(targets.current.returnFocus) ?? opener;
+            if (target && !target.isConnected && target === opener && openerId)
+                target = document.getElementById(openerId);
+            if (!target || target === document.body || !target.isConnected) return;
             // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
             // above a form), closing the one beneath must leave focus where it is (tasks.md P85-T20).
             const active = document.activeElement;
-            if (!active || active === document.body || node.contains(active)) opener.focus();
+            if (!active || active === document.body || node.contains(active)) target.focus();
         };
     }, [ref, active, modal]);
 }
@@ -117,6 +192,10 @@ export interface DialogProps {
     modal?: boolean;
     /** When false, Escape and the native cancel request do not close it. */
     dismissible?: boolean;
+    /** Where focus goes on opening, instead of the first focusable element. */
+    initialFocus?: FocusTarget;
+    /** Where focus goes on closing, instead of the element that opened it (tasks.md P96-T53). */
+    returnFocus?: FocusTarget;
     /** Dialog content. */
     children: React.ReactNode;
     /** Callback when open changes. */
@@ -130,6 +209,8 @@ export default function Dialog({
     label,
     modal = true,
     dismissible = true,
+    initialFocus,
+    returnFocus,
     onChange,
     children,
     ...restProps
@@ -138,12 +219,15 @@ export default function Dialog({
     const [open, setOpen] = useState(openProp);
     const ref = useRef<HTMLDialogElement>(null);
 
-    // Sync internal state when the prop changes externally.
-    useEffect(() => {
+    // Follow a changed open prop in the same render, not in an effect one render later: a dialog opened by the
+    // consumer is modal when that render commits, so an Escape straight after opening is the dialog's (tasks.md P96-T53).
+    const [seenProp, setSeenProp] = useState(openProp);
+    if (seenProp !== openProp) {
+        setSeenProp(openProp);
         setOpen(openProp);
-    }, [openProp]);
+    }
 
-    useModalDialog(ref, open, modal);
+    useModalDialog(ref, open, modal, { initialFocus, returnFocus });
 
     function dismiss() {
         setOpen(false);

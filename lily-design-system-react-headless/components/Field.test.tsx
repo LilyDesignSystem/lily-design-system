@@ -134,3 +134,84 @@ describe("Field links its words to the control it wraps (P96-T46)", () => {
         expect(container.querySelector(".combobox")!.hasAttribute("aria-describedby")).toBe(false);
     });
 });
+
+describe("Field render-prop children and errorPrefix (tasks.md P96-T53, as in the Svelte catalog)", () => {
+    test("a function child receives the id, the description and error ids, and the error state", () => {
+        const seen: unknown[] = [];
+        render(
+            <Subject
+                label="Email"
+                inputId="email"
+                description="We reply here"
+                error="Enter an email address"
+            >
+                {(f) => {
+                    seen.push(f);
+                    return (
+                        <input
+                            id={f.id}
+                            aria-describedby={f.describedBy}
+                            aria-invalid={f.invalid || undefined}
+                        />
+                    );
+                }}
+            </Subject>,
+        );
+        expect(seen[seen.length - 1]).toEqual({
+            id: "email",
+            describedBy: "email-desc email-error",
+            invalid: true,
+        });
+        const input = screen.getByLabelText("Email");
+        expect(input.getAttribute("aria-describedby")).toBe("email-desc email-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+    });
+
+    test("without description or error, describedBy is undefined and invalid false", () => {
+        const seen: unknown[] = [];
+        render(
+            <Subject label="Name">
+                {(f) => {
+                    seen.push(f);
+                    return <input id={f.id} />;
+                }}
+            </Subject>,
+        );
+        const last = seen[seen.length - 1] as {
+            id: string;
+            describedBy: unknown;
+            invalid: boolean;
+        };
+        expect(last.describedBy).toBeUndefined();
+        expect(last.invalid).toBe(false);
+        expect(screen.getByLabelText("Name").id).toBe(last.id);
+    });
+
+    test("errorPrefix is read before the error, in its own field-error-prefix span", () => {
+        const { container } = render(
+            <Subject
+                label="Email"
+                error="Enter an email address"
+                errorPrefix="Gwall:"
+            >
+                {(f) => <input id={f.id} />}
+            </Subject>,
+        );
+        const error = container.querySelector(".field-error")!;
+        expect(error.textContent).toBe("Gwall: Enter an email address");
+        expect(error.querySelector(".field-error-prefix")?.textContent).toBe("Gwall:");
+    });
+
+    test("no errorPrefix, no prefix span", () => {
+        const { container } = render(
+            <Subject
+                label="Email"
+                error="Enter an email address"
+            >
+                <input />
+            </Subject>,
+        );
+        expect(container.querySelector(".field-error-prefix")).toBeNull();
+        expect(container.querySelector(".field-error")?.textContent).toBe("Enter an email address");
+    });
+});

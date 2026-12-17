@@ -13,13 +13,20 @@
 //   error — string, default undefined. Error message displayed below the input.
 //   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
 //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-//   children — ReactNode, required. Form control (input, select, text-area-input, etc.). Give it the field's id
-//     (inputId); Field then puts the description and error ids in its aria-describedby, merged with yours, and
-//     aria-invalid="true" while an error is shown, in the browser (shared/field-control.ts, tasks.md P96-T46).
+//   errorPrefix — string, optional. Words read before the error ("Error:", "Gwall:"), in a field-error-prefix span for
+//     the consumer's CSS to hide visually.
+//   children — ReactNode or (f: { id, describedBy, invalid }) => ReactNode, required. Form control (input, select,
+//     text-area-input, etc.). As a function it receives the id the label points at, the ids of the description and the
+//     error shown (describedBy, or undefined) and whether there is an error, as Svelte's children snippet does
+//     (tasks.md P96-T53). Give the control the id; Field then puts the description and error ids in its
+//     aria-describedby, merged with yours, and aria-invalid="true" while an error is shown, in the browser
+//     (shared/field-control.ts, tasks.md P96-T46). For server-rendered HTML that has them before any script runs, also
+//     pass aria-describedby={f.describedBy} aria-invalid={f.invalid || undefined}.
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
 //   <Field label="Name"><input id="name-input" /></Field>
+//   <Field label="Name">{(f) => <input id={f.id} aria-describedby={f.describedBy} />}</Field>
 //
 // Examples:
 //
@@ -58,6 +65,13 @@
 import React, { useEffect, useId, useRef } from "react";
 import { attachFieldLink, newFieldLinkMemory, type FieldLinkMemory } from "./field-control";
 
+/** What Field hands a function child: the id the label points at, the description and error ids, and the error state. */
+export interface FieldControlProps {
+    id: string;
+    describedBy: string | undefined;
+    invalid: boolean;
+}
+
 export interface FieldProps {
     className?: string;
     /** Visible label text. */
@@ -68,10 +82,12 @@ export interface FieldProps {
     error?: string;
     /** Whether the field is required. */
     required?: boolean;
+    /** Words read before the error, such as "Error:", in a `field-error-prefix` span for the consumer's CSS. */
+    errorPrefix?: string;
     /** ID of the input to link the label to. */
     inputId?: string;
-    /** Form control. */
-    children: React.ReactNode;
+    /** Form control, or a function that receives the field's ids and builds it. */
+    children: React.ReactNode | ((field: FieldControlProps) => React.ReactNode);
     [key: string]: unknown;
 }
 
@@ -80,6 +96,7 @@ export default function Field({
     label,
     description = undefined,
     error = undefined,
+    errorPrefix = undefined,
     required = false,
     inputId = undefined,
     children,
@@ -122,13 +139,21 @@ export default function Field({
                     <p id={descId}>{description}</p>
                 </>
             )}
-            {children}
+            {typeof children === "function"
+                ? children({ id: fieldId, describedBy, invalid })
+                : children}
             {error && (
                 <>
                     <p
                         id={errorId}
+                        className="field-error"
                         role="alert"
                     >
+                        {errorPrefix ? (
+                            <>
+                                <span className="field-error-prefix">{errorPrefix}</span>{" "}
+                            </>
+                        ) : null}
                         {error}
                     </p>
                 </>

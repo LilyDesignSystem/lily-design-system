@@ -12,11 +12,8 @@
 // - Removing a tag moves focus to the next tag's Remove button, else the previous one, else the draft field, so a
 //   keyboard user can remove one tag after another.
 // - Existing tags the caller offers are buttons under the field; a long one wraps (the caller's CSS).
-//
-// React difference from the Svelte reference: the React TagInputDiv has no inputAttributes, so its field's id,
-// aria-invalid and aria-describedby are set on the field after each render.
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Button from "@lily/Button";
 import InlineEditForm from "@lily/InlineEditForm";
 import Tag from "@lily/Tag";
@@ -98,21 +95,6 @@ export default function TagEditor({
     const root = useRef<HTMLDivElement>(null);
     const [renaming, setRenaming] = useState<number | null>(null);
     const [renameText, setRenameText] = useState("");
-
-    // The draft field's id and error link, which the React TagInputDiv does not take as props.
-    useEffect(() => {
-        const input = root.current?.querySelector<HTMLInputElement>(".tag-input-div-field");
-        if (!input) return;
-        input.id = fieldId;
-        input.autocomplete = "off";
-        if (addError) {
-            input.setAttribute("aria-invalid", "true");
-            input.setAttribute("aria-describedby", addErrorId);
-        } else {
-            input.removeAttribute("aria-invalid");
-            input.removeAttribute("aria-describedby");
-        }
-    });
 
     const field = () => document.getElementById(fieldId);
 
@@ -260,6 +242,12 @@ export default function TagEditor({
                 value={draft}
                 onChange={onDraftChange}
                 onAdd={(tag: string) => onAdd(tag)}
+                inputAttributes={{
+                    id: fieldId,
+                    autoComplete: "off",
+                    "aria-invalid": addError ? true : undefined,
+                    "aria-describedby": addError ? addErrorId : undefined,
+                }}
             />
             {suggestions.length > 0 && (
                 <ul

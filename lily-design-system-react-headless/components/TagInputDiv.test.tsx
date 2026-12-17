@@ -123,3 +123,36 @@ describe("TagInputDiv", () => {
         expect(notPrevented).toBe(false);
     });
 });
+
+describe("TagInputDiv inputAttributes (tasks.md P96-T53, as Svelte's)", () => {
+    test("go on the field; value, onChange and Enter stay the component's", () => {
+        const onAdd = vi.fn();
+        const onChange = vi.fn();
+        const bad = vi.fn();
+        render(
+            <Subject
+                label="Add tag"
+                value="ward"
+                onAdd={onAdd}
+                onChange={onChange}
+                inputAttributes={{
+                    id: "draft",
+                    autoComplete: "off",
+                    maxLength: 30,
+                    "aria-describedby": "draft-error",
+                    onKeyDown: bad,
+                }}
+            />,
+        );
+        const input = field("Add tag");
+        expect(input.id).toBe("draft");
+        expect(input.getAttribute("autocomplete")).toBe("off");
+        expect(input.maxLength).toBe(30);
+        expect(input.getAttribute("aria-describedby")).toBe("draft-error");
+        expect(input.value).toBe("ward");
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(onAdd).toHaveBeenCalledWith("ward");
+        expect(onChange).toHaveBeenCalledWith("");
+        expect(bad).not.toHaveBeenCalled();
+    });
+});

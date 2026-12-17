@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, test } from "vitest";
 
 import Subject from "./Dialog";
@@ -106,5 +107,48 @@ describe("Dialog", () => {
             </Subject>,
         );
         expect(screen.getByTestId("dlg")).toBeTruthy();
+    });
+});
+
+describe("Dialog returnFocus and initialFocus (tasks.md P96-T53, as in the Svelte catalog)", () => {
+    test("returnFocus sends focus to its target on closing; initialFocus picks the first focus", async () => {
+        const user: UserEvent = userEvent.setup();
+        const target = document.createElement("button");
+        document.body.append(target);
+        function Page() {
+            const [open, setOpen] = useState(false);
+            return (
+                <>
+                    <button
+                        type="button"
+                        onClick={() => setOpen(true)}
+                    >
+                        Open
+                    </button>
+                    <Subject
+                        label="Confirm"
+                        open={open}
+                        onChange={setOpen}
+                        initialFocus={() => document.getElementById("second")}
+                        returnFocus={target}
+                    >
+                        <button type="button">First</button>
+                        <button
+                            type="button"
+                            id="second"
+                            onClick={() => setOpen(false)}
+                        >
+                            Second
+                        </button>
+                    </Subject>
+                </>
+            );
+        }
+        render(<Page />);
+        await user.click(screen.getByRole("button", { name: "Open" }));
+        expect(document.activeElement?.id).toBe("second");
+        await user.click(screen.getByRole("button", { name: "Second" }));
+        expect(document.activeElement).toBe(target);
+        target.remove();
     });
 });

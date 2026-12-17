@@ -7,15 +7,10 @@
 // - Each choice is named by the caller's optionLabel(person), which carries the distinguishing text, so a screen
 //   reader hears "Sam Jones, Cardiff" and "Sam Jones, Swansea", not "Sam Jones" twice.
 // - The error is the caller's: a failed assignment leaves the value as it was and the caller passes the message,
-//   which is linked to the control with aria-describedby and marked with aria-invalid.
+//   which Field hands over (its function child's describedBy and invalid) to link to the control.
 // - Eligibility, confirmation, permissions and what happens when people remove themselves stay with the app.
-//
-// React differences from the Svelte reference: the React Field has no children snippet handing over its ids and no
-// errorPrefix, so the ids are worked out here from Field's own pattern (`{inputId}-desc`, `{inputId}-error`) and the
-// prefix is put before the caller's message; the React Combobox has no inputId, so the label's `for` is pointed at
-// its input once it is mounted.
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Field from "@lily/Field";
 import Select from "@lily/Select";
 import Combobox from "@lily/Combobox";
@@ -66,10 +61,6 @@ export default function PeoplePicker({
     const inputId = `people-picker-${useId()}`;
     const long = people.length >= longFrom;
     const chosen = people.find((person) => person.id === value);
-    const describedBy =
-        [description && `${inputId}-desc`, error && `${inputId}-error`].filter(Boolean).join(" ") ||
-        undefined;
-    const message = error ? (errorPrefix ? `${errorPrefix} ${error}` : error) : undefined;
 
     // The combobox's text: the chosen person's words, or what is being typed.
     const [text, setText] = useState(chosen ? optionLabel(chosen) : "");
@@ -86,15 +77,6 @@ export default function PeoplePicker({
             ? people.filter((person) => optionLabel(person).toLocaleLowerCase().includes(typed))
             : people;
 
-    // The React Combobox asks to open from its own native input listener, which runs before React's onChange. A render
-    // flushed between the two would put the old text back into the field and lose the keystroke that opened the list
-    // (the first letter typed, or a whole fill), so an opening is applied on the next task, after onChange; closing is
-    // applied at once. A defect in the React Combobox, reported with tasks.md P96-T42.
-    function openLater(next: boolean) {
-        if (next) setTimeout(() => setOpen(true));
-        else setOpen(false);
-    }
-
     function type(next: string) {
         setText(next);
         // Typing over a chosen person's words means they are no longer the choice.
@@ -108,79 +90,74 @@ export default function PeoplePicker({
         if (person) setText(optionLabel(person));
     }
 
-    // The React Combobox takes no id for its input: point the visible label at it.
-    const field = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        if (!long) return;
-        const input = field.current?.querySelector<HTMLInputElement>(".combobox input");
-        if (input) input.id = inputId;
-    }, [long, inputId]);
-
     return (
         <Field
-            ref={field}
             label={label}
             description={description}
-            error={message}
+            error={error}
+            errorPrefix={errorPrefix}
             inputId={inputId}
             className="people-picker"
             data-mode={long ? "combobox" : "select"}
         >
-            {long ? (
-                <>
-                    <Combobox
+            {(f) =>
+                long ? (
+                    <>
+                        <Combobox
+                            label={label}
+                            inputId={f.id}
+                            value={text}
+                            open={open}
+                            onOpenChange={setOpen}
+                            onChange={type}
+                            onSelect={choose}
+                            describedBy={f.describedBy}
+                            invalid={f.invalid}
+                            resultCount={shown.length}
+                            resultsLabel={resultsLabel}
+                            noResultsLabel={noResultsLabel}
+                        >
+                            {shown.map((person) => (
+                                <div
+                                    key={person.id}
+                                    role="option"
+                                    data-value={person.id}
+                                    aria-selected={person.id === value}
+                                >
+                                    {optionLabel(person)}
+                                </div>
+                            ))}
+                        </Combobox>
+                        {name && (
+                            <input
+                                type="hidden"
+                                name={name}
+                                value={value}
+                            />
+                        )}
+                    </>
+                ) : (
+                    <Select
+                        id={f.id}
                         label={label}
-                        value={text}
-                        open={open}
-                        onOpenChange={openLater}
-                        onChange={type}
-                        onSelect={choose}
-                        describedBy={describedBy}
-                        invalid={!!error}
-                        resultCount={shown.length}
-                        resultsLabel={resultsLabel}
-                        noResultsLabel={noResultsLabel}
+                        value={value}
+                        onChange={onChange}
+                        name={name}
+                        aria-describedby={f.describedBy}
+                        aria-invalid={f.invalid || undefined}
                     >
-                        {shown.map((person) => (
-                            <div
+                        <option value="">{chooseText}</option>
+                        {people.map((person) => (
+                            <option
                                 key={person.id}
-                                role="option"
-                                data-value={person.id}
-                                aria-selected={person.id === value}
+                                value={person.id}
                             >
                                 {optionLabel(person)}
-                            </div>
+                            </option>
                         ))}
-                    </Combobox>
-                    {name && (
-                        <input
-                            type="hidden"
-                            name={name}
-                            value={value}
-                        />
-                    )}
-                </>
-            ) : (
-                <Select
-                    id={inputId}
-                    label={label}
-                    value={value}
-                    onChange={onChange}
-                    name={name}
-                    aria-describedby={describedBy}
-                    aria-invalid={error ? true : undefined}
-                >
-                    <option value="">{chooseText}</option>
-                    {people.map((person) => (
-                        <option
-                            key={person.id}
-                            value={person.id}
-                        >
-                            {optionLabel(person)}
-                        </option>
-                    ))}
-                </Select>
-            )}
+                    </Select>
+                )
+            }
         </Field>
     );
 }

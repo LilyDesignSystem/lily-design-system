@@ -12,6 +12,7 @@ The component manages the input value and dropdown open state as controlled prop
 - The `open` prop supports controlled component usage for dropdown visibility.
 - The listbox is conditionally rendered to hide it from the DOM when closed.
 - `combobox-keys.ts` owns the keys, typing, blur and pointer. Pass `onOpenChange` and `onChange`: the keys ask through them.
+- The opening that typing asks for is applied with React's `onChange`, in the same render as the new text, so a controlled field keeps the keystroke that opens the list (tasks.md P96-T53).
 - Spreads `restProps` onto the outer wrapper `<div>`.
 
 ## Props
