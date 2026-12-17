@@ -4834,7 +4834,7 @@ only when two applications write the same code.
 - [x] P96-T2 FlexStack and Grid without a `style` attribute: a mode that emits only the class hook and `data-*` layout
       attributes, for apps whose CSP forbids inline styles; the same recipe on a semantic list. Svelte first, then
       parity in the other catalogs. Done 2026-12-17 in Svelte: `inlineStyle={false}` writes no `style` and exposes `data-direction`, `data-gap`, `data-align`, `data-justify`, `data-columns` and `data-min-column-width` as names the consumer's CSS reads; recipe `recipes/grid/without-style-attribute.html`; unit, SSR and a CSP browser test in four engines.
-- [ ] P96-T3 Split theme imports (extends P93-T1): per-theme `tokens`, `foundations`, `typography`, `layout`,
+- [ ] P96-T3 (maintainer decision 2026-12-17: the Roadmaps project wants these tiers, so the next release for Roadmaps waits for this task) Split theme imports (extends P93-T1): per-theme `tokens`, `foundations`, `typography`, `layout`,
       `controls`, `forms`, `navigation` and `record-editor` entries, each with its dependencies documented and its
       compressed size alone and beside its prerequisites published; a search field never pulls in an outline editor or a
       data grid; one documented cascade order (reset, defaults, selected scheme, components, app overrides, keyboard
