@@ -173,9 +173,8 @@ const sent = new WeakMap<Element, unknown>();
 const realAttachInternals = HTMLElement.prototype.attachInternals;
 function fakeInternals(): void {
     HTMLElement.prototype.attachInternals = function (this: HTMLElement) {
-        const host = this;
         return {
-            setFormValue: (value: unknown) => sent.set(host, value),
+            setFormValue: (value: unknown) => sent.set(this, value),
         } as unknown as ElementInternals;
     };
 }

@@ -36,6 +36,5 @@ export function useBlockSize(
         observer.observe(node, { box: "border-box" });
         report(node.offsetHeight);
         return () => observer.disconnect();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, deps);
 }
