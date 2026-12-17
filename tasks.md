@@ -4977,3 +4977,26 @@ only when two applications write the same code.
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
       other examples apps, and `e2e/density.spec.ts` in Firefox and WebKit; whether `bin/generate-mobile-tokens` and the
       native catalogs need the levels; prove the "minimum never lowers the coarse floor" test bites.
+- [ ] P96-T49 National identifiers from Asia and Africa, priority 1 (research 2026-12-17, [spec/national-identifiers-research-2026-12](spec/national-identifiers-research-2026-12/index.md); the catalog is frozen
+      during P94, so these start after it; each needs view and input components in every catalog, Swift and Kotlin
+      `LilyIdentifiers`, a P43-T4 validator and a package in publicprojects identifiers; a native speaker checks each
+      endonym slug; a check digit is only implemented where its algorithm is published):
+      Philippines PhilSys Card Number (16 digits; the PSN is confidential under RA 11055); India PAN (5 letters, 4 digits,
+      1 letter) and ABHA health account (14 digits); Indonesia BPJS Kesehatan participant number (13 digits); Algeria NIN
+      (18 digits); Sudan National Number (11 digits); Iraq Unified National Card (12 digits); Libya National Number (12
+      digits, sex, birth year, serial, check digit); Rwanda NIN (16 digits, structure only: its check digits are secret);
+      Tanzania NIDA NIN (20 digits); Kenya Maisha Namba (9 digits) and KRA PIN (decide first whether one number serves
+      both); Nepal NIN (10 digits); Côte d'Ivoire NNI (11 characters); Mongolia registration number (2 Cyrillic letters, 8
+      digits); Georgia personal number (11 digits).
+- [ ] P96-T50 National identifiers, priority 2 (same research and rules as P96-T49): Uganda NIN, Somalia NIN, Senegal
+      ECOWAS card number, Jordan National Number, Kuwait Civil ID (mod 11; confirm the weights officially), Qatar QID,
+      Botswana Omang, Zimbabwe national ID (mod 23 letter; the table is contested), Zambia NRC, Angola BI, Afghanistan
+      e-Tazkira (high risk), Azerbaijan FİN and VÖEN, Kyrgyzstan PIN, Mozambique NUIT, Guinea NIFp. Confirm each format
+      from an official source before building.
+- [ ] P96-T51 National identifiers, priority 3 (same research): Bhutan, Armenia, Bahrain, Yemen, Macau, Brunei, Namibia,
+      Cameroon NIU, Mozambique BI, Nigeria BVN, Ghana NHIS. Myanmar NRC needs a maintainer decision first on the
+      citizenship category the number encodes. Revisit DRC, Morocco, Cambodia, Laos, Tajikistan, Turkmenistan, Lebanon,
+      Maldives, Madagascar, Liberia, Sierra Leone and Malawi when their formats are published.
+- [ ] P96-T52 Identifier digits beyond ASCII (fold into P43-T4): decide whether identifier inputs accept Eastern Arabic,
+      Persian and Devanagari digits and store them as ASCII (a mapping, not a correction); it affects the existing Arabic
+      script and Indian identifiers too. Consider an Aadhaar Virtual ID option (16 digits, Verhoeff) on `bharat-aadhaar`.
