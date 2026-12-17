@@ -122,7 +122,8 @@
         clearTimeout(timer);
         copied = false;
         try {
-            const value = copy ? await copy() : (text ?? "");
+            // `text` is required unless `copy` is given; no default text is invented for neither.
+            const value = copy ? await copy() : text!;
             await navigator.clipboard.writeText(value);
             copied = true;
             onsuccess?.();
