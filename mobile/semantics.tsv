@@ -47,6 +47,8 @@ role	listitem	row in a List	UITableViewCell	collectionItemInfo
 role	menu	Menu (native)	UIMenu	DropdownMenu (Material)	
 role	menubar	toolbar / commands	UIToolbar / UIMenuBuilder	none	iPad menu bar is the system's.
 role	menuitem	Button in a Menu	UIAction	DropdownMenuItem (Material)	
+role	menuitemcheckbox	Toggle in a Menu (native)	UIAction with state .on / .off	DropdownMenuItem with a leading Checkbox + Modifier.toggleable(role = Role.Checkbox)	The state is the platform's checkmark, never colour alone.
+role	menuitemradio	Picker in a Menu (native)	UIAction in a UIMenu with .singleSelection	DropdownMenuItem with a RadioButton + Modifier.selectable(role = Role.RadioButton)	One choice per group, as on the web.
 role	navigation	NavigationStack / TabView (native)	UINavigationController / UITabBarController	NavigationBar / NavigationRail (Material)	No landmark; navigation is the system's chrome.
 role	none	accessibilityHidden(true) or no modifier	isAccessibilityElement = false	clearAndSetSemantics {}	
 role	note	accessibilityElement(children: .combine)	accessibilityContainerType = .semanticGroup	mergeDescendants	

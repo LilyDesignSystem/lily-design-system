@@ -290,7 +290,6 @@
   "react:red-orange-yellow-green-blue-radio-group": "native: native radios; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "react:red-orange-yellow-green-blue-radio-input": "native: native radios; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "react:scroll-area": "native: native scrolling of a focusable region; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
-  "react:search-input": "native: a native search input (Escape clears it); the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "react:segment-group-item": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "react:select": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "react:select-with-extras": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",

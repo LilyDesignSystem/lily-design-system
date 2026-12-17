@@ -191,6 +191,27 @@ describe("Combobox", () => {
             form.remove();
         });
 
+        test("a cancelled reset leaves the text and the selection as the person left them", async () => {
+            const form = document.createElement("form");
+            form.addEventListener("reset", (event) => event.preventDefault());
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            const chosen = input.value;
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            expect(input.value).toBe(chosen);
+            form.remove();
+        });
+
         test("without a name there is no hidden input", () => {
             const { container } = render(Subject, {
                 props: { label: "Medicine", children: valueOptions() },

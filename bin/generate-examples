@@ -139,7 +139,7 @@ const CONSUMER_TAGS = new Set([
   "App", "ArrowUpIcon", "Chart", "CheckIcon", "EmptyIllustration", "Editor", "FileBrowser", "FilePreview",
   "HeavyChart", "Map", "MedicineFields", "MuteIcon", "MyIcon", "Placeholder", "SearchIcon", "Status",
   // Blazor RenderFragment parameters
-  "Accepted", "Before", "ChildContent", "ItemTemplate", "NoResponse", "Rejected", "YesResponse",
+  "Accepted", "Before", "ChildContent", "Description", "ItemTemplate", "NoResponse", "Rejected", "YesResponse",
 ]);
 const catalogNames = new Set(components.map((c) => c.name));
 const unknownTags = [];

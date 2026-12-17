@@ -23,8 +23,8 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | --------------------------------------------------------- | ---------- |
 | Key contracts with a key test in all eight libraries      | 78 of 180  |
 | Custom-key widgets (arrows, Home, End, Escape), all eight | 71 of 108  |
-| Custom-key cells (widget by library): tested              | 452        |
-| Custom-key cells: the browser's, or another part's        | 402        |
+| Custom-key cells (widget by library): tested              | 453        |
+| Custom-key cells: the browser's, or another part's        | 401        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 2          |
 | ARIA contracts asserted in all eight libraries            | 180 of 577 |

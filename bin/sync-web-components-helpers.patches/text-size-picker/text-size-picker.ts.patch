@@ -1,5 +1,5 @@
---- /var/folders/zp/p2vtmfrj35b27yh4ns6h_6h40000gn/T/tmp.udacl8pQMO	2026-11-20 06:19:20.479064912 +0000
-+++ lily-design-system-web-components-text-size-picker/text-size-picker.ts	2026-11-20 06:19:10.492602378 +0000
+--- generated
++++ lily-design-system-web-components-text-size-picker/text-size-picker.ts
 @@ -7,20 +7,29 @@
   *
   * The control is an icon button that opens a dropdown listbox
@@ -11,7 +11,7 @@
 + * `lily-icon-button` is registered regardless of which module a
 + * consumer (or this package's own tests) imports first.
   */
-
+ 
 +import "@lilydesignsystem/web-components-headless";
 +
 +/** Namespace for building the default button icon's SVG elements. */
@@ -32,21 +32,21 @@
 -import { ListboxController } from "@lilydesignsystem/web-components-headless/components/listbox-controller.js";
 -
 -const SVG_NS = "http://www.w3.org/2000/svg";
-
+ 
  /** Change-event detail dispatched on every applied size. */
  export type TextSizePickerChangeDetail = {
-@@ -90,7 +99,6 @@
+@@ -132,7 +141,6 @@
      #rootEl: HTMLDivElement | null = null;
      #inputEl: HTMLInputElement | null = null;
      #buttonEl: HTMLButtonElement | null = null;
 -    #tooltip: { el: HTMLDivElement; update: () => void; destroy: () => void } | null = null;
      #listEl: HTMLUListElement | null = null;
      #optionEls: HTMLLIElement[] = [];
-
-@@ -108,11 +116,72 @@
+ 
+@@ -150,11 +158,72 @@
      // Stable ids for the button/listbox aria wiring.
      readonly #baseId = nextTextSizePickerId();
-
+ 
 -    // Arrow/Home/End/typeahead/PageUp/PageDown/Escape/Tab keyboard handling
 -    // inside the open list is owned by the shared ListboxController (see
 -    // @lilydesignsystem/web-components-headless/components/listbox-controller.js);
@@ -118,12 +118,12 @@
 +    // Typeahead buffer: APG listbox behaviour. Reset after a pause.
 +    #typeahead = "";
 +    #typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
-
+ 
      #onDocumentClick = (event: MouseEvent): void => {
          if (!this.#open) return;
-@@ -270,13 +339,12 @@
+@@ -314,13 +383,12 @@
      // ---- Public, overridable rendering hook ----
-
+ 
      /**
 -     * Build the content of the button. The default is a bundled
 -     * SVG icon (a stroke-drawn "A")
@@ -139,7 +139,7 @@
       * has `this.value`, `this.open`, and `this.labelFor(...)` available.
       * Subclasses may override it. Whatever it returns is placed inside
       * the button; the button's own aria wiring is not the subclass's to
-@@ -294,9 +362,11 @@
+@@ -338,9 +406,11 @@
          svg.setAttribute("stroke-width", "1.6");
          svg.setAttribute("stroke-linecap", "round");
          svg.setAttribute("stroke-linejoin", "round");
@@ -150,10 +150,10 @@
 +
          return svg;
      }
-
-@@ -363,9 +433,9 @@
+ 
+@@ -410,9 +480,9 @@
      }
-
+ 
      disconnectedCallback(): void {
 -        this.#tooltip?.destroy();
 +        this.#resetTooltip();
@@ -163,7 +163,7 @@
          // A re-connected element must apply again: the document root it
          // returns to need not be the one it left.
          this.#appliedValue = "";
-@@ -448,7 +518,6 @@
+@@ -490,7 +560,6 @@
          // does not exist.
          this.#activeIndex =
              this.#sizes.length === 0 ? -1 : (startIndex ?? (selected >= 0 ? selected : 0));
@@ -171,7 +171,7 @@
          this.#open = true;
          this.#emitOpenChange(true);
          this.#syncState();
-@@ -464,7 +533,6 @@
+@@ -506,7 +575,6 @@
          this.#open = false;
          this.#emitOpenChange(false);
          this.#activeIndex = -1;
@@ -179,10 +179,10 @@
          this.#syncState();
          if (refocus) this.#buttonEl?.focus({ preventScroll: true });
      }
-@@ -481,6 +549,49 @@
+@@ -523,6 +591,49 @@
          this.#optionEls[this.#activeIndex]?.scrollIntoView?.({ block: "nearest" });
      }
-
+ 
 +    #moveActive(delta: number): void {
 +        if (this.#sizes.length === 0) return;
 +        this.#activeIndex = Math.min(
@@ -229,10 +229,10 @@
      #onButtonKeydown = (event: KeyboardEvent): void => {
          switch (event.key) {
              case "ArrowDown":
-@@ -496,6 +607,62 @@
+@@ -538,6 +649,62 @@
          }
      };
-
+ 
 +    #onListKeydown = (event: KeyboardEvent): void => {
 +        switch (event.key) {
 +            case "ArrowDown":
@@ -292,27 +292,27 @@
      #onRootFocusOut = (event: FocusEvent): void => {
          const next = event.relatedTarget as Node | null;
          if (next && this.#rootEl?.contains(next)) return;
-@@ -518,7 +685,7 @@
+@@ -560,7 +727,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
 -        this.#tooltip?.update();
 +        this.#syncTooltip();
          const value = this.value;
-
+ 
          if (this.#inputEl) this.#inputEl.value = value;
-@@ -560,7 +727,6 @@
+@@ -602,7 +769,6 @@
          // so it closes first.
          this.#open = false;
          this.#activeIndex = -1;
 -        this.#listboxController?.destroy();
-
+ 
          const extraClass = this.getAttribute("class") ?? "";
          const root = document.createElement("div");
-@@ -574,30 +740,84 @@
+@@ -616,30 +782,84 @@
          input.value = this.value;
          root.appendChild(input);
-
+ 
 -        const button = document.createElement("button");
 -        button.type = "button";
 -        button.className = "text-size-picker-button";
@@ -412,10 +412,10 @@
 +            }
 +        });
 +        root.appendChild(tooltip);
-
+ 
          const list = document.createElement("ul");
          list.className = "text-size-picker-list";
-@@ -606,35 +826,7 @@
+@@ -648,35 +868,7 @@
          list.setAttribute("aria-label", this.label);
          list.setAttribute("tabindex", "-1");
          list.setAttribute("hidden", "");
@@ -449,17 +449,17 @@
 -            },
 -        });
 +        list.addEventListener("keydown", this.#onListKeydown);
-
+ 
          const optionEls: HTMLLIElement[] = [];
          this.#sizes.forEach((size, i) => {
-@@ -652,11 +844,14 @@
-
+@@ -694,11 +886,14 @@
+ 
          this.#rootEl = root;
          this.#inputEl = input;
 -        this.#buttonEl = button;
          this.#listEl = list;
          this.#optionEls = optionEls;
-
+ 
          this.replaceChildren(root);
 +        // <lily-icon-button> only builds its real inner <button> once
 +        // connected to a live document, which just happened synchronously
@@ -468,7 +468,7 @@
          this.#applyInitialOpen();
      }
  }
-@@ -681,105 +876,3 @@
+@@ -723,105 +918,3 @@
      }
      return {};
  }

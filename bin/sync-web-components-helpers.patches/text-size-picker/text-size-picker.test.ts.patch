@@ -1,6 +1,6 @@
---- /var/folders/zp/p2vtmfrj35b27yh4ns6h_6h40000gn/T/tmp.LXvK8r6U7m	2026-11-20 06:19:20.683371411 +0000
-+++ lily-design-system-web-components-text-size-picker/text-size-picker.test.ts	2026-11-20 06:19:10.510629055 +0000
-@@ -107,8 +107,8 @@
+--- generated
++++ lily-design-system-web-components-text-size-picker/text-size-picker.test.ts
+@@ -113,8 +113,8 @@
          await flush();
          const icon = document.body.querySelector<SVGElement>(".text-size-picker-icon")!;
          expect(icon.tagName.toLowerCase()).toBe("svg");
@@ -9,9 +9,9 @@
 +        expect(icon.getAttribute("aria-hidden")).toBe("true");
          expect(icon.closest("button")).toBe(button());
      });
-
-@@ -650,133 +650,131 @@
-
+ 
+@@ -656,133 +656,131 @@
+ 
  describe("<lily-text-size-picker> — tooltip (§7.25–§7.31)", () => {
      function setup() {
 -        mount({ label: "Text size", sizes: SIZES.join(",") });
@@ -30,7 +30,7 @@
 +    const enter = (e: Element) => e.dispatchEvent(new MouseEvent("mouseenter"));
 +    const leave = (e: Element) => e.dispatchEvent(new MouseEvent("mouseleave"));
 +    const isHidden = (e: Element) => e.hasAttribute("hidden");
-
+ 
 -    test("§7.25 renders a role=tooltip element holding label, hidden at rest, not aria-describedby-linked", () => {
 -        const { btn, tip } = setup();
 +    test("25 renders a role=tooltip element right after the button holding the label, hidden at rest, not aria-describedby-linked", () => {
@@ -48,7 +48,7 @@
 +        expect(button.hasAttribute("aria-describedby")).toBe(false);
 +        expect(host.hasAttribute("aria-describedby")).toBe(false);
      });
-
+ 
 -    test("§7.25 the tooltip text follows a label change", () => {
 -        setup();
 -        const el = document.body.querySelector<HTMLElement>("lily-text-size-picker")!;
@@ -59,7 +59,7 @@
 -        expect(t2.textContent).toBe("Renamed");
 +        expect(el.querySelector(".text-size-picker-tooltip")!.textContent).toBe("Renamed");
      });
-
+ 
 -    test("§7.26 pointer over the button shows it; leaving hides it", () => {
 -        const { btn, tip } = setup();
 -        fire(btn, "mouseenter");
@@ -83,7 +83,7 @@
 +        leave(host);
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
 -    test("§7.28 keyboard focus shows it; blur hides it", () => {
 -        const { btn, tip } = setup();
 -        // jsdom has no input-modality tracking; stand in for the keyboard.
@@ -120,7 +120,7 @@
 +        leave(tip);
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
 -    test("§7.30 it is never shown while the listbox is open", () => {
 -        const { btn, tip } = setup();
 -        fire(btn, "mouseenter");
@@ -205,7 +205,7 @@
 +        enter(host);
 +        expect(isHidden(tip)).toBe(false);
      });
-
+ 
 -    test("§7.31 the document Escape listener exists only while the tooltip is visible (no leak, no double-add)", () => {
 -        const { btn, tip } = setup();
 +    test("31 the document keydown listener is added once while visible and removed on hide and on disconnect", () => {
