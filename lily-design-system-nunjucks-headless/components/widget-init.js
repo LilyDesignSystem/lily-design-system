@@ -65,6 +65,22 @@ function keepOpen(dialog) {
     return () => dialog.removeEventListener("cancel", cancel);
 }
 
+/**
+ * A button rendered with `disabled` and `disabledFocusable` stays focusable (aria-disabled="true") and refuses
+ * activation: a click, Enter, Space or a form's implicit submission has its default action cancelled and is stopped
+ * before later listeners (tasks.md P85-T15, P96-T35). The attributes are read at each click, so a page that clears
+ * aria-disabled when the action is no longer busy gets an ordinary button back.
+ */
+function refuseWhileDisabled(button) {
+    const click = (event) => {
+        if (button.getAttribute("aria-disabled") !== "true") return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    };
+    button.addEventListener("click", click);
+    return () => button.removeEventListener("click", click);
+}
+
 /** Wire every widget on the page, once. Returns the cleanups. */
 export function autoInit(doc = document) {
     const all = (selector, wire) => [...doc.querySelectorAll(selector)].map(wire);
@@ -111,6 +127,7 @@ export function autoInit(doc = document) {
         ...all(".file-tree", attachFileTree),
         ...all(".chat-composer", attachChatComposer),
         ...all(".show-more", attachShowMore),
+        ...all("button[data-disabled-focusable]", refuseWhileDisabled),
         ...all("dialog[data-dismissible='false']", keepOpen),
         ...all("dialog[data-modal][open]", showModal),
         ...all(".navigation-menu[data-overflow='true']", (el) => {

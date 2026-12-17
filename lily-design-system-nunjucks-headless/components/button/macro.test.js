@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "../../test/render.js";
+import { autoInit } from "../widget-init.js";
 
 describe("button", () => {
     it("renders a <button> with the base class", () => {
@@ -127,5 +128,61 @@ describe("button", () => {
     it("contains no <script> tag", () => {
         const { html } = render("button", { text: "x" });
         expect(html).not.toContain("<script");
+    });
+});
+
+describe("button disabledFocusable (tasks.md P85-T15, P96-T35)", () => {
+    it("renders aria-disabled and the hook instead of the native disabled", () => {
+        const b = render("button", {
+            text: "Publish",
+            disabled: true,
+            disabledFocusable: true,
+        }).document.querySelector("button");
+        expect(b.hasAttribute("disabled")).toBe(false);
+        expect(b.getAttribute("aria-disabled")).toBe("true");
+        expect(b.hasAttribute("data-disabled-focusable")).toBe(true);
+    });
+
+    it("without disabled it changes nothing; without it a disabled button is natively disabled", () => {
+        const plain = render("button", {
+            text: "Publish",
+            disabledFocusable: true,
+        }).document.querySelector("button");
+        expect(plain.hasAttribute("aria-disabled")).toBe(false);
+        expect(plain.hasAttribute("disabled")).toBe(false);
+        const native = render("button", { text: "Publish", disabled: true }).document.querySelector(
+            "button",
+        );
+        expect(native.hasAttribute("disabled")).toBe(true);
+        expect(native.hasAttribute("aria-disabled")).toBe(false);
+    });
+
+    it("autoInit refuses its clicks: no form submission, no later listener; an ordinary button again once enabled", () => {
+        const { document } = render("button", {
+            text: "Send",
+            type: "submit",
+            disabled: true,
+            disabledFocusable: true,
+        });
+        const b = document.querySelector("button");
+        const form = document.createElement("form");
+        document.body.append(form);
+        form.append(b);
+        const cleanups = autoInit(document);
+        let submits = 0;
+        let clicks = 0;
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            submits += 1;
+        });
+        b.addEventListener("click", () => (clicks += 1));
+        b.click();
+        expect(submits).toBe(0);
+        expect(clicks).toBe(0);
+        b.removeAttribute("aria-disabled");
+        b.click();
+        expect(submits).toBe(1);
+        expect(clicks).toBe(1);
+        cleanups.forEach((cleanup) => cleanup?.());
     });
 });

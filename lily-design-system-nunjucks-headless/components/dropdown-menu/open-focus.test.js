@@ -69,3 +69,42 @@ test("a pointer opening focuses the menu", () => {
     menu.showPopover();
     expect(document.activeElement).toBe(menu);
 });
+
+// Escape closes the menu and focuses its trigger (tasks.md P96-T35): the browser's own close gave focus to nothing in
+// WebKit after a pointer opening. The stand-in reports the menu open until hidePopover runs.
+function openMenu(html) {
+    const { button, menu } = setup(html);
+    let shown = true;
+    menu.hidePopover = () => {
+        shown = false;
+    };
+    const matches = menu.matches.bind(menu);
+    menu.matches = (selector) => (selector === ":popover-open" ? shown : matches(selector));
+    return { button, menu, isShown: () => shown };
+}
+
+test("Escape on an item closes the menu and focuses the trigger", () => {
+    const { button, menu, isShown } = openMenu(plain);
+    const item = menu.querySelector("[role='menuitem']");
+    item.focus();
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    item.dispatchEvent(event);
+    expect(isShown()).toBe(false);
+    expect(event.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(button);
+});
+
+test("Escape on the menu itself focuses the trigger", () => {
+    const { button, menu } = openMenu(plain);
+    menu.focus();
+    key(menu, "Escape");
+    expect(document.activeElement).toBe(button);
+});
+
+test("a closed menu leaves Escape to the page", () => {
+    const { menu } = openMenu(plain);
+    menu.matches = () => false;
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    menu.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+});
