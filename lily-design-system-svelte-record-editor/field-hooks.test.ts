@@ -104,7 +104,7 @@ const hooks = [
 
 test("every reference theme's Field rules match a record-editor field", () => {
     const names = Object.keys(themes);
-    expect(names.length).toBe(67);
+    expect(names.length).toBe(74);
     const { field } = setup();
     const element = {
         field: field("title"),
