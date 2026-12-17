@@ -4831,9 +4831,9 @@ only when two applications write the same code.
 
 - [x] P96-T1 Selected segments: `.segment-group-item[aria-checked="true"]` in every theme's selected-state rule
       (SegmentGroupItem is a radio), with a themed browser test. Done 2026-12-17: all 74 themes match `[aria-checked="true"]` and add a heavier weight, so the state is not colour alone; `browser-tests/segment-group-themed.browser.ts` checks every theme, and 4.5:1 in light, dark and both DHCW themes.
-- [ ] P96-T2 FlexStack and Grid without a `style` attribute: a mode that emits only the class hook and `data-*` layout
+- [x] P96-T2 FlexStack and Grid without a `style` attribute: a mode that emits only the class hook and `data-*` layout
       attributes, for apps whose CSP forbids inline styles; the same recipe on a semantic list. Svelte first, then
-      parity in the other catalogs. In progress 2026-12-17.
+      parity in the other catalogs. Done 2026-12-17 in Svelte: `inlineStyle={false}` writes no `style` and exposes `data-direction`, `data-gap`, `data-align`, `data-justify`, `data-columns` and `data-min-column-width` as names the consumer's CSS reads; recipe `recipes/grid/without-style-attribute.html`; unit, SSR and a CSP browser test in four engines.
 - [ ] P96-T3 Split theme imports (extends P93-T1): per-theme `tokens`, `foundations`, `typography`, `layout`,
       `controls`, `forms`, `navigation` and `record-editor` entries, each with its dependencies documented and its
       compressed size alone and beside its prerequisites published; a search field never pulls in an outline editor or a
@@ -4905,3 +4905,6 @@ only when two applications write the same code.
 - [ ] P96-T27 Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
       `lily` sit, mapping JSON tokens to local variables), self-hosted Roboto with `font-display: swap` and no preload in
       shared components, and a speech example that keeps separators around visually hidden text.
+- [ ] P96-T28 Port FlexStack and Grid's `inlineStyle` (P96-T2) to React, Vue, Solid, Angular (also `data-gap`, `data-align`,
+      `data-justify`), Blazor (`InlineStyle`; both write `style` today), Web Components, HTML, Nunjucks and Alpine
+      (`inline-style`); then update the table in `docs/content-security-policy.md` and the Status lines in both AGENTS.md.
