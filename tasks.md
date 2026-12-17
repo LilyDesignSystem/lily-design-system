@@ -19,47 +19,38 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
-## Work in progress handoff — 2026-12-14
+## Work in progress handoff — 2026-12-17
 
-Nothing is half-edited: every change is committed and pushed (`3c292216f` on all three remotes). A
-`/loop continue improving` session was stopped here.
+Nothing is half-edited: every change is committed and pushed to GitHub, GitLab and the codefloe.com mirror.
 
-**Done since 2026-12-10** (see `git log`): P75-T1 (context-menu right-click in every library, React browser tests in
-Chromium, Firefox and WebKit), P78-T5 (card images on `/components` in all nine web example apps), 107 SvelteKit visual
-baselines re-taken after the P76-T1 theme changes, the docs site deployed (Pages repo `0d64bbad2`), and CI fixes.
+**Released 2026-12-17, npm `latest`:** `@lilydesignsystem/svelte-headless` 0.22.0 (publish run 50170876191) and
+`@lilydesignsystem/themes` 0.15.0 (run 50170883206), both from `9afc4daacf` after CI run 50163014817 passed, with provenance.
+This is the release the Roadmaps project was waiting for (P96-T3's theme tiers). Roadmaps' own reports were written against
+svelte-headless 0.15.0; the Roadmaps repository is not cloned here, so what it pins now is unchecked.
 
-**Release in flight.** The real publish (target both, tag `next`) is run 49297320430 on `deb9cc9b5`, waiting for
-production approval: <https://github.com/LilyDesignSystem/lily-design-system/actions/runs/49297320430>. The first try,
-run 49246778098, published nothing: npm's `--tag next` reached the Svelte builds' `npx` as `npm_config_tag`, which
-installed svelte@next (5.0.0-next.272). `deb9cc9b5` strips it; `bin/publish-headless --dry-run --tag next` and
-`bin/publish-helpers --dry-run --tag next` pass. The stale 8 December run (48103588296) was cancelled. After the
-publish, check each package's `next` dist-tag, then do the deprecations below.
+**Done this session:** P50-T6's Angular runner (`lily-design-system-angular-headless/components/clinical-transitions.spec.ts`),
+six runtimes now; the generated healthcare requirements table and the hazard log's evidence name Angular.
 
-**The network dropped several times on 2026-12-14**; a push or `gh run watch` that died then was retried, but confirm
-`git ls-remote` on all three remotes before assuming a push landed.
-
-**Carried from 2026-12-10** (check `git log` before starting; another session may have done them):
+**Codeberg refuses pushes** ("check access rights") since at least 2026-12-17 20:55: the `origin` push stops there, so push
+the codefloe.com mirror by URL afterwards and confirm each mirror with `git ls-remote`. Fixing the Codeberg key or access needs the maintainer.
 
 **Next, for an agent:**
 
-1. P50-T6, the rest: a runner for Blazor (a C# reading of the table; Angular done 2026-12-17), then the hazard log and the requirement ids.
+1. P50-T6, the rest: runners for Blazor (a C# reading of the table), Alpine.js, the Nunjucks client script, Swift and Kotlin; then
+   running the table against the packed packages rather than source.
 2. P12-T11, the Blazor port of the grid rules (C#, no shared code).
 
 **Waiting for the maintainer:**
 
-- **Releases.** The published packages lack the fixes above, and the helpers keep their old headless ranges. Each helper
-  release wants a CHANGELOG line.
-- **Deprecate the faulty `latest` headless versions** (not yet run; needs `npm login`). For each of
-  `alpine-headless@0.4.1`, `angular-headless@0.15.1`, `html-headless@0.14.0`, `nunjucks-headless@0.12.0`,
-  `react-headless@0.13.1`, `solid-headless@0.4.1`, `svelte-headless@0.13.1`, `vue-headless@0.13.1` and
-  `web-components-headless@0.15.1`, run `npm deprecate "@lilydesignsystem/{package}@{version}" "{message}"`, the message
-  being "Known safety faults in the clinical components. Use {next version} (npm tag next); see CHANGELOG.md." (next:
-  alpine and solid 0.6.0; angular and web-components 0.17.0; html 0.16.0; nunjucks 0.13.0; react, svelte and vue 0.15.0).
-  Check `npm view {package} dist-tags` first.
-- **Decide** whether to split the Svelte data grid's template into sub-components (the rest of P12-T11).
+- **Other releases.** Only svelte-headless and themes went out on 2026-12-17; the other catalogs and the helpers carry unreleased
+  changes (see each package's CHANGELOG). Each helper release wants a CHANGELOG line.
+- **Deprecations** listed on 2026-12-14 for the old faulty `latest` headless versions (needs `npm login`): check
+  `npm view {package} dist-tags` first; several `latest` tags have moved on since.
+- **Decide** whether to split the Svelte data grid's template into sub-components (the rest of P12-T11), and P96-T59 (the
+  compositions as a package) before a release Roadmaps adopts.
 - The tasks marked as needing a person or a release stay as they are (P44-T2, P48-T14b, P66-T3, P67-T7, P68-T2).
 
-**Backlog noted this session:** P77-T2 (sortable label-pack section), P78-T4, P78-T7.
+**Backlog:** P77-T2 (sortable label-pack section), P78-T4, P78-T7.
 
 ## Archived phases
 
