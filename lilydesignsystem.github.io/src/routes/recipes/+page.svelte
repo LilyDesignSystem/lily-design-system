@@ -131,6 +131,48 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="button-staff-density">
+        <h2 id="button-staff-density">Button: staff density, a 32px compact action beside a 40px standard one</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/header/">header</a>. Tags: density, staff, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: staff density, a 32px compact action beside a 40px standard one markup"><code>&lt;!-- data-density=&quot;compact&quot; opts a staff page or region into the themes&#x27; shared &quot;Staff density&quot; section: body text
+     1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
+     standard buttons. A button that itself carries data-density=&quot;compact&quot; is a 2rem (32px) compact action. Public
+     pages carry no data-density and keep the theme&#x27;s full sizes. Under a coarse pointer every action is still at
+     least 44px. Heading level is the page&#x27;s choice; the size follows the h1, or the --lily-staff-font-size-heading
+     variable on any element. --&gt;
+&lt;div data-density=&quot;compact&quot;&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a href=&quot;/&quot;&gt;Roadmaps editor&lt;/a&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      data-density=&quot;compact&quot;
+      aria-label=&quot;More actions&quot;
+    &gt;
+      …
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;h1&gt;Digital services roadmap&lt;/h1&gt;
+  &lt;p&gt;3 changes are waiting to be published.&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;Saved 2 minutes ago&lt;/small&gt;&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Publish changes
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-density=&quot;compact&quot;
+  &gt;
+    Discard
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="card-whole-card-link">
         <h2 id="card-whole-card-link">Card: the whole card as one link</h2>
         <p>Uses <a href="/components/card/">card</a>, <a href="/components/button/">button</a>. Tags: card, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Source</a>.</p>

@@ -38,5 +38,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/header/",
   "markdown": "https://lilydesignsystem.com/components/header.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/header/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/header/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Button: staff density, a 32px compact action beside a 40px standard one",
+      "path": "recipes/button/staff-density.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html"
+    }
+  ]
 }

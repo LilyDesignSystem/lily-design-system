@@ -71,6 +71,7 @@ tags: [form, required]
 | [alert/error-with-retry](alert/error-with-retry.html)                             | A page error with an icon, a heading, Try again and a dismiss button, laid out by the themes |
 | [alert/inline-message](alert/inline-message.html)                                 | A short inline message with no actions, which leave no gap                                   |
 | [checkbox-input/sizes](checkbox-input/sizes.html)                                 | The theme's checkbox, a 24px compact one in a table and a 40px comfortable form choice       |
+| [button/staff-density](button/staff-density.html)                                 | Staff density: a 32px compact action beside a 40px standard one, and the staff type scale    |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

@@ -96,5 +96,9 @@
       <li><code>children</code>: slot (required) -- content rendered inside the header element</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the header element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Button: staff density, a 32px compact action beside a 40px standard one</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -37,6 +37,12 @@
 - `children`: slot (default: `undefined`) -- optional content rendered inside (e.g., "Loading...")
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 
+## Styles
+
+The headless component ships no CSS. Motion (tasks.md P96-T7): the themes' spinner turns once per
+`--lily-duration-loading` (0.8s), the duration shared with `loading` and `skeleton`; it is 0s under
+`prefers-reduced-motion: reduce` and `data-motion="reduce"`, so no arc keeps travelling.
+
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="progress-spinner"

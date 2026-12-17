@@ -115,6 +115,48 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 </div>
 ```
 
+## Button: staff density, a 32px compact action beside a 40px standard one
+
+Uses [button](https://lilydesignsystem.com/components/button/), [header](https://lilydesignsystem.com/components/header/). Tags: density, staff, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html).
+
+```html
+<!-- data-density="compact" opts a staff page or region into the themes' shared "Staff density" section: body text
+     1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
+     standard buttons. A button that itself carries data-density="compact" is a 2rem (32px) compact action. Public
+     pages carry no data-density and keep the theme's full sizes. Under a coarse pointer every action is still at
+     least 44px. Heading level is the page's choice; the size follows the h1, or the --lily-staff-font-size-heading
+     variable on any element. -->
+<div data-density="compact">
+  <header class="header">
+    <a href="/">Roadmaps editor</a>
+    <button
+      class="button"
+      type="button"
+      data-density="compact"
+      aria-label="More actions"
+    >
+      …
+    </button>
+  </header>
+  <h1>Digital services roadmap</h1>
+  <p>3 changes are waiting to be published.</p>
+  <p><small>Saved 2 minutes ago</small></p>
+  <button
+    class="button"
+    type="button"
+  >
+    Publish changes
+  </button>
+  <button
+    class="button"
+    type="button"
+    data-density="compact"
+  >
+    Discard
+  </button>
+</div>
+```
+
 ## Card: the whole card as one link
 
 Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lilydesignsystem.com/components/button/). Tags: card, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html).

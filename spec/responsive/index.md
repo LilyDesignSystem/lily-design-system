@@ -79,6 +79,18 @@ HTML examples app's `e2e/themes-320.spec.ts` holds it: a record list, a table in
 code, in all 65 themes at 320px, plus the four combinations above. Plain text is not wrapped by the themes (only table cells, links, code
 and identifier views are), so a long unbroken value belongs in one of those.
 
+## Staff density (2026-12-17, tasks.md P96-T6)
+
+Staff applications edit several fields on one page. `data-density="compact"` on a page or region opts it into the themes'
+shared "Staff density" section: DHCW's mobile type scale at every width (the Roadmaps ADR-010), as rem sizes with unitless
+line heights: body 1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), `small` 0.875rem on 20/14 (14 on 20). The sizes
+are also variables (`--lily-staff-font-size-heading` and its line height, and so on), so a heading's level stays independent of
+its size. Buttons in the scope are 2.5rem (40px); a button that itself carries `data-density="compact"` is a 2rem (32px)
+compact action. Only the `--lily-button-*` variables are set, never a size, so under a coarse pointer and inside
+`data-density="touch"` the 44px floor still wins (`bin/check-theme` rule 28). Outside the scope nothing changes, so public
+pages keep the theme's full sizes. A nested `data-density` of another value ends the scope for targets; text it inherits
+keeps the scope's size. Recipe: `recipes/button/staff-density.html`.
+
 ## Related topics
 
 - [stephcraft-lessons](../lessons/stephcraft/index.md) — the review these rules and the planned work come from

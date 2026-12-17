@@ -51,6 +51,13 @@
 - Apple: Native: `DisclosureGroup` ([mobile/components-mobile.tsv](../../mobile/components-mobile.tsv)).
 - Android: `Disclosure(label, initiallyOpen) { … }` in `lily-compose`: a 48dp toggle with `expand`/`collapse` semantics actions, since Compose foundation has no disclosure.
 
+## Styles
+
+The headless component ships no CSS. Motion (tasks.md P96-T7): the themes' shared "Component motion" section fades the
+panel (`::details-content`) in over `--lily-duration-disclosure` as it opens and hides it at once as it closes; opacity
+only, so nothing moves. Under `prefers-reduced-motion: reduce` or `data-motion="reduce"` the duration is 0s and a fade
+already running is cancelled. Browsers without `::details-content` show the panel at once.
+
 ## Acceptance Criteria
 
 - [ ] Renders <details> element with class="details"

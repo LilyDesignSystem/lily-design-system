@@ -64,6 +64,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html"
     },
     {
+      "title": "Button: staff density, a 32px compact action beside a 40px standard one",
+      "path": "recipes/button/staff-density.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html"
+    },
+    {
       "title": "Card: the whole card as one link",
       "path": "recipes/card/whole-card-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"
