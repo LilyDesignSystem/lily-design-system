@@ -283,7 +283,7 @@ Lily cannot use: it is headless, and a screenshot would show one of 67 themes an
 
 ## Acceptance criteria
 
-- [x] `components.tsv` holds exactly 608 rows of `slug\tPascalCase\tdescription`. Verified 2026-10-29: `wc -l < components.tsv` = 583.
+- [x] `components.tsv` holds exactly 674 rows of `slug\tPascalCase\tdescription`. Verified 2026-12-17: `wc -l < components.tsv` = 674.
 - [ ] Every component's root HTML element matches the suffix → element mapping and its `components/{slug}/AGENTS.md` "HTML tag" field. Spot-checked 2026-09-06 (`breadcrumb-nav`→`<nav>`, `data-table-td`→`<td>`, `alert-dialog`→`<dialog>`, `theme-select-option`→`<option>`, all correct), but this has never been exhaustively audited across the whole catalog and every headless implementation — no `bin/` script checks it. Leaving open pending a real audit rather than checking on a 4-sample spot check.
 - [x] Every compound component follows the documented name patterns; no orphan parts. Confirmed by root `spec/index.md` §11.4: "Cross-subproject name consistency: TabGroup removed, `medical-record-red-box` renamed; no orphans remain."
 - [x] Every `components/{slug}/` has `index.md`, `README.md` (symlink), `AGENTS.md`, and `spec/index.md`. Confirmed by root `spec/index.md` §11.1 and a clean `bin/test` run (2026-09-06, exit 0), which checks required-file presence per component.

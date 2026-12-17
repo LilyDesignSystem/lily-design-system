@@ -697,7 +697,7 @@ component tests in a real browser with a pinned locale, a written rule for where
 server-render and hydration tests, overflow navigation without a layout shift, one shared live region, focus after a
 `transfer-list` move, a decision on point-by-point charts, and scrolling benchmarks. English fallback strings, a scripted
 modal and `role="application"` charts are declined. Findings: [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md).
-Tasks: [tasks.md](tasks.md#phase-75--lessons-from-human-kit-ui-2026-12-10).
+Tasks: [tasks.md](tasks-archive.md#phase-75--lessons-from-human-kit-ui-2026-12-10).
 
 Status (2026-12-10): researched; nothing built.
 
@@ -789,7 +789,7 @@ Declined:
 - copying anything, as its licence is GPL-3.0-or-later.
 
 Findings: [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md). Tasks:
-[tasks.md](tasks.md#phase-82--lessons-from-cresoedit-2026-12-13).
+[tasks.md](tasks-archive.md#phase-82--lessons-from-cresoedit-2026-12-13).
 
 Status (2026-12-13): researched; nothing built.
 

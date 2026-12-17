@@ -30,11 +30,13 @@ const helpers = ["svelte", "react", "vue", "angular", "html", "web-components", 
 
 const RULES = [
     { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },
-    { name: "core components", want: components - national, re: /(\d+) core components/g },
-    { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)/g },
-    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) `themes\/`/g },
+    { name: "core components", want: components - national, re: /(\d+) core(?: components\b| and \d+ national)/g },
+    { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)|\d+ core and (\d+) national/g },
+    // components.tsv's own size, "(674 rows" or "holds exactly 674 rows", and a whole-catalog fraction, "674/674 as markup".
+    { name: "components.tsv rows", want: components, re: /components\.tsv[^\n]{0,40}?\b(\d+) rows|\b\d+\/(\d+) (?:components|as markup)/g },
+    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) (?:root )?`themes\/`/g },
     { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
-    { name: "helper packages", want: helpers, re: /(\d+) helper packages/g },
+    { name: "helper packages", want: helpers, re: /(\d+) (?:top-level )?helper packages/g },
 ];
 
 const files = [
@@ -54,6 +56,13 @@ const files = [
     ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
 ];
 const DATED = /\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s–-]+20\d\d\b/i;
+/** The window ends in a dated record: it holds a date, and no ")" between the last date and the count closes an aside. */
+function datedRecord(window) {
+    const all = [...window.matchAll(new RegExp(DATED.source, "gi"))];
+    if (!all.length) return false;
+    const last = all[all.length - 1];
+    return !window.slice(last.index + last[0].length).includes(")");
+}
 const failures = [];
 for (const file of files) {
     read(file)
@@ -63,8 +72,9 @@ for (const file of files) {
                 for (const m of line.matchAll(rule.re)) {
                     const n = Number(m.slice(1).find((g) => g !== undefined));
                     if (n === rule.want) continue;
-                    // A count just after a date is a dated record of what was true then.
-                    if (DATED.test(line.slice(Math.max(0, m.index - 90), m.index))) continue;
+                    // A count just after a date is a dated record of what was true then. Not when the date is in an aside
+                    // closed before the count ("(added 2026-10-21) and 674 ..."): that count is present tense.
+                    if (datedRecord(line.slice(Math.max(0, m.index - 90), m.index))) continue;
                     if (rule.name === "components" && n < 100) continue;
                     const before = line.slice(Math.max(0, m.index - 12), m.index);
                     if (/\b\d+\s*(?:of|\/)\s*$/.test(before)) continue;

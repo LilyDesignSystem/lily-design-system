@@ -29,7 +29,7 @@ file's contents into focused, cross-linked references for humans and AI
 coding agents.
 
 - [overview](overview/index.md): Vision, scope, the headless vs. example layers, key facts.
-- [architecture](architecture/index.md): Monorepo layout, the 225 implementation subprojects (8 full-catalog headless + 1 at its full achievable scope + 1 Alpine.js headless (all 674 components) + 10 headless identifiers add-ons + 9 examples + 196 top-level helper packages), `themes/`, source hosting, required files.
+- [architecture](architecture/index.md): Monorepo layout, the 231 implementation subprojects, `themes/`, source hosting, required files.
 - [headless](headless/index.md): Headless design rules: semantic markup, class hooks, rest-props, behaviour boundaries, zero CSS.
 - [accessibility](accessibility/index.md): WCAG 2.2 AAA target, WAI-ARIA APG patterns, ARIA reference table, axe-core baselines.
 - [internationalization](internationalization/index.md): No hardcoded strings, stable text-prop names, locale-aware props, RTL/bidi, and the docs site's locale routes (`<language>-<region>` directories, browser-language redirect).
@@ -44,6 +44,7 @@ coding agents.
 - [frameworks](frameworks/index.md): The seven framework pairs (plus the unpaired, Web Components catalog), per-framework file shapes and idioms, the copy-pattern.
 - [headless-improvements](headless-improvements/index.md): Research note: what the helpers gained that the `*-headless` libraries should own — table-part props, a grid keyboard primitive, a shared core, unused headless components.
 - [helpers](helpers/index.md): The helper packages (one top-level subproject each): the 11 pickers and `picker-bar`, the grid-like helpers and editors, their contracts, manifests, tooltips, and publish pipeline.
+- [record-editor](record-editor/index.md): The record editor helper: the fields of one record in a form, a local draft that returns only what changed, validation, and a modal or side-panel dialog; the 1.0 contract.
 - [link-picker](link-picker/index.md): The link-picker button / disclosure-of-links HTML contract: a home icon opening the page links the app defines; leftmost in `picker-bar`.
 - [menu-picker](menu-picker/index.md): The menu-picker button / disclosure-panel HTML contract: a hamburger icon opening a dropdown of whatever the app provides.
 - [settings-picker](settings-picker/index.md): The settings-picker contract: the same control with a cog icon.
@@ -64,19 +65,19 @@ coding agents.
 - [dependabot](dependabot/index.md): Repo-level security updates: the grouped-weekly-PR `.github/dependabot.yml`, 44 entries.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
 - [post-quantum-cryptography](post-quantum-cryptography/index.md): Guidance on post-quantum cryptography, and [how it applies here](post-quantum-cryptography/project.md): the inventory, `bin/check-crypto-inventory` and the measured connections.
-- [agent-skills](agent-skills/index.md): The 35 Claude Skills: `lily-design-system-skill` (end-user), `lily-design-system-maintainer-skill` (maintainer), nine framework umbrellas, eighteen headless/helpers skills, the Alpine headless skill, the .NET MAUI skill, and four task playbooks.
+- [agent-skills](agent-skills/index.md): The 35 Claude Skills: end-user, maintainer, framework, headless and helpers skills, and four task playbooks.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
-- [lessons](lessons/index.md): What Lily took from reviews of other systems (coss ui, ShardsUI, Bootstrap, daisyUI, chanhdai, detent, Stephcraft, DHCW, a survey of 18 design systems, openEHR, OpenEMR, ZoBlocks, Magic UI, OpenMRS, Retool, commercial health records, Alla Kholmatova's book, openehr-rust), each a topic of planned work and what was declined.
+- [lessons](lessons/index.md): What Lily took from reviews of other design systems, health records and books, each a topic of planned work and what was declined.
 - [roadmaps-adoption](roadmaps-adoption/index.md): An advisory blueprint for Lily and the Roadmaps apps (2026-12-16), checked against the code: three theme tiers, RecordEditor with Field's hooks, and what is already planned or done.
-- [healthcare-ui](healthcare-ui/index.md): Planned work from research into clinical software (2026-11-13): `observation-view`, `allergy-record-list`, `medication-view`, `decision-support-card` (CDS Hooks), `early-warning-score-view`, `age-view`, a clinical formatting module, patient banner rules, five clinical example pages and an adopter guide; and what is declined (clinical logic, drug and terminology data, licensed scales).
+- [healthcare-ui](healthcare-ui/index.md): Planned work from research into clinical software (2026-11-13): the clinical view components, a clinical formatting module, patient banner rules and example pages; and what is declined.
 - [responsive](responsive/index.md): Responsive CSS rules: mobile first, intrinsic sizing before breakpoints, `rem` breakpoints, logical properties, reflow at 320px and 400% zoom; the themes' current state and how each rule is checked.
-- [competitive-position](competitive-position/index.md): Planned work answering COMPARE.md's "where the alternatives are stronger": correct and widen the matrix, a proven Core tier, one behaviour core with thin adapters, native popover/anchor/invokers, a shadcn-compatible registry, strict DTCG 2025.10 tokens, a self-assessed ACR, audit funding, the screen-reader matrix, a support policy, public-sector reference versions.
-- [visual-identity](visual-identity/index.md): Planned work from a review of visual identity principles (2026-11-01): a written identity policy, a brand-overlay pattern, brand colour split from content colour, a logo-slot composition, a typeface licence audit, an icon contract, `theme-color` following the theme, an identity change log; and what is not adopted.
+- [competitive-position](competitive-position/index.md): Planned work answering COMPARE.md's "where the alternatives are stronger": the matrix, a proven Core tier, native primitives, the registry, DTCG tokens, the screen-reader matrix and a support policy.
+- [visual-identity](visual-identity/index.md): Planned work from a review of visual identity principles (2026-11-01): the identity policy, brand overlays, brand versus content colour, the logo slot, font licences and the icon contract.
 - [quality-review](quality-review/index.md): Review of the commits and specs of 2026-11-20 to 24: GitHub CI red, a wrong privacy answer, evidence narrower than its claims, a coverage flake, the release order and stale counts; with the order of work.
-- [apple-swift](apple-swift/index.md): Research and advice (2026-11-22) for Lily on iOS and iPadOS: SwiftUI components with style protocols, a mobile decision per component, logic shared by test vectors, a SwiftPM package published through an export repository; UIKit hosting; what is declined.
-- [android-kotlin](android-kotlin/index.md): Research and advice (2026-11-22) for Lily on Android: Jetpack Compose components on `compose.foundation` only, an optional Material 3 adapter, a multiplatform core, Maven Central from the monorepo; Compose Multiplatform as a bonus; what is declined.
+- [apple-swift](apple-swift/index.md): Research and advice (2026-11-22) for Lily on iOS and iPadOS: SwiftUI components with style protocols, logic shared by test vectors, SwiftPM publishing; what is declined.
+- [android-kotlin](android-kotlin/index.md): Research and advice (2026-11-22) for Lily on Android: Jetpack Compose on `compose.foundation`, an optional Material 3 adapter, Maven Central publishing; what is declined.
 - [dotnet-maui](dotnet-maui/index.md): Lily for .NET MAUI (2026-11-26): native controls on `Microsoft.Maui.Controls` for the mobile subset, the full catalog through Blazor Hybrid, a pure C# core shared with Blazor; what "on par" means off HTML.
-- [local-ci](local-ci/index.md): Assessment and plan for running verification and release locally rather than relying on GitHub Actions: what CI costs (nothing for a public repo) and why it is red, a tiered `bin/ci`, hooks, run receipts, and the options not taken (act, self-hosted runners, Woodpecker, Forgejo, Dagger).
+- [local-ci](local-ci/index.md): Running verification and release locally rather than relying on GitHub Actions: a tiered `bin/ci`, hooks, run receipts, and the options not taken.
 - [citations](citations/index.md): Design systems Lily learns from, the NHS UK reference, Reuters Graphics influence.
 - [history](history/index.md): The dated, per-event record of releases and fixes (moved out of this file 2026-10-06 to keep it loadable).
 - [glossary](glossary/index.md): The words Lily uses for its own parts, one sentence each, the file that defines each, and the words not to use.
@@ -150,7 +151,7 @@ committing.
 
 The repository root holds the canonical catalog and tools
 (`components.tsv`, `css-style-sheet-template.css`, `bin/`, `spec/`,
-`AGENTS/*.md`, `themes/`); 225 implementation subprojects hang off it —
+`AGENTS/*.md`, `themes/`); 231 implementation subprojects hang off it —
 8 full-catalog headless libraries (Solid since 2026-11-17), 1 headless library at its full
 achievable scope (Web Components, 639/674), 1 Alpine.js headless library
 (674/674 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
@@ -249,7 +250,7 @@ tab-separated columns: slug, PascalCase name, description. Mirrored by
 implementations; the example-app registries are regenerated from it by
 `bin/generate-registries`.
 
-**Current count: 674 components**: 478 core and 188 national identifier components (94 types, each an `-input` and a
+**Current count: 674 components**: 486 core and 188 national identifier components (94 types, each an `-input` and a
 `-view`). How the catalog grew to 661, addition by addition: [history](history/index.md#catalog-growth-to-661-moved-from-specindexmd-5).
 
 The catalog spans forms, navigation, tables, layout, editorial /
@@ -477,10 +478,8 @@ code-snippet finding) moved to [history](history/index.md)
 
 ### 11.6 Responsive viewport sweep
 
-Ported to all 7 example apps across 4 viewport sizes (mobile, tablet,
-desktop, 4K), asserting skip-link presence, `<main>`/H1 visibility,
-and no horizontal overflow. Re-verified clean 2026-09-02. Per-app route
-shapes and the exact viewport sizes: [spec/testing/index.md](testing/index.md).
+Every example app asserts skip-link presence, `<main>`/H1 visibility and no horizontal overflow at each of its widths;
+routes and sizes are in [spec/testing](testing/index.md).
 
 ### 11.7 Storybook coverage
 
@@ -521,9 +520,6 @@ completed epochs:
 - **Test infrastructure** — per-framework unit suites, Storybook
   coverage, Playwright e2e, axe-core baselines, responsive sweeps
   (verified state in §11.4–§11.7).
-- **May–July 2026** — 80 national identifiers (0.2.0), Angular pair
-  (0.3.0), catalog 492 (0.4.0), helpers layer + themes + spec/
-  directories + catalog 490 (0.5.0), tooling hardening (0.6.0).
 
 ### 12.2 Open backlog
 
@@ -553,7 +549,7 @@ Long-term: versioned releases per subproject npm/NuGet package
   [LICENSE.md](../LICENSE.md) — it is the single source of truth, and every
   package manifest carries the same expression.
 - Contact: Joel Parker Henderson <joel@joelparkerhenderson.com>
-- Canonical catalog: [components.tsv](../components.tsv) (661 rows, tab-separated:
+- Canonical catalog: [components.tsv](../components.tsv) (674 rows, tab-separated:
   slug, name, description)
 - Companion docs: [AGENTS.md](../AGENTS.md), [AGENTS/*.md](../AGENTS/),
   [index.md](../index.md), [CHANGELOG.md](../CHANGELOG.md)

@@ -3351,81 +3351,6 @@ when this was written) should point here once these exist.
       and a screen-reader pass.
 - [ ] **P67-T7 Screen readers (needs a person).**
 
-## Phase 68 — Right-to-left arrow keys (2026-12-05)
-
-- [x] **P68-T1 The left and right arrows follow the text direction.** In right-to-left, `file-tree`, `slider-button`,
-      `pin-input-div` and a horizontal `scroll-bar` (and the Web Components `slider`) moved the wrong way in most libraries.
-      They now swap where the element's computed `direction` is `rtl`. Verify: a right-to-left test in each library.
-      **Done 2026-12-05:** the ten web catalogs. Blazor imports `wwwroot/direction.js` on the first left or right arrow of
-      three components that needed no JavaScript before, so a strict bUnit test that presses those keys must set the module up.
-- [x] **P68-T2 `dial` (maintainer decision).** Only the Nunjucks `dial` reverses its arrows in right-to-left. A rotary
-      control need not mirror; decide which way, then make the ten libraries agree. `tile-map` stays physical, as its docs say.
-      Decided 2026-12-08: it mirrors, as the other components do. Done 2026-12-08: in right-to-left (the dial's computed
-      `direction`) ArrowLeft and ArrowRight swap in all ten web libraries; ArrowUp and ArrowDown do not. Blazor reads the
-      direction through `DirectionModule` (P68-T1), so its dial now imports `direction.js` on the first left or right arrow.
-      Verify: a right-to-left test in each of the nine changed libraries (Nunjucks had one), each failing with the swap off.
-
-## Phase 69 — Modified arrow keys belong to the browser (2026-12-05)
-
-With Alt, Ctrl or Meta held, an arrow key is a browser or system shortcut (Alt+Left and Meta+Left are Back). A component
-that acts on it and calls `preventDefault` takes the shortcut away while it has focus. Found under P50-T25.
-
-- [x] **P69-T1 The shared key modules leave them alone.** Toolbar, radio group, splitter, grid, tree popup, cropper
-      (Alt is its own resize key) and menu / menubar. Verify: a test per module that fails without the fix.
-      **Done 2026-12-05:** `shared/widget-keys.ts` and `shared/menu-keys.ts`; seven tests. The grid keeps Ctrl and Meta
-      with Home and End.
-- [x] **P69-T2 The components' own handlers, and `gridMove`.** Such as `slider-button`, `scroll-bar`, `pin-input-div`,
-      `tile-map`, `dial` and `horizontal-scroller` in each of the ten libraries, and `shared/grid-navigation.ts` with the
-      helpers that call it. Verify: a test per handler.
-      **Done 2026-12-05:** menus, trees, the command palette, mentions, combobox, autosuggest, listbox and `wheel-picker`
-      too. In a text field with a list, Alt+ArrowDown and Alt+ArrowUp still open and close it (APG). Behaviour tests cover
-      the shared modules, every Svelte and Blazor component with a guard of its own, and `slider-button`, `scroll-bar` and
-      `dial` in the other web catalogs but HTML and Alpine. Their remaining handlers are held by `bin/check-modified-keys`
-      (in `bin/test`), which reads the source, not the behaviour, and cannot see a handler that passes the event to
-      another module.
-
-## Phase 70 — Navigation examples: rail, nest and tree (2026-12-07)
-
-The user's request of 2026-12-07: each web example app shows the three ways to navigate a set of pages, at `/rail-nav`,
-`/nest-nav` and `/tree-nav`, named for the components they show.
-
-- [x] **P70-T1 SvelteKit first.** `/rail-navigation` becomes `/rail-nav`; a new `/tree-nav` shows a handbook as a tree:
-      one Tab stop (the current page), the tree keys, Enter or Space follows the item's link, a pointer-only toggle opens a
-      branch, and each item is named by its own link. Verify: `e2e/tree-nav.spec.ts`, `rail-nav.spec.ts`, the axe and
-      responsive sweeps.
-      Done 2026-12-07: all pass in Chromium, Firefox and WebKit; the Tab-stop test fails with the links left in the Tab order.
-      axe reports `label-content-name-mismatch` on an open branch, counting the nested pages as its visible text; that one
-      rule is off for `/tree-nav` only, with the reason in `e2e/accessibility.spec.ts`, and a test pins each item's name.
-- [x] **P70-T2 The other web example apps.** `/rail-nav` and `/tree-nav` in React, Vue, Angular, HTML, Nunjucks, Alpine and
-      Blazor (`/nest-nav` is already there), each with its browser test; Solid after the next publish, as P66-T3.
-      Done 2026-12-07. Every app runs the same rail-nav and tree-nav specs as SvelteKit. Per app: Angular and Blazor prefix
-      links with the page path (`<base href="/">`), and their specs wait for hydration or the circuit (Blazor pages set
-      `data-interactive` after the first interactive render); HTML gets tooltip-trigger.js and menu-keys.js from
-      bin/sync-shared-modules; Nunjucks uses the headless rail-nav.js and tree.js, and its tooltip.css now hides a closed
-      popover tooltip; Alpine spreads the plugin's lilyTree and overrides `activate`; Blazor forwards a click on the item
-      to its link through js/headless-interop.js. All apps' app-shell `li > a` rule now skips `.rail-link`.
-      Solid done 2026-12-08, on solid-headless 0.7.0 (`next`), with `/nest-nav` too: Solid Router marks every same-page
-      `#` link `aria-current="page"` (it ignores the hash), so the pages set `aria-current="false"` on the links that are
-      not current, which the router leaves alone, and the specs check that only one link is current.
-
-## Phase 71 — Five components from the catalog gap review (2026-12-09)
-
-The user's request of 2026-12-09, after a review of the components other design systems ship that Lily lacks: a quick
-exit, a cookie consent banner, an image lightbox, a sortable list and a page feedback widget. Each in the ten web catalogs,
-with docs, a shared theme section and a mobile decision; one commit each.
-
-- [x] **P71-T1 `quick-exit-link`.** A native link that leaves for a safe page, replacing the history entry so Back does not
-      return, and Shift pressed on its own three times anywhere on the page does the same (GOV.UK "Exit this page"). Verify:
-      `shared/quick-exit.ts` at 100%; each library's tests; the HTML snippet in Chromium, Firefox and WebKit.
-      **Done 2026-12-09:** the shared module, with a Blazor entry point (`watchLink`), in the ten web catalogs; a "Quick exit"
-      section in the 65 themes; `none` on mobile (an app has no browser history to replace). The HTML snippet in three engines
-      (a script, not a committed test): click and Shift×3 leave, Back returns to the page before, and typing capitals in a
-      field does not leave. Not yet checked with a screen reader.
-- [x] **P71-T2 `cookie-banner`.** Consent for non-essential cookies, with accept and reject as equal buttons. Done 2026-12-09: a named `<section>` with equal accept and reject buttons and a focused confirmation, in the ten web catalogs; HTML, Nunjucks and Alpine share `shared/cookie-banner.ts`; mobile none.
-- [x] **P71-T3 `lightbox-dialog`.** A picture shown full-size in a modal `<dialog>`. Done 2026-12-09: a modal `<dialog>` (showModal, each catalog's modal helper) with the close button first, optional previous and next buttons and arrows mirrored in right-to-left, in the ten web catalogs; HTML, Nunjucks and Alpine share `shared/lightbox-dialog.ts`; mobile pending.
-- [x] **P71-T4 `sortable-list` and `sortable-list-item`.** A list reordered by keyboard and by single-pointer buttons. Done 2026-12-09: an `<ol>` of `<li>`s with named move-up and move-down buttons, no dragging (WCAG 2.5.7), ends `aria-disabled`, focus kept on the button, in the ten web catalogs; Web Components, HTML, Nunjucks and Alpine move the items through `shared/sortable-list.ts`; mobile pattern.
-- [x] **P71-T5 `page-feedback`.** "Is this page useful?" with yes and no, then a thank-you. Done 2026-12-09: a named `<section>` with the consumer's question and yes and no buttons; an answer sets `answer`, reports it, hides the question and shows and focuses that answer's response (a thank-you, or a follow-up), in the ten web catalogs; HTML, Nunjucks and Alpine through `shared/page-feedback.ts`; it sends nothing; mobile pattern.
-
 ## Phase 72 — Two Codex audits of 7 December 2026 (2026-12-10)
 
 From `docs/audits/codex/2026-12-07.md` (ten defects, reproduced at `246069889`) and `docs/audits/codex/testing.md` (CI time,
@@ -3673,148 +3598,6 @@ that a version bump should not.
       error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
       all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse
       job runs the check before it builds. Verified 2026-12-11: the check exits 0, and 1 with a planted type error.
-
-## Phase 75 — Lessons from human-kit UI (2026-12-10)
-
-From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priority order. Nothing built yet.
-
-- [x] **P75-T1 Component tests in a real browser.** Add a Vitest browser-mode project (Playwright Chromium) for the Svelte
-      headless overlay and focus components, on the native path (`showModal`, `showPopover`, `:focus-visible`), then React.
-      Pin the locale and time zone, and add a second run in `ar` and `Asia/Kolkata`. Verify: a `bin/ci` job; each new test
-      fails with its behaviour removed.
-      Progress 2026-12-10: Svelte has it. `pnpm run test:browser` in `lily-design-system-svelte-headless` runs 12 tests
-      twice (en-GB and UTC, then `ar` and Asia/Kolkata) for `dialog`, `popover` and `dropdown-menu`, in the headless job
-      of `bin/ci` and of GitHub; each was seen to fail with its behaviour removed. Left: React; Firefox and WebKit;
-      `context-menu`, `drawer`, `sheet`, `alert-dialog`, `split-button`, `action-group`, `contextual-help`.
-      Progress 2026-12-13: Svelte has the seven too (`browser-tests/more-overlays.browser.ts`, 12 tests, run in both pinned
-      locales): drawer, sheet and alert-dialog open as modals, Escape closes them and focus returns to the opener; Escape
-      with a popover open inside a drawer closes only the popover; the context menu opens on a right-click in the top
-      layer with focus on its first item, the arrows wrap, Escape returns focus to the target and a press outside closes
-      it; a split-button choice closes its menu and returns focus to the trigger; the action group is one tab stop with
-      wrapping arrows and its overflow menu in the top layer; contextual help opens, and closes on Escape and outside. Each
-      was seen to fail with its behaviour removed (`use:modal`, `popupTakesEscape`, `popover="auto"`, the first-item
-      focus, the choice's close, `attachToolbar`). Left: React.
-      Later the same day: the Svelte browser suite runs in Firefox and WebKit too (en-GB and UTC; Chromium keeps both
-      pinned settings), every file, hydration included: 2,055 tests pass, and CI installs all three engines. It found a
-      defect: on a right-click, macOS fires `contextmenu` on the press, and in Firefox and WebKit the same click's
-      `pointerup` light-dismissed the context menu just opened. Fixed in Svelte: while the menu is open, a pointerup with no pointerdown before it is the opening press's release, and the close it causes is undone; a closed menu keeps no listeners (the right-click test fails in both engines without it, and `right-click-release.test.ts` in jsdom). The focus-return tests open from the keyboard,
-      because in WebKit a mouse press clears focus; WebKit skips the Tab focus-ring test (Tab skips buttons there). Left:
-      React; the right-click defect in the other nine catalogs' ContextMenu.
-      Progress 2026-12-13: the right-click fix is `shared/context-menu-release.ts` (7 jsdom tests), copied by
-      bin/sync-shared-modules into Svelte, React, Vue, Solid, Angular (an `afterRenderEffect`, so not on the server) and
-      Web Components, each wired while the menu is open and each with a test that fails without the wiring. Later: HTML (the snippet's script, the module inlined as a generated region; WebdriverIO tests), Blazor (`Popover.razor.js`, a `contextMenu` option from ContextMenu.razor; `tests/js/context-menu-release.test.mjs`) and Alpine (`lily-alpine.js` imports `context-menu-release.js`) have it too, each test failing without it; Nunjucks ships the module beside the macro and documents the call, since the consumer's script shows the menu.
-      Progress 2026-12-13 (React): `pnpm run test:browser` in `lily-design-system-react-headless` runs the same 25 tests as
-      Svelte (`browser-tests/overlays.browser.tsx` and `more-overlays.browser.tsx`, fixtures in `fixtures.tsx`), in
-      Chromium in both pinned settings and in Firefox and WebKit: 99 pass, five runs in a row. React opens a modal or
-      popover in an effect after the click, so every `:modal` and `:popover-open` check waits (`expect.poll`). Seen to fail
-      with the modal opening removed (5 tests), with the Escape guard removed, and, in Firefox and WebKit, without the
-      context menu's right-click fix: the first real-browser check of that fix outside Svelte. CI installs the three
-      engines for React too. Left: the other catalogs, which the task does not ask for.
-- [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
-      `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
-      outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
-      focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
-      `dropdown-menu`, `context-menu` and `dialog`.
-      Done 2026-12-13: measured in Chromium, Firefox and WebKit, native and Lily (`/overlay-focus` and
-      `e2e/overlay-focus.spec.ts` in the SvelteKit app, 78 checks, in the cross-engine set). Every keyboard and script close
-      returns focus to the trigger natively; a press elsewhere leaves it there (on `<body>` after plain text, and in WebKit
-      after a control, which macOS does not focus), and a modal dialog stays open. Decision: Lily moves no focus of its own,
-      not even where it falls to `<body>` after a press, since Tab continues from the press and returning it would scroll
-      the page back. Table in `components/popover/spec/index.md` and each of the four `AGENTS.md`. It found P75-T2a.
-- [x] **P75-T2a Choosing a menu item activates it and closes the menu, in every catalog.** Found by P75-T2: in Svelte's
-      `dropdown-menu` and `context-menu`, Enter and Space on a focused item did nothing (the items are `role="menuitem"`
-      elements, not buttons, so a keyboard user could not choose anything, WCAG 2.1.1), and a chosen item left the menu
-      open. Svelte fixed 2026-12-13 (APG menu button: Enter or Space clicks the focused item; a click on an item closes the
-      menu, and the browser returns focus to the opener; `DropdownMenu/menu-activation.test.ts` fails 6 of 6 without it).
-      React, Vue and Solid fixed the same day (`menu-activation` test in each fails 6 of 6 without the fix; suites 3556,
-      3964, 3513). Angular and Web Components too (fail 6 of 6 without; suites 3099, 4342). Blazor in
-      `Popover.razor.js`, which also moves focus to the trigger because WebKit does not (blazor-web-examples
-      `menu-popover.spec.ts`: 3 of 9 fail without). Nunjucks (`menu/menu.js` closes a popover menu on a choice; the shared menu keys
-      already clicked on Enter), HTML (both snippets; wdio `menu-activation.test.js`, 4 fail without) and Alpine (its
-      items are real buttons, so nothing to change) done the same day. `menu` and
-      `menu-bar` needed nothing: they are always shown, and every catalog's keys come from `shared/menu-keys.ts`, whose
-      `activateItem` clicks a non-native item on Enter and Space (`shared/menu-keys.test.ts`). `split-button` moved
-      to P75-T2b.
-- [x] **P75-T2b A chosen item closes the split-button's menu.** Found by P75-T2a: `split-button`'s menu is the
-      consumer's content (usually a `menu`) in a `popover="auto"`, so Enter and Space activate an item through the
-      shared menu keys, but nothing closes the popover after a choice, unlike `dropdown-menu` (APG menu button). Blazor
-      (`Popover.razor.js`, `menu: true`) and Alpine (`lilyDropdownMenu`) already close it. Do Svelte, React, Vue, Solid,
-      Angular, Web Components, Nunjucks and HTML the same way: a click on a `role="menuitem"` that is not
-      `aria-disabled="true"` and has no submenu closes the popover and returns focus to the trigger (WebKit does not
-      hand it back itself). Verify: a test per catalog that fails without the fix. Svelte done 2026-12-13
-      (`SplitButton/choose.test.ts`, 2 of 4 fail without; suite 3634, coverage at its floor). React, Vue
-      and Solid the same day (`split-button-choose` test, 2 of 3 fail without in each; suites 3559, 3967, 3516).
-      Angular, Web Components (2 of 3 fail without; suites 3102, 4345), Nunjucks (`menu/menu.js` `autoInit` wires
-      `.split-button-menu`; 2 of 3 fail without) and HTML (wdio, 1 of 2 fails without) the same day: done.
-- [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
-      rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
-      Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
-      `renderToString`, compiler in server mode), each as `ssr-tests/` run by `pnpm run test:ssr` in `bin/ci`'s unit job
-      (2026-12-11); Angular already had `prerender/prerender.spec.ts` in its `vitest run`. In each of the four new ones a
-      planted `window` read at the top of `Badge` fails only `Badge`. Svelte hydration is done (2026-12-12):
-      `browser-tests/hydrate.browser.ts` hydrates every component's server HTML in Chromium, in both pinned locales, with
-      the same props (`ssr-tests/cases.ts`), and fails when Svelte throws any server element away or warns; table parts
-      are hydrated inside their own table parents. All 486 pass; an `{#if}` that differs between server and browser in
-      `Badge` fails it. React hydration is done too (2026-12-12): `ssr-tests/hydrate.hydrate.tsx`, run by `pnpm run test:ssr`
-      after the server render, hydrates each component's server HTML with `hydrateRoot` under jsdom and fails on a
-      recoverable error, a hydration warning or a dropped server element; all 486 pass, and a server/client branch in
-      `Badge` fails it. Under jsdom a parsed `<video muted>` is not muted, as a browser's would be, so the test mutes it
-      first (React compares the property). Vue hydration is done too (2026-12-12), the same way with `createSSRApp`; it
-      found four components whose ids came from `Math.random` (`AccordionCheckbox`, `Coachmark`, `GovernmentBanner`,
-      `PopconfirmDialog`, and `NumericRatingScalePicker` with props the test does not pass), so the server's ids and the browser's differed and Vue left the server's in place: the
-      label and `aria-labelledby` links pointed at ids that did not exist. They now use `useId`, as the other twenty
-      did. Solid hydration is done too (2026-12-12): the same test with Solid's `hydrate`, the compiler's hydratable
-      output (the plugin turns it off under Vitest; `solid: { hydratable: true }` turns it back on) and Solid's own
-      bootstrap script (`generateHydrationScript`), run afresh for each component because a page hydrates once. All 486
-      pass, and a server/client branch in `Badge` fails it. Angular hydration is done too (2026-12-12):
-      `hydrate/hydrate.spec.ts`, the `hydrate` project of its `vitest run`, renders every component on the server with
-      `provideClientHydration` in plain Node, then installs a jsdom window and bootstraps the browser app over each one,
-      failing on an Angular hydration error or a dropped server element. Table parts, attribute components on the real
-      `tr` or `td`, are hosted inside a table. All pass, and a server/browser branch in `Badge` fails it. Every catalog
-      that server-renders now has both tests.
-- [x] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
-      first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
-      test reads the `layout-shift` entries.
-      Done 2026-12-13: `e2e/overflow-navigation.spec.ts` in the SvelteKit app collects every `layout-shift` entry from the
-      start of the page (Chromium; the other engines report none). First load shifts 0.037 at 320px and 0.021 at 420px
-      (the content below moves up when the wrapped links collapse into More) and 0 at 1200px: below 0.1, so no pre-paint
-      measure is added; the test fails if a change takes it to 0.1.
-- [x] **P75-T5 One shared live region.** Audit components that render their own `aria-live` or `role="status"` and can sit
-      inside a `tool-bar`, `tab-bar` or `menu`; where one can, offer a shared announcer in `shared/` with consumer text.
-      Verify: axe `aria-required-children` passes with each inside a `tool-bar` and a `menu`.
-      Done 2026-12-13, decided against a shared announcer: the six components with their own live region pass directly
-      in a tool bar and inside a menu item or tab, and anything that is not an item fails as a direct child of a menu or
-      tablist, live or not. The rule is placement (spec/accessibility, "Live regions in bars and menus");
-      `/demos/live-regions-in-bars` and `e2e/live-regions-in-bars.spec.ts` in the SvelteKit app check it, with a badge
-      moved between menu items as the failing control.
-- [x] **P75-T6 Focus after a `transfer-list` move.** Specify it in `components/transfer-list/AGENTS.md` (stay on the move
-      button while it still has work, else follow the items) and implement it in every catalog. Verify: a test per catalog.
-      Progress 2026-12-12: specified (a `data-transfer-to="target|source"` marker on the consumer's move buttons) and done in
-      Svelte, React, Solid, Vue, Angular, Web Components and Blazor (a `TransferList.razor.js` module, tested in
-      `tests/js/transfer-list.test.mjs`), then HTML (the snippet's script), Nunjucks (`attachTransferList` in
-      `widget-init.js`) and Alpine (`lilyTransferList`, from `families/selection.mjs`): all ten catalogs. Each catalog's
-      "follows the items" test fails without it.
-- [x] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
-      without `role="application"`; record the decision and a screen-reader test plan beside the chart pattern in
-      `AGENTS/components.md`.
-      Decided 2026-12-13: a recipe on the chart pattern's data table, never `role="application"` and no focusable points
-      inside `role="img"`; the rows take a roving tab stop and the focused row sets `data-active` on its point. Recorded
-      beside the chart pattern in `AGENTS/components.md` with the screen-reader test plan; detail in
-      spec/lessons/human-kit-ui item 7.
-- [x] **P75-T7a A chart whose points are stepped through on its table.** Build the P75-T7 recipe in
-      `recipes/` and one example app: a line chart whose data table rows take a roving tab stop and set `data-active` on
-      the matching point. Verify: a Playwright test steps the rows with the arrows, checks one tab stop and the highlight,
-      and axe passes; then the screen-reader test plan in `AGENTS/components.md` (needs people).
-      Built 2026-12-13: `recipes/line-chart/points-on-the-table.html` and `/chart-points` in the SvelteKit app (a week of
-      resting heart rate); `e2e/chart-points.spec.ts` checks nothing focusable in the graphic, one tab stop, the arrows,
-      Home and End, the ringed point following, and axe; it fails with the key handler removed. The page is in the app's
-      accessibility and responsive sweeps. Left: the screen-reader pass (needs people).
-- [x] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
-      frames; add a frame-pacing scenario with a committed baseline when row virtualization is added.
-      Done 2026-12-13: `bin/benchmark --suite scroll` (Playwright, Chromium,
-      `lily-design-system-svelte-data-grid/e2e/scroll-benchmark.spec.ts`, skipped unless `LILY_SCROLL_BENCH` is set) with
-      `scroll-benchmark-baseline.json`. Drawn in full, frames start to drop at 16,000 to 24,000 rows with the CPU slowed
-      four times (none to 32,000 at full speed); virtualized, none at 100,000. Recorded in `BENCHMARKS.md`.
 
 ## Phase 76 — Lessons from human-kit design (2026-12-10)
 
@@ -4320,119 +4103,6 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       integer index, when several people edit a board. Verify: the line in all ten READMEs.
       Done 2026-12-12: a "Storing the order of cards" section in all ten kanban-board READMEs. The Alpine board reports
       only moves between columns (`lily:move`), so its note says the key is for an order the app keeps itself.
-
-## Phase 82 — Lessons from CresoEdit (2026-12-13)
-
-From [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md), in priority order. Nothing built yet. Ideas only: CresoEdit
-is GPL-3.0-or-later, so no code, theme values or names are copied.
-
-- [x] **P82-T1 Muted text in the contrast gate.** `bin/check-theme --contrast` measures each theme's muted text: `--color-base-content`
-      mixed toward each of the three base surfaces, as the themes build it. The `light` and `dark` themes are gated at 4.5:1, and the other
-      themes are reported. CresoEdit's themes pass body text but fail comments in 15 of 19 and line numbers in 18 of 19.
-      Verify: the gate fails when a test fixture mixes muted text too light.
-      Done 2026-12-13: `MUTED_PAIRS` in `bin/check-theme` composites `--lily-text-muted` (base content at 70% over
-      transparent, the same in all 65 themes) over base-100, -200 and -300 and holds it to 4.5:1. Light and dark pass; 29 of
-      195 pairs in 15 other themes are below, reported (lowest: retro 3.23:1, valentine 3.29:1, silk 3.44:1). No fixture
-      directory exists for the checker, so the bite is a planted change, as for its other rules: `light` at 40% fails the
-      gate (exit 1) and passes again restored.
-- [x] **P82-T2 Unused means free.** Add a rule to [spec/headless](spec/headless/index.md): a closed popup, a hidden tooltip, a
-      collapsed panel or a paused autoplay keeps no timers, intervals, observers or document-level listeners. Audit the
-      components that have timers or document listeners (`combobox` `statusDelay`, `tooltip`, `toast`,
-      `timeout-dialog`, `carousel`, `dropdown-menu`, `context-menu`). Verify: a test per web catalog spies on
-      `setTimeout`, `setInterval` and `document.addEventListener` while each audited component is closed, and finds none
-      outstanding.
-      Progress 2026-12-13: the rule is in spec/headless ("Unused means free") and AGENTS/headless.md. Audit: toast, carousel
-      and timeout-dialog keep no timers; the menus listen only on their own elements; the tooltip's document keydown is
-      added only while shown; a rail-nav tooltip's MutationObserver on its own rail is the one documented exception.
-      Fixed: combobox's statusDelay timer ran while closed in Svelte, React, Solid, Vue, Angular and Web Components (and
-      the Web Components element now clears it when removed). Tested: `unused-means-free` in Svelte, React, Solid and Vue
-      (7 components each, fake timers, document and window listeners watched; removing the fix fails each). Left: the same
-      test in Angular, Web Components, HTML, Nunjucks, Alpine and Blazor.
-      Progress 2026-12-13 (2): the test is in Angular, Web Components, Alpine and Nunjucks too. It found Alpine's combobox,
-      tree select, popover and menus holding a document click listener while closed (`@click.document`); the shared
-      `closeOnOutsideClick` now adds it only while open and removes it on close and destroy (an Alpine case checks both).
-      Done 2026-12-13: HTML's test runs in Chrome (the page written again with `document.open()` under the watch; a
-      document listener or a 10-second timer added to a snippet fails it). Blazor's bUnit cannot run its script modules;
-      its `Combobox.razor.js` and `Tooltip.razor.js` are generated from the same source as the Nunjucks modules the
-      Nunjucks test runs, `Popover.razor.js` listens only on its own elements, and its C# status timer already skips the
-      closed case. Recorded in spec/headless.
-- [x] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
-      stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
-      telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,
-      or a `<link>` insertion the table does not list.
-      Done 2026-12-13: `docs/network-requests.md` says Lily sends no telemetry and lists the one request shipped code makes:
-      the theme picker's managed `<link rel="stylesheet">` to the app's own `themesUrl`, in nine web catalogs. It also
-      says what is not a request (packs come through the app's bundler, exports are `blob:` downloads, links and media
-      are the app's URLs, Swift and Kotlin make none) and that the example apps use no CDN, font service or analytics.
-      `bin/check-network-requests` (in `bin/test`) scans shipped source, without tests, examples or comments, for fetch,
-      XHR, beacons, sockets, `import()` of a URL or a computed path, a created `<link>` or `<script>`, `new Image()` and
-      native HTTP clients, and fails on one the page does not list or on a stale row. Bites: a `fetch` added to the
-      Svelte locale picker, or the page removed.
-- [x] **P82-T4 Tool permission request recipe.** Add a recipe on `tool-call`: the request names the action and its target in
-      consumer text, with Allow and Deny buttons. Focus moves to the request when it appears, the answer is announced once,
-      and a timeout never approves it. Verify: a Playwright spec in the SvelteKit app, by keyboard, with axe.
-      Done 2026-12-13: `recipes/tool-call/permission-request.html` (tool-call with the files as its input, the question in
-      a paragraph naming a `button-group` of Allow and Deny) and `/tool-permission` in the SvelteKit app. Focus moves to the
-      group when the request appears and to the record's summary once it is answered; the outcome is written once into a
-      polite status line; with no answer in a minute it is "Not answered" and nothing is done. `e2e/tool-permission.spec.ts`
-      (5 checks by keyboard, axe while asking and answered, the minute run on Playwright's clock) passes 15 runs; a timeout
-      that approves fails it.
-- [x] **P82-T5 Changed files recipe.** Add a recipe for the files an agent reply changed: a list with each file's counts as text
-      from a consumer template ("12 lines added, 3 removed"), colour as decoration only, and one undo per reply. Verify: a
-      spec reads the counts by accessible name with colours turned off.
-      Done 2026-12-13: `recipes/document-list/changed-files.html` and `/changed-files` in the SvelteKit app. Each file's link
-      is described by its counts (the page's own template with `Intl.PluralRules`); the bar is `aria-hidden`, drawn from
-      `data-added` and `data-removed`; each reply has one Undo, described by the reply's heading, and after it focus moves
-      to that heading and the status line says once what was undone. `e2e/changed-files.spec.ts` runs with
-      `forcedColors: "active"` (3 checks with axe, 9 runs pass); without the description the counts check fails.
-- [x] **P82-T6 Scoped command palette recipe.** Add a `command` recipe with consumer-supplied prefixes (for example `>` for
-      commands, `@` for symbols, `:` for a line). The active scope is announced politely and the listbox is relabelled.
-      Verify: a spec types each prefix and reads the scope and the list's name.
-      Done 2026-12-13: `recipes/command/scoped-search.html` (the listbox relabelled with the scope, visible help naming the
-      prefixes, a polite status line) and `/command-scopes` in the SvelteKit app. Svelte's `command` takes one `label` for
-      the region, input and listbox, so the page passes the scope's name to it; the status says the scope once per change,
-      never per key. `e2e/command-scopes.spec.ts` (6 checks with axe) passes 18 runs; saying it on every key fails it.
-- [x] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
-      words, a `role="timer"` that is not live, and revoke per device with `device-record-list`. Scheduled message:
-      `chat-composer` with `date-time-picker`, the time zone shown and never assumed. Verify: one spec each, with axe.
-      Done 2026-12-13: `recipes/qr-code-image/pairing-code.html` with `/device-pairing`, and
-      `recipes/chat-composer/scheduled-message.html` with `/scheduled-message`, in the SvelteKit app. Two changes from the
-      plan: the paired devices are a `collection-list`, because `device-record-list` is a patient's medical devices; and
-      the send time is `date-time-local-input` with a time zone `select` that starts unchosen, because `date-time-picker` is
-      a helper, not a catalog component a recipe can list, and the SvelteKit app does not depend on it. Pairing: the code as
-      text beside the QR image (whose name carries it), the expiry in words, a `role="timer"` that is not live, expiry and
-      revokes said once, focus to the list's heading after a revoke. Scheduled: scheduling with no zone says what is
-      missing; the send time names the zone. `e2e/device-pairing.spec.ts` and `e2e/scheduled-message.spec.ts` (7 checks
-      with axe, the browser in Asia/Tokyo) pass 21 runs; a live timer, or the browser's zone preselected, fails them.
-- [x] **P82-T8 Several shortcuts for one action.** Document in `kbd-shortcut` how to show alternatives: separate
-      `kbd-shortcut`s joined by consumer text ("or"), never one element that names both. Verify: the docs example in
-      every port's `kbd-shortcut` page.
-      Done 2026-12-13: a "Several shortcuts for one action" section (Redo as Ctrl + Y or Ctrl + Shift + Z, each with its own
-      `label`, joined by the consumer's "or") in `components/kbd-shortcut` (index.md, and a Key Behaviors line in AGENTS.md)
-      and in the Svelte, React, Solid, Vue, Angular, Blazor, Web Components, Nunjucks and HTML docs, each in its own syntax.
-      Alpine's doc is generated from the HTML snippet with no prose section, so the HTML doc covers its markup.
-
-## Phase 83 — Lessons from the DHCW session row (2026-12-14)
-
-- [x] **P83-T1 Whole-item link pattern.** DHCW's session row (`nhsw-session-row`) is a list row that is a link as a whole,
-      with a time, a recurring link, a location link, status tags and a chevron. Make it a pattern beside the whole-card
-      link: one link in a list item, marked `data-lily-item-link`, whose `::after` covers the `<li>`; other links stay
-      above it; the item draws the focus ring. Verify: an e2e spec hits the item's text, tags and chevron as the item
-      link and the other links as themselves, and finds the ring round the item, in three engines.
-      Done 2026-12-14: a "Whole-item link" section shared verbatim by all 67 themes and pinned by `bin/check-theme`;
-      `recipes/collection-list/whole-item-link.html`; the "Whole-item link pattern" in `AGENTS/components.md`;
-      `pages/whole-item-link.html` with `e2e/whole-item-link.spec.ts` in the HTML examples app (4 checks, 12 runs in
-      Chromium, Firefox and WebKit pass; without the theme section, the hit and focus checks fail); a row on the DHCW
-      migration page and in the DHCW lessons' catalog gaps. Unlike DHCW's macro, the row stays clickable when it has a
-      location link. An item holding a nested list with item links of its own is not stretched.
-  - Follow-up (2026-12-14): `collection-list-item` takes `wholeItemLink` in Svelte, React, Vue, Solid, Angular and Nunjucks, `whole-item-link` in Web Components and `WholeItemLink` in Blazor: with `href`, the heading link carries `data-lily-item-link`. Each catalog tests it with and without the prop. HTML and Alpine document the attribute in their snippet; the Svelte story "Whole item link" shows it.
-- [x] P83-T2 The components search finds the helper packages (2026-12-14). Searching /components/ for "editor" found
-      nothing: the search covered only the 674 catalog components, and the Markdown and Org editors are helper packages.
-      `bin/generate-site-helpers` (checked by `bin/test`) writes `src/lib/helpers.json` from the Svelte helper packages'
-      `package.json`, and /components/ lists the matching helpers under "Helper packages", each linking to its site page or
-      its subproject. A purpose filter hides them. New /org-editor/ page beside /markdown-editor/, which no longer says the
-      editors are unpublished (both are 0.1.0 on npm, and on NuGet). Tests: `tests/components-helpers.spec.ts`,
-      `tests/org-editor.spec.ts`.
 
 ## Phase 84 — A record editor for the Roadmaps staff editor (2026-12-14)
 
@@ -5019,3 +4689,29 @@ P88-T2, P90-T1 and P90-T3.
       the preview in its own with its own `lang`. `e2e/multilingual-preview.spec.ts` (three engines) checks, in a fresh
       context each way, that the other catalogue is not fetched until asked for and then shown; it fails when both are
       loaded eagerly. The label helpers already take an explicit pack (`fieldMessages(pack)` and the rest).
+
+## Phase 94 — Five tracks to 1.0 (2026-12-17)
+
+The maintainer's plan of 2026-12-17: proof and contract convergence before catalog breadth. The catalog stays at 674
+components while the five tracks run, in this order.
+
+- [x] P94-T1 Track 1, truth and AI-context hygiene. Done 2026-12-17: `bin/check-counts` now matches "N top-level helper
+      packages", "N core and M national", `components.tsv`'s "N rows", "N/N components" and "N root `themes/`", and a
+      date in an aside closed before a count ("(added 2026-10-21) … 666 components") no longer exempts it; the ten stale
+      counts it found are fixed (spec/index.md, spec/components, spec/helpers, AGENTS/helpers.md, AGENTS/lily.md), and the
+      subproject total is 231. spec/index.md lists record-editor, its dated §11.5, §11.6 and §12.1 records moved word for
+      word to spec/history, and its longest topic lines are shortened: 39,077 to 37,664 bytes. P84-T3 (helper INSTALL and
+      CITATION text, 667b850c69). Phases 68, 69, 70, 71, 75, 82 and 83 moved to tasks-archive.md, with links to archived
+      phases pointing there.
+- [ ] P94-T2 Track 2, clinical safety and the Svelte 1.0 contract freeze: one record-editor 1.0 spec and implementation
+      (P86-T5, P86-T6, P87-T1, P93-T3); `bin/check-documented-props.allow.json` drained to zero (P65-T30); P85-T16,
+      P85-T9 and P93-T5. Verify with `bin/check-documented-props`, the Svelte unit, SSR and three-engine browser tests,
+      and the coverage floor.
+- [ ] P94-T3 Track 3, cross-catalog parity: the clinical items first (P86-T8, P50-T6), then form and dialog semantics
+      (P86-T3, P86-T10, P85-T15, P85-T24, P87-T16), then helpers and plural loaders (P84-T2, P85-T4, P87-T5, P87-T13).
+      Verify with the port checks and each framework's CI suite.
+- [ ] P94-T4 Track 4, theme architecture: every theme rule in `@layer lily` (P90-T1), three tiers (P93-T1, P93-T2),
+      inset focus rings and contrast (P90-T3, P76-T1).
+- [ ] P94-T5 Track 5, CI speed and smoke coverage: P85-T27 to T30, `bin/smoke-packages` for every published npm
+      package (P73-T2), the site payload (P79-T3), and `bin/` read-only git calls hardened against an external
+      `include.path`.

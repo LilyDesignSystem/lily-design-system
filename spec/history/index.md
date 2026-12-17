@@ -829,6 +829,37 @@ Goal: close what the DHCW review left unverified, and fix the defects Phase 16 f
   generated reference pages.
 - Phase 7 items 1–2 can land any time and are cheap wins.
 
+## Dated verification records (moved from spec/index.md §11.5, §11.6 and §12.1)
+
+Moved word for word on 2026-12-17 (the Track 1 hygiene pass), so the entry-point spec states only current facts.
+
+### §11.5 Accessibility audit (axe-core via Playwright)
+
+Per-app axe-core baseline and the WCAG rule set live in
+[spec/accessibility/index.md](../accessibility/index.md); all 7 example
+apps are clean on their full route baseline as of 2026-09-02 (re-verified,
+plan P1-T6). svelte-sveltekit's full 491/491 per-component catalog sweep
+(`e2e/axe-catalog.spec.ts`) is clean again too — see §11.5a and §11.5b.
+
+### §11.5a–b Full-catalog axe sweeps (2026-08-27, 2026-09-02)
+
+The two sweep write-ups (24 demo-markup/theme/token defects, then the `scrollable-region-focusable`
+code-snippet finding) moved to [history](#full-catalog-axe-sweeps-moved-from-specindexmd-115ab)
+— they are dated records, not current state. The current baseline is in [accessibility](../accessibility/index.md).
+
+### §11.6 Responsive viewport sweep
+
+Ported to all 7 example apps across 4 viewport sizes (mobile, tablet,
+desktop, 4K), asserting skip-link presence, `<main>`/H1 visibility,
+and no horizontal overflow. Re-verified clean 2026-09-02. Per-app route
+shapes and the exact viewport sizes: [spec/testing/index.md](../testing/index.md).
+
+### §12.1, the May–July 2026 summary
+
+- **May–July 2026** — 80 national identifiers (0.2.0), Angular pair
+  (0.3.0), catalog 492 (0.4.0), helpers layer + themes + spec/
+  directories + catalog 490 (0.5.0), tooling hardening (0.6.0).
+
 ## Related topics
 
 - [overview](../overview/index.md)

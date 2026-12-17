@@ -21,7 +21,7 @@ backlog. See its own `spec/index.md` for the architecture decisions
 and the exact scope.
 
 A 10th web catalog, [Lily Design System: Alpine.js headless](../lily-design-system-alpine-headless)
-(added 2026-10-21; `@lilydesignsystem/alpine-headless`, first published 0.1.0 on 2026-11-14), covers all 666 components as annotated HTML
+(added 2026-10-21; `@lilydesignsystem/alpine-headless`, first published 0.1.0 on 2026-11-14), covers all 674 components as annotated HTML
 snippets (`components/{slug}.html`) plus one Alpine plugin (`lily-alpine.js`)
 whose `Alpine.data` behaviours own state and keyboard for the interactive ones. Its example app is [`lily-design-system-alpine-examples`](../lily-design-system-alpine-examples); its six helpers are `lily-design-system-alpine-{data-grid,kanban-board,calendar,gantt-chart,markdown-editor,org-editor}` (`@lilydesignsystem/alpine-*`), each a subset of its Svelte reference. See its `spec/index.md`.
 
@@ -41,7 +41,7 @@ The catalog's 674 components are 486 core components and 188 national personal i
 package per catalog, `lily-design-system-{framework}-headless-identifiers`: npm `@lilydesignsystem/{framework}-headless-identifiers`,
 NuGet `LilyDesignSystem.Blazor.Headless.Identifiers`. Each keeps its catalog's file layout, so a root check finds an identifier
 by its headless path with `-headless/` read as `-headless-identifiers/`; the Blazor one depends on the headless package (for
-`ValueInputBase`), the others on nothing. `components.tsv` keeps all 666 rows (category `national` in
+`ValueInputBase`), the others on nothing. `components.tsv` keeps all 674 rows (category `national` in
 `components-categories.tsv`). Spec: [spec/headless-identifiers](../spec/headless-identifiers/index.md).
 
 - [Svelte](../lily-design-system-svelte-headless-identifiers), [React](../lily-design-system-react-headless-identifiers),

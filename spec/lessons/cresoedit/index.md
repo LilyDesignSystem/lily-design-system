@@ -28,7 +28,7 @@ What it lacks:
   - Every theme's body text passes, at 6.57:1 or better.
 
 The contrast findings support Lily's existing gate rather than add to it, except for muted text. Nothing here is built
-yet. Tasks: [tasks.md](../../../tasks.md#phase-82--lessons-from-cresoedit-2026-12-13).
+yet. Tasks: [tasks.md](../../../tasks-archive.md#phase-82--lessons-from-cresoedit-2026-12-13).
 
 ## Scope
 
