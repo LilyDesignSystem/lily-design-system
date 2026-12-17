@@ -4884,3 +4884,24 @@ only when two applications write the same code.
       groups, the expected HTML and its keyboard tests, with suggested extensions labelled apart from released props.
 - [ ] P96-T20 DHCW colour parity: compare each documented hex with its rendered OKLCH (the primary had been `#1a355c` for
       `#1b365d`); use the source values where parity is promised, or publish a tolerance with a conversion test.
+- [ ] P96-T21 Dialog parts: one themed example with RecordEditor inside a caller-owned dialog and one with
+      RecordEditorDialog; the surface, heading, scrolling body, dismiss and footer hooks shared with confirmation and
+      timeout dialogs; a stacked timeout warning over an invalid, scrolled form. Plus a dialog with deferred content (Escape
+      closes it while loading; Retry and Close after a failure; a late form leaves focus in a warning above it).
+- [ ] P96-T22 Out-of-order modal cleanup in the fallback without `showModal()`: open two, remove the lower first, close the
+      upper; the page's original `inert` and `aria-hidden` come back only after the last closes. Tests that bite.
+- [ ] P96-T23 Actions and focus example: Button, a link styled as an action and an unstyled disclosure, in compact,
+      standard and icon-only sizes with leading and trailing icons; a pending action with `aria-busy`, `aria-disabled` and
+      focus kept through a failed request and retry, a second activation refused.
+- [ ] P96-T24 Navigation hooks: one set of item, group heading, separator, icon and selected-mark hooks for menus; current,
+      expanded, disabled and focus states with long Welsh labels; an inverse header (staff navy `#1b365d`, public blue
+      `#325083`) with visited, hover, pressed and focused links; a drawer edge against its backdrop; a Splitter with a wider
+      touch target.
+- [ ] P96-T25 Lists and loading: a single-link card beside an item with independent actions, a table row and its narrow
+      card, Skeleton and EmptyState with one status message for the list; reusable surface, divider and placeholder styles.
+- [ ] P96-T26 Collapsible with a predictable closed height (a block flex summary sized to its content, English and Welsh),
+      TextAreaInput that shrinks again without CSS `field-sizing`, and menu and tooltip placement without CSS anchor
+      positioning near a viewport edge, in three engines.
+- [ ] P96-T27 Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
+      `lily` sit, mapping JSON tokens to local variables), self-hosted Roboto with `font-display: swap` and no preload in
+      shared components, and a speech example that keeps separators around visually hidden text.
