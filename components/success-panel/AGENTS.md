@@ -13,16 +13,16 @@
 
 ## Key Behaviors
 
-- Renders a `<div role="alert" aria-live="polite">` so completion is announced to assistive technology
-- Contains a heading (configurable level) and a message body slot
-- Optionally renders a follow-up actions area (links/buttons) inside the panel
+- Renders a `<div role="status">` around its children, so completion is announced politely to assistive technology
+- The consumer writes the heading (usually the page's `<h1>`), any reference number and the next steps inside it
+- `label` sets `aria-label` on the panel
 - Best placed at the top of the post-submission page, replacing the form
 - Spreads `restProps` onto the root `<div>`
 
 ## ARIA
 
 - `role="status"` exposes the panel as a polite live region, so the heading and body are announced when it renders
-- Heading level is configurable via the `headingLevel` prop (default `<h1>` — confirmation pages typically use the panel as the page's main heading)
+- The consumer chooses the heading level; confirmation pages usually make the panel's heading the page's `<h1>`
 
 ## Keyboard
 
@@ -31,10 +31,8 @@
 
 ## Props
 
-- `title`: string (required) (default: —) — Confirmation headline
-- `headingLevel`: 1 | 2 | 3 | 4 | 5 | 6 (default: 1) — Heading level used for `title`
-- `reference`: string (default: —) — Optional reference number shown beneath the title
-- `children`: slot (default: —) — Body content (next steps, links, etc.)
+- `label`: string (default: —) — Accessible name of the panel
+- `children`: slot (required) (default: —) — The heading, any reference and the next steps
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`
 
 ## Acceptance Criteria

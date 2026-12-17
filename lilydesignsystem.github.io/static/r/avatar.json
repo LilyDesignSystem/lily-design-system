@@ -11,7 +11,7 @@
   "aria": [
     "`role=\"img\"` -- on the outer container, conveying that the entire avatar is an image representation",
     "`aria-label` -- set from the `alt` prop, providing the accessible name for the avatar",
-    "`aria-hidden=\"true\"` -- on the inner initials `<span>`, preventing duplicate announcements since the outer element already has `aria-label`"
+    "`aria-hidden=\"true\"` -- on `AvatarImage` and `AvatarText`, so the name is not read twice"
   ],
   "keyboard": [
     "None -- this is a decorative/informational component, not interactive"

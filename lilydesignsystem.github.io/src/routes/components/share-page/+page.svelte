@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"share-page\" role=\"group\" aria-label=\"a component for sharing the page on social media\">SharePage</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SharePage from \"lily-design-system-svelte-headless/components/SharePage/SharePage.svelte\";\n\n<SharePage>\n  <!-- content -->\n</SharePage>\n";
-  const usageCode: string = "<SharePage\n  label=\"Share this page\"\n  url=\"{pageUrl}\"\n  title=\"{pageTitle}\"\n/>\n";
+  const usageCode: string = "<SharePage label=\"Share this page\">\n  <a href={`mailto:?subject=${encodeURIComponent(pageTitle)}&body=${encodeURIComponent(pageUrl)}`}\n    >Email</a\n  >\n  <button\n    type=\"button\"\n    onclick={() => navigator.clipboard.writeText(pageUrl)}>Copy link</button\n  >\n</SharePage>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -95,9 +95,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible label for the share group (e.g. "Share this page")</li>
-      <li><code>url</code>: string (required) (default: —) — URL to share</li>
-      <li><code>title</code>: string (default: —) — Page title shared alongside the URL</li>
-      <li><code>services</code>: array of <code>&#123; id: string; label: string; href?: string; onClick?: () =&gt; void &#125;</code> (default: [email, copy, x, facebook]) — Services to render</li>
+      <li><code>children</code>: slot (required) (default: —) — The share links and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
     </ul>
 </section>

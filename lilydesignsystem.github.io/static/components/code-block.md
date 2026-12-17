@@ -9,16 +9,13 @@ This headless component uses a `<pre>` element to preserve whitespace and format
 ## Implementation Notes
 
 - Uses `<pre>` element to preserve whitespace and line breaks
-- Contains a nested `<code>` element for semantic code marking
-- Optional line numbers via `data-line-numbers` attribute
-- Optional line highlighting via `data-highlight-lines` attribute
+- The consumer nests a `<code>` element for semantic code marking
+- Line numbers and highlighted lines are the consumer's markup and CSS (for example one `<span>` per line, numbered with a CSS counter); the component adds none
 - `label` gives the block `role="region"` and an `aria-label`
 
 ## Props
 
 - `label`: string (optional) -- accessible label describing the code content
-- `lineNumbers`: boolean (default: false) -- whether to display line numbers
-- `highlightLines`: string (optional) -- comma-separated line numbers to highlight (e.g., "1,3,5-7")
 - `children`: slot (required) -- the code content
 - `...restProps`: Any additional HTML attributes
 
@@ -29,23 +26,16 @@ Inline code within a paragraph, paired with a code block for a full example:
 ```html
 <p>Add the <code>.button</code> class to your element.</p>
 
-<CodeBlock
-  label="Button markup example"
-  lineNumbers
->
+<CodeBlock label="Button markup example">
   <code>&lt;button class="button" type="submit"&gt; Save and continue &lt;/button&gt;</code>
 </CodeBlock>
 ```
 
-Highlighting a specific line in a code block:
+Highlighting a line is the consumer's markup, here a `<mark>`:
 
-```html
-<CodeBlock
-  label="JavaScript greeting function"
-  lineNumbers
-  highlightLines="2"
->
-  <code>function greet(name) { return `Hello, ${name}!`; }</code>
+```svelte
+<CodeBlock label="JavaScript greeting function">
+  <code>{"function greet(name) {\n"}<mark>{"  return `Hello, ${name}!`;"}</mark>{"\n}"}</code>
 </CodeBlock>
 ```
 
@@ -84,8 +74,6 @@ The consumer provides all CSS styling. The component renders with a `.code-block
 
 - Verify the component renders a `<pre>` element with class `code-block`
 - Verify `role="region"` and `aria-label` are applied when `label` is given
-- Verify `data-line-numbers` attribute reflects the lineNumbers prop
-- Verify `data-highlight-lines` attribute reflects the highlightLines prop
 - Verify pass-through attributes are applied
 
 ## Advice

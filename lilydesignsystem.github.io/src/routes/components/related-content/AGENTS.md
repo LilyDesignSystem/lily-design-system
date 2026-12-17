@@ -13,9 +13,8 @@
 
 ## Key Behaviors
 
-- Renders an `<aside>` with a heading and a list of related links
-- Heading level is configurable via `headingLevel` (default `<h2>`)
-- Links are passed via the `children` slot; consumers compose them with `<a>` or `ContentsLink` etc.
+- Renders an `<aside>` around its children: the consumer writes the heading, at the level the page needs, and the list of related links
+- `label` names the `<aside>` landmark with `aria-label`; without it, point `aria-labelledby` at the heading the consumer writes
 - Spreads `restProps` onto the root `<aside>`
 
 ## ARIA
@@ -29,9 +28,8 @@
 
 ## Props
 
-- `title`: string (required) (default: —) — Heading text
-- `headingLevel`: 1 | 2 | 3 | 4 | 5 | 6 (default: 2) — Heading level
-- `children`: slot (required) (default: —) — Related links
+- `label`: string (default: —) — Accessible name of the `<aside>`
+- `children`: slot (required) (default: —) — A heading and related links
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<aside>`
 
 ## Acceptance Criteria

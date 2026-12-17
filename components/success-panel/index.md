@@ -4,35 +4,32 @@ The dominant element on a confirmation page — a prominent panel that says, in 
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is built around a configurable heading (defaulting to `<h1>` because the confirmation panel is normally the page's main heading) and a body slot for follow-up information: confirmation reference, what to expect next, links to related services, contact details. The wrapping `<div>` is exposed as `role="alert"` with `aria-live="polite"` so screen readers announce the heading when the page loads, even if focus has not yet been moved into it.
+The component is a `<div role="status">` around what the consumer writes inside it: the heading (normally the page's `<h1>`, since the confirmation panel is the page's main content), the confirmation reference, what to expect next, links to related services and contact details. `role="status"` is a polite live region, so a panel inserted into the page after a submission is announced; on a page that loads with the panel, move focus to its heading.
 
 This is heavier than `Alert` (which is for inline status inside a longer page) and `Notification` / `Toast` (which are transient). Reach for `SuccessPanel` only at the end of a discrete task — form submission, payment, booking, account creation — when the page changes role from "perform task" to "confirm task complete".
 
 ## Implementation Notes
 
-- Renders a `<div role="alert" aria-live="polite">` so completion is announced to assistive technology
-- Contains a heading (configurable level) and a message body slot
-- Optionally renders a follow-up actions area (links/buttons) inside the panel
+- Renders a `<div role="status">` around its children, so completion is announced politely to assistive technology
+- The consumer writes the heading (usually the page's `<h1>`), any reference number and the next steps inside it
+- `label` sets `aria-label` on the panel
 - Best placed at the top of the post-submission page, replacing the form
 - Spreads `restProps` onto the root `<div>`
 
 ## Props
 
-| Prop           | Type              | Default | Description                                       |
-| -------------- | ----------------- | ------- | ------------------------------------------------- |
-| `title`        | string (required) | —       | Confirmation headline                             |
-| `headingLevel` | 1                 | 2       | 3                                                 | 4   | 5   | 6   | 1   | Heading level used for `title` |
-| `reference`    | string            | —       | Optional reference number shown beneath the title |
-| `children`     | slot              | —       | Body content (next steps, links, etc.)            |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<div>`                      |
+| Prop           | Type            | Default | Description                                   |
+| -------------- | --------------- | ------- | --------------------------------------------- |
+| `label`        | string          | —       | Accessible name of the panel                  |
+| `children`     | slot (required) | —       | The heading, any reference and the next steps |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<div>`                  |
 
 ## Usage
 
 ```html
-<SuccessPanel
-  title="Application complete"
-  reference="HDJ2123F"
->
+<SuccessPanel>
+  <h1>Application complete</h1>
+  <p>Your reference number is <strong>HDJ2123F</strong>.</p>
   <p>We have sent you a confirmation email.</p>
 </SuccessPanel>
 ```
@@ -45,7 +42,7 @@ This is heavier than `Alert` (which is for inline status inside a longer page) a
 ## ARIA
 
 - `role="status"` exposes the panel as a polite live region, so the heading and body are announced when it renders
-- Heading level is configurable via the `headingLevel` prop (default `<h1>` — confirmation pages typically use the panel as the page's main heading)
+- The consumer chooses the heading level; confirmation pages usually make the panel's heading the page's `<h1>`
 
 ## When to Use
 

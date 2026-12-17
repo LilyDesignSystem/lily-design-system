@@ -14,9 +14,8 @@
 ## Key Behaviors
 
 - Uses `<pre>` element to preserve whitespace and line breaks
-- Contains a nested `<code>` element for semantic code marking
-- Optional line numbers via `data-line-numbers` attribute
-- Optional line highlighting via `data-highlight-lines` attribute
+- The consumer nests a `<code>` element for semantic code marking
+- Line numbers and highlighted lines are the consumer's markup and CSS (for example one `<span>` per line, numbered with a CSS counter); the component adds none
 
 ## ARIA
 
@@ -30,8 +29,6 @@
 ## Props
 
 - `label`: string (optional) -- accessible label describing the code content
-- `lineNumbers`: boolean (default: false) -- whether to display line numbers
-- `highlightLines`: string (optional) -- comma-separated line numbers to highlight
 - `children`: slot (required) -- the code content
 - `...restProps`: Any additional HTML attributes
 

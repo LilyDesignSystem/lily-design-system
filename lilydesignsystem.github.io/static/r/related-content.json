@@ -16,9 +16,8 @@
     "Native anchor keyboard behaviour for each link"
   ],
   "props": [
-    "`title`: string (required) (default: —) — Heading text",
-    "`headingLevel`: 1 | 2 | 3 | 4 | 5 | 6 (default: 2) — Heading level",
-    "`children`: slot (required) (default: —) — Related links",
+    "`label`: string (default: —) — Accessible name of the `<aside>`",
+    "`children`: slot (required) (default: —) — A heading and related links",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<aside>`"
   ],
   "related": [

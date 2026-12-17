@@ -19,25 +19,26 @@
 ## Key Behaviors
 
 - Renders as a semantic `<li>` element for use within a TaskList `<ul>`
-- Sets `data-completed` attribute (`"true"` or `"false"`) for consumer CSS hooks
-- Defaults `completed` to `false` when not specified
+- Sets `data-checked` (`"true"` or `"false"`) and `data-disabled` for consumer CSS hooks
+- Renders a native checkbox named by `label`; `checked` is bindable
 - All task content is provided through the children slot
 - Spreads `...restProps` onto the `<li>` element for consumer customization
 
 ## ARIA
 
-- Semantic `<li>` provides implicit `listitem` role
-- `data-completed` communicates task state for consumer styling hooks
+- Semantic `<li>` provides the implicit `listitem` role
+- The native checkbox is named by its `<label>`, the `label` prop's text
+- `data-checked` and `data-disabled` are for consumer styling only
 
 ## Keyboard
 
-- None directly -- standard list item with no interactive behavior
-- If the item contains interactive elements (checkboxes, links), they handle their own keyboard behavior
+- Tab moves to the checkbox; Space ticks or unticks it (native checkbox behaviour)
 
 ## Props
 
-- `completed`: boolean (default: `false`) -- whether the task is completed
-- `children`: slot (required) -- task content
+- `label`: string (required) -- the task's text, which names its checkbox
+- `checked`: boolean (default: `false`, bindable) -- whether the task is done
+- `disabled`: boolean (default: `false`) -- whether the checkbox is disabled
 - `...restProps`: Any additional HTML attributes spread onto the `<li>`
 
 ## Acceptance Criteria

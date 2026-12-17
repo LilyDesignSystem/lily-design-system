@@ -19,9 +19,7 @@
   ],
   "props": [
     "`label`: string (required) (default: —) — Accessible label for the share group (e.g. \"Share this page\")",
-    "`url`: string (required) (default: —) — URL to share",
-    "`title`: string (default: —) — Page title shared alongside the URL",
-    "`services`: array of `{ id: string; label: string; href?: string; onClick?: () => void }` (default: [email, copy, x, facebook]) — Services to render",
+    "`children`: slot (required) (default: —) — The share links and buttons",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`"
   ],
   "related": [

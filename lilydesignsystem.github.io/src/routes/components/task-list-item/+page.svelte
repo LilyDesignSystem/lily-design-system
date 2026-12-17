@@ -83,18 +83,19 @@
     </ul>
     <h3>ARIA</h3>
     <ul>
-      <li>Semantic <code>&lt;li&gt;</code> provides implicit <code>listitem</code> role</li>
-      <li><code>data-completed</code> communicates task state for consumer styling hooks</li>
+      <li>Semantic <code>&lt;li&gt;</code> provides the implicit <code>listitem</code> role</li>
+      <li>The native checkbox is named by its <code>&lt;label&gt;</code>, the <code>label</code> prop's text</li>
+      <li><code>data-checked</code> and <code>data-disabled</code> are for consumer styling only</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>None directly -- standard list item with no interactive behavior</li>
-      <li>If the item contains interactive elements (checkboxes, links), they handle their own keyboard behavior</li>
+      <li>Tab moves to the checkbox; Space ticks or unticks it (native checkbox behaviour)</li>
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>completed</code>: boolean (default: <code>false</code>) -- whether the task is completed</li>
-      <li><code>children</code>: slot (required) -- task content</li>
+      <li><code>label</code>: string (required) -- the task's text, which names its checkbox</li>
+      <li><code>checked</code>: boolean (default: <code>false</code>, bindable) -- whether the task is done</li>
+      <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the checkbox is disabled</li>
       <li><code>...restProps</code>: Any additional HTML attributes spread onto the <code>&lt;li&gt;</code></li>
     </ul>
 </section>

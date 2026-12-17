@@ -13,10 +13,8 @@
 
 ## Key Behaviors
 
-- Renders a labeled group of share buttons (or links) for the current page URL
-- Each share target (e.g. email, Twitter/X, Facebook, copy-link) is rendered as a `<button>` or `<a>` depending on the action
-- The list of `services` is configurable; consumers wire each service's share URL or copy-to-clipboard handler
-- Includes a copy-link button that uses the Clipboard API; falls back to a textarea-and-select fallback when the API is unavailable
+- Renders a `<div role="group">` named by `label` around the consumer's share links and buttons
+- The consumer chooses the services and writes each share URL or copy handler; the component calls no API (for one share icon with the native share sheet, use the `share-picker` helper)
 - Spreads `restProps` onto the root `<div>`
 
 ## ARIA
@@ -33,9 +31,7 @@
 ## Props
 
 - `label`: string (required) (default: —) — Accessible label for the share group (e.g. "Share this page")
-- `url`: string (required) (default: —) — URL to share
-- `title`: string (default: —) — Page title shared alongside the URL
-- `services`: array of `{ id: string; label: string; href?: string; onClick?: () => void }` (default: [email, copy, x, facebook]) — Services to render
+- `children`: slot (required) (default: —) — The share links and buttons
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`
 
 ## Acceptance Criteria

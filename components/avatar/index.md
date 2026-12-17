@@ -1,99 +1,100 @@
 # Avatar
 
-An avatar circle is a component that displays a user's profile image or fallback initials within a circular frame, commonly used to represent a user identity in apps, websites, and social platforms. This visual element provides a quick, recognizable way for users to identify themselves or others, often appearing in headers, comments, chat interfaces, and account menus.
+An avatar is a small picture or a person's initials that identifies them in a header, comment thread, chat, account menu or team list.
 
 **Status:** stable — exercised in composed page flows under e2e and axe, beyond the per-component checks.
 
-The component handles image loading gracefully: if an image source is provided, it renders an AvatarImage; if the image fails to load or no source is provided, it falls back to displaying the user's initials via AvatarText.
+`Avatar` is the outer element: it carries the accessible name, from `alt`, and holds what the consumer chooses to show, an `AvatarImage` (a photo), an `AvatarText` (initials), or both. The component loads nothing and picks nothing: showing the initials when there is no photo, or when the photo fails to load, is the consumer's decision.
 
 ## Implementation Notes
 
-- Renders a `<span>` element with class `avatar`
+- Renders a `<span class="avatar" role="img" aria-label>`, the name from `alt`
+- Renders its children: `AvatarImage` and `AvatarText` are each `aria-hidden="true"`, so the name is read once
 - Spreads `restProps` onto the root element for consumer customization
 
 ## Help
 
-Use Avatar as the outer container for user avatars. It renders either an AvatarImage (when a photo is available) or an AvatarText (initials fallback). Common scenarios include user profiles, comment threads, chat interfaces, account menus, and team member lists.
+Use Avatar as the outer container for user avatars. Put an `AvatarImage` inside when there is a photo and an `AvatarText` with initials when there is not. Common scenarios include user profiles, comment threads, chat interfaces, account menus, and team member lists.
 
 ## Syntax
 
-```html
-<Avatar
-  alt="..."
-  src="..."
-  initials="..."
-/>
+```svelte
+<Avatar alt="...">
+  <AvatarImage
+    src="..."
+    alt=""
+  />
+</Avatar>
 ```
 
 ## Usage
 
-Avatar with image and initials fallback:
+Avatar with a photo:
 
-```html
-<Avatar
-  src="/photos/sarah-mitchell.jpg"
-  alt="Dr Sarah Mitchell"
-  initials="SM"
-/>
+```svelte
+<Avatar alt="Dr Sarah Mitchell">
+  <AvatarImage
+    src="/photos/sarah-mitchell.jpg"
+    alt=""
+  />
+</Avatar>
 ```
 
-Avatar with initials only (no photo available):
+Avatar with initials (no photo available):
 
-```html
-<Avatar
-  alt="Nurse James Lee"
-  initials="JL"
-/>
+```svelte
+<Avatar alt="Nurse James Lee">
+  <AvatarText>JL</AvatarText>
+</Avatar>
 ```
 
 Avatar group showing a care team:
 
-```html
+```svelte
 <AvatarGroup label="Care team">
-  <Avatar
-    src="/photos/sarah-mitchell.jpg"
-    alt="Dr Sarah Mitchell"
-    initials="SM"
-  />
-  <Avatar
-    alt="Nurse James Lee"
-    initials="JL"
-  />
-  <Avatar
-    alt="Dr Priya Sharma"
-    initials="PS"
-  />
+  <Avatar alt="Dr Sarah Mitchell">
+    <AvatarImage
+      src="/photos/sarah-mitchell.jpg"
+      alt=""
+    />
+  </Avatar>
+  <Avatar alt="Nurse James Lee">
+    <AvatarText>JL</AvatarText>
+  </Avatar>
+  <Avatar alt="Dr Priya Sharma">
+    <AvatarText>PS</AvatarText>
+  </Avatar>
 </AvatarGroup>
 ```
 
 ## Props
 
-| Prop           | Type            | Default    | Description                                                                                        |
-| -------------- | --------------- | ---------- | -------------------------------------------------------------------------------------------------- |
-| `src`          | `string`        | (optional) | URL of the avatar image                                                                            |
-| `alt`          | `string`        | (required) | Accessible description of the person, used as `aria-label` on the container and `alt` on the image |
-| `initials`     | `string`        | (optional) | Fallback text displayed when no image is available or the image fails to load                      |
-| `...restProps` | HTML attributes |            | Additional attributes spread onto the outer `<span>` element                                       |
+| Prop           | Type            | Default    | Description                                                        |
+| -------------- | --------------- | ---------- | ------------------------------------------------------------------ |
+| `alt`          | `string`        | (required) | Accessible name of the person, set as `aria-label` on the `<span>` |
+| `children`     | `slot`          | (required) | An `AvatarImage`, an `AvatarText`, or both                         |
+| `...restProps` | HTML attributes |            | Additional attributes spread onto the outer `<span>` element       |
 
 ## Examples
 
-Team member list:
+Showing initials when a photo fails to load, decided by the consumer:
 
-```html
-<Avatar
-  src="/team/alice.jpg"
-  alt="Alice Smith"
-  initials="AS"
-/>
-<Avatar
-  src="/team/bob.jpg"
-  alt="Bob Jones"
-  initials="BJ"
-/>
-<Avatar
-  alt="Charlie Brown"
-  initials="CB"
-/>
+```svelte
+<script>
+  let failed = $state(false);
+</script>
+
+<Avatar alt="Alice Smith">
+  {#if failed}
+    <AvatarText>AS</AvatarText>
+  {:else}
+    <AvatarImage
+      src="/team/alice.jpg"
+      alt=""
+      onerror={() => (failed = true)}
+    />
+  {/if}
+</Avatar>
 ```
 
 ## Keyboard Interactions
@@ -104,13 +105,12 @@ Team member list:
 
 - `role="img"` -- on the outer container, conveying that the entire avatar is an image representation
 - `aria-label` -- set from the `alt` prop, providing the accessible name for the avatar
-- `aria-hidden="true"` -- on the inner initials `<span>`, preventing duplicate announcements since the outer element already has `aria-label`
+- `aria-hidden="true"` -- on `AvatarImage` and `AvatarText`, so the name is not read twice
 
 ## When to Use
 
-- Use to display a user's visual identity, such as a profile photo or initials fallback, in headers, comment threads, chat messages, or contact lists.
-- Use when you need graceful fallback from an image to initials when the photo is unavailable or fails to load.
-- Use with AvatarImage for a photo and AvatarText as a fallback when no image is available.
+- Use to display a user's visual identity, such as a profile photo or initials, in headers, comment threads, chat messages, or contact lists.
+- Use with AvatarImage for a photo and AvatarText for initials when no image is available.
 - Use in contexts where quick visual identification of people helps users navigate, such as team rosters or conversation threads.
 - Use with the `alt` prop to provide an accessible name for the avatar via `aria-label`.
 
@@ -122,7 +122,7 @@ Team member list:
 
 ## Headless
 
-This component provides `role="img"`, `aria-label`, and image-to-initials fallback logic with zero visual styling. The consumer is responsible for all CSS including circular framing, sizing, background color for initials, font styling, border, and shadow effects.
+This component provides `role="img"` and `aria-label` with zero visual styling. The consumer chooses what to show and is responsible for all CSS including circular framing, sizing, background color for initials, font styling, border, and shadow effects.
 
 ## Styles
 
@@ -130,33 +130,23 @@ The consumer provides all CSS styling. The component renders with a `.avatar` cl
 
 ## Testing
 
-- Verify the component renders a `<span>` element with class `avatar`
-- Verify role="img"` -- on the outer container, conveying that the entire avatar is an image representation
-- Verify aria-label`-- set from the`alt` prop, providing the accessible name for the avatar
-- Verify aria-hidden="true"`-- on the inner initials`<span>`, preventing duplicate announcements since the outer element already has `aria-label
-- Verify keyboard interactions work correctly
+- Verify the component renders a `<span>` element with class `avatar` and `role="img"`
+- Verify `aria-label` is set from the `alt` prop
+- Verify the children render inside the `<span>`
 - Verify pass-through attributes are applied
 
 ## Advice
 
 - **Designers**: Maintain consistent avatar sizes throughout the application. Use a contrasting background color behind initials text to ensure legibility.
-- **Developers**: Always provide the `alt` prop for accessibility. When using both `src` and `initials`, the component automatically falls back to initials if the image fails to load.
+- **Developers**: Always provide the `alt` prop: it is the avatar's only accessible name. Give `AvatarImage` an empty `alt`, since the outer `Avatar` already names the person.
 
 ## Composition
 
 Avatar follows a parent/child composition pattern:
 
 - **Avatar** -- outer `<span>` container with `role="img"` and `aria-label` for the accessible name.
-- **AvatarImage** -- `<img>` element displayed when a valid image source is available.
-- **AvatarText** -- `<span>` element displayed as a fallback with initials or short text.
-
-```html
-<Avatar
-  src="/photo.jpg"
-  alt="Jane Doe"
-  initials="JD"
-/>
-```
+- **AvatarImage** -- `<img>` for a photo, `aria-hidden="true"`.
+- **AvatarText** -- `<span>` with initials or short text, `aria-hidden="true"`.
 
 ## Related components
 

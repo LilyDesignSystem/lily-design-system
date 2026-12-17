@@ -10,17 +10,15 @@
   "status": "beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows",
   "aria": [
     "`role=\"status\"` exposes the panel as a polite live region, so the heading and body are announced when it renders",
-    "Heading level is configurable via the `headingLevel` prop (default `<h1>` — confirmation pages typically use the panel as the page's main heading)"
+    "The consumer chooses the heading level; confirmation pages usually make the panel's heading the page's `<h1>`"
   ],
   "keyboard": [
     "No keyboard interactions on the panel itself",
     "Focus is moved to the panel by the consumer when navigating to the confirmation page so screen readers announce it immediately"
   ],
   "props": [
-    "`title`: string (required) (default: —) — Confirmation headline",
-    "`headingLevel`: 1 | 2 | 3 | 4 | 5 | 6 (default: 1) — Heading level used for `title`",
-    "`reference`: string (default: —) — Optional reference number shown beneath the title",
-    "`children`: slot (default: —) — Body content (next steps, links, etc.)",
+    "`label`: string (default: —) — Accessible name of the panel",
+    "`children`: slot (required) (default: —) — The heading, any reference and the next steps",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`"
   ],
   "related": [

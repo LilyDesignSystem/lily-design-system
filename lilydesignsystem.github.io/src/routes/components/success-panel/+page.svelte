@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"success-panel\" role=\"status\" aria-label=\"a panel confirming a task has been completed\">SuccessPanel</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SuccessPanel from \"lily-design-system-svelte-headless/components/SuccessPanel/SuccessPanel.svelte\";\n\n<SuccessPanel>\n  <!-- content -->\n</SuccessPanel>\n";
-  const usageCode: string = "<SuccessPanel\n  title=\"Application complete\"\n  reference=\"HDJ2123F\"\n>\n  <p>We have sent you a confirmation email.</p>\n</SuccessPanel>\n";
+  const usageCode: string = "<SuccessPanel>\n  <h1>Application complete</h1>\n  <p>Your reference number is <strong>HDJ2123F</strong>.</p>\n  <p>We have sent you a confirmation email.</p>\n</SuccessPanel>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="status"</code> exposes the panel as a polite live region, so the heading and body are announced when it renders</li>
-      <li>Heading level is configurable via the <code>headingLevel</code> prop (default <code>&lt;h1&gt;</code> — confirmation pages typically use the panel as the page's main heading)</li>
+      <li>The consumer chooses the heading level; confirmation pages usually make the panel's heading the page's <code>&lt;h1&gt;</code></li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -93,10 +93,8 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>title</code>: string (required) (default: —) — Confirmation headline</li>
-      <li><code>headingLevel</code>: 1 | 2 | 3 | 4 | 5 | 6 (default: 1) — Heading level used for <code>title</code></li>
-      <li><code>reference</code>: string (default: —) — Optional reference number shown beneath the title</li>
-      <li><code>children</code>: slot (default: —) — Body content (next steps, links, etc.)</li>
+      <li><code>label</code>: string (default: —) — Accessible name of the panel</li>
+      <li><code>children</code>: slot (required) (default: —) — The heading, any reference and the next steps</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
     </ul>
 </section>

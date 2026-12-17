@@ -4,36 +4,36 @@ A labeled group of share controls — typically email, copy-link, and one or two
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is a thin headless wrapper: it renders a `role="group"` container with an accessible label, then renders one button or link per configured service. Social platforms render as anchors that open the platform's share endpoint with the URL and title pre-filled; copy-link renders as a `<button>` that calls the Clipboard API (with a textarea-select fallback for older browsers) and announces success via an `aria-live="polite"` region. The list of services is configurable so consumers can add, remove, or reorder share targets to match their audience.
+The component is a thin headless wrapper: it renders a `role="group"` container with an accessible label around the share links and buttons the consumer writes. Social platforms are anchors to each platform's share endpoint with the URL and title filled in; copy-link is a `<button>` whose handler calls the Clipboard API and announces success in the consumer's own `aria-live="polite"` region. The consumer chooses which services to offer and in what order.
 
 For mobile-first contexts where the OS share sheet is preferable, prefer the native Web Share API (`navigator.share`) over this component.
 
 ## Implementation Notes
 
-- Renders a labeled group of share buttons (or links) for the current page URL
-- Each share target (e.g. email, Twitter/X, Facebook, copy-link) is rendered as a `<button>` or `<a>` depending on the action
-- The list of `services` is configurable; consumers wire each service's share URL or copy-to-clipboard handler
-- Includes a copy-link button that uses the Clipboard API; falls back to a textarea-and-select fallback when the API is unavailable
+- Renders a `<div role="group">` named by `label` around the consumer's share links and buttons
+- The consumer chooses the services and writes each share URL or copy handler; the component calls no API (for one share icon with the native share sheet, use the `share-picker` helper)
 - Spreads `restProps` onto the root `<div>`
 
 ## Props
 
-| Prop           | Type                                                                          | Default                    | Description                                                   |
-| -------------- | ----------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |
-| `label`        | string (required)                                                             | —                          | Accessible label for the share group (e.g. "Share this page") |
-| `url`          | string (required)                                                             | —                          | URL to share                                                  |
-| `title`        | string                                                                        | —                          | Page title shared alongside the URL                           |
-| `services`     | array of `{ id: string; label: string; href?: string; onClick?: () => void }` | [email, copy, x, facebook] | Services to render                                            |
-| `...restProps` | HTML attributes                                                               | —                          | Spread onto the root `<div>`                                  |
+| Prop           | Type              | Default | Description                                                   |
+| -------------- | ----------------- | ------- | ------------------------------------------------------------- |
+| `label`        | string (required) | —       | Accessible label for the share group (e.g. "Share this page") |
+| `children`     | slot (required)   | —       | The share links and buttons                                   |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<div>`                                  |
 
 ## Usage
 
-```html
-<SharePage
-  label="Share this page"
-  url="{pageUrl}"
-  title="{pageTitle}"
-/>
+```svelte
+<SharePage label="Share this page">
+  <a href={`mailto:?subject=${encodeURIComponent(pageTitle)}&body=${encodeURIComponent(pageUrl)}`}
+    >Email</a
+  >
+  <button
+    type="button"
+    onclick={() => navigator.clipboard.writeText(pageUrl)}>Copy link</button
+  >
+</SharePage>
 ```
 
 ## Keyboard Interactions

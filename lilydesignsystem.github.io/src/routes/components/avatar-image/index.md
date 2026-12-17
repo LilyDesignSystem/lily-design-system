@@ -1,6 +1,6 @@
 # Avatar Image
 
-An avatar image is the `<img>` element rendered inside an Avatar when a valid image source is available. It displays the user's profile photo with proper `alt` text for accessibility and an `onerror` handler to trigger the initials fallback.
+An avatar image is the `<img>` element rendered inside an Avatar when a valid image source is available. It displays the user's profile photo, `aria-hidden="true"` because the outer Avatar names the person; showing initials instead when it fails to load is the consumer's choice, through its `onerror`.
 
 **Status:** stable — exercised in composed page flows under e2e and axe, beyond the per-component checks.
 
@@ -24,13 +24,10 @@ Use AvatarImage inside an Avatar to display a user's photo. The parent Avatar ty
 
 ## Usage
 
-Inside an Avatar with initials fallback:
+Inside an Avatar:
 
 ```html
-<Avatar
-  alt="Dr Sarah Mitchell"
-  initials="SM"
->
+<Avatar alt="Dr Sarah Mitchell">
   <AvatarImage
     src="/photos/sarah-mitchell.jpg"
     alt="Dr Sarah Mitchell"
@@ -41,10 +38,7 @@ Inside an Avatar with initials fallback:
 In a team member list:
 
 ```html
-<Avatar
-  alt="Nurse James Lee"
-  initials="JL"
->
+<Avatar alt="Nurse James Lee">
   <AvatarImage
     src="/photos/james-lee.jpg"
     alt="Nurse James Lee"
@@ -92,7 +86,7 @@ With custom sizing:
 
 - Do not use outside Avatar for general-purpose images -- use Image instead.
 - Do not use without an `alt` attribute -- the image must have accessible alternative text.
-- Do not use when no image is available -- let Avatar fall back to AvatarText with initials.
+- Do not use when no image is available -- put an AvatarText with initials in the Avatar instead.
 
 ## Headless
 
@@ -123,10 +117,7 @@ AvatarImage is a child component within the Avatar composition pattern:
 - **AvatarText** -- `<span>` fallback for initials when the image is unavailable.
 
 ```html
-<Avatar
-  alt="Jane Doe"
-  initials="JD"
->
+<Avatar alt="Jane Doe">
   <AvatarImage
     src="/photo.jpg"
     alt="Jane Doe"

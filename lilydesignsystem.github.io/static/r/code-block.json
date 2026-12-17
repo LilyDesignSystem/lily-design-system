@@ -17,8 +17,6 @@
   ],
   "props": [
     "`label`: string (optional) -- accessible label describing the code content",
-    "`lineNumbers`: boolean (default: false) -- whether to display line numbers",
-    "`highlightLines`: string (optional) -- comma-separated line numbers to highlight",
     "`children`: slot (required) -- the code content",
     "`...restProps`: Any additional HTML attributes"
   ],

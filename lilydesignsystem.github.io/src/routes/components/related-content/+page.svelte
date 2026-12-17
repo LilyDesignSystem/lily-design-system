@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"related-content\" aria-label=\"a section providing links to related or supporting information\">RelatedContent</div>";
   const svelteSource: string = "// In your Svelte component:\nimport RelatedContent from \"lily-design-system-svelte-headless/components/RelatedContent/RelatedContent.svelte\";\n\n<RelatedContent>\n  <!-- content -->\n</RelatedContent>\n";
-  const usageCode: string = "<RelatedContent title=\"Related guidance\">\n  <ul>\n    <li><a href=\"/guide-a\">Guide A</a></li>\n    <li><a href=\"/guide-b\">Guide B</a></li>\n  </ul>\n</RelatedContent>\n";
+  const usageCode: string = "<RelatedContent aria-labelledby=\"related-guidance\">\n  <h2 id=\"related-guidance\">Related guidance</h2>\n  <ul>\n    <li><a href=\"/guide-a\">Guide A</a></li>\n    <li><a href=\"/guide-b\">Guide B</a></li>\n  </ul>\n</RelatedContent>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -92,9 +92,8 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>title</code>: string (required) (default: —) — Heading text</li>
-      <li><code>headingLevel</code>: 1 | 2 | 3 | 4 | 5 | 6 (default: 2) — Heading level</li>
-      <li><code>children</code>: slot (required) (default: —) — Related links</li>
+      <li><code>label</code>: string (default: —) — Accessible name of the <code>&lt;aside&gt;</code></li>
+      <li><code>children</code>: slot (required) (default: —) — A heading and related links</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;aside&gt;</code></li>
     </ul>
 </section>

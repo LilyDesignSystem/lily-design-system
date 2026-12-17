@@ -10,24 +10,23 @@ Use it for "you might also be interested in…" patterns. For in-page section na
 
 ## Implementation Notes
 
-- Renders an `<aside>` with a heading and a list of related links
-- Heading level is configurable via `headingLevel` (default `<h2>`)
-- Links are passed via the `children` slot; consumers compose them with `<a>` or `ContentsLink` etc.
+- Renders an `<aside>` around its children: the consumer writes the heading, at the level the page needs, and the list of related links
+- `label` names the `<aside>` landmark with `aria-label`; without it, point `aria-labelledby` at the heading the consumer writes
 - Spreads `restProps` onto the root `<aside>`
 
 ## Props
 
-| Prop           | Type              | Default | Description                    |
-| -------------- | ----------------- | ------- | ------------------------------ |
-| `title`        | string (required) | —       | Heading text                   |
-| `headingLevel` | 1                 | 2       | 3                              | 4   | 5   | 6   | 2   | Heading level |
-| `children`     | slot (required)   | —       | Related links                  |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<aside>` |
+| Prop           | Type            | Default | Description                      |
+| -------------- | --------------- | ------- | -------------------------------- |
+| `label`        | string          | —       | Accessible name of the `<aside>` |
+| `children`     | slot (required) | —       | A heading and related links      |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<aside>`   |
 
 ## Usage
 
 ```html
-<RelatedContent title="Related guidance">
+<RelatedContent aria-labelledby="related-guidance">
+  <h2 id="related-guidance">Related guidance</h2>
   <ul>
     <li><a href="/guide-a">Guide A</a></li>
     <li><a href="/guide-b">Guide B</a></li>

@@ -15,7 +15,7 @@
 
 - `role="img"` -- on the outer container, conveying that the entire avatar is an image representation
 - `aria-label` -- set from the `alt` prop, providing the accessible name for the avatar
-- `aria-hidden="true"` -- on the inner initials `<span>`, preventing duplicate announcements since the outer element already has `aria-label`
+- `aria-hidden="true"` -- on `AvatarImage` and `AvatarText`, so the name is not read twice
 
 ## Keyboard
 
@@ -40,12 +40,11 @@ Pattern: AvatarGroup → Avatar → AvatarImage, AvatarText
 
 ## Props
 
-| Prop           | Type            | Default    | Description                                                                                        |
-| -------------- | --------------- | ---------- | -------------------------------------------------------------------------------------------------- |
-| `src`          | `string`        | (optional) | URL of the avatar image                                                                            |
-| `alt`          | `string`        | (required) | Accessible description of the person, used as `aria-label` on the container and `alt` on the image |
-| `initials`     | `string`        | (optional) | Fallback text displayed when no image is available or the image fails to load                      |
-| `...restProps` | HTML attributes |            | Additional attributes spread onto the outer `<span>` element                                       |
+| Prop           | Type            | Default    | Description                                                        |
+| -------------- | --------------- | ---------- | ------------------------------------------------------------------ |
+| `alt`          | `string`        | (required) | Accessible name of the person, set as `aria-label` on the `<span>` |
+| `children`     | `slot`          | (required) | An `AvatarImage`, an `AvatarText`, or both                         |
+| `...restProps` | HTML attributes |            | Additional attributes spread onto the outer `<span>` element       |
 
 ## Acceptance Criteria
 
