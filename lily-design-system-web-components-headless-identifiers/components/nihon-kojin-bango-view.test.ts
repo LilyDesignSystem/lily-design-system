@@ -40,7 +40,7 @@ describe("NihonKojinBangoView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Individual Number / My Number (マイナンバー)"} `);
+        ).toBe(`${"Individual Number / My Number (マイナンバー)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

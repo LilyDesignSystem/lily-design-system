@@ -40,7 +40,7 @@ describe("SchweizAhvNummerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"AHV-Nummer / Numéro AVS"} `);
+        ).toBe(`${"AHV-Nummer / Numéro AVS"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

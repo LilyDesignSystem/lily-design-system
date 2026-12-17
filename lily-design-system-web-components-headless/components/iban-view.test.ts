@@ -36,7 +36,7 @@ describe("IbanView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"IBAN"} `);
+        ).toBe(`${"IBAN"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 
@@ -78,7 +78,7 @@ describe("IbanView", () => {
         el.className = "mine";
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("span.iban-view")).toBe(span);
-        expect(span.textContent).toBe("Account DE89370400440532013000");
+        expect(span.textContent).toBe("Account\u00a0DE89370400440532013000");
         expect(span.className).toBe("iban-view mine");
     });
 });

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="schweiz-ahv-nummer-view"\n  ><span class="screen-reader-span">AHV-Nummer / Numéro AVS </span></span\n>';
+    '<span class="schweiz-ahv-nummer-view"\n  ><span class="screen-reader-span">AHV-Nummer / Numéro AVS&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Schweiz Ahv Nummer View",

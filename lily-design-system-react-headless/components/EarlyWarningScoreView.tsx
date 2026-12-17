@@ -41,7 +41,7 @@ export default function EarlyWarningScoreView({
             data-band={band}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {system ? (
                 <>
                     <span className="early-warning-score-view-system">{system}</span>{" "}

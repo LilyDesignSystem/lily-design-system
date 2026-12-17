@@ -36,7 +36,7 @@ describe("IslandKennitalaView", () => {
 
         const el = document.querySelector(".island-kennitala-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Personal Identity Code"} `,
+            `${"Personal Identity Code"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

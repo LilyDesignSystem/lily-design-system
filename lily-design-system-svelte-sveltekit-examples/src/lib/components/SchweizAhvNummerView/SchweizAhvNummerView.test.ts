@@ -26,7 +26,7 @@ describe("SchweizAhvNummerView", () => {
 
         const el = document.querySelector(".schweiz-ahv-nummer-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"AHV-Nummer / Numéro AVS"} `,
+            `${"AHV-Nummer / Numéro AVS"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

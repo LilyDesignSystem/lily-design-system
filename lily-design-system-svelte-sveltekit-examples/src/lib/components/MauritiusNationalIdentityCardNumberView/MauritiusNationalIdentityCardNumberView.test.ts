@@ -36,7 +36,7 @@ describe("MauritiusNationalIdentityCardNumberView", () => {
             ".mauritius-national-identity-card-number-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Identity Card number"} `,
+            `${"National Identity Card number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

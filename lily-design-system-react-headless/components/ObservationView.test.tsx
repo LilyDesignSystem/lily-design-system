@@ -106,7 +106,7 @@ describe("ObservationView", () => {
             />,
         );
         const root = container.querySelector(".observation-view") as HTMLElement;
-        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium ");
+        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium\u00a0");
         expect(root.hasAttribute("aria-label")).toBe(false);
     });
 

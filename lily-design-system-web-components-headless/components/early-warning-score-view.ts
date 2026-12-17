@@ -29,7 +29,7 @@ export class EarlyWarningScoreView extends LiveElement {
         if (attr("label")) {
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${attr("label")} `;
+            hidden.textContent = `${attr("label")}\u00a0`;
             span.append(hidden);
         }
         if (attr("system")) span.append(part("system", attr("system")), " ");

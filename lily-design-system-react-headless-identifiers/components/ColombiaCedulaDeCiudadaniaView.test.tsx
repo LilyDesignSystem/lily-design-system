@@ -36,7 +36,7 @@ describe("ColombiaCedulaDeCiudadaniaView", () => {
 
         const el = document.querySelector(".colombia-cedula-de-ciudadania-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Cedula de Ciudadania Number"} `,
+            `${"Cedula de Ciudadania Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

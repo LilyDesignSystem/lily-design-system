@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="sverige-personnummer-view"
-  ><span class="screen-reader-span">Personal Identity Number </span></span
+  ><span class="screen-reader-span">Personal Identity Number&nbsp;</span></span
 >
 ```
 

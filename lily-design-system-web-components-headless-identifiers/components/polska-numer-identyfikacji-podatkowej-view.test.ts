@@ -43,7 +43,7 @@ describe("PolskaNumerIdentyfikacjiPodatkowejView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Numer Identyfikacji Podatkowej (NIP)"} `);
+        ).toBe(`${"Numer Identyfikacji Podatkowej (NIP)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

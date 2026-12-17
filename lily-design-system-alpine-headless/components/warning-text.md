@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
     >!</span
   >
   <strong class="warning-text-text">
-    <span class="screen-reader-span">Warning</span>
+    <span class="screen-reader-span">Warning&nbsp;</span>
     You can be fined up to £5,000 if you do not register.
   </strong>
 </div>

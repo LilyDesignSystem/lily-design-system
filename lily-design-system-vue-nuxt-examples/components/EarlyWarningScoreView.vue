@@ -32,7 +32,7 @@ if (props.band)
         ><span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><template v-if="system"
             ><span class="early-warning-score-view-system">{{ system }}</span
             >{{ " " }}</template

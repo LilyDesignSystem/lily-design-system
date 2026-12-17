@@ -43,7 +43,7 @@ describe("PrathetThaiLekPrajamTuaPrachachonView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"เลขประจำตัวประชาชน (National ID)"} `);
+        ).toBe(`${"เลขประจำตัวประชาชน (National ID)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

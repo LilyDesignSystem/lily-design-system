@@ -12,7 +12,7 @@ public class AgeViewTests : TestContext
         var cut = RenderComponent<AgeView>(p => p.Add(x => x.Label, "Age").Add(x => x.Value, "3 weeks 2 days").Add(x => x.Duration, "P23D"));
         var root = cut.Find("span.age-view");
         Assert.Equal("P23D", root.GetAttribute("data-duration"));
-        Assert.Equal("Age 3 weeks 2 days", root.TextContent);
+        Assert.Equal("Age\u00a03 weeks 2 days", root.TextContent);
         Assert.Null(root.GetAttribute("aria-label"));
     }
 }

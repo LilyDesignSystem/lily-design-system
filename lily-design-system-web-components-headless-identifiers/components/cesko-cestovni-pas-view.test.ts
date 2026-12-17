@@ -40,7 +40,7 @@ describe("CeskoCestovniPasView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cestovní Pas"} `);
+        ).toBe(`${"Cestovní Pas"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

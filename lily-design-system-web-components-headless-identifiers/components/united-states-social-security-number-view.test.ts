@@ -43,7 +43,7 @@ describe("UnitedStatesSocialSecurityNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Social Security number"} `);
+        ).toBe(`${"Social Security number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -19,7 +19,7 @@ public class SchweizAhvNummerViewTests : TestContext
     {
         var cut = RenderComponent<SchweizAhvNummerView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".schweiz-ahv-nummer-view");
-        Assert.Equal("Label" + " ", root.QuerySelector(".screen-reader-span")!.TextContent);
+        Assert.Equal("Label" + "\u00a0", root.QuerySelector(".screen-reader-span")!.TextContent);
         Assert.False(root.HasAttribute("aria-label"));
     }
 
@@ -30,7 +30,7 @@ public class SchweizAhvNummerViewTests : TestContext
             .Add(x => x.Label, "Label")
             .AddChildContent("123456789"));
         var root = cut.Find(".schweiz-ahv-nummer-view");
-        Assert.Equal("Label" + " " + "123456789", root.TextContent);
+        Assert.Equal("Label" + "\u00a0" + "123456789", root.TextContent);
     }
 
     [Fact]

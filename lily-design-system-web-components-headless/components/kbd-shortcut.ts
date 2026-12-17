@@ -61,7 +61,7 @@ export class KbdShortcut extends HTMLElement {
         if (label) {
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${label} `;
+            hidden.textContent = `${label}\u00a0`;
             kbd.appendChild(hidden);
         }
         this.keys.forEach((key, i) => {

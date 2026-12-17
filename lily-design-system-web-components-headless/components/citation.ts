@@ -27,7 +27,7 @@ export class Citation extends HTMLElement {
         root.className = rootClassName(this, "citation");
         root.querySelector(":scope > .screen-reader-span")?.remove();
         const label = this.getAttribute("label");
-        if (label) root.prepend(part("screen-reader-span", `${label} `));
+        if (label) root.prepend(part("screen-reader-span", `${label}\u00a0`));
     }
 
     connectedCallback(): void {
@@ -42,7 +42,7 @@ export class Citation extends HTMLElement {
         if (label) {
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${label} `;
+            hidden.textContent = `${label}\u00a0`;
             cite.prepend(hidden);
         }
         this.appendChild(cite);

@@ -69,7 +69,7 @@ public class ObservationViewTests : TestContext
     public void Label_is_hidden_text_not_aria_label()
     {
         var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Label, "Potassium").Add(x => x.Value, "4.1"));
-        Assert.Equal("Potassium ", cut.Find(".screen-reader-span").TextContent);
+        Assert.Equal("Potassium\u00a0", cut.Find(".screen-reader-span").TextContent);
         Assert.Null(cut.Find(".observation-view").GetAttribute("aria-label"));
     }
 

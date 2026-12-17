@@ -5,7 +5,7 @@
     a read-only display of the Dominican Republic's Cédula de Identidad y Electoral
 *@
 
-<span class="@($"republica-dominicana-cedula-de-identidad-y-electoral-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"republica-dominicana-cedula-de-identidad-y-electoral-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@ChildContent</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

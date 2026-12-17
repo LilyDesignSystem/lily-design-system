@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="canada-social-insurance-number-view"
-  ><span class="screen-reader-span">Social Insurance Number (SIN) </span></span
+  ><span class="screen-reader-span">Social Insurance Number (SIN)&nbsp;</span></span
 >
 ```
 

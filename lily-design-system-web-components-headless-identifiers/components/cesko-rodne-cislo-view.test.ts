@@ -40,7 +40,7 @@ describe("CeskoRodneCisloView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Rodné Číslo"} `);
+        ).toBe(`${"Rodné Číslo"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -38,7 +38,7 @@ describe("MexicoClaveUnicaDeRegistroDePoblacionView", () => {
             ".mexico-clave-unica-de-registro-de-poblacion-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Clave Única de Registro de Población (CURP)"} `,
+            `${"Clave Única de Registro de Población (CURP)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

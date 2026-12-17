@@ -34,7 +34,8 @@ export class DurationView extends LiveElement {
         setOrRemove(time, "datetime", parsed?.datetime);
         time.toggleAttribute("data-negative", parsed?.negative === true);
         time.replaceChildren();
-        if (this.text("label")) time.append(part("screen-reader-span", `${this.text("label")} `));
+        if (this.text("label"))
+            time.append(part("screen-reader-span", `${this.text("label")}\u00a0`));
         time.append(this.#value ?? "");
         if (existing) return;
         passThroughAttributes(this, time, HANDLED);

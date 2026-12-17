@@ -44,7 +44,7 @@ describe("LiechtensteinNationalIdentityCardNumberView", () => {
             ".liechtenstein-national-identity-card-number-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Liechtenstein National Identity Card Number"} `,
+            `${"Liechtenstein National Identity Card Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

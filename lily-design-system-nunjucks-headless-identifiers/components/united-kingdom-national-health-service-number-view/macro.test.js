@@ -50,7 +50,9 @@ describe("united-kingdom-national-health-service-number-view", () => {
             value: "4857773456",
             label: "NHS number",
         });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"NHS number"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(
+            `${"NHS number"}\u00a0`,
+        );
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

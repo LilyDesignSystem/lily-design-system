@@ -33,7 +33,7 @@
       - MDN <kbd>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/kbd
 *@
 
-<kbd class="@($"kbd {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}<span class="kbd-text" aria-hidden="@(string.IsNullOrEmpty(Label) ? null : "true")">@ChildContent</span></kbd>
+<kbd class="@($"kbd {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}<span class="kbd-text" aria-hidden="@(string.IsNullOrEmpty(Label) ? null : "true")">@ChildContent</span></kbd>
 
 @code {
     [Parameter] public string Label { get; set; } = "";

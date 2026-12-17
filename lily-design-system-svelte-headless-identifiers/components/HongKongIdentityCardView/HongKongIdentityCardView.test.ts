@@ -30,7 +30,7 @@ describe("HongKongIdentityCardView", () => {
 
         const el = document.querySelector(".hong-kong-identity-card-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Hong Kong Identity Card Number"} `,
+            `${"Hong Kong Identity Card Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

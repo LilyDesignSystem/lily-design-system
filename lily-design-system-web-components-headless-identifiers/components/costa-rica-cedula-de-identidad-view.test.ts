@@ -43,7 +43,7 @@ describe("CostaRicaCedulaDeIdentidadView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cédula de Identidad"} `);
+        ).toBe(`${"Cédula de Identidad"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

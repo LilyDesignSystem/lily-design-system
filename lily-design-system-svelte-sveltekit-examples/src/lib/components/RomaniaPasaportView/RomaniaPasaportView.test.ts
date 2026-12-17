@@ -26,7 +26,7 @@ describe("RomaniaPasaportView", () => {
 
         const el = document.querySelector(".romania-pasaport-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Romanian Passport"} `,
+            `${"Romanian Passport"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

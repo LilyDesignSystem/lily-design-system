@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="argentina-codigo-unico-de-identificacion-laboral-view"
-  ><span class="screen-reader-span">Código Único de Identificación Laboral (CUIL) </span></span
+  ><span class="screen-reader-span">Código Único de Identificación Laboral (CUIL)&nbsp;</span></span
 >
 ```
 

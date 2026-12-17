@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-taiwan-guomin-shenfenzheng-tongyi-bianhao-view",
     standalone: true,
-    template: `<span class="taiwan-guomin-shenfenzheng-tongyi-bianhao-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}{{ value() }}</span>`,
+    template: `<span class="taiwan-guomin-shenfenzheng-tongyi-bianhao-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}{{ value() }}</span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaiwanGuominShenfenzhengTongyiBianhaoView {

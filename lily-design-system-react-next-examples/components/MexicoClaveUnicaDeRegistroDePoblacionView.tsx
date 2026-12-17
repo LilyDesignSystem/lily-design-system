@@ -41,7 +41,7 @@ export default function MexicoClaveUnicaDeRegistroDePoblacionView({
             className={`mexico-clave-unica-de-registro-de-poblacion-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

@@ -5,7 +5,7 @@
     a read-only display of Latvia's Personas kods
 *@
 
-<span class="@($"latvija-personas-kods-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"latvija-personas-kods-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@ChildContent</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

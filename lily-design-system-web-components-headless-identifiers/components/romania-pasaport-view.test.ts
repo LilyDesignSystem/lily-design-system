@@ -40,7 +40,7 @@ describe("RomaniaPasaportView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Pașaport"} `);
+        ).toBe(`${"Pașaport"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

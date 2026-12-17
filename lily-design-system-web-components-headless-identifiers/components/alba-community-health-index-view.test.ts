@@ -40,7 +40,7 @@ describe("AlbaCommunityHealthIndexView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Community Health Index"} `);
+        ).toBe(`${"Community Health Index"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -37,7 +37,9 @@ describe("tuaisceart-eireann-health-and-care-number-view", () => {
             value: "4857773456",
             label: "H&C number",
         });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"H&C number"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(
+            `${"H&C number"}\u00a0`,
+        );
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

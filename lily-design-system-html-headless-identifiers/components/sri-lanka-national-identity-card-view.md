@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="sri-lanka-national-identity-card-view"
-  ><span class="screen-reader-span">National Identity Card (NIC) number </span></span
+  ><span class="screen-reader-span">National Identity Card (NIC) number&nbsp;</span></span
 >
 ```
 

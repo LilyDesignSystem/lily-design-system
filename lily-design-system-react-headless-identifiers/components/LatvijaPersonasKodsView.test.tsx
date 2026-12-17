@@ -35,7 +35,9 @@ describe("LatvijaPersonasKodsView", () => {
         render(<Subject label="Personal Code" />);
 
         const el = document.querySelector(".latvija-personas-kods-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Personal Code"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"Personal Code"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

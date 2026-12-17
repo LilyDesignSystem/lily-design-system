@@ -5,7 +5,7 @@
     a read-only display of an International Bank Account Number (IBAN)
 *@
 
-<span class="@($"iban-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@if (ChildContent is not null) {@ChildContent} else {@Value}</span>
+<span class="@($"iban-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@if (ChildContent is not null) {@ChildContent} else {@Value}</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

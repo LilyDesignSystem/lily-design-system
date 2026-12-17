@@ -40,7 +40,7 @@ export default function PortugalNumeroDeIdentificacaoFiscalView({
             className={`portugal-numero-de-identificacao-fiscal-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

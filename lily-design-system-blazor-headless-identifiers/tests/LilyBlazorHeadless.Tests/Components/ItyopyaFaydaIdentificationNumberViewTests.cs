@@ -19,7 +19,7 @@ public class ItyopyaFaydaIdentificationNumberViewTests : TestContext
     {
         var cut = RenderComponent<ItyopyaFaydaIdentificationNumberView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".ityopya-fayda-identification-number-view");
-        Assert.Equal("Label" + " ", root.QuerySelector(".screen-reader-span")!.TextContent);
+        Assert.Equal("Label" + "\u00a0", root.QuerySelector(".screen-reader-span")!.TextContent);
         Assert.False(root.HasAttribute("aria-label"));
     }
 
@@ -30,7 +30,7 @@ public class ItyopyaFaydaIdentificationNumberViewTests : TestContext
             .Add(x => x.Label, "Label")
             .AddChildContent("123456789"));
         var root = cut.Find(".ityopya-fayda-identification-number-view");
-        Assert.Equal("Label" + " " + "123456789", root.TextContent);
+        Assert.Equal("Label" + "\u00a0" + "123456789", root.TextContent);
     }
 
     [Fact]

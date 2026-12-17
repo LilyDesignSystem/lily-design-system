@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="schweiz-ahv-nummer-view"
-  ><span class="screen-reader-span">AHV-Nummer / Numéro AVS </span></span
+  ><span class="screen-reader-span">AHV-Nummer / Numéro AVS&nbsp;</span></span
 >
 ```
 

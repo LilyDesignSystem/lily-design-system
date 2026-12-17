@@ -70,7 +70,7 @@ describe("ObservationView", () => {
 
     test("label renders as hidden text, not aria-label", () => {
         const root = mount({ label: "Potassium", value: "4.1" });
-        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium ");
+        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium\u00a0");
         expect(root.hasAttribute("aria-label")).toBe(false);
     });
 

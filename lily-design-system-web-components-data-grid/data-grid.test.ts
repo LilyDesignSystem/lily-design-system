@@ -385,6 +385,19 @@ describe("virtualization, persistence, export, types", () => {
         expect(cell(0, 2).querySelector("time")!.getAttribute("datetime")).toBe("2026-01-02");
         expect(cell(0, 3).textContent).toBe("Alpha");
     });
+    test("an external link's hidden new-tab hint starts with a no-break space (P96-T41)", () => {
+        // A plain space before a visually hidden span at the end of a link is lost from the text Chromium exposes.
+        mount({
+            columns: [{ id: "l", header: "L", type: "link" }],
+            rows: [{ l: { href: "https://example.com/", label: "Ex", external: true } }],
+            labels: { ...LABELS, opensInNewTab: (t: string) => `${t} opens in a new tab` },
+        });
+        const a = cell(0, 0).querySelector("a")!;
+        expect(a.querySelector(".data-grid-visually-hidden")!.textContent).toBe(
+            "\u00a0Ex opens in a new tab",
+        );
+        expect(a.textContent).toBe("Ex\u00a0Ex opens in a new tab");
+    });
     test("file drop reports files; rollup is read-only", () => {
         const fn = vi.fn();
         mount({

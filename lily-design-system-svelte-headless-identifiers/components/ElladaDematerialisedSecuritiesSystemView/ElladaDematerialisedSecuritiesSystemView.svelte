@@ -36,5 +36,5 @@
 <span
     class={`ellada-dematerialised-securities-system-view ${className}`}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{value}</span
 >

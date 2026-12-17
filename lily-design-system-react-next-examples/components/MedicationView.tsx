@@ -50,7 +50,7 @@ export default function MedicationView({
             className={`medication-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             <span className="medication-view-name">
                 {nameSegments?.length
                     ? nameSegments.map((segment, i) =>

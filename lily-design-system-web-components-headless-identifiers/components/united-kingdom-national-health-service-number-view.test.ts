@@ -43,7 +43,7 @@ describe("UnitedKingdomNationalHealthServiceNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"NHS number"} `);
+        ).toBe(`${"NHS number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

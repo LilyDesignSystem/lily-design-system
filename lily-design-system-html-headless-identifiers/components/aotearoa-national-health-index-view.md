@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="aotearoa-national-health-index-view"
-  ><span class="screen-reader-span">National Health Index (NHI) Number </span></span
+  ><span class="screen-reader-span">National Health Index (NHI) Number&nbsp;</span></span
 >
 ```
 

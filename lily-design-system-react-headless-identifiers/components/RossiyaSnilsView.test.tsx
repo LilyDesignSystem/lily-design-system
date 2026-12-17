@@ -35,7 +35,9 @@ describe("RossiyaSnilsView", () => {
         render(<Subject label="SNILS (СНИЛС)" />);
 
         const el = document.querySelector(".rossiya-snils-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"SNILS (СНИЛС)"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"SNILS (СНИЛС)"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

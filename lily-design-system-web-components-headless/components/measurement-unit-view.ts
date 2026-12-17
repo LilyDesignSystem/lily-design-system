@@ -28,7 +28,8 @@ export class MeasurementUnitView extends LiveElement {
         span.className = rootClassName(this, "measurement-unit-view");
         const value = this.text("value");
         span.replaceChildren();
-        if (this.text("label")) span.append(part("screen-reader-span", `${this.text("label")} `));
+        if (this.text("label"))
+            span.append(part("screen-reader-span", `${this.text("label")}\u00a0`));
         span.append(value);
         if (existing) return;
         passThroughAttributes(this, span, HANDLED);

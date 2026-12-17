@@ -10,7 +10,7 @@ A read-only display of Poland's PESEL.
 The markup to copy, as the package ships it.
 
 ```html
-<span class="polska-pesel-view"><span class="screen-reader-span">PESEL </span></span>
+<span class="polska-pesel-view"><span class="screen-reader-span">PESEL&nbsp;</span></span>
 ```
 
 ## Keyboard

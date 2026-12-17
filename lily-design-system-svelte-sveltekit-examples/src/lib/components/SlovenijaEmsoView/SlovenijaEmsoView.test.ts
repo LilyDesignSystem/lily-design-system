@@ -26,7 +26,7 @@ describe("SlovenijaEmsoView", () => {
 
         const el = document.querySelector(".slovenija-emso-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Unique Master Citizen Number"} `,
+            `${"Unique Master Citizen Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

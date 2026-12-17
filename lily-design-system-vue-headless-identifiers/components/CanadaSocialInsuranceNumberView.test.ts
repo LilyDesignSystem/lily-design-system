@@ -30,7 +30,7 @@ describe("CanadaSocialInsuranceNumberView", () => {
 
         const el = document.querySelector(".canada-social-insurance-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Canada Social Insurance Number"} `,
+            `${"Canada Social Insurance Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

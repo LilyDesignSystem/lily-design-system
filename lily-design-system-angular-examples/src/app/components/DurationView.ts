@@ -10,7 +10,7 @@ import { warnMissingProp } from "./dev-warning";
 @Component({
     selector: "lily-duration-view",
     standalone: true,
-    template: `<time class="duration-view {{ className() }}" [attr.datetime]="parsed()?.datetime ?? null" [attr.data-negative]="parsed()?.negative ? '' : null">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}{{ value() }}</time>`,
+    template: `<time class="duration-view {{ className() }}" [attr.datetime]="parsed()?.datetime ?? null" [attr.data-negative]="parsed()?.negative ? '' : null">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}{{ value() }}</time>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DurationView implements OnInit {

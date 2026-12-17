@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="united-kingdom-national-insurance-number-view"
-  ><span class="screen-reader-span">National Insurance Number </span></span
+  ><span class="screen-reader-span">National Insurance Number&nbsp;</span></span
 >
 ```
 

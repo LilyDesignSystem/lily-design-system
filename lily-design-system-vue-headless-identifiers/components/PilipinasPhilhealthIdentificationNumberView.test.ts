@@ -38,7 +38,7 @@ describe("PilipinasPhilhealthIdentificationNumberView", () => {
             ".pilipinas-philhealth-identification-number-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Pilipinas Philhealth Identification Number"} `,
+            `${"Pilipinas Philhealth Identification Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

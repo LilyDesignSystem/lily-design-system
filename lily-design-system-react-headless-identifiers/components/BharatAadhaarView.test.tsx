@@ -35,7 +35,9 @@ describe("BharatAadhaarView", () => {
         render(<Subject label="Aadhaar (आधार)" />);
 
         const el = document.querySelector(".bharat-aadhaar-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Aadhaar (आधार)"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"Aadhaar (आधार)"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

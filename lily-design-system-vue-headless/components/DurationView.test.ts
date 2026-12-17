@@ -40,6 +40,6 @@ describe("DurationView", () => {
         const { container } = render(Subject, {
             props: { value: "4 days", duration: "P4D", label: "Length of stay" },
         });
-        expect(root(container).textContent).toBe("Length of stay 4 days");
+        expect(root(container).textContent).toBe("Length of stay\u00a04 days");
     });
 });

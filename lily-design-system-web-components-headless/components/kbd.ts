@@ -28,7 +28,7 @@ export class Kbd extends HTMLElement {
         const text = root.querySelector(":scope > .kbd-text");
         if (label) text?.setAttribute("aria-hidden", "true");
         else text?.removeAttribute("aria-hidden");
-        if (label) root.prepend(part("screen-reader-span", `${label} `));
+        if (label) root.prepend(part("screen-reader-span", `${label}\u00a0`));
     }
 
     connectedCallback(): void {
@@ -47,7 +47,7 @@ export class Kbd extends HTMLElement {
             text.setAttribute("aria-hidden", "true");
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${label} `;
+            hidden.textContent = `${label}\u00a0`;
             kbd.prepend(hidden);
         }
         this.appendChild(kbd);

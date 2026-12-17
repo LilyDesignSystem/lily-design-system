@@ -56,7 +56,9 @@ describe("KbdShortcut", () => {
     test("label is hidden text and hides the keys; absent otherwise", () => {
         const labelled = make({ label: "Control plus K" }).root;
         expect(labelled.hasAttribute("aria-label")).toBe(false);
-        expect(labelled.querySelector(".screen-reader-span")?.textContent).toBe("Control plus K ");
+        expect(labelled.querySelector(".screen-reader-span")?.textContent).toBe(
+            "Control plus K\u00a0",
+        );
         expect(labelled.querySelector(".kbd-shortcut-key")?.getAttribute("aria-hidden")).toBe(
             "true",
         );

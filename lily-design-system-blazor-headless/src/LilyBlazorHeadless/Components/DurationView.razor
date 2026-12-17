@@ -7,7 +7,7 @@
 @{
     var parsed = ClinicalFormat.HtmlDuration(Duration);
 }
-<time class="@($"duration-view {CssClass}".Trim())" datetime="@parsed?.Datetime" data-negative="@(parsed?.Negative == true ? "" : null)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@Value</time>
+<time class="@($"duration-view {CssClass}".Trim())" datetime="@parsed?.Datetime" data-negative="@(parsed?.Negative == true ? "" : null)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@Value</time>
 @code {
     /// <summary>The length of time as the consumer writes it ("3 days 4 hours").</summary>
     [Parameter, EditorRequired] public string Value { get; set; } = "";

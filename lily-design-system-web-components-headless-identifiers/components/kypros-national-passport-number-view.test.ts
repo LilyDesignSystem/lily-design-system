@@ -43,7 +43,7 @@ describe("KyprosNationalPassportNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National Passport Number"} `);
+        ).toBe(`${"National Passport Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

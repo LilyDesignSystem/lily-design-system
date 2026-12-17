@@ -43,7 +43,7 @@ describe("NederlandIdentiteitskaartNummerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Identiteitskaart Nummer"} `);
+        ).toBe(`${"Identiteitskaart Nummer"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

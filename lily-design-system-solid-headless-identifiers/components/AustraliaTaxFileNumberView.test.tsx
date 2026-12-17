@@ -36,7 +36,7 @@ describe("AustraliaTaxFileNumberView", () => {
 
         const el = document.querySelector(".australia-tax-file-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Tax File Number (TFN)"} `,
+            `${"Tax File Number (TFN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

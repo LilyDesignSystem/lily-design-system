@@ -38,7 +38,7 @@ describe("RossiyaSnilsView", () => {
 
         const el = document.querySelector(".rossiya-snils-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)"} `,
+            `${"СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

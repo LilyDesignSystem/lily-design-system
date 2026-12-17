@@ -42,7 +42,7 @@ export default function DurationView({
             data-negative={parsed?.negative ? "" : undefined}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </time>
     );

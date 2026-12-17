@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="malaysia-kad-pengenalan-view"
-  ><span class="screen-reader-span">MyKad Number (NRIC) </span></span
+  ><span class="screen-reader-span">MyKad Number (NRIC)&nbsp;</span></span
 >
 ```
 

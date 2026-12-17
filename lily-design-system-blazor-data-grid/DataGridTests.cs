@@ -1309,7 +1309,8 @@ public class DataGridTests : TestContext
         var a = DataCell(cut, 0, 0).QuerySelector("a")!;
         Assert.Equal("_blank", a.GetAttribute("target"));
         Assert.Equal("noopener noreferrer", a.GetAttribute("rel"));
-        Assert.Equal("Ex opens in a new tab", a.QuerySelector(".data-grid-visually-hidden")!.TextContent);
+        Assert.Equal("\u00a0Ex opens in a new tab", a.QuerySelector(".data-grid-visually-hidden")!.TextContent);
+        Assert.Equal("Ex\u00a0Ex opens in a new tab", a.TextContent);
     }
 
     [Fact]

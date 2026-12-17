@@ -43,7 +43,7 @@ describe("PakistanComputerizedNationalIdentityCardView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Computerized National Identity Card Number (CNIC)"} `);
+        ).toBe(`${"Computerized National Identity Card Number (CNIC)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

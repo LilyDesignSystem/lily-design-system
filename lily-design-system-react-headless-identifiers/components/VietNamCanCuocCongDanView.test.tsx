@@ -36,7 +36,7 @@ describe("VietNamCanCuocCongDanView", () => {
 
         const el = document.querySelector(".viet-nam-can-cuoc-cong-dan-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Citizen Identification Number (CCCD)"} `,
+            `${"Citizen Identification Number (CCCD)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

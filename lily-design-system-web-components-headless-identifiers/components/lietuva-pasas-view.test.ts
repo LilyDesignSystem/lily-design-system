@@ -40,7 +40,7 @@ describe("LietuvaPasasView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Pasas (Passport Number)"} `);
+        ).toBe(`${"Pasas (Passport Number)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

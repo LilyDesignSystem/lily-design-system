@@ -45,7 +45,11 @@ hidden span, and `e2e/screen-reader-span-separators.spec.ts` checks their expose
   `<h2><span>Medicines &amp; Diagnostics<span class="screen-reader-span">:&nbsp;</span></span>Product B roadmap</h2>`.
   Your CSS may show the caption as a block above the title.
 - **Words and punctuation are yours.** The colon, the brackets and the hint's position are the application's choice in
-  each language, as every word is; the no-break space is structure. Lily's components add no separator of their own.
+  each language, as every word is; the no-break space is structure. Lily's components add no punctuation of their own;
+  where one puts a hidden label before a visible value (`age-view`, `status-tag`, `kbd`, the identifier views and the
+  other `*-view` components), it ends the label with a no-break space, and `data-grid`'s new-tab hint starts with one
+  (tasks.md P96-T41). Each catalog's tests check it, and the Svelte browser test
+  `browser-tests/hidden-text-separators.browser.ts` reads the exposed text.
 - **A language change inside the heading.** A title that has no Welsh version is shown in English with `lang="en"` on
   its span, inside the Welsh heading, so a screen reader can switch voice for it.
 - **Do not hide what can be visible.** Showing "(opens in a new tab)" serves everyone, and needs no hidden span.

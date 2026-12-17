@@ -79,7 +79,7 @@ describe("ObservationView", () => {
     test("label renders as hidden text, not aria-label", () => {
         const { container } = render(Subject, { props: { label: "Potassium", value: "4.1" } });
         const root = container.querySelector(".observation-view") as HTMLElement;
-        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium ");
+        expect(root.querySelector(".screen-reader-span")?.textContent).toBe("Potassium\u00a0");
         expect(root.hasAttribute("aria-label")).toBe(false);
     });
 

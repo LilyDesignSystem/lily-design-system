@@ -76,7 +76,7 @@ describe("observation-view", () => {
 
     it("label renders as hidden text, not aria-label", () => {
         const { document } = render("observation-view", { label: "Potassium", value: "4.1" });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe("Potassium ");
+        expect(document.querySelector(".screen-reader-span").textContent).toBe("Potassium\u00a0");
         expect(document.querySelector(".observation-view").hasAttribute("aria-label")).toBe(false);
     });
 

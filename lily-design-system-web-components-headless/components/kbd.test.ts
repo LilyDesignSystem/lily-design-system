@@ -50,7 +50,7 @@ describe("Kbd", () => {
         const el = document.querySelector("lily-kbd")!;
         el.setAttribute("label", "Control");
         const k = el.querySelector("kbd")!;
-        expect(k.querySelector(".screen-reader-span")!.textContent).toBe("Control ");
+        expect(k.querySelector(".screen-reader-span")!.textContent).toBe("Control\u00a0");
         expect(k.querySelector(".kbd-text")!.getAttribute("aria-hidden")).toBe("true");
         el.removeAttribute("label");
         expect(k.querySelector(".screen-reader-span")).toBeNull();

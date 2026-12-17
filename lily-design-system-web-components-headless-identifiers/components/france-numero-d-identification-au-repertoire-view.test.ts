@@ -43,7 +43,7 @@ describe("FranceNumeroDIdentificationAuRepertoireView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Numéro d'Identification au Répertoire"} `);
+        ).toBe(`${"Numéro d'Identification au Répertoire"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

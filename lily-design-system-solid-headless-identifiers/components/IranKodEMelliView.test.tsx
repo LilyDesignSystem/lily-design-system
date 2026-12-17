@@ -36,7 +36,7 @@ describe("IranKodEMelliView", () => {
 
         const el = document.querySelector(".iran-kod-e-melli-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Code (Kod-e Melli)"} `,
+            `${"National Code (Kod-e Melli)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

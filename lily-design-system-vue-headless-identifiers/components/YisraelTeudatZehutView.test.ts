@@ -26,7 +26,7 @@ describe("YisraelTeudatZehutView", () => {
 
         const el = document.querySelector(".yisrael-teudat-zehut-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Yisrael Teudat Zehut"} `,
+            `${"Yisrael Teudat Zehut"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

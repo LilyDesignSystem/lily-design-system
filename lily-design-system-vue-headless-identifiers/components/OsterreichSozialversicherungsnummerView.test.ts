@@ -32,7 +32,7 @@ describe("OsterreichSozialversicherungsnummerView", () => {
             ".osterreich-sozialversicherungsnummer-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Social Insurance Number"} `,
+            `${"Social Insurance Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

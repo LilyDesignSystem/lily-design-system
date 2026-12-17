@@ -56,7 +56,7 @@ describe("MeasurementSystemView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"International System of Units"} `);
+        ).toBe(`${"International System of Units"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

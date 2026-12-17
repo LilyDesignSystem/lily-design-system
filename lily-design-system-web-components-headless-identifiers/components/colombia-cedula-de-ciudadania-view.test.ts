@@ -43,7 +43,7 @@ describe("ColombiaCedulaDeCiudadaniaView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cedula de Ciudadania Number"} `);
+        ).toBe(`${"Cedula de Ciudadania Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -40,7 +40,7 @@ describe("RossiyaSnilsView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"СНИЛС (SNILS)"} `);
+        ).toBe(`${"СНИЛС (SNILS)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

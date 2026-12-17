@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-cymru-rhif-y-gwasanaeth-iechyd-gwladol-view",
     standalone: true,
-    template: `<span class="cymru-rhif-y-gwasanaeth-iechyd-gwladol-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}{{ value() }}</span>`,
+    template: `<span class="cymru-rhif-y-gwasanaeth-iechyd-gwladol-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}{{ value() }}</span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CymruRhifYGwasanaethIechydGwladolView {

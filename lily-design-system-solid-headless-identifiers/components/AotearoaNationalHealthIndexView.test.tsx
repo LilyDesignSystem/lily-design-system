@@ -36,7 +36,7 @@ describe("AotearoaNationalHealthIndexView", () => {
 
         const el = document.querySelector(".aotearoa-national-health-index-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Health Index (NHI) Number"} `,
+            `${"National Health Index (NHI) Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

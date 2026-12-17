@@ -35,7 +35,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-citation",
     standalone: true,
-    template: `<cite class="citation {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}<ng-content /></cite>`,
+    template: `<cite class="citation {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}<ng-content /></cite>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Citation {

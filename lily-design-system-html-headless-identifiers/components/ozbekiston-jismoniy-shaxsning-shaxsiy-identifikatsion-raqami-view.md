@@ -17,7 +17,9 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view"
-  ><span class="screen-reader-span">Personal identification number (JShShIR / PINFL) </span></span
+  ><span class="screen-reader-span"
+    >Personal identification number (JShShIR / PINFL)&nbsp;</span
+  ></span
 >
 ```
 

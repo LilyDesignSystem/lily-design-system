@@ -78,7 +78,7 @@ describe("ObservationView", () => {
         const body = render(
             `<lily-observation-view label="Potassium" value="4.1"></lily-observation-view>`,
         );
-        expect(body.querySelector(".screen-reader-span")?.textContent).toBe("Potassium ");
+        expect(body.querySelector(".screen-reader-span")?.textContent).toBe("Potassium\u00a0");
         expect(body.querySelector(".observation-view")?.hasAttribute("aria-label")).toBe(false);
     });
 

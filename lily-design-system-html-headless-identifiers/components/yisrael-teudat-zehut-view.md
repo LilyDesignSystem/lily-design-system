@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="yisrael-teudat-zehut-view"
-  ><span class="screen-reader-span">Teudat Zehut (תעודת זהות) </span></span
+  ><span class="screen-reader-span">Teudat Zehut (תעודת זהות)&nbsp;</span></span
 >
 ```
 

@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="al-imarat-raqm-al-huwiyah-view"
-  ><span class="screen-reader-span">Emirates ID number </span></span
+  ><span class="screen-reader-span">Emirates ID number&nbsp;</span></span
 >
 ```
 

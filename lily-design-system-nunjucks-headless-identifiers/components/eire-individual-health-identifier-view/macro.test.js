@@ -29,7 +29,7 @@ describe("eire-individual-health-identifier-view", () => {
             value: "1234567",
             label: "IHI",
         });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"IHI"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"IHI"}\u00a0`);
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

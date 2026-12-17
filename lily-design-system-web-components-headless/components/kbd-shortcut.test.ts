@@ -67,7 +67,7 @@ describe("KbdShortcut", () => {
         );
         const kbd = labelled.querySelector(":scope > kbd")!;
         expect(kbd.hasAttribute("aria-label")).toBe(false);
-        expect(kbd.querySelector(".screen-reader-span")!.textContent).toBe("Control K ");
+        expect(kbd.querySelector(".screen-reader-span")!.textContent).toBe("Control K\u00a0");
         expect(kbd.querySelector(".kbd-shortcut-key")!.getAttribute("aria-hidden")).toBe("true");
         expect(render(BASE).querySelector(".screen-reader-span")).toBeNull();
     });

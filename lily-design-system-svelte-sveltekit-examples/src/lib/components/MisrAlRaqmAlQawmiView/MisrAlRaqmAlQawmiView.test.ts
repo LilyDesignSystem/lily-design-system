@@ -30,7 +30,7 @@ describe("MisrAlRaqmAlQawmiView", () => {
 
         const el = document.querySelector(".misr-al-raqm-al-qawmi-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"الرقم القومي (Al-Raqm Al-Qawmi)"} `,
+            `${"الرقم القومي (Al-Raqm Al-Qawmi)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

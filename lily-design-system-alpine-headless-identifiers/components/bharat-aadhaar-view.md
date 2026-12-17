@@ -10,7 +10,9 @@ A read-only display of India's Aadhaar number.
 The markup to copy, as the package ships it.
 
 ```html
-<span class="bharat-aadhaar-view"><span class="screen-reader-span">Aadhaar (आधार) </span></span>
+<span class="bharat-aadhaar-view"
+  ><span class="screen-reader-span">Aadhaar (आधार)&nbsp;</span></span
+>
 ```
 
 ## Keyboard

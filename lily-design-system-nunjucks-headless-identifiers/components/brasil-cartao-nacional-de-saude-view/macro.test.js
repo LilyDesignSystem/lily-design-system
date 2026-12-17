@@ -23,7 +23,7 @@ describe("brasil-cartao-nacional-de-saude-view", () => {
             value: "v",
             label: "lbl",
         });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"lbl"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"lbl"}\u00a0`);
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

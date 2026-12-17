@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="as-saudiyah-raqm-al-huwiyah-al-wataniyah-view"
-  ><span class="screen-reader-span">National Identification Number </span></span
+  ><span class="screen-reader-span">National Identification Number&nbsp;</span></span
 >
 ```
 

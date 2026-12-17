@@ -14,7 +14,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
     template: `<time
     class="review-date {{ className() }}"
     [attr.datetime]="datetime() || null"
-    >@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}<ng-content
+    >@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}<ng-content
   /></time>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

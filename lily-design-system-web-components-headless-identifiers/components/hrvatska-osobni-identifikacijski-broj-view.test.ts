@@ -43,7 +43,7 @@ describe("HrvatskaOsobniIdentifikacijskiBrojView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Osobni identifikacijski broj (OIB)"} `);
+        ).toBe(`${"Osobni identifikacijski broj (OIB)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

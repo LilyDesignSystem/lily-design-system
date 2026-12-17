@@ -40,7 +40,7 @@ describe("ChileRolUnicoNacionalView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Rol Único Nacional (RUN)"} `);
+        ).toBe(`${"Rol Único Nacional (RUN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

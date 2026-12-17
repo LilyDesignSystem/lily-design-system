@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="espana-codigo-de-identificacion-fiscal-view"
-  ><span class="screen-reader-span">Tax Identification Code </span></span
+  ><span class="screen-reader-span">Tax Identification Code&nbsp;</span></span
 >
 ```
 

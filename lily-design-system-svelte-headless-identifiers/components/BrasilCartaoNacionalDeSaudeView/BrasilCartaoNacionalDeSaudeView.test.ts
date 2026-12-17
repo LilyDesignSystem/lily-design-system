@@ -30,7 +30,7 @@ describe("BrasilCartaoNacionalDeSaudeView", () => {
 
         const el = document.querySelector(".brasil-cartao-nacional-de-saude-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Cartão Nacional de Saúde (CNS)"} `,
+            `${"Cartão Nacional de Saúde (CNS)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

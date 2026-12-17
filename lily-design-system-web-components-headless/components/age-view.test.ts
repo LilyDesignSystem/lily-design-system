@@ -21,7 +21,7 @@ describe("AgeView", () => {
         );
         const root = body.querySelector("span.age-view") as HTMLElement;
         expect(root.getAttribute("data-duration")).toBe("P23D");
-        expect(root.textContent).toBe("Age 3 weeks 2 days");
+        expect(root.textContent).toBe("Age\u00a03 weeks 2 days");
         expect(root.hasAttribute("aria-label")).toBe(false);
     });
 

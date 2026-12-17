@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-status-tag",
     standalone: true,
-    template: `<span class="status-tag {{ className() }}" [attr.data-type]="type()">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}<ng-content /></span>`,
+    template: `<span class="status-tag {{ className() }}" [attr.data-type]="type()">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}<ng-content /></span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusTag {

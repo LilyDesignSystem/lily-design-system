@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="bangladesh-national-identity-card-view"
-  ><span class="screen-reader-span">National ID (NID) number </span></span
+  ><span class="screen-reader-span">National ID (NID) number&nbsp;</span></span
 >
 ```
 

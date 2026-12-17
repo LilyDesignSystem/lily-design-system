@@ -12,8 +12,8 @@ The markup to copy, as the package ships it.
 ```html
 <span class="rossiya-snils-view"
   ><span class="screen-reader-span"
-    >СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)
-  </span></span
+    >СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)&nbsp;</span
+  ></span
 >
 ```
 

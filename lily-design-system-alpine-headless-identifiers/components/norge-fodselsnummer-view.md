@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="norge-fodselsnummer-view"
-  ><span class="screen-reader-span">Norwegian Birth Number </span></span
+  ><span class="screen-reader-span">Norwegian Birth Number&nbsp;</span></span
 >
 ```
 

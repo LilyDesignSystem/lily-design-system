@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="ityopya-fayda-identification-number-view"
-  ><span class="screen-reader-span">Fayda Identification Number (FIN) </span></span
+  ><span class="screen-reader-span">Fayda Identification Number (FIN)&nbsp;</span></span
 >
 ```
 

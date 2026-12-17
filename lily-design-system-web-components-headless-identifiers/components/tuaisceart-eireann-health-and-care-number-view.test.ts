@@ -43,7 +43,7 @@ describe("TuaisceartEireannHealthAndCareNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Health and Care (H&C) Number"} `);
+        ).toBe(`${"Health and Care (H&C) Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

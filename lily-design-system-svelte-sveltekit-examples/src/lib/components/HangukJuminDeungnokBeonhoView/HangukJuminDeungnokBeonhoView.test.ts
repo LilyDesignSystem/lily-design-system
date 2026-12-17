@@ -30,7 +30,7 @@ describe("HangukJuminDeungnokBeonhoView", () => {
 
         const el = document.querySelector(".hanguk-jumin-deungnok-beonho-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Resident Registration Number (주민등록번호)"} `,
+            `${"Resident Registration Number (주민등록번호)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

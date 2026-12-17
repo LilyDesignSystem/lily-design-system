@@ -10,7 +10,7 @@ A read-only display of an International Bank Account Number (IBAN).
 The markup to copy, as the package ships it.
 
 ```html
-<span class="iban-view"><span class="screen-reader-span">IBAN </span></span>
+<span class="iban-view"><span class="screen-reader-span">IBAN&nbsp;</span></span>
 ```
 
 ## Keyboard

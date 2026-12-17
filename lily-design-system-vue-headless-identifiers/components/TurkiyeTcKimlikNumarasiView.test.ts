@@ -26,7 +26,7 @@ describe("TurkiyeTcKimlikNumarasiView", () => {
 
         const el = document.querySelector(".turkiye-tc-kimlik-numarasi-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Identity Number"} `,
+            `${"National Identity Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

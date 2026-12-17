@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="brasil-cartao-nacional-de-saude-view"
-  ><span class="screen-reader-span">Cartão Nacional de Saúde (CNS) </span></span
+  ><span class="screen-reader-span">Cartão Nacional de Saúde (CNS)&nbsp;</span></span
 >
 ```
 

@@ -2556,12 +2556,11 @@ export class DataGrid extends HTMLElement {
                     );
                     if (link.external && labels.opensInNewTab)
                         a.append(
-                            " ",
                             el(
                                 "span",
                                 "data-grid-visually-hidden",
                                 undefined,
-                                labels.opensInNewTab(text),
+                                "\u00a0" + labels.opensInNewTab(text),
                             ),
                         );
                     cell.append(a);

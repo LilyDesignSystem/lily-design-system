@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="eire-individual-health-identifier-view"
-  ><span class="screen-reader-span">IHI </span></span
+  ><span class="screen-reader-span">IHI&nbsp;</span></span
 >
 ```
 

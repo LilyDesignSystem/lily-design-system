@@ -1656,8 +1656,8 @@ export function DataGrid(props: Props) {
                 {link.label ?? link.href}
                 {link.external && p.labels.opensInNewTab && (
                     <>
-                        {" "}
                         <span class="data-grid-visually-hidden">
+                            {"\u00a0"}
                             {p.labels.opensInNewTab(link.label ?? link.href)}
                         </span>
                     </>

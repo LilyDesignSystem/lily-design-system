@@ -40,7 +40,7 @@ describe("EcuadorCedulaDeIdentidadView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cedula de Identidad Number"} `);
+        ).toBe(`${"Cedula de Identidad Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

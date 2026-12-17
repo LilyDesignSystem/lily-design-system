@@ -34,7 +34,7 @@ describe("ArgentinaCodigoUnicoDeIdentificacionLaboralView", () => {
             ".argentina-codigo-unico-de-identificacion-laboral-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Labor Identification Code"} `,
+            `${"Labor Identification Code"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

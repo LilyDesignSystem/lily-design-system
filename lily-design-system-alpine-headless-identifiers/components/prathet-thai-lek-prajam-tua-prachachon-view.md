@@ -11,7 +11,9 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="prathet-thai-lek-prajam-tua-prachachon-view"
-  ><span class="screen-reader-span">เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon) </span></span
+  ><span class="screen-reader-span"
+    >เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)&nbsp;</span
+  ></span
 >
 ```
 

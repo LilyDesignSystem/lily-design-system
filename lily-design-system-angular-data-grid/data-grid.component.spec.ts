@@ -1654,9 +1654,9 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
         expect(a.getAttribute("target")).toBe("_blank");
         expect(a.getAttribute("rel")).toBe("noopener noreferrer");
         expect(a.querySelector(".data-grid-visually-hidden")!.textContent).toBe(
-            "Ex opens in a new tab",
+            "\u00a0Ex opens in a new tab",
         );
-        expect(a.textContent).toBe("Ex Ex opens in a new tab");
+        expect(a.textContent).toBe("Ex\u00a0Ex opens in a new tab");
     });
 
     test("§8.84 links sort by label and filter on label and address", async () => {

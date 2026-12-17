@@ -57,6 +57,6 @@ describe("DurationView", () => {
                 label="Length of stay"
             />,
         );
-        expect(root(container).textContent).toBe("Length of stay 4 days");
+        expect(root(container).textContent).toBe("Length of stay\u00a04 days");
     });
 });

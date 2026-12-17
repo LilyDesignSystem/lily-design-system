@@ -29,7 +29,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-kbd-shortcut",
     standalone: true,
-    template: `<kbd class="kbd-shortcut {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}@for (key of keys(); track $index) {@if ($index > 0) {<span class="kbd-shortcut-separator" aria-hidden="true">{{ separator() }}</span>}<kbd class="kbd-shortcut-key" [attr.aria-hidden]="label() ? 'true' : null">{{ key }}</kbd>}</kbd>`,
+    template: `<kbd class="kbd-shortcut {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}@for (key of keys(); track $index) {@if ($index > 0) {<span class="kbd-shortcut-separator" aria-hidden="true">{{ separator() }}</span>}<kbd class="kbd-shortcut-key" [attr.aria-hidden]="label() ? 'true' : null">{{ key }}</kbd>}</kbd>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KbdShortcut {

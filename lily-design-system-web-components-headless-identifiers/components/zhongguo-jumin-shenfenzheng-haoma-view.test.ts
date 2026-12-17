@@ -43,7 +43,7 @@ describe("ZhongguoJuminShenfenzhengHaomaView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Resident Identity Card Number (居民身份证号码)"} `);
+        ).toBe(`${"Resident Identity Card Number (居民身份证号码)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

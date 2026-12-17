@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="ellada-dematerialised-securities-system-view"
-  ><span class="screen-reader-span">Dematerialised Securities System </span></span
+  ><span class="screen-reader-span">Dematerialised Securities System&nbsp;</span></span
 >
 ```
 

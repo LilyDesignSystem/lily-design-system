@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-kbd",
     standalone: true,
-    template: `<kbd class="kbd {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}<span class="kbd-text" [attr.aria-hidden]="label() ? 'true' : null"><ng-content /></span></kbd>`,
+    template: `<kbd class="kbd {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}<span class="kbd-text" [attr.aria-hidden]="label() ? 'true' : null"><ng-content /></span></kbd>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Kbd {

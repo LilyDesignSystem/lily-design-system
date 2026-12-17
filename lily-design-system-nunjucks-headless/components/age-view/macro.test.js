@@ -10,7 +10,7 @@ describe("age-view", () => {
         });
         const root = document.querySelector("span.age-view");
         expect(root.getAttribute("data-duration")).toBe("P23D");
-        expect(root.textContent).toBe("Age 3 weeks 2 days");
+        expect(root.textContent).toBe("Age\u00a03 weeks 2 days");
         expect(root.hasAttribute("aria-label")).toBe(false);
     });
 });

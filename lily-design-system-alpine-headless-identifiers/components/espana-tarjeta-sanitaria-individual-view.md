@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="espana-tarjeta-sanitaria-individual-view"
-  ><span class="screen-reader-span">TSI </span></span
+  ><span class="screen-reader-span">TSI&nbsp;</span></span
 >
 ```
 

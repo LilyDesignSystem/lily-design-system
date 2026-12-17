@@ -12,8 +12,9 @@ The markup to copy, as the package ships it.
 ```html
 <span class="singapore-national-registration-identity-card-view"
   ><span class="screen-reader-span"
-    >National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)
-  </span></span
+    >National Registration Identity Card Number / Foreign Identification Number
+    (NRIC/FIN)&nbsp;</span
+  ></span
 >
 ```
 

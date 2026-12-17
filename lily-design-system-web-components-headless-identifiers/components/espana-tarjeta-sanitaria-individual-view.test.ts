@@ -43,7 +43,7 @@ describe("EspanaTarjetaSanitariaIndividualView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Tarjeta Sanitaria Individual"} `);
+        ).toBe(`${"Tarjeta Sanitaria Individual"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

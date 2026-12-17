@@ -39,6 +39,6 @@ describe("DurationView", () => {
 
     test("names the value with hidden text when a label is given", () => {
         const root = mount({ value: "4 days", duration: "P4D", label: "Length of stay" });
-        expect(root.textContent).toBe("Length of stay 4 days");
+        expect(root.textContent).toBe("Length of stay\u00a04 days");
     });
 });

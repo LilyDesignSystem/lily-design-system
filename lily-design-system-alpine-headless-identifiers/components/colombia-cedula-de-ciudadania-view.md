@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="colombia-cedula-de-ciudadania-view"
-  ><span class="screen-reader-span">Cedula de Ciudadania Number </span></span
+  ><span class="screen-reader-span">Cedula de Ciudadania Number&nbsp;</span></span
 >
 ```
 

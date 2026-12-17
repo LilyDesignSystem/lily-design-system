@@ -37,7 +37,7 @@ export default function RossiyaSnilsView(props: RossiyaSnilsViewProps) {
             class={`rossiya-snils-view ${p.class}`}
             {...restProps}
         >
-            {p.label ? <span class="screen-reader-span">{`${p.label} `}</span> : null}
+            {p.label ? <span class="screen-reader-span">{`${p.label}\u00a0`}</span> : null}
             {p.value}
         </span>
     );

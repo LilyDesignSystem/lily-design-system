@@ -35,7 +35,7 @@ export abstract class IdentifierView extends HTMLElement {
         if (label) {
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${label} `;
+            hidden.textContent = `${label}\u00a0`;
             span.append(hidden);
         }
         this.#text = document.createTextNode(this.#pending ?? this.getAttribute("value") ?? "");

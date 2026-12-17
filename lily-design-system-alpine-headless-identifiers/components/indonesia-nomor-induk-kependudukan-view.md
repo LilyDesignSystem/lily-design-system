@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="indonesia-nomor-induk-kependudukan-view"
-  ><span class="screen-reader-span">Nomor Induk Kependudukan (NIK) </span></span
+  ><span class="screen-reader-span">Nomor Induk Kependudukan (NIK)&nbsp;</span></span
 >
 ```
 

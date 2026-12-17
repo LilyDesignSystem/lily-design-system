@@ -40,7 +40,7 @@ public class MeasurementSystemViewTests : TestContext
     public void Value_is_the_text_and_children_win()
     {
         var cut = RenderComponent<MeasurementSystemView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
-        Assert.Equal("Score 42", cut.Find(".measurement-system-view").TextContent);
+        Assert.Equal("Score\u00a042", cut.Find(".measurement-system-view").TextContent);
         Assert.Equal("Mine", RenderComponent<MeasurementSystemView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".measurement-system-view").TextContent);
     }
 }

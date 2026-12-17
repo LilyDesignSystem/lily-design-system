@@ -26,7 +26,7 @@ describe("LiechtensteinPassportNumberView", () => {
 
         const el = document.querySelector(".liechtenstein-passport-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Liechtenstein Passport Number"} `,
+            `${"Liechtenstein Passport Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

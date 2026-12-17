@@ -24,7 +24,7 @@ describe("kbd", () => {
         const { document } = render("kbd", { text: "⌘", label: "Command" });
         const kbd = document.querySelector("kbd");
         expect(kbd.hasAttribute("aria-label")).toBe(false);
-        expect(kbd.querySelector(".screen-reader-span").textContent).toBe("Command ");
+        expect(kbd.querySelector(".screen-reader-span").textContent).toBe("Command\u00a0");
         expect(kbd.querySelector(".kbd-text").getAttribute("aria-hidden")).toBe("true");
     });
 

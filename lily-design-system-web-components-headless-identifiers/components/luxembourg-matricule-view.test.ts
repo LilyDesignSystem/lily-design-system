@@ -40,7 +40,7 @@ describe("LuxembourgMatriculeView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Numéro d'Identification Nationale (Matricule)"} `);
+        ).toBe(`${"Numéro d'Identification Nationale (Matricule)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -63,7 +63,7 @@ defineProps<{
         <span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><slot />
     </time>
 </template>

@@ -31,7 +31,7 @@ describe("DurationView", () => {
 
     test("names the value with hidden text when a label is given", () => {
         document.body.innerHTML = `<lily-duration-view value="4 days" duration="P4D" label="Length of stay"></lily-duration-view>`;
-        expect(root().textContent).toBe("Length of stay 4 days");
+        expect(root().textContent).toBe("Length of stay\u00a04 days");
     });
 
     test("what the host was given is not left in its attributes (P48-T2), and it survives being moved", () => {

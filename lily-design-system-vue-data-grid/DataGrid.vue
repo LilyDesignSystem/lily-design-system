@@ -2314,8 +2314,8 @@ function entryById(id: string): Entry | undefined {
                                                                 ).value,
                                                             )!.external && labels.opensInNewTab
                                                         "
-                                                        >{{ " "
-                                                        }}<span class="data-grid-visually-hidden">{{
+                                                        ><span class="data-grid-visually-hidden">{{
+                                                            "\u00a0" +
                                                             labels.opensInNewTab(
                                                                 linkParts(
                                                                     cellFor(

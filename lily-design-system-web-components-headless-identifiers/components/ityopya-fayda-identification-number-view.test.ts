@@ -43,7 +43,7 @@ describe("ItyopyaFaydaIdentificationNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Fayda Identification Number (FIN)"} `);
+        ).toBe(`${"Fayda Identification Number (FIN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

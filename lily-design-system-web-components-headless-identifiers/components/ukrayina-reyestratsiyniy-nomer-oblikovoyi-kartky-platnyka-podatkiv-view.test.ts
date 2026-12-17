@@ -49,7 +49,7 @@ describe("UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivView", () 
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Реєстраційний номер облікової картки платника податків (РНОКПП)"} `);
+        ).toBe(`${"Реєстраційний номер облікової картки платника податків (РНОКПП)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

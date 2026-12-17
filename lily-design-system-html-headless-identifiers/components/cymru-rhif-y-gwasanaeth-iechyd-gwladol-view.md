@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="cymru-rhif-y-gwasanaeth-iechyd-gwladol-view"
-  ><span class="screen-reader-span">National Health Service Number </span></span
+  ><span class="screen-reader-span">National Health Service Number&nbsp;</span></span
 >
 ```
 

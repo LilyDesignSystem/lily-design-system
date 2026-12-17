@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="magyarorszag-taj-szam-view"
-  ><span class="screen-reader-span">Társadalombiztosítási Azonosító Jel (TAJ) </span></span
+  ><span class="screen-reader-span">Társadalombiztosítási Azonosító Jel (TAJ)&nbsp;</span></span
 >
 ```
 

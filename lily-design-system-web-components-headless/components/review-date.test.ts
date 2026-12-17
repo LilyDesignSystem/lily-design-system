@@ -33,7 +33,7 @@ describe("ReviewDate", () => {
 
         const time = host.querySelector("time")!;
         expect(time.hasAttribute("aria-label")).toBe(false);
-        expect(time.querySelector(".screen-reader-span")!.textContent).toBe("Next review ");
+        expect(time.querySelector(".screen-reader-span")!.textContent).toBe("Next review\u00a0");
     });
 
     test("sets the datetime attribute for machine readability", () => {
@@ -49,7 +49,7 @@ describe("ReviewDate", () => {
             '<lily-review-date label="Next review" datetime="2025-06-15">June 15, 2025</lily-review-date>',
         );
 
-        expect(host.querySelector("time")!.textContent).toBe("Next review June 15, 2025");
+        expect(host.querySelector("time")!.textContent).toBe("Next review\u00a0June 15, 2025");
     });
 
     test("passes through rest attributes onto the time element", () => {
@@ -77,7 +77,7 @@ describe("ReviewDate", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("time.review-date")).toBe(span);
         expect(span.getAttribute("datetime")).toBe("2027-06-01");
-        expect(span.textContent).toBe("Next review 1 June 2027");
+        expect(span.textContent).toBe("Next review\u00a01 June 2027");
         el.removeAttribute("label");
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(span.textContent).toBe("1 June 2027");

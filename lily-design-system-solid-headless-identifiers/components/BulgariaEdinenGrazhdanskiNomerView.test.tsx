@@ -36,7 +36,7 @@ describe("BulgariaEdinenGrazhdanskiNomerView", () => {
 
         const el = document.querySelector(".bulgaria-edinen-grazhdanski-nomer-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Uniform Civil Number"} `,
+            `${"Uniform Civil Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

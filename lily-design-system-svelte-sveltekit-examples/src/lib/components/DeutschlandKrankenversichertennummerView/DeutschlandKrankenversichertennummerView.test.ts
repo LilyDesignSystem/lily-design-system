@@ -32,7 +32,7 @@ describe("DeutschlandKrankenversichertennummerView", () => {
             ".deutschland-krankenversichertennummer-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Health Insurance Number"} `,
+            `${"Health Insurance Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

@@ -40,7 +40,7 @@ describe("PortugalPassaporteView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Passaporte"} `);
+        ).toBe(`${"Passaporte"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

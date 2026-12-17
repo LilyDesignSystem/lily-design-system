@@ -36,7 +36,7 @@ describe("CanadaSocialInsuranceNumberView", () => {
 
         const el = document.querySelector(".canada-social-insurance-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Social Insurance Number (SIN)"} `,
+            `${"Social Insurance Number (SIN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

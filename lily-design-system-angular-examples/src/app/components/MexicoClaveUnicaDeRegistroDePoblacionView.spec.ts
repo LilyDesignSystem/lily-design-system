@@ -31,7 +31,7 @@ describe("MexicoClaveUnicaDeRegistroDePoblacionView", () => {
         const el = fixture.nativeElement.querySelector(
             "span.mexico-clave-unica-de-registro-de-poblacion-view",
         );
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Hello"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Hello"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 

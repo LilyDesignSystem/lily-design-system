@@ -36,7 +36,7 @@ describe("NihonKojinBangoView", () => {
 
         const el = document.querySelector(".nihon-kojin-bango-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Individual Number / My Number (マイナンバー)"} `,
+            `${"Individual Number / My Number (マイナンバー)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

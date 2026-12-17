@@ -38,7 +38,7 @@ describe("SingaporeNationalRegistrationIdentityCardView", () => {
             ".singapore-national-registration-identity-card-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Singapore National Registration Identity Card"} `,
+            `${"Singapore National Registration Identity Card"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

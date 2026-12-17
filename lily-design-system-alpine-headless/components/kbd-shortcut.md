@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <kbd class="kbd-shortcut"
-  ><span class="screen-reader-span">Control K </span
+  ><span class="screen-reader-span">Control K&nbsp;</span
   ><kbd
     class="kbd-shortcut-key"
     aria-hidden="true"

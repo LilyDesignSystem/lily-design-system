@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="hanguk-jumin-deungnok-beonho-view"
-  ><span class="screen-reader-span">Resident Registration Number (주민등록번호) </span></span
+  ><span class="screen-reader-span">Resident Registration Number (주민등록번호)&nbsp;</span></span
 >
 ```
 

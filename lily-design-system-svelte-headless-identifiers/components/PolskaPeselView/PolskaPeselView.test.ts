@@ -25,7 +25,7 @@ describe("PolskaPeselView", () => {
         render(Subject, { props: { label: "PESEL" } });
 
         const el = document.querySelector(".polska-pesel-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"PESEL"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"PESEL"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });
