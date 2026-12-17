@@ -1,0 +1,201 @@
+/* Example-layer styles for the review and list compositions (tasks.md P96-T18, P96-T25): RecordComparison,
+   UnsavedChanges, ChangeSummary, LoadingList and RecordTable. The reference themes are not changed: every value here is a
+   theme token (--lily-*, --color-*), so each of the 74 themes colours them. Mobile first: the base rules are the narrow
+   layout and a container query adds the wide one (AGENTS/responsive.md).
+
+   The shared pieces the Roadmaps tracker asks for ("reusable surface, divider, text and placeholder styles") are the
+   four blocks marked Surface, Divider, Label and value, and Placeholder; they are candidates for a shared theme section. */
+
+/* --- Surface: a bordered panel on the base surface ------------------------------------------------------------------ */
+:where(.diff-side, .unsaved-changes, .record-table-card, .loading-list-placeholder) {
+  background: var(--lily-surface);
+  border: 1px solid var(--lily-border);
+  border-radius: var(--lily-radius-md);
+  padding: var(--lily-space-sm) var(--lily-space-md);
+}
+
+/* --- Divider: a rule between rows ------------------------------------------------------------------------------------ */
+:where(
+  .change-summary-item + .change-summary-item,
+  .record-comparison-field + .record-comparison-field
+) {
+  border-block-start: 1px solid var(--lily-border);
+  padding-block-start: var(--lily-space-md);
+}
+
+/* --- Label and value: shared by SummaryList rows and ChangeSummary lines --------------------------------------------- */
+:where(.summary-list-item > dt, .change-summary-name, .diff-side-label, .record-table-card dt) {
+  font-weight: 600;
+}
+:where(.summary-list-item > dd, .change-summary-change, .diff-side-value, .record-table-card dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+:where(.change-summary-change, .record-table-card dd) {
+  display: block;
+}
+/* A long address keeps the lines it was written in. */
+:where(.summary-list address) {
+  font-style: normal;
+  white-space: pre-line;
+}
+:where(.summary-list-item-actions, .change-summary-action) {
+  justify-self: end;
+}
+
+/* --- Placeholder: a skeleton block, one per line of the item it stands for ------------------------------------------- */
+:where(.loading-list-placeholder .skeleton) {
+  block-size: 1rem;
+  margin-block-end: var(--lily-space-sm);
+}
+:where(.loading-list-placeholder .skeleton[data-shape="stripe"]) {
+  block-size: 0.5rem;
+}
+:where(.loading-list-placeholder .skeleton[data-shape="title"]) {
+  block-size: 1.5rem;
+  inline-size: 70%;
+}
+:where(.loading-list-placeholder .skeleton[data-shape="meta"]) {
+  inline-size: 40%;
+}
+
+/* --- RecordComparison: two sides of each field, stacked until there is room for both --------------------------------- */
+.record-comparison {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--lily-space-md);
+}
+.record-comparison-field {
+  display: grid;
+  gap: var(--lily-space-sm);
+}
+.record-comparison-field-name {
+  margin: 0;
+}
+/* The themes draw .diff as two columns; here a field is one column until its container is 36rem wide. The DOM order is
+   label, value, label, value, so a stacked side keeps its source above its value. */
+.record-comparison .diff {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 36rem) {
+  .record-comparison .diff {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.diff-side {
+  margin: 0;
+}
+.diff-side-value {
+  white-space: pre-line;
+}
+.diff-side-value ul {
+  margin: 0;
+  padding-inline-start: var(--lily-space-md);
+  white-space: normal;
+}
+/* The chosen side gets a stronger border as well as its checked radio, so the choice is never colour alone. */
+.diff-side:has(input:checked) {
+  border-color: var(--lily-border-strong);
+  border-width: 2px;
+}
+.diff-side-label label {
+  display: inline-flex;
+  gap: var(--lily-space-sm);
+  align-items: center;
+}
+
+/* --- UnsavedChanges: a labelled region with one status line and the caller's buttons --------------------------------- */
+.unsaved-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-sm) var(--lily-space-md);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: var(--lily-space-md);
+}
+.unsaved-changes-message {
+  margin: 0;
+}
+.unsaved-changes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-sm);
+}
+
+/* --- ChangeSummary: one line per named change ------------------------------------------------------------------------ */
+.change-summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--lily-space-md);
+}
+.change-summary-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--lily-space-md);
+}
+.change-summary-item > :not(.change-summary-action) {
+  grid-column: 1;
+}
+.change-summary-action {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* --- LoadingList: the caller's column count; placeholders and loaded items share one grid ----------------------------- */
+.loading-list-items,
+.loading-list-placeholders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--lily-space-md);
+  grid-template-columns: minmax(0, 1fr);
+}
+.loading-list {
+  container-type: inline-size;
+}
+@container (min-width: 36rem) {
+  .loading-list[data-columns="2"] :is(.loading-list-items, .loading-list-placeholders),
+  .loading-list[data-columns="3"] :is(.loading-list-items, .loading-list-placeholders) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 54rem) {
+  .loading-list[data-columns="3"] :is(.loading-list-items, .loading-list-placeholders) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- RecordTable: cards on a narrow container, the table once there is room ------------------------------------------- */
+.record-table {
+  container-type: inline-size;
+}
+.record-table > .table {
+  display: none;
+}
+.record-table-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--lily-space-md);
+}
+.record-table-card dl {
+  margin: 0;
+  display: grid;
+  gap: var(--lily-space-xs);
+}
+.record-table-card h3 {
+  margin-block: 0 var(--lily-space-sm);
+}
+@container (min-width: 40rem) {
+  .record-table > .table {
+    display: table;
+    inline-size: 100%;
+  }
+  .record-table-cards {
+    display: none;
+  }
+}

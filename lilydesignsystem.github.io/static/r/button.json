@@ -59,6 +59,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html"
     },
     {
+      "title": "Button: a bar of unsaved changes, saving, failure and retry",
+      "path": "recipes/button/unsaved-changes.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/unsaved-changes.html"
+    },
+    {
       "title": "Card: the whole card as one link",
       "path": "recipes/card/whole-card-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"
@@ -67,6 +72,11 @@
       "title": "Check list: searchable, with ticks a search cannot lose",
       "path": "recipes/check-list/searchable-checklist.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
+    },
+    {
+      "title": "Collection list: a single-link card beside an item with its own actions",
+      "path": "recipes/collection-list/independent-actions.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html"
     },
     {
       "title": "Document list: the files an agent reply changed",
@@ -82,6 +92,11 @@
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"
+    },
+    {
+      "title": "Skeleton: a loading list with one status message, then cards or an empty state",
+      "path": "recipes/skeleton/loading-list.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html"
     },
     {
       "title": "Tool call: ask before acting",

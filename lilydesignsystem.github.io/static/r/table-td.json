@@ -38,5 +38,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/table-td/",
   "markdown": "https://lilydesignsystem.com/components/table-td.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table-td/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table-td/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Table: a row on a wide screen, a card on a narrow one",
+      "path": "recipes/table/narrow-cards.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html"
+    }
+  ]
 }

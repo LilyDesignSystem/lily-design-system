@@ -299,6 +299,30 @@
                 "A select for a short team, a combobox for everyone, two people with one name told apart",
         },
         {
+            href: "/record-comparison",
+            title: "Compare Two Versions of a Record",
+            description:
+                "Two labelled values per field and a choice, stacked on a narrow screen, empty, Welsh and listed values",
+        },
+        {
+            href: "/unsaved-changes",
+            title: "A Bar of Unsaved Changes",
+            description:
+                "A labelled region, not a toolbar: saving, failure and retry said once, focus kept on the button",
+        },
+        {
+            href: "/change-summary",
+            title: "A Summary List and a Change Summary",
+            description:
+                "Terms and values with their own actions, and a list of named changes: added, removed and reordered",
+        },
+        {
+            href: "/lists-and-loading",
+            title: "Lists and Loading",
+            description:
+                "Skeletons and an empty state with one status message, single-link cards, a table row and its card",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",

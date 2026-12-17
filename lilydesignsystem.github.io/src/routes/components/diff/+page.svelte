@@ -97,5 +97,9 @@
       <li><code>children</code>: slot (required) -- two child elements representing the items to compare</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html">Diff: compare two versions of a record and choose a value</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

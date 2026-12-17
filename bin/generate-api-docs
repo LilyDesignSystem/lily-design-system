@@ -93,6 +93,16 @@ def md_section(md):
     return "\n".join(out)
 
 
+# The metadata header a recipe may carry (tasks.md P96-T19), in the order the site shows it, with its label there.
+RECIPE_METADATA = {
+    "built-against": "Built against",
+    "imports": "Public imports",
+    "theme-groups": "Minimum theme groups",
+    "keyboard-tests": "Keyboard tests",
+    "extensions": "Suggested extensions (not released props)",
+}
+
+
 def all_recipes():
     """Every recipe in recipes/*/*.html, in path order: title, path, url, components, tags and its markup (tasks.md
     P22-T27). bin/check-recipes keeps the front matter sound; a missing recipes/ means none."""
@@ -118,7 +128,14 @@ def all_recipes():
             if not title or not comps:
                 continue
             path = f"recipes/{folder}/{name}"
+
+            def flow(key):
+                found = re.search(rf"^{key}:\s*\[(.*?)\]", front, re.M)
+                return [v.strip().strip('"') for v in found.group(1).split(",") if v.strip()] if found else []
+
             out.append({
+                # The metadata header (tasks.md P96-T19); bin/check-recipes keeps it whole and real.
+                "meta": {key: flow(key) for key in RECIPE_METADATA},
                 "title": title.group(1), "path": path, "url": f"{REPO_URL}/{path}",
                 "components": [c.strip() for c in comps.group(1).split(",") if c.strip()],
                 "tags": [t.strip() for t in (tags.group(1) if tags else "").split(",") if t.strip()],
@@ -310,13 +327,27 @@ def recipes_index(mode):
         return 0
     def svelte_text(t):
         return html.escape(t).replace("{", "&#123;").replace("}", "&#125;")
+    def meta_value(key, value):
+        if key == "keyboard-tests":
+            return f'<a href="{REPO_URL}/{value}"><code>{svelte_text(value)}</code></a>'
+        return f"<code>{svelte_text(value)}</code>" if key != "extensions" else svelte_text(value)
+
     items = []
     for r in ALL_RECIPES:
         uses = ", ".join(f'<a href="/components/{c}/">{c}</a>' for c in r["components"])
+        meta = "".join(
+            f"""
+            <dt>{label}</dt>
+            <dd>{", ".join(meta_value(key, v) for v in r["meta"][key])}</dd>"""
+            for key, label in RECIPE_METADATA.items() if r["meta"].get(key))
+        if meta:
+            meta = f"""
+        <dl class="recipe-metadata">{meta}
+        </dl>"""
         anchor_id = r["path"][len("recipes/"):-len(".html")].replace("/", "-")
         items.append(f"""    <article class="recipe" aria-labelledby="{anchor_id}">
         <h2 id="{anchor_id}">{svelte_text(r["title"])}</h2>
-        <p>Uses {uses}. Tags: {svelte_text(", ".join(r["tags"]))}. <a href="{r["url"]}">Source</a>.</p>
+        <p>Uses {uses}. Tags: {svelte_text(", ".join(r["tags"]))}. <a href="{r["url"]}">Source</a>.</p>{meta}
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="{svelte_text(r["title"])} markup"><code>{svelte_text(r["markup"])}</code></pre>
@@ -349,8 +380,13 @@ def recipes_index(mode):
           "Replace the placeholder words with your own. Generated from the repository's `recipes/` directory.", ""]
     for r in ALL_RECIPES:
         uses = ", ".join(f"[{c}]({SITE_URL}/components/{c}/)" for c in r["components"])
-        md += [f"## {r['title']}", "", f"Uses {uses}. Tags: {', '.join(r['tags'])}. [Source]({r['url']}).", "",
-               "```html", r["markup"].rstrip("\n"), "```", ""]
+        md += [f"## {r['title']}", "", f"Uses {uses}. Tags: {', '.join(r['tags'])}. [Source]({r['url']}).", ""]
+        meta = [f"- {label}: " + ", ".join(f"[`{v}`]({REPO_URL}/{v})" if key == "keyboard-tests" else
+                                           (v if key == "extensions" else f"`{v}`") for v in r["meta"][key])
+                for key, label in RECIPE_METADATA.items() if r["meta"].get(key)]
+        if meta:
+            md += meta + [""]
+        md += ["```html", r["markup"].rstrip("\n"), "```", ""]
     wanted = {
         os.path.join(os.path.dirname(SITE), "recipes", "+page.svelte"): page,
         os.path.join(TOP, "lilydesignsystem.github.io", "static", "recipes.md"): "\n".join(md),

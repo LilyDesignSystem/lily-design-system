@@ -48,6 +48,11 @@
       "title": "Line chart: step through the points on the table",
       "path": "recipes/line-chart/points-on-the-table.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html"
+    },
+    {
+      "title": "Table: a row on a wide screen, a card on a narrow one",
+      "path": "recipes/table/narrow-cards.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html"
     }
   ]
 }

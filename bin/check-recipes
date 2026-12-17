@@ -15,10 +15,19 @@ beyond realistic placeholder content (spec/lessons/coss-ui item 1). This check f
   * an id named by for, aria-labelledby, aria-describedby, aria-errormessage, aria-controls or href="#…"
     does not exist, or an id is used twice;
   * aria-describedby names an element that is hidden: a hidden description is still read out, so an error
-    message is linked only once it is shown.
+    message is linked only once it is shown;
+  * the metadata header (tasks.md P96-T19) is half there: a recipe that has any of built-against, imports,
+    theme-groups and keyboard-tests has all four, and then
+      - each built-against entry is name@x.y.z for a package in this repository, no newer than its version here;
+      - each import is a catalog component's PascalCase name (the public export in every catalog);
+      - each theme group is a section heading of the reference theme, themes/light.css ("Summary list" names
+        "Summary list (three-column key/value/action grid)");
+      - each keyboard test is a file in the repository.
+    extensions (suggested extensions, not released props) is free text and optional.
 
 Usage: bin/check-recipes   (in bin/test)
 """
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -26,7 +35,40 @@ from pathlib import Path
 
 top = Path(__file__).resolve().parent.parent
 recipes = top / "recipes"
-slugs = {line.split("\t", 1)[0] for line in (top / "components.tsv").read_text().splitlines()[1:] if line}
+rows = [line.split("\t") for line in (top / "components.tsv").read_text().splitlines()[1:] if line]
+slugs = {row[0] for row in rows}
+pascal = {row[1] for row in rows if len(row) > 1}
+METADATA = ("built-against", "imports", "theme-groups", "keyboard-tests")
+
+
+def theme_groups():
+    """The section headings of the reference theme: '/* --- Name --- */', ' * Name — shared verbatim' and '/* Name — …'."""
+    text = (top / "themes" / "light.css").read_text()
+    heads = {m.rstrip(" -").split(" — ")[0].strip() for m in re.findall(r"/\*\s*-{3}\s*(.+?)\*/", text)}
+    heads |= {m.strip() for m in re.findall(r"(?m)^\s*\*\s+(.+?) — shared verbatim", text)}
+    heads |= {m.strip() for m in re.findall(r"/\*\s*([A-Z][^—*\n]*?)\s+—", text)}
+    return heads
+
+
+def packages():
+    """Every package.json name in the repository's top-level packages, with its version."""
+    found = {}
+    for path in top.glob("*/package.json"):
+        try:
+            data = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if data.get("name") and data.get("version"):
+            found[data["name"]] = data["version"]
+    return found
+
+
+def semver(v):
+    return tuple(int(p) for p in v.split("-")[0].split("."))
+
+
+HEADS = theme_groups()
+PACKAGES = packages()
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 REFS = ("aria-labelledby", "aria-describedby", "aria-errormessage", "aria-controls")
 errors = []
@@ -49,13 +91,40 @@ def front_matter(text, where):
         key, _, value = line.partition(":")
         value = value.strip()
         if value.startswith("[") and value.endswith("]"):
-            fields[key.strip()] = [v.strip() for v in value[1:-1].split(",") if v.strip()]
+            fields[key.strip()] = [v.strip().strip('"') for v in value[1:-1].split(",") if v.strip()]
         else:
             fields[key.strip()] = value.strip('"')
     for key in ("title", "components", "tags"):
         if not fields.get(key):
             errors.append(f"{where}: front matter needs a non-empty {key}")
     return fields, text[m.end():]
+
+
+def check_metadata(fields, where):
+    """The metadata header (tasks.md P96-T19): all four keys or none, and each value real."""
+    present = [key for key in METADATA if key in fields]
+    if not present:
+        return
+    for key in METADATA:
+        if not fields.get(key):
+            errors.append(f"{where}: has {', '.join(present)} but no {key}: the metadata header is all four or none")
+    for entry in fields.get("built-against") or []:
+        name, _, version = entry.rpartition("@")
+        if not name or not re.fullmatch(r"\d+\.\d+\.\d+(-[\w.]+)?", version):
+            errors.append(f"{where}: built-against {entry} is not name@x.y.z")
+        elif name not in PACKAGES:
+            errors.append(f"{where}: built-against {entry} names no package in this repository")
+        elif semver(version) > semver(PACKAGES[name]):
+            errors.append(f"{where}: built-against {entry} is newer than {name} {PACKAGES[name]} here")
+    for name in fields.get("imports") or []:
+        if name not in pascal:
+            errors.append(f"{where}: imports {name}, which is not a catalog component's PascalCase name")
+    for group in fields.get("theme-groups") or []:
+        if not any(head == group or head.startswith(group + " ") for head in HEADS):
+            errors.append(f"{where}: theme-groups {group} is not a section heading of themes/light.css")
+    for test in fields.get("keyboard-tests") or []:
+        if not (top / test).is_file():
+            errors.append(f"{where}: keyboard-tests {test} does not exist")
 
 
 class Recipe(HTMLParser):
@@ -94,6 +163,7 @@ def check(path):
             errors.append(f"{where}: components lists {slug}, which is not a catalog slug")
     if owner not in listed:
         errors.append(f"{where}: components does not list {owner}, the recipe's own component")
+    check_metadata(fields, where)
 
     parser = Recipe()
     parser.feed(body)

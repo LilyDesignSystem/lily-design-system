@@ -35,6 +35,42 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 </div>
 ```
 
+## Button: a bar of unsaved changes, saving, failure and retry
+
+Uses [button](https://lilydesignsystem.com/components/button/). Tags: save, publish, pending, region, status, retry. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/unsaved-changes.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Button`
+- Minimum theme groups: `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/unsaved-changes.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/unsaved-changes.spec.ts)
+- Suggested extensions (not released props): a sticky position with --lily-fixed-bar-block-end set
+
+```html
+<!-- A bar of unsaved changes (tasks.md P96-T18, from the Roadmaps tracker's "UnsavedChangesBar"). A labelled region
+     (section with aria-label), not ActionBar: ActionBar is a toolbar for bulk actions on a selection, one Tab stop with
+     the arrow keys between its buttons. Here Publish and Discard are each a Tab stop. Only the message is live
+     (role="status"), so "Publishing…", "Could not publish" and "All changes published" are each said once, and the bar is
+     not announced again. A busy button keeps focus: aria-disabled and aria-busy, never the native disabled, and a second
+     press is refused (Button's disabled with disabledFocusable). Host provides: the count in its own words and plural
+     forms, the message and which actions are safe. Emits: the buttons' clicks. Svelte: the UnsavedChanges composition and
+     the /unsaved-changes example. -->
+<section aria-label="Unsaved changes">
+  <p role="status">Could not publish. Your 3 changes are kept. Try again.</p>
+  <button
+    class="button"
+    type="button"
+  >
+    Publish changes
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Discard changes
+  </button>
+</section>
+```
+
 ## Card: the whole card as one link
 
 Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lilydesignsystem.com/components/button/). Tags: card, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html).
@@ -251,6 +287,58 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
+## Collection list: a single-link card beside an item with its own actions
+
+Uses [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [card](https://lilydesignsystem.com/components/card/), [button](https://lilydesignsystem.com/components/button/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: list, card, link, actions, targets. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `CollectionList`, `CollectionListItem`, `Card`, `Button`, `ScreenReaderSpan`
+- Minimum theme groups: `Whole-card link`, `Icon / collection / document lists`, `Screen-reader-only`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts)
+- Suggested extensions (not released props): a whole-item link when an item has no actions
+
+```html
+<!-- Two kinds of list entry side by side (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). The card
+     is one target: its heading link carries data-lily-card-link and the themes stretch it over the card. The item has
+     its own actions, so its title is an ordinary link and the rest of it is not a link: clicking its text does nothing,
+     and Edit and Move are separate Tab stops after the title, each ending with the item's name in a screen-reader-span.
+     Host provides: the items, their links and which actions each allows. Emits: the buttons' clicks. Svelte: the
+     /lists-and-loading example. -->
+<ul
+  class="collection-list"
+  aria-label="Roadmaps"
+>
+  <li class="collection-list-item">
+    <div class="card">
+      <h3>
+        <a
+          href="/roadmaps/rm-103"
+          data-lily-card-link
+          >Child health</a
+        >
+      </h3>
+      <p>Health visiting and school nursing records in one place.</p>
+    </div>
+  </li>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading"><a href="/roadmaps/rm-104">Dental services</a></h3>
+    <p class="collection-list-item-description">Routine check-ups booked online.</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Edit<span class="screen-reader-span"> Dental services</span>
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Move<span class="screen-reader-span"> Dental services</span>
+    </button>
+  </li>
+</ul>
+```
+
 ## Collection list: each item as one link
 
 Uses [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [tag](https://lilydesignsystem.com/components/tag/). Tags: list, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html).
@@ -370,6 +458,100 @@ Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-
     </div>
   </div>
   <p role="status">Searching symbols</p>
+</div>
+```
+
+## Diff: compare two versions of a record and choose a value
+
+Uses [diff](https://lilydesignsystem.com/components/diff/). Tags: review, conflict, compare, choice, welsh. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Diff`
+- Minimum theme groups: `Diff`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts)
+- Suggested extensions (not released props): a choose-all-from-one-source button
+
+```html
+<!-- Two versions of a record, one Diff per field (tasks.md P96-T18, from the Roadmaps tracker's "RecordComparison").
+     Each side is a dl: its source, then its value, so when the consumer's CSS stacks the sides in a narrow container
+     each value stays under its source's name, and the reading order is label, value, label, value. The field's heading
+     names its Diff. Each radio is named by its source and the field (aria-labelledby, so no words are joined) and
+     described by its value; the two radios share a name, so Tab reaches the field and the arrow keys choose. An empty
+     value says so in your words. Welsh text keeps lang="cy". A resize changes only CSS, so a choice and focus survive it.
+     Host provides: the fields, both values, the source names, the empty words and the stored choices. Emits: a change
+     event from the radio; version checks and merge rules stay in the app. Svelte: the RecordComparison composition and
+     the /record-comparison example. -->
+<h3 id="field-title-name">Title</h3>
+<div
+  class="diff"
+  role="group"
+  aria-labelledby="field-title-name"
+>
+  <dl class="diff-side">
+    <dt class="diff-side-label">
+      <label
+        ><input
+          type="radio"
+          name="field-title"
+          value="mine"
+          aria-labelledby="field-title-mine field-title-name"
+          aria-describedby="field-title-mine-value"
+        />
+        <span id="field-title-mine">Your version</span></label
+      >
+    </dt>
+    <dd
+      class="diff-side-value"
+      id="field-title-mine-value"
+    >
+      Online repeat prescriptions
+    </dd>
+  </dl>
+  <dl class="diff-side">
+    <dt class="diff-side-label">
+      <label
+        ><input
+          type="radio"
+          name="field-title"
+          value="theirs"
+          aria-labelledby="field-title-theirs field-title-name"
+          aria-describedby="field-title-theirs-value"
+        />
+        <span id="field-title-theirs">Published version</span></label
+      >
+    </dt>
+    <dd
+      class="diff-side-value"
+      id="field-title-theirs-value"
+    >
+      Repeat prescriptions online
+    </dd>
+  </dl>
+</div>
+<h3 id="field-summary-name">Summary in Welsh</h3>
+<div
+  class="diff"
+  role="group"
+  aria-labelledby="field-summary-name"
+>
+  <dl class="diff-side">
+    <dt class="diff-side-label">Your version</dt>
+    <dd
+      class="diff-side-value"
+      lang="cy"
+    >
+      Bydd cleifion yn gallu archebu presgripsiynau amlroddadwy drwy Ap GIG Cymru.
+    </dd>
+  </dl>
+  <dl class="diff-side">
+    <dt class="diff-side-label">Published version</dt>
+    <dd
+      class="diff-side-value"
+      data-empty
+    >
+      <i>No value</i>
+    </dd>
+  </dl>
 </div>
 ```
 
@@ -1277,6 +1459,92 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
 </fieldset>
 ```
 
+## Skeleton: a loading list with one status message, then cards or an empty state
+
+Uses [skeleton](https://lilydesignsystem.com/components/skeleton/), [empty-state](https://lilydesignsystem.com/components/empty-state/), [card](https://lilydesignsystem.com/components/card/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/), [button](https://lilydesignsystem.com/components/button/). Tags: loading, list, empty, status, cards, grid. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Skeleton`, `EmptyState`, `Card`, `ScreenReaderSpan`, `Button`
+- Minimum theme groups: `Skeleton`, `Screen-reader-only`, `Whole-card link`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts)
+- Suggested extensions (not released props): a retry state with its own words
+
+```html
+<!-- A list while it loads (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). One live region for the
+     whole list, kept in the DOM in every state, says "Loading roadmaps.", then "3 roadmaps loaded." or "There are no
+     roadmaps yet." once each. The placeholders are aria-hidden, so a screen reader hears the status, not a list of
+     blanks. No aria-busy round the status: some screen readers hold back a live region inside a busy one. The number of
+     placeholders, the column count (data-columns, for your CSS) and the empty state's heading, text and action are yours;
+     the loaded cards use the same grid. Host provides: the loading flag, the items, the counts' words. Emits: the empty
+     state's action. Svelte: the LoadingList composition and the /lists-and-loading example. -->
+<div
+  data-state="loading"
+  data-columns="3"
+>
+  <span
+    class="screen-reader-span"
+    role="status"
+    >Loading roadmaps.</span
+  >
+  <ul aria-hidden="true">
+    <li>
+      <div
+        class="skeleton"
+        aria-hidden="true"
+        aria-busy="true"
+        data-shape="title"
+      ></div>
+      <div
+        class="skeleton"
+        aria-hidden="true"
+        aria-busy="true"
+        data-shape="line"
+      ></div>
+    </li>
+    <li>
+      <div
+        class="skeleton"
+        aria-hidden="true"
+        aria-busy="true"
+        data-shape="title"
+      ></div>
+      <div
+        class="skeleton"
+        aria-hidden="true"
+        aria-busy="true"
+        data-shape="line"
+      ></div>
+    </li>
+  </ul>
+</div>
+<!-- Once loaded: the same status line says "3 roadmaps loaded.", and each item is a single-link card. -->
+<ul aria-label="Roadmaps">
+  <li>
+    <div class="card">
+      <h3>
+        <a
+          href="/roadmaps/rm-101"
+          data-lily-card-link
+          >Cancer services</a
+        >
+      </h3>
+      <p>Faster diagnosis and treatment pathways.</p>
+    </div>
+  </li>
+</ul>
+<!-- Or, with no items: the status line says "There are no roadmaps yet." and the empty state is not live. -->
+<div class="empty-state">
+  <h3>There are no roadmaps yet</h3>
+  <p>Roadmaps you create or are invited to appear here.</p>
+  <button
+    class="button"
+    type="button"
+  >
+    Create a roadmap
+  </button>
+</div>
+```
+
 ## Skip link: to the main content
 
 Uses [skip-link](https://lilydesignsystem.com/components/skip-link/). Tags: navigation, keyboard, bypass-blocks. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html).
@@ -1409,6 +1677,120 @@ Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [s
   role="status"
   aria-live="polite"
 ></p>
+```
+
+## Summary list: terms with actions, and a summary of named changes
+
+Uses [summary-list](https://lilydesignsystem.com/components/summary-list/), [summary-list-item](https://lilydesignsystem.com/components/summary-list-item/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: review, publish, changes, summary, actions, address. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `SummaryList`, `SummaryListItem`, `ScreenReaderSpan`
+- Minimum theme groups: `Summary list`, `Screen-reader-only`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/change-summary.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/change-summary.spec.ts)
+- Suggested extensions (not released props): an undo action per change
+
+```html
+<!-- A summary list and a change summary (tasks.md P96-T18, from the Roadmaps tracker's "SummaryList and ChangeSummary").
+     A summary list is for terms and values that belong together; each action sits in its own row's third cell and ends
+     with what it changes, in a screen-reader-span. A long address keeps its lines (br). The change summary is an ordered
+     list in the page's order: each line names the thing, then says what happened to it in words, so an addition, a
+     removal and a reorder never rest on colour (data-change is for decoration). Both share one set of label, value and
+     action styles. Host provides: the order, the translated names and what each change means. Emits: nothing; the
+     actions are links. Svelte: the ChangeSummary composition and the /change-summary example. -->
+<dl
+  class="summary-list"
+  aria-label="Your invitation"
+>
+  <div class="summary-list-item">
+    <dt>Address</dt>
+    <dd>
+      <address>
+        Tŷ Glan-yr-Afon, 21 Cowbridge Road East<br />Caerdydd / Cardiff<br />CF11 9AD
+      </address>
+    </dd>
+    <dd class="summary-list-item-actions">
+      <a href="/invitation/address">Change<span class="screen-reader-span"> address</span></a>
+    </dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Role</dt>
+    <dd>Editor: can change and publish roadmaps</dd>
+  </div>
+</dl>
+<ol aria-label="What changes when you publish">
+  <li data-change="moved">
+    <span>Now</span> <span>Order changed: Eye care moved from 3rd to 1st</span>
+  </li>
+  <li data-change="removed">
+    <span>Dental services</span> <span>Removed</span>
+    <a href="/review/rm-104">Review<span class="screen-reader-span"> Dental services</span></a>
+  </li>
+  <li data-change="added"><span>Community pharmacy prescribing</span> <span>Added</span></li>
+</ol>
+```
+
+## Table: a row on a wide screen, a card on a narrow one
+
+Uses [table](https://lilydesignsystem.com/components/table/), [table-head](https://lilydesignsystem.com/components/table-head/), [table-body](https://lilydesignsystem.com/components/table-body/), [table-row](https://lilydesignsystem.com/components/table-row/), [table-th](https://lilydesignsystem.com/components/table-th/), [table-td](https://lilydesignsystem.com/components/table-td/). Tags: table, responsive, cards, container-query, list. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Table`, `TableHead`, `TableBody`, `TableRow`, `TableTH`, `TableTD`
+- Minimum theme groups: `Header cells`, `Body cells`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts)
+- Suggested extensions (not released props): a sort control in the column headers
+
+```html
+<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Render both and
+     let your CSS show one with a container query: display: none on the other takes it out of the accessibility tree
+     too. Restyling one table with display: block loses its table semantics in some browsers, so the table stays a
+     table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
+     each value keeps its column's name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
+     nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. -->
+<div>
+  <table
+    class="table"
+    aria-label="Roadmap leads"
+  >
+    <thead class="table-head">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Roadmap
+        </th>
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Lead
+        </th>
+      </tr>
+    </thead>
+    <tbody class="table-body">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="row"
+        >
+          <a href="/roadmaps/rm-101">Cancer services</a>
+        </th>
+        <td class="table-td">Alys Morgan</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul aria-label="Roadmap leads">
+    <li>
+      <h3><a href="/roadmaps/rm-101">Cancer services</a></h3>
+      <dl>
+        <div>
+          <dt>Lead</dt>
+          <dd>Alys Morgan</dd>
+        </div>
+      </dl>
+    </li>
+  </ul>
+</div>
 ```
 
 ## Tool call: ask before acting

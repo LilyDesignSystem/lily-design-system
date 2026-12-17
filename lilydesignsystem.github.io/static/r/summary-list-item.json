@@ -37,5 +37,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/summary-list-item/",
   "markdown": "https://lilydesignsystem.com/components/summary-list-item.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/summary-list-item/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/summary-list-item/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Summary list: terms with actions, and a summary of named changes",
+      "path": "recipes/summary-list/change-summary.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html"
+    }
+  ]
 }

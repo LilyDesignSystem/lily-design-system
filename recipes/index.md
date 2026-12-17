@@ -33,6 +33,33 @@ tags: [form, required]
   out.
 - `bin/check-recipes` (in `bin/test`) enforces all of these.
 
+## Metadata header
+
+So that a developer or a coding assistant can adapt a tested recipe without copying private selectors or inventing an
+API (tasks.md P96-T19, from the Roadmaps tracker's "How to make the examples useful to teams and coding assistants"), a
+recipe may carry four more front-matter keys. A recipe that has one has all four; every recipe added since P96-T19 has
+them.
+
+```yaml
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Diff]
+theme-groups: [Diff]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts]
+extensions: [a choose-all-from-one-source button]
+```
+
+- `built-against`: the package versions the recipe and its tests were last run against, `name@x.y.z`.
+- `imports`: the public imports it needs, as catalog PascalCase names (the same export in every catalog).
+- `theme-groups`: the smallest set of theme sections that styles it, by their heading in `themes/light.css`
+  (`Summary list`, `Whole-card link`, `Screen-reader-only`).
+- `keyboard-tests`: the browser tests that check its keyboard and screen-reader behaviour.
+- `extensions` (optional): suggested extensions, which are ideas, not released props.
+
+The expected HTML is the recipe's markup. Its opening comment says which data the host provides and which events it
+emits. `bin/check-recipes` fails a header that is half there, a package that is not in the repository or is newer
+than here, an import that is not a catalog component, a theme group that is not a section heading, or a test file that
+does not exist. The site's `/recipes/` page shows the header above each recipe.
+
 ## The recipes
 
 | Recipe                                                                            | Shows                                                                                       |
@@ -67,6 +94,12 @@ tags: [form, required]
 | [tool-call/permission-request](tool-call/permission-request.html)                 | An agent asks before acting: the action and target named, Allow and Deny, a timeout denies  |
 | [grid/without-style-attribute](grid/without-style-attribute.html)                 | A card grid and a semantic list laid out from `data-*`, under a strict style policy         |
 | [check-list/searchable-checklist](check-list/searchable-checklist.html)           | A long checklist with a search: hidden ticks kept, empty apart from no matches, your counts |
+| [diff/record-comparison](diff/record-comparison.html)                             | Two versions of a record: two labelled values per field and a choice, stacked when narrow   |
+| [button/unsaved-changes](button/unsaved-changes.html)                             | A bar of unsaved changes: a labelled region, one status line, focus kept through a retry    |
+| [summary-list/change-summary](summary-list/change-summary.html)                   | Terms with their own actions, and a list of named changes: added, removed and reordered     |
+| [skeleton/loading-list](skeleton/loading-list.html)                               | A loading list: placeholders, one status message, then cards or an empty state              |
+| [table/narrow-cards](table/narrow-cards.html)                                     | A table row on a wide screen and its card on a narrow one                                   |
+| [collection-list/independent-actions](collection-list/independent-actions.html)   | A single-link card beside an item whose actions keep their own targets                      |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

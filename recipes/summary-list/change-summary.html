@@ -1,0 +1,48 @@
+---
+title: "Summary list: terms with actions, and a summary of named changes"
+components: [summary-list, summary-list-item, screen-reader-span]
+tags: [review, publish, changes, summary, actions, address]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [SummaryList, SummaryListItem, ScreenReaderSpan]
+theme-groups: [Summary list, Screen-reader-only]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/change-summary.spec.ts]
+extensions: [an undo action per change]
+---
+
+<!-- A summary list and a change summary (tasks.md P96-T18, from the Roadmaps tracker's "SummaryList and ChangeSummary").
+     A summary list is for terms and values that belong together; each action sits in its own row's third cell and ends
+     with what it changes, in a screen-reader-span. A long address keeps its lines (br). The change summary is an ordered
+     list in the page's order: each line names the thing, then says what happened to it in words, so an addition, a
+     removal and a reorder never rest on colour (data-change is for decoration). Both share one set of label, value and
+     action styles. Host provides: the order, the translated names and what each change means. Emits: nothing; the
+     actions are links. Svelte: the ChangeSummary composition and the /change-summary example. -->
+<dl
+  class="summary-list"
+  aria-label="Your invitation"
+>
+  <div class="summary-list-item">
+    <dt>Address</dt>
+    <dd>
+      <address>
+        Tŷ Glan-yr-Afon, 21 Cowbridge Road East<br />Caerdydd / Cardiff<br />CF11 9AD
+      </address>
+    </dd>
+    <dd class="summary-list-item-actions">
+      <a href="/invitation/address">Change<span class="screen-reader-span"> address</span></a>
+    </dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Role</dt>
+    <dd>Editor: can change and publish roadmaps</dd>
+  </div>
+</dl>
+<ol aria-label="What changes when you publish">
+  <li data-change="moved">
+    <span>Now</span> <span>Order changed: Eye care moved from 3rd to 1st</span>
+  </li>
+  <li data-change="removed">
+    <span>Dental services</span> <span>Removed</span>
+    <a href="/review/rm-104">Review<span class="screen-reader-span"> Dental services</span></a>
+  </li>
+  <li data-change="added"><span>Community pharmacy prescribing</span> <span>Added</span></li>
+</ol>

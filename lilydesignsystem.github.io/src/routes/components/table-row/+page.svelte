@@ -94,5 +94,9 @@
       <li><code>children</code>: slot (required) -- row cells, typically <code>&lt;th&gt;</code> or TableTD components</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;tr&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html">Table: a row on a wide screen, a card on a narrow one</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
