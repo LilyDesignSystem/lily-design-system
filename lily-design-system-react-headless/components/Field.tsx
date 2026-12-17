@@ -13,7 +13,9 @@
 //   error — string, default undefined. Error message displayed below the input.
 //   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
 //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-//   children — ReactNode, required. Form control (input, select, text-area-input, etc.).
+//   children — ReactNode, required. Form control (input, select, text-area-input, etc.). Give it the field's id
+//     (inputId); Field then puts the description and error ids in its aria-describedby, merged with yours, and
+//     aria-invalid="true" while an error is shown, in the browser (shared/field-control.ts, tasks.md P96-T46).
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
@@ -36,6 +38,8 @@
 // Accessibility:
 //   - <label htmlFor={fieldId}> links the visible label to the input element
 //   - role="alert" on the error paragraph announces errors to screen readers
+//   - The control the label points at gets aria-describedby (description, error, then the consumer's own ids) and
+//     aria-invalid="true" while an error is shown (P96-T46)
 //   - aria-hidden="true" on the required asterisk prevents screen reader noise
 //   - data-required attribute on wrapper for consumer CSS styling
 //
@@ -51,7 +55,8 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import React, { useId } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { attachFieldLink, newFieldLinkMemory, type FieldLinkMemory } from "./field-control";
 
 export interface FieldProps {
     className?: string;
@@ -84,9 +89,22 @@ export default function Field({
     const fieldId = inputId ?? generatedId;
     const descId = `${fieldId}-desc`;
     const errorId = `${fieldId}-error`;
+    const describedBy =
+        [description ? descId : undefined, error ? errorId : undefined].filter(Boolean).join(" ") ||
+        undefined;
+    const invalid = Boolean(error);
+
+    // Link the description and the error to the control the label points at (tasks.md P96-T46).
+    const root = useRef<HTMLDivElement>(null);
+    const memory = useRef<FieldLinkMemory>(newFieldLinkMemory());
+    useEffect(
+        () => attachFieldLink(root.current!, { id: fieldId, describedBy, invalid }, memory.current),
+        [fieldId, describedBy, invalid],
+    );
 
     return (
         <div
+            ref={root}
             className={`field ${className}`}
             data-required={required || undefined}
             {...restProps}

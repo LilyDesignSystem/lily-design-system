@@ -98,6 +98,7 @@
                 label="Full name"
                 required
                 error={errors.name}
+                inputId="name"
             >
                 <TextInput
                     label="Full name"
@@ -111,6 +112,7 @@
                 label="Email address"
                 required
                 error={errors.email}
+                inputId="email"
             >
                 <Hint>We will use this to reply to your message</Hint>
                 <EmailInput
@@ -121,7 +123,10 @@
                 />
             </Field>
 
-            <Field label="Phone number">
+            <Field
+                label="Phone number"
+                inputId="phone"
+            >
                 <Hint>Optional — include country code for international numbers</Hint>
                 <TelInput
                     label="Phone number"
@@ -147,6 +152,7 @@
                 label="Message"
                 required
                 error={errors.message}
+                inputId="message"
             >
                 <TextAreaInput
                     label="Your message"

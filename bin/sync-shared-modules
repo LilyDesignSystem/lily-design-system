@@ -544,6 +544,12 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-headless-identifiers/components/dev-warning.ts",
         "lily-design-system-angular-examples/src/app/components/dev-warning.ts",
     ],
+    # Field links its description and error to the control it wraps (tasks.md P96-T46).
+    "field-control.ts": [
+        "lily-design-system-svelte-headless/components/Field/field-control.ts",
+        "lily-design-system-react-headless/components/field-control.ts",
+        "lily-design-system-react-next-examples/components/field-control.ts",
+    ],
     # The combobox behaviour (spec/testing): a TypeScript module for the catalogs with a build, a plain one for the rest.
     "combobox-keys.ts": [
         "lily-design-system-svelte-headless/components/Combobox/combobox-keys.ts",

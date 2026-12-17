@@ -20,6 +20,10 @@ The component manages the input value and dropdown open state as controlled prop
 - `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17).
 - `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown.
 - `value`: string (default: `""`) -- controlled current text input value.
+- `inputId`: string (optional) -- the id of the inner input, for a `<label for>` such as `Field`'s.
+- `selected`: string (default: `""`) -- the chosen option's value (`data-value`, else its text); typing clears it. `onSelectedChange` reports each change (tasks.md P96-T45).
+- `name`: string (optional) -- form field name: a hidden input sends the chosen option's value, not the words in the field; a form reset restores the first text and selection through `onChange` and `onSelectedChange`.
+- `form`: string (optional) -- the id of the form the hidden input belongs to, when the combobox sits outside it.
 - `open`: boolean (default: `false`) -- controlled dropdown visibility state.
 - `children`: ReactNode (required) -- option elements rendered inside the listbox dropdown.
 - `onSelect`: function, optional -- called with the chosen option's value.

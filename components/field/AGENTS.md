@@ -23,11 +23,13 @@
 - `errorPrefix` ("Error:", "Gwall:") is read before the error, in its own `field-error-prefix` span that the reference themes hide visually; it is part of the error's text, so a screen reader hears it through `aria-describedby` (P86-T10; Svelte done 2026-12-15, the other catalogs follow)
 - `errorPosition="before"` places the error between the description and the control; the default is after the control
 - `describedBy` adds ids from outside the field, such as a character counter, after the description and the error
+- Links itself (tasks.md P96-T46; Svelte and React, 2026-12-17; the other catalogs follow): the control whose id the label points at, anywhere inside the field (a native input, select or textarea, or a Lily component's inner control such as `Combobox`'s input by its `inputId`), gets the description and error ids first in its `aria-describedby`, followed by any ids the consumer put there, and `aria-invalid="true"` while an error is shown; the field takes back only its own ids and its own `aria-invalid`. A MutationObserver on the field keeps the link when the control is swapped or its attribute is rewritten, and goes with the field. This is `shared/field-control.ts`, set in the browser; for server-rendered HTML that has the attributes before any script runs, also spread the ids the field passes to its children. `as="fieldset"` describes the fieldset instead
 
 ## ARIA
 
 - `<label for={fieldId}>` -- links the visible label to the input element
-- `aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)
+- `aria-describedby` on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (Svelte and React, P96-T46), and passed to the children too (Svelte: `children({ id, describedBy, invalid })`) for server-rendered HTML
+- `aria-invalid="true"` on the control -- while an error is shown (Svelte and React set it, P96-T46)
 - `aria-hidden="true"` -- on the required asterisk in the catalogs that still render one (not Svelte)
 - `data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling
 
@@ -55,7 +57,7 @@
 - `optionalText`: string (optional) -- your words after the label of a field that is not required, such as "(optional)", in a `field-optional` span (Svelte first)
 - `as`: "div" | "fieldset" (default: "div") -- `"fieldset"` for a group of controls: the root is a `<fieldset>`, the label its `<legend>`, and the description and error describe the fieldset instead of each control (Svelte first)
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
-- `children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control
+- `children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }`; give the control the `id`, and Field links the rest (spread `describedBy` and `invalid` as well only for server-rendered HTML)
 
 ## Mobile
 
@@ -68,6 +70,7 @@ Decisions: [mobile/components-mobile.tsv](../../mobile/components-mobile.tsv) (`
 
 - [ ] Renders <div> element with class="field"
 - [ ] The error has no role="alert"; the control's aria-describedby names it
+- [ ] A control given only the id gets the description and error ids, after none of the consumer's are lost, and aria-invalid="true" with an error
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 

@@ -154,48 +154,41 @@
     <form {onsubmit}>
         <h2 id="roadmap-details">Roadmap details</h2>
         <Field label="Title">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
-                    aria-describedby={describedBy}
                     value="Cardiac care"
                 />
             {/snippet}
         </Field>
         <Field label="Summary">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextAreaInput
                     {id}
-                    aria-describedby={describedBy}
                     rows={3}
                 />
             {/snippet}
         </Field>
         <h2 id="roadmap-people">People</h2>
         <Field label="Owner">
-            {#snippet children({ id, describedBy })}
-                <TextInput
-                    {id}
-                    aria-describedby={describedBy}
-                />
+            {#snippet children({ id })}
+                <TextInput {id} />
             {/snippet}
         </Field>
         <Field label="Contact email">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
                     type="email"
                     autocomplete="email"
-                    aria-describedby={describedBy}
                 />
             {/snippet}
         </Field>
         <h2 id="roadmap-notes">Notes</h2>
         <Field label="Notes for the team">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextAreaInput
                     {id}
-                    aria-describedby={describedBy}
                     rows={4}
                 />
             {/snippet}

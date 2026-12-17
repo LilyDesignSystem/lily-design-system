@@ -92,10 +92,9 @@
 
     <form {onsubmit}>
         <Field label="Title">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
-                    aria-describedby={describedBy}
                     value="Cardiac care"
                 />
             {/snippet}
@@ -104,66 +103,55 @@
             label="Summary"
             description="One or two sentences for the roadmap's card."
         >
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextAreaInput
                     {id}
-                    aria-describedby={describedBy}
                     rows={3}
                 />
             {/snippet}
         </Field>
         <Field label="Start">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
                     type="date"
-                    aria-describedby={describedBy}
                 />
             {/snippet}
         </Field>
         <Field label="End">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
                     type="date"
-                    aria-describedby={describedBy}
                 />
             {/snippet}
         </Field>
         <Field label="Owner">
-            {#snippet children({ id, describedBy })}
-                <TextInput
-                    {id}
-                    aria-describedby={describedBy}
-                />
+            {#snippet children({ id })}
+                <TextInput {id} />
             {/snippet}
         </Field>
         <Field label="Contact email">
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextInput
                     {id}
                     type="email"
                     autocomplete="email"
-                    aria-describedby={describedBy}
                 />
             {/snippet}
         </Field>
         <Field label="Budget code">
-            {#snippet children({ id, describedBy })}
-                <TextInput
-                    {id}
-                    aria-describedby={describedBy}
-                />
+            {#snippet children({ id })}
+                <TextInput {id} />
             {/snippet}
         </Field>
         <Field
             label="Notes for the team"
             class="last-field"
         >
-            {#snippet children({ id, describedBy })}
+            {#snippet children({ id })}
                 <TextAreaInput
                     {id}
-                    aria-describedby={describedBy}
                     rows={4}
                 />
             {/snippet}
