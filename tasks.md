@@ -4846,7 +4846,7 @@ only when two applications write the same code.
 - [ ] P96-T5 Shared structure across Light and Dark: a button's spacing, icon positions and geometry declared once and
       the foreground, fill, border, shadow and focus roles switched together; each pair tested on its real surface
       (disabled controls, cards in dialogs, dark status tags).
-- [x] P96-T6 (done 2026-12-17: a shared "Staff density" section, ADR-010 type, 40px buttons and 32px compact actions, `bin/check-theme` rule 28; renamed to `data-density="more"` by P96-T34) An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
+- [x] P96-T6 (done 2026-12-17: a shared "Staff density" section, ADR-010 type, 40px buttons and 32px compact actions, `bin/check-theme` rule 28; renamed to `data-density="high"` by P96-T34) An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
       relative sizes with paired line heights; a 32px compact action beside a 40px standard one; public controls keep
       full size outside the scope; never below 44 under a coarse pointer.
 - [x] P96-T7 (done 2026-12-17: a shared "Component motion" section, `--lily-duration-disclosure`, `-dialog` and `-loading`, zero under reduced motion, rule 29) Component motion tokens: shared durations for disclosure, loading and dialog transitions; with reduced
@@ -4919,14 +4919,14 @@ only when two applications write the same code.
 - [x] P96-T33 (done 2026-12-17: the compositions run in Chromium, Firefox and WebKit; StickyFooter scrolls a focused control clear in WebKit; AGENTS/components.md section) Follow-ups to P96-T13 and T14: run the new SvelteKit specs in Firefox and WebKit; a section in
       AGENTS/components.md for the PageHeader, StickyFooter and AppShell compositions; the same pages and tests in the other
       examples apps (React, Swift and Kotlin first).
-- [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17). `data-target-size="minimum"` (24px, WCAG 2.5.8)
+- [x] P96-T34 (done 2026-12-17: all 74 themes, `bin/check-theme` rules 22 and 30, `density-target-size-themed.browser.ts`, `recipes/button/density-levels.html`) Density and target size (maintainer decisions 2026-12-17). `data-target-size="minimum"` (24px, WCAG 2.5.8)
       and `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`. `data-density` takes seven values, densest
       to roomiest: `highest` (stylus or mouse; 24px, exempt from the coarse-pointer 44px floor, gives up AAA 2.5.5),
       `higher` (28px), `high` (the staff editor: 32px actions, 24px checkbox, ADR-010 type), `normal` (40px; resets a
       region), `low` (44px; the 40px form choice), `lower` (48px) and `lowest` (an accessibility level for hand
       mobility, eye and cognitive disorders: 56px targets, 1rem gaps, WCAG 1.4.12 text spacing). `touch` and `compact`
       stay as deprecated aliases until 1.0; the unreleased `comfortable` becomes `low`. Supersedes the naming question
-      in P96-T32. In progress 2026-12-17 (agent S2).
+      in P96-T32.
 - [x] P96-T35 (done 2026-12-17: DropdownMenu focus return and Button `disabledFocusable` in every catalog with the code; not HTML or Alpine Button, which are markup) Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
 - [x] P96-T36 (done 2026-12-17: recipe metadata on all 41 older recipes; RecordTable renders one view) Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
@@ -4974,3 +4974,6 @@ only when two applications write the same code.
       ids the consumer already set; Svelte first, then every catalog; remove the hand wiring from the examples.
 - [ ] P96-T47 An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
       `formControlName` and `ngModel` (user report 2026-12-17).
+- [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
+      other examples apps, and `e2e/density.spec.ts` in Firefox and WebKit; whether `bin/generate-mobile-tokens` and the
+      native catalogs need the levels; prove the "minimum never lowers the coarse floor" test bites.

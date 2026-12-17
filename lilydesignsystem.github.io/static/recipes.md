@@ -130,6 +130,94 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 </div>
 ```
 
+## Button: seven density levels and two target sizes
+
+Uses [button](https://lilydesignsystem.com/components/button/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: density, staff, accessibility, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html).
+
+```html
+<!-- data-density takes seven values, densest first; read each with its attribute. data-density="highest" (24px
+     targets: 28px actions and 24px compact ones) is for a stylus or a mouse on staff tools: it is the one level a
+     coarse pointer does not raise to 44px, so it gives up WCAG 2.5.5 (AAA) and never goes below 2.5.8's 24px; never use
+     it on public pages. data-density="higher" (28px) and data-density="high" (32px compact actions, 40px standard ones,
+     the staff editor) share the staff type scale. data-density="normal" is the theme's own sizes, also to reset a region
+     inside another level. data-density="low" (44px, a 40px checkbox), data-density="lower" (48px) and
+     data-density="lowest" (56px, 1rem between targets, WCAG 1.4.12 text spacing) are roomier; lowest is for people with
+     hand mobility, eye or cognitive disorders and composes with the Text Sizes picker. The nearest data-density wins.
+
+     Hit-area size is its own attribute: data-target-size="enhanced" (WCAG 2.5.5, 44px) or data-target-size="minimum"
+     (2.5.8, 24px), whatever the density. A dense staff editor on a touch laptop takes both.
+     Deprecated aliases until 1.0: data-density="compact" for data-density="high", data-density="touch" for
+     data-target-size="enhanced". -->
+<div data-density="highest">
+  <button
+    class="button"
+    type="button"
+  >
+    Sign
+  </button>
+  <button
+    class="button"
+    type="button"
+    data-density="highest"
+  >
+    Undo
+  </button>
+</div>
+
+<div
+  data-density="high"
+  data-target-size="enhanced"
+>
+  <button
+    class="button"
+    type="button"
+  >
+    Publish changes
+  </button>
+  <div data-density="normal">
+    <button
+      class="button"
+      type="button"
+    >
+      Preview the public page
+    </button>
+  </div>
+</div>
+
+<form data-density="lowest">
+  <label
+    class="label"
+    for="contact-name"
+    >Full name</label
+  >
+  <input
+    class="text-input"
+    type="text"
+    id="contact-name"
+    name="name"
+    autocomplete="name"
+  />
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="contact-reminders"
+    name="reminders"
+    value="yes"
+  />
+  <label
+    class="label"
+    for="contact-reminders"
+    >Send me reminders</label
+  >
+  <button
+    class="button"
+    type="submit"
+  >
+    Save and continue
+  </button>
+</form>
+```
+
 ## Button: Show more, only when the text is clipped
 
 Uses [button](https://lilydesignsystem.com/components/button/). Tags: long text, clamp, truncation, disclosure, measure. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html).
@@ -168,19 +256,20 @@ Uses [button](https://lilydesignsystem.com/components/button/). Tags: long text,
 Uses [button](https://lilydesignsystem.com/components/button/), [header](https://lilydesignsystem.com/components/header/). Tags: density, staff, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html).
 
 ```html
-<!-- data-density="compact" opts a staff page or region into the themes' shared "Staff density" section: body text
+<!-- data-density="high" opts a staff page or region into the themes' shared "Staff density" section: body text
      1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
-     standard buttons. A button that itself carries data-density="compact" is a 2rem (32px) compact action. Public
+     standard buttons. A button that itself carries data-density="high" is a 2rem (32px) compact action. Public
      pages carry no data-density and keep the theme's full sizes. Under a coarse pointer every action is still at
-     least 44px. Heading level is the page's choice; the size follows the h1, or the --lily-staff-font-size-heading
+     least 44px; add data-target-size="enhanced" to keep 44px targets with a mouse too. data-density="compact" is a
+     deprecated alias of data-density="high" until 1.0. Heading level is the page's choice; the size follows the h1, or the --lily-staff-font-size-heading
      variable on any element. -->
-<div data-density="compact">
+<div data-density="high">
   <header class="header">
     <a href="/">Roadmaps editor</a>
     <button
       class="button"
       type="button"
-      data-density="compact"
+      data-density="high"
       aria-label="More actions"
     >
       …
@@ -198,7 +287,7 @@ Uses [button](https://lilydesignsystem.com/components/button/), [header](https:/
   <button
     class="button"
     type="button"
-    data-density="compact"
+    data-density="high"
   >
     Discard
   </button>
@@ -477,7 +566,7 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
-## Checkbox input: standard, compact and comfortable sizes
+## Checkbox input: standard, dense and roomy sizes
 
 Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [table](https://lilydesignsystem.com/components/table/). Tags: form, choice, density. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html).
 
@@ -489,8 +578,10 @@ Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), 
 ```html
 <!-- The themes draw the browser's own checkbox, so its tick shows when checked, when disabled and checked, and under
      forced colours. Its size follows the nearest data-density: none for the theme's own box (1.125rem in most themes),
-     where the label is part of the target; "compact" for a 24px box in a dense row whose box is the whole target;
-     "comfortable" for a 40px form choice. Under a coarse pointer every box is at least 44px. -->
+     where the label is part of the target; data-density="high" for a 24px box in a dense row whose box is the whole
+     target; data-density="low" for a 40px form choice. data-density="lower" and data-density="lowest" make every
+     target, the box included, at least 48px and 56px. Under a coarse pointer every box is at least 44px. data-density="compact"
+     still works as a deprecated alias of data-density="high" until 1.0. -->
 <input
   class="checkbox-input"
   type="checkbox"
@@ -506,7 +597,7 @@ Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), 
 
 <table
   class="table"
-  data-density="compact"
+  data-density="high"
 >
   <caption>
     Team members
@@ -540,7 +631,7 @@ Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), 
   </tr>
 </table>
 
-<fieldset data-density="comfortable">
+<fieldset data-density="low">
   <legend>Which teams does this roadmap belong to?</legend>
   <input
     class="checkbox-input"

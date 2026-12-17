@@ -45,7 +45,7 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table/AGENTS.md",
   "recipes": [
     {
-      "title": "Checkbox input: standard, compact and comfortable sizes",
+      "title": "Checkbox input: standard, dense and roomy sizes",
       "path": "recipes/checkbox-input/sizes.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"
     },

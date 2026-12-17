@@ -161,6 +161,94 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="button-density-levels">
+        <h2 id="button-density-levels">Button: seven density levels and two target sizes</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: density, staff, accessibility, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: seven density levels and two target sizes markup"><code>&lt;!-- data-density takes seven values, densest first; read each with its attribute. data-density=&quot;highest&quot; (24px
+     targets: 28px actions and 24px compact ones) is for a stylus or a mouse on staff tools: it is the one level a
+     coarse pointer does not raise to 44px, so it gives up WCAG 2.5.5 (AAA) and never goes below 2.5.8&#x27;s 24px; never use
+     it on public pages. data-density=&quot;higher&quot; (28px) and data-density=&quot;high&quot; (32px compact actions, 40px standard ones,
+     the staff editor) share the staff type scale. data-density=&quot;normal&quot; is the theme&#x27;s own sizes, also to reset a region
+     inside another level. data-density=&quot;low&quot; (44px, a 40px checkbox), data-density=&quot;lower&quot; (48px) and
+     data-density=&quot;lowest&quot; (56px, 1rem between targets, WCAG 1.4.12 text spacing) are roomier; lowest is for people with
+     hand mobility, eye or cognitive disorders and composes with the Text Sizes picker. The nearest data-density wins.
+
+     Hit-area size is its own attribute: data-target-size=&quot;enhanced&quot; (WCAG 2.5.5, 44px) or data-target-size=&quot;minimum&quot;
+     (2.5.8, 24px), whatever the density. A dense staff editor on a touch laptop takes both.
+     Deprecated aliases until 1.0: data-density=&quot;compact&quot; for data-density=&quot;high&quot;, data-density=&quot;touch&quot; for
+     data-target-size=&quot;enhanced&quot;. --&gt;
+&lt;div data-density=&quot;highest&quot;&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Sign
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-density=&quot;highest&quot;
+  &gt;
+    Undo
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div
+  data-density=&quot;high&quot;
+  data-target-size=&quot;enhanced&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Publish changes
+  &lt;/button&gt;
+  &lt;div data-density=&quot;normal&quot;&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Preview the public page
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;form data-density=&quot;lowest&quot;&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;contact-name&quot;
+    &gt;Full name&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;text-input&quot;
+    type=&quot;text&quot;
+    id=&quot;contact-name&quot;
+    name=&quot;name&quot;
+    autocomplete=&quot;name&quot;
+  /&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;contact-reminders&quot;
+    name=&quot;reminders&quot;
+    value=&quot;yes&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;contact-reminders&quot;
+    &gt;Send me reminders&lt;/label
+  &gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Save and continue
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="button-show-more-when-clipped">
         <h2 id="button-show-more-when-clipped">Button: Show more, only when the text is clipped</h2>
         <p>Uses <a href="/components/button/">button</a>. Tags: long text, clamp, truncation, disclosure, measure. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html">Source</a>.</p>
@@ -199,19 +287,20 @@
         <p>Uses <a href="/components/button/">button</a>, <a href="/components/header/">header</a>. Tags: density, staff, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Source</a>.</p>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <pre tabindex="0" aria-label="Button: staff density, a 32px compact action beside a 40px standard one markup"><code>&lt;!-- data-density=&quot;compact&quot; opts a staff page or region into the themes&#x27; shared &quot;Staff density&quot; section: body text
+        <pre tabindex="0" aria-label="Button: staff density, a 32px compact action beside a 40px standard one markup"><code>&lt;!-- data-density=&quot;high&quot; opts a staff page or region into the themes&#x27; shared &quot;Staff density&quot; section: body text
      1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
-     standard buttons. A button that itself carries data-density=&quot;compact&quot; is a 2rem (32px) compact action. Public
+     standard buttons. A button that itself carries data-density=&quot;high&quot; is a 2rem (32px) compact action. Public
      pages carry no data-density and keep the theme&#x27;s full sizes. Under a coarse pointer every action is still at
-     least 44px. Heading level is the page&#x27;s choice; the size follows the h1, or the --lily-staff-font-size-heading
+     least 44px; add data-target-size=&quot;enhanced&quot; to keep 44px targets with a mouse too. data-density=&quot;compact&quot; is a
+     deprecated alias of data-density=&quot;high&quot; until 1.0. Heading level is the page&#x27;s choice; the size follows the h1, or the --lily-staff-font-size-heading
      variable on any element. --&gt;
-&lt;div data-density=&quot;compact&quot;&gt;
+&lt;div data-density=&quot;high&quot;&gt;
   &lt;header class=&quot;header&quot;&gt;
     &lt;a href=&quot;/&quot;&gt;Roadmaps editor&lt;/a&gt;
     &lt;button
       class=&quot;button&quot;
       type=&quot;button&quot;
-      data-density=&quot;compact&quot;
+      data-density=&quot;high&quot;
       aria-label=&quot;More actions&quot;
     &gt;
       …
@@ -229,7 +318,7 @@
   &lt;button
     class=&quot;button&quot;
     type=&quot;button&quot;
-    data-density=&quot;compact&quot;
+    data-density=&quot;high&quot;
   &gt;
     Discard
   &lt;/button&gt;
@@ -535,7 +624,7 @@ Happy birthday!&lt;/textarea&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="checkbox-input-sizes">
-        <h2 id="checkbox-input-sizes">Checkbox input: standard, compact and comfortable sizes</h2>
+        <h2 id="checkbox-input-sizes">Checkbox input: standard, dense and roomy sizes</h2>
         <p>Uses <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/table/">table</a>. Tags: form, choice, density. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Source</a>.</p>
         <dl class="recipe-metadata">
             <dt>Built against</dt>
@@ -549,10 +638,12 @@ Happy birthday!&lt;/textarea&gt;
         </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <pre tabindex="0" aria-label="Checkbox input: standard, compact and comfortable sizes markup"><code>&lt;!-- The themes draw the browser&#x27;s own checkbox, so its tick shows when checked, when disabled and checked, and under
+        <pre tabindex="0" aria-label="Checkbox input: standard, dense and roomy sizes markup"><code>&lt;!-- The themes draw the browser&#x27;s own checkbox, so its tick shows when checked, when disabled and checked, and under
      forced colours. Its size follows the nearest data-density: none for the theme&#x27;s own box (1.125rem in most themes),
-     where the label is part of the target; &quot;compact&quot; for a 24px box in a dense row whose box is the whole target;
-     &quot;comfortable&quot; for a 40px form choice. Under a coarse pointer every box is at least 44px. --&gt;
+     where the label is part of the target; data-density=&quot;high&quot; for a 24px box in a dense row whose box is the whole
+     target; data-density=&quot;low&quot; for a 40px form choice. data-density=&quot;lower&quot; and data-density=&quot;lowest&quot; make every
+     target, the box included, at least 48px and 56px. Under a coarse pointer every box is at least 44px. data-density=&quot;compact&quot;
+     still works as a deprecated alias of data-density=&quot;high&quot; until 1.0. --&gt;
 &lt;input
   class=&quot;checkbox-input&quot;
   type=&quot;checkbox&quot;
@@ -568,7 +659,7 @@ Happy birthday!&lt;/textarea&gt;
 
 &lt;table
   class=&quot;table&quot;
-  data-density=&quot;compact&quot;
+  data-density=&quot;high&quot;
 &gt;
   &lt;caption&gt;
     Team members
@@ -602,7 +693,7 @@ Happy birthday!&lt;/textarea&gt;
   &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;fieldset data-density=&quot;comfortable&quot;&gt;
+&lt;fieldset data-density=&quot;low&quot;&gt;
   &lt;legend&gt;Which teams does this roadmap belong to?&lt;/legend&gt;
   &lt;input
     class=&quot;checkbox-input&quot;

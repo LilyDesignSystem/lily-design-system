@@ -46,6 +46,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/text-input/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: seven density levels and two target sizes",
+      "path": "recipes/button/density-levels.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html"
+    },
+    {
       "title": "Field: browser autocomplete",
       "path": "recipes/field/autocomplete.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html"

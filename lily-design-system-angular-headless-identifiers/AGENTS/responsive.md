@@ -36,8 +36,20 @@ Full topic: [spec/responsive/index.md](../spec/responsive/index.md).
 - **Touch and hover are queries, not guesses.** Use `(hover: none)` and `(pointer: coarse)`, never a viewport width, to
   decide on target size or hover-only affordances. Every `:hover` rule in the themes sits inside `@media (hover: hover)`, its
   `:focus-visible` twin outside, because a tapped control keeps `:hover` and the style would stick; `bin/check-theme`
-  rule 21 fails a bare `:hover`. A page or any element can force the 44 by 44 targets with `data-density="touch"` (the nearest
-  `data-density` wins, through `@scope`; `compact` never goes below 44 under a coarse pointer); rule 22 keeps it. `data-density="compact"` is the opt-in staff density (16/24 body, 32/38 h1, 14/20 small, 40px buttons, 32px for a button that itself carries it), set through the `--lily-button-*` variables only, so the 44 floor still wins (rule 28). The themes' shared "Coarse pointer targets" section does this: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
+  rule 21 fails a bare `:hover`. The themes' shared "Coarse pointer targets" section sizes targets by the query: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
+- **Target size and density are two attributes** ([spec/responsive](../spec/responsive/index.md#density-and-target-size-2026-12-17-tasksmd-p96-t34)). Hit-area size
+  is `data-target-size`: `data-target-size="minimum"` gives every interactive hook WCAG 2.5.8's 24 by 24 and
+  `data-target-size="enhanced"` 2.5.5's 44 by 44, whatever the pointer. Spacing density is `data-density`, seven values,
+  densest first: `data-density="highest"` (24px targets), `data-density="higher"` (28px), `data-density="high"` (the
+  staff editor: 16/24 body, 32/38 h1, 14/20 small, 40px buttons, 32px for a button that itself carries it, a 24px checkbox),
+  `data-density="normal"` (the theme's own, also to reset a region inside another), `data-density="low"` (44px, a 40px
+  checkbox), `data-density="lower"` (48px) and `data-density="lowest"` (56px, 1rem between targets, WCAG 1.4.12 text
+  spacing; for hand mobility, eye and cognitive disorders). Always write a value with its attribute: `data-density="high"`
+  is denser, not taller. The nearest value of each attribute wins (`@scope`). Every level keeps the 44px coarse-pointer floor
+  except `data-density="highest"`, an adopter's opt-in for a stylus or a mouse on staff tools that gives up AAA 2.5.5 and is
+  never below 24px; never use it on public pages. `data-density="compact"` and `data-density="touch"` are deprecated aliases
+  of `data-density="high"` and `data-target-size="enhanced"` until 1.0. Dense levels set only the `--lily-button-*`
+  variables, never a size (rule 28); rules 22 and 30 keep the floors and bounds.
 
 ### Forbidden in the headless layer
 

@@ -1,0 +1,87 @@
+---
+title: "Button: seven density levels and two target sizes"
+components: [button, checkbox-input, label, text-input]
+tags: [density, staff, accessibility, layout]
+---
+
+<!-- data-density takes seven values, densest first; read each with its attribute. data-density="highest" (24px
+     targets: 28px actions and 24px compact ones) is for a stylus or a mouse on staff tools: it is the one level a
+     coarse pointer does not raise to 44px, so it gives up WCAG 2.5.5 (AAA) and never goes below 2.5.8's 24px; never use
+     it on public pages. data-density="higher" (28px) and data-density="high" (32px compact actions, 40px standard ones,
+     the staff editor) share the staff type scale. data-density="normal" is the theme's own sizes, also to reset a region
+     inside another level. data-density="low" (44px, a 40px checkbox), data-density="lower" (48px) and
+     data-density="lowest" (56px, 1rem between targets, WCAG 1.4.12 text spacing) are roomier; lowest is for people with
+     hand mobility, eye or cognitive disorders and composes with the Text Sizes picker. The nearest data-density wins.
+
+     Hit-area size is its own attribute: data-target-size="enhanced" (WCAG 2.5.5, 44px) or data-target-size="minimum"
+     (2.5.8, 24px), whatever the density. A dense staff editor on a touch laptop takes both.
+     Deprecated aliases until 1.0: data-density="compact" for data-density="high", data-density="touch" for
+     data-target-size="enhanced". -->
+<div data-density="highest">
+  <button
+    class="button"
+    type="button"
+  >
+    Sign
+  </button>
+  <button
+    class="button"
+    type="button"
+    data-density="highest"
+  >
+    Undo
+  </button>
+</div>
+
+<div
+  data-density="high"
+  data-target-size="enhanced"
+>
+  <button
+    class="button"
+    type="button"
+  >
+    Publish changes
+  </button>
+  <div data-density="normal">
+    <button
+      class="button"
+      type="button"
+    >
+      Preview the public page
+    </button>
+  </div>
+</div>
+
+<form data-density="lowest">
+  <label
+    class="label"
+    for="contact-name"
+    >Full name</label
+  >
+  <input
+    class="text-input"
+    type="text"
+    id="contact-name"
+    name="name"
+    autocomplete="name"
+  />
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="contact-reminders"
+    name="reminders"
+    value="yes"
+  />
+  <label
+    class="label"
+    for="contact-reminders"
+    >Send me reminders</label
+  >
+  <button
+    class="button"
+    type="submit"
+  >
+    Save and continue
+  </button>
+</form>
