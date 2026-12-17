@@ -296,8 +296,18 @@ describe("component motion", () => {
             await frame();
             // A loaded CI runner can take more than one frame to restyle; the animations must still stop, so poll
             // briefly rather than read once (it failed once each in two runs on 2026-12-17, both times in one theme).
-            await expect.poll(() => running(spinner).length, { message: "no travelling arc", timeout: 1000 }).toBe(0);
-            await expect.poll(() => running(skeleton).length, { message: "no moving shimmer", timeout: 1000 }).toBe(0);
+            await expect
+                .poll(() => running(spinner).length, {
+                    message: "no travelling arc",
+                    timeout: 1000,
+                })
+                .toBe(0);
+            await expect
+                .poll(() => running(skeleton).length, {
+                    message: "no moving shimmer",
+                    timeout: 1000,
+                })
+                .toBe(0);
             expect(spinner.getAttribute("role"), "the status stays").toBe("status");
         },
     );
