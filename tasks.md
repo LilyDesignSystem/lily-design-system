@@ -4276,7 +4276,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (a `<label for>` names each with no aria-label and no warning; an empty label renders none; bite-checked). The
       nine fieldset groups 2026-12-17 (RadioGroup, CheckboxGroup and the seven rating and colour groups): a `<legend>` inside
       or `aria-labelledby` names them, `label` optional, no empty aria-label; components/visible-names-groups.test.ts
-      (bite-checked). Still to do: the other composite inputs (pickers, comboboxes, `*InputDiv`) and the other catalogs.
+      (bite-checked). Eleven composites 2026-12-17: `inputId` on the inner control of Autosuggest, Cascader, Combobox,
+      Editable, InputWithMask, MentionsInput, MultiSelectWithExtras, PasswordInputOrTextInputDiv, SelectWithExtras,
+      TextAreaInputWithCharacterCounter and TreeSelect, so a `<label for>` (Field's `inputId`) names it, `label` optional;
+      components/visible-names-composites.test.ts (33 tests, three bite checks). Still to do: the composites with several
+      controls (PinInputDiv, QuantityInputDiv, TagInputDiv, AddressInput, WheelPicker, DateRange, CalendarRangePicker,
+      TextInputWithSearch, DateTimeNowInput), `aria-labelledby` reaching the inner control (it lands on the wrapper
+      today), and the other catalogs.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are

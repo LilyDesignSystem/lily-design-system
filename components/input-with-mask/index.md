@@ -12,7 +12,7 @@ identifiers that have a predictable character pattern.
 ## Implementation Notes
 
 - Renders a wrapping `<div>` with class `input-with-mask` and `data-mask` attribute
-- `label` prop is **required** — it sets `aria-label` on the `<input>`
+- `label` prop names the control — it sets `aria-label` on the `<input>` Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `mask` prop is **required** — the format string displayed to the user
 - The mask display renders as `<span class="input-with-mask-display" aria-hidden="true">`
 - The actual input renders as `<input class="input-with-mask-control" type="text">`

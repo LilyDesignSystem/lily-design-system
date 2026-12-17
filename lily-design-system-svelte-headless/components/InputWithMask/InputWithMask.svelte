@@ -10,6 +10,8 @@
     // Props:
     //   class — string, optional. CSS class appended to the base class.
     //   label — string, REQUIRED. aria-label for the input.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   mask — string, REQUIRED. Format mask placeholder.
     //   value — string, default "". Input value.
     //   placeholder — string, optional. HTML placeholder.
@@ -34,7 +36,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         mask,
         value = "",
         placeholder = undefined,
@@ -45,7 +48,9 @@
         /** Optional CSS class appended to the base class */
         class?: string;
         /** Accessible label for the input (REQUIRED) */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Format mask placeholder (REQUIRED) */
         mask: string;
         /** Input value */
@@ -75,7 +80,8 @@
     <input
         class="input-with-mask-control"
         type="text"
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         {value}
         {placeholder}
         {disabled}

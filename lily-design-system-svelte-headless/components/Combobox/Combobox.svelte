@@ -10,6 +10,8 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name via aria-label on both input and listbox.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Bindable current text input value.
     //   open — boolean, default false. Bindable dropdown visibility state.
     //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
@@ -68,7 +70,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable(""),
         open = $bindable(false),
         onSelect = undefined,
@@ -80,7 +83,9 @@
         ...restProps
     }: {
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Current input value. Bindable. */
         value?: string;
         /** Whether dropdown is open. Bindable. */
@@ -111,7 +116,13 @@
     > = $props();
 
     $effect(() =>
-        warnMissingName("Combobox", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "Combobox",
+            label,
+            inputId,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
     );
 
     let input = $state<HTMLInputElement>();
@@ -164,7 +175,8 @@
     <input
         type="text"
         role="combobox"
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         aria-expanded={open}
         aria-controls={listboxId}
         aria-autocomplete="list"
@@ -177,7 +189,7 @@
         popover="manual"
         use:popoverState={open}
         id={listboxId}
-        aria-label={label}
+        aria-label={label || undefined}
     >
         {@render children?.()}
     </div>

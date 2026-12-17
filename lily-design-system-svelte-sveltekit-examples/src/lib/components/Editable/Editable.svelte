@@ -12,6 +12,8 @@
     //   className — string, optional. CSS class name.
     //   value — string, default "". Current text value; bindable.
     //   label — string, required. Accessible name for the editable control.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   editing — boolean, default false. Whether the component is in edit mode; bindable.
     //   disabled — boolean, default false. Whether editing is disabled.
     //   ...restProps — additional HTML attributes spread onto the root <div>.
@@ -54,7 +56,8 @@
     let {
         class: className = "",
         value = $bindable(""),
-        label,
+        label = undefined,
+        inputId = undefined,
         editing = $bindable(false),
         disabled = false,
         ...restProps
@@ -62,7 +65,9 @@
         /** Current text value. Bindable. */
         value?: string;
         /** Accessible label for the editable control. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Whether the component is in edit mode. Bindable. */
         editing?: boolean;
         /** Whether editing is disabled. */
@@ -70,7 +75,13 @@
     } & Omit<SvelteHTMLElements["div"], "value" | "label" | "editing" | "disabled"> = $props();
 
     $effect(() =>
-        warnMissingName("Editable", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "Editable",
+            label,
+            inputId,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
     );
 
     let draft = $state(value);
@@ -123,7 +134,8 @@
             bind:this={input}
             class="editable-input"
             type="text"
-            aria-label={label}
+            id={inputId}
+            aria-label={label || undefined}
             bind:value={draft}
             {onkeydown}
         />

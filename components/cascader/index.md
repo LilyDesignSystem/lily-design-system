@@ -15,7 +15,7 @@ selected value is a path through the hierarchy.
 - Renders a `<div>` with `role="combobox"`, `aria-haspopup="tree"`, `aria-expanded`, `aria-label`
 - The trigger is a native `<button class="cascader-trigger" type="button">` showing `value` or `placeholder`
 - The panel is a `<div class="cascader-panel">` with `hidden` toggled by the `expanded` prop
-- `label` is **required** and sets `aria-label` on the combobox container
+- `label` names the control and sets `aria-label` on the combobox container Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `disabled` disables the trigger button
 - Children populate the panel (typically nested option lists or trees)
 

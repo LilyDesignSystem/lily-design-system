@@ -17,7 +17,8 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 
 ## Props
 
-- `label`: string (required) -- accessible label for the select element, applied via `aria-label`
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible label for the select element, applied via `aria-label` An empty label renders no `aria-label`.
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `value`: string (default: `""`) -- the currently selected value; two-way bindable via `value`
 - `required`: boolean (default: `false`) -- whether the select is required for form validation
 - `disabled`: boolean (default: `false`) -- whether the select is disabled

@@ -16,7 +16,7 @@ one or many leaves or branches.
 - Sets `data-multiple="true"` on the container when `multiple` is true (`aria-multiselectable` is invalid on a combobox; set it on your own `role="tree"`)
 - The trigger is a native `<button class="tree-select-trigger" type="button">`
 - The panel is a `<div class="tree-select-panel">` with `hidden` toggled by `expanded`
-- `label` is **required** and sets `aria-label` on the combobox
+- `label` names the control and sets `aria-label` on the combobox Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
 - Children typically include a TreeNav/TreeList component
 
 ## Props

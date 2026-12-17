@@ -7,6 +7,8 @@
     // Props:
     //   className — string, optional. CSS class on the wrapper.
     //   label — string, required. Accessible name via aria-label on the <select>.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string[], default []. Bindable selected option values.
     //   size — number, optional. Number of visible rows.
     //   required, disabled — boolean, default false.
@@ -28,7 +30,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable([]),
         size = undefined,
         required = false,
@@ -39,7 +42,9 @@
         ...restProps
     }: {
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Selected option values. Bindable. */
         value?: string[];
         /** Number of visible rows. */
@@ -63,6 +68,7 @@
         warnMissingName(
             "MultiSelectWithExtras",
             label,
+            inputId,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -79,7 +85,8 @@
     {/if}
     <select
         multiple
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         {size}
         bind:value
         {required}

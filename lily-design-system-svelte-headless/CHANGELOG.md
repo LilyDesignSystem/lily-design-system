@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `inputId` on 11 composite inputs (`Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`, `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter`, `TreeSelect`): it puts an id on the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it. `label` is then optional, and an empty label renders no `aria-label` that would override the visible text. The missing-name warning counts `inputId` as a name (tasks.md P85-T24). Angular and Blazor follow.
+
 ## 0.21.0 — 2026-12-17
 
 - **Added:** `TagInputDiv` `inputAttributes`, more attributes for the inner field (`id`, `autocomplete`, `maxlength`, `aria-describedby`), and `parse`, which splits text into tags: Enter adds each tag it returns, and a paste that splits into several adds them all instead of inserting the text (tasks.md P85-T9).

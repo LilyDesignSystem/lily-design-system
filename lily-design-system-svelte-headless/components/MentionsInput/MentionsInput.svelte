@@ -8,6 +8,8 @@
     // Props:
     //   class — string, optional. CSS class appended to the base class.
     //   label — string, REQUIRED. aria-label for the input.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Input value.
     //   triggerChar — string, default "@". Character that opens suggestions.
     //   expanded — boolean, default false. Whether the suggestions panel is open.
@@ -46,7 +48,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = "",
         triggerChar = "@",
         expanded = $bindable(false),
@@ -61,7 +64,9 @@
         /** CSS class appended to the base class */
         class?: string;
         /** Accessible label (REQUIRED) */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Input value */
         value?: string;
         /** Character that opens the suggestions panel */
@@ -120,7 +125,8 @@
         class="mentions-input-control"
         type="text"
         role="combobox"
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         aria-haspopup="listbox"
         aria-controls={suggestionsId}
         aria-expanded={expanded}

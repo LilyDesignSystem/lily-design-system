@@ -20,7 +20,8 @@ The component manages the input value and dropdown open state as bindable props,
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name applied via `aria-label` on both the input and listbox. An empty label renders no `aria-label`.
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `value`: string (default: `""`) -- bindable current text input value.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
 - `resultCount`: number (optional) -- how many options match the text, as the consumer counts them (the consumer filters the options)

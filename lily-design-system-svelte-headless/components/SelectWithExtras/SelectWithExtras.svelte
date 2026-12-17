@@ -10,6 +10,8 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible label for the select via aria-label.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Currently selected value; bindable with bind:value.
     //   required — boolean, default false. Whether the select is required for form validation.
     //   disabled — boolean, default false. Whether the select is disabled.
@@ -68,7 +70,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable(""),
         required = false,
         disabled = false,
@@ -78,7 +81,9 @@
         ...restProps
     }: {
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Selected value. Bindable. */
         value?: string;
         /** Whether required. */
@@ -100,6 +105,7 @@
         warnMissingName(
             "SelectWithExtras",
             label,
+            inputId,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -115,7 +121,8 @@
         {@render before()}
     {/if}
     <select
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         bind:value
         {required}
         {disabled}

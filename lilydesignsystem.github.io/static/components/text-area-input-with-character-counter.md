@@ -19,7 +19,8 @@ This component is useful for feedback forms, comment fields, bio inputs, and any
 
 ## Props
 
-- `label`: string (required) -- accessible name for the text-area-input via `aria-label`
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name for the text-area-input via `aria-label` An empty label renders no `aria-label`.
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `value`: string (default: "") -- bindable text-area-input value
 - `maxLength`: number (required) -- maximum number of characters allowed
 - `counterTemplate`: string (default: "{count} of {max} characters") -- template for the counter text

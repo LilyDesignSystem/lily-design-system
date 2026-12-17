@@ -11,6 +11,8 @@
     // Props:
     //   class — string, optional. Appended to the root's class list.
     //   label — string, required. Accessible name of the input and the listbox.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Bindable. The input's text.
     //   suggestions — { value: string; label: string }[], default []. The options to show.
     //   onInput — (query: string) => void, optional. Called as the user types.
@@ -54,7 +56,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable(""),
         suggestions = [],
         onInput = undefined,
@@ -64,7 +67,9 @@
         ...restProps
     }: {
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** The input's text. Bindable. */
         value?: string;
         /** The options to show. */
@@ -86,6 +91,7 @@
         warnMissingName(
             "Autosuggest",
             label,
+            inputId,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -189,7 +195,8 @@
         type="text"
         role="combobox"
         autocomplete="off"
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         aria-autocomplete="list"
         aria-expanded={open}
         aria-controls={listId}
@@ -207,7 +214,7 @@
         class="autosuggest-list"
         role="listbox"
         id={listId}
-        aria-label={label}
+        aria-label={label || undefined}
         hidden={!open}
         onmousedown={(event) => event.preventDefault()}
     >

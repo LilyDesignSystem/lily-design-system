@@ -9,6 +9,8 @@
     // Props:
     //   class — string, optional. CSS class appended to the base class.
     //   label — string, REQUIRED. aria-label for the combobox.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   expanded — boolean, default false. Whether the panel is open.
     //   disabled — boolean, default false.
     //   placeholder — string, optional. Placeholder text on the trigger button.
@@ -45,7 +47,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         expanded = $bindable(false),
         onSelect = undefined,
         disabled = false,
@@ -58,7 +61,9 @@
         /** CSS class appended to the base class */
         class?: string;
         /** Accessible label (REQUIRED) */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         /** Whether the panel is open */
         expanded?: boolean;
         /** Called with the chosen item, its path and every selected value */
@@ -110,7 +115,8 @@
         role="combobox"
         aria-haspopup="tree"
         aria-expanded={expanded}
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         {disabled}
         {onclick}
     >

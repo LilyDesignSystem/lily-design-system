@@ -10,6 +10,8 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name for the password input via aria-label.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Current password value; bindable with bind:value.
     //   showToggle — boolean, default true. Whether to render the show/hide toggle button.
     //   toggleLabel — string, required. No default: the words are yours. Accessible label for the toggle button.
@@ -57,7 +59,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable(""),
         showToggle = true,
         toggleLabel,
@@ -65,7 +68,9 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         value?: string;
         showToggle?: boolean;
         toggleLabel: string;
@@ -80,6 +85,7 @@
         warnMissingName(
             "PasswordInputOrTextInputDiv",
             label,
+            inputId,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -95,7 +101,8 @@
 >
     <input
         type={visible ? "text" : "password"}
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         bind:value
         {required}
         {disabled}

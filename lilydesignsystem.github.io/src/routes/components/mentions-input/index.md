@@ -16,7 +16,7 @@ another trigger.
 - Inner input has `class="mentions-input-control"`, `type="text"`, `role="combobox"`
 - Input gets `aria-haspopup="listbox"`, `aria-expanded`, `aria-autocomplete="list"`
 - Suggestions panel is `<div class="mentions-input-suggestions">` toggled by `hidden`
-- `label` is **required** and is set as `aria-label` on the input
+- `label` names the control and is set as `aria-label` on the input Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `triggerChar` defaults to `"@"`
 - `disabled` disables the input
 - `value` is the current text; consumer manages input state via `oninput`/`onInput`

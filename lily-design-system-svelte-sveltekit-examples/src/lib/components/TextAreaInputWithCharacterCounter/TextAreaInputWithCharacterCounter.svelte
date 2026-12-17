@@ -9,6 +9,8 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name for the text-area-input via aria-label.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Bindable text-area-input value.
     //   maxLength — number, required. Maximum number of characters allowed.
     //   counterTemplate — string, default "{count} / {max}": the numbers alone, no English. Counter text template.
@@ -49,7 +51,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
         value = $bindable(""),
         maxLength,
         counterTemplate = "{count} / {max}",
@@ -60,7 +63,9 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
         value?: string;
         maxLength: number;
         counterTemplate?: string;
@@ -87,6 +92,7 @@
         warnMissingName(
             "TextAreaInputWithCharacterCounter",
             label,
+            inputId,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -116,7 +122,8 @@
     {...restProps}
 >
     <textarea
-        aria-label={label}
+        id={inputId}
+        aria-label={label || undefined}
         aria-describedby={counterId}
         bind:value
         maxlength={maxLength}
