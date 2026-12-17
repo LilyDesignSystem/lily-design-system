@@ -4908,3 +4908,5 @@ only when two applications write the same code.
 - [ ] P96-T28 Port FlexStack and Grid's `inlineStyle` (P96-T2) to React, Vue, Solid, Angular (also `data-gap`, `data-align`,
       `data-justify`), Blazor (`InlineStyle`; both write `style` today), Web Components, HTML, Nunjucks and Alpine
       (`inline-style`); then update the table in `docs/content-security-policy.md` and the Status lines in both AGENTS.md.
+- [ ] P96-T29 Follow-ups to P96-T4: the NHS Wales patients and practitioners themes still cite `#F5BB66` (DHCW 1.9.0 has
+      `#f5bb6b`), and many DHCW token descriptions cite old Sass key names; rewrite them from `themes/dhcw-role-mapping.tsv`.
