@@ -7016,6 +7016,15 @@
         word-spacing: 0.16em;
     }
 
+    /* The added letter spacing widens every word, so a long word in large text
+       (a heading at a 200% text size) can pass the edge of a 320px column.
+       break-word wraps only a word too long for its line, and it is inherited,
+       so an element's own overflow-wrap (anywhere in a data cell, break-word on
+       a clinical value) still wins (WCAG 1.4.10). */
+    :where(:scope) {
+        overflow-wrap: break-word;
+    }
+
     :where(p) {
         margin-block-end: 2em;
     }

@@ -1,5 +1,7 @@
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.JSInterop;
 using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
@@ -74,4 +76,67 @@ public class FieldTests : TestContext
         Assert.Equal(new object?[] { "medicine", "medicine-desc", false }, calls[1].Arguments);
         Assert.Equal("medicine-desc", cut.Instance.DescribedBy);
     }
+
+    // A render with nothing new to link (a parent re-rendering) makes no second call.
+    [Fact]
+    public void A_render_with_nothing_new_to_link_does_not_link_again()
+    {
+        var module = JSInterop.SetupModule(Field.ModulePath);
+        var handle = module.SetupModule("attach", _ => true);
+        handle.SetupVoid("set", _ => true);
+        var cut = Make(p => p.Add(x => x.InputId, "dose").Add(x => x.Error, "Enter a dose"));
+        cut.Render();
+        cut.SetParametersAndRender(p => p.Add(x => x.Label, "Dose"));
+        Assert.Single(handle.Invocations, i => i.Identifier == "set");
+    }
+
+    // A change while the module is still loading waits for it, and the state it then links is the latest one.
+    [Fact]
+    public async Task A_change_while_the_module_loads_is_linked_once_it_has_loaded()
+    {
+        var attach = new TaskCompletionSource<IJSObjectReference>();
+        Services.AddSingleton<IJSRuntime>(new PendingAttachRuntime(attach.Task));
+        var handle = new RecordingHandle();
+        var cut = Make(p => p.Add(x => x.InputId, "dose").Add(x => x.Error, "Enter a dose"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Error, (string?)null));
+        Assert.Empty(handle.Sets);
+
+        // Resolve on the renderer's dispatcher, then wait for its queue: the set call causes no render to wait for.
+        await cut.InvokeAsync(() => attach.SetResult(handle));
+        for (var i = 0; i < 100 && handle.Sets.Count == 0; i++) await cut.InvokeAsync(() => Task.Delay(10));
+        Assert.Single(handle.Sets);
+        Assert.Equal(new object?[] { "dose", "", false }, handle.Sets[0]);
+    }
+
+#pragma warning disable BL0016
+    // import resolves at once; the module's attach waits until the test resolves it.
+    private sealed class PendingAttachRuntime(Task<IJSObjectReference> attach) : IJSRuntime, IJSObjectReference
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            identifier == "attach"
+                ? new ValueTask<TValue>((Task<TValue>)(object)attach)
+                : ValueTask.FromResult((TValue)(object)this);
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private sealed class RecordingHandle : IJSObjectReference
+    {
+        public List<object?[]?> Sets { get; } = new();
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args)
+        {
+            if (identifier == "set") Sets.Add(args);
+            return ValueTask.FromResult(default(TValue)!);
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+#pragma warning restore BL0016
 }

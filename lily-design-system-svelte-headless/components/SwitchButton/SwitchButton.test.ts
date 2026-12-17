@@ -106,6 +106,22 @@ describe("SwitchButton", () => {
         form.remove();
     });
 
+    test("a cancelled form reset leaves the switch as the person left it", async () => {
+        const user: UserEvent = userEvent.setup();
+        const form = document.createElement("form");
+        form.addEventListener("reset", (event) => event.preventDefault());
+        document.body.append(form);
+        render(Subject, { target: form, props: { label: "Reminders", name: "reminders" } });
+        const sw = screen.getByRole("switch");
+        await user.click(sw);
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        await tick();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        expect(new FormData(form).get("reminders")).toBe("on");
+        form.remove();
+    });
+
     test("without a name there is no form field inside the button", () => {
         render(Subject, { props: { label: "Reminders" } });
         expect(screen.getByRole("switch").querySelector("input")).toBeNull();

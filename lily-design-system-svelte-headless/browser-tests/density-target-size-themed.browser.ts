@@ -329,7 +329,8 @@ describe('data-density="lowest"', () => {
         document.documentElement.style.fontSize = "200%";
         document.body.innerHTML =
             '<div data-density="lowest" lang="cy" id="column" style="inline-size: 320px">' +
-            "<h1>Newid eich manylion cyswllt</h1>" +
+            // A long word in a large heading: the 0.12em letter spacing must not push it past the edge, whatever the font.
+            "<h1>Newid eich manylion cyswllt yn Llanfairpwllgwyngyll</h1>" +
             "<p>Rhowch eich enw llawn fel y mae ar eich cerdyn meddygol, gan gynnwys unrhyw enwau canol.</p>" +
             '<a class="back-link" href="#top">Yn ôl</a>' +
             '<label for="name">Enw llawn</label>' +
