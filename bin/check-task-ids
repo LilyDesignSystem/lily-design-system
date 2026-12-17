@@ -16,7 +16,8 @@ for (const file of files) {
     const lines = fs.readFileSync(file, "utf8").split("\n");
     lines.forEach((line, i) => {
         const where = `${path.relative(top, file)}:${i + 1}`;
-        const task = line.match(/^\s*- \[[ x]\] \*\*(P\d+-T\d+[a-z]?)\b/);
+        // Bold ("- [x] **P1-T1") as the early phases write it, or plain ("- [ ] P85-T1") as later ones do.
+        const task = line.match(/^\s*- \[[ x]\] (?:\*\*)?(P\d+-T\d+[a-z]?)\b/);
         if (task) {
             if (tasks.has(task[1])) errors.push(`${task[1]} at ${where} is already the task at ${tasks.get(task[1])}`);
             else tasks.set(task[1], where);

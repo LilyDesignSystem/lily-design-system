@@ -4702,7 +4702,8 @@ components while the five tracks run, in this order.
       subproject total is 231. spec/index.md lists record-editor, its dated §11.5, §11.6 and §12.1 records moved word for
       word to spec/history, and its longest topic lines are shortened: 39,077 to 37,664 bytes. P84-T3 (helper INSTALL and
       CITATION text, 667b850c69). Phases 68, 69, 70, 71, 75, 82 and 83 moved to tasks-archive.md, with links to archived
-      phases pointing there.
+      phases pointing there. `bin/check-task-ids` now reads the plain task lines (`- [ ] P85-T1`) as well as the bold
+      ones, 919 tasks instead of 849, with no duplicate found.
 - [ ] P94-T2 Track 2, clinical safety and the Svelte 1.0 contract freeze: one record-editor 1.0 spec and implementation
       (P86-T5, P86-T6, P87-T1, P93-T3); `bin/check-documented-props.allow.json` drained to zero (P65-T30); P85-T16,
       P85-T9 and P93-T5. Verify with `bin/check-documented-props`, the Svelte unit, SSR and three-engine browser tests,
