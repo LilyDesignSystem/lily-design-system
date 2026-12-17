@@ -246,12 +246,77 @@
 >
     {#snippet errorText(id: string, error: string)}
         <p
-            class="record-editor-error"
+            class="field-error record-editor-error"
             id={`${id}-error`}
         >
-            {#if errorPrefix}<span class="record-editor-error-prefix">{errorPrefix}</span
+            {#if errorPrefix}<span class="field-error-prefix record-editor-error-prefix"
+                    >{errorPrefix}</span
                 >{" "}{/if}{error}
         </p>
+    {/snippet}
+    {#snippet control(field: RecordField<K>, id: string, value: string, error: string | undefined)}
+        {#if field.kind === "text"}
+            <input
+                class="record-editor-input"
+                type="text"
+                {id}
+                {value}
+                aria-describedby={describedBy(field)}
+                aria-invalid={error ? "true" : undefined}
+                oninput={(event) => draft.change(field.key, event.currentTarget.value)}
+                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                {...resolveAttributes(field.attributes)}
+            />
+        {:else if field.kind === "paragraph"}
+            <textarea
+                class="record-editor-textarea"
+                {id}
+                {value}
+                aria-describedby={describedBy(field)}
+                aria-invalid={error ? "true" : undefined}
+                oninput={(event) => draft.change(field.key, event.currentTarget.value)}
+                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                {...resolveAttributes(field.attributes)}></textarea>
+        {:else if field.kind === "date"}
+            <input
+                class="record-editor-input"
+                type="date"
+                {id}
+                {value}
+                aria-describedby={describedBy(field)}
+                aria-invalid={error ? "true" : undefined}
+                oninput={(event) => draft.change(field.key, event.currentTarget.value)}
+                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                {...resolveAttributes(field.attributes)}
+            />
+        {:else if field.kind === "choice"}
+            <select
+                class="record-editor-select"
+                {id}
+                {value}
+                aria-describedby={describedBy(field)}
+                aria-invalid={error ? "true" : undefined}
+                onchange={(event) => draft.change(field.key, event.currentTarget.value)}
+                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                {...resolveAttributes(field.attributes)}
+            >
+                {#if !listed(field, value)}
+                    <option
+                        {value}
+                        data-unlisted="">{field.unlistedLabel?.(value) ?? value}</option
+                    >
+                {/if}
+                {#each field.options ?? [] as option (option.value)}
+                    <option
+                        value={option.value}
+                        disabled={option.disabled}
+                        lang={option.lang}>{option.label}</option
+                    >
+                {/each}
+            </select>
+        {:else if custom}
+            {@render custom(customField(field))}
+        {/if}
     {/snippet}
     <div class="record-editor-fields">
         {#each draft.fields as field (field.key)}
@@ -260,15 +325,15 @@
             {@const error = snap.errors[field.key]}
             {#if field.kind === "set"}
                 <fieldset
-                    class="record-editor-field"
+                    class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
                     data-invalid={error ? "" : undefined}
                     aria-describedby={describedBy(field)}
                 >
-                    <legend class="record-editor-label">{field.label}</legend>
+                    <legend class="field-label record-editor-label">{field.label}</legend>
                     {#if field.hint}<p
-                            class="record-editor-hint"
+                            class="field-description record-editor-hint"
                             id={`${id}-hint`}
                         >
                             {field.hint}
@@ -295,14 +360,14 @@
                 </fieldset>
             {:else}
                 <div
-                    class="record-editor-field"
+                    class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
                     data-invalid={error ? "" : undefined}
                 >
                     {#if field.kind === "fixed"}
                         <span
-                            class="record-editor-label"
+                            class="field-label record-editor-label"
                             id={`${id}-label`}>{field.label}</span
                         >
                         <span
@@ -311,7 +376,7 @@
                             aria-labelledby={`${id}-label ${id}`}>{value}</span
                         >
                         {#if field.hint}<p
-                                class="record-editor-hint"
+                                class="field-description record-editor-hint"
                                 id={`${id}-hint`}
                             >
                                 {field.hint}
@@ -321,84 +386,24 @@
                         {@render adjacent?.(customField(field))}
                     {:else}
                         <label
-                            class="record-editor-label"
+                            class="field-label record-editor-label"
                             for={id}>{field.label}</label
                         >
                         {#if field.hint}<p
-                                class="record-editor-hint"
+                                class="field-description record-editor-hint"
                                 id={`${id}-hint`}
                             >
                                 {field.hint}
                             </p>{/if}
                         {#if error}{@render errorText(id, error)}{/if}
-                        {#if field.kind === "text"}
-                            <input
-                                class="record-editor-input"
-                                type="text"
-                                {id}
-                                {value}
-                                aria-describedby={describedBy(field)}
-                                aria-invalid={error ? "true" : undefined}
-                                oninput={(event) =>
-                                    draft.change(field.key, event.currentTarget.value)}
-                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
-                                {...resolveAttributes(field.attributes)}
-                            />
-                        {:else if field.kind === "paragraph"}
-                            <textarea
-                                class="record-editor-textarea"
-                                {id}
-                                {value}
-                                aria-describedby={describedBy(field)}
-                                aria-invalid={error ? "true" : undefined}
-                                oninput={(event) =>
-                                    draft.change(field.key, event.currentTarget.value)}
-                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
-                                {...resolveAttributes(field.attributes)}></textarea>
-                        {:else if field.kind === "date"}
-                            <input
-                                class="record-editor-input"
-                                type="date"
-                                {id}
-                                {value}
-                                aria-describedby={describedBy(field)}
-                                aria-invalid={error ? "true" : undefined}
-                                oninput={(event) =>
-                                    draft.change(field.key, event.currentTarget.value)}
-                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
-                                {...resolveAttributes(field.attributes)}
-                            />
-                        {:else if field.kind === "choice"}
-                            <select
-                                class="record-editor-select"
-                                {id}
-                                {value}
-                                aria-describedby={describedBy(field)}
-                                aria-invalid={error ? "true" : undefined}
-                                onchange={(event) =>
-                                    draft.change(field.key, event.currentTarget.value)}
-                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
-                                {...resolveAttributes(field.attributes)}
-                            >
-                                {#if !listed(field, value)}
-                                    <option
-                                        {value}
-                                        data-unlisted=""
-                                        >{field.unlistedLabel?.(value) ?? value}</option
-                                    >
-                                {/if}
-                                {#each field.options ?? [] as option (option.value)}
-                                    <option
-                                        value={option.value}
-                                        disabled={option.disabled}
-                                        lang={option.lang}>{option.label}</option
-                                    >
-                                {/each}
-                            </select>
-                        {:else if custom}
-                            {@render custom(customField(field))}
+                        {#if adjacent}
+                            <div class="record-editor-control-row">
+                                {@render control(field, id, value, error)}
+                                {@render adjacent(customField(field))}
+                            </div>
+                        {:else}
+                            {@render control(field, id, value, error)}
                         {/if}
-                        {@render adjacent?.(customField(field))}
                     {/if}
                 </div>
             {/if}

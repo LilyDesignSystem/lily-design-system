@@ -10,5 +10,7 @@ export default defineConfig({
         setupFiles: ["./vitest-setup.js"],
         include: ["**/*.test.ts"],
         exclude: ["node_modules/**", "dist/**"],
+        // field-hooks.test.ts reads the reference themes as text; Vitest otherwise empties every CSS import.
+        css: { include: [/\/themes\/[^/]+\.css/] },
     },
 });

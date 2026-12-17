@@ -4699,10 +4699,13 @@ P88-T2, P90-T1 and P90-T3.
       phase banner, status surfaces, dialog and menu surfaces, in `@layer lily`, cut from the full theme by section
       markers. `bin/check-theme` fails when the full theme is not tokens plus controls plus the rest, and when a control
       rule touches a bare `<button>`. Start with DHCW Light and Dark; measure the compressed size.
-- [ ] **P93-T3 RecordEditor fields with Field's hooks (with P87-T1).** Each field renders `field record-editor-field`,
+- [x] **P93-T3 RecordEditor fields with Field's hooks (with P87-T1).** Each field renders `field record-editor-field`,
       `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and
       the error prefix pair, a `<fieldset>` for a set; `adjacent` in `record-editor-control-row`. Verify: a test of the
       classes and that a theme's Field rule styles a record-editor field.
+      Done 2026-12-17 in Svelte (spec v1 rule 16): `field-hooks.test.ts` checks the classes, the `<fieldset>`, the control
+      row, and that the plain Field rules of all 67 themes match a record-editor field (Vitest now loads theme CSS as
+      text for it); three bite checks fail it. The React, Vue, Solid, Angular and Web Components record editors follow.
 - [ ] **P93-T4 Two label helpers.** `timeoutDialogMessages(pack)` (needs a pack section for the warning's words), and an
       optional number formatter passed to `labelsFor`, used for numeric placeholders after the plural form is chosen.
       Coverage stays at 100%.

@@ -89,6 +89,10 @@ errors, intent }`. `intent` names a secondary action from the `actions` snippet 
     `adjacent` draws something beside a field's control; `actions` replaces the default buttons.
 16. **Markup.** A `<form class="record-editor">` with the consumer's class and rest attributes; a label, hint and error
     per field; native controls; Enter in a single-line field confirms, Enter in a paragraph is a line break.
+    Each field carries Field's hooks beside its own (P93-T3): `field record-editor-field`, `field-label
+record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and `field-error-prefix
+record-editor-error-prefix`, a `<fieldset>` with a `<legend>` for a set, so every theme's Field rules style it;
+    with `adjacent`, the control and what sits beside it are in a `record-editor-control-row`.
 
 ### 2.6 The surface (`RecordEditorDialog`)
 
@@ -129,9 +133,8 @@ Each item names its task; each is additive, so v1 code keeps working.
    focuses it too); a `record-editor-control-row` wrapper for `adjacent`; `.record-editor` rules in the 67 themes; a
    three-part date with partial precision (P29-T1); `maxLength` with a character count; checked radios in
    `focusInitial()`; a focusable scrolling body. (Already in v1: `closeIcon`, and the dialog mounted only while open.)
-2. **Field's hooks (P93-T3, P86-T10).** Each field renders `field record-editor-field`, `field-label record-editor-label`,
-   `field-description record-editor-hint`, `field-error record-editor-error` and the error prefix pair, a `<fieldset>`
-   for a set, so a theme's Field rule styles it; one implementation of label, hint, error and ids shared with `Field`.
+2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
+   implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
 3. **`RecordEditorFields`.** The same fields and errors inside a consumer's existing form, with no `<form>` or action
    bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
 4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps

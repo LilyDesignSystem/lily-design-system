@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Changed:** each field carries Field's class hooks beside its own: `field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and `field-error-prefix record-editor-error-prefix`, so every reference theme's Field rules style a record-editor field (spacing included). With `adjacent`, the control and what sits beside it are wrapped in `record-editor-control-row`. A test checks that the Field rules of all 67 themes match (tasks.md P93-T3).
+
 ## 0.3.0 — 2026-12-17
 
 - **Added:** the exports every public prop and callback needs: `resolveAttributes`, and the types `RecordEditorDone`, `RecordEditorInvalid`, `RecordDraftOptions` and `RecordAttributeValue`. The specification is now one document, [spec/record-editor](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/record-editor/index.md): v1, normative, which is what this package ships, and v1.1, staged; the package's `spec/index.md` points to it. New tests for the v1 rules that had none: Enter in a paragraph is a line break, and `closeIcon` (tasks.md P86-T5).
