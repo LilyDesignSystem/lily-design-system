@@ -3185,6 +3185,7 @@
             inset: auto;
             margin: 0;
             position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+            box-sizing: border-box;
             width: max-content;
             max-width: calc(100vw - 1rem);
         }
@@ -5586,11 +5587,15 @@
  * sets `data-motion`; neither styles anything itself. These rules are what make
  * the choice visible.
  *
- * Text size: the seven steps scale the root font size, and every theme sizes in
+ * Text size: the ten steps scale the root font size, and every theme sizes in
  * `rem`, so the whole page follows (WCAG 1.4.4). `normal` is 100% (the viewer's
  * own browser setting), and the scale is percentages of that, never pixels, so
  * a viewer who raised their browser font size keeps it. The steps below
- * `normal` are the viewer's explicit choice.
+ * `normal` are the viewer's explicit choice; `tiny`, `tinier` and `tiniest`
+ * (75%, 62.5% and 50%, tasks.md P96-T40) only ever are: the picker never makes
+ * them the default. Each step also sets `--lily-text-scale`, its share of the
+ * browser's size, so a rule can measure against the browser's size rather than
+ * the scaled `rem`: the clinical value floor below does.
  *
  * Motion: `data-motion="reduce"` shortens every animation and transition to
  * 0.01ms instead of removing it. The end state still arrives and `animationend`
@@ -5599,13 +5604,16 @@
  * state and a toast's content are untouched. Scrolling is instant.
  * ========================================================================= */
 
-:where(html[data-text-size="smallest"]) { font-size: 80%; }
-:where(html[data-text-size="smaller"]) { font-size: 90%; }
-:where(html[data-text-size="small"]) { font-size: 95%; }
-:where(html[data-text-size="normal"]) { font-size: 100%; }
-:where(html[data-text-size="large"]) { font-size: 110%; }
-:where(html[data-text-size="larger"]) { font-size: 125%; }
-:where(html[data-text-size="largest"]) { font-size: 150%; }
+:where(html[data-text-size="tiniest"]) { font-size: 50%; --lily-text-scale: 0.5; }
+:where(html[data-text-size="tinier"]) { font-size: 62.5%; --lily-text-scale: 0.625; }
+:where(html[data-text-size="tiny"]) { font-size: 75%; --lily-text-scale: 0.75; }
+:where(html[data-text-size="smallest"]) { font-size: 80%; --lily-text-scale: 0.8; }
+:where(html[data-text-size="smaller"]) { font-size: 90%; --lily-text-scale: 0.9; }
+:where(html[data-text-size="small"]) { font-size: 95%; --lily-text-scale: 0.95; }
+:where(html[data-text-size="normal"]) { font-size: 100%; --lily-text-scale: 1; }
+:where(html[data-text-size="large"]) { font-size: 110%; --lily-text-scale: 1.1; }
+:where(html[data-text-size="larger"]) { font-size: 125%; --lily-text-scale: 1.25; }
+:where(html[data-text-size="largest"]) { font-size: 150%; --lily-text-scale: 1.5; }
 
 :where(html[data-motion="reduce"]) {
     scroll-behavior: auto;
@@ -6870,4 +6878,366 @@
 
 :where(html[data-motion="reduce"] details)::details-content {
     transition-property: none;
+}
+
+/* ============================================================================
+ * Navigation hooks — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * One set of hooks for every menu (Menu, DropdownMenu, ContextMenu, MenuGroup and
+ * the consumer's own items inside them), read from the roles and states the
+ * components and the WAI-ARIA menu pattern already render, so no new class:
+ *
+ *   item           [role="menuitem"], [role="menuitemcheckbox"] and
+ *                  [role="menuitemradio"] inside [role="menu"]
+ *   group heading  .menu-group-heading (MenuGroup)
+ *   separator      [role="separator"] or <hr> inside [role="menu"]
+ *   icon           an <svg>, <img> or aria-hidden element that is a direct
+ *                  child of an item: it keeps its size, never shrinks
+ *   selected mark  a tick drawn by ::before on aria-checked="true"; every
+ *                  checkable item keeps the mark's column, so labels line up.
+ *                  The tick is a border, not a character, so a screen reader
+ *                  hears aria-checked and nothing more. An item that draws its
+ *                  own mark sets --lily-menu-mark-display: none.
+ *
+ * States: focus (the theme's ring, and the item's fill), hover (where a pointer
+ * can hover), expanded (aria-expanded="true" on an item that opens a submenu,
+ * with a chevron that mirrors in right-to-left), disabled (aria-disabled="true":
+ * muted text at full opacity, no fill on hover) and current (aria-current on a
+ * menu item or a navigation-menu link: bold, never colour alone). A long label,
+ * as Welsh often is, wraps inside its item; a menu is never wider than the
+ * viewport (WCAG 1.4.10).
+ *
+ * Drawer edge: a drawer, slide-out drawer or sheet draws its edge in
+ * --lily-border-strong, 2px, so the panel's edge reads against the dimmed
+ * backdrop in a dark theme, where the surface and the backdrop are both dark.
+ *
+ * Splitter: the visible bar stays thin; a ::before widens what the pointer can
+ * hit to 24px (WCAG 2.5.8), and to 44px under a coarse pointer (2.5.5), without
+ * moving anything. The cursor names the direction it drags.
+ * ========================================================================= */
+
+@layer lily {
+    :where([role="menu"]) {
+        max-inline-size: calc(100vw - 1rem);
+        overflow-wrap: break-word;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        min-inline-size: 0;
+        text-align: start;
+        white-space: normal;
+        cursor: pointer;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not(.menu-item, .context-menu-item)) {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--lily-radius-md);
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):focus) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    @media (hover: hover) {
+        :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not([aria-disabled="true"]):hover) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img, [aria-hidden="true"]) {
+        flex: none;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img) {
+        inline-size: 1.25em;
+        block-size: 1.25em;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"]))::before {
+        content: "";
+        display: var(--lily-menu-mark-display, inline-block);
+        flex: none;
+        box-sizing: border-box;
+        inline-size: 0.5em;
+        block-size: 0.9em;
+        margin-inline: 0.25em;
+        border-block-end: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: translateY(-0.1em) rotate(45deg);
+        visibility: hidden;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"])[aria-checked="true"])::before {
+        visibility: visible;
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"])::after {
+        content: "";
+        flex: none;
+        margin-inline-start: auto;
+        inline-size: 0.45em;
+        block-size: 0.45em;
+        border-block-start: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"]):dir(rtl)::after {
+        transform: rotate(-45deg);
+    }
+
+    :where([role="menu"] [aria-expanded="true"]) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    :where([role="menu"] [aria-disabled="true"]) {
+        color: var(--lily-text-muted);
+        cursor: not-allowed;
+    }
+
+    :where([role="menu"] [aria-current]:not([aria-current="false"]), .navigation-menu a[aria-current]:not([aria-current="false"])) {
+        font-weight: 700;
+    }
+
+    :where([role="menu"] [role="separator"], [role="menu"] hr) {
+        display: block;
+        block-size: 0;
+        margin-block: 0.25rem;
+        margin-inline: 0;
+        padding: 0;
+        border: 0;
+        border-block-start: var(--border, 1px) solid var(--lily-border);
+    }
+
+    :where(.menu-group-heading) {
+        overflow-wrap: break-word;
+    }
+
+    :where(.drawer, .slide-out-drawer, .sheet) {
+        border-inline-start: 2px solid var(--lily-border-strong);
+    }
+
+    :where(.splitter) {
+        position: relative;
+        touch-action: none;
+        cursor: col-resize;
+    }
+
+    :where(.splitter[aria-orientation="horizontal"]) {
+        cursor: row-resize;
+    }
+
+    :where(.splitter)::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline: min(0px, calc(50% - 12px));
+    }
+
+    :where(.splitter[aria-orientation="horizontal"])::before {
+        inset-inline: 0;
+        inset-block: min(0px, calc(50% - 12px));
+    }
+
+    @media (pointer: coarse) {
+        :where(.splitter)::before {
+            inset-inline: min(0px, calc(50% - 22px));
+        }
+
+        :where(.splitter[aria-orientation="horizontal"])::before {
+            inset-inline: 0;
+            inset-block: min(0px, calc(50% - 22px));
+        }
+    }
+}
+
+/* ============================================================================
+ * Expander trigger — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * Expander's toggle is a plain <button class="expander-trigger">, so without
+ * this it keeps the browser's button look: a 13.33px system font and a grey
+ * fill. It is a text disclosure, as a details summary is: the page's font, no
+ * fill or border, the link colour with an underline, at least 24px high
+ * (WCAG 2.5.8), and the theme's focus ring, with the dark inner line where a
+ * theme has one (NHS Wales DHCW), so the ring reads on any page.
+ * ========================================================================= */
+
+@layer lily {
+    :where(.expander-trigger) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        margin: 0;
+        padding: 0;
+        font: inherit;
+        text-align: start;
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+        border: 0;
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    :where(.expander-trigger:not(:focus-visible)) {
+        color: var(--lily-link);
+        background: none;
+    }
+
+    @media (hover: hover) {
+        :where(.expander-trigger:hover) {
+            text-decoration-thickness: max(3px, 0.1875rem);
+        }
+    }
+
+    :where(.expander-trigger:focus-visible) {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--lily-focus-ring-inner, transparent);
+    }
+}
+
+/* ============================================================================
+ * Clinical value floor — shared verbatim by all themes (tasks.md P96-T40).
+ *
+ * A person may choose text far smaller than the author would set (the
+ * text-size picker goes down to 50%), but a clinical value never renders
+ * below 0.75rem of the browser's own size (12px at its default): a misread
+ * dose, unit, date or decimal point causes harm. That covers <data>, <time>,
+ * the clinical views (age, date and time, duration, early warning score,
+ * measurements, medication, observation), the record list items and every
+ * national identifier view. Each keeps its own size when that is larger.
+ *
+ * The text-size steps shrink the root, and `rem` with it, so the floor
+ * divides by --lily-text-scale (set by each step in "Text size and motion
+ * preferences") to measure against the browser's size, whichever step is
+ * chosen. Browser zoom still enlarges the floor with everything else.
+ * bin/check-theme (rule 32) pins it.
+ * ========================================================================= */
+
+:where(data,
+       time,
+       .age-view,
+       .date-time-view,
+       .duration-view,
+       .early-warning-score-view,
+       .measurement-instance-view,
+       .measurement-system-view,
+       .measurement-unit-view,
+       .medication-view,
+       .observation-view,
+       .allergy-record-list-item,
+       .device-record-list-item,
+       .immunization-record-list-item,
+       .medication-record-list-item,
+       .problem-record-list-item,
+       .procedure-record-list-item,
+       .record-list-item,
+       .al-imarat-raqm-al-huwiyah-view,
+       .alba-community-health-index-view,
+       .aotearoa-national-health-index-view,
+       .argentina-codigo-unico-de-identificacion-laboral-view,
+       .as-saudiyah-raqm-al-huwiyah-al-wataniyah-view,
+       .australia-individual-healthcare-identifier-view,
+       .australia-tax-file-number-view,
+       .bangladesh-national-identity-card-view,
+       .belgique-numero-de-registre-national-view,
+       .bharat-aadhaar-view,
+       .brasil-cartao-nacional-de-saude-view,
+       .bulgaria-edinen-grazhdanski-nomer-view,
+       .canada-social-insurance-number-view,
+       .cesko-cestovni-pas-view,
+       .cesko-rodne-cislo-view,
+       .chile-rol-unico-nacional-view,
+       .colombia-cedula-de-ciudadania-view,
+       .costa-rica-cedula-de-identidad-view,
+       .cymru-rhif-y-gwasanaeth-iechyd-gwladol-view,
+       .danmark-personnummer-view,
+       .deutschland-krankenversichertennummer-view,
+       .ecuador-cedula-de-identidad-view,
+       .eesti-isikukood-view,
+       .eire-individual-health-identifier-view,
+       .ellada-dematerialised-securities-system-view,
+       .england-national-health-service-number-view,
+       .espana-codigo-de-identificacion-fiscal-view,
+       .espana-tarjeta-sanitaria-individual-view,
+       .france-numero-d-identification-au-repertoire-view,
+       .ghana-card-personal-identification-number-view,
+       .guatemala-codigo-unico-de-identificacion-view,
+       .hanguk-jumin-deungnok-beonho-view,
+       .hong-kong-identity-card-view,
+       .hrvatska-osobni-identifikacijski-broj-view,
+       .iban-view,
+       .indonesia-nomor-induk-kependudukan-view,
+       .iran-kod-e-melli-view,
+       .island-kennitala-view,
+       .italia-codice-fiscale-view,
+       .ityopya-fayda-identification-number-view,
+       .kypros-national-passport-number-view,
+       .latvija-personas-kods-view,
+       .liechtenstein-national-identity-card-number-view,
+       .liechtenstein-passport-number-view,
+       .lietuva-asmens-kodas-view,
+       .lietuva-pasas-view,
+       .luxembourg-matricule-view,
+       .magyarorszag-taj-szam-view,
+       .malaysia-kad-pengenalan-view,
+       .malta-national-identification-number-view,
+       .malta-passport-number-view,
+       .mauritius-national-identity-card-number-view,
+       .mexico-clave-unica-de-registro-de-poblacion-view,
+       .misr-al-raqm-al-qawmi-view,
+       .nederland-burgerservice-nummer-view,
+       .nederland-identiteitskaart-nummer-view,
+       .nederland-paspoort-nummer-view,
+       .nigeria-national-identification-number-view,
+       .nihon-kojin-bango-view,
+       .norge-fodselsnummer-view,
+       .osterreich-sozialversicherungsnummer-view,
+       .ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view,
+       .pakistan-computerized-national-identity-card-view,
+       .peru-documento-nacional-de-identidad-view,
+       .pilipinas-philhealth-identification-number-view,
+       .polska-numer-identyfikacji-podatkowej-view,
+       .polska-pesel-view,
+       .portugal-numero-de-identificacao-fiscal-view,
+       .portugal-passaporte-view,
+       .prathet-thai-lek-prajam-tua-prachachon-view,
+       .qazaqstan-zheke-saikestendiru-nomiri-view,
+       .republica-dominicana-cedula-de-identidad-y-electoral-view,
+       .romania-cod-numeric-personal-view,
+       .romania-pasaport-view,
+       .rossiya-snils-view,
+       .schweiz-ahv-nummer-view,
+       .singapore-national-registration-identity-card-view,
+       .slovenija-emso-view,
+       .slovensko-pas-view,
+       .slovensko-rodne-cislo-view,
+       .south-africa-identity-number-view,
+       .sri-lanka-national-identity-card-view,
+       .suomi-henkilotunnus-view,
+       .sverige-personnummer-view,
+       .taiwan-guomin-shenfenzheng-tongyi-bianhao-view,
+       .tuaisceart-eireann-health-and-care-number-view,
+       .turkiye-tc-kimlik-numarasi-view,
+       .ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view,
+       .united-kingdom-national-health-service-number-view,
+       .united-kingdom-national-insurance-number-view,
+       .united-states-social-security-number-view,
+       .uruguay-cedula-de-identidad-view,
+       .viet-nam-can-cuoc-cong-dan-view,
+       .yisrael-teudat-zehut-view,
+       .zhongguo-jumin-shenfenzheng-haoma-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em);
+}
+
+:where(.record-provenance-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 0.875em);
 }

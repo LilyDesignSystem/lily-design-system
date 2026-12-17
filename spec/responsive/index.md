@@ -176,9 +176,15 @@ Doctors ask for extreme density, text as small as 8px, so a whole ward list fits
   `bin/check-text-zoom`, in `bin/test`, fails either in any tracked page, template or stylesheet.
 - **Pairs with** `data-density="highest"` (P96-T34): the density level packs the layout; the text step is the person's.
 
-Not yet done: the themes map only the seven steps `smallest` to `largest` (`bin/check-theme` rule 13); `tiny`, `tinier` and
-`tiniest` need a rule in every theme, with the clinical floor, before an app offers them. Until then a chosen user step leaves the
-text at the browser's size.
+Done in the themes (2026-12-17, P96-T40): every theme maps all ten steps, `tiny`, `tinier` and `tiniest` included
+(`bin/check-theme` rule 13), as percentages of the browser's size on the root, as the other seven are, so spacing and text
+both follow and browser zoom still works. Each step also sets `--lily-text-scale`, its share of the browser's size, and the
+shared "Clinical value floor" section gives `<data>`, `<time>`, the clinical views, the record list items and every national
+identifier view `font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em)`: the division undoes the step, so the floor
+is 0.75 of the browser's size at every step, `smallest` (80%) included, which a plain `0.75rem` would miss (`bin/check-theme`
+rule 32). A clinical value keeps its own size where that is larger. Tested in all 74 themes at every step by Svelte's
+`browser-tests/clinical-value-floor-themed.browser.ts` (Chromium, Firefox and WebKit). Whether an app offers the three steps is
+its own choice: the picker bar's default sizes stay the seven, since only English has names for the new three so far.
 
 ## Related topics
 

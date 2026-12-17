@@ -11,6 +11,18 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
+import type { BrowserCommand } from "vitest/node";
+
+// Press and release the main mouse button where the pointer is (after userEvent.hover), so a test can read a control's
+// pressed (:active) state: userEvent only clicks, which presses and releases at once (tasks.md P96-T24).
+const mouseDown: BrowserCommand<[]> = async (context) => {
+    if (context.provider.name !== "playwright") throw new Error("mouseDown needs Playwright");
+    await (context as unknown as { page: { mouse: { down(): Promise<void> } } }).page.mouse.down();
+};
+const mouseUp: BrowserCommand<[]> = async (context) => {
+    if (context.provider.name !== "playwright") throw new Error("mouseUp needs Playwright");
+    await (context as unknown as { page: { mouse: { up(): Promise<void> } } }).page.mouse.up();
+};
 
 // `utcOffsetMinutes` is what the test checks: an engine may report a zone under an older name (Chromium says
 // "Asia/Calcutta"), but its offset from UTC cannot differ.
@@ -39,6 +51,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             screenshotFailures: false,
+            commands: { mouseDown, mouseUp },
             provider: playwright(),
             instances: [
                 pinned("en-GB UTC", "en-GB", "UTC", 0),

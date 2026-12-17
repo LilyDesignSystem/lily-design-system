@@ -148,12 +148,10 @@ test.each(cases)(
     },
 );
 
-// The themes give an anchored tooltip `max-width: calc(100vw - 1rem)` on a content box, so with its padding and border a
-// long label is wider than a 320px viewport, no fallback position fits, and it runs off the edge (seen in Chromium,
-// Firefox and WebKit, 2026-12-17). Until the themes size it as a border box, the consumer's one line below does; the
-// pinned test after this one turns red when the themes are fixed, and then goes.
-const BORDER_BOX = ".tooltip { box-sizing: border-box; }";
-
+// The themes gave an anchored tooltip `max-width: calc(100vw - 1rem)` on a content box, so with its padding and border a
+// long label was wider than a 320px viewport, no fallback position fitted, and it ran off the edge (seen in Chromium,
+// Firefox and WebKit, 2026-12-17). The themes now size it as a border box (tasks.md P96-T24), so the theme alone keeps it
+// whole.
 async function tooltipNearEdge(css: string, withAnchors: boolean) {
     const { host } = await setUp(css);
     const trigger = document.createElement("button");
@@ -192,16 +190,9 @@ async function tooltipNearEdge(css: string, withAnchors: boolean) {
 }
 
 test.each(cases)(
-    "%s, %s: a tooltip near the edge stays whole, hoverable and dismissible",
+    "%s, %s: a tooltip near the edge stays whole, hoverable and dismissible, with the theme alone",
     async (_, __, css, withAnchors) => {
         if (withAnchors && !anchored) return;
-        await tooltipNearEdge(css + "\n" + BORDER_BOX, withAnchors);
-    },
-);
-
-test.fails.each(cases.filter(([, , , withAnchors]) => withAnchors && anchored))(
-    "%s, %s, the theme's own tooltip box: still runs off a 320px viewport (themes follow-up)",
-    async (_, __, css, withAnchors) => {
         await tooltipNearEdge(css, withAnchors);
     },
 );

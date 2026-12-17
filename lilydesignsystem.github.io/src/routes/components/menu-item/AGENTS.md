@@ -70,3 +70,14 @@ None known.
 - HTML headless: lily-design-system-html-headless/components/menu-item.html
 - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
+
+## Styles
+
+- Navigation hooks (tasks.md P96-T24): every reference theme styles a menu's items, group heading, separator, icon and
+  selected mark from the roles and states the components and their items already render, with no class of their own:
+  `[role="menuitem"]`, `[role="menuitemcheckbox"]` and `[role="menuitemradio"]` inside `[role="menu"]`;
+  `.menu-group-heading`; `[role="separator"]` or `<hr>`; an `<svg>`, `<img>` or `aria-hidden` element that is an item's
+  direct child; and a tick drawn by `::before` on `aria-checked="true"`, in a column every checkable item keeps (set
+  `--lily-menu-mark-display: none` on an item that draws its own mark). States: focus, hover, `aria-expanded="true"` (with
+  a chevron that mirrors in right-to-left), `aria-disabled="true"` (muted, full opacity) and `aria-current` (bold). Long
+  labels wrap inside their item. Tested in Svelte's `browser-tests/navigation-hooks-themed.browser.ts`.

@@ -4843,7 +4843,7 @@ only when two applications write the same code.
       status, header, sidebar), its DHCW source key, alias chain and fallback; Lily extensions labelled separately; the
       five values DHCW publishes only in component Sass (dashboard active colour and divider, popup shadow, timeout
       backdrop, button radius) included with provenance; the drift check flags a role change even when values match.
-- [ ] P96-T5 Shared structure across Light and Dark: a button's spacing, icon positions and geometry declared once and
+- [x] P96-T5 (done 2026-12-17: a "Colour scheme roles" block opens both DHCW themes and every rule after it is shared; `bin/check-theme` rule 31) Shared structure across Light and Dark: a button's spacing, icon positions and geometry declared once and
       the foreground, fill, border, shadow and focus roles switched together; each pair tested on its real surface
       (disabled controls, cards in dialogs, dark status tags).
 - [x] P96-T6 (done 2026-12-17: a shared "Staff density" section, ADR-010 type, 40px buttons and 32px compact actions, `bin/check-theme` rule 28; renamed to `data-density="high"` by P96-T34) An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
@@ -4893,7 +4893,7 @@ only when two applications write the same code.
 - [x] P96-T23 (done 2026-12-17 in Svelte: an "Actions and focus" fixture and story, `actions-and-focus.browser.ts` in three engines; DropdownMenu returns focus to its trigger on Escape in WebKit) Actions and focus example: Button, a link styled as an action and an unstyled disclosure, in compact,
       standard and icon-only sizes with leading and trailing icons; a pending action with `aria-busy`, `aria-disabled` and
       focus kept through a failed request and retry, a second activation refused.
-- [ ] P96-T24 Navigation hooks: one set of item, group heading, separator, icon and selected-mark hooks for menus; current,
+- [x] P96-T24 (done 2026-12-17: the shared "Navigation hooks" section in 74 themes, styled from roles and states only, with the drawer edge and splitter hit area; also the tooltip width and Expander trigger defects) Navigation hooks: one set of item, group heading, separator, icon and selected-mark hooks for menus; current,
       expanded, disabled and focus states with long Welsh labels; an inverse header (staff navy `#1b365d`, public blue
       `#325083`) with visited, hover, pressed and focused links; a drawer edge against its backdrop; a Splitter with a wider
       touch target.
@@ -4943,7 +4943,7 @@ only when two applications write the same code.
 - [x] P96-T39 (done 2026-12-17: Svelte CheckListItem bindable with name, value and description; `recipes/field/people-picker.html`; React layout CSP browser test; Swift and Kotlin combobox is native, covered by Field) The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
       checkbox; an HTML recipe for the people picker; browser tests under `style-src 'self'` for the non-Svelte catalogs'
       FlexStack and Grid.
-- [ ] P96-T40 Extreme density for clinicians (maintainer decision 2026-12-17: doctors ask for text as small as 8px). The
+- [ ] P96-T40 (themes done 2026-12-17: every theme maps the three small steps and the 0.75rem clinical floor, `bin/check-theme` rule 32; left: the steps in the picker bar defaults and the example apps, once the label packs name them) Extreme density for clinicians (maintainer decision 2026-12-17: doctors ask for text as small as 8px). The
       author never sets text below 1rem; a user may choose smaller for themselves: the text-size picker gains steps down to
       0.5rem, chosen per person, kept and never the default, with browser zoom still working (WCAG 1.4.4). Clinical values
       (`<data>`, `<time>` and the clinical view components: doses, units, dates, identifiers) never render below 0.75rem

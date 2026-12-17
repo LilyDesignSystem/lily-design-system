@@ -556,3 +556,27 @@ Found by the Roadmaps team's DHCW tracker (P0 · DHCW foundations; NHS Wales DHC
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Navigation hooks, shared DHCW structure and two theme defects (2026-12-17, tasks.md P96-T5, P96-T24)
+
+- **Navigation hooks.** A shared "Navigation hooks" section in all 74 themes styles every menu from the roles and states the
+  components already render: items (`[role="menuitem"]`, `menuitemcheckbox`, `menuitemradio` inside `[role="menu"]`), the group
+  heading (`.menu-group-heading`), the separator (`[role="separator"]` or `<hr>`), an item's icon (an `<svg>`, `<img>` or
+  `aria-hidden` child) and the selected mark (a border tick on `aria-checked="true"`, no text for a screen reader to read).
+  Focus, hover, expanded, disabled and current states; long Welsh labels wrap. The same section draws a drawer's edge in
+  `--lily-border-strong`, 2px, against its backdrop, and widens a Splitter's hit area to 24px (44px under a coarse pointer).
+- **Inverse header.** In both DHCW themes a header's navigation links follow `--lily-link` and `--lily-link-visited`, so an
+  inverse header colours them at rest, visited, hovered and pressed, and the current page follows `--lily-header-color`; before,
+  a visited link kept the browser's purple on the navy band (1.1:1) and the current page the body text colour (1.2:1). Checked
+  by screenshot on the staff navy `#1b365d` and public blue `#325083` bands (`browser-tests/inverse-header-visited.browser.ts`):
+  Playwright's browsers keep no history, so the test applies the theme's own `:visited` rules to marked links.
+- **Shared structure across Light and Dark.** The two DHCW themes open their component layer with a "Colour scheme roles"
+  block: success text, a statistic's value, a details summary and the ten tag `{fill, ink}` pairs, turned round in Dark. Every
+  rule after it is the same in both (`bin/check-theme` rule 31), so a button, a card or a tag keeps its spacing and geometry
+  and the roles switch together. Dark gained the header navigation rule Light had. Pairs are measured on their real surfaces
+  (disabled controls on the page and a card, a card in a dialog, every tag) in `browser-tests/dhcw-scheme-pairs.browser.ts`.
+- **Tooltip width.** The anchored-popup rule is `box-sizing: border-box`, so `max-width: calc(100vw - 1rem)` counts the
+  padding and border and a long tooltip stays inside a 320px viewport.
+- **Expander trigger.** A shared "Expander trigger" section draws `.expander-trigger` as a text disclosure: the page's font, no
+  fill, the link colour underlined, a 24px target and the theme's focus ring colour.
+- **Clinical value floor.** See [responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40).

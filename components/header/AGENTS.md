@@ -56,4 +56,8 @@ None known.
 ## Styles
 
 - Inverse header: `--lily-header-link-color` colours the header's links at rest, on hover, pressed and visited; the themes colour links that carry a `*-link` class, so a bare `<a>` keeps the adopter's colours.
+- Inverse header navigation (tasks.md P96-T24): in the NHS Wales DHCW themes a header's navigation links follow
+  `--lily-header-link-color` at rest, visited, hovered and pressed, and the current page `--lily-header-color`, on the staff
+  navy `#1b365d` and the public blue `#325083` alike; a focused link keeps the yellow block in every state. Checked by
+  screenshot in Svelte's `browser-tests/inverse-header-visited.browser.ts`, since a browser hides a visited colour from script.
 - Inverse header (the Roadmaps audit, 2026-12-16): with a Lily theme, `--lily-header-background`, `--lily-header-color` and `--lily-header-link-color` on `.header` draw a band in the brand colour; set `--lily-focus-ring` there too when the page's ring is below 3:1 on the band. Unset, the header is as before.

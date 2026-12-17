@@ -75,3 +75,9 @@ None known.
 - CSS class: .expander in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/expander.html
 - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+
+## Styles
+
+- Trigger (2026-12-17, tasks.md P96-T24): every reference theme draws `.expander-trigger` as a text disclosure: the page's
+  font (not the browser's 13.33px button font), no fill or border, the link colour underlined, at least 24px high, and a
+  2px ring in `--lily-focus-ring` (with `--lily-focus-ring-inner` beneath it where a theme sets one).
