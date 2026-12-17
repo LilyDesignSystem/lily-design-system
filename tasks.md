@@ -4935,3 +4935,6 @@ only when two applications write the same code.
 - [ ] P96-T38 Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
       staff-density themed browser test (P96-T6) for React, Swift and Kotlin first, and confirm each catalog's Button passes
       `data-density` through to the `<button>`.
+- [ ] P96-T39 The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
+      checkbox; an HTML recipe for the people picker; browser tests under `style-src 'self'` for the non-Svelte catalogs'
+      FlexStack and Grid.
