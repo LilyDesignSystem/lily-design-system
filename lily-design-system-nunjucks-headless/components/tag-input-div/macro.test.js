@@ -104,4 +104,15 @@ describe("tag-input-div", () => {
         expect(root.querySelectorAll("input[type=hidden]").length).toBe(1);
         expect(document.activeElement).toBe(field);
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    it("a tag-input-div-add listener that calls preventDefault keeps the text", () => {
+        const { root, field } = wired();
+        const added = vi.fn((event) => event.preventDefault());
+        root.addEventListener("tag-input-div-add", added);
+        field.value = "too long";
+        expect(enter(field).defaultPrevented).toBe(true);
+        expect(added).toHaveBeenCalledOnce();
+        expect(field.value).toBe("too long");
+    });
 });

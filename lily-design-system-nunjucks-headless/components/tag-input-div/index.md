@@ -17,7 +17,7 @@ See [components/tag-input-div/index.md](../../../components/tag-input-div/index.
 ## Files
 
 - `macro.njk` — Nunjucks macro implementation
-- `tag-input-div.js` — `initTagInputDiv(root)`: Enter fires `tag-input-div-add`, and a remove button takes its tag out and fires `tag-input-div-remove`
+- `tag-input-div.js` — `initTagInputDiv(root)`: Enter fires `tag-input-div-add` (cancelable: a listener that calls `preventDefault()` rejects the tag and the field keeps the text, tasks.md P96-T16), and a remove button takes its tag out and fires `tag-input-div-remove`
 - `macro.test.js` — vitest render test
 
 ---

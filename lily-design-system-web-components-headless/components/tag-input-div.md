@@ -1,6 +1,6 @@
 # TagInputDiv
 
-A group holding the consumer's tags and a text field that adds to them. Pressing Enter with a non-empty trimmed value fires a bubbling, composed "lily-add" CustomEvent<{ value: string }> and clears the field, matching the framework ports' `onadd` callback. The tags are the consumer's: it keeps the collection and renders it as children, with its own remove buttons.
+A group holding the consumer's tags and a text field that adds to them. Pressing Enter with a non-empty trimmed value fires a bubbling, composed "lily-add" CustomEvent<{ value: string }> and clears the field, matching the framework ports' `onadd` callback. The event is cancelable: `preventDefault()` rejects the tag and the field keeps the text (`onadd` returning false, tasks.md P96-T16). The tags are the consumer's: it keeps the collection and renders it as children, with its own remove buttons.
 
 - Element: `<lily-tag-input-div>`
 
@@ -21,7 +21,8 @@ From the Storybook story, `components/tag-input-div.stories.ts`.
 
 ## Keyboard
 
-- `Enter` — when non-empty (trimmed), fires "lily-add" and clears the field. With
+- `Enter` — when non-empty (trimmed), fires "lily-add" and clears the field
+- (unless a listener called preventDefault() on it). With
 - no text it stays a normal Enter, which submits a surrounding form. During an
 - IME composition it confirms the composition, so it adds nothing.
 

@@ -77,4 +77,22 @@ public class TagInputDivTests : TestContext
     [Fact]
     public void Disabled_reaches_the_field() =>
         Assert.True(Make(p => p.Add(x => x.Disabled, true)).Find("input").HasAttribute("disabled"));
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    [Fact]
+    public async Task A_CanAdd_that_returns_false_rejects_the_tag_and_keeps_the_text()
+    {
+        string? added = null, value = null, asked = null;
+        var cut = Make(p => p
+            .Add(x => x.Value, "too long")
+            .Add(x => x.ValueChanged, (string v) => value = v)
+            .Add(x => x.CanAdd, (Func<string, bool>)(v => { asked = v; return false; }))
+            .Add(x => x.OnAdd, (string v) => added = v));
+        var accepted = await cut.InvokeAsync(() => cut.Instance.OnTagAdd("too long"));
+        Assert.False(accepted);
+        Assert.Equal("too long", asked);
+        Assert.Null(added);
+        Assert.Null(value);
+        Assert.Equal("too long", cut.Find("input").GetAttribute("value"));
+    }
 }

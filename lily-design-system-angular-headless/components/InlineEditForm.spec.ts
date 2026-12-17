@@ -95,4 +95,23 @@ describe("InlineEditForm — submit and cancel", () => {
         expect(cancelled).toBe(0);
         expect(f.componentInstance.editing()).toBe(true);
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    test("closeOnSubmit false keeps the form open after a submit, and Escape still closes it", () => {
+        const f = create({ editing: true, closeOnSubmit: false });
+        let submitted = 0;
+        f.componentInstance.submitted.subscribe(() => submitted++);
+        const before = form(f);
+        const event = new Event("submit", { bubbles: true, cancelable: true });
+        before!.dispatchEvent(event);
+        f.detectChanges();
+        expect(event.defaultPrevented).toBe(true);
+        expect(submitted).toBe(1);
+        expect(f.componentInstance.editing()).toBe(true);
+        expect(form(f)).toBe(before);
+        key(form(f)!, "Escape");
+        f.detectChanges();
+        expect(form(f)).toBeNull();
+    });
 });

@@ -52,7 +52,8 @@ The markup to copy, as the package ships it, with the script that adds its behav
       sync();
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        form.setAttribute("data-editing", "false");
+        if (form.getAttribute("data-close-on-submit") !== "false")
+          form.setAttribute("data-editing", "false");
       });
       form.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
@@ -69,6 +70,10 @@ The markup to copy, as the package ships it, with the script that adds its behav
 ## Keyboard
 
 Escape cancels (sets data-editing="false", hides the form and dispatches a cancel event); submit ends editing; start by setting data-editing="true"
+
+## Options
+
+data-close-on-submit="false" keeps the form open after a submit, so data-editing is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16)
 
 ## Accessibility
 

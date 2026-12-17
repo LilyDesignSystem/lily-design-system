@@ -69,4 +69,14 @@ public class ButtonTests : TestContext
         Assert.Equal("true", button.GetAttribute("aria-disabled"));
         Assert.Equal(1, starts);
     }
+
+    // P96-T38: a theme's staff density (P96-T6) reads data-density on the <button> itself.
+    [Fact]
+    public void Data_density_reaches_the_button()
+    {
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Save")
+            .AddUnmatched("data-density", "more"));
+        Assert.Equal("more", cut.Find("button").GetAttribute("data-density"));
+    }
 }

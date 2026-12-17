@@ -10,6 +10,7 @@ See `components/inline-edit-form/index.md` for canonical documentation.
 - `Editing`: bool (bindable with `@bind-Editing`) — the form renders only while it is true
 - `OnSubmit`: EventCallback — raised when the form is submitted (Blazor stops the browser's own submission)
 - `OnCancel`: EventCallback — raised when Escape cancels editing
+- `CloseOnSubmit`: bool (default `true`) — whether a submit leaves edit mode. With `false` the form stays open and `Editing` is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16)
 - `CssClass`: string — extra CSS classes appended to `inline-edit-form`
 - `ChildContent`: RenderFragment — the fields and buttons
 - `AdditionalAttributes`: catches unmatched HTML attributes

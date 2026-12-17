@@ -111,4 +111,62 @@ describe("InlineEditForm", () => {
         expect(handleCancel).not.toHaveBeenCalled();
         expect(screen.getByRole("form")).toBeTruthy();
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    test("leaves edit mode on submit by default", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleChange = vi.fn();
+        render(() => (
+            <Subject
+                label="Edit"
+                editing
+                onChange={handleChange}
+            >
+                <button type="submit">Save</button>
+            </Subject>
+        ));
+        await user.click(screen.getByRole("button", { name: "Save" }));
+        expect(handleChange).toHaveBeenCalledWith(false);
+    });
+
+    test("closeOnSubmit false keeps edit mode after a submit", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleChange = vi.fn();
+        const handleSubmit = vi.fn();
+        render(() => (
+            <Subject
+                label="Add"
+                editing
+                closeOnSubmit={false}
+                onChange={handleChange}
+                onSubmit={handleSubmit}
+            >
+                <button type="submit">Add</button>
+            </Subject>
+        ));
+        await user.click(screen.getByRole("button", { name: "Add" }));
+        expect(handleSubmit).toHaveBeenCalledOnce();
+        expect(handleChange).not.toHaveBeenCalled();
+        // The option is the component's, never an attribute on the <form>.
+        expect(screen.getByRole("form", { name: "Add" }).hasAttribute("closeOnSubmit")).toBe(false);
+    });
+
+    test("closeOnSubmit false still cancels on Escape", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleChange = vi.fn();
+        render(() => (
+            <Subject
+                label="Add"
+                editing
+                closeOnSubmit={false}
+                onChange={handleChange}
+            >
+                Form
+            </Subject>
+        ));
+        screen.getByRole("form").focus();
+        await user.keyboard("{Escape}");
+        expect(handleChange).toHaveBeenCalledWith(false);
+    });
 });

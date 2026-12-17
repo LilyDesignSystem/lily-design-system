@@ -11,6 +11,8 @@
 //   label — string, required. Accessible name for the group and the field, via aria-label.
 //   value — string, default "". Current input text; bindable with v-model.
 //   add — emitted with the trimmed value when Enter is pressed with non-empty text.
+//   onadd — (value: string) => void | boolean, optional. Called with the same value before add is emitted; return false
+//     to reject it: the field keeps the text, so the person can correct it (tasks.md P96-T16).
 //   disabled — boolean, default false. Whether the field is disabled.
 //   placeholder, name, required — set on the field.
 //   default slot — the tags so far.
@@ -26,7 +28,7 @@
 //   <TagInputDiv label="Add skill" v-model="text" @add="(skill) => skills.push(skill)" />
 //
 // Keyboard:
-//   - Enter: when the field has a non-empty trimmed value, emits add and clears the field.
+//   - Enter: when the field has a non-empty trimmed value, emits add and clears the field (unless onadd returns false).
 //     With no text it stays a normal Enter, which submits a surrounding form. Enter during
 //     an IME composition confirms the composition, so it adds nothing.
 //
@@ -62,12 +64,19 @@ const props = withDefaults(
         name?: string;
         /** Whether the field is required. */
         required?: boolean;
+        /**
+         * Called with the trimmed text before `add` is emitted. Return `false` to reject it (a duplicate, too long, not
+         * allowed): the field then keeps the text instead of clearing, so the draft survives the rejection (tasks.md
+         * P96-T16). An event cannot answer back, so a rejection needs this callback.
+         */
+        onadd?: (value: string) => void | boolean;
     }>(),
     {
         disabled: false,
         placeholder: undefined,
         name: undefined,
         required: false,
+        onadd: undefined,
     },
 );
 
@@ -87,8 +96,10 @@ useFormReset(modelValue, field);
 function onkeydown(event: KeyboardEvent) {
     if (event.key === "Enter" && !event.isComposing && modelValue.value.trim()) {
         event.preventDefault();
-        emit("add", modelValue.value.trim());
-        modelValue.value = "";
+        const value = modelValue.value.trim();
+        const accepted = props.onadd?.(value) !== false;
+        emit("add", value);
+        if (accepted) modelValue.value = "";
     }
 }
 </script>

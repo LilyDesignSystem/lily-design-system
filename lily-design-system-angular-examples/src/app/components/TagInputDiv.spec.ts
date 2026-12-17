@@ -92,4 +92,28 @@ describe("TagInputDiv", () => {
         expect(added).not.toHaveBeenCalled();
         expect(fixture.componentInstance.value()).toBe("one");
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    test("a canAdd that returns false rejects the tag and keeps the text", () => {
+        const canAdd = vi.fn(() => false);
+        const { fixture, field } = make({ value: "too long", canAdd });
+        const added = vi.fn();
+        fixture.componentInstance.added.subscribe(added);
+        const event = enter(field);
+        fixture.detectChanges();
+        expect(canAdd).toHaveBeenCalledWith("too long");
+        expect(added).not.toHaveBeenCalled();
+        expect(fixture.componentInstance.value()).toBe("too long");
+        // Still the tag field's Enter, never a form submit.
+        expect(event.defaultPrevented).toBe(true);
+    });
+
+    test("a canAdd that accepts adds and clears", () => {
+        const { fixture, field } = make({ value: "ok", canAdd: () => true });
+        const added = vi.fn();
+        fixture.componentInstance.added.subscribe(added);
+        enter(field);
+        expect(added).toHaveBeenCalledWith("ok");
+        expect(fixture.componentInstance.value()).toBe("");
+    });
 });

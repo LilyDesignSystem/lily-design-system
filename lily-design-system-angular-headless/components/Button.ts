@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    HostAttributeToken,
+    inject,
+    input,
+} from "@angular/core";
 
 /**
  * Button — a generic clickable button element
@@ -18,6 +24,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
         [attr.aria-label]="label() || null"
         [attr.aria-busy]="ariaBusy() ?? null"
         [attr.aria-disabled]="ariaDisabled() ?? null"
+        [attr.data-density]="density() || hostDensity || null"
     >
         <ng-content />
     </button>`,
@@ -38,4 +45,14 @@ export class Button {
     readonly ariaBusy = input<boolean | undefined>(undefined);
     /** Whether activation is guarded without removing the button from focus order. */
     readonly ariaDisabled = input<boolean | undefined>(undefined);
+    /**
+     * The theme density this button asks for (`data-density="more"`, tasks.md P96-T6), rendered on the inner `<button>`,
+     * where the themes read it. Written `density="more"` (or `[density]` bound), or a static `data-density="more"`, on
+     * `<lily-button>`.
+     */
+    readonly density = input<string>("");
+    /** A static `data-density` written on `<lily-button>`, which would otherwise stay on the host element. */
+    protected readonly hostDensity = inject(new HostAttributeToken("data-density"), {
+        optional: true,
+    });
 }

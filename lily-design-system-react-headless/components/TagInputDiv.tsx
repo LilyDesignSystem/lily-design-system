@@ -10,7 +10,8 @@
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible name for the group and the field, via aria-label.
 //   value — string, default "". Current input text; bindable with value + onChange.
-//   onAdd — (value: string) => void, optional. Callback fired when Enter is pressed with non-empty trimmed value.
+//   onAdd — (value: string) => void | boolean, optional. Callback fired when Enter is pressed with non-empty trimmed value.
+//     Return false to reject it: the field keeps the text, so the person can correct it.
 //   disabled — boolean, default false. Whether the field is disabled.
 //   placeholder, name, required — set on the field.
 //   children — ReactNode, optional. The tags so far.
@@ -24,7 +25,7 @@
 //   <TagInputDiv label="Add skill" value={value} onChange={setValue} onAdd={(skill) => setSkills([...skills, skill])} />
 //
 // Keyboard:
-//   - Enter: when the field has a non-empty trimmed value, calls onAdd and clears the field.
+//   - Enter: when the field has a non-empty trimmed value, calls onAdd and clears the field (unless onAdd returns false).
 //     With no text it stays a normal Enter, which submits a surrounding form. Enter during
 //     an IME composition confirms the composition, so it adds nothing.
 //
@@ -53,8 +54,11 @@ export interface TagInputDivProps {
     label: string;
     /** Current input value. Bindable. */
     value?: string;
-    /** Callback when a tag is submitted. */
-    onAdd?: (value: string) => void;
+    /**
+     * Callback when a tag is submitted. Return `false` to reject it (a duplicate, too long, not allowed): the field then
+     * keeps the text instead of clearing, so the draft survives the rejection (tasks.md P96-T16).
+     */
+    onAdd?: (value: string) => void | boolean;
     /** Whether disabled. */
     disabled?: boolean;
     /** Callback when value changes. */
@@ -87,8 +91,7 @@ export default function TagInputDiv({
     function handleKeyDown(event: React.KeyboardEvent) {
         if (event.key === "Enter" && !event.nativeEvent.isComposing && value.trim()) {
             event.preventDefault();
-            onAdd?.(value.trim());
-            onChange?.("");
+            if (onAdd?.(value.trim()) !== false) onChange?.("");
         }
     }
 

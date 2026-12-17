@@ -47,4 +47,20 @@ describe("TagInputDiv", function () {
         await browser.keys("Enter");
         expect(await browser.execute(() => window.added)).toEqual([]);
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    it("keeps the text when a tag-input-div-add listener rejects it", async function () {
+        await browser.execute(function () {
+            window.added = [];
+            document.addEventListener("tag-input-div-add", function (event) {
+                window.added.push(event.detail.value);
+                event.preventDefault();
+            });
+        });
+        const field = await $("input.tag-input-div-field");
+        await field.setValue("too long");
+        await browser.keys("Enter");
+        expect(await browser.execute(() => window.added)).toEqual(["too long"]);
+        expect(await field.getValue()).toBe("too long");
+    });
 });

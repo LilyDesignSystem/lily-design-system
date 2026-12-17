@@ -11,6 +11,9 @@
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label.
 //   editing — presence-based boolean; bindable. Controls visibility.
+//   close-on-submit — "false" keeps the form open after a submit, so `editing` is the caller's to remove: inline
+//     creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md
+//     P96-T16). Absent, or any other value, closes it (the default).
 //   ...rest — spread onto the <form>.
 //
 // The native <form> "submit" default is prevented so the consumer can
@@ -28,7 +31,7 @@
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
-const HANDLED = new Set(["label", "editing"]);
+const HANDLED = new Set(["label", "editing", "close-on-submit"]);
 
 export class InlineEditForm extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -67,7 +70,7 @@ export class InlineEditForm extends HTMLElement {
 
     #onSubmit = (event: SubmitEvent): void => {
         event.preventDefault();
-        this.removeAttribute("editing");
+        if (this.getAttribute("close-on-submit") !== "false") this.removeAttribute("editing");
     };
 
     #onKeydown = (event: KeyboardEvent): void => {

@@ -17,7 +17,7 @@ This component is commonly used alongside TagGroup to build tag management inter
 
 - `label`: string (required) -- accessible name for the input via `aria-label`
 - `value`: string (default: `""`) -- current input text; bindable with `v-model`
-- `onadd`: `(value: string) => void` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value
+- `onadd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value, before the `add` event. Return `false` to reject the tag: the field keeps the text instead of clearing (tasks.md P96-T16). The `add` event still fires; an event cannot answer back, so a rejection needs this callback
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `placeholder`, `name`, `required` -- set on the field
 - `children`: slot (optional) -- the tags so far, rendered before the field

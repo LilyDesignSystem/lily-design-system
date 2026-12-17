@@ -128,4 +128,13 @@ describe("button", () => {
         const { html } = render("button", { text: "x" });
         expect(html).not.toContain("<script");
     });
+
+    // P96-T38: a theme's staff density (P96-T6) reads data-density on the <button> itself.
+    it("passes data-density through attributes to the button", () => {
+        const { document } = render("button", {
+            text: "Save",
+            attributes: { "data-density": "more" },
+        });
+        expect(document.querySelector("button").getAttribute("data-density")).toBe("more");
+    });
 });

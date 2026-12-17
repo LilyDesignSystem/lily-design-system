@@ -1,7 +1,7 @@
 // inline-edit-form.test.js
 // InlineEditForm component test (vitest + jsdom + Alpine)
 import { describe, it, expect, vi } from "vitest";
-import { mount, tick } from "../test/mount.js";
+import { mount, snippet, tick } from "../test/mount.js";
 
 const el = () => document.querySelector("form.inline-edit-form");
 const press = async (target, key, init = {}) => {
@@ -62,5 +62,25 @@ describe("InlineEditForm", () => {
         await press(el().querySelector("input"), "Escape");
         expect(el().hidden).toBe(true);
         expect(cancelled).toHaveBeenCalled();
+    });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    it("closeOnSubmit false keeps the form open after a submit", async () => {
+        const html = snippet("inline-edit-form").replace(
+            'x-data="lilyInlineEditForm()"',
+            'x-data="lilyInlineEditForm(false, { closeOnSubmit: false })"',
+        );
+        await mount("inline-edit-form", html);
+        const seen = vi.fn();
+        document.body.addEventListener("lily:submit", seen);
+        edit().click();
+        await tick();
+        const event = new Event("submit", { bubbles: true, cancelable: true });
+        el().dispatchEvent(event);
+        await tick();
+        expect(event.defaultPrevented).toBe(true);
+        expect(seen).toHaveBeenCalledOnce();
+        expect(el().hidden).toBe(false);
     });
 });

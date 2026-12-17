@@ -94,4 +94,25 @@ public class InlineEditFormTests : TestContext
         Assert.Equal((0, 1), (submitted, cancelled));
         Assert.Empty(cut.FindAll("form"));
     }
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    [Fact]
+    public void CloseOnSubmit_false_keeps_the_form_open_after_a_submit()
+    {
+        bool? editing = null;
+        var submitted = 0;
+        var cut = RenderComponent<InlineEditForm>(p => p
+            .Add(x => x.Editing, true)
+            .Add(x => x.Label, "Add")
+            .Add(x => x.CloseOnSubmit, false)
+            .Add(x => x.EditingChanged, (bool v) => editing = v)
+            .Add(x => x.OnSubmit, () => submitted++)
+            .AddChildContent("<input name=\"title\" />"));
+        cut.Find("form").Submit();
+        Assert.Null(editing);
+        Assert.Equal(1, submitted);
+        Assert.Single(cut.FindAll("form"));
+        Assert.False(cut.Find("form").HasAttribute("closeonsubmit"));
+    }
 }

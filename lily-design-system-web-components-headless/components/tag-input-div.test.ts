@@ -144,3 +144,25 @@ describe("TagInputDiv follows its attributes (P50-T28)", () => {
         expect(input.hasAttribute("placeholder")).toBe(false);
     });
 });
+
+describe("TagInputDiv rejects a tag (P96-T16)", () => {
+    test("a lily-add listener that calls preventDefault keeps the text", () => {
+        const host = render('<lily-tag-input-div label="Add tag"></lily-tag-input-div>');
+        const input = host.querySelector("input") as HTMLInputElement;
+        const handler = vi.fn((event: Event) => event.preventDefault());
+        host.addEventListener("lily-add", handler);
+
+        input.value = "too long";
+        const enter = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
+        input.dispatchEvent(enter);
+
+        expect(handler).toHaveBeenCalledTimes(1);
+        expect(input.value).toBe("too long");
+        // Still the tag field's Enter, never a form submit.
+        expect(enter.defaultPrevented).toBe(true);
+    });
+});

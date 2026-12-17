@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
 import { Button } from "./Button";
@@ -64,5 +65,22 @@ describe("Button", () => {
         expect(el.getAttribute("aria-disabled")).toBe("true");
         expect(document.activeElement).toBe(el);
         expect(starts).toBe(1);
+    });
+
+    // P96-T38: a theme's staff density (P96-T6) reads data-density on the <button> itself, not on <lily-button>.
+    test("passes data-density through to the inner button", () => {
+        @Component({
+            standalone: true,
+            imports: [Button],
+            template: `<lily-button data-density="more">Save</lily-button><lily-button density="touch">Go</lily-button>`,
+        })
+        class Host {}
+        const fixture = TestBed.createComponent(Host);
+        fixture.detectChanges();
+        const [save, go] = fixture.nativeElement.querySelectorAll(
+            "button",
+        ) as NodeListOf<HTMLButtonElement>;
+        expect(save.getAttribute("data-density")).toBe("more");
+        expect(go.getAttribute("data-density")).toBe("touch");
     });
 });

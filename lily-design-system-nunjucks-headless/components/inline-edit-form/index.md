@@ -14,6 +14,12 @@ See [components/inline-edit-form/index.md](../../../components/inline-edit-form/
 {{ inlineEditForm({ }) }}
 ```
 
+## Submit
+
+The macro's form posts to `action`: a submit is a page request, so the server decides whether the page it returns shows
+the form again (`editing: true`), and there is no `closeOnSubmit` (tasks.md P96-T16). To keep the form open for a fresh
+draft, or a rejected value as typed, render it again with `editing: true` and the value.
+
 ## Files
 
 - `macro.njk` — Nunjucks macro implementation

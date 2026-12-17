@@ -97,7 +97,7 @@
       <li><code>editing</code>: boolean (default: false) -- whether the form is in edit mode, two-way bindable via <code>editing</code></li>
       <li><code>onsubmit</code>: (event: SubmitEvent) =&gt; void (default: undefined) -- callback when the form is submitted</li>
       <li><code>oncancel</code>: () =&gt; void (default: undefined) -- callback when editing is cancelled</li>
-      <li><code>closeOnSubmit</code>: boolean (default: <code>true</code>) -- whether a submit leaves edit mode. With <code>false</code> the form stays open and <code>editing</code> is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16; Svelte so far, the other catalogs to follow).</li>
+      <li><code>closeOnSubmit</code>: boolean (default: <code>true</code>) -- whether a submit leaves edit mode. With <code>false</code> the form stays open and <code>editing</code> is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16). React and Solid: <code>closeOnSubmit=&#123;false&#125;</code> (no <code>onChange(false)</code> on submit); Vue: <code>:close-on-submit="false"</code>; Angular: <code>[closeOnSubmit]="false"</code>; Web Components: <code>close-on-submit="false"</code>; Blazor: <code>CloseOnSubmit="false"</code>; HTML: <code>data-close-on-submit="false"</code>; Alpine: <code>lilyInlineEditForm(editing, &#123; closeOnSubmit: false &#125;)</code>. Nunjucks has none: its form posts to the server, which renders it again open or closed (P96-T38).</li>
       <li><code>children</code>: slot (required) -- form content (inputs, buttons, etc.)</li>
     </ul>
     <h3>Recipes</h3>

@@ -38,13 +38,27 @@ const field = (value) => {
     return input;
 };
 
-test("TagInputDiv: Enter with text adds the trimmed text, clears the field and stays out of the form", () => {
+test("TagInputDiv: Enter with text adds the trimmed text, clears the field and stays out of the form", async () => {
     const input = field("  one  ");
     const dotnet = recorder();
     tagInputDiv.attach(input, dotnet);
     assert.equal(press(input, "Enter").defaultPrevented, true);
     assert.deepEqual(dotnet.calls, [["OnTagAdd", "one"]]);
+    await Promise.resolve();
     assert.equal(input.value, "");
+});
+
+// P96-T16: CanAdd returning false in .NET rejects the tag, and the field keeps the text.
+test("TagInputDiv: a tag .NET rejects keeps the text", async () => {
+    const input = field("too long");
+    const calls = [];
+    tagInputDiv.attach(input, {
+        invokeMethodAsync: (...args) => (calls.push(args), Promise.resolve(false)),
+    });
+    assert.equal(press(input, "Enter").defaultPrevented, true);
+    assert.deepEqual(calls, [["OnTagAdd", "too long"]]);
+    await new Promise((resolve) => setTimeout(resolve));
+    assert.equal(input.value, "too long");
 });
 
 test("TagInputDiv: Enter with no text is a normal Enter, so a form can submit", () => {

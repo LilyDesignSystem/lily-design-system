@@ -7,7 +7,7 @@ A group holding the consumer's tags and a text field that adds to them. When the
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible name for the group and the field, via aria-label.
 - `value` — string, default "". Current input text; bindable with value + onChange.
-- `onAdd` — (value: string) => void, optional. Callback fired when Enter is pressed with non-empty trimmed value.
+- `onAdd` — (value: string) => void | boolean, optional. Callback fired when Enter is pressed with non-empty trimmed value. Return false to reject it: `onChange("")` is not called, so the field keeps the text (tasks.md P96-T16).
 - `disabled` — boolean, default false. Whether the field is disabled.
 - `placeholder, name, required` — set on the field.
 - `children` — JSX.Element, optional. The tags so far.

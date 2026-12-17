@@ -16,7 +16,7 @@ import { restoreOnFormReset } from "./form-reset";
  *
  * Headless Angular component: a `role="group"` root with the kebab-case class hook `tag-input-div` and the
  * consumer-provided `className`, holding the consumer's tags and a text field. Enter with text emits `added` with the
- * trimmed text and clears the field; with no text it stays a normal Enter, which submits a surrounding form; during
+ * trimmed text and clears the field (unless `canAdd` returns false, which keeps the text); with no text it stays a normal Enter, which submits a surrounding form; during
  * an IME composition it confirms the composition. The consumer keeps the tags and projects them, with their remove
  * buttons. Ships zero CSS; the consumer styles via the class hook.
  */
@@ -62,6 +62,12 @@ export class TagInputDiv implements OnInit {
     readonly placeholder = input<string>("");
     /** The field's name. */
     readonly name = input<string>("");
+    /**
+     * Asked with the trimmed text before a tag is added. Return `false` to reject it (a duplicate, too long, not
+     * allowed): `added` is not emitted and the field keeps the text, so the draft survives the rejection (tasks.md
+     * P96-T16; Svelte's `onadd` returning false). An output cannot answer back, so a rejection needs this input.
+     */
+    readonly canAdd = input<((value: string) => boolean | void) | undefined>(undefined);
     /** Emitted with the trimmed text when Enter adds a tag. */
     readonly added = output<string>();
 
@@ -73,6 +79,7 @@ export class TagInputDiv implements OnInit {
         const text = this.value().trim();
         if (event.key !== "Enter" || event.isComposing || !text) return;
         event.preventDefault();
+        if (this.canAdd()?.(text) === false) return;
         this.added.emit(text);
         this.value.set("");
     }

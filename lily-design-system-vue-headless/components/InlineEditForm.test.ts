@@ -70,4 +70,44 @@ describe("InlineEditForm", () => {
         expect(handleCancel).not.toHaveBeenCalled();
         expect(screen.getByRole("form")).toBeTruthy();
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    test("closes on submit by default", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { emitted } = render(Subject, {
+            props: { label: "Edit", editing: true },
+            slots: { default: '<button type="submit">Save</button>' },
+        });
+        await user.click(screen.getByRole("button", { name: "Save" }));
+        expect(emitted()["update:editing"]).toEqual([[false]]);
+        expect(screen.queryByRole("form")).toBeNull();
+    });
+
+    test("closeOnSubmit false keeps the form and its field after a submit", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleSubmit = vi.fn();
+        const { emitted } = render(Subject, {
+            props: { label: "Add", editing: true, closeOnSubmit: false, onsubmit: handleSubmit },
+            slots: { default: '<button type="submit">Add</button>' },
+        });
+        const form = screen.getByRole("form", { name: "Add" });
+        await user.click(screen.getByRole("button", { name: "Add" }));
+        expect(handleSubmit).toHaveBeenCalledOnce();
+        expect(emitted()["update:editing"]).toBeUndefined();
+        expect(screen.getByRole("form", { name: "Add" })).toBe(form);
+    });
+
+    test("closeOnSubmit false still cancels on Escape", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleCancel = vi.fn();
+        render(Subject, {
+            props: { label: "Add", editing: true, closeOnSubmit: false, oncancel: handleCancel },
+            slots: { default: "Form" },
+        });
+        screen.getByRole("form").focus();
+        await user.keyboard("{Escape}");
+        expect(handleCancel).toHaveBeenCalledOnce();
+        expect(screen.queryByRole("form")).toBeNull();
+    });
 });

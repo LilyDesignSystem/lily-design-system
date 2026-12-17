@@ -14,6 +14,8 @@ import { warnMissingName } from "./dev-warning";
 //   editing — boolean, default false. Whether the form is in edit mode; bindable.
 //   onsubmit — (event: SubmitEvent) => void, default undefined. Callback when the form is submitted.
 //   oncancel — () => void, default undefined. Callback when editing is cancelled.
+//   closeOnSubmit — boolean, default true. With false, a submit leaves the form open and the caller decides when to
+//     close it: inline creation keeps it open for a fresh draft, and a rejected value keeps what was typed.
 //   default slot. Form content (inputs, buttons, etc.).
 //   ...restProps — additional HTML attributes spread onto the <form> element.
 //
@@ -61,14 +63,23 @@ import { warnMissingName } from "./dev-warning";
 // References:
 //   - WAI-ARIA Form Role: https://www.w3.org/WAI/ARIA/apd/roles/form/
 
-const props = defineProps<{
-    /** Accessible name for the form. */
-    label: string;
-    /** Callback when the form is submitted. */
-    onsubmit?: (event: SubmitEvent) => void;
-    /** Callback when editing is cancelled. */
-    oncancel?: () => void;
-}>();
+const props = withDefaults(
+    defineProps<{
+        /** Accessible name for the form. */
+        label: string;
+        /** Callback when the form is submitted. */
+        onsubmit?: (event: SubmitEvent) => void;
+        /** Callback when editing is cancelled. */
+        oncancel?: () => void;
+        /**
+         * Whether a submit leaves edit mode (default). With false the form stays open and `editing` is the caller's to
+         * change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed
+         * (tasks.md P96-T16).
+         */
+        closeOnSubmit?: boolean;
+    }>(),
+    { onsubmit: undefined, oncancel: undefined, closeOnSubmit: true },
+);
 
 warnMissingName(
     "InlineEditForm",
@@ -83,7 +94,7 @@ const editing = defineModel<boolean>("editing", { default: false });
 
 function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
-    editing.value = false;
+    if (props.closeOnSubmit) editing.value = false;
     props.onsubmit?.(event);
 }
 
