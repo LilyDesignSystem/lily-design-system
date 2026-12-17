@@ -1,0 +1,50 @@
+/* The consumer's stylesheet for FlexStack and Grid with inlineStyle={false} (browser-tests/layout-without-style.browser.ts,
+   and recipes/grid/without-style-attribute.html). It reads the data-* the components write, so the page needs no style
+   attribute and runs under style-src 'self'. "cards" is the consumer's own layout name: one column, two from 40rem of
+   container width, and never more than three (the column limit) from 64rem. The same rules style a <ul class="grid">. */
+:has(> .grid[data-columns="cards"]) {
+  container-type: inline-size;
+}
+
+.grid[data-columns="cards"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 40rem) {
+  .grid[data-columns="cards"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 64rem) {
+  .grid[data-columns="cards"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid[data-gap="md"],
+.flex-stack[data-gap="md"] {
+  gap: 1rem;
+}
+
+.flex-stack[data-gap="sm"] {
+  gap: 0.5rem;
+}
+
+.flex-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-stack[data-direction="row"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.flex-stack[data-align="center"] {
+  align-items: center;
+}

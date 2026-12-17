@@ -31,8 +31,10 @@
 
 ## Props
 
-- `checked`: boolean (default: false) -- whether the item is checked
+- `checked`: boolean (default: false) -- whether the item is checked; bindable in Svelte (`bind:checked`, tasks.md P96-T30; the other catalogs to follow)
 - `disabled`: boolean (default: false) -- whether the checkbox is disabled
+- `name`, `value`: string (optional, Svelte since 2026-12-17) -- the checkbox's form name and value
+- `description`: slot (optional, Svelte since 2026-12-17) -- text after the label, outside it, in `.check-list-item-description`, linked to the checkbox with `aria-describedby`
 - `label`: string (optional) -- accessible label override
 - `onchange`: callback (rest prop) -- the checkbox's `change` event bubbles to the `<li>`, so an `onchange` passed through reaches it
 - `children`: slot -- item content

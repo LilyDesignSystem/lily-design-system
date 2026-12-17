@@ -1,6 +1,6 @@
 <script lang="ts">
     // A searchable checklist: assign roadmaps to a team member (tasks.md P96-T17, from the Roadmaps tracker's "Finding
-    // and assigning records"). The SearchableChecklist composition (Fieldset + SearchInput + CheckList + CheckboxInput)
+    // and assigning records"). The SearchableChecklist composition (Fieldset + SearchInput + CheckList + CheckListItem)
     // keeps the ticked ids apart from what the search shows, so a choice the search hides survives. The words and the
     // plural rules are this page's: the composition hands over the counts and Intl.PluralRules picks the form. A short
     // list has no search, and an empty collection says so in its own words, not "no matches".
@@ -28,9 +28,13 @@
         { id: "rm-112", label: "Urgent care" },
     ];
     const regions: ChecklistItem[] = [
-        { id: "region-north", label: "North" },
-        { id: "region-south-east", label: "South east" },
-        { id: "region-south-west", label: "South west" },
+        { id: "region-north", label: "North", description: "Four clinics, two hospitals" },
+        {
+            id: "region-south-east",
+            label: "South east",
+            description: "Six clinics, three hospitals",
+        },
+        { id: "region-south-west", label: "South west", description: "Five clinics, one hospital" },
     ];
 
     // English plural forms from Intl.PluralRules; another language brings its own forms and words.

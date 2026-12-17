@@ -54,6 +54,19 @@ import Testing
             requiredLabel: "required") == "Enter your date of birth\nFor example, 15 3 1984\nrequired")
 }
 
+// Combobox's describedBy and invalid (tasks.md P96-T39): on Apple platforms a combobox is the platform control
+// (mobile/components-mobile.tsv: Picker or Menu), placed in Field. The description is its hint, as describedBy is on the web,
+// and the invalid state is the error, spoken first, since iOS has no invalid trait (mobile/semantics.tsv).
+@Test func aComboboxInAFieldHearsItsDescriptionAndTheErrorFirst() {
+    #expect(
+        LilySemantics.fieldHint(description: "Type part of a name", error: nil, required: false, requiredLabel: nil)
+            == "Type part of a name")
+    #expect(
+        LilySemantics.fieldHint(
+            description: "Type part of a name", error: "Could not assign Sam Jones, Swansea", required: false,
+            requiredLabel: nil) == "Could not assign Sam Jones, Swansea\nType part of a name")
+}
+
 @Test func fieldHintSaysRequiredOnlyWithTheConsumersWord() {
     #expect(LilySemantics.fieldHint(description: nil, error: nil, required: true, requiredLabel: nil) == nil)
     #expect(LilySemantics.fieldHint(description: nil, error: nil, required: false, requiredLabel: "required") == nil)

@@ -61,6 +61,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html"
     },
     {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
+    },
+    {
       "title": "Field: select",
       "path": "recipes/field/select.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/select.html"

@@ -67,6 +67,7 @@ tags: [form, required]
 | [tool-call/permission-request](tool-call/permission-request.html)                 | An agent asks before acting: the action and target named, Allow and Deny, a timeout denies             |
 | [grid/without-style-attribute](grid/without-style-attribute.html)                 | A card grid and a semantic list laid out from `data-*`, under a strict style policy                    |
 | [check-list/searchable-checklist](check-list/searchable-checklist.html)           | A long checklist with a search: hidden ticks kept, empty apart from no matches, your counts            |
+| [field/people-picker](field/people-picker.html)                                   | A select for a few people, a combobox for many: ids not names, two people with one name, a failed save |
 | [dialog/deferred-content](dialog/deferred-content.html)                           | A dialog that opens at once and loads its content: Escape while loading, Retry and Close               |
 | [alert/error-with-retry](alert/error-with-retry.html)                             | A page error with an icon, a heading, Try again and a dismiss button, laid out by the themes           |
 | [alert/inline-message](alert/inline-message.html)                                 | A short inline message with no actions, which leave no gap                                             |
