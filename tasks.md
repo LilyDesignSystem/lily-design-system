@@ -5038,3 +5038,20 @@ only when two applications write the same code.
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
       `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
       `popups-in-a-modal` axe test should wait for animations as the React one now does.
+- [x] P96-T61 (done 2026-12-17 with P96-T53, maintainer request) The React example apps no longer need their workarounds.
+      When the SvelteKit compositions were ported to React (P96-T42), the React headless components lacked props or had
+      bugs, so each composition patched around them with code an adopter would have had to copy. P96-T53 fixed the
+      components, and the compositions now use them directly. ExpandableList wrote the Expander markup by hand and
+      returned focus itself; it now uses Expander with `trigger`, `actions` and `region={false}`. InlineCreateForm moved
+      focus to the field a frame after the Dialog had returned it to its opener; Dialog now takes `returnFocus`, and a
+      dialog mounted open is modal at once. OutlineEditor grew each line itself; TextAreaInput now has `autoResize`. The
+      fields and the people picker worked out Field's ids from its naming pattern (`{inputId}-desc`, `{inputId}-error`),
+      added the error prefix themselves and pointed the label at the Combobox input after mounting; Field now hands
+      `{ id, describedBy, invalid }` to a function child and takes `errorPrefix`, and Combobox takes `inputId`. PeoplePicker
+      deferred the Combobox opening so the first keystroke was not lost; Combobox now opens in the same render as the new
+      text. SearchableChecklist handled Escape itself because Firefox does not clear a search field; SearchInput now
+      clears on Escape in every browser. TagEditor set the draft field's id, `aria-invalid` and `aria-describedby` after
+      each render; TagInputDiv now takes `inputAttributes`. Why it matters: the compositions are what adopters copy (the
+      Roadmaps project among them, P96-T59), so a workaround in an example becomes a workaround in every app; each fix is
+      now in the library, tested in Chromium, Firefox and WebKit (`browser-tests/react-gaps.browser.tsx`). The other
+      catalogs' ports are P96-T60.
