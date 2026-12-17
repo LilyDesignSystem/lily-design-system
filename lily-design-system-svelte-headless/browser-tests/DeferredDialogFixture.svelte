@@ -60,55 +60,53 @@
     aria-labelledby="deferred-heading"
     aria-busy={status === "loading" ? "true" : undefined}
 >
-    {#snippet children()}
-        <h2 id="deferred-heading">Edit product details</h2>
-        <button
-            class="button"
-            type="button"
-            id="dismiss"
-            onclick={() => (open = false)}>Close</button
+    <h2 id="deferred-heading">Edit product details</h2>
+    <button
+        class="button"
+        type="button"
+        id="dismiss"
+        onclick={() => (open = false)}>Close</button
+    >
+    {#if status === "loading"}
+        <div
+            class="loading"
+            role="status"
+            aria-live="polite"
         >
-        {#if status === "loading"}
-            <div
-                class="loading"
-                role="status"
-                aria-live="polite"
+            Loading the form
+        </div>
+    {:else if status === "failed"}
+        <div
+            class="alert"
+            data-type="error"
+            role="alert"
+        >
+            <p>The form could not be loaded.</p>
+            <button
+                class="button"
+                type="button"
+                id="retry"
+                onclick={retry}>Retry</button
             >
-                Loading the form
-            </div>
-        {:else if status === "failed"}
-            <div
-                class="alert"
-                data-type="error"
-                role="alert"
+            <button
+                class="button"
+                type="button"
+                id="close-failed"
+                onclick={() => (open = false)}>Close</button
             >
-                <p>The form could not be loaded.</p>
-                <button
-                    class="button"
-                    type="button"
-                    id="retry"
-                    onclick={retry}>Retry</button
-                >
-                <button
-                    class="button"
-                    type="button"
-                    id="close-failed"
-                    onclick={() => (open = false)}>Close</button
-                >
-            </div>
-        {:else}
-            <form
-                class="record-editor"
-                aria-label="Product details"
-            >
-                <label for="product-name">Product name</label>
-                <input
-                    id="product-name"
-                    value="Electronic patient records"
-                />
-            </form>
-        {/if}
-    {/snippet}
+        </div>
+    {:else}
+        <form
+            class="record-editor"
+            aria-label="Product details"
+        >
+            <label for="product-name">Product name</label>
+            <input
+                id="product-name"
+                value="Electronic patient records"
+            />
+        </form>
+    {/if}
 </Dialog>
 <TimeoutDialog
     label="Your session is about to end"

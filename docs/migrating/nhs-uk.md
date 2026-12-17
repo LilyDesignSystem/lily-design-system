@@ -23,23 +23,23 @@ layer — Lily is not a drop-in replacement for `nhsuk-frontend`; see
 
 ### Form elements
 
-| nhsuk-frontend  | Lily component                                      | Notes                                                                                      |
-| --------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Buttons         | [`Button`](../../components/button/)                |                                                                                            |
-| Character count | —                                                   | **Gap** — compose `TextArea` + your own live region                                        |
-| Checkboxes      | [`CheckboxInput`](../../components/checkbox-input/) |                                                                                            |
-| Date input      | [`DateInput`](../../components/date-input/)         | For a calendar-dialog picker, see the [`date-time-picker` helper](../../AGENTS/helpers.md) |
-| Error message   | [`ErrorMessage`](../../components/error-message/)   |                                                                                            |
-| Error summary   | [`ErrorSummary`](../../components/error-summary/)   |                                                                                            |
-| Fieldset        | [`Fieldset`](../../components/fieldset/)            |                                                                                            |
-| File upload     | [`FileUpload`](../../components/file-upload/)       |                                                                                            |
-| Hint text       | [`Hint`](../../components/hint/)                    |                                                                                            |
-| Password input  | [`PasswordInput`](../../components/password-input/) |                                                                                            |
-| Radios          | [`RadioInput`](../../components/radio-input/)       |                                                                                            |
-| Search input    | [`SearchInput`](../../components/search-input/)     |                                                                                            |
-| Select          | [`Select`](../../components/select/)                |                                                                                            |
-| Text input      | [`TextInput`](../../components/text-input/)         |                                                                                            |
-| Textarea        | —                                                   | **Gap** — check the current catalog; if genuinely absent, [request it](../../RFC.md)       |
+| nhsuk-frontend  | Lily component                                                                                  | Notes                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons         | [`Button`](../../components/button/)                                                            |                                                                                                                                         |
+| Character count | [`TextAreaInputWithCharacterCounter`](../../components/text-area-input-with-character-counter/) | Or [`CharacterCounter`](../../components/character-counter/) beside your own `TextAreaInput`; the count is announced once typing pauses |
+| Checkboxes      | [`CheckboxInput`](../../components/checkbox-input/)                                             |                                                                                                                                         |
+| Date input      | [`DateInput`](../../components/date-input/)                                                     | For a calendar-dialog picker, see the [`date-time-picker` helper](../../AGENTS/helpers.md)                                              |
+| Error message   | [`ErrorMessage`](../../components/error-message/)                                               |                                                                                                                                         |
+| Error summary   | [`ErrorSummary`](../../components/error-summary/)                                               |                                                                                                                                         |
+| Fieldset        | [`Fieldset`](../../components/fieldset/)                                                        |                                                                                                                                         |
+| File upload     | [`FileUpload`](../../components/file-upload/)                                                   |                                                                                                                                         |
+| Hint text       | [`Hint`](../../components/hint/)                                                                |                                                                                                                                         |
+| Password input  | [`PasswordInput`](../../components/password-input/)                                             |                                                                                                                                         |
+| Radios          | [`RadioInput`](../../components/radio-input/)                                                   |                                                                                                                                         |
+| Search input    | [`SearchInput`](../../components/search-input/)                                                 |                                                                                                                                         |
+| Select          | [`Select`](../../components/select/)                                                            |                                                                                                                                         |
+| Text input      | [`TextInput`](../../components/text-input/)                                                     |                                                                                                                                         |
+| Textarea        | [`TextAreaInput`](../../components/text-area-input/)                                            | A native `textarea`                                                                                                                     |
 
 ### Content presentation
 
@@ -74,10 +74,9 @@ layer — Lily is not a drop-in replacement for `nhsuk-frontend`; see
 | Pagination     | [`PaginationNav`](../../components/pagination-nav/) |                                                                   |
 | Skip link      | [`SkipLink`](../../components/skip-link/)           |                                                                   |
 
-**36 of 38 map directly; 2 are open catalog gaps** (character count,
-textarea) worth an [RFC](../../RFC.md) rather than a workaround, unlike
-GOV.UK's gaps, none of which is a page-level pattern here — NHS.UK's
-component list is more consistently component-shaped than GOV.UK's.
+**All 38 map directly** (character count and textarea were gaps until
+2026-12; refreshed 2026-12-17). NHS.UK's component list is more
+consistently component-shaped than GOV.UK's.
 
 ## Special-Purpose Identifiers (NHS-specific, no upstream equivalent)
 
@@ -88,7 +87,7 @@ number, and identifiers for other UK nations and territories). See
 
 ## What Lily has that NHS.UK doesn't
 
-Lily's catalog is 608 components against NHS.UK's 38; most of the
+Lily's catalog is 674 components against NHS.UK's 38; most of the
 difference is scope NHS.UK doesn't attempt. See
 [COMPARE.md](../../COMPARE.md) for the honest positioning.
 
