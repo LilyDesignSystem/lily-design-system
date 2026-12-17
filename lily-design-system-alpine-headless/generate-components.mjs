@@ -594,9 +594,9 @@ export const Default: Story = {};
 `;
 }
 
-function testFile(slug, sel, body = "", extra = "") {
+function testFile(slug, sel, body = "", extra = "", after = "") {
     // beforeEach / afterEach are imported only by the tests that use them.
-    const hooks = /\b(beforeEach|afterEach)\b/.test(body + extra);
+    const hooks = /\b(beforeEach|afterEach)\b/.test(body + extra + after);
     const vitest = [
         "describe",
         "it",
@@ -604,7 +604,9 @@ function testFile(slug, sel, body = "", extra = "") {
         "vi",
         ...(hooks ? ["beforeEach", "afterEach"] : []),
     ];
-    const harness = ["mount", "tick"];
+    // snippet is imported here when a test uses it and its extra does not import it itself.
+    const snippet = /\bsnippet\(/.test(body + after) && !/import \{ snippet \}/.test(extra);
+    const harness = ["mount", ...(snippet ? ["snippet"] : []), "tick"];
     return `// ${slug}.test.js
 // ${pascal(slug)} component test (vitest + jsdom + Alpine)
 import { ${vitest.join(", ")} } from "vitest";
@@ -621,7 +623,7 @@ describe(${JSON.stringify(pascal(slug))}, () => {
   });
 ${body}
 });
-`;
+${after ? `\n${after}\n` : ""}`;
 }
 
 // Every output is collected, formatted with the repository's Prettier config, then written, or with --check compared
@@ -700,7 +702,8 @@ for (const slug of Object.keys(STATIC_EXTRAS)) {
 for (const [slug, c] of Object.entries(BEHAVIOURAL)) {
     out(slug, "html", header(slug, c.tag, c.keyboard, c.aria, c.notes) + "\n" + c.markup + "\n");
     out(slug, "stories.ts", story(slug, c.markup));
-    out(slug, "test.js", testFile(slug, c.sel, c.test, c.extra));
+    // `after`: test code after the component's describe, such as a describe of its own.
+    out(slug, "test.js", testFile(slug, c.sel, c.test, c.extra, c.after));
 }
 const check = process.argv.includes("--check");
 if (process.argv.includes("--list")) {
