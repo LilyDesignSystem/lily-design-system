@@ -75,6 +75,7 @@ tags: [form, required]
 | [flex-stack/on-a-list-or-form](flex-stack/on-a-list-or-form.html)                 | The same classes on a form and a list, with no wrapper                                        |
 | [grid/columns-by-container-width](grid/columns-by-container-width.html)           | One to three columns by container width, a column limit, equal rows, a long Welsh heading     |
 | [splitter/static-and-resizable-split](splitter/static-and-resizable-split.html)   | A static two-column split, and a resizable one whose card grid drops columns as it is dragged |
+| [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html) | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

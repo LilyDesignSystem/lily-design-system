@@ -14,6 +14,9 @@ guide behind it. The docs site serves this page at
   show components working together; see them in the [gallery](https://lilydesignsystem.com/gallery/).
 - **Install the package, or copy and record.** An installed package gets fixes when you update it. If you copy a
   component's markup instead, record the version you copied, so you can compare it with later releases.
+- **Adopt a theme in a layer of your own.** Import the theme into one cascade layer below your own, so your rules win
+  without fighting its specificity, map only the tokens you use, and keep your own palette where you need it.
+  [Incremental adoption with CSS layers](../patterns/css-layers/index.md)
 
 ## Markup and props
 
@@ -45,6 +48,8 @@ guide behind it. The docs site serves this page at
   colour that fails 4.5:1 may colour a band or a background, never text.
 - **Never take away the focus ring.** Change its colour with `--lily-focus-ring`; never write `outline: none` without a
   replacement.
+- **Load fonts from your own origin.** Lily ships no font and never preloads one. Self-host the theme's named font with
+  `font-display: swap`, and add a preload only where you have measured it helps. [Self-hosted fonts](../patterns/self-hosted-fonts/index.md)
 - **Mobile first, in `rem`.** Write the narrow layout first, use intrinsic sizing before breakpoints, put breakpoints in
   `rem`, and use logical properties so right-to-left needs no second stylesheet. [Responsive rules](../../AGENTS/responsive.md)
 - **Respect reduced motion.** Lily animates nothing; any motion you add stops under `prefers-reduced-motion: reduce`.
@@ -58,6 +63,8 @@ guide behind it. The docs site serves this page at
   as its first focusable element.
 - **Show errors in words, linked to the field.** Set `aria-invalid`, link the message with `aria-describedby`, and on
   submit move focus to an `error-summary`. [Form validation pattern](../patterns/form-validation/index.md)
+- **Keep a no-break space around hidden text.** A plain space between a link and its visually hidden hint, or a heading and
+  its caption, can be lost, and a screen reader runs the words together. [Speech separators](../patterns/speech-separators/index.md)
 - **Do not use colour alone.** Status, validity and selection also need text, an icon or position.
 - **Announce only what people must hear.** Use `role="status"` for background updates and `role="alert"` for
   interruptions; leave static text static.

@@ -1783,6 +1783,53 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
 </fieldset>
 ```
 
+## Screen reader span: speech separators
+
+Uses [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: accessibility, screen-reader, internationalization, link, heading. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/screen-reader-span/speech-separators.html).
+
+```html
+<!-- Keep a separator between visible text and visually hidden text that a screen reader reads with it. Orca, reading the text
+     Chromium exposes, joined a link to its hidden new-tab hint ("Riverside Health app(opens in a new tab)") and a caption
+     to the heading after it. A plain space, inside the hidden span or before it, is collapsible: layout drops it at the
+     edge of the clipped box, and the exposed text loses it too. A no-break space (&nbsp;) is not collapsible, so it stays.
+     Put it first inside the hint, and last inside the caption's hidden separator. The words, the punctuation and their
+     order are the application's, per language. Here the caption is the first span in each heading; the consumer's CSS may
+     show it as a block above the title. In Welsh, a title that has no Welsh version keeps lang="en" inside the heading.
+     Checked by e2e/speech-separators.spec.ts in the SvelteKit examples app (/speech-separators). -->
+<section lang="en">
+  <h2>
+    <span>Medicines &amp; Diagnostics<span class="screen-reader-span">:&nbsp;</span></span
+    >Product B roadmap
+  </h2>
+  <p>
+    Also from Riverside Health:
+    <a
+      href="https://example.org/riverside-health-app"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Riverside Health app<span class="screen-reader-span">&nbsp;(opens in a new tab)</span></a
+    >
+  </p>
+</section>
+<section lang="cy">
+  <h2>
+    <span>Gwasanaethau Digidol Cyhoeddus<span class="screen-reader-span">:&nbsp;</span></span
+    ><span lang="en">Product A roadmap</span>
+  </h2>
+  <p>
+    Hefyd gan Iechyd Glan yr Afon:
+    <a
+      href="https://example.org/riverside-health-app"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Ap Iechyd Glan yr Afon<span class="screen-reader-span"
+        >&nbsp;(yn agor mewn tab newydd)</span
+      ></a
+    >
+  </p>
+</section>
+```
+
 ## Skip link: to the main content
 
 Uses [skip-link](https://lilydesignsystem.com/components/skip-link/). Tags: navigation, keyboard, bypass-blocks. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html).

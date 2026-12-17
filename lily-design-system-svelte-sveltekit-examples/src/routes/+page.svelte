@@ -281,6 +281,12 @@
                 "A Welsh page previewing an English message, or both, each language loaded on demand",
         },
         {
+            href: "/speech-separators",
+            title: "Speech Separators",
+            description:
+                "A link's hidden new-tab hint and a heading's caption, kept apart for a screen reader in English and Welsh",
+        },
+        {
             href: "/search-clear",
             title: "A Search Field's Clear Button",
             description:

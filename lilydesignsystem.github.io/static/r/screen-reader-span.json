@@ -41,6 +41,11 @@
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"
+    },
+    {
+      "title": "Screen reader span: speech separators",
+      "path": "recipes/screen-reader-span/speech-separators.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/screen-reader-span/speech-separators.html"
     }
   ]
 }
