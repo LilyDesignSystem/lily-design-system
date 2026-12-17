@@ -2,6 +2,10 @@
 title: "Alert: a short inline message"
 components: [alert]
 tags: [status, layout]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Alert]
+theme-groups: ["Alert layout", "Severity variants"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts]
 ---
 
 <!-- A short message beside the thing it is about, such as "Saved" under a form. No heading, actions or dismiss button,

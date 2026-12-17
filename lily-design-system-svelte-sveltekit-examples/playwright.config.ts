@@ -11,9 +11,11 @@ const busy = <P extends { name: string }>(project: P): P =>
 const port = e2ePort();
 
 // Specs that also run in Firefox and WebKit (P18-T1). visual-regression joined 2026-11-19 (P38-T6): each engine keeps
-// its own baselines, named by Playwright with the project and the platform.
+// its own baselines, named by Playwright with the project and the platform. The administration-screen compositions
+// (searchable-checklist to lists-and-loading) joined 2026-12-17 (tasks.md P96-T33, P96-T36).
 const crossEngineSpecs =
     /(responsive|clinical-reflow|summary-list-pairing|table-cell-words|focus-obscured|accessibility|axe-catalog|overflow-navigation|wheel-picker-theme|time-wheels|patient-banner|healthcare-pages|clinic-pages|patient-dashboard|motion-recipes|visual-regression|timeout-dialog|immunization-coverage|community-visits|booking-change|report-a-streetlight|fieldwork|volunteering|election-information|funding|registration|referral-pathway|chat-interface|rail-nav|overlay-focus|search-clear|multilingual-preview|speech-separators)\.spec\.ts$/;
+    /(responsive|clinical-reflow|summary-list-pairing|table-cell-words|focus-obscured|accessibility|axe-catalog|overflow-navigation|wheel-picker-theme|time-wheels|patient-banner|healthcare-pages|clinic-pages|patient-dashboard|motion-recipes|visual-regression|timeout-dialog|immunization-coverage|community-visits|booking-change|report-a-streetlight|fieldwork|volunteering|election-information|funding|registration|referral-pathway|chat-interface|rail-nav|overlay-focus|search-clear|multilingual-preview|searchable-checklist|people-picker|page-header-and-sticky-footer|app-shell|record-comparison|unsaved-changes|change-summary|lists-and-loading)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",

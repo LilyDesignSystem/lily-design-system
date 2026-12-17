@@ -2,6 +2,10 @@
 title: "Chat composer: send a message later"
 components: [chat-composer, date-time-local-input, select]
 tags: [chat, schedule, time-zone, date]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [ChatComposer, DateTimeLocalInput, Select]
+theme-groups: ["Native <select> styling", "Focus ring"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts]
 ---
 
 <!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer's

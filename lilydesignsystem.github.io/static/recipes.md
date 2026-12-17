@@ -7,6 +7,11 @@ Replace the placeholder words with your own. Generated from the repository's `re
 
 Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://lilydesignsystem.com/components/button/). Tags: error, status, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Alert`, `Button`
+- Minimum theme groups: `Alert layout`, `Severity variants`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts)
+
 ```html
 <!-- The themes' shared "Alert layout" section lays out each optional part by its class, never by its element type: the
      icon (.alert-icon, decorative, so aria-hidden), the heading (.alert-heading), the message (every other child), the
@@ -68,6 +73,11 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 
 Uses [alert](https://lilydesignsystem.com/components/alert/). Tags: status, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/inline-message.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Alert`
+- Minimum theme groups: `Alert layout`, `Severity variants`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts)
+
 ```html
 <!-- A short message beside the thing it is about, such as "Saved" under a form. No heading, actions or dismiss button,
      so the themes' "Alert layout" section gives the message the whole width: an omitted part leaves no gap. A polite
@@ -86,6 +96,11 @@ Uses [alert](https://lilydesignsystem.com/components/alert/). Tags: status, layo
 ## Alert: a draft restored from an earlier visit
 
 Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://lilydesignsystem.com/components/button/). Tags: form, draft, status. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Alert`, `Button`
+- Minimum theme groups: `Alert layout`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts)
 
 ```html
 <!-- Say so when a form fills itself from a saved draft, rather than showing answers the person does not remember giving. A
@@ -230,6 +245,11 @@ Uses [button](https://lilydesignsystem.com/components/button/). Tags: save, publ
 
 Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lilydesignsystem.com/components/button/). Tags: card, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html).
 
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Card`, `Button`
+- Minimum theme groups: `Whole-card link`, `Button variants`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts)
+
 ```html
 <!-- One link, in the heading, carries data-lily-card-link: the theme's shared "Whole-card link" section stretches
      its target over the card and draws the focus ring round the card. The link's text is the card's name, so a
@@ -257,6 +277,11 @@ Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lil
 ## Chat composer: send a message later
 
 Uses [chat-composer](https://lilydesignsystem.com/components/chat-composer/), [date-time-local-input](https://lilydesignsystem.com/components/date-time-local-input/), [select](https://lilydesignsystem.com/components/select/). Tags: chat, schedule, time-zone, date. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `ChatComposer`, `DateTimeLocalInput`, `Select`
+- Minimum theme groups: `Native <select> styling`, `Focus ring`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts)
 
 ```html
 <!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer's
@@ -307,6 +332,11 @@ Happy birthday!</textarea>
 ## Check list: searchable, with ticks a search cannot lose
 
 Uses [check-list](https://lilydesignsystem.com/components/check-list/), [fieldset](https://lilydesignsystem.com/components/fieldset/), [search-input](https://lilydesignsystem.com/components/search-input/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [button](https://lilydesignsystem.com/components/button/). Tags: search, filter, checklist, assign, counts. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `CheckList`, `Fieldset`, `SearchInput`, `CheckboxInput`, `Button`
+- Minimum theme groups: `Search input`, `Checkbox / radio`, `Fieldset`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts)
 
 ```html
 <!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker's "Finding and assigning records").
@@ -391,6 +421,11 @@ Uses [check-list](https://lilydesignsystem.com/components/check-list/), [fieldse
 
 Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `CheckboxGroup`, `CheckboxInput`, `Label`, `Hint`
+- Minimum theme groups: `Group fieldsets`, `Checkbox / radio`, `Label`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts)
+
 ```html
 <fieldset
   class="checkbox-group"
@@ -445,6 +480,11 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 ## Checkbox input: standard, compact and comfortable sizes
 
 Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [table](https://lilydesignsystem.com/components/table/). Tags: form, choice, density. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `CheckboxInput`, `Label`, `Table`
+- Minimum theme groups: `Checkbox sizes`, `Checkbox / radio`, `Label`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts), [`lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts)
 
 ```html
 <!-- The themes draw the browser's own checkbox, so its tick shows when checked, when disabled and checked, and under
@@ -585,6 +625,11 @@ Uses [collection-list](https://lilydesignsystem.com/components/collection-list/)
 
 Uses [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [tag](https://lilydesignsystem.com/components/tag/). Tags: list, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html).
 
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `CollectionList`, `CollectionListItem`, `Tag`
+- Minimum theme groups: `Whole-item link`, `Icon / collection / document lists`, `Tag`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts)
+
 ```html
 <!-- One link per item, in its heading, carries data-lily-item-link: the theme's shared "Whole-item link" section
      stretches its target over the <li> and draws the focus ring round the item. The link's text is the item's name,
@@ -658,6 +703,11 @@ Uses [collection-list](https://lilydesignsystem.com/components/collection-list/)
 
 Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-palette, search, scope, prefix. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Command`
+- Minimum theme groups: `Menu containers`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts)
+
 ```html
 <!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
      prefixes are the consumer's: here ">" for commands, "@" for symbols on this page, ":" for a line, and no prefix for
@@ -706,6 +756,11 @@ Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-
 ## Dialog: content that loads after it opens
 
 Uses [dialog](https://lilydesignsystem.com/components/dialog/), [loading](https://lilydesignsystem.com/components/loading/), [alert](https://lilydesignsystem.com/components/alert/), [button](https://lilydesignsystem.com/components/button/), [timeout-dialog](https://lilydesignsystem.com/components/timeout-dialog/). Tags: dialog, loading, error, focus, modal. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Dialog`, `Loading`, `Alert`, `Button`, `TimeoutDialog`
+- Minimum theme groups: `Backdrop`, `Spinner / loading`, `Alert layout`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts)
 
 ```html
 <!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, "Modal keyboard behaviour"). Open the shell at
@@ -882,6 +937,11 @@ Uses [diff](https://lilydesignsystem.com/components/diff/). Tags: review, confli
 
 Uses [document-list](https://lilydesignsystem.com/components/document-list/), [document-list-item](https://lilydesignsystem.com/components/document-list-item/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, files, diff, undo. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `DocumentList`, `DocumentListItem`, `Button`
+- Minimum theme groups: `Icon / collection / document lists`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts)
+
 ```html
 <!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
      and its counts are text from the consumer's own template ("12 lines added, 3 removed"), linked to the link with
@@ -1021,6 +1081,11 @@ Uses [collection-list](https://lilydesignsystem.com/components/collection-list/)
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: form, autocomplete. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextInput`
+- Minimum theme groups: `Field`, `Label`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts), [`lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts)
+
 ```html
 <!-- The autocomplete tokens let the browser fill known details (WCAG 1.3.5, Identify Input Purpose). -->
 <div class="field">
@@ -1057,6 +1122,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/). Tags: form, consent. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `CheckboxInput`, `Label`
+- Minimum theme groups: `Field`, `Checkbox / radio`, `Label`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts)
+
 ```html
 <div class="field">
   <input
@@ -1077,6 +1147,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [checkbox-input](h
 ## Field: combobox
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [combobox](https://lilydesignsystem.com/components/combobox/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, search. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `Combobox`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Combobox / listbox / autosuggest`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts)
 
 ```html
 <div class="field">
@@ -1130,6 +1205,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, disabled. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/disabled.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Hint`, `Disabled / aria-disabled`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts)
+
 ```html
 <div class="field">
   <label
@@ -1158,6 +1238,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Field: input group
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [input-group](https://lilydesignsystem.com/components/input-group/), [number-input](https://lilydesignsystem.com/components/number-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, currency. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/input-group.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `InputGroup`, `NumberInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Input group`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts)
 
 ```html
 <div class="field">
@@ -1197,6 +1282,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [number-input](https://lilydesignsystem.com/components/number-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, number. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `NumberInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts)
+
 ```html
 <div class="field">
   <label
@@ -1227,6 +1317,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Field: required
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, required. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Hint`, `Invalid input`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts), [`lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts)
 
 ```html
 <div
@@ -1260,6 +1355,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [select](https://lilydesignsystem.com/components/select/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/select.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `Select`
+- Minimum theme groups: `Field`, `Label`, `Native <select> styling`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts)
+
 ```html
 <div class="field">
   <label
@@ -1283,6 +1383,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Field: slider
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [range-input](https://lilydesignsystem.com/components/range-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, range. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/slider.html).
+
+- Built against: `@lilydesignsystem/nunjucks-headless@0.15.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `RangeInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Range / angle slider`, `Hint`
+- Keyboard tests: [`lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts)
 
 ```html
 <div class="field">
@@ -1315,6 +1420,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [switch-button](https://lilydesignsystem.com/components/switch-button/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, setting. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/switch.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `SwitchButton`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Switch button`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts)
+
 ```html
 <!-- A switch acts at once; inside a form that submits later, use checkbox instead. -->
 <div class="field">
@@ -1344,6 +1454,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-area-input](https://lilydesignsystem.com/components/text-area-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, text. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/textarea.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextAreaInput`, `Hint`
+- Minimum theme groups: `Field`, `Label`, `Textarea variants`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts)
+
 ```html
 <div class="field">
   <label
@@ -1370,6 +1485,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Field: with an error
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [hint](https://lilydesignsystem.com/components/hint/), [error-message](https://lilydesignsystem.com/components/error-message/). Tags: form, validation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-error.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextInput`, `Hint`, `ErrorMessage`
+- Minimum theme groups: `Field`, `Label`, `Hint`, `Error message`, `Invalid input`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts)
 
 ```html
 <div
@@ -1410,6 +1530,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Field: native validity
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [hint](https://lilydesignsystem.com/components/hint/), [error-message](https://lilydesignsystem.com/components/error-message/). Tags: form, validation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Label`, `TextInput`, `Hint`, `ErrorMessage`
+- Minimum theme groups: `Field`, `Label`, `Hint`, `Error message`, `Invalid input`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts)
 
 ```html
 <!-- The browser checks the pattern; a theme styles :user-invalid, which matches only after the user has edited and left
@@ -1453,6 +1578,11 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 ## Flex stack: on a list or a form
 
 Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, spacing, list, form. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `FlexStack`, `Label`, `TextInput`, `Button`
+- Minimum theme groups: `Label`, `Button variants`, `Spacing scale`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts)
 
 ```html
 <!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a <form> is the stack of
@@ -1544,6 +1674,11 @@ Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [label](
 ## Flex stack: stack, cluster and inset
 
 Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [container](https://lilydesignsystem.com/components/container/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, spacing, actions. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `FlexStack`, `Container`, `Label`, `Hint`, `TextInput`, `Button`
+- Minimum theme groups: `Label`, `Hint`, `Button variants`, `Spacing scale`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts)
 
 ```html
 <!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with
@@ -1650,6 +1785,11 @@ Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [contain
 
 Uses [footer](https://lilydesignsystem.com/components/footer/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, form, actions, sticky, focus-not-obscured, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Footer`, `Button`
+- Minimum theme groups: `Focus not obscured`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts)
+
 ```html
 <!-- A footer pinned to the bottom of the viewport with a form's actions and notices about the form (tasks.md P96-T13,
      from the Roadmaps tracker's "Layouts for administration screens"). Inside the form, so it is not the contentinfo
@@ -1703,6 +1843,11 @@ Uses [footer](https://lilydesignsystem.com/components/footer/), [button](https:/
 ## Form: a complete form
 
 Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](https://lilydesignsystem.com/components/error-summary/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [error-message](https://lilydesignsystem.com/components/error-message/), [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [button](https://lilydesignsystem.com/components/button/). Tags: form, validation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Form`, `ErrorSummary`, `Field`, `Label`, `TextInput`, `ErrorMessage`, `RadioGroup`, `RadioInput`, `Button`
+- Minimum theme groups: `Error summary`, `Error message`, `Field`, `Label`, `Group fieldsets`, `Checkbox / radio`, `Button variants`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts), [`lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts)
 
 ```html
 <!-- On submit with errors: show the summary, link each item to its field, and move focus to the summary. -->
@@ -1795,6 +1940,11 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
 
 Uses [grid](https://lilydesignsystem.com/components/grid/), [container](https://lilydesignsystem.com/components/container/), [card](https://lilydesignsystem.com/components/card/). Tags: layout, responsive, container-query. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Grid`, `Container`, `Card`
+- Minimum theme groups: `Spacing scale`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts)
+
 ```html
 <!-- One column, two from 36rem of the space the grid is given, three from 64rem: a container query, not a viewport
      one, so a sidebar dragged wider makes the grid narrower and it drops a column while the window stays the same size.
@@ -1857,6 +2007,11 @@ Uses [grid](https://lilydesignsystem.com/components/grid/), [container](https://
 
 Uses [grid](https://lilydesignsystem.com/components/grid/), [flex-stack](https://lilydesignsystem.com/components/flex-stack/). Tags: layout, list, content-security-policy. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Grid`, `FlexStack`
+- Minimum theme groups: `Spacing scale`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts)
+
 ```html
 <!-- Grid and FlexStack with inlineStyle={false} write no style attribute, so the page runs under a Content Security
      Policy whose style-src has no 'unsafe-inline'. They write the class hook and the chosen layout as data-*, and the
@@ -1910,6 +2065,11 @@ Uses [grid](https://lilydesignsystem.com/components/grid/), [flex-stack](https:/
 ## Header: a page header with actions and a notice
 
 Uses [header](https://lilydesignsystem.com/components/header/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, heading, actions, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Header`, `Button`
+- Minimum theme groups: `Header colours`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts)
 
 ```html
 <!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker's "Layouts for
@@ -2046,6 +2206,11 @@ Uses [inline-edit-form](https://lilydesignsystem.com/components/inline-edit-form
 
 Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](https://lilydesignsystem.com/components/table/). Tags: chart, keyboard, table. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `LineChart`, `Table`
+- Minimum theme groups: `Header cells`, `Body cells`, `Focus ring`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts)
+
 ```html
 <!-- The graphic is role="img" with nothing focusable in it; the data table beside it is where a keyboard user steps
      through the points (decision beside the chart pattern in AGENTS/components.md). The rows take a roving tab stop:
@@ -2122,6 +2287,11 @@ Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](
 
 Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [timer](https://lilydesignsystem.com/components/timer/), [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [button](https://lilydesignsystem.com/components/button/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: pairing, device, sign-in, qr-code, expiry. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `QrCodeImage`, `Timer`, `CollectionList`, `CollectionListItem`, `Button`, `ScreenReaderSpan`
+- Minimum theme groups: `QR / barcode / signature`, `Timer`, `Icon / collection / document lists`, `Button variants`, `Screen-reader-only`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts)
+
 ```html
 <!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
      side, so a person who cannot scan types it; the image's name carries the code too. The expiry is said in words, and
@@ -2183,6 +2353,11 @@ Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [t
 ## Radio group: a follow-up question shown for one answer
 
 Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [label](https://lilydesignsystem.com/components/label/), [field](https://lilydesignsystem.com/components/field/), [hint](https://lilydesignsystem.com/components/hint/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: form, choice, conditional. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `RadioGroup`, `RadioInput`, `Label`, `Field`, `Hint`, `TextInput`
+- Minimum theme groups: `Group fieldsets`, `Checkbox / radio`, `Field`, `Label`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts), [`lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts)
 
 ```html
 <!-- A conditional question: the follow-up is asked only when "Yes" is chosen. It sits straight after the "Yes" label, inside the
@@ -2259,6 +2434,11 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
 ## Radio group: one choice
 
 Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [label](https://lilydesignsystem.com/components/label/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/one-choice.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `RadioGroup`, `RadioInput`, `Label`
+- Minimum theme groups: `Group fieldsets`, `Checkbox / radio`, `Label`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts)
 
 ```html
 <fieldset
@@ -2356,6 +2536,11 @@ Uses [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-
 ## Sidebar: an app shell with navigation, a drawer and complementary content
 
 Uses [sidebar](https://lilydesignsystem.com/components/sidebar/), [skip-link](https://lilydesignsystem.com/components/skip-link/), [header](https://lilydesignsystem.com/components/header/), [navigation-menu](https://lilydesignsystem.com/components/navigation-menu/), [drawer](https://lilydesignsystem.com/components/drawer/), [footer](https://lilydesignsystem.com/components/footer/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, navigation, drawer, landmarks, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Sidebar`, `SkipLink`, `Header`, `NavigationMenu`, `Drawer`, `Footer`, `Button`
+- Minimum theme groups: `Skip-link`, `Sidebar`, `Drawers`, `Header colours`, `Focus not obscured`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts)
 
 ```html
 <!-- An application shell (tasks.md P96-T14, from the Roadmaps tracker's "Layouts for administration screens"), shown
@@ -2532,6 +2717,11 @@ Uses [skeleton](https://lilydesignsystem.com/components/skeleton/), [empty-state
 
 Uses [skip-link](https://lilydesignsystem.com/components/skip-link/). Tags: navigation, keyboard, bypass-blocks. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html).
 
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `SkipLink`
+- Minimum theme groups: `Skip-link`, `Focus ring`, `Forced colours and contrast preference`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts), [`lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts)
+
 ```html
 <!-- The first thing in <body>, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region's id: it works
      with no script, before any script has loaded, and in a page whose script failed. <main> has tabindex="-1" so the
@@ -2558,6 +2748,11 @@ Uses [skip-link](https://lilydesignsystem.com/components/skip-link/). Tags: navi
 ## Sortable list: drag as well as the buttons
 
 Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [sortable-list-item](https://lilydesignsystem.com/components/sortable-list-item/). Tags: sortable, drag, pointer, keyboard. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `SortableList`, `SortableListItem`
+- Minimum theme groups: `Sortable list`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts)
 
 ```html
 <!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
@@ -2665,6 +2860,11 @@ Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [s
 ## Splitter: a static split and a resizable one
 
 Uses [splitter](https://lilydesignsystem.com/components/splitter/), [grid](https://lilydesignsystem.com/components/grid/), [container](https://lilydesignsystem.com/components/container/). Tags: layout, responsive, container-query, resize. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Splitter`, `Grid`, `Container`
+- Minimum theme groups: `Split-view + splitter`, `Spacing scale`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts), [`lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts)
 
 ```html
 <!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.
@@ -2823,10 +3023,11 @@ Uses [table](https://lilydesignsystem.com/components/table/), [table-head](https
 - Suggested extensions (not released props): a sort control in the column headers
 
 ```html
-<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Render both and
-     let your CSS show one with a container query: display: none on the other takes it out of the accessibility tree
-     too. Restyling one table with display: block loses its table semantics in some browsers, so the table stays a
-     table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
+<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Both forms are
+     shown here, one after the other; render one, never both, so a page without your stylesheet, a reader mode or a
+     search engine meets each record once. Choose by the space the list is given (a ResizeObserver on its wrapper, the
+     table from about 40rem), or let the caller choose, and keep a focused row's link focused across the change.
+     Restyling one table with display: block loses its table semantics in some browsers, so the table stays a table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
      each value keeps its column's name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
      nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. -->
 <div>
@@ -3063,6 +3264,11 @@ From GP practices</textarea
 ## Tool call: ask before acting
 
 Uses [tool-call](https://lilydesignsystem.com/components/tool-call/), [tool-call-name](https://lilydesignsystem.com/components/tool-call-name/), [tool-call-status](https://lilydesignsystem.com/components/tool-call-status/), [tool-call-input](https://lilydesignsystem.com/components/tool-call-input/), [button-group](https://lilydesignsystem.com/components/button-group/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, permission, confirmation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `ToolCall`, `ToolCallName`, `ToolCallStatus`, `ToolCallInput`, `ButtonGroup`, `Button`
+- Minimum theme groups: `Button group`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts)
 
 ```html
 <!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its

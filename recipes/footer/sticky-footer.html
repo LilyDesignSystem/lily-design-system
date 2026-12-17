@@ -2,6 +2,10 @@
 title: "Footer: a sticky footer with notices and a form's actions"
 components: [footer, button]
 tags: [layout, form, actions, sticky, focus-not-obscured, administration]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Footer, Button]
+theme-groups: ["Focus not obscured", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts]
 ---
 
 <!-- A footer pinned to the bottom of the viewport with a form's actions and notices about the form (tasks.md P96-T13,

@@ -2,6 +2,10 @@
 title: "Skip link: to the main content"
 components: [skip-link]
 tags: [navigation, keyboard, bypass-blocks]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [SkipLink]
+theme-groups: ["Skip-link", "Focus ring", "Forced colours and contrast preference"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts, lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts]
 ---
 
 <!-- The first thing in <body>, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region's id: it works

@@ -19,6 +19,7 @@ const rootBarEnd = (page: Page) =>
 for (const width of [320, 1280]) {
     test(`at ${width}px the header has one heading and one tab stop per action, in source order`, async ({
         page,
+        browserName,
     }) => {
         await page.setViewportSize({ width, height: 720 });
         await open(page);
@@ -28,10 +29,11 @@ for (const width of [320, 1280]) {
             .getByRole("button")
             .evaluateAll((buttons) => buttons.map((b) => b.textContent?.trim()));
         expect(names).toEqual(["Publish", "Preview", "Share", "Archive"]);
-        // Tab reaches each action once, in that order.
+        // Tab reaches each action once, in that order. WebKit follows the macOS default: Tab skips buttons unless
+        // "Press Tab to highlight each item" is on, and Option+Tab reaches them.
         await header.getByRole("button", { name: "Publish" }).focus();
         for (const name of ["Preview", "Share", "Archive"]) {
-            await page.keyboard.press("Tab");
+            await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
             await expect(header.getByRole("button", { name })).toBeFocused();
         }
         const direction = await header

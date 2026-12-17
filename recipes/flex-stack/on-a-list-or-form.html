@@ -2,6 +2,10 @@
 title: "Flex stack: on a list or a form"
 components: [flex-stack, label, text-input, button]
 tags: [layout, spacing, list, form]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [FlexStack, Label, TextInput, Button]
+theme-groups: ["Label", "Button variants", "Spacing scale"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts]
 ---
 
 <!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a <form> is the stack of

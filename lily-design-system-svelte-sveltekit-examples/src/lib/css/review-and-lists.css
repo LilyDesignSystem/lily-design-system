@@ -169,11 +169,10 @@
 }
 
 /* --- RecordTable: cards on a narrow container, the table once there is room ------------------------------------------- */
-.record-table {
-  container-type: inline-size;
-}
+/* RecordTable renders one form, chosen by its own ResizeObserver on this wrapper (or the caller's view prop), so no rule
+   here hides the other: without this stylesheet the records are still shown once. */
 .record-table > .table {
-  display: none;
+  inline-size: 100%;
 }
 .record-table-cards {
   list-style: none;
@@ -189,13 +188,4 @@
 }
 .record-table-card h3 {
   margin-block: 0 var(--lily-space-sm);
-}
-@container (min-width: 40rem) {
-  .record-table > .table {
-    display: table;
-    inline-size: 100%;
-  }
-  .record-table-cards {
-    display: none;
-  }
 }

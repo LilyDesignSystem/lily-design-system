@@ -4916,7 +4916,7 @@ only when two applications write the same code.
 - [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
       examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.
-- [ ] P96-T33 Follow-ups to P96-T13 and T14: run the new SvelteKit specs in Firefox and WebKit; a section in
+- [x] P96-T33 (done 2026-12-17: the compositions run in Chromium, Firefox and WebKit; StickyFooter scrolls a focused control clear in WebKit; AGENTS/components.md section) Follow-ups to P96-T13 and T14: run the new SvelteKit specs in Firefox and WebKit; a section in
       AGENTS/components.md for the PageHeader, StickyFooter and AppShell compositions; the same pages and tests in the other
       examples apps (React, Swift and Kotlin first).
 - [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17). `data-target-size="minimum"` (24px, WCAG 2.5.8)
@@ -4929,7 +4929,7 @@ only when two applications write the same code.
       in P96-T32. In progress 2026-12-17 (agent S2).
 - [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
-- [ ] P96-T36 Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
+- [x] P96-T36 (done 2026-12-17: recipe metadata on all 41 older recipes; RecordTable renders one view) Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
       compositions in the other examples apps; the new SvelteKit specs in Firefox and WebKit; RecordTable without CSS shows
       both views (render one); shared surface, divider and placeholder styles as a theme section.
 - [x] P96-T37 (done 2026-12-17: a no-break space first inside the hidden span, in the docs, recipes and eight examples apps; `e2e/screen-reader-span-separators.spec.ts` checks the exposed text) Correct the P93-T5 ScreenReaderSpan advice: a plain space before (or inside) the hidden span is lost from the

@@ -2,6 +2,10 @@
 title: "Tool call: ask before acting"
 components: [tool-call, tool-call-name, tool-call-status, tool-call-input, button-group, button]
 tags: [ai, agent, permission, confirmation]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [ToolCall, ToolCallName, ToolCallStatus, ToolCallInput, ButtonGroup, Button]
+theme-groups: ["Button group", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts]
 ---
 
 <!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its

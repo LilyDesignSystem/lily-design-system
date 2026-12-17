@@ -22,6 +22,16 @@
     <article class="recipe" aria-labelledby="alert-error-with-retry">
         <h2 id="alert-error-with-retry">Alert: a page error with a heading, Retry and a dismiss button</h2>
         <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: error, status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Severity variants</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Alert: a page error with a heading, Retry and a dismiss button markup"><code>&lt;!-- The themes&#x27; shared &quot;Alert layout&quot; section lays out each optional part by its class, never by its element type: the
@@ -83,6 +93,16 @@
     <article class="recipe" aria-labelledby="alert-inline-message">
         <h2 id="alert-inline-message">Alert: a short inline message</h2>
         <p>Uses <a href="/components/alert/">alert</a>. Tags: status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/inline-message.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Severity variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Alert: a short inline message markup"><code>&lt;!-- A short message beside the thing it is about, such as &quot;Saved&quot; under a form. No heading, actions or dismiss button,
@@ -102,6 +122,16 @@
     <article class="recipe" aria-labelledby="alert-restored-draft">
         <h2 id="alert-restored-draft">Alert: a draft restored from an earlier visit</h2>
         <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: form, draft, status. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Alert: a draft restored from an earlier visit markup"><code>&lt;!-- Say so when a form fills itself from a saved draft, rather than showing answers the person does not remember giving. A
@@ -251,6 +281,16 @@
     <article class="recipe" aria-labelledby="card-whole-card-link">
         <h2 id="card-whole-card-link">Card: the whole card as one link</h2>
         <p>Uses <a href="/components/card/">card</a>, <a href="/components/button/">button</a>. Tags: card, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Card</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Whole-card link</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Card: the whole card as one link markup"><code>&lt;!-- One link, in the heading, carries data-lily-card-link: the theme&#x27;s shared &quot;Whole-card link&quot; section stretches
@@ -279,6 +319,16 @@
     <article class="recipe" aria-labelledby="chat-composer-scheduled-message">
         <h2 id="chat-composer-scheduled-message">Chat composer: send a message later</h2>
         <p>Uses <a href="/components/chat-composer/">chat-composer</a>, <a href="/components/date-time-local-input/">date-time-local-input</a>, <a href="/components/select/">select</a>. Tags: chat, schedule, time-zone, date. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ChatComposer</code>, <code>DateTimeLocalInput</code>, <code>Select</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Native &lt;select&gt; styling</code>, <code>Focus ring</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Chat composer: send a message later markup"><code>&lt;!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer&#x27;s
@@ -329,6 +379,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="check-list-searchable-checklist">
         <h2 id="check-list-searchable-checklist">Check list: searchable, with ticks a search cannot lose</h2>
         <p>Uses <a href="/components/check-list/">check-list</a>, <a href="/components/fieldset/">fieldset</a>, <a href="/components/search-input/">search-input</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/button/">button</a>. Tags: search, filter, checklist, assign, counts. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckList</code>, <code>Fieldset</code>, <code>SearchInput</code>, <code>CheckboxInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Search input</code>, <code>Checkbox / radio</code>, <code>Fieldset</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Check list: searchable, with ticks a search cannot lose markup"><code>&lt;!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker&#x27;s &quot;Finding and assigning records&quot;).
@@ -412,6 +472,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="checkbox-group-select-all-that-apply">
         <h2 id="checkbox-group-select-all-that-apply">Checkbox group: select all that apply</h2>
         <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxGroup</code>, <code>CheckboxInput</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Checkbox group: select all that apply markup"><code>&lt;fieldset
@@ -467,6 +537,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="checkbox-input-sizes">
         <h2 id="checkbox-input-sizes">Checkbox input: standard, compact and comfortable sizes</h2>
         <p>Uses <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/table/">table</a>. Tags: form, choice, density. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxInput</code>, <code>Label</code>, <code>Table</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Checkbox sizes</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Checkbox input: standard, compact and comfortable sizes markup"><code>&lt;!-- The themes draw the browser&#x27;s own checkbox, so its tick shows when checked, when disabled and checked, and under
@@ -612,6 +692,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="collection-list-whole-item-link">
         <h2 id="collection-list-whole-item-link">Collection list: each item as one link</h2>
         <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/tag/">tag</a>. Tags: list, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CollectionList</code>, <code>CollectionListItem</code>, <code>Tag</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Whole-item link</code>, <code>Icon / collection / document lists</code>, <code>Tag</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Collection list: each item as one link markup"><code>&lt;!-- One link per item, in its heading, carries data-lily-item-link: the theme&#x27;s shared &quot;Whole-item link&quot; section
@@ -685,6 +775,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="command-scoped-search">
         <h2 id="command-scoped-search">Command palette: a prefix chooses what is searched</h2>
         <p>Uses <a href="/components/command/">command</a>. Tags: command-palette, search, scope, prefix. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Command</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Menu containers</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Command palette: a prefix chooses what is searched markup"><code>&lt;!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
@@ -734,6 +834,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="dialog-deferred-content">
         <h2 id="dialog-deferred-content">Dialog: content that loads after it opens</h2>
         <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/loading/">loading</a>, <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>, <a href="/components/timeout-dialog/">timeout-dialog</a>. Tags: dialog, loading, error, focus, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Loading</code>, <code>Alert</code>, <code>Button</code>, <code>TimeoutDialog</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Backdrop</code>, <code>Spinner / loading</code>, <code>Alert layout</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Dialog: content that loads after it opens markup"><code>&lt;!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, &quot;Modal keyboard behaviour&quot;). Open the shell at
@@ -915,6 +1025,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="document-list-changed-files">
         <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
         <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>DocumentList</code>, <code>DocumentListItem</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Icon / collection / document lists</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Document list: the files an agent reply changed markup"><code>&lt;!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
@@ -1054,6 +1174,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-autocomplete">
         <h2 id="field-autocomplete">Field: browser autocomplete</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: form, autocomplete. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: browser autocomplete markup"><code>&lt;!-- The autocomplete tokens let the browser fill known details (WCAG 1.3.5, Identify Input Purpose). --&gt;
@@ -1090,6 +1220,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-checkbox">
         <h2 id="field-checkbox">Field: checkbox</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>. Tags: form, consent. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>CheckboxInput</code>, <code>Label</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: checkbox markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1111,6 +1251,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-combobox">
         <h2 id="field-combobox">Field: combobox</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/combobox/">combobox</a>, <a href="/components/hint/">hint</a>. Tags: form, search. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Combobox</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Combobox / listbox / autosuggest</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts"><code>lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: combobox markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1163,6 +1313,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-disabled">
         <h2 id="field-disabled">Field: disabled</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>. Tags: form, disabled. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/disabled.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Disabled / aria-disabled</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: disabled markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1192,6 +1352,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-input-group">
         <h2 id="field-input-group">Field: input group</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/input-group/">input-group</a>, <a href="/components/number-input/">number-input</a>, <a href="/components/hint/">hint</a>. Tags: form, currency. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/input-group.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>InputGroup</code>, <code>NumberInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Input group</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: input group markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1230,6 +1400,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-number-field">
         <h2 id="field-number-field">Field: number</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/number-input/">number-input</a>, <a href="/components/hint/">hint</a>. Tags: form, number. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>NumberInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: number markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1261,6 +1441,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-required">
         <h2 id="field-required">Field: required</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>. Tags: form, required. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: required markup"><code>&lt;div
@@ -1293,6 +1483,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-select">
         <h2 id="field-select">Field: select</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/select/">select</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/select.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Select</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Native &lt;select&gt; styling</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: select markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1317,6 +1517,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-slider">
         <h2 id="field-slider">Field: slider</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/range-input/">range-input</a>, <a href="/components/hint/">hint</a>. Tags: form, range. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/slider.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/nunjucks-headless@0.15.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>RangeInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Range / angle slider</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts"><code>lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: slider markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1348,6 +1558,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-switch">
         <h2 id="field-switch">Field: switch</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/switch-button/">switch-button</a>, <a href="/components/hint/">hint</a>. Tags: form, setting. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/switch.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>SwitchButton</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Switch button</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts"><code>lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: switch markup"><code>&lt;!-- A switch acts at once; inside a form that submits later, use checkbox instead. --&gt;
@@ -1377,6 +1597,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-textarea">
         <h2 id="field-textarea">Field: text area</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-area-input/">text-area-input</a>, <a href="/components/hint/">hint</a>. Tags: form, text. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/textarea.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextAreaInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Textarea variants</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: text area markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -1404,6 +1634,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-with-error">
         <h2 id="field-with-error">Field: with an error</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-error.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code>, <code>ErrorMessage</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Error message</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: with an error markup"><code>&lt;div
@@ -1444,6 +1684,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-with-validity">
         <h2 id="field-with-validity">Field: native validity</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code>, <code>ErrorMessage</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Error message</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: native validity markup"><code>&lt;!-- The browser checks the pattern; a theme styles :user-invalid, which matches only after the user has edited and left
@@ -1487,6 +1737,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="flex-stack-on-a-list-or-form">
         <h2 id="flex-stack-on-a-list-or-form">Flex stack: on a list or a form</h2>
         <p>Uses <a href="/components/flex-stack/">flex-stack</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: layout, spacing, list, form. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>FlexStack</code>, <code>Label</code>, <code>TextInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Label</code>, <code>Button variants</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Flex stack: on a list or a form markup"><code>&lt;!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a &lt;form&gt; is the stack of
@@ -1578,6 +1838,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="flex-stack-stack-cluster-inset">
         <h2 id="flex-stack-stack-cluster-inset">Flex stack: stack, cluster and inset</h2>
         <p>Uses <a href="/components/flex-stack/">flex-stack</a>, <a href="/components/container/">container</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: layout, spacing, actions. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>FlexStack</code>, <code>Container</code>, <code>Label</code>, <code>Hint</code>, <code>TextInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Label</code>, <code>Hint</code>, <code>Button variants</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Flex stack: stack, cluster and inset markup"><code>&lt;!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with
@@ -1683,6 +1953,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="footer-sticky-footer">
         <h2 id="footer-sticky-footer">Footer: a sticky footer with notices and a form&#x27;s actions</h2>
         <p>Uses <a href="/components/footer/">footer</a>, <a href="/components/button/">button</a>. Tags: layout, form, actions, sticky, focus-not-obscured, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Footer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Focus not obscured</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Footer: a sticky footer with notices and a form&#x27;s actions markup"><code>&lt;!-- A footer pinned to the bottom of the viewport with a form&#x27;s actions and notices about the form (tasks.md P96-T13,
@@ -1737,6 +2017,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="form-complete-form">
         <h2 id="form-complete-form">Form: a complete form</h2>
         <p>Uses <a href="/components/form/">form</a>, <a href="/components/error-summary/">error-summary</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/error-message/">error-message</a>, <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/button/">button</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Form</code>, <code>ErrorSummary</code>, <code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>ErrorMessage</code>, <code>RadioGroup</code>, <code>RadioInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Error summary</code>, <code>Error message</code>, <code>Field</code>, <code>Label</code>, <code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Form: a complete form markup"><code>&lt;!-- On submit with errors: show the summary, link each item to its field, and move focus to the summary. --&gt;
@@ -1828,6 +2118,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="grid-columns-by-container-width">
         <h2 id="grid-columns-by-container-width">Grid: columns by container width</h2>
         <p>Uses <a href="/components/grid/">grid</a>, <a href="/components/container/">container</a>, <a href="/components/card/">card</a>. Tags: layout, responsive, container-query. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Grid</code>, <code>Container</code>, <code>Card</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Grid: columns by container width markup"><code>&lt;!-- One column, two from 36rem of the space the grid is given, three from 64rem: a container query, not a viewport
@@ -1890,6 +2190,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="grid-without-style-attribute">
         <h2 id="grid-without-style-attribute">Grid: without a style attribute</h2>
         <p>Uses <a href="/components/grid/">grid</a>, <a href="/components/flex-stack/">flex-stack</a>. Tags: layout, list, content-security-policy. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Grid</code>, <code>FlexStack</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Grid: without a style attribute markup"><code>&lt;!-- Grid and FlexStack with inlineStyle=&#123;false&#125; write no style attribute, so the page runs under a Content Security
@@ -1944,6 +2254,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="header-page-header">
         <h2 id="header-page-header">Header: a page header with actions and a notice</h2>
         <p>Uses <a href="/components/header/">header</a>, <a href="/components/button/">button</a>. Tags: layout, heading, actions, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Header</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header colours</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Header: a page header with actions and a notice markup"><code>&lt;!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker&#x27;s &quot;Layouts for
@@ -2079,6 +2399,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
         <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
         <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>LineChart</code>, <code>Table</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Body cells</code>, <code>Focus ring</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Line chart: step through the points on the table markup"><code>&lt;!-- The graphic is role=&quot;img&quot; with nothing focusable in it; the data table beside it is where a keyboard user steps
@@ -2155,6 +2485,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="qr-code-image-pairing-code">
         <h2 id="qr-code-image-pairing-code">QR code image: pair a device with a code</h2>
         <p>Uses <a href="/components/qr-code-image/">qr-code-image</a>, <a href="/components/timer/">timer</a>, <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: pairing, device, sign-in, qr-code, expiry. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>QrCodeImage</code>, <code>Timer</code>, <code>CollectionList</code>, <code>CollectionListItem</code>, <code>Button</code>, <code>ScreenReaderSpan</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>QR / barcode / signature</code>, <code>Timer</code>, <code>Icon / collection / document lists</code>, <code>Button variants</code>, <code>Screen-reader-only</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="QR code image: pair a device with a code markup"><code>&lt;!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
@@ -2217,6 +2557,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="radio-group-conditional-question">
         <h2 id="radio-group-conditional-question">Radio group: a follow-up question shown for one answer</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>, <a href="/components/field/">field</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>. Tags: form, choice, conditional. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RadioGroup</code>, <code>RadioInput</code>, <code>Label</code>, <code>Field</code>, <code>Hint</code>, <code>TextInput</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Field</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Radio group: a follow-up question shown for one answer markup"><code>&lt;!-- A conditional question: the follow-up is asked only when &quot;Yes&quot; is chosen. It sits straight after the &quot;Yes&quot; label, inside the
@@ -2293,6 +2643,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="radio-group-one-choice">
         <h2 id="radio-group-one-choice">Radio group: one choice</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/one-choice.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RadioGroup</code>, <code>RadioInput</code>, <code>Label</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Radio group: one choice markup"><code>&lt;fieldset
@@ -2390,6 +2750,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="sidebar-app-shell">
         <h2 id="sidebar-app-shell">Sidebar: an app shell with navigation, a drawer and complementary content</h2>
         <p>Uses <a href="/components/sidebar/">sidebar</a>, <a href="/components/skip-link/">skip-link</a>, <a href="/components/header/">header</a>, <a href="/components/navigation-menu/">navigation-menu</a>, <a href="/components/drawer/">drawer</a>, <a href="/components/footer/">footer</a>, <a href="/components/button/">button</a>. Tags: layout, navigation, drawer, landmarks, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Sidebar</code>, <code>SkipLink</code>, <code>Header</code>, <code>NavigationMenu</code>, <code>Drawer</code>, <code>Footer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Skip-link</code>, <code>Sidebar</code>, <code>Drawers</code>, <code>Header colours</code>, <code>Focus not obscured</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Sidebar: an app shell with navigation, a drawer and complementary content markup"><code>&lt;!-- An application shell (tasks.md P96-T14, from the Roadmaps tracker&#x27;s &quot;Layouts for administration screens&quot;), shown
@@ -2571,6 +2941,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="skip-link-to-main-content">
         <h2 id="skip-link-to-main-content">Skip link: to the main content</h2>
         <p>Uses <a href="/components/skip-link/">skip-link</a>. Tags: navigation, keyboard, bypass-blocks. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>SkipLink</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Skip-link</code>, <code>Focus ring</code>, <code>Forced colours and contrast preference</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Skip link: to the main content markup"><code>&lt;!-- The first thing in &lt;body&gt;, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region&#x27;s id: it works
@@ -2598,6 +2978,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="sortable-list-drag">
         <h2 id="sortable-list-drag">Sortable list: drag as well as the buttons</h2>
         <p>Uses <a href="/components/sortable-list/">sortable-list</a>, <a href="/components/sortable-list-item/">sortable-list-item</a>. Tags: sortable, drag, pointer, keyboard. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>SortableList</code>, <code>SortableListItem</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Sortable list</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Sortable list: drag as well as the buttons markup"><code>&lt;!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
@@ -2705,6 +3095,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="splitter-static-and-resizable-split">
         <h2 id="splitter-static-and-resizable-split">Splitter: a static split and a resizable one</h2>
         <p>Uses <a href="/components/splitter/">splitter</a>, <a href="/components/grid/">grid</a>, <a href="/components/container/">container</a>. Tags: layout, responsive, container-query, resize. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Splitter</code>, <code>Grid</code>, <code>Container</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Split-view + splitter</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts"><code>lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Splitter: a static split and a resizable one markup"><code>&lt;!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.
@@ -2875,10 +3275,11 @@ Happy birthday!&lt;/textarea&gt;
         </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <pre tabindex="0" aria-label="Table: a row on a wide screen, a card on a narrow one markup"><code>&lt;!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker&#x27;s &quot;Lists and loading&quot;). Render both and
-     let your CSS show one with a container query: display: none on the other takes it out of the accessibility tree
-     too. Restyling one table with display: block loses its table semantics in some browsers, so the table stays a
-     table. The first column is each row&#x27;s header (th scope=&quot;row&quot;) and each card&#x27;s heading, with the same link; in a card
+        <pre tabindex="0" aria-label="Table: a row on a wide screen, a card on a narrow one markup"><code>&lt;!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker&#x27;s &quot;Lists and loading&quot;). Both forms are
+     shown here, one after the other; render one, never both, so a page without your stylesheet, a reader mode or a
+     search engine meets each record once. Choose by the space the list is given (a ResizeObserver on its wrapper, the
+     table from about 40rem), or let the caller choose, and keep a focused row&#x27;s link focused across the change.
+     Restyling one table with display: block loses its table semantics in some browsers, so the table stays a table. The first column is each row&#x27;s header (th scope=&quot;row&quot;) and each card&#x27;s heading, with the same link; in a card
      each value keeps its column&#x27;s name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
      nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. --&gt;
 &lt;div&gt;
@@ -3115,6 +3516,16 @@ From GP practices&lt;/textarea
     <article class="recipe" aria-labelledby="tool-call-permission-request">
         <h2 id="tool-call-permission-request">Tool call: ask before acting</h2>
         <p>Uses <a href="/components/tool-call/">tool-call</a>, <a href="/components/tool-call-name/">tool-call-name</a>, <a href="/components/tool-call-status/">tool-call-status</a>, <a href="/components/tool-call-input/">tool-call-input</a>, <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>. Tags: ai, agent, permission, confirmation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ToolCall</code>, <code>ToolCallName</code>, <code>ToolCallStatus</code>, <code>ToolCallInput</code>, <code>ButtonGroup</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button group</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Tool call: ask before acting markup"><code>&lt;!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its

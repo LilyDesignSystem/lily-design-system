@@ -2,6 +2,10 @@
 title: "Alert: a page error with a heading, Retry and a dismiss button"
 components: [alert, button]
 tags: [error, status, layout]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Alert, Button]
+theme-groups: ["Alert layout", "Severity variants", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts]
 ---
 
 <!-- The themes' shared "Alert layout" section lays out each optional part by its class, never by its element type: the

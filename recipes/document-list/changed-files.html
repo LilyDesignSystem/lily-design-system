@@ -2,6 +2,10 @@
 title: "Document list: the files an agent reply changed"
 components: [document-list, document-list-item, button]
 tags: [ai, agent, files, diff, undo]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [DocumentList, DocumentListItem, Button]
+theme-groups: ["Icon / collection / document lists", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts]
 ---
 
 <!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,

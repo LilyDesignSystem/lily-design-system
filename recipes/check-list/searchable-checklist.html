@@ -2,6 +2,10 @@
 title: "Check list: searchable, with ticks a search cannot lose"
 components: [check-list, fieldset, search-input, checkbox-input, button]
 tags: [search, filter, checklist, assign, counts]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [CheckList, Fieldset, SearchInput, CheckboxInput, Button]
+theme-groups: ["Search input", "Checkbox / radio", "Fieldset", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts]
 ---
 
 <!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker's "Finding and assigning records").

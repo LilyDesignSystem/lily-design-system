@@ -3105,6 +3105,7 @@
           "lily-design-system-blazor-web-examples/e2e/theme-switching.spec.ts",
           "lilydesignsystem.github.io/tests/components-helpers.spec.ts",
           "lilydesignsystem.github.io/tests/header-popups.spec.ts",
+          "lilydesignsystem.github.io/tests/picker-first-paint.spec.ts",
           "lilydesignsystem.github.io/tests/theme-order.spec.ts"
         ]
       },

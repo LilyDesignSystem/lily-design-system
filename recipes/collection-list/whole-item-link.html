@@ -2,6 +2,10 @@
 title: "Collection list: each item as one link"
 components: [collection-list, collection-list-item, tag]
 tags: [list, navigation, link]
+built-against: ["@lilydesignsystem/html-headless@0.18.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [CollectionList, CollectionListItem, Tag]
+theme-groups: ["Whole-item link", "Icon / collection / document lists", "Tag"]
+keyboard-tests: [lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts]
 ---
 
 <!-- One link per item, in its heading, carries data-lily-item-link: the theme's shared "Whole-item link" section

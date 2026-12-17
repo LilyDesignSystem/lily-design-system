@@ -2,6 +2,10 @@
 title: "Command palette: a prefix chooses what is searched"
 components: [command]
 tags: [command-palette, search, scope, prefix]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Command]
+theme-groups: ["Menu containers"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts]
 ---
 
 <!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The

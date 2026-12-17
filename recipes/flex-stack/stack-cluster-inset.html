@@ -2,6 +2,10 @@
 title: "Flex stack: stack, cluster and inset"
 components: [flex-stack, container, label, hint, text-input, button]
 tags: [layout, spacing, actions]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [FlexStack, Container, Label, Hint, TextInput, Button]
+theme-groups: ["Label", "Hint", "Button variants", "Spacing scale"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts]
 ---
 
 <!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with

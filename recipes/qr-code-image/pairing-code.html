@@ -3,6 +3,10 @@ title: "QR code image: pair a device with a code"
 components:
   [qr-code-image, timer, collection-list, collection-list-item, button, screen-reader-span]
 tags: [pairing, device, sign-in, qr-code, expiry]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [QrCodeImage, Timer, CollectionList, CollectionListItem, Button, ScreenReaderSpan]
+theme-groups: ["QR / barcode / signature", "Timer", "Icon / collection / document lists", "Button variants", "Screen-reader-only"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts]
 ---
 
 <!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by

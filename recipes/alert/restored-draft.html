@@ -2,6 +2,10 @@
 title: "Alert: a draft restored from an earlier visit"
 components: [alert, button]
 tags: [form, draft, status]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Alert, Button]
+theme-groups: ["Alert layout", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts]
 ---
 
 <!-- Say so when a form fills itself from a saved draft, rather than showing answers the person does not remember giving. A

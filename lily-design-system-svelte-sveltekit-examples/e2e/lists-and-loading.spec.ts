@@ -60,6 +60,7 @@ async function clickOn(page: Page, text: string) {
 
 test("a single-link card is one target; an item with actions keeps them apart", async ({
     page,
+    browserName,
 }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page);
@@ -77,9 +78,12 @@ test("a single-link card is one target; an item with actions keeps them apart", 
 
     const link = page.getByRole("link", { name: "Dental services" });
     await link.focus();
-    await page.keyboard.press("Tab");
+    // WebKit follows the macOS default: Tab skips buttons and links unless "Press Tab to highlight each item" is on, and
+    // Option+Tab reaches them.
+    const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
+    await page.keyboard.press(tab);
     await expect(page.getByRole("button", { name: "Edit Dental services" })).toBeFocused();
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tab);
     await expect(page.getByRole("button", { name: "Move Dental services" })).toBeFocused();
 });
 
@@ -90,6 +94,10 @@ test("a table row on a wide screen is a card on a narrow one", async ({ page }) 
     const cards = page.getByRole("list", { name: "Roadmap leads" });
     await expect(table).toBeVisible();
     await expect(cards).toHaveCount(0);
+    // One form in the DOM, not two with one hidden by CSS (tasks.md P96-T36).
+    const wrapper = page.locator(".record-table");
+    await expect(wrapper).toHaveAttribute("data-view", "table");
+    await expect(wrapper.locator(".record-table-cards")).toHaveCount(0);
     const row = table.getByRole("row").filter({ hasText: "Cancer services" });
     await expect(row.getByRole("rowheader")).toHaveText("Cancer services");
     await expect(row.getByRole("cell").first()).toHaveText("Alys Morgan");
@@ -97,6 +105,8 @@ test("a table row on a wide screen is a card on a narrow one", async ({ page }) 
     await page.setViewportSize({ width: 320, height: 900 });
     await expect(table).toHaveCount(0);
     await expect(cards).toBeVisible();
+    await expect(wrapper).toHaveAttribute("data-view", "cards");
+    await expect(wrapper.locator("table")).toHaveCount(0);
     const card = cards.getByRole("listitem").filter({ hasText: "Cancer services" });
     await expect(
         card.getByRole("heading", { name: "Cancer services" }).getByRole("link"),
@@ -105,4 +115,24 @@ test("a table row on a wide screen is a card on a narrow one", async ({ page }) 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         320,
     );
+});
+
+test("with every stylesheet off, each record is shown once, and a focused link keeps its row", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page);
+    // Stylesheets off, as in a reader mode or a page whose CSS failed: nothing hides a second copy.
+    await page.evaluate(() => {
+        for (const sheet of document.styleSheets) sheet.disabled = true;
+    });
+    const wrapper = page.locator(".record-table");
+    await expect(wrapper.getByText("Cancer services", { exact: true })).toHaveCount(1);
+    await wrapper.getByRole("link", { name: "Cardiac care" }).focus();
+    await page.setViewportSize({ width: 320, height: 900 });
+    await expect(wrapper).toHaveAttribute("data-view", "cards");
+    await expect(wrapper.getByText("Cancer services", { exact: true })).toHaveCount(1);
+    await expect(
+        wrapper.locator(".record-table-card").getByRole("link", { name: "Cardiac care" }),
+    ).toBeFocused();
 });

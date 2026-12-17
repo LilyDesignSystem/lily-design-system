@@ -11,12 +11,14 @@ async function open(page: Page) {
     return page.getByRole("region", { name: "Unsaved changes" });
 }
 
-test("a labelled region with ordinary Tab stops, not a toolbar", async ({ page }) => {
+test("a labelled region with ordinary Tab stops, not a toolbar", async ({ page, browserName }) => {
     const region = await open(page);
     await expect(region).toBeVisible();
     await expect(page.getByRole("toolbar")).toHaveCount(0);
     await region.getByRole("button", { name: "Publish changes" }).focus();
-    await page.keyboard.press("Tab");
+    // WebKit follows the macOS default: Tab skips buttons and links unless "Press Tab to highlight each item" is on, and
+    // Option+Tab reaches them.
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
     await expect(region.getByRole("button", { name: "Discard changes" })).toBeFocused();
 });
 
