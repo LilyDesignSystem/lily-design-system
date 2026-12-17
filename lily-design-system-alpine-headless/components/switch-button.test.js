@@ -23,4 +23,20 @@ describe("SwitchButton", () => {
         await tick();
         expect(el().getAttribute("aria-checked")).toBe("true");
     });
+    it("with a hidden field, the form sends its value only while on, and a reset restores the first state", async () => {
+        await mount(
+            "switch-button",
+            '<form id="f"><button class="switch-button" x-data="lilySwitchButton(false)" x-bind="button" aria-label="Reminders"><input type="hidden" name="reminders" value="yes" x-bind="field"></button></form>',
+        );
+        const form = document.getElementById("f");
+        expect(new FormData(form).get("reminders")).toBeNull();
+        el().click();
+        await tick();
+        expect(new FormData(form).get("reminders")).toBe("yes");
+        form.reset();
+        await tick();
+        await tick();
+        expect(el().getAttribute("aria-checked")).toBe("false");
+        expect(new FormData(form).get("reminders")).toBeNull();
+    });
 });

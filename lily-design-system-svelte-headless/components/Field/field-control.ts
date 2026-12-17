@@ -84,3 +84,46 @@ export function attachFieldLink(
     });
     return () => observer.disconnect();
 }
+
+// A field written as markup (the HTML, Alpine and Nunjucks catalogs, whose Field has no description or error props): the
+// control is the element its `<label for>` names, the description a `.field-description` (or Nunjucks's `.hint`) with an
+// id, and the error a `.field-error` (or `.error-message`) with an id. Those that are not `hidden` are linked, the
+// description first, and the control is aria-invalid while an error is shown.
+const DESCRIPTION = ".field-description[id], .hint[id]";
+const ERROR = ".field-error[id], .error-message[id]";
+
+/** The link a markup field asks for now, or null when its label names no control inside it. */
+export function readFieldMarkup(root: Element): FieldLink | null {
+    const id = root.querySelector("label[for]")?.getAttribute("for");
+    const control = id ? findFieldControl(root, id) : null;
+    if (!id || !control) return null;
+    const shown = (selector: string): string[] =>
+        Array.from(root.querySelectorAll(selector))
+            .filter((el) => !el.hasAttribute("hidden") && !control.contains(el))
+            .map((el) => el.id);
+    const errors = shown(ERROR);
+    const ids = [...shown(DESCRIPTION), ...errors];
+    return { id, describedBy: ids.join(" ") || undefined, invalid: errors.length > 0 };
+}
+
+/**
+ * Link a markup field now, and again whenever its content changes: an error shown or hidden, a description added, the
+ * control swapped. Returns the cleanup, which disconnects the observer.
+ */
+export function linkFieldMarkup(root: Element): () => void {
+    const memory = newFieldLinkMemory();
+    const apply = (): void => {
+        const link = readFieldMarkup(root);
+        const control = link ? findFieldControl(root, link.id) : null;
+        if (link && control) applyFieldLink(control, link, memory);
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(root, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["id", "for", "hidden", "aria-describedby", "aria-invalid"],
+    });
+    return () => observer.disconnect();
+}

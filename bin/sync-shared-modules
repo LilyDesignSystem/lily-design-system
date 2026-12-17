@@ -549,6 +549,22 @@ EXTRA_TARGETS = {
         "lily-design-system-svelte-headless/components/Field/field-control.ts",
         "lily-design-system-react-headless/components/field-control.ts",
         "lily-design-system-react-next-examples/components/field-control.ts",
+        "lily-design-system-vue-headless/components/field-control.ts",
+        "lily-design-system-vue-nuxt-examples/components/field-control.ts",
+        "lily-design-system-solid-headless/components/field-control.ts",
+        "lily-design-system-angular-headless/components/field-control.ts",
+        "lily-design-system-angular-examples/src/app/components/field-control.ts",
+        "lily-design-system-web-components-headless/lib/field-control.ts",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Field.razor.js",
+        # The markup catalogs link a field from its own markup (linkFieldMarkup).
+        "lily-design-system-nunjucks-headless/components/field/field.js",
+        "lily-design-system-alpine-headless/field-control.js",
+        "lily-design-system-html-headless/components/field.html",
+    ],
+    # The switch's toggle and form value for the catalogs with no framework (tasks.md P96-T45).
+    "switch-button-client.js": [
+        "lily-design-system-nunjucks-headless/components/switch-button/switch-button.js",
+        "lily-design-system-html-headless/components/switch-button.html",
     ],
     # The combobox behaviour (spec/testing): a TypeScript module for the catalogs with a build, a plain one for the rest.
     "combobox-keys.ts": [
@@ -665,6 +681,7 @@ EXTRA_TARGETS["tooltip-trigger.ts"] += [
 # stays one classic-script-safe file (its wdio test injects it, bin/sync vendors it into the HTML example). A region target without its
 # markers is an error, never overwritten.
 REGION_TARGETS = {
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Field.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
     "lily-design-system-html-headless/components/listbox-controller.js",
     "lily-design-system-blazor-kanban-board/KanbanBoard.razor.js",

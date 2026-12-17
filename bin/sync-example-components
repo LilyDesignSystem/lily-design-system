@@ -17,7 +17,7 @@ components.tsv, the file kinds each example keeps:
   Next.js    components/                 {Name}.tsx, {Name}.stories.tsx
   Nuxt       components/                 {Name}.vue, {Name}.stories.ts
              tests/components/           {Name}.test.ts, where the example keeps one
-                                         (its import rewritten to ../../components/)
+                                         (its relative imports rewritten to ../../components/)
   Angular    src/app/components/         {Name}.ts, {Name}.spec.ts, {Name}.md
                                          ({Name}.md's repository links re-rooted: two levels deeper)
 
@@ -108,7 +108,8 @@ def pairs():
         src = moved(os.path.join(TOP, "lily-design-system-vue-headless/components", name + ".test.ts"))
         dst = os.path.join(TOP, "lily-design-system-vue-nuxt-examples/tests/components", name + ".test.ts")
         if os.path.isfile(src) and os.path.isfile(dst):
-            yield src, dst, (f'"./{name}.vue"', f'"../../components/{name}.vue"')
+            # Every relative import, not only the component's own: a test may mount another component with it.
+            yield src, dst, ('from "./', 'from "../../components/')
 
 
 def main() -> int:

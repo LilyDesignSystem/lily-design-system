@@ -25,6 +25,13 @@
 //   value — bindable current input text; also a live `value` property.
 //   open — presence-based boolean; bindable dropdown visibility. Also a
 //     live `open` property.
+//   input-id — optional. The id of the inner input, for a <label for> such as Field's.
+//   selected — the chosen option's value (data-value, else its text); "" while nothing is chosen, and typing
+//     clears it. Also a live `selected` property.
+//   name — optional. With it the combobox is a form field (tasks.md P96-T45): a form-associated custom element
+//     (ElementInternals), so the form sends `selected`, the option's value, never the words in the field. A form
+//     reset puts the text and the selection back to what they were when the element first connected. The native
+//     `form` attribute names a form elsewhere.
 //   ...rest — spread onto the outer wrapper (the host itself).
 //
 // The listbox stays in the DOM at all times (toggled via the `hidden`
@@ -48,9 +55,14 @@ import { attachCombobox, setActiveOption } from "../lib/combobox-keys.js";
 import { syncManualPopover } from "./popover.js";
 
 export class Combobox extends HTMLElement {
+    static formAssociated = true;
+
     static get observedAttributes(): string[] {
         return [
             "label",
+            "input-id",
+            "selected",
+            "name",
             "described-by",
             "invalid",
             "value",
@@ -67,6 +79,10 @@ export class Combobox extends HTMLElement {
     #listboxId = nextId("lily-combobox-listbox");
     #status: HTMLParagraphElement | null = null;
     #statusTimer: ReturnType<typeof setTimeout> | undefined;
+    // The form value goes through ElementInternals (tasks.md P96-T45); a browser without it sends nothing.
+    #internals: ElementInternals | null =
+        typeof this.attachInternals === "function" ? this.attachInternals() : null;
+    #initial = { value: "", selected: "" };
 
     disconnectedCallback(): void {
         // Removed is free: no status timer outlives the element (spec/headless, unused means free).
@@ -77,6 +93,10 @@ export class Combobox extends HTMLElement {
     connectedCallback(): void {
         if (this.#built) return;
         this.#built = true;
+        this.#initial = {
+            value: this.getAttribute("value") ?? "",
+            selected: this.getAttribute("selected") ?? "",
+        };
 
         applySelfClassName(this, "combobox");
 
@@ -91,7 +111,11 @@ export class Combobox extends HTMLElement {
         input.setAttribute("role", "combobox");
         input.setAttribute("aria-autocomplete", "list");
         input.setAttribute("aria-controls", this.#listboxId);
-        input.addEventListener("input", () => this.setAttribute("value", input.value));
+        input.addEventListener("input", () => {
+            // Typed words name no chosen option.
+            this.setAttribute("selected", "");
+            this.setAttribute("value", input.value);
+        });
         this.#input = input;
 
         this.appendChild(input);
@@ -128,6 +152,20 @@ export class Combobox extends HTMLElement {
     set value(v: string) {
         if (this.#input) this.#input.value = v;
         this.setAttribute("value", v);
+    }
+
+    get selected(): string {
+        return this.getAttribute("selected") ?? "";
+    }
+
+    set selected(v: string) {
+        this.setAttribute("selected", v);
+    }
+
+    /** The form was reset: the text and the selection go back to what they were when the element first connected. */
+    formResetCallback(): void {
+        this.value = this.#initial.value;
+        this.selected = this.#initial.selected;
     }
 
     get open(): boolean {
@@ -172,6 +210,11 @@ export class Combobox extends HTMLElement {
             listbox.setAttribute("aria-label", label);
         }
 
+        const inputId = this.getAttribute("input-id");
+        if (inputId) input.id = inputId;
+        // A combobox with no name is no form field.
+        this.#internals?.setFormValue?.(this.hasAttribute("name") ? this.selected : null);
+
         const describedBy = this.getAttribute("described-by");
         if (describedBy) input.setAttribute("aria-describedby", describedBy);
         else input.removeAttribute("aria-describedby");
@@ -192,6 +235,7 @@ export class Combobox extends HTMLElement {
 
     #select(value: string): void {
         this.#input!.value = value;
+        this.setAttribute("selected", value);
         this.setAttribute("value", value);
         this.dispatchEvent(
             new CustomEvent("lily-change", {

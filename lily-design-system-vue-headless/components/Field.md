@@ -55,3 +55,7 @@ None -- this component is a passive container. Clicking the label focuses the as
 
 - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
+
+## Linking the field's words (tasks.md P96-T46)
+
+Give the control the field's `inputId`; Field puts the description and error ids first in its `aria-describedby`, keeping yours, and `aria-invalid="true"` while an error is shown (`field-control.ts`, from `shared/`).

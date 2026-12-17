@@ -30,3 +30,7 @@ From the Storybook story, `components/field.stories.ts`.
 - `components/field/index.md` (canonical contract)
 - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
+
+## Linking the field's words (tasks.md P96-T46)
+
+Give the control the field's `input-id`; Field puts `{input-id}-description` and `{input-id}-error` first in its `aria-describedby`, keeping yours, and `aria-invalid="true"` while an error is shown (`lib/field-control.ts`, from `shared/`). The link follows a Lily input that renders after the field, and stops when the field is removed.

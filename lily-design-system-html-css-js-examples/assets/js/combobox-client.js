@@ -8,6 +8,8 @@
 //
 // Every `.combobox` gets the keys. Choosing writes the value into the input and dispatches a bubbling
 // "combobox-select" CustomEvent with { value }; closing dispatches "combobox-close". Filtering is the consumer's.
+// A form field (tasks.md P96-T45): a hidden <input name> inside the `.combobox` holds the chosen option's value, never the
+// words in the field. Choosing writes it, typing clears it, and a form reset puts back the value it had when this ran.
 
 const allOptions = (list) => [...list.querySelectorAll('[role="option"]')];
 const usable = (list) =>
@@ -173,18 +175,44 @@ export function initCombobox(root, hook = "combobox") {
     const input = root.querySelector('[role="combobox"]');
     const list = input && root.ownerDocument.getElementById(input.getAttribute("aria-controls"));
     if (!list) return null;
-    return attach(input, list, {
+    const field = root.querySelector('input[type="hidden"]');
+    const initial = field?.value ?? "";
+    const form = field?.form;
+    let timer;
+    const clear = () => {
+        if (field) field.value = "";
+    };
+    // A hidden input keeps its value through a reset, so put it back one tick later, unless the reset was cancelled.
+    const onReset = (event) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (!event.defaultPrevented) field.value = initial;
+        }, 0);
+    };
+    input.addEventListener("input", clear);
+    form?.addEventListener("reset", onReset);
+    const handle = attach(input, list, {
         setOpen(open) {
             showList(list, open);
             if (!open) root.dispatchEvent(new CustomEvent(`${hook}-close`, { bubbles: true }));
         },
         choose(value) {
             input.value = value;
+            if (field) field.value = value;
             root.dispatchEvent(
                 new CustomEvent(`${hook}-select`, { bubbles: true, detail: { value } }),
             );
         },
     });
+    return {
+        ...handle,
+        dispose() {
+            handle.dispose();
+            clearTimeout(timer);
+            input.removeEventListener("input", clear);
+            form?.removeEventListener("reset", onReset);
+        },
+    };
 }
 
 /** Wire every `.combobox` on the page, once. */

@@ -1,11 +1,17 @@
 @namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @*
     Field component
     a form field wrapper with a label, description and error
 
-    Give the control the same id as InputId, so the label names it. The control's aria-describedby is the consumer's:
-    it can point at "{InputId}-desc" and "{InputId}-error".
+    Give the control the same id as InputId, so the label names it. Field then puts the description and error ids
+    ("{InputId}-desc", "{InputId}-error") first in that control's aria-describedby, keeping the consumer's own ids, and
+    aria-invalid="true" while an error is shown, taking back only its own (tasks.md P96-T46; Field.razor.js with
+    shared/field-control.ts, set in the browser). Under static rendering no script runs: write the ids on the control
+    yourself there.
 
     Parameters:
         Label — string, required. The visible label.
@@ -15,7 +21,7 @@
         ChildContent, CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" @attributes="AdditionalAttributes">
+<div @ref="_root" class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" @attributes="AdditionalAttributes">
     <label for="@FieldId">@Label@if (Required) {<span aria-hidden="true"> *</span>}</label>
     @if (!string.IsNullOrEmpty(Description))
     {
@@ -38,7 +44,55 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Field.razor.js";
+
     private readonly string _generatedId = $"field-{Guid.NewGuid():N}";
 
     private string FieldId => InputId ?? _generatedId;
+
+    /// <summary>The ids Field puts first in the control's aria-describedby: the description's, then the error's.</summary>
+    public string? DescribedBy
+    {
+        get
+        {
+            var ids = new List<string>();
+            if (!string.IsNullOrEmpty(Description)) ids.Add($"{FieldId}-desc");
+            if (!string.IsNullOrEmpty(Error)) ids.Add($"{FieldId}-error");
+            return ids.Count == 0 ? null : string.Join(" ", ids);
+        }
+    }
+
+    private ElementReference _root;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _handle;
+    private string? _linked;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _root);
+        }
+        var invalid = !string.IsNullOrEmpty(Error);
+        var link = $"{FieldId}|{DescribedBy}|{invalid}";
+        if (_handle is null || link == _linked) return;
+        _linked = link;
+        await _handle.InvokeVoidAsync("set", FieldId, DescribedBy ?? "", invalid);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_handle is not null)
+            {
+                await _handle.InvokeVoidAsync("dispose");
+                await _handle.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
 }

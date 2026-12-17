@@ -309,4 +309,56 @@ public class ComboboxTests : TestContext
         Assert.False(input.HasAttribute("aria-describedby"));
         Assert.False(input.HasAttribute("aria-invalid"));
     }
+
+    // P96-T45: with a Name, the chosen option's value goes with the form, not the words in the field.
+    [Fact]
+    public async Task With_a_Name_a_hidden_input_sends_Selected_which_typing_clears()
+    {
+        string? selected = null;
+        var cut = RenderComponent<Combobox>(p => p
+            .Add(x => x.Label, "Medicine")
+            .Add(x => x.Name, "medicine")
+            .Add(x => x.Form, "prescription")
+            .Add(x => x.InputId, "medicine-input")
+            .Add(x => x.SelectedChanged, v => selected = v)
+            .AddChildContent("<div role=\"option\" data-value=\"amoxicillin\">Amoxicillin</div>"));
+        Assert.Equal("medicine-input", cut.Find("input[role=combobox]").Id);
+        var hidden = cut.Find("input[type=hidden]");
+        Assert.Equal("medicine", hidden.GetAttribute("name"));
+        Assert.Equal("prescription", hidden.GetAttribute("form"));
+        Assert.Equal("", hidden.GetAttribute("value"));
+
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("amoxicillin"));
+        Assert.Equal("amoxicillin", cut.Find("input[type=hidden]").GetAttribute("value"));
+        Assert.Equal("amoxicillin", selected);
+
+        cut.Find("input[role=combobox]").Input("amox");
+        Assert.Equal("", cut.Find("input[type=hidden]").GetAttribute("value"));
+        Assert.Equal("", selected);
+    }
+
+    [Fact]
+    public async Task A_form_reset_puts_the_text_and_the_selection_back()
+    {
+        var cut = RenderComponent<Combobox>(p => p
+            .Add(x => x.Label, "Medicine")
+            .Add(x => x.Name, "medicine")
+            .Add(x => x.Value, "Amoxicillin")
+            .Add(x => x.Selected, "amoxicillin")
+            .AddChildContent("<div role=\"option\" data-value=\"amoxicillin\">Amoxicillin</div>"));
+        Assert.Equal("amoxicillin", cut.Find("input[type=hidden]").GetAttribute("value"));
+        cut.Find("input[role=combobox]").Input("x");
+        Assert.Equal("", cut.Find("input[type=hidden]").GetAttribute("value"));
+
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Equal("amoxicillin", cut.Find("input[type=hidden]").GetAttribute("value"));
+        Assert.Equal("Amoxicillin", cut.Find("input[role=combobox]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Without_a_Name_there_is_no_hidden_input()
+    {
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").AddChildContent("<div role=\"option\">A</div>"));
+        Assert.Empty(cut.FindAll("input[type=hidden]"));
+    }
 }

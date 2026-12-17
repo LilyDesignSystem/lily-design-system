@@ -25,6 +25,11 @@
   Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,
     and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:
       <input ... aria-describedby="person-hint person-error" aria-invalid="true" />
+  Form value (tasks.md P96-T45): to send the chosen option with a form, put a hidden input inside the .combobox; the
+    script writes the option's value into it on choosing (data-value, else its text, never the words typed), clears it
+    when the person types, and a form reset puts back the value it had when the page loaded. Give the visible input no
+    name, so the typed words are not sent:
+      <input type="hidden" name="fruit" value="" />
   Filtering is the consumer's: hide or replace the options on the input's input event. The value is an option's
   data-value, else its text. The script is shared/combobox-client.js, inlined.
 -->
@@ -76,6 +81,17 @@
       var input = root.querySelector('[role="combobox"]');
       var list = input && document.getElementById(input.getAttribute("aria-controls"));
       if (!list) return;
+      var field = root.querySelector('input[type="hidden"]');
+      var initial = field ? field.value : "";
+      var resetTimer;
+      if (field && field.form) {
+        field.form.addEventListener("reset", function (e) {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            if (!e.defaultPrevented) field.value = initial;
+          }, 0);
+        });
+      }
 
       function allOptions() {
         return Array.from(list.querySelectorAll('[role="option"]'));
@@ -113,6 +129,7 @@
         var value =
           option.dataset.value !== undefined ? option.dataset.value : option.textContent.trim();
         input.value = value;
+        if (field) field.value = value;
         root.dispatchEvent(
           new CustomEvent("combobox-select", { bubbles: true, detail: { value: value } }),
         );
@@ -163,6 +180,7 @@
         }
       });
       input.addEventListener("input", function () {
+        if (field) field.value = "";
         setActive(null);
         if (!isOpen()) setOpen(true);
       });

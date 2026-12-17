@@ -18,12 +18,18 @@
 //     generated id is also assigned to it — otherwise an
 //     auto-generated `for` would not actually reference anything.
 //
+// Links its words to the control (tasks.md P96-T46; lib/field-control.ts, from shared/): the control the label points at
+// gets the description and error ids first in its aria-describedby, after none of the consumer's own are lost, and
+// aria-invalid="true" while an error is shown; the field takes back only its own. A MutationObserver on the field keeps
+// the link while it is connected (a Lily input that renders later still gets it), and stops when it is removed.
+//
 // References:
 //   - components/field/index.md (canonical contract)
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
 import { applySelfClassName, labelableControl, nextId } from "../lib/dom-utils.js";
+import { attachFieldLink, newFieldLinkMemory } from "../lib/field-control.js";
 
 export class Field extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -39,9 +45,20 @@ export class Field extends HTMLElement {
     #fieldId = "";
     #descriptionId = "";
     #errorId = "";
+    #linkMemory = newFieldLinkMemory();
+    #unlink: (() => void) | null = null;
+
+    disconnectedCallback(): void {
+        // Removed is free: the observer goes with the field (spec/headless, unused means free).
+        this.#unlink?.();
+        this.#unlink = null;
+    }
 
     connectedCallback(): void {
-        if (this.#built) return;
+        if (this.#built) {
+            this.#link();
+            return;
+        }
         this.#built = true;
 
         this.#anchor = this.firstChild;
@@ -115,6 +132,22 @@ export class Field extends HTMLElement {
             this.#errorEl.remove();
             this.#errorEl = null;
         }
+        this.#link();
+    }
+
+    #link(): void {
+        this.#unlink?.();
+        this.#unlink = null;
+        if (!this.isConnected) return;
+        const describedBy =
+            [this.#descriptionEl ? this.#descriptionId : "", this.#errorEl ? this.#errorId : ""]
+                .filter(Boolean)
+                .join(" ") || undefined;
+        this.#unlink = attachFieldLink(
+            this,
+            { id: this.#fieldId, describedBy, invalid: this.#errorEl !== null },
+            this.#linkMemory,
+        );
     }
 
     #syncAsterisk(required: boolean): void {

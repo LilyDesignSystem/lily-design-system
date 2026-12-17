@@ -46,6 +46,8 @@
     "components/*/macro.njk",
     "components/autosuggest/autosuggest.js",
     "components/combobox/combobox.js",
+    "components/switch-button/switch-button.js",
+    "components/field/field.js",
     "components/tag-input-div/tag-input-div.js",
     "components/government-banner/government-banner.js",
     "components/hamburger-menu/hamburger-menu.js",

@@ -92,3 +92,30 @@ export function restoreRadiosOnFormReset<T>(model: ModelSignal<T>): void {
         });
     });
 }
+
+// restoreOnOwnFormReset — for a hidden form field the component renders itself (SwitchButton's and Combobox's, tasks.md
+// P96-T45): one tick after its form resets, and not when a listener cancelled the reset, call restore to put the
+// component's state back. The form is the field's own, so a `form` attribute counts. A component with no field (no
+// `name`) after the first render listens to nothing.
+export function restoreOnOwnFormReset(
+    field: () => HTMLInputElement | undefined,
+    restore: () => void,
+): void {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+        const form = field()?.form;
+        if (!form) return;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (!event.defaultPrevented) restore();
+            }, 0);
+        };
+        form.addEventListener("reset", onReset);
+        destroyRef.onDestroy(() => {
+            clearTimeout(timer);
+            form.removeEventListener("reset", onReset);
+        });
+    });
+}

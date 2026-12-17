@@ -93,3 +93,7 @@ const filtered = computed(() =>
 ## References
 
 - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+
+## Form value (tasks.md P96-T45)
+
+`name`, `form`, `inputId` and `v-model:selected`: the chosen option's `data-value` (else its text), cleared when the person types; a hidden input sends it, never the words in the field, and a form reset puts the text and the selection back.

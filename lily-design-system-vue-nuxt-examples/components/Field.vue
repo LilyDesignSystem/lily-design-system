@@ -14,7 +14,9 @@
 //   error — string, default undefined. Error message displayed below the input.
 //   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
 //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-//   default slot. Form control (input, select, text-area-input, etc.).
+//   default slot. Form control (input, select, text-area-input, etc.). Give it the field's id (inputId); Field then puts
+//     the description and error ids first in its aria-describedby, keeping yours, and aria-invalid="true" while an error
+//     is shown, in the browser (shared/field-control.ts, tasks.md P96-T46).
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
@@ -36,6 +38,9 @@
 //
 // Accessibility:
 //   - <label :for="fieldId"> links the visible label to the input element
+//   - The control the label points at (its id) gets aria-describedby with the description and error ids, merged with
+//     the consumer's own, and aria-invalid="true" while an error is shown; a MutationObserver on the field keeps the link
+//     while the field is rendered (P96-T46)
 //   - role="alert" on the error paragraph announces errors to screen readers
 //   - aria-hidden="true" on the required asterisk prevents screen reader noise
 //   - data-required attribute on wrapper for consumer CSS styling
@@ -52,7 +57,8 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import { computed, useId } from "vue";
+import { computed, ref, useId, watchEffect } from "vue";
+import { attachFieldLink, newFieldLinkMemory } from "./field-control";
 
 const props = withDefaults(
     defineProps<{
@@ -82,10 +88,40 @@ const descId = computed(() => `${fieldId.value}-desc`);
 const errorId = computed(() => `${fieldId.value}-error`);
 
 const generatedId = `field-${useId()}`;
+
+const describedBy = computed(
+    () =>
+        [props.description ? descId.value : undefined, props.error ? errorId.value : undefined]
+            .filter(Boolean)
+            .join(" ") || undefined,
+);
+
+// Link the description and the error to the control the label points at, merged with the consumer's own ids, and mark
+// it aria-invalid while an error is shown (tasks.md P96-T46).
+const root = ref<HTMLElement | null>(null);
+const memory = newFieldLinkMemory();
+watchEffect(
+    (onCleanup) => {
+        if (!root.value) return;
+        onCleanup(
+            attachFieldLink(
+                root.value,
+                {
+                    id: fieldId.value,
+                    describedBy: describedBy.value,
+                    invalid: Boolean(props.error),
+                },
+                memory,
+            ),
+        );
+    },
+    { flush: "post" },
+);
 </script>
 
 <template>
     <div
+        ref="root"
         class="field"
         :data-required="required || undefined"
     >

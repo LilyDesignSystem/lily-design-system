@@ -45,3 +45,7 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 
 - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
+
+## Form value (tasks.md P96-T45)
+
+`name`, `value` (default `"on"`) and `form`: a hidden input inside the button sends `name=value` while the switch is on, nothing while it is off or disabled, and a form reset puts `v-model:checked` back to its first value.

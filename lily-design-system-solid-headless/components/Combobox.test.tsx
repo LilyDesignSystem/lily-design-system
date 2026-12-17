@@ -128,4 +128,95 @@ describe("Combobox", () => {
         flush();
         await waitFor(() => expect(status.textContent).toBe("No matches"));
     });
+
+    // P96-T45: with a name, the chosen option's value goes with the form, not the words in the field.
+    describe("as a form field (P96-T45)", () => {
+        function Host(props: { value?: string; selected?: string; name?: string }) {
+            const [value, setValue] = createSignal(props.value ?? "");
+            const [open, setOpen] = createSignal(false);
+            return (
+                <form>
+                    <Subject
+                        label="Medicine"
+                        name={props.name}
+                        value={value()}
+                        onChange={setValue}
+                        open={open()}
+                        onOpenChange={setOpen}
+                        selected={props.selected}
+                    >
+                        <div
+                            role="option"
+                            data-value="amoxicillin"
+                        >
+                            Amoxicillin
+                        </div>
+                    </Subject>
+                </form>
+            );
+        }
+        const choose = async (input: HTMLElement) => {
+            fireEvent.keyDown(input, { key: "ArrowDown" });
+            flush();
+            fireEvent.keyDown(input, { key: "Enter" });
+            flush();
+        };
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            flush();
+        };
+
+        test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
+            const { container } = render(() => <Host name="medicine" />);
+            const form = container.querySelector("form")!;
+            expect(new FormData(form).get("medicine")).toBe("");
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await choose(input);
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+
+            fireEvent.input(input, { target: { value: "amox" } });
+            flush();
+            expect(new FormData(form).get("medicine")).toBe("");
+
+            await choose(input);
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.reset();
+            await settle();
+            expect(new FormData(form).get("medicine")).toBe("");
+            expect(input.value).toBe("");
+        });
+
+        test("a selection given first is sent, and is what a reset returns to", async () => {
+            const { container } = render(() => (
+                <Host
+                    name="medicine"
+                    value="Amoxicillin"
+                    selected="amoxicillin"
+                />
+            ));
+            const form = container.querySelector("form")!;
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            fireEvent.input(input, { target: { value: "x" } });
+            flush();
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.reset();
+            await settle();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            expect(input.value).toBe("Amoxicillin");
+        });
+
+        test("without a name there is no hidden input, and inputId names the inner input", () => {
+            const { container } = render(() => (
+                <Subject
+                    label="Medicine"
+                    inputId="medicine"
+                >
+                    Content
+                </Subject>
+            ));
+            expect(container.querySelector('input[type="hidden"]')).toBeNull();
+            expect(screen.getByRole("combobox").id).toBe("medicine");
+        });
+    });
 });

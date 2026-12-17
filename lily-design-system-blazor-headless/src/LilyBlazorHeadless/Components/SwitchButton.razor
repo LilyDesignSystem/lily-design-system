@@ -1,25 +1,93 @@
 @namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @*
     SwitchButton component
     a toggle switch for turning a setting on or off, bindable via
     @bind-Checked — clicking (or activating via native Space/Enter button
     behaviour) flips Checked and invokes CheckedChanged
+
+    Form value (tasks.md P96-T45): with Name, a hidden <input name value> inside the button carries Value (default "on",
+    as a checkbox) while the switch is on; it is disabled, so not sent, while the switch is off or Disabled. A hidden
+    input is not interactive content, so it may sit in the button. A form reset puts Checked back to its first value, one
+    tick after the reset (wwwroot/form-reset.js; not under static rendering). Form names the form when the switch sits
+    outside it.
 *@
 
-<button class="@($"switch-button {CssClass}".Trim())" type="button" role="switch" aria-label="@Label" aria-checked="@(Checked ? "true" : "false")" @onclick="HandleClick" @attributes="AdditionalAttributes">@ChildContent</button>
+<button class="@($"switch-button {CssClass}".Trim())" type="button" role="switch" aria-label="@Label" aria-checked="@(Checked ? "true" : "false")" disabled="@Disabled" @onclick="HandleClick" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Name)) {<input @ref="_field" type="hidden" name="@Name" value="@Value" form="@(string.IsNullOrEmpty(Form) ? null : Form)" disabled="@(!Checked || Disabled)" />}@ChildContent</button>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public bool Checked { get; set; }
     [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+    /// <summary>Whether the switch is disabled; a disabled switch sends nothing with its form.</summary>
+    [Parameter] public bool Disabled { get; set; }
+    /// <summary>Form field name: with it, the form sends Name=Value while the switch is on (tasks.md P96-T45).</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>What the form sends while the switch is on. Default "on", as a checkbox.</summary>
+    [Parameter] public string Value { get; set; } = "on";
+    /// <summary>The id of the form the switch belongs to, when it sits outside it.</summary>
+    [Parameter] public string? Form { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>The form-reset module, relative to the app base (static web asset of this library).</summary>
+    public const string FormResetModulePath = "./_content/LilyDesignSystem.Blazor.Headless/form-reset.js";
+
+    private ElementReference _field;
+    private bool _initialChecked;
+    private bool _initialSeen;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _handle;
+    private DotNetObjectReference<SwitchButton>? _self;
+
+    protected override void OnParametersSet()
+    {
+        if (_initialSeen) return;
+        _initialSeen = true;
+        _initialChecked = Checked;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || string.IsNullOrEmpty(Name)) return;
+        _self = DotNetObjectReference.Create(this);
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", FormResetModulePath);
+        _handle = await _module.InvokeAsync<IJSObjectReference>("attachFormReset", _field, _self, nameof(OnFormReset));
+    }
+
+    /// <summary>Called from JS after the form resets: back to the first state.</summary>
+    [JSInvokable]
+    public async Task OnFormReset()
+    {
+        if (Checked == _initialChecked) return;
+        Checked = _initialChecked;
+        await CheckedChanged.InvokeAsync(Checked);
+        StateHasChanged();
+    }
+
     private async Task HandleClick()
     {
+        if (Disabled) return;
         Checked = !Checked;
         await CheckedChanged.InvokeAsync(Checked);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_handle is not null)
+            {
+                await _handle.InvokeVoidAsync("dispose");
+                await _handle.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        _self?.Dispose();
     }
 }

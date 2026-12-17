@@ -237,6 +237,10 @@ ${press}`,
             "Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,",
             '  and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:',
             '    <input ... aria-describedby="person-hint person-error" aria-invalid="true" />',
+            "Form value (tasks.md P96-T45): to send the chosen option with a form, put",
+            '  <input type="hidden" name="fruit" x-bind="field"> inside the combobox and give the text input no name: it',
+            "  sends the option's data-value (else its text), never the words typed; typing clears it, and a form reset puts",
+            "  the text and the selection back to what they were first (lilyCombobox(value, open, selected)).",
         ],
         markup: `<div class="combobox" x-data="lilyCombobox()" x-bind="root">
   <input class="combobox-input" type="text" aria-label="" aria-controls="combobox-listbox-1" x-bind="input">
@@ -296,22 +300,41 @@ ${press}`,
     document.body.click(); await tick();
     expect(listbox().hidden).toBe(true);
   });
-    it("documents describedby and invalid on the input (P96-T17)", async () => {
-        const { readFileSync } = await import("node:fs");
-        const text = readFileSync("components/combobox.html", "utf8");
-        expect(text).toContain('aria-describedby="person-hint person-error" aria-invalid="true"');
-    });
+  it("documents describedby and invalid on the input (P96-T17)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const text = readFileSync("components/combobox.html", "utf8");
+    expect(text).toContain('aria-describedby="person-hint person-error" aria-invalid="true"');
+  });
 
-    it("keeps the consumer's aria-describedby and aria-invalid on the input (P96-T17)", async () => {
-        const html = snippet("combobox").replace(
-            'class="combobox-input"',
-            'class="combobox-input" aria-describedby="person-hint person-error" aria-invalid="true"',
-        );
-        await mount("combobox", html);
-        expect(input().getAttribute("aria-describedby")).toBe("person-hint person-error");
-        expect(input().getAttribute("aria-invalid")).toBe("true");
-        expect(el().hasAttribute("aria-describedby")).toBe(false);
-    });`,
+  it("keeps the consumer's aria-describedby and aria-invalid on the input (P96-T17)", async () => {
+    const html = snippet("combobox").replace(
+      'class="combobox-input"',
+      'class="combobox-input" aria-describedby="person-hint person-error" aria-invalid="true"',
+    );
+    await mount("combobox", html);
+    expect(input().getAttribute("aria-describedby")).toBe("person-hint person-error");
+    expect(input().getAttribute("aria-invalid")).toBe("true");
+    expect(el().hasAttribute("aria-describedby")).toBe(false);
+  });
+  it("with a hidden field, sends the chosen option's value, clears it on typing, and a reset restores it", async () => {
+    await mount(
+      "combobox",
+      '<form id="f"><div class="combobox" x-data="lilyCombobox()" x-bind="root"><input class="combobox-input" type="text" aria-label="Fruit" aria-controls="fruit-list" x-bind="input"><input type="hidden" name="fruit" x-bind="field"><div class="combobox-listbox" id="fruit-list" aria-label="Fruit" x-bind="listbox"><div class="combobox-option" data-value="apple" x-bind="option(\\'fruit-1\\')">Apple</div></div></div></form>',
+    );
+    const form = document.getElementById("f");
+    expect(new FormData(form).get("fruit")).toBe("");
+    await press(input(), "ArrowDown");
+    await press(input(), "Enter");
+    expect(input().value).toBe("Apple");
+    expect(new FormData(form).get("fruit")).toBe("apple");
+    await type("x");
+    expect(new FormData(form).get("fruit")).toBe("");
+    await press(input(), "ArrowDown");
+    await press(input(), "Enter");
+    form.reset(); await tick(); await tick();
+    expect(new FormData(form).get("fruit")).toBe("");
+    expect(input().value).toBe("");
+  });`,
     },
 
     command: {

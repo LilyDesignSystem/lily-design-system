@@ -166,3 +166,71 @@ describe("Combobox", () => {
         expect(status.textContent).toBe("No matches");
     });
 });
+
+// jsdom has no form-associated custom elements, so ElementInternals is stood in for: what the element sends is what it
+// last gave setFormValue. A real browser's FormData reads the same value.
+const sent = new WeakMap<Element, unknown>();
+const realAttachInternals = HTMLElement.prototype.attachInternals;
+function fakeInternals(): void {
+    HTMLElement.prototype.attachInternals = function (this: HTMLElement) {
+        const host = this;
+        return {
+            setFormValue: (value: unknown) => sent.set(host, value),
+        } as unknown as ElementInternals;
+    };
+}
+function realInternals(): void {
+    HTMLElement.prototype.attachInternals = realAttachInternals;
+}
+
+// P96-T45: with a name, the chosen option's value goes with the form (ElementInternals), not the words in the field.
+describe("Combobox as a form field (P96-T45)", () => {
+    afterEach(realInternals);
+    const options = '<div role="option" data-value="amoxicillin">Amoxicillin</div>';
+    const key = (input: HTMLInputElement, k: string) =>
+        input.dispatchEvent(
+            new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }),
+        );
+    const type = (input: HTMLInputElement, words: string) => {
+        input.value = words;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+
+    test("sends the chosen option's value, clears it on typing, and a form reset restores the first state", () => {
+        fakeInternals();
+        expect((Combobox as unknown as { formAssociated: boolean }).formAssociated).toBe(true);
+        const host = render(
+            `<lily-combobox label="Medicine" name="medicine" input-id="medicine">${options}</lily-combobox>`,
+        ) as Combobox;
+        const input = host.querySelector("input")!;
+        expect(input.id).toBe("medicine");
+        expect(sent.get(host)).toBe("");
+        key(input, "ArrowDown");
+        key(input, "Enter");
+        expect(host.selected).toBe("amoxicillin");
+        expect(sent.get(host)).toBe("amoxicillin");
+        type(input, "amox");
+        expect(host.selected).toBe("");
+        expect(sent.get(host)).toBe("");
+        key(input, "ArrowDown");
+        key(input, "Enter");
+        host.formResetCallback();
+        expect(sent.get(host)).toBe("");
+        expect(host.value).toBe("");
+    });
+
+    test("a selection given first is sent, and is what a reset returns to; no name sends nothing", () => {
+        fakeInternals();
+        const host = render(
+            `<lily-combobox label="Medicine" name="medicine" value="Amoxicillin" selected="amoxicillin">${options}</lily-combobox>`,
+        ) as Combobox;
+        expect(sent.get(host)).toBe("amoxicillin");
+        type(host.querySelector("input")!, "x");
+        expect(sent.get(host)).toBe("");
+        host.formResetCallback();
+        expect(sent.get(host)).toBe("amoxicillin");
+        expect(host.querySelector("input")!.value).toBe("Amoxicillin");
+        const plain = render(`<lily-combobox label="Medicine">${options}</lily-combobox>`);
+        expect(sent.get(plain)).toBeNull();
+    });
+});

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 
 import { EmailInput } from "./email-input.js";
+import { Combobox } from "./combobox.js";
 import { Field } from "./field.js";
 import { Select } from "./select.js";
 import { TextInput } from "./text-input.js";
@@ -12,6 +13,7 @@ for (const [tag, element] of [
     ["lily-email-input", EmailInput],
     ["lily-text-input", TextInput],
     ["lily-select", Select],
+    ["lily-combobox", Combobox],
 ] as const) {
     if (!customElements.get(tag)) customElements.define(tag, element);
 }
@@ -135,5 +137,44 @@ describe("Field", () => {
 
         expect(host.hasAttribute("data-required")).toBe(false);
         expect(host.querySelector("label > span[aria-hidden]")).toBeNull();
+    });
+});
+
+// P96-T46: the control takes only the id; Field links the description and the error itself, after none of the
+// consumer's own ids are lost, and marks it aria-invalid while an error is shown.
+describe("Field links its words to the control it wraps (P96-T46)", () => {
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    test("a native input: description and error first, the consumer's own id kept, and taken back", async () => {
+        document.body.innerHTML = `<lily-field label="Medicine" input-id="medicine" description="As on the label"
+            error="Choose a medicine"><input id="medicine" aria-describedby="counter"></lily-field>`;
+        const field = document.querySelector("lily-field")!;
+        const input = document.getElementById("medicine")!;
+        expect(input.getAttribute("aria-describedby")).toBe(
+            "medicine-description medicine-error counter",
+        );
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        field.removeAttribute("error");
+        expect(input.getAttribute("aria-describedby")).toBe("medicine-description counter");
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        // Removed is free: no observer outlives the field.
+        field.remove();
+        input.setAttribute("aria-describedby", "counter");
+        await tick();
+        expect(input.getAttribute("aria-describedby")).toBe("counter");
+    });
+
+    test("Combobox's inner input, by its input-id", async () => {
+        document.body.innerHTML = `<lily-field label="Medicine" input-id="medicine" description="Start typing"
+            error="Choose a medicine"><lily-combobox input-id="medicine"><div role="option">Amoxicillin</div></lily-combobox></lily-field>`;
+        // The combobox builds its input after the field connects; the field's observer links it then.
+        await tick();
+        const input = document.querySelector('[role="combobox"]')!;
+        expect(input.id).toBe("medicine");
+        expect(input.getAttribute("aria-describedby")).toBe("medicine-description medicine-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(document.querySelector("lily-combobox")!.hasAttribute("aria-describedby")).toBe(
+            false,
+        );
     });
 });

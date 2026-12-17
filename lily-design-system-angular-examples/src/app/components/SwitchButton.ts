@@ -6,9 +6,11 @@ import {
     ElementRef,
     OnInit,
     inject,
+    viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
+import { restoreOnOwnFormReset } from "./form-reset";
 
 /**
  * SwitchButton — a toggle switch for turning a setting on or off
@@ -29,7 +31,14 @@ import { provideFormValue } from "./form-value";
     [attr.aria-label]="label() || null"
     [disabled]="disabled()"
     (click)="toggle()"
-  ><ng-content /></button>`,
+  >@if (name()) {<input
+      #field
+      type="hidden"
+      [attr.name]="name()"
+      [value]="value()"
+      [attr.form]="form() || null"
+      [disabled]="!checked() || disabled()"
+    />}<ng-content /></button>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SwitchButton implements OnInit {
@@ -40,6 +49,25 @@ export class SwitchButton implements OnInit {
     readonly checked = model<boolean>(false);
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
+    /**
+     * Form field name: with it, a hidden input inside the button sends name=value while the switch is on, and nothing
+     * while it is off or disabled, as a checkbox; a form reset puts the switch back to its first state (tasks.md P96-T45).
+     */
+    readonly name = input<string>("");
+    /** What the form sends while the switch is on. Default "on", as a checkbox. */
+    readonly value = input<string>("on");
+    /** The id of the form the switch belongs to, when it sits outside it. */
+    readonly form = input<string>("");
+
+    private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
+    private initialChecked = false;
+
+    constructor() {
+        restoreOnOwnFormReset(
+            () => this.field()?.nativeElement,
+            () => this.checked.set(this.initialChecked),
+        );
+    }
 
     /**
      * Space and Enter activate a native <button> through `click`, so no key handler is
@@ -50,6 +78,7 @@ export class SwitchButton implements OnInit {
     }
 
     ngOnInit(): void {
+        this.initialChecked = this.checked();
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "SwitchButton",

@@ -74,3 +74,7 @@ role="combobox" on the input with aria-expanded, aria-controls, aria-autocomplet
 ## Requires
 
 Alpine.js with the Lily plugin (lily-alpine.js)
+
+## Form value
+
+To send the chosen option with a form (tasks.md P96-T45), put `<input type="hidden" name="fruit" x-bind="field" />` inside the combobox and give the text input no name: it sends the option's `data-value` (else its text), typing clears it, and a form reset puts the text and the selection back. `lilyCombobox(value, open, selected)` takes the first selection.

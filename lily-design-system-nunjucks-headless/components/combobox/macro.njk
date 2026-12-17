@@ -7,8 +7,12 @@
   HTML tag: <div> wrapping <input role="combobox">
   CSS class: combobox
 
-  Params: id, name, value, label, listboxId, expanded, required, disabled,
+  Params: id, name, value, selected, form, label, listboxId, expanded, required, disabled,
     placeholder, describedBy, invalid, classes, attributes. Caller provides the options.
+    name: the form field name (tasks.md P96-T45): a hidden <input name> inside the combobox sends the chosen option's
+      value, never the words typed, so the text input has no name. selected: the chosen option's value to start with.
+      form: the id of the form, when the combobox is outside it. combobox.js writes the hidden input on choosing, clears
+      it when the person types, and puts back its first value on a form reset.
     describedBy: ids for aria-describedby on the input, such as a field's description and error; attributes go to the
       wrapper and cannot reach the input (tasks.md P96-T17). invalid: aria-invalid="true" on the input.
 
@@ -35,7 +39,6 @@
     type="text"
     role="combobox"
     id="{{ inputId }}"
-    {%- if p.name %} name="{{ p.name }}"{% endif %}
     value="{{ p.value | default('') }}"
     aria-expanded="{{ 'true' if p.expanded else 'false' }}"
     aria-controls="{{ listboxId }}"
@@ -47,6 +50,10 @@
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >
+  {%- if p.name %}
+  <input type="hidden" name="{{ p.name }}" value="{{ p.selected | default('') }}"
+    {%- if p.form %} form="{{ p.form }}"{% endif %}>
+  {%- endif %}
   <ul class="combobox-listbox" role="listbox" id="{{ listboxId }}"{% if p.label %} aria-label="{{ p.label }}"{% endif %}{% if not p.expanded %} hidden{% endif %}>
     {%- if p.html -%}{{ p.html | safe }}
     {%- elif caller -%}{{ caller() }}

@@ -2,13 +2,14 @@
 //
 // A native <input> restores its own value on form reset, but a component that holds its value in a signal does not:
 // the signal keeps the edited value and writes it straight back. useFormReset listens for "reset" on the element's
-// <form> and, on the next task (after the browser has restored the native controls), calls onReset unless the reset
+// <form> (its own form, a form attribute counting, for a form control) and, on the next task (after the browser has restored the native controls), calls onReset unless the reset
 // event was cancelled. Call it during the component's setup with an accessor for the element.
 import { onSettled, untrack } from "solid-js";
 
 export function useFormReset(element: () => Element | null | undefined, onReset: () => void): void {
     onSettled(() => {
-        const form = element()?.closest("form");
+        const el = element();
+        const form = el instanceof HTMLInputElement && el.form ? el.form : el?.closest("form");
         if (!form) return;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const listener = (event: Event) => {

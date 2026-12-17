@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
 import { Combobox } from "./Combobox";
@@ -98,5 +99,80 @@ describe("Combobox", () => {
         await new Promise((resolve) => setTimeout(resolve, 10));
         fixture.detectChanges();
         expect(status.textContent).toBe("No matches");
+    });
+});
+
+// P96-T45: with a name, the chosen option's value goes with the form, not the words in the field.
+@Component({
+    standalone: true,
+    imports: [Combobox],
+    template: `<form>
+        <lily-combobox label="Medicine" name="medicine" [(value)]="text" [(selectedValue)]="chosen" inputId="medicine">
+            <div role="option" data-value="amoxicillin">Amoxicillin</div>
+        </lily-combobox>
+    </form>`,
+})
+class ComboboxInForm {
+    text = "";
+    chosen = "";
+}
+
+describe("Combobox as a form field (P96-T45)", () => {
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    async function setup(text = "", chosen = "") {
+        const fixture = TestBed.createComponent(ComboboxInForm);
+        fixture.componentInstance.text = text;
+        fixture.componentInstance.chosen = chosen;
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const form = fixture.nativeElement.querySelector("form") as HTMLFormElement;
+        const input = form.querySelector('[role="combobox"]') as HTMLInputElement;
+        const key = (k: string) => {
+            input.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+            fixture.detectChanges();
+        };
+        const type = (words: string) => {
+            input.value = words;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            fixture.detectChanges();
+        };
+        return { fixture, form, input, key, type };
+    }
+
+    test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
+        const { fixture, form, input, key, type } = await setup();
+        expect(input.id).toBe("medicine");
+        expect(new FormData(form).get("medicine")).toBe("");
+        key("ArrowDown");
+        key("Enter");
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+        expect(fixture.componentInstance.chosen).toBe("amoxicillin");
+        type("amox");
+        expect(new FormData(form).get("medicine")).toBe("");
+        key("ArrowDown");
+        key("Enter");
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+        form.reset();
+        await settle();
+        fixture.detectChanges();
+        expect(new FormData(form).get("medicine")).toBe("");
+        expect(input.value).toBe("");
+    });
+
+    test("a selection given first is sent, and is what a reset returns to", async () => {
+        const { fixture, form, input, type } = await setup("Amoxicillin", "amoxicillin");
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+        type("x");
+        expect(new FormData(form).get("medicine")).toBe("");
+        form.reset();
+        await settle();
+        fixture.detectChanges();
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+        expect(input.value).toBe("Amoxicillin");
+    });
+
+    test("without a name there is no hidden input", () => {
+        const root = mount({ label: "Medicine" }).nativeElement as HTMLElement;
+        expect(root.querySelector('input[type="hidden"]')).toBeNull();
     });
 });

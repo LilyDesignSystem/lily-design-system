@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
+import { Combobox } from "./Combobox";
 import { TestBed } from "@angular/core/testing";
 
 import { EmailInput } from "./EmailInput";
@@ -73,5 +74,49 @@ describe("Field", () => {
         expect(root.querySelector("#n-desc").textContent).toBe("Help");
         expect(root.querySelector("#n-error").getAttribute("role")).toBe("alert");
         expect(root.querySelector("div.field").hasAttribute("role")).toBe(false);
+    });
+});
+
+// P96-T46: the control takes only the id; Field links the description and the error itself, after none of the
+// consumer's own ids are lost, and marks it aria-invalid while an error is shown.
+@Component({
+    standalone: true,
+    imports: [Field, Combobox],
+    template: `
+        <lily-field label="Medicine" inputId="medicine" description="As on the label" [error]="error()">
+            <input id="medicine" aria-describedby="counter" />
+        </lily-field>
+        <lily-field label="Person" inputId="person" description="Start typing" error="Choose a person">
+            <lily-combobox inputId="person"><div role="option">Ana</div></lily-combobox>
+        </lily-field>
+    `,
+})
+class FieldAutoLink {
+    readonly error = signal("Choose a medicine");
+}
+
+describe("Field links its words to the control it wraps (P96-T46)", () => {
+    test("a native input: description and error first, the consumer's own id kept", async () => {
+        const fixture = TestBed.createComponent(FieldAutoLink);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const input = fixture.nativeElement.querySelector("#medicine") as HTMLInputElement;
+        expect(input.getAttribute("aria-describedby")).toBe("medicine-desc medicine-error counter");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        fixture.componentInstance.error.set("");
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(input.getAttribute("aria-describedby")).toBe("medicine-desc counter");
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("Combobox's inner input, by its inputId", async () => {
+        const fixture = TestBed.createComponent(FieldAutoLink);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const input = fixture.nativeElement.querySelector("#person") as HTMLInputElement;
+        expect(input.getAttribute("role")).toBe("combobox");
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
     });
 });

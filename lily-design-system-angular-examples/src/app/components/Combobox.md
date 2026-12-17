@@ -37,3 +37,7 @@ The form value is the component's `value` model: `writeValue` sets it, and each 
 
 - `Combobox.ts` — standalone Angular 20 component (signal inputs, OnPush)
 - `Combobox.spec.ts` — vitest + TestBed render test
+
+## Form value (tasks.md P96-T45)
+
+Inputs `name`, `form`, `inputId` and the model `[(selectedValue)]`: the chosen option's `data-value` (else its text), cleared when the person types (`(selected)` stays the event of choosing); a hidden input sends it, never the words in the field, and a form reset puts the text and the selection back.
