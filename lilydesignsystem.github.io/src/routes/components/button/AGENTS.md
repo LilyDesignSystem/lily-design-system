@@ -18,7 +18,7 @@
 - `aria-pressed` only rendered when `pressed` prop is provided (toggle button pattern)
 - `aria-label` provides screen reader override when button text alone is insufficient
 - Native disabled attribute prevents click events automatically
-- Do not use `disabled` for a pending (async) action: it drops focus. Keep the button enabled with `aria-busy="true"` and `aria-disabled="true"` (rest props), guard repeat activation in the handler, and announce the outcome in a separate live region (index.md, "Pending (async) actions")
+- Do not use the native `disabled` for a pending (async) action: it drops focus. Keep the button focusable with `aria-busy="true"` and `aria-disabled="true"`, and refuse repeat activation: in Svelte, `disabled={busy}` with `disabledFocusable` and `aria-busy={busy}` does both, so the handler needs no guard of its own; elsewhere, until `disabledFocusable` is ported, pass both attributes through the rest props and guard the handler. Announce the outcome in a separate live region (index.md, "Pending (async) actions"; the "Actions and focus" example below)
 
 ## ARIA
 
@@ -67,6 +67,28 @@ buttons; `bin/check-theme` rule 27 keeps them. Keep `--lily-button-min-height` a
 | `--lily-button-padding-block`  | the theme's padding    |
 | `--lily-button-padding-inline` | the theme's padding    |
 | `--lily-button-font-size`      | `1em`                  |
+
+## Actions and focus example
+
+The Roadmaps tracker's "Actions and focus" (tasks.md P96-T23) is a composition, not a new component:
+`lily-design-system-svelte-headless/browser-tests/ActionsAndFocusFixture.svelte` (also the "Actions and focus" story) puts a
+Button, a link styled as an action and an unstyled disclosure in standard, compact and icon-only sizes with leading and
+trailing icons. A theme tells the variants apart by these hooks, and by nothing Lily adds:
+
+| Variant                  | Hook                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Standard                 | `.button` (the themes' shared button rule)                                                                   |
+| Compact                  | a consumer scope setting the `--lily-button-*` density variables above                                       |
+| Icon-only                | `.icon-button` (`IconButton`, named by `label`; the icon is `aria-hidden="true"`)                            |
+| Leading or trailing icon | the `svg`'s place among the children; the button rule's inline-flex and gap space it, in either direction    |
+| Link styled as an action | `.action-link` (an `<a>`: it goes somewhere, and has no disabled or busy state)                              |
+| Unstyled disclosure      | `Expander`'s `.expander-trigger`, which the button rule does not match: it keeps the text's weight and wraps |
+| Pending                  | `[aria-busy="true"][aria-disabled="true"]` (`disabledFocusable`), never `:disabled`                          |
+
+`browser-tests/actions-and-focus.browser.ts` checks, in Chromium, Firefox and WebKit, that the pending action keeps focus
+through a failed request and its retry and that a second Enter, Space or click while it is busy starts no second request,
+then draws each variant under every reference theme. Known gap: no reference theme styles `.expander-trigger`, so it keeps
+the browser's button font size and grey fill; the weight and wrapping are the text's, as the tracker asks.
 
 ## Acceptance Criteria
 
