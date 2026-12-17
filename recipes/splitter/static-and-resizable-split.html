@@ -2,6 +2,10 @@
 title: "Splitter: a static split and a resizable one"
 components: [splitter, grid, container]
 tags: [layout, responsive, container-query, resize]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Splitter, Grid, Container]
+theme-groups: ["Split-view + splitter", "Spacing scale"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts, lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts]
 ---
 
 <!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.

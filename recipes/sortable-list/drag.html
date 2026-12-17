@@ -2,6 +2,10 @@
 title: "Sortable list: drag as well as the buttons"
 components: [sortable-list, sortable-list-item]
 tags: [sortable, drag, pointer, keyboard]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [SortableList, SortableListItem]
+theme-groups: ["Sortable list"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts]
 ---
 
 <!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep

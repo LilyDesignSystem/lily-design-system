@@ -2,6 +2,10 @@
 title: "Radio group: a follow-up question shown for one answer"
 components: [radio-group, radio-input, label, field, hint, text-input]
 tags: [form, choice, conditional]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [RadioGroup, RadioInput, Label, Field, Hint, TextInput]
+theme-groups: ["Group fieldsets", "Checkbox / radio", "Field", "Label", "Hint"]
+keyboard-tests: [lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts, lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts]
 ---
 
 <!-- A conditional question: the follow-up is asked only when "Yes" is chosen. It sits straight after the "Yes" label, inside the

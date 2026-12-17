@@ -18,9 +18,12 @@ const rootVar = (page: Page, name: string) =>
 
 test("the skip link is the first Tab stop and moves focus to main; the landmarks are there once", async ({
     page,
+    browserName,
 }) => {
     await open(page);
-    await page.keyboard.press("Tab");
+    // WebKit follows the macOS default: Tab skips buttons and links unless "Press Tab to highlight each item" is on, and
+    // Option+Tab reaches them.
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
     const skip = page.getByRole("link", { name: "Skip to main content" });
     await expect(skip).toBeFocused();
     await page.keyboard.press("Enter");

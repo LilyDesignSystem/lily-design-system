@@ -2,6 +2,10 @@
 title: "Dialog: content that loads after it opens"
 components: [dialog, loading, alert, button, timeout-dialog]
 tags: [dialog, loading, error, focus, modal]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Dialog, Loading, Alert, Button, TimeoutDialog]
+theme-groups: ["Backdrop", "Spinner / loading", "Alert layout", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts]
 ---
 
 <!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, "Modal keyboard behaviour"). Open the shell at

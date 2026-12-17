@@ -10,6 +10,10 @@
     // - onmeasure reports the footer's block size while it is pinned, and 0 when it is not or is empty. The app sets
     //   --lily-fixed-bar-block-end on the root from it, so the themes' scroll-padding keeps a focused control clear of
     //   the footer (WCAG 2.2 SC 2.4.11). The footer does not write to the document itself.
+    // - While pinned, a control that takes focus and is still under the footer is scrolled clear of it. Chromium and
+    //   Firefox already do this from the scroll padding; WebKit scrolls only far enough to show a text field's caret,
+    //   leaving the rest of a tall field under the footer. Scrolling it into view with block "nearest" honours the same
+    //   scroll padding in every engine, and does nothing when the control is already clear. In the flow, no listener.
     import type { Snippet } from "svelte";
     import Footer from "#lib/components/Footer/Footer.svelte";
     import { blockSize } from "./block-size";
@@ -50,6 +54,28 @@
         return blockSize((size) => onmeasure?.(fixed ? size : 0))(node);
     }
 
+    // While pinned: after the browser's own focus scroll, bring a focused control still under the footer clear of it.
+    function keepFocusClear(node: HTMLElement) {
+        if (!pinned) return;
+        let frame = 0;
+        const onfocusin = (event: FocusEvent) => {
+            const target = event.target;
+            if (!(target instanceof HTMLElement) || node.contains(target)) return;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const top = node.getBoundingClientRect().top;
+                if (target.getBoundingClientRect().bottom > top + 0.5) {
+                    target.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }
+            });
+        };
+        document.addEventListener("focusin", onfocusin);
+        return () => {
+            cancelAnimationFrame(frame);
+            document.removeEventListener("focusin", onfocusin);
+        };
+    }
+
     // Whether the notices overflow their capped box: watched only while pinned (in the flow they never scroll).
     function overflow(node: HTMLElement) {
         if (!pinned) {
@@ -79,6 +105,7 @@
     {label}
     data-pinned={pinned || undefined}
     {@attach measure}
+    {@attach keepFocusClear}
     {...restProps}
 >
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->

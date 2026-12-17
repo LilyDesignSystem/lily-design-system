@@ -13,6 +13,10 @@ components:
     button,
   ]
 tags: [form, validation]
+built-against: ["@lilydesignsystem/html-headless@0.18.0", "@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Form, ErrorSummary, Field, Label, TextInput, ErrorMessage, RadioGroup, RadioInput, Button]
+theme-groups: ["Error summary", "Error message", "Field", "Label", "Group fieldsets", "Checkbox / radio", "Button variants"]
+keyboard-tests: [lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts, lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts]
 ---
 
 <!-- On submit with errors: show the summary, link each item to its field, and move focus to the summary. -->

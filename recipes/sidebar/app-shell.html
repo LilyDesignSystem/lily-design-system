@@ -2,6 +2,10 @@
 title: "Sidebar: an app shell with navigation, a drawer and complementary content"
 components: [sidebar, skip-link, header, navigation-menu, drawer, footer, button]
 tags: [layout, navigation, drawer, landmarks, administration]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Sidebar, SkipLink, Header, NavigationMenu, Drawer, Footer, Button]
+theme-groups: ["Skip-link", "Sidebar", "Drawers", "Header colours", "Focus not obscured", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts]
 ---
 
 <!-- An application shell (tasks.md P96-T14, from the Roadmaps tracker's "Layouts for administration screens"), shown

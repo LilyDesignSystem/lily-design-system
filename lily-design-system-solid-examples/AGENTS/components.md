@@ -482,3 +482,167 @@ the bottom of the viewport. It is navigation, so its items are real links in a `
   2.4.11). Unset it where the bar is not fixed.
 - Targets are at least 24 by 24 CSS pixels (WCAG 2.5.8), and the bar respects `env(safe-area-inset-bottom)`.
 - Source: the DHCW Design System's mobile bottom navigation ([spec/dhcw-design-system-lessons](../spec/lessons/dhcw-design-system/index.md), catalog gaps).
+
+### Administration screen compositions (added 2026-12-17)
+
+Eight compositions of catalog components for staff tools (the Roadmaps trackers' "Reusable layouts and editing patterns";
+tasks.md P96-T13, T14, T17, T18, T25), not components: the catalog stays at 674. Each is a Svelte file in
+`lily-design-system-svelte-sveltekit-examples/src/lib/compositions/`, an HTML recipe, and an example page with a spec run in
+Chromium, Firefox and WebKit. Every word, count and plural is the caller's; the app keeps its data, permissions and rules.
+
+#### PageHeader and StickyFooter
+
+```svelte
+<PageHeader>
+  {#snippet heading()}<h1>Edit the cardiac care roadmap</h1>{/snippet}
+  {#snippet primary()}<Button>Publish</Button>{/snippet}
+  {#snippet secondary()}<Button>Preview</Button><Button>Archive</Button>{/snippet}
+</PageHeader>
+<StickyFooter
+  pinned={tall}
+  noticesLabel="Notices"
+  onmeasure={(size) => (footerSize = size)}
+>
+  {#snippet actions()}<Button type="submit">Save changes</Button>{/snippet}
+</StickyFooter>
+```
+
+- One native heading (or `SectionHeading`, levels 2 to 6) and one tab stop per action, in source order at every width; a
+  container query stacks the parts, nothing is rendered twice or moved by script.
+- The footer collapses when empty, scrolls growing notices in a named region with a tab stop, and is pinned only on a tall
+  screen. The app sets `--lily-fixed-bar-block-end` from `onmeasure`, and while pinned the footer scrolls a focused control
+  out from under it, in WebKit too (WCAG 2.4.11, 2.4.12). Recipes: `header/page-header`, `footer/sticky-footer`.
+
+#### AppShell
+
+```svelte
+<AppShell
+  skipLabel="Skip to main content"
+  navigationLabel="Main"
+  menuLabel="Menu"
+  foldLabel="Fold the menu"
+  desktop={wide}
+  navigationWidth={saved}
+  headerBlockSize={headerSize}
+  bind:folded
+>
+  {#snippet header(menuButton)}<Header>{@render menuButton()}</Header>{/snippet}
+  {#snippet navigation()}<ul><li><a href="/roadmaps">Roadmaps</a></li></ul>{/snippet}
+  <h1>Roadmaps</h1>
+</AppShell>
+```
+
+- Skip link first, then the banner, a labelled `navigation-menu` in a foldable column (desktop) or a modal `drawer`
+  (narrow), `main`, an optional labelled `sidebar` for complementary content only, and the footer, each landmark once.
+- The app supplies the saved width, the media queries and the measured bar sizes; the shell never reads storage.
+- Focus survives the desktop-to-drawer change: to the menu button going narrow, to the same link going wide. Recipe:
+  `sidebar/app-shell`.
+
+#### SearchableChecklist
+
+```svelte
+<SearchableChecklist
+  {items}
+  bind:selected
+  legend="Roadmaps"
+  searchLabel="Search roadmaps"
+  clearLabel="Clear"
+  emptyText="There are no roadmaps yet."
+  noMatchesText="No roadmaps match."
+  status={(c) => words(c)}
+/>
+```
+
+- Ticked ids are kept apart from the visible results: a choice the search hides stays ticked and is still submitted.
+- An empty collection and no matches say different things; the counts go to the caller's `status` function.
+- Clearing, by button or Escape, keeps focus in the search field; below `searchFrom` items there is no search. Recipe:
+  `check-list/searchable-checklist`.
+
+#### PeoplePicker
+
+```svelte
+<PeoplePicker
+  {people}
+  bind:value
+  label="Roadmap lead"
+  chooseText="Choose a person"
+  optionLabel={(p) => `${p.name}, ${p.detail}`}
+  error={assignError}
+/>
+```
+
+- A native `select` for a short list, a `combobox` from `longFrom` people; the value is an opaque id, never a name.
+- Each choice carries its distinguishing text, so two people with one name are two named options.
+- A failed assignment keeps the choice and the caller's error, linked by `aria-describedby` with `aria-invalid`.
+
+#### RecordComparison
+
+```svelte
+<RecordComparison
+  {fields}
+  sources={[mine, theirs]}
+  choose
+  bind:choices
+  emptyText="No value"
+/>
+```
+
+- One `diff` per field, under a visible heading; each side is a `dl` of source then value, so a narrow container stacks
+  them and the reading order stays label, value, label, value.
+- Each radio is named by its source and the field and described by its value; choices and focus survive a resize.
+- An empty value is the caller's words, never a blank or a dash; a value keeps its `lang`. Recipe: `diff/record-comparison`.
+
+#### UnsavedChanges
+
+```svelte
+<UnsavedChanges
+  label="Unsaved changes"
+  message={statusWords}
+  state={saveState}
+>
+  <Button
+    disabled={saving}
+    disabledFocusable
+    aria-busy={saving}>Publish changes</Button
+  >
+</UnsavedChanges>
+```
+
+- A labelled region, not `action-bar` (a toolbar for a selection): each button is its own tab stop.
+- Only the message is live (`role="status"`), so saving, failure and retry are said once each.
+- A busy button is `aria-disabled`, never native `disabled`, so focus stays on it. Recipe: `button/unsaved-changes`.
+
+#### ChangeSummary
+
+```svelte
+<ChangeSummary
+  label="What changes"
+  {changes}
+/>
+```
+
+- An ordered list of named changes; an addition, a removal and a reorder are words, never colour alone.
+- An action sits in its row and its name ends with the thing it acts on (a `ScreenReaderSpan`). For terms with their values,
+  use `SummaryList`. Recipe: `summary-list/change-summary`.
+
+#### LoadingList
+
+```svelte
+<LoadingList
+  {loading}
+  {items}
+  label="Roadmaps"
+  loadingText="Loading roadmaps."
+  readyText={(n) => loaded(n)}
+  emptyText="There are no roadmaps yet."
+>
+  {#snippet item(roadmap)}<Card>…</Card>{/snippet}
+  {#snippet empty()}<EmptyState>…</EmptyState>{/snippet}
+</LoadingList>
+```
+
+- One status line, in the DOM in every state, says loading, loaded and empty once each; the `skeleton` placeholders are
+  `aria-hidden`, in the caller's count and columns.
+- `RecordTable` renders a list as a table or as cards, one of them only, chosen by `view` or by a ResizeObserver on its
+  wrapper (`tableFrom`, in rem); a focused row link keeps its row across the change. Recipes: `skeleton/loading-list`,
+  `table/narrow-cards`.

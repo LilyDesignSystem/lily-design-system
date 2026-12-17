@@ -2,6 +2,10 @@
 title: "Header: a page header with actions and a notice"
 components: [header, button]
 tags: [layout, heading, actions, administration]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Header, Button]
+theme-groups: ["Header colours", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts]
 ---
 
 <!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker's "Layouts for

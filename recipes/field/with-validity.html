@@ -2,6 +2,10 @@
 title: "Field: native validity"
 components: [field, label, text-input, hint, error-message]
 tags: [form, validation]
+built-against: ["@lilydesignsystem/html-headless@0.18.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Field, Label, TextInput, Hint, ErrorMessage]
+theme-groups: ["Field", "Label", "Hint", "Error message", "Invalid input"]
+keyboard-tests: [lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts]
 ---
 
 <!-- The browser checks the pattern; a theme styles :user-invalid, which matches only after the user has edited and left

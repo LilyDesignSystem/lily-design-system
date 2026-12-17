@@ -9,10 +9,11 @@ keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/lists-and-load
 extensions: [a sort control in the column headers]
 ---
 
-<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Render both and
-     let your CSS show one with a container query: display: none on the other takes it out of the accessibility tree
-     too. Restyling one table with display: block loses its table semantics in some browsers, so the table stays a
-     table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
+<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Both forms are
+     shown here, one after the other; render one, never both, so a page without your stylesheet, a reader mode or a
+     search engine meets each record once. Choose by the space the list is given (a ResizeObserver on its wrapper, the
+     table from about 40rem), or let the caller choose, and keep a focused row's link focused across the change.
+     Restyling one table with display: block loses its table semantics in some browsers, so the table stays a table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
      each value keeps its column's name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
      nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. -->
 <div>
