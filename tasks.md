@@ -4937,7 +4937,7 @@ only when two applications write the same code.
       components/screen-reader-span/AGENTS.md, the summary-card pattern in AGENTS/components.md and the pages P93-T5
       touched, in every catalog, with a test of the exposed text, not only the accessible name; the separator example in
       the other examples apps.
-- [ ] P96-T38 Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
+- [ ] P96-T38 (ports done 2026-12-17 in every catalog with the components, and Angular Button now passes `data-density`; the themed staff-density browser test for React, Swift and Kotlin is left, after P96-T34) Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
       staff-density themed browser test (P96-T6) for React, Swift and Kotlin first, and confirm each catalog's Button passes
       `data-density` through to the `<button>`.
 - [ ] P96-T39 The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
@@ -4954,3 +4954,7 @@ only when two applications write the same code.
       before the visible value (`${label} `, read as "Age3 weeks"): Svelte and Solid core (AgeView, StatusTag, Kbd and
       others), Angular `KbdShortcut`, the Solid identifier views, and `france-numero-...-view` in the HTML and Alpine
       identifier packages. Use a no-break space; test the exposed text in a browser; every catalog.
+- [ ] P96-T42 Port today's SvelteKit compositions to the React examples app (catalog priority), each with its route, axe and
+      responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
+      record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
+      outline editor, speech separators.
