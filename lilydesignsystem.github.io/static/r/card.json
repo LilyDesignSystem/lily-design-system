@@ -52,9 +52,19 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"
     },
     {
+      "title": "Collection list: a single-link card beside an item with its own actions",
+      "path": "recipes/collection-list/independent-actions.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html"
+    },
+    {
       "title": "Grid: columns by container width",
       "path": "recipes/grid/columns-by-container-width.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html"
+    },
+    {
+      "title": "Skeleton: a loading list with one status message, then cards or an empty state",
+      "path": "recipes/skeleton/loading-list.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html"
     }
   ]
 }

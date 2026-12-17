@@ -98,5 +98,9 @@
       <li><code>children</code>: slot -- heading, text and action supplied by the consumer</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the root</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html">Skeleton: a loading list with one status message, then cards or an empty state</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

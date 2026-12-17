@@ -4877,10 +4877,10 @@ only when two applications write the same code.
 - [x] P96-T17 (done 2026-12-17: `/searchable-checklist` and `/people-picker` in the SvelteKit examples, recipe `recipes/check-list/searchable-checklist.html`, Playwright specs; Svelte Combobox gained `describedBy` and `invalid`) SearchableChecklist (SearchInput, CheckList, CheckboxInput: hidden choices survive a search, empty versus
       no-matches, counts for caller plurals) and a PeoplePicker example (Select for short lists, Combobox for long ones,
       two people with the same name).
-- [ ] P96-T18 Review compositions: RecordComparison on Diff (two labelled values per field and a choice, stacked at narrow
+- [x] P96-T18 (done 2026-12-17: `/record-comparison`, `/unsaved-changes` (a labelled region; ActionBar does not fit) and `/change-summary` in the SvelteKit examples) Review compositions: RecordComparison on Diff (two labelled values per field and a choice, stacked at narrow
       widths), an unsaved-changes footer region (test whether ActionBar's toolbar semantics fit before adding anything),
       and SummaryList with a change summary.
-- [ ] P96-T19 Publish each example with the package versions it was built against, its public imports, its minimum theme
+- [x] P96-T19 (done 2026-12-17: a recipe metadata header, checked by `bin/check-recipes` and shown on the site; six recipes carry it) Publish each example with the package versions it was built against, its public imports, its minimum theme
       groups, the expected HTML and its keyboard tests, with suggested extensions labelled apart from released props.
 - [x] P96-T20 DHCW colour parity (done 2026-12-17: sourced colours stored as their source hex; the exceptional button `#f5bb6b` and the gold accent text `#231f20` corrected; the check fails on any 8-bit difference): compare each documented hex with its rendered OKLCH (the primary had been `#1a355c` for
       `#1b365d`); use the source values where parity is promised, or publish a tolerance with a conversion test.
@@ -4897,7 +4897,7 @@ only when two applications write the same code.
       expanded, disabled and focus states with long Welsh labels; an inverse header (staff navy `#1b365d`, public blue
       `#325083`) with visited, hover, pressed and focused links; a drawer edge against its backdrop; a Splitter with a wider
       touch target.
-- [ ] P96-T25 Lists and loading: a single-link card beside an item with independent actions, a table row and its narrow
+- [x] P96-T25 (done 2026-12-17: `/lists-and-loading` with LoadingList, RecordTable and independent actions) Lists and loading: a single-link card beside an item with independent actions, a table row and its narrow
       card, Skeleton and EmptyState with one status message for the list; reusable surface, divider and placeholder styles.
 - [x] P96-T26 (done 2026-12-17: closed-height SSR and browser tests in 74 themes, TextAreaInput shrinks without field-sizing, popup placement at a viewport edge in three engines; the tooltip width defect moves to P96-T24) Collapsible with a predictable closed height (a block flex summary sized to its content, English and Welsh),
       TextAreaInput that shrinks again without CSS `field-sizing`, and menu and tooltip placement without CSS anchor
@@ -4924,3 +4924,6 @@ only when two applications write the same code.
       and the unreleased `comfortable` is renamed with no alias. `most` is for a stylus or mouse: exempt from the coarse-pointer 44px floor but never below 24px (WCAG 2.5.8, AA), documented as giving up AAA 2.5.5; the other four keep the 44px floor. Supersedes the naming question in P96-T32.
 - [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
+- [ ] P96-T36 Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
+      compositions in the other examples apps; the new SvelteKit specs in Firefox and WebKit; RecordTable without CSS shows
+      both views (render one); shared surface, divider and placeholder styles as a theme section.

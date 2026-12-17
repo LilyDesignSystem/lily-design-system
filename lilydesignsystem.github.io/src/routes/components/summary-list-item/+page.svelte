@@ -97,5 +97,9 @@
       <li><code>children</code>: slot (required) -- the value/description content rendered in the <code>&lt;dd&gt;</code> element</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the wrapper <code>&lt;div&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html">Summary list: terms with actions, and a summary of named changes</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

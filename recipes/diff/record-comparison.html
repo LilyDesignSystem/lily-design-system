@@ -1,0 +1,92 @@
+---
+title: "Diff: compare two versions of a record and choose a value"
+components: [diff]
+tags: [review, conflict, compare, choice, welsh]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Diff]
+theme-groups: [Diff]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts]
+extensions: [a choose-all-from-one-source button]
+---
+
+<!-- Two versions of a record, one Diff per field (tasks.md P96-T18, from the Roadmaps tracker's "RecordComparison").
+     Each side is a dl: its source, then its value, so when the consumer's CSS stacks the sides in a narrow container
+     each value stays under its source's name, and the reading order is label, value, label, value. The field's heading
+     names its Diff. Each radio is named by its source and the field (aria-labelledby, so no words are joined) and
+     described by its value; the two radios share a name, so Tab reaches the field and the arrow keys choose. An empty
+     value says so in your words. Welsh text keeps lang="cy". A resize changes only CSS, so a choice and focus survive it.
+     Host provides: the fields, both values, the source names, the empty words and the stored choices. Emits: a change
+     event from the radio; version checks and merge rules stay in the app. Svelte: the RecordComparison composition and
+     the /record-comparison example. -->
+<h3 id="field-title-name">Title</h3>
+<div
+  class="diff"
+  role="group"
+  aria-labelledby="field-title-name"
+>
+  <dl class="diff-side">
+    <dt class="diff-side-label">
+      <label
+        ><input
+          type="radio"
+          name="field-title"
+          value="mine"
+          aria-labelledby="field-title-mine field-title-name"
+          aria-describedby="field-title-mine-value"
+        />
+        <span id="field-title-mine">Your version</span></label
+      >
+    </dt>
+    <dd
+      class="diff-side-value"
+      id="field-title-mine-value"
+    >
+      Online repeat prescriptions
+    </dd>
+  </dl>
+  <dl class="diff-side">
+    <dt class="diff-side-label">
+      <label
+        ><input
+          type="radio"
+          name="field-title"
+          value="theirs"
+          aria-labelledby="field-title-theirs field-title-name"
+          aria-describedby="field-title-theirs-value"
+        />
+        <span id="field-title-theirs">Published version</span></label
+      >
+    </dt>
+    <dd
+      class="diff-side-value"
+      id="field-title-theirs-value"
+    >
+      Repeat prescriptions online
+    </dd>
+  </dl>
+</div>
+<h3 id="field-summary-name">Summary in Welsh</h3>
+<div
+  class="diff"
+  role="group"
+  aria-labelledby="field-summary-name"
+>
+  <dl class="diff-side">
+    <dt class="diff-side-label">Your version</dt>
+    <dd
+      class="diff-side-value"
+      lang="cy"
+    >
+      Bydd cleifion yn gallu archebu presgripsiynau amlroddadwy drwy Ap GIG Cymru.
+    </dd>
+  </dl>
+  <dl class="diff-side">
+    <dt class="diff-side-label">Published version</dt>
+    <dd
+      class="diff-side-value"
+      data-empty
+    >
+      <i>No value</i>
+    </dd>
+  </dl>
+</div>

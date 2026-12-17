@@ -38,5 +38,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/diff/",
   "markdown": "https://lilydesignsystem.com/components/diff.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/diff/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/diff/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Diff: compare two versions of a record and choose a value",
+      "path": "recipes/diff/record-comparison.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html"
+    }
+  ]
 }

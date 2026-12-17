@@ -1,0 +1,108 @@
+import { test, expect, type Page } from "@playwright/test";
+
+// Lists and loading (tasks.md P96-T25, the Roadmaps tracker's "Lists and loading"): one status message for the list through
+// loading, loaded and empty; placeholders hidden from screen readers, in the caller's count and columns; a single-link card
+// beside an item whose actions keep their own targets; a table row and its narrow card.
+
+async function open(page: Page) {
+    await page.goto("/lists-and-loading");
+    await page.waitForLoadState("networkidle");
+    return page.locator(".loading-list");
+}
+
+test("one status message for the list, through loading, loaded and empty", async ({ page }) => {
+    const list = await open(page);
+    const live = list.locator("[role=status], [role=alert], [aria-live]");
+    await expect(live).toHaveCount(1);
+    await expect(live).toHaveText("Loading roadmaps.");
+    await expect(list.locator(".loading-list-placeholder")).toHaveCount(6);
+    // The placeholders are hidden from the accessibility tree.
+    await expect(list.getByRole("listitem")).toHaveCount(0);
+    await expect(list).toHaveAttribute("data-columns", "3");
+
+    await page.getByRole("radio", { name: "Loaded" }).check();
+    await expect(live).toHaveCount(1);
+    await expect(live).toHaveText("3 roadmaps loaded.");
+    await expect(list.getByRole("list", { name: "Roadmaps" }).getByRole("listitem")).toHaveCount(3);
+
+    await page.getByRole("radio", { name: "Empty" }).check();
+    await expect(live).toHaveCount(1);
+    await expect(live).toHaveText("There are no roadmaps yet.");
+    await expect(list.getByRole("heading", { name: "There are no roadmaps yet" })).toBeVisible();
+    await list.getByRole("button", { name: "Create a roadmap" }).click();
+    await expect(page.locator(".lists-and-loading-acted")).toHaveAttribute("data-acted", "create");
+});
+
+test("placeholders and loaded cards share the caller's columns", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const list = await open(page);
+    const tops = async (sel: string) =>
+        list
+            .locator(sel)
+            .evaluateAll((els) =>
+                els.slice(0, 4).map((e) => Math.round(e.getBoundingClientRect().top)),
+            );
+    const p = await tops(".loading-list-placeholder");
+    expect(p[0]).toBe(p[1]);
+    expect(p[1]).toBe(p[2]);
+    expect(p[3]).toBeGreaterThan(p[0]);
+    await page.getByRole("radio", { name: "Loaded" }).check();
+    const items = await tops(".loading-list-item");
+    expect(items[0]).toBe(items[2]);
+});
+
+// A real pointer at the middle of some text: Playwright's own click refuses text that a stretched link covers.
+async function clickOn(page: Page, text: string) {
+    await page.getByText(text).scrollIntoViewIfNeeded();
+    const box = (await page.getByText(text).boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
+
+test("a single-link card is one target; an item with actions keeps them apart", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page);
+    await clickOn(page, "Health visiting and school nursing records in one place.");
+    await expect(page).toHaveURL(/#rm-103$/);
+
+    await clickOn(page, "Routine check-ups booked online.");
+    await expect(page).toHaveURL(/#rm-103$/);
+    await page.getByRole("button", { name: "Edit Dental services" }).click();
+    await expect(page.locator(".lists-and-loading-acted")).toHaveAttribute(
+        "data-acted",
+        "edit rm-104",
+    );
+    await expect(page).toHaveURL(/#rm-103$/);
+
+    const link = page.getByRole("link", { name: "Dental services" });
+    await link.focus();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Edit Dental services" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Move Dental services" })).toBeFocused();
+});
+
+test("a table row on a wide screen is a card on a narrow one", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page);
+    const table = page.getByRole("table", { name: "Roadmap leads" });
+    const cards = page.getByRole("list", { name: "Roadmap leads" });
+    await expect(table).toBeVisible();
+    await expect(cards).toHaveCount(0);
+    const row = table.getByRole("row").filter({ hasText: "Cancer services" });
+    await expect(row.getByRole("rowheader")).toHaveText("Cancer services");
+    await expect(row.getByRole("cell").first()).toHaveText("Alys Morgan");
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await expect(table).toHaveCount(0);
+    await expect(cards).toBeVisible();
+    const card = cards.getByRole("listitem").filter({ hasText: "Cancer services" });
+    await expect(
+        card.getByRole("heading", { name: "Cancer services" }).getByRole("link"),
+    ).toHaveAttribute("href", "#rm-101");
+    await expect(card.locator("dt", { hasText: "Lead" }).locator("+ dd")).toHaveText("Alys Morgan");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        320,
+    );
+});

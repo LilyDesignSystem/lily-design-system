@@ -1,0 +1,34 @@
+---
+title: "Button: a bar of unsaved changes, saving, failure and retry"
+components: [button]
+tags: [save, publish, pending, region, status, retry]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Button]
+theme-groups: [Button variants]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/unsaved-changes.spec.ts]
+extensions: [a sticky position with --lily-fixed-bar-block-end set]
+---
+
+<!-- A bar of unsaved changes (tasks.md P96-T18, from the Roadmaps tracker's "UnsavedChangesBar"). A labelled region
+     (section with aria-label), not ActionBar: ActionBar is a toolbar for bulk actions on a selection, one Tab stop with
+     the arrow keys between its buttons. Here Publish and Discard are each a Tab stop. Only the message is live
+     (role="status"), so "Publishing…", "Could not publish" and "All changes published" are each said once, and the bar is
+     not announced again. A busy button keeps focus: aria-disabled and aria-busy, never the native disabled, and a second
+     press is refused (Button's disabled with disabledFocusable). Host provides: the count in its own words and plural
+     forms, the message and which actions are safe. Emits: the buttons' clicks. Svelte: the UnsavedChanges composition and
+     the /unsaved-changes example. -->
+<section aria-label="Unsaved changes">
+  <p role="status">Could not publish. Your 3 changes are kept. Try again.</p>
+  <button
+    class="button"
+    type="button"
+  >
+    Publish changes
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Discard changes
+  </button>
+</section>

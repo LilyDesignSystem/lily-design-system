@@ -78,6 +78,12 @@ tags: [form, required]
 | [header/page-header](header/page-header.html)                                     | A page header: one heading, a summary, actions in source order and a notice, at every width            |
 | [footer/sticky-footer](footer/sticky-footer.html)                                 | A pinned footer with a form's actions: notices that scroll, empty collapses, the last field kept clear |
 | [sidebar/app-shell](sidebar/app-shell.html)                                       | Skip link, header, navigation in a foldable column or a drawer, main, sidebar and footer               |
+| [diff/record-comparison](diff/record-comparison.html)                             | Two versions of a record: two labelled values per field and a choice, stacked when narrow              |
+| [button/unsaved-changes](button/unsaved-changes.html)                             | A bar of unsaved changes: a labelled region, one status line, focus kept through a retry               |
+| [summary-list/change-summary](summary-list/change-summary.html)                   | Terms with their own actions, and a list of named changes: added, removed and reordered                |
+| [skeleton/loading-list](skeleton/loading-list.html)                               | A loading list: placeholders, one status message, then cards or an empty state                         |
+| [table/narrow-cards](table/narrow-cards.html)                                     | A table row on a wide screen and its card on a narrow one                                              |
+| [collection-list/independent-actions](collection-list/independent-actions.html)   | A single-link card beside an item whose actions keep their own targets                                 |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

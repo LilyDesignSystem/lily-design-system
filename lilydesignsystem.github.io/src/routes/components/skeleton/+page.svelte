@@ -95,5 +95,9 @@
       <li><code>children</code>: slot (default: <code>undefined</code>) -- optional placeholder content (e.g., skeleton line shapes)</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html">Skeleton: a loading list with one status message, then cards or an empty state</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

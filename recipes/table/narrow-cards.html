@@ -1,0 +1,62 @@
+---
+title: "Table: a row on a wide screen, a card on a narrow one"
+components: [table, table-head, table-body, table-row, table-th, table-td]
+tags: [table, responsive, cards, container-query, list]
+built-against: ["@lilydesignsystem/svelte-headless@0.21.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Table, TableHead, TableBody, TableRow, TableTH, TableTD]
+theme-groups: [Header cells, Body cells]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts]
+extensions: [a sort control in the column headers]
+---
+
+<!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Render both and
+     let your CSS show one with a container query: display: none on the other takes it out of the accessibility tree
+     too. Restyling one table with display: block loses its table semantics in some browsers, so the table stays a
+     table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
+     each value keeps its column's name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
+     nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. -->
+<div>
+  <table
+    class="table"
+    aria-label="Roadmap leads"
+  >
+    <thead class="table-head">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Roadmap
+        </th>
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Lead
+        </th>
+      </tr>
+    </thead>
+    <tbody class="table-body">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="row"
+        >
+          <a href="/roadmaps/rm-101">Cancer services</a>
+        </th>
+        <td class="table-td">Alys Morgan</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul aria-label="Roadmap leads">
+    <li>
+      <h3><a href="/roadmaps/rm-101">Cancer services</a></h3>
+      <dl>
+        <div>
+          <dt>Lead</dt>
+          <dd>Alys Morgan</dd>
+        </div>
+      </dl>
+    </li>
+  </ul>
+</div>
