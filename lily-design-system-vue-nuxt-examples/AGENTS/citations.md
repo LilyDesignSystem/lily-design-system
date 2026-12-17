@@ -6,25 +6,25 @@ Design systems and headless component libraries that Lily learns from. Each is a
 
 - [Ark UI](https://ark-ui.com/) — multi-framework headless components from the Chakra team
 - [Bits UI](https://bits-ui.com/) — Svelte headless component library
-- [Melt UI](https://www.melt-ui.com/) — Svelte headless builders
+- [Melt UI](https://www.melt-ui.com/) — Svelte headless builders; its Svelte 5 version is [next.melt-ui.com](https://next.melt-ui.com/) (read 2026-12-17)
 - [Radix UI](https://www.radix-ui.com/) — React headless primitives
 - [shadcn/ui](https://ui.shadcn.com/) — copy-paste React components on top of Radix
-- [Origin UI](https://originui.com/) — copy-paste Tailwind CSS components (React)
+- [Origin UI](https://originui.com/) — copy-paste Tailwind CSS components (React); the address redirects to coss ui (read 2026-12-17)
 - [Origin UI Angular (originui-ng)](https://www.originui-ng.com/) — Angular + Tailwind CSS port built on RadixNG and Angular CDK
 - [Coss UI](https://coss.com/ui) — modern component library built on Base UI (successor to Origin UI)
 - [Reuters Graphics components](https://github.com/reuters-graphics/graphics-components) — Svelte components for editorial graphics
 
 ## Styled / opinionated design systems
 
-- [Adobe Spectrum](https://spectrum.adobe.com/page/code/) — Adobe's design system
+- [Adobe Spectrum](https://spectrum.adobe.com/) — Adobe's design system (the old `/page/code/` address now shows a typography page, read 2026-12-17)
 - [Ant Design](https://ant.design/) — React component framework
 - [Carbon Design System](https://carbondesignsystem.com/) — IBM
 - [DaisyUI](https://daisyui.com/) — Tailwind component library
 - [Flowbite](https://flowbite.com/) — Tailwind UI components
 - [Mozilla Protocol Design System](https://protocol.mozilla.org/) — Mozilla
-- [Skeleton](https://www.skeleton.dev/) — Svelte + Tailwind UI toolkit
+- [Skeleton](https://www.skeleton.dev/) — Svelte + Tailwind UI toolkit (v5, read 2026-12-17)
 - [Wonderflow Wanda](https://design.wonderflow.ai/) — Wonderflow
-- [Design System AU](https://designsystemau.org/) — Australian Government
+- [GOLD Design System](https://designsystemau.org/) — Australian Government; formerly Design System AU (renamed, read 2026-12-17)
 
 ## Public-sector reference designs (the visual languages Lily's example apps target)
 
@@ -35,7 +35,7 @@ Design systems and headless component libraries that Lily learns from. Each is a
 - [18F UI Library](https://designsystem.digital.gov/) — historically led USWDS development
 - [GC Design System](https://design-system.canada.ca/) — Government of Canada (MIT)
 - [Singapore Government Design System](https://www.designsystem.tech.gov.sg/) — GovTech Singapore (MIT)
-- [Digital Agency Design System](https://design.digital.go.jp/) — Digital Agency, Japan (MIT)
+- [Digital Agency Design System](https://design.digital.go.jp/) — Digital Agency, Japan (MIT); the address became its service design portal on 2026-12-09 (read 2026-12-17)
 - [Padrão Digital de Governo](https://www.gov.br/ds/) — Government of Brazil (MIT)
 - [Europa Component Library](https://ec.europa.eu/component-library/) — European Commission (EUPL-1.1)
 - [Agriculture Design System](https://design-system.agriculture.gov.au/) — Department of Agriculture, Australia (MIT)
@@ -48,3 +48,8 @@ Design systems and headless component libraries that Lily learns from. Each is a
 - [UNDP Design System](https://design.undp.org/) — United Nations Development Programme (MIT)
 - [Health Infobase Design Manual](https://health-infobase.canada.ca/design-manual/) — Public Health Agency of Canada (guidance for health data and dashboards)
 - Adopt-or-decline decisions and licence notes, including why France's DSFR is declined: [spec/theme](../spec/theme/index.md#public-sector-design-systems-beyond-the-uk-and-us-adopt-or-decline-2026-10-30-p17-t9)
+
+## Link check
+
+Last checked 2026-12-17: every link above answered except the Queensland Government Design System (HTTP 403 to an
+automated read) and originui-ng.com (no answer). They are kept, not worked around; re-check by hand.

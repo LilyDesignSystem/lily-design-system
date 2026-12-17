@@ -105,6 +105,10 @@ down where an adopter building an OpenMRS-like chart would read them.
 - [ ] The workspace panel is part of `/patient-dashboard` (item 4, with P30-T5).
 - [ ] P29-T9 and P30-T3 carry items 6 and 8.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [patient chart releases](https://github.com/openmrs/openmrs-esm-patient-chart/releases): v13.0.0 (8 October) removed offline support, added a past-visit indicator in the patient banner, ICD-11 codes in form data sources and a print visit summary, and improved keyboard access in visit notes and the conditions form; v13.0.1 (15 October) fixed bugs. Both predate this review. The banner's past-visit indicator supports item 5 (the active visit, as text in the banner); no new item.
+
 ## Related topics
 
 - [healthcare-ui](../../healthcare-ui/index.md) — the components and banner rules these items extend.

@@ -275,7 +275,7 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 
 ## Acceptance criteria
 
-- [ ] 1. Per-component variables are documented and checked for the pilot five components.
+- [x] 1. Per-component variables are documented and checked for the pilot five components. (Done; checked 2026-12-17, see Upstream refresh.)
 - [ ] 2. The no-flash snippet is documented and tested in the catalogs that need it; the mode-axis question is decided or recorded as declined.
 - [ ] 3. The paired `lily:open` / `lily:close` event convention is in the headless topic and tested in the DOM-event catalogs.
 - [ ] 4. `open()` / `close()` / `toggle()` exist on openable elements in HTML, Alpine and Web Components.
@@ -283,8 +283,17 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 - [ ] 6. The task skills exist and are listed in the agent-skills topic.
 - [x] 7. `MIGRATING-FROM-BOOTSTRAP.md` exists with a slug-checked mapping table.
 - [ ] 8. The validation hooks match the coss-ui-lessons item 5 docs.
-- [ ] 9. Focus tokens are a documented, contrast-checked contract; the whole-card recipe exists.
+- [x] 9. Focus tokens are a documented, contrast-checked contract; the whole-card recipe exists. (Done; checked 2026-12-17, see Upstream refresh.)
 - [ ] 10. Starters, the optimize page and (post-1.0) the version switcher exist.
+
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [Bootstrap blog](https://blog.getbootstrap.com/):
+
+- Bootstrap 5.3.9 (11 November 2026) adds a modal size, fixes carousel, scrollspy, tooltips and popovers, and moves the v5 docs search to Pagefind.
+- Bootstrap 6 alpha 2 (23 November 2026) adds native grid gaps, a new Combobox, and fixes for forms, overlays and forced colours. A post of 8 December 2026 describes an expanded palette and reworked theming, with light and dark modes and reusable component themes.
+- For Lily: compare the v6 Combobox with Lily's `combobox` when v6 is stable, and keep the migration guide on 5.3 until then.
+- Status of the items, checked 2026-12-17: item 1 is done for the five pilot components (`button`, `alert`, `card`, `table`, `dialog`), documented in each component's Styles section and required by `bin/check-theme` rule 18. Item 9 is done: the focus-ring contract is in [AGENTS/theme.md](../../../AGENTS/theme.md) (Focus ring), checked by rule 16 and the contrast gate, and the whole-card recipe is `recipes/card/whole-card-link.html`.
 
 ## Related topics
 

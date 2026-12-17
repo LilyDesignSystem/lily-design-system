@@ -63,3 +63,20 @@ Timeline	timeline-list;timeline-list-item	An ordered list of events; times go in
 TreeView	tree-nav;tree-list;tree-list-item	The APG tree pattern with arrow keys, expand and collapse.
 Splitter	resizable	A container the user drags to resize.
 VisuallyHidden	screen-reader-span	Text for assistive technology only.
+Command	command	A command palette: a search field over a list of actions. Marked new in Chakra UI 3.38 (read 2026-12-17).
+Calendar, DatePicker	date-input;calendar-month-table	A native date input, or the `date-time-picker` helper for a typed field with a calendar dialog.
+DateInput	date-field	Separate day, month and year fields in the order and words you supply.
+PasswordInput	password-input;password-input-or-text-input-div	A native password input; the show-password toggle is the `-or-text-input-div` variant, with your label.
+TagsInput	tag-input-div	A text input that turns entries into removable tags; the remove button names are yours.
+Listbox	listbox	The APG listbox; a native `select` where its look is enough.
+NavigationMenu	navigation-menu	A `nav` of real links; page links are never a `menu`.
+Carousel	carousel	A slideshow with your previous and next labels; it never auto-advances unless you start it.
+Tour	tour;tour-list;tour-list-item	An ordered list of steps; where each step points and its words are yours.
+ScrollArea	scroll-area	A scrollable region; give it a label and make it focusable when it scrolls.
+SkipNav	skip-link	First focusable element on the page; point it at the `main` landmark.
+Blockquote	blockquote	A native `blockquote`; the citation is yours.
+AspectRatio	aspect-ratio-container	A container that keeps a ratio; the ratio is a CSS value you set.
+FloatingPanel	floating-panel	A movable, non-modal panel with a heading.
+ToggleTip	contextual-help	A button that opens help text on the Popover API; the button name is yours.
+CheckboxCard, RadioCard	checkbox-group;radio-group	A look, not a component: real inputs inside labels, styled as cards (the choice-chip pattern).
+DownloadTrigger	download-button	A download link styled as a button, with your file size and format text.

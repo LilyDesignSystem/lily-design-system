@@ -208,7 +208,7 @@ fluid value has a `rem` floor.
 
 ## Acceptance criteria
 
-- [ ] 1. `AGENTS/responsive.md` and `spec/responsive/` exist, are listed in `AGENTS.md` and `spec/index.md`, and state the five rules.
+- [x] 1. `AGENTS/responsive.md` and `spec/responsive/` exist, are listed in `AGENTS.md` and `spec/index.md`, and state the five rules. (Done; checked 2026-12-17, see Upstream refresh.)
 - [ ] 2. The themes use `@container` for the five named components; `bin/check-theme` enforces `container-type` alongside it.
 - [ ] 3. The breakpoint table is published and `bin/check-theme` enforces it; the `40rem` theme is decided.
 - [ ] 4. `grid` has `minColumnWidth` in all eight libraries, tested.
@@ -216,7 +216,11 @@ fluid value has a `rem` floor.
 - [ ] 6. The themes carry the scoped overflow rules; every example app tests the 60-character case at 320px.
 - [ ] 7. `grail-layout`'s collapse contract is documented, implemented and tested for reading order.
 - [ ] 8. The sweep includes 320px and 400% zoom in all example apps.
-- [ ] 9. Fluid spacing tokens are generated and checked.
+- [x] 9. Fluid spacing tokens are generated and checked. (Done; checked 2026-12-17, see Upstream refresh.)
+
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17: [the responsive guide](https://stephcraft.net/docs/responsive) shows no dated changes. Status of the items, checked 2026-12-17: item 1 is done ([AGENTS/responsive.md](../../../AGENTS/responsive.md) and [spec/responsive](../../responsive/index.md)); item 4 is done in Svelte (`grid`'s `minColumnWidth`), other libraries not re-checked; item 5 is done (`picture` is in `components.tsv`); item 9 is done (fluid spacing tokens from `bin/generate-theme-tokens`, checked by `bin/check-dtcg-tokens`).
 
 ## Related topics
 

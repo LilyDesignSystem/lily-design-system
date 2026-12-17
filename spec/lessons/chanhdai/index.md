@@ -318,13 +318,17 @@ even-split strategies are an enum.
 - [ ] 4. The three scaffolders accept `--dry-run` and write nothing under it.
 - [ ] 5. Each generator has golden-output tests in `bin/test`.
 - [ ] 6. Motion-bearing components document "Reduced motion", and the Playwright check passes.
-- [ ] 7. `bin/check-port-parity` reports Web Components and Alpine drift against their references.
+- [x] 7. `bin/check-port-parity` reports Web Components and Alpine drift against their references. (Done; checked 2026-12-17, see Upstream refresh.)
 - [ ] 8. One open-in-assistant recipe exists with consumer-supplied `href(query)` targets and no bundled endpoints.
 - [ ] 9. The async-button pending contract is documented and tested in each library.
 - [x] 10. The docs site's install blocks use a package-manager tabs recipe.
 - [x] 11. A decision (add, recipe, decline) is recorded for each row of the gap table.
 - [ ] 12. `wheel-picker` and `middle-truncation` exist in the catalog; `carousel` and `slider` carry the tightened contracts.
 - [x] The open questions above are decided, or recorded as declined.
+
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [commits](https://github.com/ncdai/chanhdai.com/commits/main) of 14 to 17 December 2026: an FAQ rendered as an accordion, named toggle groups in the type tester, icons with one stroke width, and a font swap. Nothing new to adopt. Status, checked 2026-12-17: item 7 is done (`bin/check-port-parity` runs in `bin/test`); item 12's catalog half is done (`wheel-picker` and `middle-truncation` are in `components.tsv`), the carousel and slider contracts were not re-checked.
 
 ## Related topics
 

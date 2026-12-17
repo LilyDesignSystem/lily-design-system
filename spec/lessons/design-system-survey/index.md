@@ -340,6 +340,14 @@ Advice, in order. The first four are the ones to do even if nothing else here ha
 - [ ] Every statement in Limits of the review marked unverified is re-checked before it is relied on in a release.
 - [ ] No EUPL or MPL code is copied into Lily.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [react-spectrum releases](https://github.com/adobe/react-spectrum/releases) and the [Base UI releases](https://base-ui.com/react/overview/releases):
+
+- React Aria Components 1.23.0 and React Spectrum S2 1.9.0 (2 December) add ProgressList and Wizard, editable slider values, handle-only drag and drop in collections, and customisable focus restoration. S2 1.9.0 adds LightboxCarousel. The 9 October releases added Sheet and placed overlays clear of the on-screen keyboard.
+- Base UI's newest release is still 1.9.0 (9 October 2026).
+- For Lily: a wizard is a composition (`step-list` with a form per step), not a new component. Popup placement when the on-screen keyboard is open is worth a browser test; Lily's popups use CSS anchor positioning, which places against the layout viewport.
+
 ## Related topics
 
 - [competitive-position](../../competitive-position/index.md) — Lily Core, the shared behaviour core, the support policy

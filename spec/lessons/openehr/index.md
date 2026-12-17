@@ -151,6 +151,10 @@ Items 6 to 8 and 11 are guide content and example-page changes, not catalog grow
 - [ ] The guide has the openEHR mapping, the interval, ordinal and instruction-step patterns (items 7, 8, 11, 14).
 - [ ] Items 10 and 13 are built or declined by the maintainer, with the reason recorded here.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [openEHR news](https://openehr.org/news_events/openehr_news): two opinion posts (25 November and 9 December 2026), no specification release. Nothing to add.
+
 ## Related topics
 
 - [healthcare-ui](../../healthcare-ui/index.md) — the clinical display components these items extend.

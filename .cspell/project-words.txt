@@ -604,3 +604,6 @@ Catppuccin
 RGAA
 Legge
 Stanca
+Listy
+megamenu
+maxwords

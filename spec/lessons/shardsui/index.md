@@ -150,6 +150,10 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 - [ ] 4. Popup components document their published custom properties, each tested.
 - [ ] The open questions above are decided, or recorded as declined.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from [shardsui.com](https://shardsui.com/): still v0.1.0-beta.2 with 35 components "adapted from Base UI", and no dated changes. Nothing to add.
+
 ## Related topics
 
 [coss-ui-lessons](../coss-ui/index.md),

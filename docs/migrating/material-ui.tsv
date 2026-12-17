@@ -54,3 +54,5 @@ TreeView (MUI X)	tree-nav;tree-list;tree-list-item	The APG tree pattern with arr
 Transfer list	transfer-list	Two listboxes with move buttons named in your words.
 Masonry (MUI Lab)	masonry	A CSS layout wrapper; reading order stays the source order.
 Visually hidden text	screen-reader-span	Text for assistive technology only, such as "Change name" after a visible "Change".
+NumberField	number-input	A native number input; stepper buttons and locale formatting are yours. New in Material UI 9 (read 2026-12-17).
+Menubar	menu-bar;menu-bar-button	The APG menubar: one tab stop, arrow keys between the top items, each opening a menu. New in Material UI 9 (read 2026-12-17).

@@ -1,6 +1,7 @@
 # Migrating from Tailwind UI to Lily
 
-_Prepared 2026-11-29 (tasks.md P50-T15) against Tailwind UI (now part of Tailwind Plus) and Headless UI 2. This is a
+_Prepared 2026-11-29 (tasks.md P50-T15) against Tailwind UI (now part of Tailwind Plus) and Headless UI 2; refreshed 2026-12-17 against
+[Headless UI v2.1](https://headlessui.com/), read 2026-12-17, whose sixteen components are unchanged. This is a
 naming and structure map, not a compatibility layer. See [COMPARE.md](../../COMPARE.md)._
 
 ## What is different

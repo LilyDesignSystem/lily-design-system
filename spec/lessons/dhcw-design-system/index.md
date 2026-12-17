@@ -288,6 +288,14 @@ Playwright's builds ran).
 - [x] 8. `button`'s Advice states that duplicate submission is a server concern shown by the pending contract.
 - [x] The open questions are decided, or recorded as declined.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [releases](https://github.com/dhcw-digital-health-and-care-wales/dhcw-design-system/releases), the [v1.8.0 to v1.9.0 comparison](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/compare/v1.8.0...v1.9.0), the [repository README](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system) and the [components page](https://dhcw-design-system.nhs.wales/components/):
+
+- v1.8.0 (11 December) moved the code into a monorepo; v1.9.0 (16 December 2026) adds `--flush` modifiers to breadcrumb and back link (0 above, 24px below), refines the secondary header navigation's hover and focus and the overflow menu background, and tests that a focused secondary navigation link fills with `#ffeb3b` across the whole link.
+- The README counts 42 components; the site, now at dhcw-design-system.nhs.wales, still lists 28 and is still beta. Its dark theme is a placeholder, off by default and not agreed with users. Later tags hold source only, so installs should come from npm.
+- For Lily: check the two NHS Wales DHCW themes' secondary navigation focus against the whole-link yellow fill, and record the flush spacing as a breadcrumb and back-link recipe, not a component prop. Both are candidate tasks; this refresh changes no theme.
+
 ## Related topics
 
 [theme](../../theme/index.md), [accessibility](../../accessibility/index.md),

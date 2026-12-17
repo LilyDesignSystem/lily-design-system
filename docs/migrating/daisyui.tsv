@@ -56,3 +56,5 @@ mockup-phone	mockup-phone-portrait;mockup-phone-landscape	A drawing of a phone, 
 mockup-code	mockup-shell;code-block	A terminal drawing around commands, or a `pre` code block with line numbers.
 stack	flex-stack	A layout wrapper. daisyUI's stack overlaps items; Lily's lines them up with a gap, and overlap is your CSS.
 swap, theme-controller	toggle-button;theme-select	A swap is a `toggle-button` (`aria-pressed`) whose two looks are CSS. Choosing a theme is `theme-select`, or the `theme-picker` helper.
+OTP	pin-input-div;one-time-password-input	One box per character, or (Svelte so far) one input with SMS autofill. daisyUI added OTP in 5.8 (read 2026-12-17).
+megamenu	navigation-menu	A `nav` of real links whose top items are disclosure buttons that show each group (the APG disclosure navigation pattern). Page links are never a `menu`. daisyUI added megamenu in 5.8 (read 2026-12-17).
