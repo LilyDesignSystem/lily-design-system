@@ -4829,8 +4829,8 @@ and the remaining 2,887; its stated ambition is an 80 to 85% transfer, measured 
 retires, never by moved or compressed lines. The catalog stays at 674 (P94): compositions and recipes first, a component
 only when two applications write the same code.
 
-- [ ] P96-T1 Selected segments: `.segment-group-item[aria-checked="true"]` in every theme's selected-state rule
-      (SegmentGroupItem is a radio), with a themed browser test. In progress 2026-12-17.
+- [x] P96-T1 Selected segments: `.segment-group-item[aria-checked="true"]` in every theme's selected-state rule
+      (SegmentGroupItem is a radio), with a themed browser test. Done 2026-12-17: all 74 themes match `[aria-checked="true"]` and add a heavier weight, so the state is not colour alone; `browser-tests/segment-group-themed.browser.ts` checks every theme, and 4.5:1 in light, dark and both DHCW themes.
 - [ ] P96-T2 FlexStack and Grid without a `style` attribute: a mode that emits only the class hook and `data-*` layout
       attributes, for apps whose CSP forbids inline styles; the same recipe on a semantic list. Svelte first, then
       parity in the other catalogs. In progress 2026-12-17.
