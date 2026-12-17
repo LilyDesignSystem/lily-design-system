@@ -46,6 +46,11 @@
       "title": "Field: text area",
       "path": "recipes/field/textarea.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/textarea.html"
+    },
+    {
+      "title": "Text area: an outline editor whose caller decides",
+      "path": "recipes/text-area-input/outline-editor.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html"
     }
   ]
 }

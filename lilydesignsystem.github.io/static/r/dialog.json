@@ -55,5 +55,12 @@
     "decision": "native",
     "uses": "<dialog> showModal() (modal) or open attribute (non-modal) via modal.ts",
     "could_use": "command=\"show-modal\"/\"close\" on consumer buttons"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Inline edit form: add in place, with a full editor beside it",
+      "path": "recipes/inline-edit-form/inline-create.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html"
+    }
+  ]
 }

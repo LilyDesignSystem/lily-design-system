@@ -94,7 +94,7 @@
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the group and the field via <code>aria-label</code></li>
       <li><code>value</code>: string (default: <code>""</code>) -- current field text; bindable with two-way <code>value</code> binding</li>
-      <li><code>onadd</code>: <code>(value: string) =&gt; void</code> (optional) -- callback fired when Enter is pressed with a non-empty trimmed value (Vue: the <code>add</code> event; Angular: the <code>added</code> output; Web Components: <code>lily-add</code>; HTML and Nunjucks: <code>tag-input-div-add</code>)</li>
+      <li><code>onadd</code>: <code>(value: string) =&gt; void | boolean</code> (optional) -- callback fired when Enter is pressed with a non-empty trimmed value (Vue: the <code>add</code> event; Angular: the <code>added</code> output; Web Components: <code>lily-add</code>; HTML and Nunjucks: <code>tag-input-div-add</code>). Return <code>false</code> to reject the tag: the field keeps the text instead of clearing, so the draft survives the rejection; with <code>parse</code>, the field clears only when every tag was accepted (tasks.md P96-T16; Svelte so far, the other catalogs to follow).</li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the field is disabled</li>
       <li><code>placeholder</code>: string (optional) -- the field's placeholder</li>
       <li><code>name</code>: string (optional) -- the field's name</li>
@@ -103,6 +103,10 @@
       <li><code>parse</code>: <code>(text: string) =&gt; string[]</code> (optional) -- splits text into tags, such as on commas and line breaks; each item is trimmed and blanks are dropped. With it, Enter adds every tag in the field, and a paste that splits into more than one tag adds them all instead of inserting the text (a paste of one stays a paste). Without it, nothing is split (Svelte, tasks.md P85-T9)</li>
       <li><code>children</code>: slot (optional) -- the tags so far, rendered before the field</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the root <code>&lt;div&gt;</code></li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Tag input: controlled, with rename, removal and tags in use</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

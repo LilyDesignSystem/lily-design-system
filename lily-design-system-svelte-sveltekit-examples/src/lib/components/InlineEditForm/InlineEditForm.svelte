@@ -12,6 +12,8 @@
     //   editing — boolean, default false. Whether the form is in edit mode; bindable.
     //   onsubmit — (event: SubmitEvent) => void, default undefined. Callback when the form is submitted.
     //   oncancel — () => void, default undefined. Callback when editing is cancelled.
+    //   closeOnSubmit — boolean, default true. With false, a submit leaves the form open and the caller decides when to
+    //     close it: inline creation keeps it open for a fresh draft, and a rejected value keeps what was typed.
     //   children — Snippet, required. Form content (inputs, buttons, etc.).
     //   ...restProps — additional HTML attributes spread onto the <form> element.
     //
@@ -66,6 +68,7 @@
         editing = $bindable(false),
         onsubmit = undefined,
         oncancel = undefined,
+        closeOnSubmit = true,
         children,
         ...restProps
     }: {
@@ -77,11 +80,17 @@
         onsubmit?: (event: SubmitEvent) => void;
         /** Called when editing is cancelled. */
         oncancel?: () => void;
+        /**
+         * Whether a submit leaves edit mode (default). With false the form stays open and `editing` is the caller's to
+         * change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed
+         * (the Roadmaps tracker's "InlineCreateForm", tasks.md P96-T16).
+         */
+        closeOnSubmit?: boolean;
         /** Form content. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["form"],
-        "label" | "editing" | "onsubmit" | "oncancel" | "children"
+        "label" | "editing" | "onsubmit" | "oncancel" | "closeOnSubmit" | "children"
     > = $props();
 
     $effect(() =>
@@ -95,7 +104,7 @@
 
     function handleSubmit(event: SubmitEvent) {
         event.preventDefault();
-        editing = false;
+        if (closeOnSubmit) editing = false;
         onsubmit?.(event);
     }
 

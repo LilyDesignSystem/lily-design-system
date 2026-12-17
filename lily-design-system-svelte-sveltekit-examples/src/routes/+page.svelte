@@ -299,6 +299,30 @@
                 "A select for a short team, a combobox for everyone, two people with one name told apart",
         },
         {
+            href: "/expandable-rows",
+            title: "Expandable Rows and Long Text",
+            description:
+                "A disclosure per row beside its own actions, and Show more only when the text is clipped",
+        },
+        {
+            href: "/inline-create",
+            title: "Inline Creation",
+            description:
+                "Add by title in place; cancel the full editor and the title and focus come back",
+        },
+        {
+            href: "/tag-editor",
+            title: "A Controlled Tag Input",
+            description:
+                "A refused tag keeps the draft, rename with Cancel, focus kept after removal",
+        },
+        {
+            href: "/outline-editor",
+            title: "An Outline Editor",
+            description:
+                "Rows with ids and depth, refused actions say why, the row followed after a move, Undo",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",

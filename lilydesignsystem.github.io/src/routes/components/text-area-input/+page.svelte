@@ -103,6 +103,7 @@
     <h3>Recipes</h3>
     <ul>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/textarea.html">Field: text area</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html">Text area: an outline editor whose caller decides</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

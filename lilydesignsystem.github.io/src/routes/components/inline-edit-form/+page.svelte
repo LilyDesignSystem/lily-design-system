@@ -97,7 +97,13 @@
       <li><code>editing</code>: boolean (default: false) -- whether the form is in edit mode, two-way bindable via <code>editing</code></li>
       <li><code>onsubmit</code>: (event: SubmitEvent) =&gt; void (default: undefined) -- callback when the form is submitted</li>
       <li><code>oncancel</code>: () =&gt; void (default: undefined) -- callback when editing is cancelled</li>
+      <li><code>closeOnSubmit</code>: boolean (default: <code>true</code>) -- whether a submit leaves edit mode. With <code>false</code> the form stays open and <code>editing</code> is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16; Svelte so far, the other catalogs to follow).</li>
       <li><code>children</code>: slot (required) -- form content (inputs, buttons, etc.)</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html">Inline edit form: add in place, with a full editor beside it</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Tag input: controlled, with rename, removal and tags in use</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

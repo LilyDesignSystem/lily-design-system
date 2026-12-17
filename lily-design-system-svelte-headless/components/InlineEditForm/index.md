@@ -54,15 +54,16 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
 
 ## Props
 
-| Prop       | Type                           | Default     | Description                                 |
-| ---------- | ------------------------------ | ----------- | ------------------------------------------- |
-| `class`    | `string`                       | `""`        | CSS class appended to the base class.       |
-| `label`    | `string`                       | required    | Accessible name via `aria-label`.           |
-| `editing`  | `boolean`                      | `false`     | Whether the form is in edit mode. Bindable. |
-| `onsubmit` | `(event: SubmitEvent) => void` | `undefined` | Called after a submit completes.            |
-| `oncancel` | `() => void`                   | `undefined` | Called when Escape cancels editing.         |
-| `children` | `Snippet`                      | required    | Form content (inputs, buttons).             |
-| `...rest`  | `unknown`                      | —           | Additional HTML attributes on the `<form>`. |
+| Prop            | Type                           | Default     | Description                                                                                                                          |
+| --------------- | ------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `class`         | `string`                       | `""`        | CSS class appended to the base class.                                                                                                |
+| `label`         | `string`                       | required    | Accessible name via `aria-label`.                                                                                                    |
+| `editing`       | `boolean`                      | `false`     | Whether the form is in edit mode. Bindable.                                                                                          |
+| `onsubmit`      | `(event: SubmitEvent) => void` | `undefined` | Called after a submit completes.                                                                                                     |
+| `oncancel`      | `() => void`                   | `undefined` | Called when Escape cancels editing.                                                                                                  |
+| `closeOnSubmit` | `boolean`                      | `true`      | Whether a submit leaves edit mode. With `false` the form stays open for a fresh draft, or a rejected value stays as typed (P96-T16). |
+| `children`      | `Snippet`                      | required    | Form content (inputs, buttons).                                                                                                      |
+| `...rest`       | `unknown`                      | —           | Additional HTML attributes on the `<form>`.                                                                                          |
 
 ## Usage
 

@@ -20,6 +20,7 @@
     "`editing`: boolean (default: false) -- whether the form is in edit mode, two-way bindable via `editing`",
     "`onsubmit`: (event: SubmitEvent) => void (default: undefined) -- callback when the form is submitted",
     "`oncancel`: () => void (default: undefined) -- callback when editing is cancelled",
+    "`closeOnSubmit`: boolean (default: `true`) -- whether a submit leaves edit mode. With `false` the form stays open and `editing` is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16; Svelte so far, the other catalogs to follow).",
     "`children`: slot (required) -- form content (inputs, buttons, etc.)"
   ],
   "related": [
@@ -39,5 +40,17 @@
   },
   "docs": "https://lilydesignsystem.com/components/inline-edit-form/",
   "markdown": "https://lilydesignsystem.com/components/inline-edit-form.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/inline-edit-form/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/inline-edit-form/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Inline edit form: add in place, with a full editor beside it",
+      "path": "recipes/inline-edit-form/inline-create.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html"
+    },
+    {
+      "title": "Tag input: controlled, with rename, removal and tags in use",
+      "path": "recipes/tag-input-div/controlled-tags.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"
+    }
+  ]
 }

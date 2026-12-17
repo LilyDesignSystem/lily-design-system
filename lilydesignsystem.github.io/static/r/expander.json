@@ -54,5 +54,12 @@
     "decision": "hand-rolled because the panel is a labelled region removed from the DOM while closed and the trigger is a plain <button>; use details for the native version",
     "uses": "native <button aria-expanded aria-controls>; panel unmounted when closed",
     "could_use": "<details>/<summary>"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Expander: rows that open, with their own actions",
+      "path": "recipes/expander/expandable-rows.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html"
+    }
+  ]
 }

@@ -106,5 +106,9 @@
       <li><code>children</code>: slot (required) -- dialog body content</li>
       <li>Closing (fixed): Escape closes it and sets <code>open</code> to false, unless something inside already handled the key; a backdrop click closes it only with <code>closeOnBackdrop</code>.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html">Inline edit form: add in place, with a full editor beside it</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

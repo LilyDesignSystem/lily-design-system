@@ -1,0 +1,76 @@
+---
+title: "Expander: rows that open, with their own actions"
+components: [collection-list, expander, button, screen-reader-span]
+tags: [list, disclosure, rows, actions, roadmap]
+---
+
+<!-- A native list whose rows open one at a time (tasks.md P96-T15, from the Roadmaps tracker's "Reading and editing
+     records"). Each row's disclosure is one button holding its summary, with aria-expanded and, while open,
+     aria-controls; a pointer press anywhere on the summary and Enter or Space both open it. The row's own actions sit
+     beside the button in .expander-actions, never inside it: each keeps its own target and tab stop, and pressing one
+     never opens or closes the row. Name each action for its row ("Move up Shared care record"), with screen-reader
+     text if the visible word is short. Keep the open rows by id, so a moved or filtered row stays open. An open row's
+     details are part of the list, not a landmark of their own (no role="region"). Your CSS may stretch the button across
+     the summary line, with the actions above it. Svelte: the /expandable-rows example. -->
+<ul
+  class="collection-list"
+  aria-label="Roadmap items"
+>
+  <li>
+    <div class="expander">
+      <button
+        class="expander-trigger"
+        type="button"
+        aria-expanded="false"
+      >
+        Electronic prescriptions in community pharmacies
+      </button>
+      <div class="expander-actions">
+        <button
+          class="button"
+          type="button"
+        >
+          Move down <span class="screen-reader-span">Electronic prescriptions in community pharmacies</span>
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Edit <span class="screen-reader-span">Electronic prescriptions in community pharmacies</span>
+        </button>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="expander">
+      <button
+        class="expander-trigger"
+        type="button"
+        aria-expanded="true"
+        aria-controls="row-urgent-care"
+      >
+        Shared care record for urgent care
+      </button>
+      <div class="expander-actions">
+        <button
+          class="button"
+          type="button"
+        >
+          Move up <span class="screen-reader-span">Shared care record for urgent care</span>
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Edit <span class="screen-reader-span">Shared care record for urgent care</span>
+        </button>
+      </div>
+      <div
+        class="expander-content"
+        id="row-urgent-care"
+      >
+        <p>Clinicians in urgent care see the medicines and allergies a GP practice has recorded.</p>
+      </div>
+    </div>
+  </li>
+</ul>

@@ -1,0 +1,32 @@
+---
+title: "Button: Show more, only when the text is clipped"
+components: [button]
+tags: [long text, clamp, truncation, disclosure, measure]
+---
+
+<!-- Long text clamped to a few lines, with "Show more" only when the clamp cuts something off (tasks.md P96-T15, from
+     the Roadmaps tracker's "Reading and editing records"). The line limit is your CSS: clamp the text while it has
+     data-clamped (display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden). Your script measures
+     it (scrollHeight greater than clientHeight) and draws the button only when it is clipped. Measure again when the box
+     is resized (a ResizeObserver), when the text changes, as a language change does (a MutationObserver), and when a font
+     finishes loading (document.fonts "loadingdone": a clamped box keeps its height, so a resize is not seen). While the
+     text is open, keep "Show less", even if it would now fit; after it is pressed, keep the button while it has focus,
+     and remove it only once focus moves on. Stop every observer while the text is open. Name the button for its text
+     ("Show more of the summary"). Svelte: the ClippedText composition in the /expandable-rows example. -->
+<div>
+  <div
+    id="summary-text"
+    data-clamped
+  >
+    Pharmacies receive prescriptions from GP practices electronically, without paper. A person can choose a pharmacy near
+    home or work, and change it at any time.
+  </div>
+  <button
+    class="button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="summary-text"
+  >
+    Show more of the summary
+  </button>
+</div>
