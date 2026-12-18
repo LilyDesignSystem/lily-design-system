@@ -182,6 +182,21 @@ export function useModalDialog(
     }, [ref, active, modal]);
 }
 
+/**
+ * A dialog's own `open` state, following a changed `open` prop in the same render, not in an effect one render later: a
+ * dialog opened by the consumer is modal when that render commits, so an Escape straight after opening is the dialog's
+ * (tasks.md P96-T53; Drawer, Sheet, SlideOutDrawer and LightboxDialog since P96-T60).
+ */
+export function useOpenProp(openProp: boolean): [boolean, (open: boolean) => void] {
+    const [open, setOpen] = useState(openProp);
+    const [seenProp, setSeenProp] = useState(openProp);
+    if (seenProp !== openProp) {
+        setSeenProp(openProp);
+        setOpen(openProp);
+    }
+    return [open, setOpen];
+}
+
 export interface DialogProps {
     className?: string;
     /** Whether the dialog is visible. Bindable. */
@@ -216,16 +231,8 @@ export default function Dialog({
     ...restProps
 }: DialogProps) {
     warnMissingName("Dialog", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [open, setOpen] = useState(openProp);
+    const [open, setOpen] = useOpenProp(openProp);
     const ref = useRef<HTMLDialogElement>(null);
-
-    // Follow a changed open prop in the same render, not in an effect one render later: a dialog opened by the
-    // consumer is modal when that render commits, so an Escape straight after opening is the dialog's (tasks.md P96-T53).
-    const [seenProp, setSeenProp] = useState(openProp);
-    if (seenProp !== openProp) {
-        setSeenProp(openProp);
-        setOpen(openProp);
-    }
 
     useModalDialog(ref, open, modal, { initialFocus, returnFocus });
 

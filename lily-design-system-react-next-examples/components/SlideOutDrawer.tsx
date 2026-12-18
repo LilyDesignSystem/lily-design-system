@@ -59,8 +59,8 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
-import React, { useEffect, useRef, useState } from "react";
-import { popupTakesEscape, useModalDialog } from "./Dialog";
+import React, { useRef } from "react";
+import { popupTakesEscape, useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface SlideOutDrawerProps {
@@ -85,13 +85,8 @@ export default function SlideOutDrawer({
     ...restProps
 }: SlideOutDrawerProps) {
     warnMissingName("SlideOutDrawer", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [open, setOpen] = useState(openProp);
+    const [open, setOpen] = useOpenProp(openProp);
     const ref = useRef<HTMLDialogElement>(null);
-
-    // Sync internal state when the prop changes externally.
-    useEffect(() => {
-        setOpen(openProp);
-    }, [openProp]);
 
     // A real modal, by this catalog's one open-and-focus hook (Dialog's useModalDialog; tasks.md P50-T31): showModal()
     // puts the <dialog> in the top layer, makes the page behind it inert and traps Tab, focus moves inside on open and

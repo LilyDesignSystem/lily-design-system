@@ -6,8 +6,8 @@
 // report: the consumer swaps the picture and the label. ArrowLeft and ArrowRight are previous and next, swapped in
 // right-to-left. See components/lightbox-dialog/AGENTS.md.
 
-import React, { useEffect, useRef, useState } from "react";
-import { useModalDialog } from "./Dialog";
+import React, { useRef } from "react";
+import { useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface LightboxDialogProps {
@@ -50,12 +50,8 @@ export default function LightboxDialog({
     ...restProps
 }: LightboxDialogProps) {
     warnMissingName("LightboxDialog", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [open, setOpen] = useState(openProp);
+    const [open, setOpen] = useOpenProp(openProp);
     const ref = useRef<HTMLDialogElement>(null);
-
-    useEffect(() => {
-        setOpen(openProp);
-    }, [openProp]);
 
     // A real modal, by this catalog's one open-and-focus hook (Dialog's useModalDialog; tasks.md P50-T31).
     useModalDialog(ref, open);

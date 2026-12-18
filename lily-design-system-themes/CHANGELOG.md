@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks, barely visible):** the exceptional button in the NHS Wales patients and practitioners themes is DHCW 1.9.0's `#f5bb6b`, not `#f5bb66`; its text stays 8.4:1 (tasks.md P96-T29).
 - **Fixed (looks, layout):** `date-field` in all 74 themes. Its day, month and year boxes look like the theme's other text fields (they showed the browser's own), with the theme's hover, disabled, invalid and focus styles; each label sits above its box, the boxes share one row, and the hint and error take the rows below (tasks.md P86-T6).
 - **Fixed:** a focused `error-summary` or `record-editor-error-summary` draws the theme's focus ring, not the browser's own, and a record editor's stands clear of its first field, in all 74 themes (tasks.md P86-T6).
 - **Fixed:** a focused `<summary>` (`details`, `tool-call`, `thinking`, a record editor's section) draws the theme's focus ring in all 74 themes. The shared rule did not name it, so it showed the browser's own thin ring.

@@ -71,7 +71,7 @@
           214.0
         ]
       },
-      "$description": "#F0F4F5 — DHCW background grey (`$nhsw-colour-background- grey`) — card backs, panel fills, alternating table rows"
+      "$description": "#F0F4F5 — DHCW background grey (`nhswales-page-background-grey` (DHCW 1.9.0)) — card backs, panel fills, alternating table rows"
     },
     "base-300": {
       "$type": "color",
@@ -83,7 +83,7 @@
           234.0
         ]
       },
-      "$description": "#D8DDE0 — DHCW border grey (`$nhsw-colour-border-grey`) — borders, dividers, table rules, hover surfaces"
+      "$description": "#D8DDE0 — DHCW border grey (`nhswales-grey-border-colour` (DHCW 1.9.0)) — borders, dividers, table rules, hover surfaces"
     },
     "base-content": {
       "$type": "color",
@@ -95,7 +95,7 @@
           239.0
         ]
       },
-      "$description": "#212B32 — DHCW text primary (`$nhsw-colour-text-primary`). Note this is the NHS service-manual near-black, not NHS Black #231F20: it has a slight blue cast that sits better against the cool greys above. 14.4:1 on white — AAA."
+      "$description": "#212B32 — DHCW text primary (`nhswales-primary-text-colour` (DHCW 1.9.0)). Note this is the NHS service-manual near-black, not NHS Black #231F20: it has a slight blue cast that sits better against the cool greys above. 14.4:1 on white — AAA."
     },
     "primary": {
       "$type": "color",
@@ -317,19 +317,20 @@
           86.0
         ]
       },
-      "$description": "#554318 — `$nhsw-colour-shadow-exceptional-button`. The dark gold. Stands in for --color-accent anywhere small text must sit on the accent, because bright gold cannot carry text. 9.5:1 with white."
+      "$description": "#554318 — `nhswales-exceptional-button-shadow` (DHCW 1.9.0). The dark gold. Stands in for --color-accent anywhere small text must sit on the accent, because bright gold cannot carry text. 9.5:1 with white."
     },
     "accent-soft": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.83,
-          0.122,
-          75.0
-        ]
+          0.9608,
+          0.7333,
+          0.4196
+        ],
+        "hex": "#f5bb6b"
       },
-      "$description": "#F5BB66 — `$nhsw-colour-button-exceptional-light`. DHCW's \"exceptional\" button: a warm gold fill with dark text, used for the one action on a page that is neither primary nor destructive but still must be found. 8.4:1 with text- primary."
+      "$description": "#F5BB6B — `nhswales-exceptional-button-light` (DHCW 1.9.0). DHCW's \"exceptional\" button: a warm gold fill with dark text, used for the one action on a page that is neither primary nor destructive but still must be found. 8.4:1 with text- primary."
     },
     "warning-surface": {
       "$type": "color",

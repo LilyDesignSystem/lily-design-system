@@ -4941,6 +4941,8 @@ only when two applications write the same code.
       (`inline-style`); then update the table in `docs/content-security-policy.md` and the Status lines in both AGENTS.md.
 - [ ] P96-T29 Follow-ups to P96-T4: the NHS Wales patients and practitioners themes still cite `#F5BB66` (DHCW 1.9.0 has
       `#f5bb6b`), and many DHCW token descriptions cite old Sass key names; rewrite them from `themes/dhcw-role-mapping.tsv`.
+      Progress 2026-12-18: the colour, and the five descriptions whose value is one the mapping names. Left: the longer ones, and
+      three values DHCW has since changed (focus text, warning heading and warning background), which are a decision on looks.
 - [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
       `CheckListItem`'s checkbox bindable so the searchable checklist can use it; an HTML recipe for the people picker.
@@ -5076,7 +5078,8 @@ only when two applications write the same code.
       the Roadmaps project would have to copy them. Ask whether Roadmaps copies them, or Lily publishes them as a package
       (for example `@lilydesignsystem/svelte-compositions`), and record the decision here before any release that Roadmaps adopts.
 - [ ] P96-T60 Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
-      render late (only Dialog was fixed); React Field still renders its error with `role="alert"` and an asterisk where Svelte
+      render late (only Dialog was fixed; done 2026-12-18: Drawer, Sheet, SlideOutDrawer and LightboxDialog had it, the others
+      never did, `components/modal-open-timing.test.tsx`); React Field still renders its error with `role="alert"` and an asterisk where Svelte
       uses static text and `requiredText`/`optionalText`, and lacks `as="fieldset"` and `errorPosition`; check Vue, Solid and
       Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
