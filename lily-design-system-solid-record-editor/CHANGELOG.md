@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** errors of the form as a whole, such as "Enter a telephone number or an email" or "Somebody else has changed this record": a record validator may return a string, and `draft.reject(errors, formErrors)` takes one or a list. The editor shows them above the fields, in `record-editor-error-summary`, and focuses them. New `reject(errors, formErrors?)` on the editor shows a refused write's errors and focuses them.
+- **Changed:** an invalid result's `first` is absent when only the form as a whole is in error, so check it before use (tasks.md P86-T6).
 - **Added:** `createRecordDraft(fields, values, { validate })`: record validators, for a rule between fields ("the end must be after the start"). Each returns messages by the key of the field that shows them (`RecordValidator`, `RecordValidationContext`, `CreateRecordDraftOptions`; tasks.md P86-T6).
 - **Fixed:** the fields and the content after them are in `<div class="record-editor-fields">`, with the actions outside it, as in Svelte. The themes space the fields through it, so they no longer run into each other.
 - **Changed:** each field also carries Field's classes beside its own (`field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error`), as in Svelte, so a theme's Field rules reach it (tasks.md P93-T3).

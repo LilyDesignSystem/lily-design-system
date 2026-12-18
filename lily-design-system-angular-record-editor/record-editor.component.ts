@@ -21,7 +21,7 @@
 //   cancelled — void. After Cancel; the draft is back to its opening values.
 //
 // Content: projected after the fields, before the actions.
-// Methods: focusField(key), focusFirst().
+// Methods: focusField(key), focusFirst(), reject(errors, formErrors?).
 //
 // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
 // no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
@@ -77,6 +77,13 @@ let counter = 0;
       novalidate
       (submit)="onSubmit($event)"
     >
+      @if (snap().formErrors.length > 0) {
+        <div class="record-editor-error-summary" tabindex="-1">
+          @for (message of snap().formErrors; track $index) {
+            <p class="field-error record-editor-error">{{ message }}</p>
+          }
+        </div>
+      }
       <div class="record-editor-fields">
       @for (field of shown(); track field.key) {
         @if (field.readOnly) {
@@ -370,14 +377,31 @@ export class RecordEditor<K extends string = string> implements OnInit {
 
     /** Moves focus to a field's control (the first checkbox of a set), after the next render. */
     focusField(key: K): void {
-        // After the render, so a control's new error is in its description when focus reads it.
+        this.focusOn(`#${CSS.escape(this.idOf(key))}`);
+    }
+
+    // After the render, so a control's new error is in its description when focus reads it.
+    private focusOn(selector: string): void {
         afterNextRender(
-            () =>
-                this.form()
-                    .nativeElement.querySelector<HTMLElement>(`#${CSS.escape(this.idOf(key))}`)
-                    ?.focus(),
+            () => this.form().nativeElement.querySelector<HTMLElement>(selector)?.focus(),
             { injector: this.injector },
         );
+    }
+
+    // After errors appear: an error of the form as a whole, else the first invalid field.
+    private focusErrors(first: K | undefined): void {
+        if (this.draft().formErrors.length > 0) this.focusOn(".record-editor-error-summary");
+        else if (first !== undefined) this.focusField(first);
+    }
+
+    /** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
+    reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined {
+        const first = this.draft().reject(errors, formErrors);
+        this.focusErrors(first);
+        return first;
     }
 
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
@@ -403,7 +427,7 @@ export class RecordEditor<K extends string = string> implements OnInit {
         }
         const result = this.draft().confirm({ badInput });
         if (result.kind === "invalid") {
-            this.focusField(result.first);
+            this.focusErrors(result.first);
             this.invalidated.emit(result);
         } else {
             this.confirmed.emit(result);

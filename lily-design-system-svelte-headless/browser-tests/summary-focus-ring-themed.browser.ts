@@ -34,3 +34,33 @@ test.each(names)("%s draws its own ring on a focused summary", async (path) => {
         expect(parseFloat(outlineWidth), summary.className).toBeGreaterThanOrEqual(2);
     }
 });
+
+// An error of the form as a whole takes focus (tasks.md P86-T6): the same ring, and a gap before the first field.
+test.each(names)(
+    "%s draws its ring on a focused error summary, clear of the fields",
+    async (path) => {
+        style = document.createElement("style");
+        style.textContent = themes[path] + "*, *::before, *::after { transition: none !important }";
+        document.head.append(style);
+        document.body.innerHTML = `
+<button type="button">Before</button>
+<div class="error-summary" tabindex="-1"><p>There is a problem</p></div>
+<form class="record-editor"><div class="record-editor-error-summary" tabindex="-1"><p>One</p></div>
+<div class="record-editor-fields"><div class="field">Name</div></div></form>`;
+        await userEvent.keyboard("{Tab}");
+        for (const box of document.querySelectorAll<HTMLElement>("[tabindex]")) {
+            box.focus();
+            const { outlineStyle, outlineWidth } = getComputedStyle(box);
+            expect(outlineStyle, box.className).toBe("solid");
+            expect(parseFloat(outlineWidth), box.className).toBeGreaterThanOrEqual(2);
+        }
+        const bottom = document
+            .querySelector(".record-editor-error-summary")!
+            .getBoundingClientRect().bottom;
+        // The theme's own gap between fields, or more: a compact theme's is 7px.
+        const fields = document.querySelector(".record-editor-fields")!;
+        const gap = parseFloat(getComputedStyle(fields).rowGap);
+        expect(gap).toBeGreaterThan(0);
+        expect(fields.getBoundingClientRect().top - bottom).toBeGreaterThanOrEqual(gap - 0.5);
+    },
+);

@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed:** a focused `error-summary` or `record-editor-error-summary` draws the theme's focus ring, not the browser's own, and a record editor's stands clear of its first field, in all 74 themes (tasks.md P86-T6).
 - **Fixed:** a focused `<summary>` (`details`, `tool-call`, `thinking`, a record editor's section) draws the theme's focus ring in all 74 themes. The shared rule did not name it, so it showed the browser's own thin ring.
 - **Added (looks):** `record-editor-section`, `record-editor-section-legend` and `record-editor-section-fields`, a record editor's sections, in all 74 themes (tasks.md P86-T6).
 - **Fixed (right-to-left pages):** all 74 themes mirror. A `select`'s arrow sat where the text starts; the corners and the seam of `password-input-or-text-input-div` and `input-group`, the bar of `care-card`, the line of `timeline-list-item` and, in the NHS Wales themes, the padding of `inset-text` and `details` and the closed `details` triangle stayed on their left-to-right sides; `slider` filled from the wrong end. The rules now use logical properties, so your own rule for one of these wins only if it sets the same side: `border-left` still overrides `border-inline-start`. Left-to-right pages are unchanged (P95-T12).

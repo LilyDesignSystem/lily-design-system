@@ -745,3 +745,67 @@ describe("a read-only field's value (tasks.md P86-T6)", () => {
         expect(chosenOptions({ ...set, options: undefined }, "a")).toEqual([]);
     });
 });
+
+describe("an error of the form as a whole (tasks.md P86-T6)", () => {
+    const pair: RecordField<"tel" | "email">[] = [
+        { key: "tel", kind: "text", label: "Telephone" },
+        {
+            key: "email",
+            kind: "text",
+            label: "Email",
+            validate: (value) => (value === "x" ? "Enter an email" : undefined),
+        },
+    ];
+    const oneOf: RecordValidator<"tel" | "email"> = ({ tel, email }) =>
+        tel === "" && email === "" ? "Enter a telephone number or an email" : undefined;
+
+    test("a record validator's string is about the form: invalid, with no first field and no patch", () => {
+        const draft = createRecordDraft(pair, {}, { validate: oneOf });
+        expect(draft.formErrors).toEqual([]);
+        const result = draft.confirm();
+        expect(result).toEqual({
+            kind: "invalid",
+            errors: {},
+            formErrors: ["Enter a telephone number or an email"],
+        });
+        expect(draft.formErrors).toEqual(["Enter a telephone number or an email"]);
+        expect(draft.snapshot().formErrors).toBe(draft.formErrors);
+        draft.change("tel", "029");
+        expect(draft.confirm()).toMatchObject({ kind: "done", patch: { tel: "029" } });
+        expect(draft.formErrors).toEqual([]);
+    });
+
+    test("it comes with the fields' errors, in the validators' order", () => {
+        const draft = createRecordDraft(
+            pair,
+            { email: "x" },
+            { validate: [() => "One", () => ({ tel: "Enter a telephone number" }), () => "Two"] },
+        );
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "tel",
+            errors: { tel: "Enter a telephone number", email: "Enter an email" },
+            formErrors: ["One", "Two"],
+        });
+    });
+
+    test("reject takes it too; cancel, reset and accept clear it, change does not", () => {
+        const draft = createRecordDraft(pair, { tel: "1" });
+        const refuse = () => draft.reject({}, "Somebody else has changed this record");
+        expect(refuse()).toBeUndefined();
+        draft.change("tel", "2");
+        expect(draft.formErrors).toEqual(["Somebody else has changed this record"]);
+        draft.cancel();
+        expect(draft.formErrors).toEqual([]);
+        refuse();
+        draft.reset({});
+        expect(draft.formErrors).toEqual([]);
+        refuse();
+        draft.accept({ tel: "3" });
+        expect(draft.formErrors).toEqual([]);
+        expect(draft.reject({ email: "Taken" }, ["A", "B"])).toBe("email");
+        expect(draft.formErrors).toEqual(["A", "B"]);
+        draft.reject({ email: "Taken" });
+        expect(draft.formErrors).toEqual([]);
+    });
+});

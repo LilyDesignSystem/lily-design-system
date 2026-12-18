@@ -1,6 +1,6 @@
 import { Component, signal, viewChild } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { RecordEditor } from "./record-editor.component";
 import {
     createRecordDraft,
@@ -457,5 +457,66 @@ describe("readOnly on one field (tasks.md P86-T6)", () => {
         fixture.detectChanges();
         await fixture.whenStable();
         expect(document.activeElement).toBe(document.querySelector("textarea"));
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `<lily-record-editor [draft]="draft()" label="Edit" confirmLabel="Done" cancelLabel="Cancel" />`,
+})
+class FormErrorHost {
+    readonly editor = viewChild.required(RecordEditor<"tel" | "email">);
+    readonly draft = signal<RecordDraft<"tel" | "email">>(
+        createRecordDraft<"tel" | "email">([{ key: "tel", kind: "text", label: "Telephone" }], {}),
+    );
+}
+
+describe("an error of the form as a whole (tasks.md P86-T6)", () => {
+    test("is shown above the fields and takes focus, before any field's own error", async () => {
+        const draft = createRecordDraft<"tel" | "email">(
+            [
+                { key: "tel", kind: "text", label: "Telephone" },
+                { key: "email", kind: "text", label: "Email" },
+            ],
+            {},
+            {
+                validate: ({ tel, email }) =>
+                    tel === "" && email === "" ? "Enter a telephone number or an email" : undefined,
+            },
+        );
+        const fixture = TestBed.createComponent(FormErrorHost);
+        fixture.componentInstance.draft.set(draft);
+        document.body.replaceChildren(fixture.nativeElement);
+        fixture.detectChanges();
+        const box = () => document.querySelector<HTMLElement>(".record-editor-error-summary");
+        expect(box()).toBeNull();
+        document
+            .querySelector("form")!
+            .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+        await vi.waitFor(() => expect(box()).not.toBeNull());
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        expect(box()!.tabIndex).toBe(-1);
+        expect(box()!.querySelector(".record-editor-error")!.textContent!.trim()).toBe(
+            "Enter a telephone number or an email",
+        );
+        expect(box()!.nextElementSibling!.className).toBe("record-editor-fields");
+        fixture.componentInstance
+            .editor()
+            .reject({ email: "Taken" }, "Somebody else has changed this record");
+        fixture.detectChanges();
+        await vi.waitFor(() =>
+            expect(
+                [...box()!.querySelectorAll("p")].map((message) => message.textContent!.trim()),
+            ).toEqual(["Somebody else has changed this record"]),
+        );
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        fixture.componentInstance.editor().reject({ email: "Taken" });
+        fixture.detectChanges();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(document.querySelectorAll("input")[1]),
+        );
+        expect(box()).toBeNull();
     });
 });

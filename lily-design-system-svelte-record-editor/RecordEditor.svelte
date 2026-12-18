@@ -182,12 +182,13 @@
         return idOf(key);
     }
 
-    // After errors appear: the summary when the consumer draws one, else the first invalid field.
-    async function focusErrors(first: K) {
+    // After errors appear: the summary when there is one (the consumer's, or an error of the form as a whole), else the
+    // first invalid field.
+    async function focusErrors(first: K | undefined) {
         await tick();
         fields?.openErrors();
-        if (errorSummary) summary?.focus();
-        else await fields?.focusField(first);
+        if (summary) summary.focus();
+        else if (first !== undefined) await fields?.focusField(first);
     }
 
     /** Moves focus to the first shown field that can be edited, as after "Add and start another". */
@@ -196,9 +197,12 @@
     }
 
     /** Shows a refused write's errors (draft.reject) and focuses the first; returns its key. */
-    export function reject(errors: Partial<Record<K, string>>): K | undefined {
-        const first = draft.reject(errors);
-        if (first !== undefined) void focusErrors(first);
+    export function reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined {
+        const first = draft.reject(errors, formErrors);
+        if (first !== undefined || draft.formErrors.length > 0) void focusErrors(first);
         return first;
     }
 
@@ -241,13 +245,23 @@
     {onsubmit}
     {...restProps}
 >
-    {#if errorSummary && summaryItems.length > 0 && !readOnly}
+    {#if !readOnly && (snap.formErrors.length > 0 || (errorSummary && summaryItems.length > 0))}
         <div
             class="record-editor-error-summary"
             tabindex="-1"
             bind:this={summary}
         >
-            {@render errorSummary({ errors: summaryItems })}
+            {#if errorSummary}
+                {@render errorSummary({ errors: summaryItems, formErrors: snap.formErrors })}
+            {:else}
+                {#each snap.formErrors as message, index (index)}
+                    <p class="field-error record-editor-error">
+                        {#if errorPrefix}<span class="field-error-prefix record-editor-error-prefix"
+                                >{errorPrefix}</span
+                            >{" "}{/if}{message}
+                    </p>
+                {/each}
+            {/if}
         </div>
     {/if}
     <RecordEditorFields

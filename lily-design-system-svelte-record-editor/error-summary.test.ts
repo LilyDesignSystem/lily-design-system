@@ -101,3 +101,43 @@ describe("fieldId and fieldIds", () => {
         expect(result).not.toHaveProperty("intent");
     });
 });
+
+describe("an error of the form as a whole", () => {
+    const formDraft = () =>
+        createRecordDraft(
+            fields,
+            { name: "Ada", dob: "" },
+            { validate: () => "Check the record with the patient" },
+        ) as unknown as RecordDraft<string>;
+    const box = () => document.querySelector<HTMLElement>(".record-editor-error-summary");
+
+    test("without the snippet, it is shown above the fields and takes focus", async () => {
+        const user = userEvent.setup();
+        const oninvalid = vi.fn();
+        const { component } = render(Harness, {
+            props: { draft: formDraft(), withSummary: false, oninvalid },
+        });
+        await user.click(screen.getByRole("button", { name: "Save" }));
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        expect(box()!.textContent!.trim()).toBe("Check the record with the patient");
+        expect(box()!.querySelector("p")!.className).toBe("field-error record-editor-error");
+        expect(box()!.nextElementSibling!.className).toContain("record-editor-fields");
+        expect(oninvalid.mock.calls[0][0].formErrors).toEqual([
+            "Check the record with the patient",
+        ]);
+        expect(component.api().reject({ name: "Taken" })).toBe("name");
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Full name" })),
+        );
+        expect(box()).toBeNull();
+    });
+
+    test("with the snippet, the summary is given it, even with no field's error", async () => {
+        const { component } = render(Harness, { props: { draft: newDraft() } });
+        expect(component.api().reject({}, "Somebody else has changed this record")).toBeUndefined();
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        expect([...box()!.querySelectorAll("li")].map((item) => item.textContent)).toEqual([
+            "Somebody else has changed this record",
+        ]);
+    });
+});

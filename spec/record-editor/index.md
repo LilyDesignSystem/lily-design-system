@@ -173,8 +173,7 @@ acceptance list belongs to the application.
 Each item names its task; each is additive, so v1 code keeps working.
 
 1. **Healthcare forms (P86-T6).** Already in v1: `fieldId`, `fieldIds`, the `errorSummary` snippet (rules 13 and 15) and
-   `record-editor-control-row` (rule 16). Left: a form-level issue with no field focusing the summary (with item 6);
-   a three-part date with partial precision (P29-T1). (Already in v1: `closeIcon`, the dialog mounted only while open,
+   `record-editor-control-row` (rule 16). Left: a three-part date with partial precision (P29-T1). (Already in v1: `closeIcon`, the dialog mounted only while open,
    the theme rules, `characterCount`, checked radios in the first focus and the focusable scrolling body.) The date is
    open: `date-field`'s parts are `{id}-day`, `-month` and `-year`, so nothing carries the editor's control id and
    neither `focusField` nor a summary link reaches it as a `custom` field. Either `date-field` gives its first part a
@@ -197,8 +196,10 @@ Each item names its task; each is additive, so v1 code keeps working.
    six). Left: the whole-editor `readOnly` in the other five ports. A modal read-only view needs the consumer's close label.
 6. **Record validators.** In v1 in all six ports (P86-T6, 2026-12-18): `validate` in `createRecordDraft`'s options, one or a
    list, run after the field validators on the same draft. Each returns messages by field key; a field's own message wins,
-   then the first validator's, and `first` stays in field order. Naming a field the person cannot change throws. Left: an
-   issue of the form as a whole, with no field, which needs a place to show and changes `first`.
+   then the first validator's, and `first` stays in field order. Naming a field the person cannot change throws. A string
+   instead is an error of the form as a whole; `reject(errors, formErrors)` takes it too. The editor draws those above the fields
+   in `record-editor-error-summary` (or gives them to the `errorSummary` snippet) and focuses them before any field;
+   `first` is absent when no field is in error.
 7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's
    `labels.error(issue)`, so changing language reformats errors without losing the draft.
 8. **Typed values.** `number`, `checkbox`, `time`, `email`, `url` and `tel` kinds with typed values (`0`, `false` and

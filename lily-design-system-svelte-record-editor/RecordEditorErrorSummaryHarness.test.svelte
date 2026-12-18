@@ -1,7 +1,11 @@
 <script lang="ts">
     // Test harness: a record editor with the consumer's error summary, links to each field by fieldId (P86-T6).
     import RecordEditor from "./RecordEditor.svelte";
-    import type { RecordDraft, RecordEditorInvalid } from "./record-draft.js";
+    import type {
+        RecordDraft,
+        RecordEditorErrorSummary,
+        RecordEditorInvalid,
+    } from "./record-draft.js";
 
     let {
         draft,
@@ -16,13 +20,10 @@
     export const api = () => editor!;
 </script>
 
-{#snippet summary({
-    errors,
-}: {
-    errors: readonly { key: string; label: string; message: string; id: string }[];
-})}
+{#snippet summary({ errors, formErrors }: RecordEditorErrorSummary<string>)}
     <h2>There is a problem</h2>
     <ul>
+        {#each formErrors as message (message)}<li>{message}</li>{/each}
         {#each errors as error (error.key)}
             <li><a href={`#${error.id}`}>{error.label}: {error.message}</a></li>
         {/each}

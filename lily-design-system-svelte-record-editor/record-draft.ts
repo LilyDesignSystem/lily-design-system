@@ -66,12 +66,13 @@ export interface RecordValidationContext<K extends string> {
 
 /**
  * Checks the whole draft, for a rule between fields ("the end must be after the start"). Returns messages by the key of the
- * field that shows each, or undefined when all is well.
+ * field that shows each, one string for the form as a whole ("Enter a telephone number or an email"), or undefined when all
+ * is well. Prefer a field: the person can be taken to it.
  */
 export type RecordValidator<K extends string> = (
     draft: Readonly<Record<K, string>>,
     context: RecordValidationContext<K>,
-) => Partial<Record<K, string | undefined>> | undefined;
+) => string | Partial<Record<K, string | undefined>> | undefined;
 
 export interface RecordChoice {
     value: string;
@@ -157,7 +158,14 @@ export interface CreateRecordDraftOptions<K extends string> extends RecordDraftO
 }
 
 export type RecordDraftResult<K extends string> =
-    | { kind: "invalid"; first: K; errors: Partial<Record<K, string>> }
+    | {
+          kind: "invalid";
+          /** The first invalid field, in field order. Absent when only the form as a whole is in error. */
+          first?: K;
+          errors: Partial<Record<K, string>>;
+          /** The errors of the form as a whole, when there are any. */
+          formErrors?: readonly string[];
+      }
     | {
           kind: "done";
           /** Only the fields the person changed, with their new values ("" for a deliberate clear). */
@@ -169,6 +177,8 @@ export type RecordDraftResult<K extends string> =
 export interface RecordDraftSnapshot<K extends string> {
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
+    /** The errors of the form as a whole, with no field: show them above the fields. */
+    readonly formErrors: readonly string[];
     /** Keys whose draft value differs from the opening value, in field order; hidden and read-only fields are left out. */
     readonly changed: readonly K[];
     /** Keys of the fields `visibleWhen` hides now, in field order: do not draw them. */
@@ -187,12 +197,14 @@ export interface RecordDraft<K extends string> {
     readonly baseline: Readonly<RecordValues<K>>;
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
+    /** The errors of the form as a whole, from a record validator or `reject`; kept until the next confirm. */
+    readonly formErrors: readonly string[];
     readonly changed: readonly K[];
     /** The fields `visibleWhen` hides now. */
     readonly hidden: readonly K[];
     /** Sets one field's draft value. A fixed field, or a key that is not a field, is ignored. */
     change(key: K, value: string): void;
-    /** Validates in field order; returns the first invalid field or the patch. Never writes anywhere. */
+    /** Validates in field order; returns the first invalid field and the errors, or the patch. Never writes anywhere. */
     confirm(options?: ConfirmOptions<K>): RecordDraftResult<K>;
     /** Discards this draft (only this one). */
     cancel(): { kind: "cancel" };
@@ -205,8 +217,12 @@ export interface RecordDraft<K extends string> {
      * Shows errors the caller got back from a refused write (a server's field errors), keeping the draft as it is so
      * a retry sends the current values. Returns the first field in field order, for focus, or undefined for none.
      * Throws on a key that is not a field, or is hidden or read-only: an error the person cannot see or fix is a defect.
+     * `formErrors` is for what has no field ("Somebody else has changed this record").
      */
-    reject(errors: Partial<Record<K, string>>): K | undefined;
+    reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined;
     /**
      * Records that part of the draft was saved: each given field's baseline and opening value become the saved value,
      * and its error is cleared. What did not save stays changed, so a retry sends only it. For a `set` saved item by
@@ -307,6 +323,7 @@ export function createRecordDraft<K extends string>(
     let baseline = Object.freeze(capture(options.baseline ?? values));
     let draft = capture(values);
     let errors: Partial<Record<K, string>> = {};
+    let formErrors: readonly string[] = Object.freeze([]);
     const listeners = new Set<() => void>();
 
     const normalised = (field: RecordField<K>, value: string) =>
@@ -331,6 +348,7 @@ export function createRecordDraft<K extends string>(
     let current: RecordDraftSnapshot<K> = {
         draft: { ...draft },
         errors: {} as Partial<Record<K, string>>,
+        formErrors,
         changed: [],
         hidden: [],
     };
@@ -342,6 +360,7 @@ export function createRecordDraft<K extends string>(
         current = Object.freeze({
             draft: Object.freeze({ ...draft }),
             errors: Object.freeze({ ...errors }),
+            formErrors,
             changed: Object.freeze(
                 fields
                     .filter(
@@ -371,6 +390,9 @@ export function createRecordDraft<K extends string>(
         },
         get errors() {
             return current.errors;
+        },
+        get formErrors() {
+            return current.formErrors;
         },
         get changed() {
             return current.changed;
@@ -414,12 +436,17 @@ export function createRecordDraft<K extends string>(
                 }
                 if (message !== undefined) found[field.key] = message;
             }
+            const ofForm: string[] = [];
             for (const validator of recordValidators) {
                 const issues = validator(trimmed, {
                     changed: current.changed,
                     opened,
                     baseline,
                 });
+                if (typeof issues === "string") {
+                    ofForm.push(issues);
+                    continue;
+                }
                 for (const key of Object.keys(issues ?? {}) as K[]) {
                     const message = issues?.[key];
                     if (message === undefined) continue;
@@ -440,8 +467,15 @@ export function createRecordDraft<K extends string>(
             }
             const first = edited.find((field) => found[field.key] !== undefined)?.key;
             errors = found;
+            formErrors = Object.freeze(ofForm);
             publish();
-            if (first !== undefined) return { kind: "invalid", first, errors: { ...found } };
+            if (first !== undefined || ofForm.length > 0)
+                return {
+                    kind: "invalid",
+                    ...(first === undefined ? {} : { first }),
+                    errors: { ...found },
+                    ...(ofForm.length === 0 ? {} : { formErrors }),
+                };
             const patch: Partial<Record<K, string>> = {};
             const base: Partial<Record<K, string>> = {};
             for (const field of edited) {
@@ -454,6 +488,7 @@ export function createRecordDraft<K extends string>(
         cancel() {
             draft = { ...opened };
             errors = {};
+            formErrors = Object.freeze([]);
             publish();
             return { kind: "cancel" };
         },
@@ -462,9 +497,10 @@ export function createRecordDraft<K extends string>(
             baseline = Object.freeze(capture(resetOptions.baseline ?? values));
             draft = capture(values);
             errors = {};
+            formErrors = Object.freeze([]);
             publish();
         },
-        reject(refused) {
+        reject(refused, ofForm = []) {
             for (const key of Object.keys(refused)) {
                 if (!byKey.has(key as K))
                     throw new Error(
@@ -482,6 +518,7 @@ export function createRecordDraft<K extends string>(
                     .filter((field) => refused[field.key] !== undefined)
                     .map((field) => [field.key, refused[field.key]]),
             ) as Partial<Record<K, string>>;
+            formErrors = Object.freeze([ofForm].flat());
             publish();
             return fields.find((field) => errors[field.key] !== undefined)?.key;
         },
@@ -497,6 +534,7 @@ export function createRecordDraft<K extends string>(
             errors = Object.fromEntries(
                 Object.entries(errors).filter(([key]) => !keys.includes(key as K)),
             ) as Partial<Record<K, string>>;
+            formErrors = Object.freeze([]);
             publish();
         },
         snapshot() {
@@ -582,6 +620,8 @@ export interface RecordEditorErrorSummaryItem<K extends string> {
 /** What the `errorSummary` snippet receives. */
 export interface RecordEditorErrorSummary<K extends string> {
     errors: readonly RecordEditorErrorSummaryItem<K>[];
+    /** The errors of the form as a whole, which have no field to link to: show them as text, first. */
+    formErrors: readonly string[];
 }
 
 /** A field's attributes with any function read now, for the control. */

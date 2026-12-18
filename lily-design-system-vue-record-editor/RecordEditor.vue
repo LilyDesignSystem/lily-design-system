@@ -23,7 +23,7 @@
 //   default — content after the fields, before the actions.
 //   Attributes (class, id, data-*) fall through onto the <form>.
 //
-// Exposed: focusField(key), focusFirst().
+// Exposed: focusField(key), focusFirst(), reject(errors, formErrors?).
 //
 // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
 // no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
@@ -132,7 +132,27 @@ function focusFirst() {
     if (first) void focusField(first.key);
 }
 
-defineExpose({ focusField, focusFirst });
+// After errors appear: an error of the form as a whole, else the first invalid field.
+async function focusErrors(first: K | undefined) {
+    if (props.draft.formErrors.length === 0) {
+        if (first !== undefined) await focusField(first);
+        return;
+    }
+    await nextTick();
+    form.value?.querySelector<HTMLElement>(".record-editor-error-summary")?.focus();
+}
+
+/** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
+function reject(
+    errors: Partial<Record<K, string>>,
+    formErrors?: string | readonly string[],
+): K | undefined {
+    const first = props.draft.reject(errors, formErrors);
+    void focusErrors(first);
+    return first;
+}
+
+defineExpose({ focusField, focusFirst, reject });
 
 function confirm() {
     if (props.busy) return;
@@ -146,7 +166,7 @@ function confirm() {
     }
     const result = props.draft.confirm({ badInput });
     if (result.kind === "invalid") {
-        void focusField(result.first);
+        void focusErrors(result.first);
         emit("invalid", result);
     } else {
         emit("confirm", result);
@@ -202,6 +222,19 @@ const valueOfEvent = (event: Event) =>
         novalidate
         @submit.prevent="confirm"
     >
+        <div
+            v-if="snap.formErrors.length > 0"
+            class="record-editor-error-summary"
+            tabindex="-1"
+        >
+            <p
+                v-for="(message, index) in snap.formErrors"
+                :key="index"
+                class="field-error record-editor-error"
+            >
+                {{ message }}
+            </p>
+        </div>
         <div class="record-editor-fields">
             <template
                 v-for="field in shown"

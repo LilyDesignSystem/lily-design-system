@@ -196,6 +196,22 @@ const draft = createRecordDraft(fields, values, {
 field's own message wins, then the first record validator's. Naming a field that is unknown, hidden, fixed or read-only
 throws, since the person could not put it right.
 
+When no one field is at fault, return a string: an error of the form as a whole. The editor shows it above the fields and
+moves focus to it, and the result has it in `formErrors`, with `first` absent if no field is in error. Prefer a field when
+there is one, since the person can be taken to it. After a refused write, pass the editor's `reject` the same:
+
+```ts
+const draft = createRecordDraft(fields, values, {
+  validate: ({ tel, email }) =>
+    tel === "" && email === "" ? "Enter a telephone number or an email" : undefined,
+});
+
+// After a refused write:
+editor.reject({}, "Somebody else has changed this record");
+```
+
+It stays until the next confirm, or until the draft is cancelled, reset or accepted.
+
 ## Props
 
 ### RecordEditor
@@ -213,7 +229,7 @@ throws, since the person could not put it right.
 | `renderActions`               | `(actions: RecordEditorActions) => JSX.Element`      | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
 | `children`, `class`, rest     |                                                      | no                         |         | After the fields; onto the `<form>`.                         |
 
-A `ref` callback receives `focusField(key)` and `focusFirst()` (`RecordEditorHandle`) (after "Add and start another": `draft.reset(…)`, then this).
+A `ref` callback receives a `RecordEditorHandle`: `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this) and `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
 
 ### RecordEditorDialog
 
@@ -320,7 +336,7 @@ A `ref` callback receives `focusField(key)` and `focusFirst()` (`RecordEditorHan
   (`setDraft(() => createRecordDraft(…))`: the function form, because a draft is an object with methods).
 - Focus moves to the first invalid field after `flush()`, so its error is already in its description when focus reads it.
 - A `list` or `custom` field without `renderCustom` throws; the error reaches the consumer's `Errored` boundary.
-- `ref` is a callback that receives `{ focusField, focusFirst }`.
+- `ref` is a callback that receives `{ focusField, focusFirst, reject }`.
 - `createRecordDraft` and the validators are the same module as the other packages' (`shared/record-draft.ts`).
 
 ## What it is not

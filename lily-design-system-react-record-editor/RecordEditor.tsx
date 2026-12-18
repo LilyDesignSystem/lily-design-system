@@ -18,7 +18,7 @@
 //   renderActions — (actions: RecordEditorActions) => ReactNode. Replaces the two default buttons.
 //   children — content after the fields, before the actions.
 //   className, ...rest — onto the <form>.
-//   ref — RecordEditorHandle: focusField(key), focusFirst().
+//   ref — RecordEditorHandle: focusField(key), focusFirst(), reject(errors, formErrors?).
 //
 // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
 // no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
@@ -58,6 +58,11 @@ export interface RecordEditorHandle<K extends string = string> {
     focusField(key: K): void;
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void;
+    /** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
+    reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined;
 }
 
 export type RecordEditorProps<K extends string> = Omit<
@@ -129,17 +134,31 @@ function RecordEditorInner<K extends string>(
         value === "" || (field.options ?? []).some((option) => option.value === value);
 
     // Focus after the next commit, so a control's new error is in its description when focus reads it.
-    const pendingFocus = useRef<K | null>(null);
+    const pendingFocus = useRef<string | null>(null);
     const [focusRequest, setFocusRequest] = useState(0);
     useEffect(() => {
-        const key = pendingFocus.current;
-        if (key === null) return;
+        const selector = pendingFocus.current;
+        if (selector === null) return;
         pendingFocus.current = null;
-        form.current?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+        form.current?.querySelector<HTMLElement>(selector)?.focus();
     }, [focusRequest]);
-    const focusField = (key: K) => {
-        pendingFocus.current = key;
+    const focusOn = (selector: string) => {
+        pendingFocus.current = selector;
         setFocusRequest((n) => n + 1);
+    };
+    const focusField = (key: K) => focusOn(`#${CSS.escape(idOf(key))}`);
+    // After errors appear: an error of the form as a whole, else the first invalid field.
+    const focusErrors = (first: K | undefined) => {
+        if (draft.formErrors.length > 0) focusOn(".record-editor-error-summary");
+        else if (first !== undefined) focusField(first);
+    };
+    const reject = (
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ) => {
+        const first = draft.reject(errors, formErrors);
+        focusErrors(first);
+        return first;
     };
     const focusFirst = () => {
         const first = draft.fields.find(
@@ -148,7 +167,7 @@ function RecordEditorInner<K extends string>(
         );
         if (first) focusField(first.key);
     };
-    useImperativeHandle(ref, () => ({ focusField, focusFirst }));
+    useImperativeHandle(ref, () => ({ focusField, focusFirst, reject }));
 
     function confirm() {
         if (busy) return;
@@ -162,7 +181,7 @@ function RecordEditorInner<K extends string>(
         }
         const result = draft.confirm({ badInput });
         if (result.kind === "invalid") {
-            focusField(result.first);
+            focusErrors(result.first);
             onInvalid?.(result);
         } else {
             onConfirm?.(result);
@@ -202,6 +221,21 @@ function RecordEditorInner<K extends string>(
             onSubmit={handleSubmit}
             {...rest}
         >
+            {snap.formErrors.length > 0 ? (
+                <div
+                    className="record-editor-error-summary"
+                    tabIndex={-1}
+                >
+                    {snap.formErrors.map((message, index) => (
+                        <p
+                            key={index}
+                            className="field-error record-editor-error"
+                        >
+                            {message}
+                        </p>
+                    ))}
+                </div>
+            ) : null}
             <div className="record-editor-fields">
                 {shown.map((field) => {
                     const id = idOf(field.key);

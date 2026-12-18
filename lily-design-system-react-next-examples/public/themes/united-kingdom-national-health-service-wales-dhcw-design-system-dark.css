@@ -464,7 +464,9 @@
         .file-upload,
         .signature-pad,
         .editable,
-        summary
+        summary,
+        .error-summary,
+        .record-editor-error-summary
     ):focus-visible {
         /* DHCW's `nhsw-focus-ring` mixin: 3px, no offset. The zero offset
            is not a detail — an offset ring floats away from the control and
@@ -3729,6 +3731,16 @@
         display: grid;
         gap: var(--lily-space-md);
         min-inline-size: 0;
+    }
+    /* The errors of the form as a whole (or the consumer's error summary), above the fields. */
+    :where(.record-editor-error-summary) {
+        margin-block-end: var(--lily-space-md);
+    }
+    :where(.record-editor-error-summary > p) {
+        margin: 0;
+    }
+    :where(.record-editor-error-summary > p + p) {
+        margin-block-start: var(--lily-space-sm);
     }
     /* A record editor's sections: a fieldset, or a details the person opens. The legend is the group's heading; a closed
        section with an error keeps the mark its fields would show. */

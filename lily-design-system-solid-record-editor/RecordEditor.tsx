@@ -16,7 +16,7 @@
 //   renderCustom — (field: RecordEditorCustomField<K>) => JSX.Element. Draws `custom` and `list` fields.
 //   renderActions — (actions: RecordEditorActions) => JSX.Element. Replaces the two default buttons.
 //   children — content after the fields, before the actions.
-//   ref — (handle: RecordEditorHandle<K>) => void. focusField(key), focusFirst().
+//   ref — (handle: RecordEditorHandle<K>) => void. focusField(key), focusFirst(), reject(errors, formErrors?).
 //   class, ...rest — onto the <form>.
 //
 // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
@@ -45,6 +45,11 @@ export interface RecordEditorHandle<K extends string = string> {
     focusField(key: K): void;
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void;
+    /** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
+    reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined;
 }
 
 export interface RecordEditorProps<K extends string> {
@@ -136,7 +141,19 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         );
         if (first) focusField(first.key);
     }
-    props.ref?.({ focusField, focusFirst });
+    // After errors appear: an error of the form as a whole, else the first invalid field.
+    function focusErrors(first: K | undefined) {
+        flush();
+        if (props.draft.formErrors.length > 0)
+            form?.querySelector<HTMLElement>(".record-editor-error-summary")?.focus();
+        else if (first !== undefined) focusField(first);
+    }
+    function reject(errors: Partial<Record<K, string>>, formErrors?: string | readonly string[]) {
+        const first = props.draft.reject(errors, formErrors);
+        focusErrors(first);
+        return first;
+    }
+    props.ref?.({ focusField, focusFirst, reject });
 
     function confirm() {
         if (busy()) return;
@@ -148,7 +165,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         }
         const result = props.draft.confirm({ badInput });
         if (result.kind === "invalid") {
-            focusField(result.first);
+            focusErrors(result.first);
             props.onInvalid?.(result);
         } else {
             props.onConfirm?.(result);
@@ -409,6 +426,16 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             }}
             {...rest}
         >
+            <Show when={snap().formErrors.length > 0}>
+                <div
+                    class="record-editor-error-summary"
+                    tabindex="-1"
+                >
+                    {snap().formErrors.map((message) => (
+                        <p class="field-error record-editor-error">{message}</p>
+                    ))}
+                </div>
+            </Show>
             <div class="record-editor-fields">
                 {/* visibleWhen hides a field: the draft neither validates nor patches it, so it must not be drawn. */}
                 {props.draft.fields.map((field) => (

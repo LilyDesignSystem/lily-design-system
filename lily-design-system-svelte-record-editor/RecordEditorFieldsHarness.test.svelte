@@ -23,6 +23,7 @@
         const badInput = [...(a?.badInput() ?? []), ...(b?.badInput() ?? [])];
         const result = draft.confirm({ badInput });
         if (result.kind === "done") return ondone(result.patch);
+        if (result.first === undefined) return;
         void a?.focusField(result.first);
         void b?.focusField(result.first);
     }

@@ -19,7 +19,8 @@
     //   confirm() — validates the draft, shows the errors, focuses the first, and returns the draft's result. Call it from
     //     the form's submit handler. With several on one draft, pass every one's badInput() to draft.confirm instead.
     //   badInput() — the date fields here whose text the browser cannot read, for draft.confirm({ badInput }).
-    //   reject(errors) — shows a refused write's errors and focuses the first.
+    //   reject(errors, formErrors?) — shows a refused write's errors and focuses the first.
+    // An error of the form as a whole (draft.formErrors, or the result's) is the consumer's to show: it has no field here.
     //   openErrors() — opens each closed section with an error, once drawn (after a tick()). focusField(key), focusFirst(), fieldId(key).
     //
     // The controls have no `name`, so a native submission does not carry them: the patch comes from the draft.
@@ -226,13 +227,16 @@
     /** Validates the draft, shows the errors and focuses the first; returns the draft's result. */
     export function confirm(): RecordDraftResult<K> {
         const result = draft.confirm({ badInput: badInput() });
-        if (result.kind === "invalid") void focusErrors(result.first);
+        if (result.kind === "invalid" && result.first !== undefined) void focusErrors(result.first);
         return result;
     }
 
     /** Shows a refused write's errors (draft.reject) and focuses the first; returns its key. */
-    export function reject(errors: Partial<Record<K, string>>): K | undefined {
-        const first = draft.reject(errors);
+    export function reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined {
+        const first = draft.reject(errors, formErrors);
         if (first !== undefined) void focusErrors(first);
         return first;
     }

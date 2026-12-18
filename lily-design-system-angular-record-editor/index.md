@@ -196,6 +196,22 @@ const draft = createRecordDraft(fields, values, {
 field's own message wins, then the first record validator's. Naming a field that is unknown, hidden, fixed or read-only
 throws, since the person could not put it right.
 
+When no one field is at fault, return a string: an error of the form as a whole. The editor shows it above the fields and
+moves focus to it, and the result has it in `formErrors`, with `first` absent if no field is in error. Prefer a field when
+there is one, since the person can be taken to it. After a refused write, pass the editor's `reject` the same:
+
+```ts
+const draft = createRecordDraft(fields, values, {
+  validate: ({ tel, email }) =>
+    tel === "" && email === "" ? "Enter a telephone number or an email" : undefined,
+});
+
+// After a refused write:
+editor.reject({}, "Somebody else has changed this record");
+```
+
+It stays until the next confirm, or until the draft is cancelled, reset or accepted.
+
 ## Inputs and outputs
 
 ### RecordEditor (`lily-record-editor`)
@@ -217,7 +233,7 @@ throws, since the person could not put it right.
 | `cancelled`   | —                               | After Cancel; the draft is back to its opening values. |
 
 Projected content goes after the fields. The component's `focusField(key)` and `focusFirst()` (through `viewChild`)
-move focus after the next render (after "Add and start another": `draft.reset(…)`, then `focusFirst()`).
+move focus after the next render (after "Add and start another": `draft.reset(…)`, then `focusFirst()`), as does `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
 
 ### RecordEditorDialog (`lily-record-editor-dialog`)
 

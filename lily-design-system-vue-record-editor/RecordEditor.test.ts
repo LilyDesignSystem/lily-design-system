@@ -450,3 +450,58 @@ describe("readOnly on one field (tasks.md P86-T6)", () => {
         );
     });
 });
+
+describe("an error of the form as a whole (tasks.md P86-T6)", () => {
+    test("is shown above the fields and takes focus, before any field's own error", async () => {
+        const draft = createRecordDraft<"tel" | "email">(
+            [
+                { key: "tel", kind: "text", label: "Telephone" },
+                { key: "email", kind: "text", label: "Email" },
+            ],
+            {},
+            {
+                validate: ({ tel, email }) =>
+                    tel === "" && email === "" ? "Enter a telephone number or an email" : undefined,
+            },
+        );
+        const editor = ref<{
+            reject(errors: Record<string, string>, formErrors?: string): string | undefined;
+        }>();
+        render(
+            defineComponent({
+                setup: () => () =>
+                    h(RecordEditor, {
+                        ref: editor,
+                        draft: loose(draft),
+                        label: "Edit",
+                        confirmLabel: "Done",
+                        cancelLabel: "Cancel",
+                    }),
+            }),
+        );
+        const box = () => document.querySelector<HTMLElement>(".record-editor-error-summary");
+        expect(box()).toBeNull();
+        document
+            .querySelector("form")!
+            .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        await vi.waitFor(() => expect(box()).not.toBeNull());
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        expect(box()!.tabIndex).toBe(-1);
+        expect(box()!.querySelector(".record-editor-error")!.textContent!.trim()).toBe(
+            "Enter a telephone number or an email",
+        );
+        expect(box()!.nextElementSibling!.className).toBe("record-editor-fields");
+        editor.value!.reject({ email: "Taken" }, "Somebody else has changed this record");
+        await vi.waitFor(() =>
+            expect(
+                [...box()!.querySelectorAll("p")].map((message) => message.textContent!.trim()),
+            ).toEqual(["Somebody else has changed this record"]),
+        );
+        await vi.waitFor(() => expect(document.activeElement).toBe(box()));
+        editor.value!.reject({ email: "Taken" });
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(document.querySelectorAll("input")[1]),
+        );
+        expect(box()).toBeNull();
+    });
+});

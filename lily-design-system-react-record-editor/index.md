@@ -193,6 +193,22 @@ const draft = createRecordDraft(fields, values, {
 field's own message wins, then the first record validator's. Naming a field that is unknown, hidden, fixed or read-only
 throws, since the person could not put it right.
 
+When no one field is at fault, return a string: an error of the form as a whole. The editor shows it above the fields and
+moves focus to it, and the result has it in `formErrors`, with `first` absent if no field is in error. Prefer a field when
+there is one, since the person can be taken to it. After a refused write, pass the editor's `reject` the same:
+
+```ts
+const draft = createRecordDraft(fields, values, {
+  validate: ({ tel, email }) =>
+    tel === "" && email === "" ? "Enter a telephone number or an email" : undefined,
+});
+
+// After a refused write:
+editor.reject({}, "Somebody else has changed this record");
+```
+
+It stays until the next confirm, or until the draft is cancelled, reset or accepted.
+
 ## Props
 
 ### RecordEditor
@@ -210,7 +226,7 @@ throws, since the person could not put it right.
 | `renderActions`               | `(actions: RecordEditorActions) => ReactNode`      | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
 | `children`, `className`, rest |                                                    | no                         |         | After the fields; onto the `<form>`.                         |
 
-A `ref` gives `focusField(key)` and `focusFirst()` (`RecordEditorHandle`) (after "Add and start another": `draft.reset(…)`, then this).
+A `ref` (`RecordEditorHandle`) gives `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this) and `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
 
 ### RecordEditorDialog
 

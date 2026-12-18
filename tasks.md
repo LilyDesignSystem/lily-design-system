@@ -4392,8 +4392,7 @@ P1, svelte-record-editor for healthcare forms:
       give `record-editor-error-summary` the error summary's look. `characterCount` with a `counter` snippet (2026-12-17). Checked radios and hidden inputs in the first focus, and the focusable scrolling body (2026-12-17, seven tests in
       `dialog-focus.test.ts`, five bite checks). Left: the three-part date (open question in spec/record-editor v1.1
       item 1: `date-field` has no element with the editor's control id), `RecordEditorFields` and `sections` (both done in Svelte 2026-12-18, seven tests in `fields.test.ts`, ten in `sections.test.ts`) and whole-editor `readOnly` in the other five ports
-      (`visibleWhen` and `readOnly` on one field done in all six 2026-12-18, nine and four tests each), an issue of the form as a whole (it changes
-      `RecordEditorInvalid.first`, six ports; record validators that name a field done in all six 2026-12-18, seven tests). `readOnly` on the whole editor done 2026-12-17 (five tests in
+      (`visibleWhen` and `readOnly` on one field done in all six 2026-12-18, nine and four tests each; record validators and errors of the form as a whole done in all six too). `readOnly` on the whole editor done 2026-12-17 (five tests in
       `read-only.test.ts`, five bite checks).
 
 P2, ergonomics and the rest of P85:

@@ -19,7 +19,7 @@
  * Events (bubbling CustomEvents): `recordconfirm` (detail { kind: "done", patch, base }), `recordinvalid`
  * (detail { kind: "invalid", first, errors }; focus is already on the first invalid control), `recordcancel`.
  *
- * Methods: confirm(), cancel(), focusField(key), focusFirst().
+ * Methods: confirm(), cancel(), focusField(key), focusFirst(), reject(errors, formErrors?).
  *
  * Children present when the element first connects are kept, after the fields.
  *
@@ -80,6 +80,8 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private _draft: RecordDraft<K> | undefined;
     private readonly uid = `record-editor-${++counter}`;
     private form: HTMLFormElement | null = null;
+    /** The errors of the form as a whole, above the fields while there are any. */
+    private formErrors: HTMLElement | null = null;
     private parts = new Map<string, FieldParts<K>>();
     private confirmButton: HTMLButtonElement | null = null;
     private cancelButton: HTMLButtonElement | null = null;
@@ -143,7 +145,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         const result = draft.confirm({ badInput });
         // The draft has already told the form, so the error is linked before focus reads it.
         if (result.kind === "invalid") {
-            this.focusField(result.first);
+            this.focusErrors(result.first);
             this.emit("recordinvalid", result);
         } else {
             this.emit("recordconfirm", result);
@@ -171,6 +173,22 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
                 !this._draft!.hidden.includes(field.key),
         );
         if (first) this.focusField(first.key);
+    }
+
+    // After errors appear: an error of the form as a whole, else the first invalid field.
+    private focusErrors(first: K | undefined): void {
+        if (this.formErrors) this.formErrors.focus();
+        else if (first !== undefined) this.focusField(first);
+    }
+
+    /** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
+    reject(
+        errors: Partial<Record<K, string>>,
+        formErrors?: string | readonly string[],
+    ): K | undefined {
+        const first = this._draft?.reject(errors, formErrors);
+        this.focusErrors(first);
+        return first;
     }
 
     private emit(type: string, detail: RecordDraftResult<K> | undefined): void {
@@ -211,6 +229,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
                 "RecordEditor: confirm-label and cancel-label are required without renderActions",
             );
 
+        this.formErrors = null;
         const form = document.createElement("form");
         form.className = "record-editor";
         form.noValidate = true;
@@ -444,6 +463,25 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private sync(): void {
         const draft = this._draft;
         if (!draft) return;
+        if (draft.formErrors.length === 0) {
+            this.formErrors?.remove();
+            this.formErrors = null;
+        } else {
+            if (!this.formErrors) {
+                this.formErrors = document.createElement("div");
+                this.formErrors.className = "record-editor-error-summary";
+                this.formErrors.tabIndex = -1;
+                this.form?.prepend(this.formErrors);
+            }
+            this.formErrors.replaceChildren(
+                ...draft.formErrors.map((message) => {
+                    const text = document.createElement("p");
+                    text.className = "field-error record-editor-error";
+                    text.textContent = message;
+                    return text;
+                }),
+            );
+        }
         for (const parts of this.parts.values()) {
             const { field } = parts;
             const value = draft.draft[field.key];
