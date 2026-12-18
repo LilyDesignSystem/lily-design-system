@@ -234,7 +234,7 @@ special case. The answers are the browser's ICU data.
 
 ## Limits, today and week numbers
 
-(2026-12-18, tasks.md P97-T1, T2, T4, T5; Svelte first, the other catalogs open.)
+(2026-12-18, tasks.md P97-T1, T2, T4, T5; Svelte and React; the other catalogs open.)
 
 - Every key and step button stops on `min` or `max`; none goes past it. A step button that can go no further is `aria-disabled`, so it
   keeps focus. `messages.rangeLimit(limit, date)` is shown and announced inside the dialog.

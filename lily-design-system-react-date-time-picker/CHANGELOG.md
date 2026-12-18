@@ -4,6 +4,14 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
+- **Fixed:** with `showWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
+- **Added:** step buttons that can go no further are `aria-disabled`; `labels.rangeLimit(limit, date)` is shown and announced at a limit (`.date-time-picker-limit`) (P97-T1).
+- **Added:** `today`, the service's own date, for the marked day, the opening month and the shortcuts (P97-T2).
+- **Added:** `labels.weekNumber(week)`, the accessible name of a week cell (P97-T5). `firstDayOfWeek` takes 7 as Sunday beside 0 (P97-T4).
+
 ## 0.2.2 — 2026-11-06
 
 - Depends on `react-headless` ^0.8.0.

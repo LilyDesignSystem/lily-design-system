@@ -114,6 +114,25 @@ days, fully-booked slots, bank holidays. Blocked days render
 cross them — a screen reader announces each as unavailable instead of
 going silent — but they refuse selection.
 
+A key or step button that would go past `min` or `max` stops on the limit, and
+the step buttons that can go no further are `aria-disabled`. Say so with
+`labels.rangeLimit`, which is shown in the dialog (class hook
+`date-time-picker-limit`) and announced:
+
+```tsx
+labels={{
+  ...labels,
+  rangeLimit: (limit, date) =>
+    `${format(date)} is the ${limit === "max" ? "last" : "first"} day you can choose`,
+}}
+```
+
+### Say what today is
+
+The picker reads today from the device. Pass `today="2026-03-19"` when the
+service's day can differ, such as a clinic in another time zone: it sets the
+marked day, the month an empty picker opens on and the base of the shortcuts.
+
 ### Quick picks
 
 ```tsx
@@ -153,13 +172,15 @@ incomplete datetime is never committed.
 ```tsx
 <DateTimePicker
   label={label}
-  labels={{ ...labels, week: "Wk" }}
+  labels={{ ...labels, week: "Wk", weekNumber: (n) => `Week ${n}` }}
   showWeekNumbers
 />
 ```
 
 Real ISO-8601 week numbers, with the Thursday rule — so the week
-containing 1 January 2021 is week 53, not week 1.
+containing 1 January 2021 is week 53, not week 1. The row's Thursday decides,
+whatever day the week starts on. `weekNumber` is the cell's accessible name;
+without it a screen reader says the bare number.
 
 ### Typing
 

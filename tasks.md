@@ -5097,12 +5097,12 @@ only when two applications write the same code.
 From [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/index.md), in priority order. Svelte first, then the
 other date-time-picker and calendar catalogs.
 
-- [ ] (Svelte done 2026-12-18, and the 74 themes; the other catalogs open) **P97-T1 `date-time-picker`: paging past `min` or `max` strands the keyboard.** A defect: Page Down or the Next month
+- [ ] (Svelte and React done 2026-12-18, and the 74 themes; React had the same defect; the other catalogs open) **P97-T1 `date-time-picker`: paging past `min` or `max` strands the keyboard.** A defect: Page Down or the Next month
       button leaves the limits, then every arrow key is refused. Clamp the month and year steps to the nearest allowed date, mark each
       header button `aria-disabled` (not `disabled`) when it cannot move, and announce the limit through an optional message.
       Check whether each other catalog has it before fixing it there. Verify: with `max` 25 March, Page Down on 18 March lands
       on 25 March and Arrow Left then moves to 24 March; the same at `min`, for a year step, and with `calendar="persian"`.
-- [ ] (Svelte done 2026-12-18; the other catalogs open) **P97-T2 `date-time-picker`: a `today` prop** (ISO), used for the marked day, the opening month and the shortcuts; the
+- [ ] (Svelte and React done 2026-12-18; the other catalogs open) **P97-T2 `date-time-picker`: a `today` prop** (ISO), used for the marked day, the opening month and the shortcuts; the
       device's date when absent. Verify: with the device on 18 March and `today="2026-03-19"`, the 19th has
       `aria-current="date"` and the "today" shortcut picks it.
 - [ ] (Svelte done 2026-12-18, tested by click and keyboard in Chromium, Firefox and WebKit, not with real touch events; the
@@ -5110,9 +5110,9 @@ other date-time-picker and calendar catalogs.
       in either order, with the range previewed between; the consumer's words say the first day is chosen; Escape drops it; a
       predicate can refuse a range that crosses an unavailable day. Then a `calendar-range-picker` example built on it. Verify: a
       browser test by touch, by keyboard and by mouse.
-- [ ] (Svelte done 2026-12-18, with the shared Gantt chart module in its eight catalogs; the rest open) **P97-T4 Weekday numbers before 1.0.** Accept 7 as Sunday beside 0 in `firstDayOfWeek`, in every catalog; decided
+- [ ] (Svelte, and React's picker, done 2026-12-18, with the shared Gantt chart module in its eight catalogs; the rest open) **P97-T4 Weekday numbers before 1.0.** Accept 7 as Sunday beside 0 in `firstDayOfWeek`, in every catalog; decided
       2026-12-18: 0 and 7 are both Sunday, and neither is deprecated. Verify: 0 and 7 draw the same grid.
-- [ ] (Svelte done 2026-12-18; the other catalogs open) **P97-T5 Week numbers that say "week".** The picker takes
+- [ ] (Svelte and React done 2026-12-18; the other catalogs open) **P97-T5 Week numbers that say "week".** The picker takes
       `messages.weekNumber(week)`, as `calendar` does. Also fixed: the row's Thursday decides the number, so a week that starts on
       Sunday no longer shows the week before's. Check both in each catalog. Verify: the row header's accessible name is the consumer's text.
 - [ ] **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
