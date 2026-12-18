@@ -180,20 +180,19 @@ Each item names its task; each is additive, so v1 code keeps working.
    `realDate` refuses a date not in the calendar. `cancel`, `reset` and a new draft draw `custom` and `list` fields again (keyed on `snapshot().start`), so half-typed parts go.
 2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
    implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
-3. **`RecordEditorFields`.** In v1 in all but Web Components (P86-T6, 2026-12-18): the same fields and errors inside a consumer's existing
+3. **`RecordEditorFields`.** In v1 in all six ports (P86-T6, 2026-12-18): the same fields and errors inside a consumer's existing
    form, with no `<form>`, action bar or summary. `RecordEditor` draws its fields with it, so there is one implementation.
    Several may share one draft, each drawing the `fields` it names, with the same values and errors; `confirm()`,
-   `badInput()` and `reject()` serve the consumer's submit handler, and busy belongs to the consumer's form. Left: Web
-   Components.
-4. **Sections.** In v1 in all but Web Components (P86-T6, 2026-12-18): `sections`, a list of `{ key, legend, fields, collapsible?, open? }`,
+   `badInput()` and `reject()` serve the consumer's submit handler, and busy belongs to the consumer's form.
+4. **Sections.** In v1 in all six ports (P86-T6, 2026-12-18): `sections`, a list of `{ key, legend, fields, collapsible?, open? }`,
    drawn as a `<fieldset>` with a `<legend>`, or a `<details>` when collapsible. It only groups what is drawn; the draft does
    not know of it. Together the sections hold every field once, in the draft's order, or the editor throws. A closed section
    keeps its drafts and errors; an invalid confirmation and `reject()` open every section with an error, `focusField` the
-   one it needs; a section with no visible field is not drawn. Left: Web Components.
+   one it needs; a section with no visible field is not drawn.
 5. **Read-only.** In v1 (P86-T6): `readOnly` on one field in all six ports (rule 3, 2026-12-18), and on the whole editor in
-   Svelte (2026-12-17), React, Solid, Vue and Angular (2026-12-18), which shows every field that way with no errors, counts or actions, `data-read-only` on the form,
+   all six (2026-12-18), which shows every field that way with no errors, counts or actions, `data-read-only` on the form,
    and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1 too (rule 3, 2026-12-18, all
-   six). Left: the whole-editor `readOnly` in Web Components. A modal read-only view needs the consumer's close label.
+   six). A modal read-only view needs the consumer's close label.
 6. **Record validators.** In v1 in all six ports (P86-T6, 2026-12-18): `validate` in `createRecordDraft`'s options, one or a
    list, run after the field validators on the same draft. Each returns messages by field key; a field's own message wins,
    then the first validator's, and `first` stays in field order. Naming a field the person cannot change throws. A string
@@ -211,7 +210,7 @@ Each item names its task; each is additive, so v1 code keeps working.
    formatting, so a decimal comma works and there is no `parse` or `format`; the shared typed fields, which belong to the grids'
    cells, are not used. Text the browser cannot read is never wiped while it is typed, is refused with `badInputMessage`, and is
    cleared by a cancel, a reset or a new draft (`clearUnread`).
-9. **Several values under one question.** In all but Web Components (P86-T6, 2026-12-18), which throws on it until they draw it. A
+9. **Several values under one question.** In v1 in all six ports (P86-T6, 2026-12-18). A
    `group` field has a label, a hint and an error but no value; the fields straight after it that are `partOf` it are its
    parts, each changed, validated and patched by itself. A rule between them is the group's `validate`: one error, which
    describes each part. A group's `visibleWhen` and `readOnly` cover its parts. This replaces a custom control declaring
