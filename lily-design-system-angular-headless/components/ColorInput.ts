@@ -30,7 +30,7 @@ import { provideFormValue } from "./form-value";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColorInput {
-    /** Accessible label, applied to aria-label. */
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");

@@ -7,7 +7,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Currently selected value; bindable with value + onChange.
 //   required — boolean, default false. Whether the select is required for form submission.
 //   disabled — boolean, default false. Whether the select is disabled.
@@ -58,12 +58,12 @@
 //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface SelectProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -87,16 +87,17 @@ export default function Select({
     children,
     ...restProps
 }: SelectProps) {
-    warnMissingName("Select", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    const setField = useNameWarning<HTMLSelectElement>("Select", label, restProps);
     return (
         <select
             className={`select ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         >
             {children}
         </select>

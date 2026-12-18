@@ -20,12 +20,12 @@ import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface MultiSelectProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Selected values. Bindable. */
     value?: string[];
     /** Visible rows. */
@@ -62,7 +62,6 @@ export default function MultiSelect(props: MultiSelectProps) {
         "onChange",
         "children",
     );
-    warnMissingName("MultiSelect", p.label, p["aria-label"], p["aria-labelledby"]);
     const [value, setValue] = createSignal<string[]>(untrack(() => p.value));
     const key = () => p.value.join("\u0000");
     const selectRef: { current: HTMLSelectElement | null } = { current: null };
@@ -94,10 +93,13 @@ export default function MultiSelect(props: MultiSelectProps) {
 
     return (
         <select
-            ref={(el) => (selectRef.current = el)}
+            ref={(el) => {
+                selectRef.current = el;
+                nameWarning("MultiSelect", p)(el);
+            }}
             class={`multi-select ${p.class}`}
             multiple
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             size={p.size}
             onChange={(e) => {
                 const next = Array.from(e.target.selectedOptions).map((o) => o.value);

@@ -7,7 +7,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Current search text; bindable with value + onChange.
 //   required — boolean, default false. Whether the field must be filled before form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -48,12 +48,12 @@
 //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface SearchInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -77,7 +77,7 @@ export default function SearchInput({
     onKeyDown,
     ...restProps
 }: SearchInputProps) {
-    warnMissingName("SearchInput", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    const setField = useNameWarning<HTMLInputElement>("SearchInput", label, restProps);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
         onKeyDown?.(event);
@@ -97,13 +97,14 @@ export default function SearchInput({
         <input
             className={`search-input ${className}`}
             type="search"
-            aria-label={label}
+            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             onKeyDown={handleKeyDown}
             required={required}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         />
     );
 }

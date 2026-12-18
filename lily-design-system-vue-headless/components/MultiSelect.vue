@@ -14,14 +14,14 @@
 //
 // Accessibility: :aria-label="label". Internationalization: label is a prop.
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Number of visible rows. */
         size?: number;
         /** Whether required. */
@@ -36,15 +36,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "MultiSelect",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const modelValue = defineModel<string[]>({ default: () => [] });
 const field = ref<HTMLSelectElement | null>(null);
+useNameWarning("MultiSelect", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -53,7 +47,7 @@ useFormReset(modelValue, field);
     <select
         class="multi-select"
         multiple
-        :aria-label="label"
+        :aria-label="label || undefined"
         :size="size"
         ref="field"
         v-model="modelValue"

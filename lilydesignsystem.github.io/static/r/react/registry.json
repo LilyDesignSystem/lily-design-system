@@ -429,7 +429,7 @@
       "description": "A range input for selecting an angle in degrees.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -3048,7 +3048,7 @@
       "description": "An input for entering a date value <input type=\"date\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -3088,7 +3088,7 @@
       "description": "An input for entering a date and time without time zone <input type=\"datetime-local\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -5372,7 +5372,7 @@
       "description": "An input for entering an International Bank Account Number (IBAN).",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -7370,9 +7370,9 @@
       "description": "A native select that allows choosing several options at once.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils",
         "@lily/followed-prop-utils",
-        "@lily/form-reset-utils"
+        "@lily/form-reset-utils",
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -7404,6 +7404,23 @@
           "path": "lily-design-system-react-headless/components/MultiSelectWithExtras.tsx",
           "type": "registry:component",
           "target": "@components/lily/MultiSelectWithExtras.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-warning-utils",
+      "type": "registry:lib",
+      "title": "name-warning.ts",
+      "description": "Shared helper module name-warning.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/name-warning.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/name-warning.ts"
         }
       ]
     },
@@ -7905,7 +7922,7 @@
       "description": "A single one-time-password input with a numeric keypad, SMS autofill, and a fixed length.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9182,7 +9199,7 @@
       "description": "A slider input for selecting a value within a range <input type=\"range\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9827,7 +9844,7 @@
       "description": "An input for entering a search query <input type=\"search\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9984,7 +10001,7 @@
       "description": "A dropdown select element for choosing one option.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -10234,7 +10251,7 @@
       "description": "A draggable control for selecting a value along a track.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -11318,7 +11335,7 @@
       "description": "A multi-line text input area.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -11552,7 +11569,7 @@
       "description": "An input with a dropdown for picking a time.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -12543,7 +12560,7 @@
       "description": "An input for selecting a week and year <input type=\"week\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"

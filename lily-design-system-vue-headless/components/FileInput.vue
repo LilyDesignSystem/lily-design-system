@@ -8,7 +8,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   accept — string, default undefined. Comma-separated accepted file types (MIME types or extensions).
 //   multiple — boolean, default false. Whether multiple files can be selected.
 //   required — boolean, default false. Whether a file selection is required.
@@ -46,8 +46,8 @@
 
 withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Accepted file types. */
         accept?: string;
         /** Allow multiple files. */
@@ -71,7 +71,7 @@ withDefaults(
     <input
         class="file-input"
         type="file"
-        :aria-label="label"
+        :aria-label="label || undefined"
         :accept="accept"
         :multiple="multiple"
         :required="required"

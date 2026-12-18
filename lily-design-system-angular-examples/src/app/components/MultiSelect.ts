@@ -6,7 +6,7 @@ import {
     input,
     model,
     viewChild,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -29,22 +29,27 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => MultiSelect, "value")],
     standalone: true,
     template: `<select
+    [attr.id]="id() ?? null"
     #select
     class="multi-select {{ className() }}"
     multiple
-    [attr.aria-label]="label()"
+    [attr.aria-label]="label() || null"
     [attr.size]="size() ?? null"
     [required]="required()"
     [disabled]="disabled()"
     (change)="onChange()"
   ><ng-content /></select>`,
+    // The id belongs on the field: left on the host too it would be a duplicate.
+    host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MultiSelect implements OnInit {
+export class MultiSelect implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
-    /** Accessible label, applied to aria-label. */
-    readonly label = input.required<string>();
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
+    readonly label = input<string>("");
+    /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
+    readonly id = input<string | undefined>(undefined);
     readonly className = input<string>("");
     /** Bindable selected option values. */
     readonly value = model<string[]>([]);
@@ -69,13 +74,15 @@ export class MultiSelect implements OnInit {
         this.value.set(Array.from(this.select().nativeElement.selectedOptions).map((o) => o.value));
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "MultiSelect",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("select")?.labels?.length,
         );
     }
 }

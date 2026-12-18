@@ -11,7 +11,7 @@
     "test:prerender": "vitest run --project prerender",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "build": "node generate-index.mjs && ng-packagr -p ng-package.json",
+    "build": "node generate-index.mjs && ng-packagr -p ng-package.json -c tsconfig.lib.json",
     "storybook": "ng run @lilydesignsystem/angular-headless:storybook",
     "build-storybook": "ng run @lilydesignsystem/angular-headless:build-storybook",
     "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.spec.json"

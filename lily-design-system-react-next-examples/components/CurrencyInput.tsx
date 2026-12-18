@@ -44,8 +44,8 @@ import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-t
 
 export interface CurrencyInputProps {
     className?: string;
-    /** Accessible name via aria-label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current numeric value. */
     value?: number;
     /** Fired when the parsed number changes. */
@@ -129,7 +129,7 @@ export default function CurrencyInput({
             type="text"
             inputMode="decimal"
             className={`currency-input ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             data-currency-code={currencyCode}
             data-amount-invalid={invalid}
             value={text}

@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — number, default 50. Current numeric value; bindable with value + onChange.
 //   min — number, default 0. Minimum allowed value.
 //   max — number, default 100. Maximum allowed value.
@@ -53,12 +53,12 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface RangeInputProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current value. Bindable. */
     value?: number;
     /** Minimum value. */
@@ -90,12 +90,12 @@ export default function RangeInput(props: RangeInputProps) {
         "disabled",
         "onChange",
     );
-    warnMissingName("RangeInput", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <input
+            ref={nameWarning("RangeInput", p)}
             class={`range-input ${p.class}`}
             type="range"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(Number(e.currentTarget.value))}

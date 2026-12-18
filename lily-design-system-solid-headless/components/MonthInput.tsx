@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name for the input via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name for the input via aria-label.
 //   value — string, default "". Current month value in YYYY-MM format; bindable via controlled.
 //   required — boolean, default false. Whether the input is required.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -46,7 +46,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface MonthInputProps {
     class?: string;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     value?: string;
     required?: boolean;
     disabled?: boolean;
@@ -65,7 +66,7 @@ export default function MonthInput(props: MonthInputProps) {
         <input
             class={`month-input ${p.class}`}
             type="month"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

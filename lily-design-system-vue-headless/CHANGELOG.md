@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-12-14
 
+- **Changed (accessibility):** a visible label can name any of the 37 input components (`EmailInput`, `DateInput`, `Select` and the rest): with a `<label for>`, a wrapping `<label>` or `aria-labelledby`, `label` is optional. An empty `label` no longer renders an empty `aria-label`, and the development warning no longer fires for a field its visible label names (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
 - **Added:** `measureText` and `textLength`: one count, with its limit, what remains and whether it is over, for a field's validator and its `CharacterCounter`. It counts what a person sees as one character (an emoji with a skin tone is one); `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31).
 - **Added:** `CharacterCounter` takes `threshold` (silent below it, with `data-below-threshold`) and `format` (your words, such as "12 characters left"), as in Svelte. A count that has not changed starts no timer.
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).

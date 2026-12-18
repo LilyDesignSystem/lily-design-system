@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "name-warning-utils",
+  "type": "registry:lib",
+  "title": "name-warning.ts",
+  "description": "Shared helper module name-warning.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/name-warning.ts",
+      "content": "import { useCallback, useEffect, useRef } from \"react\";\nimport type { MutableRefObject } from \"react\";\nimport { warnMissingName } from \"./dev-warning\";\n\n// A development warning for a form field nobody can name (tasks.md P85-T24). It looks once the field is in the page, so a\n// <label for> or a wrapping <label> counts as a name, as label, aria-label and aria-labelledby do.\n\ntype Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;\n\n/**\n * Warn when `component`'s field has no name. Put the returned ref on the field after `{...restProps}`: it fills the\n * component's `own` ref, when it has one, and the consumer's, which React 19 passes as a prop.\n */\nexport function useNameWarning<T extends Field>(\n    component: string,\n    label: string | undefined,\n    restProps: Record<string, unknown>,\n    own?: MutableRefObject<T | null>,\n): (node: T | null) => void | (() => void) {\n    const field = useRef<T | null>(null);\n    const consumerRef = restProps.ref;\n    useEffect(() => {\n        warnMissingName(\n            component,\n            label,\n            restProps[\"aria-label\"],\n            restProps[\"aria-labelledby\"],\n            field.current?.labels?.length,\n        );\n        // eslint-disable-next-line react-hooks/exhaustive-deps\n    }, []);\n    return useCallback(\n        (node: T | null) => {\n            field.current = node;\n            if (own) own.current = node;\n            if (typeof consumerRef === \"function\") return consumerRef(node);\n            if (consumerRef && typeof consumerRef === \"object\")\n                (consumerRef as MutableRefObject<T | null>).current = node;\n        },\n        [own, consumerRef],\n    );\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/name-warning.ts"
+    }
+  ]
+}

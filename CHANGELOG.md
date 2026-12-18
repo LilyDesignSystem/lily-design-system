@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Changed (accessibility):** in React, Vue, Solid and Angular, as in Svelte, a visible `<label>` can name any of the 37 input components: `label` is optional, and an empty one no longer hides the visible text from a screen reader. Angular's `Select`, `MultiSelect`, `TextAreaInput` and `ThemeSelect` put `id` on the field, so a `<label for>` reaches it (tasks.md P85-T24).
 - **Added:** React, Vue, Solid, Angular and Web Components export `measureText` and `textLength`, one character count for a field's validator and its `CharacterCounter`, which takes `threshold` and `format` there as in Svelte (tasks.md P85-T31).
 - **Fixed (themes):** in all 74 themes, the label of a folded `rail-nav` link stays level with its link. When focus jumped to a link out of sight, or at the edge of the screen, the label was drawn beside the link above it (tasks.md P85-T36).
 - **Fixed:** in every web library, Enter or Space on a disabled menu item (`aria-disabled="true"`) ran its action, in `DropdownMenu` (Svelte and React were already fixed), `ContextMenu`, `Menu`, `MenuBar` and trees. `DropdownMenu` and `ContextMenu` now share one key handler, `popupMenuKeydown` in `shared/menu-keys.ts`: disabled, hidden and inert items are skipped, Tab closes the menu and goes on from what opened it, and a letter finds an item (tasks.md P87-T16).

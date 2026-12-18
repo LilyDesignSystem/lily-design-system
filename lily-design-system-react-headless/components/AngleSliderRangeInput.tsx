@@ -64,7 +64,7 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface AngleSliderRangeInputProps {
     className?: string;
@@ -76,8 +76,8 @@ export interface AngleSliderRangeInputProps {
     max?: number;
     /** Step increment */
     step?: number;
-    /** Accessible label for the slider */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Whether the slider is disabled */
     disabled?: boolean;
     /** Form field name */
@@ -105,12 +105,7 @@ export default function AngleSliderRangeInput({
     onChange,
     ...restProps
 }: AngleSliderRangeInputProps) {
-    warnMissingName(
-        "AngleSliderRangeInput",
-        label,
-        restProps["aria-label"],
-        restProps["aria-labelledby"],
-    );
+    const setField = useNameWarning<HTMLInputElement>("AngleSliderRangeInput", label, restProps);
     const valueText = `${value}${valueTextSuffix}`;
 
     return (
@@ -125,12 +120,13 @@ export default function AngleSliderRangeInput({
             disabled={disabled}
             name={name}
             id={id}
-            aria-label={label}
+            aria-label={label || undefined}
             aria-valuemin={min}
             aria-valuemax={max}
             aria-valuenow={value}
             aria-valuetext={valueText}
             {...restProps}
+            ref={setField}
         />
     );
 }

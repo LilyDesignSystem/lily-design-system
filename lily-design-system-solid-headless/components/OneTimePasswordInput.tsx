@@ -22,12 +22,12 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface OneTimePasswordInputProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Number of characters in the code. */
     length: number;
     /** Current value. Bindable. */
@@ -72,9 +72,9 @@ export default function OneTimePasswordInput(props: OneTimePasswordInputProps) {
         "disabled",
         "onChange",
     );
-    warnMissingName("OneTimePasswordInput", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <input
+            ref={nameWarning("OneTimePasswordInput", p)}
             class={`one-time-password-input ${p.class}`}
             type="text"
             inputmode={p.inputMode as JSX.InputHTMLAttributes<HTMLInputElement>["inputmode"]}
@@ -83,7 +83,7 @@ export default function OneTimePasswordInput(props: OneTimePasswordInputProps) {
             pattern={p.pattern}
             spellcheck="false"
             autocapitalize="off"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             data-length={attr(p.length)}
             name={p.name}
             value={p.value}

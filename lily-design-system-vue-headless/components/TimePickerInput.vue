@@ -9,7 +9,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Current time value in HH:MM format; bindable with v-model.
 //   required — boolean, default false. Whether a value is required for form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -41,13 +41,14 @@
 // References:
 //   - MDN input type="time": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         required?: boolean;
         disabled?: boolean;
     }>(),
@@ -57,15 +58,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "TimePickerInput",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("TimePickerInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -74,7 +69,7 @@ useFormReset(modelValue, field);
     <input
         class="time-picker-input"
         type="time"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :required="required"

@@ -25,14 +25,14 @@
 //   - Headless: no CSS, no styles.
 //   - Uses defineModel() for the value.
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Number of characters in the code. */
         length: number;
         /** Virtual keyboard hint. */
@@ -55,15 +55,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "OneTimePasswordInput",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("OneTimePasswordInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -78,7 +72,7 @@ useFormReset(modelValue, field);
         :pattern="pattern"
         :spellcheck="false"
         autocapitalize="off"
-        :aria-label="label"
+        :aria-label="label || undefined"
         :data-length="length"
         :name="name"
         ref="field"

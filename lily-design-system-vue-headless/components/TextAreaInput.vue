@@ -9,7 +9,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Bindable text content; supports v-model.
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
@@ -46,14 +46,14 @@
 // References:
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Number of visible rows. */
         rows?: number;
         /** Whether required. */
@@ -68,15 +68,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "TextAreaInput",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("TextAreaInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -84,7 +78,7 @@ useFormReset(modelValue, field);
     <!-- TextAreaInput.vue -->
     <textarea
         class="text-area-input"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :rows="rows"

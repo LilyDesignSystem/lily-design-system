@@ -4,7 +4,7 @@ import {
     input,
     model,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -22,13 +22,17 @@ import { provideFormValue } from "./form-value";
     selector: "lily-select",
     providers: [provideFormValue(() => Select, "value")],
     standalone: true,
-    template: `<select class="select {{ className() }}" [attr.aria-label]="label() || null" [required]="required()" [disabled]="disabled()" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
+    template: `<select [attr.id]="id() ?? null" class="select {{ className() }}" [attr.aria-label]="label() || null" [required]="required()" [disabled]="disabled()" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
+    // The id belongs on the field: left on the host too it would be a duplicate.
+    host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Select implements OnInit {
+export class Select implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
+    readonly id = input<string | undefined>(undefined);
     readonly className = input<string>("");
     /** Whether a choice is required. */
     readonly required = input<boolean>(false);
@@ -39,13 +43,15 @@ export class Select implements OnInit {
         restoreOnFormReset(this.value);
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "Select",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("select")?.labels?.length,
         );
     }
 }

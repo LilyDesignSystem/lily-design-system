@@ -4,7 +4,7 @@ import {
     input,
     model,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -41,7 +41,7 @@ import { provideFormValue } from "./form-value";
     [attr.pattern]="pattern()"
     [attr.spellcheck]="'false'"
     autocapitalize="off"
-    [attr.aria-label]="label()"
+    [attr.aria-label]="label() || null"
     [attr.data-length]="length()"
     [attr.name]="name() ?? null"
     [value]="value()"
@@ -52,11 +52,11 @@ import { provideFormValue } from "./form-value";
     host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OneTimePasswordInput implements OnInit {
+export class OneTimePasswordInput implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
-    /** Accessible label, applied to aria-label. */
-    readonly label = input.required<string>();
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
+    readonly label = input<string>("");
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
     /** Number of characters in the code (maxlength). No default. */
@@ -78,13 +78,15 @@ export class OneTimePasswordInput implements OnInit {
         restoreOnFormReset(this.value);
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "OneTimePasswordInput",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("input")?.labels?.length,
         );
     }
 }

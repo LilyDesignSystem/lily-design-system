@@ -13,7 +13,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-date-time-picker	71436	300689
 @lilydesignsystem/angular-filter	48736	201110
 @lilydesignsystem/angular-gantt-chart	114015	459428
-@lilydesignsystem/angular-headless	536936	4332230
+@lilydesignsystem/angular-headless	590170	4593272
 @lilydesignsystem/angular-headless-identifiers	84199	1693877
 @lilydesignsystem/angular-kanban-board	105264	456644
 @lilydesignsystem/angular-link-picker	13497	53345
@@ -86,7 +86,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-date-time-picker	26337	98319
 @lilydesignsystem/react-filter	19986	73916
 @lilydesignsystem/react-gantt-chart	44256	168531
-@lilydesignsystem/react-headless	156551	860935
+@lilydesignsystem/react-headless	176060	938404
 @lilydesignsystem/react-headless-identifiers	32017	305278
 @lilydesignsystem/react-kanban-board	39636	156220
 @lilydesignsystem/react-link-picker	7641	22970
@@ -110,7 +110,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-date-time-picker	105415	450314
 @lilydesignsystem/solid-filter	70999	301825
 @lilydesignsystem/solid-gantt-chart	195608	1086709
-@lilydesignsystem/solid-headless	473487	2318343
+@lilydesignsystem/solid-headless	509299	2440776
 @lilydesignsystem/solid-headless-identifiers	88865	798215
 @lilydesignsystem/solid-kanban-board	193148	1446720
 @lilydesignsystem/solid-link-picker	16460	68512
@@ -159,7 +159,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-date-time-picker	25764	80959
 @lilydesignsystem/vue-filter	20452	67119
 @lilydesignsystem/vue-gantt-chart	45400	149067
-@lilydesignsystem/vue-headless	162616	970265
+@lilydesignsystem/vue-headless	180286	1031285
 @lilydesignsystem/vue-headless-identifiers	34868	325651
 @lilydesignsystem/vue-kanban-board	40643	135375
 @lilydesignsystem/vue-link-picker	7684	20069
@@ -183,7 +183,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-date-time-picker	34848	130138
 @lilydesignsystem/web-components-filter	21809	79038
 @lilydesignsystem/web-components-gantt-chart	50562	182611
-@lilydesignsystem/web-components-headless	141318	918837
+@lilydesignsystem/web-components-headless	149816	946978
 @lilydesignsystem/web-components-headless-identifiers	33285	303525
 @lilydesignsystem/web-components-kanban-board	47924	183905
 @lilydesignsystem/web-components-link-picker	8747	27893

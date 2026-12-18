@@ -4,7 +4,7 @@ import {
     input,
     model,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -38,10 +38,10 @@ import { provideFormValue } from "./form-value";
     host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DateTimeLocalInput implements OnInit {
+export class DateTimeLocalInput implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
-    /** Accessible label, applied to aria-label. */
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
@@ -62,13 +62,15 @@ export class DateTimeLocalInput implements OnInit {
         restoreOnFormReset(this.value);
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "DateTimeLocalInput",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("input")?.labels?.length,
         );
     }
 }

@@ -4,7 +4,7 @@ import {
     input,
     model,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -23,6 +23,7 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => TextAreaInput, "value")],
     standalone: true,
     template: `<textarea
+      [attr.id]="id() ?? null"
       class="text-area-input {{ className() }}"
       [attr.aria-label]="label() || null"
       [attr.rows]="rows()"
@@ -31,13 +32,17 @@ import { provideFormValue } from "./form-value";
       [disabled]="disabled()"
       [required]="required()"
     ></textarea>`,
+    // The id belongs on the field: left on the host too it would be a duplicate.
+    host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TextAreaInput implements OnInit {
+export class TextAreaInput implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
-    /** Accessible label, applied to aria-label. */
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
+    /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
+    readonly id = input<string | undefined>(undefined);
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Bindable input value. */
@@ -53,13 +58,15 @@ export class TextAreaInput implements OnInit {
         restoreOnFormReset(this.value);
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "TextAreaInput",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("textarea")?.labels?.length,
         );
     }
 }

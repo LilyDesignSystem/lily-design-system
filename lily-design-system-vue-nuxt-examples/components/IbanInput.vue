@@ -7,13 +7,14 @@
 // References:
 //   - https://en.wikipedia.org/wiki/International_Bank_Account_Number
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         required?: boolean;
         disabled?: boolean;
     }>(),
@@ -23,10 +24,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName("IbanInput", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
-
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("IbanInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -35,7 +35,7 @@ useFormReset(modelValue, field);
     <input
         class="iban-input"
         type="text"
-        :aria-label="label"
+        :aria-label="label || undefined"
         autocomplete="off"
         ref="field"
         v-model="modelValue"

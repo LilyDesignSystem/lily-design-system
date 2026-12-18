@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Current password value; bindable with value + onChange.
 //   autocomplete — string, default "current-password". Autocomplete hint for browser password managers.
 //   required — boolean, default false. Whether the field must be filled before form submission.
@@ -54,8 +54,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface PasswordInputProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current value. Bindable. */
     value?: string;
     /** Autocomplete hint. */
@@ -94,7 +94,7 @@ export default function PasswordInput(props: PasswordInputProps) {
         <input
             class={`password-input ${p.class}`}
             type="password"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

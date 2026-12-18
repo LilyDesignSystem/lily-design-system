@@ -13,11 +13,15 @@ import { provideFormValue } from "./form-value";
     selector: "lily-theme-select",
     providers: [provideFormValue(() => ThemeSelect, "value")],
     standalone: true,
-    template: `<select class="theme-select {{ className() }}" [attr.aria-label]="label() || null" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
+    template: `<select [attr.id]="id() ?? null" class="theme-select {{ className() }}" [attr.aria-label]="label() || null" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
+    // The id belongs on the field: left on the host too it would be a duplicate.
+    host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSelect {
     readonly label = input<string>("");
+    /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
+    readonly id = input<string | undefined>(undefined);
     readonly className = input<string>("");
     readonly value = model<string>("");
     constructor() {

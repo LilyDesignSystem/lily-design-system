@@ -8,7 +8,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — number, default 50. Current numeric value; bindable with value + onChange.
 //   min — number, default 0. Minimum allowed value.
 //   max — number, default 100. Maximum allowed value.
@@ -52,12 +52,12 @@
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface RangeInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current value. Bindable. */
     value?: number;
     /** Minimum value. */
@@ -84,12 +84,12 @@ export default function RangeInput({
     onChange,
     ...restProps
 }: RangeInputProps) {
-    warnMissingName("RangeInput", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    const setField = useNameWarning<HTMLInputElement>("RangeInput", label, restProps);
     return (
         <input
             className={`range-input ${className}`}
             type="range"
-            aria-label={label}
+            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(Number(e.target.value))}
             min={min}
@@ -97,6 +97,7 @@ export default function RangeInput({
             step={step}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         />
     );
 }

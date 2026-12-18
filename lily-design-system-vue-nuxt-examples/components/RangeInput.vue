@@ -9,7 +9,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — number, default 50. Current numeric value; bindable with v-model.
 //   min — number, default 0. Minimum allowed value.
 //   max — number, default 100. Maximum allowed value.
@@ -52,14 +52,14 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Minimum value. */
         min?: number;
         /** Maximum value. */
@@ -77,10 +77,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName("RangeInput", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
-
 const modelValue = defineModel<number>({ default: 50 });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("RangeInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -89,7 +88,7 @@ useFormReset(modelValue, field);
     <input
         class="range-input"
         type="range"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :min="min"

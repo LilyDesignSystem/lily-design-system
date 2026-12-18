@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Currently selected value; bindable with value + onChange.
 //   required — boolean, default false. Whether the select is required for form submission.
 //   disabled — boolean, default false. Whether the select is disabled.
@@ -60,13 +60,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 import { useFormReset } from "./form-reset";
 
 export interface SelectProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -95,7 +95,6 @@ export default function Select(props: SelectProps) {
         "onChange",
         "children",
     );
-    warnMissingName("Select", p.label, p["aria-label"], p["aria-labelledby"]);
     // A form reset puts a select back to its options' selected attributes, which Solid never writes (it sets the
     // value property), so the reset would show another option than the one bound. Put the bound value back.
     let selectEl: HTMLSelectElement | undefined;
@@ -107,9 +106,12 @@ export default function Select(props: SelectProps) {
     );
     return (
         <select
-            ref={(el) => (selectEl = el)}
+            ref={(el) => {
+                selectEl = el;
+                nameWarning("Select", p)(el);
+            }}
             class={`select ${p.class}`}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             onChange={(e) => p.onChange?.(e.currentTarget.value)}
             required={p.required}

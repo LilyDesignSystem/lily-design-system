@@ -19,12 +19,12 @@
 import React, { useRef } from "react";
 import { sameValues, useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface MultiSelectProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Selected values. Bindable. */
     value?: string[];
     /** Visible rows. */
@@ -51,9 +51,9 @@ export default function MultiSelect({
     children,
     ...restProps
 }: MultiSelectProps) {
-    warnMissingName("MultiSelect", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const [value, setValue] = useFollowedProp(valueProp, valueProp, sameValues);
     const selectRef = useRef<HTMLSelectElement>(null);
+    const setField = useNameWarning<HTMLSelectElement>("MultiSelect", label, restProps, selectRef);
     const initialValue = useRef(valueProp);
 
     // Form reset: restore the initial selection and tell the consumer.
@@ -64,10 +64,9 @@ export default function MultiSelect({
 
     return (
         <select
-            ref={selectRef}
             className={`multi-select ${className}`}
             multiple
-            aria-label={label}
+            aria-label={label || undefined}
             size={size}
             value={value}
             onChange={(e) => {
@@ -78,6 +77,7 @@ export default function MultiSelect({
             required={required}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         >
             {children}
         </select>

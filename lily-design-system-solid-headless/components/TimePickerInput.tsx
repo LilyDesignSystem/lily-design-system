@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Current time value in HH:MM format; bindable with value + onChange.
 //   required — boolean, default false. Whether a value is required for form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -42,11 +42,12 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface TimePickerInputProps {
     class?: string;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     value?: string;
     required?: boolean;
     disabled?: boolean;
@@ -61,12 +62,12 @@ export default function TimePickerInput(props: TimePickerInputProps) {
         props,
     );
     const restProps = omit(p, "class", "label", "value", "required", "disabled", "onChange");
-    warnMissingName("TimePickerInput", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <input
+            ref={nameWarning("TimePickerInput", p)}
             class={`time-picker-input ${p.class}`}
             type="time"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

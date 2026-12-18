@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name applied via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
 //   value — string, default "". Bindable date string in YYYY-MM-DD format.
 //   min — string, default undefined. Minimum allowed date in YYYY-MM-DD format.
 //   max — string, default undefined. Maximum allowed date in YYYY-MM-DD format.
@@ -46,12 +46,12 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface DateInputProps {
     class?: string;
-    /** Accessible label for the date input. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current date value (YYYY-MM-DD). Bindable. */
     value?: string;
     /** Minimum date. */
@@ -83,12 +83,12 @@ export default function DateInput(props: DateInputProps) {
         "disabled",
         "onChange",
     );
-    warnMissingName("DateInput", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <input
+            ref={nameWarning("DateInput", p)}
             class={`date-input ${p.class}`}
             type="date"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

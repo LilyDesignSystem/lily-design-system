@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible name for the input via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name for the input via aria-label.
 //   value — string, default "". Bindable telephone number value.
 //   required — boolean, default false. Whether the field is required for form submission.
 //   disabled — boolean, default false. Whether the field is disabled.
@@ -44,8 +44,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface TelInputProps {
     class?: string;
-    /** Accessible name for the telephone input */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Bindable telephone number value */
     value?: string;
     /** Whether the input is required */
@@ -67,7 +67,7 @@ export default function TelInput(props: TelInputProps) {
         <input
             class={`tel-input ${p.class}`}
             type="tel"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

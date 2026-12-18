@@ -5,7 +5,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible label for screen readers via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible label for screen readers via aria-label.
 //   value — string, default "". Bindable input value; supports value + onChange.
 //   required — boolean, default false. Whether the input is required for form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -24,12 +24,12 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface IbanInputProps {
     class?: string;
-    /** Accessible label for screen readers */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** The current value of the input, bindable */
     value?: string;
     /** Whether the input is required for form submission */
@@ -47,12 +47,12 @@ export default function IbanInput(props: IbanInputProps) {
         props,
     );
     const restProps = omit(p, "class", "label", "value", "required", "disabled", "onChange");
-    warnMissingName("IbanInput", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <input
+            ref={nameWarning("IbanInput", p)}
             class={`iban-input ${p.class}`}
             type="text"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             autocomplete="off"
             value={p.value}
             defaultValue={p.value}

@@ -19,12 +19,12 @@
 // Internationalization: label is consumer-supplied; no hardcoded strings.
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface OneTimePasswordInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Number of characters in the code. */
     length: number;
     /** Current value. Bindable. */
@@ -57,12 +57,7 @@ export default function OneTimePasswordInput({
     onChange,
     ...restProps
 }: OneTimePasswordInputProps) {
-    warnMissingName(
-        "OneTimePasswordInput",
-        label,
-        restProps["aria-label"],
-        restProps["aria-labelledby"],
-    );
+    const setField = useNameWarning<HTMLInputElement>("OneTimePasswordInput", label, restProps);
     return (
         <input
             className={`one-time-password-input ${className}`}
@@ -73,7 +68,7 @@ export default function OneTimePasswordInput({
             pattern={pattern}
             spellCheck={false}
             autoCapitalize="off"
-            aria-label={label}
+            aria-label={label || undefined}
             data-length={length}
             name={name}
             value={value}
@@ -81,6 +76,7 @@ export default function OneTimePasswordInput({
             required={required}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         />
     );
 }

@@ -4321,7 +4321,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       components/visible-names-composite-groups.test.ts (33 tests, bite-checked). WheelPicker 2026-12-17: `labelledBy` on its
       listbox, `label` optional, and a warning that no longer counts root attributes (three tests, bite-checked). The eleven
       `inputId` composites 2026-12-18: `labelledBy` puts `aria-labelledby` on the inner control (rest props still land on
-      the wrapper); components/visible-names-composites.test.ts, 11 more tests, bite-checked. Still to do: the other catalogs.
+      the wrapper); components/visible-names-composites.test.ts, 11 more tests, bite-checked.
+      The 37 inputs in React, Vue, Solid and Angular done 2026-12-18 (`visible-names-inputs` tests in each). They found that
+      Angular's Select, MultiSelect, TextAreaInput and ThemeSelect left `id` on the host, so a `<label for>` named nothing;
+      fixed. Still to do: the groups and composites in those four, then Web Components, Blazor, HTML, Nunjucks and Alpine.js.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are

@@ -8,7 +8,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   value — string, default "#000000". Current hex color string; bindable via value + onChange.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   disabled — boolean, default false. Whether the input is disabled.
 //   name — string, default undefined. Form field name.
 //   id — string, default undefined. Element ID.
@@ -42,7 +42,8 @@ import React from "react";
 export interface ColorInputProps {
     className?: string;
     value?: string;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     disabled?: boolean;
     name?: string;
     id?: string;
@@ -67,7 +68,7 @@ export default function ColorInput({
             type="color"
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
-            aria-label={label}
+            aria-label={label || undefined}
             disabled={disabled}
             name={name}
             id={id}

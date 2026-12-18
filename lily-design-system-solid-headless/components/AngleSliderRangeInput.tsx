@@ -66,7 +66,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface AngleSliderRangeInputProps {
     class?: string;
@@ -78,8 +78,8 @@ export interface AngleSliderRangeInputProps {
     max?: number;
     /** Step increment */
     step?: number;
-    /** Accessible label for the slider */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Whether the slider is disabled */
     disabled?: boolean;
     /** Form field name */
@@ -120,11 +120,11 @@ export default function AngleSliderRangeInput(props: AngleSliderRangeInputProps)
         "valueTextSuffix",
         "onChange",
     );
-    warnMissingName("AngleSliderRangeInput", p.label, p["aria-label"], p["aria-labelledby"]);
     const valueText = () => `${p.value}${p.valueTextSuffix}`;
 
     return (
         <input
+            ref={nameWarning("AngleSliderRangeInput", p)}
             class={`angle-slider-range-input ${p.class}`}
             type="range"
             value={p.value}
@@ -136,7 +136,7 @@ export default function AngleSliderRangeInput(props: AngleSliderRangeInputProps)
             disabled={p.disabled}
             name={p.name}
             id={p.id}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             aria-valuemin={attr(p.min)}
             aria-valuemax={attr(p.max)}
             aria-valuenow={attr(p.value)}

@@ -9,7 +9,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name applied via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
 //   value — string, default "". Bindable datetime string (format: YYYY-MM-DDThh:mm).
 //   min — string, default undefined. Minimum allowed datetime.
 //   max — string, default undefined. Maximum allowed datetime.
@@ -45,14 +45,14 @@
 // References:
 //   - MDN datetime-local input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/datetime-local
 
-import { ref, useAttrs } from "vue";
+import { ref } from "vue";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label for the input. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Minimum datetime. */
         min?: string;
         /** Maximum datetime. */
@@ -70,15 +70,9 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "DateTimeLocalInput",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+useNameWarning("DateTimeLocalInput", props, field);
 useFormReset(modelValue, field);
 </script>
 
@@ -87,7 +81,7 @@ useFormReset(modelValue, field);
     <input
         class="date-time-local-input"
         type="datetime-local"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :min="min"

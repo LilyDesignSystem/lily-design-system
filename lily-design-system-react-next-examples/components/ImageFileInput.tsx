@@ -7,7 +7,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name applied via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
 //   accept — string, default "image/*". MIME type filter for the file picker dialog.
 //   required — boolean, default false. Whether the input is required for form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -46,7 +46,8 @@ import React from "react";
 
 export interface ImageFileInputProps {
     className?: string;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     accept?: string;
     required?: boolean;
     disabled?: boolean;
@@ -65,7 +66,7 @@ export default function ImageFileInput({
         <input
             className={`image-file-input ${className}`}
             type="file"
-            aria-label={label}
+            aria-label={label || undefined}
             accept={accept}
             required={required}
             disabled={disabled}

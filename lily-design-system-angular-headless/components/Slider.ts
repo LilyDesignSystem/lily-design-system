@@ -4,7 +4,7 @@ import {
     input,
     model,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -27,7 +27,7 @@ import { provideFormValue } from "./form-value";
     host: { "[attr.id]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Slider implements OnInit {
+export class Slider implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
@@ -51,13 +51,15 @@ export class Slider implements OnInit {
         this.value.set(Number((event.target as HTMLInputElement).value));
     }
 
-    ngOnInit(): void {
+    // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "Slider",
             this.label(),
             host.getAttribute("aria-label"),
             host.getAttribute("aria-labelledby"),
+            host.querySelector("input")?.labels?.length,
         );
     }
 }

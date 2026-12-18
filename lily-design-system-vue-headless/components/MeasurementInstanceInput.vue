@@ -9,7 +9,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name for the input via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name for the input via aria-label.
 //   value — string, default "". Bindable measurement instance value via defineModel().
 //   required — boolean, default false. Whether the field is required.
 //   disabled — boolean, default false. Whether the field is disabled.
@@ -48,8 +48,8 @@ import { useFormReset } from "./form-reset";
 
 withDefaults(
     defineProps<{
-        /** Accessible name for the measurement instance input */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Whether the input is required */
         required?: boolean;
         /** Whether the input is disabled */
@@ -71,7 +71,7 @@ useFormReset(modelValue, field);
     <input
         class="measurement-instance-input"
         type="text"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :required="required"

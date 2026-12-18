@@ -8,7 +8,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name via aria-label.
+//   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
 //   value — string, default "". Bindable text content; supports value + onChange.
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
@@ -48,13 +48,13 @@
 // References:
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
-import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { warnMissingName } from "./dev-warning";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { useNameWarning } from "./name-warning";
 
 export interface TextAreaInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current value. Bindable. */
     value?: string;
     /** Number of visible rows. */
@@ -102,20 +102,15 @@ export default function TextAreaInput({
     disabled = false,
     autoResize = false,
     onChange,
-    ref: consumerRef,
     ...restProps
 }: TextAreaInputProps) {
-    warnMissingName("TextAreaInput", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    // The component's own ref, merged with a consumer's (React 19 passes ref as a prop).
+    // The component's own ref; the warning's ref fills it and the consumer's.
     const element = useRef<HTMLTextAreaElement | null>(null);
-    const setElement = useCallback(
-        (node: HTMLTextAreaElement | null) => {
-            element.current = node;
-            if (typeof consumerRef === "function") consumerRef(node);
-            else if (consumerRef && typeof consumerRef === "object")
-                (consumerRef as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;
-        },
-        [consumerRef],
+    const setElement = useNameWarning<HTMLTextAreaElement>(
+        "TextAreaInput",
+        label,
+        restProps,
+        element,
     );
 
     // Auto-resize: native where it can be, otherwise fitted while it is on, and nothing at all while it is off.
@@ -151,9 +146,8 @@ export default function TextAreaInput({
 
     return (
         <textarea
-            ref={setElement}
             className={`text-area-input ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             rows={rows}
@@ -161,6 +155,7 @@ export default function TextAreaInput({
             disabled={disabled}
             data-auto-resize={autoResize ? "" : undefined}
             {...restProps}
+            ref={setElement}
         ></textarea>
     );
 }

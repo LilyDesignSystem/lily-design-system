@@ -28,7 +28,7 @@ import { restoreOnFormReset } from "./form-reset";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileInput {
-    /** Accessible label, applied to aria-label. */
+    /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);

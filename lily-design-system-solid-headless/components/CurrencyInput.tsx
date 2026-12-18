@@ -44,8 +44,8 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface CurrencyInputProps {
     class?: string;
-    /** Accessible name via aria-label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+    label?: string;
     /** Current numeric value. */
     value?: number;
     /** Fired when the parsed number changes. */
@@ -137,7 +137,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             type="text"
             inputmode="decimal"
             class={`currency-input ${p.class}`}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             data-currency-code={attr(p.currencyCode)}
             data-amount-invalid={invalid()}
             value={text()}
