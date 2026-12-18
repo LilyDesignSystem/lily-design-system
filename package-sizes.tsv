@@ -131,7 +131,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-calendar	50075	187767
 @lilydesignsystem/svelte-color-picker	14494	47214
 @lilydesignsystem/svelte-data-grid	64474	237492
-@lilydesignsystem/svelte-date-time-picker	35412	119455
+@lilydesignsystem/svelte-date-time-picker	41009	141301
 @lilydesignsystem/svelte-filter	27618	101242
 @lilydesignsystem/svelte-gantt-chart	66435	237331
 @lilydesignsystem/svelte-headless	462576	2215034

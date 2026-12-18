@@ -16,6 +16,9 @@
     "node_modules",
     "dist",
     "components/**/*.stories.svelte",
-    "components/**/*.stories.ts"
+    "components/**/*.stories.ts",
+    // It mounts the calendar and date-time-picker packages from their source, which this package's CI job does not install;
+    // they type-check their own source, and Vitest still runs the test.
+    "browser-tests/calendar-range-themed.browser.ts"
   ]
 }
