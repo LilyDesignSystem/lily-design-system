@@ -322,6 +322,13 @@
     "close": "بند کریں",
     "charactersLeft": "باقی حروف: {count}",
     "charactersOver": "حد سے زائد حروف: {count}",
-    "charactersUsed": "حروف: {count}"
+    "charactersUsed": "حروف: {count}",
+    "day": "دن",
+    "month": "مہینہ",
+    "year": "سال",
+    "results": "نتائج: {count}",
+    "noResults": "کوئی نتیجہ نہیں",
+    "filesSelected": "منتخب فائلیں: {count}",
+    "showPassword": "پاس ورڈ دکھائیں"
   }
 }

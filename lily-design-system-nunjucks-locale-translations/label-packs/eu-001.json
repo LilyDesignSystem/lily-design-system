@@ -322,6 +322,13 @@
     "close": "Itxi",
     "charactersLeft": "Geratzen diren karaktereak: {count}",
     "charactersOver": "Mugatik gorako karaktereak: {count}",
-    "charactersUsed": "Karaktereak: {count}"
+    "charactersUsed": "Karaktereak: {count}",
+    "day": "Eguna",
+    "month": "Hilabetea",
+    "year": "Urtea",
+    "results": "Emaitzak: {count}",
+    "noResults": "Emaitzarik ez",
+    "filesSelected": "Hautatutako fitxategiak: {count}",
+    "showPassword": "Erakutsi pasahitza"
   }
 }

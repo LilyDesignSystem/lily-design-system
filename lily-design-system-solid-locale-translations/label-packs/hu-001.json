@@ -322,6 +322,13 @@
     "close": "Bezárás",
     "charactersLeft": "Hátralévő karakterek: {count}",
     "charactersOver": "Korláton felüli karakterek: {count}",
-    "charactersUsed": "Karakterek: {count}"
+    "charactersUsed": "Karakterek: {count}",
+    "day": "Nap",
+    "month": "Hónap",
+    "year": "Év",
+    "results": "Találatok: {count}",
+    "noResults": "Nincs találat",
+    "filesSelected": "Kiválasztott fájlok: {count}",
+    "showPassword": "Jelszó megjelenítése"
   }
 }

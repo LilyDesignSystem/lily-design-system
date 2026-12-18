@@ -322,6 +322,13 @@
     "close": "Stäng",
     "charactersLeft": "Tecken kvar: {count}",
     "charactersOver": "Tecken över gränsen: {count}",
-    "charactersUsed": "Tecken: {count}"
+    "charactersUsed": "Tecken: {count}",
+    "day": "Dag",
+    "month": "Månad",
+    "year": "År",
+    "results": "Resultat: {count}",
+    "noResults": "Inga resultat",
+    "filesSelected": "Valda filer: {count}",
+    "showPassword": "Visa lösenord"
   }
 }

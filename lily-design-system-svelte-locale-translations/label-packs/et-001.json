@@ -322,6 +322,13 @@
     "close": "Sulge",
     "charactersLeft": "Märke jäänud: {count}",
     "charactersOver": "Märke üle piiri: {count}",
-    "charactersUsed": "Märke: {count}"
+    "charactersUsed": "Märke: {count}",
+    "day": "Päev",
+    "month": "Kuu",
+    "year": "Aasta",
+    "results": "Tulemusi: {count}",
+    "noResults": "Tulemusi pole",
+    "filesSelected": "Valitud faile: {count}",
+    "showPassword": "Näita parooli"
   }
 }

@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Label packs: words for `DateField`, `Combobox`, `FileUpload`, the password toggle and pagination in 64 languages (63 unreviewed drafts), with five helpers to spread onto the components (P86-T11).
 - **Security (development only):** Vite 8.3.8 in the 58 packages and the Solid recipe that still resolved 8.3.5, for GHSA-p4f5-76q4-ffq7 (code execution through a development server exposed to the network with `--host`). No published package contains Vite.
 - **Added:** plural forms in the label packs (tasks.md P87-T13): "Copied 1 row", not "1 rows", and Welsh mutations (drafts). Each pack carries its language's plural rules (`pluralCategories`, held to CLDR by `bin/check-label-packs`), so Blazor, the Nunjucks macros, Kotlin and Swift (`plural(count, …)`) choose the right form too. **Fixed:** for Scots and Wu Chinese, `labelsFor` chose the form by the machine's own language. Update the packs and the Blazor or Nunjucks helpers together.
 - Tests: the React, Vue, Solid, Angular and Web Components record editors now run Svelte's browser tests, in Chromium, Firefox and WebKit (`pnpm run test:e2e:ports` in the Svelte record editor; tasks.md P86-T12). **Fixed**, both found by them: Solid wiped half a number when its error was shown, and in Safari React did not read a date's function attributes (a `max` of today) again on focus.

@@ -322,6 +322,13 @@
     "close": "ਬੰਦ ਕਰੋ",
     "charactersLeft": "ਬਾਕੀ ਅੱਖਰ: {count}",
     "charactersOver": "ਸੀਮਾ ਤੋਂ ਵੱਧ ਅੱਖਰ: {count}",
-    "charactersUsed": "ਅੱਖਰ: {count}"
+    "charactersUsed": "ਅੱਖਰ: {count}",
+    "day": "ਦਿਨ",
+    "month": "ਮਹੀਨਾ",
+    "year": "ਸਾਲ",
+    "results": "ਨਤੀਜੇ: {count}",
+    "noResults": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ",
+    "filesSelected": "ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ: {count}",
+    "showPassword": "ਪਾਸਵਰਡ ਦਿਖਾਓ"
   }
 }

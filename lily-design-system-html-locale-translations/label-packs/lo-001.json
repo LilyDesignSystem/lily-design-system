@@ -278,6 +278,13 @@
     "close": "ປິດ",
     "charactersLeft": "ຕົວອັກສອນທີ່ເຫຼືອ: {count}",
     "charactersOver": "ຕົວອັກສອນເກີນຂີດຈຳກັດ: {count}",
-    "charactersUsed": "ຕົວອັກສອນ: {count}"
+    "charactersUsed": "ຕົວອັກສອນ: {count}",
+    "day": "ມື້",
+    "month": "ເດືອນ",
+    "year": "ປີ",
+    "results": "ຜົນການຄົ້ນຫາ: {count}",
+    "noResults": "ບໍ່ມີຜົນການຄົ້ນຫາ",
+    "filesSelected": "ໄຟລ໌ທີ່ເລືອກ: {count}",
+    "showPassword": "ສະແດງລະຫັດຜ່ານ"
   }
 }

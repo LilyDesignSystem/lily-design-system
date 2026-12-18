@@ -278,6 +278,13 @@
     "close": "Loka",
     "charactersLeft": "Stafir eftir: {count}",
     "charactersOver": "Stafir umfram hámark: {count}",
-    "charactersUsed": "Stafir: {count}"
+    "charactersUsed": "Stafir: {count}",
+    "day": "Dagur",
+    "month": "Mánuður",
+    "year": "Ár",
+    "results": "Niðurstöður: {count}",
+    "noResults": "Engar niðurstöður",
+    "filesSelected": "Valdar skrár: {count}",
+    "showPassword": "Sýna lykilorð"
   }
 }

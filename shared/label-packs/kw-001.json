@@ -278,6 +278,13 @@
     "close": "Degea",
     "charactersLeft": "Arwodhow gesys: {count}",
     "charactersOver": "Arwodhow dres an finweth: {count}",
-    "charactersUsed": "Arwodhow: {count}"
+    "charactersUsed": "Arwodhow: {count}",
+    "day": "Dydh",
+    "month": "Mis",
+    "year": "Bledhen",
+    "results": "Sewyansow: {count}",
+    "noResults": "Sewyans vyth",
+    "filesSelected": "Restrennow dewisys: {count}",
+    "showPassword": "Diskwedhes an ger tremena"
   }
 }

@@ -322,6 +322,13 @@
     "close": "Đóng",
     "charactersLeft": "Số ký tự còn lại: {count}",
     "charactersOver": "Số ký tự vượt giới hạn: {count}",
-    "charactersUsed": "Số ký tự: {count}"
+    "charactersUsed": "Số ký tự: {count}",
+    "day": "Ngày",
+    "month": "Tháng",
+    "year": "Năm",
+    "results": "Số kết quả: {count}",
+    "noResults": "Không có kết quả",
+    "filesSelected": "Số tệp đã chọn: {count}",
+    "showPassword": "Hiện mật khẩu"
   }
 }

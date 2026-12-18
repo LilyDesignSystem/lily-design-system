@@ -322,6 +322,13 @@
     "close": "닫기",
     "charactersLeft": "남은 글자 수: {count}",
     "charactersOver": "제한을 초과한 글자 수: {count}",
-    "charactersUsed": "글자 수: {count}"
+    "charactersUsed": "글자 수: {count}",
+    "day": "일",
+    "month": "월",
+    "year": "연도",
+    "results": "결과 수: {count}",
+    "noResults": "결과 없음",
+    "filesSelected": "선택한 파일 수: {count}",
+    "showPassword": "비밀번호 표시"
   }
 }

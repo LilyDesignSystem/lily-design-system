@@ -322,6 +322,13 @@
     "close": "বন্ধ করুন",
     "charactersLeft": "বাকি অক্ষর: {count}",
     "charactersOver": "সীমার বেশি অক্ষর: {count}",
-    "charactersUsed": "অক্ষর: {count}"
+    "charactersUsed": "অক্ষর: {count}",
+    "day": "দিন",
+    "month": "মাস",
+    "year": "বছর",
+    "results": "ফলাফল: {count}",
+    "noResults": "কোনো ফলাফল নেই",
+    "filesSelected": "নির্বাচিত ফাইল: {count}",
+    "showPassword": "পাসওয়ার্ড দেখান"
   }
 }

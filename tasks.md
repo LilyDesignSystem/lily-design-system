@@ -4447,6 +4447,10 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       English to Welsh and back while open, in Chromium, Firefox and WebKit: the same element stays open and modal, the
       focused control keeps focus under its new name, `lang` and the dialog's name follow, typed text and the caret
       survive, and nothing closes. Bite-checked with a `{#key}` remount.
+      Progress 2026-12-18: (B) and (C) for the Svelte props: date parts, search results, chosen files, the password toggle and
+      pagination, in all 64 packs (63 unreviewed drafts), with five helpers tested on the real components
+      (`components/label-pack-words.test.ts`). (D): the plain dictionary is in spec/label-packs. Left: (A), and worked examples
+      for Paraglide JS, Sveltia I18n and i18next, each run against the library before it is published.
 
 Clinical safety (DCB0129, DCB0160):
 

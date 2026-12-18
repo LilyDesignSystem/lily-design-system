@@ -322,6 +322,13 @@
     "close": "Sluiten",
     "charactersLeft": "Resterende tekens: {count}",
     "charactersOver": "Tekens boven de limiet: {count}",
-    "charactersUsed": "Tekens: {count}"
+    "charactersUsed": "Tekens: {count}",
+    "day": "Dag",
+    "month": "Maand",
+    "year": "Jaar",
+    "results": "Resultaten: {count}",
+    "noResults": "Geen resultaten",
+    "filesSelected": "Geselecteerde bestanden: {count}",
+    "showPassword": "Wachtwoord tonen"
   }
 }

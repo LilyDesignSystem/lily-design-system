@@ -669,3 +669,71 @@ export function characterCounterMessages(pack: LabelPack): {
                   : fillTemplate(charactersLeft, { count: numbers.format(remaining) }),
     };
 }
+
+/** `DateField`'s part names from a pack: `dayLabel` ("Day"), `monthLabel` and `yearLabel`. Its `label` and `order` stay the app's. */
+export function dateFieldMessages(pack: LabelPack): {
+    dayLabel?: string;
+    monthLabel?: string;
+    yearLabel?: string;
+} {
+    const words = formWords(pack);
+    const out: { dayLabel?: string; monthLabel?: string; yearLabel?: string } = {};
+    if (words.day) out.dayLabel = words.day;
+    if (words.month) out.monthLabel = words.month;
+    if (words.year) out.yearLabel = words.year;
+    return out;
+}
+
+/** A count after its words, "Results: 12", the number written in the pack's locale. */
+function countAfter(pack: LabelPack, template: string): (count: number) => string {
+    const numbers = numberFormat(pack.locale);
+    return (count) => fillTemplate(template, { count: numbers.format(count) });
+}
+
+/** `Combobox`'s search status from a pack: `resultsLabel` ("Results: 12") and `noResultsLabel` ("No results"). */
+export function comboboxMessages(pack: LabelPack): {
+    resultsLabel?: (count: number) => string;
+    noResultsLabel?: string;
+} {
+    const words = formWords(pack);
+    const out: { resultsLabel?: (count: number) => string; noResultsLabel?: string } = {};
+    if (words.results) out.resultsLabel = countAfter(pack, words.results);
+    if (words.noResults) out.noResultsLabel = words.noResults;
+    return out;
+}
+
+/** `FileUpload`'s status from a pack: `selectedLabel` ("Files selected: 3"). Its button's `label` stays the app's. */
+export function fileUploadMessages(pack: LabelPack): {
+    selectedLabel?: (count: number) => string;
+} {
+    const words = formWords(pack);
+    return words.filesSelected ? { selectedLabel: countAfter(pack, words.filesSelected) } : {};
+}
+
+/** `PasswordInputOrTextInputDiv`'s toggle name from a pack: `toggleLabel` ("Show password"); the button's pressed state says the rest. */
+export function passwordToggleMessages(pack: LabelPack): { toggleLabel?: string } {
+    const words = formWords(pack);
+    return words.showPassword ? { toggleLabel: words.showPassword } : {};
+}
+
+/**
+ * Pagination's words from a pack, the data grid's own: `label` for `PaginationNav` ("Pages"), and `previous` and
+ * `next` for the text of its links.
+ */
+export function paginationMessages(pack: LabelPack): {
+    label?: string;
+    previous?: string;
+    next?: string;
+} {
+    const grid = pack["data-grid"] ?? {};
+    const out: { label?: string; previous?: string; next?: string } = {};
+    for (const [key, name] of [
+        ["pagination", "label"],
+        ["previousPage", "previous"],
+        ["nextPage", "next"],
+    ] as const) {
+        const text = grid[key];
+        if (typeof text === "string" && text !== "") out[name] = text;
+    }
+    return out;
+}

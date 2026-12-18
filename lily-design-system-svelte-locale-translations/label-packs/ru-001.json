@@ -322,6 +322,13 @@
     "close": "Закрыть",
     "charactersLeft": "Осталось символов: {count}",
     "charactersOver": "Символов сверх лимита: {count}",
-    "charactersUsed": "Символов: {count}"
+    "charactersUsed": "Символов: {count}",
+    "day": "День",
+    "month": "Месяц",
+    "year": "Год",
+    "results": "Результатов: {count}",
+    "noResults": "Ничего не найдено",
+    "filesSelected": "Выбрано файлов: {count}",
+    "showPassword": "Показать пароль"
   }
 }

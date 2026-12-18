@@ -278,6 +278,13 @@
     "close": "Dùin",
     "charactersLeft": "Caractaran air fhàgail: {count}",
     "charactersOver": "Caractaran thar a’ chrìoch: {count}",
-    "charactersUsed": "Caractaran: {count}"
+    "charactersUsed": "Caractaran: {count}",
+    "day": "Latha",
+    "month": "Mìos",
+    "year": "Bliadhna",
+    "results": "Toraidhean: {count}",
+    "noResults": "Gun toraidhean",
+    "filesSelected": "Faidhlichean air an taghadh: {count}",
+    "showPassword": "Seall am facal-faire"
   }
 }

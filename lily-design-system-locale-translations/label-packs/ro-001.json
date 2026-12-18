@@ -322,6 +322,13 @@
     "close": "Închide",
     "charactersLeft": "Caractere rămase: {count}",
     "charactersOver": "Caractere peste limită: {count}",
-    "charactersUsed": "Caractere: {count}"
+    "charactersUsed": "Caractere: {count}",
+    "day": "Zi",
+    "month": "Lună",
+    "year": "An",
+    "results": "Rezultate: {count}",
+    "noResults": "Niciun rezultat",
+    "filesSelected": "Fișiere selectate: {count}",
+    "showPassword": "Afișează parola"
   }
 }

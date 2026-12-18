@@ -278,6 +278,13 @@
     "close": "Close",
     "charactersLeft": "Letters wey remain: {count}",
     "charactersOver": "Letters wey pass limit: {count}",
-    "charactersUsed": "Letters: {count}"
+    "charactersUsed": "Letters: {count}",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "results": "Wetin we find: {count}",
+    "noResults": "We no find anything",
+    "filesSelected": "Files wey you choose: {count}",
+    "showPassword": "Show password"
   }
 }

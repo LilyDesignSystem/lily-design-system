@@ -2,7 +2,12 @@
 import { describe, expect, it } from "vitest";
 import {
     characterCounterMessages,
+    comboboxMessages,
+    dateFieldMessages,
     fieldMessages,
+    fileUploadMessages,
+    paginationMessages,
+    passwordToggleMessages,
     recordEditorDialogMessages,
     recordEditorMessages,
     type LabelPack,
@@ -74,5 +79,64 @@ describe("characterCounterMessages", () => {
             forms: { charactersLeft: "Left: {count}" },
         } as unknown as LabelPack;
         expect(characterCounterMessages(pack)).toEqual({});
+    });
+});
+
+// The shared vocabulary of P86-T11: date parts, search results, files, the password toggle and pagination.
+describe("dateFieldMessages, comboboxMessages, fileUploadMessages, passwordToggleMessages, paginationMessages", () => {
+    it("read each language's words, with numbers in the pack's locale", () => {
+        expect(dateFieldMessages(cy as LabelPack)).toEqual({
+            dayLabel: "Diwrnod",
+            monthLabel: "Mis",
+            yearLabel: "Blwyddyn",
+        });
+        const english = comboboxMessages(en as LabelPack);
+        expect(english.noResultsLabel).toBe("No results");
+        expect(english.resultsLabel!(1)).toBe("Results: 1");
+        expect(english.resultsLabel!(1200)).toBe("Results: 1,200");
+        expect(fileUploadMessages(cy as LabelPack).selectedLabel!(2)).toBe(
+            "Ffeiliau a ddewiswyd: 2",
+        );
+        expect(passwordToggleMessages(en as LabelPack)).toEqual({ toggleLabel: "Show password" });
+        expect(paginationMessages(en as LabelPack)).toEqual({
+            label: "Pages",
+            previous: "Previous",
+            next: "Next",
+        });
+    });
+
+    it("leave out what the pack lacks", () => {
+        const bare = {
+            locale: "xx-001",
+            forms: { day: "Dag", year: "", noResults: "Nix" },
+            "data-grid": { nextPage: "Volgende" },
+        } as unknown as LabelPack;
+        expect(dateFieldMessages(bare)).toEqual({ dayLabel: "Dag" });
+        expect(comboboxMessages(bare)).toEqual({ noResultsLabel: "Nix" });
+        expect(dateFieldMessages({ ...bare, forms: { month: "Maand" } } as LabelPack)).toEqual({
+            monthLabel: "Maand",
+        });
+        expect(
+            comboboxMessages({ ...bare, forms: { results: "Hits: {count}" } } as LabelPack),
+        ).toEqual({
+            resultsLabel: expect.any(Function),
+        });
+        expect(fileUploadMessages(bare)).toEqual({});
+        expect(passwordToggleMessages(bare)).toEqual({});
+        expect(paginationMessages(bare)).toEqual({ next: "Volgende" });
+        expect(paginationMessages({ locale: "xx-001" } as unknown as LabelPack)).toEqual({});
+    });
+
+    it("every one of the 64 packs has them all, and a count is shown in full", () => {
+        for (const pack of Object.values(packs)) {
+            expect(Object.keys(dateFieldMessages(pack)), pack.locale).toHaveLength(3);
+            expect(Object.keys(paginationMessages(pack)), pack.locale).toHaveLength(3);
+            expect(passwordToggleMessages(pack).toggleLabel, pack.locale).toBeTruthy();
+            const { resultsLabel, noResultsLabel } = comboboxMessages(pack);
+            expect(noResultsLabel, pack.locale).toBeTruthy();
+            const seven = new Intl.NumberFormat(pack.locale).format(7);
+            expect(resultsLabel!(7), pack.locale).toContain(seven);
+            expect(fileUploadMessages(pack).selectedLabel!(7), pack.locale).toContain(seven);
+        }
     });
 });

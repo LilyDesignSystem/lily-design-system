@@ -322,6 +322,13 @@
     "close": "మూసివేయండి",
     "charactersLeft": "మిగిలిన అక్షరాలు: {count}",
     "charactersOver": "పరిమితికి మించిన అక్షరాలు: {count}",
-    "charactersUsed": "అక్షరాలు: {count}"
+    "charactersUsed": "అక్షరాలు: {count}",
+    "day": "రోజు",
+    "month": "నెల",
+    "year": "సంవత్సరం",
+    "results": "ఫలితాలు: {count}",
+    "noResults": "ఫలితాలు లేవు",
+    "filesSelected": "ఎంచుకున్న ఫైళ్లు: {count}",
+    "showPassword": "పాస్‌వర్డ్ చూపించు"
   }
 }

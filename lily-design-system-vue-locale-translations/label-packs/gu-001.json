@@ -322,6 +322,13 @@
     "close": "બંધ કરો",
     "charactersLeft": "બાકી અક્ષરો: {count}",
     "charactersOver": "મર્યાદા કરતાં વધુ અક્ષરો: {count}",
-    "charactersUsed": "અક્ષરો: {count}"
+    "charactersUsed": "અક્ષરો: {count}",
+    "day": "દિવસ",
+    "month": "મહિનો",
+    "year": "વર્ષ",
+    "results": "પરિણામો: {count}",
+    "noResults": "કોઈ પરિણામ નથી",
+    "filesSelected": "પસંદ કરેલી ફાઇલો: {count}",
+    "showPassword": "પાસવર્ડ બતાવો"
   }
 }

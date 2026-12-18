@@ -322,6 +322,13 @@
     "close": "关闭",
     "charactersLeft": "剩余字数：{count}",
     "charactersOver": "超出上限的字数：{count}",
-    "charactersUsed": "字数：{count}"
+    "charactersUsed": "字数：{count}",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "results": "结果数：{count}",
+    "noResults": "没有结果",
+    "filesSelected": "已选文件数：{count}",
+    "showPassword": "显示密码"
   }
 }

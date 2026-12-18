@@ -322,6 +322,13 @@
     "close": "बंद करा",
     "charactersLeft": "उरलेली अक्षरे: {count}",
     "charactersOver": "मर्यादेपेक्षा जास्त अक्षरे: {count}",
-    "charactersUsed": "अक्षरे: {count}"
+    "charactersUsed": "अक्षरे: {count}",
+    "day": "दिवस",
+    "month": "महिना",
+    "year": "वर्ष",
+    "results": "निकाल: {count}",
+    "noResults": "कोणतेही निकाल नाहीत",
+    "filesSelected": "निवडलेल्या फाइल: {count}",
+    "showPassword": "पासवर्ड दाखवा"
   }
 }

@@ -278,6 +278,13 @@
     "close": "ಮುಚ್ಚಿ",
     "charactersLeft": "ಉಳಿದ ಅಕ್ಷರಗಳು: {count}",
     "charactersOver": "ಮಿತಿಗಿಂತ ಹೆಚ್ಚಿನ ಅಕ್ಷರಗಳು: {count}",
-    "charactersUsed": "ಅಕ್ಷರಗಳು: {count}"
+    "charactersUsed": "ಅಕ್ಷರಗಳು: {count}",
+    "day": "ದಿನ",
+    "month": "ತಿಂಗಳು",
+    "year": "ವರ್ಷ",
+    "results": "ಫಲಿತಾಂಶಗಳು: {count}",
+    "noResults": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
+    "filesSelected": "ಆಯ್ಕೆ ಮಾಡಿದ ಫೈಲ್‌ಗಳು: {count}",
+    "showPassword": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ"
   }
 }

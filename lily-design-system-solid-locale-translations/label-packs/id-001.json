@@ -322,6 +322,13 @@
     "close": "Tutup",
     "charactersLeft": "Sisa karakter: {count}",
     "charactersOver": "Karakter melebihi batas: {count}",
-    "charactersUsed": "Karakter: {count}"
+    "charactersUsed": "Karakter: {count}",
+    "day": "Hari",
+    "month": "Bulan",
+    "year": "Tahun",
+    "results": "Hasil: {count}",
+    "noResults": "Tidak ada hasil",
+    "filesSelected": "File dipilih: {count}",
+    "showPassword": "Tampilkan kata sandi"
   }
 }

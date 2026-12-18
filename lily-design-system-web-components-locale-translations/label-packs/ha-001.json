@@ -322,6 +322,13 @@
     "close": "Rufe",
     "charactersLeft": "Haruffan da suka rage: {count}",
     "charactersOver": "Haruffan da suka wuce iyaka: {count}",
-    "charactersUsed": "Haruffa: {count}"
+    "charactersUsed": "Haruffa: {count}",
+    "day": "Rana",
+    "month": "Wata",
+    "year": "Shekara",
+    "results": "Sakamako: {count}",
+    "noResults": "Babu sakamako",
+    "filesSelected": "Fayilolin da aka zaɓa: {count}",
+    "showPassword": "Nuna kalmar sirri"
   }
 }

@@ -322,6 +322,13 @@
     "close": "Fermer",
     "charactersLeft": "Caractères restants : {count}",
     "charactersOver": "Caractères au-delà de la limite : {count}",
-    "charactersUsed": "Caractères : {count}"
+    "charactersUsed": "Caractères : {count}",
+    "day": "Jour",
+    "month": "Mois",
+    "year": "Année",
+    "results": "Résultats : {count}",
+    "noResults": "Aucun résultat",
+    "filesSelected": "Fichiers sélectionnés : {count}",
+    "showPassword": "Afficher le mot de passe"
   }
 }

@@ -278,6 +278,13 @@
     "close": "Lukk",
     "charactersLeft": "Tegn igjen: {count}",
     "charactersOver": "Tegn over grensen: {count}",
-    "charactersUsed": "Tegn: {count}"
+    "charactersUsed": "Tegn: {count}",
+    "day": "Dag",
+    "month": "Måned",
+    "year": "År",
+    "results": "Resultater: {count}",
+    "noResults": "Ingen resultater",
+    "filesSelected": "Valgte filer: {count}",
+    "showPassword": "Vis passord"
   }
 }

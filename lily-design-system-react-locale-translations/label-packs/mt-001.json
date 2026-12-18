@@ -322,6 +322,13 @@
     "close": "Agħlaq",
     "charactersLeft": "Karattri li fadal: {count}",
     "charactersOver": "Karattri ’l fuq mil-limitu: {count}",
-    "charactersUsed": "Karattri: {count}"
+    "charactersUsed": "Karattri: {count}",
+    "day": "Jum",
+    "month": "Xahar",
+    "year": "Sena",
+    "results": "Riżultati: {count}",
+    "noResults": "L-ebda riżultat",
+    "filesSelected": "Fajls magħżula: {count}",
+    "showPassword": "Uri l-password"
   }
 }

@@ -322,6 +322,13 @@
     "close": "Затваряне",
     "charactersLeft": "Оставащи знаци: {count}",
     "charactersOver": "Знаци над ограничението: {count}",
-    "charactersUsed": "Знаци: {count}"
+    "charactersUsed": "Знаци: {count}",
+    "day": "Ден",
+    "month": "Месец",
+    "year": "Година",
+    "results": "Резултати: {count}",
+    "noResults": "Няма резултати",
+    "filesSelected": "Избрани файлове: {count}",
+    "showPassword": "Показване на паролата"
   }
 }

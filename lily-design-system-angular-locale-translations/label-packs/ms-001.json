@@ -278,6 +278,13 @@
     "close": "Tutup",
     "charactersLeft": "Aksara yang tinggal: {count}",
     "charactersOver": "Aksara melebihi had: {count}",
-    "charactersUsed": "Aksara: {count}"
+    "charactersUsed": "Aksara: {count}",
+    "day": "Hari",
+    "month": "Bulan",
+    "year": "Tahun",
+    "results": "Hasil: {count}",
+    "noResults": "Tiada hasil",
+    "filesSelected": "Fail dipilih: {count}",
+    "showPassword": "Tunjukkan kata laluan"
   }
 }

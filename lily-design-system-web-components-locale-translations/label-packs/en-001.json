@@ -347,6 +347,13 @@
     "close": "Close",
     "charactersLeft": "Characters left: {count}",
     "charactersOver": "Characters over the limit: {count}",
-    "charactersUsed": "Characters: {count}"
+    "charactersUsed": "Characters: {count}",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "results": "Results: {count}",
+    "noResults": "No results",
+    "filesSelected": "Files selected: {count}",
+    "showPassword": "Show password"
   }
 }

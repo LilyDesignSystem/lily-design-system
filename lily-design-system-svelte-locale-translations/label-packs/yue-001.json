@@ -278,6 +278,13 @@
     "close": "關閉",
     "charactersLeft": "剩餘字數：{count}",
     "charactersOver": "超出上限嘅字數：{count}",
-    "charactersUsed": "字數：{count}"
+    "charactersUsed": "字數：{count}",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "results": "結果數：{count}",
+    "noResults": "冇結果",
+    "filesSelected": "已選檔案數：{count}",
+    "showPassword": "顯示密碼"
   }
 }

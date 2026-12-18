@@ -278,6 +278,13 @@
     "close": "Funga",
     "charactersLeft": "Herufi zilizobaki: {count}",
     "charactersOver": "Herufi zilizozidi kikomo: {count}",
-    "charactersUsed": "Herufi: {count}"
+    "charactersUsed": "Herufi: {count}",
+    "day": "Siku",
+    "month": "Mwezi",
+    "year": "Mwaka",
+    "results": "Matokeo: {count}",
+    "noResults": "Hakuna matokeo",
+    "filesSelected": "Faili zilizochaguliwa: {count}",
+    "showPassword": "Onyesha nenosiri"
   }
 }

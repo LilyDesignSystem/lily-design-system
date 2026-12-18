@@ -322,6 +322,13 @@
     "close": "Dún",
     "charactersLeft": "Carachtair fágtha: {count}",
     "charactersOver": "Carachtair thar an teorainn: {count}",
-    "charactersUsed": "Carachtair: {count}"
+    "charactersUsed": "Carachtair: {count}",
+    "day": "Lá",
+    "month": "Mí",
+    "year": "Bliain",
+    "results": "Torthaí: {count}",
+    "noResults": "Gan torthaí",
+    "filesSelected": "Comhaid roghnaithe: {count}",
+    "showPassword": "Taispeáin an pasfhocal"
   }
 }

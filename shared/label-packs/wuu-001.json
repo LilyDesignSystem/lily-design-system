@@ -278,6 +278,13 @@
     "close": "关脱",
     "charactersLeft": "剩落个字数：{count}",
     "charactersOver": "超出上限个字数：{count}",
-    "charactersUsed": "字数：{count}"
+    "charactersUsed": "字数：{count}",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "results": "结果数：{count}",
+    "noResults": "呒没结果",
+    "filesSelected": "选中个文件数：{count}",
+    "showPassword": "显示密码"
   }
 }

@@ -322,6 +322,13 @@
     "close": "Zavřít",
     "charactersLeft": "Zbývající znaky: {count}",
     "charactersOver": "Znaky nad limit: {count}",
-    "charactersUsed": "Znaky: {count}"
+    "charactersUsed": "Znaky: {count}",
+    "day": "Den",
+    "month": "Měsíc",
+    "year": "Rok",
+    "results": "Výsledky: {count}",
+    "noResults": "Žádné výsledky",
+    "filesSelected": "Vybrané soubory: {count}",
+    "showPassword": "Zobrazit heslo"
   }
 }

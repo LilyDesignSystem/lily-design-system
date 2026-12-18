@@ -322,6 +322,13 @@
     "close": "Tutup",
     "charactersLeft": "Karakter sing isih ana: {count}",
     "charactersOver": "Karakter ngluwihi wates: {count}",
-    "charactersUsed": "Karakter: {count}"
+    "charactersUsed": "Karakter: {count}",
+    "day": "Dina",
+    "month": "Sasi",
+    "year": "Taun",
+    "results": "Asil: {count}",
+    "noResults": "Ora ana asil",
+    "filesSelected": "Berkas sing dipilih: {count}",
+    "showPassword": "Tuduhake tembung sandhi"
   }
 }

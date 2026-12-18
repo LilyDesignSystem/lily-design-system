@@ -278,6 +278,13 @@
     "close": "បិទ",
     "charactersLeft": "តួអក្សរនៅសល់៖ {count}",
     "charactersOver": "តួអក្សរលើសកំណត់៖ {count}",
-    "charactersUsed": "តួអក្សរ៖ {count}"
+    "charactersUsed": "តួអក្សរ៖ {count}",
+    "day": "ថ្ងៃ",
+    "month": "ខែ",
+    "year": "ឆ្នាំ",
+    "results": "លទ្ធផល៖ {count}",
+    "noResults": "គ្មានលទ្ធផល",
+    "filesSelected": "ឯកសារដែលបានជ្រើស៖ {count}",
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់"
   }
 }

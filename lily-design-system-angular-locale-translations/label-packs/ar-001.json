@@ -322,6 +322,13 @@
     "close": "إغلاق",
     "charactersLeft": "الأحرف المتبقية: {count}",
     "charactersOver": "الأحرف الزائدة عن الحد: {count}",
-    "charactersUsed": "الأحرف: {count}"
+    "charactersUsed": "الأحرف: {count}",
+    "day": "اليوم",
+    "month": "الشهر",
+    "year": "السنة",
+    "results": "النتائج: {count}",
+    "noResults": "لا توجد نتائج",
+    "filesSelected": "الملفات المحددة: {count}",
+    "showPassword": "إظهار كلمة المرور"
   }
 }

@@ -322,6 +322,13 @@
     "close": "Zapri",
     "charactersLeft": "Preostali znaki: {count}",
     "charactersOver": "Znaki čez omejitev: {count}",
-    "charactersUsed": "Znaki: {count}"
+    "charactersUsed": "Znaki: {count}",
+    "day": "Dan",
+    "month": "Mesec",
+    "year": "Leto",
+    "results": "Rezultati: {count}",
+    "noResults": "Ni rezultatov",
+    "filesSelected": "Izbrane datoteke: {count}",
+    "showPassword": "Pokaži geslo"
   }
 }

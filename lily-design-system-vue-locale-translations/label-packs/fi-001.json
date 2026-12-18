@@ -322,6 +322,13 @@
     "close": "Sulje",
     "charactersLeft": "Merkkejä jäljellä: {count}",
     "charactersOver": "Merkkejä yli rajan: {count}",
-    "charactersUsed": "Merkkejä: {count}"
+    "charactersUsed": "Merkkejä: {count}",
+    "day": "Päivä",
+    "month": "Kuukausi",
+    "year": "Vuosi",
+    "results": "Tuloksia: {count}",
+    "noResults": "Ei tuloksia",
+    "filesSelected": "Valittuja tiedostoja: {count}",
+    "showPassword": "Näytä salasana"
   }
 }

@@ -322,6 +322,13 @@
     "close": "閉じる",
     "charactersLeft": "残りの文字数：{count}",
     "charactersOver": "上限を超えた文字数：{count}",
-    "charactersUsed": "文字数：{count}"
+    "charactersUsed": "文字数：{count}",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "results": "結果の件数：{count}",
+    "noResults": "結果はありません",
+    "filesSelected": "選択したファイル数：{count}",
+    "showPassword": "パスワードを表示"
   }
 }

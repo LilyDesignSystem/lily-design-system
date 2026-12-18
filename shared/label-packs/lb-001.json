@@ -278,6 +278,13 @@
     "close": "Zoumaachen",
     "charactersLeft": "Verbleiwend Zeechen: {count}",
     "charactersOver": "Zeechen iwwer der Limit: {count}",
-    "charactersUsed": "Zeechen: {count}"
+    "charactersUsed": "Zeechen: {count}",
+    "day": "Dag",
+    "month": "Mount",
+    "year": "Joer",
+    "results": "Resultater: {count}",
+    "noResults": "Keng Resultater",
+    "filesSelected": "Ausgewielt Dateien: {count}",
+    "showPassword": "Passwuert weisen"
   }
 }

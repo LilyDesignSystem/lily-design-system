@@ -322,6 +322,13 @@
     "close": "Aizvērt",
     "charactersLeft": "Atlikušās rakstzīmes: {count}",
     "charactersOver": "Rakstzīmes virs ierobežojuma: {count}",
-    "charactersUsed": "Rakstzīmes: {count}"
+    "charactersUsed": "Rakstzīmes: {count}",
+    "day": "Diena",
+    "month": "Mēnesis",
+    "year": "Gads",
+    "results": "Rezultāti: {count}",
+    "noResults": "Nav rezultātu",
+    "filesSelected": "Atlasītie faili: {count}",
+    "showPassword": "Rādīt paroli"
   }
 }

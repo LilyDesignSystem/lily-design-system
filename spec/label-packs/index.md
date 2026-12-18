@@ -152,6 +152,56 @@ The components still ship no default. An app opts in by spreading a helper:
 prop set after the spread wins and a missing word falls back to the app's own. `TimeoutDialog` has no helper: its only text
 prop is `label`, and its countdown is the app's.
 
+Seven more words since 2026-12-18 (tasks.md P86-T11), in all 64 packs, unreviewed drafts except English:
+
+| Helper                         | Component                         | Props                                                            |
+| ------------------------------ | --------------------------------- | ---------------------------------------------------------------- |
+| `dateFieldMessages(pack)`      | `DateField`                       | `dayLabel`, `monthLabel`, `yearLabel`                            |
+| `comboboxMessages(pack)`       | `Combobox`                        | `resultsLabel(count)` ("Results: 12"), `noResultsLabel`          |
+| `fileUploadMessages(pack)`     | `FileUpload`                      | `selectedLabel(count)` ("Files selected: 3")                     |
+| `passwordToggleMessages(pack)` | `PasswordInputOrTextInputDiv`     | `toggleLabel` ("Show password"; the pressed state says the rest) |
+| `paginationMessages(pack)`     | `PaginationNav`, `PaginationLink` | `label`, and `previous` and `next` for the links' text           |
+
+The pagination words are the data grid's own. The date parts are in the packs, not read from `Intl.DisplayNames`, because it
+answers in English for Cornish and Bhojpuri and has nothing for Scots or Wu Chinese. Names an app must choose itself (the
+date's legend, the upload button, the search field) have no helper. The helpers are in the TypeScript packages; the .NET,
+Kotlin and Swift loaders carry the words but have no helper for them yet.
+
+## With a translation library
+
+Lily depends on no translation engine, and an app may use any. A component takes finished text or a function of a count, so a
+plain dictionary is enough:
+
+```ts
+const words = {
+  en: {
+    email: "Email",
+    choose: "Choose files",
+    files: (n: number) => (n === 1 ? "1 file chosen" : `${n} files chosen`),
+  },
+  cy: {
+    email: "E-bost",
+    choose: "Dewis ffeiliau",
+    files: (n: number) => `Ffeiliau a ddewiswyd: ${n}`,
+  },
+};
+```
+
+```svelte
+<Field
+  {...fieldMessages(pack)}
+  label={words[lang].email}>…</Field
+>
+<FileUpload
+  label={words[lang].choose}
+  {...fileUploadMessages(pack)}
+  selectedLabel={words[lang].files}
+/>
+```
+
+Spread the pack first and put the app's own words after it: the later prop wins. The app's words name its own things; the
+pack supplies the words every form repeats.
+
 ## Locales
 
 `ar bg bh bn cs cy da de el en es et eu fa fi fr ga gu ha hi hr hu id it ja jv ko lt lv mr mt nl pa pl pt ro ru sk sl sv ta te tr ur vi zh`,

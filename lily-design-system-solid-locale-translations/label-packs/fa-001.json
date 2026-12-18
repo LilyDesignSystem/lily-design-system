@@ -322,6 +322,13 @@
     "close": "بستن",
     "charactersLeft": "نویسه‌های باقی‌مانده: {count}",
     "charactersOver": "نویسه‌های بیش از حد: {count}",
-    "charactersUsed": "نویسه‌ها: {count}"
+    "charactersUsed": "نویسه‌ها: {count}",
+    "day": "روز",
+    "month": "ماه",
+    "year": "سال",
+    "results": "نتایج: {count}",
+    "noResults": "نتیجه‌ای یافت نشد",
+    "filesSelected": "پرونده‌های انتخاب‌شده: {count}",
+    "showPassword": "نمایش گذرواژه"
   }
 }

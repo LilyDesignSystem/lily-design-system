@@ -322,6 +322,13 @@
     "close": "Κλείσιμο",
     "charactersLeft": "Χαρακτήρες που απομένουν: {count}",
     "charactersOver": "Χαρακτήρες πάνω από το όριο: {count}",
-    "charactersUsed": "Χαρακτήρες: {count}"
+    "charactersUsed": "Χαρακτήρες: {count}",
+    "day": "Ημέρα",
+    "month": "Μήνας",
+    "year": "Έτος",
+    "results": "Αποτελέσματα: {count}",
+    "noResults": "Κανένα αποτέλεσμα",
+    "filesSelected": "Επιλεγμένα αρχεία: {count}",
+    "showPassword": "Εμφάνιση κωδικού πρόσβασης"
   }
 }

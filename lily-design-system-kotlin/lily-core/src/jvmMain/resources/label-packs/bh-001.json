@@ -323,6 +323,13 @@
     "close": "बंद करीं",
     "charactersLeft": "बाकी अक्षर: {count}",
     "charactersOver": "सीमा से अधिक अक्षर: {count}",
-    "charactersUsed": "अक्षर: {count}"
+    "charactersUsed": "अक्षर: {count}",
+    "day": "दिन",
+    "month": "महीना",
+    "year": "साल",
+    "results": "नतीजा: {count}",
+    "noResults": "कवनो नतीजा नइखे",
+    "filesSelected": "चुनल फाइल: {count}",
+    "showPassword": "पासवर्ड देखाईं"
   }
 }

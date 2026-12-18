@@ -278,6 +278,13 @@
     "close": "Isara",
     "charactersLeft": "Natitirang character: {count}",
     "charactersOver": "Mga character na lampas sa limitasyon: {count}",
-    "charactersUsed": "Mga character: {count}"
+    "charactersUsed": "Mga character: {count}",
+    "day": "Araw",
+    "month": "Buwan",
+    "year": "Taon",
+    "results": "Mga resulta: {count}",
+    "noResults": "Walang resulta",
+    "filesSelected": "Mga napiling file: {count}",
+    "showPassword": "Ipakita ang password"
   }
 }

@@ -322,6 +322,13 @@
     "close": "बंद करें",
     "charactersLeft": "शेष वर्ण: {count}",
     "charactersOver": "सीमा से अधिक वर्ण: {count}",
-    "charactersUsed": "वर्ण: {count}"
+    "charactersUsed": "वर्ण: {count}",
+    "day": "दिन",
+    "month": "महीना",
+    "year": "वर्ष",
+    "results": "परिणाम: {count}",
+    "noResults": "कोई परिणाम नहीं",
+    "filesSelected": "चुनी गई फ़ाइलें: {count}",
+    "showPassword": "पासवर्ड दिखाएँ"
   }
 }

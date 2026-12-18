@@ -322,6 +322,13 @@
     "close": "மூடு",
     "charactersLeft": "மீதமுள்ள எழுத்துகள்: {count}",
     "charactersOver": "வரம்பை மீறிய எழுத்துகள்: {count}",
-    "charactersUsed": "எழுத்துகள்: {count}"
+    "charactersUsed": "எழுத்துகள்: {count}",
+    "day": "நாள்",
+    "month": "மாதம்",
+    "year": "ஆண்டு",
+    "results": "முடிவுகள்: {count}",
+    "noResults": "முடிவுகள் இல்லை",
+    "filesSelected": "தேர்ந்தெடுத்த கோப்புகள்: {count}",
+    "showPassword": "கடவுச்சொல்லைக் காட்டு"
   }
 }

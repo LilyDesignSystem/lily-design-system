@@ -278,6 +278,13 @@
     "close": "סגירה",
     "charactersLeft": "תווים שנותרו: {count}",
     "charactersOver": "תווים מעבר למגבלה: {count}",
-    "charactersUsed": "תווים: {count}"
+    "charactersUsed": "תווים: {count}",
+    "day": "יום",
+    "month": "חודש",
+    "year": "שנה",
+    "results": "תוצאות: {count}",
+    "noResults": "אין תוצאות",
+    "filesSelected": "קבצים שנבחרו: {count}",
+    "showPassword": "הצגת הסיסמה"
   }
 }

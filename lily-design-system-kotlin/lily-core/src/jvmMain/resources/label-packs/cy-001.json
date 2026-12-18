@@ -357,6 +357,13 @@
     "close": "Cau",
     "charactersLeft": "Nodau ar ôl: {count}",
     "charactersOver": "Nodau dros y terfyn: {count}",
-    "charactersUsed": "Nodau: {count}"
+    "charactersUsed": "Nodau: {count}",
+    "day": "Diwrnod",
+    "month": "Mis",
+    "year": "Blwyddyn",
+    "results": "Canlyniadau: {count}",
+    "noResults": "Dim canlyniadau",
+    "filesSelected": "Ffeiliau a ddewiswyd: {count}",
+    "showPassword": "Dangos y cyfrinair"
   }
 }

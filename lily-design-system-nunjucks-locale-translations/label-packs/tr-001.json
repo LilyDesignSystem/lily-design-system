@@ -322,6 +322,13 @@
     "close": "Kapat",
     "charactersLeft": "Kalan karakter: {count}",
     "charactersOver": "Sınırı aşan karakter: {count}",
-    "charactersUsed": "Karakter: {count}"
+    "charactersUsed": "Karakter: {count}",
+    "day": "Gün",
+    "month": "Ay",
+    "year": "Yıl",
+    "results": "Sonuçlar: {count}",
+    "noResults": "Sonuç yok",
+    "filesSelected": "Seçilen dosyalar: {count}",
+    "showPassword": "Parolayı göster"
   }
 }

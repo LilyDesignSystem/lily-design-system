@@ -166,6 +166,16 @@ describe("plural forms (tasks.md P87-T13)", () => {
             own("en-001", { "kanban-board": { cardCount: "Cards: {count}" } }),
         ).not.toHaveProperty("pluralCategories");
     });
+
+    it("leave a message chosen by a value, not a count, as the pack wrote it", () => {
+        const bySize = { few: "{count} chosen", lots: "Many chosen" };
+        const { macro } = nunjucksLabelsFor("data-grid", {
+            locale: "xx-001",
+            reviewed: false,
+            "data-grid": { selectionAnnouncement: bySize },
+        });
+        expect(macro.selectionAnnouncement).toEqual(bySize);
+    });
 });
 
 describe("a sparse pack", () => {

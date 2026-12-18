@@ -278,6 +278,13 @@
     "close": "Закрити",
     "charactersLeft": "Залишилося символів: {count}",
     "charactersOver": "Символів понад ліміт: {count}",
-    "charactersUsed": "Символів: {count}"
+    "charactersUsed": "Символів: {count}",
+    "day": "День",
+    "month": "Місяць",
+    "year": "Рік",
+    "results": "Результатів: {count}",
+    "noResults": "Нічого не знайдено",
+    "filesSelected": "Вибрано файлів: {count}",
+    "showPassword": "Показати пароль"
   }
 }
