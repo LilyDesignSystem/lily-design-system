@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** example: the `RecordTable` composition takes row actions and details; an open row stays open, and focus stays on the same button, as the table becomes cards (P85-T12).
 - **Added:** recipes: a [toast that goes by itself only when nobody is reading it](recipes/toast/dismissible-with-a-timer.html) and a [folded rail that scrolls](recipes/rail-nav/scrolling-sidebar.html); and how to use the Svelte record editor in a dialog of your own (P85-T12).
 - **Added:** docs: [a Lily theme's colours in your own variables](docs/patterns/palette/index.md), for an app that switches light and dark with its own class (P85-T18).
 - **Fixed:** in Svelte, closing a confirmation and the form beneath it at once gives focus back to the button that opened the form (P85-T18). **Added:** recipes for a long form in a dialog with a confirmation, for settling conflicts one by one, and for stopping the page behind a modal from scrolling.

@@ -4215,14 +4215,16 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,
       tested by computed colours.
-- [ ] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
+- [x] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
       editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
       tooltips in a scrolling sidebar.
       Done 2026-12-18 in Svelte and HTML: `toast/dismissible-with-a-timer`, `rail-nav/scrolling-sidebar`, and "In a dialog of
       your own" in the Svelte record editor's docs, each with a browser test. Earlier recipes cover joined buttons
       (`button-group/joined-pressed-buttons`), card-list loading (`skeleton/loading-list`) and directory rows
-      (`table/narrow-cards`, `expander/expandable-rows`). Left: a row kept expanded while the table becomes cards, and the
-      record editor section in the other five packages.
+      (`table/narrow-cards`, `expander/expandable-rows`). The other five record editors have the
+      section too (their examples are checked against each Dialog's props, not run). `RecordTable` in the SvelteKit examples
+      now takes row actions and details: one set of buttons, open rows kept by id, and focus kept on the same control, tested
+      in three browsers.
 - [x] P85-T14 Accept part of a saved draft [39] (2026-12-15): `draft.accept(values)` moves the baseline and opening value
       of the given fields and clears their errors; a retry after one addition saved and one removal failed sends only
       the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.

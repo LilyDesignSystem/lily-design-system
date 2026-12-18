@@ -21,7 +21,10 @@
     //   so it follows the reader's font size), and the cards below that, like a container query. Before it has
     //   measured (server rendering, no script) it renders the cards, the narrow layout, which never scrolls sideways.
     //   With `view` set, nothing is observed.
-    // - Focus survives the change: a focused link in one form moves to the same row's link in the other.
+    // - Focus survives the change: a focused link, button or field in one form moves to the same one in the other.
+    // - With `actions` and `details`, each row has one set of buttons, after its values in both forms. An open row's details
+    //   are the next table row, or the end of the card. Open rows are kept by id, so a row stays open across the change.
+    //   The details are drawn again in the new form: keep what is typed in them in your own state.
     // - data-view on the wrapper says which form is shown, for the consumer's CSS.
     // - The first column is each row's header (th scope="row"), and in a card its heading: with href, a link, so the row
     //   and its card lead to the same place.
@@ -35,7 +38,9 @@
     import TableTH from "#lib/components/TableTH/TableTH.svelte";
     import TableTD from "#lib/components/TableTD/TableTD.svelte";
 
-    import { tick } from "svelte";
+    import Button from "#lib/components/Button/Button.svelte";
+
+    import { tick, type Snippet } from "svelte";
 
     let {
         label,
@@ -43,6 +48,11 @@
         rows,
         view = undefined,
         tableFrom = 40,
+        actionsLabel = undefined,
+        actions = undefined,
+        detailsButton = undefined,
+        details = undefined,
+        expanded = $bindable([]),
     }: {
         /** Names the table and the card list. */
         label: string;
@@ -53,9 +63,25 @@
         view?: "table" | "cards";
         /** With no view: the inline size, in rem, from which the table is shown. */
         tableFrom?: number;
+        /** Heading of the column of buttons, in the table form. Needed with actions or details. */
+        actionsLabel?: string;
+        /** A row's own buttons. Name each for its row: "Edit Cancer services". */
+        actions?: Snippet<[RecordRow]>;
+        /** The words of the button that opens a row's details, named for its row. Needed with details. */
+        detailsButton?: Snippet<[RecordRow]>;
+        /** What an open row shows. */
+        details?: Snippet<[RecordRow]>;
+        /** The ids of the open rows. Bindable. */
+        expanded?: string[];
     } = $props();
 
+    const uid = $props.id();
     const [first, ...rest] = $derived(columns);
+    const hasButtons = $derived(!!actions || !!details);
+    const toggle = (id: string) =>
+        (expanded = expanded.includes(id)
+            ? expanded.filter((each) => each !== id)
+            : [...expanded, id]);
 
     let measured: "table" | "cards" | undefined = $state(undefined);
     const shown = $derived(view ?? measured ?? "cards");
@@ -75,34 +101,49 @@
         return () => observer.disconnect();
     }
 
-    // Keep focus on the same row when the form changes: note the focused row before the change, then focus its link,
-    // or the row's first focusable element, in the new form.
+    // Keep focus on the same control when the form changes. Both forms draw a row's link, buttons and details in one order,
+    // so note the row and which of its controls has focus before the change, then focus that one in the new form.
     let wrapper: HTMLElement | undefined = $state(undefined);
-    let focusedRow: string | undefined;
+    let focused: { row: string; at: number } | undefined;
+    const controls = (row: string) =>
+        [...wrapper!.querySelectorAll<HTMLElement>("[data-row]")]
+            .filter((el) => el.dataset.row === row)
+            .flatMap((el) => [
+                ...el.querySelectorAll<HTMLElement>(
+                    "a[href], button, input, select, textarea, [tabindex]",
+                ),
+            ]);
     $effect.pre(() => {
         void shown;
         const active = document.activeElement;
-        focusedRow =
-            wrapper && active && wrapper.contains(active)
-                ? (active.closest<HTMLElement>("[data-row]")?.dataset.row ?? undefined)
-                : undefined;
+        const row = wrapper?.contains(active)
+            ? active?.closest<HTMLElement>("[data-row]")?.dataset.row
+            : undefined;
+        focused = row ? { row, at: controls(row).indexOf(active as HTMLElement) } : undefined;
     });
     $effect(() => {
         void shown;
-        const row = focusedRow;
-        if (!row || !wrapper) return;
-        focusedRow = undefined;
+        const was = focused;
+        if (!was || !wrapper) return;
+        focused = undefined;
         tick().then(() => {
             if (!wrapper || wrapper.contains(document.activeElement)) return;
-            const target = [...wrapper.querySelectorAll<HTMLElement>("[data-row]")]
-                .find((el) => el.dataset.row === row)
-                ?.querySelector<HTMLElement>(
-                    "a[href], button, input, select, textarea, [tabindex]",
-                );
-            target?.focus();
+            const now = controls(was.row);
+            (now[was.at] ?? now[0])?.focus();
         });
     });
 </script>
+
+{#snippet buttons(row: RecordRow, at: number)}
+    {#if details}
+        <Button
+            aria-expanded={expanded.includes(row.id)}
+            aria-controls={expanded.includes(row.id) ? `${uid}-${at}` : undefined}
+            onclick={() => toggle(row.id)}>{@render detailsButton?.(row)}</Button
+        >
+    {/if}
+    {@render actions?.(row)}
+{/snippet}
 
 <div
     class="record-table"
@@ -117,10 +158,11 @@
                     {#each columns as column (column.key)}
                         <TableTH scope="col">{column.label}</TableTH>
                     {/each}
+                    {#if hasButtons}<TableTH scope="col">{actionsLabel}</TableTH>{/if}
                 </TableRow>
             </TableHead>
             <TableBody>
-                {#each rows as row (row.id)}
+                {#each rows as row, at (row.id)}
                     <TableRow data-row={row.id}>
                         <TableTH scope="row">
                             {#if row.href}<a href={row.href}>{row.cells[first.key]}</a>{:else}{row
@@ -129,7 +171,21 @@
                         {#each rest as column (column.key)}
                             <TableTD>{row.cells[column.key]}</TableTD>
                         {/each}
+                        {#if hasButtons}
+                            <TableTD
+                                ><div class="record-table-buttons">
+                                    {@render buttons(row, at)}
+                                </div></TableTD
+                            >
+                        {/if}
                     </TableRow>
+                    {#if details && expanded.includes(row.id)}
+                        <TableRow data-row={row.id}>
+                            <TableTD colspan={columns.length + 1}
+                                ><div id="{uid}-{at}">{@render details(row)}</div></TableTD
+                            >
+                        </TableRow>
+                    {/if}
                 {/each}
             </TableBody>
         </Table>
@@ -138,7 +194,7 @@
             class="record-table-cards"
             aria-label={label}
         >
-            {#each rows as row (row.id)}
+            {#each rows as row, at (row.id)}
                 <li
                     class="record-table-card"
                     data-row={row.id}
@@ -155,6 +211,12 @@
                             </div>
                         {/each}
                     </dl>
+                    {#if hasButtons}
+                        <div class="record-table-buttons">{@render buttons(row, at)}</div>
+                    {/if}
+                    {#if details && expanded.includes(row.id)}
+                        <div id="{uid}-{at}">{@render details(row)}</div>
+                    {/if}
                 </li>
             {/each}
         </ul>

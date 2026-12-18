@@ -4,7 +4,7 @@
     // - LoadingList: Skeleton placeholders in the caller's columns and count, EmptyState with the caller's action, the
     //   loaded cards, and one status message for the whole list.
     // - A single-link card (Card with wholeCardLink) beside an item whose actions keep their own targets.
-    // - RecordTable: a table row and its narrow card.
+    // - RecordTable: a table row and its narrow card, then the same with row actions and details that open (P85-T12).
     // e2e/lists-and-loading.spec.ts checks it.
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
@@ -49,6 +49,7 @@
         `${n} ${plural.select(n) === "one" ? "roadmap" : "roadmaps"} loaded.`;
 
     let acted = $state("");
+    let expanded = $state<string[]>([]);
     const columns: RecordColumn[] = [
         { key: "title", label: "Roadmap" },
         { key: "lead", label: "Lead" },
@@ -192,4 +193,28 @@
         {columns}
         {rows}
     />
+
+    <h2>Rows with actions and details</h2>
+    <RecordTable
+        label="Roadmap work"
+        {columns}
+        {rows}
+        actionsLabel="Actions"
+        bind:expanded
+    >
+        {#snippet detailsButton(row)}Details<ScreenReaderSpan
+                >{"\u00a0"}of {row.cells.title}</ScreenReaderSpan
+            >{/snippet}
+        {#snippet actions(row)}
+            <Button onclick={() => (acted = `edit ${row.id}`)}
+                >Edit<ScreenReaderSpan>{"\u00a0"}{row.cells.title}</ScreenReaderSpan></Button
+            >
+        {/snippet}
+        {#snippet details(row)}
+            <p>
+                {row.cells.title} has {row.cells.items} items.
+                <a href="{row.href}-items">See the items</a>
+            </p>
+        {/snippet}
+    </RecordTable>
 </main>

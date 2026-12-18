@@ -189,3 +189,11 @@
 .record-table-card h3 {
   margin-block: 0 var(--lily-space-sm);
 }
+.record-table-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-sm);
+}
+.record-table-card > .record-table-buttons {
+  margin-block-start: var(--lily-space-sm);
+}

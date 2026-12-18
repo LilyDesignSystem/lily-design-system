@@ -301,6 +301,57 @@ Projected content goes after the fields. Methods, through a template variable or
 - An error of the form as a whole has no field here: show the result's `formErrors` in your own form, and focus it.
 - A field that none of them draws is still validated, so its error would be seen by nobody: draw them all.
 
+## In a dialog of your own
+
+`RecordEditorDialog` is a convenience. `RecordEditor` works as well in the dialog your app already has, such as the `Dialog` of
+`@lilydesignsystem/angular-headless`:
+
+```html
+<lily-dialog
+  [(open)]="open"
+  [dismissible]="!pending()"
+  label="Edit contact details"
+>
+  <h2>Edit contact details</h2>
+  @if (draft(); as d) {
+  <lily-record-editor
+    [draft]="d"
+    label="Contact details"
+    confirmLabel="Save"
+    cancelLabel="Cancel"
+    [confirmWith]="save"
+    [(pending)]="pending"
+    (cancelled)="open.set(false)"
+  />
+  }
+</lily-dialog>
+```
+
+```ts
+readonly open = signal(false);
+readonly pending = signal(false);
+readonly draft = signal<RecordDraft<Key> | undefined>(undefined);
+
+edit() {
+  this.draft.set(createRecordDraft(fields, this.record())); // a fresh draft on each opening
+  this.open.set(true);
+}
+
+readonly save = async ({ patch }: { patch: object }) => {
+  const formErrors = await this.send(patch); // your words, if it could not be saved
+  if (formErrors) return { formErrors };
+  this.open.set(false);
+  return undefined;
+};
+```
+
+- **Closing is the dialog's job.** The editor handles no Escape. Close on `cancelled`, and hold the dialog open while the save is
+  pending, or an Escape hides a save that may still fail.
+- **Focus.** The dialog must move focus to the first field on opening and give it back to the opener on closing. Lily's does.
+- **Warnings go inside the dialog, or in a modal of their own.** A modal is drawn above the whole page, and the page behind it
+  cannot be used. A message your app puts at the end of `<body>`, as many toast and portal libraries do, is under the dialog
+  whatever its `z-index`. For a failed save, return `formErrors`: the editor shows them in the form and moves focus there.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated

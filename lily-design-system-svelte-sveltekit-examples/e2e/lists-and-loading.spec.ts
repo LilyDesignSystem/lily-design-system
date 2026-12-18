@@ -95,7 +95,7 @@ test("a table row on a wide screen is a card on a narrow one", async ({ page }) 
     await expect(table).toBeVisible();
     await expect(cards).toHaveCount(0);
     // One form in the DOM, not two with one hidden by CSS (tasks.md P96-T36).
-    const wrapper = page.locator(".record-table");
+    const wrapper = page.locator(".record-table").first();
     await expect(wrapper).toHaveAttribute("data-view", "table");
     await expect(wrapper.locator(".record-table-cards")).toHaveCount(0);
     const row = table.getByRole("row").filter({ hasText: "Cancer services" });
@@ -126,7 +126,7 @@ test("with every stylesheet off, each record is shown once, and a focused link k
     await page.evaluate(() => {
         for (const sheet of document.styleSheets) sheet.disabled = true;
     });
-    const wrapper = page.locator(".record-table");
+    const wrapper = page.locator(".record-table").first();
     await expect(wrapper.getByText("Cancer services", { exact: true })).toHaveCount(1);
     await wrapper.getByRole("link", { name: "Cardiac care" }).focus();
     await page.setViewportSize({ width: 320, height: 900 });
@@ -135,4 +135,47 @@ test("with every stylesheet off, each record is shown once, and a focused link k
     await expect(
         wrapper.locator(".record-table-card").getByRole("link", { name: "Cardiac care" }),
     ).toBeFocused();
+});
+
+test("an open row stays open, and focus stays on the same button, as the table becomes cards and back (P85-T12)", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page);
+    const table = page.getByRole("table", { name: "Roadmap work" });
+    const cards = page.getByRole("list", { name: "Roadmap work" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const details = page.getByText("Cardiac care has 9 items.");
+
+    await expect(details).toHaveCount(0);
+    await expect(button("Details of Cardiac care")).toHaveAttribute("aria-expanded", "false");
+    await button("Details of Cardiac care").press("Enter");
+    await expect(button("Details of Cardiac care")).toHaveAttribute("aria-expanded", "true");
+    await expect(details).toBeVisible();
+    const shown = await button("Details of Cardiac care").getAttribute("aria-controls");
+    await expect(page.locator(`[id="${shown}"]`)).toContainText("Cardiac care has 9 items.");
+    // The details are the next row, across the whole table.
+    await expect(table.getByRole("row").nth(3)).toContainText("Cardiac care has 9 items.");
+
+    await button("Edit Cardiac care").focus();
+    await page.setViewportSize({ width: 320, height: 900 });
+    await expect(table).toHaveCount(0);
+    const card = cards.getByRole("listitem").filter({ hasText: "Cardiac care" });
+    await expect(card).toContainText("Cardiac care has 9 items.");
+    await expect(button("Details of Cardiac care")).toHaveAttribute("aria-expanded", "true");
+    await expect(button("Details of Cancer services")).toHaveAttribute("aria-expanded", "false");
+    // One set of buttons, and focus on the same one.
+    await expect(button("Edit Cardiac care")).toHaveCount(1);
+    await expect(button("Edit Cardiac care")).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        320,
+    );
+
+    // From inside the details too.
+    const link = card.getByRole("link", { name: "See the items" });
+    await link.focus();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(table.getByRole("link", { name: "See the items" })).toBeFocused();
+    await button("Details of Cardiac care").press("Enter");
+    await expect(details).toHaveCount(0);
 });

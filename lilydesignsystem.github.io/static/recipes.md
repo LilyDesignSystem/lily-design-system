@@ -3919,7 +3919,9 @@ Uses [table](https://lilydesignsystem.com/components/table/), [table-head](https
 <!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker's "Lists and loading"). Both forms are
      shown here, one after the other; render one, never both, so a page without your stylesheet, a reader mode or a
      search engine meets each record once. Choose by the space the list is given (a ResizeObserver on its wrapper, the
-     table from about 40rem), or let the caller choose, and keep a focused row's link focused across the change.
+     table from about 40rem), or let the caller choose, and keep the focused control focused across the change. Row buttons go
+     after the values, in a last column and at the end of the card, one set only. A row that opens shows its details in the next
+     table row, in one cell across every column, or at the end of the card; keep the open rows by id, so they stay open.
      Restyling one table with display: block loses its table semantics in some browsers, so the table stays a table. The first column is each row's header (th scope="row") and each card's heading, with the same link; in a card
      each value keeps its column's name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
      nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. -->
