@@ -3,10 +3,13 @@
 // once, when it settles, the option nearest the middle, and never reports each option it passes. The consumer's CSS here is
 // the usual wheel look: a fixed height, scroll snapping to the centre, and padding so the first and last can reach it.
 // Firefox fires scrollend after each notch and each trackpad step; before P96-T56 the picker reported every hour it passed.
+// A pause longer than the settle time is a rest, and the picker rightly chooses there, so the tests count the pauses the page
+// really saw: on a busy machine the notches can arrive far apart (tasks.md P96-T72).
 // The engines scale a wheel event's delta differently, so the tests check direction and once-only, never a distance.
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, expect, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
+import { WHEEL_SCROLL_SETTLE_MS } from "../components/WheelPicker/wheel-picker";
 import WheelPicker from "../components/WheelPicker/WheelPicker.svelte";
 
 const css = `
@@ -26,6 +29,12 @@ afterEach(() => {
     style?.remove();
 });
 
+/** When the wheel moved: the time of each wheel, scroll and scrollend event. */
+let moved: number[] = [];
+/** How often the wheel came to rest: once at the end, and once for each pause as long as the settle time (less timer jitter). */
+const rests = () =>
+    1 + moved.slice(1).filter((at, i) => at - moved[i] >= WHEEL_SCROLL_SETTLE_MS - 10).length;
+
 const options = Array.from({ length: 24 }, (_, hour) => ({
     value: String(hour).padStart(2, "0"),
     label: String(hour).padStart(2, "0"),
@@ -43,7 +52,11 @@ function picker(start: string) {
         props: { label: "Hours", options, value: start, onChange: (v: string) => changes.push(v) },
     });
     flushSync();
-    return { list: box.querySelector<HTMLElement>(".wheel-picker-list")!, changes };
+    const list = box.querySelector<HTMLElement>(".wheel-picker-list")!;
+    moved = [];
+    for (const type of ["wheel", "scroll", "scrollend"])
+        list.addEventListener(type, () => moved.push(performance.now()));
+    return { list, changes };
 }
 
 // The option whose middle is nearest the list's middle, read from the page: what a sighted user sees chosen.
@@ -71,13 +84,16 @@ async function turn(steps: number, delta: number, gap: number) {
 
 async function settled(list: HTMLElement, changes: string[]) {
     await expect.poll(() => changes.length, { timeout: 3000 }).toBeGreaterThan(0);
-    // Long after the wheel stopped, nothing more is reported.
-    await pause(500);
-    expect(changes).toHaveLength(1);
+    // Long after the wheel stopped, nothing more is reported, and never more than one choice for each rest.
+    await expect
+        .poll(() => performance.now() - moved[moved.length - 1], { timeout: 5000 })
+        .toBeGreaterThan(500);
+    expect(changes.length, `choices for ${rests()} rests`).toBeLessThanOrEqual(rests());
+    const last = changes[changes.length - 1];
     const chosen = list.querySelector('[aria-selected="true"]') as HTMLElement;
-    expect(chosen.dataset.value).toBe(changes[0]);
-    expect(middleOption(list)).toBe(changes[0]);
-    return Number(changes[0]);
+    expect(chosen.dataset.value).toBe(last);
+    expect(middleOption(list)).toBe(last);
+    return Number(last);
 }
 
 test("a notched mouse wheel: three notches down choose one later hour, once", async () => {

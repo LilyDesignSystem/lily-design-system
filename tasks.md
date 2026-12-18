@@ -5026,9 +5026,9 @@ only when two applications write the same code.
       `recipes/step-list/form-steps.html` records it; see P96-T70).
 - [x] P96-T57 (done 2026-12-17: current counts read 674, or 639 for Web Components, with dated counts kept; `page-feedback` described; the compare date left as 28 October 2026, since nothing was re-read) Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
       index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
-- [ ] P96-T72 The wheel picker's notched-wheel browser test reported two choices once in Firefox on a heavily loaded machine
-      (2026-12-18), then passed five reruns. Find out whether notches that arrive far apart can report a choice in between for a
-      person too, or only in the test, and make the test independent of the machine's speed.
+- [x] P96-T72 The wheel picker's notched-wheel browser test reported two choices once in Firefox on a heavily loaded machine. The
+      picker was right: it chooses after 150 ms at rest, and the notches had arrived farther apart than that. The test now counts the
+      rests the page really saw and allows one choice for each; it passes with slow notches and still fails on the P96-T56 bug (2026-12-18).
 - [ ] P96-T58 Framework form contracts beyond Angular (from P96-T47): check Vue's `v-model` on every value-holding
       component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
       `formDisabledCallback`, `formResetCallback`); Blazor `EditForm` with `@bind-Value` and `ValueExpression`
