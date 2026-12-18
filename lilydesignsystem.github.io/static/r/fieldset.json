@@ -46,6 +46,11 @@
       "title": "Check list: searchable, with ticks a search cannot lose",
       "path": "recipes/check-list/searchable-checklist.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
+    },
+    {
+      "title": "Dialog: settle conflicts one by one",
+      "path": "recipes/dialog/resolve-conflicts.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html"
     }
   ]
 }

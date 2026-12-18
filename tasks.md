@@ -4242,6 +4242,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
+      Progress 2026-12-18: done, each with a browser test in Chromium, Firefox and WebKit: `recipes/dialog/resolve-conflicts.html`,
+      `recipes/drawer/scroll-lock.html` (leaving with motion is docs/patterns/motion, P85-T21) and
+      `recipes/dialog/form-with-confirmation.html`. The last found that Svelte lost focus when a confirmation and the form beneath
+      it closed at once; fixed in `Dialog/modal.ts`. A modal in a hidden subtree: tested and documented in the dialog's "Known
+      limitations"; decided, no portal prop. Left: the palette export.
+- [ ] P85-T34 The focus fix of P85-T18 in the other catalogs: close a confirmation and the form beneath it in one update, and
+      check that focus goes to the button that opened the form (React, Vue, Solid, Angular, Web Components, Blazor; then Swift
+      and Kotlin, whose platforms manage focus themselves).
 - [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite

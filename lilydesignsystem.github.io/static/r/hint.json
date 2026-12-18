@@ -49,6 +49,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html"
     },
     {
+      "title": "Dialog: settle conflicts one by one",
+      "path": "recipes/dialog/resolve-conflicts.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html"
+    },
+    {
       "title": "Field: combobox",
       "path": "recipes/field/combobox.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html"

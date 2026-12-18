@@ -1185,6 +1185,227 @@ Uses [dialog](https://lilydesignsystem.com/components/dialog/), [loading](https:
 </dialog>
 ```
 
+## Dialog: a long form that asks before it throws work away
+
+Uses [dialog](https://lilydesignsystem.com/components/dialog/), [form](https://lilydesignsystem.com/components/form/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/), [alert-dialog](https://lilydesignsystem.com/components/alert-dialog/). Tags: dialog, form, scroll, confirmation, modal. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.23.0`, `@lilydesignsystem/themes@0.16.0`
+- Public imports: `Dialog`, `Form`, `Field`, `Label`, `TextInput`, `Button`, `AlertDialog`
+- Minimum theme groups: `Alert layout`, `Button variants`, `Label`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts)
+
+```html
+<!-- A form too long for the screen, in a modal (tasks.md P85-T18). Only the fields scroll: the heading and the buttons stay in
+     view, so a person always sees what they are filling in and how to finish. On a short screen, or at 400% zoom, a fixed
+     heading and buttons would leave no room for the fields, so there the whole dialog scrolls instead (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .dialog[open]:has(> .form > .dialog-body) { box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; max-block-size: calc(100dvb - 2rem); }
+     .dialog > .form:has(> .dialog-body) { display: flex; flex-direction: column; min-block-size: 0; }
+     .dialog-body { flex: 0 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem; scroll-padding-block: 1rem; }
+     .dialog-header, .dialog-actions { flex: none; }
+     @media (max-height: 30rem) {
+       .dialog[open]:has(> .form > .dialog-body) { display: block; overflow-y: auto; }
+       .dialog > .form:has(> .dialog-body) { display: block; }
+       .dialog-body { overflow: visible; }
+     }
+     /* End of stylesheet */
+
+     Cancel and Escape ask first, only when something has changed. The confirmation is its own modal, written beside the
+     form's dialog and not inside it, and it opens on the button that loses nothing. "Keep editing" and Escape close the
+     confirmation alone, and focus goes back to where it was in the form; what was typed, and how far the form was
+     scrolled, are kept. "Discard changes" closes both, and focus goes to the button that opened the form. In Svelte one
+     function binding catches every way of closing:
+
+     <Dialog aria-labelledby="edit-heading"
+       bind:open={() => open, (value) => (value || !changed ? (open = value) : (asking = true))}>…</Dialog>
+     <AlertDialog title="Discard your changes?" bind:open={asking} initialFocus={() => keepButton}>…</AlertDialog>
+
+     Leave closeOnBackdrop off: a stray click should not raise the question. -->
+<dialog
+  class="dialog"
+  aria-labelledby="edit-heading"
+  aria-modal="true"
+>
+  <form class="form">
+    <div class="dialog-header">
+      <h2 id="edit-heading">Edit contact details</h2>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label
+          class="label"
+          for="edit-name"
+          >Full name</label
+        >
+        <input
+          class="text-input"
+          type="text"
+          id="edit-name"
+          autocomplete="name"
+        />
+      </div>
+      <div class="field">
+        <label
+          class="label"
+          for="edit-street"
+          >Street</label
+        >
+        <input
+          class="text-input"
+          type="text"
+          id="edit-street"
+          autocomplete="address-line1"
+        />
+      </div>
+      <!-- More fields. -->
+    </div>
+    <div class="dialog-actions">
+      <button
+        class="button"
+        type="submit"
+      >
+        Save changes
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog
+  class="alert-dialog"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="discard-title"
+  aria-describedby="discard-description"
+>
+  <div class="alert-dialog-content">
+    <h3
+      class="alert-dialog-title"
+      id="discard-title"
+    >
+      Discard your changes?
+    </h3>
+    <p
+      class="alert-dialog-description"
+      id="discard-description"
+    >
+      What you typed has not been saved.
+    </p>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep editing
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Discard changes
+    </button>
+  </div>
+</dialog>
+```
+
+## Dialog: settle conflicts one by one
+
+Uses [dialog](https://lilydesignsystem.com/components/dialog/), [fieldset](https://lilydesignsystem.com/components/fieldset/), [button](https://lilydesignsystem.com/components/button/), [hint](https://lilydesignsystem.com/components/hint/). Tags: dialog, conflict, focus, status, modal. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.23.0`, `@lilydesignsystem/themes@0.16.0`
+- Public imports: `Dialog`, `Fieldset`, `Button`, `Hint`
+- Minimum theme groups: `Button variants`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts)
+
+```html
+<!-- Someone else saved while you were editing: choose which value to keep for each field, then save (tasks.md P85-T18). Each
+     decision leaves the list once it is made, and takes the button that had focus with it, so the app says where focus goes
+     next, in the same update:
+
+     - to the decision that took its place, or, after the last in the list, to the one before it;
+     - when none is left, to the line that says so, with Save after it.
+
+     Focus goes to the fieldset or that line (tabindex="-1"), never to a button: a double press, or a held Enter, would
+     decide the next field too. A screen reader reads the fieldset's legend and how many are left. Nothing else is
+     announced, because moving focus already says it.
+
+     Nothing is saved until Save: closing the dialog keeps every conflict as it was. Show each value whole, in the words of
+     the person who wrote it, with its lang; buttons wrap, so long labels and Welsh fit at 320px. To compare whole records
+     and choose per field without removing anything, use diff/record-comparison. -->
+<dialog
+  class="dialog"
+  aria-labelledby="conflicts-heading"
+  aria-modal="true"
+>
+  <h2 id="conflicts-heading">Choose which changes to keep</h2>
+  <fieldset
+    class="fieldset"
+    tabindex="-1"
+    aria-describedby="conflicts-left"
+  >
+    <legend>Phone number</legend>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep yours: 01632 960001
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep Ana's: 01632 960002
+    </button>
+  </fieldset>
+  <fieldset
+    class="fieldset"
+    tabindex="-1"
+    aria-describedby="conflicts-left"
+  >
+    <legend>Ward</legend>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep yours: Ward 4
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep Ana's: Ward 7
+    </button>
+  </fieldset>
+  <!-- When none is left: "Every change is settled. Nothing is saved yet." -->
+  <p
+    class="hint"
+    id="conflicts-left"
+    tabindex="-1"
+  >
+    2 changes left to settle.
+  </p>
+  <!-- Shown when none is left. -->
+  <button
+    class="button"
+    type="button"
+    hidden
+  >
+    Save
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Close without saving
+  </button>
+</dialog>
+```
+
 ## Diff: compare two versions of a record and choose a value
 
 Uses [diff](https://lilydesignsystem.com/components/diff/). Tags: review, conflict, compare, choice, welsh. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html).
@@ -1344,6 +1565,54 @@ Uses [document-list](https://lilydesignsystem.com/components/document-list/), [d
   Undo the changes from this reply
 </button>
 <p role="status"></p>
+```
+
+## Drawer: the page behind does not scroll
+
+Uses [drawer](https://lilydesignsystem.com/components/drawer/), [button](https://lilydesignsystem.com/components/button/). Tags: drawer, scroll, modal, motion. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/drawer/scroll-lock.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.23.0`, `@lilydesignsystem/themes@0.16.0`
+- Public imports: `Drawer`, `Button`
+- Minimum theme groups: `Backdrop`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts)
+
+```html
+<!-- A modal makes the page behind it inert, but a wheel or a finger can still scroll that page. These two rules stop it, for
+     every modal (drawer, sheet, dialog) and with no script (tasks.md P85-T18):
+
+     /* Stylesheet */
+     :root { scrollbar-gutter: stable; }
+     :root:has(dialog:modal) { overflow: hidden; }
+     /* End of stylesheet */
+
+     The page keeps its place: overflow: hidden moves nothing, so there is no scroll position to save and restore. The gutter
+     keeps the width of a scrollbar that takes up room, so the page does not jump sideways as the drawer opens. The lock ends
+     with the last open modal, whatever order they close in, and a page with no modal open is never locked. :modal matches
+     only a dialog opened by showModal(), so a Dialog with modal={false} leaves the page free to scroll.
+
+     Where the document is not what scrolls, such as an app shell whose main column does, lock that element instead:
+     :root:has(dialog:modal) main. Give the drawer overscroll-behavior: contain if it scrolls.
+
+     To slide the drawer out, see "A dialog that leaves with motion" in docs/patterns/motion: it stays open, and so modal and
+     locked, until the motion has ended. -->
+<button
+  class="button"
+  type="button"
+>
+  Filters
+</button>
+<dialog
+  class="drawer"
+  aria-label="Filters"
+  aria-modal="true"
+>
+  <button
+    class="button"
+    type="button"
+  >
+    Close
+  </button>
+</dialog>
 ```
 
 ## Expander: rows that open, with their own actions

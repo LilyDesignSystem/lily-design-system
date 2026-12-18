@@ -63,6 +63,16 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html"
     },
     {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
+    },
+    {
+      "title": "Dialog: settle conflicts one by one",
+      "path": "recipes/dialog/resolve-conflicts.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html"
+    },
+    {
       "title": "Inline edit form: add in place, with a full editor beside it",
       "path": "recipes/inline-edit-form/inline-create.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html"

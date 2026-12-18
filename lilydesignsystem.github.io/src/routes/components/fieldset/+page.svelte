@@ -98,6 +98,7 @@
     <h3>Recipes</h3>
     <ul>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Check list: searchable, with ticks a search cannot lose</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html">Dialog: settle conflicts one by one</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

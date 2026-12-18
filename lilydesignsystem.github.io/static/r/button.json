@@ -114,9 +114,24 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html"
     },
     {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
+    },
+    {
+      "title": "Dialog: settle conflicts one by one",
+      "path": "recipes/dialog/resolve-conflicts.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html"
+    },
+    {
       "title": "Document list: the files an agent reply changed",
       "path": "recipes/document-list/changed-files.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html"
+    },
+    {
+      "title": "Drawer: the page behind does not scroll",
+      "path": "recipes/drawer/scroll-lock.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/drawer/scroll-lock.html"
     },
     {
       "title": "Expander: rows that open, with their own actions",

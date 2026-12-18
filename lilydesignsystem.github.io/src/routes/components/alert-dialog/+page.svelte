@@ -106,5 +106,9 @@
       <li><code>...restProps</code>: Any additional HTML attributes</li>
       <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html">Dialog: a long form that asks before it throws work away</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

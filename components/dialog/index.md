@@ -144,7 +144,11 @@ The headless component includes no CSS and renders `.dialog` for targeting. A Li
 
 ## Known limitations
 
-None known.
+- **Inside a part of the page that something else has hidden.** A modal opens above an ancestor marked `inert` and works
+  there. It cannot escape `display: none`, where it is open but not drawn, nor `aria-hidden="true"`, which it inherits, so a
+  screen reader may skip it. Another library's modal manager can set either on the app's root. Render the dialog outside
+  that part, for example in the root layout, and open it through shared state. Lily offers no portal prop: the browser's top
+  layer already draws a modal above everything, wherever it is written.
 
 ## References
 

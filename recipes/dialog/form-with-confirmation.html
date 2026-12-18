@@ -1,0 +1,126 @@
+---
+title: "Dialog: a long form that asks before it throws work away"
+components: [dialog, form, field, label, text-input, button, alert-dialog]
+tags: [dialog, form, scroll, confirmation, modal]
+built-against: ["@lilydesignsystem/svelte-headless@0.23.0", "@lilydesignsystem/themes@0.16.0"]
+imports: [Dialog, Form, Field, Label, TextInput, Button, AlertDialog]
+theme-groups: ["Alert layout", "Button variants", "Label"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts]
+---
+
+<!-- A form too long for the screen, in a modal (tasks.md P85-T18). Only the fields scroll: the heading and the buttons stay in
+     view, so a person always sees what they are filling in and how to finish. On a short screen, or at 400% zoom, a fixed
+     heading and buttons would leave no room for the fields, so there the whole dialog scrolls instead (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .dialog[open]:has(> .form > .dialog-body) { box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; max-block-size: calc(100dvb - 2rem); }
+     .dialog > .form:has(> .dialog-body) { display: flex; flex-direction: column; min-block-size: 0; }
+     .dialog-body { flex: 0 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem; scroll-padding-block: 1rem; }
+     .dialog-header, .dialog-actions { flex: none; }
+     @media (max-height: 30rem) {
+       .dialog[open]:has(> .form > .dialog-body) { display: block; overflow-y: auto; }
+       .dialog > .form:has(> .dialog-body) { display: block; }
+       .dialog-body { overflow: visible; }
+     }
+     /* End of stylesheet */
+
+     Cancel and Escape ask first, only when something has changed. The confirmation is its own modal, written beside the
+     form's dialog and not inside it, and it opens on the button that loses nothing. "Keep editing" and Escape close the
+     confirmation alone, and focus goes back to where it was in the form; what was typed, and how far the form was
+     scrolled, are kept. "Discard changes" closes both, and focus goes to the button that opened the form. In Svelte one
+     function binding catches every way of closing:
+
+     <Dialog aria-labelledby="edit-heading"
+       bind:open={() => open, (value) => (value || !changed ? (open = value) : (asking = true))}>…</Dialog>
+     <AlertDialog title="Discard your changes?" bind:open={asking} initialFocus={() => keepButton}>…</AlertDialog>
+
+     Leave closeOnBackdrop off: a stray click should not raise the question. -->
+<dialog
+  class="dialog"
+  aria-labelledby="edit-heading"
+  aria-modal="true"
+>
+  <form class="form">
+    <div class="dialog-header">
+      <h2 id="edit-heading">Edit contact details</h2>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label
+          class="label"
+          for="edit-name"
+          >Full name</label
+        >
+        <input
+          class="text-input"
+          type="text"
+          id="edit-name"
+          autocomplete="name"
+        />
+      </div>
+      <div class="field">
+        <label
+          class="label"
+          for="edit-street"
+          >Street</label
+        >
+        <input
+          class="text-input"
+          type="text"
+          id="edit-street"
+          autocomplete="address-line1"
+        />
+      </div>
+      <!-- More fields. -->
+    </div>
+    <div class="dialog-actions">
+      <button
+        class="button"
+        type="submit"
+      >
+        Save changes
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog
+  class="alert-dialog"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="discard-title"
+  aria-describedby="discard-description"
+>
+  <div class="alert-dialog-content">
+    <h3
+      class="alert-dialog-title"
+      id="discard-title"
+    >
+      Discard your changes?
+    </h3>
+    <p
+      class="alert-dialog-description"
+      id="discard-description"
+    >
+      What you typed has not been saved.
+    </p>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep editing
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Discard changes
+    </button>
+  </div>
+</dialog>

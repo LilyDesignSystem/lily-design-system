@@ -72,6 +72,9 @@ tags: [form, required]
 | [check-list/searchable-checklist](check-list/searchable-checklist.html)               | A long checklist with a search: hidden ticks kept, empty apart from no matches, your counts            |
 | [field/people-picker](field/people-picker.html)                                       | A select for a few people, a combobox for many: ids not names, two people with one name, a failed save |
 | [dialog/deferred-content](dialog/deferred-content.html)                               | A dialog that opens at once and loads its content: Escape while loading, Retry and Close               |
+| [dialog/form-with-confirmation](dialog/form-with-confirmation.html)                   | A long form whose fields scroll between its heading and buttons, and a question before losing work     |
+| [dialog/resolve-conflicts](dialog/resolve-conflicts.html)                             | Conflicts settled one by one: focus goes to the next, never onto a button, and nothing saves itself    |
+| [drawer/scroll-lock](drawer/scroll-lock.html)                                         | Two CSS rules that stop the page behind a modal from scrolling, with no sideways jump                  |
 | [alert/error-with-retry](alert/error-with-retry.html)                                 | A page error with an icon, a heading, Try again and a dismiss button, laid out by the themes           |
 | [alert/inline-message](alert/inline-message.html)                                     | A short inline message with no actions, which leave no gap                                             |
 | [checkbox-input/sizes](checkbox-input/sizes.html)                                     | The theme's checkbox, a 24px one in a dense table and a 40px roomy form choice                         |

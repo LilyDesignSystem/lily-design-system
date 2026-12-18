@@ -53,6 +53,11 @@
   },
   "recipes": [
     {
+      "title": "Drawer: the page behind does not scroll",
+      "path": "recipes/drawer/scroll-lock.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/drawer/scroll-lock.html"
+    },
+    {
       "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
       "path": "recipes/sidebar/app-shell.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"

@@ -419,3 +419,56 @@ describe("the page behind a fallback modal (P96-T22)", () => {
         action.destroy();
     });
 });
+
+describe("two modals that close at once (tasks.md P85-T18)", () => {
+    /** A form opened from the page, and a confirmation opened from a field inside it. */
+    function both() {
+        const edit = opener("edit");
+        const form = dialog("<input aria-label='Name'>");
+        const lower = modalDialog(form, true);
+        form.querySelector("input")!.focus();
+        const question = dialog("<button>Discard changes</button>");
+        const upper = modalDialog(question, true);
+        return { edit, form, lower, question, upper };
+    }
+
+    test("the form's cleanup first: focus goes to what opened the form, not to the page", () => {
+        const { edit, form, lower, question, upper } = both();
+        form.remove();
+        lower.destroy();
+        question.remove();
+        upper.destroy();
+        expect(document.activeElement).toBe(edit);
+    });
+
+    test("the confirmation's cleanup first", () => {
+        const { edit, form, lower, question, upper } = both();
+        question.remove();
+        upper.destroy();
+        form.remove();
+        lower.destroy();
+        expect(document.activeElement).toBe(edit);
+    });
+
+    test("an opener that is gone and was in no dialog leaves focus alone", () => {
+        const gone = opener("");
+        const node = dialog("<button>OK</button>");
+        const action = modalDialog(node, true);
+        gone.remove();
+        node.remove();
+        action.destroy();
+        expect(document.activeElement).toBe(document.body);
+    });
+
+    test("an opener in a dialog this module did not open leaves focus alone", () => {
+        const other = dialog("<button>Open</button>");
+        other.setAttribute("open", "");
+        other.querySelector("button")!.focus();
+        const node = dialog("<button>OK</button>");
+        const action = modalDialog(node, true);
+        other.remove();
+        node.remove();
+        action.destroy();
+        expect(document.activeElement).toBe(document.body);
+    });
+});

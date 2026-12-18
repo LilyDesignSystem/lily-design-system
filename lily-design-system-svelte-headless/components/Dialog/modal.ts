@@ -208,6 +208,9 @@ function openerOf(active: Element | null): HTMLElement | null {
 const optionsOf = (value: boolean | ModalOptions): ModalOptions =>
     typeof value === "boolean" ? { modal: value } : value;
 
+// Where each modal gives focus back, so that one opened from inside another can ask the one beneath when both close at once.
+const returnTargets = new WeakMap<Element, () => HTMLElement | null | undefined>();
+
 export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOptions) {
     let options = optionsOf(enabled);
     let modal = options.modal ?? true;
@@ -215,6 +218,20 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     // out of the page before this action's cleanup runs, so by then the browser can no longer do it: we do.
     const opener = typeof document === "undefined" ? null : openerOf(document.activeElement);
     const openerId = opener?.id;
+
+    // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row replaced) is
+    // found again by its id (the Roadmaps audit, 2026-12-16). An opener that closed with the dialog it was in, as when
+    // "Discard changes" closes a confirmation and the form beneath it, leads to where that dialog gives focus back
+    // (tasks.md P85-T18).
+    function returnTarget(): HTMLElement | null | undefined {
+        const target = resolve(options.returnFocus) ?? opener;
+        if (!target || target.isConnected) return target;
+        const again = target === opener && openerId ? document.getElementById(openerId) : null;
+        if (again) return again;
+        const beneath = target.closest("dialog");
+        return beneath && returnTargets.get(beneath)?.();
+    }
+    returnTargets.set(node, returnTarget);
 
     function show(): void {
         const native = modal && typeof node.showModal === "function";
@@ -262,11 +279,7 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
         },
         destroy() {
             hide();
-            // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row
-            // replaced) is found again by its id (the Roadmaps audit, 2026-12-16).
-            let target = resolve(options.returnFocus) ?? opener;
-            if (target && !target.isConnected && target === opener && openerId)
-                target = document.getElementById(openerId);
+            const target = returnTarget();
             if (!target || target === document.body || !target.isConnected) return;
             // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
             // above a form), closing the one beneath must leave focus where it is.

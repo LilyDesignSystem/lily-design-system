@@ -51,6 +51,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html"
     },
     {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
+    },
+    {
       "title": "Field: browser autocomplete",
       "path": "recipes/field/autocomplete.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html"

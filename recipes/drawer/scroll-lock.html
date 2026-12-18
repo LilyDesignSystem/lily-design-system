@@ -1,0 +1,46 @@
+---
+title: "Drawer: the page behind does not scroll"
+components: [drawer, button]
+tags: [drawer, scroll, modal, motion]
+built-against: ["@lilydesignsystem/svelte-headless@0.23.0", "@lilydesignsystem/themes@0.16.0"]
+imports: [Drawer, Button]
+theme-groups: ["Backdrop", "Button variants"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts]
+---
+
+<!-- A modal makes the page behind it inert, but a wheel or a finger can still scroll that page. These two rules stop it, for
+     every modal (drawer, sheet, dialog) and with no script (tasks.md P85-T18):
+
+     /* Stylesheet */
+     :root { scrollbar-gutter: stable; }
+     :root:has(dialog:modal) { overflow: hidden; }
+     /* End of stylesheet */
+
+     The page keeps its place: overflow: hidden moves nothing, so there is no scroll position to save and restore. The gutter
+     keeps the width of a scrollbar that takes up room, so the page does not jump sideways as the drawer opens. The lock ends
+     with the last open modal, whatever order they close in, and a page with no modal open is never locked. :modal matches
+     only a dialog opened by showModal(), so a Dialog with modal={false} leaves the page free to scroll.
+
+     Where the document is not what scrolls, such as an app shell whose main column does, lock that element instead:
+     :root:has(dialog:modal) main. Give the drawer overscroll-behavior: contain if it scrolls.
+
+     To slide the drawer out, see "A dialog that leaves with motion" in docs/patterns/motion: it stays open, and so modal and
+     locked, until the motion has ended. -->
+<button
+  class="button"
+  type="button"
+>
+  Filters
+</button>
+<dialog
+  class="drawer"
+  aria-label="Filters"
+  aria-modal="true"
+>
+  <button
+    class="button"
+    type="button"
+  >
+    Close
+  </button>
+</dialog>

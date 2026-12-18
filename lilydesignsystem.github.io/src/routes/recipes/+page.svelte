@@ -1279,6 +1279,237 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/dialog&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="dialog-form-with-confirmation">
+        <h2 id="dialog-form-with-confirmation">Dialog: a long form that asks before it throws work away</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>, <a href="/components/alert-dialog/">alert-dialog</a>. Tags: dialog, form, scroll, confirmation, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Form</code>, <code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Button</code>, <code>AlertDialog</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Button variants</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: a long form that asks before it throws work away markup"><code>&lt;!-- A form too long for the screen, in a modal (tasks.md P85-T18). Only the fields scroll: the heading and the buttons stay in
+     view, so a person always sees what they are filling in and how to finish. On a short screen, or at 400% zoom, a fixed
+     heading and buttons would leave no room for the fields, so there the whole dialog scrolls instead (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .dialog[open]:has(&gt; .form &gt; .dialog-body) &#123; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; max-block-size: calc(100dvb - 2rem); &#125;
+     .dialog &gt; .form:has(&gt; .dialog-body) &#123; display: flex; flex-direction: column; min-block-size: 0; &#125;
+     .dialog-body &#123; flex: 0 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem; scroll-padding-block: 1rem; &#125;
+     .dialog-header, .dialog-actions &#123; flex: none; &#125;
+     @media (max-height: 30rem) &#123;
+       .dialog[open]:has(&gt; .form &gt; .dialog-body) &#123; display: block; overflow-y: auto; &#125;
+       .dialog &gt; .form:has(&gt; .dialog-body) &#123; display: block; &#125;
+       .dialog-body &#123; overflow: visible; &#125;
+     &#125;
+     /* End of stylesheet */
+
+     Cancel and Escape ask first, only when something has changed. The confirmation is its own modal, written beside the
+     form&#x27;s dialog and not inside it, and it opens on the button that loses nothing. &quot;Keep editing&quot; and Escape close the
+     confirmation alone, and focus goes back to where it was in the form; what was typed, and how far the form was
+     scrolled, are kept. &quot;Discard changes&quot; closes both, and focus goes to the button that opened the form. In Svelte one
+     function binding catches every way of closing:
+
+     &lt;Dialog aria-labelledby=&quot;edit-heading&quot;
+       bind:open=&#123;() =&gt; open, (value) =&gt; (value || !changed ? (open = value) : (asking = true))&#125;&gt;…&lt;/Dialog&gt;
+     &lt;AlertDialog title=&quot;Discard your changes?&quot; bind:open=&#123;asking&#125; initialFocus=&#123;() =&gt; keepButton&#125;&gt;…&lt;/AlertDialog&gt;
+
+     Leave closeOnBackdrop off: a stray click should not raise the question. --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;edit-heading&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;form class=&quot;form&quot;&gt;
+    &lt;div class=&quot;dialog-header&quot;&gt;
+      &lt;h2 id=&quot;edit-heading&quot;&gt;Edit contact details&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dialog-body&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label
+          class=&quot;label&quot;
+          for=&quot;edit-name&quot;
+          &gt;Full name&lt;/label
+        &gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;edit-name&quot;
+          autocomplete=&quot;name&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label
+          class=&quot;label&quot;
+          for=&quot;edit-street&quot;
+          &gt;Street&lt;/label
+        &gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;edit-street&quot;
+          autocomplete=&quot;address-line1&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;!-- More fields. --&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dialog-actions&quot;&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;submit&quot;
+      &gt;
+        Save changes
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Cancel
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;dialog
+  class=&quot;alert-dialog&quot;
+  role=&quot;alertdialog&quot;
+  aria-modal=&quot;true&quot;
+  aria-labelledby=&quot;discard-title&quot;
+  aria-describedby=&quot;discard-description&quot;
+&gt;
+  &lt;div class=&quot;alert-dialog-content&quot;&gt;
+    &lt;h3
+      class=&quot;alert-dialog-title&quot;
+      id=&quot;discard-title&quot;
+    &gt;
+      Discard your changes?
+    &lt;/h3&gt;
+    &lt;p
+      class=&quot;alert-dialog-description&quot;
+      id=&quot;discard-description&quot;
+    &gt;
+      What you typed has not been saved.
+    &lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep editing
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Discard changes
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="dialog-resolve-conflicts">
+        <h2 id="dialog-resolve-conflicts">Dialog: settle conflicts one by one</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/fieldset/">fieldset</a>, <a href="/components/button/">button</a>, <a href="/components/hint/">hint</a>. Tags: dialog, conflict, focus, status, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Fieldset</code>, <code>Button</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button variants</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: settle conflicts one by one markup"><code>&lt;!-- Someone else saved while you were editing: choose which value to keep for each field, then save (tasks.md P85-T18). Each
+     decision leaves the list once it is made, and takes the button that had focus with it, so the app says where focus goes
+     next, in the same update:
+
+     - to the decision that took its place, or, after the last in the list, to the one before it;
+     - when none is left, to the line that says so, with Save after it.
+
+     Focus goes to the fieldset or that line (tabindex=&quot;-1&quot;), never to a button: a double press, or a held Enter, would
+     decide the next field too. A screen reader reads the fieldset&#x27;s legend and how many are left. Nothing else is
+     announced, because moving focus already says it.
+
+     Nothing is saved until Save: closing the dialog keeps every conflict as it was. Show each value whole, in the words of
+     the person who wrote it, with its lang; buttons wrap, so long labels and Welsh fit at 320px. To compare whole records
+     and choose per field without removing anything, use diff/record-comparison. --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;conflicts-heading&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;h2 id=&quot;conflicts-heading&quot;&gt;Choose which changes to keep&lt;/h2&gt;
+  &lt;fieldset
+    class=&quot;fieldset&quot;
+    tabindex=&quot;-1&quot;
+    aria-describedby=&quot;conflicts-left&quot;
+  &gt;
+    &lt;legend&gt;Phone number&lt;/legend&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep yours: 01632 960001
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep Ana&#x27;s: 01632 960002
+    &lt;/button&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset
+    class=&quot;fieldset&quot;
+    tabindex=&quot;-1&quot;
+    aria-describedby=&quot;conflicts-left&quot;
+  &gt;
+    &lt;legend&gt;Ward&lt;/legend&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep yours: Ward 4
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep Ana&#x27;s: Ward 7
+    &lt;/button&gt;
+  &lt;/fieldset&gt;
+  &lt;!-- When none is left: &quot;Every change is settled. Nothing is saved yet.&quot; --&gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;conflicts-left&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    2 changes left to settle.
+  &lt;/p&gt;
+  &lt;!-- Shown when none is left. --&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    hidden
+  &gt;
+    Save
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close without saving
+  &lt;/button&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="diff-record-comparison">
         <h2 id="diff-record-comparison">Diff: compare two versions of a record and choose a value</h2>
         <p>Uses <a href="/components/diff/">diff</a>. Tags: review, conflict, compare, choice, welsh. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html">Source</a>.</p>
@@ -1449,6 +1680,59 @@ Happy birthday!&lt;/textarea&gt;
   Undo the changes from this reply
 &lt;/button&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="drawer-scroll-lock">
+        <h2 id="drawer-scroll-lock">Drawer: the page behind does not scroll</h2>
+        <p>Uses <a href="/components/drawer/">drawer</a>, <a href="/components/button/">button</a>. Tags: drawer, scroll, modal, motion. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/drawer/scroll-lock.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Drawer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Backdrop</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Drawer: the page behind does not scroll markup"><code>&lt;!-- A modal makes the page behind it inert, but a wheel or a finger can still scroll that page. These two rules stop it, for
+     every modal (drawer, sheet, dialog) and with no script (tasks.md P85-T18):
+
+     /* Stylesheet */
+     :root &#123; scrollbar-gutter: stable; &#125;
+     :root:has(dialog:modal) &#123; overflow: hidden; &#125;
+     /* End of stylesheet */
+
+     The page keeps its place: overflow: hidden moves nothing, so there is no scroll position to save and restore. The gutter
+     keeps the width of a scrollbar that takes up room, so the page does not jump sideways as the drawer opens. The lock ends
+     with the last open modal, whatever order they close in, and a page with no modal open is never locked. :modal matches
+     only a dialog opened by showModal(), so a Dialog with modal=&#123;false&#125; leaves the page free to scroll.
+
+     Where the document is not what scrolls, such as an app shell whose main column does, lock that element instead:
+     :root:has(dialog:modal) main. Give the drawer overscroll-behavior: contain if it scrolls.
+
+     To slide the drawer out, see &quot;A dialog that leaves with motion&quot; in docs/patterns/motion: it stays open, and so modal and
+     locked, until the motion has ended. --&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Filters
+&lt;/button&gt;
+&lt;dialog
+  class=&quot;drawer&quot;
+  aria-label=&quot;Filters&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close
+  &lt;/button&gt;
+&lt;/dialog&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="expander-expandable-rows">

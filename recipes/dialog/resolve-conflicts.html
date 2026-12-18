@@ -1,0 +1,91 @@
+---
+title: "Dialog: settle conflicts one by one"
+components: [dialog, fieldset, button, hint]
+tags: [dialog, conflict, focus, status, modal]
+built-against: ["@lilydesignsystem/svelte-headless@0.23.0", "@lilydesignsystem/themes@0.16.0"]
+imports: [Dialog, Fieldset, Button, Hint]
+theme-groups: ["Button variants", "Hint"]
+keyboard-tests: [lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts]
+---
+
+<!-- Someone else saved while you were editing: choose which value to keep for each field, then save (tasks.md P85-T18). Each
+     decision leaves the list once it is made, and takes the button that had focus with it, so the app says where focus goes
+     next, in the same update:
+
+     - to the decision that took its place, or, after the last in the list, to the one before it;
+     - when none is left, to the line that says so, with Save after it.
+
+     Focus goes to the fieldset or that line (tabindex="-1"), never to a button: a double press, or a held Enter, would
+     decide the next field too. A screen reader reads the fieldset's legend and how many are left. Nothing else is
+     announced, because moving focus already says it.
+
+     Nothing is saved until Save: closing the dialog keeps every conflict as it was. Show each value whole, in the words of
+     the person who wrote it, with its lang; buttons wrap, so long labels and Welsh fit at 320px. To compare whole records
+     and choose per field without removing anything, use diff/record-comparison. -->
+<dialog
+  class="dialog"
+  aria-labelledby="conflicts-heading"
+  aria-modal="true"
+>
+  <h2 id="conflicts-heading">Choose which changes to keep</h2>
+  <fieldset
+    class="fieldset"
+    tabindex="-1"
+    aria-describedby="conflicts-left"
+  >
+    <legend>Phone number</legend>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep yours: 01632 960001
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep Ana's: 01632 960002
+    </button>
+  </fieldset>
+  <fieldset
+    class="fieldset"
+    tabindex="-1"
+    aria-describedby="conflicts-left"
+  >
+    <legend>Ward</legend>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep yours: Ward 4
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Keep Ana's: Ward 7
+    </button>
+  </fieldset>
+  <!-- When none is left: "Every change is settled. Nothing is saved yet." -->
+  <p
+    class="hint"
+    id="conflicts-left"
+    tabindex="-1"
+  >
+    2 changes left to settle.
+  </p>
+  <!-- Shown when none is left. -->
+  <button
+    class="button"
+    type="button"
+    hidden
+  >
+    Save
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Close without saving
+  </button>
+</dialog>
