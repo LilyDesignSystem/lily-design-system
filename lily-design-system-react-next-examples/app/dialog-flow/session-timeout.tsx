@@ -211,7 +211,7 @@ export default function SessionTimeoutExample() {
                 open={warningOpen}
                 aria-labelledby="session-timeout-title"
                 aria-describedby="session-timeout-message"
-                onCancel={(event: Event) => event.preventDefault()}
+                onCancel={(event: React.SyntheticEvent) => event.preventDefault()}
             >
                 {s.ended === null ? (
                     <>
