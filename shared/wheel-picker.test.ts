@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
     WHEEL_SCROLL_SETTLE_MS,
     isWheelRtl,
@@ -172,6 +172,14 @@ describe("wheelIndexNearest", () => {
 });
 
 describe("watchWheelScroll", () => {
+    // The wheel settles a quiet spell after its last wheel, scroll or scrollend event, never at scrollend itself (P96-T56).
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     test("chooses the enabled option at the centre, recentres the selected one, and cleans up", () => {
         const list = document.createElement("div");
         list.innerHTML = '<div role="option">A</div><div role="option">B</div>';
@@ -193,17 +201,20 @@ describe("watchWheelScroll", () => {
 
         list.dispatchEvent(new Event("wheel"));
         list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(choose).toHaveBeenCalledWith(1);
 
         selected = 1;
         rows[1].getBoundingClientRect = () => ({ top: 100, height: 20 }) as DOMRect;
         list.dispatchEvent(new Event("touchstart"));
         list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(recentre).toHaveBeenCalledOnce();
 
         cleanup();
         list.dispatchEvent(new Event("wheel"));
         list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(choose).toHaveBeenCalledOnce();
     });
 
@@ -219,42 +230,75 @@ describe("watchWheelScroll", () => {
             recentre: vi.fn(),
         });
         list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         list.dispatchEvent(new Event("pointerdown"));
         list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(choose).not.toHaveBeenCalled();
     });
 
     test("a click after the gesture cancels it, and a scroll with no scrollend settles by timer", () => {
-        vi.useFakeTimers();
-        try {
-            const list = document.createElement("div");
-            list.innerHTML = '<div role="option">A</div><div role="option">B</div>';
-            list.getBoundingClientRect = () => ({ top: 0, height: 200 }) as DOMRect;
-            const rows = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
-            rows[0].getBoundingClientRect = () => ({ top: 20, height: 20 }) as DOMRect;
-            rows[1].getBoundingClientRect = () => ({ top: 90, height: 20 }) as DOMRect;
-            const choose = vi.fn();
-            watchWheelScroll(list, {
-                options: () => opts(["A", "B"]),
-                selected: () => 0,
-                orientation: () => "vertical",
-                disabled: () => false,
-                choose,
-                recentre: vi.fn(),
-            });
-            list.dispatchEvent(new Event("pointerdown"));
-            list.dispatchEvent(new Event("click"));
-            list.dispatchEvent(new Event("scroll"));
-            vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
-            expect(choose).not.toHaveBeenCalled();
+        const list = document.createElement("div");
+        list.innerHTML = '<div role="option">A</div><div role="option">B</div>';
+        list.getBoundingClientRect = () => ({ top: 0, height: 200 }) as DOMRect;
+        const rows = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+        rows[0].getBoundingClientRect = () => ({ top: 20, height: 20 }) as DOMRect;
+        rows[1].getBoundingClientRect = () => ({ top: 90, height: 20 }) as DOMRect;
+        const choose = vi.fn();
+        watchWheelScroll(list, {
+            options: () => opts(["A", "B"]),
+            selected: () => 0,
+            orientation: () => "vertical",
+            disabled: () => false,
+            choose,
+            recentre: vi.fn(),
+        });
+        list.dispatchEvent(new Event("pointerdown"));
+        list.dispatchEvent(new Event("click"));
+        list.dispatchEvent(new Event("scroll"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
+        expect(choose).not.toHaveBeenCalled();
 
-            list.dispatchEvent(new Event("wheel"));
-            list.dispatchEvent(new Event("scroll"));
-            vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
-            expect(choose).toHaveBeenCalledWith(1);
-        } finally {
-            vi.useRealTimers();
-        }
+        list.dispatchEvent(new Event("wheel"));
+        list.dispatchEvent(new Event("scroll"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
+        expect(choose).toHaveBeenCalledWith(1);
+    });
+
+    test("a scrollend between notches (Firefox) chooses once, where the wheel stops", () => {
+        const list = document.createElement("div");
+        list.innerHTML =
+            '<div role="option">A</div><div role="option">B</div><div role="option">C</div>';
+        list.getBoundingClientRect = () => ({ top: 0, height: 200 }) as DOMRect;
+        const rows = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+        const at = (middles: number[]) =>
+            rows.forEach(
+                (row, i) =>
+                    (row.getBoundingClientRect = () =>
+                        ({ top: middles[i] - 10, height: 20 }) as DOMRect),
+            );
+        const choose = vi.fn();
+        watchWheelScroll(list, {
+            options: () => opts(["A", "B", "C"]),
+            selected: () => 0,
+            orientation: () => "vertical",
+            disabled: () => false,
+            choose,
+            recentre: vi.fn(),
+        });
+        at([60, 100, 140]);
+        list.dispatchEvent(new Event("wheel"));
+        list.dispatchEvent(new Event("scroll"));
+        list.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS / 2);
+        at([20, 60, 100]);
+        list.dispatchEvent(new Event("wheel"));
+        list.dispatchEvent(new Event("scroll"));
+        list.dispatchEvent(new Event("scrollend"));
+        expect(choose).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
+        expect(choose).toHaveBeenCalledOnce();
+        expect(choose).toHaveBeenCalledWith(2);
     });
 });
 

@@ -5010,7 +5010,9 @@ only when two applications write the same code.
       (nhsuk-frontend v10.6.0); the DHCW themes' secondary navigation focus, now a yellow fill across the whole link (DHCW
       v1.9.0); a recipe for DHCW's flush breadcrumb and back-link spacing; each theme's state styles under forced colors;
       a print rule so status shown only as a background colour shows on paper; a browser test that popups stay clear of
-      the on-screen keyboard; a `wheel-picker` test for notched wheels and trackpads; compare `combobox` with Bootstrap
+      the on-screen keyboard; a `wheel-picker` test for notched wheels and trackpads (done 2026-12-18:
+      `browser-tests/wheel-picker-wheel.browser.ts`; it found Firefox's per-notch `scrollend` made the picker report every option
+      it passed, fixed in `shared/wheel-picker.ts` for every catalog); compare `combobox` with Bootstrap
       6's Combobox when v6 is stable; decide on a virtualised long list or keep pointing to `data-grid`; a wizard
       composition from `step-list` and forms.
 - [x] P96-T57 (done 2026-12-17: current counts read 674, or 639 for Web Components, with dated counts kept; `page-feedback` described; the compare date left as 28 October 2026, since nothing was re-read) Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare

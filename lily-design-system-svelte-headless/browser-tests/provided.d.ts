@@ -11,6 +11,7 @@ declare module "vitest/browser" {
     interface BrowserCommands {
         mouseDown: () => Promise<void>;
         mouseUp: () => Promise<void>;
+        mouseWheel: (deltaX: number, deltaY: number) => Promise<void>;
     }
 }
 

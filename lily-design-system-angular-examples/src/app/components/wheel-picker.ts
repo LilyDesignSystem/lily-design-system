@@ -98,7 +98,10 @@ export function wheelIndexNearest(
     return best;
 }
 
-/** How long a wheel waits after its last `scroll` event before it counts as settled, where `scrollend` is missing. */
+/**
+ * How long a wheel waits after its last wheel, `scroll` or `scrollend` event before it counts as settled. `scrollend` alone is
+ * not enough: Firefox fires it after each notch of a mouse wheel and each step of a trackpad (tasks.md P96-T56).
+ */
 export const WHEEL_SCROLL_SETTLE_MS = 150;
 
 export interface WheelScrollWatch {
@@ -117,7 +120,7 @@ export interface WheelScrollWatch {
 
 /**
  * Scrolling chooses (spec/detent-lessons, P26-T1). When the user turns `list` (a wheel, a touch, the scroll bar) and it settles
- * (`scrollend`, or WHEEL_SCROLL_SETTLE_MS after the last `scroll` where that event is missing), choose the enabled option
+ * (WHEEL_SCROLL_SETTLE_MS after its last wheel, `scroll` or `scrollend` event), choose the enabled option
  * nearest the middle, or re-centre the chosen one if the wheel came to rest elsewhere, such as on a disabled option. A scroll
  * with no gesture before it, such as the component's own centring, chooses nothing, so a list whose ends cannot reach the middle
  * never overrides a key or a click. Returns a function that removes the listeners.
@@ -125,8 +128,18 @@ export interface WheelScrollWatch {
 export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch): () => void {
     let turned = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    // Settle a quiet spell after the last wheel, scroll or scrollend event, never at once: Firefox fires scrollend after each
+    // notch of a wheel and each step of a trackpad, so settling there reported every option the wheel passed.
+    const rest = (): void => {
+        clearTimeout(timer);
+        timer = setTimeout(settle, WHEEL_SCROLL_SETTLE_MS);
+    };
     const gesture = (): void => {
         turned = true;
+    };
+    const wheeled = (): void => {
+        turned = true;
+        rest();
     };
     const clicked = (): void => {
         turned = false;
@@ -147,17 +160,13 @@ export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch): ()
         if (index !== watch.selected()) watch.choose(index);
         else if (Math.abs(middles[index] - centre) > 1) watch.recentre();
     };
-    const scrolled = (): void => {
-        clearTimeout(timer);
-        timer = setTimeout(settle, WHEEL_SCROLL_SETTLE_MS);
-    };
     const events: [string, () => void][] = [
-        ["wheel", gesture],
+        ["wheel", wheeled],
         ["touchstart", gesture],
         ["pointerdown", gesture],
         ["click", clicked],
-        ["scroll", scrolled],
-        ["scrollend", settle],
+        ["scroll", rest],
+        ["scrollend", rest],
     ];
     for (const [type, handler] of events) list.addEventListener(type, handler, { passive: true });
     return () => {

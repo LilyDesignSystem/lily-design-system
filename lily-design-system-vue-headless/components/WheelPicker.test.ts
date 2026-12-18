@@ -236,6 +236,8 @@ describe("WheelPicker", () => {
         await fireEvent.wheel(list());
         await fireEvent.scroll(list());
         await fireEvent(list(), new Event("scrollend"));
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await new Promise((resolve) => setTimeout(resolve, 200));
         expect(emitted).toEqual(["3"]);
     });
 

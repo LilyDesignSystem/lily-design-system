@@ -52,7 +52,7 @@ import {
 import { setupOverflowNavigation } from "./overflow-navigation";
 import { sortThemes } from "./theme-choice";
 import { evaluateEdit, exportFieldCell, fieldText, resolveFields } from "./typed-fields";
-import { watchWheelScroll } from "./wheel-picker";
+import { WHEEL_SCROLL_SETTLE_MS, watchWheelScroll } from "./wheel-picker";
 import {
     attachGrid,
     attachMentions,
@@ -1123,7 +1123,9 @@ describe("smaller shared modules edge branches", () => {
             vi.restoreAllMocks();
         }
 
-        // wheel-picker L140, L143, L146, L148
+        // wheel-picker settle: horizontal, nothing enabled, and the held option already centred. It settles a quiet spell
+        // after the last event, never at scrollend itself (tasks.md P96-T56).
+        vi.useFakeTimers();
         const wpList = document.createElement("div");
         wpList.innerHTML = `<div role="option">A</div><div role="option">B</div>`;
         wpList.getBoundingClientRect = () =>
@@ -1149,6 +1151,7 @@ describe("smaller shared modules edge branches", () => {
         });
         wpList.dispatchEvent(new Event("wheel"));
         wpList.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(wpChoose).not.toHaveBeenCalled();
         wpOpts = [
             { value: "a", label: "A" },
@@ -1156,8 +1159,10 @@ describe("smaller shared modules edge branches", () => {
         ];
         wpList.dispatchEvent(new Event("wheel"));
         wpList.dispatchEvent(new Event("scrollend"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(wpRecentre).not.toHaveBeenCalled();
         stopWp();
+        vi.useRealTimers();
 
         // widget-keys remaining 12 branches
         // L180: Enter on non-button radio

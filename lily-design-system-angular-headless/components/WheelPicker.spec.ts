@@ -218,6 +218,9 @@ describe("WheelPicker scrolling", () => {
         await f.whenStable();
         layOut(f, 0); // the middles are 20, 60, 100, 140, 180: March is at the list's middle
         turn(f);
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        f.detectChanges();
         expect(selected(f)).toBe("March");
     });
 

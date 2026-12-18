@@ -260,6 +260,8 @@ describe("WheelPicker", () => {
         });
     }
 
+    const quiet = () => new Promise((resolve) => setTimeout(resolve, 200));
+
     it("scrolling chooses the option the wheel settles on, once", async () => {
         const onChange = vi.fn();
         make({ onChange });
@@ -267,9 +269,29 @@ describe("WheelPicker", () => {
         await fireEvent.wheel(list());
         await fireEvent.scroll(list());
         await fireEvent(list(), new Event("scrollend"));
+        // Not at scrollend itself, but once the wheel has been quiet (tasks.md P96-T56).
+        expect(selected()).toBe("February");
+        await quiet();
         expect(selected()).toBe("March");
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(onChange).toHaveBeenCalledWith("3");
+    });
+
+    it("a scrollend between steps of one gesture (Firefox) chooses once, where the wheel stops", async () => {
+        const onChange = vi.fn();
+        make({ onChange });
+        layOut(0);
+        await fireEvent.wheel(list());
+        await fireEvent.scroll(list());
+        await fireEvent(list(), new Event("scrollend"));
+        layOut(80); // two notches on: May is at the middle
+        await fireEvent.wheel(list());
+        await fireEvent.scroll(list());
+        await fireEvent(list(), new Event("scrollend"));
+        await quiet();
+        expect(selected()).toBe("May");
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(onChange).toHaveBeenCalledWith("5");
     });
 
     it("a scroll with no gesture before it chooses nothing", async () => {
@@ -278,6 +300,7 @@ describe("WheelPicker", () => {
         layOut(0);
         await fireEvent.scroll(list());
         await fireEvent(list(), new Event("scrollend"));
+        await quiet();
         expect(selected()).toBe("February");
         expect(onChange).not.toHaveBeenCalled();
     });
@@ -287,7 +310,7 @@ describe("WheelPicker", () => {
         layOut(30); // the middles are -10, 30, 70, 110, 150: April (disabled) is nearest, then March
         await fireEvent.wheel(list());
         await fireEvent.scroll(list());
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        await quiet();
         expect(selected()).toBe("March");
     });
 
@@ -296,6 +319,7 @@ describe("WheelPicker", () => {
         layOut(0);
         await fireEvent.wheel(list());
         await fireEvent(list(), new Event("scrollend"));
+        await quiet();
         expect(selected()).toBe("February");
     });
 

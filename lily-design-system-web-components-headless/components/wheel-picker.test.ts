@@ -229,7 +229,7 @@ describe("WheelPicker", () => {
         });
     }
 
-    test("scrolling chooses the option the wheel settles on, and fires change once", () => {
+    test("scrolling chooses the option the wheel settles on, and fires change once", async () => {
         const h = render();
         const onChange = vi.fn();
         h.addEventListener("change", onChange);
@@ -237,6 +237,8 @@ describe("WheelPicker", () => {
         list(h).dispatchEvent(new Event("wheel"));
         list(h).dispatchEvent(new Event("scroll"));
         list(h).dispatchEvent(new Event("scrollend"));
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await new Promise((resolve) => setTimeout(resolve, 200));
         expect(h.value).toBe("3");
         expect(onChange).toHaveBeenCalledTimes(1);
     });

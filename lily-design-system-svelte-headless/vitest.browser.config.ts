@@ -24,6 +24,19 @@ const mouseUp: BrowserCommand<[]> = async (context) => {
     await (context as unknown as { page: { mouse: { up(): Promise<void> } } }).page.mouse.up();
 };
 
+// Turn the mouse wheel where the pointer is (after userEvent.hover): a notched wheel's few large steps or a trackpad's many
+// small ones, as real wheel events the browser scrolls by itself (tasks.md P96-T56).
+const mouseWheel: BrowserCommand<[deltaX: number, deltaY: number]> = async (
+    context,
+    deltaX,
+    deltaY,
+) => {
+    if (context.provider.name !== "playwright") throw new Error("mouseWheel needs Playwright");
+    await (
+        context as unknown as { page: { mouse: { wheel(x: number, y: number): Promise<void> } } }
+    ).page.mouse.wheel(deltaX, deltaY);
+};
+
 // `utcOffsetMinutes` is what the test checks: an engine may report a zone under an older name (Chromium says
 // "Asia/Calcutta"), but its offset from UTC cannot differ.
 function pinned(
@@ -51,7 +64,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             screenshotFailures: false,
-            commands: { mouseDown, mouseUp },
+            commands: { mouseDown, mouseUp, mouseWheel },
             provider: playwright(),
             instances: [
                 pinned("en-GB UTC", "en-GB", "UTC", 0),

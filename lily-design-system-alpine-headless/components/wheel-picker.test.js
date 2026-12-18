@@ -203,6 +203,8 @@ describe("WheelPicker", () => {
         document.querySelector(".wheel-picker").addEventListener("change", onChange);
         layOut(0); // the middles are 20, 60, 100, 140, 180: March is at the list's middle
         turn();
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await new Promise((resolve) => setTimeout(resolve, 200));
         await tick();
         expect(selected()).toBe("March");
         expect(onChange).toHaveBeenCalledTimes(1);

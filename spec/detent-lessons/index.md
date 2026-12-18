@@ -76,7 +76,8 @@ already a wheel, and it is the answer for a closed picker ([native-primitives.ts
 ## The items
 
 1. **Scrolling chooses.** When the list's scrolling settles, choose the enabled option whose middle is nearest the list's middle.
-   Settling is the `scrollend` event; where a browser lacks it, use a short pause after the last `scroll` event. The nearest-option
+   Settling is a short pause (150 ms) after the last wheel, `scroll` or `scrollend` event, never `scrollend` itself: Firefox fires it
+   after each notch of a mouse wheel and each step of a trackpad (tasks.md P96-T56, 2026-12-18). The nearest-option
    rule is a pure function in `shared/wheel-picker.ts` (for example `wheelIndexNearest(offsets, centre, disabled)`) with its own
    tests. If that option is disabled, choose the nearest enabled one and re-centre. The existing no-op rule holds: landing on the
    option already held fires nothing. The script's own centring sets `scrollTop`, which also ends in `scrollend`; because it lands on

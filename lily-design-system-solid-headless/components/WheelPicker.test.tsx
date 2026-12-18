@@ -267,13 +267,17 @@ describe("WheelPicker", () => {
         });
     }
 
-    test("scrolling chooses the option the wheel settles on, once", () => {
+    test("scrolling chooses the option the wheel settles on, once", async () => {
         const onChange = vi.fn();
         render(() => <Host onChange={onChange} />);
         layOut(0); // the middles are 20, 60, 100, 140, 180: March is at the list's middle
         fireEvent.wheel(list());
         fireEvent.scroll(list());
         fireEvent(list(), new Event("scrollend"));
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 200));
+        });
         expect(selected()).toBe("March");
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(onChange).toHaveBeenCalledWith("3");

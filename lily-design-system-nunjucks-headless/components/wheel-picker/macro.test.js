@@ -193,6 +193,8 @@ describe("wheel-picker keys", () => {
         expect(selected()).toBe("February"); // no gesture, no choice
         list.dispatchEvent(new Event("wheel"));
         list.dispatchEvent(new Event("scrollend"));
+        // Once the wheel has been quiet, not at scrollend itself (Firefox fires it per notch, tasks.md P96-T56).
+        await new Promise((resolve) => setTimeout(resolve, 200));
         expect(selected()).toBe("March");
         layOut(30); // the middles are -10, 30, 70, 110, 150: April (disabled) is nearest, then March
         list.dispatchEvent(new Event("wheel"));
