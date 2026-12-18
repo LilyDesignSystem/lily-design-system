@@ -22,7 +22,11 @@ From the Storybook story, `components/field.stories.ts`.
 - `label` — REQUIRED. Visible label text.
 - `description` — optional helper text, shown below the label.
 - `error` — optional error message, shown below the field content.
-- `required` — presence-based boolean; adds a visually-decorative (aria-hidden) asterisk and a data-required attribute.
+- `error-prefix` — optional words read before the error ("Error:"), in a `field-error-prefix` span.
+- `error-position` — "before" or "after" (default): where the error sits.
+- `described-by` — optional ids of more text that describes the control, read after the description and the error.
+- `required` — presence-based boolean; sets `data-required`. There is no asterisk; put native `required` on the control yourself.
+- `required-text`, `optional-text` — optional words after the label of a required field, or of one that is not, read with the label.
 - `input-id` — optional id of the consumer's control to link the label to; auto-generated if omitted. When auto-generated, and the consumer's first child element carries no id of its own, that generated id is also assigned to it — otherwise an auto-generated `for` would not actually reference anything.
 
 ## References

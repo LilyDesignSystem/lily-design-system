@@ -23,8 +23,8 @@ Implement the Field component: a form field wrapper with label, input, and error
 ## Acceptance Criteria
 
 - [ ] Renders <div> with class="field"
-- [ ] `role="alert"` -- on the error paragraph, announces the error message to screen readers
-- [ ] `aria-hidden="true"` -- on the required asterisk, prevents screen readers from reading the decorative indicator
+- [ ] The error has no `role="alert"`; the control's `aria-describedby` names it
+- [ ] No asterisk: `requiredText` and `optionalText` are the consumer's words, read with the label
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 - [ ] Tests pass in all implementations

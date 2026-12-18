@@ -13,32 +13,55 @@
     shared/field-control.ts, set in the browser). Under static rendering no script runs: write the ids on the control
     yourself there.
 
+    The error is static text, not role="alert": the control names it, and on submit the error-summary takes focus and is
+    read (tasks.md P86-T3).
+
     Parameters:
         Label — string, required. The visible label.
         Description, Error — string, optional.
-        Required — bool. Adds a hidden asterisk and data-required.
+        Required — bool. Sets data-required; there is no asterisk.
+        RequiredText, OptionalText — string, optional. Your words after the label ("(required)", "(optional)"), read with it.
+        ErrorPrefix — string, optional. Words read before the error ("Error:"), in a field-error-prefix span.
+        ErrorPosition — "before" or "after" (default). Where the error sits.
+        DescribedBy — string, optional. More ids that describe the control, after the description's and the error's.
+        As — "div" (default) or "fieldset": for a group of controls; the label is the legend, and the description and the
+            error describe the fieldset.
         InputId — string, optional. The id of the control inside.
         ChildContent, CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div @ref="_root" class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" @attributes="AdditionalAttributes">
-    <label for="@FieldId">@Label@if (Required) {<span aria-hidden="true"> *</span>}</label>
-    @if (!string.IsNullOrEmpty(Description))
-    {
-        <p id="@($"{FieldId}-desc")">@Description</p>
-    }
-    @ChildContent
-    @if (!string.IsNullOrEmpty(Error))
-    {
-        <p id="@($"{FieldId}-error")" role="alert">@Error</p>
-    }
-</div>
+@if (!Grouped)
+{
+    <div @ref="_root" class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" @attributes="AdditionalAttributes">
+        <label class="field-label" for="@FieldId">@LabelText</label>
+        @Body
+    </div>
+}
+else
+{
+    <fieldset class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" aria-describedby="@DescribedByIds" @attributes="AdditionalAttributes">
+        <legend class="field-label">@LabelText</legend>
+        @Body
+    </fieldset>
+}
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public string? Description { get; set; }
     [Parameter] public string? Error { get; set; }
     [Parameter] public bool Required { get; set; }
+    /// <summary>Your words after the label of a required field, such as "(required)", in a field-required span.</summary>
+    [Parameter] public string? RequiredText { get; set; }
+    /// <summary>Your words after the label of a field that is not required, such as "(optional)", in a field-optional span.</summary>
+    [Parameter] public string? OptionalText { get; set; }
+    /// <summary>Words read before the error, such as "Error:", in a field-error-prefix span.</summary>
+    [Parameter] public string? ErrorPrefix { get; set; }
+    /// <summary>Where the error sits: "after" the control (default) or "before" it.</summary>
+    [Parameter] public string ErrorPosition { get; set; } = "after";
+    /// <summary>More ids that describe the control, read after the description's and the error's.</summary>
+    [Parameter] public string? DescribedBy { get; set; }
+    /// <summary>"fieldset" for a group of controls: the label is its legend. Default "div".</summary>
+    [Parameter] public string As { get; set; } = "div";
     [Parameter] public string? InputId { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
@@ -49,16 +72,35 @@
 
     private readonly string _generatedId = $"field-{Guid.NewGuid():N}";
 
+    private bool Grouped => As == "fieldset";
+
+    private bool Invalid => !string.IsNullOrEmpty(Error);
+
+    private RenderFragment LabelText => @<text>@Label@if (Required && !string.IsNullOrEmpty(RequiredText)) {@(" ")<span class="field-required">@RequiredText</span>}@if (!Required && !string.IsNullOrEmpty(OptionalText)) {@(" ")<span class="field-optional">@OptionalText</span>}</text>;
+
+    private RenderFragment ErrorText => @<p class="field-error" id="@($"{FieldId}-error")">@if (!string.IsNullOrEmpty(ErrorPrefix)) {<span class="field-error-prefix">@ErrorPrefix</span>@(" ")}@Error</p>;
+
+    private RenderFragment Body => @<text>
+        @if (!string.IsNullOrEmpty(Description))
+        {
+            <p class="field-description" id="@($"{FieldId}-desc")">@Description</p>
+        }
+        @if (Invalid && ErrorPosition == "before") { @ErrorText }
+        @ChildContent
+        @if (Invalid && ErrorPosition != "before") { @ErrorText }
+    </text>;
+
     private string FieldId => InputId ?? _generatedId;
 
-    /// <summary>The ids Field puts first in the control's aria-describedby: the description's, then the error's.</summary>
-    public string? DescribedBy
+    /// <summary>The ids Field puts first in the control's aria-describedby: the description's, the error's, then DescribedBy.</summary>
+    public string? DescribedByIds
     {
         get
         {
             var ids = new List<string>();
             if (!string.IsNullOrEmpty(Description)) ids.Add($"{FieldId}-desc");
             if (!string.IsNullOrEmpty(Error)) ids.Add($"{FieldId}-error");
+            if (!string.IsNullOrEmpty(DescribedBy)) ids.Add(DescribedBy);
             return ids.Count == 0 ? null : string.Join(" ", ids);
         }
     }
@@ -70,16 +112,16 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (Grouped) return; // the fieldset is described itself, in the markup
         if (firstRender)
         {
             _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
             _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _root);
         }
-        var invalid = !string.IsNullOrEmpty(Error);
-        var link = $"{FieldId}|{DescribedBy}|{invalid}";
+        var link = $"{FieldId}|{DescribedByIds}|{Invalid}";
         if (_handle is null || link == _linked) return;
         _linked = link;
-        await _handle.InvokeVoidAsync("set", FieldId, DescribedBy ?? "", invalid);
+        await _handle.InvokeVoidAsync("set", FieldId, DescribedByIds ?? "", Invalid);
     }
 
     public async ValueTask DisposeAsync()

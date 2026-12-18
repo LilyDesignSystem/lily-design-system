@@ -11,9 +11,17 @@
 //   label — string, required. Visible label text.
 //   description — string, default undefined. Helper text displayed below the label.
 //   error — string, default undefined. Error message displayed below the input.
-//   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
+//   required — boolean, default false. Sets data-required; put native required on the control yourself.
+//   requiredText / optionalText — string, optional. Your words after the label ("(required)", "(optional)"), read with it.
+//   errorPosition — "before" | "after", default "after". Where the error sits: before or after the control.
+//   describedBy — string, optional. More ids that describe the control, read after the description and the error.
+//   as — "div" | "fieldset", default "div". "fieldset" renders the label as a <legend> for a group of controls, and the
+//     description and the error describe the fieldset.
+//   errorPrefix — string, optional. Words read before the error ("Error:", "Gwall:"), in a field-error-prefix span for
+//     the consumer's CSS to hide visually.
 //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-//   children — JSX.Element, required. Form control (input, select, text-area-input, etc.). Give it the field's id
+//   children — JSX.Element or (f: { id, describedBy, invalid }) => JSX.Element, required. Form control (input, select,
+//     text-area-input, etc.). Give it the field's id
 //     (inputId); Field then puts the description and error ids first in its aria-describedby, keeping yours, and
 //     aria-invalid="true" while an error is shown, in the browser (shared/field-control.ts, tasks.md P96-T46).
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
@@ -39,8 +47,9 @@
 //   - <label htmlFor={fieldId}> links the visible label to the input element
 //   - The control the label points at gets aria-describedby (description, error, then the consumer's own ids) and
 //     aria-invalid="true" while an error is shown (P96-T46)
-//   - role="alert" on the error paragraph announces errors to screen readers
-//   - aria-hidden="true" on the required asterisk prevents screen reader noise
+//   - The error paragraph is static text, not role="alert": several fields failing at once would each interrupt the
+//     screen reader. The control names it through aria-describedby, and on submit the error-summary takes focus (P86-T3)
+//   - No asterisk: requiredText is read with the label, so "required" is never colour or a symbol alone
 //   - data-required attribute on wrapper for consumer CSS styling
 //
 // Internationalization:
@@ -55,11 +64,19 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import type { JSX } from "@solidjs/web";
+import { Dynamic, type JSX } from "@solidjs/web";
 import { omit, createEffect, createUniqueId } from "solid-js";
 import { attachFieldLink, newFieldLinkMemory } from "./field-control";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+
+/** What Field hands a function child: the id the label points at, the description and error ids, and the error state. */
+export interface FieldControlProps {
+    readonly id: string;
+    readonly describedBy: string | undefined;
+    readonly invalid: boolean;
+}
+
 export interface FieldProps {
     class?: string;
     /** Visible label text. */
@@ -68,24 +85,50 @@ export interface FieldProps {
     description?: string;
     /** Error message. */
     error?: string;
-    /** Whether the field is required. */
+    /** Whether the field is required; sets `data-required`. */
     required?: boolean;
+    /** Your words after the label of a required field, such as "(required)", in a `field-required` span; read with the label. */
+    requiredText?: string;
+    /** Your words after the label of a field that is not required, such as "(optional)", in a `field-optional` span. */
+    optionalText?: string;
+    /** Words read before the error, such as "Error:", in a `field-error-prefix` span for the consumer's CSS. */
+    errorPrefix?: string;
+    /** Where the error sits: after the control (default) or before it, between the description and the control. */
+    errorPosition?: "before" | "after";
+    /** More ids that describe the control, such as a character counter's; read after the description and the error. */
+    describedBy?: string;
+    /** `"fieldset"` for a group of controls: the label is its `<legend>` and the description and error describe the fieldset. */
+    as?: "div" | "fieldset";
     /** ID of the input to link the label to. */
     inputId?: string;
-    /** Form control. */
-    children: JSX.Element;
+    /** Form control, or a function that receives the field's ids and builds it. */
+    children: JSX.Element | ((field: FieldControlProps) => JSX.Element);
     [key: string]: unknown;
 }
 
 export default function Field(props: FieldProps) {
-    const p = withDefaults({ class: "" as const, required: false }, props);
+    const p = withDefaults(
+        {
+            class: "" as const,
+            required: false,
+            errorPosition: "after" as const,
+            as: "div" as const,
+        },
+        props,
+    );
     const restProps = omit(
         p,
         "class",
         "label",
         "description",
         "error",
+        "errorPrefix",
+        "errorPosition",
+        "describedBy",
         "required",
+        "requiredText",
+        "optionalText",
+        "as",
         "inputId",
         "children",
     );
@@ -94,49 +137,101 @@ export default function Field(props: FieldProps) {
     const descId = () => `${fieldId()}-desc`;
     const errorId = () => `${fieldId()}-error`;
     const describedBy = () =>
-        [p.description ? descId() : undefined, p.error ? errorId() : undefined]
+        [p.description ? descId() : undefined, p.error ? errorId() : undefined, p.describedBy]
             .filter(Boolean)
             .join(" ") || undefined;
 
-    // Link the description and the error to the control the label points at (tasks.md P96-T46).
-    let root: HTMLDivElement | undefined;
+    const grouped = () => p.as === "fieldset";
+
+    // Link the description and the error to the control the label points at (tasks.md P96-T46). A fieldset is described
+    // itself, below.
+    let root: HTMLElement | undefined;
     const memory = newFieldLinkMemory();
     createEffect(
         () => ({ id: fieldId(), describedBy: describedBy(), invalid: Boolean(p.error) }),
-        (link) => (root ? attachFieldLink(root, link, memory) : undefined),
+        (link) => (root && !grouped() ? attachFieldLink(root, link, memory) : undefined),
+    );
+
+    // Read once: reading children twice would build the control twice. A function with a parameter is the render form; one
+    // without is Solid's own accessor.
+    const control = () => {
+        const children = p.children;
+        if (typeof children !== "function" || children.length === 0) return children as JSX.Element;
+        return (children as (field: FieldControlProps) => JSX.Element)({
+            get id() {
+                return fieldId();
+            },
+            get describedBy() {
+                return grouped() ? undefined : describedBy();
+            },
+            get invalid() {
+                return Boolean(p.error);
+            },
+        });
+    };
+    const labelText = () => (
+        <>
+            {p.label}
+            {p.required && p.requiredText && (
+                <>
+                    {" "}
+                    <span class="field-required">{p.requiredText}</span>
+                </>
+            )}
+            {!p.required && p.optionalText && (
+                <>
+                    {" "}
+                    <span class="field-optional">{p.optionalText}</span>
+                </>
+            )}
+        </>
+    );
+    // Static text, not role="alert": the control names it, and the error-summary announces (tasks.md P86-T3).
+    const errorText = () => (
+        <p
+            id={errorId()}
+            class="field-error"
+        >
+            {p.errorPrefix && (
+                <>
+                    <span class="field-error-prefix">{p.errorPrefix}</span>{" "}
+                </>
+            )}
+            {p.error}
+        </p>
     );
 
     return (
-        <div
-            ref={(el) => (root = el)}
+        <Dynamic
+            component={p.as}
+            ref={(el: HTMLElement) => (root = el)}
             class={`field ${p.class}`}
             data-required={attr(p.required || undefined)}
+            data-invalid={p.error ? "" : undefined}
+            aria-describedby={grouped() ? describedBy() : undefined}
             {...restProps}
         >
-            <label for={fieldId()}>
-                {p.label}
-                {p.required && (
-                    <>
-                        <span aria-hidden="true"> *</span>
-                    </>
-                )}
-            </label>
+            {grouped() ? (
+                <legend class="field-label">{labelText()}</legend>
+            ) : (
+                <label
+                    class="field-label"
+                    for={fieldId()}
+                >
+                    {labelText()}
+                </label>
+            )}
             {p.description && (
-                <>
-                    <p id={descId()}>{p.description}</p>
-                </>
+                <p
+                    id={descId()}
+                    class="field-description"
+                >
+                    {p.description}
+                </p>
             )}
-            {p.children}
-            {p.error && (
-                <>
-                    <p
-                        id={errorId()}
-                        role="alert"
-                    >
-                        {p.error}
-                    </p>
-                </>
-            )}
-        </div>
+            {p.error && p.errorPosition === "before" && errorText()}
+            {control()}
+            {p.error && p.errorPosition !== "before" && errorText()}
+        </Dynamic>
     );
 }

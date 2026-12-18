@@ -8,9 +8,14 @@ A form field wrapper that combines a label, description, and error message with 
 - `label` — string, required. Visible label text.
 - `description` — string, default undefined. Helper text displayed below the label.
 - `error` — string, default undefined. Error message displayed below the input.
-- `required` — boolean, default false. Adds a visual asterisk (hidden from screen readers).
+- `required` — boolean, default false. Sets data-required; put native required on the control yourself.
+- `requiredText`, `optionalText` — string, optional. Your words after the label ("(required)", "(optional)"), read with it.
+- `errorPrefix` — string, optional. Words read before the error ("Error:"), in a field-error-prefix span.
+- `errorPosition` — "before" or "after" (default). Where the error sits.
+- `describedBy` — string, optional. More ids that describe the control, read after the description and the error.
+- `as` — "div" (default) or "fieldset", for a group of controls: the label is the legend.
 - `inputId` — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-- `children` — JSX.Element, required. Form control (input, select, text-area-input, etc.).
+- `children` — JSX.Element, or a function that receives `{ id, describedBy, invalid }`, required. Form control (input, select, text-area-input, etc.).
 - `...restProps` — additional HTML attributes spread onto the outer `<div>`.
 
 ## Usage
@@ -50,8 +55,8 @@ A form field wrapper that combines a label, description, and error message with 
 ## Accessibility
 
 - `<label htmlFor={fieldId}>` links the visible label to the input element
-- role="alert" on the error paragraph announces errors to screen readers
-- aria-hidden="true" on the required asterisk prevents screen reader noise
+- The error is static text, not role="alert": the control names it, and on submit the error-summary takes focus
+- No asterisk: requiredText is read with the label
 - data-required attribute on wrapper for consumer CSS styling
 
 ## Internationalization

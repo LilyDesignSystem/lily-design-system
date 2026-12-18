@@ -75,7 +75,9 @@ export default function ContactForm() {
 
             <Field
                 label="Full name"
+                inputId="name"
                 required
+                requiredText="(required)"
                 error={errors.name}
             >
                 <TextInput
@@ -89,7 +91,9 @@ export default function ContactForm() {
 
             <Field
                 label="Email address"
+                inputId="email"
                 required
+                requiredText="(required)"
                 error={errors.email}
             >
                 <EmailInput
@@ -116,7 +120,9 @@ export default function ContactForm() {
 
             <Field
                 label="Message"
+                inputId="message"
                 required
+                requiredText="(required)"
                 error={errors.message}
             >
                 <TextAreaInput

@@ -23,42 +23,6 @@ describe("Field", () => {
         expect(screen.getByText("Full name")).toBeTruthy();
     });
 
-    test("renders error with alert role", () => {
-        render(
-            <Subject
-                label="Name"
-                error="Required"
-            >
-                input
-            </Subject>,
-        );
-        expect(screen.getByRole("alert").textContent).toBe("Required");
-    });
-
-    test("shows required indicator", () => {
-        render(
-            <Subject
-                label="Name"
-                required
-            >
-                input
-            </Subject>,
-        );
-        expect(screen.getByText("*")).toBeTruthy();
-    });
-
-    test("required indicator is aria-hidden", () => {
-        render(
-            <Subject
-                label="Name"
-                required
-            >
-                input
-            </Subject>,
-        );
-        expect(screen.getByText("*").closest("[aria-hidden]")).toBeTruthy();
-    });
-
     test("passes through attributes", () => {
         render(
             <Subject
@@ -252,5 +216,99 @@ describe("Field with a consumer ref", () => {
             </Subject>,
         );
         expect(got).toBe(container.querySelector(".field"));
+    });
+});
+
+// tasks.md P86-T3 and P86-T10: the contract Svelte's Field set, the same in every catalog.
+describe("Field follows Svelte's contract (P86-T3, P86-T10)", () => {
+    const field = (props: Record<string, unknown>) =>
+        render(
+            <Subject
+                label=""
+                {...props}
+            >
+                {<input id="em" />}
+            </Subject>,
+        ).container.firstElementChild!;
+    const order = (root: Element) => [...root.children].map((el) => el.className || el.localName);
+
+    test("the error is static text the control names, not an alert, with its prefix", () => {
+        const root = field({
+            label: "Email",
+            inputId: "em",
+            description: "Hint",
+            error: "Wrong",
+            errorPrefix: "Error:",
+            describedBy: "count",
+        });
+        expect(root.querySelector('[role="alert"], [aria-live]')).toBeNull();
+        expect(root.querySelector("#em-error")!.textContent!.trim()).toBe("Error: Wrong");
+        expect(root.querySelector(".field-error-prefix")!.textContent).toBe("Error:");
+        expect(root.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+            "em-desc em-error count",
+        );
+        expect(root.getAttribute("data-invalid")).toBe("");
+        expect(order(root)).toEqual(["field-label", "field-description", "input", "field-error"]);
+    });
+
+    test("errorPosition before puts the error between the hint and the control", () => {
+        const root = field({
+            label: "Email",
+            inputId: "em",
+            description: "Hint",
+            error: "Wrong",
+            errorPosition: "before",
+        });
+        expect(order(root)).toEqual(["field-label", "field-description", "field-error", "input"]);
+    });
+
+    test("required and optional are the consumer's words, read with the label; there is no asterisk", () => {
+        const words = { requiredText: "(required)", optionalText: "(optional)" };
+        const text = (props: Record<string, unknown>) =>
+            field({ label: "Email", ...props })
+                .querySelector(".field-label")!
+                .textContent!.trim();
+        expect(text({ required: true })).toBe("Email");
+        expect(text({ required: true, ...words })).toBe("Email (required)");
+        expect(text(words)).toBe("Email (optional)");
+        expect(field({ label: "Email", required: true }).getAttribute("data-required")).toBe(
+            "true",
+        );
+        expect(field({ label: "Email" }).hasAttribute("data-invalid")).toBe(false);
+    });
+
+    test('as="fieldset": named by its legend and described as a whole, not per control', () => {
+        const root = field({
+            label: "Date of birth",
+            inputId: "dob",
+            description: "Hint",
+            error: "Wrong",
+            as: "fieldset",
+        });
+        expect(root.localName).toBe("fieldset");
+        expect(root.querySelector("legend.field-label")!.textContent!.trim()).toBe("Date of birth");
+        expect(root.querySelector("label")).toBeNull();
+        expect(root.getAttribute("aria-describedby")).toBe("dob-desc dob-error");
+        expect(root.querySelector("input")!.hasAttribute("aria-describedby")).toBe(false);
+    });
+
+    test('as="fieldset" gives a function child no description ids, and a ref gets the fieldset', () => {
+        const ref = createRef<HTMLElement>();
+        let given: string | undefined = "unset";
+        render(
+            <Subject
+                label="x"
+                description="Hint"
+                as="fieldset"
+                ref={ref}
+            >
+                {(f) => {
+                    given = f.describedBy;
+                    return null;
+                }}
+            </Subject>,
+        );
+        expect(given).toBeUndefined();
+        expect(ref.current!.localName).toBe("fieldset");
     });
 });

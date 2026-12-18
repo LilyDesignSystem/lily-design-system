@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Accessibility:** `Field` in React, Vue, Solid, Angular, Blazor and Web Components follows Svelte: the error is no longer an alert that interrupts the screen reader, and `required` adds no asterisk but your own `requiredText` (P86-T3, P86-T10). In Blazor, the read-only `DescribedBy` is now `DescribedByIds`, and `DescribedBy` is a parameter for more ids.
 - **Clinical safety:** `TimeoutDialog` in React, Vue, Solid and Blazor tells the app when Escape closes a session warning, so the next one opens; before, it never showed again. In Svelte, a warning shown again at once is no longer shut by the last one's late `close` event. `dismissible` is in all six (P86-T3).
 - React: `Drawer`, `Sheet`, `SlideOutDrawer` and `LightboxDialog` apply a changed `open` in the same render, as `Dialog` does (P96-T60). Themes: the NHS Wales patients and practitioners exceptional button is DHCW's current `#f5bb6b` (P96-T29).
 - Label packs: words for `DateField`, `Combobox`, `FileUpload`, the password toggle and pagination in 64 languages (63 unreviewed drafts), with five helpers to spread onto the components (P86-T11).

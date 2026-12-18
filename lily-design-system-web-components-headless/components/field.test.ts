@@ -111,33 +111,6 @@ describe("Field", () => {
         expect(description.textContent).toBe("Enter full name");
         expect(description.nextElementSibling!.tagName).toBe("INPUT");
     });
-
-    test("renders an error paragraph with role=alert after the content", () => {
-        const host = render(
-            '<lily-field label="Email" error="Email is required"><input /></lily-field>',
-        );
-
-        const error = host.querySelector('[role="alert"]') as HTMLElement;
-        expect(error.textContent).toBe("Email is required");
-        expect(error.previousElementSibling!.tagName).toBe("INPUT");
-    });
-
-    test("required adds a data-required attribute and a decorative asterisk", () => {
-        const host = render('<lily-field label="Email" required><input /></lily-field>');
-
-        expect(host.hasAttribute("data-required")).toBe(true);
-        const asterisk = host.querySelector("label > span[aria-hidden]")!;
-        expect(asterisk.getAttribute("aria-hidden")).toBe("true");
-    });
-
-    test("removing required removes the asterisk and data-required", () => {
-        const host = render('<lily-field label="Email" required><input /></lily-field>');
-
-        host.removeAttribute("required");
-
-        expect(host.hasAttribute("data-required")).toBe(false);
-        expect(host.querySelector("label > span[aria-hidden]")).toBeNull();
-    });
 });
 
 // P96-T46: the control takes only the id; Field links the description and the error itself, after none of the
@@ -176,5 +149,54 @@ describe("Field links its words to the control it wraps (P96-T46)", () => {
         expect(document.querySelector("lily-combobox")!.hasAttribute("aria-describedby")).toBe(
             false,
         );
+    });
+});
+
+// tasks.md P86-T3 and P86-T10: the contract Svelte's Field set.
+describe("Field follows Svelte's contract (P86-T3, P86-T10)", () => {
+    const order = (host: Element) => [...host.children].map((el) => el.className || el.localName);
+    const field = (attributes: string) =>
+        render(
+            `<lily-field label="Email" input-id="em" ${attributes}><input id="em"></lily-field>`,
+        );
+
+    test("the error is static text the control names, not an alert, with its prefix", () => {
+        const host = field(
+            'description="Hint" error="Wrong" error-prefix="Error:" described-by="count"',
+        );
+        expect(host.querySelector('[role="alert"], [aria-live]')).toBeNull();
+        expect(host.querySelector("#em-error")!.textContent).toBe("Error: Wrong");
+        expect(host.querySelector(".field-error-prefix")!.textContent).toBe("Error:");
+        expect(host.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+            "em-description em-error count",
+        );
+        expect(host.hasAttribute("data-invalid")).toBe(true);
+        expect(order(host)).toEqual(["field-label", "field-description", "input", "field-error"]);
+        host.removeAttribute("error");
+        expect(host.hasAttribute("data-invalid")).toBe(false);
+    });
+
+    test("error-position moves the error, never the control, and a later description goes before it", () => {
+        const host = field('error="Wrong" error-position="before"');
+        const input = host.querySelector("input")!;
+        input.focus();
+        host.setAttribute("description", "Hint");
+        expect(order(host)).toEqual(["field-label", "field-description", "field-error", "input"]);
+        host.removeAttribute("error-position");
+        expect(order(host)).toEqual(["field-label", "field-description", "input", "field-error"]);
+        expect(document.activeElement).toBe(input);
+    });
+
+    test("required and optional are the consumer's words, read with the label; there is no asterisk", () => {
+        const host = field("required");
+        const text = () => host.querySelector(".field-label")!.textContent;
+        expect(text()).toBe("Email");
+        expect(host.hasAttribute("data-required")).toBe(true);
+        host.setAttribute("required-text", "(required)");
+        host.setAttribute("optional-text", "(optional)");
+        expect(text()).toBe("Email (required)");
+        host.removeAttribute("required");
+        expect(text()).toBe("Email (optional)");
+        expect(host.hasAttribute("data-required")).toBe(false);
     });
 });

@@ -56,7 +56,9 @@ function handleSubmit() {
 
                 <Field
                     label="Full name"
+                    input-id="name"
                     required
+                    required-text="(required)"
                     :error="errors.name"
                 >
                     <TextInput
@@ -69,7 +71,9 @@ function handleSubmit() {
 
                 <Field
                     label="Email address"
+                    input-id="email"
                     required
+                    required-text="(required)"
                     :error="errors.email"
                 >
                     <EmailInput
@@ -94,7 +98,9 @@ function handleSubmit() {
 
                 <Field
                     label="Message"
+                    input-id="message"
                     required
+                    required-text="(required)"
                     :error="errors.message"
                 >
                     <TextAreaInput

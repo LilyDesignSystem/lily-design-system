@@ -4,7 +4,7 @@ A field component wraps a form control with its label, description, and error me
 
 **Status:** stable — exercised in composed page flows under e2e and axe, beyond the per-component checks.
 
-The component auto-generates IDs for linking the label to its input and for associating description and error elements via ARIA attributes. A visual required indicator (asterisk) is rendered when `required` is true, hidden from screen readers with `aria-hidden`.
+The component auto-generates IDs for linking the label to its input and for associating description and error elements via ARIA attributes. There is no asterisk: `requiredText` and `optionalText` are your own words after the label, read with it.
 
 ## Implementation Notes
 
@@ -12,16 +12,22 @@ The component auto-generates IDs for linking the label to its input and for asso
 - Auto-generates a unique ID using derived value if `inputId` is not provided
 - Derives `descId` and `errorId` from the field ID for ARIA linking
 - The `<label>` uses `for={fieldId}` to link to the consumer's input element
-- Required indicator asterisk uses `aria-hidden="true"` to avoid screen reader noise
-- Error paragraph uses `role="alert"` for live announcement
+- Renders no required marker of its own; `requiredText` (or `optionalText`) follows the label and is read with it
+- The error paragraph is static text, not `role="alert"`: several fields failing at once would each interrupt a screen reader. The control names it through `aria-describedby`, and on submit the `error-summary` takes focus and is read
 - Sets `data-required` attribute on the wrapper div when `required` is true
 
 ## Props
 
 - `label`: string (required) -- visible label text
 - `description`: string (default: undefined) -- helper text displayed below the label
-- `error`: string (default: undefined) -- error message displayed below the input
-- `required`: boolean (default: false) -- whether the field is required, adds a visual asterisk
+- `error`: string (default: undefined) -- error message, after the control unless `errorPosition` is "before"
+- `errorPrefix`: string (default: undefined) -- words read before the error, such as "Error:", in your language
+- `errorPosition`: "before" | "after" (default: "after") -- where the error sits
+- `describedBy`: string (default: undefined) -- more ids that describe the control, read after the description and the error
+- `required`: boolean (default: false) -- whether the field is required; sets `data-required`. Put native `required` on the control yourself
+- `requiredText`: string (default: undefined) -- your words after the label of a required field, such as "(required)"
+- `optionalText`: string (default: undefined) -- your words after the label of a field that is not required, such as "(optional)"
+- `as`: "div" | "fieldset" (default: "div") -- `"fieldset"` for a group of controls: the label is its `<legend>`, and the description and error describe the fieldset (not in Web Components: use `lily-fieldset`)
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
 - `children`: slot (required) -- form control (input, select, text-area-input, etc.). Give it the field's id; Field puts the description and error ids in its `aria-describedby`, merged with yours, and `aria-invalid="true"` while an error is shown (every web catalog, tasks.md P96-T46; in HTML, Alpine and Nunjucks the field reads its own markup: the control its `<label for>` names, and each `.field-description` and `.field-error` with an id that is not hidden)
 
@@ -80,9 +86,9 @@ None -- this component is a passive container. Clicking the label focuses the as
 ## ARIA
 
 - `<label for={fieldId}>` -- links the visible label to the input element
-- `role="alert"` -- on the error paragraph, announces the error message to screen readers
-- `aria-hidden="true"` -- on the required asterisk, prevents screen readers from reading the decorative indicator
-- `data-required` -- data attribute on the wrapper for consumer CSS styling
+- `aria-describedby` on the control -- the description and the error shown, then your own ids
+- `aria-invalid="true"` on the control -- while an error is shown
+- `data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling
 
 ## When to Use
 
@@ -93,13 +99,13 @@ None -- this component is a passive container. Clicking the label focuses the as
 
 ## When Not to Use
 
-- Do not use for groups of related inputs -- use Fieldset with a legend instead.
+- Do not use a plain Field for groups of related inputs -- use `as="fieldset"`, or Fieldset with a legend.
 - Do not use for standalone labels without inputs.
 - Do not use when a form control already has its own integrated label mechanism (such as DateField).
 
 ## Headless
 
-This headless component provides a `<div>` wrapper with a `<label>` linked via `for` attribute, optional description and error `<p>` elements with ARIA linking, a required indicator with `aria-hidden`, and `role="alert"` on the error. The consumer provides all visual styling for the label, input, description, error display, and required indicator.
+This headless component provides a `<div>` wrapper with a `<label>` linked via `for` attribute, optional description and error `<p>` elements with ARIA linking, and your own words for a required or optional field. The consumer provides all visual styling for the label, input, description, error display, and required indicator.
 
 ## Styles
 
@@ -108,7 +114,7 @@ The consumer provides all CSS styling. The component renders with a `.field` cla
 ## Testing
 
 - Verify the component renders a `<div>` element with class `field`
-- Verify role="alert"` -- on the error paragraph, announces the error message to screen readers
+- Verify the error has no `role="alert"`, and the control's `aria-describedby` names it
 - Verify pass-through attributes are applied
 
 ## Advice

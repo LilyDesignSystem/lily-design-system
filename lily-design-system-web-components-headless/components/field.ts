@@ -10,8 +10,16 @@
 //   label — REQUIRED. Visible label text.
 //   description — optional helper text, shown below the label.
 //   error — optional error message, shown below the field content.
-//   required — presence-based boolean; adds a visually-decorative
-//     (aria-hidden) asterisk and a data-required attribute.
+//   required — presence-based boolean; sets data-required. There is no
+//     asterisk; put native required on the control yourself.
+//   required-text, optional-text — optional words after the label of a
+//     required field, or of one that is not ("(required)", "(optional)"),
+//     read with the label.
+//   error-prefix — optional words read before the error ("Error:"), in a
+//     field-error-prefix span.
+//   error-position — "before" or "after" (default): where the error sits.
+//   described-by — optional ids of more text that describes the control,
+//     read after the description and the error.
 //   input-id — optional id of the consumer's control to link the label
 //     to; auto-generated if omitted. When auto-generated, and the
 //     consumer's first child element carries no id of its own, that
@@ -23,6 +31,10 @@
 // aria-invalid="true" while an error is shown; the field takes back only its own. A MutationObserver on the field keeps
 // the link while it is connected (a Lily input that renders later still gets it), and stops when it is removed.
 //
+// The error is static text, not role="alert": several fields failing at once would each interrupt the screen reader. The
+// control names it, and on submit the error-summary takes focus and is read (tasks.md P86-T3). For a group of controls use
+// <lily-fieldset>: this element is its own wrapper, so it cannot become a fieldset (Svelte's `as`).
+//
 // References:
 //   - components/field/index.md (canonical contract)
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
@@ -33,12 +45,22 @@ import { attachFieldLink, newFieldLinkMemory } from "../lib/field-control.js";
 
 export class Field extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "description", "error", "required", "input-id"];
+        return [
+            "label",
+            "description",
+            "error",
+            "error-prefix",
+            "error-position",
+            "described-by",
+            "required",
+            "required-text",
+            "optional-text",
+            "input-id",
+        ];
     }
 
     #built = false;
     #labelEl: HTMLLabelElement | null = null;
-    #labelText: Text | null = null;
     #descriptionEl: HTMLParagraphElement | null = null;
     #errorEl: HTMLParagraphElement | null = null;
     #anchor: ChildNode | null = null;
@@ -82,10 +104,8 @@ export class Field extends HTMLElement {
 
         const label = document.createElement("label");
         label.htmlFor = this.#fieldId;
-        const text = document.createTextNode("");
-        label.appendChild(text);
+        label.className = "field-label";
         this.#labelEl = label;
-        this.#labelText = text;
         this.insertBefore(label, this.#anchor);
 
         this.#sync();
@@ -99,18 +119,24 @@ export class Field extends HTMLElement {
         if (!this.#built) return;
         const label = this.getAttribute("label") ?? "";
         const required = this.hasAttribute("required");
-        this.#labelText!.textContent = label;
 
         this.toggleAttribute("data-required", required);
-        this.#syncAsterisk(required);
+        const words = this.getAttribute(required ? "required-text" : "optional-text");
+        this.#labelEl!.replaceChildren(
+            label,
+            ...(words
+                ? [" ", this.#span(required ? "field-required" : "field-optional", words)]
+                : []),
+        );
 
         const description = this.getAttribute("description");
         if (description !== null) {
             if (!this.#descriptionEl) {
                 const p = document.createElement("p");
                 p.id = this.#descriptionId;
+                p.className = "field-description";
                 this.#descriptionEl = p;
-                this.insertBefore(p, this.#anchor);
+                this.#labelEl!.after(p);
             }
             this.#descriptionEl.textContent = description;
         } else if (this.#descriptionEl) {
@@ -123,16 +149,32 @@ export class Field extends HTMLElement {
             if (!this.#errorEl) {
                 const p = document.createElement("p");
                 p.id = this.#errorId;
-                p.setAttribute("role", "alert");
+                p.className = "field-error";
                 this.#errorEl = p;
-                this.appendChild(p);
             }
-            this.#errorEl.textContent = error;
+            const prefix = this.getAttribute("error-prefix");
+            this.#errorEl.replaceChildren(
+                ...(prefix ? [this.#span("field-error-prefix", prefix), " "] : []),
+                error,
+            );
+            // Moved only when it is not already there, so the control keeps its place and its focus.
+            if (this.getAttribute("error-position") === "before") {
+                const after = this.#descriptionEl ?? this.#labelEl!;
+                if (after.nextSibling !== this.#errorEl) after.after(this.#errorEl);
+            } else if (this.lastChild !== this.#errorEl) this.appendChild(this.#errorEl);
         } else if (this.#errorEl) {
             this.#errorEl.remove();
             this.#errorEl = null;
         }
+        this.toggleAttribute("data-invalid", this.#errorEl !== null);
         this.#link();
+    }
+
+    #span(className: string, text: string): HTMLSpanElement {
+        const span = document.createElement("span");
+        span.className = className;
+        span.textContent = text;
+        return span;
     }
 
     #link(): void {
@@ -140,7 +182,11 @@ export class Field extends HTMLElement {
         this.#unlink = null;
         if (!this.isConnected) return;
         const describedBy =
-            [this.#descriptionEl ? this.#descriptionId : "", this.#errorEl ? this.#errorId : ""]
+            [
+                this.#descriptionEl ? this.#descriptionId : "",
+                this.#errorEl ? this.#errorId : "",
+                this.getAttribute("described-by"),
+            ]
                 .filter(Boolean)
                 .join(" ") || undefined;
         this.#unlink = attachFieldLink(
@@ -148,20 +194,5 @@ export class Field extends HTMLElement {
             { id: this.#fieldId, describedBy, invalid: this.#errorEl !== null },
             this.#linkMemory,
         );
-    }
-
-    #syncAsterisk(required: boolean): void {
-        const label = this.#labelEl!;
-        let asterisk = label.querySelector(":scope > span[aria-hidden]");
-        if (required) {
-            if (!asterisk) {
-                asterisk = document.createElement("span");
-                asterisk.setAttribute("aria-hidden", "true");
-                asterisk.textContent = " *";
-                label.appendChild(asterisk);
-            }
-        } else if (asterisk) {
-            asterisk.remove();
-        }
     }
 }

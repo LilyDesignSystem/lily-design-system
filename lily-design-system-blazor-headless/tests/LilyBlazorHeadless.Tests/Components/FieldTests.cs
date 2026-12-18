@@ -40,20 +40,47 @@ public class FieldTests : TestContext
     [Fact]
     public void The_root_is_no_alert() => Assert.False(Make().Find("div").HasAttribute("role"));
 
+    // tasks.md P86-T3 and P86-T10: the contract Svelte's Field set, the same in every catalog.
+    private static string[] Order(AngleSharp.Dom.IElement root) =>
+        root.Children.Select(el => string.IsNullOrEmpty(el.ClassName) ? el.LocalName : el.ClassName!).ToArray();
+
     [Fact]
-    public void Required_marks_it_with_a_hidden_asterisk()
+    public void The_error_is_static_text_with_its_prefix_not_an_alert()
     {
-        var cut = Make(p => p.Add(x => x.Required, true));
-        Assert.Equal("true", cut.Find("div").GetAttribute("data-required"));
-        Assert.Equal("true", cut.Find("label span").GetAttribute("aria-hidden"));
+        var cut = Make(p => p.Add(x => x.InputId, "n").Add(x => x.Description, "Help").Add(x => x.Error, "Bad")
+            .Add(x => x.ErrorPrefix, "Error:").Add(x => x.DescribedBy, "count").AddChildContent("<input id=\"n\" />"));
+        Assert.Empty(cut.FindAll("[role=alert], [aria-live]"));
+        Assert.Equal("Help", cut.Find("#n-desc").TextContent);
+        Assert.Equal("Error: Bad", cut.Find("#n-error").TextContent);
+        Assert.Equal("n-desc n-error count", cut.Instance.DescribedByIds);
+        Assert.True(cut.Find("div").HasAttribute("data-invalid"));
+        Assert.Equal(["field-label", "field-description", "input", "field-error"], Order(cut.Find("div")));
+        cut.SetParametersAndRender(p => p.Add(x => x.ErrorPosition, "before"));
+        Assert.Equal(["field-label", "field-description", "field-error", "input"], Order(cut.Find("div")));
     }
 
     [Fact]
-    public void Description_and_error()
+    public void Required_and_optional_are_the_consumers_words_and_there_is_no_asterisk()
     {
-        var cut = Make(p => p.Add(x => x.InputId, "n").Add(x => x.Description, "Help").Add(x => x.Error, "Bad"));
-        Assert.Equal("Help", cut.Find("#n-desc").TextContent);
-        Assert.Equal("alert", cut.Find("#n-error").GetAttribute("role"));
+        var cut = Make(p => p.Add(x => x.Required, true));
+        Assert.Equal("true", cut.Find("div").GetAttribute("data-required"));
+        Assert.Equal("Name", cut.Find("label").TextContent);
+        cut.SetParametersAndRender(p => p.Add(x => x.RequiredText, "(required)").Add(x => x.OptionalText, "(optional)"));
+        Assert.Equal("Name (required)", cut.Find("label").TextContent);
+        cut.SetParametersAndRender(p => p.Add(x => x.Required, false));
+        Assert.Equal("Name (optional)", cut.Find("label").TextContent);
+        Assert.False(cut.Find("div").HasAttribute("data-invalid"));
+    }
+
+    [Fact]
+    public void As_fieldset_is_named_by_its_legend_and_described_as_a_whole()
+    {
+        var cut = Make(p => p.Add(x => x.As, "fieldset").Add(x => x.InputId, "n").Add(x => x.Error, "Bad"));
+        var root = cut.Find("fieldset.field");
+        Assert.Equal("Name", cut.Find("legend.field-label").TextContent);
+        Assert.Empty(cut.FindAll("label"));
+        Assert.Equal("n-error", root.GetAttribute("aria-describedby"));
+        Assert.Empty(JSInterop.Invocations);
     }
 
     // P96-T46: Field links its description and error to the control through Field.razor.js, after each change.
@@ -74,7 +101,7 @@ public class FieldTests : TestContext
         var calls = handle.Invocations.Where(i => i.Identifier == "set").ToList();
         Assert.Equal(2, calls.Count);
         Assert.Equal(new object?[] { "medicine", "medicine-desc", false }, calls[1].Arguments);
-        Assert.Equal("medicine-desc", cut.Instance.DescribedBy);
+        Assert.Equal("medicine-desc", cut.Instance.DescribedByIds);
     }
 
     // A render with nothing new to link (a parent re-rendering) makes no second call.

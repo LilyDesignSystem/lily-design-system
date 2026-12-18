@@ -11,7 +11,12 @@
 //   label — string, required. Visible label text.
 //   description — string, default undefined. Helper text displayed below the label.
 //   error — string, default undefined. Error message displayed below the input.
-//   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
+//   required — boolean, default false. Sets data-required; put native required on the control yourself.
+//   requiredText / optionalText — string, optional. Your words after the label ("(required)", "(optional)"), read with it.
+//   errorPosition — "before" | "after", default "after". Where the error sits: before or after the control.
+//   describedBy — string, optional. More ids that describe the control, read after the description and the error.
+//   as — "div" | "fieldset", default "div". "fieldset" renders the label as a <legend> for a group of controls, and the
+//     description and the error describe the fieldset.
 //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
 //   errorPrefix — string, optional. Words read before the error ("Error:", "Gwall:"), in a field-error-prefix span for
 //     the consumer's CSS to hide visually.
@@ -22,7 +27,7 @@
 //     aria-describedby, merged with yours, and aria-invalid="true" while an error is shown, in the browser
 //     (shared/field-control.ts, tasks.md P96-T46). For server-rendered HTML that has them before any script runs, also
 //     pass aria-describedby={f.describedBy} aria-invalid={f.invalid || undefined}.
-//   ref — React ref, optional. Receives the outer <div>; Field keeps its own ref to it as well.
+//   ref — React ref, optional. Receives the outer element; Field keeps its own ref to it as well.
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
@@ -45,10 +50,11 @@
 //
 // Accessibility:
 //   - <label htmlFor={fieldId}> links the visible label to the input element
-//   - role="alert" on the error paragraph announces errors to screen readers
+//   - The error paragraph is static text, not role="alert": several fields failing at once would each interrupt the
+//     screen reader. The control names it through aria-describedby, and on submit the error-summary takes focus (P86-T3)
 //   - The control the label points at gets aria-describedby (description, error, then the consumer's own ids) and
 //     aria-invalid="true" while an error is shown (P96-T46)
-//   - aria-hidden="true" on the required asterisk prevents screen reader noise
+//   - No asterisk: requiredText is read with the label, so "required" is never colour or a symbol alone
 //   - data-required attribute on wrapper for consumer CSS styling
 //
 // Internationalization:
@@ -81,14 +87,24 @@ export interface FieldProps {
     description?: string;
     /** Error message. */
     error?: string;
-    /** Whether the field is required. */
+    /** Whether the field is required; sets `data-required`. */
     required?: boolean;
+    /** Your words after the label of a required field, such as "(required)", in a `field-required` span; read with the label. */
+    requiredText?: string;
+    /** Your words after the label of a field that is not required, such as "(optional)", in a `field-optional` span. */
+    optionalText?: string;
     /** Words read before the error, such as "Error:", in a `field-error-prefix` span for the consumer's CSS. */
     errorPrefix?: string;
+    /** Where the error sits: after the control (default) or before it, between the description and the control. */
+    errorPosition?: "before" | "after";
+    /** More ids that describe the control, such as a character counter's; read after the description and the error. */
+    describedBy?: string;
+    /** `"fieldset"` for a group of controls: the label is its `<legend>` and the description and error describe the fieldset. */
+    as?: "div" | "fieldset";
     /** ID of the input to link the label to. */
     inputId?: string;
-    /** A ref to the wrapper <div>, shared with the ref Field keeps for linking the control. */
-    ref?: React.Ref<HTMLDivElement>;
+    /** A ref to the wrapper element, shared with the ref Field keeps for linking the control. */
+    ref?: React.Ref<HTMLElement>;
     /** Form control, or a function that receives the field's ids and builds it. */
     children: React.ReactNode | ((field: FieldControlProps) => React.ReactNode);
     [key: string]: unknown;
@@ -100,7 +116,12 @@ export default function Field({
     description = undefined,
     error = undefined,
     errorPrefix = undefined,
+    errorPosition = "after",
+    describedBy: extraDescribedBy = undefined,
     required = false,
+    requiredText = undefined,
+    optionalText = undefined,
+    as: Root = "div",
     inputId = undefined,
     children,
     ref = undefined,
@@ -111,59 +132,98 @@ export default function Field({
     const descId = `${fieldId}-desc`;
     const errorId = `${fieldId}-error`;
     const describedBy =
-        [description ? descId : undefined, error ? errorId : undefined].filter(Boolean).join(" ") ||
-        undefined;
+        [description ? descId : undefined, error ? errorId : undefined, extraDescribedBy]
+            .filter(Boolean)
+            .join(" ") || undefined;
     const invalid = Boolean(error);
+    const grouped = Root === "fieldset";
 
-    // Link the description and the error to the control the label points at (tasks.md P96-T46).
-    const root = useRef<HTMLDivElement>(null);
+    // Link the description and the error to the control the label points at (tasks.md P96-T46). A fieldset is described
+    // itself, below.
+    const root = useRef<HTMLElement>(null);
     const memory = useRef<FieldLinkMemory>(newFieldLinkMemory());
     // The consumer's ref gets the wrapper too; spread with restProps it would replace Field's own and leave it null.
-    useImperativeHandle(ref, () => root.current!, []);
-    useEffect(
-        () => attachFieldLink(root.current!, { id: fieldId, describedBy, invalid }, memory.current),
-        [fieldId, describedBy, invalid],
+    useImperativeHandle(ref, () => root.current!, [Root]);
+    useEffect(() => {
+        if (grouped) return;
+        return attachFieldLink(
+            root.current!,
+            { id: fieldId, describedBy, invalid },
+            memory.current,
+        );
+    }, [grouped, fieldId, describedBy, invalid]);
+
+    // One ref for either element: Root is a div or a fieldset.
+    const rootRef = root as React.Ref<HTMLDivElement & HTMLFieldSetElement>;
+
+    const labelText = (
+        <>
+            {label}
+            {required && requiredText ? (
+                <>
+                    {" "}
+                    <span className="field-required">{requiredText}</span>
+                </>
+            ) : null}
+            {!required && optionalText ? (
+                <>
+                    {" "}
+                    <span className="field-optional">{optionalText}</span>
+                </>
+            ) : null}
+        </>
     );
+    // Static text, not role="alert": the control names it, and the error-summary announces (tasks.md P86-T3).
+    const errorText = error ? (
+        <p
+            id={errorId}
+            className="field-error"
+        >
+            {errorPrefix ? (
+                <>
+                    <span className="field-error-prefix">{errorPrefix}</span>{" "}
+                </>
+            ) : null}
+            {error}
+        </p>
+    ) : null;
 
     return (
-        <div
-            ref={root}
+        <Root
+            ref={rootRef}
             className={`field ${className}`}
             data-required={required || undefined}
+            data-invalid={error ? "" : undefined}
+            aria-describedby={grouped ? describedBy : undefined}
             {...restProps}
         >
-            <label htmlFor={fieldId}>
-                {label}
-                {required && (
-                    <>
-                        <span aria-hidden="true"> *</span>
-                    </>
-                )}
-            </label>
-            {description && (
-                <>
-                    <p id={descId}>{description}</p>
-                </>
+            {grouped ? (
+                <legend className="field-label">{labelText}</legend>
+            ) : (
+                <label
+                    className="field-label"
+                    htmlFor={fieldId}
+                >
+                    {labelText}
+                </label>
             )}
+            {description ? (
+                <p
+                    id={descId}
+                    className="field-description"
+                >
+                    {description}
+                </p>
+            ) : null}
+            {errorPosition === "before" ? errorText : null}
             {typeof children === "function"
-                ? children({ id: fieldId, describedBy, invalid })
+                ? children({
+                      id: fieldId,
+                      describedBy: grouped ? undefined : describedBy,
+                      invalid,
+                  })
                 : children}
-            {error && (
-                <>
-                    <p
-                        id={errorId}
-                        className="field-error"
-                        role="alert"
-                    >
-                        {errorPrefix ? (
-                            <>
-                                <span className="field-error-prefix">{errorPrefix}</span>{" "}
-                            </>
-                        ) : null}
-                        {error}
-                    </p>
-                </>
-            )}
-        </div>
+            {errorPosition !== "before" ? errorText : null}
+        </Root>
     );
 }

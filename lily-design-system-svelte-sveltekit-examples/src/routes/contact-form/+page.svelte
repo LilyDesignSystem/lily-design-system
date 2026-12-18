@@ -97,6 +97,7 @@
             <Field
                 label="Full name"
                 required
+                requiredText="(required)"
                 error={errors.name}
                 inputId="name"
             >
@@ -111,6 +112,7 @@
             <Field
                 label="Email address"
                 required
+                requiredText="(required)"
                 error={errors.email}
                 inputId="email"
             >
@@ -151,6 +153,7 @@
             <Field
                 label="Message"
                 required
+                requiredText="(required)"
                 error={errors.message}
                 inputId="message"
             >

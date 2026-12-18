@@ -4354,7 +4354,7 @@ P0, critical:
       never sets a property the unlayered sections derive. OKLCH precision is P85-T25.
       Done 2026-12-15: `--lily-theme-link` in both themes and their token JSON; `bin/check-theme` rule 28. Only
       `--lily-link` was affected: no shared section sets `--lily-link-visited`.
-- [ ] P86-T3 TimeoutDialog: `open` not bindable and not written back on Escape, so the next session warning never opened.
+- [x] P86-T3 TimeoutDialog: `open` not bindable and not written back on Escape, so the next session warning never opened.
       Field: `children` got no id or describedBy, and every error was `role="alert"`. Pass `{ id, describedBy, invalid }` to
       `children` and drop the role from field errors.
       Svelte done 2026-12-15 (TimeoutDialog bindable `open` and `onclose`; Field children arguments, no alert). The
@@ -4363,7 +4363,11 @@ P0, critical:
       TimeoutDialog done in all six, 2026-12-18: `open` written back (`onChange`, `v-model:open`, `OpenChanged`), `dismissible`,
       unit tests in each (bite-checked) and a real Escape in three engines for Svelte and React
       (`browser-tests/timeout-dialog-escape.browser.*`). It found a fault in Svelte's own: the late `close` event of one warning
-      shut the next when that was shown at once. Left: Field in the other catalogs.
+      shut the next when that was shown at once.
+      Field done in React, Vue, Solid, Angular, Blazor and Web Components, 2026-12-18 (with P86-T10's props): no `role="alert"`,
+      no asterisk, `requiredText`, `optionalText`, `errorPrefix`, `errorPosition`, `describedBy`, `as` (not Web Components), and
+      `data-invalid`, held by one contract test in each. It showed that the React and Vue contact forms linked neither label
+      nor error to the control (no `inputId`); fixed.
 - [ ] P86-T4 `svelte-headless/build.mjs` downloads the packager with `npx --yes` at build time; use the workspace's own
       devDependencies, as `svelte-record-editor` does. Add `svelte-record-editor` to the publish pipeline (P85-T13). npm:
       0.17.0 is `latest` (done 2026-12-15); deprecating versions below 0.15.0 with a clinical safety notice needs the
@@ -4417,7 +4421,7 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       test. Pickers' tooltips in the normal flow moved the button from under the pointer: every Svelte picker's styling
       docs say to position the root and take the tooltip and the popup out of the flow (the themes already do).
 
-- [ ] P86-T10 Field for bilingual forms (Roadmaps review, 2026-12-15): `errorPrefix` in a visually hidden
+- [x] P86-T10 Field for bilingual forms (Roadmaps review, 2026-12-15): `errorPrefix` in a visually hidden
       `field-error-prefix` span; `errorPosition` before or after the control; `field-label`, `field-description`,
       `field-error` hooks and `data-invalid`; `describedBy` for ids from outside the field (a character counter). Svelte
       done 2026-12-15 with tests for the review's checks: label, hint and error read together; a language switch keeps
@@ -4427,7 +4431,8 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       request, one accessible-field implementation shared by Field and RecordEditor, is part of P87-T1.
       Done as one contract, 2026-12-18: `field-parity.test.ts` holds RecordEditor's markup to Field's (sixteen cases, bite
       checked), without making the package depend on `svelte-headless`. It found a gap, now in all six: `required` on a
-      field, with `requiredText` and `optionalText`. Left: Field itself in the other catalogs, with P86-T3.
+      field, with `requiredText` and `optionalText`. Field itself followed in the other six web catalogs with these props,
+      2026-12-18 (P86-T3).
 
 - [x] P86-T12 Browser tests for the React, Vue, Solid, Angular and Web Components record editors, in three engines, as
       Svelte's `e2e/` has (dialog, editor, group and kinds): modality, focus return and half-typed numbers are the parts
