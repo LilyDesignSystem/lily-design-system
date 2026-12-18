@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Added:** count labels may be plural forms, as a label pack gives them, chosen with `labels.pluralCategories` (tasks.md P87-T13). The 2026-12-18 label packs need this version.
+
 ## 0.3.0 — 2026-12-10
 
 - Fixed: SQL dropped rows with a missing value that the local predicate keeps, for negative conditions (such as "not equals")

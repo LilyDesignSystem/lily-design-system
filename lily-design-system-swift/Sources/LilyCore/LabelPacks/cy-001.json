@@ -2,6 +2,7 @@
   "locale": "cy-001",
   "reviewed": false,
   "direction": "ltr",
+  "pluralCategories": "012355455555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
   "endonym": "Cymraeg",
   "exonyms": {
     "ar-001": "الويلزية",
@@ -59,7 +60,14 @@
     "exportExcel": "Excel",
     "exportAnnouncement": "Allforiwyd {count} eitem fel {format}: {filename}",
     "copy": "Copïo",
-    "copyAnnouncement": "Copïwyd {count} rhes",
+    "copyAnnouncement": {
+      "zero": "Copïwyd {count} rhes",
+      "one": "Copïwyd {count} rhes",
+      "two": "Copïwyd {count} res",
+      "few": "Copïwyd {count} rhes",
+      "many": "Copïwyd {count} rhes",
+      "other": "Copïwyd {count} rhes"
+    },
     "copyFailed": "Methwyd copïo i'r clipfwrdd"
   },
   "data-grid": {
@@ -74,7 +82,14 @@
     "pagination": "Tudalennau",
     "previousPage": "Blaenorol",
     "nextPage": "Nesaf",
-    "pageStatus": "Tudalen {page} o {pageCount} ({rowCount} rhes)",
+    "pageStatus": {
+      "zero": "Tudalen {page} o {pageCount} ({rowCount} rhes)",
+      "one": "Tudalen {page} o {pageCount} ({rowCount} rhes)",
+      "two": "Tudalen {page} o {pageCount} ({rowCount} res)",
+      "few": "Tudalen {page} o {pageCount} ({rowCount} rhes)",
+      "many": "Tudalen {page} o {pageCount} ({rowCount} rhes)",
+      "other": "Tudalen {page} o {pageCount} ({rowCount} rhes)"
+    },
     "pageAnnouncement": "Tudalen {page} o {pageCount}",
     "sortAnnouncement": {
       "ascending": "Wedi'i drefnu yn ôl {header}, esgynnol",
@@ -122,11 +137,32 @@
       "true": "Ehangu {lane}",
       "false": "Cau {lane}"
     },
-    "laneCount": "{lane}: {count} cerdyn",
-    "moveManyAnnouncement": "Symudwyd {count} cerdyn i {column}",
+    "laneCount": {
+      "zero": "{lane}: {count} cerdyn",
+      "one": "{lane}: {count} cerdyn",
+      "two": "{lane}: {count} gerdyn",
+      "few": "{lane}: {count} cherdyn",
+      "many": "{lane}: {count} cherdyn",
+      "other": "{lane}: {count} cerdyn"
+    },
+    "moveManyAnnouncement": {
+      "zero": "Symudwyd {count} cerdyn i {column}",
+      "one": "Symudwyd {count} cerdyn i {column}",
+      "two": "Symudwyd {count} gerdyn i {column}",
+      "few": "Symudwyd {count} cherdyn i {column}",
+      "many": "Symudwyd {count} cherdyn i {column}",
+      "other": "Symudwyd {count} cerdyn i {column}"
+    },
     "undo": "Dadwneud",
     "undoAnnouncement": "Symudwyd {card} yn ôl i {column}",
-    "undoManyAnnouncement": "Dadwnaed {count} symudiad",
+    "undoManyAnnouncement": {
+      "zero": "Dadwnaed {count} symudiad",
+      "one": "Dadwnaed {count} symudiad",
+      "two": "Dadwnaed {count} symudiad",
+      "few": "Dadwnaed {count} symudiad",
+      "many": "Dadwnaed {count} symudiad",
+      "other": "Dadwnaed {count} symudiad"
+    },
     "columnMoveAnnouncement": "Symudwyd {column} i safle {position} o {count}",
     "exportHeaders": {
       "title": "Teitl",

@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** plural forms in the English pack ("1 row", "2 rows") and, as drafts, the Welsh one, and `pluralCategories`, each language's plural rules, in all 64 (tasks.md P87-T13). Code that reads a pack's JSON itself meets an object where a message has plural forms.
+- **Fixed:** for Scots and Wu Chinese, which `Intl` has no plural rules for, the form no longer follows the machine's own language.
 - **Added:** a `forms` section in all 64 packs (required and optional markers, the error prefix, Save, Cancel, Close and the character counter's words; unreviewed drafts except English) and the helpers `fieldMessages`, `recordEditorMessages`, `recordEditorDialogMessages` and `characterCounterMessages` (the Roadmaps tracker, 2026-12-16).
 - **Changed:** a label built from a pack shares one `Intl.NumberFormat` and one `Intl.PluralRules` per locale, and compiles each plural form once, instead of making a formatter on every call (the Roadmaps tracker, 2026-12-16).
 

@@ -252,9 +252,24 @@ as [AGENTS/internationalization.md](../../AGENTS/internationalization.md) requir
 must have its form (Welsh needs all six), and the placeholders of all the forms together must match English. A form may
 leave `{count}` out ("One card").
 
-Status: the loader in `shared/label-pack.ts` (Svelte, React, Vue, Angular, HTML, Web Components) reads plural forms. The
-Blazor `LabelPack` (.NET has no CLDR plural rules) and the Nunjucks macros do not yet, so the shared packs hold none, and
-`bin/check-label-packs` fails a pack that does. An app may still pass plural forms in a pack of its own to `labelsFor`.
+Every loader reads plural forms (2026-12-18). The .NET, Kotlin and Swift loaders and a Nunjucks macro have no plural
+rules to call, so each pack carries its language's: `pluralCategories`, 201 digits, each an index into `zero`, `one`, `two`,
+`few`, `many`, `other`. The digit at 0 to 199 is that number's category, a number from 200 up uses 100 plus its last two
+digits, and the last digit is a multiple of a million. `bin/check-label-packs` holds it to CLDR and
+`--write-plurals` writes it. Cornish alone differs from this from 1,000 up.
+
+- **Svelte, React, Vue, Solid, Angular, HTML, Web Components:** `labelsFor`, with `Intl.PluralRules`. `Intl` has no rules for Scots
+  or Wu Chinese and would use those of the machine's own language, so there the pack's table decides.
+- **Blazor:** `LabelPack`, through every function label; `PluralCategory(count)` gives the category alone.
+- **Nunjucks:** `nunjucksLabelsFor` leaves the forms in `macro` with `macro.pluralCategories`; the kanban macro and the
+  clients (`shared/plural-form.ts`) choose one. Pass both on, as `labels: macro` does.
+- **Kotlin and Swift:** `plural(count, path…)`. `string(path…)` is null for a message with plural forms.
+
+The English pack holds plural forms where "1 rows" was wrong (`searchAnnouncement`, `copyAnnouncement`, `pageStatus`,
+`filterAnnouncement`, `laneCount`, `moveManyAnnouncement`, `undoManyAnnouncement`), and the Welsh pack where the noun
+mutates after the number ("2 gerdyn", "3 cherdyn"; a draft, like the rest of it). The other 62 packs keep plain strings
+until somebody drafts their forms. A pack with plural forms needs a loader from 2026-12-18 or later: update the packs and the
+Blazor or Nunjucks helpers together.
 
 A form need not name every number (added 2026-12-18, the Roadmaps tracker): "No matches" may leave out `{count}` and keep
 any name or destination, and `unknownPlaceholders` only rejects a placeholder the parameters do not supply. An app that

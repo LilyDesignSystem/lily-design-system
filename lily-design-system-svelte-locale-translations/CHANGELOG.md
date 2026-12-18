@@ -5,6 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** plural forms in the English pack ("1 row", "2 rows") and, as drafts, the Welsh one, and `pluralCategories`, each language's plural rules, in all 64 (tasks.md P87-T13). Code that reads a pack's JSON itself meets an object where a message has plural forms.
+- **Fixed:** for Scots and Wu Chinese, which `Intl` has no plural rules for, the form no longer follows the machine's own language.
+
 ## 0.10.0 — 2026-12-18
 
 - **Added:** `labelsFor(helper, pack, { formatNumber })`: the app writes the counts, positions and totals after the plural form is chosen from the number; a form may leave out `{count}` ("No matches") (the Roadmaps tracker, 2026-12-18).

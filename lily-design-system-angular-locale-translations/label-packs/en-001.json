@@ -2,6 +2,7 @@
   "locale": "en-001",
   "reviewed": true,
   "direction": "ltr",
+  "pluralCategories": "515555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
   "endonym": "English",
   "exonyms": {
     "ar-001": "الإنجليزية",
@@ -53,14 +54,20 @@
   },
   "common": {
     "search": "Search",
-    "searchAnnouncement": "{matches} of {total} match",
+    "searchAnnouncement": {
+      "one": "{matches} of {total} matches",
+      "other": "{matches} of {total} match"
+    },
     "export": "Export",
     "exportCsv": "CSV",
     "exportTsv": "TSV",
     "exportExcel": "Excel",
     "exportAnnouncement": "Exported {count} as {format}: {filename}",
     "copy": "Copy",
-    "copyAnnouncement": "Copied {count} rows",
+    "copyAnnouncement": {
+      "one": "Copied {count} row",
+      "other": "Copied {count} rows"
+    },
     "copyFailed": "Could not copy to the clipboard"
   },
   "data-grid": {
@@ -75,14 +82,20 @@
     "pagination": "Pages",
     "previousPage": "Previous",
     "nextPage": "Next",
-    "pageStatus": "Page {page} of {pageCount} ({rowCount} rows)",
+    "pageStatus": {
+      "one": "Page {page} of {pageCount} ({rowCount} row)",
+      "other": "Page {page} of {pageCount} ({rowCount} rows)"
+    },
     "pageAnnouncement": "Page {page} of {pageCount}",
     "sortAnnouncement": {
       "ascending": "Sorted by {header}, ascending",
       "descending": "Sorted by {header}, descending",
       "none": "Sorting by {header} removed"
     },
-    "filterAnnouncement": "{matches} of {total} rows match",
+    "filterAnnouncement": {
+      "one": "{matches} of {total} rows matches",
+      "other": "{matches} of {total} rows match"
+    },
     "selectionAnnouncement": "{count} selected",
     "columnMoveAnnouncement": "{header} moved to position {position} of {count}",
     "editCell": "Edit {header}, {rowLabel}",
@@ -123,11 +136,20 @@
       "true": "Expand {lane}",
       "false": "Collapse {lane}"
     },
-    "laneCount": "{lane}: {count} cards",
-    "moveManyAnnouncement": "{count} cards moved to {column}",
+    "laneCount": {
+      "one": "{lane}: {count} card",
+      "other": "{lane}: {count} cards"
+    },
+    "moveManyAnnouncement": {
+      "one": "{count} card moved to {column}",
+      "other": "{count} cards moved to {column}"
+    },
     "undo": "Undo",
     "undoAnnouncement": "{card} moved back to {column}",
-    "undoManyAnnouncement": "{count} moves undone",
+    "undoManyAnnouncement": {
+      "one": "{count} move undone",
+      "other": "{count} moves undone"
+    },
     "columnMoveAnnouncement": "{column} moved to position {position} of {count}",
     "exportHeaders": {
       "title": "Title",

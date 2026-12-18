@@ -23,7 +23,7 @@ public class LabelPack private constructor(private val root: JsonObject) {
 
     /**
      * The string at a path of keys, such as `string("data-grid", "sortAscending")`, or null when the pack lacks it or the value
-     * there is not a string. Never another language's word.
+     * there is not a string (a message with plural forms: use [plural]). Never another language's word.
      */
     public fun string(vararg path: String): String? {
         var node: JsonElement = root
@@ -32,7 +32,23 @@ public class LabelPack private constructor(private val root: JsonObject) {
         return if (primitive.isString) primitive.content else null
     }
 
+    /**
+     * The message at a path of keys for [count]: of plural forms (`{"one": …, "other": …}`), the exact `=N`, the language's, then
+     * `other`; a plain string as it is. Null when the pack lacks it. Placeholders such as `{count}` are left for the app to fill.
+     */
+    public fun plural(count: Int, vararg path: String): String? =
+        string(*path) ?: string(*path, "=$count") ?: string(*path, pluralCategory(count)) ?: string(*path, "other")
+
+    // The pack carries its language's plural rules: 201 digits, the category of 0 to 199 and of a million (shared/label-pack.ts).
+    private fun pluralCategory(count: Int): String {
+        val table = root.text("pluralCategories")
+        if (table == null || table.length != 201 || count < 0) return "other"
+        val at = if (count > 0 && count % 1_000_000 == 0) 200 else if (count < 200) count else 100 + count % 100
+        return CATEGORIES.getOrElse(table[at] - '0') { "other" }
+    }
+
     public companion object {
+        private val CATEGORIES = listOf("zero", "one", "two", "few", "many", "other")
         private val NAME = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
 
         /**

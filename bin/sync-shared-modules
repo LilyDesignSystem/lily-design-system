@@ -637,6 +637,12 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/typeahead.ts",
         "lily-design-system-html-headless/components/listbox-controller.js",
     ],
+    "plural-form.ts": [
+        "lily-design-system-nunjucks-data-grid/plural-form.ts",
+        "lily-design-system-nunjucks-filter/plural-form.ts",
+        "lily-design-system-nunjucks-gantt-chart/plural-form.ts",
+        "lily-design-system-nunjucks-kanban-board/plural-form.ts",
+    ],
     "search-text.ts": [
         "lily-design-system-svelte-headless/components/Listbox/search-text.ts",
         "lily-design-system-react-headless/components/search-text.ts",

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
     fillTemplate,
+    isPluralForms,
     labelsFor,
     mergedLabels,
     packKeys,
@@ -43,21 +44,25 @@ const SECTIONS = [
 ] as const;
 const HELPERS: LabelHelper[] = ["data-grid", "kanban-board", "calendar", "gantt-chart", "filter"];
 
-/** Every leaf string of a pack with its path, e.g. `data-grid.sortAnnouncement.ascending`. */
+/** Every message of a pack with its path, e.g. `data-grid.sortAnnouncement.ascending`; plural forms are one message. */
 function leaves(pack: LabelPack): Map<string, string> {
     const out = new Map<string, string>();
     for (const section of SECTIONS) {
         for (const [key, value] of Object.entries(pack[section] ?? {})) {
             if (typeof value === "string") out.set(`${section}.${key}`, value);
+            else if (isPluralForms(value))
+                out.set(`${section}.${key}`, Object.values(value).join(" "));
             else
-                for (const [sub, text] of Object.entries(value))
+                for (const [sub, text] of Object.entries(value as Record<string, string>))
                     out.set(`${section}.${key}.${sub}`, text);
         }
     }
     return out;
 }
 
-const placeholders = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+const placeholders = (s: string): string[] => [
+    ...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1])),
+];
 
 describe("label packs", () => {
     it("English is the base and is marked reviewed", () => {

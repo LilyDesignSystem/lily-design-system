@@ -56,6 +56,16 @@ describe("data grid label pack", () => {
         );
     });
 
+    test("a count takes its plural form: by the matches, not the total, and by the rows, not the page", () => {
+        const { macro } = nunjucksLabelsFor("data-grid", load("en-001"));
+        const labels = resolveLabels(macro);
+        expect(labels.filterAnnouncement!(1, 5)).toBe("1 of 5 rows matches");
+        expect(labels.filterAnnouncement!(5, 1)).toBe("5 of 1 rows match");
+        expect(labels.pageStatus!(1, 1, 3)).toBe("Page 1 of 1 (3 rows)");
+        expect(labels.pageStatus!(2, 2, 1)).toBe("Page 2 of 2 (1 row)");
+        expect(labels).not.toHaveProperty("pluralCategories");
+    });
+
     test.each(locales)("%s: every template resolves with no placeholder left over", (locale) => {
         const { macro } = nunjucksLabelsFor("data-grid", load(locale));
         const labels = resolveLabels(macro) as Record<string, unknown>;

@@ -73,7 +73,7 @@ describe("calendar label pack", () => {
         input.value = "design";
         input.dispatchEvent(new Event("input", { bubbles: true }));
         expect(root.querySelector("[data-lily-calendar-view-status]")!.textContent).toBe(
-            "1 of 2 match",
+            "1 of 2 matches",
         );
     });
 

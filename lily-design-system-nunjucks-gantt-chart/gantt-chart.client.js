@@ -78,6 +78,7 @@ import {
     toClipboardText,
 } from "./export-data";
 import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
+import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { EMPTY_HISTORY, historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
@@ -1247,7 +1248,13 @@ export function initGanttChart(root, opts = {}) {
         const fn = opts.labels && opts.labels[name];
         if (typeof fn === "function") return fn(...args);
         const template = (config.labels || {})[name];
-        return template ? fill(template, tokens) : undefined;
+        if (!template) return undefined;
+        const form = pluralForm(
+            template,
+            tokens.count ?? tokens.matched,
+            config.labels.pluralCategories,
+        );
+        return fill(form, tokens);
     }
 
     const searchInput = root.querySelector("[data-lily-gantt-chart-search]");

@@ -97,7 +97,10 @@ describe("nunjucksLabelsFor", () => {
         expect(kanban.collapseColumn).toBe("Collapse {column}");
         expect(kanban.expandColumn).toBe("Expand {column}");
         expect(kanban.expandLane).toBe("Expand {lane}");
-        expect(kanban.searchAnnouncement).toBe("{matched} of {total} match");
+        expect(kanban.searchAnnouncement).toEqual({
+            one: "{matched} of {total} matches",
+            other: "{matched} of {total} match",
+        });
         expect(kanban.editAnnouncement).toBe("{card}: {field} changed to {value}");
         const gantt = nunjucksLabelsFor("gantt-chart", english).macro;
         expect(gantt.collapseLabel).toBe("Collapse {task}");
@@ -109,10 +112,16 @@ describe("nunjucksLabelsFor", () => {
 
     it("renames the data grid's tokens to its own and keeps the select label as an object", () => {
         const grid = nunjucksLabelsFor("data-grid", english).macro;
-        expect(grid.filterAnnouncement).toBe("{matchCount} of {totalCount} rows match");
+        expect(grid.filterAnnouncement).toEqual({
+            one: "{matchCount} of {totalCount} rows matches",
+            other: "{matchCount} of {totalCount} rows match",
+        });
         expect(grid.selectionAnnouncement).toBe("{selectedCount} selected");
         expect(grid.exportAnnouncement).toBe("Exported {rowCount} as {format}: {filename}");
-        expect(grid.copyAnnouncement).toBe("Copied {rowCount} rows");
+        expect(grid.copyAnnouncement).toEqual({
+            one: "Copied {rowCount} row",
+            other: "Copied {rowCount} rows",
+        });
         expect((grid.sortAnnouncement as Record<string, string>).ascending).toBe(
             "Sorted by {header}, ascending",
         );
@@ -135,6 +144,27 @@ describe("nunjucksLabelsFor", () => {
         expect(
             (client.moveFailed as (...a: unknown[]) => string)("A", "B", new Error("offline")),
         ).toBe("A could not move to B: offline");
+    });
+});
+
+describe("plural forms (tasks.md P87-T13)", () => {
+    const own = (locale: string, extra: Partial<LabelPack> = {}) =>
+        nunjucksLabelsFor("kanban-board", {
+            locale,
+            reviewed: false,
+            "kanban-board": { cardCount: { one: "{count} card", other: "{count} cards" } },
+            ...extra,
+        }).macro;
+
+    it("bring the language's plural table: the pack's, else the one Intl gives", () => {
+        expect(nunjucksLabelsFor("kanban-board", english).macro.pluralCategories).toBe(
+            english.pluralCategories,
+        );
+        expect(own("en-001")).toHaveProperty("pluralCategories", english.pluralCategories);
+        expect(own("sco-001")).not.toHaveProperty("pluralCategories");
+        expect(
+            own("en-001", { "kanban-board": { cardCount: "Cards: {count}" } }),
+        ).not.toHaveProperty("pluralCategories");
     });
 });
 

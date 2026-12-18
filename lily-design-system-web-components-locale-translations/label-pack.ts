@@ -33,6 +33,12 @@ export type LabelPack = {
     reviewed: boolean;
     /** Writing direction of the locale's script: `ltr` or `rtl`. Typed `string` so a pack imported from JSON (whose literals widen) type-checks under strict TypeScript. */
     direction?: string;
+    /**
+     * The locale's plural category of every whole number, for loaders with no plural rules of their own (tasks.md P87-T13):
+     * 201 digits, each an index into `PLURAL_CATEGORIES`. See `pluralCategoryIn`. Written and held to CLDR by
+     * `bin/check-label-packs`; a pack of your own may leave it out.
+     */
+    pluralCategories?: string;
     /** The language's name in itself (`Cymraeg`). */
     endonym?: string;
     /** The language's name in each other pack's language, keyed by locale (`en-001`: `Welsh`). Bhojpuri has none yet. */
@@ -298,9 +304,30 @@ export function isPluralForms(value: unknown): value is Record<string, string> {
 export function choosePlural(
     forms: Record<string, string>,
     count: number,
-    rules: Intl.PluralRules,
+    rules: Pick<Intl.PluralRules, "select">,
 ): string {
     return forms[`=${count}`] ?? forms[rules.select(count)] ?? forms.other;
+}
+
+/**
+ * A whole number's plural category from a pack's `pluralCategories`: the digit at the number itself up to 199, at 100 plus
+ * its last two digits from 200, and the last digit for a multiple of a million. Exact for every pack's language except
+ * Cornish from 1,000 up. Anything but a whole number, or a table that is not 201 digits, gives `other`.
+ */
+export function pluralCategoryIn(table: string | undefined, count: number): string {
+    if (!table || table.length !== 201 || !Number.isInteger(count) || count < 0) return "other";
+    const at =
+        count > 0 && count % 1_000_000 === 0 ? 200 : count < 200 ? count : 100 + (count % 100);
+    return PLURAL_CATEGORIES[Number(table[at])] ?? "other";
+}
+
+/** A locale's `pluralCategories` from `Intl`, or undefined where `Intl` has no plural rules for it (Scots, Wu Chinese). */
+export function pluralCategoriesOf(locale: string): string | undefined {
+    if (Intl.PluralRules.supportedLocalesOf(locale).length === 0) return undefined;
+    const rules = pluralRulesFor(locale);
+    return Array.from({ length: 201 }, (_, i) =>
+        (PLURAL_CATEGORIES as readonly string[]).indexOf(rules.select(i === 200 ? 1_000_000 : i)),
+    ).join("");
 }
 
 // One NumberFormat and one PluralRules per locale, shared by every label built from any pack: a search announcement runs on
@@ -322,6 +349,7 @@ function build(
     template: LabelTemplate,
     params: string[],
     locale: string,
+    table?: string,
     formatNumber?: (value: number) => string,
 ): (...args: unknown[]) => string {
     // A plural message (no "@" select, an object of CLDR forms) is chosen by the argument its spec marks with "#"
@@ -329,7 +357,12 @@ function build(
     // numbers ("{matches} of {total}"): with no mark the form fell back to `other` (the Roadmaps audit, 2026-12-16).
     const plural =
         !params.some((p) => p.split("|").some((q) => q.startsWith("@"))) && isPluralForms(template);
-    const rules = plural ? pluralRulesFor(locale) : undefined;
+    // Where `Intl` has no rules for the locale it would use those of the machine's own language, so the pack's table is read.
+    const rules = !plural
+        ? undefined
+        : Intl.PluralRules.supportedLocalesOf(locale).length > 0
+          ? pluralRulesFor(locale)
+          : { select: (n: number) => pluralCategoryIn(table, n) as Intl.LDMLPluralRule };
     // Every pack names its locale, so the numbers are written in it, unless the app writes them itself. Either way the
     // plural form is chosen from the number, before it is written.
     const write = formatNumber ?? ((value: number) => numberFormat(locale).format(value));
@@ -350,7 +383,10 @@ function build(
             const chosenForm = Number.isFinite(n) ? choosePlural(forms, n, rules) : forms.other;
             let form = compiled.get(chosenForm);
             if (!form)
-                compiled.set(chosenForm, (form = build(chosenForm, params, locale, formatNumber)));
+                compiled.set(
+                    chosenForm,
+                    (form = build(chosenForm, params, locale, table, formatNumber)),
+                );
             return form(...args);
         }
         const values: Record<string, string> = {};
@@ -414,7 +450,13 @@ export function labelsFor(
             out.operatorName = (operator: string) => names[operator] ?? "";
         } else if (OBJECT_LABELS.has(key)) out[key] = value;
         else if (key in spec)
-            out[key] = build(value as LabelTemplate, spec[key], pack.locale, options.formatNumber);
+            out[key] = build(
+                value as LabelTemplate,
+                spec[key],
+                pack.locale,
+                pack.pluralCategories,
+                options.formatNumber,
+            );
         else if (typeof value === "string") out[key] = value;
     }
     return out;

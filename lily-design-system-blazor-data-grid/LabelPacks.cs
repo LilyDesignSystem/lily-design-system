@@ -64,7 +64,7 @@ public sealed class LabelPack
         return null;
     }
 
-    /// <summary>A plain string label, or null when the pack has none.</summary>
+    /// <summary>A plain string label, or null when the pack has none or holds plural forms there (the <c>Fn</c> labels choose one).</summary>
     public string? Text(string helper, string key) => Find(helper, key) is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
     /// <summary>The wording for one value of a select label (<c>"true"</c>/<c>"false"</c>, <c>"ascending"</c>, <c>"e2s"</c>, …), or null.</summary>
@@ -108,6 +108,45 @@ public sealed class LabelPack
     /// <summary>An object without the named text (a card with no title) is shown by its id, as the helpers do.</summary>
     public static string OrId(string? text, string id) => string.IsNullOrEmpty(text) ? id : text;
 
+    // ---- plural forms (tasks.md P87-T13) ----
+
+    private static readonly string[] Categories = { "zero", "one", "two", "few", "many", "other" };
+
+    // The argument that chooses a form, as in shared/label-pack.ts: the first of these the message has.
+    private static readonly string[] Counts = { "count", "matches", "rowCount", "pageCount" };
+
+    /// <summary>
+    /// A whole number's plural category (<c>zero</c>, <c>one</c>, <c>two</c>, <c>few</c>, <c>many</c>, <c>other</c>) in the pack's language.
+    /// .NET has no plural rules, so the pack carries them: <c>pluralCategories</c> is 201 digits, the category of 0 to 199 and of a million.
+    /// A pack without it gives <c>other</c>.
+    /// </summary>
+    public string PluralCategory(int count)
+    {
+        var table = (string?)_root["pluralCategories"];
+        if (table is not { Length: 201 } || count < 0) return "other";
+        var at = count > 0 && count % 1_000_000 == 0 ? 200 : count < 200 ? count : 100 + count % 100;
+        var digit = table[at] - '0';
+        return digit is >= 0 and <= 5 ? Categories[digit] : "other";
+    }
+
+    // The template for these arguments: a plain string as it is; of plural forms, the exact "=N", the language's, then "other".
+    private string Template(string helper, string key, (string Name, object? Value)[] tokens)
+    {
+        if (Text(helper, key) is { } plain) return plain;
+        foreach (var name in Counts)
+            foreach (var token in tokens)
+                if (token.Name == name && token.Value is int n)
+                    return Select(helper, key, Exact(helper, key, n) ? $"={n}" : PluralCategory(n)) ?? "";
+        return Select(helper, key, "other") ?? "";
+    }
+
+    private bool Exact(string helper, string key, int n) => Find(helper, key) is JsonObject forms && forms.ContainsKey($"={n}");
+
+    // A message is a string, or plural forms, which always have "other".
+    private bool HasMessage(string helper, string key) => Text(helper, key) is not null || Find(helper, key) is JsonObject o && o.ContainsKey("other");
+
+    private string FillMessage(string helper, string key, (string, object?)[] tokens) => Fill(Template(helper, key, tokens), tokens);
+
     // ---- the ids the packs use for the C# enums ----
 
     /// <summary>The pack's id for a sort direction.</summary>
@@ -117,15 +156,15 @@ public sealed class LabelPack
 
     /// <summary>A one-argument function label from a template.</summary>
     public Func<T1, string>? Fn<T1>(string helper, string key, Func<T1, (string, object?)[]> tokens)
-        => Text(helper, key) is { } t ? a => Fill(t, tokens(a)) : null;
+        => HasMessage(helper, key) ? a => FillMessage(helper, key, tokens(a)) : null;
 
     /// <summary>A two-argument function label from a template.</summary>
     public Func<T1, T2, string>? Fn<T1, T2>(string helper, string key, Func<T1, T2, (string, object?)[]> tokens)
-        => Text(helper, key) is { } t ? (a, b) => Fill(t, tokens(a, b)) : null;
+        => HasMessage(helper, key) ? (a, b) => FillMessage(helper, key, tokens(a, b)) : null;
 
     /// <summary>A three-argument function label from a template.</summary>
     public Func<T1, T2, T3, string>? Fn<T1, T2, T3>(string helper, string key, Func<T1, T2, T3, (string, object?)[]> tokens)
-        => Text(helper, key) is { } t ? (a, b, c) => Fill(t, tokens(a, b, c)) : null;
+        => HasMessage(helper, key) ? (a, b, c) => FillMessage(helper, key, tokens(a, b, c)) : null;
 
     /// <summary>A one-argument function label whose wording is picked by <paramref name="selector"/>.</summary>
     public Func<T1, string>? Pick<T1>(string helper, string key, Func<T1, string> selector, Func<T1, (string, object?)[]> tokens)

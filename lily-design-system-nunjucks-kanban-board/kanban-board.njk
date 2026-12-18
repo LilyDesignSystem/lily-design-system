@@ -66,6 +66,8 @@
        cardCount  — e.g. "{count} cards"            -> {count}
        overLimit  — e.g. "Over limit: {count}/{limit}" -> {count}, {limit}
        moveButton — e.g. "Move {card}"                -> {card} (the card's title)
+     cardCount, overLimit and laneCount may instead be plural forms ({ one: "{count} card", other: "{count} cards" }),
+     chosen with labels.pluralCategories; nunjucksLabelsFor(helper, pack) gives both (tasks.md P87-T13).
      Every field stays optional and gates the control/text it names,
      exactly like the canonical Svelte props (absence -> "" / no render).
 
@@ -245,13 +247,20 @@
 {% from "lily-design-system-nunjucks-headless/components/kanban-table-th/macro.njk" import kanbanTableTh %}
 {% from "lily-design-system-nunjucks-headless/components/kanban-table-td/macro.njk" import kanbanTableTd %}
 
+{#- The plural category of a count in the label pack's language (shared/plural-form.ts does the same in the client). Only the key
+    comes from this macro, never a label's text, so autoescaping still applies to every label. -#}
+{%- macro _kanbanPluralKey(count, table) -%}
+{%- set at = 200 if (count > 0 and count % 1000000 == 0) else (count if count < 200 else 100 + count % 100) -%}
+{{- ["zero", "one", "two", "few", "many", "other"][(table or "")[at] | default(5, true) | int] -}}
+{%- endmacro -%}
+
 {%- macro _kanbanBoardHeaderCellHtml(column, count, overLimit, labels, collapsed, readonly) -%}
 {%- if labels.collapseColumn or labels.expandColumn %}<button type="button" class="kanban-board-collapse-button" aria-expanded="{{ 'false' if collapsed else 'true' }}" aria-label="{{ (labels.expandColumn if collapsed else labels.collapseColumn) | default(labels.collapseColumn) | replace('{column}', column.title) }}" data-lily-kanban-board-collapse data-lily-kanban-board-column-id="{{ column.id }}">{{ '▸' if collapsed else '▾' }}</button>{% endif -%}
 {{- column.title -}}
 {%- if column.flag %}<span class="kanban-board-column-flag">{{ column.flag }}</span>{% endif -%}
 {%- if column.headerHtml %}{{ column.headerHtml | safe }}{% endif -%}
-{%- if labels.cardCount %}<span class="kanban-board-count">{{ labels.cardCount | replace("{count}", count) }}</span>{% endif -%}
-{%- if overLimit and labels.overLimit %}<span class="kanban-board-wip-warning">{{ labels.overLimit | replace("{count}", count) | replace("{limit}", column.wipLimit) }}</span>{% endif -%}
+{%- if labels.cardCount %}<span class="kanban-board-count">{{ (labels.cardCount if labels.cardCount is string else (labels.cardCount["=" ~ count] or labels.cardCount[_kanbanPluralKey(count, labels.pluralCategories)] or labels.cardCount.other)) | replace("{count}", count) }}</span>{% endif -%}
+{%- if overLimit and labels.overLimit %}<span class="kanban-board-wip-warning">{{ (labels.overLimit if labels.overLimit is string else (labels.overLimit["=" ~ count] or labels.overLimit[_kanbanPluralKey(count, labels.pluralCategories)] or labels.overLimit.other)) | replace("{count}", count) | replace("{limit}", column.wipLimit) }}</span>{% endif -%}
 {%- if labels.addCard and not readonly %}<button type="button" class="kanban-board-add-button" aria-label="{{ labels.addCard | replace('{column}', column.title) }}" data-lily-kanban-board-add data-lily-kanban-board-column-id="{{ column.id }}">+</button>{% endif -%}
 {%- endmacro -%}
 
@@ -408,7 +417,7 @@
     {%- endif -%}
     {%- set laneCountHtml = "" -%}
     {%- if labels.laneCount -%}
-      {%- set laneCountHtml = '<span class="kanban-board-lane-count" data-lily-kanban-board-lane-count data-template="' ~ (labels.laneCount | e) ~ '" data-lane-title="' ~ (lane.title | e) ~ '">' ~ ((labels.laneCount | replace('{lane}', lane.title) | replace('{count}', laneTotal)) | e) ~ '</span>' -%}
+      {%- set laneCountHtml = '<span class="kanban-board-lane-count" data-lily-kanban-board-lane-count data-lane-title="' ~ (lane.title | e) ~ '">' ~ (((labels.laneCount if labels.laneCount is string else (labels.laneCount['=' ~ laneTotal] or labels.laneCount[_kanbanPluralKey(laneTotal, labels.pluralCategories)] or labels.laneCount.other)) | replace('{lane}', lane.title) | replace('{count}', laneTotal)) | e) ~ '</span>' -%}
     {%- endif -%}
     {%- set laneThHtml = ('<th class="kanban-board-lane" scope="rowgroup" colspan="' ~ (columns | length) ~ '" data-lane-id="' ~ (lane.id | e) ~ '"' ~ (' data-collapsed=""' if laneCollapsed else '') ~ '>' ~ laneToggleHtml ~ '<span class="kanban-board-lane-title">' ~ (lane.title | e) ~ '</span>' ~ laneCountHtml ~ '</th>') | safe -%}
     {%- set laneAttrs = [["data-lily-kanban-board-lane-row", ""]] -%}
@@ -457,7 +466,7 @@
   {%- if labels.exportExcel -%}{%- set exportHtml = exportHtml ~ '<button type="button" class="kanban-board-export-button" data-kanban-export-format="xlsx"' ~ ('' if cards | length else ' disabled') ~ '>' ~ (labels.exportExcel | e) ~ '</button>' -%}{%- endif -%}
   {%- set exportHtml = exportHtml ~ '</div>' -%}
 {%- endif -%}
-{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, editableTitles: opts.editableTitles, exportFilename: opts.exportFilename | default("kanban-board"), exportScope: opts.exportScope | default("view"), columns: opts.columns, lanes: lanes, cards: cards, labels: { exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement, titleEditor: labels.titleEditor, titleEditAnnouncement: labels.titleEditAnnouncement } } | dump) -%}
+{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, editableTitles: opts.editableTitles, exportFilename: opts.exportFilename | default("kanban-board"), exportScope: opts.exportScope | default("view"), columns: opts.columns, lanes: lanes, cards: cards, labels: { pluralCategories: labels.pluralCategories, laneCount: labels.laneCount, exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement, titleEditor: labels.titleEditor, titleEditAnnouncement: labels.titleEditAnnouncement } } | dump) -%}
 {%- set undoHtml = ('<button type="button" class="kanban-board-undo-button" disabled data-lily-kanban-board-undo>' ~ (labels.undo | e) ~ '</button>') if (opts.undoable and labels.undo and not opts.readonly) else "" -%}
 <div
   class="kanban-board{% if opts.classes %} {{ opts.classes }}{% endif %}"

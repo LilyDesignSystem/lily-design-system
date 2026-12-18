@@ -21,6 +21,18 @@ struct LabelPackTests {
         #expect(arabic.direction == "rtl")
     }
 
+    @Test func aCountTakesItsPluralForm() throws {
+        let english = try #require(try LabelPack.load("en-001"))
+        #expect(english.plural(1, "common", "copyAnnouncement") == "Copied {count} row")
+        #expect(english.plural(0, "common", "copyAnnouncement") == "Copied {count} rows")
+        #expect(english.plural(1, "kanban-board", "cardCount") == "Cards: {count}") // a plain string
+        #expect(english.string("common", "copyAnnouncement") == nil)
+        #expect(english.plural(1, "common", "no-such-key") == nil)
+        let welsh = try #require(try LabelPack.load("cy-001"))
+        let nouns = [1, 2, 3, 4, 6, 202].map { welsh.plural($0, "kanban-board", "laneCount")?.split(separator: " ").last }
+        #expect(nouns == ["cerdyn", "gerdyn", "cherdyn", "cerdyn", "cherdyn", "cerdyn"])
+    }
+
     @Test func aMissingKeyOrPackIsNilNeverAnotherLanguage() throws {
         let welsh = try #require(try LabelPack.load("cy-001"))
         #expect(welsh.string("no-such-section", "no-such-key") == nil)

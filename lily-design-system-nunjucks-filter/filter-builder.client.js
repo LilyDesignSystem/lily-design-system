@@ -26,6 +26,7 @@ import {
 // The package's entry: the model's outputs and editing functions (toSql, toPredicate, formatFilter, …), as the other
 // catalogs' filter packages export them.
 export * from "./filter-model";
+import { pluralForm } from "./plural-form";
 
 const TEMPLATES = [
     "rule",
@@ -119,9 +120,11 @@ export function initFilterBuilder(root, opts = {}) {
     const given = { ...(config.labels || {}), ...(opts.labels || {}) };
     const labels = { ...given };
     for (const name of TEMPLATES) {
-        if (typeof given[name] === "string") {
+        // A string, or plural forms: an object from a label pack.
+        if (given[name] && typeof given[name] !== "function") {
             const template = given[name];
-            labels[name] = (n) => fill(template, { n, depth: n, count: n });
+            labels[name] = (n) =>
+                fill(pluralForm(template, n, given.pluralCategories), { n, depth: n, count: n });
         }
     }
     if (typeof given.operatorName !== "function") {

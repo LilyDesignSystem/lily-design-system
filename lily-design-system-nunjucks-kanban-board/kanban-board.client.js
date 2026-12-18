@@ -48,6 +48,7 @@ import {
     toClipboardText,
 } from "./export-data";
 import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
+import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
@@ -160,7 +161,13 @@ export function initKanbanBoard(root, opts = {}) {
         const fn = opts.labels && opts.labels[name];
         if (typeof fn === "function") return fn(...args);
         const template = (config.labels || {})[name];
-        return template ? fill(template, tokens) : undefined;
+        if (!template) return undefined;
+        const form = pluralForm(
+            template,
+            tokens.count ?? tokens.matched,
+            config.labels.pluralCategories,
+        );
+        return fill(form, tokens);
     }
 
     /** Read-only is the macro's `readonly` param, surfaced as `data-readonly`. */
@@ -255,7 +262,7 @@ export function initKanbanBoard(root, opts = {}) {
         // Each lane's count follows the search: the cards still showing across its rows.
         root.querySelectorAll("[data-lily-kanban-board-lane-count]").forEach((el) => {
             const th = el.closest("th[data-lane-id]");
-            const template = el.getAttribute("data-template") || "";
+            const { laneCount, pluralCategories } = config.labels || {};
             if (!th) return;
             const laneId = th.getAttribute("data-lane-id");
             let count = 0;
@@ -266,7 +273,7 @@ export function initKanbanBoard(root, opts = {}) {
                     if (!searching || wordsMatch(cardSearchText(td), query)) count += 1;
                 });
             });
-            el.textContent = template
+            el.textContent = pluralForm(laneCount || "", count, pluralCategories)
                 .split("{lane}")
                 .join(el.getAttribute("data-lane-title") || "")
                 .split("{count}")

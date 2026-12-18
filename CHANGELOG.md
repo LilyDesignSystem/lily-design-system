@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** plural forms in the label packs (tasks.md P87-T13): "Copied 1 row", not "1 rows", and Welsh mutations (drafts). Each pack carries its language's plural rules (`pluralCategories`, held to CLDR by `bin/check-label-packs`), so Blazor, the Nunjucks macros, Kotlin and Swift (`plural(count, …)`) choose the right form too. **Fixed:** for Scots and Wu Chinese, `labelsFor` chose the form by the machine's own language. Update the packs and the Blazor or Nunjucks helpers together.
 - Tests: the React, Vue, Solid, Angular and Web Components record editors now run Svelte's browser tests, in Chromium, Firefox and WebKit (`pnpm run test:e2e:ports` in the Svelte record editor; tasks.md P86-T12). **Fixed**, both found by them: Solid wiped half a number when its error was shown, and in Safari React did not read a date's function attributes (a `max` of today) again on focus.
 - **Fixed (clinical safety), Blazor:** in a static server render, `InternationalPatientSummarySection` said none were known above a record list that held an entry, because the list told it only in `OnAfterRender`, which a static render never runs. The list tells it while rendering now. Added `EntryCount` to the seven record lists and the section, for entries written as plain `<li>` elements, which a list cannot see (HC-C17, tasks.md P86-T8).
 

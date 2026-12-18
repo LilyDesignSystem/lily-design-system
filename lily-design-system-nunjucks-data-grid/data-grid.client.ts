@@ -13,6 +13,7 @@
 
 import { DataGrid } from "./data-grid.js";
 import type { DataGridColumn, DataGridLabels } from "./data-grid.js";
+import { pluralForm } from "./plural-form.js";
 
 export { DataGrid };
 export * from "./export-data.js";
@@ -54,6 +55,9 @@ export const FUNCTION_LABELS: Record<string, string[]> = {
 /** Labels whose wording depends on one argument: the value is an object keyed by that argument (its index here), as a label pack gives. */
 const SELECT_LABELS: Record<string, number> = { sortAnnouncement: 1 };
 
+/** The argument that chooses a plural form: the first of these the label has, as in shared/label-pack.ts. */
+const COUNTS = ["count", "selectedCount", "matchCount", "rowCount", "pageCount"];
+
 const fillArgs = (template: string, params: string[], args: unknown[]): string =>
     template.replace(/\{(\w+)\}/g, (match, name: string) => {
         const i = params.indexOf(name);
@@ -63,7 +67,9 @@ const fillArgs = (template: string, params: string[], args: unknown[]): string =
 /** Turns string labels with `{placeholders}` into the function labels the grid takes. */
 export function resolveLabels(raw: Record<string, unknown> | undefined): DataGridLabels {
     const out: Record<string, unknown> = {};
+    const table = raw?.pluralCategories as string | undefined;
     for (const [key, value] of Object.entries(raw ?? {})) {
+        if (key === "pluralCategories") continue;
         const params = FUNCTION_LABELS[key];
         if (params && typeof value === "string") {
             out[key] = (...args: unknown[]) => fillArgs(value, params, args);
@@ -75,6 +81,12 @@ export function resolveLabels(raw: Record<string, unknown> | undefined): DataGri
                     params,
                     args,
                 );
+        } else if (params && value && typeof value === "object") {
+            // Plural forms, from a label pack.
+            const at = params.indexOf(COUNTS.find((name) => params.includes(name)) ?? "");
+            const forms = value as Record<string, string>;
+            out[key] = (...args: unknown[]) =>
+                fillArgs(pluralForm(forms, args[at] as number | undefined, table), params, args);
         } else out[key] = value;
     }
     return out as DataGridLabels;

@@ -1,8 +1,13 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
     choosePlural,
     isPluralForms,
     labelsFor,
+    pluralCategoriesOf,
+    pluralCategoryIn,
     unknownPlaceholders,
     type LabelPack,
 } from "./label-pack.js";
@@ -278,5 +283,81 @@ describe("labelsFor: forms without the count, and the app's number formatter", (
         // It is given the numbers, never text.
         expect(written.every((n) => typeof n === "number")).toBe(true);
         expect(written).toContain(1200);
+    });
+});
+
+// The packs' own plural rules, for the loaders with none (Blazor, Kotlin, Swift, the Nunjucks macros).
+const dir = join(dirname(fileURLToPath(import.meta.url)), "label-packs");
+const shipped = (locale: string) =>
+    JSON.parse(readFileSync(join(dir, `${locale}.json`), "utf8")) as LabelPack;
+
+describe("pluralCategories", () => {
+    const samples = [
+        ...Array.from({ length: 1_000 }, (_, n) => n),
+        ...[1_000, 1_001, 1_011, 5_002, 99_999, 100_000, 1_000_000, 1_000_001, 3_000_000],
+    ];
+    for (const locale of readdirSync(dir)
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => f.slice(0, -5))) {
+        // Intl has no plural rules for Scots or Wu Chinese, and knows Bhojpuri as bho.
+        const relatives: Record<string, string> = {
+            "bh-001": "bho",
+            "sco-001": "en",
+            "wuu-001": "zh",
+        };
+        const tag = relatives[locale] ?? locale;
+        it(`${locale} agrees with Intl`, () => {
+            const rules = new Intl.PluralRules(tag);
+            const table = shipped(locale).pluralCategories;
+            // Cornish differs from 1,000 up, which the table cannot say.
+            const wrong = samples.filter(
+                (n) =>
+                    !(locale === "kw-001" && n >= 1_000) &&
+                    pluralCategoryIn(table, n) !== rules.select(n),
+            );
+            expect(wrong).toEqual([]);
+        });
+    }
+
+    it("is other for what is not a whole number, and without a table", () => {
+        const table = pluralCategoriesOf("en-001");
+        expect(pluralCategoryIn(table, 1)).toBe("one");
+        expect([1.5, -1, NaN].map((n) => pluralCategoryIn(table, n))).toEqual(
+            Array(3).fill("other"),
+        );
+        expect(pluralCategoryIn(undefined, 1)).toBe("other");
+        expect(pluralCategoryIn("51", 1)).toBe("other");
+        expect(pluralCategoryIn("9".repeat(201), 1)).toBe("other");
+        expect(pluralCategoriesOf("sco-001")).toBeUndefined();
+    });
+
+    it("decides where Intl has no rules, rather than the machine's own language", () => {
+        // This table puts 0 in "one", which no English machine does.
+        const own = {
+            ...pack("sco-001", { cardCount: { one: "one", other: "other" } }),
+            pluralCategories: "1" + "5".repeat(200),
+        };
+        const cardCount = labelsFor("kanban-board", own).cardCount as (n: number) => string;
+        expect([0, 1].map(cardCount)).toEqual(["one", "other"]);
+    });
+
+    it("the shipped English and Welsh packs read right at one, two and more", () => {
+        const say = (locale: string) => {
+            const kanban = labelsFor("kanban-board", shipped(locale));
+            const lane = kanban.laneCount as (lane: { title: string }, n: number) => string;
+            return [1, 2, 3, 4].map((n) => lane({ title: "Ann" }, n));
+        };
+        expect(say("en-001")).toEqual([
+            "Ann: 1 card",
+            "Ann: 2 cards",
+            "Ann: 3 cards",
+            "Ann: 4 cards",
+        ]);
+        expect(say("cy-001")).toEqual([
+            "Ann: 1 cerdyn",
+            "Ann: 2 gerdyn",
+            "Ann: 3 cherdyn",
+            "Ann: 4 cerdyn",
+        ]);
     });
 });

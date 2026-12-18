@@ -86,6 +86,25 @@ describe("filter builder label pack", () => {
             expect(texts.join("|")).toContain(wanted);
     });
 
+    test("the summary takes its plural form, from the macro's templates", () => {
+        const pack = load("en-001");
+        pack.filter!.summary = { one: "{count} condition", other: "{count} conditions" };
+        const { macro } = nunjucksLabelsFor("filter", pack);
+        const summary = (count: number) => {
+            const children = Array.from({ length: count }, () => createRule(FIELDS, "name"));
+            const value = { type: "group", id: "g", combinator: "and", not: false, children };
+            document.body.innerHTML = env.renderString(
+                `{% from "./filter-builder.njk" import filterBuilder %}{{ filterBuilder(opts) }}`,
+                { opts: { label: "Filter", fields: FIELDS, value, labels: macro } },
+            );
+            initFilterBuilder(
+                document.body.querySelector<HTMLElement>("[data-lily-filter-builder-root]")!,
+            );
+            return document.querySelector(".filter-summary")!.textContent;
+        };
+        expect([1, 2].map(summary)).toEqual(["1 condition", "2 conditions"]);
+    });
+
     test.each(locales)(
         "%s: macro labels fill every control, with no placeholder left over",
         (locale) => {

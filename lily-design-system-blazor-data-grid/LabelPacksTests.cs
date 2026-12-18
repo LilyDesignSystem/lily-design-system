@@ -43,6 +43,35 @@ public class LabelPacksTests
     }
 
     [Fact]
+    public void A_count_takes_its_plural_form_in_the_packs_language()
+    {
+        var en = PackFiles.Load("en-001").ToDataGridLabels();
+        Assert.Equal("Page 1 of 1 (1 row)", en.PageStatus!(1, 1, 1));
+        Assert.Equal("Page 1 of 1 (0 rows)", en.PageStatus!(1, 1, 0));
+        Assert.Equal("1 of 5 rows matches", en.FilterAnnouncement!(1, 5));
+        Assert.Equal("Copied 1 row", en.CopyAnnouncement!(1));
+        var cy = PackFiles.Load("cy-001").ToDataGridLabels();
+        Assert.Equal(new[] { "Copïwyd 1 rhes", "Copïwyd 2 res", "Copïwyd 3 rhes" }, new[] { 1, 2, 3 }.Select(cy.CopyAnnouncement!));
+    }
+
+    [Theory]
+    [InlineData("cy-001", new[] { 0, 1, 2, 3, 6, 4, 101 }, "zero one two few many other other")]
+    [InlineData("ar-001", new[] { 0, 1, 2, 3, 11, 100, 103, 1011 }, "zero one two few many other few many")]
+    [InlineData("ru-001", new[] { 1, 2, 5, 11, 21, 221, 1012 }, "one few many many one one many")]
+    [InlineData("fr-001", new[] { 0, 1, 2, 1000000, 1000001 }, "one one other many other")]
+    [InlineData("ja-001", new[] { 0, 1, 2 }, "other other other")]
+    public void The_category_is_CLDRs(string locale, int[] counts, string categories)
+        => Assert.Equal(categories, string.Join(" ", counts.Select(PackFiles.Load(locale).PluralCategory)));
+
+    [Fact]
+    public void An_exact_form_wins_and_a_pack_without_the_table_uses_other()
+    {
+        var labels = LabelPack.FromJson("""{ "locale": "xx-001", "data-grid": { "copyAnnouncement": { "=0": "Nothing", "one": "{count} row", "other": "{count} rows" } } }""").ToDataGridLabels();
+        Assert.Equal("Nothing", labels.CopyAnnouncement!(0));
+        Assert.Equal("1 rows", labels.CopyAnnouncement!(1));
+    }
+
+    [Fact]
     public void A_key_the_pack_lacks_leaves_the_label_null_never_another_language()
     {
         var labels = LabelPack.FromJson("""{ "locale": "xx-001", "reviewed": false, "data-grid": { "selectAll": "Alles" } }""").ToDataGridLabels();

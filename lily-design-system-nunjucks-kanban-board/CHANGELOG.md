@@ -62,9 +62,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-10-11
 
-Fixed: keys in an open move menu no longer reach the grid; clicking a cell moves the cursor; the tab stop survives the board shrinking; choosing or dropping on a card's own
-column is not a move; without `labels.moveButton` no unnamed button renders and the menu is named by the card. See the
-repository CHANGELOG (2026-10-11) and `spec/index.md` §8.
+- **Added:** count labels may be plural forms, as a label pack gives them, chosen with `labels.pluralCategories` (tasks.md P87-T13). The 2026-12-18 label packs need this version.
+  Fixed: keys in an open move menu no longer reach the grid; clicking a cell moves the cursor; the tab stop survives the board shrinking; choosing or dropping on a card's own
+  column is not a move; without `labels.moveButton` no unnamed button renders and the menu is named by the card. See the
+  repository CHANGELOG (2026-10-11) and `spec/index.md` §8.
 
 ## 0.1.0 — 2026-09-22
 

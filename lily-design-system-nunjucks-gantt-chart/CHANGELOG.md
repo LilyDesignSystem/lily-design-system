@@ -66,9 +66,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-10-11
 
-Fixed: row depth is `data-depth`, not an inline style; orphaned `parentId`s render as top-level rows and cycles no longer
-hang; the edit region takes focus on open and returns it to the grid on Save/Cancel/Escape; a range entered end-first is
-saved start-first and Save is disabled while a date is empty; collapse and edit controls do not render unnamed. Parent ranges are re-derived when a child changes on the client. Added `labels.taskColumnHeader`. See the repository CHANGELOG (2026-10-11) and `spec/index.md` §8.
+- **Added:** count labels may be plural forms, as a label pack gives them, chosen with `labels.pluralCategories` (tasks.md P87-T13). The 2026-12-18 label packs need this version.
+  Fixed: row depth is `data-depth`, not an inline style; orphaned `parentId`s render as top-level rows and cycles no longer
+  hang; the edit region takes focus on open and returns it to the grid on Save/Cancel/Escape; a range entered end-first is
+  saved start-first and Save is disabled while a date is empty; collapse and edit controls do not render unnamed. Parent ranges are re-derived when a child changes on the client. Added `labels.taskColumnHeader`. See the repository CHANGELOG (2026-10-11) and `spec/index.md` §8.
 
 ## 0.1.0 — 2026-09-22
 

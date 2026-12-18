@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Added:** `LabelPack` reads plural forms in every function label, and `PluralCategory(count)` (tasks.md P87-T13). The 2026-12-18 label packs need this version: an older one leaves those labels null.
+
 ## 0.11.2 — 2026-12-10
 
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).

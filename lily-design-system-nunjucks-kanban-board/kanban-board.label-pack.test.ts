@@ -96,8 +96,41 @@ describe("kanban board label pack", () => {
         input.value = "one";
         input.dispatchEvent(new Event("input", { bubbles: true }));
         expect(root.querySelector("[data-lily-kanban-board-status]")!.textContent).toBe(
-            "1 of 4 match",
+            "1 of 4 matches",
         );
+    });
+
+    test("a lane's count takes its plural form in the language, from the macro and after a search", () => {
+        const laneText = (root: HTMLElement) =>
+            [...root.querySelectorAll(".kanban-board-lane-count")].map((e) => e.textContent);
+        const { macro } = nunjucksLabelsFor("kanban-board", load("en-001"));
+        const root = setup("en-001", {
+            lanes: [{ id: "ann", title: "<b>Ann</b>" }],
+            cards: CARDS.filter((c) => c.laneId === "ann"),
+            // No client functions would choose for it: the template itself is read.
+            labels: macro,
+        });
+        const total = CARDS.filter((c) => c.laneId === "ann").length;
+        expect(total).toBeGreaterThan(1);
+        // Escaped once: the title is text, never markup.
+        expect(laneText(root)).toEqual([`<b>Ann</b>: ${total} cards`]);
+        const input = root.querySelector<HTMLInputElement>("[data-lily-kanban-board-search]")!;
+        input.value = "four";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(laneText(root)).toEqual(["<b>Ann</b>: 1 card"]);
+    });
+
+    test("every count label chooses its form in the macro: Welsh, an exact =N, and a pack with no table", () => {
+        const counted = (labels: Record<string, unknown>) =>
+            setup("cy-001", { labels }).querySelector(".kanban-board-count")!.textContent;
+        const forms = { one: "{count} un", two: "{count} dau", other: "{count} arall" };
+        const table = load("cy-001").pluralCategories;
+        expect(counted({ cardCount: forms, pluralCategories: table })).toBe("2 dau");
+        expect(counted({ cardCount: { ...forms, "=2": "pâr" }, pluralCategories: table })).toBe(
+            "pâr",
+        );
+        expect(counted({ cardCount: forms })).toBe("2 arall");
+        expect(counted({ cardCount: "Cardiau: {count}" })).toBe("Cardiau: 2");
     });
 
     test.each(locales)(

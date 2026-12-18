@@ -4498,13 +4498,17 @@ Breaking work, before 1.0:
       `onsearch`) and half camel case (`onSelect`, `onDismiss`, `onAdd`, `onChange`, `onEscape`), and the same event has both:
       `ondismiss` on StickyPromoBanner, `onDismiss` on Coachmark and DecisionSupportCard; `onadd` on TagInputDiv, `onAdd`
       on RepeatableFieldset. Proposed: lower case throughout, before 1.0. It is breaking, so it waits for the maintainer.
-- [ ] P87-T13 Plurals in the label packs (maintainer, 2026-12-15): a message whose argument is a count may hold CLDR plural
+- [x] P87-T13 Plurals in the label packs (maintainer, 2026-12-15): a message whose argument is a count may hold CLDR plural
       forms (`{"one": …, "other": …}`), chosen with `Intl.PluralRules` for the pack's locale by `labelsFor`, so the
       component still gets a finished string and holds no plural logic. A plain string stays valid. Blazor needs CLDR
       plural data of its own (.NET has none) and the Nunjucks macros cannot choose, so a pack holds plural forms only once
       every loader reads them. Started 2026-12-15: `shared/label-pack.ts` chooses plural forms (`isPluralForms`,
       `choosePlural`, tests in `shared/label-pack-plurals.test.ts`) and `bin/check-label-packs` validates them, but fails any
       shared pack holding one until Blazor and Nunjucks read them; then convert English and Welsh first.
+      Done 2026-12-18: each pack carries its language's plural rules as a table (`pluralCategories`, held to CLDR by
+      `bin/check-label-packs`), read by Blazor, the Nunjucks macros and clients, Kotlin and Swift. English (seven messages)
+      and Welsh (five, drafts) are converted. It also fixed `labelsFor` for Scots and Wu Chinese, which `Intl` has no rules
+      for: the form followed the machine's own language. The other 62 packs wait for drafts, best by native speakers.
 - [x] P87-T6 Subpath exports (`./Button`, …) beside "." (P86-T7). Additive, but the export map is contract from 1.0.
       Done 2026-12-15: build.mjs writes one explicit entry per component (types, svelte, default) plus `./clinical-format`,
       `./ips-sections` and `./package.json`; package-exports.test.ts holds the map to the components; a scratch consumer

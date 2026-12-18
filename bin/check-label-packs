@@ -10,7 +10,11 @@
 // arguments as shared/label-pack.ts SPEC names. KNOWN_GAPS lists what the ports have not caught up with yet. Nunjucks and Blazor are
 // covered by their own tests, which build every helper's labels from every pack; see shared/label-packs/index.md.
 //
+// Each pack also holds `pluralCategories`, its language's plural category for every whole number, for the loaders with no plural rules
+// of their own (Blazor, Kotlin, Swift, the Nunjucks macros). It must match CLDR, read through Intl.
+//
 // Usage: bin/check-label-packs [--list]
+//        bin/check-label-packs --write-plurals    write every pack's `pluralCategories`
 
 const fs = require("fs");
 const path = require("path");
@@ -45,6 +49,26 @@ const labelPackSource = fs.readFileSync(path.join(__dirname, "..", "shared", "la
 const awaitingMatch = /export const AWAITING_DRAFTS[^=]*=\s*(\[[^\]]*\])/.exec(labelPackSource);
 const AWAITING_DRAFTS = awaitingMatch ? [...awaitingMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : null;
 
+// Two languages Intl has no plural rules for take a close relative's, and Bhojpuri is `bho` in CLDR.
+const PLURAL_TAG = { "bh-001": "bho", "sco-001": "en", "wuu-001": "zh" };
+const pluralRulesOf = (locale) => {
+  const tag = PLURAL_TAG[locale] ?? locale;
+  if (Intl.PluralRules.supportedLocalesOf(tag).length === 0) throw new Error(`${locale}: Intl has no plural rules for it; add its relative to PLURAL_TAG`);
+  return new Intl.PluralRules(tag);
+};
+const pluralTable = (locale) => {
+  const rules = pluralRulesOf(locale);
+  return Array.from({ length: 201 }, (_, i) => [...PLURAL].indexOf(rules.select(i === 200 ? 1000000 : i))).join("");
+};
+if (process.argv.includes("--write-plurals")) {
+  for (const f of files) {
+    const file = path.join(dir, f);
+    const text = fs.readFileSync(file, "utf8").replace(/^  "pluralCategories": .*\n/m, "");
+    const line = `  "pluralCategories": "${pluralTable(f.slice(0, -5))}",\n`;
+    fs.writeFileSync(file, text.replace(/^  "direction": .*\n/m, (d) => d + line));
+  }
+}
+
 const errors = [];
 if (!AWAITING_DRAFTS) errors.push("shared/label-pack.ts: no AWAITING_DRAFTS list");
 const packs = {};
@@ -64,6 +88,7 @@ else {
     if (typeof pack.reviewed !== "boolean") errors.push(`${locale}: "reviewed" must be true or false`);
     if (typeof pack.endonym !== "string" || pack.endonym.trim() === "") errors.push(`${locale}: "endonym" must be a non-empty string`);
     if (pack.direction !== "ltr" && pack.direction !== "rtl") errors.push(`${locale}: "direction" must be "ltr" or "rtl"`);
+    if (pack.pluralCategories !== pluralTable(locale)) errors.push(`${locale}: "pluralCategories" is not its language's plural rules in CLDR ${process.versions.cldr}; run bin/check-label-packs --write-plurals`);
     for (const [l, name] of Object.entries(pack.exonyms ?? {})) {
       if (!(l in packs)) errors.push(`${locale}: exonym for ${l}, which has no pack`);
       if (typeof name !== "string" || name.trim() === "") errors.push(`${locale}: empty exonym for ${l}`);
@@ -75,10 +100,8 @@ else {
       if (!base.has(k)) errors.push(`${locale}: unknown key ${k}`);
       else if (isEmpty(t)) errors.push(`${locale}: empty ${k}`);
       else if (typeof t !== "string") {
-        // The Blazor loader and the Nunjucks macros cannot choose a plural form yet, so the shared packs hold none (P87-T13).
-        errors.push(`${locale}: ${k} has plural forms, which the Blazor and Nunjucks loaders cannot read yet (tasks.md P87-T13)`);
         // Every plural category the language uses must have its form, or a count would fall back to `other` and read wrongly.
-        const needed = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+        const needed = pluralRulesOf(locale).resolvedOptions().pluralCategories;
         for (const c of needed) if (!(c in t)) errors.push(`${locale}: ${k} has plural forms but none for "${c}"`);
         if (names(t) !== names(base.get(k))) errors.push(`${locale}: ${k} has placeholders {${names(t)}}, English has {${names(base.get(k))}}`);
       }

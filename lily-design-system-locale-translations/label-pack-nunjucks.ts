@@ -16,10 +16,18 @@
  * Differences a Nunjucks reader will notice, all of them the helper's existing contract rather than the pack's:
  *  - an export announcement's `{format}` is the lower-case format id (`csv`, `tsv`, `xlsx`), not upper-cased;
  *  - the calendar's Previous / Next arrows are named for one view before the client runs (`options.view`, default `month`);
+ *  - a message with plural forms stays an object of forms, and `macro.pluralCategories` is the pack's table for choosing one;
  *  - the labels that depend on how the locale writes dates (weekday names, period titles, the Gantt column label) are not in a pack.
  */
 
-import { labelsFor, mergedLabels, type LabelHelper, type LabelPack } from "./label-pack.js";
+import {
+    isPluralForms,
+    labelsFor,
+    mergedLabels,
+    pluralCategoriesOf,
+    type LabelHelper,
+    type LabelPack,
+} from "./label-pack.js";
 
 export type NunjucksLabels = {
     /** For the macro's `labels` param: JSON-safe, in the helper's own key names and `{token}` names. */
@@ -40,6 +48,19 @@ function retoken(template: string, renames: Record<string, string>): string {
     );
 }
 
+/** `retoken` on a template, or on each of its plural forms. */
+function retokened(
+    value: string | Record<string, string>,
+    renames: Record<string, string> | undefined,
+): string | Record<string, string> {
+    if (!renames) return value;
+    if (typeof value === "string") return retoken(value, renames);
+    if (!isPluralForms(value)) return value;
+    return Object.fromEntries(
+        Object.entries(value).map(([form, text]) => [form, retoken(text, renames)]),
+    );
+}
+
 type Raw = Record<string, string | Record<string, string>>;
 
 /** Copies the listed keys that are plain strings or groups; a template gets its tokens renamed. */
@@ -52,7 +73,7 @@ function take(
     for (const key of keys) {
         const value = raw[key];
         if (value === undefined) continue;
-        out[key] = typeof value === "string" && renames[key] ? retoken(value, renames[key]) : value;
+        out[key] = retokened(value, renames[key]);
     }
     return out;
 }
@@ -93,9 +114,7 @@ function dataGrid(raw: Raw): Record<string, unknown> {
         copyAnnouncement: { count: "rowCount" },
     };
     const out: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(raw)) {
-        out[key] = typeof value === "string" && renames[key] ? retoken(value, renames[key]) : value;
-    }
+    for (const [key, value] of Object.entries(raw)) out[key] = retokened(value, renames[key]);
     return out;
 }
 
@@ -215,5 +234,10 @@ export function nunjucksLabelsFor(
                 : helper === "calendar"
                   ? calendar(raw, options)
                   : filter(raw);
+    // Neither a macro nor a client template can ask `Intl` which form a count takes in the pack's language.
+    if (Object.values(macro).some(isPluralForms)) {
+        const table = pack.pluralCategories ?? pluralCategoriesOf(pack.locale);
+        if (table) macro.pluralCategories = table;
+    }
     return { macro, client: labelsFor(helper, pack) };
 }

@@ -99,6 +99,13 @@ eight on 2026-10-18. `KNOWN_GAPS` in `bin/check-label-packs` is empty and the gu
 ports loses a key. Svelte-only features that carry no label, such as the kanban `allowLaneChange` and the
 calendar `periodTitle` anchor argument, are not covered by this check.
 
+## Plural forms
+
+A message that takes a count may be an object of CLDR plural forms (`{"one": "{count} card", "other": "{count} cards"}`) in place of
+one string; every loader chooses the form. Each pack also holds `pluralCategories`, its language's plural rules as 201 digits, written by
+`bin/check-label-packs --write-plurals`: never edit it by hand. English and Welsh use plural forms so far. See
+[spec/label-packs](../../spec/label-packs/index.md#plurals-added-2026-12-15-tasksmd-p87-t13).
+
 ## Adding or changing a pack
 
 Copy `en-001.json`, translate every value, keep every `{placeholder}` exactly as written, set `"locale"`, and set `"reviewed": false`.

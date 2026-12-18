@@ -16,14 +16,33 @@ public struct LabelPack: Sendable {
     private let root: [String: any Sendable]
 
     /// The string at a path of keys, such as `string("data-grid", "sortAscending")`, or nil when the pack lacks it or the value
-    /// there is not a string. Never another language's word.
-    public func string(_ path: String...) -> String? {
+    /// there is not a string (a message with plural forms: use `plural`). Never another language's word.
+    public func string(_ path: String...) -> String? { string(at: path) }
+
+    private func string(at path: [String]) -> String? {
         var node: any Sendable = root
         for key in path {
             guard let object = node as? [String: any Sendable], let next = object[key] else { return nil }
             node = next
         }
         return node as? String
+    }
+
+    /// The message at a path of keys for `count`: of plural forms (`{"one": …, "other": …}`), the exact `=N`, the language's, then
+    /// `other`; a plain string as it is. Nil when the pack lacks it. Placeholders such as `{count}` are left for the app to fill.
+    public func plural(_ count: Int, _ path: String...) -> String? {
+        string(at: path) ?? string(at: path + ["=\(count)"]) ?? string(at: path + [pluralCategory(count)])
+            ?? string(at: path + ["other"])
+    }
+
+    /// The pack carries its language's plural rules: 201 digits, the category of 0 to 199 and of a million (shared/label-pack.ts).
+    private func pluralCategory(_ count: Int) -> String {
+        let table = Array((root["pluralCategories"] as? String ?? "").utf8)
+        guard table.count == 201, count >= 0 else { return "other" }
+        let at = count > 0 && count % 1_000_000 == 0 ? 200 : count < 200 ? count : 100 + count % 100
+        let categories = ["zero", "one", "two", "few", "many", "other"]
+        let digit = Int(table[at]) - 48
+        return categories.indices.contains(digit) ? categories[digit] : "other"
     }
 
     /// A malformed locale name: a pack is named by lower-case letters, digits and hyphens, such as `pt-br` or `cy-001`.

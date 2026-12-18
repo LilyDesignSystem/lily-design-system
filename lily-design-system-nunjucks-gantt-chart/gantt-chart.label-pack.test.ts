@@ -90,6 +90,24 @@ describe("gantt chart label pack", () => {
         );
     });
 
+    test("a search announces its count in the plural form, from the macro's templates", () => {
+        const { macro } = nunjucksLabelsFor("gantt-chart", load("en-001"));
+        document.body.innerHTML = env.renderString(
+            `{% from "./gantt-chart.njk" import ganttChart %}{{ ganttChart(opts) }}`,
+            { opts: { label: "Plan", range: RANGE, tasks: TASKS, labels: macro } },
+        );
+        const root = document.body.querySelector<HTMLElement>("[data-lily-gantt-chart-root]")!;
+        initGanttChart(root);
+        const input = root.querySelector<HTMLInputElement>("[data-lily-gantt-chart-search]")!;
+        const say = (text: string) => {
+            input.value = text;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            return root.querySelector("[aria-live]")!.textContent;
+        };
+        expect(say("docs")).toBe("1 of 4 matches");
+        expect(say("")).toBe("4 of 4 match");
+    });
+
     test("the critical label leaves the task label itself unchanged", () => {
         const root = setup("en-001");
         const row = root.querySelector("tr[data-lily-gantt-chart-task-id='a']")!;
