@@ -85,6 +85,19 @@ public class FieldTests : TestContext
 
     // P96-T46: Field links its description and error to the control through Field.razor.js, after each change.
     [Fact]
+    public void As_fieldset_marks_itself_required_and_invalid_only_when_it_is()
+    {
+        var plain = RenderComponent<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")).Find("fieldset");
+        Assert.False(plain.HasAttribute("data-required"));
+        Assert.False(plain.HasAttribute("data-invalid"));
+
+        var marked = RenderComponent<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")
+            .Add(x => x.Required, true).Add(x => x.Error, "Choose one")).Find("fieldset");
+        Assert.Equal("true", marked.GetAttribute("data-required"));
+        Assert.True(marked.HasAttribute("data-invalid"));
+    }
+
+    [Fact]
     public void Links_the_description_and_error_to_the_control_and_again_when_the_error_goes()
     {
         var module = JSInterop.SetupModule(Field.ModulePath);

@@ -41,6 +41,12 @@ public class TimeoutDialogTests : TestContext
     }
 
     [Fact]
+    public void Without_a_label_there_is_no_empty_aria_label()
+    {
+        Assert.False(RenderComponent<TimeoutDialog>().Find(".timeout-dialog").HasAttribute("aria-label"));
+    }
+
+    [Fact]
     public void Open_dialog_is_opened_through_the_modal_module()
     {
         Render();
