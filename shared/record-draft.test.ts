@@ -960,3 +960,122 @@ describe("what became of a confirmation (tasks.md P86-T6)", () => {
         expect(draft.changed).toEqual(["title", "lead"]);
     });
 });
+
+describe("relabel: the same fields in another language (tasks.md P86-T6)", () => {
+    type Key = "title" | "born" | "end";
+    const words = {
+        en: {
+            title: "Title",
+            born: "Born",
+            end: "End",
+            need: "Enter a title",
+            bad: "Enter a date",
+            late: "Too early",
+            form: "Nothing given",
+        },
+        cy: {
+            title: "Teitl",
+            born: "Ganwyd",
+            end: "Diwedd",
+            need: "Rhowch deitl",
+            bad: "Rhowch ddyddiad",
+            late: "Rhy gynnar",
+            form: "Dim byd",
+        },
+    };
+    const inLanguage = (lang: "en" | "cy") => {
+        const w = words[lang];
+        const fields: RecordField<Key>[] = [
+            { key: "title", kind: "text", label: w.title, validate: required(w.need) },
+            { key: "born", kind: "date", label: w.born, badInputMessage: w.bad },
+            { key: "end", kind: "text", label: w.end },
+        ];
+        const validate: RecordValidator<Key>[] = [
+            (draft) => (draft.end === "early" ? { end: w.late } : undefined),
+            (draft) => (draft.title === "" ? w.form : undefined),
+        ];
+        return { fields, options: { validate } };
+    };
+    const open = () => {
+        const { fields, options } = inLanguage("en");
+        return createRecordDraft(fields, { title: "One" }, options);
+    };
+    const toWelsh = (draft: ReturnType<typeof open>) => {
+        const { fields, options } = inLanguage("cy");
+        draft.relabel(fields, options);
+    };
+
+    test("the labels change, what was typed stays, and the editor is told", () => {
+        const draft = open();
+        draft.change("end", "now");
+        const { start } = draft.snapshot();
+        const heard = vi.fn();
+        draft.subscribe(heard);
+        toWelsh(draft);
+        expect(draft.fields.map((field) => field.label)).toEqual(["Teitl", "Ganwyd", "Diwedd"]);
+        expect(draft.draft).toEqual({ title: "One", born: "", end: "now" });
+        expect(draft.changed).toEqual(["end"]);
+        expect(draft.errors).toEqual({});
+        expect(draft.snapshot().start).toBe(start);
+        expect(heard).toHaveBeenCalledOnce();
+    });
+
+    test("each error of the last confirm is put in the new words, from the answers it was about", () => {
+        const draft = open();
+        draft.change("title", "");
+        draft.change("end", "early");
+        draft.confirm({ badInput: ["born"] });
+        draft.change("title", "Two");
+        toWelsh(draft);
+        expect(draft.errors).toEqual({
+            title: "Rhowch deitl",
+            born: "Rhowch ddyddiad",
+            end: "Rhy gynnar",
+        });
+        expect(draft.formErrors).toEqual(["Dim byd"]);
+        expect(draft.confirm()).toMatchObject({ errors: { end: "Rhy gynnar" } });
+    });
+
+    test("a saved field's error does not come back, and a check that now passes keeps its old words", () => {
+        const draft = open();
+        draft.change("title", "");
+        draft.change("end", "early");
+        draft.confirm();
+        draft.accept({ title: "" });
+        const { fields } = inLanguage("cy");
+        draft.relabel(fields);
+        expect(draft.errors).toEqual({ end: "Too early" });
+        expect(draft.formErrors).toEqual([]);
+    });
+
+    test("an error of the form as a whole stays when the new rules do not give it", () => {
+        const draft = open();
+        draft.change("title", "");
+        draft.confirm();
+        draft.relabel(inLanguage("cy").fields);
+        expect(draft.formErrors).toEqual(["Nothing given"]);
+    });
+
+    test("the words given to reject are the caller's", () => {
+        const draft = open();
+        draft.change("title", "");
+        draft.confirm();
+        draft.reject({ title: "Already used" }, "Not saved");
+        toWelsh(draft);
+        expect(draft.errors).toEqual({ title: "Already used" });
+        expect(draft.formErrors).toEqual(["Not saved"]);
+    });
+
+    test("other fields, another order or another kind are a defect, and change nothing", () => {
+        const draft = open();
+        const { fields } = inLanguage("cy");
+        for (const wrong of [
+            fields.slice(1),
+            [...fields].reverse(),
+            fields.map((field) => ({ ...field, kind: "text" as const })),
+        ])
+            expect(() => draft.relabel(wrong)).toThrow(/relabel needs the same fields/);
+        expect(() => draft.relabel([...fields, fields[0]])).toThrow(/duplicate field key/);
+        expect(draft.fields[0].label).toBe("Title");
+    });
+});

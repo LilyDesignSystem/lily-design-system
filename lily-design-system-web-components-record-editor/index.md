@@ -168,6 +168,23 @@ editor.addEventListener("recordpending", ({ detail }) => {
   return `formErrors`.
 - A new draft is not held up by an old one's save; that save's outcome goes to the old draft.
 
+## Changing language while the form is open
+
+A new draft in the new language would lose what the person has typed. Give the draft you have the same fields in the new
+words instead:
+
+```js
+draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
+```
+
+- The keys, their order and their kinds must be the same, or it throws. Labels, hints, options and messages may change.
+- Errors on show change language too: the answers last confirmed are checked again with the new validators. No error appears
+  or goes because of the language.
+- Messages you gave to `reject` are yours: call `reject` again with the new ones.
+- Pass `validate` again if the draft has record validators. The editor's own `label` and button texts are yours to change as
+  usual.
+- The fields are drawn again: focus stays in the field that had it, but half-typed parts in a `custom` field are cleared.
+
 ## New records, item parsing and refused writes
 
 - **A new record's defaults are not its baseline.** `createRecordDraft(fields, defaults, { baseline: {} })`

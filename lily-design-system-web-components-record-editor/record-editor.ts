@@ -99,6 +99,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private confirmButton: HTMLButtonElement | null = null;
     private cancelButton: HTMLButtonElement | null = null;
     private start = 0;
+    private fields: readonly RecordField<K>[] = [];
     private actionsUpdate: ((actions: RecordEditorActions) => void) | null = null;
     private unsubscribe: (() => void) | null = null;
     private extra: Node[] | null = null;
@@ -306,6 +307,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         form.append(fields, this.buildActions());
         this.replaceChildren(form);
         this.start = draft.snapshot().start;
+        this.fields = draft.fields;
         this.sync();
         this.syncBusy();
         this.unsubscribe = draft.subscribe(() => this.sync());
@@ -528,6 +530,13 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private sync(): void {
         const draft = this._draft;
         if (!draft) return;
+        // draft.relabel gave the same draft new fields: draw them again, and leave focus in the field that had it.
+        if (draft.fields !== this.fields) {
+            const held = this.contains(document.activeElement) && document.activeElement!.id;
+            this.build();
+            if (held) document.getElementById(held)?.focus();
+            return;
+        }
         // After a cancel or a reset, a field the consumer draws is drawn again: it may hold text its value does not.
         const { start } = draft.snapshot();
         const startedOver = this.start !== start;

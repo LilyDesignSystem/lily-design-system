@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `draft.relabel(fields, { validate })` changes the language of an open form: the same fields in other words, with everything typed kept and the errors on show put in the new words (tasks.md P86-T6).
 - **Added:** `confirmWith`, a function called after a valid confirmation, which may return a promise. The editor is busy until it settles, so a second press or Enter does not save twice, and `pending` and the `recordpending` event tell the dialog around it. It may give `{ saved, errors, formErrors }`: what was saved is no longer a change, and what was refused is shown and focused (tasks.md P86-T6).
 - **Fixed:** `cancel`, `reset` and a new draft clear text that a `custom` or `list` field holds but its value does not, such as a date half typed. Those fields are drawn again, so state of their own (an open panel) starts over too; `renderCustom` is called again.
 - **Added:** `snapshot().start`, a number that changes when a draft starts over, for keying a control you draw yourself (tasks.md P86-T6).

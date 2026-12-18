@@ -30,7 +30,16 @@
 // which reads its error once.
 
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, createUniqueId, flush, omit, Show } from "solid-js";
+import {
+    createEffect,
+    createMemo,
+    createSignal,
+    createUniqueId,
+    flush,
+    For,
+    omit,
+    Show,
+} from "solid-js";
 import {
     controlOf,
     unreadInput,
@@ -125,6 +134,12 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         () => props.draft,
         (draft) => draft.subscribe(() => setSnap(draft.snapshot())),
     );
+
+    // Followed through the snapshot: draft.relabel gives the same draft new fields, which are drawn again.
+    const fields = createMemo(() => {
+        snap();
+        return props.draft.fields;
+    });
 
     // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up. A plain
     // variable beside the signal, for a second press before the next flush.
@@ -481,9 +496,11 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             </Show>
             <div class="record-editor-fields">
                 {/* visibleWhen hides a field: the draft neither validates nor patches it, so it must not be drawn. */}
-                {props.draft.fields.map((field) => (
-                    <Show when={!snap().hidden.includes(field.key)}>{renderField(field)}</Show>
-                ))}
+                <For each={fields()}>
+                    {(field) => (
+                        <Show when={!snap().hidden.includes(field.key)}>{renderField(field)}</Show>
+                    )}
+                </For>
                 {props.children}
             </div>
             {props.renderActions ? (

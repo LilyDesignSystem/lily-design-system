@@ -200,8 +200,11 @@ Each item names its task; each is additive, so v1 code keeps working.
    instead is an error of the form as a whole; `reject(errors, formErrors)` takes it too. The editor draws those above the fields
    in `record-editor-error-summary` (or gives them to the `errorSummary` snippet) and focuses them before any field;
    `first` is absent when no field is in error.
-7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's
-   `labels.error(issue)`, so changing language reformats errors without losing the draft.
+7. **Changing language.** In v1 in all six ports (P86-T6, 2026-12-18): `draft.relabel(fields, { validate })` takes the same keys,
+   order and kinds in other words, and keeps the draft. The errors of the last confirm are reworded by running the new
+   validators on the answers that confirm looked at, so none appears or goes; `reject`'s words are the caller's. This replaces
+   the issue codes planned here (`{ code, params }` and a formatter): labels, hints and options had to change with the errors
+   anyway, and existing validators work as they are.
 8. **Typed values.** `number`, `checkbox`, `time`, `email`, `url` and `tel` kinds with typed values (`0`, `false` and
    `null` preserved), `parse` and `format`, and the shared [typed fields](../../shared/typed-fields.ts); string
    values stay the default.

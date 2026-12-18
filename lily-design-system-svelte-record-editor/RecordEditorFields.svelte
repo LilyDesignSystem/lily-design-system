@@ -88,10 +88,24 @@
         | "class"
     > = $props();
 
-    // This instance's fields, whether or not visibleWhen shows them now.
-    const own = $derived(
-        fields ? draft.fields.filter((field) => fields.includes(field.key)) : draft.fields,
+    // The draft is an external store: count its changes, and read its snapshot through that count, so the form
+    // follows draft.change() from anywhere and a new draft prop starts over.
+    let version = $state(0);
+    $effect(() =>
+        draft.subscribe(() => {
+            version += 1;
+        }),
     );
+    const snap: RecordDraftSnapshot<K> = $derived.by(() => {
+        void version;
+        return draft.snapshot();
+    });
+
+    // This instance's fields, whether or not visibleWhen shows them now.
+    const own = $derived.by(() => {
+        void version; // draft.relabel gives the same draft new fields.
+        return fields ? draft.fields.filter((field) => fields.includes(field.key)) : draft.fields;
+    });
 
     // A field drawn by the consumer needs the snippet that draws it; rendering nothing would hide the field.
     $effect.pre(() => {
@@ -115,19 +129,6 @@
             );
     });
     let root: HTMLElement | undefined = $state();
-    // The draft is an external store: count its changes, and read its snapshot through that count, so the form
-    // follows draft.change() from anywhere and a new draft prop starts over.
-    let version = $state(0);
-    $effect(() =>
-        draft.subscribe(() => {
-            version += 1;
-        }),
-    );
-    const snap: RecordDraftSnapshot<K> = $derived.by(() => {
-        void version;
-        return draft.snapshot();
-    });
-
     // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
     const shown = $derived(own.filter((field) => !snap.hidden.includes(field.key)));
 

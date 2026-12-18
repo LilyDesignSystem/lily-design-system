@@ -237,6 +237,16 @@ export interface RecordDraft<K extends string> {
      * item, pass the baseline with the saved items applied. Throws on a key that is not a field.
      */
     accept(values: Partial<RecordValues<K>>): void;
+    /**
+     * Swaps the field definitions for the same fields in another language, keeping everything typed. The keys, their order
+     * and their kinds must be the same, or it throws; labels, hints, options, messages and `options.validate` may change.
+     * The errors of the last confirm are put in the new words, by checking the same answers again with the new validators;
+     * the words given to `reject` are the caller's, and stay until it is called again.
+     */
+    relabel(
+        fields: readonly RecordField<K>[],
+        options?: Pick<CreateRecordDraftOptions<K>, "validate">,
+    ): void;
     /** The current state, a new object after every change, for useSyncExternalStore-style bindings. */
     snapshot(): RecordDraftSnapshot<K>;
     /** Called after every change; returns the function that unsubscribes. */
@@ -294,18 +304,7 @@ function validatorsOf<K extends string>(field: RecordField<K>): readonly Validat
     return typeof field.validate === "function" ? [field.validate] : field.validate;
 }
 
-// Counted across drafts, so a new draft in place of an old one is a new start too.
-let starts = 0;
-
-/**
- * Captures a draft from the opening values. A field missing from `values` opens as "".
- * Throws on a duplicate key, because two controls would write one value.
- */
-export function createRecordDraft<K extends string>(
-    fields: readonly RecordField<K>[],
-    values: Partial<RecordValues<K>>,
-    options: CreateRecordDraftOptions<K> = {},
-): RecordDraft<K> {
+function checkFields<K extends string>(fields: readonly RecordField<K>[]): void {
     const keys = new Set<string>();
     for (const field of fields) {
         if (field.ownLabel && field.kind !== "custom" && field.kind !== "list")
@@ -323,8 +322,24 @@ export function createRecordDraft<K extends string>(
             throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
         keys.add(field.key);
     }
-    const recordValidators = options.validate ? [options.validate].flat() : [];
-    const byKey = new Map(fields.map((field) => [field.key, field] as const));
+}
+
+// Counted across drafts, so a new draft in place of an old one is a new start too.
+let starts = 0;
+
+/**
+ * Captures a draft from the opening values. A field missing from `values` opens as "".
+ * Throws on a duplicate key, because two controls would write one value.
+ */
+export function createRecordDraft<K extends string>(
+    definitions: readonly RecordField<K>[],
+    values: Partial<RecordValues<K>>,
+    options: CreateRecordDraftOptions<K> = {},
+): RecordDraft<K> {
+    checkFields(definitions);
+    let fields = definitions;
+    let recordValidators = options.validate ? [options.validate].flat() : [];
+    let byKey = new Map(fields.map((field) => [field.key, field] as const));
     const capture = (from: Partial<RecordValues<K>>) =>
         Object.fromEntries(
             fields.map((field) => [field.key, from[field.key] ?? ""]),
@@ -339,8 +354,8 @@ export function createRecordDraft<K extends string>(
 
     const normalised = (field: RecordField<K>, value: string) =>
         trims(field) ? value.trim() : value;
-    const isChanged = (field: RecordField<K>, value: string) =>
-        !equalsFor(field)(normalised(field, value), normalised(field, baseline[field.key]));
+    const isChanged = (field: RecordField<K>, value: string, from = baseline) =>
+        !equalsFor(field)(normalised(field, value), normalised(field, from[field.key]));
     // What the rules see: the draft with trimming fields trimmed and every hidden field blank. Hidden is decided in field
     // order, so a field that depends on a hidden one sees "" and is hidden with it.
     const look = () => {
@@ -354,6 +369,77 @@ export function createRecordDraft<K extends string>(
             seen[field.key] = "";
         }
         return { seen, hidden };
+    };
+
+    /** What the last confirm looked at, to put its errors in other words when the fields are relabelled. */
+    interface Asked {
+        bad: ReadonlySet<K>;
+        trimmed: RecordValues<K>;
+        hidden: ReadonlySet<K>;
+        changed: readonly K[];
+        opened: Readonly<RecordValues<K>>;
+        baseline: Readonly<RecordValues<K>>;
+    }
+    let asked: Asked | undefined;
+
+    const check = ({ bad, trimmed, hidden, changed, opened, baseline }: Asked) => {
+        const edited = fields.filter((field) => !field.readOnly && !hidden.has(field.key));
+        const found: Partial<Record<K, string>> = {};
+        for (const field of edited) {
+            if (field.kind === "fixed") continue;
+            const value = trimmed[field.key];
+            let message: string | undefined;
+            if (bad.has(field.key)) {
+                message = field.badInputMessage;
+                if (message === undefined)
+                    throw new Error(
+                        `createRecordDraft: field "${field.key}" reported bad input and has no badInputMessage`,
+                    );
+            } else {
+                const context: ValidationContext<K> = {
+                    key: field.key,
+                    changed: isChanged(field, value, baseline),
+                    opened: opened[field.key],
+                    baseline: baseline[field.key],
+                    draft: trimmed,
+                };
+                for (const validator of validatorsOf(field)) {
+                    message = validator(value, context);
+                    if (message !== undefined) break;
+                }
+            }
+            if (message !== undefined) found[field.key] = message;
+        }
+        const ofForm: string[] = [];
+        for (const validator of recordValidators) {
+            const issues = validator(trimmed, {
+                changed,
+                opened,
+                baseline,
+            });
+            if (typeof issues === "string") {
+                ofForm.push(issues);
+                continue;
+            }
+            for (const key of Object.keys(issues ?? {}) as K[]) {
+                const message = issues?.[key];
+                if (message === undefined) continue;
+                const field = byKey.get(key);
+                const wrong = !field
+                    ? "not a field"
+                    : hidden.has(key)
+                      ? "hidden (visibleWhen)"
+                      : field.kind === "fixed"
+                        ? "fixed"
+                        : field.readOnly && "read-only";
+                if (wrong)
+                    throw new Error(
+                        `createRecordDraft: validate names "${key}", which is ${wrong}`,
+                    );
+                found[key] ??= message;
+            }
+        }
+        return { found, ofForm, edited };
     };
 
     let start = ++starts;
@@ -392,7 +478,9 @@ export function createRecordDraft<K extends string>(
     publish();
 
     return {
-        fields,
+        get fields() {
+            return fields;
+        },
         get opened() {
             return opened;
         },
@@ -421,64 +509,17 @@ export function createRecordDraft<K extends string>(
             publish();
         },
         confirm(options = {}) {
-            const bad = new Set<K>(options.badInput ?? []);
-            const { seen: trimmed, hidden } = look();
-            const edited = fields.filter((field) => !field.readOnly && !hidden.has(field.key));
-            const found: Partial<Record<K, string>> = {};
-            for (const field of edited) {
-                if (field.kind === "fixed") continue;
-                const value = trimmed[field.key];
-                let message: string | undefined;
-                if (bad.has(field.key)) {
-                    message = field.badInputMessage;
-                    if (message === undefined)
-                        throw new Error(
-                            `createRecordDraft: field "${field.key}" reported bad input and has no badInputMessage`,
-                        );
-                } else {
-                    const context: ValidationContext<K> = {
-                        key: field.key,
-                        changed: isChanged(field, value),
-                        opened: opened[field.key],
-                        baseline: baseline[field.key],
-                        draft: trimmed,
-                    };
-                    for (const validator of validatorsOf(field)) {
-                        message = validator(value, context);
-                        if (message !== undefined) break;
-                    }
-                }
-                if (message !== undefined) found[field.key] = message;
-            }
-            const ofForm: string[] = [];
-            for (const validator of recordValidators) {
-                const issues = validator(trimmed, {
-                    changed: current.changed,
-                    opened,
-                    baseline,
-                });
-                if (typeof issues === "string") {
-                    ofForm.push(issues);
-                    continue;
-                }
-                for (const key of Object.keys(issues ?? {}) as K[]) {
-                    const message = issues?.[key];
-                    if (message === undefined) continue;
-                    const field = byKey.get(key);
-                    const wrong = !field
-                        ? "not a field"
-                        : hidden.has(key)
-                          ? "hidden (visibleWhen)"
-                          : field.kind === "fixed"
-                            ? "fixed"
-                            : field.readOnly && "read-only";
-                    if (wrong)
-                        throw new Error(
-                            `createRecordDraft: validate names "${key}", which is ${wrong}`,
-                        );
-                    found[key] ??= message;
-                }
-            }
+            const { seen, hidden } = look();
+            asked = {
+                bad: new Set<K>(options.badInput ?? []),
+                trimmed: seen,
+                hidden,
+                changed: current.changed,
+                opened,
+                baseline,
+            };
+            const { found, ofForm, edited } = check(asked);
+            const trimmed = seen;
             const first = edited.find((field) => found[field.key] !== undefined)?.key;
             errors = found;
             formErrors = Object.freeze(ofForm);
@@ -503,6 +544,7 @@ export function createRecordDraft<K extends string>(
             draft = { ...opened };
             errors = {};
             formErrors = Object.freeze([]);
+            asked = undefined;
             start = ++starts;
             publish();
             return { kind: "cancel" };
@@ -513,6 +555,7 @@ export function createRecordDraft<K extends string>(
             draft = capture(values);
             errors = {};
             formErrors = Object.freeze([]);
+            asked = undefined;
             start = ++starts;
             publish();
         },
@@ -535,6 +578,7 @@ export function createRecordDraft<K extends string>(
                     .map((field) => [field.key, refused[field.key]]),
             ) as Partial<Record<K, string>>;
             formErrors = Object.freeze([ofForm].flat());
+            asked = undefined;
             publish();
             return fields.find((field) => errors[field.key] !== undefined)?.key;
         },
@@ -551,6 +595,30 @@ export function createRecordDraft<K extends string>(
                 Object.entries(errors).filter(([key]) => !keys.includes(key as K)),
             ) as Partial<Record<K, string>>;
             formErrors = Object.freeze([]);
+            publish();
+        },
+        relabel(next, relabelOptions = {}) {
+            checkFields(next);
+            const shape = (list: readonly RecordField<K>[]) =>
+                list.map((field) => `${field.key} (${field.kind})`).join(", ");
+            if (shape(next) !== shape(fields))
+                throw new Error(
+                    `createRecordDraft: relabel needs the same fields, ${shape(fields)}; it was given ${shape(next)}`,
+                );
+            fields = next;
+            byKey = new Map(fields.map((field) => [field.key, field] as const));
+            recordValidators = relabelOptions.validate ? [relabelOptions.validate].flat() : [];
+            if (asked) {
+                const { found, ofForm } = check(asked);
+                // Only in other words: no error appears or goes because of the language.
+                errors = Object.fromEntries(
+                    Object.entries(errors).map(([key, message]) => [
+                        key,
+                        found[key as K] ?? message,
+                    ]),
+                ) as Partial<Record<K, string>>;
+                if (ofForm.length === formErrors.length) formErrors = Object.freeze(ofForm);
+            }
             publish();
         },
         snapshot() {
