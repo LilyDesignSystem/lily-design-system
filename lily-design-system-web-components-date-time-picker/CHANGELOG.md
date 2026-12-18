@@ -6,6 +6,7 @@ and this package uses [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** a press on the calendar icon opened the dialog and closed it again at once, because opening redraws the icon and the pressed one then looked like a press outside. Only a press on the button's edge, or the keyboard, opened it (tasks.md P97-T11).
 - **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
 - **Fixed:** with `showWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
 - **Added:** step buttons that can go no further are `aria-disabled`; `labels.rangeLimit(limit, date)` is shown and announced at a limit (`.date-time-picker-limit`) (P97-T1).

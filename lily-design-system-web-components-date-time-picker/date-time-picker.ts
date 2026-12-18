@@ -1118,15 +1118,17 @@ export class DateTimePicker extends HTMLElement {
 
     #onDocumentClick = (event: MouseEvent): void => {
         if (!this.#open) return;
-        const t = event.target as Node | null;
-        if (!t) return;
+        // The path as it was when the press happened: opening redraws the
+        // trigger's icon, so a pressed icon is no longer inside the button by
+        // the time the event gets here, and `contains` said it was outside.
+        const path = event.composedPath();
         // Anything outside the dialog closes it — including the
         // component's own text field. The dialog says aria-modal="true",
         // and a modal that stays open while the user edits the field
         // behind it is telling assistive technology one thing and doing
         // another. The trigger button is exempt because its own handler
         // already toggles.
-        if (this.#dialogEl?.contains(t) || this.#buttonEl?.contains(t)) return;
+        if ([this.#dialogEl, this.#buttonEl].some((el) => el && path.includes(el))) return;
         this.#closeDialog(false);
     };
 

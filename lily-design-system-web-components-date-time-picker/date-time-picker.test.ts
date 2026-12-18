@@ -1963,3 +1963,28 @@ describe("P97: limits, today, weekday and week numbers", () => {
         expect(select("Month").selectedOptions[0].text).toBe("Adar");
     });
 });
+
+// =====================================================================
+// A press on the icon inside the trigger (§7.108, tasks.md P97-T11)
+// =====================================================================
+
+describe("P97-T11: a press on the icon", () => {
+    test("§7.108 opens the dialog and leaves it open, as a press on the rest of the button does", async () => {
+        const picker = document.createElement("lily-date-time-picker") as DateTimePicker;
+        picker.label = "Appointment date";
+        picker.labels = LABELS;
+        document.body.append(picker);
+        const trigger = () => picker.querySelector<HTMLButtonElement>(".date-time-picker-button")!;
+        const pressIcon = async () => {
+            picker
+                .querySelector(".date-time-picker-icon")!
+                .dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true }));
+            await Promise.resolve();
+        };
+        await pressIcon();
+        expect(trigger().getAttribute("aria-expanded")).toBe("true");
+        await pressIcon();
+        expect(trigger().getAttribute("aria-expanded")).toBe("false");
+        picker.remove();
+    });
+});
