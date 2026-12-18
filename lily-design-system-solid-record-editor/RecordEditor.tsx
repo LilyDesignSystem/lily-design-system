@@ -17,7 +17,7 @@
 //     first invalid control.
 //   onCancel — () => void. After Cancel; the draft is back to its opening values.
 //   renderCustom — (field: RecordEditorCustomField<K>) => JSX.Element. Draws `custom` and `list` fields.
-//   renderAdjacent, errorPrefix, renderCounter, readOnly, sections — as RecordEditorFields, which draws the fields. A
+//   renderAdjacent, errorPrefix, requiredText, optionalText, renderCounter, readOnly, sections — as RecordEditorFields, which draws the fields. A
 //     read-only editor has no actions, and needs no confirmLabel or cancelLabel.
 //   renderActions — (actions: RecordEditorActions) => JSX.Element. Replaces the two default buttons. confirm(intent) names a
 //     secondary action; the result has the intent.
@@ -89,6 +89,8 @@ export interface RecordEditorProps<K extends string> {
     renderCustom?: RecordEditorFieldsProps<K>["renderCustom"];
     renderAdjacent?: RecordEditorFieldsProps<K>["renderAdjacent"];
     errorPrefix?: string;
+    requiredText?: string;
+    optionalText?: string;
     renderCounter?: RecordEditorFieldsProps<K>["renderCounter"];
     readOnly?: boolean;
     sections?: RecordEditorFieldsProps<K>["sections"];
@@ -115,6 +117,8 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         "renderCustom",
         "renderAdjacent",
         "errorPrefix",
+        "requiredText",
+        "optionalText",
         "renderCounter",
         "readOnly",
         "sections",
@@ -284,6 +288,8 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                 renderCustom={props.renderCustom}
                 renderAdjacent={props.renderAdjacent}
                 errorPrefix={props.errorPrefix}
+                requiredText={props.requiredText}
+                optionalText={props.optionalText}
                 renderCounter={props.renderCounter}
                 readOnly={props.readOnly}
                 sections={props.sections}

@@ -13,6 +13,8 @@
 //     the field's { field, value, change, id, describedBy, invalid, error, … }.
 //   adjacent — TemplateRef<RecordEditorCustomField<K>>. Drawn after each field's control (a Today button).
 //   counter — TemplateRef<RecordEditorCounter<K>>. Draws the count of a field with `characterCount`, which requires it.
+//   requiredText, optionalText — string. Put after the label of each field with `required: true`, or of every other field
+//     when given, in your words ("(required)", "(optional)").
 //   errorPrefix — string. Put before each error, in its own span.
 //   errorSummary — TemplateRef<RecordEditorErrorSummary<K>>. Your error summary, focused instead of the first field.
 //   readOnly — boolean, default false. Every value as text, with no actions.
@@ -115,6 +117,8 @@ let instances = 0;
         [adjacent]="adjacent()"
         [counter]="counter()"
         [errorPrefix]="errorPrefix()"
+        [requiredText]="requiredText()"
+        [optionalText]="optionalText()"
         [readOnly]="readOnly()"
         [sections]="sections()"
       >
@@ -163,6 +167,8 @@ export class RecordEditor<K extends string = string> implements OnInit {
         undefined,
     );
     readonly errorPrefix = input<string | undefined>(undefined);
+    readonly requiredText = input<string | undefined>(undefined);
+    readonly optionalText = input<string | undefined>(undefined);
     readonly errorSummary = input<
         TemplateRef<{ $implicit: RecordEditorErrorSummary<K> }> | undefined
     >(undefined);

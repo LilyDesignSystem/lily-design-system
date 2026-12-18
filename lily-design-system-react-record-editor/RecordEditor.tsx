@@ -18,7 +18,7 @@
 //     first invalid control.
 //   onCancel — () => void. After Cancel; the draft is back to its opening values.
 //   renderCustom — (field: RecordEditorCustomField<K>) => ReactNode. Draws `custom` and `list` fields.
-//   renderAdjacent, errorPrefix, renderCounter, readOnly, sections — as RecordEditorFields, which draws the fields. A
+//   renderAdjacent, errorPrefix, requiredText, optionalText, renderCounter, readOnly, sections — as RecordEditorFields, which draws the fields. A
 //     read-only editor has no actions, and needs no confirmLabel or cancelLabel.
 //   renderActions — (actions: RecordEditorActions) => ReactNode. Replaces the two default buttons. confirm(intent) names a
 //     secondary action; the result has the intent.
@@ -90,6 +90,8 @@ export type RecordEditorProps<K extends string> = Omit<
         | "renderCustom"
         | "renderAdjacent"
         | "errorPrefix"
+        | "requiredText"
+        | "optionalText"
         | "renderCounter"
         | "readOnly"
         | "sections"
@@ -121,6 +123,8 @@ function RecordEditorInner<K extends string>(
         renderCustom,
         renderAdjacent,
         errorPrefix,
+        requiredText,
+        optionalText,
         renderCounter,
         readOnly = false,
         sections,
@@ -282,6 +286,8 @@ function RecordEditorInner<K extends string>(
                 renderCustom={renderCustom}
                 renderAdjacent={renderAdjacent}
                 errorPrefix={errorPrefix}
+                requiredText={requiredText}
+                optionalText={optionalText}
                 renderCounter={renderCounter}
                 readOnly={readOnly}
                 sections={sections}

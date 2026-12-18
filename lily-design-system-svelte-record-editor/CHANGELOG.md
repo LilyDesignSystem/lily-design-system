@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `required: true` on a field, with `requiredText` and `optionalText` on the editor, puts your "(required)" or "(optional)" after the label, as the headless `Field` does, and `data-required` on the field (tasks.md P86-T10).
 - **Added:** field kind `group`: fields that are `partOf` it answer one question together, such as a start and an end, with one legend and one error between them; the patch has only the parts that changed (tasks.md P86-T6).
 - **Added:** field kinds `number`, `time`, `email`, `url`, `tel` and `checkbox`, and `toValues` and `toRecord` to give a draft your own values (0, false, null) and get them back (tasks.md P86-T6).
 - **Fixed:** cancel, reset and a new draft clear a native date the browser could not read yet.

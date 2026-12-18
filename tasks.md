@@ -4418,6 +4418,9 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       unique ids. All 67 themes hide the prefix. Focus to the first invalid control stays the `error-summary`'s job;
       the DHCW visual hierarchy is a theme check in the app. Other catalogs follow, with P86-T3. The review's fifth
       request, one accessible-field implementation shared by Field and RecordEditor, is part of P87-T1.
+      Done as one contract, 2026-12-18: `field-parity.test.ts` holds RecordEditor's markup to Field's (sixteen cases, bite
+      checked), without making the package depend on `svelte-headless`. It found a gap, now in all six: `required` on a
+      field, with `requiredText` and `optionalText`. Left: Field itself in the other catalogs, with P86-T3.
 
 - [ ] P86-T11 Localisation contract (Roadmaps review, 2026-12-15), keeping Lily free of any translation engine: (A) an
       optional `LocaleProvider` that gives components the consumer's `locale` and messages through context, with a
@@ -4454,8 +4457,8 @@ Breaking work, before 1.0:
 
 - [ ] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
       validators, `fieldId` and an error summary. Its 1.0 API is whatever ships here.
-      Also (P86-T10): RecordEditor's fields and Field share one implementation of the label, hint, error prefix,
-      error position and ids, so the two never drift.
+      Also (P86-T10): RecordEditor's fields and Field share one contract for the label, hint, error prefix and ids, held by
+      a test so the two never drift (done 2026-12-18).
 - [x] P87-T2 Typed rest props: `svelte/elements` attribute types (`HTMLButtonAttributes` and the like) instead of
       `[key: string]: unknown` on every svelte-headless component (P86-T7).
       Done 2026-12-15: 487 components; `Omit<SvelteHTMLElements["tag"], own names>` on the element that receives the rest props (`HTMLAttributes<HTMLElement>` for Listbox's `as`, anchor and button attributes for CallToAction). svelte-check: 0 errors in svelte-headless and the examples app, after fixing what it found (13 stories, two `tabindex="-1"`). `bin/new-component` writes the same shape.

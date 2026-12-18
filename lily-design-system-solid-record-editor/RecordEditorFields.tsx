@@ -6,6 +6,8 @@
 //   fields — only these fields, in the draft's order; a group brings its parts. Default: all.
 //   renderCustom — (field: RecordEditorCustomField<K>) => JSX.Element. Draws `custom` and `list` fields.
 //   renderAdjacent — (field: RecordEditorCustomField<K>) => JSX.Element. Drawn after each field's control (a Today button).
+//   requiredText, optionalText — string. Put after the label of each field with `required: true`, or of every other field
+//     when given, in your words ("(required)", "(optional)").
 //   errorPrefix — string. Put before each error in its own span ("Error:").
 //   renderCounter — (counter: RecordEditorCounter<K>) => JSX.Element. Draws the count of each field with `characterCount`;
 //     REQUIRED when one has it.
@@ -40,6 +42,8 @@ import {
     isInputKind,
     itemsOf,
     resolveAttributes,
+    fieldMark,
+    isRequired,
     unreadInput,
     valueOf,
     valueText,
@@ -77,6 +81,8 @@ export interface RecordEditorFieldsProps<K extends string> {
     renderCustom?: (field: RecordEditorCustomField<K>) => JSX.Element;
     renderAdjacent?: (field: RecordEditorCustomField<K>) => JSX.Element;
     errorPrefix?: string;
+    requiredText?: string;
+    optionalText?: string;
     renderCounter?: (counter: RecordEditorCounter<K>) => JSX.Element;
     readOnly?: boolean;
     sections?: readonly RecordEditorSection<K>[];
@@ -142,6 +148,8 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
         "renderCustom",
         "renderAdjacent",
         "errorPrefix",
+        "requiredText",
+        "optionalText",
         "renderCounter",
         "readOnly",
         "sections",
@@ -224,6 +232,9 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
         },
         get errorId() {
             return `${idOf(field.key)}-error`;
+        },
+        get mark() {
+            return fieldMark(field, props)?.text;
         },
         get errorPrefix() {
             return props.errorPrefix;
@@ -313,6 +324,21 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
         );
     }
 
+    const labelOf = (field: RecordField<K>) => (
+        <>
+            {field.label}
+            <Show when={fieldMark(field, props)}>
+                {(mark) => (
+                    <>
+                        {" "}
+                        <span class={mark().className}>{mark().text}</span>
+                    </>
+                )}
+            </Show>
+        </>
+    );
+    const must = (field: RecordField<K>) =>
+        isRequired(field, props.readOnly) ? "true" : undefined;
     const hintOf = (field: RecordField<K>) => (
         <Show when={field.hint}>
             <p
@@ -513,10 +539,11 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
                     class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
+                    data-required={must(field)}
                     data-invalid={invalid()}
                     aria-describedby={describedBy(field)}
                 >
-                    <legend class="field-label record-editor-label">{field.label}</legend>
+                    <legend class="field-label record-editor-label">{labelOf(field)}</legend>
                     {hintOf(field)}
                     {errorOf(field)}
                     {(field.options ?? []).map((option, index) => (
@@ -559,6 +586,7 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
                 class="field record-editor-field"
                 data-key={field.key}
                 data-kind={field.kind}
+                data-required={must(field)}
                 data-invalid={invalid()}
             >
                 {field.ownLabel ? (
@@ -571,14 +599,14 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
                         {box ? (
                             <label class="record-editor-option">
                                 {control(field)}
-                                {field.label}
+                                {labelOf(field)}
                             </label>
                         ) : (
                             <label
                                 class="field-label record-editor-label"
                                 for={idOf(field.key)}
                             >
-                                {field.label}
+                                {labelOf(field)}
                             </label>
                         )}
                         {hintOf(field)}
@@ -607,11 +635,12 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
                         class="field record-editor-field"
                         data-key={field.key}
                         data-kind={field.kind}
+                        data-required={must(field)}
                         data-invalid={snap().errors[field.key] ? "" : undefined}
                         data-read-only={field.readOnly ? "" : undefined}
                         aria-describedby={field.hint ? `${idOf(field.key)}-hint` : undefined}
                     >
-                        <legend class="field-label record-editor-label">{field.label}</legend>
+                        <legend class="field-label record-editor-label">{labelOf(field)}</legend>
                         {hintOf(field)}
                         {errorOf(field)}
                         <For each={own().filter((part) => part.partOf === field.key)}>{row}</For>

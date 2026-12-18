@@ -115,6 +115,11 @@ export interface RecordField<K extends string> {
     /** Help text, linked to the control with aria-describedby. */
     hint?: string;
     /**
+     * This field must be answered: the editor puts its `requiredText` after the label, and `data-required` on the field.
+     * It only says so; pair it with `validate: required("Enter …")`, whose message is the error.
+     */
+    required?: boolean;
+    /**
      * The choices of a `choice` or `set` field. For a read-only `checkbox`, the words for its two states: `"true"` and `""`.
      */
     options?: readonly RecordChoice[];
@@ -775,6 +780,26 @@ export function createRecordDraft<K extends string>(
 
 // The arguments RecordEditor passes to the parts the consumer draws (a custom field, the actions).
 
+/** Whether the editor says a field must be answered: `required`, and this person can change it. */
+export const isRequired = <K extends string>(field: RecordField<K>, readOnly = false): boolean =>
+    Boolean(field.required) && !readOnly && !field.readOnly && field.kind !== "fixed";
+
+/** The words after a field's label that say whether it must be answered, and the class of their span; undefined for none. */
+export function fieldMark<K extends string>(
+    field: RecordField<K>,
+    words: { requiredText?: string | null; optionalText?: string | null; readOnly?: boolean },
+): { className: string; text: string } | undefined {
+    if (words.readOnly || field.readOnly || field.kind === "fixed") return undefined;
+    if (field.required)
+        return words.requiredText
+            ? { className: "field-required record-editor-required", text: words.requiredText }
+            : undefined;
+    // A group's part says nothing: the group's own label has said it.
+    return words.optionalText && field.partOf === undefined
+        ? { className: "field-optional record-editor-optional", text: words.optionalText }
+        : undefined;
+}
+
 export interface RecordEditorCustomField<K extends string> {
     field: RecordField<K>;
     value: string;
@@ -790,6 +815,8 @@ export interface RecordEditorCustomField<K extends string> {
     hint: string | undefined;
     hintId: string;
     errorId: string;
+    /** The words the editor puts after this field's label ("(required)"), for an `ownLabel` field to put after its own. */
+    mark?: string;
     /** The editor's `errorPrefix`, for an `ownLabel` field's error ("Error:", "Gwall:"). */
     errorPrefix: string | undefined;
     /** The editor or this field is read-only: draw the label and value as text, with no control (tasks.md P86-T6). */

@@ -110,6 +110,9 @@ errors, intent }`. `intent` names a secondary action from the `actions` snippet 
 record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and `field-error-prefix
 record-editor-error-prefix`, a `<fieldset>` with a `<legend>` for a set, so every theme's Field rules style it;
     with `adjacent`, the control and what sits beside it are in a `record-editor-control-row`.
+    A field with `required: true` has `data-required` and the consumer's `requiredText` after its label, in
+    `field-required record-editor-required`; any other has their `optionalText`, in `field-optional record-editor-optional`.
+    A group's parts and a field this person cannot change get no `optionalText`, and the latter no `requiredText` (P86-T10).
 
 ### 2.6 The surface (`RecordEditorDialog`)
 
@@ -178,8 +181,13 @@ Each item names its task; each is additive, so v1 code keeps working.
    the field's id, focus and a summary's link go to the first one the field holds, and a `custom` field with a `badInputMessage` is
    in error when its value is blank while one of its text boxes is not, so a date half typed is never saved as none.
    `realDate` refuses a date not in the calendar. `cancel`, `reset` and a new draft draw `custom` and `list` fields again (keyed on `snapshot().start`), so half-typed parts go.
-2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
-   implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
+2. **One contract with Field (P86-T10, done 2026-12-18).** The label, the words after it, the hint, the error and its
+   prefix, the ids between them and the invalid state are the same markup in `RecordEditor` and `Field`, and
+   `field-parity.test.ts` renders both and compares them, required and optional, with and without a hint and an error, so
+   they cannot drift. They stay two pieces of code: sharing one component would make this package, which has no
+   dependencies, depend on `svelte-headless`. What differs by design: the hint's id ends in `-hint`, not `-desc`, and the
+   error always sits before the control. The comparison found that a field could not say it must be answered: `required`
+   on a field, with `requiredText` and `optionalText`, is in all six ports.
 3. **`RecordEditorFields`.** In v1 in all six ports (P86-T6, 2026-12-18): the same fields and errors inside a consumer's existing
    form, with no `<form>`, action bar or summary. `RecordEditor` draws its fields with it, so there is one implementation.
    Several may share one draft, each drawing the `fields` it names, with the same values and errors; `confirm()`,

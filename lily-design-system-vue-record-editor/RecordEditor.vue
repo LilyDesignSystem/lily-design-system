@@ -8,6 +8,8 @@
 //   label — string, REQUIRED. Accessible name of the <form>.
 //   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless the `actions` slot is given
 //     or the editor is `readOnly`.
+//   requiredText, optionalText — string. Put after the label of each field with `required: true`, or of every other field
+//     when given, in your words ("(required)", "(optional)").
 //   errorPrefix — string. Put before each error, in its own span.
 //   readOnly — boolean, default false. Every value as text, with no actions.
 //   sections — RecordEditorSection<K>[]. Groups the fields under legends; every field once, in the draft's order.
@@ -69,6 +71,8 @@ const props = withDefaults(
         busy?: boolean;
         confirmWith?: RecordEditorConfirmHandler<K>;
         errorPrefix?: string;
+        requiredText?: string;
+        optionalText?: string;
         readOnly?: boolean;
         sections?: readonly RecordEditorSection<K>[];
     }>(),
@@ -78,6 +82,8 @@ const props = withDefaults(
         busy: false,
         confirmWith: undefined,
         errorPrefix: undefined,
+        requiredText: undefined,
+        optionalText: undefined,
         readOnly: false,
         sections: undefined,
     },
@@ -265,6 +271,8 @@ function cancel() {
             :id-prefix="uid"
             :draft="draft"
             :error-prefix="errorPrefix"
+            :required-text="requiredText"
+            :optional-text="optionalText"
             :read-only="readOnly"
             :sections="sections"
         >

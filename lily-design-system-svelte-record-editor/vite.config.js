@@ -5,6 +5,8 @@ import { svelteTesting } from "@testing-library/svelte/vite";
 // Standalone test harness for @lilydesignsystem/svelte-record-editor.
 export default defineConfig({
     plugins: [svelte(), svelteTesting()],
+    // field-parity.test.ts renders the headless Field beside the editor: one svelte, this package's.
+    resolve: { dedupe: ["svelte"] },
     test: {
         environment: "jsdom",
         setupFiles: ["./vitest-setup.js"],

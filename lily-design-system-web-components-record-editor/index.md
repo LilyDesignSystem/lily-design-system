@@ -252,7 +252,7 @@ have. `<lily-record-editor>` draws its own fields the same way, so they look and
 | `fields`                                                      | `readonly K[]`   | Only these fields, in the draft's order: one column or step of a form. Default: all.  |
 | `renderCustom`, `renderAdjacent`, `renderCounter`, `sections` |                  | As on `<lily-record-editor>`.                                                         |
 | `id-prefix`                                                   | attribute        | The start of every control's id, `{id-prefix}-{key}`. Default: unique to the element. |
-| `error-prefix`, `read-only`                                   | attributes       | As on `<lily-record-editor>`.                                                         |
+| `error-prefix`, `required-text`, `optional-text`, `read-only` | attributes       | As on `<lily-record-editor>`.                                                         |
 
 Methods: `confirm()`, `reject(errors, formErrors?)`, `badInput()`, `focusField(key)`, `focusFirst()`, `fieldId(key)`, `openErrors()`.
 
@@ -341,6 +341,11 @@ draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
   straight to `addEventListener`) counts as none.
 - **A pinned footer.** The fields and the kept children are in `record-editor-fields`; the actions follow it inside the form,
   so CSS can scroll the fields and keep the actions in view.
+- **Required and optional.** Give a field `required: true` and the editor `required-text`, in your words ("(required)", "(gofynnol)"):
+  they follow the label and are read with it, so a person knows before Done refuses. `optional-text` does the same for every other field.
+  Use one or the other, whichever marks fewer fields. A group says it for its parts, and a field this person cannot change says
+  nothing. The flag only says so: pair it with `validate: required("Enter …")`, whose message is the error. The words are in
+  `field-required` and `field-optional` spans, as in `Field`.
 - **An error prefix.** `error-prefix="Error:"` (or "Gwall:") puts the word before each error in its own span,
   `record-editor-error-prefix`, with a space after it. Hide it visually in CSS to keep it for screen readers only.
 - **Option languages.** An option with `lang` (an English-only name in a Welsh list) puts `lang` on its
@@ -349,7 +354,7 @@ draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
   `change` for a Today button. Return null for fields that need nothing.
 - **A field that labels itself.** A `custom` or `list` field with `ownLabel: true` (a disclosure with its own
   summary) draws its own label, hint and error; the editor draws none and passes `label`, `hint`, `hintId`,
-  `errorId` and `errorPrefix`. Any other kind with `ownLabel` throws.
+  `errorId`, `errorPrefix` and `mark` (the required or optional words). Any other kind with `ownLabel` throws.
 - **Attributes read at focus.** An attribute given as a function (`attributes: { max: localToday }`) is read when the
   control renders and again when it takes focus, so a form left open over midnight offers the new today.
 
@@ -459,6 +464,8 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 | `confirm-label`, `cancel-label`   | without renderActions or `read-only` | The two buttons' text.                                       |
 | `busy` (also a property)          | no                                   | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
 | `error-prefix`                    | no                                   | Put before each error, in its own span.                      |
+| `required-text`                   | no                                   | Put after the label of each field with `required: true`.     |
+| `optional-text`                   | no                                   | Put after the label of every other field.                    |
 | `read-only` (property `readOnly`) | no                                   | Every value as text, with no actions.                        |
 
 | Event           | `detail`                                 | When                                                   |

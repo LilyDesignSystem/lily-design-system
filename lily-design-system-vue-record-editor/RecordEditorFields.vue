@@ -7,7 +7,7 @@
 //     the same values and errors.
 //   fields — readonly K[]. Only these fields of the draft, in the draft's order (one step or column of a form). Default:
 //     all. A field that no RecordEditorFields draws is still validated: its error would be seen by nobody.
-//   errorPrefix, readOnly, sections — as on RecordEditor.
+//   errorPrefix, requiredText, optionalText, readOnly, sections — as on RecordEditor.
 //   idPrefix — string. The start of every control's id, `{idPrefix}-{key}`. Default: unique to this instance.
 //   Attributes (class, data-*) fall through onto the root <div class="record-editor-fields">.
 //
@@ -30,6 +30,7 @@ import { computed, nextTick, ref, shallowRef, useId, useSlots, watch, watchEffec
 import {
     checkSections,
     clearUnread,
+    fieldMark,
     controlOf,
     unreadInput,
     type RecordDraft,
@@ -48,6 +49,8 @@ const props = withDefaults(
         draft: RecordDraft<K>;
         fields?: readonly K[];
         errorPrefix?: string;
+        requiredText?: string;
+        optionalText?: string;
         readOnly?: boolean;
         sections?: readonly RecordEditorSection<K>[];
         idPrefix?: string;
@@ -55,6 +58,8 @@ const props = withDefaults(
     {
         fields: undefined,
         errorPrefix: undefined,
+        requiredText: undefined,
+        optionalText: undefined,
         readOnly: false,
         sections: undefined,
         idPrefix: undefined,
@@ -168,6 +173,7 @@ const view: RecordEditorView<K> = {
     },
     idOf,
     describedBy,
+    mark: (field) => fieldMark(field, props),
     inError,
     // One object, so the slot's props keep their exact names (describedBy) whatever the template compiler does.
     customField: (field) => ({
@@ -182,6 +188,7 @@ const view: RecordEditorView<K> = {
         hint: field.hint,
         hintId: `${idOf(field.key)}-hint`,
         errorId: `${idOf(field.key)}-error`,
+        mark: fieldMark(field, props)?.text,
         errorPrefix: props.errorPrefix,
         readOnly: props.readOnly || Boolean(field.readOnly),
     }),

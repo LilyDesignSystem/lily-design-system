@@ -9,7 +9,7 @@
 //     the same values and errors.
 //   fields — readonly K[]. Only these fields of the draft, in the draft's order (one step or column of a form). Default:
 //     all. A field that no RecordEditorFields draws is still validated: its error would be seen by nobody.
-//   custom, adjacent, errorPrefix, counter, readOnly, sections — as on RecordEditor.
+//   custom, adjacent, errorPrefix, requiredText, optionalText, counter, readOnly, sections — as on RecordEditor.
 //   idPrefix — string. The start of every control's id, `{idPrefix}-{key}`. Default: unique to this instance.
 // Content: projected after the fields.
 //
@@ -46,6 +46,8 @@ import {
     checkSections,
     chosenOptions,
     clearUnread,
+    fieldMark,
+    isRequired,
     controlOf,
     itemsOf,
     unreadInput,
@@ -230,10 +232,11 @@ let instances = 0;
           [attr.data-key]="field.key"
           [attr.data-kind]="field.kind"
             [attr.data-invalid]="snap().errors[keyOf(field)] ? '' : null"
+            [attr.data-required]="isRequired(field, readOnly()) ? 'true' : null"
             [attr.data-read-only]="field.readOnly ? '' : null"
             [attr.aria-describedby]="field.hint ? idOf(field.key) + '-hint' : null"
           >
-            <legend class="field-label record-editor-label">{{ field.label }}</legend>
+            <legend class="field-label record-editor-label">{{ markOf(field) ? field.label + " " : field.label }}@if (markOf(field); as mark) {<span [class]="mark.className">{{ mark.text }}</span>}</legend>
             <ng-container [ngTemplateOutlet]="hint" [ngTemplateOutletContext]="{ $implicit: field }" />
           <ng-container [ngTemplateOutlet]="error" [ngTemplateOutletContext]="{ $implicit: field }" />
             <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: partsOf(field) }" />
@@ -257,9 +260,10 @@ let instances = 0;
           [attr.data-key]="field.key"
           [attr.data-kind]="field.kind"
             [attr.data-invalid]="snap().errors[keyOf(field)] ? '' : null"
+            [attr.data-required]="isRequired(field, readOnly()) ? 'true' : null"
             [attr.aria-describedby]="describedBy(field)"
           >
-            <legend class="field-label record-editor-label">{{ field.label }}</legend>
+            <legend class="field-label record-editor-label">{{ markOf(field) ? field.label + " " : field.label }}@if (markOf(field); as mark) {<span [class]="mark.className">{{ mark.text }}</span>}</legend>
             <ng-container [ngTemplateOutlet]="hint" [ngTemplateOutletContext]="{ $implicit: field }" />
           <ng-container [ngTemplateOutlet]="error" [ngTemplateOutletContext]="{ $implicit: field }" />
             @for (option of field.options ?? []; track option.value; let index = $index) {
@@ -291,6 +295,7 @@ let instances = 0;
           [attr.data-key]="field.key"
           [attr.data-kind]="field.kind"
             [attr.data-invalid]="snap().errors[keyOf(field)] ? '' : null"
+            [attr.data-required]="isRequired(field, readOnly()) ? 'true' : null"
           >
             @if (field.ownLabel) {
               <ng-container [ngTemplateOutlet]="control" [ngTemplateOutletContext]="{ $implicit: field }" />
@@ -299,10 +304,10 @@ let instances = 0;
               @if (field.kind === "checkbox") {
                 <label class="record-editor-option">
                   <ng-container [ngTemplateOutlet]="control" [ngTemplateOutletContext]="{ $implicit: field }" />
-                  {{ field.label }}
+                  {{ markOf(field) ? field.label + " " : field.label }}@if (markOf(field); as mark) {<span [class]="mark.className">{{ mark.text }}</span>}
                 </label>
               } @else {
-                <label class="field-label record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
+                <label class="field-label record-editor-label" [attr.for]="idOf(field.key)">{{ markOf(field) ? field.label + " " : field.label }}@if (markOf(field); as mark) {<span [class]="mark.className">{{ mark.text }}</span>}</label>
               }
               <ng-container [ngTemplateOutlet]="hint" [ngTemplateOutletContext]="{ $implicit: field }" />
           <ng-container [ngTemplateOutlet]="error" [ngTemplateOutletContext]="{ $implicit: field }" />
@@ -341,6 +346,8 @@ export class RecordEditorFields<K extends string = string> implements OnInit {
         undefined,
     );
     readonly errorPrefix = input<string | undefined>(undefined);
+    readonly requiredText = input<string | undefined>(undefined);
+    readonly optionalText = input<string | undefined>(undefined);
     readonly readOnly = input<boolean>(false);
     readonly sections = input<readonly RecordEditorSection<K>[] | undefined>(undefined);
     readonly idPrefix = input<string>(`record-editor-fields-${++instances}`);
@@ -450,6 +457,15 @@ export class RecordEditorFields<K extends string = string> implements OnInit {
         return Boolean(errors[field.key] ?? (field.partOf && errors[field.partOf]));
     }
 
+    protected readonly isRequired = isRequired;
+    protected markOf(field: RecordField<K>): { className: string; text: string } | undefined {
+        return fieldMark(field, {
+            requiredText: this.requiredText(),
+            optionalText: this.optionalText(),
+            readOnly: this.readOnly(),
+        });
+    }
+
     protected describedBy(field: RecordField<K>): string | null {
         const id = this.idOf(field.key);
         const errors = this.snap().errors;
@@ -491,6 +507,7 @@ export class RecordEditorFields<K extends string = string> implements OnInit {
             hint: field.hint,
             hintId: `${id}-hint`,
             errorId: `${id}-error`,
+            mark: this.markOf(field)?.text,
             errorPrefix: this.errorPrefix(),
             readOnly: this.readOnly() || Boolean(field.readOnly),
         };

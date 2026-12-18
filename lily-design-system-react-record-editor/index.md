@@ -266,13 +266,13 @@ const fields = useRef<RecordEditorFieldsHandle>(null);
 </form>;
 ```
 
-| Prop                                                                                                 | Type             | Purpose                                                                               |
-| ---------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------- |
-| `draft`                                                                                              | `RecordDraft<K>` | Required.                                                                             |
-| `fields`                                                                                             | `readonly K[]`   | Only these fields, in the draft's order: one column or step of a form. Default: all.  |
-| `idPrefix`                                                                                           | `string`         | The start of every control's id, `{idPrefix}-{key}`. Default: unique to the instance. |
-| `renderCustom`, `renderAdjacent`, `errorPrefix`, `renderCounter`, `readOnly`, `sections`, `children` |                  | As on `RecordEditor`.                                                                 |
-| `className`, rest                                                                                    |                  | Onto the root `<div className="record-editor-fields">`.                               |
+| Prop                                                                                                                                 | Type             | Purpose                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------- |
+| `draft`                                                                                                                              | `RecordDraft<K>` | Required.                                                                             |
+| `fields`                                                                                                                             | `readonly K[]`   | Only these fields, in the draft's order: one column or step of a form. Default: all.  |
+| `idPrefix`                                                                                                                           | `string`         | The start of every control's id, `{idPrefix}-{key}`. Default: unique to the instance. |
+| `renderCustom`, `renderAdjacent`, `errorPrefix`, `requiredText`, `optionalText`, `renderCounter`, `readOnly`, `sections`, `children` |                  | As on `RecordEditor`.                                                                 |
+| `className`, rest                                                                                                                    |                  | Onto the root `<div className="record-editor-fields">`.                               |
 
 Methods, on the `ref`: `confirm()`, `reject(errors, formErrors?)`, `badInput()`, `focusField(key)`, `focusFirst()`, `fieldId(key)`, `openErrors()`.
 
@@ -373,6 +373,11 @@ draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
   straight to `onClick`) counts as none.
 - **A pinned footer.** The fields and `children` are in `record-editor-fields`; the actions follow it inside the form,
   so CSS can scroll the fields and keep the actions in view.
+- **Required and optional.** Give a field `required: true` and the editor `requiredText`, in your words ("(required)", "(gofynnol)"):
+  they follow the label and are read with it, so a person knows before Done refuses. `optionalText` does the same for every other field.
+  Use one or the other, whichever marks fewer fields. A group says it for its parts, and a field this person cannot change says
+  nothing. The flag only says so: pair it with `validate: required("Enter …")`, whose message is the error. The words are in
+  `field-required` and `field-optional` spans, as in `Field`.
 - **An error prefix.** `errorPrefix="Error:"` (or "Gwall:") puts the word before each error in its own span,
   `record-editor-error-prefix`, with a space after it. Hide it visually in CSS to keep it for screen readers only.
 - **Option languages.** An option with `lang` (an English-only name in a Welsh list) puts `lang` on its
@@ -381,7 +386,7 @@ draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
   `change` for a Today button. Return null for fields that need nothing.
 - **A field that labels itself.** A `custom` or `list` field with `ownLabel: true` (a disclosure with its own
   summary) draws its own label, hint and error; the editor draws none and passes `label`, `hint`, `hintId`,
-  `errorId` and `errorPrefix`. Any other kind with `ownLabel` throws.
+  `errorId`, `errorPrefix` and `mark` (the required or optional words). Any other kind with `ownLabel` throws.
 - **Attributes read at focus.** An attribute given as a function (`attributes: { max: localToday }`) is read when the
   control renders and again when it takes focus, so a form left open over midnight offers the new today.
 
@@ -486,6 +491,8 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 | `renderAdjacent`              | `(field: RecordEditorCustomField<K>) => ReactNode`    | no                                    | —       | Drawn after each field’s control.                                   |
 | `renderCounter`               | `(counter: RecordEditorCounter<K>) => ReactNode`      | with `characterCount`                 | —       | Draws each count; required with `characterCount`.                   |
 | `errorPrefix`                 | `string`                                              | no                                    | —       | Put before each error, in its own span.                             |
+| `requiredText`                | `string`                                              | no                                    | —       | Put after the label of each field with `required: true`.            |
+| `optionalText`                | `string`                                              | no                                    | —       | Put after the label of every other field.                           |
 | `readOnly`                    | `boolean`                                             | no                                    | `false` | Every value as text, with no actions.                               |
 | `sections`                    | `RecordEditorSection<K>[]`                            | no                                    | —       | Groups the fields under legends.                                    |
 | `children`, `className`, rest |                                                       | no                                    |         | After the fields; onto the `<form>`.                                |

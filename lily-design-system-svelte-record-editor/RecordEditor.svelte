@@ -26,6 +26,8 @@
     //     `ownLabel` field's snippet also draws its label, hint and error, with the ids it is given.
     //   adjacent — Snippet<[RecordEditorCustomField<K>]>. Drawn after each field's control (a Today button beside a
     //     date, a swatch beside a choice); return nothing for fields that need none.
+    //   requiredText, optionalText — string. Put after the label of each field with `required: true`, or of every other field
+    //     when given, in your words ("(required)", "(optional)").
     //   errorPrefix — string. Put before each error in its own span, `record-editor-error-prefix`, which the
     //     consumer's CSS can hide visually ("Error:", "Gwall:"); the error keeps its link to the control.
     //   actions — Snippet<[RecordEditorActions]>. Replaces the two default buttons. Pinned outside the fields.
@@ -83,6 +85,8 @@
         custom = undefined,
         adjacent = undefined,
         errorPrefix = undefined,
+        requiredText = undefined,
+        optionalText = undefined,
         actions = undefined,
         errorSummary = undefined,
         counter = undefined,
@@ -105,6 +109,8 @@
         custom?: Snippet<[RecordEditorCustomField<K>]>;
         adjacent?: Snippet<[RecordEditorCustomField<K>]>;
         errorPrefix?: string;
+        requiredText?: string;
+        optionalText?: string;
         actions?: Snippet<[RecordEditorActions]>;
         /**
          * The consumer's error summary, shown at the top of the form while there are errors, with each error's label,
@@ -138,6 +144,8 @@
         | "custom"
         | "adjacent"
         | "errorPrefix"
+        | "requiredText"
+        | "optionalText"
         | "actions"
         | "errorSummary"
         | "counter"
@@ -307,6 +315,8 @@
         {custom}
         {adjacent}
         {errorPrefix}
+        {requiredText}
+        {optionalText}
         {counter}
         {readOnly}
         {sections}

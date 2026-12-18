@@ -7,6 +7,8 @@ import {
     checkSections,
     chosenOptions,
     clearUnread,
+    fieldMark,
+    isRequired,
     controlOf,
     isInputKind,
     itemsOf,
@@ -67,6 +69,8 @@ export interface RecordEditorViewOptions<K extends string> extends RecordEditorD
     idPrefix: string;
     fields?: readonly K[];
     errorPrefix: string | null;
+    requiredText: string | null;
+    optionalText: string | null;
     readOnly: boolean;
     /** The page's own nodes, kept after the fields. */
     extra: readonly Node[];
@@ -223,12 +227,13 @@ export class RecordEditorView<K extends string> {
         wrapper.dataset.key = field.key;
         wrapper.dataset.kind = field.kind;
         if (field.readOnly) wrapper.dataset.readOnly = "";
+        if (isRequired(field, readOnly)) wrapper.dataset.required = "true";
         this.parts.set(field.key, parts);
 
         if (grouped) {
             const legend = document.createElement("legend");
             legend.className = "field-label record-editor-label";
-            legend.textContent = field.label;
+            legend.append(...this.labelOf(field));
             wrapper.append(legend);
             if (hint) wrapper.append(hint);
             wrapper.append(parts.errorAnchor);
@@ -298,7 +303,7 @@ export class RecordEditorView<K extends string> {
             label.className = "field-label record-editor-label";
             label.htmlFor = id;
         }
-        label.textContent = field.label;
+        label.append(...this.labelOf(field));
         wrapper.append(label);
         if (hint) wrapper.append(hint);
         wrapper.append(parts.errorAnchor);
@@ -314,6 +319,16 @@ export class RecordEditorView<K extends string> {
         } else wrapper.append(...inline);
         if (field.characterCount) wrapper.append(this.buildCounter(parts));
         return parts;
+    }
+
+    /** A field's label, and the words after it that say whether it must be answered. */
+    private labelOf(field: RecordField<K>): (Node | string)[] {
+        const mark = fieldMark(field, this.options);
+        if (!mark) return [field.label];
+        const words = document.createElement("span");
+        words.className = mark.className;
+        words.textContent = mark.text;
+        return [field.label, " ", words];
     }
 
     private hintOf(field: RecordField<K>): HTMLElement | null {
@@ -580,6 +595,7 @@ export class RecordEditorView<K extends string> {
             hint: field.hint,
             hintId: `${id}-hint`,
             errorId: `${id}-error`,
+            mark: fieldMark(field, this.options)?.text,
             errorPrefix: errorPrefix ?? undefined,
             readOnly: readOnly || Boolean(field.readOnly),
         };

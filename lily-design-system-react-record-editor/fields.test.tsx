@@ -306,6 +306,52 @@ describe("errors and extras", () => {
         expect(() => setup({}, {}, some)).toThrow(/no renderCounter/);
     });
 
+    test("a field says whether it must be answered, in your words after its label, and only then", async () => {
+        const some: RecordField<string>[] = [
+            { key: "name", kind: "text", label: "Name", required: true },
+            { key: "nick", kind: "text", label: "Nickname" },
+            { key: "days", kind: "set", label: "Days", options: yesNo, required: true },
+            { key: "hours", kind: "group", label: "Opening hours" },
+            { key: "start", kind: "time", label: "From", partOf: "hours" },
+            { key: "agree", kind: "checkbox", label: "I agree", required: true },
+            { key: "code", kind: "fixed", label: "Code", required: true },
+            { key: "seen", kind: "text", label: "Seen", readOnly: true, required: true },
+        ];
+        const drawn = () => {
+            const form = [...document.querySelectorAll("form")].pop()!;
+            const all = [...form.querySelectorAll<HTMLElement>(".field")];
+            return {
+                labels: all.map((field) =>
+                    field
+                        .querySelector("legend, label, .record-editor-label")!
+                        .textContent!.replace(/\s+/g, " ")
+                        .trim(),
+                ),
+                required: all.filter((f) => f.dataset["required"]).map((f) => f.dataset["key"]),
+            };
+        };
+        setup({}, {}, some);
+        expect(drawn()).toEqual({
+            labels: some.map(({ label }) => label),
+            required: ["name", "days", "agree"],
+        });
+        setup({ requiredText: "(required)", optionalText: "(optional)" }, {}, some);
+        expect(drawn().labels).toEqual([
+            "Name (required)",
+            "Nickname (optional)",
+            "Days (required)",
+            "Opening hours (optional)",
+            "From",
+            "I agree (required)",
+            "Code",
+            "Seen",
+        ]);
+        const marks = [...document.querySelectorAll(".record-editor-required")];
+        expect(marks.map((mark) => mark.className)).toEqual(
+            Array(3).fill("field-required record-editor-required"),
+        );
+    });
+
     test("a named action's intent comes back; a click event passed on is none", () => {
         const onConfirm = vi.fn();
         setup(

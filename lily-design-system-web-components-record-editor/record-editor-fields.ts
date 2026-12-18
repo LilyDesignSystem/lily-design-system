@@ -11,7 +11,7 @@
  *     all. A field that no element draws is still validated: its error would be seen by nobody.
  *   renderCustom, renderAdjacent, renderCounter, sections — as on `<lily-record-editor>`.
  *
- * Attributes: `error-prefix` and `read-only`, as on `<lily-record-editor>`; `id-prefix`, the start of every control's
+ * Attributes: `error-prefix`, `required-text`, `optional-text` and `read-only`, as on `<lily-record-editor>`; `id-prefix`, the start of every control's
  * id, `{id-prefix}-{key}` (default: unique to this element).
  *
  * Methods:
@@ -39,7 +39,7 @@ export class RecordEditorFields<K extends string = string>
     implements RecordEditorDrawing<K>
 {
     static get observedAttributes(): string[] {
-        return ["error-prefix", "read-only", "id-prefix"];
+        return ["error-prefix", "required-text", "optional-text", "read-only", "id-prefix"];
     }
 
     renderCustom?: RecordEditorDrawing<K>["renderCustom"];
@@ -104,6 +104,8 @@ export class RecordEditorFields<K extends string = string>
             renderCounter: this.renderCounter,
             idPrefix: this.getAttribute("id-prefix") || this.uid,
             errorPrefix: this.getAttribute("error-prefix"),
+            requiredText: this.getAttribute("required-text"),
+            optionalText: this.getAttribute("optional-text"),
             readOnly: this.readOnly,
         });
         this.view = view;

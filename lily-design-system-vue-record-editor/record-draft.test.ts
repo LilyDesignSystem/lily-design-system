@@ -2,6 +2,8 @@
 import { describe, expect, test, vi } from "vitest";
 import {
     resolveAttributes,
+    fieldMark,
+    isRequired,
     checkSections,
     createRecordDraft,
     itemsOf,
@@ -1310,6 +1312,36 @@ describe("a group of parts (tasks.md P86-T6)", () => {
             [hours, { ...hours, key: "name" as const, partOf: "hours" as const }],
         ])
             expect(() => createRecordDraft(wrong, {})).toThrow(/needs parts after it/);
+    });
+});
+
+describe("fieldMark: the words that say whether a field must be answered (tasks.md P86-T10)", () => {
+    const words = { requiredText: "(required)", optionalText: "(optional)" };
+    const of = (more: Partial<RecordField<"a" | "b">>, given = {}) =>
+        fieldMark({ key: "a", kind: "text", label: "A", ...more }, { ...words, ...given })?.text;
+
+    test("a required field says so, any other says it is optional, and only in the words given", () => {
+        expect(of({ required: true })).toBe("(required)");
+        expect(of({})).toBe("(optional)");
+        expect(of({ required: true }, { requiredText: undefined })).toBeUndefined();
+        expect(of({}, { optionalText: null })).toBeUndefined();
+    });
+
+    test("a group says it for its parts; a required part still says so", () => {
+        expect(of({ partOf: "b" })).toBeUndefined();
+        expect(of({ partOf: "b", required: true })).toBe("(required)");
+    });
+
+    test("what this person cannot change says nothing", () => {
+        for (const more of [{ readOnly: true }, { kind: "fixed" }] as const) {
+            expect(of({ ...more, required: true })).toBeUndefined();
+            expect(
+                isRequired({ key: "a", kind: "text", label: "A", required: true, ...more }),
+            ).toBe(false);
+        }
+        expect(of({}, { readOnly: true })).toBeUndefined();
+        const field = { key: "a", kind: "text", label: "A", required: true } as const;
+        expect([isRequired(field), isRequired(field, true)]).toEqual([true, false]);
     });
 });
 

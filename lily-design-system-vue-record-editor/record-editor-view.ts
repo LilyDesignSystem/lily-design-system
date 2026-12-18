@@ -15,6 +15,8 @@ export interface RecordEditorView<K extends string> {
     readonly readOnly: boolean;
     idOf(key: string): string;
     describedBy(field: RecordField<K>): string | undefined;
+    /** The words after a field's label that say whether it must be answered. */
+    mark(field: RecordField<K>): { className: string; text: string } | undefined;
     inError(field: RecordField<K>): boolean;
     customField(field: RecordField<K>): RecordEditorCustomField<K>;
     counter(field: RecordField<K>): RecordEditorCounter<K>;

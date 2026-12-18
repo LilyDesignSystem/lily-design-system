@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `required: true` on a field, with `requiredText` and `optionalText` on the editor, puts your "(required)" or "(optional)" after the label, as the headless `Field` does, and `data-required` on the field (tasks.md P86-T10).
 - **Added:** what the Svelte editor already had (tasks.md P86-T6): `RecordEditorFields` for your own form, `sections`, `group` fields, a whole-editor `readOnly`, the `errorSummary`, `adjacent` and `counter` templates, `errorPrefix`, `confirm(intent)`, `fieldId`, an option's `lang`, and attributes given as functions.
 - **Added:** field kinds `number`, `time`, `email`, `url`, `tel` and `checkbox`, and `toValues` and `toRecord` to give a draft your own values (0, false, null) and get them back (tasks.md P86-T6).
 - **Fixed:** cancel, reset and a new draft clear a native date the browser could not read yet.

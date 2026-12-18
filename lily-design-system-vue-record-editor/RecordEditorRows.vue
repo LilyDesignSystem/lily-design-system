@@ -1,6 +1,13 @@
 <script setup lang="ts" generic="K extends string">
 // RecordEditorRows — each field with its label, hint and error, and a group with its parts. Internal to RecordEditorFields.
-import { chosenOptions, itemsOf, valueOf, valueText, type RecordField } from "./record-draft";
+import {
+    chosenOptions,
+    isRequired,
+    itemsOf,
+    valueOf,
+    valueText,
+    type RecordField,
+} from "./record-draft";
 import RecordEditorControl from "./RecordEditorControl.vue";
 import type { RecordEditorFieldSlots, RecordEditorView } from "./record-editor-view";
 
@@ -34,10 +41,19 @@ function toggle(field: RecordField<K>, item: string, checked: boolean) {
             :data-key="field.key"
             :data-kind="field.kind"
             :data-invalid="view.snap.errors[field.key] ? '' : undefined"
+            :data-required="isRequired(field, view.readOnly) ? 'true' : undefined"
             :data-read-only="field.readOnly ? '' : undefined"
             :aria-describedby="field.hint ? `${view.idOf(field.key)}-hint` : undefined"
         >
-            <legend class="field-label record-editor-label">{{ field.label }}</legend>
+            <legend class="field-label record-editor-label">
+                {{ field.label
+                }}<template v-if="view.mark(field)"
+                    >{{ " "
+                    }}<span :class="view.mark(field)!.className">{{
+                        view.mark(field)!.text
+                    }}</span></template
+                >
+            </legend>
             <p
                 v-if="field.hint"
                 class="field-description record-editor-hint"
@@ -139,9 +155,18 @@ function toggle(field: RecordField<K>, item: string, checked: boolean) {
             :data-key="field.key"
             :data-kind="field.kind"
             :data-invalid="view.snap.errors[field.key] ? '' : undefined"
+            :data-required="isRequired(field, view.readOnly) ? 'true' : undefined"
             :aria-describedby="view.describedBy(field)"
         >
-            <legend class="field-label record-editor-label">{{ field.label }}</legend>
+            <legend class="field-label record-editor-label">
+                {{ field.label
+                }}<template v-if="view.mark(field)"
+                    >{{ " "
+                    }}<span :class="view.mark(field)!.className">{{
+                        view.mark(field)!.text
+                    }}</span></template
+                >
+            </legend>
             <p
                 v-if="field.hint"
                 class="field-description record-editor-hint"
@@ -215,6 +240,7 @@ function toggle(field: RecordField<K>, item: string, checked: boolean) {
             :data-key="field.key"
             :data-kind="field.kind"
             :data-invalid="view.snap.errors[field.key] ? '' : undefined"
+            :data-required="isRequired(field, view.readOnly) ? 'true' : undefined"
         >
             <template v-if="field.ownLabel">
                 <RecordEditorControl
@@ -241,13 +267,25 @@ function toggle(field: RecordField<K>, item: string, checked: boolean) {
                         :field="field"
                         :view="view"
                     />
-                    {{ field.label }}
+                    {{ field.label
+                    }}<template v-if="view.mark(field)"
+                        >{{ " "
+                        }}<span :class="view.mark(field)!.className">{{
+                            view.mark(field)!.text
+                        }}</span></template
+                    >
                 </label>
                 <label
                     v-else
                     class="field-label record-editor-label"
                     :for="view.idOf(field.key)"
-                    >{{ field.label }}</label
+                    >{{ field.label
+                    }}<template v-if="view.mark(field)"
+                        >{{ " "
+                        }}<span :class="view.mark(field)!.className">{{
+                            view.mark(field)!.text
+                        }}</span></template
+                    ></label
                 >
                 <p
                     v-if="field.hint"

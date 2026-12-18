@@ -10,7 +10,7 @@
     //     the same values and errors.
     //   fields — readonly K[]. Only these fields of the draft, in the draft's order (one step or column of a form). Default:
     //     all. A field that no RecordEditorFields draws is still validated: its error would be seen by nobody.
-    //   custom, adjacent, errorPrefix, counter, readOnly, sections — as on RecordEditor.
+    //   custom, adjacent, errorPrefix, requiredText, optionalText, counter, readOnly, sections — as on RecordEditor.
     //   idPrefix — string. The start of every control's id, `{idPrefix}-{key}`. Default: unique to this instance.
     //   children — Snippet. Content after the fields.
     //   class, ...restProps — onto the root <div class="record-editor-fields">.
@@ -37,6 +37,8 @@
         valueText,
         isInputKind,
         resolveAttributes,
+        fieldMark,
+        isRequired,
         type RecordDraft,
         type RecordDraftResult,
         type RecordDraftSnapshot,
@@ -54,6 +56,8 @@
         custom = undefined,
         adjacent = undefined,
         errorPrefix = undefined,
+        requiredText = undefined,
+        optionalText = undefined,
         counter = undefined,
         readOnly = false,
         sections = undefined,
@@ -68,6 +72,8 @@
         custom?: Snippet<[RecordEditorCustomField<K>]>;
         adjacent?: Snippet<[RecordEditorCustomField<K>]>;
         errorPrefix?: string;
+        requiredText?: string;
+        optionalText?: string;
         counter?: Snippet<[RecordEditorCounter<K>]>;
         readOnly?: boolean;
         sections?: readonly RecordEditorSection<K>[];
@@ -82,6 +88,8 @@
         | "custom"
         | "adjacent"
         | "errorPrefix"
+        | "requiredText"
+        | "optionalText"
         | "counter"
         | "readOnly"
         | "sections"
@@ -190,6 +198,7 @@
         hint: field.hint,
         hintId: `${idOf(field.key)}-hint`,
         errorId: `${idOf(field.key)}-error`,
+        mark: fieldMark(field, { requiredText, optionalText, readOnly })?.text,
         errorPrefix,
         readOnly: readOnly || Boolean(field.readOnly),
     });
@@ -291,6 +300,10 @@
             >{" "}{/if}{error}
     </p>
 {/snippet}
+{#snippet mark(field: RecordField<K>)}
+    {@const words = fieldMark(field, { requiredText, optionalText, readOnly })}
+    {#if words}{" "}<span class={words.className}>{words.text}</span>{/if}
+{/snippet}
 {#snippet count(field: RecordField<K>, id: string, value: string)}
     {#if field.characterCount && counter}
         {@const { max, ...options } = field.characterCount}
@@ -312,10 +325,13 @@
             data-key={field.key}
             data-kind={field.kind}
             data-invalid={error ? "" : undefined}
+            data-required={isRequired(field, readOnly) ? "true" : undefined}
             data-read-only={field.readOnly ? "" : undefined}
             aria-describedby={field.hint ? `${id}-hint` : undefined}
         >
-            <legend class="field-label record-editor-label">{field.label}</legend>
+            <legend class="field-label record-editor-label"
+                >{field.label}{@render mark(field)}</legend
+            >
             {#if field.hint}<p
                     class="field-description record-editor-hint"
                     id={`${id}-hint`}
@@ -372,9 +388,12 @@
             data-key={field.key}
             data-kind={field.kind}
             data-invalid={error ? "" : undefined}
+            data-required={isRequired(field, readOnly) ? "true" : undefined}
             aria-describedby={describedBy(field)}
         >
-            <legend class="field-label record-editor-label">{field.label}</legend>
+            <legend class="field-label record-editor-label"
+                >{field.label}{@render mark(field)}</legend
+            >
             {#if field.hint}<p
                     class="field-description record-editor-hint"
                     id={`${id}-hint`}
@@ -407,6 +426,7 @@
             data-key={field.key}
             data-kind={field.kind}
             data-invalid={error ? "" : undefined}
+            data-required={isRequired(field, readOnly) ? "true" : undefined}
         >
             {#if field.kind === "fixed"}
                 <span
@@ -443,12 +463,12 @@
                             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
                             {...resolveAttributes(field.attributes)}
                         />
-                        {field.label}
+                        {field.label}{@render mark(field)}
                     </label>
                 {:else}
                     <label
                         class="field-label record-editor-label"
-                        for={id}>{field.label}</label
+                        for={id}>{field.label}{@render mark(field)}</label
                     >
                 {/if}
                 {#if field.hint}<p

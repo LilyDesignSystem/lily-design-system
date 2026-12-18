@@ -6,6 +6,8 @@
 //   fields — only these fields, in the draft's order; a group brings its parts. Default: all.
 //   renderCustom — (field: RecordEditorCustomField<K>) => ReactNode. Draws `custom` and `list` fields.
 //   renderAdjacent — (field: RecordEditorCustomField<K>) => ReactNode. Drawn after each field's control (a Today button).
+//   requiredText, optionalText — string. Put after the label of each field with `required: true`, or of every other field
+//     when given, in your words ("(required)", "(optional)").
 //   errorPrefix — string. Put before each error in its own span ("Error:").
 //   renderCounter — (counter: RecordEditorCounter<K>) => ReactNode. Draws the count of each field with `characterCount`;
 //     REQUIRED when one has it.
@@ -42,6 +44,8 @@ import {
     isInputKind,
     itemsOf,
     resolveAttributes,
+    fieldMark,
+    isRequired,
     unreadInput,
     valueOf,
     valueText,
@@ -82,6 +86,8 @@ export type RecordEditorFieldsProps<K extends string> = Omit<
     renderCustom?: (field: RecordEditorCustomField<K>) => ReactNode;
     renderAdjacent?: (field: RecordEditorCustomField<K>) => ReactNode;
     errorPrefix?: string;
+    requiredText?: string;
+    optionalText?: string;
     renderCounter?: (counter: RecordEditorCounter<K>) => ReactNode;
     readOnly?: boolean;
     sections?: readonly RecordEditorSection<K>[];
@@ -144,6 +150,8 @@ function RecordEditorFieldsInner<K extends string>(
         renderCustom,
         renderAdjacent,
         errorPrefix,
+        requiredText,
+        optionalText,
         renderCounter,
         readOnly = false,
         sections,
@@ -194,6 +202,7 @@ function RecordEditorFieldsInner<K extends string>(
         hint: field.hint,
         hintId: `${idOf(field.key)}-hint`,
         errorId: `${idOf(field.key)}-error`,
+        mark: fieldMark(field, { requiredText, optionalText, readOnly })?.text,
         errorPrefix,
         readOnly: readOnly || Boolean(field.readOnly),
     });
@@ -284,6 +293,16 @@ function RecordEditorFieldsInner<K extends string>(
         );
     }
 
+    const labelOf = (field: RecordField<K>) => {
+        const mark = fieldMark(field, { requiredText, optionalText, readOnly });
+        return mark ? (
+            <>
+                {field.label} <span className={mark.className}>{mark.text}</span>
+            </>
+        ) : (
+            field.label
+        );
+    };
     const hintOf = (field: RecordField<K>) =>
         field.hint ? (
             <p
@@ -451,6 +470,7 @@ function RecordEditorFieldsInner<K extends string>(
             className: "field record-editor-field",
             "data-key": field.key,
             "data-kind": field.kind,
+            "data-required": isRequired(field, readOnly) ? "true" : undefined,
         };
         const invalid = snap.errors[field.key] ? "" : undefined;
         if (field.kind === "group")
@@ -462,7 +482,7 @@ function RecordEditorFieldsInner<K extends string>(
                     data-read-only={field.readOnly ? "" : undefined}
                     aria-describedby={field.hint ? `${id}-hint` : undefined}
                 >
-                    <legend className="field-label record-editor-label">{field.label}</legend>
+                    <legend className="field-label record-editor-label">{labelOf(field)}</legend>
                     {hintOf(field)}
                     {errorOf(field)}
                     {visible.filter((part) => part.partOf === field.key).map(row)}
@@ -488,7 +508,7 @@ function RecordEditorFieldsInner<K extends string>(
                     data-invalid={invalid}
                     aria-describedby={describedBy(field)}
                 >
-                    <legend className="field-label record-editor-label">{field.label}</legend>
+                    <legend className="field-label record-editor-label">{labelOf(field)}</legend>
                     {hintOf(field)}
                     {errorOf(field)}
                     {(field.options ?? []).map((option, index) => (
@@ -544,14 +564,14 @@ function RecordEditorFieldsInner<K extends string>(
                 {box ? (
                     <label className="record-editor-option">
                         {control(field)}
-                        {field.label}
+                        {labelOf(field)}
                     </label>
                 ) : (
                     <label
                         className="field-label record-editor-label"
                         htmlFor={id}
                     >
-                        {field.label}
+                        {labelOf(field)}
                     </label>
                 )}
                 {hintOf(field)}

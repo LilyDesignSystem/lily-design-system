@@ -25,7 +25,8 @@
  *   Set the render functions and `sections` before `draft`, which draws the form.
  *
  * Attributes: `label` (REQUIRED, the form's accessible name), `confirm-label` and `cancel-label` (REQUIRED without
- * renderActions or `read-only`), `error-prefix` (put before each error, in its own span), `read-only` (boolean: every
+ * renderActions or `read-only`), `error-prefix` (put before each error, in its own span), `required-text` and `optional-text`
+ * (put after the label of each field with `required: true`, or of every other field when given), `read-only` (boolean: every
  * value as text, with no actions), `busy` (boolean: confirm and cancel do nothing, buttons are aria-disabled, aria-busy is set).
  *
  * Events (bubbling CustomEvents): `recordconfirm` (detail { kind: "done", patch, base, intent? }), `recordinvalid`
@@ -64,6 +65,8 @@ import {
 } from "./record-editor-view.js";
 
 let instances = 0;
+/** The attributes that draw the form again. */
+const REDRAWN = ["error-prefix", "required-text", "optional-text", "read-only"];
 
 /** Custom-element class implementing `<lily-record-editor>`. */
 export class RecordEditor<K extends string = string>
@@ -71,7 +74,7 @@ export class RecordEditor<K extends string = string>
     implements RecordEditorDrawing<K>
 {
     static get observedAttributes(): string[] {
-        return ["label", "confirm-label", "cancel-label", "busy", "error-prefix", "read-only"];
+        return ["label", "confirm-label", "cancel-label", "busy", ...REDRAWN];
     }
 
     renderCustom?: RecordEditorDrawing<K>["renderCustom"];
@@ -185,8 +188,7 @@ export class RecordEditor<K extends string = string>
 
     attributeChangedCallback(name: string, was: string | null, now: string | null): void {
         if (!this.form) return;
-        if ((name === "error-prefix" || name === "read-only") && was !== now && this.isConnected)
-            this.build();
+        if (REDRAWN.includes(name) && was !== now && this.isConnected) this.build();
         if (name === "label") setOrRemove(this.form, "aria-label", this.getAttribute("label"));
         if (name === "confirm-label" && this.confirmButton)
             this.confirmButton.textContent = this.getAttribute("confirm-label");
@@ -294,6 +296,8 @@ export class RecordEditor<K extends string = string>
             renderCounter: this.renderCounter,
             idPrefix: this.uid,
             errorPrefix: this.getAttribute("error-prefix"),
+            requiredText: this.getAttribute("required-text"),
+            optionalText: this.getAttribute("optional-text"),
             readOnly: this.readOnly,
         });
         const form = document.createElement("form");
