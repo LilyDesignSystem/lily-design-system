@@ -5,7 +5,16 @@
 -->
 <script lang="ts">
     import EmrShell from "#lib/emr/EmrShell.svelte";
-    import { DataTable, DataTableHead, DataTableBody, DataTableRow, DataTableTH, DataTableTD, ToolBar, ToolBarButton } from "@lilydesignsystem/svelte-headless";
+    import {
+        DataTable,
+        DataTableHead,
+        DataTableBody,
+        DataTableRow,
+        DataTableTH,
+        DataTableTD,
+        ToolBar,
+        ToolBarButton,
+    } from "@lilydesignsystem/svelte-headless";
 
     type Mark = "done" | "none" | "due" | "alert";
     const MARK: Record<Mark, { glyph: string; word: string }> = {
@@ -24,21 +33,161 @@
         { id: "discharge", head: "Discharge medication reconciliation complete" },
     ] as const;
 
-    const patients: { room: string; name: string; age: string; cls: string; private: string; problem: string; marks: Record<(typeof columns)[number]["id"], Mark> }[] = [
-        { room: "4B-01", name: "Adeyemi, Tola", age: "71 y F", cls: "Observation", private: "No", problem: "Urinary tract infection due to ESBL organism", marks: { code: "done", shift: "done", orders: "none", meds: "none", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-02", name: "Brandt, Henrik", age: "64 y M", cls: "Observation", private: "No", problem: "Small bowel obstruction", marks: { code: "done", shift: "done", orders: "none", meds: "none", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-03", name: "Castellano, Rosa", age: "83 y F", cls: "Inpatient", private: "No", problem: "Dementia", marks: { code: "done", shift: "done", orders: "none", meds: "none", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-05", name: "Dube, Nomsa", age: "52 y F", cls: "Inpatient", private: "No", problem: "Pyelonephritis", marks: { code: "done", shift: "none", orders: "due", meds: "none", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-06", name: "Eriksen, Lars", age: "77 y M", cls: "Inpatient", private: "No", problem: "Sepsis due to Staphylococcus", marks: { code: "done", shift: "done", orders: "none", meds: "none", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-08", name: "Fontaine, Marie", age: "69 y F", cls: "Inpatient", private: "No", problem: "Fever", marks: { code: "done", shift: "done", orders: "none", meds: "alert", notes: "done", result: "alert", discharge: "due" } },
-        { room: "4B-09", name: "Gupta, Anil", age: "58 y M", cls: "Inpatient", private: "No", problem: "Acute on chronic pancreatitis", marks: { code: "due", shift: "none", orders: "alert", meds: "none", notes: "done", result: "none", discharge: "due" } },
+    const patients: {
+        room: string;
+        name: string;
+        age: string;
+        cls: string;
+        private: string;
+        problem: string;
+        marks: Record<(typeof columns)[number]["id"], Mark>;
+    }[] = [
+        {
+            room: "4B-01",
+            name: "Adeyemi, Tola",
+            age: "71 y F",
+            cls: "Observation",
+            private: "No",
+            problem: "Urinary tract infection due to ESBL organism",
+            marks: {
+                code: "done",
+                shift: "done",
+                orders: "none",
+                meds: "none",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-02",
+            name: "Brandt, Henrik",
+            age: "64 y M",
+            cls: "Observation",
+            private: "No",
+            problem: "Small bowel obstruction",
+            marks: {
+                code: "done",
+                shift: "done",
+                orders: "none",
+                meds: "none",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-03",
+            name: "Castellano, Rosa",
+            age: "83 y F",
+            cls: "Inpatient",
+            private: "No",
+            problem: "Dementia",
+            marks: {
+                code: "done",
+                shift: "done",
+                orders: "none",
+                meds: "none",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-05",
+            name: "Dube, Nomsa",
+            age: "52 y F",
+            cls: "Inpatient",
+            private: "No",
+            problem: "Pyelonephritis",
+            marks: {
+                code: "done",
+                shift: "none",
+                orders: "due",
+                meds: "none",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-06",
+            name: "Eriksen, Lars",
+            age: "77 y M",
+            cls: "Inpatient",
+            private: "No",
+            problem: "Sepsis due to Staphylococcus",
+            marks: {
+                code: "done",
+                shift: "done",
+                orders: "none",
+                meds: "none",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-08",
+            name: "Fontaine, Marie",
+            age: "69 y F",
+            cls: "Inpatient",
+            private: "No",
+            problem: "Fever",
+            marks: {
+                code: "done",
+                shift: "done",
+                orders: "none",
+                meds: "alert",
+                notes: "done",
+                result: "alert",
+                discharge: "due",
+            },
+        },
+        {
+            room: "4B-09",
+            name: "Gupta, Anil",
+            age: "58 y M",
+            cls: "Inpatient",
+            private: "No",
+            problem: "Acute on chronic pancreatitis",
+            marks: {
+                code: "due",
+                shift: "none",
+                orders: "alert",
+                meds: "none",
+                notes: "done",
+                result: "none",
+                discharge: "due",
+            },
+        },
     ];
 
     let listName = $state("Surgical Specialty");
     const myLists = ["All My Patients"];
     const unitLists = ["My Login Dept"];
-    const available = ["Community Care Unit", "Emergency Short Stay", "Pre-Op / Post-Op", "Surgical Admissions", "Paediatrics", "Surgical Specialty"];
-    const actions = ["Edit List", "MAR", "Flowsheets", "Work List", "Arrived", "Sign In", "Sign Out", "Pain/Med Reassess", "Care Handoff", "Provider Notify/Critical Result", "Daily Cares", "More"];
+    const available = [
+        "Community Care Unit",
+        "Emergency Short Stay",
+        "Pre-Op / Post-Op",
+        "Surgical Admissions",
+        "Paediatrics",
+        "Surgical Specialty",
+    ];
+    const actions = [
+        "Edit List",
+        "MAR",
+        "Flowsheets",
+        "Work List",
+        "Arrived",
+        "Sign In",
+        "Sign Out",
+        "Pain/Med Reassess",
+        "Care Handoff",
+        "Provider Notify/Critical Result",
+        "Daily Cares",
+        "More",
+    ];
 </script>
 
 <EmrShell
@@ -51,7 +200,17 @@
         class="pl-toolbar"
     >
         {#each actions as a (a)}
-            <ToolBarButton disabled={["MAR", "Flowsheets", "Arrived", "Pain/Med Reassess", "Care Handoff", "Provider Notify/Critical Result", "Daily Cares"].includes(a)}>{a}</ToolBarButton>
+            <ToolBarButton
+                disabled={[
+                    "MAR",
+                    "Flowsheets",
+                    "Arrived",
+                    "Pain/Med Reassess",
+                    "Care Handoff",
+                    "Provider Notify/Critical Result",
+                    "Daily Cares",
+                ].includes(a)}>{a}</ToolBarButton
+            >
         {/each}
     </ToolBar>
 
@@ -64,19 +223,40 @@
             <h3>My Patients</h3>
             <ul>
                 {#each myLists as l (l)}
-                    <li><button type="button" class="pl-list" aria-pressed={listName === l} onclick={() => (listName = l)}>{l}</button></li>
+                    <li>
+                        <button
+                            type="button"
+                            class="pl-list"
+                            aria-pressed={listName === l}
+                            onclick={() => (listName = l)}>{l}</button
+                        >
+                    </li>
                 {/each}
             </ul>
             <h3>My Unit</h3>
             <ul>
                 {#each unitLists as l (l)}
-                    <li><button type="button" class="pl-list" aria-pressed={listName === l} onclick={() => (listName = l)}>{l}</button></li>
+                    <li>
+                        <button
+                            type="button"
+                            class="pl-list"
+                            aria-pressed={listName === l}
+                            onclick={() => (listName = l)}>{l}</button
+                        >
+                    </li>
                 {/each}
             </ul>
             <h2>Available Lists</h2>
             <ul>
                 {#each available as l (l)}
-                    <li><button type="button" class="pl-list" aria-pressed={listName === l} onclick={() => (listName = l)}>{l}</button></li>
+                    <li>
+                        <button
+                            type="button"
+                            class="pl-list"
+                            aria-pressed={listName === l}
+                            onclick={() => (listName = l)}>{l}</button
+                        >
+                    </li>
                 {/each}
             </ul>
         </nav>
@@ -86,13 +266,27 @@
             aria-labelledby="pl-title"
         >
             <header class="pl-head">
-                <h2 id="pl-title">{listName} <span class="pl-count">{patients.length} patients</span></h2>
+                <h2 id="pl-title">
+                    {listName} <span class="pl-count">{patients.length} patients</span>
+                </h2>
                 <p class="pl-refresh">
                     Refreshed <time datetime="PT3M">3 minutes ago</time>
-                    <button type="button" class="pl-link">Refresh</button>
+                    <button
+                        type="button"
+                        class="pl-link">Refresh</button
+                    >
                 </p>
-                <form role="search" onsubmit={(e) => e.preventDefault()}>
-                    <label><span class="emr-vh">Search this list</span><input class="text-input" type="search" placeholder="Search this list" /></label>
+                <form
+                    role="search"
+                    onsubmit={(e) => e.preventDefault()}
+                >
+                    <label
+                        ><span class="emr-vh">Search this list</span><input
+                            class="text-input"
+                            type="search"
+                            placeholder="Search this list"
+                        /></label
+                    >
                 </form>
             </header>
 
@@ -123,8 +317,13 @@
                                 <DataTableTD>{p.problem}</DataTableTD>
                                 {#each columns as c (c.id)}
                                     <DataTableTD>
-                                        <span class="pl-mark" data-mark={p.marks[c.id]}>
-                                            <span aria-hidden="true">{MARK[p.marks[c.id]].glyph}</span>
+                                        <span
+                                            class="pl-mark"
+                                            data-mark={p.marks[c.id]}
+                                        >
+                                            <span aria-hidden="true"
+                                                >{MARK[p.marks[c.id]].glyph}</span
+                                            >
                                             <span class="emr-vh">{MARK[p.marks[c.id]].word}</span>
                                         </span>
                                     </DataTableTD>
@@ -135,8 +334,10 @@
                 </DataTable>
             </div>
             <p class="pl-legend">
-                Marks: <span aria-hidden="true">✔</span> done · <span aria-hidden="true">–</span> none · <span aria-hidden="true">◷</span> due ·
-                <span aria-hidden="true">!</span> needs attention. Each mark is also written for a screen reader.
+                Marks: <span aria-hidden="true">✔</span> done · <span aria-hidden="true">–</span>
+                none · <span aria-hidden="true">◷</span> due ·
+                <span aria-hidden="true">!</span> needs attention. Each mark is also written for a screen
+                reader.
             </p>
         </section>
     </div>
@@ -218,7 +419,7 @@
         padding: 0;
         border: 0;
         background: none;
-        color: var(--color-secondary);
+        color: var(--lily-link);
         text-decoration: underline;
         cursor: pointer;
         font: inherit;
@@ -241,10 +442,10 @@
         font-weight: 700;
     }
     .pl-mark[data-mark="done"] {
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     .pl-mark[data-mark="due"] {
-        color: var(--color-warning-content);
+        color: color-mix(in oklch, var(--color-warning) 22%, var(--color-base-content));
     }
     .pl-mark[data-mark="alert"] {
         color: var(--lily-error-text, var(--color-error));

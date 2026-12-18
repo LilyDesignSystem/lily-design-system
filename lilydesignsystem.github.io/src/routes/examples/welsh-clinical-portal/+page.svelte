@@ -44,13 +44,77 @@
 
     // Fictional sample results. `flag` is "abnormal" or "normal"; every flag is also written in words.
     const results = [
-        { date: "21-Feb-2020", time: "14:16", test: "XR Ankle L/(A) [Reported, signed by radiology]", dept: "RAD", number: "CAV43064857", site: "GENERAL PRACTICE", requestor: "Dr D VAUGHAN", flag: "abnormal" },
-        { date: "21-Feb-2020", time: "14:16", test: "XR Ankle L/(A) [Reported, signed by radiology]", dept: "RAD", number: "CAV43595126", site: "GENERAL PRACTICE", requestor: "Dr D VAUGHAN", flag: "abnormal" },
-        { date: "21-Feb-2020", time: "12:37", test: "CT Abdomen[A] [Reported, signed by radiology]", dept: "RAD", number: "ABB11030175", site: "OUT PATIENTS", requestor: "Dr A BREWSTER", flag: "abnormal" },
-        { date: "21-Feb-2020", time: "12:37", test: "CT Abdomen[A] [Reported, signed by radiology]", dept: "RAD", number: "BCE5434916", site: "OUT PATIENTS", requestor: "Dr A BREWSTER", flag: "abnormal", selected: true },
-        { date: "21-Feb-2020", time: "12:37", test: "CT Abdomen[A] [Reported, signed by radiology]", dept: "RAD", number: "CT11166317", site: "OUT PATIENTS", requestor: "Dr A BREWSTER", flag: "abnormal" },
-        { date: "21-Feb-2020", time: "12:37", test: "CT Abdomen[A] [Reported, signed by radiology]", dept: "RAD", number: "HCA5962182", site: "OUT PATIENTS", requestor: "Dr A BREWSTER", flag: "abnormal" },
-        { date: "21-Feb-2020", time: "12:37", test: "CT Abdomen[A] [Reported, signed by radiology]", dept: "RAD", number: "ABE14416962", site: "OUT PATIENTS", requestor: "Dr A BREWSTER", flag: "abnormal" },
+        {
+            date: "21-Feb-2020",
+            time: "14:16",
+            test: "XR Ankle L/(A) [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "CAV43064857",
+            site: "GENERAL PRACTICE",
+            requestor: "Dr D VAUGHAN",
+            flag: "abnormal",
+        },
+        {
+            date: "21-Feb-2020",
+            time: "14:16",
+            test: "XR Ankle L/(A) [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "CAV43595126",
+            site: "GENERAL PRACTICE",
+            requestor: "Dr D VAUGHAN",
+            flag: "abnormal",
+        },
+        {
+            date: "21-Feb-2020",
+            time: "12:37",
+            test: "CT Abdomen[A] [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "ABB11030175",
+            site: "OUT PATIENTS",
+            requestor: "Dr A BREWSTER",
+            flag: "abnormal",
+        },
+        {
+            date: "21-Feb-2020",
+            time: "12:37",
+            test: "CT Abdomen[A] [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "BCE5434916",
+            site: "OUT PATIENTS",
+            requestor: "Dr A BREWSTER",
+            flag: "abnormal",
+            selected: true,
+        },
+        {
+            date: "21-Feb-2020",
+            time: "12:37",
+            test: "CT Abdomen[A] [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "CT11166317",
+            site: "OUT PATIENTS",
+            requestor: "Dr A BREWSTER",
+            flag: "abnormal",
+        },
+        {
+            date: "21-Feb-2020",
+            time: "12:37",
+            test: "CT Abdomen[A] [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "HCA5962182",
+            site: "OUT PATIENTS",
+            requestor: "Dr A BREWSTER",
+            flag: "abnormal",
+        },
+        {
+            date: "21-Feb-2020",
+            time: "12:37",
+            test: "CT Abdomen[A] [Reported, signed by radiology]",
+            dept: "RAD",
+            number: "ABE14416962",
+            site: "OUT PATIENTS",
+            requestor: "Dr A BREWSTER",
+            flag: "abnormal",
+        },
     ];
     const total = 12;
 
@@ -195,7 +259,8 @@
 
         <div class="wcp-info">
             <p>
-                Highly Sensitive information is DISPLAYED. <a href="#wcp-main">HIDE</a> for this patient.
+                Highly Sensitive information is DISPLAYED. <a href="#wcp-main">HIDE</a> for this
+                patient.
                 <span class="wcp-sep">|</span> 1 active user(s) <a href="#wcp-main">Show</a>
                 <span class="wcp-sep">|</span>
                 <label class="wcp-inline"
@@ -223,7 +288,8 @@
                     >
                         {t.label}{#if t.dot}<span
                                 class="wcp-dot"
-                                aria-hidden="true"></span>{/if}{#if t.badge}<span
+                                aria-hidden="true"
+                            ></span>{/if}{#if t.badge}<span
                                 class="wcp-star"
                                 aria-hidden="true">☆</span
                             >{/if}
@@ -392,11 +458,36 @@
 
                 <footer class="wcp-foot">
                     <ul class="wcp-tools">
-                        <li><button type="button" class="wcp-link">Filters</button></li>
-                        <li><button type="button" class="wcp-link">Columns</button></li>
-                        <li><button type="button" class="wcp-link">Refresh Data</button></li>
-                        <li><button type="button" class="wcp-link">Load All Results</button></li>
-                        <li><button type="button" class="wcp-link">Advanced Results Search</button></li>
+                        <li>
+                            <button
+                                type="button"
+                                class="wcp-link">Filters</button
+                            >
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                class="wcp-link">Columns</button
+                            >
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                class="wcp-link">Refresh Data</button
+                            >
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                class="wcp-link">Load All Results</button
+                            >
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                class="wcp-link">Advanced Results Search</button
+                            >
+                        </li>
                     </ul>
                     <p class="wcp-count">Test Results 1 - {results.length} of {total}</p>
                 </footer>
@@ -407,8 +498,10 @@
         </section>
 
         <p class="wcp-note">
-            An example page: the patient, the numbers and the results are invented, and nothing here is clinical advice.
-            Not affiliated with or endorsed by NHS Wales. <a href="/examples/">All examples</a>
+            An example page: the patient, the numbers and the results are invented, and nothing here
+            is clinical advice. Not affiliated with or endorsed by NHS Wales. <a href="/examples/"
+                >All examples</a
+            >
         </p>
     </main>
 </div>
@@ -555,7 +648,7 @@
         border: 2px solid var(--color-error);
         border-radius: 50%;
         background: var(--color-base-100, Canvas);
-        color: var(--color-error);
+        color: var(--lily-error-text, var(--color-error));
         line-height: 1;
         cursor: pointer;
     }
@@ -653,6 +746,10 @@
         min-inline-size: 6rem;
         font-size: 0.75rem;
     }
+    /* On the selected row's tint a link takes the row's text colour; its underline still marks it. */
+    .wcp .wcp-scroll :global(tr[data-selected] a) {
+        color: inherit;
+    }
     .wcp .wcp-scroll :global(tr[data-selected] > td),
     .wcp .wcp-scroll :global(tr[data-selected] > th) {
         background: color-mix(in oklab, var(--color-info) 18%, var(--color-base-100, Canvas));
@@ -671,8 +768,8 @@
     }
     .wcp-flag {
         display: inline-flex;
-        color: var(--color-warning);
-        filter: drop-shadow(0 0 0 var(--color-warning-content));
+        /* Made as the themes make --lily-error-text, so the flag is seen in every theme. */
+        color: color-mix(in oklch, var(--color-warning) 22%, var(--color-base-content));
     }
     .wcp-foot {
         display: flex;
@@ -693,7 +790,7 @@
         padding: 0;
         border: 0;
         background: none;
-        color: var(--color-secondary);
+        color: var(--lily-link);
         text-decoration: underline;
         cursor: pointer;
         font: inherit;

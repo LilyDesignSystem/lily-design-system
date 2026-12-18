@@ -4,7 +4,13 @@ import { THEMES } from "../src/lib/themes";
 // Reported by a user, 2026-12-18: the home page's footer links were 3.39:1 in NHS Wales DHCW Dark. The site painted text with
 // --color-primary, a fill colour, which is under 4.5:1 in 26 of the 74 themes; --lily-link is the theme's link colour.
 // Every visible text link and heading on the page, in every theme, is at least 4.5:1 (WCAG 1.4.3), and so is a hovered link.
-for (const path of ["/", "/components/button", "/examples/epic-emr-patient-surgical-specialty"]) {
+for (const path of [
+    "/",
+    "/components/button",
+    "/examples/epic-emr-patient-surgical-specialty",
+    "/examples/epic-emr-patient-summary-overview-vital-signs",
+    "/examples/welsh-clinical-portal",
+]) {
     test(`links and headings on ${path} are readable in every theme`, async ({ page }) => {
         test.setTimeout(180_000);
         await page.emulateMedia({ reducedMotion: "reduce" });
@@ -77,7 +83,7 @@ for (const path of ["/", "/components/button", "/examples/epic-emr-patient-surgi
                 }, selector);
             // The site's own text: a component's live demo is the theme's business (bin/check-theme --contrast).
             const rest = await measure(
-                ":is(.site-header, .site-footer, main) :is(a, h1, h2, h3):not(.component-demo *, .skip-link)",
+                ":is(.site-header, .site-footer, main) :is(a, h1, h2, h3):not(.component-demo *, .skip-link), .vs-link, .pl-link, .wcp-link, .wcp-close, .pl-mark",
             );
             for (const [name, ratio] of Object.entries(rest))
                 failures.push(`${theme}: ${name} ${ratio}`);

@@ -5,15 +5,38 @@
 -->
 <script lang="ts">
     import EmrShell from "#lib/emr/EmrShell.svelte";
-    import { LineChart, DataTable, DataTableHead, DataTableBody, DataTableRow, DataTableTH, DataTableTD } from "@lilydesignsystem/svelte-headless";
+    import {
+        LineChart,
+        DataTable,
+        DataTableHead,
+        DataTableBody,
+        DataTableRow,
+        DataTableTH,
+        DataTableTD,
+    } from "@lilydesignsystem/svelte-headless";
 
     const times = ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"];
     // Each series has its own dash pattern, and the latest values are written in the legend, so nothing rests on colour.
     const series = [
-        { id: "temp", label: "Temp (°F)", values: [98.6, 99.1, 98.4, 99.5, 100.2, 99.0, 98.7, 98.9], dash: "" },
-        { id: "hr", label: "Heart rate (/min)", values: [78, 82, 88, 95, 104, 92, 85, 80], dash: "6 3" },
+        {
+            id: "temp",
+            label: "Temp (°F)",
+            values: [98.6, 99.1, 98.4, 99.5, 100.2, 99.0, 98.7, 98.9],
+            dash: "",
+        },
+        {
+            id: "hr",
+            label: "Heart rate (/min)",
+            values: [78, 82, 88, 95, 104, 92, 85, 80],
+            dash: "6 3",
+        },
         { id: "resp", label: "Resp (/min)", values: [16, 16, 18, 20, 22, 19, 17, 16], dash: "2 3" },
-        { id: "spo2", label: "SpO₂ (%)", values: [97, 96, 96, 95, 94, 96, 97, 97], dash: "10 3 2 3" },
+        {
+            id: "spo2",
+            label: "SpO₂ (%)",
+            values: [97, 96, 96, 95, 94, 96, 97, 97],
+            dash: "10 3 2 3",
+        },
     ];
     const W = 360;
     const H = 170;
@@ -33,8 +56,18 @@
     let showTable = $state(false);
 
     const tasks = [
-        { time: "1500", task: "Re-check PRN medication (type, reason, follow-up/score required)", priority: "Timed", group: "1500" },
-        { time: "PRN", task: "Re-check peripheral IV site and document, based on the frequency in the hospital policy", priority: "Routine", group: "PRN" },
+        {
+            time: "1500",
+            task: "Re-check PRN medication (type, reason, follow-up/score required)",
+            priority: "Timed",
+            group: "1500",
+        },
+        {
+            time: "PRN",
+            task: "Re-check peripheral IV site and document, based on the frequency in the hospital policy",
+            priority: "Routine",
+            group: "PRN",
+        },
     ];
     const team = [
         { name: "Okoro, Samuel, MD", rel: "Attending", spec: "—", phone: "555-0100" },
@@ -54,7 +87,9 @@
         aria-labelledby="vs-tasks"
     >
         <h2 id="vs-tasks"><span class="emr-pill">Work List Tasks</span></h2>
-        <p class="vs-range"><time datetime="2020-12-06T07:01/2020-12-06T19:01">12/06/20 0701 – 1901</time></p>
+        <p class="vs-range">
+            <time datetime="2020-12-06T07:01/2020-12-06T19:01">12/06/20 0701 – 1901</time>
+        </p>
         <div class="emr-scroll">
             <DataTable
                 label="Work list tasks"
@@ -92,7 +127,8 @@
                     class="vs-link"
                     aria-expanded={showTable}
                     aria-controls="vs-table"
-                    onclick={() => (showTable = !showTable)}>{showTable ? "Hide table" : "View table"}</button
+                    onclick={() => (showTable = !showTable)}
+                    >{showTable ? "Hide table" : "View table"}</button
                 >
                 <a href="#emr-main">Report</a>
             </p>
@@ -105,7 +141,14 @@
                     focusable="false"
                     aria-hidden="true"
                 >
-                    <line x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} stroke="currentColor" stroke-opacity="0.4" />
+                    <line
+                        x1={PAD}
+                        y1={H - PAD}
+                        x2={W - PAD}
+                        y2={H - PAD}
+                        stroke="currentColor"
+                        stroke-opacity="0.4"
+                    />
                     {#each series as s, si (s.id)}
                         <polyline
                             points={scaled(s.values)}
@@ -120,7 +163,11 @@
             </LineChart>
             <ul class="vs-legend">
                 {#each series as s (s.id)}
-                    <li>{s.label}: <strong>{s.values[s.values.length - 1]}</strong> at {times[times.length - 1]}</li>
+                    <li>
+                        {s.label}: <strong>{s.values[s.values.length - 1]}</strong> at {times[
+                            times.length - 1
+                        ]}
+                    </li>
                 {/each}
             </ul>
             {#if showTable}
@@ -135,14 +182,17 @@
                         <DataTableHead>
                             <DataTableRow>
                                 <DataTableTH>Time</DataTableTH>
-                                {#each series as s (s.id)}<DataTableTH>{s.label}</DataTableTH>{/each}
+                                {#each series as s (s.id)}<DataTableTH>{s.label}</DataTableTH
+                                    >{/each}
                             </DataTableRow>
                         </DataTableHead>
                         <DataTableBody>
                             {#each times as t, i (t)}
                                 <DataTableRow>
                                     <DataTableTD>{t}</DataTableTD>
-                                    {#each series as s (s.id)}<DataTableTD>{s.values[i]}</DataTableTD>{/each}
+                                    {#each series as s (s.id)}<DataTableTD
+                                            >{s.values[i]}</DataTableTD
+                                        >{/each}
                                 </DataTableRow>
                             {/each}
                         </DataTableBody>
@@ -189,11 +239,21 @@
             aria-labelledby="vs-plan"
         >
             <h2 id="vs-plan"><span class="emr-pill">Care Plan Problems/Goals</span></h2>
-            <p class="vs-actions"><a href="#emr-main">Show details</a> <a href="#emr-main">Report</a></p>
+            <p class="vs-actions">
+                <a href="#emr-main">Show details</a> <a href="#emr-main">Report</a>
+            </p>
             <h3 class="vs-h3">Discharge planning</h3>
-            <p>Patient or caregiver is able to verbalise the discharge instructions. <em>Status: in progress</em></p>
+            <p>
+                Patient or caregiver is able to verbalise the discharge instructions. <em
+                    >Status: in progress</em
+                >
+            </p>
             <h3 class="vs-h3">Pain – acute</h3>
-            <p>Patient or caregiver states a pain score at or below their stated pain goal. <em>Status: in progress</em></p>
+            <p>
+                Patient or caregiver states a pain score at or below their stated pain goal. <em
+                    >Status: in progress</em
+                >
+            </p>
         </section>
     </div>
 </EmrShell>
@@ -213,7 +273,7 @@
         padding: 0;
         border: 0;
         background: none;
-        color: var(--color-secondary);
+        color: var(--lily-link);
         text-decoration: underline;
         cursor: pointer;
         font: inherit;
