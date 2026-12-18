@@ -130,6 +130,53 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 </div>
 ```
 
+## Back link: flush above the page heading
+
+Uses [back-link](https://lilydesignsystem.com/components/back-link/). Tags: navigation, spacing, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html).
+
+```html
+<!-- A back link set flush at the top of the page's content, straight above its heading (DHCW v1.9.0's back link --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the link, not a prop:
+     margin-block: 0 1.5rem. Use it where the back link is the first thing in <main>, and only where it goes back one step
+     a person would expect (the previous page of a form, not the browser's history); a page with a breadcrumb does not also
+     need a back link. Name it for where it goes when "Back" alone is unclear ("Back to your answers"). -->
+<a
+  class="back-link"
+  href="/appointments/new/time"
+  >Back</a
+>
+<h1>Check your answers</h1>
+```
+
+## Breadcrumb: flush above the page heading
+
+Uses [breadcrumb-nav](https://lilydesignsystem.com/components/breadcrumb-nav/), [breadcrumb-list](https://lilydesignsystem.com/components/breadcrumb-list/), [breadcrumb-list-item](https://lilydesignsystem.com/components/breadcrumb-list-item/). Tags: navigation, spacing, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html).
+
+```html
+<!-- A breadcrumb set flush at the top of the page's content, straight above its heading (DHCW v1.9.0's breadcrumb --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the breadcrumb, not a prop:
+     margin-block: 0 1.5rem, with no padding-block of its own. Use it where the breadcrumb is the first thing in <main> or a
+     page header, so it sits on the content edge instead of floating in a band of space; keep the theme's spacing where it
+     follows other content. The 1.5rem is DHCW's 24px at the default text size, and grows with it. -->
+<nav
+  class="breadcrumb-nav"
+  aria-label="Breadcrumb"
+>
+  <ol class="breadcrumb-list">
+    <li class="breadcrumb-list-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-list-item"><a href="/roadmaps">Roadmaps</a></li>
+    <li class="breadcrumb-list-item">
+      <a
+        href="/roadmaps/cardiac-care"
+        aria-current="page"
+        >Cardiac care</a
+      >
+    </li>
+  </ol>
+</nav>
+<h1>Cardiac care</h1>
+```
+
 ## Button: seven density levels and two target sizes
 
 Uses [button](https://lilydesignsystem.com/components/button/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: density, staff, accessibility, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html).

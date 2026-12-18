@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/breadcrumb-list/",
   "markdown": "https://lilydesignsystem.com/components/breadcrumb-list.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/breadcrumb-list/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/breadcrumb-list/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Breadcrumb: flush above the page heading",
+      "path": "recipes/breadcrumb-nav/flush-above-the-heading.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html"
+    }
+  ]
 }

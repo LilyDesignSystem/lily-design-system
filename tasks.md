@@ -5009,7 +5009,8 @@ only when two applications write the same code.
       re-check the NHS themes against NHS.UK frontend v10.7.2; a "select all" checkbox recipe with `CheckboxGroup`
       (nhsuk-frontend v10.6.0; done 2026-12-18: `recipes/checkbox-group/select-all.html`, and the CheckboxGroup docs no longer claim a
       built-in "Select all", indeterminate state or binding that no catalog had); the DHCW themes' secondary navigation focus, now a yellow fill across the whole link (DHCW
-      v1.9.0); a recipe for DHCW's flush breadcrumb and back-link spacing; each theme's state styles under forced colors (done 2026-12-18:
+      v1.9.0; checked 2026-12-18: already so in both DHCW themes, kept by `browser-tests/dhcw-header-nav-focus.browser.ts`); a recipe for DHCW's flush breadcrumb and back-link spacing (done 2026-12-18:
+      `recipes/breadcrumb-nav/flush-above-the-heading.html` and `recipes/back-link/flush-above-the-heading.html`); each theme's state styles under forced colors (done 2026-12-18:
       status chips outlined and the status light's dot kept, `browser-tests/forced-colors-status-themed.browser.ts`; pressed and
       focused were already P87-T15);
       a print rule so status shown only as a background colour shows on paper (done 2026-12-18: the shared "Print status

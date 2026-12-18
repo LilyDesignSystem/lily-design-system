@@ -98,5 +98,9 @@
       <li><code>children</code>: slot (required) -- the link text/content</li>
       <li><code>...restProps</code>: Any additional HTML attributes spread onto the <code>&lt;a&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html">Back link: flush above the page heading</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

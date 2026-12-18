@@ -1,0 +1,17 @@
+---
+title: "Back link: flush above the page heading"
+components: [back-link]
+tags: [navigation, spacing, layout]
+---
+
+<!-- A back link set flush at the top of the page's content, straight above its heading (DHCW v1.9.0's back link --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the link, not a prop:
+     margin-block: 0 1.5rem. Use it where the back link is the first thing in <main>, and only where it goes back one step
+     a person would expect (the previous page of a form, not the browser's history); a page with a breadcrumb does not also
+     need a back link. Name it for where it goes when "Back" alone is unclear ("Back to your answers"). -->
+<a
+  class="back-link"
+  href="/appointments/new/time"
+  >Back</a
+>
+<h1>Check your answers</h1>

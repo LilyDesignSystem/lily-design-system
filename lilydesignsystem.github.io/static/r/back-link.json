@@ -41,5 +41,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/back-link/",
   "markdown": "https://lilydesignsystem.com/components/back-link.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/back-link/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/back-link/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Back link: flush above the page heading",
+      "path": "recipes/back-link/flush-above-the-heading.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html"
+    }
+  ]
 }

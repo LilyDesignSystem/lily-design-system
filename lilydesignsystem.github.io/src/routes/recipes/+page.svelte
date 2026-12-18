@@ -161,6 +161,53 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="back-link-flush-above-the-heading">
+        <h2 id="back-link-flush-above-the-heading">Back link: flush above the page heading</h2>
+        <p>Uses <a href="/components/back-link/">back-link</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Back link: flush above the page heading markup"><code>&lt;!-- A back link set flush at the top of the page&#x27;s content, straight above its heading (DHCW v1.9.0&#x27;s back link --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the link, not a prop:
+     margin-block: 0 1.5rem. Use it where the back link is the first thing in &lt;main&gt;, and only where it goes back one step
+     a person would expect (the previous page of a form, not the browser&#x27;s history); a page with a breadcrumb does not also
+     need a back link. Name it for where it goes when &quot;Back&quot; alone is unclear (&quot;Back to your answers&quot;). --&gt;
+&lt;a
+  class=&quot;back-link&quot;
+  href=&quot;/appointments/new/time&quot;
+  &gt;Back&lt;/a
+&gt;
+&lt;h1&gt;Check your answers&lt;/h1&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="breadcrumb-nav-flush-above-the-heading">
+        <h2 id="breadcrumb-nav-flush-above-the-heading">Breadcrumb: flush above the page heading</h2>
+        <p>Uses <a href="/components/breadcrumb-nav/">breadcrumb-nav</a>, <a href="/components/breadcrumb-list/">breadcrumb-list</a>, <a href="/components/breadcrumb-list-item/">breadcrumb-list-item</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Breadcrumb: flush above the page heading markup"><code>&lt;!-- A breadcrumb set flush at the top of the page&#x27;s content, straight above its heading (DHCW v1.9.0&#x27;s breadcrumb --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the breadcrumb, not a prop:
+     margin-block: 0 1.5rem, with no padding-block of its own. Use it where the breadcrumb is the first thing in &lt;main&gt; or a
+     page header, so it sits on the content edge instead of floating in a band of space; keep the theme&#x27;s spacing where it
+     follows other content. The 1.5rem is DHCW&#x27;s 24px at the default text size, and grows with it. --&gt;
+&lt;nav
+  class=&quot;breadcrumb-nav&quot;
+  aria-label=&quot;Breadcrumb&quot;
+&gt;
+  &lt;ol class=&quot;breadcrumb-list&quot;&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;&lt;a href=&quot;/roadmaps&quot;&gt;Roadmaps&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;
+      &lt;a
+        href=&quot;/roadmaps/cardiac-care&quot;
+        aria-current=&quot;page&quot;
+        &gt;Cardiac care&lt;/a
+      &gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Cardiac care&lt;/h1&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="button-density-levels">
         <h2 id="button-density-levels">Button: seven density levels and two target sizes</h2>
         <p>Uses <a href="/components/button/">button</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: density, staff, accessibility, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html">Source</a>.</p>

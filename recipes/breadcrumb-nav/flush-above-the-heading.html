@@ -1,0 +1,28 @@
+---
+title: "Breadcrumb: flush above the page heading"
+components: [breadcrumb-nav, breadcrumb-list, breadcrumb-list-item]
+tags: [navigation, spacing, layout]
+---
+
+<!-- A breadcrumb set flush at the top of the page's content, straight above its heading (DHCW v1.9.0's breadcrumb --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the breadcrumb, not a prop:
+     margin-block: 0 1.5rem, with no padding-block of its own. Use it where the breadcrumb is the first thing in <main> or a
+     page header, so it sits on the content edge instead of floating in a band of space; keep the theme's spacing where it
+     follows other content. The 1.5rem is DHCW's 24px at the default text size, and grows with it. -->
+<nav
+  class="breadcrumb-nav"
+  aria-label="Breadcrumb"
+>
+  <ol class="breadcrumb-list">
+    <li class="breadcrumb-list-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-list-item"><a href="/roadmaps">Roadmaps</a></li>
+    <li class="breadcrumb-list-item">
+      <a
+        href="/roadmaps/cardiac-care"
+        aria-current="page"
+        >Cardiac care</a
+      >
+    </li>
+  </ol>
+</nav>
+<h1>Cardiac care</h1>

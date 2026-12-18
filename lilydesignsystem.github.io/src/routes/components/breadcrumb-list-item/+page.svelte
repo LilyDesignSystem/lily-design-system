@@ -95,5 +95,9 @@
       <li><code>current</code>: boolean (default: false) -- whether this item represents the current page in the breadcrumb trail</li>
       <li><code>children</code>: slot (required) -- breadcrumb content, typically a link or text</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html">Breadcrumb: flush above the page heading</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
