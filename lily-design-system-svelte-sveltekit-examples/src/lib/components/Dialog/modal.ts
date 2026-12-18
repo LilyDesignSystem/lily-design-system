@@ -114,7 +114,23 @@ const pageOwn = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openMo
 
 const UNRENDERED = new Set(["script", "style", "template", "link", "meta", "noscript"]);
 
-/** The elements beside the paths from `<body>` to the open modals: the page behind them. */
+// An element's parent, crossing out of a shadow root to its host, so a modal inside a web component still finds the
+// page around the component (tasks.md P96-T54).
+function up(el: Element): Element | null {
+    const parent = el.parentNode;
+    return parent instanceof ShadowRoot ? parent.host : el.parentElement;
+}
+
+// The children beside an element: its parent's, or its shadow root's when it sits at the top of one.
+// Every element on a path is connected and below <body>, so it always has one or the other.
+function besides(el: Element): Iterable<Element> {
+    return (el.parentNode as Element | ShadowRoot).children;
+}
+
+/**
+ * The elements beside the paths from `<body>` to the open modals: the page behind them. A path crosses shadow roots, so
+ * the page around a component that holds the modal, and the component's other shadow content, are behind it too.
+ */
 function pageBehind(): Set<Element> {
     const outside = new Set<Element>();
     if (![...fallbackModals].some((node) => node.isConnected)) return outside;
@@ -123,15 +139,11 @@ function pageBehind(): Set<Element> {
     const kept = new Set<Element>();
     for (const node of openModals) {
         if (!node.isConnected) continue;
-        for (let el: Element | null = node; el && el !== document.body; el = el.parentElement)
-            kept.add(el);
+        for (let el: Element | null = node; el && el !== document.body; el = up(el)) kept.add(el);
     }
-    for (const el of kept) {
-        const parent = el.parentElement;
-        if (!parent) continue;
-        for (const sibling of parent.children)
+    for (const el of kept)
+        for (const sibling of besides(el))
             if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
-    }
     return outside;
 }
 

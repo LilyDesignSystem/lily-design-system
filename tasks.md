@@ -4997,8 +4997,10 @@ only when two applications write the same code.
       `open` takes effect one render late (an Escape straight after opening reaches the element behind) and has no
       `returnFocus`; TagInputDiv has no `inputAttributes`; TextAreaInput has no `autoResize`. Also
       `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
-- [ ] P96-T54 Shadow DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing
-      behind it inert (found 2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
+- [ ] P96-T54 (Svelte done 2026-12-18: the fallback's path to `<body>` crosses shadow roots through their hosts, so the page
+      around the component and its other shadow content are inert and aria-hidden; modal-focus.test.ts, bite-checked) Shadow
+      DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing behind it inert (found
+      2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
 - [x] P96-T55 (done 2026-12-17: WarningText in every catalog; `/hidden-text-separators` with an exposed-text e2e in the SvelteKit, Next.js, Nuxt and Angular apps; the 82 Angular identifier views assert their hidden label; France NIR reads "Numéro d'inscription au répertoire" in HTML and Alpine; Solid waits for a solid-headless release after 0.7.0) Follow-ups to P96-T41: WarningText docs and `component-demos.ts` still show "Warning" then a plain space
       before the text (use a no-break space; the demo data is generated, so change its source); the exposed-text browser
       test for React, Vue, Solid, Angular and Web Components (each examples app's e2e with `exposed-text.ts`); assertions on

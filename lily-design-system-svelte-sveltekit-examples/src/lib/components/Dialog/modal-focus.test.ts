@@ -255,6 +255,41 @@ describe("the opener after a click that did not focus it (Safari)", () => {
     });
 });
 
+describe("a fallback modal inside a shadow root (P96-T54)", () => {
+    // A web component on the page whose shadow root holds the modal beside other shadow content.
+    function component() {
+        document.body.innerHTML = "<main><button>Behind</button></main><x-host></x-host>";
+        const host = document.body.querySelector("x-host")!;
+        const shadow = host.attachShadow({ mode: "open" });
+        shadow.innerHTML = "<p>Shadow text</p>";
+        const node = document.createElement("dialog");
+        node.innerHTML = "<button>OK</button>";
+        Object.defineProperty(node, "showModal", { value: undefined });
+        shadow.append(node);
+        return {
+            main: document.body.querySelector("main")!,
+            host,
+            text: shadow.querySelector("p")!,
+            node,
+        };
+    }
+
+    test("the page around the component and its other shadow content are inert, and restored", () => {
+        const { main, host, text, node } = component();
+        const action = modalDialog(node, true);
+        expect(main.hasAttribute("inert")).toBe(true);
+        expect(main.getAttribute("aria-hidden")).toBe("true");
+        expect(text.hasAttribute("inert")).toBe(true);
+        // The path to the modal stays reachable.
+        expect(host.hasAttribute("inert")).toBe(false);
+        expect(node.hasAttribute("inert")).toBe(false);
+        action.destroy();
+        expect(main.hasAttribute("inert")).toBe(false);
+        expect(main.hasAttribute("aria-hidden")).toBe(false);
+        expect(text.hasAttribute("inert")).toBe(false);
+    });
+});
+
 describe("the page behind a fallback modal (P96-T22)", () => {
     // The page: one element with no values of its own, one with aria-hidden="false" and one already inert.
     function page() {
