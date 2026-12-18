@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+// bin/generate-import-sizes — what importing one svelte-headless component costs an application (Roadmaps tracker,
+// "Lily maintainers — Check an upgrade against a fresh editor build", 2026-12-17; tasks.md P96-T67).
+//
+// One Vite build per component, compiled for the browser and minified as an application's bundler would; the svelte
+// runtime is left out (the application already has it). A component's cost is everything its import reaches statically,
+// gzipped as one file: what reaches the page when only that component is imported. Shared helpers (Dialog/modal.ts, the
+// id and warning modules) count in full against each component that uses them, so the figures are for one component
+// alone and are never summed across components. (A single multi-entry build is not used: its shared chunks carry other
+// components' code, which overstated MentionsInput threefold.)
+//
+// Writes lily-design-system-svelte-headless/import-sizes.tsv (component, minified bytes, gzip bytes; dynamic imports not counted).
+// --check rebuilds and fails when a row is missing or a gzip size moved by more than 2% and 64 bytes, so a release states
+// what changed in its CHANGELOG.
+//
+// Usage: bin/generate-import-sizes [--check]
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import zlib from "node:zlib";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const pkg = path.join(top, "lily-design-system-svelte-headless");
+const TSV = path.join(pkg, "import-sizes.tsv");
+const COLUMNS = ["component", "bytes", "gzip bytes"];
+const check = process.argv.includes("--check");
+
+const require = createRequire(path.join(pkg, "package.json"));
+const { build } = await import(pathToFileURL(require.resolve("vite")).href);
+const { svelte } = await import(
+    pathToFileURL(require.resolve("@sveltejs/vite-plugin-svelte")).href
+);
+
+const components = path.join(pkg, "components");
+const names = fs
+    .readdirSync(components, { withFileTypes: true })
+    .filter(
+        (e) => e.isDirectory() && fs.existsSync(path.join(components, e.name, e.name + ".svelte")),
+    )
+    .map((e) => e.name)
+    .sort();
+
+const gzip = (text) => zlib.gzipSync(Buffer.from(text, "utf-8"), { level: 9 }).length;
+
+// One build per component, so a shared chunk never carries another component's code into this one's count.
+async function measure(name) {
+    const result = await build({
+        root: pkg,
+        configFile: false,
+        logLevel: "silent",
+        plugins: [svelte({ compilerOptions: { dev: false }, emitCss: false })],
+        build: {
+            write: false,
+            minify: true,
+            target: "es2022",
+            lib: {
+                entry: { [name]: path.join(components, name, name + ".svelte") },
+                formats: ["es"],
+            },
+            rollupOptions: { external: (id) => id === "svelte" || id.startsWith("svelte/") },
+        },
+    });
+    const chunks = [result]
+        .flat()
+        .flatMap((r) => r.output)
+        .filter((c) => c.type === "chunk");
+    // Statically reachable chunks only; a dynamic import loads later, so it is not part of the import's cost.
+    const byFile = new Map(chunks.map((c) => [c.fileName, c]));
+    const seen = new Set();
+    const visit = (file) => {
+        if (seen.has(file) || !byFile.has(file)) return;
+        seen.add(file);
+        for (const dep of byFile.get(file).imports) visit(dep);
+    };
+    for (const c of chunks) if (c.isEntry) visit(c.fileName);
+    const code = [...seen].map((f) => byFile.get(f).code).join("\n");
+    return [name, Buffer.byteLength(code), gzip(code)];
+}
+
+const rows = [];
+for (let i = 0; i < names.length; i += 8)
+    rows.push(...(await Promise.all(names.slice(i, i + 8).map(measure))));
+
+const text = [COLUMNS, ...rows].map((r) => r.join("\t")).join("\n") + "\n";
+if (!check) {
+    fs.writeFileSync(TSV, text);
+    console.log(
+        "generate-import-sizes: " + rows.length + " components in " + path.relative(top, TSV),
+    );
+} else {
+    const recorded = new Map(
+        (fs.existsSync(TSV) ? fs.readFileSync(TSV, "utf-8").trim().split("\n").slice(1) : []).map(
+            (l) => {
+                const [n, b, g] = l.split("\t");
+                return [n, [Number(b), Number(g)]];
+            },
+        ),
+    );
+    const failures = [];
+    for (const [name, , g] of rows) {
+        const got = recorded.get(name);
+        if (!got) failures.push(name + ": no row; run bin/generate-import-sizes");
+        else if (Math.abs(got[1] - g) > Math.max(64, g * 0.02))
+            failures.push(
+                name +
+                    ": " +
+                    got[1] +
+                    " gzip bytes recorded, now " +
+                    g +
+                    "; run bin/generate-import-sizes and say why in the CHANGELOG",
+            );
+        recorded.delete(name);
+    }
+    for (const name of recorded.keys())
+        failures.push(name + ": a row for a component that does not exist");
+    if (failures.length) {
+        for (const f of failures) console.error("Error: " + f);
+        console.error("generate-import-sizes --check: FAILED (" + failures.length + ")");
+        process.exit(1);
+    }
+    console.log("generate-import-sizes --check: OK (" + rows.length + " components)");
+}

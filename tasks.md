@@ -5069,3 +5069,8 @@ only when two applications write the same code.
       ButtonGroup of `aria-pressed` buttons beside the SegmentGroup radio, with the caller reporting wrapping; the
       themes join the edges and keep selection and focus visible when labels stack; the two keyboard models (Tab
       between toggle buttons, arrows within the radio group) stay distinct.
+- [x] P96-T67 (done 2026-12-18: `bin/generate-import-sizes`, `lily-design-system-svelte-headless/import-sizes.tsv` in the
+      package, `--check` in `bin/ci`'s headless job; Button 604 gzip bytes, Dialog 2,581, Combobox 2,668) Import sizes for
+      Svelte (Roadmaps component tracker, "Lily maintainers — Check an upgrade against a fresh editor build": the editor
+      has 1,961 of 215,000 gzip bytes left): each component's cost to an application on its own, so a release says what an
+      upgrade adds. One build per component: a multi-entry build's shared chunks overstated MentionsInput threefold.
