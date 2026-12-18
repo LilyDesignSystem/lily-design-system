@@ -23,7 +23,7 @@ pattern.
   <StepListItem
     status="in-progress"
     current
-    >Address</StepListItem
+    ><span aria-current="step">Address</span></StepListItem
   >
   <StepListItem status="waiting">Payment</StepListItem>
 </StepList>
@@ -56,7 +56,7 @@ pattern.
   <StepListItem
     status="in-progress"
     current
-    >Set preferences</StepListItem
+    ><span aria-current="step">Set preferences</span></StepListItem
   >
   <StepListItem status="waiting">Done</StepListItem>
 </StepList>
@@ -70,7 +70,8 @@ pattern.
 
 - The `<ol>` element provides list semantics
 - `aria-label` provides the accessible name when `label` is set
-- `data-current` is a CSS hook; the active item should also receive `aria-current="step"` via StepListItem
+- `data-current` and each item's `data-status` are CSS hooks, which a screen reader never hears: put `aria-current="step"` on the current step's content, and say finished or failed in words, such as a `screen-reader-span`
+- Recipe: `recipes/step-list/form-steps.html`
 
 ## When to Use
 

@@ -100,5 +100,9 @@
       <li><code>children</code>: slot</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html">Step list: a form in steps</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

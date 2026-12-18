@@ -1150,8 +1150,15 @@
         color: var(--lily-text);
         font-weight: 600;
     }
-    /* Step status variants — colour-coded badge fill. */
+    /* Step status variants: a fill, and never colour alone (WCAG 1.4.1). A finished step's number becomes a tick, a failed
+       one's an exclamation mark, and the current step is bold. The marks have empty alternative text where the browser
+       supports it; the page says the state in words. */
+    :where(.step-list-item[data-current]) {
+        font-weight: 600;
+    }
     :where(.step-list-item[data-status="finished"])::before {
+        content: "✓";
+        content: "✓" / "";
         background-color: var(--color-success);
         color: var(--color-success-content);
     }
@@ -1160,6 +1167,8 @@
         color: var(--color-primary-content);
     }
     :where(.step-list-item[data-status="error"])::before {
+        content: "!";
+        content: "!" / "";
         background-color: var(--color-error);
         color: var(--color-error-content);
     }

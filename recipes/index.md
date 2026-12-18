@@ -86,6 +86,7 @@ tags: [form, required]
 | [button/unsaved-changes](button/unsaved-changes.html)                                 | A bar of unsaved changes: a labelled region, one status line, focus kept through a retry               |
 | [summary-list/change-summary](summary-list/change-summary.html)                       | Terms with their own actions, and a list of named changes: added, removed and reordered                |
 | [skeleton/loading-list](skeleton/loading-list.html)                                   | A loading list: placeholders, one status message, then cards or an empty state                         |
+| [step-list/form-steps](step-list/form-steps.html)                                     | A form asked one step at a time: progress said in words, focus on each step's heading                  |
 | [table/narrow-cards](table/narrow-cards.html)                                         | A table row on a wide screen and its card on a narrow one                                              |
 | [collection-list/independent-actions](collection-list/independent-actions.html)       | A single-link card beside an item whose actions keep their own targets                                 |
 | [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html)     | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space          |

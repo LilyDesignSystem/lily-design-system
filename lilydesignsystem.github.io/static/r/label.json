@@ -154,6 +154,11 @@
       "title": "Radio group: one choice",
       "path": "recipes/radio-group/one-choice.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/one-choice.html"
+    },
+    {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
     }
   ]
 }

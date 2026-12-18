@@ -169,6 +169,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html"
     },
     {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
+    },
+    {
       "title": "Tag input: controlled, with rename, removal and tags in use",
       "path": "recipes/tag-input-div/controlled-tags.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"

@@ -3430,6 +3430,85 @@ Uses [splitter](https://lilydesignsystem.com/components/splitter/), [grid](https
 </div>
 ```
 
+## Step list: a form in steps
+
+Uses [step-list](https://lilydesignsystem.com/components/step-list/), [step-list-item](https://lilydesignsystem.com/components/step-list-item/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/), [form](https://lilydesignsystem.com/components/form/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: wizard, form, steps, progress, multi-step. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html).
+
+```html
+<!-- A form asked one step at a time (a wizard; tasks.md P96-T56), composed from a step list and one form per step.
+     The step list is progress, not navigation: plain text, no links. data-status and data-current are for CSS, so say the
+     state too: aria-current="step" on the current step's name, and "(completed)" in a screen-reader-span that starts with a
+     no-break space after a finished one. The themes draw a finished step's number as a tick and the current one bold, so
+     neither rests on colour. Give each step its own address where you can, so the browser's back button works; in a
+     single page, move focus to the new step's heading (tabindex="-1") on every change. Check one step's answers before
+     the next, with an error summary that takes focus. Keep every answer when the person goes back, and end with "Check
+     your answers" before the real submit. Worked example: docs/patterns/book-an-appointment.md. -->
+<ol
+  class="step-list"
+  aria-label="Booking progress"
+>
+  <li
+    class="step-list-item"
+    data-status="finished"
+  >
+    <span>Reason<span class="screen-reader-span">&nbsp;(completed)</span></span>
+  </li>
+  <li
+    class="step-list-item"
+    data-status="in-progress"
+    data-current
+  >
+    <span aria-current="step">Your details</span>
+  </li>
+  <li
+    class="step-list-item"
+    data-status="waiting"
+  >
+    <span>Check your answers</span>
+  </li>
+</ol>
+<h2
+  id="step-heading"
+  tabindex="-1"
+>
+  Your details
+</h2>
+<form
+  class="form"
+  aria-labelledby="step-heading"
+  novalidate
+>
+  <div class="field">
+    <label
+      class="label"
+      for="full-name"
+      >Full name</label
+    >
+    <input
+      class="text-input"
+      id="full-name"
+      name="full-name"
+      type="text"
+      autocomplete="name"
+      required
+    />
+  </div>
+  <button
+    class="button"
+    type="submit"
+  >
+    Continue
+  </button>
+  <button
+    class="button"
+    type="button"
+    data-variant="secondary"
+  >
+    Back
+  </button>
+</form>
+```
+
 ## Summary list: terms with actions, and a summary of named changes
 
 Uses [summary-list](https://lilydesignsystem.com/components/summary-list/), [summary-list-item](https://lilydesignsystem.com/components/summary-list-item/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: review, publish, changes, summary, actions, address. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html).

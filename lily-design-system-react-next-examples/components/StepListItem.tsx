@@ -1,8 +1,8 @@
 // StepListItem component
 //
 // One step in a step list. Status is exposed as `data-status`. When
-// `current=true`, `data-current` is set so assistive tech announces
-// the active step.
+// `current=true`, `data-current` is set. Both are CSS hooks: put
+// `aria-current="step"` on the content so assistive tech hears it.
 //
 // Props:
 //   className    — string, optional. CSS class name.

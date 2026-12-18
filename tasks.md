@@ -5019,7 +5019,8 @@ only when two applications write the same code.
       `browser-tests/wheel-picker-wheel.browser.ts`; it found Firefox's per-notch `scrollend` made the picker report every option
       it passed, fixed in `shared/wheel-picker.ts` for every catalog); compare `combobox` with Bootstrap
       6's Combobox when v6 is stable; decide on a virtualised long list or keep pointing to `data-grid`; a wizard
-      composition from `step-list` and forms.
+      composition from `step-list` and forms (done 2026-12-18: `/book-an-appointment` already was one, so the recipe
+      `recipes/step-list/form-steps.html` records it; see P96-T70).
 - [x] P96-T57 (done 2026-12-17: current counts read 674, or 639 for Web Components, with dated counts kept; `page-feedback` described; the compare date left as 28 October 2026, since nothing was re-read) Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
       index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
 - [ ] P96-T58 Framework form contracts beyond Angular (from P96-T47): check Vue's `v-model` on every value-holding
@@ -5063,6 +5064,7 @@ only when two applications write the same code.
       switch trial and 200% zoom checked by hand.
 - [x] P96-T68 (done 2026-12-18 in `shared/label-pack.ts`, every catalog's copy) From the Roadmaps tracker's "Lily, check placeholders per plural form": a plural form may leave out `{count}` ("No matches") and keep the rest, and `labelsFor(helper, pack, { formatNumber })` lets the app write the counts after the form is chosen; identifiers and dates stay as passed. `label-pack-plurals.test.ts`, bite-checked.
 - [x] P96-T69 (done 2026-12-18 in all 74 themes) From the Roadmaps DHCW tracker's compact-form items: `browser-tests/dhcw-compact-welsh-form.browser.ts` checks a Welsh record editor form in both DHCW themes at 320px and at 200% text in a 640px window (Heddiw beside a date, a long choice with its hint and error, a label beside a secondary action, the full-width submit): nothing clips, overlaps or scrolls sideways. 320px and 200% text together is beyond WCAG 1.4.10 and 1.4.4, and there "Ychwanegu sefydliadau" still runs 16px past the form body. It found the editor's `select` and `textarea` unstyled in every theme, and `.select` with no invalid or disabled look; both fixed, with `record-editor-themed.browser.ts` covering 74 themes.
+- [ ] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). Left: the same words in the other eight booking pages (React, Vue, Angular, Solid if it has one, Blazor, HTML, Nunjucks, Alpine).
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

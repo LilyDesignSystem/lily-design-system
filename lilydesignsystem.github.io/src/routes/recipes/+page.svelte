@@ -3687,6 +3687,85 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="step-list-form-steps">
+        <h2 id="step-list-form-steps">Step list: a form in steps</h2>
+        <p>Uses <a href="/components/step-list/">step-list</a>, <a href="/components/step-list-item/">step-list-item</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: wizard, form, steps, progress, multi-step. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Step list: a form in steps markup"><code>&lt;!-- A form asked one step at a time (a wizard; tasks.md P96-T56), composed from a step list and one form per step.
+     The step list is progress, not navigation: plain text, no links. data-status and data-current are for CSS, so say the
+     state too: aria-current=&quot;step&quot; on the current step&#x27;s name, and &quot;(completed)&quot; in a screen-reader-span that starts with a
+     no-break space after a finished one. The themes draw a finished step&#x27;s number as a tick and the current one bold, so
+     neither rests on colour. Give each step its own address where you can, so the browser&#x27;s back button works; in a
+     single page, move focus to the new step&#x27;s heading (tabindex=&quot;-1&quot;) on every change. Check one step&#x27;s answers before
+     the next, with an error summary that takes focus. Keep every answer when the person goes back, and end with &quot;Check
+     your answers&quot; before the real submit. Worked example: docs/patterns/book-an-appointment.md. --&gt;
+&lt;ol
+  class=&quot;step-list&quot;
+  aria-label=&quot;Booking progress&quot;
+&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;finished&quot;
+  &gt;
+    &lt;span&gt;Reason&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;(completed)&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;in-progress&quot;
+    data-current
+  &gt;
+    &lt;span aria-current=&quot;step&quot;&gt;Your details&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;waiting&quot;
+  &gt;
+    &lt;span&gt;Check your answers&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2
+  id=&quot;step-heading&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  Your details
+&lt;/h2&gt;
+&lt;form
+  class=&quot;form&quot;
+  aria-labelledby=&quot;step-heading&quot;
+  novalidate
+&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label
+      class=&quot;label&quot;
+      for=&quot;full-name&quot;
+      &gt;Full name&lt;/label
+    &gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      id=&quot;full-name&quot;
+      name=&quot;full-name&quot;
+      type=&quot;text&quot;
+      autocomplete=&quot;name&quot;
+      required
+    /&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Continue
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-variant=&quot;secondary&quot;
+  &gt;
+    Back
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="summary-list-change-summary">
         <h2 id="summary-list-change-summary">Summary list: terms with actions, and a summary of named changes</h2>
         <p>Uses <a href="/components/summary-list/">summary-list</a>, <a href="/components/summary-list-item/">summary-list-item</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: review, publish, changes, summary, actions, address. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html">Source</a>.</p>

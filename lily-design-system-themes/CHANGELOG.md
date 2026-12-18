@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Changed (looks):** a `step-list`'s states no longer rest on colour alone (WCAG 1.4.1), in all 74 themes: a finished step's number is drawn as a tick, a failed one's as an exclamation mark, and the step with `data-current` is bold (P96-T70).
+
 - **Fixed (looks, the Roadmaps tracker):** the record editor's `select` and `textarea` (`.record-editor-select`, `.record-editor-textarea`) take each theme's own select and text area look in all 74 themes, with its hover, disabled, invalid and focus states. They had drawn as the browser's own controls: 13px text, a 24px select, no theme surface. The rules are in the `record-editor` entry (P96-T69).
 - **Fixed (looks):** a disabled or invalid `.select` looks it, as a text input does: the muted surface, or the error border (P96-T69).
 

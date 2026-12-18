@@ -40,5 +40,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/step-list-item/",
   "markdown": "https://lilydesignsystem.com/components/step-list-item.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/step-list-item/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/step-list-item/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
+    }
+  ]
 }

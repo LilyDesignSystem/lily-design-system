@@ -33,7 +33,7 @@ pattern. See StepList for full usage.
 <StepListItem
   status="in-progress"
   current
-  >Address</StepListItem
+  ><span aria-current="step">Address</span></StepListItem
 >
 ```
 
@@ -54,9 +54,9 @@ pattern. See StepList for full usage.
 ## ARIA
 
 - The `<li>` element provides list-item semantics
-- `data-current` is set when `current` is true
+- `data-current` is set when `current` is true, for CSS only: put `aria-current="step"` on the content inside
 - `aria-label` is set when `label` is provided
-- `data-status` is a CSS hook for status-driven styling
+- `data-status` is a CSS hook for status-driven styling; say finished or failed in words in the content
 
 ## When to Use
 

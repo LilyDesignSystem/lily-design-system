@@ -33,6 +33,9 @@ Five steps, each a distinct heading and (for steps 1–4) a `<Form>`:
 A `StepList` above steps 2–5 tracks progress (`waiting` /
 `in-progress` / `finished`), matching the status vocabulary in
 [`step-list-item`'s AGENTS.md](../../components/step-list-item/AGENTS.md).
+Those are CSS hooks, so the page says the state as well: `aria-current="step"` on the
+current step's name, and "(completed)" in a `ScreenReaderSpan` after a finished one.
+Recipe: `recipes/step-list/form-steps.html`.
 
 ## Why one route, not five
 

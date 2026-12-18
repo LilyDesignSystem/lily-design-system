@@ -63,6 +63,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html"
     },
     {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
+    },
+    {
       "title": "Summary list: terms with actions, and a summary of named changes",
       "path": "recipes/summary-list/change-summary.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html"

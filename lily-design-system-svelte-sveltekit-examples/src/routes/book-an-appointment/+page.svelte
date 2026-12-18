@@ -18,6 +18,7 @@
     import Button from "#lib/components/Button/Button.svelte";
     import StepList from "#lib/components/StepList/StepList.svelte";
     import StepListItem from "#lib/components/StepListItem/StepListItem.svelte";
+    import ScreenReaderSpan from "#lib/components/ScreenReaderSpan/ScreenReaderSpan.svelte";
     import Form from "#lib/components/Form/Form.svelte";
     import Field from "#lib/components/Field/Field.svelte";
     import Fieldset from "#lib/components/Fieldset/Fieldset.svelte";
@@ -204,6 +205,16 @@
     }
 </script>
 
+<!-- StepListItem marks its state for CSS only, so the page says it: aria-current="step" on the current step's name, and
+     "completed" in words after a finished one (the no-break space keeps the words apart in speech). -->
+{#snippet stepName(name: string, n: 1 | 2 | 3 | 4)}
+    <span aria-current={step === n ? "step" : undefined}
+        >{name}{#if statusFor(n) === "finished"}<ScreenReaderSpan
+                >{"\u00a0"}(completed)</ScreenReaderSpan
+            >{/if}</span
+    >
+{/snippet}
+
 <Header label="Site header">
     <div class="page-wrapper">
         <h1>Book an appointment</h1>
@@ -256,19 +267,19 @@
         >
             <StepListItem
                 status={statusFor(1)}
-                current={step === 1}>Reason</StepListItem
+                current={step === 1}>{@render stepName("Reason", 1)}</StepListItem
             >
             <StepListItem
                 status={statusFor(2)}
-                current={step === 2}>Date and time</StepListItem
+                current={step === 2}>{@render stepName("Date and time", 2)}</StepListItem
             >
             <StepListItem
                 status={statusFor(3)}
-                current={step === 3}>Your details</StepListItem
+                current={step === 3}>{@render stepName("Your details", 3)}</StepListItem
             >
             <StepListItem
                 status={statusFor(4)}
-                current={step === 4}>Check your answers</StepListItem
+                current={step === 4}>{@render stepName("Check your answers", 4)}</StepListItem
             >
         </StepList>
     {/if}
@@ -705,10 +716,12 @@
         </SuccessPanel>
 
         <StepList label="Booking progress">
-            <StepListItem status="finished">Reason</StepListItem>
-            <StepListItem status="finished">Date and time</StepListItem>
-            <StepListItem status="finished">Your details</StepListItem>
-            <StepListItem status="finished">Check your answers</StepListItem>
+            <StepListItem status="finished">{@render stepName("Reason", 1)}</StepListItem>
+            <StepListItem status="finished">{@render stepName("Date and time", 2)}</StepListItem>
+            <StepListItem status="finished">{@render stepName("Your details", 3)}</StepListItem>
+            <StepListItem status="finished"
+                >{@render stepName("Check your answers", 4)}</StepListItem
+            >
         </StepList>
 
         <Panel label="What happens next">

@@ -93,6 +93,30 @@ test.describe("book an appointment: happy path", () => {
     });
 });
 
+test("the progress list says which step is current and which are completed, not by colour alone (P96-T70)", async ({
+    page,
+}) => {
+    await open(page);
+    await page.getByRole("button", { name: "Start now" }).click();
+    const progress = page.getByRole("list", { name: "Booking progress" });
+    const current = progress.locator('[aria-current="step"]');
+    await expect(current).toHaveText("Reason");
+    await expect(progress.getByText("(completed)")).toHaveCount(0);
+
+    await page.getByLabel("Routine check-up").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText("Date and time");
+    const items = progress.getByRole("listitem");
+    await expect(items.nth(0)).toHaveText(/^Reason\s\(completed\)$/);
+    await expect(items.nth(2)).toHaveText("Your details");
+    // Seen as well as heard: a finished step's number is a tick.
+    const mark = (n: number) =>
+        items.nth(n).evaluate((li) => getComputedStyle(li, "::before").content);
+    expect(await mark(0)).toContain("✓");
+    expect(await mark(1)).not.toContain("✓");
+});
+
 test.describe("book an appointment: per-step validation", () => {
     test("[BOOK-S1] reason step blocks continuing with nothing selected, and focus moves to the error summary", async ({
         page,

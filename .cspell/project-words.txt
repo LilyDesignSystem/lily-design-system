@@ -83,6 +83,7 @@ choropleth
 chromedriver
 chromedriver's
 cislo
+Heddiw
 nvaccess
 Toolpad
 číslo
