@@ -223,6 +223,50 @@ Methods: `confirm()`, `reject(errors, formErrors?)`, `badInput()`, `focusField(k
 field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
 An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
 
+## A save that takes time
+
+Return a promise from `onconfirm`. Until it settles the editor is busy: pressing Save again, Enter or Cancel does nothing,
+and focus stays where it is. Resolve it with what became of the save.
+
+```svelte
+<script>
+  let pending = $state(false);
+
+  async function save({ patch }) {
+    const response = await fetch("/api/record", { method: "PATCH", body: JSON.stringify(patch) });
+    if (response.status === 409) return { formErrors: "Somebody else has changed this record" };
+    if (response.status === 422) return { errors: await response.json() };
+    if (!response.ok) throw new Error(`The save failed: ${response.status}`);
+    return { saved: patch };
+  }
+</script>
+
+<RecordEditorDialog
+  bind:open
+  busy={pending}
+  heading="Edit"
+  closeLabel="Close"
+>
+  <RecordEditor
+    {draft}
+    label="Edit"
+    confirmLabel="Save"
+    cancelLabel="Cancel"
+    onconfirm={save}
+    bind:pending
+  />
+</RecordEditorDialog>
+```
+
+- **`saved`** goes to `draft.accept`: those values are no longer changes. Anything typed while it was saving is kept and is
+  still a change.
+- **`errors`** and **`formErrors`** are shown and focused, as by `reject()`, and the typed values are kept for another try. Give
+  `saved` too when only part was saved.
+- **Nothing returned, nothing assumed.** The changes stay changes, so a handler that catches its own failure loses none.
+- **A failed promise is not caught and not tried again.** The editor stops being busy, the values are kept, and the error
+  reaches your own error reporting. To tell the person, catch it and return `formErrors`.
+- A new `draft` is not held up by an old one's save; that save's outcome goes to the old draft.
+
 ## New records, item parsing and refused writes
 
 - **A new record's defaults are not its baseline.** `createRecordDraft(fields, defaults, { baseline: {} })`
@@ -375,7 +419,8 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 | `label`                       | `string`                                 | yes                        | —       | Accessible name of the form.                                                                                                                                                                                                                                                             |
 | `confirmLabel`, `cancelLabel` | `string`                                 | without `actions`          | —       | The two buttons' text.                                                                                                                                                                                                                                                                   |
 | `busy`                        | `boolean`                                | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy.                                                                                                                                                                                                                             |
-| `onconfirm`                   | `(result) => void`                       | no                         | —       | After a valid confirmation.                                                                                                                                                                                                                                                              |
+| `pending`                     | `boolean` (bindable)                     | no                         | `false` | Read it only: true while a promise `onconfirm` returned has not settled.                                                                                                                                                                                                                 |
+| `onconfirm`                   | `(result) => void \| outcome \| Promise` | no                         | —       | After a valid confirmation. It may return, or promise, `{ saved?, errors?, formErrors? }`.                                                                                                                                                                                               |
 | `oninvalid`                   | `(result) => void`                       | no                         | —       | After an invalid one; `result.fieldIds` has each invalid field's control id.                                                                                                                                                                                                             |
 | `oncancel`                    | `() => void`                             | no                         | —       | After Cancel; the draft is back to its opening values.                                                                                                                                                                                                                                   |
 | `custom`                      | `Snippet<[RecordEditorCustomField<K>]>`  | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.                                                                                                                                                                                                                              |

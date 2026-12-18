@@ -12,9 +12,13 @@
     //   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `actions` is given.
     //   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
     //     buttons are aria-disabled, not disabled), and sets aria-busy.
+    //   pending — boolean, bindable, read it only: true while a promise onconfirm returned has not settled, when the editor
+    //     is busy by itself. Give it to the dialog around the editor as its `busy`.
     //   onconfirm — (result: { kind: "done"; patch; base; intent? }) => void. After a valid confirmation. An
     //     unchanged edit has an empty patch: stage nothing. `intent` is what the actions snippet passed to
-    //     confirm(intent) for a secondary action; Enter and the default button confirm with none.
+    //     confirm(intent) for a secondary action; Enter and the default button confirm with none. It may return, or
+    //     promise, what became of it: { saved?, errors?, formErrors? }. `saved` goes to draft.accept; the errors are shown
+    //     and focused, as by reject(). Nothing returned, nothing assumed. A rejected promise is not caught or tried again.
     //   oninvalid — (result: { kind: "invalid"; first; errors; intent? }) => void. After an invalid one; focus is
     //     already on the first invalid control.
     //   oncancel — () => void. After Cancel; the draft is back to its opening values.
@@ -56,7 +60,8 @@
         RecordDraftSnapshot,
         RecordEditorActions,
         RecordEditorCustomField,
-        RecordEditorDone,
+        RecordEditorConfirmHandler,
+        RecordEditorOutcome,
         RecordEditorInvalid,
         RecordEditorErrorSummary,
         RecordEditorCounter,
@@ -70,6 +75,7 @@
         confirmLabel = undefined,
         cancelLabel = undefined,
         busy = false,
+        pending = $bindable(false),
         onconfirm = undefined,
         oninvalid = undefined,
         oncancel = undefined,
@@ -90,7 +96,9 @@
         confirmLabel?: string;
         cancelLabel?: string;
         busy?: boolean;
-        onconfirm?: (result: RecordEditorDone<K>) => void;
+        /** True while a promise `onconfirm` returned has not settled. Bindable; read it only (tasks.md P86-T6). */
+        pending?: boolean;
+        onconfirm?: RecordEditorConfirmHandler<K>;
         oninvalid?: (result: RecordEditorInvalid<K>) => void;
         oncancel?: () => void;
         custom?: Snippet<[RecordEditorCustomField<K>]>;
@@ -122,6 +130,7 @@
         | "confirmLabel"
         | "cancelLabel"
         | "busy"
+        | "pending"
         | "onconfirm"
         | "oninvalid"
         | "oncancel"
@@ -206,8 +215,40 @@
         return first;
     }
 
+    // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up.
+    let waiting: RecordDraft<K> | undefined = $state.raw();
+    const working = $derived(busy || waiting === draft);
+    $effect.pre(() => {
+        pending = waiting === draft;
+    });
+
+    // What became of a confirmation goes to the draft that was confirmed, even if another has replaced it since.
+    function settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void) {
+        // A handler written as an expression returns whatever that gives: only an outcome counts.
+        if (typeof outcome !== "object" || outcome === null) return;
+        const { saved, errors, formErrors } = outcome;
+        if (saved) confirmed.accept(saved);
+        if (!errors && formErrors === undefined) return;
+        if (confirmed === draft) reject(errors ?? {}, formErrors);
+        else confirmed.reject(errors ?? {}, formErrors);
+    }
+
+    // By its `then`, so a promise from another realm or library counts.
+    const isPromise = (value: unknown): value is Promise<RecordEditorOutcome<K> | void> =>
+        typeof (value as Promise<unknown> | undefined)?.then === "function";
+
+    async function wait(promise: Promise<RecordEditorOutcome<K> | void>) {
+        const confirmed = draft;
+        waiting = confirmed;
+        try {
+            settle(confirmed, await promise);
+        } finally {
+            if (waiting === confirmed) waiting = undefined;
+        }
+    }
+
     function confirm(intent?: string) {
-        if (busy || readOnly) return;
+        if (working || readOnly) return;
         // Passed straight to onclick, confirm receives the click event: that is no intent.
         if (typeof intent !== "string") intent = undefined;
         const result = draft.confirm({ badInput: fields?.badInput() });
@@ -218,12 +259,15 @@
             ) as Partial<Record<K, string>>;
             oninvalid?.({ ...result, fieldIds, ...(intent === undefined ? {} : { intent }) });
         } else {
-            onconfirm?.(intent === undefined ? result : { ...result, intent });
+            const outcome = onconfirm?.(intent === undefined ? result : { ...result, intent });
+            // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+            if (isPromise(outcome)) void wait(outcome);
+            else settle(draft, outcome);
         }
     }
 
     function cancel() {
-        if (busy) return;
+        if (working) return;
         draft.cancel();
         oncancel?.();
     }
@@ -239,7 +283,7 @@
 <form
     class={["record-editor", className]}
     aria-label={label}
-    aria-busy={busy ? "true" : undefined}
+    aria-busy={working ? "true" : undefined}
     data-read-only={readOnly ? "" : undefined}
     novalidate
     {onsubmit}
@@ -279,18 +323,18 @@
     {#if readOnly}
         <!-- A read-only editor has no actions: the surrounding dialog's close button closes it. -->
     {:else if actions}
-        {@render actions({ busy, confirm, cancel })}
+        {@render actions({ busy: working, confirm, cancel })}
     {:else}
         <div class="record-editor-actions">
             <button
                 class="record-editor-confirm"
                 type="submit"
-                aria-disabled={busy ? "true" : undefined}>{confirmLabel}</button
+                aria-disabled={working ? "true" : undefined}>{confirmLabel}</button
             >
             <button
                 class="record-editor-cancel"
                 type="button"
-                aria-disabled={busy ? "true" : undefined}
+                aria-disabled={working ? "true" : undefined}
                 onclick={cancel}>{cancelLabel}</button
             >
         </div>

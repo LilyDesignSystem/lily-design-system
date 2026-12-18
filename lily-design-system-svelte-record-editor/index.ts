@@ -35,6 +35,8 @@ export type {
     RecordEditorCustomField,
     RecordEditorActions,
     RecordEditorDone,
+    RecordEditorOutcome,
+    RecordEditorConfirmHandler,
     RecordEditorInvalid,
     RecordEditorErrorSummary,
     RecordEditorCounter,

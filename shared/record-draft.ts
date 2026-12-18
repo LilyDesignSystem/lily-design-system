@@ -586,6 +586,26 @@ export interface RecordEditorCustomField<K extends string> {
     readOnly?: boolean;
 }
 
+/** What became of a confirmation, when the confirm callback can say: what was saved, what was refused, or some of each. */
+export interface RecordEditorOutcome<K extends string> {
+    /** The values that were saved, for `draft.accept`: they are no longer changes. Leave it out and nothing is assumed. */
+    saved?: Partial<RecordValues<K>>;
+    /** Refused fields, for `draft.reject`. */
+    errors?: Partial<Record<K, string>>;
+    /** What was refused and has no field ("Somebody else has changed this record"). */
+    formErrors?: string | readonly string[];
+}
+
+/**
+ * Called after a valid confirmation. Return a promise and the editor is busy until it settles. Two types, so a handler
+ * written as an expression, whose value means nothing, still fits.
+ */
+export type RecordEditorConfirmHandler<K extends string> =
+    | ((result: RecordEditorDone<K>) => void)
+    | ((
+          result: RecordEditorDone<K>,
+      ) => RecordEditorOutcome<K> | Promise<void | RecordEditorOutcome<K>>);
+
 export interface RecordEditorActions {
     busy: boolean;
     /**
