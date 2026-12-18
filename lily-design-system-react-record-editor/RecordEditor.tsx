@@ -43,7 +43,9 @@ import {
 } from "react";
 import {
     itemsOf,
+    chosenOptions,
     valueOf,
+    valueText,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -141,7 +143,8 @@ function RecordEditorInner<K extends string>(
     };
     const focusFirst = () => {
         const first = draft.fields.find(
-            (field) => field.kind !== "fixed" && !draft.hidden.includes(field.key),
+            (field) =>
+                field.kind !== "fixed" && !field.readOnly && !draft.hidden.includes(field.key),
         );
         if (first) focusField(first.key);
     };
@@ -151,7 +154,7 @@ function RecordEditorInner<K extends string>(
         if (busy) return;
         const badInput: K[] = [];
         for (const field of draft.fields) {
-            if (field.kind !== "date") continue;
+            if (field.kind !== "date" || field.readOnly) continue;
             const input = form.current?.querySelector<HTMLInputElement>(
                 `#${CSS.escape(idOf(field.key))}`,
             );
@@ -224,6 +227,73 @@ function RecordEditorInner<K extends string>(
                     "aria-describedby": describedBy(field),
                     "aria-invalid": error ? ("true" as const) : undefined,
                 };
+                const drawCustom = () =>
+                    renderCustom?.({
+                        field,
+                        value,
+                        change: (next: string) => draft.change(field.key, next),
+                        id,
+                        describedBy: describedBy(field),
+                        invalid: Boolean(error),
+                        error,
+                        label: field.label,
+                        hint: field.hint,
+                        hintId: `${id}-hint`,
+                        errorId: `${id}-error`,
+                        errorPrefix: undefined,
+                        readOnly: Boolean(field.readOnly),
+                    });
+                // This person may see the value but not change it: text, with no control.
+                if (field.readOnly) {
+                    const custom = field.kind === "custom" || field.kind === "list";
+                    return (
+                        <div
+                            key={field.key}
+                            className="record-editor-field"
+                            data-key={field.key}
+                            data-kind={field.kind}
+                            data-read-only=""
+                        >
+                            {custom ? (
+                                drawCustom()
+                            ) : (
+                                <>
+                                    <span
+                                        className="record-editor-label"
+                                        id={`${id}-label`}
+                                    >
+                                        {field.label}
+                                    </span>
+                                    {field.kind === "set" ? (
+                                        <ul
+                                            className="record-editor-value"
+                                            id={id}
+                                            aria-labelledby={`${id}-label`}
+                                        >
+                                            {chosenOptions(field, value).map((option) => (
+                                                <li
+                                                    key={option.value}
+                                                    lang={option.lang}
+                                                >
+                                                    {option.label}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <span
+                                            className="record-editor-value"
+                                            id={id}
+                                            aria-labelledby={`${id}-label ${id}`}
+                                        >
+                                            {valueText(field, value)}
+                                        </span>
+                                    )}
+                                    {hint}
+                                </>
+                            )}
+                        </div>
+                    );
+                }
                 if (field.kind === "set") {
                     return (
                         <fieldset
@@ -343,20 +413,7 @@ function RecordEditorInner<K extends string>(
                                         ))}
                                     </select>
                                 ) : (
-                                    renderCustom?.({
-                                        field,
-                                        value,
-                                        change: (next: string) => draft.change(field.key, next),
-                                        id,
-                                        describedBy: describedBy(field),
-                                        invalid: Boolean(error),
-                                        error,
-                                        label: field.label,
-                                        hint: field.hint,
-                                        hintId: `${id}-hint`,
-                                        errorId: `${id}-error`,
-                                        errorPrefix: undefined,
-                                    })
+                                    drawCustom()
                                 )}
                             </>
                         )}

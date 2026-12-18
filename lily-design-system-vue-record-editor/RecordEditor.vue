@@ -35,7 +35,9 @@
 import { computed, nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
 import {
     itemsOf,
+    chosenOptions,
     valueOf,
+    valueText,
     type RecordDraft,
     type RecordDraftResult,
     type RecordDraftSnapshot,
@@ -124,7 +126,8 @@ async function focusField(key: K) {
 /** Moves focus to the first field that is not fixed, as after "Add and start another". */
 function focusFirst() {
     const first = props.draft.fields.find(
-        (field) => field.kind !== "fixed" && !props.draft.hidden.includes(field.key),
+        (field) =>
+            field.kind !== "fixed" && !field.readOnly && !props.draft.hidden.includes(field.key),
     );
     if (first) void focusField(first.key);
 }
@@ -135,7 +138,7 @@ function confirm() {
     if (props.busy) return;
     const badInput: K[] = [];
     for (const field of props.draft.fields) {
-        if (field.kind !== "date") continue;
+        if (field.kind !== "date" || field.readOnly) continue;
         const input = form.value?.querySelector<HTMLInputElement>(
             `#${CSS.escape(idOf(field.key))}`,
         );
@@ -182,6 +185,7 @@ const customField = (field: RecordField<K>): RecordEditorCustomField<K> => ({
     hintId: `${idOf(field.key)}-hint`,
     errorId: `${idOf(field.key)}-error`,
     errorPrefix: undefined,
+    readOnly: Boolean(field.readOnly),
 });
 
 const valueOfEvent = (event: Event) =>
@@ -202,8 +206,57 @@ const valueOfEvent = (event: Event) =>
             v-for="field in shown"
             :key="field.key"
         >
+            <!-- This person may see the value but not change it: text, with no control. -->
+            <div
+                v-if="field.readOnly"
+                class="record-editor-field"
+                :data-key="field.key"
+                :data-kind="field.kind"
+                data-read-only=""
+            >
+                <slot
+                    v-if="field.kind === 'custom' || field.kind === 'list'"
+                    name="custom"
+                    v-bind="customField(field)"
+                />
+                <template v-else>
+                    <span
+                        class="record-editor-label"
+                        :id="`${idOf(field.key)}-label`"
+                        >{{ field.label }}</span
+                    >
+                    <ul
+                        v-if="field.kind === 'set'"
+                        class="record-editor-value"
+                        :id="idOf(field.key)"
+                        :aria-labelledby="`${idOf(field.key)}-label`"
+                    >
+                        <li
+                            v-for="option in chosenOptions(field, snap.draft[field.key])"
+                            :key="option.value"
+                            :lang="option.lang"
+                        >
+                            {{ option.label }}
+                        </li>
+                    </ul>
+                    <span
+                        v-else
+                        class="record-editor-value"
+                        :id="idOf(field.key)"
+                        :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
+                        >{{ valueText(field, snap.draft[field.key]) }}</span
+                    >
+                    <p
+                        v-if="field.hint"
+                        class="record-editor-hint"
+                        :id="`${idOf(field.key)}-hint`"
+                    >
+                        {{ field.hint }}
+                    </p>
+                </template>
+            </div>
             <fieldset
-                v-if="field.kind === 'set'"
+                v-else-if="field.kind === 'set'"
                 class="record-editor-field"
                 :data-key="field.key"
                 :data-kind="field.kind"

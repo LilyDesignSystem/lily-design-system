@@ -32,7 +32,9 @@
  */
 import {
     itemsOf,
+    chosenOptions,
     valueOf,
+    valueText,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -163,7 +165,10 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void {
         const first = this._draft?.fields.find(
-            (field) => field.kind !== "fixed" && !this._draft!.hidden.includes(field.key),
+            (field) =>
+                field.kind !== "fixed" &&
+                !field.readOnly &&
+                !this._draft!.hidden.includes(field.key),
         );
         if (first) this.focusField(first.key);
     }
@@ -242,7 +247,9 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         const hint = this.hintOf(field);
         const parts: FieldParts<K> = {
             field,
-            wrapper: document.createElement(field.kind === "set" ? "fieldset" : "div"),
+            wrapper: document.createElement(
+                field.kind === "set" && !field.readOnly ? "fieldset" : "div",
+            ),
             place: document.createTextNode(""),
             errorAnchor: document.createTextNode(""),
             described: null,
@@ -258,7 +265,16 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         wrapper.dataset.kind = field.kind;
         this.parts.set(field.key, parts);
 
-        if (field.kind === "set") {
+        // This person may see the value but not change it: text, with no control.
+        if (field.readOnly) wrapper.dataset.readOnly = "";
+        if (field.readOnly && (field.kind === "custom" || field.kind === "list")) {
+            const drawn = drawnNode(this.renderCustom!(this.customField(field)));
+            parts.update = drawn.update;
+            wrapper.append(drawn.node);
+            return wrapper;
+        }
+
+        if (field.kind === "set" && !field.readOnly) {
             const legend = document.createElement("legend");
             legend.className = "record-editor-label";
             legend.textContent = field.label;
@@ -282,15 +298,16 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             return wrapper;
         }
 
-        if (field.kind === "fixed") {
+        if (field.kind === "fixed" || field.readOnly) {
+            const list = field.kind === "set";
             const label = document.createElement("span");
             label.className = "record-editor-label";
             label.id = `${id}-label`;
             label.textContent = field.label;
-            const fixed = document.createElement("span");
-            fixed.className = "record-editor-fixed";
+            const fixed = document.createElement(list ? "ul" : "span");
+            fixed.className = field.readOnly ? "record-editor-value" : "record-editor-fixed";
             fixed.id = id;
-            fixed.setAttribute("aria-labelledby", `${id}-label ${id}`);
+            fixed.setAttribute("aria-labelledby", list ? `${id}-label` : `${id}-label ${id}`);
             parts.fixed = fixed;
             wrapper.append(label, fixed);
             if (hint) wrapper.append(hint);
@@ -413,6 +430,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             hintId: `${this.idOf(field.key)}-hint`,
             errorId: `${this.idOf(field.key)}-error`,
             errorPrefix: undefined,
+            readOnly: Boolean(field.readOnly),
         };
     }
 
@@ -434,7 +452,16 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             else if (!parts.wrapper.parentNode) parts.place.after(parts.wrapper);
 
             if (parts.fixed) {
-                parts.fixed.textContent = value;
+                if (field.kind === "set")
+                    parts.fixed.replaceChildren(
+                        ...chosenOptions(field, value).map((option) => {
+                            const item = document.createElement("li");
+                            if (option.lang) item.lang = option.lang;
+                            item.textContent = option.label;
+                            return item;
+                        }),
+                    );
+                else parts.fixed.textContent = valueText(field, value);
                 continue;
             }
             if (parts.control instanceof HTMLSelectElement) {

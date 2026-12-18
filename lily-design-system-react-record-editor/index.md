@@ -139,6 +139,17 @@ const fields = [
   the record should go too, clear it where you stage the patch. `draft.hidden` lists the hidden keys.
 - Put the follow-up straight after its question, and ask one simple thing; anything more is its own page.
 
+## Read-only fields
+
+`readOnly: true` on a field shows its label and value as selectable text (`record-editor-value`) with no control, for a field
+this person may see but not change. The rest of the form works as usual.
+
+- It is not validated or patched, `draft.change` ignores it, `focusFirst()` skips it, and `draft.reject()` throws on it, since
+  the person could not fix the error. Other fields' rules and validators still see its value.
+- A `choice` shows its option's label, a `set` its chosen options as a list. A `custom` or `list` field is drawn whole by its
+  drawer, which is told `readOnly`: draw the label and the value as text.
+- It is a courtesy, not a permission check: the server decides who may change what.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated

@@ -578,3 +578,48 @@ describe("visibleWhen (tasks.md P86-T6)", () => {
         expect(draft.hidden).toEqual(["b"]);
     });
 });
+
+describe("readOnly on one field (tasks.md P86-T6)", () => {
+    const some: RecordField<"id" | "seen" | "notes">[] = [
+        {
+            key: "id",
+            kind: "text",
+            label: "Identifier",
+            readOnly: true,
+            validate: required("Enter an identifier"),
+        },
+        { key: "seen", kind: "date", label: "Last seen", readOnly: true },
+        { key: "notes", kind: "paragraph", label: "Notes" },
+    ];
+
+    test("is not validated, not patched, not changed, and ignores change and bad input", () => {
+        // A new record measures its patch from nothing, so a read-only default would otherwise be a change.
+        const draft = createRecordDraft(some, { seen: "2026-12-01" }, { baseline: {} });
+        draft.change("id", "x");
+        expect(draft.draft.id).toBe("");
+        expect(draft.changed).toEqual([]);
+        draft.change("notes", "Seen");
+        expect(draft.confirm({ badInput: ["seen"] })).toEqual({
+            kind: "done",
+            patch: { notes: "Seen" },
+            base: { notes: "" },
+        });
+    });
+
+    test("reject on a read-only field throws: the person could not fix it", () => {
+        const draft = createRecordDraft(some, {});
+        expect(() => draft.reject({ id: "Taken" })).toThrow(/"id".*read-only/);
+        expect(draft.errors).toEqual({});
+    });
+
+    test("other fields' rules and validators still see its value", () => {
+        const draft = createRecordDraft<"a" | "b">(
+            [
+                { key: "a", kind: "text", label: "A", readOnly: true },
+                { key: "b", kind: "text", label: "B", visibleWhen: ({ a }) => a === "yes" },
+            ],
+            { a: "yes" },
+        );
+        expect(draft.hidden).toEqual([]);
+    });
+});

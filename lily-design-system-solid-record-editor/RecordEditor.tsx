@@ -30,7 +30,9 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, flush, omit, Show } from "solid-js";
 import {
     itemsOf,
+    chosenOptions,
     valueOf,
+    valueText,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -127,7 +129,10 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
     }
     function focusFirst() {
         const first = props.draft.fields.find(
-            (field) => field.kind !== "fixed" && !props.draft.hidden.includes(field.key),
+            (field) =>
+                field.kind !== "fixed" &&
+                !field.readOnly &&
+                !props.draft.hidden.includes(field.key),
         );
         if (first) focusField(first.key);
     }
@@ -137,7 +142,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         if (busy()) return;
         const badInput: K[] = [];
         for (const field of props.draft.fields) {
-            if (field.kind !== "date") continue;
+            if (field.kind !== "date" || field.readOnly) continue;
             const input = form?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`);
             if (input?.validity.badInput) badInput.push(field.key);
         }
@@ -196,6 +201,75 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                     {error()}
                 </p>
             ) : null;
+        const drawCustom = () =>
+            props.renderCustom?.({
+                field,
+                get value() {
+                    return value();
+                },
+                change: (next: string) => props.draft.change(field.key, next),
+                id,
+                get describedBy() {
+                    return describedBy(field);
+                },
+                get invalid() {
+                    return Boolean(error());
+                },
+                label: field.label,
+                hint: field.hint,
+                hintId: `${id}-hint`,
+                errorId: `${id}-error`,
+                errorPrefix: undefined,
+                readOnly: Boolean(field.readOnly),
+                get error() {
+                    return error();
+                },
+            });
+        // This person may see the value but not change it: text, with no control.
+        if (field.readOnly) {
+            const custom = field.kind === "custom" || field.kind === "list";
+            return (
+                <div
+                    class="record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                    data-read-only=""
+                >
+                    {custom ? (
+                        drawCustom()
+                    ) : (
+                        <>
+                            <span
+                                class="record-editor-label"
+                                id={`${id}-label`}
+                            >
+                                {field.label}
+                            </span>
+                            {field.kind === "set" ? (
+                                <ul
+                                    class="record-editor-value"
+                                    id={id}
+                                    aria-labelledby={`${id}-label`}
+                                >
+                                    {chosenOptions(field, value()).map((option) => (
+                                        <li lang={option.lang}>{option.label}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <span
+                                    class="record-editor-value"
+                                    id={id}
+                                    aria-labelledby={`${id}-label ${id}`}
+                                >
+                                    {valueText(field, value())}
+                                </span>
+                            )}
+                            {hint}
+                        </>
+                    )}
+                </div>
+            );
+        }
         if (field.kind === "set") {
             return (
                 <fieldset
@@ -316,28 +390,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                         ))}
                     </select>
                 ) : (
-                    props.renderCustom?.({
-                        field,
-                        get value() {
-                            return value();
-                        },
-                        change: (next: string) => props.draft.change(field.key, next),
-                        id,
-                        get describedBy() {
-                            return describedBy(field);
-                        },
-                        get invalid() {
-                            return Boolean(error());
-                        },
-                        label: field.label,
-                        hint: field.hint,
-                        hintId: `${id}-hint`,
-                        errorId: `${id}-error`,
-                        errorPrefix: undefined,
-                        get error() {
-                            return error();
-                        },
-                    })
+                    drawCustom()
                 )}
             </div>
         );

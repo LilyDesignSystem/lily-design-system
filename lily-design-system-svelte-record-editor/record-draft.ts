@@ -103,6 +103,12 @@ export interface RecordField<K extends string> {
      */
     visibleWhen?: (draft: Readonly<Record<K, string>>) => boolean;
     /**
+     * Show the label and value as selectable text, with no control: this person may see the field but not change it. It is
+     * not validated or patched and ignores `change`, but the other fields' rules and validators still see its value. A
+     * `custom` or `list` field is drawn whole by its drawer, told `readOnly`. For a value nobody edits, use `fixed`.
+     */
+    readOnly?: boolean;
+    /**
      * A `text` or `paragraph` field shows a character count against `max`, measured as `measureText` measures (grapheme
      * clusters unless `unit` says otherwise), through the editor's `counter` snippet. It only counts: pair it with
      * `maxLength(max, message, options)` with the same options for the error, so the count and the error agree. Any other
@@ -135,7 +141,7 @@ export type RecordDraftResult<K extends string> =
 export interface RecordDraftSnapshot<K extends string> {
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
-    /** Keys whose draft value differs from the opening value, in field order; a hidden field is left out. */
+    /** Keys whose draft value differs from the opening value, in field order; hidden and read-only fields are left out. */
     readonly changed: readonly K[];
     /** Keys of the fields `visibleWhen` hides now, in field order: do not draw them. */
     readonly hidden: readonly K[];
@@ -170,7 +176,7 @@ export interface RecordDraft<K extends string> {
     /**
      * Shows errors the caller got back from a refused write (a server's field errors), keeping the draft as it is so
      * a retry sends the current values. Returns the first field in field order, for focus, or undefined for none.
-     * Throws on a key that is not a field, or is hidden: an error the person cannot see or fix is a defect.
+     * Throws on a key that is not a field, or is hidden or read-only: an error the person cannot see or fix is a defect.
      */
     reject(errors: Partial<Record<K, string>>): K | undefined;
     /**
@@ -202,6 +208,22 @@ function setEquals(a: string, b: string): boolean {
     const x = [...new Set(itemsOf(a))].sort();
     const y = [...new Set(itemsOf(b))].sort();
     return x.length === y.length && x.every((item, index) => item === y[index]);
+}
+
+/** A value as text, for a read-only field: a choice's label, a retired value by `unlistedLabel`, else the value. */
+export function valueText<K extends string>(field: RecordField<K>, value: string): string {
+    if (field.kind !== "choice") return value;
+    const chosen = field.options?.find((option) => option.value === value);
+    return chosen?.label ?? (value === "" ? "" : (field.unlistedLabel?.(value) ?? value));
+}
+
+/** The chosen options of a `set` field, in the options' order. */
+export function chosenOptions<K extends string>(
+    field: RecordField<K>,
+    value: string,
+): RecordChoice[] {
+    const items = itemsOf(value);
+    return (field.options ?? []).filter((option) => items.includes(option.value));
 }
 
 function trims<K extends string>(field: RecordField<K>): boolean {
@@ -293,7 +315,12 @@ export function createRecordDraft<K extends string>(
             errors: Object.freeze({ ...errors }),
             changed: Object.freeze(
                 fields
-                    .filter((field) => !hidden.has(field.key) && isChanged(field, draft[field.key]))
+                    .filter(
+                        (field) =>
+                            !field.readOnly &&
+                            !hidden.has(field.key) &&
+                            isChanged(field, draft[field.key]),
+                    )
                     .map((field) => field.key),
             ),
             hidden: Object.freeze([...hidden]),
@@ -324,17 +351,17 @@ export function createRecordDraft<K extends string>(
         },
         change(key, value) {
             const field = byKey.get(key);
-            if (!field || field.kind === "fixed" || draft[key] === value) return;
+            if (!field || field.kind === "fixed" || field.readOnly || draft[key] === value) return;
             draft = { ...draft, [key]: value };
             publish();
         },
         confirm(options = {}) {
             const bad = new Set<K>(options.badInput ?? []);
             const { seen: trimmed, hidden } = look();
-            const drawn = fields.filter((field) => !hidden.has(field.key));
+            const edited = fields.filter((field) => !field.readOnly && !hidden.has(field.key));
             const found: Partial<Record<K, string>> = {};
             let first: K | undefined;
-            for (const field of drawn) {
+            for (const field of edited) {
                 if (field.kind === "fixed") continue;
                 const value = trimmed[field.key];
                 let message: string | undefined;
@@ -367,7 +394,7 @@ export function createRecordDraft<K extends string>(
             if (first !== undefined) return { kind: "invalid", first, errors: { ...found } };
             const patch: Partial<Record<K, string>> = {};
             const base: Partial<Record<K, string>> = {};
-            for (const field of drawn) {
+            for (const field of edited) {
                 if (!isChanged(field, trimmed[field.key])) continue;
                 patch[field.key] = trimmed[field.key];
                 base[field.key] = baseline[field.key];
@@ -397,6 +424,8 @@ export function createRecordDraft<K extends string>(
                     throw new Error(
                         `createRecordDraft: reject names "${key}", which is hidden (visibleWhen)`,
                     );
+                if (byKey.get(key as K)!.readOnly)
+                    throw new Error(`createRecordDraft: reject names "${key}", which is read-only`);
             }
             errors = Object.fromEntries(
                 fields
@@ -449,7 +478,7 @@ export interface RecordEditorCustomField<K extends string> {
     errorId: string;
     /** The editor's `errorPrefix`, for an `ownLabel` field's error ("Error:", "Gwall:"). */
     errorPrefix: string | undefined;
-    /** The editor is read-only: draw the value as text, with no control (tasks.md P86-T6). */
+    /** The editor or this field is read-only: draw the label and value as text, with no control (tasks.md P86-T6). */
     readOnly?: boolean;
 }
 

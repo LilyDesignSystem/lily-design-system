@@ -50,7 +50,9 @@ import { NgTemplateOutlet } from "@angular/common";
 import { FieldAttributesDirective } from "./field-attributes.directive";
 import {
     itemsOf,
+    chosenOptions,
     valueOf,
+    valueText,
     type RecordDraft,
     type RecordDraftResult,
     type RecordDraftSnapshot,
@@ -76,7 +78,45 @@ let counter = 0;
       (submit)="onSubmit($event)"
     >
       @for (field of shown(); track field.key) {
-        @if (field.kind === "set") {
+        @if (field.readOnly) {
+          <!-- This person may see the value but not change it: text, with no control. -->
+          <div
+            class="record-editor-field"
+            [attr.data-key]="field.key"
+            [attr.data-kind]="field.kind"
+            data-read-only=""
+          >
+            @if (field.kind === "custom" || field.kind === "list") {
+              <ng-container
+                [ngTemplateOutlet]="custom() ?? null"
+                [ngTemplateOutletContext]="{ $implicit: customField(field) }"
+              />
+            } @else {
+              <span class="record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
+              @if (field.kind === "set") {
+                <ul
+                  class="record-editor-value"
+                  [id]="idOf(field.key)"
+                  [attr.aria-labelledby]="idOf(field.key) + '-label'"
+                >
+                  @for (option of chosenOptions(field, snap().draft[field.key]); track option.value) {
+                    <li [attr.lang]="option.lang">{{ option.label }}</li>
+                  }
+                </ul>
+              } @else {
+                <span
+                  class="record-editor-value"
+                  [id]="idOf(field.key)"
+                  [attr.aria-labelledby]="idOf(field.key) + '-label ' + idOf(field.key)"
+                  >{{ valueText(field, snap().draft[field.key]) }}</span
+                >
+              }
+              @if (field.hint) {
+                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+              }
+            }
+          </div>
+        } @else if (field.kind === "set") {
           <fieldset
             class="record-editor-field"
             [attr.data-key]="field.key"
@@ -277,6 +317,9 @@ export class RecordEditor<K extends string = string> implements OnInit {
             );
     }
 
+    protected readonly chosenOptions = chosenOptions;
+    protected readonly valueText = valueText;
+
     protected idOf(key: string): string {
         return `${this.uid}-${key}`;
     }
@@ -315,6 +358,7 @@ export class RecordEditor<K extends string = string> implements OnInit {
             hintId: `${this.idOf(field.key)}-hint`,
             errorId: `${this.idOf(field.key)}-error`,
             errorPrefix: undefined,
+            readOnly: Boolean(field.readOnly),
         };
     }
 
@@ -337,7 +381,10 @@ export class RecordEditor<K extends string = string> implements OnInit {
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void {
         const first = this.draft().fields.find(
-            (field) => field.kind !== "fixed" && !this.draft().hidden.includes(field.key),
+            (field) =>
+                field.kind !== "fixed" &&
+                !field.readOnly &&
+                !this.draft().hidden.includes(field.key),
         );
         if (first) this.focusField(first.key);
     }
@@ -346,7 +393,7 @@ export class RecordEditor<K extends string = string> implements OnInit {
         if (this.busy()) return;
         const badInput: K[] = [];
         for (const field of this.draft().fields) {
-            if (field.kind !== "date") continue;
+            if (field.kind !== "date" || field.readOnly) continue;
             const control = this.form().nativeElement.querySelector<HTMLInputElement>(
                 `#${CSS.escape(this.idOf(field.key))}`,
             );

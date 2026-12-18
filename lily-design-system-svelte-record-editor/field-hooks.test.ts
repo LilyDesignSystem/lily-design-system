@@ -127,4 +127,5 @@ test("every reference theme's Field rules match a record-editor field", () => {
                 expect(element[hook].matches(selector), `${name}: ${selector}`).toBe(true);
         }
     }
-});
+    // Two seconds alone, but it reads all 74 themes: over the default five on a busy machine.
+}, 30_000);

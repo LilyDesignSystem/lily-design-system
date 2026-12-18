@@ -519,3 +519,84 @@ describe("visibleWhen (tasks.md P86-T6)", () => {
         );
     });
 });
+
+describe("readOnly on one field (tasks.md P86-T6)", () => {
+    const locked: RecordField<"id" | "seen" | "status" | "langs" | "notes">[] = [
+        {
+            key: "id",
+            kind: "text",
+            label: "Identifier",
+            hint: "Given by the clinic",
+            readOnly: true,
+        },
+        { key: "seen", kind: "date", label: "Last seen", readOnly: true },
+        {
+            key: "status",
+            kind: "choice",
+            label: "Status",
+            readOnly: true,
+            options: [{ value: "open", label: "Open" }],
+            unlistedLabel: (value) => `Retired: ${value}`,
+        },
+        {
+            key: "langs",
+            kind: "set",
+            label: "Languages",
+            readOnly: true,
+            options: [
+                { value: "cy", label: "Cymraeg", lang: "cy" },
+                { value: "en", label: "English", lang: "en" },
+            ],
+        },
+        { key: "notes", kind: "paragraph", label: "Notes" },
+    ];
+    const saved = { id: "A1", seen: "2026-12-01", status: "paused", langs: "cy" };
+
+    test("shows the value as text named by its label, between fields that are still edited", async () => {
+        const draft = createRecordDraft(locked, saved);
+        const done = vi.fn();
+        const { component } = render(RecordEditor, {
+            props: {
+                draft: loose(draft),
+                label: "Edit",
+                confirmLabel: "Done",
+                cancelLabel: "Cancel",
+                onconfirm: done,
+            },
+        });
+        const field = (key: string) => document.querySelector<HTMLElement>(`[data-key="${key}"]`)!;
+        const value = (key: string) =>
+            field(key).querySelector<HTMLElement>(".record-editor-value")!;
+        expect(document.querySelectorAll("input, select")).toHaveLength(0);
+        expect(document.querySelectorAll("textarea")).toHaveLength(1);
+        expect(field("id").hasAttribute("data-read-only")).toBe(true);
+        expect(field("notes").hasAttribute("data-read-only")).toBe(false);
+        expect(value("id").textContent).toBe("A1");
+        expect(value("id").getAttribute("aria-labelledby")).toBe(
+            `${value("id").id}-label ${value("id").id}`,
+        );
+        expect(document.getElementById(`${value("id").id}-label`)!.textContent).toBe("Identifier");
+        expect(document.getElementById(`${value("id").id}-hint`)!.textContent!.trim()).toBe(
+            "Given by the clinic",
+        );
+        expect(value("seen").textContent).toBe("2026-12-01");
+        expect(value("status").textContent).toBe("Retired: paused");
+        const items = [...value("langs").querySelectorAll("li")];
+        expect(items.map((item) => [item.textContent, item.lang])).toEqual([["Cymraeg", "cy"]]);
+        // A read-only date has no control to ask about unreadable input.
+        draft.change("notes", "Seen");
+        flushSync();
+        document
+            .querySelector("form")!
+            .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        expect(done).toHaveBeenCalledWith({
+            kind: "done",
+            patch: { notes: "Seen" },
+            base: { notes: "" },
+        });
+        component.focusFirst();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(document.querySelector("textarea")),
+        );
+    });
+});

@@ -51,6 +51,9 @@ Every type a public prop or callback uses is exported. Props and examples: the p
    is hidden too: a rule depends on earlier fields. Validators see a hidden field as `""` as well. A saved value of a hidden
    field is not in the patch, so it stays as it is: an application whose rule should clear it does so itself.
    `draft.hidden` lists the hidden keys, for a caller that draws the fields.
+   `readOnly` on a field shows its label and value as text (`record-editor-value`, `data-read-only` on the field) with no
+   control (P86-T6). It is not validated or patched, is not in `changed`, ignores `change`, and `reject` throws on it; rules
+   and validators see its value. A `custom` or `list` one is drawn whole by its drawer, told `readOnly`.
 4. **Equality by kind.** `text` after trimming, `set` ignoring order and duplicates, `list` by items in order,
    otherwise exact; a field's `equals` overrides.
 
@@ -182,12 +185,10 @@ Each item names its task; each is additive, so v1 code keeps working.
    bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
 4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps
    its draft and errors and expands to reveal its first invalid field.
-5. **`readOnly` on one field.** A read-only field keeps its draft, is not validated and is not patched. A modal read-only view needs the consumer's close label. Already in
-   v1 (P86-T6, 2026-12-17): `readOnly` on the whole editor, which renders each field's label and value as selectable
-   text (`record-editor-value`, a set as a list, a choice by its option's label), with no controls, errors, counts or
-   actions, `data-read-only` on the form, and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1
-   too (rule 3, 2026-12-18, all six). Left: a read-only single field, which changes what `confirm()` validates and patches in
-   the shared draft, so all six ports at once.
+5. **Read-only.** In v1 (P86-T6): `readOnly` on one field in all six ports (rule 3, 2026-12-18), and on the whole editor in
+   Svelte (2026-12-17), which shows every field that way with no errors, counts or actions, `data-read-only` on the form,
+   and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1 too (rule 3, 2026-12-18, all
+   six). Left: the whole-editor `readOnly` in the other five ports. A modal read-only view needs the consumer's close label.
 6. **Record validators.** A validator on the whole draft that can name a field or the form, run after the field
    validators.
 7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's

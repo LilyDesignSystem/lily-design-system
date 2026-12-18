@@ -49,7 +49,9 @@
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
     import {
         itemsOf,
+        chosenOptions,
         valueOf,
+        valueText,
         resolveAttributes,
         type RecordDraft,
         type RecordDraftSnapshot,
@@ -145,7 +147,7 @@
             );
         const uncounted = readOnly
             ? undefined
-            : draft.fields.find((field) => field.characterCount && !counter);
+            : draft.fields.find((field) => field.characterCount && !field.readOnly && !counter);
         if (uncounted)
             throw new Error(
                 `RecordEditor: field "${uncounted.key}" has characterCount and no counter snippet draws it`,
@@ -217,12 +219,8 @@
         hintId: `${idOf(field.key)}-hint`,
         errorId: `${idOf(field.key)}-error`,
         errorPrefix,
-        readOnly,
+        readOnly: readOnly || Boolean(field.readOnly),
     });
-    // A choice's value as its option's label; a retired value by unlistedLabel, else as it is.
-    const choiceLabel = (field: RecordField<K>, value: string) =>
-        field.options?.find((option) => option.value === value)?.label ??
-        (value === "" ? "" : (field.unlistedLabel?.(value) ?? value));
 
     // An attribute given as a function is read again when its control takes focus: a date's `max` left open over
     // midnight becomes the new today before the person picks.
@@ -256,7 +254,8 @@
     /** Moves focus to the first shown field that is not fixed, as after "Add and start another". */
     export function focusFirst() {
         const first = draft.fields.find(
-            (field) => field.kind !== "fixed" && !draft.hidden.includes(field.key),
+            (field) =>
+                field.kind !== "fixed" && !field.readOnly && !draft.hidden.includes(field.key),
         );
         if (first) void focusField(first.key);
     }
@@ -274,7 +273,7 @@
         if (typeof intent !== "string") intent = undefined;
         const badInput: K[] = [];
         for (const field of draft.fields) {
-            if (field.kind !== "date") continue;
+            if (field.kind !== "date" || field.readOnly) continue;
             const input = form?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`);
             if (input?.validity.badInput) badInput.push(field.key);
         }
@@ -425,11 +424,12 @@
             {@const id = idOf(field.key)}
             {@const value = snap.draft[field.key]}
             {@const error = snap.errors[field.key]}
-            {#if readOnly}
+            {#if readOnly || field.readOnly}
                 <div
                     class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
+                    data-read-only={field.readOnly ? "" : undefined}
                 >
                     {#if (field.kind === "custom" || field.kind === "list") && custom}
                         {@render custom(customField(field))}
@@ -444,7 +444,7 @@
                                 {id}
                                 aria-labelledby={`${id}-label`}
                             >
-                                {#each (field.options ?? []).filter( (option) => itemsOf(value).includes(option.value) ) as option (option.value)}
+                                {#each chosenOptions(field, value) as option (option.value)}
                                     <li lang={option.lang}>{option.label}</li>
                                 {/each}
                             </ul>
@@ -453,7 +453,7 @@
                                 class="record-editor-value"
                                 {id}
                                 aria-labelledby={`${id}-label ${id}`}
-                                >{field.kind === "choice" ? choiceLabel(field, value) : value}</span
+                                >{valueText(field, value)}</span
                             >
                         {/if}
                         {#if field.hint}<p
