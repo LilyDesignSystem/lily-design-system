@@ -239,7 +239,7 @@ special case. The answers are the browser's ICU data.
 - Every key and step button stops on `min` or `max`; none goes past it. A step button that can go no further is `aria-disabled`, so it
   keeps focus. `messages.rangeLimit(limit, date)` is shown and announced inside the dialog.
 - `today` (ISO) replaces the device's date for the marked day, the opening month and the shortcuts.
-- `messages.month` and `messages.year` each add a native select, in the picker's calendar and within `min` and `max` (P97-T6; Svelte, React, Vue and Solid so far).
+- `messages.month` and `messages.year` each add a native select, in the picker's calendar and within `min` and `max` (P97-T6; Svelte, React, Vue, Solid and Angular so far).
 - Below 40rem the themes stack the dialog's header, in its own order, so the dialog is no wider than its day grid (318px with 44px
   targets), and centre the dialog on the page, just under its field, so it is wholly in view wherever the field sits (P97-T9).
   It is placed from the nearest positioned ancestor, so a picker inside a narrow positioned box can still be cut off.

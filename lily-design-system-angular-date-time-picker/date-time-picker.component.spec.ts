@@ -1692,3 +1692,245 @@ describe("P72-T7", () => {
         expect(parseDateTimeInput("2026-12-07 13:00 PM", "en-US")).toBeNull();
     });
 });
+
+describe("P97: limits, today, weekday and week numbers", () => {
+    const LIMITED = {
+        ...LABELS,
+        rangeLimit: (limit: string, date: string) => `${limit} ${date}`,
+    };
+    // The fixture of the test in hand, so that each clause below reads the same as in the other catalogs.
+    let current: ComponentFixture<DateTimePicker>;
+    const build = ({ onChange, ...inputs }: Record<string, unknown>) => {
+        const fixture = mount(inputs);
+        current = fixture;
+        if (onChange) fixture.componentInstance.change.subscribe(onChange as (v: string) => void);
+        return { unmount: () => fixture.destroy() };
+    };
+    const settled = async () => {
+        current.detectChanges();
+        await flush();
+        current.detectChanges();
+    };
+    const openPicker = () => clickSettled(current, trigger(current));
+    const shortcut = (text: string) =>
+        [...dialog(current).querySelectorAll("button")].find(
+            (b) => b.textContent?.trim() === text,
+        )!;
+    const key = async (name: string, init = {}) => {
+        document.activeElement?.dispatchEvent(
+            new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...init }),
+        );
+        await settled();
+    };
+    const step = (name: string) =>
+        document.querySelector(`.date-time-picker-${name}`) as HTMLButtonElement;
+    const limit = () => document.querySelector(".date-time-picker-limit")?.textContent?.trim();
+    const focused = () => (document.activeElement as HTMLElement).dataset.date;
+
+    test("§7.99 a key past max or min lands on the limit, says so, and the next key still moves", async () => {
+        build({
+            value: "2026-03-18",
+            min: "2026-03-10",
+            max: "2026-03-25",
+            labels: LIMITED,
+        });
+        await openPicker();
+        expect(limit()).toBe("");
+        for (const [name, init] of [
+            ["PageDown", {}],
+            ["PageDown", { shiftKey: true }],
+        ] as const) {
+            await key(name, init);
+            expect([focused(), periodText(current), limit()]).toEqual([
+                "2026-03-25",
+                "March 2026",
+                "max 2026-03-25",
+            ]);
+            await key("ArrowLeft");
+            expect([focused(), limit()]).toEqual(["2026-03-24", ""]);
+        }
+        await key("PageUp");
+        expect([focused(), limit()]).toEqual(["2026-03-10", "min 2026-03-10"]);
+        await key("ArrowUp");
+        expect(focused()).toBe("2026-03-10");
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-11");
+    });
+
+    test("§7.99 a value outside the limits does not strand the keyboard", async () => {
+        build({ value: "2025-01-05", min: "2026-03-10" });
+        await openPicker();
+        expect(focused()).toBe("2025-01-05");
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-10");
+    });
+
+    test("§7.100 a step button at its limit is aria-disabled, keeps focus and does not move", async () => {
+        build({
+            value: "2026-03-18",
+            min: "2026-02-10",
+            max: "2026-03-25",
+            labels: LIMITED,
+        });
+        await openPicker();
+        for (const name of ["next-month", "next-year"])
+            expect(step(name).getAttribute("aria-disabled"), name).toBe("true");
+        for (const name of ["previous-month", "previous-year", "next-day", "previous-day"])
+            expect(step(name).getAttribute("aria-disabled"), name).toBeNull();
+        step("next-month").focus();
+        step("next-month").click();
+        await settled();
+        expect(document.activeElement).toBe(step("next-month"));
+        expect(step("next-month").disabled).toBe(false);
+        expect([periodText(current), cursorDate(current), limit()]).toEqual([
+            "March 2026",
+            "2026-03-18",
+            "max 2026-03-25",
+        ]);
+        // A year back goes as far as the first allowed date, and no further.
+        step("previous-year").focus();
+        step("previous-year").click();
+        await settled();
+        expect([periodText(current), cursorDate(current)]).toEqual(["February 2026", "2026-02-10"]);
+        expect(step("previous-day").getAttribute("aria-disabled")).toBe("true");
+    });
+
+    test("§7.99 the limits hold in another calendar", async () => {
+        build({ value: "2026-03-18", max: "2026-03-25", calendar: "persian" });
+        await openPicker();
+        await key("PageDown");
+        expect(focused()).toBe("2026-03-25");
+        await key("ArrowLeft");
+        expect(focused()).toBe("2026-03-24");
+    });
+
+    test("§7.101 today is the consumer's: the marked day, the opening month and the shortcuts", async () => {
+        const onChange = vi.fn();
+        build({
+            today: "2026-04-02",
+            shortcuts: [{ id: "tomorrow", label: "Tomorrow", days: 1 }],
+            onChange,
+        });
+        await openPicker();
+        expect(periodText(current)).toBe("April 2026");
+        expect(day(current, "2026-04-02").getAttribute("aria-current")).toBe("date");
+        expect(document.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
+        shortcut("Tomorrow").click();
+        await settled();
+        expect(onChange).toHaveBeenCalledWith("2026-04-03");
+    });
+
+    test("§7.102 firstDayOfWeek takes 7 for Sunday, as ISO 8601 does, as well as 0", async () => {
+        const first = async (firstDayOfWeek: number) => {
+            const wrapper = build({ value: "2026-03-18", firstDayOfWeek });
+            await openPicker();
+            const dates = days(current).map((d) => d.dataset.date);
+            const heading = document
+                .querySelector(".date-time-picker-weekday")
+                ?.getAttribute("abbr");
+            await key("Home");
+            const home = focused();
+            wrapper.unmount();
+            return { dates, heading, home };
+        };
+        const seven = await first(7);
+        expect(seven).toEqual(await first(0));
+        expect([seven.heading, seven.home]).toEqual(["Sunday", "2026-03-15"]);
+    });
+
+    test("§7.103 a week number is named by the consumer, and the row's Thursday decides it", async () => {
+        for (const firstDayOfWeek of [0, 1, 6]) {
+            const wrapper = build({
+                value: "2026-01-07",
+                firstDayOfWeek,
+                showWeekNumbers: true,
+                labels: { ...LABELS, week: "Wk", weekNumber: (n: number) => `Week ${n}` },
+            });
+            await openPicker();
+            const row = day(current, "2026-01-08").closest("tr") as HTMLElement;
+            const header = row.querySelector(".date-time-picker-week") as HTMLElement;
+            expect([header.textContent?.trim(), header.getAttribute("aria-label")]).toEqual([
+                "2",
+                "Week 2",
+            ]);
+            wrapper.unmount();
+        }
+    });
+
+    const JUMP = { ...LIMITED, month: "Month", year: "Year" };
+    const select = (name: string) => {
+        const label = [...dialog(current).querySelectorAll("label")].find(
+            (l) => l.textContent?.trim() === name,
+        );
+        if (!label) throw new Error(`no label ${name}`);
+        return document.getElementById(label.htmlFor) as HTMLSelectElement;
+    };
+    const change = (el: HTMLSelectElement, value: string) => {
+        el.value = value;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const options = (name: string) => [...select(name).options].map((o) => o.text);
+    const choose = async (name: string, text: string) => {
+        const value = [...select(name).options].find((o) => o.text === text)!.value;
+        change(select(name), value);
+        await settled();
+    };
+
+    test("§7.104 the month and year selects are opt-in, show the month on screen and go straight to another", async () => {
+        const wrapper = build({ value: "2026-03-31" });
+        await openPicker();
+        expect(document.querySelector(".date-time-picker-month-year")).toBeNull();
+        wrapper.unmount();
+
+        const onChange = vi.fn();
+        build({ value: "2026-03-31", labels: JUMP, onChange });
+        await openPicker();
+        expect(options("Month")).toHaveLength(12);
+        expect(options("Year")).toHaveLength(201);
+        expect(select("Month").selectedOptions[0].text).toBe("March");
+        expect(select("Year").selectedOptions[0].text).toBe("2026");
+        select("Year").focus();
+        await choose("Year", "1954");
+        await choose("Month", "February");
+        expect([periodText(current), cursorDate(current)]).toEqual(["February 1954", "1954-02-28"]);
+        expect(document.activeElement).toBe(select("Year"));
+        expect(select("Year").selectedOptions[0].text).toBe("1954");
+        // The step buttons and the selects agree, and nothing is chosen until a day is.
+        step("previous-month").click();
+        await settled();
+        expect(select("Month").selectedOptions[0].text).toBe("January");
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.105 the selects stay within min and max", async () => {
+        build({
+            value: "2025-06-20",
+            min: "2024-11-10",
+            max: "2026-03-25",
+            labels: JUMP,
+        });
+        await openPicker();
+        expect(options("Year")).toEqual(["2024", "2025", "2026"]);
+        // June is past the last day in 2026, so the limit is where it lands, and the limit is said.
+        await choose("Year", "2026");
+        expect([periodText(current), cursorDate(current), limit()]).toEqual([
+            "March 2026",
+            "2026-03-25",
+            "max 2026-03-25",
+        ]);
+        const open2026 = [...select("Month").options].filter((o) => !o.disabled);
+        expect(open2026.map((o) => o.text)).toEqual(["January", "February", "March"]);
+    });
+
+    test("§7.106 the selects follow the picker's calendar, and a leap month finds its place", async () => {
+        build({ value: "2024-02-15", calendar: "hebrew", labels: JUMP });
+        await openPicker();
+        // 5784 has thirteen months. Adar I has no namesake in 5785, so its place is used.
+        expect(options("Month")).toHaveLength(13);
+        expect(select("Month").selectedOptions[0].text).toBe("Adar I");
+        change(select("Year"), select("Year").options[select("Year").selectedIndex + 1].value);
+        await settled();
+        expect(options("Month")).toHaveLength(12);
+        expect(select("Month").selectedOptions[0].text).toBe("Adar");
+    });
+});
