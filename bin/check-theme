@@ -184,6 +184,14 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      40rem) exempts `:not([data-variant])`, so an action beside a field, such
      as Today beside a date, keeps its width with data-variant="secondary".
 
+ 34. A rule names no fixed side (tasks.md P95-T12). border-left, padding-right,
+     margin-left, a corner such as border-top-left-radius, and a padding,
+     margin or radius shorthand whose left and right differ stay where they
+     are in a right-to-left page; their logical forms mirror. A background
+     placed from the right edge (a select's arrow) or drawn "to right" (a
+     slider's fill) has no logical form, so a twin rule with :dir(rtl)
+     mirrors it. browser-tests/rtl-mirror-themed.browser.ts checks the result.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -1188,6 +1196,25 @@ def main() -> int:
                 continue
             if re.search(r"(?<![\w-])(?:width|inline-size)\s*:\s*100%", m.group(2)) and ":not([data-variant])" not in selector:
                 errors.append(f"{base}: `{selector[:80]}` makes every form button full width; exempt [data-variant] so a secondary action can opt out (rule 33)")
+
+        # 34. no fixed side, so the theme mirrors right-to-left (tasks.md P95-T12)
+        for m in re.finditer(r"([^{};]+)\{([^{}]*)\}", css):
+            selector = " ".join(m.group(1).split())
+            for d in re.finditer(r"(?<![\w-])([a-z-]+)\s*:\s*([^;]+)", m.group(2)):
+                prop, value = d.group(1), " ".join(d.group(2).split())
+                parts = re.findall(r"(?:[^\s()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", value)
+                physical = re.fullmatch(r"(?:border|margin|padding)-(?:left|right)(?:-\w+)?|border-(?:top|bottom)-(?:left|right)-radius", prop)
+                uneven = len(parts) == 4 and (
+                    (prop in ("padding", "margin", "border-width") and parts[1] != parts[3])
+                    or (prop == "border-radius" and (parts[0] != parts[1] or parts[2] != parts[3]))
+                )
+                if physical or uneven:
+                    errors.append(f"{base}: `{selector[:80]}` sets {prop}: {value[:60]}, a fixed side that does not mirror right-to-left; use the logical property (rule 34)")
+                one_sided = (prop == "background-position" and "calc(100% -" in value) or (
+                    prop.startswith("background") and "to right" in value
+                )
+                if one_sided and f"{selector}:where(:dir(rtl))" not in " ".join(css.split()):
+                    errors.append(f"{base}: `{selector[:80]}` draws its background from one side and has no :where(:dir(rtl)) twin (rule 34)")
 
         # 26. a hover that skips :disabled skips [aria-disabled="true"] too
         for m in re.finditer(r"([^{};]*)\{", css):

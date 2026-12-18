@@ -592,6 +592,15 @@ Lily™ and Lily Design System™ are trademarks.
   fill, the link colour underlined, a 24px target and the theme's focus ring colour.
 - **Clinical value floor.** See [responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40).
 
+## Right-to-left (2026-12-18, tasks.md P95-T12)
+
+A theme names no fixed side, so a right-to-left page is the mirror of a left-to-right one with no second stylesheet. `bin/check-theme`
+rule 34 fails `border-left`, `padding-right`, `margin-left`, a corner such as `border-top-left-radius`, and a four-value `padding`,
+`margin`, `border-width` or `border-radius` whose left and right differ. A background has no logical side, so one placed from the
+right edge (the arrow of a select) or drawn `to right` (the fill of `slider`) needs a twin rule, the same selector with
+`:where(:dir(rtl))`. `browser-tests/rtl-mirror-themed.browser.ts` reads the same markup in both directions in every theme, in Chromium,
+Firefox and WebKit, and loads an Arabic page 320px wide in every theme, which may not scroll sideways.
+
 ## Split theme entries and the Record Editor stylesheet (2026-12-17, tasks.md P96-T3, P96-T10)
 
 From the Roadmaps tracker ("How to deliver smaller theme imports", "Cost of adopting theme styles", "Record Editor fields",

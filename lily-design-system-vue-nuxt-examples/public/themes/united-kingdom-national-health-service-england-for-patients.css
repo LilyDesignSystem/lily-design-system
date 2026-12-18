@@ -566,15 +566,21 @@
         background-color: var(--lily-surface);
         color: var(--lily-text);
         border: var(--border) solid var(--lily-border-strong);
-        border-right: 0; /* drop the seam where input meets button */
-        border-radius: var(--lily-radius-md) 0 0 var(--lily-radius-md);
+        border-inline-end: 0; /* drop the seam where input meets button */
+        border-start-start-radius: var(--lily-radius-md);
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+        border-end-start-radius: var(--lily-radius-md);
     }
     :where(.password-input-or-text-input-div > button) {
         padding: 0 0.75rem;
         background-color: var(--lily-surface-alt);
         color: var(--lily-text);
         border: var(--border) solid var(--lily-border-strong);
-        border-radius: 0 var(--lily-radius-md) var(--lily-radius-md) 0;
+        border-start-start-radius: 0;
+        border-start-end-radius: var(--lily-radius-md);
+        border-end-end-radius: var(--lily-radius-md);
+        border-end-start-radius: 0;
         cursor: pointer;
     }
 
@@ -589,16 +595,16 @@
     }
     :where(.input-group > *) {
         border-radius: 0;
-        margin-left: calc(-1 * var(--border));
+        margin-inline-start: calc(-1 * var(--border));
     }
     :where(.input-group > *:first-child) {
-        border-top-left-radius: var(--lily-radius-md);
-        border-bottom-left-radius: var(--lily-radius-md);
-        margin-left: 0;
+        border-start-start-radius: var(--lily-radius-md);
+        border-end-start-radius: var(--lily-radius-md);
+        margin-inline-start: 0;
     }
     :where(.input-group > *:last-child) {
-        border-top-right-radius: var(--lily-radius-md);
-        border-bottom-right-radius: var(--lily-radius-md);
+        border-start-end-radius: var(--lily-radius-md);
+        border-end-end-radius: var(--lily-radius-md);
     }
 
     /* Masked input — monospaced font + slight letter-spacing so the mask
@@ -1138,7 +1144,7 @@
     :where(.timeline-list-item) {
         position: relative;
         padding-inline-start: 1.5rem;
-        border-left: var(--border) solid var(--lily-border-strong);
+        border-inline-start: var(--border) solid var(--lily-border-strong);
         margin-inline-start: 0.5rem;
     }
     :where(.timeline-list-item)::before {
@@ -1522,15 +1528,15 @@
        data-type the component renders. Pattern adapted from the NHS care-card guidance. */
     :where(.care-card[data-type="urgent"]) {
         border-color: var(--color-error);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
     :where(.care-card[data-type="non-urgent"]) {
         border-color: var(--color-info);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
     :where(.care-card[data-type="immediate"]) {
         border-color: var(--color-primary);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
 
     /* ==========================================================================
@@ -2396,7 +2402,8 @@
     :where(select.theme-select, .select, .select-with-extras, .tree-select) {
         width: 100%;
         min-height: 2.5rem;
-        padding: 0.5rem 2rem 0.5rem 0.75rem; /* extra right padding for caret */
+        padding-block: 0.5rem;
+        padding-inline: 0.75rem 2rem; /* extra right padding for caret */
         font: inherit;
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -2411,6 +2418,12 @@
             calc(100% - 0.7rem) 1.1rem;
         background-size: 0.4rem 0.4rem;
         background-repeat: no-repeat;
+    }
+    /* A background has no logical side: the arrow moves to the left in a right-to-left page. */
+    :where(select.theme-select, .select, .select-with-extras, .tree-select):where(:dir(rtl)) {
+        background-position:
+            0.7rem 1.1rem,
+            1.1rem 1.1rem;
     }
     /* Options inherit the select colours so the dropdown matches the input. */
     :where(.option, .theme-select-option) {
@@ -3146,7 +3159,8 @@
     }
     :where(.record-editor-select) {
         min-height: 2.5rem;
-        padding: 0.5rem 2rem 0.5rem 0.75rem;
+        padding-block: 0.5rem;
+        padding-inline: 0.75rem 2rem;
         font: inherit;
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -3157,6 +3171,12 @@
         background-position: calc(100% - 1.1rem) 1.1rem, calc(100% - 0.7rem) 1.1rem;
         background-size: 0.4rem 0.4rem;
         background-repeat: no-repeat;
+    }
+    /* A background has no logical side: the arrow moves to the left in a right-to-left page. */
+    :where(.record-editor-select):where(:dir(rtl)) {
+        background-position:
+            0.7rem 1.1rem,
+            1.1rem 1.1rem;
     }
     @media (hover: hover) {
         :where(.record-editor-select, .record-editor-textarea):hover:not(:disabled):not([aria-disabled="true"]) {
@@ -4345,6 +4365,13 @@
             var(--lily-surface-sunken) 0
         );
         border-radius: 999px;
+    }
+    :where(.slider):where(:dir(rtl)) {
+        background: linear-gradient(
+            to left,
+            var(--color-primary) calc(var(--slider-value, 50) * 1%),
+            var(--lily-surface-sunken) 0
+        );
     }
 
     /* Timer — fixed-width digits so the display doesn't jiggle as it ticks. */

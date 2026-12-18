@@ -16,7 +16,7 @@ It does **not** cover: the headless markup rules (see [headless](../headless/ind
 - **Intrinsic sizing before breakpoints.** `minmax()`, `min()`, `clamp()`, `flex-wrap` and `repeat(auto-fit, …)` first; a breakpoint only where the layout changes in kind.
 - **`rem` breakpoints.** The 65 themes use `48rem` (Tailwind's `md`), so they follow the viewer's font size. `px` breakpoints are not used.
 - **Container queries for components, viewport queries for page shells.** Done in the themes (P15-T2): the three grail-layout regions are containers; `card` is not, because inline-size containment collapses it in a shrink-to-fit parent. A component outside a grail region has no container and keeps its wide layout.
-- **Logical properties** so right-to-left needs no second stylesheet.
+- **Logical properties** so right-to-left needs no second stylesheet; `bin/check-theme` rule 34 keeps the themes to them ([spec/theme](../theme/index.md#right-to-left-2026-12-18-tasksmd-p95-t12)).
 - **No `100vw` widths** on `body` or full-width blocks.
 - **Reflow (WCAG 1.4.10) and resize (1.4.4).** No horizontal page scroll at 320 CSS pixels; usable at 400% zoom. Wide content scrolls inside its own labelled, focusable region.
 - **The author never sets text below `1rem`; a reader may choose smaller.** Fluid values are for spacing only. Smaller text is a person's own choice through the text-size picker, kept per person and never the default, and clinical values keep a `0.75rem` floor: see [User-chosen small text](#user-chosen-small-text-2026-12-17-tasksmd-p96-t40).

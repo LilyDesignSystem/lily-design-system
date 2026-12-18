@@ -4791,11 +4791,14 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       needs for 4.5:1, never colour-only meaning.
 - [ ] P95-T9 Native-speaker review of the six official UN languages' label packs (`ar-001`, `zh-001`, `fr-001`,
       `ru-001`, `es-001`; `en-001` is reviewed).
-- [ ] P95-T10 Check that `locale-picker` shows each language's endonym with `lang` on its option in all catalogs (WCAG
+- [x] (checked 2026-12-18: all nine catalogs set `lang` only when the text is the language's own name, never on a consumer's label;
+      nothing to fix) P95-T10 Check that `locale-picker` shows each language's endonym with `lang` on its option in all catalogs (WCAG
       3.1.2); fix where it does not.
 - [ ] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
       link pattern).
-- [ ] P95-T12 One Arabic `dir="rtl"` page in the responsive sweep, loaded in every theme.
+- [x] (done 2026-12-18 as `browser-tests/rtl-mirror-themed.browser.ts`; it found the select arrow, joined fields, care card, timeline,
+      slider and NHS Wales details and inset text drawn on fixed sides in the 74 themes, fixed, and kept by `bin/check-theme` rule 34)
+      P95-T12 One Arabic `dir="rtl"` page in the responsive sweep, loaded in every theme.
 - [ ] P95-T13 A maintainer reads https://www.un.org/styleguide/ and https://www.un.org/en/webguidelines/design.shtml in a
       browser (both refused automated reading) and re-baselines `united-nations` if UN blue or the rules differ.
 - [ ] P95-T14 Editor-family themes, by evidence: One Dark, Catppuccin (Latte, Mocha), Tokyo Night, Solarized (light,
@@ -5023,6 +5026,9 @@ only when two applications write the same code.
       `recipes/step-list/form-steps.html` records it; see P96-T70).
 - [x] P96-T57 (done 2026-12-17: current counts read 674, or 639 for Web Components, with dated counts kept; `page-feedback` described; the compare date left as 28 October 2026, since nothing was re-read) Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
       index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
+- [ ] P96-T72 The wheel picker's notched-wheel browser test reported two choices once in Firefox on a heavily loaded machine
+      (2026-12-18), then passed five reruns. Find out whether notches that arrive far apart can report a choice in between for a
+      person too, or only in the test, and make the test independent of the machine's speed.
 - [ ] P96-T58 Framework form contracts beyond Angular (from P96-T47): check Vue's `v-model` on every value-holding
       component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
       `formDisabledCallback`, `formResetCallback`); Blazor `EditForm` with `@bind-Value` and `ValueExpression`
