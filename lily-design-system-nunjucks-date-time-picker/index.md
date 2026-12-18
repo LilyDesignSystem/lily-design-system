@@ -109,32 +109,33 @@ Full rationale: [spec/index.md §3.4](./spec/index.md).
 
 ### Macro parameters
 
-| Key                                  | Type                         | Required | Default                              | Purpose                                                                                      |
-| ------------------------------------ | ---------------------------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `label`                              | string                       | yes      | —                                    | Names both the trigger and the dialog.                                                       |
-| `labels`                             | object                       | yes      | —                                    | Every other user-facing string — see below.                                                  |
-| `mode`                               | `"date"｜"time"｜"datetime"` | no       | `"date"`                             | What to collect.                                                                             |
-| `value`                              | string                       | no       | `""`                                 | Initial ISO value, rendered raw (unformatted) until hydration.                               |
-| `locale`                             | string                       | no       | —                                    | BCP 47 tag.                                                                                  |
-| `min` / `max`                        | string                       | no       | —                                    | Inclusive ISO date bounds.                                                                   |
-| `disabledDates`                      | array                        | no       | `[]`                                 | ISO date strings. See the deviations above.                                                  |
-| `firstDayOfWeek`                     | number                       | no       | from `locale`                        | 0 = Sunday … 6 = Saturday.                                                                   |
-| `minuteStep`                         | number                       | no       | `1`                                  | Granularity of the minute select.                                                            |
-| `hour12`                             | boolean                      | no       | resolved from `locale` (client)      | 12-hour clock.                                                                               |
-| `showWeekNumbers`                    | boolean                      | no       | `false`                              | ISO-8601 week column. ISO 8601 only; see Known limitations.                                  |
-| `shortcuts`                          | array                        | no       | `[]`                                 | `{id, label, days?, months?, date?}`.                                                        |
-| `confirmOnSelect`                    | boolean                      | no       | `mode === "date"`                    | Commit and close on day click.                                                               |
-| `name`                               | string                       | no       | `"date-time"`                        | `name` of the hidden input; also drives ids.                                                 |
-| `timeZone`                           | string                       | no       | `""`                                 | Initial selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. |
-| `timeZones`                          | array                        | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select (init opt).                                                      |
-| `timeZoneLabels`                     | object                       | no       | `{}`                                 | Display text per zone id (init opt).                                                         |
-| `id`                                 | string                       | no       | `date-time-picker-{name}`            | Id prefix.                                                                                   |
-| `inputId`                            | string                       | no       | `{id}-input`                         | Field id, for a consumer `<label for>`.                                                      |
-| `describedBy`                        | string                       | no       | —                                    | Forwarded as `aria-describedby`.                                                             |
-| `placeholder`                        | string                       | no       | —                                    |                                                                                              |
-| `disabled` / `readonly` / `required` | boolean                      | no       | `false`                              |                                                                                              |
-| `classes`                            | string                       | no       | —                                    | Extra CSS classes on the root.                                                               |
-| `attributes`                         | object                       | no       | —                                    | Extra HTML attributes spread onto the root.                                                  |
+| Key                                  | Type                         | Required | Default                              | Purpose                                                                                                                                |
+| ------------------------------------ | ---------------------------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`                              | string                       | yes      | —                                    | Names both the trigger and the dialog.                                                                                                 |
+| `labels`                             | object                       | yes      | —                                    | Every other user-facing string — see below.                                                                                            |
+| `mode`                               | `"date"｜"time"｜"datetime"` | no       | `"date"`                             | What to collect.                                                                                                                       |
+| `value`                              | string                       | no       | `""`                                 | Initial ISO value, rendered raw (unformatted) until hydration.                                                                         |
+| `locale`                             | string                       | no       | —                                    | BCP 47 tag.                                                                                                                            |
+| `min` / `max`                        | string                       | no       | —                                    | Inclusive ISO date bounds.                                                                                                             |
+| `disabledDates`                      | array                        | no       | `[]`                                 | ISO date strings. See the deviations above.                                                                                            |
+| `today`                              | string                       | no       | the device's date                    | Today's ISO date, when the service's own can differ: the marked day, the month an empty picker opens on and the base of the shortcuts. |
+| `firstDayOfWeek`                     | number                       | no       | from `locale`                        | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.                                                                                            |
+| `minuteStep`                         | number                       | no       | `1`                                  | Granularity of the minute select.                                                                                                      |
+| `hour12`                             | boolean                      | no       | resolved from `locale` (client)      | 12-hour clock.                                                                                                                         |
+| `showWeekNumbers`                    | boolean                      | no       | `false`                              | ISO-8601 week column. ISO 8601 only; see Known limitations.                                                                            |
+| `shortcuts`                          | array                        | no       | `[]`                                 | `{id, label, days?, months?, date?}`.                                                                                                  |
+| `confirmOnSelect`                    | boolean                      | no       | `mode === "date"`                    | Commit and close on day click.                                                                                                         |
+| `name`                               | string                       | no       | `"date-time"`                        | `name` of the hidden input; also drives ids.                                                                                           |
+| `timeZone`                           | string                       | no       | `""`                                 | Initial selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`.                                           |
+| `timeZones`                          | array                        | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select (init opt).                                                                                                |
+| `timeZoneLabels`                     | object                       | no       | `{}`                                 | Display text per zone id (init opt).                                                                                                   |
+| `id`                                 | string                       | no       | `date-time-picker-{name}`            | Id prefix.                                                                                                                             |
+| `inputId`                            | string                       | no       | `{id}-input`                         | Field id, for a consumer `<label for>`.                                                                                                |
+| `describedBy`                        | string                       | no       | —                                    | Forwarded as `aria-describedby`.                                                                                                       |
+| `placeholder`                        | string                       | no       | —                                    |                                                                                                                                        |
+| `disabled` / `readonly` / `required` | boolean                      | no       | `false`                              |                                                                                                                                        |
+| `classes`                            | string                       | no       | —                                    | Extra CSS classes on the root.                                                                                                         |
+| `attributes`                         | object                       | no       | —                                    | Extra HTML attributes spread onto the root.                                                                                            |
 
 `labels`:
 
@@ -158,6 +159,10 @@ Full rationale: [spec/index.md §3.4](./spec/index.md).
   timeZone:      string  // optional -- gates the time-zone select
   invalid:       string  // optional -- gates the invalid-input live region
   instructions:  string  // optional -- gates the dialog keyboard help
+  month:         string  // optional -- the month select renders only when supplied
+  year:          string  // optional -- the year select renders only when supplied
+  weekNumber:    (week) => string         // optional, init opts only -- a week cell's accessible name
+  rangeLimit:    (limit, date) => string  // optional, init opts only -- shown and announced at a limit ("min" | "max")
 }
 ```
 
@@ -213,6 +218,45 @@ Returns `{open, close, commit, clear, getValue, destroy}`.
   can be activated repeatedly; grid `PageUp`/`PageDown` carries focus
   with the cursor.
 
+### Stop at the limits, and say so
+
+A key or step button that would go past `min` or `max` stops on the limit, and
+the step buttons that can go no further are `aria-disabled`. Say so with
+`labels.rangeLimit`, which is shown in the dialog (class hook
+`date-time-picker-limit`) and announced. It is a function, so it goes to the
+client and not the macro, as `labels.weekNumber` does (the accessible name of
+a week cell, such as "Week 12"):
+
+```js
+initDateTimePicker(root, {
+  labels: {
+    rangeLimit: (limit, date) =>
+      `${format(date)} is the ${limit === "max" ? "last" : "first"} day you can choose`,
+    weekNumber: (week) => `Week ${week}`,
+  },
+});
+```
+
+### Say what today is
+
+The picker reads today from the device. Pass `today: "2026-03-19"` when the
+service's day can differ, such as a clinic in another time zone: it sets the
+marked day, the month an empty picker opens on and the base of the shortcuts.
+
+### Jump to a month or year
+
+```njk
+{{ dateTimePicker({
+  label: "Date of birth",
+  labels: { month: "Month", year: "Year", … }
+}) }}
+```
+
+Each label adds a native select above the grid, in the picker's own calendar
+and limited by `min` and `max` (100 years each way where one is not given).
+For a date a person knows by heart, such as a date of birth, typing it is
+still quicker.
+
 ### Custom glyph
 
 ```njk
@@ -225,7 +269,7 @@ Full API: [spec/index.md §4](./spec/index.md).
 
 ## Known limitations
 
-- **Week numbers are ISO 8601 only.** `showWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
+- **Week numbers are ISO 8601 only.** `showWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. The row's Thursday decides, whatever day the week starts on. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
 - **The column header is yours.** The visible header (`labels.week`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
 
 ---

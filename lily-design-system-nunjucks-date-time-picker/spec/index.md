@@ -208,33 +208,34 @@ macro/client-runtime one.
 `{% from "./date-time-picker.njk" import dateTimePicker %}` →
 `{{ dateTimePicker(opts) }}`
 
-| Key                                  | Type                         | Required | Default                              | Purpose                                                                                                |
-| ------------------------------------ | ---------------------------- | -------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `label`                              | string                       | yes      | —                                    | Accessible name for **both** the trigger button and the dialog.                                        |
-| `labels`                             | object                       | yes      | —                                    | Every other user-facing string. See §4.2.                                                              |
-| `mode`                               | `"date"｜"time"｜"datetime"` | no       | `"date"`                             | What to collect.                                                                                       |
-| `value`                              | string                       | no       | `""`                                 | ISO value, rendered **raw**. See §3.4.                                                                 |
-| `locale`                             | string                       | no       | —                                    | BCP 47 tag. Forwarded as a data attribute; init opts win.                                              |
-| `min` / `max`                        | string                       | no       | —                                    | Inclusive ISO date bounds.                                                                             |
-| `disabledDates`                      | array                        | no       | `[]`                                 | ISO date strings. See the `isDateDisabled` deviation, §3.4.1.                                          |
-| `firstDayOfWeek`                     | number                       | no       | from `locale`                        | 0 = Sunday … 6 = Saturday.                                                                             |
-| `minuteStep`                         | number                       | no       | `1`                                  | Granularity of the minute select.                                                                      |
-| `hour12`                             | boolean                      | no       | resolved from `locale` (client)      | See the `hour12` deviation, §3.4.3.                                                                    |
-| `showWeekNumbers`                    | boolean                      | no       | `false`                              | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                                  |
-| `shortcuts`                          | array                        | no       | `[]`                                 | `{id, label, days?, months?, date?}`. Rendered directly — see §3.4.                                    |
-| `confirmOnSelect`                    | boolean                      | no       | `mode === "date"`                    | Commit and close on day click.                                                                         |
-| `name`                               | string                       | no       | `"date-time"`                        | `name` of the hidden input; also the id-derivation discriminator.                                      |
-| `timeZone`                           | string                       | no       | `""`                                 | Initial selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9. |
-| `timeZones`                          | array                        | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select (init opt, since the macro cannot call Intl).                              |
-| `timeZoneLabels`                     | object                       | no       | `{}`                                 | Display text per zone id (init opt).                                                                   |
-| `id`                                 | string                       | no       | `date-time-picker-{name}`            | Id prefix. Supply an explicit id for two instances sharing a name.                                     |
-| `inputId`                            | string                       | no       | `{id}-input`                         | `id` of the text field, for a consumer `<label for>`.                                                  |
-| `describedBy`                        | string                       | no       | —                                    | Forwarded as `aria-describedby`.                                                                       |
-| `placeholder`                        | string                       | no       | —                                    | Placeholder for the text field.                                                                        |
-| `disabled` / `readonly` / `required` | boolean                      | no       | `false`                              | Field state.                                                                                           |
-| `classes`                            | string                       | no       | —                                    | Extra CSS classes on the root.                                                                         |
-| `attributes`                         | object                       | no       | —                                    | Extra HTML attributes spread onto the root.                                                            |
-| `{% call %}` body                    | —                            | no       | the 📅 glyph                         | Replaces the glyph inside the button.                                                                  |
+| Key                                  | Type                         | Required | Default                              | Purpose                                                                                                                                |
+| ------------------------------------ | ---------------------------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`                              | string                       | yes      | —                                    | Accessible name for **both** the trigger button and the dialog.                                                                        |
+| `labels`                             | object                       | yes      | —                                    | Every other user-facing string. See §4.2.                                                                                              |
+| `mode`                               | `"date"｜"time"｜"datetime"` | no       | `"date"`                             | What to collect.                                                                                                                       |
+| `value`                              | string                       | no       | `""`                                 | ISO value, rendered **raw**. See §3.4.                                                                                                 |
+| `locale`                             | string                       | no       | —                                    | BCP 47 tag. Forwarded as a data attribute; init opts win.                                                                              |
+| `min` / `max`                        | string                       | no       | —                                    | Inclusive ISO date bounds.                                                                                                             |
+| `disabledDates`                      | array                        | no       | `[]`                                 | ISO date strings. See the `isDateDisabled` deviation, §3.4.1.                                                                          |
+| `today`                              | string                       | no       | the device's date                    | Today's ISO date, when the service's own can differ: the marked day, the month an empty picker opens on and the base of the shortcuts. |
+| `firstDayOfWeek`                     | number                       | no       | from `locale`                        | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.                                                                                            |
+| `minuteStep`                         | number                       | no       | `1`                                  | Granularity of the minute select.                                                                                                      |
+| `hour12`                             | boolean                      | no       | resolved from `locale` (client)      | See the `hour12` deviation, §3.4.3.                                                                                                    |
+| `showWeekNumbers`                    | boolean                      | no       | `false`                              | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                                                                  |
+| `shortcuts`                          | array                        | no       | `[]`                                 | `{id, label, days?, months?, date?}`. Rendered directly — see §3.4.                                                                    |
+| `confirmOnSelect`                    | boolean                      | no       | `mode === "date"`                    | Commit and close on day click.                                                                                                         |
+| `name`                               | string                       | no       | `"date-time"`                        | `name` of the hidden input; also the id-derivation discriminator.                                                                      |
+| `timeZone`                           | string                       | no       | `""`                                 | Initial selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9.                                 |
+| `timeZones`                          | array                        | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select (init opt, since the macro cannot call Intl).                                                              |
+| `timeZoneLabels`                     | object                       | no       | `{}`                                 | Display text per zone id (init opt).                                                                                                   |
+| `id`                                 | string                       | no       | `date-time-picker-{name}`            | Id prefix. Supply an explicit id for two instances sharing a name.                                                                     |
+| `inputId`                            | string                       | no       | `{id}-input`                         | `id` of the text field, for a consumer `<label for>`.                                                                                  |
+| `describedBy`                        | string                       | no       | —                                    | Forwarded as `aria-describedby`.                                                                                                       |
+| `placeholder`                        | string                       | no       | —                                    | Placeholder for the text field.                                                                                                        |
+| `disabled` / `readonly` / `required` | boolean                      | no       | `false`                              | Field state.                                                                                                                           |
+| `classes`                            | string                       | no       | —                                    | Extra CSS classes on the root.                                                                                                         |
+| `attributes`                         | object                       | no       | —                                    | Extra HTML attributes spread onto the root.                                                                                            |
+| `{% call %}` body                    | —                            | no       | the 📅 glyph                         | Replaces the glyph inside the button.                                                                                                  |
 
 Each entry in `shortcuts`:
 
@@ -268,6 +269,10 @@ labels = {
   timeZone:      string  // optional — the time-zone select renders only when supplied
   invalid:       string  // optional — the invalid-input live region renders only when supplied
   instructions:  string  // optional — dialog keyboard help, described-by the dialog when supplied
+  month:         string  // optional — the month select renders only when supplied
+  year:          string  // optional — the year select renders only when supplied
+  weekNumber:    (week) => string         // optional, init opts only — a week cell's accessible name
+  rangeLimit:    (limit, date) => string  // optional, init opts only — shown and announced at a limit ("min" | "max")
 }
 ```
 
@@ -287,7 +292,13 @@ keyboard help. Supplying both is strongly recommended. Either may be
 supplied at render time (in the macro's `labels`) or at init time (in
 `initDateTimePicker`'s `labels` opt); when only the init opts carry
 one, the client builds the element itself, the same way it builds the
-meridiem select. Init opts win over rendered text.
+meridiem select. Init opts win over rendered text. The same goes for
+`month` and `year`, whose selects the macro renders empty, because their
+options need Intl.
+
+`weekNumber` and `rangeLimit` are functions, which a data attribute cannot
+carry, so they are read from `initDateTimePicker`'s `labels` only; a
+function given to the macro is ignored.
 
 ### 4.3 DOM contract
 
@@ -577,7 +588,7 @@ Lifecycle: `initDateTimePicker(root, opts?)`, `autoInit(opts?)`,
 `nextDateTimePickerId`, the `CALENDAR` glyph constant.
 
 `initDateTimePicker` opts: `label`, `labels`, `locale`, `min`, `max`,
-`isDateDisabled`, `firstDayOfWeek`, `minuteStep`, `hour12`,
+`today`, `isDateDisabled`, `firstDayOfWeek`, `minuteStep`, `hour12`,
 `showWeekNumbers`, `shortcuts`, `confirmOnSelect`, `formatValue`,
 `parseInput`, `onChange`, `onShortcut`, `onInvalidInput`. Init opts win
 over the rendered `data-lily-*` attributes. Returns `{open, close,
@@ -652,9 +663,16 @@ else the macro's `disabledDates` list. See §3.4.1.
 A vetoed day renders `aria-disabled="true"` (plus `data-disabled` for
 CSS) and refuses activation — never the `disabled` attribute, per §4.3.
 The keyboard cursor may still land on a vetoed day inside the range,
-with real focus and a screen-reader announcement — so arrowing across a
-blocked week works — but may not leave the `min`/`max` window at all,
-because there is nothing out there to navigate to.
+with real focus and a screen-reader announcement, so arrowing across a
+blocked week works. A move that would leave the `min`/`max` window lands
+on the limit instead, for every key and step button, and
+`labels.rangeLimit(limit, date)` is put in the dialog's `role="status"`
+line (`.date-time-picker-limit`), which is emptied by the next move that
+stays inside. Until 2026-12-18 such an arrow key was refused while
+`Page Up` / `Page Down` and the month and year buttons ignored the limits,
+so one page past `max` left every arrow key dead (tasks.md P97-T1). A
+committed value outside the limits still opens on its own month; the first
+move goes to the nearest limit.
 
 ### 5.6 Locale resolution
 
@@ -684,12 +702,29 @@ the live period label in the middle: year, month, week, day. Year and
 month move the grid (which month is shown; the pending selection is
 untouched). Week and day move the **pending day** itself by ±7 / ±1
 civil days (epoch-day arithmetic) and page the grid only when the new
-day leaves the shown month; a step past `min`/`max` is refused, a step
+day leaves the shown month; a step past `min`/`max` lands on the limit (§5.5), a step
 onto a vetoed day moves the cursor but not the pending selection, and a
 step never commits. All eight keep focus on the button that was pressed
 and announce through the single `aria-live="polite"` period label.
+A button that can go no further (the limit's month is on screen, or the
+cursor is on the limit) is `aria-disabled="true"`, never `disabled`, so it
+keeps focus; pressing it moves nothing and repeats the limit.
 Identical semantics to the Svelte canonical §5.8 — no port deviation
 here, since none of it needs Intl.
+
+### 5.8.1 Month and year selects
+
+Opt-in through their labels, `labels.month` and `labels.year` (2026-12-18, tasks.md P97-T6). Each is a native
+`<select>` with a visible label, in a `.date-time-picker-month-year` row between the header and the grid, so a date years away
+is two choices and not many presses. They move the grid as the month and year buttons do: the cursor is carried along, the
+pending selection is untouched, and focus stays on the select.
+
+- The months are those of the year on screen in `calendar`, so a Hebrew leap year has thirteen; a month wholly outside
+  `min` and `max` is a `disabled` option.
+- The years run from `min`'s to `max`'s. Where one is not given, the list goes 100 years that way from the year on screen.
+- Another year keeps the month of the same name, or the month in the same place when that year has none of that name, and stops
+  on `min` or `max` (§5.5).
+- For a date a person knows by heart, such as a date of birth, typing it is still quicker: use the text field, or `date-field`.
 
 ### 5.9 Time zone
 
@@ -870,6 +905,14 @@ clauses.
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
+| §7.99  | A key past `min` or `max` lands on the limit, announces it, and the next key still moves; also with a value outside the limits and in another `calendar` (P97-T1).                                                                                                                                                                                                                                |
+| §7.100 | A step button at its limit is `aria-disabled`, keeps focus, moves nothing and repeats the limit; a year step stops at the limit (P97-T1).                                                                                                                                                                                                                                                         |
+| §7.101 | `today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
+| §7.102 | `firstDayOfWeek` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                         |
+| §7.103 | `labels.weekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                    |
+| §7.104 | The month and year selects render only with their labels, show the month on screen, go straight to another month or year, keep focus and choose no day (P97-T6).                                                                                                                                                                                                                                  |
+| §7.105 | The selects stay within `min` and `max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
+| §7.106 | The selects follow `calendar`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                  |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 
@@ -891,21 +934,22 @@ clauses.
 
 ### Nunjucks-specific surface
 
-| Test asserts                                                                                                                                        |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ids are deterministic, derived from `name` / `id`, and identical across repeated renders (no counters, no randomness in the macro).                 |
-| Classes and attributes land on the root.                                                                                                            |
-| The macro is pure: renders no Intl-dependent content, touches no ambient document/storage state, and persists nothing.                              |
-| Shortcuts are rendered as real buttons by the macro with no function involved.                                                                      |
-| `initDateTimePicker`'s `shortcuts` opt rebuilds the shortcuts container, taking over from the macro-rendered buttons.                               |
-| Init-time `labels.invalid` / `labels.instructions` build the status region and instructions paragraph the macro did not render, fully wired (§4.2). |
-| `nextDateTimePickerId` mints stable, incrementing, SSR-safe ids for a JS-built root.                                                                |
-| `autoInit` wires every root on the page.                                                                                                            |
-| `initDateTimePicker` is inert on a missing or foreign root.                                                                                         |
-| The focus trap cycles `Tab` within the dialog.                                                                                                      |
-| Clicking outside the root closes the dialog without committing.                                                                                     |
-| `defaultFormatValue` and `dayLabel` are exported for a consumer composing their own `formatValue`.                                                  |
-| The `CALENDAR` glyph constant is a unicode escape, never a bare character in source.                                                                |
+| Test asserts                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ids are deterministic, derived from `name` / `id`, and identical across repeated renders (no counters, no randomness in the macro).                                     |
+| Classes and attributes land on the root.                                                                                                                                |
+| The macro is pure: renders no Intl-dependent content, touches no ambient document/storage state, and persists nothing.                                                  |
+| Shortcuts are rendered as real buttons by the macro with no function involved.                                                                                          |
+| `initDateTimePicker`'s `shortcuts` opt rebuilds the shortcuts container, taking over from the macro-rendered buttons.                                                   |
+| Init-time `labels.invalid` / `labels.instructions` build the status region and instructions paragraph the macro did not render, fully wired (§4.2).                     |
+| Init-time `labels.month` / `labels.year` / `labels.rangeLimit` build the selects and the limit line the macro did not render, in the same order around the grid (§4.2). |
+| `nextDateTimePickerId` mints stable, incrementing, SSR-safe ids for a JS-built root.                                                                                    |
+| `autoInit` wires every root on the page.                                                                                                                                |
+| `initDateTimePicker` is inert on a missing or foreign root.                                                                                                             |
+| The focus trap cycles `Tab` within the dialog.                                                                                                                          |
+| Clicking outside the root closes the dialog without committing.                                                                                                         |
+| `defaultFormatValue` and `dayLabel` are exported for a consumer composing their own `formatValue`.                                                                      |
+| The `CALENDAR` glyph constant is a unicode escape, never a bare character in source.                                                                                    |
 
 ### Tooltip (tests `Tooltip 1`–`Tooltip 8`)
 

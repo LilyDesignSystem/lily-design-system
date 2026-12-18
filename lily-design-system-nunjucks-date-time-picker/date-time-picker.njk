@@ -85,7 +85,11 @@
                      that announces refused typed input (its message is
                      forwarded as a data attribute for the client);
                      instructions is optional and gates the keyboard
-                     help paragraph the dialog is described by.
+                     help paragraph the dialog is described by; month and
+                     year are optional and gate the month and year selects
+                     (the client fills in their options). weekNumber and
+                     rangeLimit are functions, so they go in the labels
+                     given to initDateTimePicker, not here.
     mode           — "date" | "time" | "datetime", default "date".
     value          — string. Initial ISO value (YYYY-MM-DD / HH:MM /
                      YYYY-MM-DDTHH:MM per mode). Shown RAW in the text
@@ -95,7 +99,10 @@
                      init opts win.
     min / max      — string. Inclusive ISO date bounds.
     disabledDates  — array of ISO date strings. See deviation 1 above.
-    firstDayOfWeek — number, 0 = Sunday … 6 = Saturday.
+    today          — string. Today's ISO date, when the service's own can
+                     differ from the device's: the marked day, the month an
+                     empty picker opens on and the base of the shortcuts.
+    firstDayOfWeek — number, 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.
     minuteStep     — number, default 1.
     hour12         — boolean. See deviation 3 above.
     showWeekNumbers— boolean.
@@ -146,6 +153,8 @@
 {%- set statusId = id + "-status" -%}
 {%- set instructionsId = id + "-instructions" -%}
 {%- set fieldId = opts.inputId | default(id + "-input") -%}
+{%- set monthId = id + "-month" -%}
+{%- set yearId = id + "-year" -%}
 {%- set hourId = id + "-hour" -%}
 {%- set minuteId = id + "-minute" -%}
 {%- set mode = opts.mode | default("date") -%}
@@ -163,6 +172,7 @@
   {%- if opts.calendar %} data-lily-date-time-picker-calendar="{{ opts.calendar }}"{% endif %}
   {%- if opts.min %} data-lily-date-time-picker-min="{{ opts.min }}"{% endif %}
   {%- if opts.max %} data-lily-date-time-picker-max="{{ opts.max }}"{% endif %}
+  {%- if opts.today %} data-lily-date-time-picker-today="{{ opts.today }}"{% endif %}
   {%- if opts.disabledDates %} data-lily-date-time-picker-disabled-dates="{{ opts.disabledDates | dump }}"{% endif %}
   {%- if opts.firstDayOfWeek is defined %} data-lily-date-time-picker-first-day-of-week="{{ opts.firstDayOfWeek }}"{% endif %}
   {%- if opts.minuteStep is defined %} data-lily-date-time-picker-minute-step="{{ opts.minuteStep }}"{% endif %}
@@ -249,6 +259,18 @@
   <div class="date-time-picker-time-zone" data-lily-date-time-picker-time-zone-wrap>
     <label class="date-time-picker-time-zone-label" for="{{ id }}-time-zone">{{ labels.timeZone }}</label>
     <select class="date-time-picker-time-zone-select" id="{{ id }}-time-zone" data-lily-date-time-picker-time-zone></select>
+  </div>
+{%- endif %}
+{%- if labels.month or labels.year %}
+  <div class="date-time-picker-month-year" data-lily-date-time-picker-month-year>
+{%- if labels.month %}
+    <label class="date-time-picker-month-year-label" for="{{ monthId }}">{{ labels.month }}</label>
+    <select class="date-time-picker-month-select" id="{{ monthId }}" data-lily-date-time-picker-month></select>
+{%- endif %}
+{%- if labels.year %}
+    <label class="date-time-picker-month-year-label" for="{{ yearId }}">{{ labels.year }}</label>
+    <select class="date-time-picker-year-select" id="{{ yearId }}" data-lily-date-time-picker-year></select>
+{%- endif %}
   </div>
 {%- endif %}
   <table class="date-time-picker-calendar" role="grid" aria-labelledby="{{ periodId }}" data-lily-date-time-picker-calendar>

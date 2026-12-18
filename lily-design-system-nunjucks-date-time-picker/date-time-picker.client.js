@@ -37,12 +37,18 @@
 
 import {
     calendarAddMonths,
+    calendarAddYears,
     calendarDay,
     calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
+    calendarYearMonths,
+    calendarYearStart,
 } from "./calendar-system";
+
+/** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
+const YEARS_EACH_WAY = 100;
 import { isRtl, logicalKey } from "./direction";
 
 /**
@@ -860,6 +866,7 @@ function wireTooltip(root, button, selector, popup) {
  *   min?: string,
  *   max?: string,
  *   isDateDisabled?: (isoDate: string) => boolean,
+ *   today?: string,
  *   firstDayOfWeek?: number,
  *   minuteStep?: number,
  *   hour12?: boolean,
@@ -904,14 +911,17 @@ export function initDateTimePicker(root, opts = {}) {
     const calendar = opts.calendar || dataAttr("calendar") || "gregory";
     const min = opts.min || dataAttr("min") || undefined;
     const max = opts.max || dataAttr("max") || undefined;
+    // Today as the service has it, when that can differ from the device's date.
+    const givenToday = opts.today || dataAttr("today") || "";
 
     const firstDayOfWeekAttr = dataAttr("first-day-of-week");
+    // 0 to 6 in here; a consumer's 7 (ISO 8601's Sunday) is the same day as 0.
     const firstDayOfWeek =
-        opts.firstDayOfWeek !== undefined
+        (opts.firstDayOfWeek !== undefined
             ? opts.firstDayOfWeek
             : firstDayOfWeekAttr !== ""
               ? Number(firstDayOfWeekAttr)
-              : firstDayOfWeekFor(locale);
+              : firstDayOfWeekFor(locale)) % 7;
 
     const minuteStepAttr = dataAttr("minute-step");
     const minuteStep =
@@ -1050,6 +1060,48 @@ export function initDateTimePicker(root, opts = {}) {
         dialog.setAttribute("aria-describedby", instructionsEl.id);
     }
 
+    // --- The month and year selects and the limit line (labels.month,
+    // labels.year and labels.rangeLimit, all optional). The macro renders
+    // the selects, empty, when its labels name them; what only the init
+    // opts name is built here, same as the meridiem select. The limit line
+    // is in the DOM before it has text, so the first limit is announced,
+    // and inside the dialog, because a screen reader does not hear what is
+    // outside a modal one.
+    const rangeLimit = opts.labels && opts.labels.rangeLimit;
+    const weekNumberName = opts.labels && opts.labels.weekNumber;
+    let monthYearWrap = root.querySelector("[data-lily-date-time-picker-month-year]");
+    function jumpSelect(unit) {
+        const existing = root.querySelector(`[data-lily-date-time-picker-${unit}]`);
+        const text = opts.labels && opts.labels[unit];
+        if (existing || !text || !calendarTable) return existing;
+        if (!monthYearWrap) {
+            monthYearWrap = document.createElement("div");
+            monthYearWrap.className = "date-time-picker-month-year";
+            monthYearWrap.setAttribute("data-lily-date-time-picker-month-year", "");
+            calendarTable.before(monthYearWrap);
+        }
+        const label = document.createElement("label");
+        label.className = "date-time-picker-month-year-label";
+        label.setAttribute("for", `${baseId}-${unit}`);
+        label.textContent = text;
+        const select = document.createElement("select");
+        select.className = `date-time-picker-${unit}-select`;
+        select.id = `${baseId}-${unit}`;
+        select.setAttribute(`data-lily-date-time-picker-${unit}`, "");
+        monthYearWrap.append(label, select);
+        return select;
+    }
+    const monthSelect = jumpSelect("month");
+    const yearSelect = jumpSelect("year");
+    let limitEl = root.querySelector("[data-lily-date-time-picker-limit]");
+    if (rangeLimit && calendarTable && !limitEl) {
+        limitEl = document.createElement("p");
+        limitEl.className = "date-time-picker-limit";
+        limitEl.setAttribute("role", "status");
+        limitEl.setAttribute("data-lily-date-time-picker-limit", "");
+        calendarTable.after(limitEl);
+    }
+
     // --- Init opts win over the rendered labels, matching the sibling
     // helpers' convention: a consumer already reaching for JavaScript can
     // override what the template baked in without re-rendering.
@@ -1085,6 +1137,8 @@ export function initDateTimePicker(root, opts = {}) {
         viewStart: calendarMonthStart(new Date().toISOString().slice(0, 10), calendar),
         cursor: "",
         today: "",
+        /** The limit last reached, in the consumer's words; emptied by the next move that stays inside. */
+        limitMessage: "",
         value: hiddenInput.value || "",
         timeZone: hiddenZoneInput ? hiddenZoneInput.value || "" : "",
     };
@@ -1094,6 +1148,7 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function todayIso() {
+        if (givenToday) return givenToday;
         const now = new Date();
         return formatIsoDate({
             year: now.getFullYear(),
@@ -1225,7 +1280,11 @@ export function initDateTimePicker(root, opts = {}) {
                 const th = document.createElement("th");
                 th.className = "date-time-picker-week";
                 th.setAttribute("scope", "row");
-                th.textContent = String(isoWeek(week[0]));
+                // The row's Thursday decides: a row that starts on Sunday starts in the week before.
+                const number = isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
+                th.textContent = String(number);
+                const name = weekNumberName && weekNumberName(number);
+                if (name) th.setAttribute("aria-label", name);
                 tr.appendChild(th);
             }
             for (const isoDate of week) {
@@ -1268,6 +1327,142 @@ export function initDateTimePicker(root, opts = {}) {
             gridBody.appendChild(tr);
         }
         if (periodEl) periodEl.textContent = periodText(state.viewStart);
+        for (const [stepButton, limit, unit] of stepButtons) {
+            if (!stepButton) continue;
+            if (atLimit(limit, unit)) stepButton.setAttribute("aria-disabled", "true");
+            else stepButton.removeAttribute("aria-disabled");
+        }
+        renderLimit();
+        renderMonthYear();
+    }
+
+    // -------------------------------------------------------------
+    // The limits
+    // -------------------------------------------------------------
+
+    const stepButtons = [
+        [previousYearButton, "min", "month"],
+        [previousMonthButton, "min", "month"],
+        [previousWeekButton, "min", "day"],
+        [previousDayButton, "min", "day"],
+        [nextDayButton, "max", "day"],
+        [nextWeekButton, "max", "day"],
+        [nextMonthButton, "max", "month"],
+        [nextYearButton, "max", "month"],
+    ];
+
+    /** Whether the step buttons of `unit` can go no further that way. They stay focusable (aria-disabled). */
+    function atLimit(limit, unit) {
+        if (limit === "min") {
+            const from = unit === "month" ? state.viewStart : state.cursor;
+            return !!min && !!from && from <= min;
+        }
+        if (!max) return false;
+        return unit === "month"
+            ? calendarAddMonths(state.viewStart, 1, calendar) > max
+            : !!state.cursor && state.cursor >= max;
+    }
+
+    function setLimitMessage(limit) {
+        const date = limit === "min" ? min : max;
+        state.limitMessage = (date && rangeLimit && rangeLimit(limit, date)) || "";
+    }
+
+    /** Written only when it changes, so the live region speaks once. */
+    function renderLimit() {
+        if (limitEl && limitEl.textContent !== state.limitMessage)
+            limitEl.textContent = state.limitMessage;
+    }
+
+    /** `isoDate`, or the limit it is past, announcing that limit. */
+    function landOn(isoDate) {
+        state.limitMessage = "";
+        if (min && isoDate < min) {
+            setLimitMessage("min");
+            return min;
+        }
+        if (max && isoDate > max) {
+            setLimitMessage("max");
+            return max;
+        }
+        return isoDate;
+    }
+
+    // -------------------------------------------------------------
+    // The month and year selects, in the picker's own calendar, limited
+    // by `min` and `max`. Nothing is worked out until the dialog is open.
+    // -------------------------------------------------------------
+
+    function calendarText(isoDate, options) {
+        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
+            ...options,
+            timeZone: "UTC",
+        }).format(new Date(`${isoDate}T00:00:00Z`));
+    }
+
+    const monthName = (start) => calendarText(start, { month: "long" });
+
+    function yearStarts(yearStart) {
+        const years = [yearStart];
+        for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
+            if (min && years[0] <= min) break;
+            years.unshift(calendarAddYears(years[0], -1, calendar));
+        }
+        for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
+            const next = calendarAddYears(years[years.length - 1], 1, calendar);
+            if (max && next > max) break;
+            years.push(next);
+        }
+        return years;
+    }
+
+    // What the year options were last built from: two hundred years are not worked out on every key press.
+    let yearOptionsFor = "";
+
+    function renderMonthYear() {
+        if (!state.open || (!monthSelect && !yearSelect)) return;
+        const yearStart = calendarYearStart(state.viewStart, calendar);
+        const option = (value, text) => {
+            const el = document.createElement("option");
+            el.value = value;
+            el.textContent = text;
+            return el;
+        };
+        if (monthSelect) {
+            monthSelect.replaceChildren(
+                ...calendarYearMonths(yearStart, calendar).map((start) => {
+                    const el = option(start, monthName(start));
+                    el.disabled =
+                        (!!max && start > max) ||
+                        (!!min && calendarAddMonths(start, 1, calendar) <= min);
+                    return el;
+                }),
+            );
+            monthSelect.value = state.viewStart;
+        }
+        if (yearSelect) {
+            if (yearOptionsFor !== yearStart) {
+                yearOptionsFor = yearStart;
+                yearSelect.replaceChildren(
+                    ...yearStarts(yearStart).map((start) =>
+                        option(start, calendarText(start, { year: "numeric" })),
+                    ),
+                );
+            }
+            yearSelect.value = yearStart;
+        }
+    }
+
+    /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
+    function chooseYear(start) {
+        const months = calendarYearMonths(start, calendar);
+        const shown = calendarYearStart(state.viewStart, calendar);
+        const place = calendarYearMonths(shown, calendar).indexOf(state.viewStart);
+        const name = monthName(state.viewStart);
+        showMonth(
+            months.find((month) => monthName(month) === name) ??
+                months[Math.min(place, months.length - 1)],
+        );
     }
 
     function focusCursor() {
@@ -1280,15 +1475,19 @@ export function initDateTimePicker(root, opts = {}) {
         el?.scrollIntoView?.({ block: "nearest" });
     }
 
-    function moveCursor(nextIso) {
-        if (!withinRange(nextIso, min, max)) return;
-        state.cursor = nextIso;
-        const parsed = parseIsoDate(nextIso);
-        if (parsed) {
-            state.viewStart = calendarMonthStart(formatIsoDate(parsed), calendar);
-        }
+    // A move past `min` or `max` lands on the limit and says so. Refusing it
+    // instead stranded the keyboard once the cursor was outside the window,
+    // because every move was refused.
+    function moveCursor(requested) {
+        placeCursor(landOn(requested), true);
+    }
+
+    /** Put the cursor on `isoDate` and show its month. */
+    function placeCursor(isoDate, focus) {
+        state.cursor = isoDate;
+        if (parseIsoDate(isoDate)) state.viewStart = calendarMonthStart(isoDate, calendar);
         renderGrid();
-        focusCursor();
+        if (focus) focusCursor();
     }
 
     function selectDay(isoDate) {
@@ -1300,28 +1499,31 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function shiftMonth(delta) {
-        const next = calendarAddMonths(state.viewStart, delta, calendar);
         // Refocus the cursor only when focus is already in the grid: grid
         // paging (PageUp/PageDown) must carry focus, or it dies with the
         // unrendered cell — but a header button must keep focus, or its
         // user is yanked into the grid after one activation and cannot
         // page twice. Sampled BEFORE renderGrid destroys the cells.
         const hadGridFocus = calendarTable ? calendarTable.contains(document.activeElement) : false;
-        state.viewStart = next;
-        const c = parseIsoDate(state.cursor);
-        if (c) {
-            // Carry the cursor into the new month rather than leaving the
-            // roving tabindex on a cell that is no longer rendered.
-            state.cursor = addDays(
-                next,
-                Math.min(
-                    calendarDay(formatIsoDate(c), calendar),
-                    calendarMonthLength(next, calendar),
-                ) - 1,
-            );
+        // A button whose limit is already on screen stops there. A page key in the grid goes on to the limit itself.
+        const limit = delta < 0 ? "min" : "max";
+        if (!hadGridFocus && atLimit(limit, "month")) {
+            setLimitMessage(limit);
+            renderLimit();
+            return;
         }
-        renderGrid();
-        if (hadGridFocus) focusCursor();
+        showMonth(calendarAddMonths(state.viewStart, delta, calendar), hadGridFocus);
+    }
+
+    /**
+     * Show the month starting on `start`, carrying the cursor into it rather than leaving the roving tabindex on a cell
+     * that is no longer rendered, and never past `min` or `max`.
+     */
+    function showMonth(start, focus = false) {
+        const dayOfMonth = parseIsoDate(state.cursor)
+            ? Math.min(calendarDay(state.cursor, calendar), calendarMonthLength(start, calendar))
+            : 1;
+        placeCursor(landOn(addDays(start, dayOfMonth - 1)), focus);
     }
 
     function shiftYear(delta) {
@@ -1331,25 +1533,24 @@ export function initDateTimePicker(root, opts = {}) {
     // Week/day steps are the fine end of the header: unlike month/year,
     // which move the GRID and merely carry the cursor, these move the
     // pending day itself by +/-7 / +/-1 civil days and page the grid only
-    // when the new day leaves the shown month. A step off the min/max
-    // window is refused outright; a step onto a vetoed day moves the
+    // when the new day leaves the shown month. A step past min or
+    // max lands on the limit, as an arrow key does; a step onto a vetoed day moves the
     // cursor -- vetoed days are reachable, as with the arrow keys -- but
     // leaves the pending selection where it was. No commit even under
     // confirmOnSelect.
     function shiftDays(delta) {
         const from = parseIsoDate(state.cursor) ? state.cursor : state.pendingDate;
         if (!from) return;
-        const next = addDays(from, delta);
-        if (!withinRange(next, min, max)) return;
-        const hadGridFocus = calendarTable ? calendarTable.contains(document.activeElement) : false;
-        const parsed = parseIsoDate(next);
-        if (parsed) {
-            state.viewStart = calendarMonthStart(formatIsoDate(parsed), calendar);
+        const limit = delta < 0 ? "min" : "max";
+        if (atLimit(limit, "day")) {
+            setLimitMessage(limit);
+            renderLimit();
+            return;
         }
-        state.cursor = next;
+        const next = landOn(addDays(from, delta));
+        const hadGridFocus = calendarTable ? calendarTable.contains(document.activeElement) : false;
         if (!dayDisabled(next)) state.pendingDate = next;
-        renderGrid();
-        if (hadGridFocus) focusCursor();
+        placeCursor(next, hadGridFocus);
     }
 
     function onZoneChange(next) {
@@ -1481,6 +1682,7 @@ export function initDateTimePicker(root, opts = {}) {
         const active = document.activeElement;
         openerEl = active && root.contains(active) ? active : button;
         state.today = todayIso();
+        state.limitMessage = "";
         const c = committed();
         state.pendingDate = c.date || nearestSelectable(state.today);
         state.pendingTime = c.time || defaultTime();
@@ -1824,6 +2026,8 @@ export function initDateTimePicker(root, opts = {}) {
     if (nextWeekButton) nextWeekButton.addEventListener("click", () => shiftDays(7));
     if (nextMonthButton) nextMonthButton.addEventListener("click", () => shiftMonth(1));
     if (nextYearButton) nextYearButton.addEventListener("click", () => shiftYear(1));
+    if (monthSelect) monthSelect.addEventListener("change", (e) => showMonth(e.target.value));
+    if (yearSelect) yearSelect.addEventListener("change", (e) => chooseYear(e.target.value));
     if (zoneSelect) zoneSelect.addEventListener("change", (e) => onZoneChange(e.target.value));
     if (clearButton) clearButton.addEventListener("click", clearValue);
     if (cancelButton) cancelButton.addEventListener("click", () => closeDialog());
