@@ -105,21 +105,21 @@ Use the draft alone (in a test, or in another framework), the form alone (inline
 
 A closed set. A field descriptor cannot name an arbitrary component or write a dotted path into a domain object.
 
-| Kind                  | Control                                                                                            | Equality                       |
-| --------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `text`                | `<input type="text">`, trimmed by default                                                          | after trimming                 |
-| `paragraph`           | `<textarea>`                                                                                       | exact                          |
-| `number`              | `<input type="number">`, any step; half a number is `badInputMessage`                              | by amount (`1.50` is `1.5`)    |
-| `date`                | `<input type="date">`; an unreadable date is `badInputMessage`                                     | exact (`YYYY-MM-DD`)           |
-| `time`                | `<input type="time">`; half a time is `badInputMessage`                                            | exact (`HH:MM`)                |
-| `email`, `url`, `tel` | an `<input>` of that type, trimmed by default                                                      | after trimming                 |
-| `checkbox`            | one checkbox with its label beside it; `"true"`, or `""` when not ticked                           | ticked or not                  |
-| `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel`                          | exact                          |
-| `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)                                        | order ignored                  |
-| `list`                | the `custom` template (tags)                                                                       | order counts                   |
-| `group`               | parts under one name; only the Svelte, React and Solid editors draw it so far, and this one throws | — (no value)                   |
-| `custom`              | the `custom` template (an outline)                                                                 | exact, or the field's `equals` |
-| `fixed`               | read-only text; never validated or patched                                                         | —                              |
+| Kind                  | Control                                                                                                 | Equality                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `text`                | `<input type="text">`, trimmed by default                                                               | after trimming                 |
+| `paragraph`           | `<textarea>`                                                                                            | exact                          |
+| `number`              | `<input type="number">`, any step; half a number is `badInputMessage`                                   | by amount (`1.50` is `1.5`)    |
+| `date`                | `<input type="date">`; an unreadable date is `badInputMessage`                                          | exact (`YYYY-MM-DD`)           |
+| `time`                | `<input type="time">`; half a time is `badInputMessage`                                                 | exact (`HH:MM`)                |
+| `email`, `url`, `tel` | an `<input>` of that type, trimmed by default                                                           | after trimming                 |
+| `checkbox`            | one checkbox with its label beside it; `"true"`, or `""` when not ticked                                | ticked or not                  |
+| `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel`                               | exact                          |
+| `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)                                             | order ignored                  |
+| `list`                | the `custom` template (tags)                                                                            | order counts                   |
+| `group`               | parts under one name; only the Svelte, React, Solid and Vue editors draw it so far, and this one throws | — (no value)                   |
+| `custom`              | the `custom` template (an outline)                                                                      | exact, or the field's `equals` |
+| `fixed`               | read-only text; never validated or patched                                                              | —                              |
 
 `set` and `list` values are one item per line (`itemsOf`, `valueOf`).
 

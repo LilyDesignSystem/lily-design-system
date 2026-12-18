@@ -366,7 +366,7 @@ export class RecordEditor<K extends string = string> implements OnInit {
         const group = this.draft().fields.find((field) => field.kind === "group");
         if (group)
             throw new Error(
-                `RecordEditor: field "${group.key}" is a group, which only the Svelte, React and Solid editors draw so far`,
+                `RecordEditor: field "${group.key}" is a group, which only the Svelte, React, Solid and Vue editors draw so far`,
             );
         if (undrawn)
             throw new Error(
