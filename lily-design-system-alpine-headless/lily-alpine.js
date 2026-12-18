@@ -13,7 +13,7 @@
 
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { nestController } from "./nest-nav.js";
-import { menuKeydown } from "./menu-keys.js";
+import { menuKeydown, ownItems, popupMenuKeydown } from "./menu-keys.js";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
@@ -1352,12 +1352,12 @@ export default function lily(Alpine) {
             syncPopover(this.$refs.menu, this.open, this.native());
         },
         items() {
-            return Array.from(this.$refs.menu?.querySelectorAll(MENU_ITEMS) ?? []);
+            return this.$refs.menu ? ownItems(this.$refs.menu) : [];
         },
         focusOnOpen() {
             const items = this.items();
             const target =
-                this.openFocus === "menu"
+                this.openFocus === "menu" || items.length === 0
                     ? this.$refs.menu
                     : this.openFocus === "last"
                       ? items[items.length - 1]
@@ -1416,31 +1416,17 @@ export default function lily(Alpine) {
                 this.open = event.newState === "open";
             },
             "@keydown"(event) {
-                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (event.key === "Escape") {
-                    // Handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4).
-                    event.preventDefault();
-                    return this.close();
-                }
-                if (event.key === "Tab") return this.close(false);
-                const items = this.items();
-                const target = menuTarget(
-                    event.key,
-                    items,
-                    items.indexOf(document.activeElement),
-                    false,
-                );
-                if (!target) return;
-                event.preventDefault();
-                target.focus();
+                // Escape is handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4). Tab closes the
+                // menu too, and the browser's own Tab goes on from what opened it (tasks.md P87-T16).
+                const close = () => this.close();
+                popupMenuKeydown(event, this.$refs.menu, close, close);
             },
         },
         item: {
             role: "menuitem",
             tabindex: "-1",
             "@click"() {
-                this.close();
+                if (this.$el.getAttribute("aria-disabled") !== "true") this.close();
             },
         },
     }));
@@ -1486,7 +1472,7 @@ export default function lily(Alpine) {
             syncPopover(this.$refs.menu, this.open, this.native());
         },
         items() {
-            return Array.from(this.$refs.menu?.querySelectorAll(MENU_ITEMS) ?? []);
+            return this.$refs.menu ? ownItems(this.$refs.menu) : [];
         },
         close(returnFocus = true) {
             this.open = false;
@@ -1525,31 +1511,17 @@ export default function lily(Alpine) {
                 return { "--context-menu-x": `${this.x}px`, "--context-menu-y": `${this.y}px` };
             },
             "@keydown"(event) {
-                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (event.key === "Escape") {
-                    // Handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4).
-                    event.preventDefault();
-                    return this.close();
-                }
-                if (event.key === "Tab") return this.close(false);
-                const items = this.items();
-                const target = menuTarget(
-                    event.key,
-                    items,
-                    items.indexOf(document.activeElement),
-                    false,
-                );
-                if (!target) return;
-                event.preventDefault();
-                target.focus();
+                // Escape is handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4). Tab closes the
+                // menu too, and the browser's own Tab goes on from what opened it (tasks.md P87-T16).
+                const close = () => this.close();
+                popupMenuKeydown(event, this.$refs.menu, close, close);
             },
         },
         item: {
             role: "menuitem",
             tabindex: "-1",
             "@click"() {
-                this.close();
+                if (this.$el.getAttribute("aria-disabled") !== "true") this.close();
             },
         },
     }));

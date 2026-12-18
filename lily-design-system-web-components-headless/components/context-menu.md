@@ -31,6 +31,8 @@ From the Storybook story, `components/context-menu.stories.ts`.
 - `Home` — move focus to the first menu item
 - `End` — move focus to the last menu item
 - `Escape` — close the menu (removes `open`) and fire a bubbling, composed "lily-close" CustomEvent, matching Dialog/TourList's contract in this catalog.
+- `Tab` / `Shift+Tab` — close the menu and fire "lily-close"; focus goes on from what opened it (tasks.md P87-T16).
+- A printable character — move to the next item whose name starts with it. A disabled, hidden or inert item is skipped, and Enter and Space never run its action.
 
 ## Accessibility
 

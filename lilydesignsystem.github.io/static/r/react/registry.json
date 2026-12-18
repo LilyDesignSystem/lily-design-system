@@ -2542,6 +2542,7 @@
       "registryDependencies": [
         "@lily/context-menu-release-utils",
         "@lily/dev-warning-utils",
+        "@lily/menu-keys-utils",
         "@lily/popover"
       ],
       "categories": [

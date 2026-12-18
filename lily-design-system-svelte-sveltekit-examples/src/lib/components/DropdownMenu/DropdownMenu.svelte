@@ -70,7 +70,7 @@
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
-    import { ownItems, typeaheadTarget } from "../Menu/menu-keys";
+    import { ownItems, popupMenuKeydown } from "../Menu/menu-keys";
 
     let {
         class: className = "",
@@ -219,68 +219,17 @@
         if (item && item.getAttribute("aria-disabled") !== "true") close();
     }
 
-    function onMenuKeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = usableItems();
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
+    // Tab closes the menu and goes on from the button (APG menu button): focus returns to the trigger first, then the
+    // browser's own Tab moves it, so it lands after the button, or before it with Shift, and never on the page's first
+    // control (the Roadmaps tracker, tasks.md P87-T16).
+    function leave() {
+        triggerRef?.focus();
+        if (popoverSupported(menuRef!)) menuRef!.hidePopover();
+        else open = false;
+    }
 
-        switch (event.key) {
-            case "Tab": {
-                // APG menu button: Tab closes the menu and goes on from the button. Focus returns to the trigger first,
-                // then the browser's own Tab moves it, so it lands after the button (or before it, with Shift) and never
-                // on the page's first control (the Roadmaps tracker, tasks.md P87-T16).
-                triggerRef?.focus();
-                if (menuRef && popoverSupported(menuRef)) menuRef.hidePopover();
-                else open = false;
-                break;
-            }
-            case "ArrowDown": {
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself. A disabled item is never clicked: it has no native disabled to stop its onclick.
-                if (current.matches(ITEMS) && current.closest('[role="menu"]') === menuRef)
-                    event.preventDefault();
-                if (index === -1) break;
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                close();
-                break;
-            }
-            default: {
-                // APG type-ahead: a printable character moves to the next item whose name starts with it.
-                const match = typeaheadTarget(items, current, event);
-                if (match) {
-                    event.preventDefault();
-                    match.focus();
-                }
-            }
-        }
+    function onMenuKeydown(event: KeyboardEvent) {
+        popupMenuKeydown(event, menuRef!, close, leave);
     }
 </script>
 

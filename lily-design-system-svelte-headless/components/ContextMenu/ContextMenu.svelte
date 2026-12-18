@@ -33,6 +33,8 @@
     //   - Home: Move focus to the first menu item
     //   - End: Move focus to the last menu item
     //   - Escape: Close the menu
+    //   - Tab / Shift+Tab: closes the menu; focus goes on from what opened it
+    //   - A letter: moves to the next item that starts with it. Disabled and hidden items are skipped
     //
     // Accessibility:
     //   - role="menu" identifies the container as a menu widget
@@ -54,7 +56,8 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { popoverState, toggleOpened } from "../Popover/popover.js";
+    import { ownItems, popupMenuKeydown } from "../Menu/menu-keys";
+    import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
     import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
     let {
@@ -99,67 +102,27 @@
         if (open && menuRef) return keepOpenThroughOpeningRelease(menuRef);
     });
 
-    // When the menu opens, focus the first menuitem.
+    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+
+    // When the menu opens, focus its first usable item.
     $effect(() => {
-        if (open && menuRef) {
-            const firstItem = menuRef.querySelector<HTMLElement>("[role='menuitem']");
-            firstItem?.focus();
-        }
+        if (open && menuRef) ownItems(menuRef)[0]?.focus();
     });
 
-    // Keyboard navigation within the menu.
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onclick(event: MouseEvent) {
-        const item = (event.target as Element).closest("[role='menuitem']");
+        const item = (event.target as Element).closest(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") open = false;
     }
 
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = Array.from(menuRef!.querySelectorAll<HTMLElement>("[role='menuitem']"));
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
+    // Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+    function leave() {
+        if (popoverSupported(menuRef!)) menuRef!.hidePopover();
+        else open = false;
+    }
 
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself.
-                if (index === -1) break;
-                event.preventDefault();
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                open = false;
-                break;
-            }
-        }
+    function onkeydown(event: KeyboardEvent) {
+        popupMenuKeydown(event, menuRef!, () => (open = false), leave);
     }
 </script>
 

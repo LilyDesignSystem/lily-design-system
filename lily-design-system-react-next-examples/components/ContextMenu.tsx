@@ -32,6 +32,8 @@
 //   - Home: Move focus to the first menu item
 //   - End: Move focus to the last menu item
 //   - Escape: Close the menu
+//   - Tab / Shift+Tab: closes the menu; focus goes on from what opened it
+//   - A letter: moves to the next item that starts with it. Disabled and hidden items are skipped
 //
 // Accessibility:
 //   - role="menu" identifies the container as a menu widget
@@ -52,9 +54,12 @@
 
 import React, { useEffect, useId, useRef } from "react";
 
-import { usePopoverState } from "./Popover";
+import { ownItems, popupMenuKeydown } from "./menu-keys";
+import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release";
+
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
 
 export interface ContextMenuProps {
     className?: string;
@@ -99,66 +104,26 @@ export default function ContextMenu({
         if (open && menuRef.current) return keepOpenThroughOpeningRelease(menuRef.current);
     }, [open]);
 
-    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    // When the menu opens, focus moves to its first usable item (WAI-ARIA menu pattern), so the arrow keys work at once.
     useEffect(() => {
-        if (open) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+        if (open && menuRef.current) ownItems(menuRef.current)[0]?.focus();
     }, [open]);
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onMenuClick(event: React.MouseEvent) {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") onChange?.(false);
     }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!menuRef.current) return;
-        const items = Array.from(
-            menuRef.current.querySelectorAll<HTMLElement>("[role='menuitem']"),
-        );
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
+    // Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+    function leave() {
+        if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.hidePopover();
+        else onChange?.(false);
+    }
 
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself.
-                if (index === -1) break;
-                event.preventDefault();
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                onChange?.(false);
-                break;
-            }
-        }
+    function handleKeyDown(event: React.KeyboardEvent) {
+        if (menuRef.current)
+            popupMenuKeydown(event.nativeEvent, menuRef.current, () => onChange?.(false), leave);
     }
 
     return (

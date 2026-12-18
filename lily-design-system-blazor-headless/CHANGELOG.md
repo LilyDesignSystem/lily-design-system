@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).
 - **Added:** `CheckListItem` `CheckedChanged` (`@bind-Checked`), `Name`, `Value` and `Description` (after the label, linked with `aria-describedby`) (tasks.md P96-T43, as Svelte's P96-T30).
 
 ## 0.15.0 — 2026-12-16

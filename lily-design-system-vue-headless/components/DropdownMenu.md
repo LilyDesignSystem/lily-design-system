@@ -91,6 +91,9 @@ function handleAction(action: string) {
 - Home: moves focus to the first menu item
 - End: moves focus to the last menu item
 - Escape: closes the menu and focuses the trigger
+- Tab and Shift+Tab: close the menu, and focus goes on from what opened it (APG menu button; tasks.md P87-T16)
+- A printable character: moves to the next item whose name starts with it, cycling (APG type-ahead)
+- A disabled, hidden or inert item is skipped, and Enter and Space never run its action
 
 ## ARIA
 

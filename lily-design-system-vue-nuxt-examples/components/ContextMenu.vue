@@ -33,6 +33,8 @@
 //   - Home: Move focus to the first menu item
 //   - End: Move focus to the last menu item
 //   - Escape: Close the menu
+//   - Tab / Shift+Tab: closes the menu; focus goes on from what opened it
+//   - A letter: moves to the next item that starts with it. Disabled and hidden items are skipped
 //
 // Accessibility:
 //   - role="menu" identifies the container as a menu widget
@@ -52,7 +54,8 @@
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
 import { ref, useId, watchEffect, useAttrs } from "vue";
-import { toggleOpened, usePopoverState } from "./popover";
+import { ownItems, popupMenuKeydown } from "./menu-keys";
+import { popoverSupported, toggleOpened, usePopoverState } from "./popover";
 import { warnMissingName } from "./dev-warning";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
@@ -81,58 +84,20 @@ const menuRef = ref<HTMLElement | undefined>(undefined);
 // Positioning at the pointer stays the consumer's CSS.
 usePopoverState(menuRef, open);
 
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+
 // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
 function onMenuClick(event: MouseEvent) {
-    const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+    const item = (event.target as Element | null)?.closest?.(ITEMS);
     if (item && item.getAttribute("aria-disabled") !== "true") open.value = false;
 }
+// Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+function leave() {
+    if (menuRef.value && popoverSupported(menuRef.value)) menuRef.value.hidePopover();
+    else open.value = false;
+}
 function onkeydown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (!menuRef.value) return;
-    const items = Array.from(menuRef.value.querySelectorAll<HTMLElement>("[role='menuitem']"));
-    const current = document.activeElement as HTMLElement;
-    const index = items.indexOf(current);
-
-    switch (event.key) {
-        case "ArrowDown": {
-            event.preventDefault();
-            const next = index < items.length - 1 ? index + 1 : 0;
-            items[next]?.focus();
-            break;
-        }
-        case "ArrowUp": {
-            event.preventDefault();
-            const prev = index > 0 ? index - 1 : items.length - 1;
-            items[prev]?.focus();
-            break;
-        }
-        case "Home": {
-            event.preventDefault();
-            items[0]?.focus();
-            break;
-        }
-        case "End": {
-            event.preventDefault();
-            items[items.length - 1]?.focus();
-            break;
-        }
-        case "Enter":
-        case " ": {
-            // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-            // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-            // nothing by itself.
-            if (index === -1) break;
-            event.preventDefault();
-            current.click();
-            break;
-        }
-        case "Escape": {
-            event.preventDefault();
-            open.value = false;
-            break;
-        }
-    }
+    if (menuRef.value) popupMenuKeydown(event, menuRef.value, () => (open.value = false), leave);
 }
 
 // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md P75-T1).
@@ -142,10 +107,7 @@ watchEffect((onCleanup) => {
 });
 
 watchEffect(() => {
-    if (open.value && menuRef.value) {
-        const firstItem = menuRef.value.querySelector<HTMLElement>("[role='menuitem']");
-        firstItem?.focus();
-    }
+    if (open.value && menuRef.value) ownItems(menuRef.value)[0]?.focus();
 });
 </script>
 

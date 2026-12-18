@@ -14,7 +14,8 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
-import { syncPopover, toggleOpened } from "./Popover";
+import { ownItems, popupMenuKeydown } from "./menu-keys";
+import { popoverSupported, syncPopover, toggleOpened } from "./Popover";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
 /**
@@ -25,6 +26,7 @@ import { keepOpenThroughOpeningRelease } from "./context-menu-release";
  * Ships zero CSS; the consumer styles via the class hook.
  */
 let nextSubjectId = 0;
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
 
 @Component({
     selector: "lily-context-menu",
@@ -74,59 +76,37 @@ export class ContextMenu implements OnInit {
         effect(() => {
             if (this.open()) {
                 afterNextRender(
-                    () =>
-                        this.menu()
-                            ?.nativeElement.querySelector<HTMLElement>("[role='menuitem']")
-                            ?.focus(),
+                    () => {
+                        const menu = this.menu()?.nativeElement;
+                        if (menu) ownItems(menu)[0]?.focus();
+                    },
                     { injector },
                 );
             }
         });
     }
 
-    /** Roving focus over the `role="menuitem"` descendants (WAI-ARIA APG menu pattern). */
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     protected onMenuClick(event: MouseEvent): void {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") this.open.set(false);
     }
 
+    // Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+    private leave(): void {
+        const menu = this.menu()?.nativeElement;
+        if (menu && popoverSupported(menu)) menu.hidePopover();
+        else this.open.set(false);
+    }
+
+    /** Roving focus over the usable items (WAI-ARIA APG menu pattern). */
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const root = event.currentTarget as HTMLElement;
-        const items = Array.from(root.querySelectorAll<HTMLElement>("[role='menuitem']"));
-        const index = items.indexOf(document.activeElement as HTMLElement);
-        switch (event.key) {
-            case "ArrowDown":
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            case "ArrowUp":
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            case "Home":
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            case "End":
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            case "Enter":
-            case " ":
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to what
-                // opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does nothing by itself.
-                if (index === -1) break;
-                event.preventDefault();
-                items[index].click();
-                break;
-            case "Escape":
-                event.preventDefault();
-                this.open.set(false);
-                break;
-        }
+        popupMenuKeydown(
+            event,
+            event.currentTarget as HTMLElement,
+            () => this.open.set(false),
+            () => this.leave(),
+        );
     }
 
     ngOnInit(): void {

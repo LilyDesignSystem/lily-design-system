@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** in `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. `ContextMenu` also skips disabled, hidden and inert items, closes on Tab and goes on from what opened it, finds an item by its first letter, and takes checkbox and radio items (tasks.md P87-T16).
 - **Fixed:** closing two modals at once, as when "Discard changes" closes a confirmation and the form beneath it, gives focus back to the button that opened the form. Focus was lost to the page (WCAG 2.4.3; tasks.md P85-T18).
 - **Fixed (clinical safety):** `TimeoutDialog`: a session warning shown again at once stays open. The browser's `close` event for the warning before arrives late, and it shut the new one (tasks.md P86-T3).
 - **Added (clinical safety):** `entryCount` on the other five record lists (`ProblemRecordList`, `ImmunizationRecordList`, `ProcedureRecordList`, `DeviceRecordList`, `RecordList`) and on `InternationalPatientSummarySection`. Given the count, server HTML, a printed summary or a page whose script failed no longer says none are known above an entry: a list shows `conflictLabel` and `data-status="conflict"`, and a section leaves its status line out. Until now only `AllergyRecordList` and `MedicationRecordList` did. Without `entryCount`, nothing changes (HC-C17, tasks.md P86-T8).

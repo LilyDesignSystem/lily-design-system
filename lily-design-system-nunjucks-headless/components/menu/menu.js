@@ -5,7 +5,7 @@
 //
 // APG menu: menu-keys.js, generated from shared/menu-keys.ts, which says what a submenu's markup needs.
 
-import { attachMenu } from "./menu-keys.js";
+import { attachMenu, ownItems } from "./menu-keys.js";
 
 /**
  * A popover menu (dropdown-menu, context-menu) closes when an item is chosen, by a click or by Enter or Space, which
@@ -36,11 +36,12 @@ function closeOnChoose(root) {
     // focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Prevented, the Escape leaves a dialog around the
     // menu open. A menu with no trigger naming it (a context menu) is left to the browser.
     const onKeydown = (event) => {
-        if (event.key !== "Escape" || event.defaultPrevented) return;
+        // Tab closes it too, unprevented, so it goes on from the trigger (APG menu button, tasks.md P87-T16).
+        if ((event.key !== "Escape" && event.key !== "Tab") || event.defaultPrevented) return;
         if (typeof root.hidePopover !== "function" || !popoverOpen(root)) return;
         const trigger = triggerOf(root);
         if (!trigger) return;
-        event.preventDefault();
+        if (event.key === "Escape") event.preventDefault();
         const hadFocus = root.contains(document.activeElement);
         try {
             root.hidePopover();
@@ -94,9 +95,9 @@ function focusOnOpen(root) {
     const onToggle = (event) => {
         open = event.newState === "open";
         if (!open) return;
-        const items = [...root.querySelectorAll(ITEMS)];
+        const items = ownItems(root);
         const target =
-            where === "menu"
+            where === "menu" || items.length === 0
                 ? root
                 : where === "last"
                   ? items[items.length - 1]

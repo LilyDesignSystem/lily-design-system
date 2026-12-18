@@ -114,6 +114,38 @@ describe("ContextMenu keyboard", function () {
             ),
         ).toBe(true);
     });
+    // tasks.md P87-T16: the shared popup menu keys.
+    it("skips a disabled item and never runs it, finds an item by letter, and Tab closes and goes on", async function () {
+        await load(
+            '<div id="a" role="menuitem" tabindex="-1">Edit</div><div id="b" role="menuitem" tabindex="-1" aria-disabled="true">Delete</div><div id="c" role="menuitemradio" aria-checked="false" tabindex="-1">Share</div>',
+        );
+        await browser.execute(() => {
+            document.getElementById("b").addEventListener("click", () => (document.title = "ran"));
+            document.body.insertAdjacentHTML(
+                "beforeend",
+                '<button id="opener">Opener</button><button id="after">After</button>',
+            );
+            document.getElementById("opener").focus();
+            document.querySelector(".context-menu").setAttribute("data-open", "true");
+        });
+        await browser.waitUntil(async () => (await active()) === "a");
+        await browser.keys("ArrowDown");
+        expect(await active()).toBe("c");
+        await browser.keys("e");
+        expect(await active()).toBe("a");
+        await focus("b");
+        await browser.keys("Enter");
+        await browser.keys(" ");
+        expect(await browser.execute(() => document.title)).not.toBe("ran");
+        await browser.keys("Tab");
+        await browser.waitUntil(
+            async () =>
+                !(await browser.execute(() =>
+                    document.querySelector("[role=menu]").matches(":popover-open"),
+                )),
+        );
+        expect(await active()).toBe("after");
+    });
     it("Escape closes it and returns focus to the opener", async function () {
         await load(ITEMS);
         await browser.execute(() => {

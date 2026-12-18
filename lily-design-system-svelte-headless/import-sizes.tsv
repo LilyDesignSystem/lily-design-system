@@ -102,7 +102,7 @@ ContentsLink	1168	620
 ContentsList	633	403
 ContentsListItem	646	409
 ContentsNav	4134	1704
-ContextMenu	4272	1714
+ContextMenu	5254	2098
 ContextMenuItem	683	432
 ContextualHelp	2355	1074
 ConvertDiv	681	428
@@ -148,7 +148,7 @@ DontListItem	667	426
 DownloadButton	1185	607
 Draft	780	460
 Drawer	6876	2647
-DropdownMenu	6501	2488
+DropdownMenu	6485	2514
 DurationView	2771	1330
 EarlyWarningScoreView	2827	1081
 Editable	2868	1256
@@ -271,8 +271,8 @@ MedicationRecordList	3891	1658
 MedicationRecordListItem	2632	1067
 MedicationView	3538	1035
 MentionsInput	5932	2326
-Menu	5305	2189
-MenuBar	5323	2190
+Menu	5477	2238
+MenuBar	5495	2240
 MenuBarButton	701	438
 MenuGroup	966	564
 MenuItem	661	423
@@ -470,7 +470,7 @@ TourList	935	557
 TourListItem	1127	611
 TransferList	2070	951
 TreeLink	710	441
-TreeList	2351	1117
+TreeList	2427	1148
 TreeListItem	1489	750
 TreeMenu	1918	1019
 TreeNav	1302	725

@@ -31,6 +31,7 @@
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
 import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { ownItems, popupMenuKeydown } from "../lib/menu-keys.js";
 import { syncPopover, toggleOpened } from "./popover.js";
 import { keepOpenThroughOpeningRelease } from "../lib/context-menu-release.js";
 
@@ -59,6 +60,8 @@ function syncSubject(
     menu.removeAttribute("aria-label");
     menu.setAttribute("aria-labelledby", subject.id);
 }
+
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
 
 export class ContextMenu extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -111,7 +114,7 @@ export class ContextMenu extends HTMLElement {
         syncPopover(this, open);
         if (open && !this.#wasOpen) {
             this.#stopReleaseWatch = keepOpenThroughOpeningRelease(this);
-            this.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+            ownItems(this)[0]?.focus();
         }
         if (!open && this.#wasOpen) this.#stopWatching();
         this.#wasOpen = open;
@@ -122,63 +125,20 @@ export class ContextMenu extends HTMLElement {
         if (event.target === this) this.toggleAttribute("open", toggleOpened(event));
     };
 
-    #items(): HTMLElement[] {
-        return Array.from(this.querySelectorAll<HTMLElement>("[role='menuitem']"));
-    }
-
-    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back.
-    #onMenuClick = (event: MouseEvent): void => {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
-        if (!item || item.getAttribute("aria-disabled") === "true") return;
+    // Escape, a chosen item, and Tab, whose own move goes on from what had focus before the menu (tasks.md P87-T16).
+    #close = (): void => {
         this.removeAttribute("open");
         this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
     };
 
-    #onKeydown = (event: KeyboardEvent): void => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = this.#items();
-        const current = document.activeElement as HTMLElement | null;
-        const index = current ? items.indexOf(current) : -1;
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back.
+    #onMenuClick = (event: MouseEvent): void => {
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        this.#close();
+    };
 
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu (tasks.md P75-T2a). The items
-                // are role="menuitem" elements, not buttons, so the key does nothing by itself.
-                if (index === -1 || !current) break;
-                event.preventDefault();
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                this.removeAttribute("open");
-                this.dispatchEvent(
-                    new CustomEvent("lily-close", { bubbles: true, composed: true }),
-                );
-                break;
-            }
-        }
+    #onKeydown = (event: KeyboardEvent): void => {
+        popupMenuKeydown(event, this, this.#close, this.#close);
     };
 }

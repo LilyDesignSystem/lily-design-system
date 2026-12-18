@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed:** in every web library, Enter or Space on a disabled menu item (`aria-disabled="true"`) ran its action, in `DropdownMenu` (Svelte and React were already fixed), `ContextMenu`, `Menu`, `MenuBar` and trees. `DropdownMenu` and `ContextMenu` now share one key handler, `popupMenuKeydown` in `shared/menu-keys.ts`: disabled, hidden and inert items are skipped, Tab closes the menu and goes on from what opened it, and a letter finds an item (tasks.md P87-T16).
 - **Fixed:** React: Enter on a disabled `DropdownMenu` item no longer runs its action. **Added**, as Svelte has: `closeOnBackdrop`, `AlertDialog` `headingLevel`, `TagInputDiv` `parse` (P85-T9, T16, T17).
 - **Fixed:** React: thirteen components, `CheckboxInput`, `SwitchButton` and `DropdownMenu` among them, show a changed prop at once, not one render late (P96-T60).
 - **Added:** docs: [what a theme changes on your own plain elements](docs/patterns/css-layers/index.md), the same short list in all 74 themes, kept by a browser test (P85-T11).

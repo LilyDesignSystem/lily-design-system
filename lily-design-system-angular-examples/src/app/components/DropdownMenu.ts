@@ -14,6 +14,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
+import { ownItems, popupMenuKeydown } from "./menu-keys";
 import { popoverSupported, syncPopover, toggleOpened } from "./Popover";
 
 let nextId = 0;
@@ -102,9 +103,9 @@ export class DropdownMenu implements OnInit {
     private openFocus: "first" | "last" | "menu" = "first";
 
     private focusOnOpen(menu: HTMLElement): void {
-        const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
+        const items = ownItems(menu);
         const target =
-            this.openFocus === "menu"
+            this.openFocus === "menu" || items.length === 0
                 ? menu
                 : this.openFocus === "last"
                   ? items[items.length - 1]
@@ -135,7 +136,6 @@ export class DropdownMenu implements OnInit {
         if (menu && !popoverSupported(menu)) this.open.set(!this.open());
     }
 
-    /** Roving focus over the `role="menuitem"` descendants (WAI-ARIA APG menu pattern). */
     // Closing puts focus back on the trigger while it is still in the menu (APG menu button). The browser's own return
     // goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is
     // nothing: focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Focus an item's action moved elsewhere stays.
@@ -151,42 +151,22 @@ export class DropdownMenu implements OnInit {
         if (item && item.getAttribute("aria-disabled") !== "true") this.close();
     }
 
+    // Tab closes the menu and goes on from the trigger, after it or before it (APG menu button, tasks.md P87-T16).
+    private leave(): void {
+        this.trigger()?.nativeElement.focus();
+        const menu = this.menu()?.nativeElement;
+        if (menu && popoverSupported(menu)) menu.hidePopover();
+        else this.open.set(false);
+    }
+
+    /** Roving focus over the usable items (WAI-ARIA APG menu pattern). */
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const root = event.currentTarget as HTMLElement;
-        const items = Array.from(root.querySelectorAll<HTMLElement>(ITEMS));
-        const index = items.indexOf(document.activeElement as HTMLElement);
-        switch (event.key) {
-            case "ArrowDown":
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            case "ArrowUp":
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            case "Home":
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            case "End":
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            case "Enter":
-            case " ":
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to what
-                // opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does nothing by itself.
-                if (index === -1) break;
-                event.preventDefault();
-                items[index].click();
-                break;
-            case "Escape":
-                event.preventDefault();
-                this.close();
-                break;
-        }
+        popupMenuKeydown(
+            event,
+            event.currentTarget as HTMLElement,
+            () => this.close(),
+            () => this.leave(),
+        );
     }
 
     ngOnInit(): void {

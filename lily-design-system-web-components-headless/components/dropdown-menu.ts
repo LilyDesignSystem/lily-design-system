@@ -60,6 +60,7 @@ function syncSubject(
     menu.setAttribute("aria-labelledby", subject.id);
 }
 
+import { ownItems, popupMenuKeydown } from "../lib/menu-keys.js";
 import { popoverSupported, syncPopover, toggleOpened } from "./popover.js";
 
 const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
@@ -147,7 +148,7 @@ export class DropdownMenu extends HTMLElement {
         if (open && !this.#wasOpen) {
             const items = this.#items();
             const target =
-                this.#openFocus === "menu"
+                this.#openFocus === "menu" || items.length === 0
                     ? menu
                     : this.#openFocus === "last"
                       ? items[items.length - 1]
@@ -160,7 +161,7 @@ export class DropdownMenu extends HTMLElement {
     }
 
     #items(): HTMLElement[] {
-        return Array.from(this.#menu?.querySelectorAll<HTMLElement>(ITEMS) ?? []);
+        return this.#menu ? ownItems(this.#menu) : [];
     }
 
     // Enter, Space and ArrowDown open on the checked or first item, ArrowUp on the last (APG menu button).
@@ -199,48 +200,14 @@ export class DropdownMenu extends HTMLElement {
         this.#close();
     };
 
-    #onKeydown = (event: KeyboardEvent): void => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = this.#items();
-        const current = document.activeElement as HTMLElement | null;
-        const index = current ? items.indexOf(current) : -1;
+    // Tab closes the menu and goes on from the trigger, after it or before it (APG menu button, tasks.md P87-T16).
+    #leave = (): void => {
+        this.#button?.focus();
+        this.removeAttribute("open");
+        this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
+    };
 
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu (tasks.md P75-T2a). The items
-                // are role="menuitem" elements, not buttons, so the key does nothing by itself.
-                if (index === -1 || !current) break;
-                event.preventDefault();
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                this.#close();
-                break;
-            }
-        }
+    #onKeydown = (event: KeyboardEvent): void => {
+        if (this.#menu) popupMenuKeydown(event, this.#menu, () => this.#close(), this.#leave);
     };
 }

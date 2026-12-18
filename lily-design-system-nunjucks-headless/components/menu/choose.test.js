@@ -53,6 +53,33 @@ for (const slug of ["dropdown-menu", "context-menu"]) {
             expect(hide).not.toHaveBeenCalled();
         });
 
+        test("a disabled item's action never runs from the keyboard (tasks.md P87-T16)", () => {
+            const { item, spies, hide } = setup(slug);
+            item("Print").setAttribute("aria-disabled", "true");
+            item("Print").focus();
+            for (const key of ["Enter", " "])
+                item("Print").dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+                );
+            expect(spies.Print).not.toHaveBeenCalled();
+            expect(hide).not.toHaveBeenCalled();
+        });
+
+        test("Tab closes the menu, focuses the trigger and is not prevented, so it goes on from there", () => {
+            const { root, item, hide, trigger } = setup(slug);
+            root.matches = () => true; // jsdom knows no :popover-open
+            item("Print").focus();
+            const tab = new KeyboardEvent("keydown", {
+                key: "Tab",
+                bubbles: true,
+                cancelable: true,
+            });
+            item("Print").dispatchEvent(tab);
+            expect(tab.defaultPrevented).toBe(false);
+            expect(hide).toHaveBeenCalledTimes(1);
+            expect(document.activeElement).toBe(trigger);
+        });
+
         test("the cleanup stops closing it", () => {
             const { item, hide, cleanups } = setup(slug);
             for (const c of cleanups) c();

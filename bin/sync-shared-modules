@@ -77,6 +77,8 @@ EXTRA_TARGETS = {
         "lily-design-system-html-headless/components/menu.html",
         "lily-design-system-html-headless/components/menu-bar.html",
         "lily-design-system-html-headless/components/tree-list.html",
+        "lily-design-system-html-headless/components/dropdown-menu.html",
+        "lily-design-system-html-headless/components/context-menu.html",
         # The HTML example's tree-nav page (tasks.md P70-T2).
         "lily-design-system-html-css-js-examples/assets/js/menu-keys.js",
     ],

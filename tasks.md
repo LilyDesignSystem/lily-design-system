@@ -4640,6 +4640,9 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       done. DropdownMenu `menuLabel` and Tab done.
       Tooltip `trigger` done (P85-T10). Still open: the other catalogs.
       React DropdownMenu done 2026-12-18 (P85-T17).
+      Menu keys done in all eight web catalogs 2026-12-18: `popupMenuKeydown` in `shared/menu-keys.ts` runs every
+      DropdownMenu and ContextMenu. Before it, Enter or Space on an `aria-disabled` item ran its action (in Svelte too, in
+      ContextMenu, Menu, MenuBar and trees). Still open: `menuLabel` in the other catalogs; Tooltip and TextAreaInput there.
 
 Release:
 

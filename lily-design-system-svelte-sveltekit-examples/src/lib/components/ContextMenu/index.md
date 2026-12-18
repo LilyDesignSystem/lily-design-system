@@ -135,7 +135,7 @@ Control `open` from your `oncontextmenu` handler on the trigger element. Provide
 ## Accessibility
 
 - `role="menu"` with `aria-label` names the menu container.
-- Keyboard: ArrowDown/ArrowUp move focus (wrapping), Home/End jump, Escape closes.
+- Keyboard: ArrowDown/ArrowUp move focus (wrapping), Home/End jump, a letter moves to the next item that starts with it, Escape closes, and Tab closes and goes on from what opened it. A disabled or hidden item is skipped and never runs.
 - Focus is placed on the first menu item when opened.
 - Consumers should add `aria-disabled="true"` to disabled items.
 

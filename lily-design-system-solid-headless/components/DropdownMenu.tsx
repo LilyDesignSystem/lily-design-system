@@ -42,6 +42,8 @@
 //   - Home: moves focus to the first menu item
 //   - End: moves focus to the last menu item
 //   - Escape: closes the menu
+//   - Tab / Shift+Tab: closes the menu; focus goes on from what opened it
+//   - A letter: moves to the next item that starts with it. Disabled and hidden items are skipped
 //
 // Accessibility:
 //   - aria-haspopup="true" on the trigger button indicates it opens a menu
@@ -68,6 +70,7 @@ import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createSignal, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+import { ownItems, popupMenuKeydown } from "./menu-keys";
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
 
@@ -126,9 +129,9 @@ export default function DropdownMenu(props: DropdownMenuProps) {
     function focusOnOpen() {
         const menu = menuRef.current;
         if (!menu) return;
-        const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
+        const items = ownItems(menu);
         const target =
-            openFocus.current === "menu"
+            openFocus.current === "menu" || items.length === 0
                 ? menu
                 : openFocus.current === "last"
                   ? items[items.length - 1]
@@ -174,53 +177,14 @@ export default function DropdownMenu(props: DropdownMenuProps) {
         const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") close();
     }
+    // Tab closes the menu and goes on from the trigger, after it or before it (APG menu button, tasks.md P87-T16).
+    function leave() {
+        triggerRef.current?.focus();
+        if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.hidePopover();
+        else change(false);
+    }
     function onMenuKeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!menuRef.current) return;
-        const items = Array.from(menuRef.current.querySelectorAll<HTMLElement>(ITEMS));
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
-
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself.
-                if (index === -1) break;
-                event.preventDefault();
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                close();
-                break;
-            }
-        }
+        if (menuRef.current) popupMenuKeydown(event, menuRef.current, close, leave);
     }
 
     return (

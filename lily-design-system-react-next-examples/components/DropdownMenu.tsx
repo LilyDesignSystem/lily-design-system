@@ -69,7 +69,7 @@ import { useFollowedProp } from "./followed-prop";
 
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
-import { ownItems, typeaheadTarget } from "./menu-keys";
+import { ownItems, popupMenuKeydown } from "./menu-keys";
 
 /** showPopover's `source` option, newer than TypeScript's own DOM types. */
 type SourcePopover = { showPopover(options: { source: HTMLElement | null }): void };
@@ -210,71 +210,16 @@ export default function DropdownMenu({
         if (item && item.getAttribute("aria-disabled") !== "true") close();
     }
 
-    function onMenuKeydown(event: React.KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!menuRef.current) return;
-        const items = ownItems(menuRef.current);
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
+    // Tab closes the menu and goes on from the button (APG menu button): focus returns to the trigger first, then the
+    // browser's own Tab moves it, so it lands after the button, or before it with Shift (tasks.md P87-T16).
+    function leave() {
+        triggerRef.current?.focus();
+        if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.hidePopover();
+        else change(false);
+    }
 
-        switch (event.key) {
-            case "Tab": {
-                // APG menu button: Tab closes the menu and goes on from the button. Focus returns to the trigger first,
-                // then the browser's own Tab moves it, so it lands after the button (or before it, with Shift) and never
-                // on the page's first control (tasks.md P87-T16).
-                triggerRef.current?.focus();
-                if (popoverSupported(menuRef.current)) menuRef.current.hidePopover();
-                else change(false);
-                break;
-            }
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            case "Enter":
-            case " ": {
-                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
-                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself. A disabled item is never clicked: it has no native disabled to stop its onClick.
-                if (current.matches(ITEMS) && current.closest('[role="menu"]') === menuRef.current)
-                    event.preventDefault();
-                if (index === -1) break;
-                current.click();
-                break;
-            }
-            case "Escape": {
-                event.preventDefault();
-                close();
-                break;
-            }
-            default: {
-                // APG type-ahead: a printable character moves to the next item whose name starts with it.
-                const match = typeaheadTarget(items, current, event.nativeEvent);
-                if (match) {
-                    event.preventDefault();
-                    match.focus();
-                }
-            }
-        }
+    function onMenuKeydown(event: React.KeyboardEvent) {
+        if (menuRef.current) popupMenuKeydown(event.nativeEvent, menuRef.current, close, leave);
     }
 
     return (

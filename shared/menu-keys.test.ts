@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The menu module directly: keys, submenus in a menu and a menubar, right-to-left, clicks, focus leaving, tree keys.
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 
 import {
     activateItem,
@@ -8,6 +8,7 @@ import {
     attachMenu,
     menuKeydown,
     ownItems,
+    popupMenuKeydown,
     treeItemKey,
     typeaheadTarget,
 } from "./menu-keys";
@@ -427,4 +428,125 @@ test("a hidden or inert item is not a menu's own item, so an arrow never stalls 
     (menu.firstElementChild as HTMLElement).focus();
     press(focused(), "ArrowDown");
     expect(focused().textContent).toBe("Share");
+});
+
+test("a disabled item that has focus is never activated, by key or submenu (tasks.md P87-T16)", () => {
+    const { $ } = menu();
+    const act = vi.fn();
+    $("delete").addEventListener("click", act);
+    $("delete").focus();
+    expect(press($("delete"), "Enter").defaultPrevented).toBe(true);
+    expect(press($("delete"), " ").defaultPrevented).toBe(true);
+    expect(act).not.toHaveBeenCalled();
+
+    $("more").setAttribute("aria-disabled", "true");
+    $("more").focus();
+    for (const k of ["Enter", "ArrowRight"]) press($("more"), k);
+    $("more").click();
+    expect($("more-menu").hidden).toBe(true);
+
+    const link = document.createElement("a");
+    link.href = "#x";
+    link.setAttribute("aria-disabled", "true");
+    expect(activateItem(key("Enter"), link)).toBe(true);
+});
+
+/** A popup menu: Edit, a disabled Delete, Share, Save, and a nested menu's own item. */
+function popup() {
+    document.body.innerHTML = `
+        <div role="menu" id="p" tabindex="-1">
+            <div role="menuitem" id="edit" tabindex="-1">Edit</div>
+            <div role="menuitem" id="delete" tabindex="-1" aria-disabled="true">Delete</div>
+            <div role="menuitemradio" id="share" tabindex="-1">Share</div>
+            <div role="menuitemcheckbox" id="save" tabindex="-1">Save</div>
+            <div role="menu"><div role="menuitem" id="nested" tabindex="-1">Nested</div></div>
+        </div>`;
+    const root = document.getElementById("p")!;
+    const close = vi.fn();
+    const leave = vi.fn();
+    root.addEventListener("keydown", (event) => popupMenuKeydown(event, root, close, leave));
+    const clicked = vi.fn();
+    root.addEventListener("click", (event) => clicked((event.target as Element).id));
+    const $ = (id: string) => document.getElementById(id)!;
+    return { root, close, leave, clicked, $ };
+}
+
+test("a popup menu's arrows, Home, End and type-ahead move over its usable items and wrap", () => {
+    const { root, $ } = popup();
+    root.focus();
+    const steps: [string, string][] = [
+        ["ArrowDown", "edit"],
+        ["ArrowDown", "share"],
+        ["ArrowDown", "save"],
+        ["ArrowDown", "edit"],
+        ["ArrowUp", "save"],
+        ["ArrowUp", "share"],
+        ["Home", "edit"],
+        ["End", "save"],
+        ["s", "share"],
+        ["S", "save"],
+    ];
+    for (const [k, id] of steps) {
+        expect(press(focused(), k).defaultPrevented).toBe(true);
+        expect(focused()).toBe($(id));
+    }
+    expect(press(focused(), "z").defaultPrevented).toBe(false);
+    root.focus();
+    press(root, "ArrowUp");
+    expect(focused()).toBe($("save"));
+});
+
+test("in a popup menu Enter and Space choose a usable item only", () => {
+    const { root, clicked, $ } = popup();
+    $("share").focus();
+    press($("share"), "Enter");
+    press($("share"), " ");
+    expect(clicked.mock.calls).toEqual([["share"], ["share"]]);
+    $("delete").focus();
+    expect(press($("delete"), " ").defaultPrevented).toBe(true);
+    $("nested").focus();
+    expect(press($("nested"), "Enter").defaultPrevented).toBe(false);
+    root.focus();
+    expect(press(root, "Enter").defaultPrevented).toBe(false);
+    expect(clicked).toHaveBeenCalledTimes(2);
+});
+
+test("in a popup menu Escape closes, Tab leaves unprevented, and a handled, modified or composing key is ignored", () => {
+    const { close, leave, $ } = popup();
+    $("edit").focus();
+    expect(press($("edit"), "Escape").defaultPrevented).toBe(true);
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(press($("edit"), "Tab").defaultPrevented).toBe(false);
+    expect(leave).toHaveBeenCalledTimes(1);
+    press($("edit"), "ArrowDown", { altKey: true });
+    press($("edit"), "ArrowDown", { isComposing: true });
+    $("edit").addEventListener("keydown", (event) => event.preventDefault());
+    press($("edit"), "ArrowDown");
+    expect(focused()).toBe($("edit"));
+});
+
+test("with no usable item a popup menu keeps focus where it is", () => {
+    const { root, $ } = popup();
+    for (const id of ["edit", "share", "save"]) $(id).setAttribute("aria-disabled", "true");
+    root.focus();
+    for (const k of ["ArrowDown", "ArrowUp", "Home", "End"])
+        expect(press(root, k).defaultPrevented).toBe(true);
+    expect(focused()).toBe(root);
+});
+
+test("a popup's wrapper with no role of its own has the items of the menu in it, or its bare items", () => {
+    const item = '<div role="menuitem" id="one" tabindex="-1">One</div>';
+    for (const inner of [item, `<div role="menu">${item}</div>`]) {
+        document.body.innerHTML = `<div id="wrapper">${inner}</div>`;
+        const wrapper = document.getElementById("wrapper")!;
+        const clicked = vi.fn();
+        wrapper.addEventListener("click", clicked);
+        wrapper.addEventListener("keydown", (event) =>
+            popupMenuKeydown(event, wrapper, vi.fn(), vi.fn()),
+        );
+        expect(ownItems(wrapper).map((el) => el.id)).toEqual(["one"]);
+        document.getElementById("one")!.focus();
+        expect(press(focused(), "Enter").defaultPrevented).toBe(true);
+        expect(clicked).toHaveBeenCalledTimes(1);
+    }
 });

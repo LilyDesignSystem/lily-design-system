@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. Tab closes the menu and goes on from what opened it (tasks.md P87-T16, as Svelte).
 - **Added:** `check-list-item` `description` / `descriptionHtml` / `descriptionId`: text after the label, linked to the checkbox with `aria-describedby` (tasks.md P96-T43, as Svelte's P96-T30).
 
 ## 0.15.0 — 2026-12-16

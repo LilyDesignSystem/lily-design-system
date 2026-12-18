@@ -86,6 +86,36 @@ describe("ContextMenu", () => {
         await tick();
         expect(el().hidden).toBe(true);
     });
+    it("skips a disabled item and never runs it, finds an item by letter, and Tab closes (tasks.md P87-T16)", async () => {
+        await mount("context-menu");
+        items().forEach((item, i) => {
+            item.textContent = ["Edit", "Delete", "Share"][i];
+        });
+        const last = items().length - 1;
+        items()[last].setAttribute("aria-disabled", "true");
+        const act = vi.fn();
+        items()[last].addEventListener("click", act);
+        await press(target(), "ContextMenu");
+        await tick();
+        expect(document.activeElement).toBe(items()[0]);
+        await press(items()[0], "End");
+        expect(document.activeElement).toBe(items()[last - 1]);
+        await press(document.activeElement, "e");
+        expect(document.activeElement).toBe(items()[0]);
+        items()[last].focus();
+        await press(items()[last], "Enter");
+        await press(items()[last], " ");
+        expect(act).not.toHaveBeenCalled();
+        items()[last].click();
+        await tick();
+        expect(el().hidden).toBe(false);
+        const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+        document.activeElement.dispatchEvent(tab);
+        await tick();
+        expect(tab.defaultPrevented).toBe(false);
+        expect(el().hidden).toBe(true);
+        expect(document.activeElement).toBe(target());
+    });
 
     describe("with the Popover API", () => {
         const proto = HTMLElement.prototype;
