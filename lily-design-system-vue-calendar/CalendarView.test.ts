@@ -1248,3 +1248,164 @@ describe("CalendarView — events with no day slot (tasks.md P51-T7)", () => {
         w.unmount();
     });
 });
+
+// The tests below are the Svelte calendar's, so they use its two calls, made here from test-utils.
+const pressMounted: VueWrapper[] = [];
+function render(
+    component: typeof CalendarView,
+    { props }: { props: Record<string, unknown> },
+): void {
+    const { messages, ...rest } = props;
+    pressMounted.push(
+        mount(component, {
+            attachTo: document.body,
+            props: { ...rest, ...(messages ? { labels: messages } : {}) } as never,
+        }),
+    );
+}
+const fire = async (el: Element, event: Event): Promise<void> => {
+    el.dispatchEvent(event);
+    await nextTick();
+};
+const fireOn = {
+    click: (el: Element) => fire(el, new MouseEvent("click", { bubbles: true })),
+    mouseEnter: (el: Element) => fire(el, new MouseEvent("mouseenter")),
+    keyDown: (el: Element, init: KeyboardEventInit) =>
+        fire(el, new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init })),
+};
+const screen = { getByRole: (role: string) => document.querySelector(`[role="${role}"]`)! };
+afterEach(() => pressMounted.splice(0).forEach((wrapper) => wrapper.unmount()));
+
+describe("CalendarView — a range in two presses (§8.149–§8.152, P97-T3)", () => {
+    const status = () => document.querySelector(".calendar-view-status")?.textContent?.trim();
+    const inRange = () =>
+        Array.from(document.querySelectorAll<HTMLElement>("[data-in-range]")).map(
+            (c) => c.dataset.date,
+        );
+    const setup = (props: Record<string, unknown> = {}) => {
+        const onRangeSelect = vi.fn();
+        render(CalendarView, {
+            props: {
+                label: "Calendar",
+                view: "month",
+                anchorDate: "2026-01-06",
+                locale: "en-GB",
+                selectionMode: "range",
+                onRangeSelect,
+                messages: {
+                    ...LABELS,
+                    rangeStartAnnouncement: (date: string) => `from ${date}, choose the last day`,
+                    rangeAnnouncement: (start: string, end: string) => `${start} to ${end}`,
+                    rangeRefused: (start: string, end: string) => `not ${start} to ${end}`,
+                },
+                ...props,
+            },
+        });
+        return onRangeSelect;
+    };
+    const press = (key: string, init = {}) =>
+        fireOn.keyDown(document.querySelector('[tabindex="0"][data-date]')!, { key, ...init });
+
+    test("§8.149 two clicks without Shift choose a range, in either order, previewed between", async () => {
+        const onRangeSelect = setup();
+        await fireOn.click(cellFor("2026-01-15")!);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        expect(status()).toBe("from 2026-01-15, choose the last day");
+        await fireOn.mouseEnter(cellFor("2026-01-13")!);
+        expect(inRange()).toEqual(["2026-01-13", "2026-01-14", "2026-01-15"]);
+        expect(cellFor("2026-01-14")!.hasAttribute("data-range-preview")).toBe(true);
+        await fireOn.click(cellFor("2026-01-12")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-15");
+        expect(status()).toBe("2026-01-12 to 2026-01-15");
+        expect(inRange()).toHaveLength(4);
+        expect(cellFor("2026-01-14")!.getAttribute("aria-selected")).toBe("true");
+        expect(cellFor("2026-01-16")!.getAttribute("aria-selected")).toBe("false");
+        expect(document.querySelector("[data-range-preview]")).toBeNull();
+        expect(tabbableCells()).toHaveLength(1);
+    });
+
+    test("§8.150 the keyboard does the same: Enter, move, Enter; Escape drops the first end and keeps the earlier range", async () => {
+        const onRangeSelect = setup({
+            selectedRange: { start: "2026-01-20", end: "2026-01-21" },
+        });
+        await press("Enter");
+        await press("ArrowRight");
+        await press("ArrowRight");
+        expect(inRange()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        await press("Escape");
+        expect(inRange()).toEqual(["2026-01-20", "2026-01-21"]);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        await press("Enter");
+        await press("ArrowDown");
+        await press(" ");
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-08", "2026-01-15");
+    });
+
+    test("§8.151 a refused range is announced and the first end stays chosen; a disabled day is never an end", async () => {
+        const onRangeSelect = setup({
+            isDisabled: (d: string) => d === "2026-01-14",
+            isRangeAllowed: (start: string, end: string) =>
+                !(start < "2026-01-14" && end > "2026-01-14"),
+        });
+        await fireOn.click(cellFor("2026-01-14")!);
+        expect(inRange()).toEqual([]);
+        await fireOn.click(cellFor("2026-01-12")!);
+        await fireOn.click(cellFor("2026-01-16")!);
+        expect(status()).toBe("not 2026-01-12 to 2026-01-16");
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        await fireOn.click(cellFor("2026-01-13")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-13");
+    });
+
+    test("§8.152 weekendDays takes 7 for Sunday, as Intl's week information does", () => {
+        setup({ weekendDays: [6, 7] });
+        expect(cellFor("2026-01-10")!.hasAttribute("data-weekend")).toBe(true);
+        expect(cellFor("2026-01-11")!.hasAttribute("data-weekend")).toBe(true);
+        expect(cellFor("2026-01-12")!.hasAttribute("data-weekend")).toBe(false);
+    });
+});
+
+// =====================================================================
+// aria-selected says what is chosen, not where the cursor is (§8.153–§8.155, tasks.md P97-T8)
+// =====================================================================
+
+describe("CalendarView — aria-selected", () => {
+    const props = { label: "Appointments", view: "month" as const, anchorDate: "2026-01-06" };
+    const selected = () =>
+        [...document.querySelectorAll<HTMLElement>('td[aria-selected="true"]')].map(
+            (cell) => cell.dataset.date,
+        );
+    const grid = () => screen.getByRole("grid");
+
+    test("§8.153 single: only the picked day is selected, wherever the cursor goes; none before a pick", async () => {
+        render(CalendarView, { props });
+        expect(selected()).toEqual([]);
+        expect(tabbableCells()).toHaveLength(1);
+        expect(grid().hasAttribute("aria-multiselectable")).toBe(false);
+        await fireOn.click(cellFor("2026-01-07")!);
+        await fireOn.keyDown(tabbableCells()[0], { key: "ArrowRight" });
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-08");
+        expect(selected()).toEqual(["2026-01-07"]);
+        expect(cellFor("2026-01-08")!.hasAttribute("aria-selected")).toBe(false);
+    });
+
+    test("§8.154 multiple: every picked day is selected, the rest say they are not, and the grid is multiselectable", async () => {
+        render(CalendarView, { props: { ...props, selectionMode: "multiple" } });
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+        await fireOn.click(cellFor("2026-01-08")!);
+        await fireOn.click(cellFor("2026-01-06")!);
+        await fireOn.click(cellFor("2026-01-10")!);
+        await fireOn.click(cellFor("2026-01-10")!);
+        expect(selected()).toEqual(["2026-01-06", "2026-01-08"]);
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-10");
+        expect(cellFor("2026-01-10")!.getAttribute("aria-selected")).toBe("false");
+    });
+
+    test("§8.155 a range made with Shift in single mode is selected too", async () => {
+        render(CalendarView, { props });
+        await fireOn.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        await fireOn.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        expect(selected()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+    });
+});

@@ -5105,14 +5105,14 @@ other date-time-picker and calendar catalogs.
 - [x] (done in all nine catalogs, 2026-12-18) **P97-T2 `date-time-picker`: a `today` prop** (ISO), used for the marked day, the opening month and the shortcuts; the
       device's date when absent. Verify: with the device on 18 March and `today="2026-03-19"`, the 19th has
       `aria-current="date"` and the "today" shortcut picks it.
-- [ ] (Svelte and React done 2026-12-18; Svelte tested by click and keyboard in Chromium, Firefox and WebKit, not with real touch events; the
+- [ ] (Svelte, React and Vue done 2026-12-18; Svelte tested by click and keyboard in Chromium, Firefox and WebKit, not with real touch events; the
       example is in the calendar's `index.md`; the other catalogs open) **P97-T3 `calendar`: a range without Shift.** An opt-in mode where the first press sets one end and the second the other,
       in either order, with the range previewed between; the consumer's words say the first day is chosen; Escape drops it; a
       predicate can refuse a range that crosses an unavailable day. Then a `calendar-range-picker` example built on it. Verify: a
       browser test by touch, by keyboard and by mouse.
-- [ ] (Svelte and React done, and the picker in all nine catalogs, 2026-12-18, with the shared Gantt chart module in its eight catalogs; the rest open) **P97-T4 Weekday numbers before 1.0.** Accept 7 as Sunday beside 0 in `firstDayOfWeek`, in every catalog; decided
+- [ ] (Svelte, React and Vue done, and the picker in all nine catalogs, 2026-12-18, with the shared Gantt chart module in its eight catalogs; the rest open) **P97-T4 Weekday numbers before 1.0.** Accept 7 as Sunday beside 0 in `firstDayOfWeek`, in every catalog; decided
       2026-12-18: 0 and 7 are both Sunday, and neither is deprecated. Verify: 0 and 7 draw the same grid.
-- [ ] (Svelte and React done, and the picker in all nine catalogs, 2026-12-18; the other seven calendars open) **P97-T5 Week numbers that say "week".** The picker takes
+- [ ] (Svelte, React and Vue done, and the picker in all nine catalogs, 2026-12-18; the other seven calendars open) **P97-T5 Week numbers that say "week".** The picker takes
       `messages.weekNumber(week)`, as `calendar` does. Also fixed: the row's Thursday decides the number, so a week that starts on
       Sunday no longer shows the week before's. Check both in each catalog. Verify: the row header's accessible name is the consumer's text.
 - [x] (done in all nine catalogs and the 74 themes, 2026-12-18; tested in a browser in Svelte and Blazor, in jsdom elsewhere) **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
@@ -5135,7 +5135,7 @@ other date-time-picker and calendar catalogs.
       and twenty Shift+Tabs stay in the dialog and reach every control.
 - [ ] (the questions are in the script as rows 38 and 39, 2026-12-18; the sessions need a person) **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
-- [ ] (Svelte and React done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
+- [ ] (Svelte, React and Vue done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
       a day cell is `aria-selected="true"` when the cursor is on it, and a picked day has only `data-selected`, so a screen reader is
       told the wrong day is chosen, or in `"multiple"` mode none of the chosen ones. The themes' selected look follows
       `aria-selected`, so change both together, with a test per mode.
