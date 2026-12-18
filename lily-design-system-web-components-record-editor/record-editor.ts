@@ -10,6 +10,9 @@
  *   renderCustom — (field: RecordEditorCustomField<K>) => Node | { node: Node; update(field): void }. Draws
  *     `custom` and `list` fields; called once per draft, and again after a cancel or a reset. Return `update` to
  *     hear later changes (an external draft.change(), a new error). REQUIRED when a field is custom or list.
+ *   confirmWith — (result) => outcome | Promise<outcome>. Called after the confirm event; gives what became of the
+ *     confirmation, { saved?, errors?, formErrors? }. Until a promise settles the editor is busy, and `pending` says so
+ *     (a getter, and the `recordpending` event). Nothing returned, nothing assumed.
  *   renderActions — (actions: RecordEditorActions) => Node | { node: Node; update(actions): void }. Replaces the
  *     two default buttons.
  *
@@ -33,6 +36,8 @@
 import {
     controlOf,
     unreadInput,
+    isPromise,
+    settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -40,6 +45,8 @@ import {
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
+    type RecordEditorConfirmHandler,
+    type RecordEditorOutcome,
     type RecordEditorCustomField,
     type RecordField,
 } from "./record-draft.js";
@@ -79,6 +86,8 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     }
 
     renderCustom?: (field: RecordEditorCustomField<K>) => Drawn<RecordEditorCustomField<K>>;
+    /** Called after recordconfirm; may return, or promise, what became of the confirmation. */
+    confirmWith?: RecordEditorConfirmHandler<K>;
     renderActions?: (actions: RecordEditorActions) => Drawn<RecordEditorActions>;
 
     private _draft: RecordDraft<K> | undefined;
@@ -100,8 +109,55 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
 
     set draft(next: RecordDraft<K> | undefined) {
         if (next === this._draft) return;
+        const was = this.pending;
         this._draft = next;
         if (this.isConnected) this.build();
+        this.tellPending(was);
+    }
+
+    // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up.
+    private waiting: RecordDraft<K> | undefined;
+
+    /** True while a promise confirmWith returned has not settled. */
+    get pending(): boolean {
+        return this.waiting !== undefined && this.waiting === this._draft;
+    }
+
+    private get working(): boolean {
+        return this.busy || this.pending;
+    }
+
+    private tellPending(was: boolean): void {
+        const { pending } = this;
+        if (pending === was) return;
+        this.syncBusy();
+        this.dispatchEvent(
+            new CustomEvent("recordpending", { bubbles: true, detail: { pending } }),
+        );
+    }
+
+    private setWaiting(next: RecordDraft<K> | undefined): void {
+        const was = this.pending;
+        this.waiting = next;
+        this.tellPending(was);
+    }
+
+    // The outcome goes to the draft that was confirmed, even if another has replaced it since.
+    private settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void): void {
+        const refused = settleOutcome(confirmed, outcome);
+        if (refused && confirmed === this._draft) this.focusErrors(refused.first);
+    }
+
+    private async wait(
+        confirmed: RecordDraft<K>,
+        promise: Promise<RecordEditorOutcome<K> | void>,
+    ): Promise<void> {
+        this.setWaiting(confirmed);
+        try {
+            this.settle(confirmed, await promise);
+        } finally {
+            if (this.waiting === confirmed) this.setWaiting(undefined);
+        }
     }
 
     get busy(): boolean {
@@ -136,7 +192,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     /** Validates; emits recordconfirm or recordinvalid (after moving focus to the first invalid field). */
     confirm(): void {
         const draft = this._draft;
-        if (!draft || this.busy) return;
+        if (!draft || this.working) return;
         const badInput = unreadInput(this, draft, (key) => this.idOf(key));
         const result = draft.confirm({ badInput });
         // The draft has already told the form, so the error is linked before focus reads it.
@@ -145,12 +201,16 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             this.emit("recordinvalid", result);
         } else {
             this.emit("recordconfirm", result);
+            const outcome = this.confirmWith?.(result);
+            // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+            if (isPromise(outcome)) void this.wait(draft, outcome);
+            else this.settle(draft, outcome);
         }
     }
 
     /** Discards the draft and emits recordcancel. */
     cancel(): void {
-        if (!this._draft || this.busy) return;
+        if (!this._draft || this.working) return;
         this._draft.cancel();
         this.emit("recordcancel", undefined);
     }
@@ -394,7 +454,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     }
 
     private actionContext(): RecordEditorActions {
-        return { busy: this.busy, confirm: () => this.confirm(), cancel: () => this.cancel() };
+        return { busy: this.working, confirm: () => this.confirm(), cancel: () => this.cancel() };
     }
 
     private buildActions(): Node {
@@ -425,7 +485,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
 
     private syncBusy(): void {
         if (!this.form) return;
-        const busy = this.busy;
+        const busy = this.working;
         this.setOrRemove(this.form, "aria-busy", busy ? "true" : null);
         // aria-disabled, not disabled: focus stays on the button that was pressed.
         for (const button of [this.confirmButton, this.cancelButton])

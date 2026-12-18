@@ -14,6 +14,8 @@ import {
     valueText,
     chosenOptions,
     controlOf,
+    isPromise,
+    settleOutcome,
     realDate,
     unreadInput,
     type RecordField,
@@ -917,5 +919,44 @@ describe("where a draft starts over", () => {
         draft.reset({});
         starts.push(draft.snapshot().start, createRecordDraft([field], {}).snapshot().start);
         expect(new Set(starts).size).toBe(4);
+    });
+});
+
+describe("what became of a confirmation (tasks.md P86-T6)", () => {
+    const make = () => {
+        const draft = createRecordDraft<"title" | "lead">(
+            [
+                { key: "title", kind: "text", label: "Title" },
+                { key: "lead", kind: "text", label: "Lead" },
+            ],
+            {},
+        );
+        draft.change("title", "One");
+        draft.change("lead", "Sam");
+        return draft;
+    };
+
+    test("a promise is known by its then", () => {
+        expect(isPromise(Promise.resolve())).toBe(true);
+        expect(isPromise({ then: () => {} } as unknown)).toBe(true);
+        for (const other of [undefined, null, 3, {}])
+            expect(isPromise(other as unknown)).toBe(false);
+    });
+
+    test("saved values are accepted, refusals rejected, and the first refused field is returned", () => {
+        const draft = make();
+        expect(settleOutcome(draft, { saved: { title: "One" } })).toBeUndefined();
+        expect(draft.changed).toEqual(["lead"]);
+        expect(settleOutcome(draft, { errors: { lead: "No" } })).toEqual({ first: "lead" });
+        expect(draft.errors).toEqual({ lead: "No" });
+        expect(settleOutcome(draft, { formErrors: "Not saved" })).toEqual({ first: undefined });
+        expect(draft.formErrors).toEqual(["Not saved"]);
+    });
+
+    test("anything else assumes nothing", () => {
+        const draft = make();
+        for (const other of [undefined, null, 3, {}])
+            expect(settleOutcome(draft, other as never)).toBeUndefined();
+        expect(draft.changed).toEqual(["title", "lead"]);
     });
 });

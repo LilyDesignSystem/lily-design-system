@@ -55,6 +55,7 @@
 
     import { tick, type Snippet } from "svelte";
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
+    import { isPromise, settleOutcome } from "./record-draft.js";
     import type {
         RecordDraft,
         RecordDraftSnapshot,
@@ -224,18 +225,9 @@
 
     // What became of a confirmation goes to the draft that was confirmed, even if another has replaced it since.
     function settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void) {
-        // A handler written as an expression returns whatever that gives: only an outcome counts.
-        if (typeof outcome !== "object" || outcome === null) return;
-        const { saved, errors, formErrors } = outcome;
-        if (saved) confirmed.accept(saved);
-        if (!errors && formErrors === undefined) return;
-        if (confirmed === draft) reject(errors ?? {}, formErrors);
-        else confirmed.reject(errors ?? {}, formErrors);
+        const refused = settleOutcome(confirmed, outcome);
+        if (refused && confirmed === draft) void focusErrors(refused.first);
     }
-
-    // By its `then`, so a promise from another realm or library counts.
-    const isPromise = (value: unknown): value is Promise<RecordEditorOutcome<K> | void> =>
-        typeof (value as Promise<unknown> | undefined)?.then === "function";
 
     async function wait(promise: Promise<RecordEditorOutcome<K> | void>) {
         const confirmed = draft;

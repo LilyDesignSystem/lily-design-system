@@ -606,6 +606,27 @@ export type RecordEditorConfirmHandler<K extends string> =
           result: RecordEditorDone<K>,
       ) => RecordEditorOutcome<K> | Promise<void | RecordEditorOutcome<K>>);
 
+/** Whether a confirm callback's return is still to come: by its `then`, so another realm's or library's promise counts. */
+export function isPromise<T>(value: T | Promise<T>): value is Promise<T> {
+    return typeof (value as Promise<T> | undefined)?.then === "function";
+}
+
+/**
+ * Gives the draft that was confirmed what became of it: what was saved is accepted, what was refused is rejected. Returns
+ * the first refused field, for focus, when there is anything refused to show. Anything but an outcome is ignored: a
+ * handler written as an expression returns whatever that gives.
+ */
+export function settleOutcome<K extends string>(
+    draft: Pick<RecordDraft<K>, "accept" | "reject">,
+    outcome: RecordEditorOutcome<K> | void,
+): { first: K | undefined } | undefined {
+    if (typeof outcome !== "object" || outcome === null) return undefined;
+    const { saved, errors, formErrors } = outcome;
+    if (saved) draft.accept(saved);
+    if (!errors && formErrors === undefined) return undefined;
+    return { first: draft.reject(errors ?? {}, formErrors) };
+}
+
 export interface RecordEditorActions {
     busy: boolean;
     /**

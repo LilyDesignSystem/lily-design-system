@@ -207,11 +207,11 @@ Each item names its task; each is additive, so v1 code keeps working.
    values stay the default.
 9. **Multi-key custom fields.** A custom control declaring several keys (a time range updating `start` and `end`
    together), with one associated range error and only the changed keys in the patch.
-10. **Pending confirmation.** In v1 in Svelte (P86-T6, 2026-12-18): `onconfirm` may return a promise; until it settles the editor
+10. **Pending confirmation.** In v1 in all six ports (P86-T6, 2026-12-18): `onconfirm` may return a promise; until it settles the editor
     is busy (one call for repeated clicks and Enter) and `pending`, bindable, says so. It may give
     `{ saved?, errors?, formErrors? }`: `saved` is accepted as the new baseline, the errors are shown as by `reject()`, and the
     draft is kept. With no `saved` nothing is assumed saved. A rejection is neither caught nor retried. The outcome goes to
-    the draft that was confirmed, and a new draft is not held up. Left: the other five ports.
+    the draft that was confirmed, and a new draft is not held up. React and Solid take the promise from `onConfirm` and say so with `onPendingChange`; in Vue, Angular and Web Components, whose confirmation is an event, a `confirmWith` function gives it.
 
 Acceptance tests for v1.1, one per numbered case of the earlier design: an edited nested value leaves the supplied
 record unchanged; reverting clears dirty; a range reports only its changed keys; hiding omits changes and showing

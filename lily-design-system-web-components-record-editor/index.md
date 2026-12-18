@@ -139,6 +139,35 @@ this person may see but not change. The rest of the form works as usual.
 field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
 An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
 
+## A save that takes time
+
+Give the editor a `confirmWith` function: it is called after the `recordconfirm` event, and may return a promise. Until it settles the editor is busy: pressing Save again, Enter or Cancel does
+nothing, and focus stays where it is. Resolve it with what became of the save.
+
+```js
+async function save({ patch }) {
+  const response = await fetch("/api/record", { method: "PATCH", body: JSON.stringify(patch) });
+  if (response.status === 409) return { formErrors: "Somebody else has changed this record" };
+  if (response.status === 422) return { errors: await response.json() };
+  if (!response.ok) throw new Error(`The save failed: ${response.status}`);
+  return { saved: patch };
+}
+```
+
+```js
+editor.confirmWith = save;
+editor.addEventListener("recordpending", ({ detail }) => {
+  dialog.busy = detail.pending;
+});
+```
+
+- **`saved`** goes to `draft.accept`: those values are no longer changes. What was typed meanwhile is kept, as a change.
+- **`errors`** and **`formErrors`** are shown and focused, as by `reject()`, and the typed values are kept.
+- **Nothing returned, nothing assumed.** The changes stay changes, so a handler that catches its own failure loses none.
+- **A failed promise is not caught and not tried again.** It reaches your own error reporting; to tell the person, catch it and
+  return `formErrors`.
+- A new draft is not held up by an old one's save; that save's outcome goes to the old draft.
+
 ## New records, item parsing and refused writes
 
 - **A new record's defaults are not its baseline.** `createRecordDraft(fields, defaults, { baseline: {} })`
@@ -210,11 +239,12 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 
 ### `<lily-record-editor>`
 
-| Property        | Type                                                                     | Required                   | Purpose                                                                    |
-| --------------- | ------------------------------------------------------------------------ | -------------------------- | -------------------------------------------------------------------------- |
-| `draft`         | `RecordDraft<K>`                                                         | yes                        | From `createRecordDraft`, made when the editor opens. A new one rebuilds.  |
-| `renderCustom`  | `(field: RecordEditorCustomField<K>) => Node \| { node, update(field) }` | for `list`/`custom` fields | Draws a consumer control once per draft; `update` hears later changes.     |
-| `renderActions` | `(actions: RecordEditorActions) => Node \| { node, update(actions) }`    | no                         | Replaces the buttons (`confirm`, `cancel`, `busy`); `update` hears `busy`. |
+| Property        | Type                                                                     | Required                   | Purpose                                                                             |
+| --------------- | ------------------------------------------------------------------------ | -------------------------- | ----------------------------------------------------------------------------------- |
+| `draft`         | `RecordDraft<K>`                                                         | yes                        | From `createRecordDraft`, made when the editor opens. A new one rebuilds.           |
+| `renderCustom`  | `(field: RecordEditorCustomField<K>) => Node \| { node, update(field) }` | for `list`/`custom` fields | Draws a consumer control once per draft; `update` hears later changes.              |
+| `renderActions` | `(actions: RecordEditorActions) => Node \| { node, update(actions) }`    | no                         | Replaces the buttons (`confirm`, `cancel`, `busy`); `update` hears `busy`.          |
+| `confirmWith`   | `(result) => outcome \| Promise`                                         | no                         | Says what became of a confirmation; `pending` (read-only) is true until it settles. |
 
 | Attribute                       | Required              | Purpose                                                      |
 | ------------------------------- | --------------------- | ------------------------------------------------------------ |
@@ -225,6 +255,7 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 | Event           | `detail`                        | When                                                   |
 | --------------- | ------------------------------- | ------------------------------------------------------ |
 | `recordconfirm` | `{ kind: "done", patch, base }` | After a valid confirmation.                            |
+| `recordpending` | `{ pending }`                   | When that promise starts or settles.                   |
 | `recordinvalid` | `{ kind: "invalid", first, … }` | After an invalid one; focus is already on `first`.     |
 | `recordcancel`  | —                               | After Cancel; the draft is back to its opening values. |
 

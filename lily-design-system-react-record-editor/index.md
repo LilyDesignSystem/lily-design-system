@@ -156,6 +156,48 @@ this person may see but not change. The rest of the form works as usual.
 field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
 An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
 
+## A save that takes time
+
+Return a promise from `onConfirm`. Until it settles the editor is busy: pressing Save again, Enter or Cancel does
+nothing, and focus stays where it is. Resolve it with what became of the save.
+
+```js
+async function save({ patch }) {
+  const response = await fetch("/api/record", { method: "PATCH", body: JSON.stringify(patch) });
+  if (response.status === 409) return { formErrors: "Somebody else has changed this record" };
+  if (response.status === 422) return { errors: await response.json() };
+  if (!response.ok) throw new Error(`The save failed: ${response.status}`);
+  return { saved: patch };
+}
+```
+
+```tsx
+const [pending, setPending] = useState(false);
+
+<RecordEditorDialog
+  open={open}
+  busy={pending}
+  heading="Edit"
+  closeLabel="Close"
+>
+  <RecordEditor
+    draft={draft}
+    label="Edit"
+    confirmLabel="Save"
+    cancelLabel="Cancel"
+    onConfirm={save}
+    onPendingChange={setPending}
+  />
+</RecordEditorDialog>;
+```
+
+- **`saved`** goes to `draft.accept`: those values are no longer changes. What was typed meanwhile is kept, as a change.
+- **`errors`** and **`formErrors`** are shown and focused, as by `reject()`, and the typed values are kept.
+- **Nothing returned, nothing assumed.** The changes stay changes, so a handler that catches its own failure loses none.
+- **A failed promise is not caught and not tried again.** It reaches your own error reporting; to tell the person, catch it and
+  return `formErrors`.
+- A new draft is not held up by an old one's save; that save's outcome goes to the old draft.
+
 ## New records, item parsing and refused writes
 
 - **A new record's defaults are not its baseline.** `createRecordDraft(fields, defaults, { baseline: {} })`
@@ -227,18 +269,19 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 
 ### RecordEditor
 
-| Prop                          | Type                                               | Required                   | Default | Purpose                                                      |
-| ----------------------------- | -------------------------------------------------- | -------------------------- | ------- | ------------------------------------------------------------ |
-| `draft`                       | `RecordDraft<K>`                                   | yes                        | —       | From `createRecordDraft`, made when the editor opens.        |
-| `label`                       | `string`                                           | yes                        | —       | Accessible name of the form.                                 |
-| `confirmLabel`, `cancelLabel` | `string`                                           | without `renderActions`    | —       | The two buttons' text.                                       |
-| `busy`                        | `boolean`                                          | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
-| `onConfirm`                   | `(result) => void`                                 | no                         | —       | After a valid confirmation.                                  |
-| `onInvalid`                   | `(result) => void`                                 | no                         | —       | After an invalid one.                                        |
-| `onCancel`                    | `() => void`                                       | no                         | —       | After Cancel; the draft is back to its opening values.       |
-| `renderCustom`                | `(field: RecordEditorCustomField<K>) => ReactNode` | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
-| `renderActions`               | `(actions: RecordEditorActions) => ReactNode`      | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
-| `children`, `className`, rest |                                                    | no                         |         | After the fields; onto the `<form>`.                         |
+| Prop                          | Type                                               | Required                   | Default | Purpose                                                             |
+| ----------------------------- | -------------------------------------------------- | -------------------------- | ------- | ------------------------------------------------------------------- |
+| `draft`                       | `RecordDraft<K>`                                   | yes                        | —       | From `createRecordDraft`, made when the editor opens.               |
+| `label`                       | `string`                                           | yes                        | —       | Accessible name of the form.                                        |
+| `confirmLabel`, `cancelLabel` | `string`                                           | without `renderActions`    | —       | The two buttons' text.                                              |
+| `busy`                        | `boolean`                                          | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy.        |
+| `onPendingChange`             | `(pending: boolean) => void`                       | no                         | —       | On mount and when a promise `onConfirm` returned starts or settles. |
+| `onConfirm`                   | `(result) => void \| outcome \| Promise`           | no                         | —       | After a valid confirmation; may say what became of it.              |
+| `onInvalid`                   | `(result) => void`                                 | no                         | —       | After an invalid one.                                               |
+| `onCancel`                    | `() => void`                                       | no                         | —       | After Cancel; the draft is back to its opening values.              |
+| `renderCustom`                | `(field: RecordEditorCustomField<K>) => ReactNode` | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.         |
+| `renderActions`               | `(actions: RecordEditorActions) => ReactNode`      | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).                 |
+| `children`, `className`, rest |                                                    | no                         |         | After the fields; onto the `<form>`.                                |
 
 A `ref` (`RecordEditorHandle`) gives `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this) and `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
 

@@ -28,4 +28,6 @@ export type {
     ConfirmOptions,
     RecordEditorCustomField,
     RecordEditorActions,
+    RecordEditorConfirmHandler,
+    RecordEditorOutcome,
 } from "./record-draft";

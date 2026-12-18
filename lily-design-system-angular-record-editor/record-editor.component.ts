@@ -18,6 +18,9 @@
 //     stage nothing.
 //   invalidated — { kind: "invalid"; first; errors }. After an invalid one; focus is already on the first invalid
 //     control.
+//   confirmWith — (result) => outcome | Promise<outcome>. Called after the confirm event; gives what became of the
+//     confirmation, { saved?, errors?, formErrors? }. Until a promise settles the editor is busy, and `pending` says so
+//     ([(pending)]). Nothing returned, nothing assumed.
 //   cancelled — void. After Cancel; the draft is back to its opening values.
 //
 // Content: projected after the fields, before the actions.
@@ -40,6 +43,7 @@ import {
     inject,
     Injector,
     input,
+    model,
     type OnInit,
     output,
     signal,
@@ -51,6 +55,8 @@ import { FieldAttributesDirective } from "./field-attributes.directive";
 import {
     controlOf,
     unreadInput,
+    isPromise,
+    settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -59,6 +65,8 @@ import {
     type RecordDraftResult,
     type RecordDraftSnapshot,
     type RecordEditorActions,
+    type RecordEditorConfirmHandler,
+    type RecordEditorOutcome,
     type RecordEditorCustomField,
     type RecordField,
 } from "./record-draft";
@@ -75,7 +83,7 @@ let counter = 0;
       #form
       class="record-editor {{ className() }}"
       [attr.aria-label]="label()"
-      [attr.aria-busy]="busy() ? 'true' : null"
+      [attr.aria-busy]="working() ? 'true' : null"
       novalidate
       (submit)="onSubmit($event)"
     >
@@ -256,13 +264,13 @@ let counter = 0;
         <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: actionContext() }" />
       } @else {
         <div class="record-editor-actions">
-          <button class="record-editor-confirm" type="submit" [attr.aria-disabled]="busy() ? 'true' : null">
+          <button class="record-editor-confirm" type="submit" [attr.aria-disabled]="working() ? 'true' : null">
             {{ confirmLabel() }}
           </button>
           <button
             class="record-editor-cancel"
             type="button"
-            [attr.aria-disabled]="busy() ? 'true' : null"
+            [attr.aria-disabled]="working() ? 'true' : null"
             (click)="cancel()"
           >
             {{ cancelLabel() }}
@@ -278,6 +286,9 @@ export class RecordEditor<K extends string = string> implements OnInit {
     readonly confirmLabel = input<string | undefined>(undefined);
     readonly cancelLabel = input<string | undefined>(undefined);
     readonly busy = input<boolean>(false);
+    readonly confirmWith = input<RecordEditorConfirmHandler<K> | undefined>(undefined);
+    /** True while a promise confirmWith returned has not settled; read it only. */
+    readonly pending = model<boolean>(false);
     readonly custom = input<TemplateRef<{ $implicit: RecordEditorCustomField<K> }> | undefined>(
         undefined,
     );
@@ -306,7 +317,12 @@ export class RecordEditor<K extends string = string> implements OnInit {
         this.draft().fields.filter((field) => !this.snap().hidden.includes(field.key)),
     );
 
+    // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up.
+    private readonly waiting = signal<RecordDraft<K> | undefined>(undefined);
+    protected readonly working = computed(() => this.busy() || this.waiting() === this.draft());
+
     constructor() {
+        effect(() => this.pending.set(this.waiting() === this.draft()));
         effect((onCleanup) => {
             const draft = this.draft();
             onCleanup(draft.subscribe(() => this.version.update((n) => n + 1)));
@@ -378,7 +394,7 @@ export class RecordEditor<K extends string = string> implements OnInit {
     }
 
     protected actionContext(): RecordEditorActions {
-        return { busy: this.busy(), confirm: () => this.confirm(), cancel: () => this.cancel() };
+        return { busy: this.working(), confirm: () => this.confirm(), cancel: () => this.cancel() };
     }
 
     /** Moves focus to a field's control (the first of several), after the next render. */
@@ -421,8 +437,26 @@ export class RecordEditor<K extends string = string> implements OnInit {
         if (first) this.focusField(first.key);
     }
 
+    // The outcome goes to the draft that was confirmed, even if another has replaced it since.
+    private settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void): void {
+        const refused = settleOutcome(confirmed, outcome);
+        if (refused && confirmed === this.draft()) this.focusErrors(refused.first);
+    }
+
+    private async wait(
+        confirmed: RecordDraft<K>,
+        promise: Promise<RecordEditorOutcome<K> | void>,
+    ): Promise<void> {
+        this.waiting.set(confirmed);
+        try {
+            this.settle(confirmed, await promise);
+        } finally {
+            if (this.waiting() === confirmed) this.waiting.set(undefined);
+        }
+    }
+
     confirm(): void {
-        if (this.busy()) return;
+        if (this.working()) return;
         const badInput = unreadInput(this.form().nativeElement, this.draft(), (key) =>
             this.idOf(key),
         );
@@ -432,11 +466,15 @@ export class RecordEditor<K extends string = string> implements OnInit {
             this.invalidated.emit(result);
         } else {
             this.confirmed.emit(result);
+            const outcome = this.confirmWith()?.(result);
+            // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+            if (isPromise(outcome)) void this.wait(this.draft(), outcome);
+            else this.settle(this.draft(), outcome);
         }
     }
 
     cancel(): void {
-        if (this.busy()) return;
+        if (this.working()) return;
         this.draft().cancel();
         this.cancelled.emit();
     }

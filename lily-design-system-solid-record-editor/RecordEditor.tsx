@@ -8,6 +8,9 @@
 //   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `renderActions` is given.
 //   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
 //     buttons are aria-disabled, not disabled), and sets aria-busy.
+//   onPendingChange — (pending: boolean) => void. Called on mount and when a promise onConfirm returned starts or settles:
+//     give it to the dialog around the editor as its `busy`. onConfirm may return, or promise, what became of the
+//     confirmation, { saved?, errors?, formErrors? }; until it settles the editor is busy. Nothing returned, nothing assumed.
 //   onConfirm — (result: { kind: "done"; patch; base }) => void. After a valid confirmation. An unchanged edit has
 //     an empty patch: stage nothing.
 //   onInvalid — (result: { kind: "invalid"; first; errors }) => void. After an invalid one; focus is already on the
@@ -31,6 +34,8 @@ import { createEffect, createSignal, createUniqueId, flush, omit, Show } from "s
 import {
     controlOf,
     unreadInput,
+    isPromise,
+    settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -38,6 +43,8 @@ import {
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
+    type RecordEditorConfirmHandler,
+    type RecordEditorOutcome,
     type RecordEditorCustomField,
     type RecordField,
 } from "./record-draft";
@@ -60,7 +67,8 @@ export interface RecordEditorProps<K extends string> {
     confirmLabel?: string;
     cancelLabel?: string;
     busy?: boolean;
-    onConfirm?: (result: Extract<RecordDraftResult<K>, { kind: "done" }>) => void;
+    onConfirm?: RecordEditorConfirmHandler<K>;
+    onPendingChange?: (pending: boolean) => void;
     onInvalid?: (result: Extract<RecordDraftResult<K>, { kind: "invalid" }>) => void;
     onCancel?: () => void;
     renderCustom?: (field: RecordEditorCustomField<K>) => JSX.Element;
@@ -80,6 +88,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         "cancelLabel",
         "busy",
         "onConfirm",
+        "onPendingChange",
         "onInvalid",
         "onCancel",
         "renderCustom",
@@ -117,7 +126,15 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         (draft) => draft.subscribe(() => setSnap(draft.snapshot())),
     );
 
-    const busy = () => props.busy ?? false;
+    // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up. A plain
+    // variable beside the signal, for a second press before the next flush.
+    let waitingNow: RecordDraft<K> | undefined;
+    const [waiting, setWaiting] = createSignal<RecordDraft<K> | undefined>(undefined);
+    const pending = () => waiting() === props.draft;
+    const busy = () => (props.busy ?? false) || pending();
+    createEffect(pending, (now) => {
+        props.onPendingChange?.(now);
+    });
     const idOf = (key: string) => `${uid}-${key}`;
     const describedBy = (field: RecordField<K>) =>
         [
@@ -157,20 +174,44 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
     }
     props.ref?.({ focusField, focusFirst, reject });
 
+    // The outcome goes to the draft that was confirmed, even if another has replaced it since.
+    function settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void) {
+        const refused = settleOutcome(confirmed, outcome);
+        if (refused && confirmed === props.draft) focusErrors(refused.first);
+    }
+    async function wait(
+        confirmed: RecordDraft<K>,
+        promise: Promise<RecordEditorOutcome<K> | void>,
+    ) {
+        waitingNow = confirmed;
+        setWaiting(() => confirmed);
+        try {
+            settle(confirmed, await promise);
+        } finally {
+            if (waitingNow === confirmed) {
+                waitingNow = undefined;
+                setWaiting(undefined);
+            }
+        }
+    }
+
     function confirm() {
-        if (busy()) return;
+        if (busy() || waitingNow === props.draft) return;
         const badInput = unreadInput(form, props.draft, idOf);
         const result = props.draft.confirm({ badInput });
         if (result.kind === "invalid") {
             focusErrors(result.first);
             props.onInvalid?.(result);
         } else {
-            props.onConfirm?.(result);
+            const outcome = props.onConfirm?.(result);
+            // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+            if (isPromise(outcome)) void wait(props.draft, outcome);
+            else settle(props.draft, outcome);
         }
     }
 
     function cancel() {
-        if (busy()) return;
+        if (busy() || waitingNow === props.draft) return;
         props.draft.cancel();
         props.onCancel?.();
     }

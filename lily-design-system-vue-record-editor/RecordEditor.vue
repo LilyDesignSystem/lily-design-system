@@ -15,6 +15,9 @@
 //     stage nothing.
 //   invalid — ({ kind: "invalid"; first; errors }). After an invalid one; focus is already on the first invalid
 //     control.
+//   confirmWith — (result) => outcome | Promise<outcome>. Called after the confirm event; gives what became of the
+//     confirmation, { saved?, errors?, formErrors? }. Until a promise settles the editor is busy, and `pending` says so
+//     (v-model:pending). Nothing returned, nothing assumed.
 //   cancel — (). After Cancel; the draft is back to its opening values.
 //
 // Slots:
@@ -36,6 +39,8 @@ import { computed, nextTick, ref, shallowRef, useId, useSlots, watchEffect } fro
 import {
     controlOf,
     unreadInput,
+    isPromise,
+    settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -44,6 +49,8 @@ import {
     type RecordDraftResult,
     type RecordDraftSnapshot,
     type RecordEditorActions,
+    type RecordEditorConfirmHandler,
+    type RecordEditorOutcome,
     type RecordEditorCustomField,
     type RecordField,
 } from "./record-draft";
@@ -55,9 +62,13 @@ const props = withDefaults(
         confirmLabel?: string;
         cancelLabel?: string;
         busy?: boolean;
+        confirmWith?: RecordEditorConfirmHandler<K>;
     }>(),
-    { confirmLabel: undefined, cancelLabel: undefined, busy: false },
+    { confirmLabel: undefined, cancelLabel: undefined, busy: false, confirmWith: undefined },
 );
+
+// True while a promise confirmWith returned has not settled; read it only, with v-model:pending.
+const pending = defineModel<boolean>("pending", { default: false });
 
 const emit = defineEmits<{
     confirm: [result: Extract<RecordDraftResult<K>, { kind: "done" }>];
@@ -156,8 +167,30 @@ function reject(
 
 defineExpose({ focusField, focusFirst, reject });
 
+// The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up.
+const waiting = shallowRef<RecordDraft<K>>();
+const working = computed(() => props.busy || waiting.value === props.draft);
+watchEffect(() => {
+    pending.value = waiting.value === props.draft;
+});
+
+// The outcome goes to the draft that was confirmed, even if another has replaced it since.
+function settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void) {
+    const refused = settleOutcome(confirmed, outcome);
+    if (refused && confirmed === props.draft) void focusErrors(refused.first);
+}
+
+async function wait(confirmed: RecordDraft<K>, promise: Promise<RecordEditorOutcome<K> | void>) {
+    waiting.value = confirmed;
+    try {
+        settle(confirmed, await promise);
+    } finally {
+        if (waiting.value === confirmed) waiting.value = undefined;
+    }
+}
+
 function confirm() {
-    if (props.busy) return;
+    if (working.value) return;
     const badInput = unreadInput(form.value, props.draft, idOf);
     const result = props.draft.confirm({ badInput });
     if (result.kind === "invalid") {
@@ -165,11 +198,15 @@ function confirm() {
         emit("invalid", result);
     } else {
         emit("confirm", result);
+        const outcome = props.confirmWith?.(result);
+        // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+        if (isPromise(outcome)) void wait(props.draft, outcome);
+        else settle(props.draft, outcome);
     }
 }
 
 function cancel() {
-    if (props.busy) return;
+    if (working.value) return;
     props.draft.cancel();
     emit("cancel");
 }
@@ -213,7 +250,7 @@ const valueOfEvent = (event: Event) =>
         ref="form"
         class="record-editor"
         :aria-label="label"
-        :aria-busy="busy ? 'true' : undefined"
+        :aria-busy="working ? 'true' : undefined"
         novalidate
         @submit.prevent="confirm"
     >
@@ -446,7 +483,7 @@ const valueOfEvent = (event: Event) =>
         <slot
             v-if="$slots.actions"
             name="actions"
-            :busy="busy"
+            :busy="working"
             :confirm="confirm"
             :cancel="cancel"
         />
@@ -457,14 +494,14 @@ const valueOfEvent = (event: Event) =>
             <button
                 class="record-editor-confirm"
                 type="submit"
-                :aria-disabled="busy ? 'true' : undefined"
+                :aria-disabled="working ? 'true' : undefined"
             >
                 {{ confirmLabel }}
             </button>
             <button
                 class="record-editor-cancel"
                 type="button"
-                :aria-disabled="busy ? 'true' : undefined"
+                :aria-disabled="working ? 'true' : undefined"
                 @click="cancel"
             >
                 {{ cancelLabel }}

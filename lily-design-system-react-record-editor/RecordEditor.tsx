@@ -9,6 +9,9 @@
 //   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `renderActions` is given.
 //   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
 //     buttons are aria-disabled, not disabled), and sets aria-busy.
+//   onPendingChange — (pending: boolean) => void. Called on mount and when a promise onConfirm returned starts or settles:
+//     give it to the dialog around the editor as its `busy`. onConfirm may return, or promise, what became of the
+//     confirmation, { saved?, errors?, formErrors? }; until it settles the editor is busy. Nothing returned, nothing assumed.
 //   onConfirm — (result: { kind: "done"; patch; base }) => void. After a valid confirmation. An unchanged edit has
 //     an empty patch: stage nothing.
 //   onInvalid — (result: { kind: "invalid"; first; errors }) => void. After an invalid one; focus is already on the
@@ -45,6 +48,8 @@ import {
 import {
     controlOf,
     unreadInput,
+    isPromise,
+    settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -52,6 +57,8 @@ import {
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
+    type RecordEditorConfirmHandler,
+    type RecordEditorOutcome,
     type RecordEditorCustomField,
     type RecordField,
 } from "./record-draft";
@@ -77,7 +84,8 @@ export type RecordEditorProps<K extends string> = Omit<
     confirmLabel?: string;
     cancelLabel?: string;
     busy?: boolean;
-    onConfirm?: (result: Extract<RecordDraftResult<K>, { kind: "done" }>) => void;
+    onConfirm?: RecordEditorConfirmHandler<K>;
+    onPendingChange?: (pending: boolean) => void;
     onInvalid?: (result: Extract<RecordDraftResult<K>, { kind: "invalid" }>) => void;
     onCancel?: () => void;
     renderCustom?: (field: RecordEditorCustomField<K>) => ReactNode;
@@ -93,6 +101,7 @@ function RecordEditorInner<K extends string>(
         cancelLabel,
         busy = false,
         onConfirm,
+        onPendingChange,
         onInvalid,
         onCancel,
         renderCustom,
@@ -173,20 +182,56 @@ function RecordEditorInner<K extends string>(
     };
     useImperativeHandle(ref, () => ({ focusField, focusFirst, reject }));
 
+    // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up. The ref
+    // is for a second press before the next render.
+    const [waiting, setWaiting] = useState<RecordDraft<K>>();
+    const waitingNow = useRef<RecordDraft<K>>(undefined);
+    const pending = waiting === draft;
+    const working = busy || pending;
+    const latest = useRef({ draft, onPendingChange });
+    useEffect(() => {
+        latest.current = { draft, onPendingChange };
+    });
+    // Braces: what the callback returns is not an effect's clean-up.
+    useEffect(() => {
+        latest.current.onPendingChange?.(pending);
+    }, [pending]);
+
+    // The outcome goes to the draft that was confirmed, even if another has replaced it since.
+    const settle = (outcome: RecordEditorOutcome<K> | void) => {
+        const refused = settleOutcome(draft, outcome);
+        if (refused && latest.current.draft === draft) focusErrors(refused.first);
+    };
+    const wait = async (promise: Promise<RecordEditorOutcome<K> | void>) => {
+        waitingNow.current = draft;
+        setWaiting(draft);
+        try {
+            settle(await promise);
+        } finally {
+            if (waitingNow.current === draft) {
+                waitingNow.current = undefined;
+                setWaiting(undefined);
+            }
+        }
+    };
+
     function confirm() {
-        if (busy) return;
+        if (working || waitingNow.current === draft) return;
         const badInput = unreadInput(form.current, draft, idOf);
         const result = draft.confirm({ badInput });
         if (result.kind === "invalid") {
             focusErrors(result.first);
             onInvalid?.(result);
         } else {
-            onConfirm?.(result);
+            const outcome = onConfirm?.(result);
+            // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
+            if (isPromise(outcome)) void wait(outcome);
+            else settle(outcome);
         }
     }
 
     function cancel() {
-        if (busy) return;
+        if (working || waitingNow.current === draft) return;
         draft.cancel();
         onCancel?.();
     }
@@ -213,7 +258,7 @@ function RecordEditorInner<K extends string>(
             ref={form}
             className={`record-editor ${className}`}
             aria-label={label}
-            aria-busy={busy ? "true" : undefined}
+            aria-busy={working ? "true" : undefined}
             noValidate
             onSubmit={handleSubmit}
             {...rest}
@@ -461,20 +506,20 @@ function RecordEditorInner<K extends string>(
                 {children}
             </div>
             {renderActions ? (
-                renderActions({ busy, confirm, cancel })
+                renderActions({ busy: working, confirm, cancel })
             ) : (
                 <div className="record-editor-actions">
                     <button
                         className="record-editor-confirm"
                         type="submit"
-                        aria-disabled={busy ? "true" : undefined}
+                        aria-disabled={working ? "true" : undefined}
                     >
                         {confirmLabel}
                     </button>
                     <button
                         className="record-editor-cancel"
                         type="button"
-                        aria-disabled={busy ? "true" : undefined}
+                        aria-disabled={working ? "true" : undefined}
                         onClick={cancel}
                     >
                         {cancelLabel}
