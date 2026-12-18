@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "followed-prop-utils",
+  "type": "registry:lib",
+  "title": "followed-prop.ts",
+  "description": "Shared helper module followed-prop.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/followed-prop.ts",
+      "content": "import { useState, type Dispatch, type SetStateAction } from \"react\";\n\n// useFollowedProp — state that starts from a prop and follows it when it changes.\n//\n// A component that keeps a value in state (checked, open, value) and lets the consumer set it must show a changed prop in\n// the render that changes it. Copying it in an effect shows the old value for one render first, which a layout effect, a\n// ref callback or a fast key press can meet (tasks.md P96-T53, P96-T60). Setting state while rendering makes React render\n// again before it commits, so the old value never reaches the page.\n\n/**\n * The value and its setter. `prop` is followed when it changes; `undefined` means the consumer does not set it, and leaves\n * the value alone. `same` compares two props, for an array or object written inline, which is new on every render.\n */\nexport function useFollowedProp<T>(\n    prop: T | undefined,\n    initial: T | (() => T),\n    same: (a: T | undefined, b: T | undefined) => boolean = Object.is,\n): [T, Dispatch<SetStateAction<T>>] {\n    const [value, setValue] = useState<T>(initial);\n    const [seen, setSeen] = useState(() => prop);\n    if (!same(seen, prop)) {\n        setSeen(() => prop);\n        if (prop !== undefined) setValue(() => prop);\n    }\n    return [value, setValue];\n}\n\n/** Whether two lists of chosen values are the same, in the same order. */\nexport function sameValues(a: string[] | undefined, b: string[] | undefined): boolean {\n    return a === b || (a?.length === b?.length && !!a?.every((value, at) => value === b?.[at]));\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/followed-prop.ts"
+    }
+  ]
+}

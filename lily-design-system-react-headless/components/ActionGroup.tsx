@@ -25,7 +25,8 @@
 // References:
 //   - Adobe Spectrum ActionGroup: https://spectrum.adobe.com/page/action-group/
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { attachToolbar } from "./widget-keys";
 
 import { popoverSupported, usePopoverState } from "./Popover";
@@ -64,8 +65,7 @@ export default function ActionGroup({
     const reactId = useId();
     const menuId = `action-group-${reactId}-overflow-menu`;
     const menu = useRef<HTMLDivElement>(null);
-    const [open, setOpen] = useState(overflowOpen);
-    useEffect(() => setOpen(overflowOpen), [overflowOpen]);
+    const [open, setOpen] = useFollowedProp(overflowOpen, overflowOpen);
 
     function change(value: boolean) {
         setOpen(value);

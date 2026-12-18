@@ -48,7 +48,8 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -79,7 +80,7 @@ export default function CheckboxInput({
     onChange,
     ...restProps
 }: CheckboxInputProps) {
-    const [internalChecked, setInternalChecked] = useState(checked);
+    const [internalChecked, setInternalChecked] = useFollowedProp(checked, checked);
     const inputRef = useRef<HTMLInputElement>(null);
     // After mount, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T6).
     useEffect(() => {
@@ -99,10 +100,6 @@ export default function CheckboxInput({
         setInternalChecked(initialChecked.current);
         onChange?.(initialChecked.current);
     });
-
-    useEffect(() => {
-        setInternalChecked(checked);
-    }, [checked]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newChecked = e.target.checked;

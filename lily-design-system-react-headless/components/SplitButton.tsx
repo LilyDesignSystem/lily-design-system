@@ -50,7 +50,8 @@
 // References:
 //   - WAI-ARIA Menu Button: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useId, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
@@ -96,8 +97,7 @@ export default function SplitButton({
     const menuId = `split-button-${reactId}-menu`;
     const menu = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
-    const [open, setOpen] = useState(menuOpen);
-    useEffect(() => setOpen(menuOpen), [menuOpen]);
+    const [open, setOpen] = useFollowedProp(menuOpen, menuOpen);
 
     function change(value: boolean) {
         setOpen(value);

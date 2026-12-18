@@ -56,7 +56,8 @@
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 
 // The controls focusOnOpen looks for, in order (tasks.md P85-T7).
 const FOCUSABLE =
@@ -100,13 +101,7 @@ export default function Expander({
     ...restProps
 }: ExpanderProps) {
     warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [expanded, setExpanded] = useState(expandedProp);
-    // Follow a changed expanded prop in the same render.
-    const [seenProp, setSeenProp] = useState(expandedProp);
-    if (seenProp !== expandedProp) {
-        setSeenProp(expandedProp);
-        setExpanded(expandedProp);
-    }
+    const [expanded, setExpanded] = useFollowedProp(expandedProp, expandedProp);
     const contentId = `expander-${useId()}`;
     const triggerButton = useRef<HTMLButtonElement>(null);
     const content = useRef<HTMLDivElement | null>(null);

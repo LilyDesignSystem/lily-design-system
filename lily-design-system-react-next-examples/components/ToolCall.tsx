@@ -6,7 +6,8 @@
 // children (ReactNode, the body), ...restProps spread onto the root <details>.
 // Keyboard: Enter / Space on the native <summary> toggles.
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useFollowedProp } from "./followed-prop";
 
 export interface ToolCallProps {
     className?: string;
@@ -32,8 +33,7 @@ export default function ToolCall({
     children,
     ...restProps
 }: ToolCallProps) {
-    const [open, setOpen] = useState(openProp);
-    useEffect(() => setOpen(openProp), [openProp]);
+    const [open, setOpen] = useFollowedProp(openProp, openProp);
 
     return (
         <details

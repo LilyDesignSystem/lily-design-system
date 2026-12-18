@@ -64,7 +64,8 @@
 //   - WAI-ARIA menu role: https://www.w3.org/TR/wai-aria-1.2/#menu
 //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
@@ -103,8 +104,7 @@ export default function DropdownMenu({
     const reactId = useId();
     const menuId = `dropdown-menu-${reactId}`;
     const subjectId = `dropdown-menu-subject-${reactId}`;
-    const [open, setOpen] = useState(openProp);
-    useEffect(() => setOpen(openProp), [openProp]);
+    const [open, setOpen] = useFollowedProp(openProp, openProp);
     const menuRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
 

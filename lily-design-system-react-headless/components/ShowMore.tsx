@@ -14,7 +14,8 @@
 // Keyboard: native <button> (Enter / Space).
 // Accessibility: aria-expanded + aria-controls on the button.
 
-import React, { useEffect, useId, useState } from "react";
+import React, { useId } from "react";
+import { useFollowedProp } from "./followed-prop";
 
 export interface ShowMoreProps {
     className?: string;
@@ -40,8 +41,7 @@ export default function ShowMore({
     children,
     ...restProps
 }: ShowMoreProps) {
-    const [expanded, setExpanded] = useState(expandedProp);
-    useEffect(() => setExpanded(expandedProp), [expandedProp]);
+    const [expanded, setExpanded] = useFollowedProp(expandedProp, expandedProp);
     const contentId = `show-more-${useId()}`;
 
     return (

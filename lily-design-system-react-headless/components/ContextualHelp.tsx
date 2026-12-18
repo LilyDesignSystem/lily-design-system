@@ -31,7 +31,8 @@
 //   - Adobe Spectrum ContextualHelp: https://spectrum.adobe.com/page/contextual-help/
 //   - HTML command and commandfor: https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useId, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 
 import { popoverSupported, usePopoverState } from "./Popover";
 
@@ -65,8 +66,7 @@ export default function ContextualHelp({
     const reactId = useId();
     const panelId = `contextual-help-${reactId}-panel`;
     const panel = useRef<HTMLDivElement>(null);
-    const [open, setOpen] = useState(expanded);
-    useEffect(() => setOpen(expanded), [expanded]);
+    const [open, setOpen] = useFollowedProp(expanded, expanded);
 
     function change(value: boolean) {
         setOpen(value);

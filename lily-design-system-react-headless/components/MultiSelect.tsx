@@ -16,7 +16,8 @@
 // Accessibility: native listbox role; aria-label={label}.
 // Internationalization: label is consumer-supplied.
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
+import { sameValues, useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -51,8 +52,7 @@ export default function MultiSelect({
     ...restProps
 }: MultiSelectProps) {
     warnMissingName("MultiSelect", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [value, setValue] = useState<string[]>(valueProp);
-    const key = valueProp.join("\u0000");
+    const [value, setValue] = useFollowedProp(valueProp, valueProp, sameValues);
     const selectRef = useRef<HTMLSelectElement>(null);
     const initialValue = useRef(valueProp);
 
@@ -61,10 +61,6 @@ export default function MultiSelect({
         setValue(initialValue.current);
         onChange?.(initialValue.current);
     });
-    useEffect(() => {
-        setValue(valueProp);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [key]);
 
     return (
         <select

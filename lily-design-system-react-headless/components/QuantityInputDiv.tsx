@@ -1,7 +1,8 @@
 // QuantityInputDiv: a quantity entered as a number and a unit, each unit with its own min, max and step (tasks.md P29-T8). A
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 export interface QuantityUnit {
@@ -72,14 +73,8 @@ export default function QuantityInputDiv({
         );
     const generated = `quantity-input-div-${useId()}`;
     const baseId = id ?? generated;
-    const [magnitude, setMagnitude] = useState(magnitudeProp ?? "");
-    const [unit, setUnit] = useState(unitProp ?? units[0]?.value ?? "");
-    useEffect(() => {
-        if (magnitudeProp !== undefined) setMagnitude(magnitudeProp);
-    }, [magnitudeProp]);
-    useEffect(() => {
-        if (unitProp !== undefined) setUnit(unitProp);
-    }, [unitProp]);
+    const [magnitude, setMagnitude] = useFollowedProp(magnitudeProp, magnitudeProp ?? "");
+    const [unit, setUnit] = useFollowedProp(unitProp, unitProp ?? units[0]?.value ?? "");
     const chosen = units.find((u) => u.value === unit) ?? units[0];
 
     // A form reset puts the native controls back; put the state back with them.

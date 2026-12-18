@@ -46,7 +46,8 @@
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
 export interface SwitchButtonProps {
@@ -80,12 +81,7 @@ export default function SwitchButton({
     ...restProps
 }: SwitchButtonProps) {
     warnMissingName("SwitchButton", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [checked, setChecked] = useState(checkedProp);
-
-    // Sync internal state when the prop changes externally.
-    useEffect(() => {
-        setChecked(checkedProp);
-    }, [checkedProp]);
+    const [checked, setChecked] = useFollowedProp(checkedProp, checkedProp);
 
     // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled.
     const field = useRef<HTMLInputElement>(null);

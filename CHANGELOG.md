@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed:** React: thirteen components, `CheckboxInput`, `SwitchButton` and `DropdownMenu` among them, show a changed prop at once, not one render late (P96-T60).
 - **Added:** docs: [what a theme changes on your own plain elements](docs/patterns/css-layers/index.md), the same short list in all 74 themes, kept by a browser test (P85-T11).
 - **Added:** example: the `RecordTable` composition takes row actions and details; an open row stays open, and focus stays on the same button, as the table becomes cards (P85-T12).
 - **Added:** recipes: a [toast that goes by itself only when nobody is reading it](recipes/toast/dismissible-with-a-timer.html) and a [folded rail that scrolls](recipes/rail-nav/scrolling-sidebar.html); and how to use the Svelte record editor in a dialog of your own (P85-T12).

@@ -43,7 +43,7 @@
 // References:
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
-import React, { useEffect, useId, useState } from "react";
+import React, { useId, useState } from "react";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 type Part = "day" | "month" | "year";
@@ -136,11 +136,12 @@ export default function DateField({
         undefined;
     const [parts, setParts] = useState<Parts>(() => split(value, shown));
 
-    useEffect(() => {
-        // A value set from outside fills the parts; one the parts produced leaves them as typed.
-        setParts((current) => (join(current, shown) === value ? current : split(value, shown)));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [value, precision]);
+    // A value set from outside fills the parts, in the same render; one the parts produced leaves them as typed.
+    const [seen, setSeen] = useState({ value, precision });
+    if (seen.value !== value || seen.precision !== precision) {
+        setSeen({ value, precision });
+        if (join(parts, shown) !== value) setParts(split(value, shown));
+    }
 
     const labels: Parts = { day: dayLabel ?? "", month: monthLabel ?? "", year: yearLabel };
 

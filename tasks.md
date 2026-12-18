@@ -4269,6 +4269,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `timeout-dialog-escape.browser.ts` in WebKit had finished, and the Svelte job was cancelled at its 25 minutes. Not
       reproduced: 25 runs of that file in WebKit on macOS passed. If it happens again, make the browser step end sooner and
       name the file that never finished.
+      Cause found 2026-12-18, after run 50393390130 hung at the same file: the endless search for where focus goes back, fixed in
+      `280a128e47` (`seen` in `Dialog/modal.ts`). WebKit reuses the stack for a call in tail position, so the search looped for
+      ever there (measured: 200 million calls and still going, where Chromium raises RangeError after 8,757), and a blocked page
+      cannot run the test's own timeout. Both hung runs are older than the fix. Tick this when a run with the fix passes.
 - [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite
@@ -4989,7 +4993,8 @@ only when two applications write the same code.
       three values DHCW has since changed (focus text, warning heading and warning background), which are a decision on looks.
 - [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
-      `CheckListItem`'s checkbox bindable so the searchable checklist can use it; an HTML recipe for the people picker.
+      `CheckListItem`'s checkbox bindable so the searchable checklist can use it (done in Svelte and React); an HTML recipe for the
+      people picker.
 - [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
       examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.
@@ -5123,12 +5128,14 @@ only when two applications write the same code.
       (for example `@lilydesignsystem/svelte-compositions`), and record the decision here before any release that Roadmaps adopts.
 - [ ] P96-T60 Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
       render late (only Dialog was fixed; done 2026-12-18: Drawer, Sheet, SlideOutDrawer and LightboxDialog had it, the others
-      never did, `components/modal-open-timing.test.tsx`); React Field still renders its error with `role="alert"` and an asterisk where Svelte
-      uses static text and `requiredText`/`optionalText`, and lacks `as="fieldset"` and `errorPosition`; check Vue, Solid and
+      never did, `components/modal-open-timing.test.tsx`); React Field follows Svelte (done 2026-12-18, P86-T3); check Vue, Solid and
       Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
       `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
       `popups-in-a-modal` axe test should wait for animations as the React one now does (done 2026-12-18).
+      Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
+      MultiSelect, MultiSelectWithExtras, QuantityInputDiv, DateField, ShowMore, Thinking, ToolCall, ContextualHelp, DropdownMenu,
+      SplitButton, ActionGroup); one hook now does it, `followed-prop.ts`, with `components/followed-prop-timing.test.tsx`.
 - [x] P96-T61 (done 2026-12-17 with P96-T53, maintainer request) The React example apps no longer need their workarounds.
       When the SvelteKit compositions were ported to React (P96-T42), the React headless components lacked props or had
       bugs, so each composition patched around them with code an adopter would have had to copy. P96-T53 fixed the

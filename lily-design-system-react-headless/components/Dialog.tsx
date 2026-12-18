@@ -62,7 +62,8 @@
 //   - MDN dialog element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 import { popModal, pushModal } from "./modal-stack";
 
@@ -188,13 +189,7 @@ export function useModalDialog(
  * (tasks.md P96-T53; Drawer, Sheet, SlideOutDrawer and LightboxDialog since P96-T60).
  */
 export function useOpenProp(openProp: boolean): [boolean, (open: boolean) => void] {
-    const [open, setOpen] = useState(openProp);
-    const [seenProp, setSeenProp] = useState(openProp);
-    if (seenProp !== openProp) {
-        setSeenProp(openProp);
-        setOpen(openProp);
-    }
-    return [open, setOpen];
+    return useFollowedProp(openProp, openProp);
 }
 
 export interface DialogProps {

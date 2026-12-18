@@ -14,7 +14,8 @@
 //
 // Keyboard: native summary (Enter / Space).
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
 export interface ThinkingProps {
@@ -42,8 +43,7 @@ export default function Thinking({
     ...restProps
 }: ThinkingProps) {
     warnMissingName("Thinking", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [open, setOpen] = useState(openProp);
-    useEffect(() => setOpen(openProp), [openProp]);
+    const [open, setOpen] = useFollowedProp(openProp, openProp);
 
     return (
         <details

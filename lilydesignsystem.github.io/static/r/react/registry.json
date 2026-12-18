@@ -136,6 +136,7 @@
       "description": "A group of action buttons that can collapse to an overflow menu when space is constrained.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/popover",
         "@lily/widget-keys-utils"
       ],
@@ -1942,6 +1943,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -2591,6 +2593,7 @@
       "description": "A help button that opens a popover with explanatory content.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -3339,6 +3342,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/modal-stack-utils"
       ],
       "categories": [
@@ -3551,6 +3555,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -4064,7 +4069,8 @@
       "description": "A control that expands to reveal more content.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "content"
@@ -4450,6 +4456,20 @@
           "path": "lily-design-system-react-headless/components/FloatingPanel.tsx",
           "type": "registry:component",
           "target": "@components/lily/FloatingPanel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "followed-prop-utils",
+      "type": "registry:lib",
+      "title": "followed-prop.ts",
+      "description": "Shared helper module followed-prop.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/followed-prop.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/followed-prop.ts"
         }
       ]
     },
@@ -7346,6 +7366,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -7367,6 +7388,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -8967,7 +8989,8 @@
       "description": "A quantity entered as a number and a unit, each unit with its own limits.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "content"
@@ -10053,6 +10076,9 @@
       "title": "ShowMore",
       "description": "A content region clamped to a shorter height with a button that reveals the rest.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/followed-prop-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -10466,6 +10492,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -10876,7 +10903,8 @@
       "description": "A toggle switch for turning a setting on or off.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "buttons"
@@ -11415,7 +11443,8 @@
       "description": "A collapsible block that shows an AI agent's reasoning or thinking, closed by default.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "navigation"
@@ -11691,6 +11720,9 @@
       "title": "ToolCall",
       "description": "A collapsible record of one tool invocation by an AI agent, with a name, a status word, and its input, output or error.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/followed-prop-utils"
+      ],
       "categories": [
         "navigation"
       ],
