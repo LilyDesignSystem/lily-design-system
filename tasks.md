@@ -4239,14 +4239,15 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       and reachable without anchor positioning (`browser-tests/popup-placement-edge.browser.ts`); `.menu-group-heading`
       (`menu-group-heading.browser.ts`); with every item disabled focus goes to the menu and Escape closes it
       (`menu-open-focus.test.ts`). Left: the other catalogs.
-- [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
+- [x] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
       Progress 2026-12-18: done, each with a browser test in Chromium, Firefox and WebKit: `recipes/dialog/resolve-conflicts.html`,
       `recipes/drawer/scroll-lock.html` (leaving with motion is docs/patterns/motion, P85-T21) and
       `recipes/dialog/form-with-confirmation.html`. The last found that Svelte lost focus when a confirmation and the form beneath
       it closed at once; fixed in `Dialog/modal.ts`. A modal in a hidden subtree: tested and documented in the dialog's "Known
-      limitations"; decided, no portal prop. Left: the palette export.
+      limitations"; decided, no portal prop. The palette export: docs/patterns/palette, mapping a theme's `tokens.css` (the token JSON has no link
+      or focus colour), tested in both DHCW schemes by `browser-tests/palette-mapping.browser.ts`.
 - [x] P85-T34 The focus fix of P85-T18 in the other catalogs: close a confirmation and the form beneath it in one update, and
       check that focus goes to the button that opened the form (React, Vue, Solid, Angular, Web Components, Blazor; then Swift
       and Kotlin, whose platforms manage focus themselves).

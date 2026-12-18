@@ -17,6 +17,8 @@ guide behind it. The docs site serves this page at
 - **Adopt a theme in a layer of your own.** Import the theme into one cascade layer below your own, so your rules win
   without fighting its specificity, map only the tokens you use, and keep your own palette where you need it.
   [Incremental adoption with CSS layers](../patterns/css-layers/index.md)
+- **Or take the colours alone.** Point your own colour variables at a theme's, instead of copying its values.
+  [A Lily theme's colours in your own variables](../patterns/palette/index.md)
 
 ## Markup and props
 

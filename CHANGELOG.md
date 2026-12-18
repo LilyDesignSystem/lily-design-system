@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** docs: [a Lily theme's colours in your own variables](docs/patterns/palette/index.md), for an app that switches light and dark with its own class (P85-T18).
 - **Fixed:** in Svelte, closing a confirmation and the form beneath it at once gives focus back to the button that opened the form (P85-T18). **Added:** recipes for a long form in a dialog with a confirmation, for settling conflicts one by one, and for stopping the page behind a modal from scrolling.
 - **Fixed:** the same focus fix in Vue, Angular, Web Components and Blazor (P85-T34). React and Solid never had the fault, and have the test.
 - **Accessibility:** the React, Vue, HTML, Alpine and Nunjucks booking examples say which steps are completed, not by colour alone (P96-T70).
