@@ -176,6 +176,8 @@ type DateTimePickerLabels = {
   week?: string; // required when showWeekNumbers
   weekNumber?: (week: number) => string; // a week cell's accessible name, e.g. "Week 12"
   rangeLimit?: (limit: "min" | "max", date: string) => string; // shown and announced when a move reaches a limit
+  month?: string; // the month select's label; the select renders only when supplied
+  year?: string; // the year select's label; the select renders only when supplied
   clear?: string; // the clear button renders only when supplied
   timeZone?: string; // the time-zone select renders only when supplied
   invalid?: string; // the invalid-input live region renders only when supplied
@@ -621,6 +623,20 @@ keeps focus; pressing it moves nothing.
 All eight keep focus on the button that was pressed, and all eight
 announce through the single `aria-live="polite"` period label.
 
+### 5.8.1 Month and year selects
+
+Opt-in through their labels, `labels.month` and `labels.year` (2026-12-18, tasks.md P97-T6). Each is a native
+`<select>` with a visible label, in a `.date-time-picker-month-year` row between the header and the grid, so a date years away
+is two choices and not many presses. They move the grid as the month and year buttons do: the cursor is carried along, the
+pending selection is untouched, and focus stays on the select.
+
+- The months are those of the year on screen in `calendar`, so a Hebrew leap year has thirteen; a month wholly outside
+  `min` and `max` is a `disabled` option.
+- The years run from `min`'s to `max`'s. Where one is not given, the list goes 100 years that way from the year on screen.
+- Another year keeps the month of the same name, or the month in the same place when that year has none of that name, and stops
+  on `min` or `max` (§5.5).
+- For a date a person knows by heart, such as a date of birth, typing it is still quicker: use the text field, or `date-field`.
+
 ### 5.9 Time zone
 
 An opt-in native `<select>` of IANA zones, gated on `labels.timeZone`
@@ -844,6 +860,9 @@ title carries its clause number. 65 tests total, using vitest + jsdom +
 | §7.101 | `today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
 | §7.102 | `firstDayOfWeek` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                         |
 | §7.103 | `labels.weekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                    |
+| §7.104 | The month and year selects render only with their labels, show the month on screen, go straight to another month or year, keep focus and choose no day (P97-T6).                                                                                                                                                                                                                                  |
+| §7.105 | The selects stay within `min` and `max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
+| §7.106 | The selects follow `calendar`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                  |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

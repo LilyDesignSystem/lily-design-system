@@ -5115,7 +5115,7 @@ other date-time-picker and calendar catalogs.
 - [ ] (Svelte and React done 2026-12-18; the other catalogs open) **P97-T5 Week numbers that say "week".** The picker takes
       `messages.weekNumber(week)`, as `calendar` does. Also fixed: the row's Thursday decides the number, so a week that starts on
       Sunday no longer shows the week before's. Check both in each catalog. Verify: the row header's accessible name is the consumer's text.
-- [ ] (Svelte done 2026-12-18, and the 74 themes; the other catalogs open) **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
+- [ ] (Svelte and React done 2026-12-18, and the 74 themes; the other catalogs open) **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
 - [x] **P97-T9 `date-time-picker` in view on a phone.** Found in P97-T6: a field near the far side of a phone put its dialog off the
       screen, and at 320px with 44px targets it always was. Below 40rem the themes now centre the dialog on the page, just under its
       field. Tested at 320px, and at 390px with the field at the far side, left-to-right and right-to-left, in Chromium, Firefox and

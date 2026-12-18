@@ -2,11 +2,14 @@ import * as React from "react";
 import { IconButton } from "@lilydesignsystem/react-headless";
 import {
     calendarAddMonths,
+    calendarAddYears,
     calendarDay,
     calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
+    calendarYearMonths,
+    calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 // Only the trigger button composes a headless primitive here. headless
@@ -119,6 +122,10 @@ export type DateTimePickerLabels = {
      * date). Without it the stop is silent, though the step buttons still say they are unavailable.
      */
     rangeLimit?: (limit: "min" | "max", date: string) => string;
+    /** Label of the month select. The select renders only when set; a date years away is then two choices, not many presses. */
+    month?: string;
+    /** Label of the year select. The select renders only when set. */
+    year?: string;
     /** Visible text of the clear button. The button renders only when set. */
     clear?: string;
     /**
@@ -965,6 +972,77 @@ export function nextDateTimePickerId(): string {
     return `date-time-picker-${uid}`;
 }
 
+/** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
+const YEARS_EACH_WAY = 100;
+
+/** The first day of each year the year select offers. */
+function yearStarts(
+    yearStart: string,
+    min: string | undefined,
+    max: string | undefined,
+    calendar: string,
+): string[] {
+    const years = [yearStart];
+    for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
+        if (min && years[0] <= min) break;
+        years.unshift(calendarAddYears(years[0], -1, calendar));
+    }
+    for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
+        const next = calendarAddYears(years[years.length - 1], 1, calendar);
+        if (max && next > max) break;
+        years.push(next);
+    }
+    return years;
+}
+
+/** The year select. Its own component so that its years are worked out when the year or a limit changes, not on every key press. */
+function YearSelect({
+    id,
+    yearStart,
+    min,
+    max,
+    calendar,
+    locale,
+    onChoose,
+}: {
+    id: string;
+    yearStart: string;
+    min?: string;
+    max?: string;
+    calendar: string;
+    locale?: string;
+    onChoose: (yearStart: string) => void;
+}): React.ReactElement {
+    const options = React.useMemo(() => {
+        if (!yearStart) return [];
+        const name = new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
+            year: "numeric",
+            timeZone: "UTC",
+        });
+        return yearStarts(yearStart, min, max, calendar).map((start) => ({
+            value: start,
+            label: name.format(new Date(`${start}T00:00:00Z`)),
+        }));
+    }, [yearStart, min, max, calendar, locale]);
+    return (
+        <select
+            className="date-time-picker-year-select"
+            id={id}
+            value={yearStart}
+            onChange={(event) => onChoose(event.target.value)}
+        >
+            {options.map((option) => (
+                <option
+                    key={option.value}
+                    value={option.value}
+                >
+                    {option.label}
+                </option>
+            ))}
+        </select>
+    );
+}
+
 // -----------------------------------------------------------------------
 // The component
 // -----------------------------------------------------------------------
@@ -1033,6 +1111,8 @@ export function DateTimePicker({
     const dialogId = `${baseId}-dialog`;
     const tooltipId = `${baseId}-tooltip`;
     const periodId = `${baseId}-period`;
+    const monthId = `${baseId}-month`;
+    const yearId = `${baseId}-year`;
     const hourId = `${baseId}-hour`;
     const minuteId = `${baseId}-minute`;
     const meridiemId = `${baseId}-meridiem`;
@@ -1537,15 +1617,51 @@ export function DateTimePicker({
             announceLimit(delta < 0 ? "min" : "max");
             return;
         }
-        // Carry the cursor into the new month rather than leaving the
-        // roving tabindex on a cell that is no longer rendered — which
-        // would drop focus to <body> and lose the keyboard user's place
-        // entirely — and never past `min` or `max`.
-        const next = calendarAddMonths(viewStart, delta, calendar);
+        showMonth(calendarAddMonths(viewStart, delta, calendar), hadGridFocus);
+    }
+
+    /**
+     * Show the month starting on `start`, carrying the cursor into it rather than leaving the roving tabindex on a cell
+     * that is no longer rendered — which would drop focus to <body> and lose the keyboard user's place entirely — and
+     * never past `min` or `max`.
+     */
+    function showMonth(start: string, focus = false): void {
         const dayOfMonth = parseIsoDate(cursor)
-            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(next, calendar))
+            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(start, calendar))
             : 1;
-        placeCursor(landOn(addDays(next, dayOfMonth - 1)), hadGridFocus);
+        placeCursor(landOn(addDays(start, dayOfMonth - 1)), focus);
+    }
+
+    // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
+    // until the dialog is open and their labels are given.
+    const yearStart =
+        open && (labels.month || labels.year) ? calendarYearStart(viewStart, calendar) : "";
+
+    function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
+        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
+            ...options,
+            timeZone: "UTC",
+        }).format(new Date(`${isoDate}T00:00:00Z`));
+    }
+    const monthName = (start: string): string => calendarText(start, { month: "long" });
+
+    const monthOptions = (
+        labels.month && yearStart ? calendarYearMonths(yearStart, calendar) : []
+    ).map((start) => ({
+        value: start,
+        label: monthName(start),
+        disabled: (!!max && start > max) || (!!min && calendarAddMonths(start, 1, calendar) <= min),
+    }));
+
+    /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
+    function chooseYear(start: string): void {
+        const months = calendarYearMonths(start, calendar);
+        const place = calendarYearMonths(yearStart, calendar).indexOf(viewStart);
+        const name = monthName(viewStart);
+        showMonth(
+            months.find((month) => monthName(month) === name) ??
+                months[Math.min(place, months.length - 1)],
+        );
     }
 
     function shiftYear(delta: number): void {
@@ -2119,6 +2235,56 @@ export function DateTimePicker({
                                 </option>
                             ))}
                         </select>
+                    </div>
+                )}
+
+                {usesDate && (labels.month || labels.year) && (
+                    <div className="date-time-picker-month-year">
+                        {labels.month && (
+                            <>
+                                <label
+                                    className="date-time-picker-month-year-label"
+                                    htmlFor={monthId}
+                                >
+                                    {labels.month}
+                                </label>
+                                <select
+                                    className="date-time-picker-month-select"
+                                    id={monthId}
+                                    value={viewStart}
+                                    onChange={(event) => showMonth(event.target.value)}
+                                >
+                                    {monthOptions.map((option) => (
+                                        <option
+                                            key={option.value}
+                                            value={option.value}
+                                            disabled={option.disabled}
+                                        >
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </>
+                        )}
+                        {labels.year && (
+                            <>
+                                <label
+                                    className="date-time-picker-month-year-label"
+                                    htmlFor={yearId}
+                                >
+                                    {labels.year}
+                                </label>
+                                <YearSelect
+                                    id={yearId}
+                                    yearStart={yearStart}
+                                    min={min}
+                                    max={max}
+                                    calendar={calendar}
+                                    locale={locale}
+                                    onChoose={chooseYear}
+                                />
+                            </>
+                        )}
                     </div>
                 )}
 
