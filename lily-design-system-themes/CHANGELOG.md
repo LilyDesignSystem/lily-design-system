@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-18
+
 - **Changed (looks, forced colours only):** the shared "Forced colours" section outlines status chips (`status-tag`, `badge`, `flair`, `tag`, `ai-label`, `red-amber-green-view`) and draws a `status-light`'s dot in the text colour. With colours forced, their fills had become the page colour, so the dot vanished and the chips lost their shape. Tested in Chromium, Firefox and WebKit (tasks.md P96-T56).
 - **Added:** a shared "Print status colours" section in all 74 themes: under `@media print`, status fills (`status-tag`, `badge`, `flair`, `tag`, `ai-label`, `red-amber-green-view`, `status-light`, progress and meter bars, `color-radio-input`, and the pressed button of a joined set) are `print-color-adjust: exact`. Printed without background graphics, their white text had printed white on white and a status light's dot not at all. Tested in Chromium, Firefox and WebKit under print emulation (tasks.md P96-T56).
 - **Fixed (DHCW, the Roadmaps tracker):** with both DHCW stylesheets, or both DHCW `tokens` entries, loaded, the tag

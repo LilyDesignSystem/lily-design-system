@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-18
+
 - **Added:** `labelsFor(helper, pack, { formatNumber })`: the app writes the counts, positions and totals after the plural form is chosen from the number; a form may leave out `{count}` ("No matches") (the Roadmaps tracker, 2026-12-18).
 
 ## 0.9.0 — 2026-12-17
