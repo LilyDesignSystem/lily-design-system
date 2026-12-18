@@ -4453,6 +4453,8 @@ Clinical safety (DCB0129, DCB0160):
       the count does not describe.
       Svelte done 2026-12-15: `entryCount` on both lists; ssr-tests/record-list-conflict.ssr.ts (bite-checked) shows the
       conflict in server HTML. The other catalogs follow with P86-T3.
+      2026-12-18: the other five Svelte record lists and InternationalPatientSummarySection had the same gap and take
+      `entryCount` too, each with a server test.
 
 ## Phase 87 — Svelte 1.0 (2026-12-15)
 
@@ -4503,6 +4505,8 @@ Quality, before the release candidate:
 
 - [ ] P87-T7 Clinical safety: P86-T8 (conflict rendered before hydration) and every open hazard in
       docs/assurance/hazard-log-example.md closed or accepted with a reason.
+      2026-12-18: P86-T8 is done in Svelte, and the log has "Where each hazard stands for Svelte 1.0". Left: the maintainer
+      and a clinical safety lead accept or change the proposed reasons, and hazard 2 waits for P87-T9.
 - [x] P87-T8 Server rendering: an SSR test over every svelte-headless component (renders without a DOM; ids the same
       across requests), as the helpers now have. Done 2026-12-15: ssr-tests/render.ssr.ts already rendered all 487 in plain
       Node (P75-T3); a "server ids" block now renders each twice and requires equal, unique ids. It found four components

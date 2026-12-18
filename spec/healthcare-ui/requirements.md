@@ -185,10 +185,11 @@ attribute, now removed once read.
 
 **HC-C17 by rendering mode** (tasks.md P55-T4). Tested: the mounted page in Svelte, React, Solid, Vue, Angular and Web
 Components; the server output of Nunjucks; the component render of Blazor. **Not met in server HTML before its script runs**
-in Svelte, React, Solid, Vue, Angular and Web Components: they read the entries from the page, so a page that is still
+in React, Solid, Vue, Angular and Web Components, nor in Svelte without `entryCount`: they read the entries from the page, so a page that is still
 loading, has no script, or is printed without one shows the status as given, "none known" beside the entries included. A
 server-rendered app that may hold a conflict must decide it before rendering, and pass the words for the conflict as the
-status words. In HTML and Alpine the markup is the app's own.
+status words. In Svelte, pass `entryCount` to the record list, and to the `InternationalPatientSummarySection` around it, and the
+server output meets the rule (P86-T8, tested in `ssr-tests/record-list-conflict.ssr.ts`). In HTML and Alpine the markup is the app's own.
 
 ---
 

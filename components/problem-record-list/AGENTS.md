@@ -16,7 +16,7 @@
 - Renders `<ul class="problem-record-list">` named by `aria-label` (`label`, else `statusLabel`)
 - `status` is required and renders as `data-status`: `known`, `none-known`, `not-recorded`, `unavailable`, `omitted`, `not-applicable`
 - For any status but `known`, `statusLabel` is the list's one item, `li.problem-record-list-status`, so the list is never blank
-- Never says none are known beside an entry (HC-C17): for `none-known` with an entry, the entry stays, `conflictLabel` replaces `statusLabel` as the item and the name, and `data-status` is `conflict`; with no `conflictLabel`, the status words go and development warns. An entry that is refuted or entered in error does not count
+- Never says none are known beside an entry (HC-C17): for `none-known` with an entry, the entry stays, `conflictLabel` replaces `statusLabel` as the item and the name, and `data-status` is `conflict`; with no `conflictLabel`, the status words go and development warns. With `entryCount` (the entries you render) the server render already shows the conflict; without it the entries are found once the script runs, so server HTML, a print or a page whose script failed says the status as given (P86-T8). An entry that is refuted or entered in error does not count
 - Holds `problem-record-list-item` items when the status is `known`
 - A missing `status` or `statusLabel` raises a development warning (Svelte, React, Vue, Angular)
 
@@ -34,6 +34,7 @@
 - `statusLabel`: string (required) — the status in words; names the list, and is its one item unless status is `known`
 - `label`: string (optional) — the accessible name, when it should differ from `statusLabel`
 - `conflictLabel`: string (optional) — your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; the list never says both
+- `entryCount`: number (optional) — how many entries you render, refuted and entered-in-error ones not counted; makes the conflict visible before hydration. Entries it leaves out are still found by the script (Svelte; the other catalogs with P86-T8)
 - `children`: slot (optional) — `problem-record-list-item` items
 - `...restProps`: any — additional HTML attributes spread onto the root
 

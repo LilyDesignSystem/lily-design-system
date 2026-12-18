@@ -96,6 +96,7 @@
       <li><code>statusLabel</code>: string (required) — the status in words; names the list, and is its one item unless status is <code>known</code></li>
       <li><code>label</code>: string (optional) — the accessible name, when it should differ from <code>statusLabel</code></li>
       <li><code>conflictLabel</code>: string (optional) — your words for a list that says none are known and holds an entry, shown instead of <code>statusLabel</code>; the list never says both</li>
+      <li><code>entryCount</code>: number (optional) — how many entries you render, refuted and entered-in-error ones not counted; makes the conflict visible before hydration. Entries it leaves out are still found by the script (Svelte; the other catalogs with P86-T8)</li>
       <li><code>coverageLabel</code>: string (optional) — what the list is a view of (window, order, what is left out, sources that did not answer); rendered first, as <code>&lt;li class="record-list-coverage"&gt;</code></li>
       <li><code>children</code>: slot (optional) — <code>record-list-item</code> items</li>
       <li><code>...restProps</code>: any — additional HTML attributes spread onto the root</li>

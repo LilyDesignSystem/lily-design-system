@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added (clinical safety):** `entryCount` on the other five record lists (`ProblemRecordList`, `ImmunizationRecordList`, `ProcedureRecordList`, `DeviceRecordList`, `RecordList`) and on `InternationalPatientSummarySection`. Given the count, server HTML, a printed summary or a page whose script failed no longer says none are known above an entry: a list shows `conflictLabel` and `data-status="conflict"`, and a section leaves its status line out. Until now only `AllergyRecordList` and `MedicationRecordList` did. Without `entryCount`, nothing changes (HC-C17, tasks.md P86-T8).
+
 ## 0.23.0 — 2026-12-18
 
 - **Fixed:** `WheelPicker` turned by a mouse wheel or a trackpad in Firefox reported every option it passed (17 `onChange` calls for one trackpad swipe), because Firefox fires `scrollend` after each notch and each step. The wheel now settles 150 ms after its last wheel, `scroll` or `scrollend` event, and chooses once. The fix is in `shared/wheel-picker.ts`, so every catalog has it; a browser test turns a real wheel in Chromium, Firefox and WebKit (tasks.md P96-T56).
