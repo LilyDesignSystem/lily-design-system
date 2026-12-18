@@ -1,9 +1,11 @@
 export { RecordEditor } from "./record-editor.component";
+export { RecordEditorFields } from "./record-editor-fields.component";
 export { RecordEditorDialog } from "./record-editor-dialog.component";
 export {
     createRecordDraft,
     required,
     maxCodePoints,
+    maxLength,
     maxItemCodePoints,
     notAfterToday,
     realDate,
@@ -13,6 +15,7 @@ export {
     toValues,
     toRecord,
     RECORD_FIELD_KINDS,
+    resolveAttributes,
 } from "./record-draft";
 export type {
     RecordDraft,
@@ -33,4 +36,14 @@ export type {
     RecordEditorActions,
     RecordEditorConfirmHandler,
     RecordEditorOutcome,
+    RecordEditorDone,
+    RecordEditorInvalid,
+    RecordEditorErrorSummary,
+    RecordEditorErrorSummaryItem,
+    RecordEditorCounter,
+    RecordEditorSection,
+    RecordDraftOptions,
+    RecordAttributeValue,
 } from "./record-draft";
+export { measureText, textLength } from "./text-length";
+export type { TextLength, TextLengthOptions, TextLengthUnit } from "./text-length";

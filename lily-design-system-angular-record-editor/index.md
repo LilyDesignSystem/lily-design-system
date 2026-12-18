@@ -97,6 +97,7 @@ export class ProductDetails {
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `createRecordDraft(fields, values)` | The draft controller, with no framework and no DOM: `opened`, `draft`, `change`, `confirm`, `cancel`, `reset`, `subscribe`, `snapshot`. |
 | `RecordEditor`                      | The form body: one labelled control per field, hints and errors linked, focus on the first invalid field, Done and Cancel.              |
+| `RecordEditorFields`                | The fields and their errors alone, for a form you already have.                                                                         |
 | `RecordEditorDialog`                | The surface: a modal `<dialog>` with a heading and a close button that _requests_ closing with a reason and returns focus.              |
 
 Use the draft alone (in a test, or in another framework), the form alone (inline on a page), or the two together.
@@ -105,21 +106,21 @@ Use the draft alone (in a test, or in another framework), the form alone (inline
 
 A closed set. A field descriptor cannot name an arbitrary component or write a dotted path into a domain object.
 
-| Kind                  | Control                                                                                                 | Equality                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `text`                | `<input type="text">`, trimmed by default                                                               | after trimming                 |
-| `paragraph`           | `<textarea>`                                                                                            | exact                          |
-| `number`              | `<input type="number">`, any step; half a number is `badInputMessage`                                   | by amount (`1.50` is `1.5`)    |
-| `date`                | `<input type="date">`; an unreadable date is `badInputMessage`                                          | exact (`YYYY-MM-DD`)           |
-| `time`                | `<input type="time">`; half a time is `badInputMessage`                                                 | exact (`HH:MM`)                |
-| `email`, `url`, `tel` | an `<input>` of that type, trimmed by default                                                           | after trimming                 |
-| `checkbox`            | one checkbox with its label beside it; `"true"`, or `""` when not ticked                                | ticked or not                  |
-| `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel`                               | exact                          |
-| `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)                                             | order ignored                  |
-| `list`                | the `custom` template (tags)                                                                            | order counts                   |
-| `group`               | parts under one name; only the Svelte, React, Solid and Vue editors draw it so far, and this one throws | — (no value)                   |
-| `custom`              | the `custom` template (an outline)                                                                      | exact, or the field's `equals` |
-| `fixed`               | read-only text; never validated or patched                                                              | —                              |
+| Kind                  | Control                                                                   | Equality                       |
+| --------------------- | ------------------------------------------------------------------------- | ------------------------------ |
+| `text`                | `<input type="text">`, trimmed by default                                 | after trimming                 |
+| `paragraph`           | `<textarea>`                                                              | exact                          |
+| `number`              | `<input type="number">`, any step; half a number is `badInputMessage`     | by amount (`1.50` is `1.5`)    |
+| `date`                | `<input type="date">`; an unreadable date is `badInputMessage`            | exact (`YYYY-MM-DD`)           |
+| `time`                | `<input type="time">`; half a time is `badInputMessage`                   | exact (`HH:MM`)                |
+| `email`, `url`, `tel` | an `<input>` of that type, trimmed by default                             | after trimming                 |
+| `checkbox`            | one checkbox with its label beside it; `"true"`, or `""` when not ticked  | ticked or not                  |
+| `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
+| `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
+| `list`                | the `custom` template (tags)                                              | order counts                   |
+| `group`               | a `<fieldset>` around the fields that are `partOf` it                     | — (no value)                   |
+| `custom`              | the `custom` template (an outline)                                        | exact, or the field's `equals` |
+| `fixed`               | read-only text; never validated or patched                                | —                              |
 
 `set` and `list` values are one item per line (`itemsOf`, `valueOf`).
 
@@ -170,6 +171,39 @@ const fields = [
   the record should go too, clear it where you stage the patch. `draft.hidden` lists the hidden keys.
 - Put the follow-up straight after its question, and ask one simple thing; anything more is its own page.
 
+## Several values under one question
+
+A `group` holds fields that answer one question together, such as a start and an end time:
+
+```js
+const fields = [
+  {
+    key: "hours",
+    kind: "group",
+    label: "Opening hours",
+    validate: (_value, { draft }) =>
+      draft.start && draft.end && draft.end <= draft.start
+        ? "The end must be after the start"
+        : undefined,
+  },
+  {
+    key: "start",
+    kind: "time",
+    label: "From",
+    partOf: "hours",
+    badInputMessage: "Enter a real time",
+  },
+  { key: "end", kind: "time", label: "To", partOf: "hours", badInputMessage: "Enter a real time" },
+];
+```
+
+- The group is a `<fieldset>` with its label as the `<legend>`. It comes first, with its parts straight after it, or the draft throws.
+- Each part is an ordinary field of any kind but `group`, with its own label, rules and place in the patch: change the end, and
+  the patch has only `end`. The group has no value and is never patched.
+- A rule between the parts goes on the group's `validate`, which sees the whole draft. Its one error is shown under the legend,
+  each part is marked invalid and described by it, and focus goes to the first part.
+- `visibleWhen` and `readOnly` on the group cover its parts. `sections` and the `fields` of `RecordEditorFields` name the group only.
+
 ## Read-only fields
 
 `readOnly: true` on a field shows its label and value as selectable text (`record-editor-value`) with no control, for a field
@@ -180,6 +214,92 @@ this person may see but not change. The rest of the form works as usual.
 - A `choice` shows its option's label, a `set` its chosen options as a list. A `custom` or `list` field is drawn whole by its
   drawer, which is told `readOnly`: draw the label and the value as text.
 - It is a courtesy, not a permission check: the server decides who may change what.
+
+`readOnly` on `RecordEditor` shows every field that way, with no errors, counts or actions, and needs no `confirmLabel` or
+`cancelLabel`.
+
+## Sections
+
+`sections` groups the fields under legends. It changes only what is drawn: the draft, its patch and its validation are the
+same with and without it.
+
+```ts
+@Component({
+  selector: "app-visit",
+  imports: [RecordEditor],
+  template: `
+    <lily-record-editor
+      [draft]="draft()"
+      label="Edit visit"
+      confirmLabel="Done"
+      cancelLabel="Cancel"
+      [sections]="sections"
+    />
+  `,
+})
+export class Visit {
+  readonly draft = input.required<RecordDraft<string>>();
+  readonly sections = [
+    { key: "person", legend: "About the person", fields: ["name", "born"] },
+    { key: "medicines", legend: "Medicines", fields: ["takes", "medicine"], collapsible: true },
+  ];
+}
+```
+
+- A section is a `<fieldset>` with a `<legend>`; with `collapsible` it is a `<details>`, closed unless `open`, so it opens and
+  closes by mouse, Enter and Space and is found by the browser's own find-in-page.
+- Together the sections hold every field once, in the draft's order, or the editor throws: a field left out would never be
+  seen, and "the first invalid field" must be the first one on screen.
+- A closed section keeps its drafts and errors. An invalid confirmation, or `reject()`, opens every section with an error;
+  `focusField` opens the one it needs. A section in error has `data-invalid`.
+- A section whose every field is hidden by `visibleWhen` is not drawn.
+- Do not close a section that holds something the person must answer: they may never open it.
+
+## In your own form
+
+`RecordEditorFields` is the fields and their errors alone, with no `<form>`, buttons or error summary, for a form you already
+have. `RecordEditor` draws its own fields with it, so they look and behave the same. Put it on a `<div>`, which becomes the root.
+
+```html
+<form
+  novalidate
+  (submit)="submit($event, fields)"
+>
+  <div
+    lilyRecordEditorFields
+    #fields
+    [draft]="draft()"
+  ></div>
+  <button type="submit">Save</button>
+</form>
+```
+
+```ts
+submit(event: Event, fields: RecordEditorFields<Key>) {
+  event.preventDefault();
+  const result = fields.confirm(); // shows the errors and focuses the first
+  if (result.kind === "done") this.save(result.patch);
+}
+```
+
+| Input                                                                  | Type             | Purpose                                                                               |
+| ---------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| `draft`                                                                | `RecordDraft<K>` | Required.                                                                             |
+| `fields`                                                               | `readonly K[]`   | Only these fields, in the draft's order: one column or step of a form. Default: all.  |
+| `idPrefix`                                                             | `string`         | The start of every control's id, `{idPrefix}-{key}`. Default: unique to the instance. |
+| `custom`, `adjacent`, `errorPrefix`, `counter`, `readOnly`, `sections` |                  | As on `RecordEditor`.                                                                 |
+| `class` and other attributes                                           |                  | Yours, on the `<div>`; the component adds `record-editor-fields`.                     |
+
+Projected content goes after the fields. Methods, through a template variable or `viewChild`: `confirm()`, `reject(errors, formErrors?)`, `badInput()`, `focusField(key)`, `focusFirst()`, `fieldId(key)`, `openErrors()`.
+
+- Put `novalidate` on your form, so the browser's own messages do not appear beside the editor's.
+- The handle works once the fields are on the page.
+- The controls have no `name`: a native submission does not carry them. Send the patch.
+- Several may share one draft, each with its own `fields`: they show the same values and errors. Confirm the draft once:
+  `draft.confirm({ badInput: [...a.badInput(), ...b.badInput()] })`, then `focusField(result.first)` on each; the one that
+  draws the field takes focus.
+- An error of the form as a whole has no field here: show the result's `formErrors` in your own form, and focus it.
+- A field that none of them draws is still validated, so its error would be seen by nobody: draw them all.
 
 ## What Done returns
 
@@ -252,6 +372,66 @@ draft.relabel(fieldsIn("cy"), { validate: rulesIn("cy") });
   their baseline and opening value become the saved value and their errors clear. What failed stays changed, so a
   retry sends only it. For a set, pass the baseline with the saved items applied.
 
+## Forms in practice
+
+- **Several confirm actions.** In the `actions` template, `confirm(intent)` names a secondary action ("Add and start
+  another"); the `confirmed` and `invalidated` outputs and `confirmWith` get it back as `result.intent`. Enter and the default button are the
+  primary action and confirm with no intent. An intent that is not a string (a click event, when a
+  template calls `confirm($event)`) counts as none.
+- **A pinned footer.** The fields and projected content are in `record-editor-fields`; the actions follow it inside the form,
+  so CSS can scroll the fields and keep the actions in view.
+- **An error prefix.** `errorPrefix="Error:"` (or "Gwall:") puts the word before each error in its own span,
+  `record-editor-error-prefix`, with a space after it. Hide it visually in CSS to keep it for screen readers only.
+- **Option languages.** An option with `lang` (an English-only name in a Welsh list) puts `lang` on its
+  `<option>` or checkbox label, so a screen reader reads it in the right voice.
+- **Beside a control.** The `adjacent` template is drawn after each field's control with the same context as `custom`; use
+  `change` for a Today button. Draw nothing for fields that need nothing.
+- **A field that labels itself.** A `custom` or `list` field with `ownLabel: true` (a disclosure with its own
+  summary) draws its own label, hint and error; the editor draws none and passes `label`, `hint`, `hintId`,
+  `errorId` and `errorPrefix`. Any other kind with `ownLabel` throws.
+- **Attributes read at focus.** An attribute given as a function (`attributes: { max: localToday }`) is read when the
+  control renders and again when it takes focus, so a form left open over midnight offers the new today.
+
+## Error summary and character counts
+
+The `errorSummary` template draws your own summary at the top of the form while there are errors. It gets `errors`, in field order, each
+with its `key`, `label`, `message` and the `id` of its control for a link, and `formErrors`, which have no field. An invalid
+confirmation and `reject()` then focus the summary, not the first field.
+
+```html
+<lily-record-editor
+  [draft]="draft()"
+  label="Edit"
+  confirmLabel="Save"
+  cancelLabel="Cancel"
+  [errorSummary]="problems"
+  [counter]="count"
+/>
+<ng-template
+  #problems
+  let-summary
+>
+  <error-summary [title]="t('problem')">
+    <ul>
+      @for (message of summary.formErrors; track message) {
+      <li>{{ message }}</li>
+      } @for (error of summary.errors; track error.key) {
+      <li><a [href]="'#' + error.id">{{ error.message }}</a></li>
+      }
+    </ul>
+  </error-summary>
+</ng-template>
+<ng-template
+  #count
+  let-counter
+>
+  <p>{{ t("count", counter) }}</p>
+</ng-template>
+```
+
+A field with `characterCount: { max }` shows its count through the `counter` template, which is required then and describes the control.
+It only counts: pair it with `maxLength(max, message)` for the error.
+
 ## A date in three parts
 
 For a date people know by heart, such as a date of birth, draw a `date-field` as a `custom` field. Its `precision` gives a
@@ -307,25 +487,31 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 
 ### RecordEditor (`lily-record-editor`)
 
-| Input                         | Type                                                      | Required                   | Default | Purpose                                                      |
-| ----------------------------- | --------------------------------------------------------- | -------------------------- | ------- | ------------------------------------------------------------ |
-| `draft`                       | `RecordDraft<K>`                                          | yes                        | —       | From `createRecordDraft`, made when the editor opens.        |
-| `label`                       | `string`                                                  | yes                        | —       | Accessible name of the form.                                 |
-| `confirmLabel`, `cancelLabel` | `string`                                                  | without `actions`          | —       | The two buttons' text.                                       |
-| `busy`                        | `boolean`                                                 | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
-| `confirmWith`                 | `(result) => outcome \| Promise`                          | no                         | —       | Says what became of a confirmation.                          |
-| `[(pending)]`                 | `boolean`                                                 | no                         | `false` | Read it only: true while that promise has not settled.       |
-| `custom`                      | `TemplateRef` (`$implicit`: `RecordEditorCustomField<K>`) | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
-| `actions`                     | `TemplateRef` (`$implicit`: `RecordEditorActions`)        | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
-| `className`                   | `string`                                                  | no                         | `""`    | Added to the `<form>`'s class.                               |
+| Input                         | Type                                                       | Required                        | Default | Purpose                                                      |
+| ----------------------------- | ---------------------------------------------------------- | ------------------------------- | ------- | ------------------------------------------------------------ |
+| `draft`                       | `RecordDraft<K>`                                           | yes                             | —       | From `createRecordDraft`, made when the editor opens.        |
+| `label`                       | `string`                                                   | yes                             | —       | Accessible name of the form.                                 |
+| `confirmLabel`, `cancelLabel` | `string`                                                   | without `actions` or `readOnly` | —       | The two buttons' text.                                       |
+| `busy`                        | `boolean`                                                  | no                              | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
+| `confirmWith`                 | `(result) => outcome \| Promise`                           | no                              | —       | Says what became of a confirmation.                          |
+| `[(pending)]`                 | `boolean`                                                  | no                              | `false` | Read it only: true while that promise has not settled.       |
+| `custom`                      | `TemplateRef` (`$implicit`: `RecordEditorCustomField<K>`)  | for `list`/`custom` fields      | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
+| `actions`                     | `TemplateRef` (`$implicit`: `RecordEditorActions`)         | no                              | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
+| `adjacent`                    | `TemplateRef` (`$implicit`: `RecordEditorCustomField<K>`)  | no                              | —       | Drawn after each field's control.                            |
+| `counter`                     | `TemplateRef` (`$implicit`: `RecordEditorCounter<K>`)      | with `characterCount`           | —       | Draws each count.                                            |
+| `errorSummary`                | `TemplateRef` (`$implicit`: `RecordEditorErrorSummary<K>`) | no                              | —       | Your error summary, focused instead of the first field.      |
+| `errorPrefix`                 | `string`                                                   | no                              | —       | Put before each error, in its own span.                      |
+| `readOnly`                    | `boolean`                                                  | no                              | `false` | Every value as text, with no actions.                        |
+| `sections`                    | `RecordEditorSection<K>[]`                                 | no                              | —       | Groups the fields under legends.                             |
+| `className`                   | `string`                                                   | no                              | `""`    | Added to the `<form>`'s class.                               |
 
-| Output        | Payload                         | When                                                   |
-| ------------- | ------------------------------- | ------------------------------------------------------ |
-| `confirmed`   | `{ kind: "done", patch, base }` | After a valid confirmation.                            |
-| `invalidated` | `{ kind: "invalid", first, … }` | After an invalid one.                                  |
-| `cancelled`   | —                               | After Cancel; the draft is back to its opening values. |
+| Output        | Payload                                  | When                                                   |
+| ------------- | ---------------------------------------- | ------------------------------------------------------ |
+| `confirmed`   | `{ kind: "done", patch, base, intent? }` | After a valid confirmation.                            |
+| `invalidated` | `{ kind: "invalid", first, … }`          | After an invalid one.                                  |
+| `cancelled`   | —                                        | After Cancel; the draft is back to its opening values. |
 
-Projected content goes after the fields. The component's `focusField(key)` and `focusFirst()` (through `viewChild`)
+Projected content goes after the fields. The component's `fieldId(key)` gives a control's id; its `focusField(key)` and `focusFirst()` (through `viewChild`)
 move focus after the next render (after "Add and start another": `draft.reset(…)`, then `focusFirst()`), as does `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
 
 ### RecordEditorDialog (`lily-record-editor-dialog`)
