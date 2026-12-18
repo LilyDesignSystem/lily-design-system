@@ -152,85 +152,85 @@ A base rule is never duplicated: each rule is in one entry. Light and Dark (and 
 Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
 fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 
-`light` (full theme: 59929 gzip bytes)
+`light` (full theme: 60080 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
 | `tokens`        | nothing                                         |       3324 |               3324 |
 | `foundations`   | tokens                                          |       1916 |               5240 |
-| `controls`      | tokens                                          |       5095 |               8419 |
-| `forms`         | tokens, controls                                |       1130 |               9549 |
+| `controls`      | tokens                                          |       5153 |               8477 |
+| `forms`         | tokens, controls                                |       1130 |               9607 |
 | `typography`    | tokens                                          |       1336 |               4660 |
 | `layout`        | tokens                                          |       2008 |               5332 |
 | `lists`         | tokens                                          |       1962 |               5286 |
-| `navigation`    | tokens, controls                                |       2722 |              11141 |
-| `menus`         | tokens, controls                                |       2205 |              10624 |
-| `alerts`        | tokens, controls                                |       1899 |              10318 |
-| `dialogs`       | tokens, controls                                |       1590 |              10009 |
+| `navigation`    | tokens, controls                                |       2722 |              11199 |
+| `menus`         | tokens, controls                                |       2205 |              10682 |
+| `alerts`        | tokens, controls                                |       1899 |              10376 |
+| `dialogs`       | tokens, controls                                |       1590 |              10067 |
 | `tables`        | tokens                                          |       1371 |               4695 |
 | `content`       | tokens                                          |       7145 |              10469 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4064 |              18779 |
-| `record-editor` | tokens, controls, forms                         |       1427 |              10976 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4064 |              18837 |
+| `record-editor` | tokens, controls, forms                         |       1427 |              11034 |
 
-`dark` (full theme: 59963 gzip bytes)
+`dark` (full theme: 60115 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
 | `tokens`        | nothing                                         |       3354 |               3354 |
 | `foundations`   | tokens                                          |       1917 |               5271 |
-| `controls`      | tokens                                          |       5096 |               8450 |
-| `forms`         | tokens, controls                                |       1131 |               9581 |
+| `controls`      | tokens                                          |       5154 |               8508 |
+| `forms`         | tokens, controls                                |       1131 |               9639 |
 | `typography`    | tokens                                          |       1338 |               4692 |
 | `layout`        | tokens                                          |       2010 |               5364 |
 | `lists`         | tokens                                          |       1963 |               5317 |
-| `navigation`    | tokens, controls                                |       2724 |              11174 |
-| `menus`         | tokens, controls                                |       2206 |              10656 |
-| `alerts`        | tokens, controls                                |       1900 |              10350 |
-| `dialogs`       | tokens, controls                                |       1591 |              10041 |
+| `navigation`    | tokens, controls                                |       2724 |              11232 |
+| `menus`         | tokens, controls                                |       2206 |              10714 |
+| `alerts`        | tokens, controls                                |       1900 |              10408 |
+| `dialogs`       | tokens, controls                                |       1591 |              10099 |
 | `tables`        | tokens                                          |       1372 |               4726 |
 | `content`       | tokens                                          |       7147 |              10501 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4065 |              18815 |
-| `record-editor` | tokens, controls, forms                         |       1429 |              11010 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4065 |              18873 |
+| `record-editor` | tokens, controls, forms                         |       1429 |              11068 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 74536 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 74688 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
 | `tokens`        | nothing                                         |       5489 |               5489 |
 | `foundations`   | tokens                                          |       3761 |               9250 |
-| `controls`      | tokens                                          |       7562 |              13051 |
-| `forms`         | tokens, controls                                |       2967 |              16018 |
+| `controls`      | tokens                                          |       7615 |              13104 |
+| `forms`         | tokens, controls                                |       2967 |              16071 |
 | `typography`    | tokens                                          |       3405 |               8894 |
 | `layout`        | tokens                                          |       4002 |               9491 |
 | `lists`         | tokens                                          |       3817 |               9306 |
-| `navigation`    | tokens, controls                                |       4602 |              17653 |
-| `menus`         | tokens, controls                                |       4122 |              17173 |
-| `alerts`        | tokens, controls                                |       4005 |              17056 |
-| `dialogs`       | tokens, controls                                |       3430 |              16481 |
+| `navigation`    | tokens, controls                                |       4602 |              17706 |
+| `menus`         | tokens, controls                                |       4122 |              17226 |
+| `alerts`        | tokens, controls                                |       4005 |              17109 |
+| `dialogs`       | tokens, controls                                |       3430 |              16534 |
 | `tables`        | tokens                                          |       3201 |               8690 |
 | `content`       | tokens                                          |       9791 |              15280 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5967 |              32738 |
-| `record-editor` | tokens, controls, forms                         |       3263 |              19281 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5967 |              32791 |
+| `record-editor` | tokens, controls, forms                         |       3263 |              19334 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 72272 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 72426 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
 | `tokens`        | nothing                                         |       5108 |               5108 |
 | `foundations`   | tokens                                          |       3318 |               8426 |
-| `controls`      | tokens                                          |       7108 |              12216 |
-| `forms`         | tokens, controls                                |       2513 |              14729 |
+| `controls`      | tokens                                          |       7160 |              12268 |
+| `forms`         | tokens, controls                                |       2513 |              14781 |
 | `typography`    | tokens                                          |       2973 |               8081 |
 | `layout`        | tokens                                          |       3558 |               8666 |
 | `lists`         | tokens                                          |       3355 |               8463 |
-| `navigation`    | tokens, controls                                |       4162 |              16378 |
-| `menus`         | tokens, controls                                |       3690 |              15906 |
-| `alerts`        | tokens, controls                                |       3571 |              15787 |
-| `dialogs`       | tokens, controls                                |       2977 |              15193 |
+| `navigation`    | tokens, controls                                |       4162 |              16430 |
+| `menus`         | tokens, controls                                |       3690 |              15958 |
+| `alerts`        | tokens, controls                                |       3571 |              15839 |
+| `dialogs`       | tokens, controls                                |       2977 |              15245 |
 | `tables`        | tokens                                          |       2764 |               7872 |
 | `content`       | tokens                                          |       9350 |              14458 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5515 |              29675 |
-| `record-editor` | tokens, controls, forms                         |       2811 |              17540 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5515 |              29727 |
+| `record-editor` | tokens, controls, forms                         |       2811 |              17592 |
 
 Both DHCW schemes in one application bundle (`combined-sizes.tsv`): both `tokens` entries in one
 file, then one copy of each shared entry, the whole compressed as one file. A combined build compresses shared
@@ -239,9 +239,9 @@ rules together, so it costs less than the same files fetched one by one.
 | Bundle                 |  Gzip | Gzip added | Gzip as separate files |
 | ---------------------- | ----: | ---------: | ---------------------: |
 | tokens of both schemes |  6988 |       6988 |                  10597 |
-| + `controls`           | 13518 |       6530 |                  18159 |
-| + `forms`              | 16167 |       2649 |                  21126 |
-| + `record-editor`      | 16886 |        719 |                  24389 |
+| + `controls`           | 13571 |       6583 |                  18212 |
+| + `forms`              | 16223 |       2652 |                  21179 |
+| + `record-editor`      | 16941 |        718 |                  24442 |
 
 <!-- entry-sizes:end -->
 

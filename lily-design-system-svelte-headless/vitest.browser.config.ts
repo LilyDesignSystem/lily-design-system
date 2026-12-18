@@ -38,13 +38,12 @@ const mouseWheel: BrowserCommand<[deltaX: number, deltaY: number]> = async (
 };
 
 // Emulate print media (or put the screen back with null), so a test can read the themes' @media print rules (tasks.md P96-T56).
-const emulateMedia: BrowserCommand<[media: "print" | "screen" | null]> = async (context, media) => {
+type Emulated = { media?: "print" | "screen" | null; forcedColors?: "active" | "none" | null };
+const emulateMedia: BrowserCommand<[options: Emulated]> = async (context, options) => {
     if (context.provider.name !== "playwright") throw new Error("emulateMedia needs Playwright");
     await (
-        context as unknown as {
-            page: { emulateMedia(options: { media: "print" | "screen" | null }): Promise<void> };
-        }
-    ).page.emulateMedia({ media });
+        context as unknown as { page: { emulateMedia(options: Emulated): Promise<void> } }
+    ).page.emulateMedia(options);
 };
 
 // `utcOffsetMinutes` is what the test checks: an engine may report a zone under an older name (Chromium says

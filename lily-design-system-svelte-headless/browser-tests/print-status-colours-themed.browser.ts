@@ -30,8 +30,8 @@ afterEach(() => {
     style?.remove();
     document.body.innerHTML = "";
 });
-beforeAll(() => commands.emulateMedia("print"));
-afterAll(() => commands.emulateMedia(null));
+beforeAll(() => commands.emulateMedia({ media: "print" }));
+afterAll(() => commands.emulateMedia({ media: null }));
 
 function render(path: string) {
     style = document.createElement("style");
@@ -69,11 +69,11 @@ test.each(names)("%s: status fills print as shown", (path) => {
 });
 
 test("on screen the themes leave print-color-adjust alone", async () => {
-    await commands.emulateMedia("screen");
+    await commands.emulateMedia({ media: "screen" });
     try {
         render(names[0]);
         expect(adjust(document.querySelector(".status-tag")!)).toBe("economy");
     } finally {
-        await commands.emulateMedia("print");
+        await commands.emulateMedia({ media: "print" });
     }
 });

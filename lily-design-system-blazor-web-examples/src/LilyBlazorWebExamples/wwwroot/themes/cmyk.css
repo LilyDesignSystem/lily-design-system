@@ -5655,6 +5655,15 @@
         outline: 2px solid Highlight;
         outline-offset: -2px;
     }
+    /* A status chip and a status light's dot are fills the browser erases (tasks.md P96-T56): an outline keeps the chip a
+       chip, and the dot is drawn in the text colour. The words beside them carry the status. */
+    :where(.badge, .flair, .status-tag, .tag, .ai-label, .red-amber-green-view) {
+        border: 1px solid CanvasText;
+    }
+    :where(.status-light)::before {
+        background: CanvasText;
+        forced-color-adjust: none;
+    }
     :where(:disabled, [aria-disabled="true"]) {
         border-color: GrayText;
         color: GrayText;
