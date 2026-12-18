@@ -37,6 +37,16 @@ const mouseWheel: BrowserCommand<[deltaX: number, deltaY: number]> = async (
     ).page.mouse.wheel(deltaX, deltaY);
 };
 
+// Emulate print media (or put the screen back with null), so a test can read the themes' @media print rules (tasks.md P96-T56).
+const emulateMedia: BrowserCommand<[media: "print" | "screen" | null]> = async (context, media) => {
+    if (context.provider.name !== "playwright") throw new Error("emulateMedia needs Playwright");
+    await (
+        context as unknown as {
+            page: { emulateMedia(options: { media: "print" | "screen" | null }): Promise<void> };
+        }
+    ).page.emulateMedia({ media });
+};
+
 // `utcOffsetMinutes` is what the test checks: an engine may report a zone under an older name (Chromium says
 // "Asia/Calcutta"), but its offset from UTC cannot differ.
 function pinned(
@@ -64,7 +74,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             screenshotFailures: false,
-            commands: { mouseDown, mouseUp, mouseWheel },
+            commands: { mouseDown, mouseUp, mouseWheel, emulateMedia },
             provider: playwright(),
             instances: [
                 pinned("en-GB UTC", "en-GB", "UTC", 0),

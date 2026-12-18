@@ -12,6 +12,7 @@ declare module "vitest/browser" {
         mouseDown: () => Promise<void>;
         mouseUp: () => Promise<void>;
         mouseWheel: (deltaX: number, deltaY: number) => Promise<void>;
+        emulateMedia: (media: "print" | "screen" | null) => Promise<void>;
     }
 }
 

@@ -8582,3 +8582,35 @@
 :where(.button-group:has(> [aria-pressed])) > :where(:focus-visible) {
     z-index: 2;
 }
+
+/* ============================================================================
+ * Print status colours — shared verbatim by all themes (tasks.md P96-T56).
+ *
+ * A browser printing without "background graphics" drops every fill but keeps
+ * the text colour, so white text on a status fill (a status tag, a badge, a
+ * red-amber-green value, the pressed button of a joined set) prints white on
+ * white, and a status light's dot or a progress bar's value prints as nothing.
+ * Where the fill is the information, ask the browser to print it as shown.
+ * print-color-adjust is inherited, so a status light's dot follows its host.
+ * ========================================================================= */
+
+@media print {
+    :where(
+        .badge,
+        .flair,
+        .status-tag,
+        .tag,
+        .ai-label,
+        .red-amber-green-view,
+        .status-light,
+        .progress,
+        .progress-bar,
+        .progress-circle,
+        .meter,
+        .color-radio-input,
+        .button-group:has(> [aria-pressed]) > [aria-pressed="true"]
+    ) {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

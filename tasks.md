@@ -5009,7 +5009,8 @@ only when two applications write the same code.
       re-check the NHS themes against NHS.UK frontend v10.7.2; a "select all" checkbox recipe with `CheckboxGroup`
       (nhsuk-frontend v10.6.0); the DHCW themes' secondary navigation focus, now a yellow fill across the whole link (DHCW
       v1.9.0); a recipe for DHCW's flush breadcrumb and back-link spacing; each theme's state styles under forced colors;
-      a print rule so status shown only as a background colour shows on paper; a browser test that popups stay clear of
+      a print rule so status shown only as a background colour shows on paper (done 2026-12-18: the shared "Print status
+      colours" section, `browser-tests/print-status-colours-themed.browser.ts`); a browser test that popups stay clear of
       the on-screen keyboard; a `wheel-picker` test for notched wheels and trackpads (done 2026-12-18:
       `browser-tests/wheel-picker-wheel.browser.ts`; it found Firefox's per-notch `scrollend` made the picker report every option
       it passed, fixed in `shared/wheel-picker.ts` for every catalog); compare `combobox` with Bootstrap

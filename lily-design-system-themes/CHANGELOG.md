@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added:** a shared "Print status colours" section in all 74 themes: under `@media print`, status fills (`status-tag`, `badge`, `flair`, `tag`, `ai-label`, `red-amber-green-view`, `status-light`, progress and meter bars, `color-radio-input`, and the pressed button of a joined set) are `print-color-adjust: exact`. Printed without background graphics, their white text had printed white on white and a status light's dot not at all. Tested in Chromium, Firefox and WebKit under print emulation (tasks.md P96-T56).
 - **Fixed (DHCW, the Roadmaps tracker):** with both DHCW stylesheets, or both DHCW `tokens` entries, loaded, the tag
   colours, success text, statistic and details summary colours followed the last one imported, whichever scheme
   `data-theme` selected (23 of 25 roles wrong). The "Colour scheme roles" now also match `:root[data-theme="{slug}"]`, so

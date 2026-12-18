@@ -294,6 +294,7 @@ SHARED_SECTIONS = (
     "Expander trigger",
     "Clinical value floor",
     "Joined buttons",
+    "Print status colours",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
