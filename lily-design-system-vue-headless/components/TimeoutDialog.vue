@@ -7,46 +7,67 @@
 //
 // Props:
 //   label — string, optional. Accessible name via aria-label.
-//   open — boolean, default false. Whether the dialog is shown.
+//   open — boolean, default false. Whether the dialog is shown; v-model:open. Back to false when the dialog closes
+//     itself (Escape, a <form method="dialog">), so the next warning opens it again.
+//   dismissible — boolean, default true. When false, Escape does not close it, so the session is extended or ended
+//     with one of its buttons.
 //   default slot — the warning and its actions, supplied by the consumer.
 //
 // Accessibility: role="alertdialog" (the warning needs the user's response).
 // Internationalization: no hardcoded strings; the label and content are the consumer's.
-import { onMounted, ref, watch } from "vue";
-import { hideDialog, showDialog } from "./dialog";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { hideDialog, popupTakesEscape, showDialog } from "./dialog";
 
 const props = withDefaults(
     defineProps<{
         label?: string;
-        open?: boolean;
+        /** When false, Escape does not close it. */
+        dismissible?: boolean;
     }>(),
     {
         label: undefined,
-        open: false,
+        dismissible: true,
     },
 );
 
+const open = defineModel<boolean>("open", { default: false });
+
 const el = ref<HTMLDialogElement | null>(null);
+let shown: HTMLDialogElement | null = null;
 let opener: HTMLElement | null = null;
 
-function sync(open: boolean): void {
+function sync(wanted: boolean): void {
     const node = el.value;
-    if (!node) return;
-    if (open && !node.open) {
+    if (wanted && node && !shown) {
         opener = document.activeElement as HTMLElement | null;
+        shown = node;
         showDialog(node);
-    } else if (!open && node.open) {
-        hideDialog(node);
-        if (opener && opener !== document.body && opener.isConnected) opener.focus();
+    } else if (!wanted && shown) {
+        // Also after the browser closed it itself: it leaves the modal stack here.
+        const active = document.activeElement;
+        const lost = !active || active === document.body || shown.contains(active);
+        hideDialog(shown);
+        shown = null;
+        if (lost && opener && opener !== document.body && opener.isConnected) opener.focus();
         opener = null;
     }
 }
 
-onMounted(() => sync(props.open));
-watch(
-    () => props.open,
-    (open) => sync(open),
-);
+onMounted(() => sync(open.value));
+watch(open, sync, { flush: "post" });
+onBeforeUnmount(() => sync(false));
+
+// An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
+function oncancel(event: Event) {
+    if (!props.dismissible || popupTakesEscape(event.currentTarget as Element))
+        event.preventDefault();
+}
+
+// Before, Escape closed the dialog and the app was not told, so a later warning, which set open true again, never
+// showed (tasks.md P86-T3). The close event comes late: a warning shown again meanwhile stays shown.
+function onclose(event: Event) {
+    if (!(event.currentTarget as HTMLDialogElement).open) open.value = false;
+}
 </script>
 
 <template>
@@ -56,7 +77,9 @@ watch(
         class="timeout-dialog"
         role="alertdialog"
         aria-modal="true"
-        :aria-label="label"
+        :aria-label="label || undefined"
+        @cancel="oncancel"
+        @close="onclose"
     >
         <slot />
     </dialog>

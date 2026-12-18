@@ -8,15 +8,20 @@
     Renders an always-present <dialog class="timeout-dialog" role="alertdialog" aria-label>, shown while Open with
     showModal() (ModalDialogBase, tasks.md P14-T4): top layer, inert page, Tab trapped, focus returned to the opener
     when it closes. As in the Svelte reference, the consumer's actions decide when the warning ends (set Open false).
+    When the dialog closes itself (Escape), Open goes false and OpenChanged reports it, so the next warning opens it
+    again (@bind-Open; tasks.md P86-T3). Dismissible="false" refuses Escape, so the session is extended or ended with
+    one of its buttons.
     Ported from the Svelte reference on 2026-10-30; it was a stub before.
 
-    Parameters: Label, Open, ChildContent, CssClass, AdditionalAttributes.
+    Parameters: Label, Open / OpenChanged (@bind-Open), Dismissible (default true), ChildContent, CssClass, AdditionalAttributes.
 *@
 
-<dialog class="@($"timeout-dialog {CssClass}".Trim())" role="alertdialog" aria-modal="true" aria-label="@Label" @ref="DialogElement" @attributes="AdditionalAttributes">@ChildContent</dialog>
+<dialog class="@($"timeout-dialog {CssClass}".Trim())" role="alertdialog" aria-modal="true" aria-label="@(Label == "" ? null : Label)" @ref="DialogElement" @oncancel:preventDefault="@(!Dismissible)" @onclose="CloseAsync" @attributes="AdditionalAttributes">@ChildContent</dialog>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>When false, Escape does not close it, so the session is extended or ended with one of its buttons. Default true.</summary>
+    [Parameter] public bool Dismissible { get; set; } = true;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

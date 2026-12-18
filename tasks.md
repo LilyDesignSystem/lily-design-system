@@ -4360,6 +4360,10 @@ P0, critical:
       Svelte done 2026-12-15 (TimeoutDialog bindable `open` and `onclose`; Field children arguments, no alert). The
       other catalogs remain: their Field errors are `role="alert"` too, and their TimeoutDialog `open` is not written back
       (Angular's `openChange` aside).
+      TimeoutDialog done in all six, 2026-12-18: `open` written back (`onChange`, `v-model:open`, `OpenChanged`), `dismissible`,
+      unit tests in each (bite-checked) and a real Escape in three engines for Svelte and React
+      (`browser-tests/timeout-dialog-escape.browser.*`). It found a fault in Svelte's own: the late `close` event of one warning
+      shut the next when that was shown at once. Left: Field in the other catalogs.
 - [ ] P86-T4 `svelte-headless/build.mjs` downloads the packager with `npx --yes` at build time; use the workspace's own
       devDependencies, as `svelte-record-editor` does. Add `svelte-record-editor` to the publish pipeline (P85-T13). npm:
       0.17.0 is `latest` (done 2026-12-15); deprecating versions below 0.15.0 with a clinical safety notice needs the

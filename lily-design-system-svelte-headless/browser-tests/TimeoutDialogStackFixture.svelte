@@ -6,6 +6,9 @@
     export function setOpen(value: boolean) {
         open = value;
     }
+    export function isOpen() {
+        return open;
+    }
 </script>
 
 <TimeoutDialog

@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed (clinical safety):** `TimeoutDialog`: a session warning shown again at once stays open. The browser's `close` event for the warning before arrives late, and it shut the new one (tasks.md P86-T3).
 - **Added (clinical safety):** `entryCount` on the other five record lists (`ProblemRecordList`, `ImmunizationRecordList`, `ProcedureRecordList`, `DeviceRecordList`, `RecordList`) and on `InternationalPatientSummarySection`. Given the count, server HTML, a printed summary or a page whose script failed no longer says none are known above an entry: a list shows `conflictLabel` and `data-status="conflict"`, and a section leaves its status line out. Until now only `AllergyRecordList` and `MedicationRecordList` did. Without `entryCount`, nothing changes (HC-C17, tasks.md P86-T8).
 
 ## 0.23.0 — 2026-12-18

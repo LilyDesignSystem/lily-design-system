@@ -14,7 +14,7 @@ Affix	918	522
 AgeView	979	547
 AiLabel	669	424
 Alert	2009	882
-AlertDialog	6626	2490
+AlertDialog	6718	2528
 AllergyRecordList	3864	1657
 AllergyRecordListItem	5808	1468
 AngleSliderRangeInput	2014	987
@@ -132,11 +132,11 @@ DecisionSupportCard	5529	1820
 DescriptionList	689	421
 DescriptionListItem	657	411
 Details	1688	810
-DeviceRecordList	3749	1620
+DeviceRecordList	3853	1655
 DeviceRecordListItem	2749	1096
 Dial	2216	1059
 DialGroup	709	438
-Dialog	6730	2581
+Dialog	6822	2621
 Diff	693	434
 DigitalObjectIdentifierLink	994	567
 DoList	666	423
@@ -147,7 +147,7 @@ DontList	672	425
 DontListItem	667	426
 DownloadButton	1185	607
 Draft	780	460
-Drawer	6538	2532
+Drawer	6630	2572
 DropdownMenu	6501	2488
 DurationView	2771	1330
 EarlyWarningScoreView	2827	1081
@@ -168,7 +168,7 @@ FeaturePhoto	1757	731
 Field	5546	1837
 Fieldset	822	483
 Figure	672	421
-FileDialog	5714	2283
+FileDialog	5806	2321
 FileInput	882	481
 FileManager	685	430
 FileTree	4436	1794
@@ -230,7 +230,7 @@ Image	645	408
 ImageCropper	2606	1212
 ImageFileInput	837	474
 ImageInput	816	460
-ImmunizationRecordList	3809	1626
+ImmunizationRecordList	3913	1662
 ImmunizationRecordListItem	3601	1210
 InfoState	2036	832
 InformationCallout	708	434
@@ -239,8 +239,8 @@ Input	870	486
 InputGroup	1264	607
 InputWithMask	1507	722
 InsetText	642	411
-InternationalPatientSummary	10590	3203
-InternationalPatientSummarySection	6789	2360
+InternationalPatientSummary	10718	3245
+InternationalPatientSummarySection	6917	2404
 KanbanTable	4092	1809
 KanbanTableBody	649	412
 KanbanTableFoot	649	411
@@ -251,7 +251,7 @@ KanbanTableTH	907	523
 Kbd	1054	594
 KbdShortcut	1540	739
 Label	670	419
-LightboxDialog	7381	2705
+LightboxDialog	7473	2746
 LineChart	1090	580
 Listbox	6035	2382
 Loading	882	499
@@ -330,9 +330,9 @@ Popover	1929	953
 Popup	1921	954
 PostalCodeInput	893	504
 PostalCodeView	668	416
-ProblemRecordList	3759	1623
+ProblemRecordList	3863	1657
 ProblemRecordListItem	4352	1296
-ProcedureRecordList	3779	1624
+ProcedureRecordList	3883	1657
 ProcedureRecordListItem	2800	1100
 ProductCard	1576	731
 Progress	684	416
@@ -350,7 +350,7 @@ RailLink	4624	1927
 RailNav	5391	2169
 RangeFieldset	3430	1362
 RangeInput	1656	856
-RecordList	4002	1666
+RecordList	4106	1701
 RecordListItem	3583	1274
 RecordProvenanceView	4646	1311
 RedAmberGreenRadioGroup	1549	842
@@ -385,13 +385,13 @@ Select	1692	881
 SelectWithExtras	2352	1040
 Separator	614	388
 SharePage	1327	741
-Sheet	5845	2321
+Sheet	5937	2358
 ShowMore	1247	649
 Sidebar	658	412
 SignaturePad	3092	1274
 Skeleton	794	476
 SkipLink	1309	735
-SlideOutDrawer	5818	2307
+SlideOutDrawer	5910	2345
 Slider	1639	849
 SliderButton	2278	1101
 Sonner	848	491
@@ -450,7 +450,7 @@ TimeInput	843	480
 TimePickerInput	1591	830
 TimelineList	981	558
 TimelineListItem	2599	1086
-TimeoutDialog	5848	2318
+TimeoutDialog	5964	2363
 Timer	667	418
 TimerButton	2150	1067
 Toast	991	540
@@ -484,4 +484,4 @@ WarningCallout	728	445
 WarningText	997	551
 Watermark	1179	623
 WeekInput	1566	821
-WheelPicker	8452	3272
+WheelPicker	8488	3277

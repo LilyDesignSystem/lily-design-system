@@ -7,7 +7,11 @@
 // Props:
 //   class — string, optional. Extra CSS class on the root.
 //   label — string, optional. Accessible name via aria-label.
-//   open — boolean, default false. Whether the dialog is shown.
+//   open — boolean, default false. Whether the dialog is shown. When the dialog closes itself (Escape, a
+//     <form method="dialog">), onChange(false) reports it: set open false there, so the next warning opens it again.
+//   dismissible — boolean, default true. When false, Escape does not close it, so the session is extended or ended
+//     with one of its buttons.
+//   onChange — (open: boolean) => void, optional. Called with false when the dialog closes itself.
 //   children — JSX.Element, required. The warning and its actions, supplied by the consumer.
 //   ...restProps — spread onto the <dialog>.
 //
@@ -19,24 +23,57 @@
 //   - No hardcoded strings: the label and all content are the consumer's
 
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { createSignal, omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog } from "./Dialog";
 
 export interface TimeoutDialogProps {
     class?: string;
     label?: string;
     /** Whether the dialog is shown. */
     open?: boolean;
+    /** When false, Escape does not close it. */
+    dismissible?: boolean;
+    /** Called with false when the dialog closes itself, so the next warning can open it again. */
+    onChange?: (value: boolean) => void;
+    onCancel?: (event: Event) => void;
+    onClose?: (event: Event) => void;
     children: JSX.Element;
     [key: string]: unknown;
 }
 
 export default function TimeoutDialog(props: TimeoutDialogProps) {
-    const p = withDefaults({ class: "" as const, open: false }, props);
-    const restProps = omit(p, "class", "label", "open", "children");
+    const p = withDefaults({ class: "" as const, open: false, dismissible: true }, props);
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "open",
+        "dismissible",
+        "onChange",
+        "onCancel",
+        "onClose",
+        "children",
+    );
     const ref: { current: HTMLDialogElement | null } = { current: null };
-    useModalDialog(ref, () => p.open);
+    const [open, setOpen] = createSignal(() => p.open);
+    useModalDialog(ref, open);
+
+    // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
+    function handleCancel(event: Event) {
+        p.onCancel?.(event);
+        if (!p.dismissible || popupTakesEscape(event.currentTarget as Element))
+            event.preventDefault();
+    }
+
+    // Before, Escape closed the dialog and the app was not told, so a later warning, which set open true again, never
+    // showed (tasks.md P86-T3). The close event comes late: a warning shown again meanwhile stays shown.
+    function handleClose(event: Event) {
+        p.onClose?.(event);
+        if (!open() || (event.currentTarget as HTMLDialogElement).open) return;
+        setOpen(false);
+        p.onChange?.(false);
+    }
 
     return (
         <dialog
@@ -44,7 +81,9 @@ export default function TimeoutDialog(props: TimeoutDialogProps) {
             class={`timeout-dialog ${p.class}`}
             role="alertdialog"
             aria-modal="true"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
+            onCancel={handleCancel}
+            onClose={handleClose}
             {...restProps}
         >
             {p.children}

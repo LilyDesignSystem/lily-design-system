@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 
-import { ModalDialog } from "./Dialog";
+import { ModalDialog, popupTakesEscape } from "./Dialog";
 
 /**
  * TimeoutDialog — a modal dialog warning users before session timeout
@@ -20,7 +20,7 @@ import { ModalDialog } from "./Dialog";
     aria-modal="true"
     [attr.aria-label]="label() || null"
     [lilyModalDialog]="open()"
-    (cancel)="open.set(false)"
+    (cancel)="onCancel($event)"
     (close)="onClose($event)"
   ><ng-content /></dialog>`,
     imports: [ModalDialog],
@@ -30,7 +30,18 @@ export class TimeoutDialog {
     readonly label = input<string>("");
     /** Whether the warning is shown. Two-way bindable; Escape sets it to false. */
     readonly open = model<boolean>(false);
+    /** When false, Escape does not close it, so the session is extended or ended with one of its buttons. */
+    readonly dismissible = input<boolean>(true);
     readonly className = input<string>("");
+
+    // An open popup inside takes the first Escape (tasks.md P76-T4).
+    protected onCancel(event: Event): void {
+        if (!this.dismissible() || popupTakesEscape(event.currentTarget as Element)) {
+            event.preventDefault();
+            return;
+        }
+        this.open.set(false);
+    }
 
     protected onClose(event: Event): void {
         // The close event arrives late: a warning shown again meanwhile stays shown.

@@ -97,12 +97,12 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (optional) (default: —) — Accessible name, rendered as <code>aria-label</code>; or pass <code>aria-labelledby</code></li>
-      <li><code>open</code>: boolean (default: false) — Shows the modal while true. Whenever the dialog closes itself (Escape, a <code>&lt;form method="dialog"&gt;</code>, <code>close()</code>), <code>open</code> goes back to false (Svelte: bindable, then <code>onclose</code>), so the next warning opens it again (P86-T3, 2026-12-15; Angular already reports it through <code>openChange</code>; the other catalogs follow)</li>
+      <li><code>open</code>: boolean (default: false) — Shows the modal while true. Whenever the dialog closes itself (Escape, a <code>&lt;form method="dialog"&gt;</code>, <code>close()</code>), <code>open</code> goes back to false and the app hears of it, so the next warning opens it again (P86-T3, all six libraries 2026-12-18): Svelte <code>bind:open</code> and <code>onclose</code>; React and Solid <code>onChange(false)</code>; Vue <code>v-model:open</code>; Angular <code>[(open)]</code>; Blazor <code>@bind-Open</code>. Follow it: an app that leaves its own value true has nothing to change when the next warning is due</li>
       <li><code>dismissible</code>: boolean (default: true) -- when false, Escape does not close it, so the session is extended or ended with one of its buttons; an open popup inside always takes the first Escape (the Roadmaps audit, 2026-12-16)</li>
       <li>An empty <code>label</code> renders no <code>aria-label</code>; a dialog with neither <code>label</code> nor <code>aria-labelledby</code> warns in development. Rest props are spread last, so they override the component's attributes</li>
       <li><code>children</code>: slot (required) (default: —) — The heading, warning, countdown and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;dialog&gt;</code></li>
-      <li>Closing (fixed): Escape closes the element and sets <code>open</code> back to false; nothing closes it on a timer. Before P86-T3, Svelte left <code>open</code> true, so on a shared workstation the next session warning never opened.</li>
+      <li>Closing (fixed): Escape closes the element and sets <code>open</code> back to false; nothing closes it on a timer. Before P86-T3, every library but Angular left <code>open</code> true, so on a shared workstation the next session warning never opened. The browser's <code>close</code> event comes late, so one that arrives after the next warning has opened is ignored</li>
       <li>Hearing of it: Angular reports it through <code>openChange</code> (<code>[(open)]</code>), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends <code>lily-cancel</code>, which the app closes it on.</li>
     </ul>
     <h3>Recipes</h3>

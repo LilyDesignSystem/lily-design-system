@@ -61,6 +61,26 @@ public class TimeoutDialogTests : TestContext
         Assert.Empty(JSInterop.Invocations);
     }
 
+    // tasks.md P86-T3: Escape closed the dialog and the app was not told, so the next warning never opened.
+    [Fact]
+    public void A_native_close_reports_it_and_the_next_warning_opens_again()
+    {
+        bool? changed = null;
+        var cut = Render(p => p.Add(x => x.OpenChanged, (bool v) => changed = v));
+        cut.Find("dialog").TriggerEvent("onclose", new EventArgs());
+        Assert.Equal(false, changed);
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "open"));
+    }
+
+    [Fact]
+    public void Dismissible_false_refuses_the_cancel_request()
+    {
+        Assert.DoesNotContain("preventDefault", Render().Markup);
+        Assert.Contains("oncancel:preventdefault", Render(p => p.Add(x => x.Dismissible, false)).Markup, StringComparison.OrdinalIgnoreCase);
+    }
+
     [Fact]
     public void Closing_releases_the_modal_handle()
     {
