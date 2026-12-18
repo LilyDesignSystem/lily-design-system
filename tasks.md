@@ -4212,9 +4212,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [x] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded. Done in Svelte
       (2026-12-16): `trigger`, the element itself (with `bind:this`), wins over `triggerId`; two tests. The decision is in
       components/tooltip/AGENTS.md `## Native platform`. Other catalogs keep `triggerId`.
-- [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
+- [x] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,
       tested by computed colours.
+      Done 2026-12-18. The measurement: 14 direct changes on elements with no Lily class, the same in all 74 themes, pinned by
+      `browser-tests/bare-elements-themed.browser.ts` and listed in docs/patterns/css-layers with the layer order. The rest was
+      there: each theme's `tokens.css`, `dhcw-compact-welsh-form.browser.ts`, and the scheme switch in
+      `dhcw-both-schemes.browser.ts` and `palette-mapping.browser.ts`.
 - [x] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
       editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
       tooltips in a scrolling sidebar.
@@ -5154,6 +5158,9 @@ only when two applications write the same code.
       themes (reported: 3.39:1 in NHS Wales DHCW Dark); they now use `--lily-link`. The example pages' link buttons and status marks, painted with
       the secondary, success, warning and error fills, take the link colour or a status colour mixed into the text colour (a "due" mark was 1:1 in
       some dark themes). `tests/link-contrast.spec.ts` checks five pages in every theme.
+- [ ] P96-T74 Ask the maintainer: the three `-for-practitioners` themes set the whole page's text to 14px (0.875rem), by design for
+      dense staff tools, while AGENTS/responsive.md says no author rule puts text under 1rem (P96-T40, decided later). Either
+      record them as the exception, or set them at 1rem and let staff choose `data-density="high"`.
 - [x] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). The other booking pages, 2026-12-18: React, Vue, HTML, Alpine and Nunjucks now mark the current step and say "(completed)", each with the same test; Angular and Blazor already said each step's state; Solid has no booking page.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status

@@ -24,6 +24,33 @@ writing-system font stacks and the header's link-colour variables among them. Un
 layers. Measured in Chromium on 2026-12-17: `.checkbox-group { padding: 5px }` in an application layer lost to the
 theme's unlayered reset, and won once the theme was imported into a layer as below.
 
+## What a theme changes on your own plain elements
+
+Lily's component rules need a Lily class, so most of your page keeps its look. Loading any of the 74 themes still changes these
+things on elements that have none:
+
+| Element                                                 | What changes                                                                                                            |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| The page                                                | `color-scheme`, light or dark, so text, links and native controls you have not coloured follow it; a line height of 1.5 |
+| `a`, `code`, `td`                                       | `overflow-wrap`: a long word breaks instead of widening the page                                                        |
+| `th`                                                    | `overflow-wrap`: the same, but a column never shrinks below a whole word                                                |
+| `table`, `pre`                                          | `max-width` of the space they are in                                                                                    |
+| `pre`                                                   | `overflow`: it scrolls inside itself                                                                                    |
+| `input`, `select`, `textarea` (not a checkbox or radio) | `min-height` of 24px, a size that can be pressed (WCAG 2.5.8)                                                           |
+| `dialog`                                                | `transition-property`: it fades                                                                                         |
+
+- The line height is why a page grows a little: a header of plain text is a third taller. To keep your own, set `line-height` on
+  `html` in your stylesheet.
+- The three `-for-practitioners` themes are for dense staff tools. They also set the whole page's text to 14px, and two of them its
+  font, text colour and background.
+- `tokens.css` alone ([palette](../palette/index.md)) changes only the `color-scheme`: take that if you want the colours and nothing
+  else.
+- This is the page at rest with a mouse. On a touch screen a plain `button`, `input`, `select`, `textarea` or `summary` is also at
+  least 44 by 44px (WCAG 2.5.5), checkboxes and radios included.
+
+`browser-tests/bare-elements-themed.browser.ts` in the Svelte package checks the list for every theme in Chromium, Firefox and
+WebKit.
+
 ## Import the theme into one layer of yours
 
 Name every layer once, lowest first, before any `@import`, and import the theme into the layer you put lowest after your
