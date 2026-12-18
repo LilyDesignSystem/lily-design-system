@@ -117,7 +117,8 @@ edit might undo, reintroducing a one-render-stale commit.
 | `min`              | `string`                           | no       | —                                    | Earliest selectable date, ISO.                                                                                                               |
 | `max`              | `string`                           | no       | —                                    | Latest selectable date, ISO.                                                                                                                 |
 | `isDateDisabled`   | `(isoDate: string) => boolean`     | no       | —                                    | Veto individual dates.                                                                                                                       |
-| `firstDayOfWeek`   | `number`                           | no       | from `locale`                        | 0 = Sunday … 6 = Saturday.                                                                                                                   |
+| `today`            | `string`                           | no       | the device's date                    | Today's ISO date: the marked day, the month an empty picker opens on and the base of the shortcuts.                                          |
+| `firstDayOfWeek`   | `number`                           | no       | from `locale`                        | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.                                                                                                  |
 | `minuteStep`       | `number`                           | no       | `1`                                  | Granularity of the minute select.                                                                                                            |
 | `hour12`           | `boolean`                          | no       | from `locale`                        | 12-hour clock.                                                                                                                               |
 | `showWeekNumbers`  | `boolean`                          | no       | `false`                              | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                                                                        |
@@ -173,6 +174,10 @@ type DateTimePickerLabels = {
   minute?: string; // required when mode includes a time
   meridiem?: string; // required when hour12 resolves true
   week?: string; // required when showWeekNumbers
+  weekNumber?: (week: number) => string; // a week cell's accessible name, e.g. "Week 12"
+  rangeLimit?: (limit: "min" | "max", date: string) => string; // shown and announced when a move reaches a limit
+  month?: string; // the month select's label; the select renders only when supplied
+  year?: string; // the year select's label; the select renders only when supplied
   clear?: string; // the clear button renders only when supplied
   timeZone?: string; // the time-zone select renders only when supplied
   invalid?: string; // the invalid-input live region renders only when supplied
@@ -561,8 +566,15 @@ Clearing the field to empty commits `""`.
 for CSS) and refuses activation — never the `disabled` attribute, per
 §4.3. The keyboard cursor may still land on a vetoed day inside the
 range, with real focus and a screen-reader announcement — so arrowing
-across a blocked week works — but may not leave the `min`/`max` window at
-all, because there is nothing out there to navigate to.
+across a blocked week works. A move that would leave the `min`/`max`
+window lands on the limit instead, for every key and step button, and
+`labels.rangeLimit(limit, date)` is put in the dialog's
+`role="status"` line (`.date-time-picker-limit`), which is emptied by the
+next move that stays inside. Until 2026-12-18 such an arrow key was refused
+while `Page Up` / `Page Down` and the month and year buttons ignored the
+limits, so one page past `max` left every arrow key dead (tasks.md P97-T1).
+A committed value outside the limits still opens on its own month; the
+first move goes to the nearest limit.
 
 A shortcut resolving to a blocked date does nothing, rather than landing
 near it.
@@ -601,13 +613,31 @@ two different kinds of control:
 - **Week and day move the pending day.** The cursor steps ±7 / ±1 civil
   days (epoch-day arithmetic, never local-midnight `Date`), the pending
   selection follows it, and the grid pages only when the new day leaves
-  the shown month. A step past `min`/`max` is refused outright. A step
+  the shown month. A step past `min`/`max` lands on the limit (§5.5). A step
   onto a vetoed day moves the cursor (vetoed days are reachable, as with
   the arrow keys) but leaves the pending selection where it was. A step
   never commits, even under `confirmOnSelect`.
 
+A button that can go no further (the limit's month is on screen, or the
+cursor is on the limit) is `aria-disabled="true"`, never `disabled`, so it
+keeps focus; pressing it moves nothing and repeats the limit.
+
 All eight keep focus on the button that was pressed, and all eight
 announce through the single `aria-live="polite"` period label.
+
+### 5.8.1 Month and year selects
+
+Opt-in through their labels, `labels.month` and `labels.year` (2026-12-18, tasks.md P97-T6). Each is a native
+`<select>` with a visible label, in a `.date-time-picker-month-year` row between the header and the grid, so a date years away
+is two choices and not many presses. They move the grid as the month and year buttons do: the cursor is carried along, the
+pending selection is untouched, and focus stays on the select.
+
+- The months are those of the year on screen in `calendar`, so a Hebrew leap year has thirteen; a month wholly outside
+  `min` and `max` is a `disabled` option.
+- The years run from `min`'s to `max`'s. Where one is not given, the list goes 100 years that way from the year on screen.
+- Another year keeps the month of the same name, or the month in the same place when that year has none of that name, and stops
+  on `min` or `max` (§5.5).
+- For a date a person knows by heart, such as a date of birth, typing it is still quicker: use the text field, or `date-field`.
 
 ### 5.9 Time zone
 
@@ -827,6 +857,14 @@ title carries its clause number. 65 tests total, using vitest + jsdom +
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
+| §7.99  | A key past `min` or `max` lands on the limit, announces it, and the next key still moves; also with a value outside the limits and in another `calendar` (P97-T1).                                                                                                                                                                                                                                |
+| §7.100 | A step button at its limit is `aria-disabled`, keeps focus, moves nothing and repeats the limit; a year step stops at the limit (P97-T1).                                                                                                                                                                                                                                                         |
+| §7.101 | `today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
+| §7.102 | `firstDayOfWeek` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                         |
+| §7.103 | `labels.weekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                    |
+| §7.104 | The month and year selects render only with their labels, show the month on screen, go straight to another month or year, keep focus and choose no day (P97-T6).                                                                                                                                                                                                                                  |
+| §7.105 | The selects stay within `min` and `max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
+| §7.106 | The selects follow `calendar`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                  |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

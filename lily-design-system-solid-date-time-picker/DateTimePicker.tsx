@@ -1,15 +1,26 @@
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, createUniqueId, omit, onSettled, untrack } from "solid-js";
+import {
+    createEffect,
+    createMemo,
+    createSignal,
+    createUniqueId,
+    omit,
+    onSettled,
+    untrack,
+} from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { IconButton } from "@lilydesignsystem/solid-headless";
 import {
     calendarAddMonths,
+    calendarAddYears,
     calendarDay,
     calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
+    calendarYearMonths,
+    calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 // Only the trigger button composes a headless primitive here. headless
@@ -115,6 +126,17 @@ export type DateTimePickerLabels = {
     meridiem?: string;
     /** Column heading for week numbers. Required when `showWeekNumbers`. */
     week?: string;
+    /** Accessible name of a week-number cell, e.g. "Week 12". Without it the bare number is the name. */
+    weekNumber?: (week: number) => string;
+    /**
+     * Shown and announced in the dialog when a key or a step button reaches `min` or `max`: (which limit, that
+     * date). Without it the stop is silent, though the step buttons still say they are unavailable.
+     */
+    rangeLimit?: (limit: "min" | "max", date: string) => string;
+    /** Label of the month select. The select renders only when set; a date years away is then two choices, not many presses. */
+    month?: string;
+    /** Label of the year select. The select renders only when set. */
+    year?: string;
     /** Visible text of the clear button. The button renders only when set. */
     clear?: string;
     /**
@@ -170,7 +192,12 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "onCha
     max?: string;
     /** Veto individual dates — true means "cannot be picked". */
     isDateDisabled?: (isoDate: string) => boolean;
-    /** 0 = Sunday … 6 = Saturday. Defaults to the locale's convention. */
+    /**
+     * Today's ISO date: the day marked as today, the month an empty picker opens on and the base of the shortcuts.
+     * Defaults to the device's date; pass the service's own when the two can differ (a clinic in another time zone).
+     */
+    today?: string;
+    /** 0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 numbers work too. Defaults to the locale's convention. */
     firstDayOfWeek?: number;
     /** Granularity of the minute select. */
     minuteStep?: number;
@@ -990,6 +1017,7 @@ export function DateTimePicker(props: Props): JSX.Element {
         "min",
         "max",
         "isDateDisabled",
+        "today",
         "firstDayOfWeek",
         "minuteStep",
         "hour12",
@@ -1041,6 +1069,8 @@ export function DateTimePicker(props: Props): JSX.Element {
     const dialogId = () => `${baseId}-dialog`;
     const tooltipId = () => `${baseId}-tooltip`;
     const periodId = () => `${baseId}-period`;
+    const monthId = () => `${baseId}-month`;
+    const yearId = () => `${baseId}-year`;
     const hourId = () => `${baseId}-hour`;
     const minuteId = () => `${baseId}-minute`;
     const meridiemId = () => `${baseId}-meridiem`;
@@ -1083,7 +1113,9 @@ export function DateTimePicker(props: Props): JSX.Element {
      */
     const [viewStart, setViewStart] = createSignal<string>(
         untrack(() => {
-            const anchor = parseIsoDate(splitValue(currentValue(), p.mode).date);
+            const anchor =
+                parseIsoDate(splitValue(currentValue(), p.mode).date) ??
+                parseIsoDate(p.today ?? "");
             return anchor ? calendarMonthStart(formatIsoDate(anchor), p.calendar) : "1970-01-01";
         }),
     );
@@ -1091,7 +1123,9 @@ export function DateTimePicker(props: Props): JSX.Element {
     /** The day the grid's roving tabindex sits on. */
     const [cursor, setCursor] = createSignal<string>(
         untrack(() => {
-            const anchor = parseIsoDate(splitValue(currentValue(), p.mode).date);
+            const anchor =
+                parseIsoDate(splitValue(currentValue(), p.mode).date) ??
+                parseIsoDate(p.today ?? "");
             return anchor ? formatIsoDate(anchor) : "";
         }),
     );
@@ -1102,7 +1136,11 @@ export function DateTimePicker(props: Props): JSX.Element {
      * render, and a clock read per cell buys nothing over a clock read
      * per open.
      */
-    const [today, setToday] = createSignal("");
+    const [deviceToday, setDeviceToday] = createSignal("");
+    const today = () => p.today ?? deviceToday();
+
+    /** The limit last reached, in the consumer's words; emptied by the next move that stays inside. */
+    const [limitMessage, setLimitMessage] = createSignal("");
 
     const rootRef: { current: HTMLDivElement | null | null } = { current: null };
     // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
@@ -1152,7 +1190,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     };
 
     const committed = () => splitValue(currentValue(), p.mode);
-    const weekStart = () => p.firstDayOfWeek ?? firstDayOfWeekFor(p.locale);
+    const weekStart = () => (p.firstDayOfWeek ?? firstDayOfWeekFor(p.locale)) % 7;
     const commitOnDay = () => p.confirmOnSelect ?? p.mode === "date";
     const usesDate = () => p.mode !== "time";
     const usesTime = () => p.mode !== "date";
@@ -1323,6 +1361,9 @@ export function DateTimePicker(props: Props): JSX.Element {
     };
 
     const weeks = () => calendarMonthMatrix(viewStart(), weekStart(), p.calendar);
+    /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
+    const weekNumberOf = (week: string[]): number =>
+        isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
 
     // -------------------------------------------------------------
     // Selectability
@@ -1382,8 +1423,10 @@ export function DateTimePicker(props: Props): JSX.Element {
             active instanceof HTMLElement && rootRef.current?.contains(active)
                 ? active
                 : buttonRef.current;
-        const t = todayIso();
-        setToday(t);
+        setLimitMessage("");
+        const deviceDate = todayIso();
+        setDeviceToday(deviceDate);
+        const t = p.today ?? deviceDate;
         const nextPendingDate = committed().date || nearestSelectable(t);
         const nextPendingTime = committed().time || defaultTime();
         setPendingDate(nextPendingDate);
@@ -1479,18 +1522,45 @@ export function DateTimePicker(props: Props): JSX.Element {
      * Vetoed days are still reachable — the cursor lands on them and the
      * button is `aria-disabled` rather than `disabled`, so arrowing
      * across a blocked range works with real focus and a screen-reader
-     * announcement. What is refused is leaving the min/max window
-     * entirely, because there is nothing out there to navigate to.
+     * announcement. A move past `min` or `max` lands on the limit and
+     * says so. Refusing it instead stranded the keyboard once the cursor
+     * was outside the window, because every move was refused.
      */
-    function moveCursor(nextIso: string): void {
-        if (!withinRange(nextIso, p.min, p.max)) return;
-        setCursor(nextIso);
-        const parsed = parseIsoDate(nextIso);
-        if (parsed) {
-            setViewStart(calendarMonthStart(formatIsoDate(parsed), p.calendar));
-        }
-        focusRequestRef.current = "cursor";
+    function moveCursor(requested: string): void {
+        placeCursor(landOn(requested), true);
     }
+
+    /** Put the cursor on `isoDate` and show its month. */
+    function placeCursor(isoDate: string, focus: boolean): void {
+        setCursor(isoDate);
+        if (parseIsoDate(isoDate)) setViewStart(calendarMonthStart(isoDate, p.calendar));
+        if (focus) focusRequestRef.current = "cursor";
+    }
+
+    function announceLimit(limit: "min" | "max"): void {
+        const date = limit === "min" ? p.min : p.max;
+        setLimitMessage((date && p.labels.rangeLimit?.(limit, date)) || "");
+    }
+
+    /** `isoDate`, or the limit it is past, announcing that limit. */
+    function landOn(isoDate: string): string {
+        if (p.min && isoDate < p.min) {
+            announceLimit("min");
+            return p.min;
+        }
+        if (p.max && isoDate > p.max) {
+            announceLimit("max");
+            return p.max;
+        }
+        setLimitMessage("");
+        return isoDate;
+    }
+
+    // Which step buttons can go no further. They stay focusable (aria-disabled), so reaching a limit never drops focus.
+    const atMinMonth = () => !!p.min && viewStart() <= p.min;
+    const atMaxMonth = () => !!p.max && calendarAddMonths(viewStart(), 1, p.calendar) > p.max;
+    const atMinDay = () => !!p.min && !!cursor() && cursor() <= p.min;
+    const atMaxDay = () => !!p.max && !!cursor() && cursor() >= p.max;
 
     function focusCursor(): void {
         const dialogEl = dialogRef.current;
@@ -1515,7 +1585,6 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function shiftMonth(delta: number): void {
-        const next = calendarAddMonths(viewStart(), delta, p.calendar);
         // Refocus the cursor only when focus is already in the grid: grid
         // paging (PageUp/PageDown, or a browser that focused nothing on
         // click) must carry focus, or it dies with the unrendered cell —
@@ -1524,24 +1593,81 @@ export function DateTimePicker(props: Props): JSX.Element {
         // before the setState calls: the check is about where focus is
         // *now*, in the render the user acted in.
         const hadGridFocus = gridRef.current?.contains(document.activeElement) === true;
-        setViewStart(next);
-        // Carry the cursor into the new month rather than leaving the
-        // roving tabindex on a cell that is no longer rendered — which
-        // would drop focus to <body> and lose the keyboard user's place
-        // entirely.
-        const c = parseIsoDate(cursor());
-        if (c) {
-            setCursor(
-                addDays(
-                    next,
-                    Math.min(
-                        calendarDay(formatIsoDate(c), p.calendar),
-                        calendarMonthLength(next, p.calendar),
-                    ) - 1,
-                ),
-            );
-            if (hadGridFocus) focusRequestRef.current = "cursor";
+        // A button whose limit is already on screen stops there. A page key in the grid goes on to the limit itself.
+        if (!hadGridFocus && (delta < 0 ? atMinMonth() : atMaxMonth())) {
+            announceLimit(delta < 0 ? "min" : "max");
+            return;
         }
+        showMonth(calendarAddMonths(viewStart(), delta, p.calendar), hadGridFocus);
+    }
+
+    /**
+     * Show the month starting on `start`, carrying the cursor into it rather than leaving the roving tabindex on a cell
+     * that is no longer rendered — which would drop focus to <body> and lose the keyboard user's place entirely — and
+     * never past `min` or `max`.
+     */
+    function showMonth(start: string, focus = false): void {
+        const dayOfMonth = parseIsoDate(cursor())
+            ? Math.min(calendarDay(cursor(), p.calendar), calendarMonthLength(start, p.calendar))
+            : 1;
+        placeCursor(landOn(addDays(start, dayOfMonth - 1)), focus);
+    }
+
+    // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
+    // until the dialog is open and their labels are given.
+
+    /** How far the years go either side of the one shown, where `min` or `max` does not say. */
+    const YEARS_EACH_WAY = 100;
+
+    const yearStart = createMemo(() => calendarYearStart(viewStart(), p.calendar));
+
+    function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
+        return new Intl.DateTimeFormat(calendarLocale(p.locale, p.calendar), {
+            ...options,
+            timeZone: "UTC",
+        }).format(new Date(`${isoDate}T00:00:00Z`));
+    }
+    const monthName = (start: string): string => calendarText(start, { month: "long" });
+
+    const monthOptions = createMemo(() =>
+        open() && p.labels.month
+            ? calendarYearMonths(yearStart(), p.calendar).map((start) => ({
+                  value: start,
+                  label: monthName(start),
+                  disabled:
+                      (!!p.max && start > p.max) ||
+                      (!!p.min && calendarAddMonths(start, 1, p.calendar) <= p.min),
+              }))
+            : [],
+    );
+
+    const yearOptions = createMemo(() => {
+        if (!open() || !p.labels.year) return [];
+        const years = [yearStart()];
+        for (let i = 0; i < YEARS_EACH_WAY || p.min; i++) {
+            if (p.min && years[0] <= p.min) break;
+            years.unshift(calendarAddYears(years[0], -1, p.calendar));
+        }
+        for (let i = 0; i < YEARS_EACH_WAY || p.max; i++) {
+            const next = calendarAddYears(years[years.length - 1], 1, p.calendar);
+            if (p.max && next > p.max) break;
+            years.push(next);
+        }
+        return years.map((start) => ({
+            value: start,
+            label: calendarText(start, { year: "numeric" }),
+        }));
+    });
+
+    /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
+    function chooseYear(start: string): void {
+        const months = calendarYearMonths(start, p.calendar);
+        const place = calendarYearMonths(yearStart(), p.calendar).indexOf(viewStart());
+        const name = monthName(viewStart());
+        showMonth(
+            months.find((month) => monthName(month) === name) ??
+                months[Math.min(place, months.length - 1)],
+        );
     }
 
     function shiftYear(delta: number): void {
@@ -1552,8 +1678,8 @@ export function DateTimePicker(props: Props): JSX.Element {
      * Week/day steps are the fine end of the header: unlike month/year,
      * which move the GRID and merely carry the cursor, these move the
      * pending day itself by ±7 / ±1 civil days and page the grid only
-     * when the new day leaves the shown month. A step off the min/max
-     * window is refused outright (nothing out there to land on); a step
+     * when the new day leaves the shown month. A step past `min` or
+     * `max` lands on the limit, as an arrow key does; a step
      * onto a vetoed day moves the cursor — vetoed days are reachable, as
      * with the arrow keys — but leaves the pending selection where it
      * was. No commit even under `confirmOnSelect`: a step is navigation,
@@ -1563,16 +1689,14 @@ export function DateTimePicker(props: Props): JSX.Element {
     function shiftDays(delta: number): void {
         const from = parseIsoDate(cursor()) ? cursor() : pendingDate();
         if (!from) return;
-        const next = addDays(from, delta);
-        if (!withinRange(next, p.min, p.max)) return;
-        const hadGridFocus = gridRef.current?.contains(document.activeElement) === true;
-        const parsed = parseIsoDate(next);
-        if (parsed) {
-            setViewStart(calendarMonthStart(formatIsoDate(parsed), p.calendar));
+        if (delta < 0 ? atMinDay() : atMaxDay()) {
+            announceLimit(delta < 0 ? "min" : "max");
+            return;
         }
-        setCursor(next);
+        const next = landOn(addDays(from, delta));
+        const hadGridFocus = gridRef.current?.contains(document.activeElement) === true;
+        placeCursor(next, hadGridFocus);
         if (!dayDisabled(next)) setPendingDate(next);
-        if (hadGridFocus) focusRequestRef.current = "cursor";
     }
 
     function onTimeZoneSelect(event: Event & { currentTarget: HTMLSelectElement }): void {
@@ -1801,7 +1925,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     // -------------------------------------------------------------
 
     function applyShortcut(shortcut: DateTimeShortcut): void {
-        const base = todayIso();
+        const base = p.today ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
         else if (shortcut.months !== undefined) target = addMonths(base, shortcut.months);
@@ -1832,8 +1956,9 @@ export function DateTimePicker(props: Props): JSX.Element {
     // midnight), so this waits for the client-only mount effect.
     onSettled(() =>
         untrack(() => {
-            const t = todayIso();
-            setToday(t);
+            const deviceDate = todayIso();
+            setDeviceToday(deviceDate);
+            const t = p.today ?? deviceDate;
             const anchor = parseIsoDate(committed().date) ?? parseIsoDate(t);
             if (anchor) {
                 setViewStart(calendarMonthStart(formatIsoDate(anchor), p.calendar));
@@ -2012,6 +2137,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-previous-year"
                             aria-label={p.labels.previousYear}
+                            aria-disabled={attr(atMinMonth() ? "true" : undefined)}
                             onClick={() => shiftYear(-1)}
                         >
                             <span aria-hidden="true">{"«"}</span>
@@ -2020,6 +2146,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-previous-month"
                             aria-label={p.labels.previousMonth}
+                            aria-disabled={attr(atMinMonth() ? "true" : undefined)}
                             onClick={() => shiftMonth(-1)}
                         >
                             <span aria-hidden="true">{"‹"}</span>
@@ -2028,6 +2155,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-previous-week"
                             aria-label={p.labels.previousWeek}
+                            aria-disabled={attr(atMinDay() ? "true" : undefined)}
                             onClick={() => shiftDays(-7)}
                         >
                             <span aria-hidden="true">{"‹‹"}</span>
@@ -2036,6 +2164,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-previous-day"
                             aria-label={p.labels.previousDay}
+                            aria-disabled={attr(atMinDay() ? "true" : undefined)}
                             onClick={() => shiftDays(-1)}
                         >
                             <span aria-hidden="true">{"‹"}</span>
@@ -2057,6 +2186,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-next-day"
                             aria-label={p.labels.nextDay}
+                            aria-disabled={attr(atMaxDay() ? "true" : undefined)}
                             onClick={() => shiftDays(1)}
                         >
                             <span aria-hidden="true">{"›"}</span>
@@ -2065,6 +2195,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-next-week"
                             aria-label={p.labels.nextWeek}
+                            aria-disabled={attr(atMaxDay() ? "true" : undefined)}
                             onClick={() => shiftDays(7)}
                         >
                             <span aria-hidden="true">{"››"}</span>
@@ -2073,6 +2204,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-next-month"
                             aria-label={p.labels.nextMonth}
+                            aria-disabled={attr(atMaxMonth() ? "true" : undefined)}
                             onClick={() => shiftMonth(1)}
                         >
                             <span aria-hidden="true">{"›"}</span>
@@ -2081,6 +2213,7 @@ export function DateTimePicker(props: Props): JSX.Element {
                             type="button"
                             class="date-time-picker-next-year"
                             aria-label={p.labels.nextYear}
+                            aria-disabled={attr(atMaxMonth() ? "true" : undefined)}
                             onClick={() => shiftYear(1)}
                         >
                             <span aria-hidden="true">{"»"}</span>
@@ -2115,6 +2248,62 @@ export function DateTimePicker(props: Props): JSX.Element {
                                 </option>
                             ))}
                         </select>
+                    </div>
+                )}
+
+                {usesDate() && (p.labels.month || p.labels.year) && (
+                    <div class="date-time-picker-month-year">
+                        {p.labels.month && (
+                            <>
+                                <label
+                                    class="date-time-picker-month-year-label"
+                                    for={monthId()}
+                                >
+                                    {p.labels.month}
+                                </label>
+                                <select
+                                    class="date-time-picker-month-select"
+                                    id={monthId()}
+                                    value={viewStart()}
+                                    onChange={(event) => showMonth(event.target.value)}
+                                >
+                                    {monthOptions().map((option) => (
+                                        <option
+                                            value={option.value}
+                                            disabled={option.disabled}
+                                            selected={option.value === viewStart()}
+                                        >
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </>
+                        )}
+                        {p.labels.year && (
+                            <>
+                                <label
+                                    class="date-time-picker-month-year-label"
+                                    for={yearId()}
+                                >
+                                    {p.labels.year}
+                                </label>
+                                <select
+                                    class="date-time-picker-year-select"
+                                    id={yearId()}
+                                    value={yearStart()}
+                                    onChange={(event) => chooseYear(event.target.value)}
+                                >
+                                    {yearOptions().map((option) => (
+                                        <option
+                                            value={option.value}
+                                            selected={option.value === yearStart()}
+                                        >
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </>
+                        )}
                     </div>
                 )}
 
@@ -2161,8 +2350,11 @@ export function DateTimePicker(props: Props): JSX.Element {
                                         <th
                                             class="date-time-picker-week"
                                             scope="row"
+                                            aria-label={attr(
+                                                p.labels.weekNumber?.(weekNumberOf(week)),
+                                            )}
                                         >
-                                            {isoWeek(week[0])}
+                                            {weekNumberOf(week)}
                                         </th>
                                     )}
                                     {week.map((isoDate) => {
@@ -2226,6 +2418,17 @@ export function DateTimePicker(props: Props): JSX.Element {
                             ))}
                         </tbody>
                     </table>
+                )}
+
+                {/* In the DOM before it has text, so the first limit is announced; inside the dialog, because a screen
+                    reader does not hear what is outside a modal one. */}
+                {usesDate() && p.labels.rangeLimit && (
+                    <p
+                        class="date-time-picker-limit"
+                        role="status"
+                    >
+                        {limitMessage()}
+                    </p>
                 )}
 
                 {usesTime() && (
