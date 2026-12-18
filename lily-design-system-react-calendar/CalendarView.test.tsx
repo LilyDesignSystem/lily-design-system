@@ -2582,3 +2582,92 @@ describe("CalendarView — aria-selected", () => {
         expect(grid().getAttribute("aria-multiselectable")).toBe("true");
     });
 });
+
+describe("CalendarView — a range in two presses (§8.149–§8.152, P97-T3)", () => {
+    const status = () => document.querySelector(".calendar-view-status")?.textContent?.trim();
+    const inRange = () =>
+        Array.from(document.querySelectorAll<HTMLElement>("[data-in-range]")).map(
+            (c) => c.dataset.date,
+        );
+    const setup = (props: Record<string, unknown> = {}) => {
+        const onRangeSelect = vi.fn();
+        render(
+            <CalendarView
+                label="Calendar"
+                defaultView="month"
+                defaultAnchorDate="2026-01-06"
+                locale="en-GB"
+                selectionMode="range"
+                onRangeSelect={onRangeSelect}
+                labels={{
+                    ...LABELS,
+                    rangeStartAnnouncement: (date: string) => `from ${date}, choose the last day`,
+                    rangeAnnouncement: (start: string, end: string) => `${start} to ${end}`,
+                    rangeRefused: (start: string, end: string) => `not ${start} to ${end}`,
+                }}
+                {...props}
+            />,
+        );
+        return onRangeSelect;
+    };
+    const press = (key: string, init = {}) =>
+        fireEvent.keyDown(document.querySelector('[tabindex="0"][data-date]')!, { key, ...init });
+
+    test("§8.149 two clicks without Shift choose a range, in either order, previewed between", () => {
+        const onRangeSelect = setup();
+        fireEvent.click(cellFor("2026-01-15")!);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        expect(status()).toBe("from 2026-01-15, choose the last day");
+        fireEvent.mouseOver(cellFor("2026-01-13")!);
+        expect(inRange()).toEqual(["2026-01-13", "2026-01-14", "2026-01-15"]);
+        expect(cellFor("2026-01-14")!.hasAttribute("data-range-preview")).toBe(true);
+        fireEvent.click(cellFor("2026-01-12")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-15");
+        expect(status()).toBe("2026-01-12 to 2026-01-15");
+        expect(inRange()).toHaveLength(4);
+        expect(cellFor("2026-01-14")!.getAttribute("aria-selected")).toBe("true");
+        expect(cellFor("2026-01-16")!.getAttribute("aria-selected")).toBe("false");
+        expect(document.querySelector("[data-range-preview]")).toBeNull();
+        expect(tabbableCells()).toHaveLength(1);
+    });
+
+    test("§8.150 the keyboard does the same: Enter, move, Enter; Escape drops the first end and keeps the earlier range", () => {
+        const onRangeSelect = setup({
+            defaultSelectedRange: { start: "2026-01-20", end: "2026-01-21" },
+        });
+        press("Enter");
+        press("ArrowRight");
+        press("ArrowRight");
+        expect(inRange()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        press("Escape");
+        expect(inRange()).toEqual(["2026-01-20", "2026-01-21"]);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        press("Enter");
+        press("ArrowDown");
+        press(" ");
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-08", "2026-01-15");
+    });
+
+    test("§8.151 a refused range is announced and the first end stays chosen; a disabled day is never an end", () => {
+        const onRangeSelect = setup({
+            isDisabled: (d: string) => d === "2026-01-14",
+            isRangeAllowed: (start: string, end: string) =>
+                !(start < "2026-01-14" && end > "2026-01-14"),
+        });
+        fireEvent.click(cellFor("2026-01-14")!);
+        expect(inRange()).toEqual([]);
+        fireEvent.click(cellFor("2026-01-12")!);
+        fireEvent.click(cellFor("2026-01-16")!);
+        expect(status()).toBe("not 2026-01-12 to 2026-01-16");
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        fireEvent.click(cellFor("2026-01-13")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-13");
+    });
+
+    test("§8.152 weekendDays takes 7 for Sunday, as Intl's week information does", () => {
+        setup({ weekendDays: [6, 7] });
+        expect(cellFor("2026-01-10")!.hasAttribute("data-weekend")).toBe(true);
+        expect(cellFor("2026-01-11")!.hasAttribute("data-weekend")).toBe(true);
+        expect(cellFor("2026-01-12")!.hasAttribute("data-weekend")).toBe(false);
+    });
+});

@@ -130,6 +130,10 @@ export type CalendarViewLabels = {
     weekNumber?: (week: number) => string;
     /** Announced as a range is extended with Shift+arrows or confirmed. */
     rangeAnnouncement?: (start: string, end: string) => string;
+    /** `selectionMode="range"`: announced when the first end is chosen, to say so and what to do next: (that date). */
+    rangeStartAnnouncement?: (date: string) => string;
+    /** Announced when `isRangeAllowed` refuses a range: (its start, its end). */
+    rangeRefused?: (start: string, end: string) => string;
     /** Announced after an event is moved to another day. */
     eventMoveAnnouncement?: (calendarEvent: CalendarEvent, toDate: string) => string;
     /** Visible title of the shown period, rendered between the previous and next buttons. Gates the title. */
@@ -215,7 +219,9 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "chi
     selectedRange?: SelectedRange;
     defaultSelectedRange?: SelectedRange;
     onSelectedRangeChange?: (selectedRange: SelectedRange | undefined) => void;
-    /** Fired when a range is confirmed: Enter on an extended range, or Shift+click. */
+    /** Refuse a range, for example one that crosses a closed day: return `false` and `labels.rangeRefused` is announced. */
+    isRangeAllowed?: (start: string, end: string) => boolean;
+    /** Fired when a range is confirmed: the second press in `"range"` mode, Enter on an extended range, or Shift+click. */
     onRangeSelect?: (start: string, end: string) => void;
     /** Events to place into day cells. */
     events?: CalendarEvent[];
@@ -243,10 +249,10 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "chi
     onEventMove?: (calendarEvent: CalendarEvent, toDate: string) => void;
     /** Month view: leave days outside the shown month empty (the cell keeps `data-outside-period`). */
     hideOutsideDays?: boolean;
-    /** Weekday numbers (0 = Sunday … 6 = Saturday) that are the weekend; those cells get `data-weekend`. */
+    /** Weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 and `Intl` numbers work) that are the weekend; those cells get `data-weekend`. */
     weekendDays?: number[];
-    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. */
-    selectionMode?: "single" | "multiple";
+    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. `"range"`: the first press chooses one end and the second the other, in either order, by touch, mouse or keyboard, with no Shift; the days between are previewed, and Escape drops the first end. */
+    selectionMode?: "single" | "multiple" | "range";
     /** The picked days in `"multiple"` mode. Controlled when given. */
     selectedDates?: string[];
     defaultSelectedDates?: string[];
@@ -400,6 +406,7 @@ export function CalendarView({
     defaultSelectedRange,
     onSelectedRangeChange,
     onRangeSelect,
+    isRangeAllowed,
     events: allEvents = [],
     search: searchProp,
     defaultSearch = "",
@@ -608,15 +615,50 @@ export function CalendarView({
         if (message) setStatusMessage(message);
     }
 
+    /** Whether the consumer accepts the range; a refusal is announced. */
+    function rangeAllowed(start: string, end: string): boolean {
+        if (!isRangeAllowed || isRangeAllowed(start, end)) return true;
+        const message = labels?.rangeRefused?.(start, end);
+        if (message) setStatusMessage(message);
+        return false;
+    }
+
+    // selectionMode="range": the end chosen first, while the second is awaited, and the day under the pointer.
+    // `selectedRange` changes only when the range is complete, so Escape leaves the earlier one in place.
+    const [rangeFrom, setRangeFrom] = React.useState<string | null>(null);
+    const [hoveredDay, setHoveredDay] = React.useState<string | null>(null);
+    const inOrder = (a: string, b: string): SelectedRange =>
+        a <= b ? { start: a, end: b } : { start: b, end: a };
+    const shownRange =
+        rangeFrom === null ? selectedRange : inOrder(rangeFrom, hoveredDay ?? effectiveCursor);
+
+    function pickRangeEnd(isoDate: string): void {
+        setHoveredDay(null);
+        if (rangeFrom === null) {
+            setRangeFrom(isoDate);
+            const message = labels?.rangeStartAnnouncement?.(isoDate);
+            if (message) setStatusMessage(message);
+            return;
+        }
+        const range = inOrder(rangeFrom, isoDate);
+        if (!rangeAllowed(range.start, range.end)) return;
+        setRangeFrom(null);
+        setRange(range.start, range.end);
+        confirmRange(range);
+    }
+
     function confirmRange(range: SelectedRange): void {
         rangeAnchor.current = null;
         onRangeSelect?.(range.start, range.end);
     }
 
     /** Whether more than one day can be chosen: a set, or a range made with Shift. */
-    const multiselectable = selectionMode !== "single" || !!selectedRange;
+    const multiselectable = selectionMode !== "single" || !!shownRange;
     const inSelectedRange = (isoDate: string) =>
-        !!selectedRange && isoDate >= selectedRange.start && isoDate <= selectedRange.end;
+        !!shownRange && isoDate >= shownRange.start && isoDate <= shownRange.end;
+    // Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601 and Intl's Sunday) is the same day as 0.
+    const isWeekend = (weekday: number): boolean =>
+        weekendDays?.some((day) => day % 7 === weekday) ?? false;
 
     // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
     const rangesByDay = React.useMemo(() => {
@@ -641,7 +683,9 @@ export function CalendarView({
 
     function pick(isoDate: string): void {
         if (disabledDay(isoDate)) return;
-        if (selectionMode === "multiple") {
+        if (selectionMode === "range") {
+            pickRangeEnd(isoDate);
+        } else if (selectionMode === "multiple") {
             setSelectedDates(
                 selectedDates.includes(isoDate)
                     ? selectedDates.filter((d) => d !== isoDate)
@@ -825,7 +869,9 @@ export function CalendarView({
             }
         }
         const offset = view === "day" ? 0 : (weekdayOf(effectiveCursor) - firstDayOfWeek + 7) % 7;
-        const extending = event.shiftKey && MOVE_KEYS.has(event.key);
+        if (MOVE_KEYS.has(event.key)) setHoveredDay(null);
+        // Between the two presses of "range" mode every move previews the range, so Shift adds nothing.
+        const extending = event.shiftKey && rangeFrom === null && MOVE_KEYS.has(event.key);
         let extendTo: string | null = null;
         if (extending && rangeAnchor.current === null) {
             rangeAnchor.current = selectedDate && !selectedRange ? selectedDate : effectiveCursor;
@@ -873,11 +919,17 @@ export function CalendarView({
             case "Enter":
             case " ":
                 event.preventDefault();
-                if (rangeAnchor.current !== null && selectedRange) confirmRange(selectedRange);
-                else pick(effectiveCursor);
+                if (rangeAnchor.current !== null && selectedRange) {
+                    if (rangeAllowed(selectedRange.start, selectedRange.end))
+                        confirmRange(selectedRange);
+                } else pick(effectiveCursor);
                 break;
             case "Escape":
-                if (selectedRange || rangeAnchor.current !== null) {
+                if (rangeFrom !== null) {
+                    event.preventDefault();
+                    setRangeFrom(null);
+                    setHoveredDay(null);
+                } else if (selectedRange || rangeAnchor.current !== null) {
                     event.preventDefault();
                     rangeAnchor.current = null;
                     setSelectedRange(undefined);
@@ -896,13 +948,14 @@ export function CalendarView({
     }
 
     function onDayCellClick(isoDate: string, event: React.MouseEvent): void {
-        if (event.shiftKey && !disabledDay(isoDate)) {
+        if (event.shiftKey && rangeFrom === null && !disabledDay(isoDate)) {
             // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
             const a = selectedDate && !selectedRange ? selectedDate : effectiveCursor;
-            const [start, end] = a <= isoDate ? [a, isoDate] : [isoDate, a];
-            setRange(a, isoDate);
+            const range = inOrder(a, isoDate);
             setCursor(isoDate);
-            confirmRange({ start, end });
+            if (!rangeAllowed(range.start, range.end)) return;
+            setRange(range.start, range.end);
+            confirmRange(range);
             return;
         }
         setCursor(isoDate);
@@ -1325,7 +1378,7 @@ export function CalendarView({
                                     className="calendar-view-agenda-day"
                                     data-date={d}
                                     data-today={isToday ? "" : undefined}
-                                    data-weekend={weekendDays?.includes(weekday) ? "" : undefined}
+                                    data-weekend={isWeekend(weekday) ? "" : undefined}
                                     data-range={
                                         dayRanges.length
                                             ? dayRanges.map((r) => r.kind ?? "range").join(" ")
@@ -1654,9 +1707,7 @@ export function CalendarView({
                                     <CalendarTableTH
                                         key={i}
                                         scope="col"
-                                        data-weekend={
-                                            weekendDays?.includes(weekday) ? "" : undefined
-                                        }
+                                        data-weekend={isWeekend(weekday) ? "" : undefined}
                                     >
                                         {labels?.weekdayAbbr ? (
                                             <abbr
@@ -1696,7 +1747,7 @@ export function CalendarView({
                                     const picked =
                                         selectionMode === "multiple"
                                             ? selectedDateSet.has(d)
-                                            : selectedDate === d;
+                                            : selectionMode === "single" && selectedDate === d;
                                     const inRange = inSelectedRange(d);
                                     const dayRanges = rangesFor(d);
                                     return (
@@ -1706,9 +1757,7 @@ export function CalendarView({
                                             today={isToday}
                                             data-date={d}
                                             data-outside-period={outside ? "" : undefined}
-                                            data-weekend={
-                                                weekendDays?.includes(weekday) ? "" : undefined
-                                            }
+                                            data-weekend={isWeekend(weekday) ? "" : undefined}
                                             data-selected={picked ? "" : undefined}
                                             aria-selected={
                                                 picked || inRange
@@ -1720,10 +1769,16 @@ export function CalendarView({
                                             data-disabled={disabled ? "" : undefined}
                                             data-in-range={inRange ? "" : undefined}
                                             data-range-start={
-                                                selectedRange?.start === d ? "" : undefined
+                                                shownRange?.start === d ? "" : undefined
                                             }
-                                            data-range-end={
-                                                selectedRange?.end === d ? "" : undefined
+                                            data-range-end={shownRange?.end === d ? "" : undefined}
+                                            data-range-preview={
+                                                rangeFrom !== null && inRange ? "" : undefined
+                                            }
+                                            onMouseEnter={
+                                                rangeFrom !== null
+                                                    ? () => setHoveredDay(d)
+                                                    : undefined
                                             }
                                             data-range={
                                                 dayRanges.length
