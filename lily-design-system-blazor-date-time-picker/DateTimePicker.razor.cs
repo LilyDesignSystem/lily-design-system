@@ -124,6 +124,21 @@ public sealed record DateTimePickerLabels
     /// <summary>Column heading for week numbers. Required when <c>ShowWeekNumbers</c>.</summary>
     public string? Week { get; init; }
 
+    /// <summary>Accessible name of one week cell, such as "Week 12". Without it a screen reader says the bare number.</summary>
+    public Func<int, string>? WeekNumber { get; init; }
+
+    /// <summary>
+    /// What to say when a move reaches <c>Min</c> or <c>Max</c>: given "min" or "max" and that ISO date, the text shown in
+    /// the dialog and announced. The line renders only when set.
+    /// </summary>
+    public Func<string, string, string>? RangeLimit { get; init; }
+
+    /// <summary>Label for the month select above the grid. The select renders only when set.</summary>
+    public string? Month { get; init; }
+
+    /// <summary>Label for the year select above the grid. The select renders only when set.</summary>
+    public string? Year { get; init; }
+
     /// <summary>Visible text of the clear button. The button renders only when set.</summary>
     public string? Clear { get; init; }
 
@@ -228,7 +243,13 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// <summary>Veto individual dates — true means "cannot be picked".</summary>
     [Parameter] public Func<string, bool>? IsDateDisabled { get; set; }
 
-    /// <summary>0 = Sunday … 6 = Saturday. Defaults to the locale's convention.</summary>
+    /// <summary>
+    /// Today's ISO date, when the service's own can differ from the device's: the marked day, the month an empty picker
+    /// opens on and the base of the shortcuts. Defaults to the device's date.
+    /// </summary>
+    [Parameter] public string? Today { get; set; }
+
+    /// <summary>0 or 7 = Sunday, 1 = Monday … 6 = Saturday. Defaults to the locale's convention.</summary>
     [Parameter] public int? FirstDayOfWeek { get; set; }
 
     /// <summary>Granularity of the minute select.</summary>
@@ -359,10 +380,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     private bool _todaySeeded;
     private bool _trapInstalled;
 
-    /// <summary>Set while the component itself is moving focus, so the
-    /// root's focusout handler does not read the move as "focus left the
-    /// control". Same mechanism as SharePicker; see spec/index.md §9.</summary>
-    private bool _suppressFocusOut;
+    /// <summary>The limit last reached, in the consumer's words; emptied by the next move that stays inside.</summary>
+    private string _limitMessage = "";
 
     private bool _focusCursorAfterRender;
     private bool _focusFirstControlAfterRender;
@@ -439,6 +458,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     private string PeriodId => $"{_baseId}-period";
     private string HourId => $"{_baseId}-hour";
     private string MinuteId => $"{_baseId}-minute";
+    private string MonthId => $"{_baseId}-month";
+    private string YearId => $"{_baseId}-year";
     private string MeridiemId => $"{_baseId}-meridiem";
     private string StatusId => $"{_baseId}-status";
     private string InstructionsId => $"{_baseId}-instructions";
@@ -452,7 +473,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private (string Date, string Time) Committed => SplitValue(SafeValue, Mode);
 
-    private int WeekStart => FirstDayOfWeek ?? FirstDayOfWeekFor(Locale);
+    /// <summary>0 to 6: a consumer's 7 (ISO 8601's Sunday) is the same day as 0.</summary>
+    private int WeekStart => (FirstDayOfWeek ?? FirstDayOfWeekFor(Locale)) % 7;
 
     private bool CommitOnDay => ConfirmOnSelect ?? Mode == DateTimeMode.Date;
 
@@ -553,6 +575,78 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
                 return _viewStart[..7];
             }
         }
+    }
+
+    /// <summary>The row's Thursday decides its number: a row that starts on Sunday starts in the week before.</summary>
+    private static int RowWeek(string[] week)
+        => IsoWeek(week.FirstOrDefault(day => WeekdayOf(day) == 4) ?? week[0]);
+
+    // -------------------------------------------------------------------
+    // The month and year selects, in the picker's own calendar.
+    // -------------------------------------------------------------------
+
+    /// <summary>How far the year select goes either side of the year shown, where <c>Min</c> or <c>Max</c> does not say.</summary>
+    private const int YearsEachWay = 100;
+
+    private sealed record JumpOption(string Value, string Text, bool Disabled = false);
+
+    private bool HasMonthLabel => !string.IsNullOrEmpty(Labels.Month);
+
+    private bool HasYearLabel => !string.IsNullOrEmpty(Labels.Year);
+
+    private CultureInfo? ViewCulture
+        => CalendarId == "gregory" ? ResolveCulture(Locale) : CalendarSystem.CultureFor(Locale, CalendarId);
+
+    private string ViewYear => CalendarSystem.YearStart(_viewStart, CalendarId);
+
+    private IEnumerable<JumpOption> MonthOptions
+        => _open
+            ? CalendarSystem.YearMonths(ViewYear, CalendarId).Select(start => new JumpOption(
+                start,
+                CalendarSystem.MonthName(start, ViewCulture, CalendarId),
+                IsAfter(start, Max) || (!string.IsNullOrEmpty(Min) && !IsAfter(CalendarSystem.AddMonths(start, 1, CalendarId), Min))))
+            : Array.Empty<JumpOption>();
+
+    private IReadOnlyList<JumpOption> _yearOptions = Array.Empty<JumpOption>();
+    private (string Year, string? Min, string? Max, string Calendar, string? Locale)? _yearOptionsFor;
+
+    /// <summary>Kept until something they depend on changes: two hundred years are not worked out on every key press.</summary>
+    private IReadOnlyList<JumpOption> YearOptions
+    {
+        get
+        {
+            if (!_open) return Array.Empty<JumpOption>();
+            var key = (ViewYear, Min, Max, CalendarId, Locale);
+            if (_yearOptionsFor == key) return _yearOptions;
+            var years = new LinkedList<string>(new[] { ViewYear });
+            for (var i = 0; i < YearsEachWay || !string.IsNullOrEmpty(Min); i++)
+            {
+                if (!string.IsNullOrEmpty(Min) && !IsAfter(years.First!.Value, Min)) break;
+                if (CalendarSystem.AddYears(years.First!.Value, -1, CalendarId) is not { } before) break;
+                years.AddFirst(before);
+            }
+            for (var i = 0; i < YearsEachWay || !string.IsNullOrEmpty(Max); i++)
+            {
+                if (CalendarSystem.AddYears(years.Last!.Value, 1, CalendarId) is not { } next || IsAfter(next, Max)) break;
+                years.AddLast(next);
+            }
+            _yearOptionsFor = key;
+            _yearOptions = years
+                .Select(start => new JumpOption(start, CalendarSystem.YearName(start, ViewCulture, CalendarId)))
+                .ToArray();
+            return _yearOptions;
+        }
+    }
+
+    private void OnMonthChange(string? start)
+    {
+        if (!string.IsNullOrEmpty(start)) ShowMonth(start, refocusCursor: false);
+    }
+
+    private void OnYearChange(string? start)
+    {
+        if (!string.IsNullOrEmpty(start))
+            ShowMonth(CalendarSystem.SameMonth(_viewStart, start, CalendarId), refocusCursor: false);
     }
 
     private sealed record WeekdayName(string Short, string Long);
@@ -755,8 +849,9 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // Today / default time — routed through NowProvider for testability.
     // -------------------------------------------------------------------
 
-    private static string TodayIso()
+    private string TodayIso()
     {
+        if (!string.IsNullOrEmpty(Today)) return Today;
         var now = NowProvider();
         return FormatIsoDate(new CivilDate(now.Year, now.Month, now.Day));
     }
@@ -813,6 +908,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         if (Disabled || ReadOnly) return;
         _openerIsField = openedFromField;
         _today = TodayIso();
+        _limitMessage = "";
         var committed = Committed;
         _pendingDate = !string.IsNullOrEmpty(committed.Date) ? committed.Date : NearestSelectable(_today);
         _pendingTime = !string.IsNullOrEmpty(committed.Time) ? committed.Time : DefaultTime();
@@ -823,7 +919,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             _viewStart = CalendarSystem.MonthStart(FormatIsoDate(a), CalendarId);
         }
         _open = true;
-        _suppressFocusOut = true;
         if (UsesDate) _focusCursorAfterRender = true;
         else _focusFirstControlAfterRender = true;
     }
@@ -840,7 +935,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             // passes refocus: false, since the user has already put focus
             // somewhere.
             _focusOpenerAfterRender = true;
-            _suppressFocusOut = true;
         }
     }
 
@@ -879,25 +973,66 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // Grid navigation.
     // -------------------------------------------------------------------
 
+    private static bool IsAfter(string isoDate, string? limit)
+        => !string.IsNullOrEmpty(limit) && string.CompareOrdinal(isoDate, limit) > 0;
+
+    /// <summary>
+    /// Whether the week and day buttons, or with <paramref name="month"/> the month and year buttons, can go no further
+    /// towards the "min" or "max" limit. They are then <c>aria-disabled</c>, never <c>disabled</c>, so they keep focus.
+    /// </summary>
+    private bool AtLimit(string limit, bool month)
+    {
+        if (limit == "min")
+        {
+            var from = month ? _viewStart : _cursor;
+            return !string.IsNullOrEmpty(Min) && from.Length > 0 && !IsAfter(from, Min);
+        }
+        if (string.IsNullOrEmpty(Max)) return false;
+        return month
+            ? IsAfter(CalendarSystem.AddMonths(_viewStart, 1, CalendarId), Max)
+            : _cursor.Length > 0 && string.CompareOrdinal(_cursor, Max) >= 0;
+    }
+
+    private void AnnounceLimit(string limit)
+    {
+        var date = limit == "min" ? Min : Max;
+        _limitMessage = string.IsNullOrEmpty(date) ? "" : Labels.RangeLimit?.Invoke(limit, date) ?? "";
+    }
+
+    /// <summary><paramref name="isoDate"/>, or the limit it is past, announcing that limit.</summary>
+    private string LandOn(string isoDate)
+    {
+        _limitMessage = "";
+        if (!string.IsNullOrEmpty(Min) && string.CompareOrdinal(isoDate, Min) < 0)
+        {
+            AnnounceLimit("min");
+            return Min;
+        }
+        if (IsAfter(isoDate, Max))
+        {
+            AnnounceLimit("max");
+            return Max!;
+        }
+        return isoDate;
+    }
+
     /// <summary>
     /// Move the cursor, paging the view when the target is off-screen.
-    /// Vetoed days are still reachable — the cursor lands on them with
+    /// Vetoed days are still reachable: the cursor lands on them with
     /// real focus, because the button is <c>aria-disabled</c> rather than
     /// <c>disabled</c>, so arrowing across a blocked range works and the
-    /// day is announced. What is refused is leaving the min/max window
-    /// entirely.
+    /// day is announced. A move past <c>Min</c> or <c>Max</c> lands on the
+    /// limit and says so. Refusing it instead stranded the keyboard once the
+    /// cursor was outside the window, because every move was refused.
     /// </summary>
-    private void MoveCursor(string nextIso)
+    private void MoveCursor(string requested) => PlaceCursor(LandOn(requested), refocusCursor: true);
+
+    /// <summary>Put the cursor on <paramref name="isoDate"/> and show its month.</summary>
+    private void PlaceCursor(string isoDate, bool refocusCursor)
     {
-        if (!WithinRange(nextIso, Min, Max)) return;
-        _cursor = nextIso;
-        var parsed = ParseIsoDate(nextIso);
-        if (parsed is { } p)
-        {
-            _viewStart = CalendarSystem.MonthStart(FormatIsoDate(p), CalendarId);
-        }
-        _suppressFocusOut = true;
-        _focusCursorAfterRender = true;
+        _cursor = isoDate;
+        if (ParseIsoDate(isoDate) is not null) _viewStart = CalendarSystem.MonthStart(isoDate, CalendarId);
+        if (refocusCursor) _focusCursorAfterRender = true;
     }
 
     private async Task SelectDayAsync(string isoDate)
@@ -905,7 +1040,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         if (DayDisabled(isoDate)) return;
         _pendingDate = isoDate;
         _cursor = isoDate;
-        _suppressFocusOut = true;
         if (CommitOnDay) await CommitAsync();
         else _focusCursorAfterRender = true;
     }
@@ -929,21 +1063,27 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// </param>
     private void ShiftMonth(int delta, bool refocusCursor)
     {
-        var next = CalendarSystem.AddMonths(_viewStart, delta, CalendarId);
-        _viewStart = next;
-        // Carry the cursor into the new month rather than leaving the
-        // roving tabindex on a cell that is no longer rendered.
-        var c = ParseIsoDate(_cursor);
-        if (c is { } cur)
+        // A button whose limit is already on screen stops there. A page key
+        // in the grid goes on to the limit itself.
+        var limit = delta < 0 ? "min" : "max";
+        if (!refocusCursor && AtLimit(limit, month: true))
         {
-            var day = Math.Min(CalendarSystem.Day(_cursor, CalendarId), CalendarSystem.MonthLength(next, CalendarId));
-            _cursor = AddDays(next, day - 1);
-            if (refocusCursor)
-            {
-                _suppressFocusOut = true;
-                _focusCursorAfterRender = true;
-            }
+            AnnounceLimit(limit);
+            return;
         }
+        ShowMonth(CalendarSystem.AddMonths(_viewStart, delta, CalendarId), refocusCursor);
+    }
+
+    /// <summary>
+    /// Show the month starting on <paramref name="start"/>, carrying the cursor into it, so the roving tabindex is never
+    /// on a cell that is no longer rendered, and never past <c>Min</c> or <c>Max</c>.
+    /// </summary>
+    private void ShowMonth(string start, bool refocusCursor)
+    {
+        var day = ParseIsoDate(_cursor) is null
+            ? 1
+            : Math.Min(CalendarSystem.Day(_cursor, CalendarId), CalendarSystem.MonthLength(start, CalendarId));
+        PlaceCursor(LandOn(AddDays(start, day - 1)), refocusCursor);
     }
 
     private void ShiftYear(int delta, bool refocusCursor) => ShiftMonth(delta * 12, refocusCursor);
@@ -952,8 +1092,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// Week/day steps are the fine end of the header: unlike month/year,
     /// which move the GRID and merely carry the cursor, these move the
     /// pending day itself by ±7 / ±1 civil days and page the grid only
-    /// when the new day leaves the shown month. A step off the min/max
-    /// window is refused outright; a step onto a vetoed day moves the
+    /// when the new day leaves the shown month. A step past min or max
+    /// lands on the limit, as an arrow key does; a step onto a vetoed day moves the
     /// cursor — vetoed days are reachable, as with the arrow keys — but
     /// leaves the pending selection where it was. No commit even under
     /// <see cref="ConfirmOnSelect"/>. Header-button-only (no keyboard
@@ -963,14 +1103,14 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     {
         var from = ParseIsoDate(_cursor) is not null ? _cursor : _pendingDate;
         if (string.IsNullOrEmpty(from)) return;
-        var next = AddDays(from, delta);
-        if (!WithinRange(next, Min, Max)) return;
-        var parsed = ParseIsoDate(next);
-        if (parsed is { } p)
+        var limit = delta < 0 ? "min" : "max";
+        if (AtLimit(limit, month: false))
         {
-            _viewStart = CalendarSystem.MonthStart(FormatIsoDate(p), CalendarId);
+            AnnounceLimit(limit);
+            return;
         }
-        _cursor = next;
+        var next = LandOn(AddDays(from, delta));
+        PlaceCursor(next, refocusCursor: false);
         if (!DayDisabled(next)) _pendingDate = next;
     }
 
@@ -1071,15 +1211,32 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         if (args.Key == "Escape") CloseDialog();
     }
 
-    private void OnRootFocusOut()
+    /// <summary>
+    /// Closes the dialog when focus has left the picker, and only then. <c>focusout</c> also fires when focus moves from
+    /// one control to another inside, and Blazor's event does not say where focus went, so the browser is asked once the
+    /// move is over. Closing on every <c>focusout</c> shut the dialog on Tab and on a press on the hour select.
+    /// </summary>
+    private async Task OnRootFocusOutAsync()
     {
-        if (_suppressFocusOut)
+        if (!_open) return;
+        bool left;
+        try
         {
-            _suppressFocusOut = false;
-            return;
+            left = await JS.InvokeAsync<bool>("eval", BuildFocusLeftScript(RootId));
         }
-        CloseDialog(false);
+        catch
+        {
+            // JS interop has gone (the circuit is closing): nothing to dismiss.
+            left = false;
+        }
+        if (left) CloseDialog(false);
     }
+
+    internal static string BuildFocusLeftScript(string rootId)
+        => "new Promise(function(done){setTimeout(function(){"
+            + $"var root=document.getElementById({JsonString(rootId)});"
+            + "done(!!root&&!root.contains(document.activeElement));"
+            + "},0);})";
 
     // -------------------------------------------------------------------
     // Text field.
@@ -1397,7 +1554,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
         else
         {
-            _suppressFocusOut = true;
             _focusCursorAfterRender = true;
         }
     }

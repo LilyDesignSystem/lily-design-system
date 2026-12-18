@@ -4,6 +4,16 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** in Chromium and Firefox the dialog closed when focus moved from one of its controls to another, so Tab from a day, or a press on the hour select, shut it and a time could not be chosen. It now closes only when focus leaves the picker (tasks.md P97-T10).
+- **Fixed:** paging past `Min` or `Max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (P97-T1).
+- **Fixed:** with `ShowWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
+- **Added:** step buttons that can go no further are `aria-disabled`; `Labels.RangeLimit(limit, date)` is shown and announced at a limit (`.date-time-picker-limit`) (P97-T1).
+- **Added:** `Labels.Month` and `Labels.Year`: a native select for each, so a date years away is two choices (`.date-time-picker-month-year`) (P97-T6).
+- **Added:** `Today`, the service's own date, for the marked day, the opening month and the shortcuts (P97-T2).
+- **Added:** `Labels.WeekNumber(week)`, the accessible name of a week cell (P97-T5). `FirstDayOfWeek` takes 7 as Sunday beside 0 (P97-T4).
+
 ## 0.3.1 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.

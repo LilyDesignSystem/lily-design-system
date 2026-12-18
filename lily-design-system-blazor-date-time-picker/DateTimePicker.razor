@@ -11,21 +11,18 @@
     @lilydesignsystem/svelte-date-time-picker.
 
     Mousedown's default is suppressed on the button-only regions (header
-    nav, grid, shortcuts, footer) so pressing a control does not blur
-    whatever already has focus before the click handler runs — without
-    this, clicking a day while a different day is focused would fire a
-    root focusout (and this package's outside-dismissal, like SharePicker's,
-    is a focusout on the root) before the click's own handler ever runs.
-    It is deliberately NOT applied to the time <select>s: preventing a
-    select's own mousedown default stops it opening by click in most
-    browsers. See spec/index.md §9.
+    nav, grid, shortcuts, footer) so that focus stays where it was when one
+    of them is pressed. It is deliberately NOT applied to the selects:
+    preventing a select's own mousedown default stops it opening by click in
+    most browsers. Focus moving from one control to another inside the picker
+    does not close the dialog: see OnRootFocusOutAsync and spec/index.md §9.
 *@
 
 <div class="@RootClass"
      id="@RootId"
      data-mode="@ModeAttribute"
      data-time-zone="@(string.IsNullOrEmpty(SafeTimeZone) ? null : SafeTimeZone)"
-     @onfocusout="OnRootFocusOut"
+     @onfocusout="OnRootFocusOutAsync"
      @onkeydown="OnTipRootKeyDown"
      @attributes="AdditionalAttributes">
 
@@ -118,19 +115,19 @@
                    after one activation. Only grid PageUp/PageDown carries
                    focus, because there the focused cell is unrendered. *@
                 <button type="button" class="date-time-picker-previous-year"
-                        aria-label="@Labels.PreviousYear" @onclick="() => ShiftYear(-1, false)">
+                        aria-label="@Labels.PreviousYear" aria-disabled="@(AtLimit("min", month: true) ? "true" : null)" @onclick="() => ShiftYear(-1, false)">
                     <span aria-hidden="true">&#171;</span>
                 </button>
                 <button type="button" class="date-time-picker-previous-month"
-                        aria-label="@Labels.PreviousMonth" @onclick="() => ShiftMonth(-1, false)">
+                        aria-label="@Labels.PreviousMonth" aria-disabled="@(AtLimit("min", month: true) ? "true" : null)" @onclick="() => ShiftMonth(-1, false)">
                     <span aria-hidden="true">&#8249;</span>
                 </button>
                 <button type="button" class="date-time-picker-previous-week"
-                        aria-label="@Labels.PreviousWeek" @onclick="() => ShiftDays(-7)">
+                        aria-label="@Labels.PreviousWeek" aria-disabled="@(AtLimit("min", month: false) ? "true" : null)" @onclick="() => ShiftDays(-7)">
                     <span aria-hidden="true">&#8249;&#8249;</span>
                 </button>
                 <button type="button" class="date-time-picker-previous-day"
-                        aria-label="@Labels.PreviousDay" @onclick="() => ShiftDays(-1)">
+                        aria-label="@Labels.PreviousDay" aria-disabled="@(AtLimit("min", month: false) ? "true" : null)" @onclick="() => ShiftDays(-1)">
                     <span aria-hidden="true">&#8249;</span>
                 </button>
 
@@ -140,19 +137,19 @@
                 <span class="date-time-picker-period" id="@PeriodId" aria-live="polite">@PeriodText</span>
 
                 <button type="button" class="date-time-picker-next-day"
-                        aria-label="@Labels.NextDay" @onclick="() => ShiftDays(1)">
+                        aria-label="@Labels.NextDay" aria-disabled="@(AtLimit("max", month: false) ? "true" : null)" @onclick="() => ShiftDays(1)">
                     <span aria-hidden="true">&#8250;</span>
                 </button>
                 <button type="button" class="date-time-picker-next-week"
-                        aria-label="@Labels.NextWeek" @onclick="() => ShiftDays(7)">
+                        aria-label="@Labels.NextWeek" aria-disabled="@(AtLimit("max", month: false) ? "true" : null)" @onclick="() => ShiftDays(7)">
                     <span aria-hidden="true">&#8250;&#8250;</span>
                 </button>
                 <button type="button" class="date-time-picker-next-month"
-                        aria-label="@Labels.NextMonth" @onclick="() => ShiftMonth(1, false)">
+                        aria-label="@Labels.NextMonth" aria-disabled="@(AtLimit("max", month: true) ? "true" : null)" @onclick="() => ShiftMonth(1, false)">
                     <span aria-hidden="true">&#8250;</span>
                 </button>
                 <button type="button" class="date-time-picker-next-year"
-                        aria-label="@Labels.NextYear" @onclick="() => ShiftYear(1, false)">
+                        aria-label="@Labels.NextYear" aria-disabled="@(AtLimit("max", month: true) ? "true" : null)" @onclick="() => ShiftYear(1, false)">
                     <span aria-hidden="true">&#187;</span>
                 </button>
             </div>
@@ -173,6 +170,36 @@
                             <option value="@zone">@ZoneLabel(zone)</option>
                         }
                     </select>
+                </div>
+            }
+
+            @if (HasMonthLabel || HasYearLabel)
+            {
+                @* Native selects, so a date years away is two choices. Their
+                   options are worked out only while the dialog is open. *@
+                <div class="date-time-picker-month-year">
+                    @if (HasMonthLabel)
+                    {
+                        <label class="date-time-picker-month-year-label" for="@MonthId">@Labels.Month</label>
+                        <select class="date-time-picker-month-select" id="@MonthId"
+                                @bind:get="_viewStart" @bind:set="OnMonthChange">
+                            @foreach (var month in MonthOptions)
+                            {
+                                <option value="@month.Value" disabled="@month.Disabled">@month.Text</option>
+                            }
+                        </select>
+                    }
+                    @if (HasYearLabel)
+                    {
+                        <label class="date-time-picker-month-year-label" for="@YearId">@Labels.Year</label>
+                        <select class="date-time-picker-year-select" id="@YearId"
+                                @bind:get="ViewYear" @bind:set="OnYearChange">
+                            @foreach (var year in YearOptions)
+                            {
+                                <option value="@year.Value">@year.Text</option>
+                            }
+                        </select>
+                    }
                 </div>
             }
 
@@ -201,7 +228,8 @@
                         <tr>
                             @if (ShowWeekNumbers)
                             {
-                                <th class="date-time-picker-week" scope="row">@IsoWeek(week[0])</th>
+                                var weekNumber = RowWeek(week);
+                                <th class="date-time-picker-week" scope="row" aria-label="@Labels.WeekNumber?.Invoke(weekNumber)">@weekNumber</th>
                             }
                             @for (var col = 0; col < week.Length; col++)
                             {
@@ -248,6 +276,14 @@
                     }
                 </tbody>
             </table>
+
+            @if (Labels.RangeLimit is not null)
+            {
+                @* In the DOM before it has text, so the first limit is
+                   announced, and inside the dialog, because a screen reader
+                   does not hear what is outside a modal one. *@
+                <p class="date-time-picker-limit" role="status">@_limitMessage</p>
+            }
         }
 
         @if (UsesTime)

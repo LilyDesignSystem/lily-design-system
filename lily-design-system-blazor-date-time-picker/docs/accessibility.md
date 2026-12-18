@@ -151,18 +151,15 @@ package ships no document-level click listener (the same precedent
 leaves the root rather than on a click outside it. In practice clicking
 away moves focus away, so pointer dismissal still works.
 
+Focus moving from one control to another inside the picker does not close the
+dialog: the browser is asked where focus is once the move is over. Before
+2026-12-18 it did close, in Chromium and Firefox, on `Tab` from a day and on a
+press on the hour select.
+
 **Mousedown's default is suppressed on the grid, header, shortcuts, and
-footer**, so that clicking one button while a _different_ button already
-holds focus does not fire the root `focusout` (and therefore the outside-
-dismissal heuristic above) before the click's own handler runs. It is
-deliberately **not** applied to the time `<select>`s — suppressing a
-`<select>`'s own mousedown default stops it opening by click in most
-browsers. The consequence: clicking directly into an hour/minute/meridiem
-`<select>` while a day button still holds focus can, on some browsers,
-trigger the dismissal heuristic before the select opens. Tabbing to the
-select, or a second click, works normally. If this matters for your
-users, consider steering keyboard users to `Tab` into the time controls
-rather than relying on a first click.
+footer**, so focus stays where it was when one of their buttons is pressed. It
+is deliberately **not** applied to the selects, because suppressing a
+`<select>`'s own mousedown default stops it opening by click in most browsers.
 
 **Static SSR renders the markup but cannot operate the control.** Under a
 static-SSR page, `OnAfterRenderAsync` never fires, so the Tab trap is

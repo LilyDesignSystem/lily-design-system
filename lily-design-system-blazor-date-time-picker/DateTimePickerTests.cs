@@ -1533,4 +1533,218 @@ public class DateTimePickerTests : TestContext, IDisposable
         // tasks.md P72-T7.
         Assert.Equal(expected, DateTimePicker.ParseDateTimeInput(text, locale));
     }
+
+    // =================================================================
+    // The limits (§7.99, §7.100; tasks.md P97-T1).
+    // =================================================================
+
+    private static Task GridKeyAsync(IRenderedComponent<DateTimePicker> cut, string key, bool shift = false)
+        => cut.Find("table.date-time-picker-calendar").KeyDownAsync(new KeyboardEventArgs { Key = key, ShiftKey = shift });
+
+    [Theory]
+    [InlineData("PageDown", false, "2026-03-25", "ArrowLeft", "2026-03-24")]
+    [InlineData("PageDown", true, "2026-03-25", "ArrowLeft", "2026-03-24")]
+    [InlineData("PageUp", false, "2026-03-10", "ArrowRight", "2026-03-11")]
+    [InlineData("PageUp", true, "2026-03-10", "ArrowRight", "2026-03-11")]
+    public async Task Section_7_99_A_Key_Past_A_Limit_Lands_On_It_And_The_Next_Key_Still_Moves(
+        string page, bool shift, string limit, string arrow, string after)
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18").Add(x => x.Min, "2026-03-10").Add(x => x.Max, "2026-03-25"));
+        await OpenAsync(cut);
+        await GridKeyAsync(cut, page, shift);
+        Assert.Equal(limit, CursorDate(cut));
+        await GridKeyAsync(cut, arrow);
+        Assert.Equal(after, CursorDate(cut));
+    }
+
+    [Theory]
+    [InlineData("2026-06-18", "ArrowLeft", "2026-03-25")]
+    [InlineData("2025-06-18", "ArrowRight", "2026-03-10")]
+    public async Task Section_7_99_A_Value_Outside_The_Limits_Does_Not_Strand_The_Keyboard(string value, string key, string limit)
+    {
+        var cut = Render(p => p.Add(x => x.Value, value).Add(x => x.Min, "2026-03-10").Add(x => x.Max, "2026-03-25"));
+        await OpenAsync(cut);
+        await GridKeyAsync(cut, key);
+        Assert.Equal(limit, CursorDate(cut));
+    }
+
+    [Fact]
+    public async Task Section_7_99_The_Limits_Hold_In_The_Persian_Calendar()
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-22").Add(x => x.CalendarId, "persian").Add(x => x.Max, "2026-03-25"));
+        await OpenAsync(cut);
+        await GridKeyAsync(cut, "PageDown");
+        Assert.Equal("2026-03-25", CursorDate(cut));
+        await GridKeyAsync(cut, "ArrowLeft");
+        Assert.Equal("2026-03-24", CursorDate(cut));
+    }
+
+    [Fact]
+    public async Task Section_7_100_A_Step_Button_At_Its_Limit_Is_AriaDisabled_And_Moves_Nothing()
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-25").Add(x => x.Min, "2025-01-10").Add(x => x.Max, "2026-03-25"));
+        await OpenAsync(cut);
+        foreach (var step in new[] { "next-day", "next-week", "next-month", "next-year" })
+        {
+            var button = cut.Find($".date-time-picker-{step}");
+            Assert.Equal((step, "true"), (step, button.GetAttribute("aria-disabled")));
+            Assert.False(button.HasAttribute("disabled"));
+            await button.ClickAsync(new MouseEventArgs());
+            Assert.Equal((step, "2026-03-25"), (step, CursorDate(cut)));
+        }
+        foreach (var step in new[] { "previous-day", "previous-week", "previous-month", "previous-year" })
+            Assert.False(cut.Find($".date-time-picker-{step}").HasAttribute("aria-disabled"), step);
+        // A year step stops at the limit: 25 March 2025, then 10 January 2025.
+        await cut.Find(".date-time-picker-previous-year").ClickAsync(new MouseEventArgs());
+        Assert.Equal("2025-03-25", CursorDate(cut));
+        await cut.Find(".date-time-picker-previous-year").ClickAsync(new MouseEventArgs());
+        Assert.Equal("2025-01-10", CursorDate(cut));
+        Assert.Equal("true", cut.Find(".date-time-picker-previous-month").GetAttribute("aria-disabled"));
+    }
+
+    [Fact]
+    public async Task Section_7_99_A_Limit_Is_Announced_Once_Reached_And_Cleared_By_The_Next_Move_Inside()
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18").Add(x => x.Max, "2026-03-25"), labels: JumpLabels);
+        await OpenAsync(cut);
+        string Limit() => cut.Find(".date-time-picker-dialog .date-time-picker-limit[role='status']").TextContent;
+        Assert.Equal("", Limit());
+        await GridKeyAsync(cut, "PageDown");
+        Assert.Equal("max 2026-03-25", Limit());
+        await GridKeyAsync(cut, "ArrowLeft");
+        Assert.Equal("", Limit());
+        await cut.Find(".date-time-picker-next-month").ClickAsync(new MouseEventArgs());
+        Assert.Equal("max 2026-03-25", Limit());
+        Assert.Empty(Render().FindAll(".date-time-picker-limit"));
+    }
+
+    private static readonly DateTimePickerLabels JumpLabels = Labels with
+    {
+        Week = "Wk",
+        Month = "Month",
+        Year = "Year",
+        WeekNumber = week => $"Week {week}",
+        RangeLimit = (limit, date) => $"{limit} {date}",
+    };
+
+    [Fact]
+    public async Task Section_7_101_Today_Is_The_Consumers_Marked_Day_Opening_Month_And_Shortcuts()
+    {
+        var cut = Render(p => p
+            .Add(x => x.Today, "2026-04-02")
+            .Add(x => x.Mode, DateTimeMode.DateTime)
+            .Add(x => x.Shortcuts, new[] { new DateTimeShortcut { Id = "tomorrow", Label = "Tomorrow", Days = 1 } }), labels: TimeLabels);
+        await OpenAsync(cut);
+        Assert.Equal("2026-04-02", cut.Find("[aria-current='date']").GetAttribute("data-date"));
+        Assert.Equal("2026-04-02", CursorDate(cut));
+        await cut.Find(".date-time-picker-shortcut").ClickAsync(new MouseEventArgs());
+        Assert.Equal("2026-04-03", cut.Find("[data-selected]").GetAttribute("data-date"));
+    }
+
+    [Fact]
+    public async Task Section_7_102_FirstDayOfWeek_Seven_And_Zero_Draw_The_Same_Grid()
+    {
+        async Task<string[]> GridAsync(int first)
+        {
+            var cut = Render(p => p.Add(x => x.Value, "2026-03-18").Add(x => x.FirstDayOfWeek, first));
+            await OpenAsync(cut);
+            return Days(cut).Select(d => d.GetAttribute("data-date")!).ToArray();
+        }
+        var seven = await GridAsync(7);
+        Assert.Equal("2026-03-01", seven[0]);
+        Assert.Equal(await GridAsync(0), seven);
+    }
+
+    [Theory]
+    [InlineData(7)]
+    [InlineData(1)]
+    [InlineData(6)]
+    public async Task Section_7_103_A_Week_Number_Is_Named_And_The_Rows_Thursday_Decides_It(int first)
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18").Add(x => x.FirstDayOfWeek, first).Add(x => x.ShowWeekNumbers, true), labels: JumpLabels);
+        await OpenAsync(cut);
+        // Thursday 19 March 2026 is in ISO week 12.
+        var row = Day(cut, "2026-03-19").Closest("tr")!.QuerySelector("th.date-time-picker-week")!;
+        Assert.Equal(("12", "Week 12"), (row.TextContent, row.GetAttribute("aria-label")));
+    }
+
+    private static IHtmlSelectElement Select(IRenderedComponent<DateTimePicker> cut, string unit)
+        => (IHtmlSelectElement)cut.Find($"select.date-time-picker-{unit}-select");
+
+    private static string Shown(IRenderedComponent<DateTimePicker> cut, string unit)
+        => Select(cut, unit).Options.Single(o => o.Value == Select(cut, unit).GetAttribute("value")).TextContent;
+
+    private static Task PickAsync(IRenderedComponent<DateTimePicker> cut, string unit, string text)
+        => Select(cut, unit).ChangeAsync(new ChangeEventArgs { Value = Select(cut, unit).Options.Single(o => o.TextContent == text).Value });
+
+    [Fact]
+    public async Task Section_7_104_The_Month_And_Year_Selects_Are_OptIn_And_Go_Straight_To_Another_Month()
+    {
+        Assert.Empty(Render().FindAll(".date-time-picker-month-year"));
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18"), labels: JumpLabels);
+        Assert.Empty(Select(cut, "year").Options);
+        await OpenAsync(cut);
+        Assert.Equal(("March", "2026"), (Shown(cut, "month"), Shown(cut, "year")));
+        Assert.Equal((12, 201), (Select(cut, "month").Options.Length, Select(cut, "year").Options.Length));
+        Assert.Equal("Month", cut.Find($"label[for='{Select(cut, "month").Id}']").TextContent);
+        await PickAsync(cut, "year", "1984");
+        await PickAsync(cut, "month", "February");
+        Assert.Equal(("February", "1984", "1984-02-18"), (Shown(cut, "month"), Shown(cut, "year"), CursorDate(cut)));
+        // Moving the grid chooses no day.
+        Assert.Empty(cut.FindAll("[data-selected]"));
+        Assert.Equal("2026-03-18", Hidden(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public async Task Section_7_105_The_Selects_Stay_Within_Min_And_Max()
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2025-06-18").Add(x => x.Min, "2024-11-10").Add(x => x.Max, "2026-03-25"), labels: JumpLabels);
+        await OpenAsync(cut);
+        Assert.Equal(new[] { "2024", "2025", "2026" }, Select(cut, "year").Options.Select(o => o.TextContent));
+        await PickAsync(cut, "year", "2026");
+        Assert.Equal(("2026-03-25", "March"), (CursorDate(cut), Shown(cut, "month")));
+        Assert.Equal(new[] { "January", "February", "March" }, Select(cut, "month").Options.Where(o => !o.IsDisabled).Select(o => o.TextContent));
+        await PickAsync(cut, "year", "2024");
+        Assert.Equal(new[] { "November", "December" }, Select(cut, "month").Options.Where(o => !o.IsDisabled).Select(o => o.TextContent));
+    }
+
+    [Fact]
+    public async Task Section_7_106_The_Selects_Follow_The_Hebrew_Calendar_And_Its_Leap_Years()
+    {
+        // 1 Nisan 5784 (9 April 2024), in a leap year: month 8 of 13.
+        var cut = Render(p => p.Add(x => x.Value, "2024-04-09").Add(x => x.CalendarId, "hebrew"), locale: "he-IL", labels: JumpLabels);
+        await OpenAsync(cut);
+        Assert.Equal(13, Select(cut, "month").Options.Length);
+        var nisan = Shown(cut, "month");
+        var next = Select(cut, "year").Options.SkipWhile(o => o.Value != Select(cut, "year").GetAttribute("value")).ElementAt(1);
+        await Select(cut, "year").ChangeAsync(new ChangeEventArgs { Value = next.Value });
+        // 1 Nisan 5785 is 30 March 2025, month 7 of 12.
+        Assert.Equal((12, nisan, "2025-03-30"), (Select(cut, "month").Options.Length, Shown(cut, "month"), CursorDate(cut)));
+    }
+
+    [Fact]
+    public async Task Section_7_106_The_Year_Select_Ends_Where_The_Calendar_Does()
+    {
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18").Add(x => x.CalendarId, "islamic-umalqura"), locale: "ar-SA", labels: JumpLabels);
+        await OpenAsync(cut);
+        foreach (var end in new[] { Select(cut, "year").Options.First().Value, Select(cut, "year").Options.Last().Value })
+        {
+            await Select(cut, "year").ChangeAsync(new ChangeEventArgs { Value = end });
+            Assert.Equal(end, Select(cut, "year").GetAttribute("value"));
+        }
+    }
+
+    [Fact]
+    public async Task Section_7_107_Focus_Moving_Inside_The_Picker_Does_Not_Close_The_Dialog_And_Leaving_It_Does()
+    {
+        var left = JSInterop.Setup<bool>("eval", i => i.Arguments[0] is string s && s.Contains("root.contains(document.activeElement)"));
+        left.SetResult(false);
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18"));
+        await OpenAsync(cut);
+        await Root(cut).TriggerEventAsync("onfocusout", new FocusEventArgs());
+        Assert.False(Dialog(cut).HasAttribute("hidden"));
+        left.SetResult(true);
+        await Root(cut).TriggerEventAsync("onfocusout", new FocusEventArgs());
+        Assert.True(Dialog(cut).HasAttribute("hidden"));
+    }
 }

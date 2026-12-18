@@ -86,8 +86,17 @@ and a screen reader announces it as unavailable rather than going silent;
 activation is simply refused. Style vetoed days with `[data-disabled]` or
 `[aria-disabled="true"]`, not `:disabled`. The keyboard cursor can still
 cross a vetoed day inside the range (so arrowing across a blocked week
-works), but it cannot leave the `Min`/`Max` window: there is nothing out
-there to navigate to.
+works).
+
+A key or step button that would go past `Min` or `Max` stops on the limit, and
+the step buttons that can go no further are `aria-disabled`. Say so with
+`Labels.RangeLimit`, which is shown in the dialog (class hook
+`date-time-picker-limit`) and announced:
+
+```razor
+RangeLimit = (limit, date) =>
+    $"{Format(date)} is the {(limit == "max" ? "last" : "first")} day you can choose",
+```
 
 The full civil-date arithmetic (`AddDays`, `AddMonths`, `WeekdayOf`,
 `ParseIsoDate`, …) is `public static` on `DateTimePicker`, exported for
@@ -114,6 +123,24 @@ the local-midnight bug civil dates exist to avoid.
 A shortcut that resolves to a blocked date (outside `Min`/`Max`, or vetoed
 by `IsDateDisabled`) does nothing rather than landing near it — a
 "+4 weeks" that quietly means "+27 days" is a booking error.
+
+## Say what today is
+
+The picker reads today from the device that runs .NET: the server, under
+Blazor Server. Pass `Today="2026-03-19"` when the service's day can differ,
+such as a clinic in another time zone: it sets the marked day, the month an
+empty picker opens on and the base of the shortcuts.
+
+## Jump to a month or year
+
+```razor
+Labels = Labels with { Month = "Month", Year = "Year" }
+```
+
+Each label adds a native select above the grid, in the picker's own calendar
+and limited by `Min` and `Max` (100 years each way where one is not given).
+For a date a person knows by heart, such as a date of birth, typing it is
+still quicker.
 
 ## Time and datetime
 
@@ -251,6 +278,9 @@ Class hooks: `.date-time-picker` (root), `.date-time-picker-field`,
 `-next-week` / `-next-month` / `-next-year`, `.date-time-picker-period`,
 `.date-time-picker-time-zone` / `-time-zone-label` / `-time-zone-select`
 (only with `Labels.TimeZone`),
+`.date-time-picker-month-year` / `-month-year-label` / `-month-select` /
+`-year-select` (only with `Labels.Month` or `Labels.Year`),
+`.date-time-picker-limit` (only with `Labels.RangeLimit`),
 `.date-time-picker-calendar`, `.date-time-picker-week-heading`,
 `.date-time-picker-weekday`, `.date-time-picker-week`,
 `.date-time-picker-day`, `.date-time-picker-time`,
@@ -271,11 +301,11 @@ From this package's own `tests/` directory:
 dotnet test
 ```
 
-65 cases for this package, one or more per §7 clause.
+One or more cases for this package per §7 clause.
 
 ## Known limitations
 
-- **Week numbers are ISO 8601 only.** `ShowWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
+- **Week numbers are ISO 8601 only.** `ShowWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. The row's Thursday decides, whatever day the week starts on; `Labels.WeekNumber` is a function that gives each cell its accessible name ("Week 12"). Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
 - **The column header is yours.** The visible header (the week heading label) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
 
 ---

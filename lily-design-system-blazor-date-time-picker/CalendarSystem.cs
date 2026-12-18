@@ -45,6 +45,57 @@ public static class CalendarSystem
         return month;
     }
 
+    /// <summary>The first day of the year holding the month starting on <paramref name="start"/>.</summary>
+    public static string YearStart(string start, string? calendar)
+    {
+        var system = For(calendar);
+        return Iso(system.ToDateTime(system.GetYear(Date(start)), 1, 1, 0, 0, 0, 0));
+    }
+
+    /// <summary>The first day of each month of the year starting on <paramref name="yearStart"/>: twelve, or thirteen in a Hebrew leap year.</summary>
+    public static IReadOnlyList<string> YearMonths(string yearStart, string? calendar)
+    {
+        var system = For(calendar);
+        var year = system.GetYear(Date(yearStart));
+        return Enumerable.Range(1, system.GetMonthsInYear(year))
+            .Select(month => Iso(system.ToDateTime(year, month, 1, 0, 0, 0, 0)))
+            .ToArray();
+    }
+
+    /// <summary>
+    /// The first day of the year <paramref name="delta"/> years on, or null at the ends of what .NET's calendar holds
+    /// (Umm al-Qura runs from 1900 to 2077). Its first and last years are left out, because their grids would show days
+    /// the calendar cannot name.
+    /// </summary>
+    public static string? AddYears(string yearStart, int delta, string? calendar)
+    {
+        var system = For(calendar);
+        var year = system.GetYear(Date(yearStart)) + delta;
+        if (year <= system.GetYear(system.MinSupportedDateTime) || year >= system.GetYear(system.MaxSupportedDateTime)) return null;
+        return Iso(system.ToDateTime(year, 1, 1, 0, 0, 0, 0));
+    }
+
+    /// <summary>
+    /// The month of <paramref name="start"/> in the year starting on <paramref name="yearStart"/>: the month of the same
+    /// name, since a Hebrew leap year moves the numbers after Adar, or the one in the same place when there is none.
+    /// </summary>
+    public static string SameMonth(string start, string yearStart, string? calendar)
+    {
+        var system = For(calendar);
+        int Named(int month, int year)
+            => system is HebrewCalendar && !system.IsLeapYear(year) && month >= 7 ? month + 1 : month;
+        var date = Date(start);
+        var place = system.GetMonth(date);
+        var name = Named(place, system.GetYear(date));
+        var target = system.GetYear(Date(yearStart));
+        var months = YearMonths(yearStart, calendar);
+        for (var month = 1; month <= months.Count; month++)
+        {
+            if (Named(month, target) == name) return months[month - 1];
+        }
+        return months[Math.Min(place, months.Count) - 1];
+    }
+
     public static string[][] MonthMatrix(string start, int firstDayOfWeek, string? calendar)
     {
         var date = Date(start);
@@ -87,6 +138,18 @@ public static class CalendarSystem
         }
         return null;
     }
+
+    /// <summary>A month's name on its own, or its number when .NET has no names for this calendar in this culture.</summary>
+    public static string MonthName(string start, CultureInfo? culture, string? calendar)
+        => culture is not null
+            ? Date(start).ToString("MMMM", culture)
+            : For(calendar).GetMonth(Date(start)).ToString("D2", CultureInfo.InvariantCulture);
+
+    /// <summary>A year on its own, written as the culture writes it in this calendar, or its number.</summary>
+    public static string YearName(string start, CultureInfo? culture, string? calendar)
+        => culture is not null
+            ? Date(start).ToString("yyyy", culture)
+            : For(calendar).GetYear(Date(start)).ToString("D4", CultureInfo.InvariantCulture);
 
     /// <summary>The month shown, as text: in the calendar's own words where .NET can, otherwise "2569-02".</summary>
     public static string Heading(string start, string? locale, string? calendar)

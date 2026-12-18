@@ -99,42 +99,43 @@ Identical to the canonical spec §2:
 
 ### 4.1 Parameters
 
-| Parameter              | Type                                         | Required | Default                                                   | Purpose                                                                                        |
-| ---------------------- | -------------------------------------------- | -------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Label`                | `string`                                     | yes      | —                                                         | Accessible name for **both** the trigger button and the dialog.                                |
-| `Labels`               | `DateTimePickerLabels`                       | yes      | —                                                         | Every other user-facing string. See §4.2.                                                      |
-| `Mode`                 | `DateTimeMode`                               | no       | `Date`                                                    | What to collect: `Date`, `Time`, or `DateTime`.                                                |
-| `Value`                | `string`                                     | no       | `""`                                                      | ISO value.                                                                                     |
-| `ValueChanged`         | `EventCallback<string>`                      | no       | —                                                         | Two-way binding partner for `Value`, enabling `@bind-Value`.                                   |
-| `Locale`               | `string?`                                    | no       | runtime default                                           | BCP 47 tag driving all formatting.                                                             |
-| `Min`                  | `string?`                                    | no       | —                                                         | Earliest selectable date, ISO.                                                                 |
-| `Max`                  | `string?`                                    | no       | —                                                         | Latest selectable date, ISO.                                                                   |
-| `IsDateDisabled`       | `Func<string, bool>?`                        | no       | —                                                         | Veto individual dates.                                                                         |
-| `FirstDayOfWeek`       | `int?`                                       | no       | from `Locale`                                             | 0 = Sunday … 6 = Saturday.                                                                     |
-| `MinuteStep`           | `int`                                        | no       | `1`                                                       | Granularity of the minute select.                                                              |
-| `Hour12`               | `bool?`                                      | no       | from `Locale`                                             | 12-hour clock.                                                                                 |
-| `ShowWeekNumbers`      | `bool`                                       | no       | `false`                                                   | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                          |
-| `Shortcuts`            | `IReadOnlyList<DateTimeShortcut>`            | no       | empty                                                     | Quick-pick buttons.                                                                            |
-| `ConfirmOnSelect`      | `bool?`                                      | no       | `Mode == Date`                                            | Commit and close on day click.                                                                 |
-| `Name`                 | `string`                                     | no       | `"date-time"`                                             | `name` of the hidden input.                                                                    |
-| `InputId`              | `string?`                                    | no       | generated                                                 | `id` of the text field, for a consumer `<label for>`.                                          |
-| `DescribedBy`          | `string?`                                    | no       | —                                                         | Forwarded as `aria-describedby`.                                                               |
-| `Placeholder`          | `string?`                                    | no       | —                                                         | Placeholder for the text field.                                                                |
-| `Disabled`             | `bool`                                       | no       | `false`                                                   | Disable the whole control.                                                                     |
-| `ReadOnly`             | `bool`                                       | no       | `false`                                                   | Show the value, refuse edits.                                                                  |
-| `Required`             | `bool`                                       | no       | `false`                                                   | Mark the field required.                                                                       |
-| `FormatValue`          | `Func<string, string>?`                      | no       | culture-driven                                            | Override field rendering.                                                                      |
-| `ParseInput`           | `Func<string, string?>?`                     | no       | §5.4                                                      | Override typed-text parsing.                                                                   |
-| `ChildContent`         | `RenderFragment<DateTimePickerContext>?`     | no       | the calendar glyph                                        | **Replaces the glyph inside the button.**                                                      |
-| `OnChange`             | `EventCallback<string>`                      | no       | —                                                         | Fires after a value is committed.                                                              |
-| `OnShortcut`           | `EventCallback<(string Id, string IsoDate)>` | no       | —                                                         | Fires when a shortcut is used.                                                                 |
-| `OnInvalidInput`       | `EventCallback<string>`                      | no       | —                                                         | Fires when typed text will not parse.                                                          |
-| `CssClass`             | `string`                                     | no       | `""`                                                      | Extra CSS class on the root `<div>`.                                                           |
-| `TimeZone`             | `string`                                     | no       | `""`                                                      | Selected IANA zone, or `""` for none. Rides `{Name}-time-zone` and `data-time-zone`. See §5.9. |
-| `TimeZones`            | `IReadOnlyList<string>?`                     | no       | `TimeZoneInfo.GetSystemTimeZones()` converted to IANA ids | Zones offered by the select.                                                                   |
-| `TimeZoneLabels`       | `IReadOnlyDictionary<string, string>?`       | no       | `null`                                                    | Display text per zone id; unlisted zones show their id.                                        |
-| `TimeZoneChanged`      | `EventCallback<string>`                      | no       | —                                                         | Fires once per applied zone change.                                                            |
-| `AdditionalAttributes` | unmatched attributes                         | no       | —                                                         | Spread onto the root `<div>`.                                                                  |
+| Parameter              | Type                                         | Required | Default                                                   | Purpose                                                                                             |
+| ---------------------- | -------------------------------------------- | -------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `Label`                | `string`                                     | yes      | —                                                         | Accessible name for **both** the trigger button and the dialog.                                     |
+| `Labels`               | `DateTimePickerLabels`                       | yes      | —                                                         | Every other user-facing string. See §4.2.                                                           |
+| `Mode`                 | `DateTimeMode`                               | no       | `Date`                                                    | What to collect: `Date`, `Time`, or `DateTime`.                                                     |
+| `Value`                | `string`                                     | no       | `""`                                                      | ISO value.                                                                                          |
+| `ValueChanged`         | `EventCallback<string>`                      | no       | —                                                         | Two-way binding partner for `Value`, enabling `@bind-Value`.                                        |
+| `Locale`               | `string?`                                    | no       | runtime default                                           | BCP 47 tag driving all formatting.                                                                  |
+| `Min`                  | `string?`                                    | no       | —                                                         | Earliest selectable date, ISO.                                                                      |
+| `Max`                  | `string?`                                    | no       | —                                                         | Latest selectable date, ISO.                                                                        |
+| `IsDateDisabled`       | `Func<string, bool>?`                        | no       | —                                                         | Veto individual dates.                                                                              |
+| `Today`                | `string?`                                    | no       | the device's date                                         | Today's ISO date: the marked day, the month an empty picker opens on and the base of the shortcuts. |
+| `FirstDayOfWeek`       | `int?`                                       | no       | from `Locale`                                             | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.                                                         |
+| `MinuteStep`           | `int`                                        | no       | `1`                                                       | Granularity of the minute select.                                                                   |
+| `Hour12`               | `bool?`                                      | no       | from `Locale`                                             | 12-hour clock.                                                                                      |
+| `ShowWeekNumbers`      | `bool`                                       | no       | `false`                                                   | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                               |
+| `Shortcuts`            | `IReadOnlyList<DateTimeShortcut>`            | no       | empty                                                     | Quick-pick buttons.                                                                                 |
+| `ConfirmOnSelect`      | `bool?`                                      | no       | `Mode == Date`                                            | Commit and close on day click.                                                                      |
+| `Name`                 | `string`                                     | no       | `"date-time"`                                             | `name` of the hidden input.                                                                         |
+| `InputId`              | `string?`                                    | no       | generated                                                 | `id` of the text field, for a consumer `<label for>`.                                               |
+| `DescribedBy`          | `string?`                                    | no       | —                                                         | Forwarded as `aria-describedby`.                                                                    |
+| `Placeholder`          | `string?`                                    | no       | —                                                         | Placeholder for the text field.                                                                     |
+| `Disabled`             | `bool`                                       | no       | `false`                                                   | Disable the whole control.                                                                          |
+| `ReadOnly`             | `bool`                                       | no       | `false`                                                   | Show the value, refuse edits.                                                                       |
+| `Required`             | `bool`                                       | no       | `false`                                                   | Mark the field required.                                                                            |
+| `FormatValue`          | `Func<string, string>?`                      | no       | culture-driven                                            | Override field rendering.                                                                           |
+| `ParseInput`           | `Func<string, string?>?`                     | no       | §5.4                                                      | Override typed-text parsing.                                                                        |
+| `ChildContent`         | `RenderFragment<DateTimePickerContext>?`     | no       | the calendar glyph                                        | **Replaces the glyph inside the button.**                                                           |
+| `OnChange`             | `EventCallback<string>`                      | no       | —                                                         | Fires after a value is committed.                                                                   |
+| `OnShortcut`           | `EventCallback<(string Id, string IsoDate)>` | no       | —                                                         | Fires when a shortcut is used.                                                                      |
+| `OnInvalidInput`       | `EventCallback<string>`                      | no       | —                                                         | Fires when typed text will not parse.                                                               |
+| `CssClass`             | `string`                                     | no       | `""`                                                      | Extra CSS class on the root `<div>`.                                                                |
+| `TimeZone`             | `string`                                     | no       | `""`                                                      | Selected IANA zone, or `""` for none. Rides `{Name}-time-zone` and `data-time-zone`. See §5.9.      |
+| `TimeZones`            | `IReadOnlyList<string>?`                     | no       | `TimeZoneInfo.GetSystemTimeZones()` converted to IANA ids | Zones offered by the select.                                                                        |
+| `TimeZoneLabels`       | `IReadOnlyDictionary<string, string>?`       | no       | `null`                                                    | Display text per zone id; unlisted zones show their id.                                             |
+| `TimeZoneChanged`      | `EventCallback<string>`                      | no       | —                                                         | Fires once per applied zone change.                                                                 |
+| `AdditionalAttributes` | unmatched attributes                         | no       | —                                                         | Spread onto the root `<div>`.                                                                       |
 
 ```csharp
 public enum DateTimeMode { Date, Time, DateTime }
@@ -167,6 +168,10 @@ public sealed class DateTimePickerLabels
     public string? Minute { get; init; }
     public string? Meridiem { get; init; }
     public string? Week { get; init; }
+    public Func<int, string>? WeekNumber { get; init; } // a week cell's accessible name, e.g. "Week 12"
+    public Func<string, string, string>? RangeLimit { get; init; } // ("min" | "max", ISO date), shown and announced at a limit
+    public string? Month { get; init; } // the month select renders only when supplied
+    public string? Year { get; init; } // the year select renders only when supplied
     public string? Clear { get; init; }
     public string? TimeZone { get; init; }
     public string? Invalid { get; init; }
@@ -527,6 +532,14 @@ the canonical Svelte spec — read it for the authoritative prose. The
 Blazor implementation asserts every one of these clauses in §7 below,
 under the same numbering.
 
+For §5.5: a move that would leave the `Min`/`Max` window lands on the
+limit, for every key and step button, and `Labels.RangeLimit(limit, date)`
+is put in the dialog's `role="status"` line (`.date-time-picker-limit`),
+which is emptied by the next move that stays inside. Until 2026-12-18 an
+arrow key was refused out there while `Page Up` / `Page Down` and the month
+and year buttons ignored the limits, so one page past `Max` left every
+arrow key dead (tasks.md P97-T1).
+
 ### 5.6 Locale resolution
 
 | Thing                   | Source                                                                                                 |
@@ -567,11 +580,30 @@ the live period label in the middle: year, month, week, day. Year and
 month move the grid (which month is shown; the pending selection is
 untouched). Week and day move the **pending day** itself by ±7 / ±1
 civil days and page the grid only when the new day leaves the shown
-month; a step past `Min`/`Max` is refused, a step onto a vetoed day
+month; a step past `Min`/`Max` lands on the limit (§5.5), a step onto a vetoed day
 moves the cursor but not the pending selection, and a step never
 commits. All eight are header-button-only — there is no keyboard path
 onto `ShiftDays`, so it never needs to move focus, unlike `ShiftMonth`
-which is shared with the grid's `PageUp`/`PageDown`.
+which is shared with the grid's `PageUp`/`PageDown`. A button that can go
+no further (the limit's month is on screen, or the cursor is on the limit)
+is `aria-disabled="true"`, never `disabled`, so it keeps focus; pressing it
+moves nothing and repeats the limit.
+
+### 5.8.1 Month and year selects
+
+Opt-in through their labels, `Labels.Month` and `Labels.Year` (2026-12-18, tasks.md P97-T6). Each is a native
+`<select>` with a visible label, in a `.date-time-picker-month-year` row between the header and the grid, so a date years away
+is two choices and not many presses. They move the grid as the month and year buttons do: the cursor is carried along, the
+pending selection is untouched, and focus stays on the select.
+
+- The months are those of the year on screen in `CalendarId`, so a Hebrew leap year has thirteen; a month wholly outside
+  `Min` and `Max` is a `disabled` option.
+- The years run from `Min`'s to `Max`'s. Where one is not given, the list goes 100 years that way from the year on screen.
+- Another year keeps the month of the same name, or the month in the same place when that year has none of that name, and stops
+  on `Min` or `Max` (§5.5).
+- For a date a person knows by heart, such as a date of birth, typing it is still quicker: use the text field, or `date-field`.
+- Blazor only: the names are .NET's. Where .NET has none for a calendar in a culture, the selects show numbers, as the period
+  heading does. The years also stop where .NET's calendar does (Umm al-Qura holds 1900 to 2077).
 
 ### 5.9 Time zone
 
@@ -760,6 +792,15 @@ can be read side by side.
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
+| §7.99  | A key past `Min` or `Max` lands on the limit, announces it, and the next key still moves; also with a value outside the limits and in another `CalendarId` (P97-T1).                                                                                                                                                                                                                              |
+| §7.100 | A step button at its limit is `aria-disabled`, keeps focus, moves nothing and repeats the limit; a year step stops at the limit (P97-T1).                                                                                                                                                                                                                                                         |
+| §7.101 | `Today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
+| §7.102 | `FirstDayOfWeek` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                         |
+| §7.103 | `Labels.WeekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                    |
+| §7.104 | The month and year selects render only with their labels, show the month on screen, go straight to another month or year, keep focus and choose no day (P97-T6).                                                                                                                                                                                                                                  |
+| §7.105 | The selects stay within `Min` and `Max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
+| §7.106 | The selects follow `CalendarId`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                |
+| §7.107 | Focus moving from one control to another inside the picker does not close the dialog; focus leaving the picker does (P97-T10).                                                                                                                                                                                                                                                                    |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 
@@ -780,7 +821,7 @@ harness note at the top of `DateTimePickerTests.cs`.
 | §7.56  | The header renders eight step buttons in coarse-to-fine order around the period label, each named only by its label.                                                                                                                                                                                                                                                                                             |
 | §7.57  | Day steps move the pending day ±1 civil day, keep the grid on the shown month, make no focus request, and commit nothing until Confirm.                                                                                                                                                                                                                                                                          |
 | §7.58  | Week steps move the pending day ±7 civil days and page the grid only when leaving the shown month.                                                                                                                                                                                                                                                                                                               |
-| §7.59  | A step past `Min`/`Max` is refused; a step onto a vetoed day moves the cursor but not the pending selection.                                                                                                                                                                                                                                                                                                     |
+| §7.59  | A step past `Min`/`Max` lands on the limit; a step onto a vetoed day moves the cursor but not the pending selection.                                                                                                                                                                                                                                                                                             |
 | §7.60  | The time-zone select renders only with `Labels.TimeZone`, is labelled by it, lists the runtime's zones after an empty option by default, sits before the grid, and starts with no zone.                                                                                                                                                                                                                          |
 | §7.61  | Choosing a zone updates `{Name}-time-zone`, `data-time-zone`, and `TimeZoneChanged` once; `TimeZones`/`TimeZoneLabels` are honoured; the value and `OnChange` are untouched.                                                                                                                                                                                                                                     |
 | §7.62  | The component renders a `<div class="date-time-picker-tooltip" role="tooltip">` as a sibling right after the icon button (the calendar trigger, not the text field), always in the DOM, `hidden` at rest, with an `id` and text equal to the button's `Label`; the button carries no `aria-describedby`.                                                                                                         |
@@ -816,24 +857,22 @@ Each of these is forced by the framework or by .NET, not chosen.
   §6.2: Blazor cannot conditionally prevent default per key. Arrow keys
   may also scroll the page behind the grid. Already-precedented by
   `SharePicker`'s identical, documented tradeoff.
-- **Outside-dismissal is a root `focusout`, not a document click** — the
-  same deviation `SharePicker` and `TextSizePicker` document, for the same
-  reason (no document-level click listener ships with this package).
-  Clause 20/21's "Cancel closes" and "Escape closes" tests exercise the
-  explicit paths; a real browser's pointer-outside-dismissal still works
-  because clicking away moves focus away.
+- **Outside-dismissal is a root `focusout`, not a document click**, as in
+  `SharePicker` and `TextSizePicker` (no document-level click listener ships
+  with this package). `focusout` also fires when focus moves from one control
+  to another _inside_ the root, and Blazor's `FocusEventArgs` does not say
+  where focus went. So the handler asks the browser, once the move is over,
+  whether the root still contains `document.activeElement`, and closes only
+  when it does not. Until 2026-12-18 it closed on every `focusout` it had not
+  caused itself, so in Chromium and Firefox `Tab` from a day, or a press on
+  the hour select, shut the dialog (tasks.md P97-T10). bUnit has no focus
+  model, so that was found in a browser; §7.107 pins the decision.
 - **Mousedown's default is suppressed on the grid, header, shortcuts, and
   footer** (`@onmousedown:preventDefault="true"`, the same idiom
-  `SharePicker`'s list uses) so that clicking one control while a
-  _different_ control already has focus does not fire a root `focusout` —
-  and this package's outside-dismissal _is_ a root `focusout` — before the
-  click's own handler runs. It is deliberately **not** applied to the time
-  `<select>`s: suppressing a `<select>`'s own mousedown default prevents it
-  opening by click in most browsers. Clicking directly into an hour/minute/
-  meridiem `<select>` while a day button still holds focus can, on some
-  browsers, therefore trigger the dismissal heuristic before the select
-  opens; tabbing to the select, or a second click, works normally. Stated
-  in `docs/accessibility.md`.
+  `SharePicker`'s list uses), so focus stays where it was when one of their
+  buttons is pressed. It is deliberately **not** applied to the selects:
+  suppressing a `<select>`'s own mousedown default prevents it opening by
+  click in most browsers.
 - **Civil dates are `DateOnly` / `TimeOnly`**, not a hand-rolled
   UTC-epoch-day type. The epoch-day helpers (`ToEpochDay` / `FromEpochDay`)
   are kept as pure functions for API-surface parity (§4.4) but are thin
