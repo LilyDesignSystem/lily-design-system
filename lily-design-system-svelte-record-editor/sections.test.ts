@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import RecordEditor from "./RecordEditor.svelte";
 import { createRecordDraft, required, type RecordDraft, type RecordField } from "./record-draft.js";
-import type { RecordEditorSection } from "./sections.js";
+import type { RecordEditorSection } from "./record-draft.js";
 
 type Key = "name" | "born" | "takes" | "medicine" | "notes";
 const fields: RecordField<Key>[] = [

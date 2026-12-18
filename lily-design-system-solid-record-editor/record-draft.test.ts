@@ -2,6 +2,7 @@
 import { describe, expect, test, vi } from "vitest";
 import {
     resolveAttributes,
+    checkSections,
     createRecordDraft,
     itemsOf,
     localToday,
@@ -1309,5 +1310,21 @@ describe("a group of parts (tasks.md P86-T6)", () => {
             [hours, { ...hours, key: "name" as const, partOf: "hours" as const }],
         ])
             expect(() => createRecordDraft(wrong, {})).toThrow(/needs parts after it/);
+    });
+});
+
+describe("checkSections: every field once, in order (tasks.md P86-T6)", () => {
+    const fields = ["a", "b"].map((key) => ({ key, kind: "text" as const, label: key }));
+    const section = (key: string, ...keys: string[]) => ({ key, legend: key, fields: keys });
+
+    test("says what is wrong", () => {
+        expect(() => checkSections(fields, [section("x", "a"), section("y", "b")])).not.toThrow();
+        for (const [sections, message] of [
+            [[section("x", "a"), section("x", "b")], 'duplicate section key "x"'],
+            [[section("x", "a")], 'expected "b", found none'],
+            [[section("x", "b", "a")], 'expected "a", found "b"'],
+            [[section("x", "a", "b", "c")], '"c" twice, or it is not a field'],
+        ] as const)
+            expect(() => checkSections(fields, sections)).toThrow(message);
     });
 });

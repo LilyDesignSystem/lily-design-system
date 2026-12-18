@@ -45,7 +45,7 @@
         type RecordField,
     } from "./record-draft.js";
     import { measureText } from "./text-length.js";
-    import { checkSections, type RecordEditorSection } from "./sections.js";
+    import { checkSections, type RecordEditorSection } from "./record-draft.js";
 
     const uid = $props.id();
     let {

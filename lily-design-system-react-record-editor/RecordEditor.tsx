@@ -18,10 +18,15 @@
 //     first invalid control.
 //   onCancel — () => void. After Cancel; the draft is back to its opening values.
 //   renderCustom — (field: RecordEditorCustomField<K>) => ReactNode. Draws `custom` and `list` fields.
-//   renderActions — (actions: RecordEditorActions) => ReactNode. Replaces the two default buttons.
+//   renderAdjacent, errorPrefix, renderCounter, readOnly, sections — as RecordEditorFields, which draws the fields. A
+//     read-only editor has no actions, and needs no confirmLabel or cancelLabel.
+//   renderActions — (actions: RecordEditorActions) => ReactNode. Replaces the two default buttons. confirm(intent) names a
+//     secondary action; the result has the intent.
+//   renderErrorSummary — (summary: RecordEditorErrorSummary<K>) => ReactNode. Your error summary, at the top of the form
+//     while there are errors. With it, an invalid confirmation and reject() focus the summary, not the first field.
 //   children — content after the fields, before the actions.
 //   className, ...rest — onto the <form>.
-//   ref — RecordEditorHandle: focusField(key), focusFirst(), reject(errors, formErrors?).
+//   ref — RecordEditorHandle: focusField(key), focusFirst(), fieldId(key), reject(errors, formErrors?).
 //
 // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
 // no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
@@ -31,7 +36,6 @@
 // control, which reads its error once.
 
 import {
-    Fragment,
     forwardRef,
     useEffect,
     useId,
@@ -46,30 +50,29 @@ import {
     type Ref,
 } from "react";
 import {
-    controlOf,
-    unreadInput,
-    clearUnread,
     isPromise,
     settleOutcome,
-    itemsOf,
-    chosenOptions,
-    valueOf,
-    valueText,
-    isInputKind,
     type RecordDraft,
-    type RecordDraftResult,
     type RecordEditorActions,
     type RecordEditorConfirmHandler,
+    type RecordEditorErrorSummary,
+    type RecordEditorInvalid,
     type RecordEditorOutcome,
-    type RecordEditorCustomField,
-    type RecordField,
 } from "./record-draft";
+import {
+    ErrorWords,
+    RecordEditorFields,
+    type RecordEditorFieldsHandle,
+    type RecordEditorFieldsProps,
+} from "./RecordEditorFields";
 
 export interface RecordEditorHandle<K extends string = string> {
     /** Moves focus to a field's control (the first of several). */
     focusField(key: K): void;
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void;
+    /** The DOM id of a field's control (the first of several), for a link from an error summary. */
+    fieldId(key: K): string;
     /** Shows a refused write's errors (draft.reject), the form's own above the fields, and focuses them. */
     reject(
         errors: Partial<Record<K, string>>,
@@ -80,20 +83,29 @@ export interface RecordEditorHandle<K extends string = string> {
 export type RecordEditorProps<K extends string> = Omit<
     FormHTMLAttributes<HTMLFormElement>,
     "onSubmit" | "children"
-> & {
-    draft: RecordDraft<K>;
-    label: string;
-    confirmLabel?: string;
-    cancelLabel?: string;
-    busy?: boolean;
-    onConfirm?: RecordEditorConfirmHandler<K>;
-    onPendingChange?: (pending: boolean) => void;
-    onInvalid?: (result: Extract<RecordDraftResult<K>, { kind: "invalid" }>) => void;
-    onCancel?: () => void;
-    renderCustom?: (field: RecordEditorCustomField<K>) => ReactNode;
-    renderActions?: (actions: RecordEditorActions) => ReactNode;
-    children?: ReactNode;
-};
+> &
+    Pick<
+        RecordEditorFieldsProps<K>,
+        | "draft"
+        | "renderCustom"
+        | "renderAdjacent"
+        | "errorPrefix"
+        | "renderCounter"
+        | "readOnly"
+        | "sections"
+        | "children"
+    > & {
+        label: string;
+        confirmLabel?: string;
+        cancelLabel?: string;
+        busy?: boolean;
+        onConfirm?: RecordEditorConfirmHandler<K>;
+        onPendingChange?: (pending: boolean) => void;
+        onInvalid?: (result: RecordEditorInvalid<K>) => void;
+        onCancel?: () => void;
+        renderActions?: (actions: RecordEditorActions) => ReactNode;
+        renderErrorSummary?: (summary: RecordEditorErrorSummary<K>) => ReactNode;
+    };
 
 function RecordEditorInner<K extends string>(
     {
@@ -107,87 +119,69 @@ function RecordEditorInner<K extends string>(
         onInvalid,
         onCancel,
         renderCustom,
+        renderAdjacent,
+        errorPrefix,
+        renderCounter,
+        readOnly = false,
+        sections,
         renderActions,
+        renderErrorSummary,
         children,
         className = "",
         ...rest
     }: RecordEditorProps<K>,
     ref: Ref<RecordEditorHandle<K>>,
 ) {
-    // A field drawn by the consumer needs the function that draws it; rendering nothing would hide the field.
-    const undrawn = draft.fields.find(
-        (field) => (field.kind === "custom" || field.kind === "list") && !renderCustom,
-    );
-    const group = draft.fields.find((field) => field.kind === "group");
-    if (group)
-        throw new Error(
-            `RecordEditor: field "${group.key}" is a group, which only the Svelte editor draws so far`,
-        );
-    if (undrawn)
-        throw new Error(
-            `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no renderCustom draws it`,
-        );
-    if (!renderActions && (confirmLabel === undefined || cancelLabel === undefined))
+    if (!readOnly && !renderActions && (confirmLabel === undefined || cancelLabel === undefined))
         throw new Error(
             "RecordEditor: confirmLabel and cancelLabel are required without renderActions",
         );
 
     const uid = useId();
-    const form = useRef<HTMLFormElement>(null);
+    const fields = useRef<RecordEditorFieldsHandle<K>>(null);
+    const summary = useRef<HTMLDivElement>(null);
     // The draft is an external store with a cached snapshot, so the form follows draft.change() from anywhere and
     // a new draft prop starts over.
     const snap = useSyncExternalStore(draft.subscribe, draft.snapshot, draft.snapshot);
 
-    // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
-    const shown = draft.fields.filter((field) => !snap.hidden.includes(field.key));
+    const fieldId = (key: K) => fields.current?.fieldId(key) ?? `${uid}-${key}`;
+    // The errors for the summary, in field order.
+    const errors = draft.fields.flatMap((field) => {
+        const message = snap.errors[field.key];
+        if (!message) return [];
+        return [{ key: field.key, label: field.label, message, id: fieldId(field.key) }];
+    });
 
-    const idOf = (key: string) => `${uid}-${key}`;
-    const describedBy = (field: RecordField<K>) =>
-        [
-            field.hint ? `${idOf(field.key)}-hint` : "",
-            snap.errors[field.key] ? `${idOf(field.key)}-error` : "",
-        ]
-            .filter(Boolean)
-            .join(" ") || undefined;
-    const listed = (field: RecordField<K>, value: string) =>
-        value === "" || (field.options ?? []).some((option) => option.value === value);
-
-    // Focus after the next commit, so a control's new error is in its description when focus reads it.
-    const pendingFocus = useRef<(() => HTMLElement | null | undefined) | null>(null);
+    // After errors appear and are drawn: the summary when there is one (the consumer's, or an error of the form as a
+    // whole), else the first invalid field.
+    const refused = useRef<{ first: K | undefined } | null>(null);
     const [focusRequest, setFocusRequest] = useState(0);
     useEffect(() => {
-        const find = pendingFocus.current;
-        if (find === null) return;
-        pendingFocus.current = null;
-        find()?.focus();
+        const found = refused.current;
+        if (found === null) return;
+        refused.current = null;
+        fields.current?.openErrors();
+        if (summary.current) summary.current.focus();
+        else if (found.first !== undefined) fields.current?.focusField(found.first);
     }, [focusRequest]);
-    const focusOn = (find: () => HTMLElement | null | undefined) => {
-        pendingFocus.current = find;
-        setFocusRequest((n) => n + 1);
-    };
-    const focusField = (key: K) => focusOn(() => controlOf(form.current, key, idOf(key)));
-    // After errors appear: an error of the form as a whole, else the first invalid field.
     const focusErrors = (first: K | undefined) => {
-        if (draft.formErrors.length > 0)
-            focusOn(() => form.current?.querySelector<HTMLElement>(".record-editor-error-summary"));
-        else if (first !== undefined) focusField(first);
+        refused.current = { first };
+        setFocusRequest((n) => n + 1);
     };
     const reject = (
         errors: Partial<Record<K, string>>,
         formErrors?: string | readonly string[],
     ) => {
         const first = draft.reject(errors, formErrors);
-        focusErrors(first);
+        if (first !== undefined || draft.formErrors.length > 0) focusErrors(first);
         return first;
     };
-    const focusFirst = () => {
-        const first = draft.fields.find(
-            (field) =>
-                field.kind !== "fixed" && !field.readOnly && !draft.hidden.includes(field.key),
-        );
-        if (first) focusField(first.key);
-    };
-    useImperativeHandle(ref, () => ({ focusField, focusFirst, reject }));
+    useImperativeHandle(ref, () => ({
+        focusField: (key) => fields.current?.focusField(key),
+        focusFirst: () => fields.current?.focusFirst(),
+        fieldId,
+        reject,
+    }));
 
     // The draft whose confirmation has not settled. Only that one is busy: a new draft in its place is not held up. The ref
     // is for a second press before the next render.
@@ -204,16 +198,10 @@ function RecordEditorInner<K extends string>(
         latest.current.onPendingChange?.(pending);
     }, [pending]);
 
-    // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
-    useEffect(() => {
-        clearUnread(form.current, draft, (key) => `${uid}-${key}`);
-        // Only a new start: `draft` and `uid` are read as they are then.
-    }, [snap.start, draft, uid]);
-
     // The outcome goes to the draft that was confirmed, even if another has replaced it since.
     const settle = (outcome: RecordEditorOutcome<K> | void) => {
-        const refused = settleOutcome(draft, outcome);
-        if (refused && latest.current.draft === draft) focusErrors(refused.first);
+        const refusal = settleOutcome(draft, outcome);
+        if (refusal && latest.current.draft === draft) focusErrors(refusal.first);
     };
     const wait = async (promise: Promise<RecordEditorOutcome<K> | void>) => {
         waitingNow.current = draft;
@@ -228,15 +216,19 @@ function RecordEditorInner<K extends string>(
         }
     };
 
-    function confirm() {
-        if (working || waitingNow.current === draft) return;
-        const badInput = unreadInput(form.current, draft, idOf);
-        const result = draft.confirm({ badInput });
+    function confirm(given?: string) {
+        if (working || readOnly || waitingNow.current === draft) return;
+        // Passed straight to onClick, confirm receives the click event: that is no intent.
+        const intent = typeof given === "string" ? { intent: given } : {};
+        const result = draft.confirm({ badInput: fields.current?.badInput() });
         if (result.kind === "invalid") {
             focusErrors(result.first);
-            onInvalid?.(result);
+            const fieldIds = Object.fromEntries(
+                Object.keys(result.errors).map((key) => [key, fieldId(key as K)]),
+            ) as Partial<Record<K, string>>;
+            onInvalid?.({ ...result, fieldIds, ...intent });
         } else {
-            const outcome = onConfirm?.(result);
+            const outcome = onConfirm?.({ ...result, ...intent });
             // Not awaited: a rejection stays unhandled here, so it reaches the page's own error reporting.
             if (isPromise(outcome)) void wait(outcome);
             else settle(outcome);
@@ -254,290 +246,50 @@ function RecordEditorInner<K extends string>(
         confirm();
     }
 
-    function toggle(field: RecordField<K>, item: string, checked: boolean) {
-        const items = new Set(itemsOf(snap.draft[field.key]));
-        if (checked) items.add(item);
-        else items.delete(item);
-        // Keep the options' order, so the value is stable whatever order the boxes were ticked in.
-        const order = (field.options ?? []).map((option) => option.value);
-        draft.change(
-            field.key,
-            valueOf([...items].sort((a, b) => order.indexOf(a) - order.indexOf(b))),
-        );
-    }
-
     return (
         <form
-            ref={form}
             className={`record-editor ${className}`}
             aria-label={label}
             aria-busy={working ? "true" : undefined}
+            data-read-only={readOnly ? "" : undefined}
             noValidate
             onSubmit={handleSubmit}
             {...rest}
         >
-            {snap.formErrors.length > 0 ? (
+            {!readOnly &&
+            (snap.formErrors.length > 0 || (renderErrorSummary && errors.length > 0)) ? (
                 <div
+                    ref={summary}
                     className="record-editor-error-summary"
                     tabIndex={-1}
                 >
-                    {snap.formErrors.map((message, index) => (
-                        <p
-                            key={index}
-                            className="field-error record-editor-error"
-                        >
-                            {message}
-                        </p>
-                    ))}
+                    {renderErrorSummary
+                        ? renderErrorSummary({ errors, formErrors: snap.formErrors })
+                        : snap.formErrors.map((message, index) => (
+                              <p
+                                  key={index}
+                                  className="field-error record-editor-error"
+                              >
+                                  <ErrorWords prefix={errorPrefix}>{message}</ErrorWords>
+                              </p>
+                          ))}
                 </div>
             ) : null}
-            <div className="record-editor-fields">
-                {shown.map((field) => {
-                    const id = idOf(field.key);
-                    const value = snap.draft[field.key];
-                    const error = snap.errors[field.key];
-                    const hint = field.hint ? (
-                        <p
-                            className="field-description record-editor-hint"
-                            id={`${id}-hint`}
-                        >
-                            {field.hint}
-                        </p>
-                    ) : null;
-                    const errorText = error ? (
-                        <p
-                            className="field-error record-editor-error"
-                            id={`${id}-error`}
-                        >
-                            {error}
-                        </p>
-                    ) : null;
-                    const control = {
-                        id,
-                        "aria-describedby": describedBy(field),
-                        "aria-invalid": error ? ("true" as const) : undefined,
-                    };
-                    const drawCustom = () =>
-                        renderCustom?.({
-                            field,
-                            value,
-                            change: (next: string) => draft.change(field.key, next),
-                            id,
-                            describedBy: describedBy(field),
-                            invalid: Boolean(error),
-                            error,
-                            label: field.label,
-                            hint: field.hint,
-                            hintId: `${id}-hint`,
-                            errorId: `${id}-error`,
-                            errorPrefix: undefined,
-                            readOnly: Boolean(field.readOnly),
-                        });
-                    // This person may see the value but not change it: text, with no control.
-                    if (field.readOnly) {
-                        const custom = field.kind === "custom" || field.kind === "list";
-                        return (
-                            <div
-                                key={field.key}
-                                className="field record-editor-field"
-                                data-key={field.key}
-                                data-kind={field.kind}
-                                data-read-only=""
-                            >
-                                {custom ? (
-                                    drawCustom()
-                                ) : (
-                                    <>
-                                        <span
-                                            className="field-label record-editor-label"
-                                            id={`${id}-label`}
-                                        >
-                                            {field.label}
-                                        </span>
-                                        {field.kind === "set" ? (
-                                            <ul
-                                                className="record-editor-value"
-                                                id={id}
-                                                aria-labelledby={`${id}-label`}
-                                            >
-                                                {chosenOptions(field, value).map((option) => (
-                                                    <li
-                                                        key={option.value}
-                                                        lang={option.lang}
-                                                    >
-                                                        {option.label}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        ) : (
-                                            <span
-                                                className="record-editor-value"
-                                                id={id}
-                                                aria-labelledby={`${id}-label ${id}`}
-                                            >
-                                                {valueText(field, value)}
-                                            </span>
-                                        )}
-                                        {hint}
-                                    </>
-                                )}
-                            </div>
-                        );
-                    }
-                    if (field.kind === "set") {
-                        return (
-                            <fieldset
-                                key={field.key}
-                                className="field record-editor-field"
-                                data-key={field.key}
-                                data-kind={field.kind}
-                                data-invalid={error ? "" : undefined}
-                                aria-describedby={describedBy(field)}
-                            >
-                                <legend className="field-label record-editor-label">
-                                    {field.label}
-                                </legend>
-                                {hint}
-                                {errorText}
-                                {(field.options ?? []).map((option, index) => (
-                                    <label
-                                        key={option.value}
-                                        className="record-editor-option"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            id={index === 0 ? id : undefined}
-                                            value={option.value}
-                                            checked={itemsOf(value).includes(option.value)}
-                                            disabled={option.disabled}
-                                            onChange={(event) =>
-                                                toggle(
-                                                    field,
-                                                    option.value,
-                                                    event.currentTarget.checked,
-                                                )
-                                            }
-                                        />
-                                        {option.label}
-                                    </label>
-                                ))}
-                            </fieldset>
-                        );
-                    }
-                    return (
-                        <div
-                            key={field.key}
-                            className="field record-editor-field"
-                            data-key={field.key}
-                            data-kind={field.kind}
-                            data-invalid={error ? "" : undefined}
-                        >
-                            {field.kind === "fixed" ? (
-                                <>
-                                    <span
-                                        className="field-label record-editor-label"
-                                        id={`${id}-label`}
-                                    >
-                                        {field.label}
-                                    </span>
-                                    <span
-                                        className="record-editor-fixed"
-                                        id={id}
-                                        aria-labelledby={`${id}-label ${id}`}
-                                    >
-                                        {value}
-                                    </span>
-                                    {hint}
-                                </>
-                            ) : (
-                                <>
-                                    {field.kind === "checkbox" ? (
-                                        <label className="record-editor-option">
-                                            <input
-                                                type="checkbox"
-                                                {...control}
-                                                checked={value === "true"}
-                                                onChange={(event) =>
-                                                    draft.change(
-                                                        field.key,
-                                                        event.currentTarget.checked ? "true" : "",
-                                                    )
-                                                }
-                                                {...field.attributes}
-                                            />
-                                            {field.label}
-                                        </label>
-                                    ) : (
-                                        <label
-                                            className="field-label record-editor-label"
-                                            htmlFor={id}
-                                        >
-                                            {field.label}
-                                        </label>
-                                    )}
-                                    {hint}
-                                    {errorText}
-                                    {field.kind === "checkbox" ? null : isInputKind(field.kind) ? (
-                                        <input
-                                            className="record-editor-input"
-                                            type={field.kind}
-                                            step={field.kind === "number" ? "any" : undefined}
-                                            {...control}
-                                            value={value}
-                                            onChange={(event) =>
-                                                draft.change(field.key, event.currentTarget.value)
-                                            }
-                                            {...field.attributes}
-                                        />
-                                    ) : field.kind === "paragraph" ? (
-                                        <textarea
-                                            className="record-editor-textarea"
-                                            {...control}
-                                            value={value}
-                                            onChange={(event) =>
-                                                draft.change(field.key, event.currentTarget.value)
-                                            }
-                                            {...field.attributes}
-                                        />
-                                    ) : field.kind === "choice" ? (
-                                        <select
-                                            className="record-editor-select"
-                                            {...control}
-                                            value={value}
-                                            onChange={(event) =>
-                                                draft.change(field.key, event.currentTarget.value)
-                                            }
-                                            {...field.attributes}
-                                        >
-                                            {!listed(field, value) && (
-                                                <option
-                                                    value={value}
-                                                    data-unlisted=""
-                                                >
-                                                    {field.unlistedLabel?.(value) ?? value}
-                                                </option>
-                                            )}
-                                            {(field.options ?? []).map((option) => (
-                                                <option
-                                                    key={option.value}
-                                                    value={option.value}
-                                                    disabled={option.disabled}
-                                                >
-                                                    {option.label}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    ) : (
-                                        <Fragment key={snap.start}>{drawCustom()}</Fragment>
-                                    )}
-                                </>
-                            )}
-                        </div>
-                    );
-                })}
+            <RecordEditorFields
+                ref={fields}
+                idPrefix={uid}
+                draft={draft}
+                renderCustom={renderCustom}
+                renderAdjacent={renderAdjacent}
+                errorPrefix={errorPrefix}
+                renderCounter={renderCounter}
+                readOnly={readOnly}
+                sections={sections}
+            >
                 {children}
-            </div>
-            {renderActions ? (
+            </RecordEditorFields>
+            {/* A read-only editor has no actions: the surrounding dialog's close button closes it. */}
+            {readOnly ? null : renderActions ? (
                 renderActions({ busy: working, confirm, cancel })
             ) : (
                 <div className="record-editor-actions">

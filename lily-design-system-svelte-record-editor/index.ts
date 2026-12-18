@@ -17,7 +17,6 @@ export {
     RECORD_FIELD_KINDS,
     resolveAttributes,
 } from "./record-draft.js";
-export type { RecordEditorSection } from "./sections.js";
 export { measureText, textLength } from "./text-length.js";
 export type { TextLength, TextLengthOptions, TextLengthUnit } from "./text-length.js";
 export type {
@@ -43,6 +42,7 @@ export type {
     RecordEditorInvalid,
     RecordEditorErrorSummary,
     RecordEditorCounter,
+    RecordEditorSection,
     RecordEditorErrorSummaryItem,
     RecordDraftOptions,
     RecordAttributeValue,

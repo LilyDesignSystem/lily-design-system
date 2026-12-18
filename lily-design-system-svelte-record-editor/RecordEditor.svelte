@@ -68,7 +68,7 @@
         RecordEditorCounter,
     } from "./record-draft.js";
     import RecordEditorFields from "./RecordEditorFields.svelte";
-    import type { RecordEditorSection } from "./sections.js";
+    import type { RecordEditorSection } from "./record-draft.js";
 
     let {
         draft,
