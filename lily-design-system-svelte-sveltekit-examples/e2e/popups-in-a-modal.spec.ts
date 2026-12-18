@@ -111,6 +111,12 @@ for (const { place, opener, modal } of cases) {
 
         test("passes axe with the modal open", async ({ page }) => {
             await openModal(page, opener, modal);
+            // The themes fade an opening dialog in (an opacity transition from @starting-style). Measured mid-fade, every
+            // colour in it is blended toward the page behind and fails contrast, so axe waits for the fade to end, as
+            // accessibility.spec.ts does (tasks.md P96-T60). A real failure stays one when settled.
+            await page.waitForFunction(() =>
+                document.getAnimations().every((a) => a.playState !== "running"),
+            );
             const results = await new AxeBuilder({ page })
                 .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
                 .analyze();

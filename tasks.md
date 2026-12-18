@@ -5030,7 +5030,7 @@ only when two applications write the same code.
       Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
       `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
-      `popups-in-a-modal` axe test should wait for animations as the React one now does.
+      `popups-in-a-modal` axe test should wait for animations as the React one now does (done 2026-12-18).
 - [x] P96-T61 (done 2026-12-17 with P96-T53, maintainer request) The React example apps no longer need their workarounds.
       When the SvelteKit compositions were ported to React (P96-T42), the React headless components lacked props or had
       bugs, so each composition patched around them with code an adopter would have had to copy. P96-T53 fixed the
