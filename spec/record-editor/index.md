@@ -183,8 +183,11 @@ Each item names its task; each is additive, so v1 code keeps working.
    implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
 3. **`RecordEditorFields`.** The same fields and errors inside a consumer's existing form, with no `<form>` or action
    bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
-4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps
-   its draft and errors and expands to reveal its first invalid field.
+4. **Sections.** In v1 in Svelte (P86-T6, 2026-12-18): `sections`, a list of `{ key, legend, fields, collapsible?, open? }`,
+   drawn as a `<fieldset>` with a `<legend>`, or a `<details>` when collapsible. It only groups what is drawn; the draft does
+   not know of it. Together the sections hold every field once, in the draft's order, or the editor throws. A closed section
+   keeps its drafts and errors; an invalid confirmation and `reject()` open every section with an error, `focusField` the
+   one it needs; a section with no visible field is not drawn. Left: the other five ports.
 5. **Read-only.** In v1 (P86-T6): `readOnly` on one field in all six ports (rule 3, 2026-12-18), and on the whole editor in
    Svelte (2026-12-17), which shows every field that way with no errors, counts or actions, `data-read-only` on the form,
    and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1 too (rule 3, 2026-12-18, all

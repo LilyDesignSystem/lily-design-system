@@ -44,6 +44,17 @@ describe("first focus", () => {
         );
     });
 
+    test("a closed section is entered at its summary, an open one at its field", async () => {
+        const { unmount } = open(
+            `<details><summary id="s">Person</summary><input id="n"></details><input id="after">`,
+        );
+        await vi.waitFor(() => expect(document.activeElement?.id).toBe("s"));
+        unmount();
+        // The summary comes first in an open section too: it is the first thing the person can use.
+        open(`<fieldset><legend>Person</legend><input id="n"></fieldset>`);
+        await vi.waitFor(() => expect(document.activeElement?.id).toBe("n"));
+    });
+
     test("a hidden input is passed over", async () => {
         open(`<input type="hidden" name="id" value="7"><label for="n">Name</label><input id="n">`);
         await vi.waitFor(() => expect(document.activeElement?.id).toBe("n"));

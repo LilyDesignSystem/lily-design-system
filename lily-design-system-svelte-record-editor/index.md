@@ -145,6 +145,33 @@ this person may see but not change. The rest of the form works as usual.
   drawer, which is told `readOnly`: draw the label and the value as text.
 - It is a courtesy, not a permission check: the server decides who may change what.
 
+## Sections
+
+`sections` groups the fields under legends. It changes only what is drawn: the draft, its patch and its validation are the
+same with and without it.
+
+```svelte
+<RecordEditor
+  {draft}
+  label="Edit visit"
+  confirmLabel="Done"
+  cancelLabel="Cancel"
+  sections={[
+    { key: "person", legend: "About the person", fields: ["name", "born"] },
+    { key: "medicines", legend: "Medicines", fields: ["takes", "medicine"], collapsible: true },
+  ]}
+/>
+```
+
+- A section is a `<fieldset>` with a `<legend>`; with `collapsible` it is a `<details>`, closed unless `open`, so it opens and
+  closes by mouse, Enter and Space and is found by the browser's own find-in-page.
+- Together the sections hold every field once, in the draft's order, or the editor throws: a field left out would never be
+  seen, and "the first invalid field" must be the first one on screen.
+- A closed section keeps its drafts and errors. An invalid confirmation, or `reject()`, opens every section with an error;
+  `focusField` opens the one it needs. A section in error has `data-invalid`.
+- A section whose every field is hidden by `visibleWhen` is not drawn.
+- Do not close a section that holds something the person must answer: they may never open it.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated
@@ -239,6 +266,7 @@ validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 | `actions`                     | `Snippet<[RecordEditorActions]>`         | no                         | —       | Replaces the buttons (`confirm(intent?)`, `cancel`, `busy`).                                                                                                                                                                                                  |
 | `counter`                     | `Snippet<[RecordEditorCounter<K>]>`      | with `characterCount`      | —       | Draws a field's count (`count`, `max`, `remaining`, `over`) below its control, in `record-editor-counter`, named by the control's aria-describedby. Feed a `CharacterCounter`.                                                                                |
 | `readOnly`                    | `boolean`                                | no                         | `false` | Every field's label and value as selectable text (`record-editor-value`; a set as a list, a choice by its option's label), with no controls, errors, counts or actions; `data-read-only` on the form. `custom` draws custom and list fields, told `readOnly`. |
+| `sections`                    | `RecordEditorSection<K>[]`               | no                         | —       | Groups the fields under legends, some collapsible (`key`, `legend`, `fields`, `collapsible`, `open`); every field once, in order.                                                                                                                             |
 | `errorSummary`                | `Snippet<[RecordEditorErrorSummary<K>]>` | no                         | —       | The consumer's summary at the top while there are errors (`errors`: key, label, message, id, in field order), in a focusable `record-editor-error-summary`. With it, an invalid confirm and `reject` focus the summary.                                       |
 | `children`, `class`, rest     |                                          | no                         |         | After the fields; onto the `<form>`.                                                                                                                                                                                                                          |
 

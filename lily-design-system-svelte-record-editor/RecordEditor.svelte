@@ -25,6 +25,10 @@
     //   errorPrefix — string. Put before each error in its own span, `record-editor-error-prefix`, which the
     //     consumer's CSS can hide visually ("Error:", "Gwall:"); the error keeps its link to the control.
     //   actions — Snippet<[RecordEditorActions]>. Replaces the two default buttons. Pinned outside the fields.
+    //   sections — RecordEditorSection<K>[]: { key, legend, fields, collapsible?, open? }. Groups the fields: a <fieldset>
+    //     with a <legend>, or a <details> (closed unless `open`) when collapsible. Together they hold every field once, in
+    //     the draft's order, or it throws. A closed section keeps its drafts and errors; an invalid confirmation opens every
+    //     section with an error, and focusField opens the one it needs. A section with no visible field is not drawn.
     //   children — Snippet. Content after the fields, inside `record-editor-fields`.
     //   readOnly — boolean, default false. Every field shows its label and value as selectable text
     //     (`record-editor-value`, named by its label; a set's chosen options as a list; a choice by its option's
@@ -64,6 +68,7 @@
         type RecordField,
     } from "./record-draft.js";
     import { measureText } from "./text-length.js";
+    import { checkSections, type RecordEditorSection } from "./sections.js";
 
     let {
         draft,
@@ -81,6 +86,7 @@
         errorSummary = undefined,
         counter = undefined,
         readOnly = false,
+        sections = undefined,
         children = undefined,
         class: className = "",
         ...restProps
@@ -111,6 +117,8 @@
         counter?: Snippet<[RecordEditorCounter<K>]>;
         /** Show the values as text, with no controls or actions (tasks.md P86-T6). */
         readOnly?: boolean;
+        /** Groups the fields under legends, some of them collapsible; every field once, in order (tasks.md P86-T6). */
+        sections?: readonly RecordEditorSection<K>[];
         children?: Snippet;
         class?: ClassValue;
     } & Omit<
@@ -130,6 +138,7 @@
         | "errorSummary"
         | "counter"
         | "readOnly"
+        | "sections"
         | "children"
         | "class"
     > = $props();
@@ -138,6 +147,7 @@
 
     // A field drawn by the consumer needs the snippet that draws it; rendering nothing would hide the field.
     $effect.pre(() => {
+        if (sections) checkSections(draft.fields, sections);
         const undrawn = draft.fields.find(
             (field) => (field.kind === "custom" || field.kind === "list") && !custom,
         );
@@ -233,10 +243,14 @@
         }
     }
 
-    /** Moves focus to a field's control (the first checkbox of a set). */
+    /** Moves focus to a field's control (the first checkbox of a set), opening its section if it is closed. */
     export async function focusField(key: K) {
         await tick();
-        form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+        const control = form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`);
+        // Nothing inside a closed <details> can take focus.
+        const section = control?.closest<HTMLDetailsElement>("details.record-editor-section");
+        if (section) section.open = true;
+        control?.focus();
     }
 
     /** The DOM id of a field's control (the first checkbox of a set), for a link from an error summary. */
@@ -246,8 +260,13 @@
 
     // After errors appear: the summary when the consumer draws one, else the first invalid field.
     async function focusErrors(first: K) {
-        if (!errorSummary) return focusField(first);
         await tick();
+        // An error in a closed section would go unseen.
+        for (const section of form?.querySelectorAll<HTMLDetailsElement>(
+            "details.record-editor-section[data-invalid]",
+        ) ?? [])
+            section.open = true;
+        if (!errorSummary) return focusField(first);
         summary?.focus();
     }
 
@@ -346,6 +365,135 @@
             </div>
         {/if}
     {/snippet}
+    {#snippet row(field: RecordField<K>)}
+        {@const id = idOf(field.key)}
+        {@const value = snap.draft[field.key]}
+        {@const error = snap.errors[field.key]}
+        {#if readOnly || field.readOnly}
+            <div
+                class="field record-editor-field"
+                data-key={field.key}
+                data-kind={field.kind}
+                data-read-only={field.readOnly ? "" : undefined}
+            >
+                {#if (field.kind === "custom" || field.kind === "list") && custom}
+                    {@render custom(customField(field))}
+                {:else}
+                    <span
+                        class="field-label record-editor-label"
+                        id={`${id}-label`}>{field.label}</span
+                    >
+                    {#if field.kind === "set"}
+                        <ul
+                            class="record-editor-value"
+                            {id}
+                            aria-labelledby={`${id}-label`}
+                        >
+                            {#each chosenOptions(field, value) as option (option.value)}
+                                <li lang={option.lang}>{option.label}</li>
+                            {/each}
+                        </ul>
+                    {:else}
+                        <span
+                            class="record-editor-value"
+                            {id}
+                            aria-labelledby={`${id}-label ${id}`}>{valueText(field, value)}</span
+                        >
+                    {/if}
+                    {#if field.hint}<p
+                            class="field-description record-editor-hint"
+                            id={`${id}-hint`}
+                        >
+                            {field.hint}
+                        </p>{/if}
+                {/if}
+            </div>
+        {:else if field.kind === "set"}
+            <fieldset
+                class="field record-editor-field"
+                data-key={field.key}
+                data-kind={field.kind}
+                data-invalid={error ? "" : undefined}
+                aria-describedby={describedBy(field)}
+            >
+                <legend class="field-label record-editor-label">{field.label}</legend>
+                {#if field.hint}<p
+                        class="field-description record-editor-hint"
+                        id={`${id}-hint`}
+                    >
+                        {field.hint}
+                    </p>{/if}
+                {#if error}{@render errorText(id, error)}{/if}
+                {#each field.options ?? [] as option, index (option.value)}
+                    <label
+                        class="record-editor-option"
+                        lang={option.lang}
+                    >
+                        <input
+                            type="checkbox"
+                            id={index === 0 ? id : undefined}
+                            value={option.value}
+                            checked={itemsOf(value).includes(option.value)}
+                            disabled={option.disabled}
+                            onchange={(event) =>
+                                toggle(field, option.value, event.currentTarget.checked)}
+                        />
+                        {option.label}
+                    </label>
+                {/each}
+                {@render adjacent?.(customField(field))}
+            </fieldset>
+        {:else}
+            <div
+                class="field record-editor-field"
+                data-key={field.key}
+                data-kind={field.kind}
+                data-invalid={error ? "" : undefined}
+            >
+                {#if field.kind === "fixed"}
+                    <span
+                        class="field-label record-editor-label"
+                        id={`${id}-label`}>{field.label}</span
+                    >
+                    <span
+                        class="record-editor-fixed"
+                        {id}
+                        aria-labelledby={`${id}-label ${id}`}>{value}</span
+                    >
+                    {#if field.hint}<p
+                            class="field-description record-editor-hint"
+                            id={`${id}-hint`}
+                        >
+                            {field.hint}
+                        </p>{/if}
+                {:else if field.ownLabel && custom}
+                    {@render custom(customField(field))}
+                    {@render adjacent?.(customField(field))}
+                {:else}
+                    <label
+                        class="field-label record-editor-label"
+                        for={id}>{field.label}</label
+                    >
+                    {#if field.hint}<p
+                            class="field-description record-editor-hint"
+                            id={`${id}-hint`}
+                        >
+                            {field.hint}
+                        </p>{/if}
+                    {#if error}{@render errorText(id, error)}{/if}
+                    {#if adjacent}
+                        <div class="record-editor-control-row">
+                            {@render control(field, id, value, error)}
+                            {@render adjacent(customField(field))}
+                        </div>
+                    {:else}
+                        {@render control(field, id, value, error)}
+                    {/if}
+                    {@render count(field, id, value)}
+                {/if}
+            </div>
+        {/if}
+    {/snippet}
     {#snippet control(field: RecordField<K>, id: string, value: string, error: string | undefined)}
         {#if field.kind === "text"}
             <input
@@ -420,136 +568,45 @@
         </div>
     {/if}
     <div class="record-editor-fields">
-        {#each shown as field (field.key)}
-            {@const id = idOf(field.key)}
-            {@const value = snap.draft[field.key]}
-            {@const error = snap.errors[field.key]}
-            {#if readOnly || field.readOnly}
-                <div
-                    class="field record-editor-field"
-                    data-key={field.key}
-                    data-kind={field.kind}
-                    data-read-only={field.readOnly ? "" : undefined}
-                >
-                    {#if (field.kind === "custom" || field.kind === "list") && custom}
-                        {@render custom(customField(field))}
-                    {:else}
-                        <span
-                            class="field-label record-editor-label"
-                            id={`${id}-label`}>{field.label}</span
+        {#if sections}
+            {#each sections as section (section.key)}
+                {@const own = shown.filter((field) => section.fields.includes(field.key))}
+                {@const invalid = own.some((field) => snap.errors[field.key])}
+                {#if own.length && section.collapsible}
+                    <details
+                        class="record-editor-section"
+                        data-section={section.key}
+                        data-invalid={invalid ? "" : undefined}
+                        open={section.open}
+                    >
+                        <summary
+                            class="record-editor-section-legend"
+                            id={`${uid}-section-${section.key}`}>{section.legend}</summary
                         >
-                        {#if field.kind === "set"}
-                            <ul
-                                class="record-editor-value"
-                                {id}
-                                aria-labelledby={`${id}-label`}
-                            >
-                                {#each chosenOptions(field, value) as option (option.value)}
-                                    <li lang={option.lang}>{option.label}</li>
-                                {/each}
-                            </ul>
-                        {:else}
-                            <span
-                                class="record-editor-value"
-                                {id}
-                                aria-labelledby={`${id}-label ${id}`}
-                                >{valueText(field, value)}</span
-                            >
-                        {/if}
-                        {#if field.hint}<p
-                                class="field-description record-editor-hint"
-                                id={`${id}-hint`}
-                            >
-                                {field.hint}
-                            </p>{/if}
-                    {/if}
-                </div>
-            {:else if field.kind === "set"}
-                <fieldset
-                    class="field record-editor-field"
-                    data-key={field.key}
-                    data-kind={field.kind}
-                    data-invalid={error ? "" : undefined}
-                    aria-describedby={describedBy(field)}
-                >
-                    <legend class="field-label record-editor-label">{field.label}</legend>
-                    {#if field.hint}<p
-                            class="field-description record-editor-hint"
-                            id={`${id}-hint`}
+                        <div
+                            class="record-editor-section-fields"
+                            role="group"
+                            aria-labelledby={`${uid}-section-${section.key}`}
                         >
-                            {field.hint}
-                        </p>{/if}
-                    {#if error}{@render errorText(id, error)}{/if}
-                    {#each field.options ?? [] as option, index (option.value)}
-                        <label
-                            class="record-editor-option"
-                            lang={option.lang}
-                        >
-                            <input
-                                type="checkbox"
-                                id={index === 0 ? id : undefined}
-                                value={option.value}
-                                checked={itemsOf(value).includes(option.value)}
-                                disabled={option.disabled}
-                                onchange={(event) =>
-                                    toggle(field, option.value, event.currentTarget.checked)}
-                            />
-                            {option.label}
-                        </label>
-                    {/each}
-                    {@render adjacent?.(customField(field))}
-                </fieldset>
-            {:else}
-                <div
-                    class="field record-editor-field"
-                    data-key={field.key}
-                    data-kind={field.kind}
-                    data-invalid={error ? "" : undefined}
-                >
-                    {#if field.kind === "fixed"}
-                        <span
-                            class="field-label record-editor-label"
-                            id={`${id}-label`}>{field.label}</span
-                        >
-                        <span
-                            class="record-editor-fixed"
-                            {id}
-                            aria-labelledby={`${id}-label ${id}`}>{value}</span
-                        >
-                        {#if field.hint}<p
-                                class="field-description record-editor-hint"
-                                id={`${id}-hint`}
-                            >
-                                {field.hint}
-                            </p>{/if}
-                    {:else if field.ownLabel && custom}
-                        {@render custom(customField(field))}
-                        {@render adjacent?.(customField(field))}
-                    {:else}
-                        <label
-                            class="field-label record-editor-label"
-                            for={id}>{field.label}</label
-                        >
-                        {#if field.hint}<p
-                                class="field-description record-editor-hint"
-                                id={`${id}-hint`}
-                            >
-                                {field.hint}
-                            </p>{/if}
-                        {#if error}{@render errorText(id, error)}{/if}
-                        {#if adjacent}
-                            <div class="record-editor-control-row">
-                                {@render control(field, id, value, error)}
-                                {@render adjacent(customField(field))}
-                            </div>
-                        {:else}
-                            {@render control(field, id, value, error)}
-                        {/if}
-                        {@render count(field, id, value)}
-                    {/if}
-                </div>
-            {/if}
-        {/each}
+                            {#each own as field (field.key)}{@render row(field)}{/each}
+                        </div>
+                    </details>
+                {:else if own.length}
+                    <fieldset
+                        class="record-editor-section"
+                        data-section={section.key}
+                        data-invalid={invalid ? "" : undefined}
+                    >
+                        <legend class="record-editor-section-legend">{section.legend}</legend>
+                        <div class="record-editor-section-fields">
+                            {#each own as field (field.key)}{@render row(field)}{/each}
+                        </div>
+                    </fieldset>
+                {/if}
+            {/each}
+        {:else}
+            {#each shown as field (field.key)}{@render row(field)}{/each}
+        {/if}
         {@render children?.()}
     </div>
     {#if readOnly}

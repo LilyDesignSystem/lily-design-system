@@ -131,11 +131,18 @@
         // Another modal opened above it in the meantime (a session warning): focus stays there (tasks.md P87-T14).
         if (!onTop(dialog)) return;
         const body = dialog?.querySelector<HTMLElement>(".record-editor-dialog-body");
+        // In a closed <details> only its summary can take focus.
+        const shown = (element: HTMLElement) => {
+            const closed = element.closest("details:not([open])");
+            return !closed || (element.matches("summary") && element.parentElement === closed);
+        };
         const first =
             dialog?.querySelector<HTMLElement>("[autofocus]") ??
-            body?.querySelector<HTMLElement>(
-                ":is(input:not([type='hidden']), textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])",
-            );
+            [
+                ...(body?.querySelectorAll<HTMLElement>(
+                    ":is(input:not([type='hidden']), textarea, select, button, summary, [tabindex]):not([disabled], [tabindex='-1'])",
+                ) ?? []),
+            ].find(shown);
         // A radio group is entered at its checked radio, as Tab enters it (tasks.md P86-T6).
         const checked =
             first instanceof HTMLInputElement &&

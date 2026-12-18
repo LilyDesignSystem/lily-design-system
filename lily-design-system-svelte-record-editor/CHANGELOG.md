@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `sections` groups the fields under legends, some of them collapsible (`RecordEditorSection`). A closed section keeps its drafts and errors, and an invalid confirmation opens every section with an error (tasks.md P86-T6).
+- **Fixed:** `RecordEditorDialog` no longer tries to focus a field inside a closed `<details>`, which cannot take focus; it focuses the summary.
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).
 - **Added:** `visibleWhen` on a field: show it only while a rule on the draft is true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated or patched, and has no error; its draft is kept, so showing it again restores what was typed. Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up goes with it. A value already saved is left alone: clear it yourself if hiding should. `draft.hidden` lists the hidden keys, and `reject()` throws on one (tasks.md P86-T6).
 - **Added:** two examples of the dialog parts: `examples/caller-owned-dialog.svelte` (RecordEditor in the caller's own dialog) and `examples/centred-dialog.svelte` (RecordEditorDialog with its heading, close button, scrolling body and footer), with tests. A table in the specification lists the parts it shares with the confirmation and timeout dialogs (tasks.md P96-T21).
