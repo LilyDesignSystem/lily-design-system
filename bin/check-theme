@@ -460,6 +460,7 @@ CONTRAST_PAIRS = [
     *[(f"--color-{n}-content", f"--color-{n}")
       for n in ("primary", "secondary", "accent", "neutral", "info", "success", "warning", "error")],
     ("--lily-error-text", "--color-base-100"),
+    ("--lily-success-text", "--color-base-100"),
     # The link colour, on the page and on the card surface (P42-T4).
     ("--lily-link", "--color-base-100"),
     ("--lily-link", "--color-base-200"),

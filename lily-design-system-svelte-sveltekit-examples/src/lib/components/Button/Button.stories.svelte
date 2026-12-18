@@ -62,6 +62,17 @@
     <span>Click me</span>
 </Story>
 
+<!-- The three ranks every reference theme draws (tasks.md P96-T71): one primary action, the rest secondary, and a
+     warning for an action that destroys something. -->
+<Story
+    name="Ranked actions"
+    asChild
+>
+    <Button>Save changes</Button>
+    <Button data-variant="secondary">Cancel</Button>
+    <Button data-variant="warning">Delete record</Button>
+</Story>
+
 <Story
     name="Actions and focus"
     asChild

@@ -211,6 +211,12 @@
             var(--color-error) 22%,
             var(--color-base-content)
         );
+        /* Success as text: the success colour is a fill, often too pale to read as text on the page. */
+        --lily-success-text: color-mix(
+            in oklch,
+            var(--color-success) 22%,
+            var(--color-base-content)
+        );
         /* Muted / secondary text — mixed 70% with transparent to keep the
            hue but lower contrast for captions, helptext, placeholders. */
         --lily-text-muted: color-mix(
@@ -671,6 +677,31 @@
 
     /* --- Button variants ---------------------------------------------------- */
 
+    /* Ranked actions: `data-variant="secondary"` beside the one primary button, `data-variant="warning"` for an action that
+       destroys something. The default, with no attribute, is primary. They set the button's own variables, so the disabled
+       and pressed looks above and an app's own --lily-button-* values still work. */
+    :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="secondary"] {
+        --lily-button-background: var(--lily-surface);
+        --lily-button-color: var(--lily-text);
+        border-color: var(--lily-border-strong);
+    }
+    :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="warning"] {
+        --lily-button-background: var(--color-error);
+        --lily-button-color: var(--color-error-content);
+    }
+    @media (hover: hover) {
+        :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
+        /* The fill stays, since darkening it would lower the contrast of a dark label; a line inside the edge marks it. */
+        :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="warning"]:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]) {
+            background-color: var(--color-error);
+            color: var(--color-error-content);
+            box-shadow: inset 0 0 0 0.125rem var(--color-error-content);
+        }
+    }
+
     /* Icon button — square; aspect-ratio keeps it from squashing when the
        icon font changes size. */
     :where(.icon-button) {
@@ -978,11 +1009,11 @@
        generic baseline above intentionally kept that. */
     :where(.check-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.do-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.dont-list-item)::marker {
         content: "✗ ";
@@ -1074,7 +1105,7 @@
 
     /* --- Validation list — pass / fail / pending status colours ------------ */
     :where(.validation-list-item[data-status="passed"]) {
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.validation-list-item[data-status="failed"]) {
         color: var(--lily-error-text);

@@ -152,6 +152,9 @@ The headless component includes no CSS and renders `.button` for targeting. When
 to customise it without replacing the theme rule. Their defaults are `--lily-brand`, `--lily-on-brand`, and
 `--lily-radius-md` respectively.
 
+Every reference theme also draws `data-variant="secondary"`, for the actions beside the one primary button, and
+`data-variant="warning"`, for an action that destroys something. Colour only supports the words: say "Delete record", not "OK".
+
 ## Testing
 
 - Verify the component renders a `<button>` element with class `button`

@@ -90,6 +90,8 @@ trailing icons. A theme tells the variants apart by these hooks, and by nothing 
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | Standard                 | `.button` (the themes' shared button rule)                                                                   |
 | Compact                  | a consumer scope setting the `--lily-button-*` density variables above                                       |
+| Secondary                | `data-variant="secondary"`, beside the one primary button                                                    |
+| Warning                  | `data-variant="warning"`, for an action that destroys something; its words must say so too                   |
 | Icon-only                | `.icon-button` (`IconButton`, named by `label`; the icon is `aria-hidden="true"`)                            |
 | Leading or trailing icon | the `svg`'s place among the children; the button rule's inline-flex and gap space it, in either direction    |
 | Link styled as an action | `.action-link` (an `<a>`: it goes somewhere, and has no disabled or busy state)                              |

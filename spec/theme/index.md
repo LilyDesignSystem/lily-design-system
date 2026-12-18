@@ -175,6 +175,17 @@ _text_: `.error-message`, a failed `.validation-list-item` and the `.dont-list-i
 break it. Verified by switching all 45 themes on `/components/error-message/` under axe (0 failures). Any new
 status-coloured text should follow the same pattern rather than reuse a fill token.
 
+`--lily-success-text` (2026-12-18, tasks.md P96-T71) is the same for success: the fill used as text was 1.96:1 in `light`. It
+colours a passed `.validation-list-item` and the ticks of `check-list` and `do-list`.
+
+## Ranked buttons (2026-12-18, tasks.md P96-T71)
+
+Every theme draws three ranks on a button: primary by default, `data-variant="secondary"` (the page's surface, its text
+colour and a strong border) and `data-variant="warning"` for an action that destroys something (the error pair). The four
+NHS Wales themes keep DHCW's own looks for them, with `exceptional` and `full` besides. A pressed button
+(`aria-pressed="true"`) keeps the pressed look whatever its rank. `browser-tests/button-variants-themed.browser.ts` checks them
+in all 74 themes.
+
 ## Design-token source (DTCG)
 
 Each theme's design primitives — the `--color-*`, `--radius-*`,

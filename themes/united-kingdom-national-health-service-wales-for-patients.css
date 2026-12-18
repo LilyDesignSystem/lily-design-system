@@ -555,6 +555,12 @@
             var(--color-error) 22%,
             var(--color-base-content)
         );
+        /* Success as text: the success colour is a fill, often too pale to read as text on the page. */
+        --lily-success-text: color-mix(
+            in oklch,
+            var(--color-success) 22%,
+            var(--color-base-content)
+        );
         /* Muted / secondary text — mixed 70% with transparent to keep the
            hue but lower contrast for captions, helptext, placeholders. */
         --lily-text-muted: color-mix(
@@ -1138,14 +1144,14 @@
     /* Secondary — white fill, slate border, slate ledge. DHCW's is a true
        outline button rather than a grey fill, which keeps two buttons side
        by side clearly ranked without a size difference. */
-    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"]:where(:not([aria-pressed="true"])) {
         background-color: var(--lily-surface);
         color: var(--lily-text);
         border-color: var(--color-neutral);
         box-shadow: 0 2px 0 var(--color-neutral);
     }
     @media (hover: hover) {
-        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"]:where(:not([aria-pressed="true"])):hover:not(
                 :disabled
             ):not([aria-disabled="true"]) {
             background-color: var(--lily-surface-alt);
@@ -1161,14 +1167,14 @@
     /* DHCW's delete red #D5281B is 5.06:1 under a white label: AA, not the
        AAA this system targets. The fill is mixed 20% towards black (8.2:1)
        so the label meets 7:1; the hue is unchanged. */
-    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"]:where(:not([aria-pressed="true"])) {
         background-color: color-mix(in oklch, var(--color-error) 80%, black);
         color: var(--color-error-content);
         border-color: color-mix(in oklch, var(--color-error) 80%, black);
         box-shadow: 0 2px 0 color-mix(in oklch, var(--color-error) 50%, black);
     }
     @media (hover: hover) {
-        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"]:where(:not([aria-pressed="true"])):hover:not(
                 :disabled
             ):not([aria-disabled="true"]) {
             background-color: color-mix(in oklch, var(--color-error) 75%, black);
@@ -1181,14 +1187,14 @@
        still be found": re-book, request an interpreter, escalate. Dark text
        on #F5BB66 is 8.4:1, so unlike the bright gold rail this one can
        safely carry a label. */
-    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"]:where(:not([aria-pressed="true"])) {
         background-color: var(--lily-accent-soft);
         color: var(--color-base-content);
         border-color: var(--lily-accent-soft);
         box-shadow: 0 2px 0 var(--lily-accent-deep);
     }
     @media (hover: hover) {
-        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"]:where(:not([aria-pressed="true"])):hover:not(
                 :disabled
             ):not([aria-disabled="true"]) {
             background-color: color-mix(
@@ -1617,11 +1623,11 @@
        generic baseline above intentionally kept that. */
     :where(.check-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.do-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.dont-list-item)::marker {
         content: "✗ ";
@@ -1713,7 +1719,7 @@
 
     /* --- Validation list — pass / fail / pending status colours ------------ */
     :where(.validation-list-item[data-status="passed"]) {
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.validation-list-item[data-status="failed"]) {
         color: var(--lily-error-text);

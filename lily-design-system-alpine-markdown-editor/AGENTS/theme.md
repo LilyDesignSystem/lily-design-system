@@ -76,7 +76,8 @@ already require, so no `data-validated` fallback is shipped.
 ### Error text
 
 `--color-error` is a fill colour, not a text colour. Error _text_ uses `--lily-error-text` (error mixed 22% into
-`--color-base-content`), defined by every reference theme; reuse that pattern for any status-coloured text.
+`--color-base-content`), defined by every reference theme. Success _text_ uses `--lily-success-text`, made the same way; reuse that pattern for any
+other status-coloured text.
 
 ### Focus ring
 

@@ -7,6 +7,9 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Changed (looks):** `data-variant="secondary"` and `data-variant="warning"` on a button are drawn by all 74 themes, from each theme's own surface, border and error colours. Only the four NHS Wales themes had them; in the rest both looked the same as the primary button (P96-T71).
+- **Added, changed (looks):** `--lily-success-text` in all 74 themes, used for a passed `validation-list-item` and the ticks of `check-list` and `do-list`, which had used the success fill's colour (1.96:1 in `light`) (P96-T71).
+- **Fixed (NHS Wales and DHCW themes):** a pressed (`aria-pressed="true"`) secondary, warning or exceptional button looks pressed (P96-T71).
 - **Changed (looks):** a `step-list`'s states no longer rest on colour alone (WCAG 1.4.1), in all 74 themes: a finished step's number is drawn as a tick, a failed one's as an exclamation mark, and the step with `data-current` is bold (P96-T70).
 
 - **Fixed (looks, the Roadmaps tracker):** the record editor's `select` and `textarea` (`.record-editor-select`, `.record-editor-textarea`) take each theme's own select and text area look in all 74 themes, with its hover, disabled, invalid and focus states. They had drawn as the browser's own controls: 13px text, a 24px select, no theme surface. The rules are in the `record-editor` entry (P96-T69).
