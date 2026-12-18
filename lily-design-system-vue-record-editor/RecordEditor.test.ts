@@ -311,6 +311,11 @@ describe("visibleWhen (tasks.md P86-T6)", () => {
         expect(keys()).toEqual(["takes", "medicine", "notes"]);
         draft.confirm();
         await nextTick();
+        // Field's hooks beside the editor's own, so every theme's Field rules, spacing included, style it (P93-T3).
+        const invalid = document.querySelector('[data-key="medicine"]')!;
+        expect(invalid.className).toBe("field record-editor-field");
+        expect(invalid.querySelector("label")!.className).toBe("field-label record-editor-label");
+        expect(invalid.querySelector("p")!.className).toBe("field-error record-editor-error");
         expect(document.querySelector(".record-editor-error")!.textContent).toContain(
             "Enter the medicine",
         );
@@ -416,6 +421,10 @@ describe("readOnly on one field (tasks.md P86-T6)", () => {
         expect(document.getElementById(`${value("id").id}-label`)!.textContent).toBe("Identifier");
         expect(document.getElementById(`${value("id").id}-hint`)!.textContent!.trim()).toBe(
             "Given by the clinic",
+        );
+        expect(field("id").className).toBe("field record-editor-field");
+        expect(field("id").querySelector("p")!.className).toBe(
+            "field-description record-editor-hint",
         );
         expect(value("seen").textContent).toBe("2026-12-01");
         expect(value("status").textContent).toBe("Retired: paused");

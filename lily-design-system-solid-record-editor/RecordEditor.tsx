@@ -186,7 +186,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         const error = () => snap().errors[field.key];
         const hint = field.hint ? (
             <p
-                class="record-editor-hint"
+                class="field-description record-editor-hint"
                 id={`${id}-hint`}
             >
                 {field.hint}
@@ -195,7 +195,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         const errorText = () =>
             error() ? (
                 <p
-                    class="record-editor-error"
+                    class="field-error record-editor-error"
                     id={`${id}-error`}
                 >
                     {error()}
@@ -230,7 +230,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             const custom = field.kind === "custom" || field.kind === "list";
             return (
                 <div
-                    class="record-editor-field"
+                    class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
                     data-read-only=""
@@ -240,7 +240,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                     ) : (
                         <>
                             <span
-                                class="record-editor-label"
+                                class="field-label record-editor-label"
                                 id={`${id}-label`}
                             >
                                 {field.label}
@@ -273,13 +273,13 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         if (field.kind === "set") {
             return (
                 <fieldset
-                    class="record-editor-field"
+                    class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
                     data-invalid={error() ? "" : undefined}
                     aria-describedby={describedBy(field)}
                 >
-                    <legend class="record-editor-label">{field.label}</legend>
+                    <legend class="field-label record-editor-label">{field.label}</legend>
                     {hint}
                     {errorText()}
                     {(field.options ?? []).map((option, index) => (
@@ -304,12 +304,12 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         if (field.kind === "fixed") {
             return (
                 <div
-                    class="record-editor-field"
+                    class="field record-editor-field"
                     data-key={field.key}
                     data-kind={field.kind}
                 >
                     <span
-                        class="record-editor-label"
+                        class="field-label record-editor-label"
                         id={`${id}-label`}
                     >
                         {field.label}
@@ -332,13 +332,13 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         });
         return (
             <div
-                class="record-editor-field"
+                class="field record-editor-field"
                 data-key={field.key}
                 data-kind={field.kind}
                 data-invalid={error() ? "" : undefined}
             >
                 <label
-                    class="record-editor-label"
+                    class="field-label record-editor-label"
                     for={id}
                 >
                     {field.label}

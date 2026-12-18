@@ -243,24 +243,24 @@ Event: `request-close` (`"escape"` or `"close"`); the caller sets `open` to fals
       novalidate
     >
       <div
-        class="record-editor-field"
+        class="field record-editor-field"
         data-key
         data-kind
         data-invalid
       >
         <label
-          class="record-editor-label"
+          class="field-label record-editor-label"
           for
           >…</label
         >
         <p
-          class="record-editor-hint"
+          class="field-description record-editor-hint"
           id
         >
           …
         </p>
         <p
-          class="record-editor-error"
+          class="field-error record-editor-error"
           id
         >
           …

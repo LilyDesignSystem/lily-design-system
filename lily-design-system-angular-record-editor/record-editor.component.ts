@@ -81,7 +81,7 @@ let counter = 0;
         @if (field.readOnly) {
           <!-- This person may see the value but not change it: text, with no control. -->
           <div
-            class="record-editor-field"
+            class="field record-editor-field"
             [attr.data-key]="field.key"
             [attr.data-kind]="field.kind"
             data-read-only=""
@@ -92,7 +92,7 @@ let counter = 0;
                 [ngTemplateOutletContext]="{ $implicit: customField(field) }"
               />
             } @else {
-              <span class="record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
+              <span class="field-label record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
               @if (field.kind === "set") {
                 <ul
                   class="record-editor-value"
@@ -112,24 +112,24 @@ let counter = 0;
                 >
               }
               @if (field.hint) {
-                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+                <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
               }
             }
           </div>
         } @else if (field.kind === "set") {
           <fieldset
-            class="record-editor-field"
+            class="field record-editor-field"
             [attr.data-key]="field.key"
             [attr.data-kind]="field.kind"
             [attr.data-invalid]="snap().errors[field.key] ? '' : null"
             [attr.aria-describedby]="describedBy(field)"
           >
-            <legend class="record-editor-label">{{ field.label }}</legend>
+            <legend class="field-label record-editor-label">{{ field.label }}</legend>
             @if (field.hint) {
-              <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+              <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
             }
             @if (snap().errors[field.key]; as error) {
-              <p class="record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
+              <p class="field-error record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
             }
             @for (option of field.options ?? []; track option.value; let index = $index) {
               <label class="record-editor-option">
@@ -147,13 +147,13 @@ let counter = 0;
           </fieldset>
         } @else {
           <div
-            class="record-editor-field"
+            class="field record-editor-field"
             [attr.data-key]="field.key"
             [attr.data-kind]="field.kind"
             [attr.data-invalid]="snap().errors[field.key] ? '' : null"
           >
             @if (field.kind === "fixed") {
-              <span class="record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
+              <span class="field-label record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
               <span
                 class="record-editor-fixed"
                 [id]="idOf(field.key)"
@@ -161,15 +161,15 @@ let counter = 0;
                 >{{ snap().draft[field.key] }}</span
               >
               @if (field.hint) {
-                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+                <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
               }
             } @else {
-              <label class="record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
+              <label class="field-label record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
               @if (field.hint) {
-                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+                <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
               }
               @if (snap().errors[field.key]; as error) {
-                <p class="record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
+                <p class="field-error record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
               }
               @switch (field.kind) {
                 @case ("paragraph") {

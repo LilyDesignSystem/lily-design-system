@@ -236,7 +236,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private hintOf(field: RecordField<K>): HTMLElement | null {
         if (!field.hint) return null;
         const hint = document.createElement("p");
-        hint.className = "record-editor-hint";
+        hint.className = "field-description record-editor-hint";
         hint.id = `${this.idOf(field.key)}-hint`;
         hint.textContent = field.hint;
         return hint;
@@ -260,7 +260,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             error: null,
         };
         const wrapper = parts.wrapper;
-        wrapper.className = "record-editor-field";
+        wrapper.className = "field record-editor-field";
         wrapper.dataset.key = field.key;
         wrapper.dataset.kind = field.kind;
         this.parts.set(field.key, parts);
@@ -276,7 +276,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
 
         if (field.kind === "set" && !field.readOnly) {
             const legend = document.createElement("legend");
-            legend.className = "record-editor-label";
+            legend.className = "field-label record-editor-label";
             legend.textContent = field.label;
             wrapper.append(legend);
             if (hint) wrapper.append(hint);
@@ -301,7 +301,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         if (field.kind === "fixed" || field.readOnly) {
             const list = field.kind === "set";
             const label = document.createElement("span");
-            label.className = "record-editor-label";
+            label.className = "field-label record-editor-label";
             label.id = `${id}-label`;
             label.textContent = field.label;
             const fixed = document.createElement(list ? "ul" : "span");
@@ -315,7 +315,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         }
 
         const label = document.createElement("label");
-        label.className = "record-editor-label";
+        label.className = "field-label record-editor-label";
         label.htmlFor = id;
         label.textContent = field.label;
         wrapper.append(label);
@@ -489,7 +489,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             if (error) {
                 if (!parts.error) {
                     parts.error = document.createElement("p");
-                    parts.error.className = "record-editor-error";
+                    parts.error.className = "field-error record-editor-error";
                     parts.error.id = `${this.idOf(field.key)}-error`;
                     parts.errorAnchor.parentNode?.insertBefore(parts.error, parts.errorAnchor);
                 }

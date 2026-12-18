@@ -208,7 +208,7 @@ function RecordEditorInner<K extends string>(
                 const error = snap.errors[field.key];
                 const hint = field.hint ? (
                     <p
-                        className="record-editor-hint"
+                        className="field-description record-editor-hint"
                         id={`${id}-hint`}
                     >
                         {field.hint}
@@ -216,7 +216,7 @@ function RecordEditorInner<K extends string>(
                 ) : null;
                 const errorText = error ? (
                     <p
-                        className="record-editor-error"
+                        className="field-error record-editor-error"
                         id={`${id}-error`}
                     >
                         {error}
@@ -249,7 +249,7 @@ function RecordEditorInner<K extends string>(
                     return (
                         <div
                             key={field.key}
-                            className="record-editor-field"
+                            className="field record-editor-field"
                             data-key={field.key}
                             data-kind={field.kind}
                             data-read-only=""
@@ -259,7 +259,7 @@ function RecordEditorInner<K extends string>(
                             ) : (
                                 <>
                                     <span
-                                        className="record-editor-label"
+                                        className="field-label record-editor-label"
                                         id={`${id}-label`}
                                     >
                                         {field.label}
@@ -298,13 +298,15 @@ function RecordEditorInner<K extends string>(
                     return (
                         <fieldset
                             key={field.key}
-                            className="record-editor-field"
+                            className="field record-editor-field"
                             data-key={field.key}
                             data-kind={field.kind}
                             data-invalid={error ? "" : undefined}
                             aria-describedby={describedBy(field)}
                         >
-                            <legend className="record-editor-label">{field.label}</legend>
+                            <legend className="field-label record-editor-label">
+                                {field.label}
+                            </legend>
                             {hint}
                             {errorText}
                             {(field.options ?? []).map((option, index) => (
@@ -331,7 +333,7 @@ function RecordEditorInner<K extends string>(
                 return (
                     <div
                         key={field.key}
-                        className="record-editor-field"
+                        className="field record-editor-field"
                         data-key={field.key}
                         data-kind={field.kind}
                         data-invalid={error ? "" : undefined}
@@ -339,7 +341,7 @@ function RecordEditorInner<K extends string>(
                         {field.kind === "fixed" ? (
                             <>
                                 <span
-                                    className="record-editor-label"
+                                    className="field-label record-editor-label"
                                     id={`${id}-label`}
                                 >
                                     {field.label}
@@ -356,7 +358,7 @@ function RecordEditorInner<K extends string>(
                         ) : (
                             <>
                                 <label
-                                    className="record-editor-label"
+                                    className="field-label record-editor-label"
                                     htmlFor={id}
                                 >
                                     {field.label}

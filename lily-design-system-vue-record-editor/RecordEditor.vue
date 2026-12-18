@@ -209,7 +209,7 @@ const valueOfEvent = (event: Event) =>
             <!-- This person may see the value but not change it: text, with no control. -->
             <div
                 v-if="field.readOnly"
-                class="record-editor-field"
+                class="field record-editor-field"
                 :data-key="field.key"
                 :data-kind="field.kind"
                 data-read-only=""
@@ -221,7 +221,7 @@ const valueOfEvent = (event: Event) =>
                 />
                 <template v-else>
                     <span
-                        class="record-editor-label"
+                        class="field-label record-editor-label"
                         :id="`${idOf(field.key)}-label`"
                         >{{ field.label }}</span
                     >
@@ -248,7 +248,7 @@ const valueOfEvent = (event: Event) =>
                     >
                     <p
                         v-if="field.hint"
-                        class="record-editor-hint"
+                        class="field-description record-editor-hint"
                         :id="`${idOf(field.key)}-hint`"
                     >
                         {{ field.hint }}
@@ -257,23 +257,23 @@ const valueOfEvent = (event: Event) =>
             </div>
             <fieldset
                 v-else-if="field.kind === 'set'"
-                class="record-editor-field"
+                class="field record-editor-field"
                 :data-key="field.key"
                 :data-kind="field.kind"
                 :data-invalid="snap.errors[field.key] ? '' : undefined"
                 :aria-describedby="describedBy(field)"
             >
-                <legend class="record-editor-label">{{ field.label }}</legend>
+                <legend class="field-label record-editor-label">{{ field.label }}</legend>
                 <p
                     v-if="field.hint"
-                    class="record-editor-hint"
+                    class="field-description record-editor-hint"
                     :id="`${idOf(field.key)}-hint`"
                 >
                     {{ field.hint }}
                 </p>
                 <p
                     v-if="snap.errors[field.key]"
-                    class="record-editor-error"
+                    class="field-error record-editor-error"
                     :id="`${idOf(field.key)}-error`"
                 >
                     {{ snap.errors[field.key] }}
@@ -298,14 +298,14 @@ const valueOfEvent = (event: Event) =>
             </fieldset>
             <div
                 v-else
-                class="record-editor-field"
+                class="field record-editor-field"
                 :data-key="field.key"
                 :data-kind="field.kind"
                 :data-invalid="snap.errors[field.key] ? '' : undefined"
             >
                 <template v-if="field.kind === 'fixed'">
                     <span
-                        class="record-editor-label"
+                        class="field-label record-editor-label"
                         :id="`${idOf(field.key)}-label`"
                         >{{ field.label }}</span
                     >
@@ -317,7 +317,7 @@ const valueOfEvent = (event: Event) =>
                     >
                     <p
                         v-if="field.hint"
-                        class="record-editor-hint"
+                        class="field-description record-editor-hint"
                         :id="`${idOf(field.key)}-hint`"
                     >
                         {{ field.hint }}
@@ -325,20 +325,20 @@ const valueOfEvent = (event: Event) =>
                 </template>
                 <template v-else>
                     <label
-                        class="record-editor-label"
+                        class="field-label record-editor-label"
                         :for="idOf(field.key)"
                         >{{ field.label }}</label
                     >
                     <p
                         v-if="field.hint"
-                        class="record-editor-hint"
+                        class="field-description record-editor-hint"
                         :id="`${idOf(field.key)}-hint`"
                     >
                         {{ field.hint }}
                     </p>
                     <p
                         v-if="snap.errors[field.key]"
-                        class="record-editor-error"
+                        class="field-error record-editor-error"
                         :id="`${idOf(field.key)}-error`"
                     >
                         {{ snap.errors[field.key] }}

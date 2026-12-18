@@ -4714,7 +4714,8 @@ P88-T2, P90-T1 and P90-T3.
       classes and that a theme's Field rule styles a record-editor field.
       Done 2026-12-17 in Svelte (spec v1 rule 16): `field-hooks.test.ts` checks the classes, the `<fieldset>`, the control
       row, and that the plain Field rules of all 67 themes match a record-editor field (Vitest now loads theme CSS as
-      text for it); three bite checks fail it. The React, Vue, Solid, Angular and Web Components record editors follow.
+      text for it); three bite checks fail it. The React, Vue, Solid, Angular and Web Components record editors
+      carry the same classes since 2026-12-18 (without the prefix pair and the control row, which only Svelte has).
 - [ ] **P93-T4 Two label helpers.** `timeoutDialogMessages(pack)` (needs a pack section for the warning's words), and an
       optional number formatter passed to `labelsFor`, used for numeric placeholders after the plural form is chosen.
       Coverage stays at 100%.
