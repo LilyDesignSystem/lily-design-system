@@ -209,7 +209,10 @@ const optionsOf = (value: boolean | ModalOptions): ModalOptions =>
     typeof value === "boolean" ? { modal: value } : value;
 
 // Where each modal gives focus back, so that one opened from inside another can ask the one beneath when both close at once.
-const returnTargets = new WeakMap<Element, () => HTMLElement | null | undefined>();
+const returnTargets = new WeakMap<
+    Element,
+    (seen: Set<Element>) => HTMLElement | null | undefined
+>();
 
 export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOptions) {
     let options = optionsOf(enabled);
@@ -222,14 +225,16 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row replaced) is
     // found again by its id (the Roadmaps audit, 2026-12-16). An opener that closed with the dialog it was in, as when
     // "Discard changes" closes a confirmation and the form beneath it, leads to where that dialog gives focus back
-    // (tasks.md P85-T18).
-    function returnTarget(): HTMLElement | null | undefined {
+    // (tasks.md P85-T18). `seen` ends the search where two dialogs were opened from inside each other.
+    function returnTarget(seen = new Set<Element>()): HTMLElement | null | undefined {
         const target = resolve(options.returnFocus) ?? opener;
         if (!target || target.isConnected) return target;
         const again = target === opener && openerId ? document.getElementById(openerId) : null;
         if (again) return again;
         const beneath = target.closest("dialog");
-        return beneath && returnTargets.get(beneath)?.();
+        if (!beneath || seen.has(beneath)) return null;
+        seen.add(beneath);
+        return returnTargets.get(beneath)?.(seen);
     }
     returnTargets.set(node, returnTarget);
 

@@ -471,4 +471,24 @@ describe("two modals that close at once (tasks.md P85-T18)", () => {
         action.destroy();
         expect(document.activeElement).toBe(document.body);
     });
+
+    test("two dialogs opened from inside each other, gone together, end the search", () => {
+        const page = opener("page");
+        const first = dialog("<button>Open the second</button>");
+        const firstAction = modalDialog(first, true);
+        first.querySelector("button")!.focus();
+        const second = dialog("<button>Open the first again</button>");
+        const secondAction = modalDialog(second, true);
+        // The first stays in the page between openings, as TimeoutDialog does, and is opened again from the second.
+        second.querySelector("button")!.focus();
+        firstAction.destroy();
+        second.querySelector("button")!.focus();
+        const again = modalDialog(first, true);
+        first.remove();
+        second.remove();
+        again.destroy();
+        secondAction.destroy();
+        expect(document.activeElement).toBe(document.body);
+        expect(page.isConnected).toBe(true);
+    });
 });
