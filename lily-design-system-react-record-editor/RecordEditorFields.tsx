@@ -57,6 +57,17 @@ import {
     type RecordField,
 } from "./record-draft";
 
+// An attribute given as a function is read again when its control takes focus: a date's `max` left open over
+// midnight becomes the new today before the person picks.
+function refreshAttributes(element: HTMLElement, field: Pick<RecordField<string>, "attributes">) {
+    for (const [name, value] of Object.entries(field.attributes ?? {})) {
+        if (typeof value !== "function") continue;
+        const now = value();
+        if (now === false) element.removeAttribute(name);
+        else element.setAttribute(name, now === true ? "" : String(now));
+    }
+}
+
 export interface RecordEditorFieldsHandle<K extends string = string> {
     /** Validates the draft, shows the errors and focuses the first; returns the draft's result. */
     confirm(): RecordDraftResult<K>;
@@ -265,21 +276,25 @@ function RecordEditorFieldsInner<K extends string>(
         openErrors,
     }));
 
+    // A control's function attributes are read again when it takes focus. A native listener, not onFocus: React hears focusin,
+    // which WebKit does not send when a date or time control takes focus.
+    useEffect(() => {
+        const element = root.current;
+        const refresh = ({ target }: FocusEvent) => {
+            const field = draft.fields.find(
+                ({ key, kind }) =>
+                    kind !== "custom" && (target as Element).id === `${prefix}-${key}`,
+            );
+            if (field) refreshAttributes(target as HTMLElement, field);
+        };
+        element?.addEventListener("focus", refresh, true);
+        return () => element?.removeEventListener("focus", refresh, true);
+    }, [draft, prefix]);
+
     // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
     useEffect(() => {
         clearUnread(root.current, draft, (key) => `${prefix}-${key}`);
     }, [snap.start, draft, prefix]);
-
-    // An attribute given as a function is read again when its control takes focus: a date's `max` left open over
-    // midnight becomes the new today before the person picks.
-    function refreshAttributes(element: HTMLElement, field: RecordField<K>) {
-        for (const [name, value] of Object.entries(field.attributes ?? {})) {
-            if (typeof value !== "function") continue;
-            const now = value();
-            if (now === false) element.removeAttribute(name);
-            else element.setAttribute(name, now === true ? "" : String(now));
-        }
-    }
 
     function toggle(field: RecordField<K>, item: string, checked: boolean) {
         const items = new Set(itemsOf(snap.draft[field.key]));
@@ -350,8 +365,6 @@ function RecordEditorFieldsInner<K extends string>(
             id: idOf(field.key),
             "aria-describedby": describedBy(field),
             "aria-invalid": inError(field) ? ("true" as const) : undefined,
-            onFocus: (event: { currentTarget: HTMLElement }) =>
-                refreshAttributes(event.currentTarget, field),
         };
         const onChange = (event: { currentTarget: { value: string } }) =>
             draft.change(field.key, event.currentTarget.value);

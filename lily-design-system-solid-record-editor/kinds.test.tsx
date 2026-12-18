@@ -112,6 +112,30 @@ describe("numbers, times, checkboxes and contact details (tasks.md P86-T6)", () 
         expect(written).toEqual([]);
     });
 
+    test("an error leaves half a number in its box", async () => {
+        const draft = createRecordDraft(fields, { agree: "true" });
+        render(() => (
+            <RecordEditor
+                draft={draft}
+                label="Edit"
+                confirmLabel="Save"
+                cancelLabel="Cancel"
+            />
+        ));
+        const box = byKey("dose");
+        const written: string[] = [];
+        Object.defineProperty(box, "validity", { value: { badInput: true } });
+        Object.defineProperty(box, "value", {
+            configurable: true,
+            get: () => "",
+            set: (text: string) => written.push(text),
+        });
+        document.querySelector("form")!.requestSubmit();
+        flush();
+        expect(box.getAttribute("aria-invalid")).toBe("true");
+        expect(written).toEqual([]);
+    });
+
     test("a cancel clears half a number", async () => {
         const draft = createRecordDraft(fields, {});
         render(() => (

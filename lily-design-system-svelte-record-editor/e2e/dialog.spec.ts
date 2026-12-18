@@ -52,6 +52,8 @@ test("busy: Escape and Close do nothing, and focus stays on the pressed button",
 }) => {
     await page.getByRole("button", { name: "Toggle busy" }).focus();
     await page.keyboard.press("Enter");
+    // Shown before the next key: Angular draws a change a frame later.
+    await expect(page.getByRole("dialog")).toHaveAttribute("aria-busy", "true");
     await page.keyboard.press("Escape");
     // aria-disabled, not disabled: the buttons keep focus, and pressing them does nothing.
     const done = page.getByRole("button", { name: "Done" });
@@ -94,7 +96,8 @@ test("Done returns only what changed and closes; an invalid Done keeps it open o
 test("when the opener is gone, focus goes to the fallback", async ({ page }) => {
     await page.getByRole("button", { name: "Remove opener" }).focus();
     await page.keyboard.press("Enter");
+    await expect(page.locator("#opener")).toHaveCount(0);
     await page.getByRole("button", { name: "Close" }).focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { name: "Roadmap" })).toBeFocused();
+    await expect(page.getByRole("heading", { name: "Roadmap", exact: true })).toBeFocused();
 });

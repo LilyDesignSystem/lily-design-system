@@ -163,6 +163,8 @@ and Escape returns focus to the invalid field. A dialog whose content loads afte
   style and no English.
 - `RecordEditorDialog.test.ts` and `e2e/dialog.spec.ts` (Chromium, Firefox, WebKit): modal and inert, first-field
   focus, Escape and Close as requests, nested Escape, busy, width switching, focus return and its fallback.
+- The same four `e2e/` specs run against the React, Vue, Solid, Angular and Web Components editors, in the three engines:
+  `pnpm run test:e2e:ports` in the Svelte package, with a harness page in each package's `e2e/` (P86-T12). Not in CI yet.
 - `ssr.test.ts`: server rendering; `examples.test.ts`: the guide's examples run.
 
 ### 2.8 Roadmaps acceptance it serves

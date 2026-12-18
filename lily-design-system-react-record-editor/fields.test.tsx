@@ -401,5 +401,9 @@ describe("errors and extras", () => {
         act(() => box("When").focus());
         expect(box("When").max).toBe("2026-12-19");
         expect(box("Cymraeg").closest("label")!.lang).toBe("cy");
+        // WebKit sends a date's focus without focusin, which is all React's onFocus hears.
+        today = "2026-12-20";
+        box("When").dispatchEvent(new FocusEvent("focus"));
+        expect(box("When").max).toBe("2026-12-20");
     });
 });

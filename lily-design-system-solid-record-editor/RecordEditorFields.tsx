@@ -245,9 +245,12 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
     });
 
     // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
+    // Solid runs this after every change of the snapshot, so what started is compared: an error must not wipe what was typed.
     createEffect(
-        () => snap().start,
-        () => clearUnread(root, props.draft, idOf),
+        () => ({ draft: props.draft, start: snap().start }),
+        ({ draft, start }, before) => {
+            if (before?.draft !== draft || before.start !== start) clearUnread(root, draft, idOf);
+        },
     );
 
     // Each applies the pending update first, so a control's new error is in its description when focus reads it.

@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Tests: the React, Vue, Solid, Angular and Web Components record editors now run Svelte's browser tests, in Chromium, Firefox and WebKit (`pnpm run test:e2e:ports` in the Svelte record editor; tasks.md P86-T12). **Fixed**, both found by them: Solid wiped half a number when its error was shown, and in Safari React did not read a date's function attributes (a `max` of today) again on focus.
 - **Fixed (clinical safety), Blazor:** in a static server render, `InternationalPatientSummarySection` said none were known above a record list that held an entry, because the list told it only in `OnAfterRender`, which a static render never runs. The list tells it while rendering now. Added `EntryCount` to the seven record lists and the section, for entries written as plain `<li>` elements, which a list cannot see (HC-C17, tasks.md P86-T8).
 
 - Tests: the clinical state transitions table (HC-T1 to HC-T10) now runs in Angular too, `lily-design-system-angular-headless/components/clinical-transitions.spec.ts`, each step applied with `setInput` (a record list through a host whose signal holds the step and its entries); the four planted defects fail it as in the other five runtimes (tasks.md P50-T6).

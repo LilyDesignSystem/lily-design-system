@@ -4425,9 +4425,13 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       checked), without making the package depend on `svelte-headless`. It found a gap, now in all six: `required` on a
       field, with `requiredText` and `optionalText`. Left: Field itself in the other catalogs, with P86-T3.
 
-- [ ] P86-T12 Browser tests for the React, Vue, Solid, Angular and Web Components record editors, in three engines, as
+- [x] P86-T12 Browser tests for the React, Vue, Solid, Angular and Web Components record editors, in three engines, as
       Svelte's `e2e/` has (dialog, editor, group and kinds): modality, focus return and half-typed numbers are the parts
       jsdom cannot show.
+      Done 2026-12-18: one harness page per catalog, all driven by Svelte's own four specs (`pnpm run test:e2e:ports` in the
+      Svelte record editor; 225 tests). They found two faults, fixed with unit tests: Solid wiped half a number when its
+      error was shown, and in React with WebKit a date's function attributes were not read again on focus, because WebKit
+      sends no `focusin` for a date control. Run by hand: no helper package's `e2e/` runs in CI yet, Svelte's included.
 
 - [ ] P86-T11 Localisation contract (Roadmaps review, 2026-12-15), keeping Lily free of any translation engine: (A) an
       optional `LocaleProvider` that gives components the consumer's `locale` and messages through context, with a

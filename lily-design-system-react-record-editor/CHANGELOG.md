@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** in Safari, an attribute given as a function (a date's `max`) is read again when a date or time control takes focus (tasks.md P86-T12).
 - **Fixed:** the dialog opens on a radio group's checked radio, passes over hidden inputs and enters a closed section at its summary, and a body that overflows is a named tab stop, so the keyboard can scroll it, as in Svelte (tasks.md P86-T6).
 - **Added:** `required: true` on a field, with `requiredText` and `optionalText` on the editor, puts your "(required)" or "(optional)" after the label, as the headless `Field` does, and `data-required` on the field (tasks.md P86-T10).
 - **Added:** what the Svelte editor already had (tasks.md P86-T6): `RecordEditorFields` for your own form, `sections`, `group` fields, a whole-editor `readOnly`, `renderErrorSummary`, `renderAdjacent`, `renderCounter`, `errorPrefix`, `confirm(intent)`, `fieldId`, an option's `lang`, and attributes given as functions.

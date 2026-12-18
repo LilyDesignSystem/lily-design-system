@@ -27,7 +27,8 @@
     "test:watch": "vitest",
     "check": "svelte-check",
     "prepublishOnly": "npm run build",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:ports": "playwright test --config playwright.ports.config.ts"
   },
   "peerDependencies": {
     "svelte": "^5.29.0"

@@ -18,12 +18,18 @@ test("Enter while busy confirms nothing; Enter when idle confirms", async ({ pag
     );
     const title = page.getByRole("textbox", { name: "Title" });
     await title.focus();
-    await title.press("End");
+    // Not the End key, which does not move the caret in Firefox or WebKit on a Mac.
+    await title.evaluate((input: HTMLInputElement) =>
+        input.setSelectionRange(input.value.length, input.value.length),
+    );
     await page.keyboard.type(" plan");
     await page.keyboard.press("Enter");
     await expect(page.locator("#log")).toHaveText("");
     await page.locator("#busy").focus();
     await page.keyboard.press("Enter");
+    await expect(page.getByRole("form", { name: "Roadmap details" })).not.toHaveAttribute(
+        "aria-busy",
+    );
     await title.focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#log")).toHaveText('done:{"title":"Records plan"}');
