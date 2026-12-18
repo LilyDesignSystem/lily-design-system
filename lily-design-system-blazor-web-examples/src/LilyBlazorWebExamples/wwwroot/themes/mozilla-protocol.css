@@ -297,6 +297,7 @@
         :is([class$="-picker-button"], [class*="-picker-button "]),
         .button,
         .input,
+        .date-field > input,
         .select,
         .option,
         .menu-item,
@@ -335,7 +336,8 @@
     /* Baseline visual treatment for every textual input. */
     :where(:is(
         :is([class$="-input"], [class*="-input "]):not(:is([class$="-with-mask-input"], [class*="-with-mask-input "])):not([type="hidden"]),
-        .input
+        .input,
+        .date-field > input
     ):not([hidden])) {
         appearance: none; /* drop UA native chrome (Safari especially) */
         display: inline-block;
@@ -361,15 +363,15 @@
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
     @media (hover: hover) {
-        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled):not([aria-disabled="true"]) {
+        :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input):hover:not(:disabled):not([aria-disabled="true"]) {
             border-color: var(--color-primary);
         }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
        the control reads as inactive without losing its layout footprint. */
-    :where(:is([class$="-input"], [class*="-input "]), .input, .select):disabled,
-    :where(:is([class$="-input"], [class*="-input "]), .input, .select)[aria-disabled="true"] {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select):disabled,
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select)[aria-disabled="true"] {
         color: var(--lily-text-muted);
         background-color: var(--lily-surface-alt);
         cursor: not-allowed;
@@ -380,15 +382,15 @@
        state that matches only after the user has interacted, so a required
        field is not styled invalid on load. Pairing a colour change with the
        ARIA state keeps WCAG 1.4.1 (no colour-only meaning) honest. */
-    :where(:is([class$="-input"], [class*="-input "]), .input, .select)[aria-invalid="true"],
-    :where(:is([class$="-input"], [class*="-input "]), .input, .select):user-invalid {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select)[aria-invalid="true"],
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select):user-invalid {
         border-color: var(--color-error);
     }
 
     /* Placeholder — match the muted text token. `opacity: 1` overrides Firefox's
        legacy default placeholder opacity, which would otherwise compound on
        our already-muted colour. */
-    :where(:is([class$="-input"], [class*="-input "]), .input)::placeholder {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input)::placeholder {
         color: var(--lily-text-muted);
         opacity: 1;
     }
@@ -6266,6 +6268,43 @@
     gap: var(--lily-space-sm);
     align-items: end;
     max-inline-size: 100%;
+}
+
+/* A date in parts: each label above its box, the boxes in one row, then the hint and the error across the whole width. */
+:where(fieldset.date-field) {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--lily-space-xs) var(--lily-space-md);
+    min-inline-size: 0;
+}
+
+:where(fieldset.date-field > label) {
+    align-self: end;
+}
+
+/* As wide as two digits and the box's own padding; the year, four. */
+:where(.date-field > input) {
+    inline-size: calc(2ch + 2.5rem);
+    max-inline-size: 100%;
+}
+
+:where(.date-field > .date-field-year) {
+    inline-size: calc(4ch + 2.5rem);
+}
+
+:where(fieldset.date-field > p) {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+:where(fieldset.date-field > p[role="alert"]) {
+    grid-row: 4;
+    color: var(--lily-error-text);
+    font-weight: 600;
 }
 
 :where(.repeatable-fieldset) {
