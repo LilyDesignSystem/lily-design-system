@@ -4313,9 +4313,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `browser-tests/overlays.browser.ts` records the gap and fails when WebKit changes.
       Done 2026-12-16 (4302af1fed): every modal below the top one is `inert`, its own value restored when the top closes;
       top-modal-tab.browser.ts and the overlays test pass in WebKit.
-- [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
+- [x] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.
+      Done 2026-12-18 with no new code: a function binding on `open` answers every request to close, so the app keeps the dialog
+      open, and so modal, until its animation ends. Recipe "A dialog that leaves with motion" in docs/patterns/motion, held by
+      `browser-tests/dialog-leaves-with-motion.browser.ts` in four browser projects (each guard bite-checked): one delete for a
+      double click, nothing behind reachable, focus to the heading when the opener is gone, and no wait with reduced motion.
 - [x] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
       and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
       catalogs.

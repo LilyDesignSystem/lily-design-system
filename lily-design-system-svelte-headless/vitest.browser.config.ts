@@ -38,7 +38,11 @@ const mouseWheel: BrowserCommand<[deltaX: number, deltaY: number]> = async (
 };
 
 // Emulate print media (or put the screen back with null), so a test can read the themes' @media print rules (tasks.md P96-T56).
-type Emulated = { media?: "print" | "screen" | null; forcedColors?: "active" | "none" | null };
+type Emulated = {
+    media?: "print" | "screen" | null;
+    forcedColors?: "active" | "none" | null;
+    reducedMotion?: "reduce" | "no-preference" | null;
+};
 const emulateMedia: BrowserCommand<[options: Emulated]> = async (context, options) => {
     if (context.provider.name !== "playwright") throw new Error("emulateMedia needs Playwright");
     await (

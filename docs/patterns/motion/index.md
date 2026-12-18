@@ -3,8 +3,8 @@
 How to animate Lily components in your own CSS without costing anyone access. Lily's headless components never move on their
 own ([AGENTS/accessibility.md](../../../AGENTS/accessibility.md)); motion is a choice your stylesheet makes, so these recipes are
 CSS and a few lines of script, not components. Each one names the WCAG criteria it keeps, and each has a
-`prefers-reduced-motion` fallback. The SvelteKit examples app shows all five at `/motion-recipes`, checked by
-`e2e/motion-recipes.spec.ts` with reduced motion emulated. Source: [spec/lessons/magicui](../../../spec/lessons/magicui/index.md).
+`prefers-reduced-motion` fallback. The SvelteKit examples app shows them at `/motion-recipes`, checked by
+`e2e/motion-recipes.spec.ts` with reduced motion emulated, except the leaving dialog, which the Svelte package tests. Source: [spec/lessons/magicui](../../../spec/lessons/magicui/index.md).
 
 ## Rules every recipe follows
 
@@ -189,6 +189,70 @@ made invisible or faded first, so a reader, a search engine and a keyboard user 
   without CSS or under reduced motion the content is simply there.
 - A focused element inside is shown at once (`:focus-within`), so keyboard focus is never on something still moving (WCAG 2.4.7).
 - No script, no IntersectionObserver class that a failed script would leave hidden. Keeps: 1.3.1, 1.4.3, 2.3.3, 2.4.7.
+
+## A dialog that leaves with motion
+
+The themes fade a dialog in and close it at once, so a closed dialog never lingers over the page. If you want it to move as it
+leaves, keep it **open** until the motion has ended. Then it is still modal: the page behind stays inert, and the second half of a
+double click cannot land on a button behind it. Send every way of closing through one function:
+
+```svelte
+<script lang="ts">
+  let open = $state(false);
+  let leaving = $state(false);
+  let content: HTMLElement | undefined = $state();
+
+  async function leave() {
+    if (leaving) return;
+    leaving = true;
+    await new Promise(requestAnimationFrame); // now the class, and so the animation, is there
+    const dialog = content?.closest("dialog");
+    await Promise.allSettled((dialog?.getAnimations() ?? []).map((a) => a.finished));
+    leaving = false;
+    open = false;
+  }
+
+  function remove() {
+    if (leaving) return; // a second press while it leaves
+    deleteThePerson();
+    leave();
+  }
+</script>
+
+<Dialog
+  label="Delete this person?"
+  class={leaving ? "leaving" : ""}
+  returnFocus={() => (deleted ? heading : undefined)}
+  bind:open={() => open, (value) => (value ? (open = true) : leave())}
+>
+  <div bind:this={content}>…</div>
+</Dialog>
+```
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  dialog.leaving {
+    animation: leave 200ms ease-in forwards;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+```
+
+- The function binding is what catches Escape and the backdrop: the dialog asks to close, and `leave` answers.
+- `getAnimations()` without `subtree` waits for the dialog's own motion only. A spinner inside never ends, and must not hold it open.
+- Guard the action as well as the close. The button is still there while the dialog leaves, so a double click would act twice.
+- If the action removes the element that opened the dialog, `returnFocus` names where focus goes. It is a function, so it is read
+  when the dialog closes, against the page as it is then.
+- With reduced motion there is no animation to wait for, and the dialog closes at once. Keep it under about 300ms otherwise: the
+  person is waiting for the page.
+- The same `leave` works for `Drawer`, which has no `returnFocus`: move focus yourself if its opener may be gone. Do not delay a `TimeoutDialog` or anything that signs a person out. Keeps: 2.1.2, 2.3.3,
+  2.4.3.
+- Checked in Chromium, Firefox and WebKit by `browser-tests/dialog-leaves-with-motion.browser.ts` in the Svelte package.
 
 ## Theme change transition
 
