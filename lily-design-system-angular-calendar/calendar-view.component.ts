@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from "@angular/common";
 import {
-    AfterViewInit,
+    AfterViewChecked,
     ChangeDetectionStrategy,
     ChangeDetectorRef,
     Injector,
@@ -146,6 +146,10 @@ export type CalendarViewLabels = {
     weekNumber?: (week: number) => string;
     /** Announced as a range is extended with Shift+arrows or confirmed. */
     rangeAnnouncement?: (start: string, end: string) => string;
+    /** `selectionMode="range"`: announced when the first end is chosen, to say so and what to do next: (that date). */
+    rangeStartAnnouncement?: (date: string) => string;
+    /** Announced when `isRangeAllowed` refuses a range: (its start, its end). */
+    rangeRefused?: (start: string, end: string) => string;
     /** Announced after an event is moved to another day. */
     eventMoveAnnouncement?: (calendarEvent: CalendarEvent, toDate: string) => string;
     /** Visible title of the shown period, rendered between the previous and next buttons. Gates the title. */
@@ -437,7 +441,7 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
               class="calendar-view-agenda-day"
               [attr.data-date]="d"
               [attr.data-today]="isToday(d) ? '' : null"
-              [attr.data-weekend]="weekendDays()?.includes(weekdayOfDate(d)) ? '' : null"
+              [attr.data-weekend]="isWeekend(weekdayOfDate(d)) ? '' : null"
               [attr.data-range]="rangeKinds(d)"
               [attr.aria-current]="isToday(d) ? 'date' : null"
             >
@@ -527,7 +531,7 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
               <th lily-calendar-table-th scope="col" data-week-number-header>{{ labels().weekNumberHeader ?? "" }}</th>
             }
             @for (weekday of weekdays(); track $index) {
-              <th lily-calendar-table-th scope="col" [attr.data-weekend]="weekendDays()?.includes(weekday) ? '' : null">
+              <th lily-calendar-table-th scope="col" [attr.data-weekend]="isWeekend(weekday) ? '' : null">
                 @if (labels().weekdayAbbr; as abbr) {
                   <abbr [attr.title]="labels().weekday?.(weekday) ?? abbr(weekday)">{{ abbr(weekday) }}</abbr>
                 } @else if (labels().weekday; as full) {
@@ -556,16 +560,18 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
                   lily-calendar-table-td
                   role="gridcell"
                   [attr.tabindex]="d === effectiveCursor() ? 0 : -1"
-                  [attr.aria-selected]="d === effectiveCursor() ? 'true' : null"
+                  [attr.aria-selected]="isPicked(d) || inSelectedRange(d) ? 'true' : multiselectable() ? 'false' : null"
                   [attr.aria-current]="isToday(d) ? 'date' : null"
                   [attr.data-date]="d"
                   [attr.data-outside-period]="outside ? '' : null"
-                  [attr.data-weekend]="weekendDays()?.includes(weekdayOfDate(d)) ? '' : null"
+                  [attr.data-weekend]="isWeekend(weekdayOfDate(d)) ? '' : null"
                   [attr.data-selected]="isPicked(d) ? '' : null"
                   [attr.data-disabled]="disabled ? '' : null"
                   [attr.data-in-range]="inSelectedRange(d) ? '' : null"
-                  [attr.data-range-start]="selectedRange()?.start === d ? '' : null"
-                  [attr.data-range-end]="selectedRange()?.end === d ? '' : null"
+                  [attr.data-range-start]="shownRange()?.start === d ? '' : null"
+                  [attr.data-range-end]="shownRange()?.end === d ? '' : null"
+                  [attr.data-range-preview]="rangeFrom() !== null && inSelectedRange(d) ? '' : null"
+                  (mouseenter)="onDayEnter(d)"
                   [attr.data-range]="rangeKinds(d)"
                   [attr.aria-disabled]="disabled ? 'true' : null"
                   [attr.aria-label]="dayName(d, outside)"
@@ -632,7 +638,7 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
     </ng-template>
   `,
 })
-export class CalendarView implements AfterViewInit {
+export class CalendarView implements AfterViewChecked {
     /** Accessible name for the calendar, passed through to CalendarTable. */
     readonly label = input.required<string>();
     /** Which period is shown. Two-way bindable: `[(view)]`. */
@@ -671,10 +677,14 @@ export class CalendarView implements AfterViewInit {
     readonly moveEvents = input<boolean>(false);
     /** Month view: leave days outside the shown month empty (the cell keeps `data-outside-period`). */
     readonly hideOutsideDays = input<boolean>(false);
-    /** Weekday numbers (0 = Sunday … 6 = Saturday) that are the weekend; those cells get `data-weekend`. */
+    /** Weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 and `Intl` numbers work) that are the weekend; those cells get `data-weekend`. */
     readonly weekendDays = input<number[] | undefined>(undefined);
-    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. */
-    readonly selectionMode = input<"single" | "multiple">("single");
+    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. `"range"`: the first press chooses one end and the second the other, in either order, by touch, mouse or keyboard, with no Shift; the days between are previewed, and Escape drops the first end. */
+    readonly selectionMode = input<"single" | "multiple" | "range">("single");
+    /** Refuse a range, for example one that crosses a closed day: return `false` and `labels.rangeRefused` is announced. */
+    readonly isRangeAllowed = input<((start: string, end: string) => boolean) | undefined>(
+        undefined,
+    );
     /** The picked days in `"multiple"` mode. Two-way bindable. */
     readonly selectedDates = model<string[]>([]);
     /** ISO date marking "today"; never computed internally (stays SSR-safe). */
@@ -713,7 +723,7 @@ export class CalendarView implements AfterViewInit {
     readonly dayClick = output<string>();
     /** Fires when an event button is activated. */
     readonly eventClick = output<CalendarEvent>();
-    /** Fires when a range is confirmed: Enter on an extended range, or Shift+click. */
+    /** Fires when a range is confirmed: the second press in `"range"` mode, Enter on an extended range, or Shift+click. */
     readonly rangeSelect = output<CalendarRangeSelectEvent>();
     /** Fires when an event is moved to another day (drag-and-drop or Alt+arrow keys). Needs `[moveEvents]="true"`. */
     readonly eventMove = output<CalendarEventMoveEvent>();
@@ -837,12 +847,15 @@ export class CalendarView implements AfterViewInit {
     /**
      * Angular's headless `CalendarTable` does not set `role="grid"` on its
      * rendered `<table>` (the same gap `kanban-board` and `gantt-chart` patch),
-     * so the WAI-ARIA APG Grid role is applied here, once, after the view renders.
+     * so the WAI-ARIA APG Grid role is applied here after the view renders, with
+     * whether more than one day can be chosen, which can change.
      */
-    ngAfterViewInit(): void {
-        this.rootRef()
-            .nativeElement.querySelector("table.calendar-table")
-            ?.setAttribute("role", "grid");
+    ngAfterViewChecked(): void {
+        const table = this.rootRef().nativeElement.querySelector("table.calendar-table");
+        if (!table) return;
+        table.setAttribute("role", "grid");
+        if (this.multiselectable()) table.setAttribute("aria-multiselectable", "true");
+        else table.removeAttribute("aria-multiselectable");
     }
 
     protected dayNumber(d: string): number | undefined {
@@ -871,7 +884,12 @@ export class CalendarView implements AfterViewInit {
     protected isPicked(d: string): boolean {
         return this.selectionMode() === "multiple"
             ? this.selectedDateSet().has(d)
-            : this.selectedDate() === d;
+            : this.selectionMode() === "single" && this.selectedDate() === d;
+    }
+
+    /** Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601 and Intl's Sunday) is the same day as 0. */
+    protected isWeekend(weekday: number): boolean {
+        return this.weekendDays()?.some((day) => day % 7 === weekday) ?? false;
     }
 
     // ---------------------------------------------------------------
@@ -1248,6 +1266,53 @@ export class CalendarView implements AfterViewInit {
         "PageDown",
     ]);
 
+    // selectionMode="range": the end chosen first, while the second is awaited, and the day under the pointer.
+    // `selectedRange` changes only when the range is complete, so Escape leaves the earlier one in place.
+    protected readonly rangeFrom = signal<string | null>(null);
+    private readonly hoveredDay = signal<string | null>(null);
+    protected readonly shownRange = computed((): SelectedRange | undefined => {
+        const from = this.rangeFrom();
+        return from === null
+            ? this.selectedRange()
+            : this.inOrder(from, this.hoveredDay() ?? this.effectiveCursor());
+    });
+    /** Whether more than one day can be chosen: a set, or a range made with Shift. */
+    protected readonly multiselectable = computed(
+        () => this.selectionMode() !== "single" || !!this.shownRange(),
+    );
+
+    private inOrder(a: string, b: string): SelectedRange {
+        return a <= b ? { start: a, end: b } : { start: b, end: a };
+    }
+
+    protected onDayEnter(d: string): void {
+        if (this.rangeFrom() !== null) this.hoveredDay.set(d);
+    }
+
+    /** Whether the consumer accepts the range; a refusal is announced. */
+    private rangeAllowed(range: SelectedRange): boolean {
+        if (this.isRangeAllowed()?.(range.start, range.end) ?? true) return true;
+        const message = this.labels().rangeRefused?.(range.start, range.end);
+        if (message) this.statusMessage.set(message);
+        return false;
+    }
+
+    private pickRangeEnd(d: string): void {
+        const from = this.rangeFrom();
+        this.hoveredDay.set(null);
+        if (from === null) {
+            this.rangeFrom.set(d);
+            const message = this.labels().rangeStartAnnouncement?.(d);
+            if (message) this.statusMessage.set(message);
+            return;
+        }
+        const range = this.inOrder(from, d);
+        if (!this.rangeAllowed(range)) return;
+        this.rangeFrom.set(null);
+        this.setRange(range.start, range.end);
+        this.confirmRange(range);
+    }
+
     private setRange(a: string, b: string): void {
         const [start, end] = a <= b ? [a, b] : [b, a];
         this.selectedRange.set({ start, end });
@@ -1255,15 +1320,13 @@ export class CalendarView implements AfterViewInit {
         if (message) this.statusMessage.set(message);
     }
 
-    private confirmRange(): void {
-        const range = this.selectedRange();
-        if (!range) return;
+    private confirmRange(range: SelectedRange): void {
         this.rangeAnchor = null;
         this.rangeSelect.emit({ start: range.start, end: range.end });
     }
 
     protected inSelectedRange(d: string): boolean {
-        const r = this.selectedRange();
+        const r = this.shownRange();
         return !!r && d >= r.start && d <= r.end;
     }
 
@@ -1291,7 +1354,9 @@ export class CalendarView implements AfterViewInit {
 
     private pick(d: string): void {
         if (this.isDisabledDay(d)) return;
-        if (this.selectionMode() === "multiple") {
+        if (this.selectionMode() === "range") {
+            this.pickRangeEnd(d);
+        } else if (this.selectionMode() === "multiple") {
             const current = this.selectedDates();
             this.selectedDates.set(
                 current.includes(d) ? current.filter((x) => x !== d) : [...current, d].sort(),
@@ -1485,7 +1550,10 @@ export class CalendarView implements AfterViewInit {
         const cursor = this.effectiveCursor();
         const offset =
             this.shownView() === "day" ? 0 : (weekdayOf(cursor) - this.firstDay() + 7) % 7;
-        const extending = event.shiftKey && CalendarView.MOVE_KEYS.has(event.key);
+        if (CalendarView.MOVE_KEYS.has(event.key)) this.hoveredDay.set(null);
+        // Between the two presses of "range" mode every move previews the range, so Shift adds nothing.
+        const extending =
+            event.shiftKey && this.rangeFrom() === null && CalendarView.MOVE_KEYS.has(event.key);
         if (extending && this.rangeAnchor === null) {
             this.rangeAnchor =
                 this.selectedDate() && !this.selectedRange() ? this.selectedDate()! : cursor;
@@ -1525,13 +1593,20 @@ export class CalendarView implements AfterViewInit {
                 this.pageCursor(1);
                 break;
             case "Enter":
-            case " ":
+            case " ": {
                 event.preventDefault();
-                if (this.rangeAnchor !== null && this.selectedRange()) this.confirmRange();
-                else this.pick(cursor);
+                const extended = this.rangeAnchor === null ? undefined : this.selectedRange();
+                if (extended) {
+                    if (this.rangeAllowed(extended)) this.confirmRange(extended);
+                } else this.pick(cursor);
                 break;
+            }
             case "Escape":
-                if (this.selectedRange() || this.rangeAnchor !== null) {
+                if (this.rangeFrom() !== null) {
+                    event.preventDefault();
+                    this.rangeFrom.set(null);
+                    this.hoveredDay.set(null);
+                } else if (this.selectedRange() || this.rangeAnchor !== null) {
                     event.preventDefault();
                     this.rangeAnchor = null;
                     this.selectedRange.set(undefined);
@@ -1552,15 +1627,17 @@ export class CalendarView implements AfterViewInit {
     }
 
     protected onDayCellClick(d: string, event: MouseEvent): void {
-        if (event.shiftKey && !this.isDisabledDay(d)) {
+        if (event.shiftKey && this.rangeFrom() === null && !this.isDisabledDay(d)) {
             // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
             const from =
                 this.selectedDate() && !this.selectedRange()
                     ? this.selectedDate()!
                     : this.effectiveCursor();
-            this.setRange(from, d);
+            const range = this.inOrder(from, d);
             this.cursor.set(d);
-            this.confirmRange();
+            if (!this.rangeAllowed(range)) return;
+            this.setRange(range.start, range.end);
+            this.confirmRange(range);
             return;
         }
         this.cursor.set(d);

@@ -1026,3 +1026,123 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
         }
     });
 });
+
+// aria-selected says what is chosen, and a range takes two presses (tasks.md P97-T3, T4, T8; the numbers are the Svelte calendar's).
+describe("CalendarView — what is selected, and a range in two presses", () => {
+    const month = { view: "month", labels: LABELS };
+    const grid = (f: ComponentFixture<unknown>) => q(f, "table.calendar-table")[0];
+    const dates = (f: ComponentFixture<unknown>, sel: string) =>
+        q(f, sel).map((c) => (c as HTMLElement).dataset["date"]);
+    const selected = (f: ComponentFixture<unknown>) => dates(f, 'td[aria-selected="true"]');
+    const inRange = (f: ComponentFixture<unknown>) => dates(f, "[data-in-range]");
+    const status = (f: ComponentFixture<unknown>) =>
+        q(f, ".calendar-view-status")[0]?.textContent?.trim();
+    const ranged = (inputs: Record<string, unknown> = {}) => {
+        const f = mount({
+            view: "month",
+            selectionMode: "range",
+            labels: {
+                ...LABELS,
+                rangeStartAnnouncement: (date: string) => `from ${date}, choose the last day`,
+                rangeAnnouncement: (start: string, end: string) => `${start} to ${end}`,
+                rangeRefused: (start: string, end: string) => `not ${start} to ${end}`,
+            },
+            ...inputs,
+        });
+        const chosen: CalendarRangeSelectEvent[] = [];
+        f.componentInstance.rangeSelect.subscribe((e) => chosen.push(e));
+        return { f, chosen };
+    };
+
+    test("§8.153 single: only the picked day is selected, wherever the cursor goes; none before a pick", () => {
+        const f = mount(month);
+        expect(selected(f)).toEqual([]);
+        expect(tabbable(f)).toHaveLength(1);
+        expect(grid(f).hasAttribute("aria-multiselectable")).toBe(false);
+        click(f, cellFor(f, "2026-01-07")!);
+        press(f, tabbable(f)[0], "ArrowRight");
+        expect(dates(f, 'td[tabindex="0"]')).toEqual(["2026-01-08"]);
+        expect(selected(f)).toEqual(["2026-01-07"]);
+        expect(cellFor(f, "2026-01-08")!.hasAttribute("aria-selected")).toBe(false);
+    });
+
+    test("§8.154 multiple: every picked day is selected, the rest say they are not, and the grid is multiselectable", () => {
+        const f = mount({ ...month, selectionMode: "multiple" });
+        expect(grid(f).getAttribute("aria-multiselectable")).toBe("true");
+        for (const date of ["2026-01-08", "2026-01-06", "2026-01-10", "2026-01-10"])
+            click(f, cellFor(f, date)!);
+        expect(selected(f)).toEqual(["2026-01-06", "2026-01-08"]);
+        expect(dates(f, 'td[tabindex="0"]')).toEqual(["2026-01-10"]);
+        expect(cellFor(f, "2026-01-10")!.getAttribute("aria-selected")).toBe("false");
+    });
+
+    test("§8.155 a range made with Shift in single mode is selected too", () => {
+        const f = mount(month);
+        press(f, tabbable(f)[0], "ArrowRight", { shiftKey: true });
+        press(f, tabbable(f)[0], "ArrowRight", { shiftKey: true });
+        expect(selected(f)).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        expect(grid(f).getAttribute("aria-multiselectable")).toBe("true");
+    });
+
+    test("§8.149 two clicks without Shift choose a range, in either order, previewed between", () => {
+        const { f, chosen } = ranged();
+        click(f, cellFor(f, "2026-01-15")!);
+        expect(chosen).toEqual([]);
+        expect(status(f)).toBe("from 2026-01-15, choose the last day");
+        cellFor(f, "2026-01-13")!.dispatchEvent(new MouseEvent("mouseenter"));
+        f.detectChanges();
+        expect(inRange(f)).toEqual(["2026-01-13", "2026-01-14", "2026-01-15"]);
+        expect(cellFor(f, "2026-01-14")!.hasAttribute("data-range-preview")).toBe(true);
+        click(f, cellFor(f, "2026-01-12")!);
+        expect(chosen).toEqual([{ start: "2026-01-12", end: "2026-01-15" }]);
+        expect(status(f)).toBe("2026-01-12 to 2026-01-15");
+        expect(selected(f)).toHaveLength(4);
+        expect(cellFor(f, "2026-01-16")!.getAttribute("aria-selected")).toBe("false");
+        expect(q(f, "[data-range-preview]")).toEqual([]);
+        expect(tabbable(f)).toHaveLength(1);
+    });
+
+    test("§8.150 the keyboard does the same: Enter, move, Enter; Escape drops the first end and keeps the earlier range", () => {
+        const { f, chosen } = ranged({
+            selectedRange: { start: "2026-01-20", end: "2026-01-21" },
+        });
+        const key = (k: string) => press(f, tabbable(f)[0], k);
+        key("Enter");
+        key("ArrowRight");
+        key("ArrowRight");
+        expect(inRange(f)).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        key("Escape");
+        expect(inRange(f)).toEqual(["2026-01-20", "2026-01-21"]);
+        expect(chosen).toEqual([]);
+        key("Enter");
+        key("ArrowDown");
+        key(" ");
+        expect(chosen).toEqual([{ start: "2026-01-08", end: "2026-01-15" }]);
+    });
+
+    test("§8.151 a refused range is announced and the first end stays chosen; a disabled day is never an end", () => {
+        const { f, chosen } = ranged({
+            isDisabled: (d: string) => d === "2026-01-14",
+            isRangeAllowed: (start: string, end: string) =>
+                !(start < "2026-01-14" && end > "2026-01-14"),
+        });
+        click(f, cellFor(f, "2026-01-14")!);
+        expect(inRange(f)).toEqual([]);
+        click(f, cellFor(f, "2026-01-12")!);
+        click(f, cellFor(f, "2026-01-16")!);
+        expect(status(f)).toBe("not 2026-01-12 to 2026-01-16");
+        expect(chosen).toEqual([]);
+        click(f, cellFor(f, "2026-01-13")!);
+        expect(chosen).toEqual([{ start: "2026-01-12", end: "2026-01-13" }]);
+    });
+
+    test("§8.152 weekendDays takes 7 for Sunday, as Intl's week information does", () => {
+        const { f } = ranged({ weekendDays: [6, 7] });
+        const weekend = (d: string) => cellFor(f, d)!.hasAttribute("data-weekend");
+        expect(["2026-01-10", "2026-01-11", "2026-01-12"].map(weekend)).toEqual([
+            true,
+            true,
+            false,
+        ]);
+    });
+});
