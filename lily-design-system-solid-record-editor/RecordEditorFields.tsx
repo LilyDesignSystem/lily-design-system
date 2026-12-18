@@ -413,6 +413,7 @@ export function RecordEditorFields<K extends string>(props: RecordEditorFieldsPr
                     type="checkbox"
                     {...common()}
                     checked={value() === "true"}
+                    defaultChecked={value() === "true"}
                     onChange={(event) =>
                         props.draft.change(field.key, event.currentTarget.checked ? "true" : "")
                     }

@@ -616,11 +616,12 @@ Output `closeRequested`: `"escape" | "close"`. The caller sets `open` to false t
 
 ## Keyboard
 
-| Where        | Key      | Action                                                                  |
-| ------------ | -------- | ----------------------------------------------------------------------- |
-| A text field | `Enter`  | Done (native form submission).                                          |
-| The dialog   | `Escape` | Requests closing (`"escape"`), unless a nested widget handled it first. |
-| The dialog   | `Tab`    | Stays inside: the page behind is inert.                                 |
+| Where        | Key      | Action                                                                                            |
+| ------------ | -------- | ------------------------------------------------------------------------------------------------- |
+| A text field | `Enter`  | Done (native form submission).                                                                    |
+| The dialog   | `Escape` | Requests closing (`"escape"`), unless a nested widget handled it first.                           |
+| The dialog   | `Tab`    | Stays inside: the page behind is inert.                                                           |
+| The body     | `Tab`    | A body that overflows is a tab stop (a region named by the heading), so the arrow keys scroll it. |
 
 ## Angular notes
 

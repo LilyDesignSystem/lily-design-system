@@ -21,14 +21,17 @@
  *
  * Event: `requestclose` (bubbling CustomEvent, detail { reason: "escape" | "close" }). Remove `open` to close.
  *
+ * Focus: on open, the element with autofocus, else the body's first control (a radio group's checked radio). A
+ * body that overflows is itself a tab stop, role="region" named by the heading, with data-scrollable.
+ *
  * Native platform: a real <dialog> with showModal(), so the page behind is inert and Tab stays inside. Outside
  * clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
  * dialog from seeing it.
  */
 
+import { firstField, watchScrollingBody } from "./dialog-body.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
-const FOCUSABLE =
-    ".record-editor-dialog-body :is(input, textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])";
 
 let counter = 0;
 
@@ -50,6 +53,7 @@ export class RecordEditorDialog extends HTMLElement {
     private _closeIcon: Node | null = null;
     private _actions: Node | null = null;
     private previous: HTMLElement | null = null;
+    private stopWatching = () => {};
 
     get open(): boolean {
         return this.hasAttribute("open");
@@ -106,6 +110,7 @@ export class RecordEditorDialog extends HTMLElement {
 
     disconnectedCallback(): void {
         if (this.dialog?.open) this.dialog.close();
+        this.stopWatching();
     }
 
     attributeChangedCallback(name: string): void {
@@ -225,12 +230,11 @@ export class RecordEditorDialog extends HTMLElement {
             dialog.showModal();
             // The first field of the body, not the close button: the person opened the editor to type. An element
             // with autofocus wins, as it does natively.
-            (
-                dialog.querySelector<HTMLElement>("[autofocus]") ??
-                dialog.querySelector<HTMLElement>(FOCUSABLE)
-            )?.focus();
+            firstField(dialog)?.focus();
+            this.stopWatching = watchScrollingBody(this.bodyElement!, `${this.uid}-heading`);
         } else if (!this.open && dialog.open) {
             dialog.close();
+            this.stopWatching();
             const target = this.previous?.isConnected ? this.previous : this.returnFocus?.();
             this.previous = null;
             target?.focus();

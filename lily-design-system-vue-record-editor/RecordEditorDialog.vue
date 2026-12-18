@@ -22,11 +22,15 @@
 // Slots: default (REQUIRED, the body), actions (a footer), close-icon (replaces the bundled icon).
 // Attributes (class, id, data-*) fall through onto the <dialog>.
 //
+// Focus: on open, the element with autofocus, else the body's first control (a radio group's checked radio). A
+// body that overflows is itself a tab stop, role="region" named by the heading, with data-scrollable.
+//
 // Native platform: a real <dialog> with showModal(), so the page behind is inert and Tab stays inside. Outside
 // clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
 // dialog from seeing it.
 
-import { nextTick, onMounted, ref, useId, watch } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { firstField, watchScrollingBody } from "./dialog-body";
 
 const props = withDefaults(
     defineProps<{
@@ -63,6 +67,8 @@ defineSlots<{
 const uid = useId();
 const dialog = ref<HTMLDialogElement>();
 let previous: HTMLElement | null = null;
+let stopWatching = () => {};
+onBeforeUnmount(() => stopWatching());
 
 function sync() {
     const element = dialog.value;
@@ -78,6 +84,7 @@ function sync() {
         void focusInitial();
     } else if (!props.open && element.open) {
         element.close();
+        stopWatching();
         const target = previous?.isConnected ? previous : props.returnFocus?.();
         previous = null;
         target?.focus();
@@ -90,12 +97,12 @@ watch(() => props.open, sync);
 // autofocus wins, as it does natively.
 async function focusInitial() {
     await nextTick();
-    const target =
-        dialog.value?.querySelector<HTMLElement>("[autofocus]") ??
-        dialog.value?.querySelector<HTMLElement>(
-            ".record-editor-dialog-body :is(input, textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])",
-        );
-    target?.focus();
+    // Closed, or gone, before the body was drawn.
+    if (!dialog.value?.open) return;
+    const body = dialog.value.querySelector<HTMLElement>(".record-editor-dialog-body")!;
+    stopWatching();
+    stopWatching = watchScrollingBody(body, `${uid}-heading`);
+    firstField(dialog.value)?.focus();
 }
 
 function request(reason: "escape" | "close") {

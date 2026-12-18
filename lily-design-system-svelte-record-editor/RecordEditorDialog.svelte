@@ -32,6 +32,7 @@
 
     import { tick, type Snippet } from "svelte";
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
+    import { firstField, watchScrollingBody } from "./dialog-body.js";
 
     let {
         open = $bindable(false),
@@ -130,56 +131,12 @@
         await tick();
         // Another modal opened above it in the meantime (a session warning): focus stays there (tasks.md P87-T14).
         if (!onTop(dialog)) return;
-        const body = dialog?.querySelector<HTMLElement>(".record-editor-dialog-body");
-        // In a closed <details> only its summary can take focus.
-        const shown = (element: HTMLElement) => {
-            const closed = element.closest("details:not([open])");
-            return !closed || (element.matches("summary") && element.parentElement === closed);
-        };
-        const first =
-            dialog?.querySelector<HTMLElement>("[autofocus]") ??
-            [
-                ...(body?.querySelectorAll<HTMLElement>(
-                    ":is(input:not([type='hidden']), textarea, select, button, summary, [tabindex]):not([disabled], [tabindex='-1'])",
-                ) ?? []),
-            ].find(shown);
-        // A radio group is entered at its checked radio, as Tab enters it (tasks.md P86-T6).
-        const checked =
-            first instanceof HTMLInputElement &&
-            first.type === "radio" &&
-            first.name &&
-            !first.checked
-                ? body?.querySelector<HTMLElement>(
-                      `input[type='radio'][name="${CSS.escape(first.name)}"]:checked:not([disabled])`,
-                  )
-                : null;
-        (checked ?? first)?.focus();
+        if (dialog) firstField(dialog)?.focus();
     }
 
-    // A body that scrolls is a tab stop while it overflows, a region named by the heading, so the keyboard can scroll
-    // it when nothing inside can take focus (WCAG 2.1.1; axe scrollable-region-focusable; tasks.md P86-T6). It is
-    // checked when the body or its content changes size; the observer goes with the dialog, rendered only while open.
+    // A body that scrolls is a tab stop while it overflows; the observer goes with the dialog, rendered only while open.
     function scrollable(node: HTMLElement) {
-        const check = () => {
-            const overflows =
-                node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth;
-            if (overflows) {
-                node.tabIndex = 0;
-                node.setAttribute("role", "region");
-                node.setAttribute("aria-labelledby", `${uid}-heading`);
-                node.dataset.scrollable = "";
-            } else {
-                node.removeAttribute("tabindex");
-                node.removeAttribute("role");
-                node.removeAttribute("aria-labelledby");
-                delete node.dataset.scrollable;
-            }
-        };
-        const observer = new ResizeObserver(check);
-        observer.observe(node);
-        for (const child of node.children) observer.observe(child);
-        check();
-        return { destroy: () => observer.disconnect() };
+        return { destroy: watchScrollingBody(node, `${uid}-heading`) };
     }
 
     function restoreFocus() {

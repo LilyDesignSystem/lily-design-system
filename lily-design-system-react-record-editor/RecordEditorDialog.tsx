@@ -22,6 +22,9 @@
 //   actions — ReactNode. A footer of actions outside the body.
 //   className, ...rest — onto the <dialog>.
 //
+// Focus: on open, the element with autofocus, else the body's first control (a radio group's checked radio). A
+// body that overflows is itself a tab stop, role="region" named by the heading, with data-scrollable.
+//
 // Native platform: a real <dialog> with showModal(), so the page behind is inert and Tab stays inside. Outside
 // clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
 // dialog from seeing it.
@@ -35,6 +38,7 @@ import {
     type ReactNode,
     type SyntheticEvent,
 } from "react";
+import { firstField, watchScrollingBody } from "./dialog-body";
 
 export type RecordEditorDialogProps = Omit<
     DialogHTMLAttributes<HTMLDialogElement>,
@@ -53,9 +57,6 @@ export type RecordEditorDialogProps = Omit<
     children: ReactNode;
     actions?: ReactNode;
 };
-
-const FOCUSABLE =
-    ".record-editor-dialog-body :is(input, textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])";
 
 export function RecordEditorDialog({
     open = false,
@@ -93,10 +94,7 @@ export function RecordEditorDialog({
             element.showModal();
             // The first field of the body, not the close button: the person opened the editor to type. An element
             // with autofocus wins, as it does natively.
-            const target =
-                element.querySelector<HTMLElement>("[autofocus]") ??
-                element.querySelector<HTMLElement>(FOCUSABLE);
-            target?.focus();
+            firstField(element)?.focus();
         } else if (!open && element.open) {
             element.close();
             const target = previous.current?.isConnected
@@ -106,6 +104,12 @@ export function RecordEditorDialog({
             target?.focus();
         }
     }, [open]);
+
+    const headingId = `${uid}-heading`;
+    useEffect(() => {
+        const body = dialog.current?.querySelector<HTMLElement>(".record-editor-dialog-body");
+        return open && body ? watchScrollingBody(body, headingId) : undefined;
+    }, [open, headingId]);
 
     function request(reason: "escape" | "close") {
         if (busy) return;

@@ -135,4 +135,18 @@ describe("numbers, times, checkboxes and contact details (tasks.md P86-T6)", () 
         flush();
         expect(written).toEqual([""]);
     });
+
+    test("a form reset leaves a box as ticked as the draft says", () => {
+        const draft = createRecordDraft(fields, toValues(fields, { agree: true }));
+        render(() => (
+            <RecordEditor
+                draft={draft}
+                label="Edit"
+                confirmLabel="Save"
+                cancelLabel="Cancel"
+            />
+        ));
+        document.querySelector("form")!.reset();
+        expect(byKey("agree").checked).toBe(true);
+    });
 });

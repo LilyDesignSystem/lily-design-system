@@ -23,6 +23,9 @@
 // Output: closeRequested — "escape" | "close". The caller sets open to false to close.
 // Content: the body.
 //
+// Focus: on open, the element with autofocus, else the body's first control (a radio group's checked radio). A
+// body that overflows is itself a tab stop, role="region" named by the heading, with data-scrollable.
+//
 // Native platform: a real <dialog> with showModal(), so the page behind is inert and Tab stays inside. Outside
 // clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
 // dialog from seeing it.
@@ -43,11 +46,9 @@ import {
     viewChild,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
+import { firstField, watchScrollingBody } from "./dialog-body";
 
 let counter = 0;
-
-const FOCUSABLE =
-    ".record-editor-dialog-body :is(input, textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])";
 
 @Component({
     selector: "lily-record-editor-dialog",
@@ -133,6 +134,12 @@ export class RecordEditorDialog {
     private previous: HTMLElement | null = null;
 
     constructor() {
+        effect((onCleanup) => {
+            const body = this.dialog().nativeElement.querySelector<HTMLElement>(
+                ".record-editor-dialog-body",
+            );
+            if (this.open() && body) onCleanup(watchScrollingBody(body, `${this.uid}-heading`));
+        });
         effect(() => {
             const open = this.open();
             const element = this.dialog().nativeElement;
@@ -147,14 +154,9 @@ export class RecordEditorDialog {
                     element.showModal();
                     // The first field of the body, not the close button: the person opened the editor to type. An
                     // element with autofocus wins, as it does natively. After the render, so the body is there.
-                    afterNextRender(
-                        () =>
-                            (
-                                element.querySelector<HTMLElement>("[autofocus]") ??
-                                element.querySelector<HTMLElement>(FOCUSABLE)
-                            )?.focus(),
-                        { injector: this.injector },
-                    );
+                    afterNextRender(() => firstField(element)?.focus(), {
+                        injector: this.injector,
+                    });
                 } else if (!open && element.open) {
                     element.close();
                     const target = this.previous?.isConnected

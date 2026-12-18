@@ -4381,7 +4381,7 @@ P1, svelte-record-editor for healthcare forms:
       five exports are in `index.ts`; `spec-v1.test.ts` covers them and the two v1 rules that had no test. README (the
       helper lists and a wrong "21 per framework") and AGENTS/helpers.md list `record-editor`; AGENTS/lily.md was already
       right (P94-T1).
-- [ ] P86-T6 Healthcare forms: `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`; an
+- [x] P86-T6 Healthcare forms: `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`; an
       `errorSummary` snippet focused on an invalid submit; a `record-editor-control-row` wrapper and `.record-editor` rules
       in the 67 themes; a three-part date with partial precision (P29-T1), maxLength with a character count, a form-less
       `RecordEditorFields`, sections, visibleWhen, readOnly and record validators; RecordEditorDialog mounted only while open,
@@ -4393,6 +4393,9 @@ P1, svelte-record-editor for healthcare forms:
       `dialog-focus.test.ts`, five bite checks). `date-field` styled in all 74 themes (2026-12-18, `date-field-themed.browser.ts`); it had no rules for its boxes. The three-part date, `date-field` as a `custom` field, in all six (2026-12-18, three tests in `date-parts.test.ts`, four in `record-draft.test.ts`). Cancel and reset clear half-typed parts (`snapshot().start`). Pending confirmation in all six (2026-12-18, eight tests in Svelte's `pending.test.ts`, three in each other port's). Changing language with `draft.relabel`, in place of issue codes, in all six (2026-12-18, six tests in `record-draft.test.ts`, one in each port's `relabel` test). Typed values in all six (2026-12-18): `number`, `time`, `email`, `url`, `tel` and `checkbox` kinds with `toValues` and `toRecord` (seven tests in `record-draft.test.ts`, three in each port's `kinds` test, three in `e2e/kinds.spec.ts` in three browsers). A `group` of parts with one error between them, in Svelte only (2026-12-18; four tests in `record-draft.test.ts`, five in `group.test.ts`, one in `e2e/group.spec.ts`). All five other ports level with Svelte (2026-12-18, twelve tests in each one's `fields` test). `RecordEditorFields`, `sections` and whole-editor `readOnly` are in all six (Svelte: seven tests in `fields.test.ts`, ten in `sections.test.ts`)
       (`visibleWhen` and `readOnly` on one field done in all six 2026-12-18, nine and four tests each; record validators and errors of the form as a whole done in all six too). `readOnly` on the whole editor done 2026-12-17 (five tests in
       `read-only.test.ts`, five bite checks).
+      The dialog's first focus and scrolling body are in all six too (2026-12-18): one `shared/dialog-body.ts`, seven tests
+      there and one in each port's `dialog-focus` test. Done 2026-12-18. The editors other than Svelte's are tested in
+      jsdom only; their browser tests are P86-T12.
 
 P2, ergonomics and the rest of P85:
 
@@ -4421,6 +4424,10 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       Done as one contract, 2026-12-18: `field-parity.test.ts` holds RecordEditor's markup to Field's (sixteen cases, bite
       checked), without making the package depend on `svelte-headless`. It found a gap, now in all six: `required` on a
       field, with `requiredText` and `optionalText`. Left: Field itself in the other catalogs, with P86-T3.
+
+- [ ] P86-T12 Browser tests for the React, Vue, Solid, Angular and Web Components record editors, in three engines, as
+      Svelte's `e2e/` has (dialog, editor, group and kinds): modality, focus return and half-typed numbers are the parts
+      jsdom cannot show.
 
 - [ ] P86-T11 Localisation contract (Roadmaps review, 2026-12-15), keeping Lily free of any translation engine: (A) an
       optional `LocaleProvider` that gives components the consumer's `locale` and messages through context, with a
@@ -4455,7 +4462,7 @@ breaking changes still wanted first, close the quality gaps, then a release cand
 
 Breaking work, before 1.0:
 
-- [ ] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
+- [x] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
       validators, `fieldId` and an error summary. Its 1.0 API is whatever ships here.
       Also (P86-T10): RecordEditor's fields and Field share one contract for the label, hint, error prefix and ids, held by
       a test so the two never drift (done 2026-12-18).
@@ -4475,6 +4482,11 @@ Breaking work, before 1.0:
       catalogs, the example app and the site (which install the published packages) follow; `labelsFor()` keeps its name.
       Release order: date-time-picker first (0.3.0, breaking), then gantt-chart with its dependency raised to `^0.3.0`,
       since GanttChart now passes `messages` to it (CI builds against the local package, so CI cannot catch a stale range).
+      Audit 2026-12-18 of every svelte-headless component's props: text props are consistent; callback names are not. About
+      half are lower case as Svelte 5 and the DOM write them (`onclick`, `onclose`, `onsubmit`, `ondismiss`, `onadd`,
+      `onsearch`) and half camel case (`onSelect`, `onDismiss`, `onAdd`, `onChange`, `onEscape`), and the same event has both:
+      `ondismiss` on StickyPromoBanner, `onDismiss` on Coachmark and DecisionSupportCard; `onadd` on TagInputDiv, `onAdd`
+      on RepeatableFieldset. Proposed: lower case throughout, before 1.0. It is breaking, so it waits for the maintainer.
 - [ ] P87-T13 Plurals in the label packs (maintainer, 2026-12-15): a message whose argument is a count may hold CLDR plural
       forms (`{"one": …, "other": …}`), chosen with `Intl.PluralRules` for the pack's locale by `labelsFor`, so the
       component still gets a finished string and holds no plural logic. A plain string stays valid. Blazor needs CLDR
@@ -4498,7 +4510,8 @@ Quality, before the release candidate:
 - [ ] P87-T9 Screen-reader record: VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome over the composed example
       pages, per AGENTS/accessibility.md, with what was found. Checklist written 2026-12-16:
       docs/screen-reader-checklist.md (15 pages, keys, a record table); the sessions themselves need a person.
-- [ ] P87-T10 The other P86 items Svelte owns: P86-T3 is Svelte-complete; P85-T15, T16, T24, T26 in Svelte.
+- [x] P87-T10 The other P86 items Svelte owns: P86-T3 is Svelte-complete; P85-T15, T16, T24, T26 in Svelte.
+      Done 2026-12-18: each of those says when its Svelte part was done; the other catalogs keep them open.
 
 Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; assessed against the code that day):
 
