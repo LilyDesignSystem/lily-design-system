@@ -54,6 +54,25 @@ export type Validator<K extends string> = (
     context: ValidationContext<K>,
 ) => string | undefined;
 
+/** What a record validator knows besides the draft. */
+export interface RecordValidationContext<K extends string> {
+    /** The fields the person changed, in field order. */
+    changed: readonly K[];
+    /** Every field's value when the editor opened. */
+    opened: Readonly<Record<K, string>>;
+    /** Every field's value a change is measured from. */
+    baseline: Readonly<Record<K, string>>;
+}
+
+/**
+ * Checks the whole draft, for a rule between fields ("the end must be after the start"). Returns messages by the key of the
+ * field that shows each, or undefined when all is well.
+ */
+export type RecordValidator<K extends string> = (
+    draft: Readonly<Record<K, string>>,
+    context: RecordValidationContext<K>,
+) => Partial<Record<K, string | undefined>> | undefined;
+
 export interface RecordChoice {
     value: string;
     label: string;
@@ -126,6 +145,15 @@ export interface RecordDraftOptions<K extends string> {
      * and returned in the patch. Default: the opening values. Cancel still returns to the opening values.
      */
     baseline?: Partial<RecordValues<K>>;
+}
+
+export interface CreateRecordDraftOptions<K extends string> extends RecordDraftOptions<K> {
+    /**
+     * Checked on confirm after the fields' own validators, on the same draft they see (trimmed, a hidden field ""). A
+     * field's own message wins, then the first record validator's. A message must name a field the person can change: an
+     * unknown, hidden, fixed or read-only one throws. They run whatever the fields' own validators found, so allow for blanks.
+     */
+    validate?: RecordValidator<K> | readonly RecordValidator<K>[];
 }
 
 export type RecordDraftResult<K extends string> =
@@ -249,7 +277,7 @@ function validatorsOf<K extends string>(field: RecordField<K>): readonly Validat
 export function createRecordDraft<K extends string>(
     fields: readonly RecordField<K>[],
     values: Partial<RecordValues<K>>,
-    options: RecordDraftOptions<K> = {},
+    options: CreateRecordDraftOptions<K> = {},
 ): RecordDraft<K> {
     const keys = new Set<string>();
     for (const field of fields) {
@@ -268,6 +296,7 @@ export function createRecordDraft<K extends string>(
             throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
         keys.add(field.key);
     }
+    const recordValidators = options.validate ? [options.validate].flat() : [];
     const byKey = new Map(fields.map((field) => [field.key, field] as const));
     const capture = (from: Partial<RecordValues<K>>) =>
         Object.fromEntries(
@@ -360,7 +389,6 @@ export function createRecordDraft<K extends string>(
             const { seen: trimmed, hidden } = look();
             const edited = fields.filter((field) => !field.readOnly && !hidden.has(field.key));
             const found: Partial<Record<K, string>> = {};
-            let first: K | undefined;
             for (const field of edited) {
                 if (field.kind === "fixed") continue;
                 const value = trimmed[field.key];
@@ -384,11 +412,33 @@ export function createRecordDraft<K extends string>(
                         if (message !== undefined) break;
                     }
                 }
-                if (message !== undefined) {
-                    found[field.key] = message;
-                    first ??= field.key;
+                if (message !== undefined) found[field.key] = message;
+            }
+            for (const validator of recordValidators) {
+                const issues = validator(trimmed, {
+                    changed: current.changed,
+                    opened,
+                    baseline,
+                });
+                for (const key of Object.keys(issues ?? {}) as K[]) {
+                    const message = issues?.[key];
+                    if (message === undefined) continue;
+                    const field = byKey.get(key);
+                    const wrong = !field
+                        ? "not a field"
+                        : hidden.has(key)
+                          ? "hidden (visibleWhen)"
+                          : field.kind === "fixed"
+                            ? "fixed"
+                            : field.readOnly && "read-only";
+                    if (wrong)
+                        throw new Error(
+                            `createRecordDraft: validate names "${key}", which is ${wrong}`,
+                        );
+                    found[key] ??= message;
                 }
             }
+            const first = edited.find((field) => found[field.key] !== undefined)?.key;
             errors = found;
             publish();
             if (first !== undefined) return { kind: "invalid", first, errors: { ...found } };

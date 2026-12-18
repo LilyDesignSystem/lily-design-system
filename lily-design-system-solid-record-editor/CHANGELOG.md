@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `createRecordDraft(fields, values, { validate })`: record validators, for a rule between fields ("the end must be after the start"). Each returns messages by the key of the field that shows them (`RecordValidator`, `RecordValidationContext`, `CreateRecordDraftOptions`; tasks.md P86-T6).
 - **Fixed:** the fields and the content after them are in `<div class="record-editor-fields">`, with the actions outside it, as in Svelte. The themes space the fields through it, so they no longer run into each other.
 - **Changed:** each field also carries Field's classes beside its own (`field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error`), as in Svelte, so a theme's Field rules reach it (tasks.md P93-T3).
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).

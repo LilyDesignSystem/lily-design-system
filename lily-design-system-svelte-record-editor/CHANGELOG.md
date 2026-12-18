@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `createRecordDraft(fields, values, { validate })`: record validators, for a rule between fields ("the end must be after the start"). Each returns messages by the key of the field that shows them (`RecordValidator`, `RecordValidationContext`, `CreateRecordDraftOptions`; tasks.md P86-T6).
 - **Added:** `sections` groups the fields under legends, some of them collapsible (`RecordEditorSection`). A closed section keeps its drafts and errors, and an invalid confirmation opens every section with an error (tasks.md P86-T6).
 - **Fixed:** `RecordEditorDialog` no longer tries to focus a field inside a closed `<details>`, which cannot take focus; it focuses the summary.
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).

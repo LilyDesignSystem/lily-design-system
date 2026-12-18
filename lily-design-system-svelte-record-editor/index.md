@@ -247,6 +247,20 @@ value over its limit does not block an unrelated edit), `maxItemCodePoints(limit
 `notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
 validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 
+A rule between fields is a record validator, given to `createRecordDraft`. It sees the whole draft and returns messages by
+the key of the field that shows each:
+
+```ts
+const draft = createRecordDraft(fields, values, {
+  validate: ({ start, end }) =>
+    start && end && end < start ? { end: "The end must be after the start" } : undefined,
+});
+```
+
+`validate` takes one or a list. They run after the fields' own validators, whatever those found, so allow for blanks; a
+field's own message wins, then the first record validator's. Naming a field that is unknown, hidden, fixed or read-only
+throws, since the person could not put it right.
+
 ## Props
 
 ### RecordEditor

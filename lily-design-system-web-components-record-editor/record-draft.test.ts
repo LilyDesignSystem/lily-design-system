@@ -11,6 +11,7 @@ import {
     required,
     valueOf,
     type RecordField,
+    type RecordValidator,
 } from "./record-draft.js";
 import type { RecordDraft } from "./record-draft.js";
 
@@ -621,5 +622,95 @@ describe("readOnly on one field (tasks.md P86-T6)", () => {
             { a: "yes" },
         );
         expect(draft.hidden).toEqual([]);
+    });
+});
+
+describe("record validators (tasks.md P86-T6)", () => {
+    type Key = "start" | "end" | "why" | "id";
+    const some: RecordField<Key>[] = [
+        { key: "id", kind: "fixed", label: "Identifier" },
+        { key: "start", kind: "date", label: "Start", validate: required("Enter a start date") },
+        { key: "end", kind: "date", label: "End", visibleWhen: ({ why }) => why !== "ongoing" },
+        { key: "why", kind: "text", label: "Reason" },
+    ];
+    const endAfterStart: RecordValidator<Key> = ({ start, end }) =>
+        start && end && end < start ? { end: "The end must be after the start" } : undefined;
+
+    test("a check across fields puts its message on the field it names", () => {
+        const draft = createRecordDraft(
+            some,
+            { start: "2026-12-10", end: "2026-12-01" },
+            { validate: endAfterStart },
+        );
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "end",
+            errors: { end: "The end must be after the start" },
+        });
+        expect(draft.errors).toEqual({ end: "The end must be after the start" });
+        draft.change("end", "2026-12-12");
+        expect(draft.confirm()).toMatchObject({ kind: "done", patch: { end: "2026-12-12" } });
+    });
+
+    test("a field's own message wins, the first validator's message wins, and first is in field order", () => {
+        const draft = createRecordDraft(
+            some,
+            {},
+            {
+                validate: [
+                    () => ({ why: "Say why", start: "Not this one" }),
+                    () => ({ why: "Nor this one", end: "Enter an end" }),
+                ],
+            },
+        );
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "start",
+            errors: { start: "Enter a start date", end: "Enter an end", why: "Say why" },
+        });
+    });
+
+    test("it sees what the field validators see, and which fields changed", () => {
+        const validate = vi.fn((): undefined => undefined);
+        const draft = createRecordDraft(
+            some,
+            { start: "2026-12-10", end: "2026-12-01" },
+            { validate },
+        );
+        draft.change("why", " ongoing ");
+        draft.confirm();
+        expect(validate).toHaveBeenCalledWith(
+            { id: "", start: "2026-12-10", end: "", why: "ongoing" },
+            {
+                changed: ["why"],
+                opened: { id: "", start: "2026-12-10", end: "2026-12-01", why: "" },
+                baseline: { id: "", start: "2026-12-10", end: "2026-12-01", why: "" },
+            },
+        );
+    });
+
+    test.each([
+        ["not a field", { nope: "x" }, {}],
+        ["hidden", { end: "x" }, { why: "ongoing" }],
+        ["fixed", { id: "x" }, {}],
+    ])("a message on a field that is %s throws: nobody could fix it", (what, errors, values) => {
+        const draft = createRecordDraft(
+            some,
+            { start: "2026-12-10", ...values },
+            { validate: () => errors as Partial<Record<Key, string>> },
+        );
+        expect(() => draft.confirm()).toThrow(new RegExp(what));
+        expect(draft.errors).toEqual({});
+    });
+
+    test("a key with no message is no error, and reset keeps the validators", () => {
+        const draft = createRecordDraft(
+            some,
+            { start: "2026-12-10" },
+            { validate: [() => ({ end: undefined }), endAfterStart] },
+        );
+        expect(draft.confirm()).toMatchObject({ kind: "done" });
+        draft.reset({ start: "2026-12-10", end: "2026-12-01" });
+        expect(draft.confirm()).toMatchObject({ kind: "invalid", first: "end" });
     });
 });

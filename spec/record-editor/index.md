@@ -192,8 +192,10 @@ Each item names its task; each is additive, so v1 code keeps working.
    Svelte (2026-12-17), which shows every field that way with no errors, counts or actions, `data-read-only` on the form,
    and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1 too (rule 3, 2026-12-18, all
    six). Left: the whole-editor `readOnly` in the other five ports. A modal read-only view needs the consumer's close label.
-6. **Record validators.** A validator on the whole draft that can name a field or the form, run after the field
-   validators.
+6. **Record validators.** In v1 in all six ports (P86-T6, 2026-12-18): `validate` in `createRecordDraft`'s options, one or a
+   list, run after the field validators on the same draft. Each returns messages by field key; a field's own message wins,
+   then the first validator's, and `first` stays in field order. Naming a field the person cannot change throws. Left: an
+   issue of the form as a whole, with no field, which needs a place to show and changes `first`.
 7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's
    `labels.error(issue)`, so changing language reformats errors without losing the draft.
 8. **Typed values.** `number`, `checkbox`, `time`, `email`, `url` and `tel` kinds with typed values (`0`, `false` and
