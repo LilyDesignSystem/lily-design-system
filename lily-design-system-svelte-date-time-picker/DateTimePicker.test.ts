@@ -1781,3 +1781,46 @@ describe("P97: limits, today, weekday and week numbers", () => {
         expect(select("Month").selectedOptions[0].text).toBe("Adar");
     });
 });
+
+// =====================================================================
+// Tab inside the dialog (§7.109, tasks.md P97-T12)
+// =====================================================================
+
+describe("P97-T12: Tab stays in the dialog", () => {
+    test("§7.109 each Tab goes to the next control, passing one that cannot take focus, whichever the browser would skip", async () => {
+        render(DateTimePicker, {
+            props: base({
+                value: "2026-03-18T09:00",
+                mode: "datetime",
+                messages: { ...LABELS, hour: "Hour", minute: "Minute" },
+            }),
+        });
+        const settled = () => vi.advanceTimersByTimeAsync(1);
+        await open();
+        await settled();
+        const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+        // A step button an app hides in its CSS refuses focus.
+        const hidden = dialog.querySelector<HTMLElement>(".date-time-picker-next-week")!;
+        hidden.focus = () => {};
+        const controls = [
+            ...dialog.querySelectorAll<HTMLElement>('button:not([tabindex="-1"]), select'),
+        ].filter((el) => el !== hidden);
+        const tab = async (shiftKey: boolean) => {
+            const event = new KeyboardEvent("keydown", {
+                key: "Tab",
+                shiftKey,
+                bubbles: true,
+                cancelable: true,
+            });
+            document.activeElement!.dispatchEvent(event);
+            await settled();
+            expect(event.defaultPrevented).toBe(true);
+            return document.activeElement as HTMLElement;
+        };
+        const start = controls.indexOf(document.activeElement as HTMLElement);
+        expect(start).toBeGreaterThan(-1);
+        const n = controls.length;
+        for (let i = 1; i <= n + 1; i++) expect(await tab(false)).toBe(controls[(start + i) % n]);
+        for (let i = n; i >= -1; i--) expect(await tab(true)).toBe(controls[(start + i + n) % n]);
+    });
+});

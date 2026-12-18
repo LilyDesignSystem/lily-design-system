@@ -1826,18 +1826,21 @@ export function initDateTimePicker(root, opts = {}) {
             closeDialog();
             return;
         }
-        if (event.key !== "Tab") return;
+        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        // Every Tab is moved here, not only those at the two ends: Safari's
+        // Tab skips buttons, so it passed the last button without stopping
+        // there and left the dialog.
         const all = focusablesInDialog();
         if (all.length === 0) return;
-        const first = all[0];
-        const last = all[all.length - 1];
-        const active = document.activeElement;
-        if (event.shiftKey && (active === first || !dialog.contains(active))) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && active === last) {
-            event.preventDefault();
-            first.focus();
+        event.preventDefault();
+        const step = event.shiftKey ? -1 : 1;
+        let index = all.indexOf(document.activeElement);
+        if (index < 0 && event.shiftKey) index = 0;
+        for (let i = 0; i < all.length; i++) {
+            index = (index + step + all.length) % all.length;
+            all[index].focus();
+            // A control the app hides with CSS takes no focus: go on to the next.
+            if (document.activeElement === all[index]) return;
         }
     }
 

@@ -1870,6 +1870,40 @@ describe("P97: limits, today, weekday and week numbers", () => {
         expect(open2026.map((o) => o.text)).toEqual(["January", "February", "March"]);
     });
 
+    test("§7.109 each Tab goes to the next control, passing one that cannot take focus, whichever the browser would skip", async () => {
+        render(() => (
+            <DateTimePicker
+                {...base({ value: "2026-03-18T09:00", mode: "datetime", labels: TIME_LABELS })}
+            />
+        ));
+        open();
+        await settled();
+        const box = document.querySelector<HTMLElement>('[role="dialog"]')!;
+        // A step button an app hides in its CSS refuses focus.
+        const unseen = box.querySelector<HTMLElement>(".date-time-picker-next-week")!;
+        unseen.focus = () => {};
+        const controls = [
+            ...box.querySelectorAll<HTMLElement>('button:not([tabindex="-1"]), select'),
+        ].filter((el) => el !== unseen);
+        const tab = async (shiftKey: boolean) => {
+            const event = new KeyboardEvent("keydown", {
+                key: "Tab",
+                shiftKey,
+                bubbles: true,
+                cancelable: true,
+            });
+            document.activeElement!.dispatchEvent(event);
+            await settled();
+            expect(event.defaultPrevented).toBe(true);
+            return document.activeElement as HTMLElement;
+        };
+        const start = controls.indexOf(document.activeElement as HTMLElement);
+        expect(start).toBeGreaterThan(-1);
+        const n = controls.length;
+        for (let i = 1; i <= n + 1; i++) expect(await tab(false)).toBe(controls[(start + i) % n]);
+        for (let i = n; i >= -1; i--) expect(await tab(true)).toBe(controls[(start + i + n) % n]);
+    });
+
     test("§7.106 the selects follow the picker's calendar, and a leap month finds its place", async () => {
         render(() => (
             <DateTimePicker {...base({ value: "2024-02-15", calendar: "hebrew", labels: JUMP })} />

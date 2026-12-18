@@ -1982,9 +1982,11 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// action should be prevented depends on <c>document.activeElement</c>
     /// at the moment of the keypress, which is only knowable synchronously
     /// in the browser. Idempotent per dialog element (guarded by a marker
-    /// property), and needs no callback into .NET — it only ever redirects
-    /// focus at the two edges, exactly like the canonical Svelte
-    /// <c>onDialogKeydown</c>; every other Tab keeps its native action.
+    /// property), and needs no callback into .NET: it only ever moves focus.
+    /// It moves every Tab, not only those at the two ends, as the canonical
+    /// Svelte <c>onDialogKeydown</c> does: Safari's Tab skips buttons, so it
+    /// passed the last button without stopping there and left the dialog. A
+    /// control hidden with CSS takes no focus, so the next one is tried.
     /// </summary>
     internal static string BuildInstallFocusTrapScript(string dialogId)
         => "(function(){"
@@ -1992,13 +1994,13 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             + "if(!dialog||dialog.__lilyDateTimePickerTrap)return;"
             + "dialog.__lilyDateTimePickerTrap=true;"
             + "dialog.addEventListener('keydown',function(e){"
-            + "if(e.key!=='Tab')return;"
+            + "if(e.key!=='Tab'||e.ctrlKey||e.metaKey)return;"
             + "var focusable=dialog.querySelectorAll('button:not([disabled]):not([tabindex=\"-1\"]), select:not([disabled])');"
             + "if(focusable.length===0)return;"
-            + "var first=focusable[0],last=focusable[focusable.length-1];"
-            + "var active=document.activeElement;"
-            + "if(e.shiftKey&&(active===first||!dialog.contains(active))){e.preventDefault();last.focus();}"
-            + "else if(!e.shiftKey&&active===last){e.preventDefault();first.focus();}"
+            + "e.preventDefault();"
+            + "var n=focusable.length,step=e.shiftKey?-1:1,index=Array.prototype.indexOf.call(focusable,document.activeElement);"
+            + "if(index<0&&e.shiftKey)index=0;"
+            + "for(var i=0;i<n;i++){index=(index+step+n)%n;focusable[index].focus();if(document.activeElement===focusable[index])return;}"
             + "});"
             + "})()";
 

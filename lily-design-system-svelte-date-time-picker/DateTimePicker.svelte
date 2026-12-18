@@ -1671,7 +1671,7 @@
             closeDialog();
             return;
         }
-        if (event.key !== "Tab") return;
+        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
 
         // The trap. `aria-modal="true"` is a promise that focus cannot
         // reach the page behind the dialog, and it is a promise the browser
@@ -1679,17 +1679,21 @@
         // screen reader the rest of the page is inert while Tab quietly
         // walks into it. DHCW's picker declares aria-modal and traps
         // nothing, which is the bug this block exists to not have.
+        //
+        // Every Tab is moved here, not only those at the two ends: Safari's
+        // Tab skips buttons, so it passed the last button without stopping
+        // there and left the dialog.
         const all = focusables();
         if (all.length === 0) return;
-        const first = all[0];
-        const last = all[all.length - 1];
-        const active = document.activeElement as HTMLElement | null;
-        if (event.shiftKey && (active === first || !dialogEl?.contains(active))) {
-            event.preventDefault();
-            last.focus?.();
-        } else if (!event.shiftKey && active === last) {
-            event.preventDefault();
-            first.focus?.();
+        event.preventDefault();
+        const step = event.shiftKey ? -1 : 1;
+        let index = all.indexOf(document.activeElement as HTMLElement);
+        if (index < 0 && event.shiftKey) index = 0;
+        for (let i = 0; i < all.length; i++) {
+            index = (index + step + all.length) % all.length;
+            all[index].focus?.();
+            // A control the app hides with CSS takes no focus: go on to the next.
+            if (document.activeElement === all[index]) return;
         }
     }
 

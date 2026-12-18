@@ -1747,4 +1747,16 @@ public class DateTimePickerTests : TestContext, IDisposable
         await Root(cut).TriggerEventAsync("onfocusout", new FocusEventArgs());
         Assert.True(Dialog(cut).HasAttribute("hidden"));
     }
+
+    [Fact]
+    public async Task Section_7_109_Every_Tab_Is_Moved_By_The_Trap_Not_Only_Those_At_The_Two_Ends()
+    {
+        // bUnit has no focus model, so the script is pinned here and its behaviour is checked in browsers.
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-18"));
+        await OpenAsync(cut);
+        var script = JSInterop.Invocations["eval"].Select(i => i.Arguments[0] as string).First(s => s!.Contains("__lilyDateTimePickerTrap"))!;
+        Assert.Contains("e.preventDefault();var n=focusable.length", script);
+        Assert.Contains("if(document.activeElement===focusable[index])return;", script);
+        Assert.DoesNotContain("active===last", script);
+    }
 }

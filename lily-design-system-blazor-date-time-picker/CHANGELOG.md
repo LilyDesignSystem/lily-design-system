@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** Tab left the open dialog in Safari, which skips buttons and so never stopped on the last one, where the focus trap waited. Every Tab is now moved by the picker, in order, to every control, whatever the browser would skip (tasks.md P97-T12).
 - **Fixed:** in Chromium and Firefox the dialog closed when focus moved from one of its controls to another, so Tab from a day, or a press on the hour select, shut it and a time could not be chosen. It now closes only when focus leaves the picker (tasks.md P97-T10).
 - **Fixed:** paging past `Min` or `Max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (P97-T1).
 - **Fixed:** with `ShowWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).

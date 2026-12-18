@@ -5128,11 +5128,11 @@ other date-time-picker and calendar catalogs.
       the pressed one was no longer inside the button when the click reached the document, and it was taken for a press outside. Found
       in a browser: the tests pressed the button, not the icon in it. The other 20 HTML and Web Components pickers with a button open
       in Chromium, Firefox and WebKit (2026-12-18).
-- [ ] **P97-T12 `date-time-picker`: Tab leaves the dialog in Safari.** Seen in WebKit on the HTML and Blazor pickers (2026-12-18). Safari's
-      Tab skips buttons unless the person turns that on, so it goes from the minute select straight past the last button the focus trap
-      watches, and out to the page, while the dialog says `aria-modal`. Every catalog's trap works the same way. Svelte first: check it
-      there, then move focus for every Tab, not only at the two ends, or make the rest of the page `inert`. Verify: in WebKit, twenty Tabs
-      and twenty Shift+Tabs stay in the dialog and reach every control.
+- [x] **P97-T12 `date-time-picker`: Tab left the dialog in Safari.** Safari's Tab skips buttons unless the person turns that on, so it
+      went from the minute select straight past the last button the focus trap watched, and out to the page, while the dialog says
+      `aria-modal`. All nine catalogs now move every Tab themselves, in order, passing a control that cannot take focus. Twenty Tabs
+      and twenty Shift+Tabs stay inside and reach every control in Chromium, Firefox and WebKit, checked in Svelte, HTML, Web
+      Components and Blazor; the other five by tests (2026-12-18).
 - [ ] (the questions are in the script as rows 38 and 39, 2026-12-18; the sessions need a person) **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
 - [ ] (Svelte, React and Vue done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),

@@ -801,6 +801,7 @@ can be read side by side.
 | §7.105 | The selects stay within `Min` and `Max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
 | §7.106 | The selects follow `CalendarId`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                |
 | §7.107 | Focus moving from one control to another inside the picker does not close the dialog; focus leaving the picker does (P97-T10).                                                                                                                                                                                                                                                                    |
+| §7.109 | Tab and Shift+Tab go to the next control and round the ends, passing one that cannot take focus, whatever the browser would skip (P97-T12).                                                                                                                                                                                                                                                       |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 
@@ -848,10 +849,10 @@ Each of these is forced by the framework or by .NET, not chosen.
   declaration that cannot vary per key or per condition. `DateTimePicker`
   installs one small keydown listener directly on the dialog element (via
   `IJSRuntime` `eval`, idempotent, guarded by a marker property) that
-  redirects focus only at the two edges — exactly the canonical Svelte
-  `onDialogKeydown` Tab branch — and needs no callback into .NET, because
-  it only ever moves focus, never application state. Every other Tab keeps
-  its native action. This is the one non-negotiable piece of real
+  moves every Tab, as the canonical Svelte `onDialogKeydown` does, because
+  Safari's Tab skips buttons and passed the last one without stopping there
+  (tasks.md P97-T12). It needs no callback into .NET, because it only ever
+  moves focus, never application state. This is the one non-negotiable piece of real
   browser-side behaviour this port could not get from Razor alone.
 - **Grid-navigation keys are not `preventDefault`ed**, for the reason in
   §6.2: Blazor cannot conditionally prevent default per key. Arrow keys
