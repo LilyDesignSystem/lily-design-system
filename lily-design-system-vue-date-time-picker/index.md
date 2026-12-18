@@ -93,6 +93,36 @@ days, fully-booked slots, bank holidays. Blocked days render
 cross them — a screen reader announces each as unavailable instead of
 going silent — but they refuse selection.
 
+A key or step button that would go past `min` or `max` stops on the limit, and
+the step buttons that can go no further are `aria-disabled`. Say so with
+`labels.rangeLimit`, which is shown in the dialog (class hook
+`date-time-picker-limit`) and announced:
+
+```ts
+const labels = {
+  ...base,
+  rangeLimit: (limit, date) =>
+    `${format(date)} is the ${limit === "max" ? "last" : "first"} day you can choose`,
+};
+```
+
+### Say what today is
+
+The picker reads today from the device. Pass `today="2026-03-19"` when the
+service's day can differ, such as a clinic in another time zone: it sets the
+marked day, the month an empty picker opens on and the base of the shortcuts.
+
+### Jump to a month or year
+
+```vue
+<DateTimePicker :label="label" :labels="{ ...labels, month: 'Month', year: 'Year' }" />
+```
+
+Each label adds a native select above the grid, in the picker's own calendar
+and limited by `min` and `max` (100 years each way where one is not given).
+For a date a person knows by heart, such as a date of birth, typing it is
+still quicker.
+
 ### Quick picks
 
 ```vue
@@ -134,7 +164,9 @@ incomplete datetime is never committed.
 ```
 
 Real ISO-8601 week numbers, with the Thursday rule — so the week
-containing 1 January 2021 is week 53, not week 1.
+containing 1 January 2021 is week 53, not week 1. The row's Thursday decides,
+whatever day the week starts on. `labels.weekNumber` is a function that gives each cell its accessible name
+("Week 12"); without it a screen reader says the bare number.
 
 ### Typing
 

@@ -89,6 +89,17 @@ export type DateTimePickerLabels = {
     meridiem?: string;
     /** Column heading for week numbers. Required when `showWeekNumbers`. */
     week?: string;
+    /** Accessible name of a week-number cell, e.g. "Week 12". Without it the bare number is the name. */
+    weekNumber?: (week: number) => string;
+    /**
+     * Shown and announced in the dialog when a key or a step button reaches `min` or `max`: (which limit, that
+     * date). Without it the stop is silent, though the step buttons still say they are unavailable.
+     */
+    rangeLimit?: (limit: "min" | "max", date: string) => string;
+    /** Label of the month select. The select renders only when set; a date years away is then two choices, not many presses. */
+    month?: string;
+    /** Label of the year select. The select renders only when set. */
+    year?: string;
     /** Visible text of the clear button. The button renders only when set. */
     clear?: string;
     /**
@@ -147,7 +158,12 @@ export type Props = {
     max?: string;
     /** Veto individual dates — true means "cannot be picked". */
     isDateDisabled?: (isoDate: string) => boolean;
-    /** 0 = Sunday … 6 = Saturday. Defaults to the locale's convention. */
+    /**
+     * Today's ISO date: the day marked as today, the month an empty picker opens on and the base of the shortcuts.
+     * Defaults to the device's date; pass the service's own when the two can differ (a clinic in another time zone).
+     */
+    today?: string;
+    /** 0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 numbers work too. Defaults to the locale's convention. */
     firstDayOfWeek?: number;
     /** Granularity of the minute select. */
     minuteStep?: number;
@@ -867,11 +883,14 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { IconButton } from "@lilydesignsystem/vue-headless";
 import {
     calendarAddMonths,
+    calendarAddYears,
     calendarDay,
     calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
+    calendarYearMonths,
+    calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 // Only the trigger button composes a headless primitive here. Vue's
@@ -896,6 +915,7 @@ const props = withDefaults(defineProps<Props>(), {
     min: undefined,
     max: undefined,
     isDateDisabled: undefined,
+    today: undefined,
     firstDayOfWeek: undefined,
     minuteStep: 1,
     hour12: undefined,
@@ -933,6 +953,8 @@ const emit = defineEmits<{
 const baseId = nextDateTimePickerId();
 const dialogId = `${baseId}-dialog`;
 const periodId = `${baseId}-period`;
+const monthId = `${baseId}-month`;
+const yearId = `${baseId}-year`;
 const hourId = `${baseId}-hour`;
 const minuteId = `${baseId}-minute`;
 const meridiemId = `${baseId}-meridiem`;
@@ -1103,7 +1125,9 @@ watch(
  * server and a client sitting on opposite sides of midnight, which is a
  * hydration mismatch. That one waits for `onMounted`.
  */
-const initialAnchor = parseIsoDate(splitValue(props.value ?? "", props.mode ?? "date").date);
+const initialAnchor =
+    parseIsoDate(splitValue(props.value ?? "", props.mode ?? "date").date) ??
+    parseIsoDate(props.today ?? "");
 
 const viewStart = ref(
     initialAnchor ? calendarMonthStart(formatIsoDate(initialAnchor), props.calendar) : "1970-01-01",
@@ -1117,10 +1141,11 @@ const cursor = ref(initialAnchor ? formatIsoDate(initialAnchor) : "");
  * re-read per cell: the grid asks "is this today?" 42 times a render, and
  * a clock read per cell buys nothing over a clock read per open.
  */
-const today = ref("");
+const deviceToday = ref("");
+const today = computed(() => props.today ?? deviceToday.value);
 
 const committed = computed(() => splitValue(current.value ?? "", props.mode ?? "date"));
-const weekStart = computed(() => props.firstDayOfWeek ?? firstDayOfWeekFor(props.locale));
+const weekStart = computed(() => (props.firstDayOfWeek ?? firstDayOfWeekFor(props.locale)) % 7);
 const commitOnDay = computed(() => props.confirmOnSelect ?? (props.mode ?? "date") === "date");
 const usesDate = computed(() => (props.mode ?? "date") !== "time");
 const usesTime = computed(() => (props.mode ?? "date") !== "date");
@@ -1292,6 +1317,10 @@ const weekdays = computed(() => {
 });
 
 const weeks = computed(() => calendarMonthMatrix(viewStart.value, weekStart.value, props.calendar));
+/** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
+const weekNumberOf = (week: string[]): number =>
+    isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
+const viewEnd = computed(() => calendarAddMonths(viewStart.value, 1, props.calendar));
 
 // ---------------------------------------------------------------
 // Selectability
@@ -1324,11 +1353,12 @@ function nearestSelectable(isoDate: string): string {
 async function openDialog(): Promise<void> {
     if (props.disabled || props.readonly) return;
     const active = document.activeElement;
+    limitMessage.value = "";
     openerEl =
         active instanceof HTMLElement && rootEl.value?.contains(active)
             ? active
             : (buttonEl.value?.el ?? null);
-    today.value = todayIso();
+    deviceToday.value = todayIso();
     pendingDate.value = committed.value.date || nearestSelectable(today.value);
     pendingTime.value = committed.value.time || defaultTime();
     cursor.value = pendingDate.value;
@@ -1411,20 +1441,46 @@ function clear(): void {
  *
  * Disabled days are still reachable — the cursor lands on them and the
  * button is `aria-disabled` (never the `disabled` attribute, so it can
- * take real focus), so arrowing across a blocked range works. What is
- * refused is leaving the min/max window entirely, because there is
- * nothing out there to navigate to.
+ * take real focus), so arrowing across a blocked range works. A move past
+ * `min` or `max` lands on the limit and says so. Refusing it instead
+ * stranded the keyboard once the cursor was outside the window (a value
+ * older than `min`, say), because every move was refused.
  */
-async function moveCursor(nextIso: string): Promise<void> {
-    if (!withinRange(nextIso, props.min, props.max)) return;
-    cursor.value = nextIso;
-    const parsed = parseIsoDate(nextIso);
-    if (parsed) {
-        viewStart.value = calendarMonthStart(formatIsoDate(parsed), props.calendar);
-    }
+async function moveCursor(requested: string): Promise<void> {
+    const next = landOn(requested);
+    cursor.value = next;
+    if (parseIsoDate(next)) viewStart.value = calendarMonthStart(next, props.calendar);
     await nextTick();
     focusCursor();
 }
+
+/** The limit last reached, in the consumer's words; emptied by the next move that stays inside. */
+const limitMessage = ref("");
+
+function announceLimit(limit: "min" | "max"): void {
+    const date = limit === "min" ? props.min : props.max;
+    limitMessage.value = (date && props.labels.rangeLimit?.(limit, date)) || "";
+}
+
+/** `isoDate`, or the limit it is past, announcing that limit. */
+function landOn(isoDate: string): string {
+    limitMessage.value = "";
+    if (props.min && isoDate < props.min) {
+        announceLimit("min");
+        return props.min;
+    }
+    if (props.max && isoDate > props.max) {
+        announceLimit("max");
+        return props.max;
+    }
+    return isoDate;
+}
+
+// Which step buttons can go no further. They stay focusable (aria-disabled), so reaching a limit never drops focus.
+const atMinMonth = computed(() => !!props.min && viewStart.value <= props.min);
+const atMaxMonth = computed(() => !!props.max && viewEnd.value > props.max);
+const atMinDay = computed(() => !!props.min && !!cursor.value && cursor.value <= props.min);
+const atMaxDay = computed(() => !!props.max && !!cursor.value && cursor.value >= props.max);
 
 function focusCursor(): void {
     if (!dialogEl.value || !cursor.value) return;
@@ -1447,30 +1503,103 @@ function selectDay(isoDate: string): void {
 }
 
 async function shiftMonth(delta: number): Promise<void> {
-    const next = calendarAddMonths(viewStart.value, delta, props.calendar);
     // Refocus the cursor only when focus is already in the grid: grid
     // paging (PageUp/PageDown, or a browser that focused nothing on
     // click) must carry focus, or it dies with the unrendered cell —
     // but a header button must keep focus, or its user is yanked into
     // the grid after one activation and cannot page twice.
     const hadGridFocus = gridEl.value?.contains(document.activeElement) === true;
-    viewStart.value = next;
-    // Carry the cursor into the new month rather than leaving the roving
-    // tabindex on a cell that is no longer rendered.
-    const c = parseIsoDate(cursor.value);
-    if (c) {
-        cursor.value = addDays(
-            next,
-            Math.min(
-                calendarDay(formatIsoDate(c), props.calendar),
-                calendarMonthLength(next, props.calendar),
-            ) - 1,
-        );
-        if (hadGridFocus) {
-            await nextTick();
-            focusCursor();
-        }
+    // A button whose limit is already on screen stops there. A page key in the grid goes on to the limit itself.
+    if (!hadGridFocus && (delta < 0 ? atMinMonth.value : atMaxMonth.value)) {
+        announceLimit(delta < 0 ? "min" : "max");
+        return;
     }
+    showMonth(calendarAddMonths(viewStart.value, delta, props.calendar));
+    if (hadGridFocus) {
+        await nextTick();
+        focusCursor();
+    }
+}
+
+/**
+ * Show the month starting on `start`, carrying the cursor into it rather than leaving the roving tabindex on a cell
+ * that is no longer rendered, and never past `min` or `max`.
+ */
+function showMonth(start: string): void {
+    const dayOfMonth = parseIsoDate(cursor.value)
+        ? Math.min(
+              calendarDay(cursor.value, props.calendar),
+              calendarMonthLength(start, props.calendar),
+          )
+        : 1;
+    cursor.value = landOn(addDays(start, dayOfMonth - 1));
+    viewStart.value = calendarMonthStart(cursor.value, props.calendar);
+}
+
+// The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
+// until the dialog is open and their labels are given.
+
+/** How far the years go either side of the one shown, where `min` or `max` does not say. */
+const YEARS_EACH_WAY = 100;
+
+const yearStart = computed(() => calendarYearStart(viewStart.value, props.calendar));
+
+function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
+    return new Intl.DateTimeFormat(calendarLocale(props.locale, props.calendar), {
+        ...options,
+        timeZone: "UTC",
+    }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+const monthName = (start: string): string => calendarText(start, { month: "long" });
+
+const monthOptions = computed(() =>
+    open.value && props.labels.month
+        ? calendarYearMonths(yearStart.value, props.calendar).map((start) => ({
+              value: start,
+              label: monthName(start),
+              disabled:
+                  (!!props.max && start > props.max) ||
+                  (!!props.min && calendarAddMonths(start, 1, props.calendar) <= props.min),
+          }))
+        : [],
+);
+
+const yearOptions = computed(() => {
+    if (!open.value || !props.labels.year) return [];
+    const { min, max, calendar } = props;
+    const years = [yearStart.value];
+    for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
+        if (min && years[0] <= min) break;
+        years.unshift(calendarAddYears(years[0], -1, calendar));
+    }
+    for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
+        const next = calendarAddYears(years[years.length - 1], 1, calendar);
+        if (max && next > max) break;
+        years.push(next);
+    }
+    return years.map((start) => ({
+        value: start,
+        label: calendarText(start, { year: "numeric" }),
+    }));
+});
+
+/** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
+function chooseYear(start: string): void {
+    const months = calendarYearMonths(start, props.calendar);
+    const place = calendarYearMonths(yearStart.value, props.calendar).indexOf(viewStart.value);
+    const name = monthName(viewStart.value);
+    showMonth(
+        months.find((month) => monthName(month) === name) ??
+            months[Math.min(place, months.length - 1)],
+    );
+}
+
+function onMonthChange(event: Event): void {
+    showMonth((event.target as HTMLSelectElement).value);
+}
+
+function onYearChange(event: Event): void {
+    chooseYear((event.target as HTMLSelectElement).value);
 }
 
 function shiftYear(delta: number): void {
@@ -1481,16 +1610,19 @@ function shiftYear(delta: number): void {
  * Week/day steps are the fine end of the header: unlike month/year, which
  * move the GRID and merely carry the cursor, these move the pending day
  * itself by ±7 / ±1 civil days and page the grid only when the new day
- * leaves the shown month. A step off the min/max window is refused
- * outright; a step onto a vetoed day moves the cursor — vetoed days are
+ * leaves the shown month. A step past `min` or `max` lands on the
+ * limit, as an arrow key does; a step onto a vetoed day moves the cursor — vetoed days are
  * reachable, as with the arrow keys — but leaves the pending selection
  * where it was. No commit even under `confirmOnSelect`.
  */
 async function shiftDays(delta: number): Promise<void> {
     const from = parseIsoDate(cursor.value) ? cursor.value : pendingDate.value;
     if (!from) return;
-    const next = addDays(from, delta);
-    if (!withinRange(next, props.min, props.max)) return;
+    if (delta < 0 ? atMinDay.value : atMaxDay.value) {
+        announceLimit(delta < 0 ? "min" : "max");
+        return;
+    }
+    const next = landOn(addDays(from, delta));
     const hadGridFocus = gridEl.value?.contains(document.activeElement) === true;
     const parsed = parseIsoDate(next);
     if (parsed) {
@@ -1806,7 +1938,7 @@ function onShortcutClick(shortcut: DateTimeShortcut): void {
 // ---------------------------------------------------------------
 
 async function applyShortcut(shortcut: DateTimeShortcut): Promise<void> {
-    const base = todayIso();
+    const base = props.today ?? todayIso();
     let target = shortcut.date ?? base;
     if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
     else if (shortcut.months !== undefined) {
@@ -1851,7 +1983,7 @@ function onDocumentClick(event: MouseEvent): void {
 onMounted(() => {
     document.addEventListener("click", onDocumentClick);
 
-    today.value = todayIso();
+    deviceToday.value = todayIso();
     const anchor = parseIsoDate(committed.value.date) ?? parseIsoDate(today.value);
     if (anchor) {
         viewStart.value = calendarMonthStart(formatIsoDate(anchor), props.calendar);
@@ -2022,6 +2154,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-previous-year"
                     :aria-label="labels.previousYear"
+                    :aria-disabled="atMinMonth ? 'true' : undefined"
                     @click="onPreviousYearClick"
                 >
                     <span aria-hidden="true">&#171;</span>
@@ -2030,6 +2163,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-previous-month"
                     :aria-label="labels.previousMonth"
+                    :aria-disabled="atMinMonth ? 'true' : undefined"
                     @click="onPreviousMonthClick"
                 >
                     <span aria-hidden="true">&#8249;</span>
@@ -2038,6 +2172,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-previous-week"
                     :aria-label="labels.previousWeek"
+                    :aria-disabled="atMinDay ? 'true' : undefined"
                     @click="onPreviousWeekClick"
                 >
                     <span aria-hidden="true">&#8249;&#8249;</span>
@@ -2046,6 +2181,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-previous-day"
                     :aria-label="labels.previousDay"
+                    :aria-disabled="atMinDay ? 'true' : undefined"
                     @click="onPreviousDayClick"
                 >
                     <span aria-hidden="true">&#8249;</span>
@@ -2066,6 +2202,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-next-day"
                     :aria-label="labels.nextDay"
+                    :aria-disabled="atMaxDay ? 'true' : undefined"
                     @click="onNextDayClick"
                 >
                     <span aria-hidden="true">&#8250;</span>
@@ -2074,6 +2211,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-next-week"
                     :aria-label="labels.nextWeek"
+                    :aria-disabled="atMaxDay ? 'true' : undefined"
                     @click="onNextWeekClick"
                 >
                     <span aria-hidden="true">&#8250;&#8250;</span>
@@ -2082,6 +2220,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-next-month"
                     :aria-label="labels.nextMonth"
+                    :aria-disabled="atMaxMonth ? 'true' : undefined"
                     @click="onNextMonthClick"
                 >
                     <span aria-hidden="true">&#8250;</span>
@@ -2090,6 +2229,7 @@ onBeforeUnmount(() => {
                     type="button"
                     class="date-time-picker-next-year"
                     :aria-label="labels.nextYear"
+                    :aria-disabled="atMaxMonth ? 'true' : undefined"
                     @click="onNextYearClick"
                 >
                     <span aria-hidden="true">&#187;</span>
@@ -2124,6 +2264,57 @@ onBeforeUnmount(() => {
                         {{ timeZoneLabels[zone] ?? zone }}
                     </option>
                 </select>
+            </div>
+
+            <div
+                v-if="usesDate && (labels.month || labels.year)"
+                class="date-time-picker-month-year"
+            >
+                <template v-if="labels.month">
+                    <label
+                        class="date-time-picker-month-year-label"
+                        :for="monthId"
+                    >
+                        {{ labels.month }}
+                    </label>
+                    <select
+                        class="date-time-picker-month-select"
+                        :id="monthId"
+                        :value="viewStart"
+                        @change="onMonthChange"
+                    >
+                        <option
+                            v-for="option in monthOptions"
+                            :key="option.value"
+                            :value="option.value"
+                            :disabled="option.disabled"
+                        >
+                            {{ option.label }}
+                        </option>
+                    </select>
+                </template>
+                <template v-if="labels.year">
+                    <label
+                        class="date-time-picker-month-year-label"
+                        :for="yearId"
+                    >
+                        {{ labels.year }}
+                    </label>
+                    <select
+                        class="date-time-picker-year-select"
+                        :id="yearId"
+                        :value="yearStart"
+                        @change="onYearChange"
+                    >
+                        <option
+                            v-for="option in yearOptions"
+                            :key="option.value"
+                            :value="option.value"
+                        >
+                            {{ option.label }}
+                        </option>
+                    </select>
+                </template>
             </div>
 
             <!-- The grid owns its own keyboard contract, which is why the
@@ -2169,8 +2360,9 @@ onBeforeUnmount(() => {
                             v-if="showWeekNumbers"
                             class="date-time-picker-week"
                             scope="row"
+                            :aria-label="labels.weekNumber?.(weekNumberOf(week))"
                         >
-                            {{ isoWeek(week[0]) }}
+                            {{ weekNumberOf(week) }}
                         </th>
                         <td
                             v-for="isoDate in week"
@@ -2216,6 +2408,16 @@ onBeforeUnmount(() => {
                     </tr>
                 </tbody>
             </table>
+
+            <!-- In the DOM before it has text, so the first limit is announced; inside the dialog, because a screen
+                 reader does not hear what is outside a modal one. -->
+            <p
+                v-if="usesDate && labels.rangeLimit"
+                class="date-time-picker-limit"
+                role="status"
+            >
+                {{ limitMessage }}
+            </p>
 
             <div
                 v-if="usesTime"
