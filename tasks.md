@@ -5087,3 +5087,35 @@ only when two applications write the same code.
       Svelte (Roadmaps component tracker, "Lily maintainers — Check an upgrade against a fresh editor build": the editor
       has 1,961 of 215,000 gzip bytes left): each component's cost to an application on its own, so a release says what an
       upgrade adds. One build per component: a multi-entry build's shared chunks overstated MentionsInput threefold.
+- [x] P96-T71 (done 2026-12-18, all 74 themes) Ranked buttons and success text, from the review of the DHCW theme work: `data-variant="secondary"`
+      and `"warning"` were styled only by the four NHS Wales themes, so in the other 70 a Back or a Delete looked the same as
+      the primary button; `--lily-success-text` replaces the success fill used as text (1.96:1 in `light`) and joins the
+      contrast check; a pressed secondary button in the NHS Wales themes looks pressed.
+
+## Phase 97 — Lessons from Cally (2026-12-18)
+
+From [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/index.md), in priority order. Svelte first, then the
+other date-time-picker and calendar catalogs.
+
+- [ ] **P97-T1 `date-time-picker`: paging past `min` or `max` strands the keyboard.** A defect: Page Down or the Next month
+      button leaves the limits, then every arrow key is refused. Clamp the month and year steps to the nearest allowed date, mark each
+      header button `aria-disabled` (not `disabled`) when it cannot move, and announce the limit through an optional message.
+      Check whether each other catalog has it before fixing it there. Verify: with `max` 25 March, Page Down on 18 March lands
+      on 25 March and Arrow Left then moves to 24 March; the same at `min`, for a year step, and with `calendar="persian"`.
+- [ ] **P97-T2 `date-time-picker`: a `today` prop** (ISO), used for the marked day, the opening month and the shortcuts; the
+      device's date when absent. Verify: with the device on 18 March and `today="2026-03-19"`, the 19th has
+      `aria-current="date"` and the "today" shortcut picks it.
+- [ ] **P97-T3 `calendar`: a range without Shift.** An opt-in mode where the first press sets one end and the second the other,
+      in either order, with the range previewed between; the consumer's words say the first day is chosen; Escape drops it; a
+      predicate can refuse a range that crosses an unavailable day. Then a `calendar-range-picker` example built on it. Verify: a
+      browser test by touch, by keyboard and by mouse.
+- [ ] **P97-T4 Weekday numbers before 1.0.** Accept 7 as Sunday beside 0 in `firstDayOfWeek`, in every catalog; record the
+      decision on deprecating 0 in the 1.0 migration notes. Verify: 0 and 7 draw the same grid.
+- [ ] **P97-T5 Week numbers that say "week".** A `weekLabel(number)` message naming the row header, in the picker and the
+      calendar where it shows week numbers. Verify: the row header's accessible name is the consumer's text.
+- [ ] **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
+- [ ] **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
+      table of buttons, and how a date range's dash is read.
+
+Declined, with the reason in the lessons page: Cally as a dependency, English fallback words, a Monday default, `Date` objects
+in events.

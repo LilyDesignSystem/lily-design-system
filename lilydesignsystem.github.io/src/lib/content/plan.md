@@ -950,6 +950,26 @@ Tasks: [tasks.md](tasks.md#phase-96--roadmaps-trackers-of-2026-12-17-staff-styli
 
 Status (2026-12-17): two fixes in progress; the rest planned.
 
+## Phase 97 — Lessons from Cally (2026-12-18)
+
+Cally is a small set of calendar web components whose three calendars share one base for limits, today and paging. Lily's two
+date helpers do not share theirs, and they disagree: the `calendar` helper stops at its limits, and the `date-time-picker`
+pages past them and leaves the keyboard stuck. The work, in order, Svelte first:
+
+- **Fix paging past `min` and `max`** in every catalog's `date-time-picker` (a defect, reproduced in Svelte).
+- **A `today` prop** on the picker, as `calendar` has.
+- **A range without Shift** in `calendar`, so touch can make one, and a worked `calendar-range-picker` example.
+- **ISO weekday numbers** settled before 1.0: accept 7 as Sunday, then decide about 0.
+- **Week numbers that say "week"**, with the consumer's words.
+- Later: month and year selects. For the screen-reader sessions: a table against a grid, and dashes in ranges.
+
+Declined: Cally as a dependency, English fallback words, a Monday default, `Date` objects in events.
+
+Findings: [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/index.md). Tasks:
+[tasks.md](tasks.md#phase-97--lessons-from-cally-2026-12-18).
+
+Status (2026-12-18): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
