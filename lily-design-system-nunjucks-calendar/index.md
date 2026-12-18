@@ -51,6 +51,34 @@ autoInit({
 Arrows move the cursor by a day or a week; Home/End go to the row's ends; PageUp/PageDown step by the
 view's length; Enter/Space pick the day; `t` goes to today. Disabled days stay focusable but cannot be picked.
 
+## Choosing a date range
+
+`selectionMode="range"` lets people choose a range with two presses: the first day, then the last, in either order, by touch, mouse or
+keyboard. Nothing needs Shift. Put it in a `CalendarRangePicker` to name the question:
+
+```njk
+<div class="calendar-range-picker" role="group" aria-label="Dates you will be away">
+  {{ calendarView({ label: "Dates", view: "month", anchorDate: "2026-01-15", selectionMode: "range" }) }}
+</div>
+```
+
+```js
+autoInit({
+  isRangeAllowed: (start, end) => !closedDays.some((d) => d >= start && d <= end),
+  onRangeSelect: (start, end) => save(start, end),
+  labels: {
+    ...labels,
+    rangeStartAnnouncement: (date) => `First day ${format(date)}. Choose the last day.`,
+    rangeAnnouncement: (start, end) => `${format(start)} to ${format(end)}`,
+    rangeRefused: () => "Those dates include a day we are closed. Choose a different last day.",
+  },
+});
+```
+
+- Escape drops the first day and keeps any earlier range.
+- `rangeRefused` is only announced to screen readers; show the same words on the page for everyone.
+- Offer typed dates too (`date-range` or two `date-field`s): a calendar is slow for dates a person already knows.
+
 ## Search, copy, keyboard, validation and undo (0.6.0)
 
 - Added search: `labels.search` renders a field that keeps the events by title and field text; every typed word must appear (any order), ignoring case and diacritics; matches are marked with `<mark class="mark calendar-view-match">`; `labels.searchAnnouncement` announces the count; Escape clears.

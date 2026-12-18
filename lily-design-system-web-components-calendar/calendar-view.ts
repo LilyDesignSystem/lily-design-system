@@ -139,6 +139,10 @@ export type CalendarViewLabels = {
     weekNumber?: (week: number) => string;
     /** Announced as a range is extended with Shift+arrows or confirmed. */
     rangeAnnouncement?: (start: string, end: string) => string;
+    /** `selection-mode="range"`: announced when the first end is chosen, to say so and what to do next: (that date). */
+    rangeStartAnnouncement?: (date: string) => string;
+    /** Announced when `isRangeAllowed` refuses a range: (its start, its end). */
+    rangeRefused?: (start: string, end: string) => string;
     /** Switcher label for the one-day view. Gates its button. */
     dayView?: string;
     /** Announced after an event is moved to another day. */
@@ -227,6 +231,7 @@ export type CalendarViewProps = {
     ranges?: CalendarRange[];
     selectedRange?: SelectedRange;
     onRangeSelect?: (start: string, end: string) => void;
+    isRangeAllowed?: (start: string, end: string) => boolean;
     locale?: string;
     events?: CalendarEvent[];
     labels?: CalendarViewLabels;
@@ -371,6 +376,11 @@ export class CalendarView extends HTMLElement {
     #selectedRange: SelectedRange | undefined;
     #onRangeSelect: ((start: string, end: string) => void) | undefined;
     #rangeAnchor: string | null = null;
+    #isRangeAllowed: ((start: string, end: string) => boolean) | undefined;
+    // selection-mode="range": the end chosen first, while the second is awaited, and the day under the pointer.
+    // `selectedRange` changes only when the range is complete, so Escape leaves the earlier one in place.
+    #rangeFrom: string | null = null;
+    #hoveredDay: string | null = null;
     #weekendDays: number[] | undefined;
     #selectedDates: string[] = [];
     #onEventMove: ((calendarEvent: CalendarEvent, toDate: string) => void) | undefined;
@@ -517,6 +527,14 @@ export class CalendarView extends HTMLElement {
         this.#onRangeSelect = fn;
     }
 
+    /** Refuse a range, for example one that crosses a closed day: return `false` and `labels.rangeRefused` is announced. */
+    get isRangeAllowed(): ((start: string, end: string) => boolean) | undefined {
+        return this.#isRangeAllowed;
+    }
+    set isRangeAllowed(fn: ((start: string, end: string) => boolean) | undefined) {
+        this.#isRangeAllowed = fn;
+    }
+
     /** Cap on events shown per day; a day with more shows a "+N more" button (`labels.moreEvents`). */
     get maxEvents(): number | undefined {
         const v = this.getAttribute("max-events");
@@ -545,7 +563,7 @@ export class CalendarView extends HTMLElement {
         else this.removeAttribute("hide-outside-days");
     }
 
-    /** Weekday numbers (0 = Sunday … 6 = Saturday) that are the weekend; those cells get `data-weekend`. */
+    /** Weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 and `Intl` numbers work) that are the weekend; those cells get `data-weekend`. */
     get weekendDays(): number[] | undefined {
         return this.#weekendDays?.slice();
     }
@@ -554,11 +572,12 @@ export class CalendarView extends HTMLElement {
         this.#render();
     }
 
-    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. */
-    get selectionMode(): "single" | "multiple" {
-        return this.getAttribute("selection-mode") === "multiple" ? "multiple" : "single";
+    /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. `"range"`: the first press chooses one end and the second the other, in either order, by touch, mouse or keyboard, with no Shift; the days between are previewed, and Escape drops the first end. */
+    get selectionMode(): "single" | "multiple" | "range" {
+        const mode = this.getAttribute("selection-mode");
+        return mode === "multiple" || mode === "range" ? mode : "single";
     }
-    set selectionMode(v: "single" | "multiple") {
+    set selectionMode(v: "single" | "multiple" | "range") {
         this.setAttribute("selection-mode", v);
     }
 
@@ -967,6 +986,68 @@ export class CalendarView extends HTMLElement {
         );
     }
 
+    #inOrder(a: string, b: string): SelectedRange {
+        return a <= b ? { start: a, end: b } : { start: b, end: a };
+    }
+
+    /** Whether the consumer accepts the range; a refusal is announced. */
+    #rangeAllowed(range: SelectedRange): boolean {
+        if (this.#isRangeAllowed?.(range.start, range.end) ?? true) return true;
+        const message = this.#labels.rangeRefused?.(range.start, range.end);
+        if (message) this.#statusMessage = message;
+        return false;
+    }
+
+    #pickRangeEnd(isoDate: string): void {
+        this.#hoveredDay = null;
+        if (this.#rangeFrom === null) {
+            this.#rangeFrom = isoDate;
+            const message = this.#labels.rangeStartAnnouncement?.(isoDate);
+            if (message) this.#statusMessage = message;
+            return;
+        }
+        const range = this.#inOrder(this.#rangeFrom, isoDate);
+        if (!this.#rangeAllowed(range)) return;
+        this.#rangeFrom = null;
+        this.#setRange(range.start, range.end, false);
+        this.#confirmRange();
+    }
+
+    /** The range to show: the one being chosen, as far as the pointer or the cursor, or the chosen one. */
+    #shownRange(cursor: string): SelectedRange | undefined {
+        return this.#rangeFrom === null
+            ? this.#selectedRange
+            : this.#inOrder(this.#rangeFrom, this.#hoveredDay ?? cursor);
+    }
+
+    /**
+     * Mark the shown range and what is selected on the cells as they stand. The preview under a moving pointer does only
+     * this: a full render would replace the cell being pressed, and its click would be lost.
+     */
+    #markRange(table: HTMLElement, cursor: string): void {
+        const range = this.#shownRange(cursor);
+        const several = this.selectionMode !== "single" || !!range;
+        if (several) table.setAttribute("aria-multiselectable", "true");
+        else table.removeAttribute("aria-multiselectable");
+        for (const td of table.querySelectorAll<HTMLElement>("td[data-date]")) {
+            const d = td.dataset.date!;
+            const inRange = !!range && d >= range.start && d <= range.end;
+            td.toggleAttribute("data-in-range", inRange);
+            td.toggleAttribute("data-range-start", range?.start === d);
+            td.toggleAttribute("data-range-end", range?.end === d);
+            td.toggleAttribute("data-range-preview", inRange && this.#rangeFrom !== null);
+            if (inRange || td.hasAttribute("data-selected"))
+                td.setAttribute("aria-selected", "true");
+            else if (several) td.setAttribute("aria-selected", "false");
+            else td.removeAttribute("aria-selected");
+        }
+    }
+
+    /** Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601 and Intl's Sunday) is the same day as 0. */
+    #isWeekend(weekday: number): boolean {
+        return this.#weekendDays?.some((day) => day % 7 === weekday) ?? false;
+    }
+
     /** The ISO week number of the week shown in `row` (its Thursday decides, as ISO 8601 says). */
     #weekNumberOf(row: string[]): number {
         return isoWeek(row.find((d) => weekdayOf(d) === 4) ?? row[0]);
@@ -1373,7 +1454,9 @@ export class CalendarView extends HTMLElement {
     #pick(isoDate: string): void {
         if (this.#isDisabledDay(isoDate)) return;
         this.#cursor = isoDate;
-        if (this.selectionMode === "multiple") {
+        if (this.selectionMode === "range") {
+            this.#pickRangeEnd(isoDate);
+        } else if (this.selectionMode === "multiple") {
             this.#selectedDates = this.#selectedDates.includes(isoDate)
                 ? this.#selectedDates.filter((d) => d !== isoDate)
                 : [...this.#selectedDates, isoDate].sort();
@@ -1546,7 +1629,10 @@ export class CalendarView extends HTMLElement {
         }
         const offset =
             this.#shownView === "day" ? 0 : (weekdayOf(cursor) - this.#firstDay() + 7) % 7;
-        const extending = event.shiftKey && CalendarView.#MOVE_KEYS.has(event.key);
+        if (CalendarView.#MOVE_KEYS.has(event.key)) this.#hoveredDay = null;
+        // Between the two presses of "range" mode every move previews the range, so Shift adds nothing.
+        const extending =
+            event.shiftKey && this.#rangeFrom === null && CalendarView.#MOVE_KEYS.has(event.key);
         if (extending && this.#rangeAnchor === null) {
             this.#rangeAnchor =
                 this.selectedDate && !this.#selectedRange ? this.selectedDate : cursor;
@@ -1589,7 +1675,7 @@ export class CalendarView extends HTMLElement {
             case " ":
                 event.preventDefault();
                 if (this.#rangeAnchor !== null && this.#selectedRange) {
-                    this.#confirmRange();
+                    if (this.#rangeAllowed(this.#selectedRange)) this.#confirmRange();
                 } else {
                     this.#pick(cursor);
                 }
@@ -1597,7 +1683,13 @@ export class CalendarView extends HTMLElement {
                 this.#render();
                 break;
             case "Escape":
-                if (this.#selectedRange || this.#rangeAnchor !== null) {
+                if (this.#rangeFrom !== null) {
+                    event.preventDefault();
+                    this.#rangeFrom = null;
+                    this.#hoveredDay = null;
+                    this.#focusPending = true;
+                    this.#render();
+                } else if (this.#selectedRange || this.#rangeAnchor !== null) {
                     event.preventDefault();
                     this.#rangeAnchor = null;
                     this.#selectedRange = undefined;
@@ -1842,7 +1934,7 @@ export class CalendarView extends HTMLElement {
                     li.setAttribute("data-today", "");
                     li.setAttribute("aria-current", "date");
                 }
-                if (this.#weekendDays?.includes(weekday)) li.setAttribute("data-weekend", "");
+                if (this.#isWeekend(weekday)) li.setAttribute("data-weekend", "");
                 if (dayRanges.length)
                     li.setAttribute(
                         "data-range",
@@ -1929,7 +2021,7 @@ export class CalendarView extends HTMLElement {
             const th = document.createElement("th");
             th.className = "calendar-table-th";
             th.setAttribute("scope", "col");
-            if (this.#weekendDays?.includes(weekday)) th.setAttribute("data-weekend", "");
+            if (this.#isWeekend(weekday)) th.setAttribute("data-weekend", "");
             if (labels.weekdayAbbr) {
                 const abbr = document.createElement("abbr");
                 abbr.setAttribute(
@@ -1969,8 +2061,8 @@ export class CalendarView extends HTMLElement {
                 const picked =
                     this.selectionMode === "multiple"
                         ? selectedDateSet.has(d)
-                        : this.selectedDate === d;
-                const range = this.#selectedRange;
+                        : this.selectionMode === "single" && this.selectedDate === d;
+                const range = this.#shownRange(cursor);
                 const inRange = !!range && d >= range.start && d <= range.end;
                 const dayRanges = rangesByDay.get(d) ?? NO_RANGES;
                 const td = document.createElement("td");
@@ -1978,15 +2070,11 @@ export class CalendarView extends HTMLElement {
                 td.setAttribute("role", "gridcell");
                 const isCursor = d === cursor;
                 td.setAttribute("tabindex", isCursor ? "0" : "-1");
-                if (isCursor) td.setAttribute("aria-selected", "true");
                 if (isToday) td.setAttribute("aria-current", "date");
                 td.setAttribute("data-date", d);
                 if (outside) td.setAttribute("data-outside-period", "");
-                if (this.#weekendDays?.includes(weekdayOf(d))) td.setAttribute("data-weekend", "");
+                if (this.#isWeekend(weekdayOf(d))) td.setAttribute("data-weekend", "");
                 if (picked) td.setAttribute("data-selected", "");
-                if (inRange) td.setAttribute("data-in-range", "");
-                if (range?.start === d) td.setAttribute("data-range-start", "");
-                if (range?.end === d) td.setAttribute("data-range-end", "");
                 if (dayRanges.length)
                     td.setAttribute(
                         "data-range",
@@ -2012,12 +2100,17 @@ export class CalendarView extends HTMLElement {
                     td.appendChild(hidden);
                 }
                 td.addEventListener("click", (event) => {
-                    if (event.shiftKey && !disabled) {
+                    if (event.shiftKey && this.#rangeFrom === null && !disabled) {
                         // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
                         const from =
                             this.selectedDate && !this.#selectedRange ? this.selectedDate : cursor;
+                        const range = this.#inOrder(from, d);
                         this.#cursor = d;
-                        this.#setRange(from, d, false);
+                        if (!this.#rangeAllowed(range)) {
+                            this.#render();
+                            return;
+                        }
+                        this.#setRange(range.start, range.end, false);
                         this.#confirmRange();
                         return;
                     }
@@ -2025,6 +2118,11 @@ export class CalendarView extends HTMLElement {
                     this.#rangeAnchor = null;
                     this.#pick(d);
                     this.#render();
+                });
+                td.addEventListener("mouseenter", () => {
+                    if (this.#rangeFrom === null) return;
+                    this.#hoveredDay = d;
+                    this.#markRange(table, cursor);
                 });
                 td.addEventListener("dragover", (e) => {
                     if (this.#draggingEventId && this.moveEvents) e.preventDefault();
@@ -2068,6 +2166,7 @@ export class CalendarView extends HTMLElement {
             tbody.appendChild(tr);
         }
         table.appendChild(tbody);
+        this.#markRange(table, cursor);
         root.appendChild(table);
 
         const status = document.createElement("div");
@@ -2076,6 +2175,12 @@ export class CalendarView extends HTMLElement {
         status.textContent = this.#statusMessage;
         root.appendChild(status);
 
+        // Replacing the day that has focus would send focus to the page, and the arrow keys with it.
+        if (
+            document.activeElement?.matches(".calendar-table-td") &&
+            this.contains(document.activeElement)
+        )
+            this.#focusPending = true;
         this.replaceChildren(root);
 
         if (this.#focusPending) {

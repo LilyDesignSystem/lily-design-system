@@ -64,9 +64,11 @@
     showPeriodTitle — boolean. Renders the period-title placeholder between the
                   arrows; the client fills it from `labels.periodTitle(view, start, end, anchorDate)`.
     hideOutsideDays — boolean. Month view: days outside the month stay empty.
-    weekendDays — array of weekday numbers (0 = Sunday); those cells get data-weekend.
-    selectionMode — "single" (default) or "multiple" (a click or Enter toggles a day;
-                  the client keeps the days: getSelectedDates / setSelectedDates).
+    weekendDays — array of weekday numbers (0 or 7 = Sunday, 1 = Monday); those cells get data-weekend.
+    selectionMode — "single" (default), "multiple" (a click or Enter toggles a day;
+                  the client keeps the days: getSelectedDates / setSelectedDates) or "range" (the first press
+                  chooses one end and the second the other, with no Shift; client options onRangeSelect(start, end)
+                  and isRangeAllowed(start, end), labels.rangeStartAnnouncement(date) and labels.rangeRefused(start, end)).
     maxEvents   — number. Cap per day; the client shows "+N more" (labels.moreEvents).
     moveEvents  — boolean. Event drag-and-drop and Alt+arrow keys (client option
                   onEventMove, or the `eventmove` event); also on when onEventMove is set.

@@ -1028,3 +1028,132 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
         }
     });
 });
+
+// aria-selected says what is chosen, and a range takes two presses (tasks.md P97-T3, T4, T8; the numbers are the Svelte calendar's).
+describe("calendar-view — what is selected, and a range in two presses", () => {
+    const month = { view: "month" };
+    const grid = () => document.querySelector("table.calendar-table")!;
+    const dates = (sel: string) => q(sel).map((c) => c.dataset.date);
+    const selected = () => dates('td[aria-selected="true"]');
+    const inRange = () => dates("[data-in-range]");
+    const status = () => document.querySelector(".calendar-view-status")?.textContent;
+    const ranged = (props: Partial<CalendarView> = {}) => {
+        const onRangeSelect = vi.fn();
+        mount(
+            { ...month, "selection-mode": "range" },
+            {
+                onRangeSelect,
+                labels: {
+                    ...LABELS,
+                    rangeStartAnnouncement: (date) => `from ${date}, choose the last day`,
+                    rangeAnnouncement: (start, end) => `${start} to ${end}`,
+                    rangeRefused: (start, end) => `not ${start} to ${end}`,
+                },
+                ...props,
+            },
+        );
+        return onRangeSelect;
+    };
+
+    test("§8.153 single: only the picked day is selected, wherever the cursor goes; none before a pick", () => {
+        mount(month, { labels: LABELS });
+        expect(selected()).toEqual([]);
+        expect(tabbable()).toHaveLength(1);
+        expect(grid().hasAttribute("aria-multiselectable")).toBe(false);
+        click(cellFor("2026-01-07")!);
+        press(tabbable()[0], "ArrowRight");
+        expect(dates('td[tabindex="0"]')).toEqual(["2026-01-08"]);
+        expect(selected()).toEqual(["2026-01-07"]);
+        expect(cellFor("2026-01-08")!.hasAttribute("aria-selected")).toBe(false);
+    });
+
+    test("§8.154 multiple: every picked day is selected, the rest say they are not, and the grid is multiselectable", () => {
+        mount({ ...month, "selection-mode": "multiple" }, { labels: LABELS });
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+        for (const date of ["2026-01-08", "2026-01-06", "2026-01-10", "2026-01-10"])
+            click(cellFor(date)!);
+        expect(selected()).toEqual(["2026-01-06", "2026-01-08"]);
+        expect(dates('td[tabindex="0"]')).toEqual(["2026-01-10"]);
+        expect(cellFor("2026-01-10")!.getAttribute("aria-selected")).toBe("false");
+    });
+
+    test("§8.155 a range made with Shift in single mode is selected too", () => {
+        mount(month, { labels: LABELS });
+        press(tabbable()[0], "ArrowRight", { shiftKey: true });
+        press(tabbable()[0], "ArrowRight", { shiftKey: true });
+        expect(selected()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+    });
+
+    test("§8.149 two clicks without Shift choose a range, in either order, previewed between", () => {
+        const onRangeSelect = ranged();
+        click(cellFor("2026-01-15")!);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        expect(status()).toBe("from 2026-01-15, choose the last day");
+        const hovered = cellFor("2026-01-13")!;
+        hovered.dispatchEvent(new MouseEvent("mouseenter"));
+        expect(inRange()).toEqual(["2026-01-13", "2026-01-14", "2026-01-15"]);
+        expect(cellFor("2026-01-14")!.hasAttribute("data-range-preview")).toBe(true);
+        // The preview changes the cells where they are: a cell replaced under the pointer would lose its click.
+        expect(cellFor("2026-01-13")).toBe(hovered);
+        click(cellFor("2026-01-12")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-15");
+        expect(status()).toBe("2026-01-12 to 2026-01-15");
+        expect(selected()).toHaveLength(4);
+        expect(cellFor("2026-01-16")!.getAttribute("aria-selected")).toBe("false");
+        expect(q("[data-range-preview]")).toEqual([]);
+        expect(tabbable()).toHaveLength(1);
+    });
+
+    test("§8.150 the keyboard does the same: Enter, move, Enter; Escape drops the first end and keeps the earlier range", () => {
+        const onRangeSelect = ranged({
+            selectedRange: { start: "2026-01-20", end: "2026-01-21" },
+        });
+        const key = (k: string) => press(tabbable()[0], k);
+        key("Enter");
+        key("ArrowRight");
+        key("ArrowRight");
+        expect(inRange()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        key("Escape");
+        expect(inRange()).toEqual(["2026-01-20", "2026-01-21"]);
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        key("Enter");
+        key("ArrowDown");
+        key(" ");
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-08", "2026-01-15");
+    });
+
+    test("§8.151 a refused range is announced and the first end stays chosen; a disabled day is never an end", () => {
+        const onRangeSelect = ranged({
+            isDisabled: (d) => d === "2026-01-14",
+            isRangeAllowed: (start, end) => !(start < "2026-01-14" && end > "2026-01-14"),
+        });
+        click(cellFor("2026-01-14")!);
+        expect(inRange()).toEqual([]);
+        click(cellFor("2026-01-12")!);
+        click(cellFor("2026-01-16")!);
+        expect(status()).toBe("not 2026-01-12 to 2026-01-16");
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        click(cellFor("2026-01-13")!);
+        expect(onRangeSelect).toHaveBeenCalledExactlyOnceWith("2026-01-12", "2026-01-13");
+    });
+
+    test("§8.152 weekendDays takes 7 for Sunday, as Intl's week information does", () => {
+        ranged({ weekendDays: [6, 7] });
+        const weekend = (d: string) => cellFor(d)!.hasAttribute("data-weekend");
+        expect(["2026-01-10", "2026-01-11", "2026-01-12"].map(weekend)).toEqual([
+            true,
+            true,
+            false,
+        ]);
+    });
+
+    test("§8.157 a redraw keeps focus on the day: after a press, and when the data changes", () => {
+        const el = mount(month, { labels: LABELS });
+        cellFor("2026-01-07")!.focus();
+        click(cellFor("2026-01-07")!);
+        expect(document.activeElement).toBe(cellFor("2026-01-07"));
+        el.events = EVENTS;
+        expect(document.activeElement).toBe(cellFor("2026-01-07"));
+    });
+});

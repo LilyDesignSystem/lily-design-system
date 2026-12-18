@@ -155,6 +155,7 @@ export function eventsByDay(events) {
  *   selectedDates?: string[],
  *   selectedRange?: { start: string, end: string },
  *   onRangeSelect?: (start: string, end: string) => void,
+ *   isRangeAllowed?: (start: string, end: string) => boolean,
  *   onNavigate?: (view: string, start: string, end: string) => void,
  *   onDayClick?: (isoDate: string) => void,
  *   onEventClick?: (event: object) => void,
@@ -181,6 +182,7 @@ export function eventsByDay(events) {
  *     agendaEmpty?: string,
  *     moreEvents?: (hiddenCount: number, isoDate: string) => string,
  *     rangeAnnouncement?: (start: string, end: string) => string,
+ *     rangeStartAnnouncement?: (date: string) => string, rangeRefused?: (start: string, end: string) => string,
  *     searchAnnouncement?: (matched: number, total: number) => string,
  *     editRefused?: (eventTitle: string, fieldHeader: string, message: string) => string,
  *     fieldUndoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string, fieldRedoAnnouncement?: same,
@@ -218,6 +220,10 @@ export function initCalendarView(root, opts = {}) {
     let ranges = Array.isArray(opts.ranges) ? opts.ranges.slice() : [];
     let selectedRange = opts.selectedRange ? { ...opts.selectedRange } : undefined;
     let rangeAnchor = null;
+    // selectionMode "range": the end chosen first, while the second is awaited, and the day under the pointer.
+    // `selectedRange` changes only when the range is complete, so Escape leaves the earlier one in place.
+    let rangeFrom = null;
+    let hoveredDay = null;
     let selectedDates = Array.isArray(opts.selectedDates) ? opts.selectedDates.slice() : [];
     let draggingEventId = null;
     const weekendDays = () => {
@@ -225,7 +231,10 @@ export function initCalendarView(root, opts = {}) {
         const raw = root.getAttribute("data-lily-calendar-view-weekend-days");
         return raw ? raw.split(",").map(Number) : [];
     };
-    const selectionMode = () => (attr("selection-mode") === "multiple" ? "multiple" : "single");
+    /** Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601 and Intl's Sunday) is the same day as 0. */
+    const isWeekend = (weekday) => weekendDays().some((day) => day % 7 === weekday);
+    const selectionMode = () =>
+        ["multiple", "range"].includes(attr("selection-mode")) ? attr("selection-mode") : "single";
     const agendaEmptyDays = () =>
         !!opts.agendaEmptyDays || root.hasAttribute("data-lily-calendar-view-agenda-empty-days");
     const hideOutsideDays = () => root.hasAttribute("data-lily-calendar-view-hide-outside-days");
@@ -284,7 +293,9 @@ export function initCalendarView(root, opts = {}) {
     function pick(isoDate) {
         if (isDisabledDay(isoDate)) return;
         cursor = isoDate;
-        if (selectionMode() === "multiple") {
+        if (selectionMode() === "range") {
+            pickRangeEnd(isoDate);
+        } else if (selectionMode() === "multiple") {
             selectedDates = selectedDates.includes(isoDate)
                 ? selectedDates.filter((d) => d !== isoDate)
                 : [...selectedDates, isoDate].sort();
@@ -310,6 +321,59 @@ export function initCalendarView(root, opts = {}) {
         root.dispatchEvent(
             new CustomEvent("rangeselect", { detail: { ...selectedRange }, bubbles: true }),
         );
+    }
+
+    const inOrder = (a, b) => (a <= b ? { start: a, end: b } : { start: b, end: a });
+
+    /** Whether the consumer accepts the range; a refusal is announced. */
+    function rangeAllowed({ start, end }) {
+        if (typeof opts.isRangeAllowed !== "function" || opts.isRangeAllowed(start, end))
+            return true;
+        if (typeof labels.rangeRefused === "function" && statusEl)
+            statusEl.textContent = labels.rangeRefused(start, end);
+        return false;
+    }
+
+    function pickRangeEnd(isoDate) {
+        hoveredDay = null;
+        if (rangeFrom === null) {
+            rangeFrom = isoDate;
+            if (typeof labels.rangeStartAnnouncement === "function" && statusEl)
+                statusEl.textContent = labels.rangeStartAnnouncement(isoDate);
+            return;
+        }
+        const range = inOrder(rangeFrom, isoDate);
+        if (!rangeAllowed(range)) return;
+        rangeFrom = null;
+        setRange(range.start, range.end);
+        confirmRange();
+    }
+
+    /** The range to show: the one being chosen, as far as the pointer or the cursor, or the chosen one. */
+    const shownRange = () =>
+        rangeFrom === null ? selectedRange : inOrder(rangeFrom, hoveredDay || cursor);
+
+    /**
+     * Mark the shown range and what is selected on the cells as they stand. The preview under a moving pointer does only
+     * this: a full render would replace the cell being pressed, and its click would be lost.
+     */
+    function markRange() {
+        const range = shownRange();
+        const several = selectionMode() !== "single" || !!range;
+        if (several) table.setAttribute("aria-multiselectable", "true");
+        else table.removeAttribute("aria-multiselectable");
+        tbody.querySelectorAll("td[data-date]").forEach((td) => {
+            const d = td.getAttribute("data-date");
+            const inRange = !!range && d >= range.start && d <= range.end;
+            td.toggleAttribute("data-in-range", inRange);
+            td.toggleAttribute("data-range-start", !!range && range.start === d);
+            td.toggleAttribute("data-range-end", !!range && range.end === d);
+            td.toggleAttribute("data-range-preview", inRange && rangeFrom !== null);
+            if (inRange || td.hasAttribute("data-selected"))
+                td.setAttribute("aria-selected", "true");
+            else if (several) td.setAttribute("aria-selected", "false");
+            else td.removeAttribute("aria-selected");
+        });
     }
 
     /** The ISO week number of the week shown in `row` (its Thursday decides, as ISO 8601 says). */
@@ -747,7 +811,6 @@ export function initCalendarView(root, opts = {}) {
         const [start, end] = periodRange("agenda", anchor, firstDay());
         const cap = maxEvents();
         const todayIso = today();
-        const weekend = weekendDays();
         let count = 0;
         for (let d = start; d <= end; d = addDays(d, 1)) {
             const dayEvents = eventMap.get(d) || [];
@@ -763,7 +826,7 @@ export function initCalendarView(root, opts = {}) {
                 li.setAttribute("data-today", "");
                 li.setAttribute("aria-current", "date");
             }
-            if (weekend.includes(weekday)) li.setAttribute("data-weekend", "");
+            if (isWeekend(weekday)) li.setAttribute("data-weekend", "");
             if (dayRanges.length)
                 li.setAttribute("data-range", dayRanges.map((r) => r.kind || "range").join(" "));
             const time = document.createElement("time");
@@ -892,6 +955,7 @@ export function initCalendarView(root, opts = {}) {
             const th = document.createElement("th");
             th.className = "calendar-table-th";
             th.setAttribute("scope", "col");
+            if (isWeekend(weekday)) th.setAttribute("data-weekend", "");
             if (typeof labels.weekdayAbbr === "function") {
                 const abbr = document.createElement("abbr");
                 abbr.setAttribute(
@@ -909,7 +973,12 @@ export function initCalendarView(root, opts = {}) {
         }
         thead.appendChild(headRow);
 
+        // Replacing the day that has focus would send focus to the page, and the arrow keys with it.
+        const active = document.activeElement;
+        if (active && tbody.contains(active) && active.matches(".calendar-table-td"))
+            focusPending = true;
         tbody.replaceChildren();
+        const range = shownRange();
         days.forEach((week) => {
             const tr = document.createElement("tr");
             tr.className = "calendar-table-row";
@@ -929,24 +998,20 @@ export function initCalendarView(root, opts = {}) {
                 const isToday = !!todayIso && d === todayIso;
                 const disabled = isDisabledDay(d);
                 const picked =
-                    selectionMode() === "multiple" ? selectedDates.includes(d) : selected === d;
-                const inRange =
-                    !!selectedRange && d >= selectedRange.start && d <= selectedRange.end;
+                    selectionMode() === "multiple"
+                        ? selectedDates.includes(d)
+                        : selectionMode() === "single" && selected === d;
+                const inRange = !!range && d >= range.start && d <= range.end;
                 const dayRanges = ranges.filter((r) => d >= r.start && d <= r.end);
                 const td = document.createElement("td");
                 td.className = "calendar-table-td";
                 td.setAttribute("role", "gridcell");
                 td.setAttribute("tabindex", d === cursor ? "0" : "-1");
-                if (d === cursor) td.setAttribute("aria-selected", "true");
                 if (isToday) td.setAttribute("aria-current", "date");
                 td.setAttribute("data-date", d);
                 if (outside) td.setAttribute("data-outside-period", "");
-                if (weekendDays().includes(weekdayOf(d))) td.setAttribute("data-weekend", "");
+                if (isWeekend(weekdayOf(d))) td.setAttribute("data-weekend", "");
                 if (picked) td.setAttribute("data-selected", "");
-                if (inRange) td.setAttribute("data-in-range", "");
-                if (selectedRange && selectedRange.start === d)
-                    td.setAttribute("data-range-start", "");
-                if (selectedRange && selectedRange.end === d) td.setAttribute("data-range-end", "");
                 if (dayRanges.length)
                     td.setAttribute(
                         "data-range",
@@ -958,6 +1023,11 @@ export function initCalendarView(root, opts = {}) {
                 }
                 if (typeof labels.day === "function")
                     td.setAttribute("aria-label", labels.day(d, weekdayOf(d), outside));
+                td.addEventListener("mouseenter", () => {
+                    if (rangeFrom === null) return;
+                    hoveredDay = d;
+                    markRange();
+                });
                 td.addEventListener("dragover", (e) => {
                     if (draggingEventId && movable()) e.preventDefault();
                 });
@@ -1001,6 +1071,7 @@ export function initCalendarView(root, opts = {}) {
             tbody.appendChild(tr);
         });
 
+        markRange();
         if (focusPending) {
             focusPending = false;
             const cell = tbody.querySelector('.calendar-table-td[tabindex="0"]');
@@ -1116,7 +1187,9 @@ export function initCalendarView(root, opts = {}) {
         }
         const c = effectiveCursor(visibleDays());
         const offset = view() === "day" ? 0 : (weekdayOf(c) - firstDay() + 7) % 7;
-        const extending = event.shiftKey && MOVE_KEYS.has(event.key);
+        if (MOVE_KEYS.has(event.key)) hoveredDay = null;
+        // Between the two presses of "range" mode every move previews the range, so Shift adds nothing.
+        const extending = event.shiftKey && rangeFrom === null && MOVE_KEYS.has(event.key);
         if (extending && rangeAnchor === null) {
             rangeAnchor = attr("selected-date") && !selectedRange ? attr("selected-date") : c;
         }
@@ -1157,13 +1230,20 @@ export function initCalendarView(root, opts = {}) {
             case "Enter":
             case " ":
                 event.preventDefault();
-                if (rangeAnchor !== null && selectedRange) confirmRange();
-                else pick(c);
+                if (rangeAnchor !== null && selectedRange) {
+                    if (rangeAllowed(selectedRange)) confirmRange();
+                } else pick(c);
                 focusPending = true;
                 render();
                 break;
             case "Escape":
-                if (selectedRange || rangeAnchor !== null) {
+                if (rangeFrom !== null) {
+                    event.preventDefault();
+                    rangeFrom = null;
+                    hoveredDay = null;
+                    focusPending = true;
+                    render();
+                } else if (selectedRange || rangeAnchor !== null) {
                     event.preventDefault();
                     rangeAnchor = null;
                     selectedRange = undefined;
@@ -1207,15 +1287,18 @@ export function initCalendarView(root, opts = {}) {
         const cell = target.closest(".calendar-table-td[data-date]");
         if (cell) {
             const d = cell.getAttribute("data-date");
-            if (event.shiftKey && !isDisabledDay(d)) {
+            if (event.shiftKey && rangeFrom === null && !isDisabledDay(d)) {
                 // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
                 const from =
                     attr("selected-date") && !selectedRange
                         ? attr("selected-date")
                         : effectiveCursor(visibleDays());
+                const range = inOrder(from, d);
                 cursor = d;
-                setRange(from, d);
-                confirmRange();
+                if (rangeAllowed(range)) {
+                    setRange(range.start, range.end);
+                    confirmRange();
+                }
                 render();
                 return;
             }
