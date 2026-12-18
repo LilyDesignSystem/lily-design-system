@@ -5140,6 +5140,9 @@ other date-time-picker and calendar catalogs.
 - [x] **P97-T14 HTML, Web Components and Nunjucks `calendar`: a redraw lost focus.** These three replace the grid to redraw it, so a
       mouse press, or new events arriving while someone used the arrow keys, sent focus from the day to the page. The day now keeps
       it. Found in a browser while checking P97-T3 (2026-12-18).
+- [x] **P97-T15 HTML and Web Components `gantt-chart` and `kanban-board`: a redraw lost focus.** The same fault as P97-T14: a mouse
+      press on a Gantt cell, or new tasks or cards arriving while someone used the arrow keys, sent focus to the page. Every redraw
+      now gives it back. Nunjucks updates its cells in place and `data-grid` already kept focus (2026-12-18).
 - [ ] (the questions are in the script as rows 38 and 39, 2026-12-18; the sessions need a person) **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
 - [x] (done in all nine catalogs, 2026-12-18; Alpine's snippet was right already) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),

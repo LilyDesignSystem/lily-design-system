@@ -1504,3 +1504,49 @@ describe("weekend shading and dependency arrows", () => {
         }
     });
 });
+
+describe("Focus survives a redraw (P97-T15)", () => {
+    const cell = (row: number, col: number) =>
+        document.querySelector<HTMLElement>(`[data-row="${row}"][data-col="${col}"]`)!;
+
+    test("§18.46 a press on a cell keeps focus on it, so the arrow keys go on from there", () => {
+        cleanup();
+        render({ label: "Q4", range: RANGE, tasks: TASKS });
+        cell(1, 2).focus();
+        cell(1, 2).click();
+        expect(document.activeElement).toBe(cell(1, 2));
+        cell(1, 2).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+        );
+        expect(document.activeElement).toBe(cell(1, 3));
+    });
+
+    test("§18.47 new tasks keep focus on the cell, or in the search field with its caret", () => {
+        cleanup();
+        const el = render({
+            label: "Q4",
+            range: RANGE,
+            tasks: TASKS,
+            labels: { search: "Search" },
+        });
+        cell(1, 2).focus();
+        el["tasks"] = [...TASKS];
+        expect(document.activeElement).toBe(cell(1, 2));
+        el.setAttribute("search", "Build");
+        const field = () => document.querySelector<HTMLInputElement>(".gantt-chart-search")!;
+        field().focus();
+        field().setSelectionRange(2, 2);
+        el["tasks"] = [...TASKS];
+        expect(document.activeElement).toBe(field());
+        expect(field().selectionStart).toBe(2);
+    });
+
+    test("§18.48 a redraw never takes focus from elsewhere on the page", () => {
+        cleanup();
+        const el = render({ label: "Q4", range: RANGE, tasks: TASKS });
+        const other = document.body.appendChild(document.createElement("button"));
+        other.focus();
+        el["tasks"] = [...TASKS];
+        expect(document.activeElement).toBe(other);
+    });
+});

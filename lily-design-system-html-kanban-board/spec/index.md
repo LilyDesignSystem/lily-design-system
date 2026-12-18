@@ -470,3 +470,9 @@ container that can scroll on each axis (the board, its scroll area, a consumer's
 that grows as the pointer nears its edge, within a band of at most 48 CSS pixels or a quarter of the container. Deltas are
 physical, so right-to-left needs nothing extra. Same behaviour as the Svelte package (its spec §17), which is checked in
 Chromium, WebKit and Firefox by the SvelteKit app's `e2e/task-board-drag.spec.ts`.
+
+## Focus survives a redraw (P97-T15, 2026-12-18)
+
+This element redraws by replacing its content, which would send focus to the page when new cards arrive. Every redraw gives focus back to the
+replacement of the control that had it (a cell, a button inside one, or the search field with its caret), and to the cursor's cell
+when that control is gone. Focus elsewhere on the page is never taken. Tests §8.154–§8.155.

@@ -1000,12 +1000,12 @@
 +                break;
 +        }
 +    };
-+
+
+-    #onCardDragStart(card: KanbanCard, event: DragEvent): void {
 +    // ---------------------------------------------------------------
 +    // Pointer drag-and-drop (supplementary, never the only path)
 +    // ---------------------------------------------------------------
-
--    #onCardDragStart(card: KanbanCard, event: DragEvent): void {
++
 +    #onCardDragStart = (card: KanbanCard, event: DragEvent): void => {
          if (card.locked) {
              event.preventDefault();
@@ -1211,7 +1211,7 @@
              }
              return;
          }
-@@ -2296,42 +2336,19 @@
+@@ -2296,9 +2336,11 @@
              default:
                  break;
          }
@@ -1223,6 +1223,9 @@
 +    // Rendering
 +    // ---------------------------------------------------------------
 
+     /**
+      * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
+@@ -2330,35 +2372,10 @@
      #render(): void {
          if (!this.isConnected) return;
 
@@ -1261,7 +1264,7 @@
 
          const layout = this.#layout();
          const cardsByColumn = layout.cardsByColumn;
-@@ -2345,7 +2362,39 @@
+@@ -2372,7 +2389,39 @@
          }
          const maxRows = layout.maxRows;
          const hasLanes = !!this.#lanes && this.#lanes.length > 0;
@@ -1301,7 +1304,7 @@
 
          if (this.#labels.search) {
              if (this.#showSearchLabel) {
-@@ -2377,24 +2426,15 @@
+@@ -2404,24 +2453,15 @@
              root.appendChild(input);
          }
 
@@ -1329,7 +1332,7 @@
              if (this.#movableColumns) {
                  th.setAttribute("draggable", "true");
                  th.addEventListener("dragstart", (event) => {
-@@ -2452,10 +2492,10 @@
+@@ -2479,10 +2519,10 @@
                  th.appendChild(span);
              }
              if (overLimit && this.#labels.overLimit) {
@@ -1344,7 +1347,7 @@
              }
              if (this.#labels.addCard && !this.readonly) {
                  const add = document.createElement("button");
-@@ -2476,13 +2516,11 @@
+@@ -2503,13 +2543,11 @@
                  th.appendChild(add);
              }
              headRow.appendChild(th);
@@ -1359,7 +1362,7 @@
          const windowIdx = this.#windowIndices(layout);
          this.#windowSig = windowIdx.join(",");
          const rowHeight = this.#virtualize?.rowHeight ?? 0;
-@@ -2504,7 +2542,6 @@
+@@ -2531,7 +2569,6 @@
              const item = layout.slots[slotIndex];
              if (item.kind === "lane") {
                  const laneRow = document.createElement("tr");
@@ -1367,7 +1370,7 @@
                  laneRow.setAttribute("data-lane-row", "");
                  const laneTh = document.createElement("th");
                  laneTh.className = "kanban-board-lane";
-@@ -2545,22 +2582,18 @@
+@@ -2572,22 +2609,18 @@
              }
              const rowIndex = item.rowIndex;
              const tr = document.createElement("tr");
@@ -1394,7 +1397,7 @@
                  if (column.accent) td.setAttribute("data-accent", column.accent);
                  if (card?.locked) td.setAttribute("data-locked", "");
                  if (card && this.#selectable && selectedSet.has(card.id)) {
-@@ -2592,15 +2625,15 @@
+@@ -2619,15 +2652,15 @@
                  ) {
                      td.setAttribute("data-empty", "");
                  }
@@ -1414,7 +1417,7 @@
                  );
                  if (card && this.#cardAttrs) {
                      for (const [name, value] of Object.entries(this.#cardAttrs(card)))
-@@ -2608,8 +2641,9 @@
+@@ -2635,8 +2668,9 @@
                  }
 
                  if (card) {
@@ -1426,7 +1429,7 @@
                      const editingThisTitle = this.#editingTitle?.cardId === card.id;
                      if (
                          !this.readonly &&
-@@ -2617,40 +2651,40 @@
+@@ -2644,40 +2678,40 @@
                          card.draggable !== false &&
                          !editingThisTitle
                      )
@@ -1486,7 +1489,7 @@
                              this.renderCard({
                                  card,
                                  label: this.#cardLabel(card),
-@@ -2663,15 +2697,15 @@
+@@ -2690,15 +2724,15 @@
                          link.className = "kanban-board-card-link";
                          link.href = card.href;
                          this.#fillTitle(link, card);
@@ -1508,7 +1511,7 @@
                      if (!this.renderCard) {
                          if (card.subtitle) {
                              const sub = document.createElement("span");
-@@ -2711,21 +2745,57 @@
+@@ -2738,21 +2772,57 @@
                      // Gated on labels.moveButton: an unnamed button is worse than
                      // none, and Enter/Space on the cell opens the menu either way.
                      if (this.#labels.moveButton && !this.readonly && !card.locked) {
@@ -1577,7 +1580,7 @@
                  }
 
                  if (
-@@ -2743,7 +2813,6 @@
+@@ -2770,7 +2840,6 @@
                  tr.appendChild(td);
                  this.#cellEls.set(`${rowIndex}-${colIndex}`, td);
              });
@@ -1585,7 +1588,7 @@
              tbody.appendChild(tr);
          }
          if (this.#virtualize && layout.slots.length - 1 - previousIdx > 0)
-@@ -2751,12 +2820,10 @@
+@@ -2778,12 +2847,10 @@
          table.appendChild(tbody);
          if (this.renderColumnFooter) {
              const tfoot = document.createElement("tfoot");
@@ -1599,16 +1602,18 @@
                  if (column.accent) fcell.setAttribute("data-accent", column.accent);
                  const cardsAll = allByColumn.get(column.id) ?? [];
                  fcell.appendChild(
-@@ -2827,8 +2894,11 @@
-         root.appendChild(status);
+@@ -2855,9 +2922,12 @@
 
+         const restoreFocus = this.#keepFocus();
          this.replaceChildren(root);
+-        this.#rootEl = root;
+-        this.#statusEl = status;
 +        upgradeNestedCustomElements(root);
-+        if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
+         if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
+         restoreFocus();
 +
-         this.#rootEl = root;
++        this.#rootEl = root;
 +        this.#tableEl = table;
-         this.#statusEl = status;
--        if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
++        this.#statusEl = status;
      }
  }

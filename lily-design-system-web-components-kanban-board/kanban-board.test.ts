@@ -1443,3 +1443,41 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
         }
     });
 });
+
+describe("Focus survives a redraw (P97-T15)", () => {
+    const cell = (row: number, col: number) =>
+        document.querySelector<HTMLElement>(`[data-row="${row}"][data-col="${col}"]`)!;
+
+    test("§8.154 new cards keep focus on the cell, or on the button inside it", () => {
+        cleanup();
+        const el = render({ label: "B", columns: COLUMNS, cards: CARDS, labels: LABELS });
+        cell(1, 0).focus();
+        el["cards"] = [...CARDS];
+        expect(document.activeElement).toBe(cell(1, 0));
+        const button = () => cell(1, 0).querySelector<HTMLElement>("button")!;
+        button().focus();
+        el["cards"] = [...CARDS];
+        expect(document.activeElement).toBe(button());
+    });
+
+    test("§8.155 new cards keep the search field's focus and caret, and take none from the page", () => {
+        cleanup();
+        const el = render({
+            label: "B",
+            columns: COLUMNS,
+            cards: CARDS,
+            labels: { search: "Search" },
+        });
+        el.setAttribute("search", "Card");
+        const field = () => document.querySelector<HTMLInputElement>(".kanban-board-search")!;
+        field().focus();
+        field().setSelectionRange(2, 2);
+        el["cards"] = [...CARDS];
+        expect(document.activeElement).toBe(field());
+        expect(field().selectionStart).toBe(2);
+        const other = document.body.appendChild(document.createElement("button"));
+        other.focus();
+        el["cards"] = [...CARDS];
+        expect(document.activeElement).toBe(other);
+    });
+});

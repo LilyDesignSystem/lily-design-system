@@ -2300,6 +2300,33 @@ export class KanbanBoard extends HTMLElement {
 
     // ---- Rendering ----
 
+    /**
+     * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
+     * returned gives focus to its replacement, or to the cursor's cell when that control is gone.
+     */
+    #keepFocus(): () => void {
+        const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+        if (!(active instanceof HTMLElement) || active === this || !this.contains(active))
+            return () => {};
+        const cell = active.closest("[data-row][data-col]");
+        const alike = (scope: Element | null | undefined) =>
+            Array.from(scope?.getElementsByClassName(active.classList[0] ?? "") ?? []);
+        const index = alike(cell ?? this).indexOf(active);
+        const caret = active instanceof HTMLInputElement ? active.selectionStart : null;
+        return () => {
+            const cursor = this.#cellEls.get(`${this.#focusedRow}-${this.#focusedCol}`);
+            const same = active === cell ? cursor : alike(cell ? cursor : this)[index];
+            for (const target of [same, cursor]) {
+                if (!(target instanceof HTMLElement)) continue;
+                target.focus({ preventScroll: true });
+                if (!target.matches(":focus")) continue;
+                if (caret !== null && target instanceof HTMLInputElement)
+                    target.setSelectionRange(caret, caret);
+                return;
+            }
+        };
+    }
+
     #render(): void {
         if (!this.isConnected) return;
 
@@ -2826,9 +2853,11 @@ export class KanbanBoard extends HTMLElement {
         status.textContent = this.#statusMessage;
         root.appendChild(status);
 
+        const restoreFocus = this.#keepFocus();
         this.replaceChildren(root);
         this.#rootEl = root;
         this.#statusEl = status;
         if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
+        restoreFocus();
     }
 }

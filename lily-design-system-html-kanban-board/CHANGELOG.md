@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** focus survives a redraw: new cards arriving while someone used the board sent focus to the page, so the arrow keys stopped working. The cell, button or search field that had focus keeps it, the search field with its caret (tasks.md P97-T15).
+
 ## 0.8.4 — 2026-12-10
 
 - Changed: the board's layout and move rules moved into `kanban-board-layout.ts`, a tested pure module shared with the other catalogs (tasks.md P12-T11); no change in behaviour.

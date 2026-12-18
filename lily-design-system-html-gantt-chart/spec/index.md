@@ -527,3 +527,9 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Right-to-left.** The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes to the next day, and Alt+ArrowLeft/Right shifts a task (and Alt+Shift+Arrow moves only its end) the way the arrow points. Vertical keys, Home, End, page keys and type-ahead are unchanged. `isRtl` / `logicalKey` are exported.
 - **No English left over.** A complete Chinese bundle (labels, tasks, markers, unavailable days) is tested to leave no English text or `aria-label` in the DOM; every string is in `labels`.
 - Tests §18.43–§18.48.
+
+## Focus survives a redraw (P97-T15, 2026-12-18)
+
+This element redraws by replacing its content, which would send focus to the page, after a press on a cell as much as when new tasks arrive. Every redraw gives focus back to the
+replacement of the control that had it (a cell, a button inside one, or the search field with its caret), and to the cursor's cell
+when that control is gone. Focus elsewhere on the page is never taken. Tests §18.46–§18.48.
