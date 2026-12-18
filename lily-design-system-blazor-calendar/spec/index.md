@@ -57,6 +57,24 @@ The data grid's cell types and export, applied to events; ported from the Svelte
 - Added right-to-left arrow keys through the `Direction` parameter (Blazor cannot read the DOM's `dir` without JS interop, so the consumer says); Alt+Arrow event moves follow the arrow.
 - Added field `Validate` messages (`Labels.EditRefused`, `aria-invalid` on the open editor, cleared when the person types) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y, in the grid and in the agenda list) through `OnFieldEdit`, with `Labels.FieldUndoAnnouncement` / `FieldRedoAnnouncement`.
 
+## A range in two presses (2026-12-18)
+
+`RangeSelection` (tasks.md P97-T3; tests §8.149–§8.152, numbered as in the Svelte calendar): the first press (a tap, a click,
+Enter or Space) chooses one end and the second the other, in either order; the same day twice is a one-day range. Between the two,
+moving the pointer or the cursor previews the range (`data-in-range`, `data-range-preview`); `SelectedRange` changes only when the range
+is complete, so Escape drops the first end and leaves the earlier range. `Labels.RangeStartAnnouncement` should say what to do
+next; `Labels.RangeAnnouncement` says the finished range. A disabled day is never an end; whether a range may cross one is the consumer's
+`IsRangeAllowed`, which also governs Shift+arrows and Shift+click, with `Labels.RangeRefused` for the reason.
+
+`WeekendDays` takes 7 as well as 0 for Sunday (P97-T4).
+
+## Which day is selected (2026-12-18)
+
+`aria-selected` says what is chosen, never where the cursor is (tasks.md P97-T8; tests §8.153–§8.155, numbered as in the Svelte
+calendar): the picked day, the picked days, or every day of a range. With one choice the other days have no `aria-selected`; where
+several days can be chosen they have `"false"` and the grid has `aria-multiselectable="true"`. The cursor has the one
+`tabindex="0"`.
+
 ## Known limitations
 
 - **Week numbers are ISO 8601 only.** `ShowWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.

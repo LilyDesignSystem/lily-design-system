@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `RangeSelection`: a date range in two presses, by touch, mouse or keyboard, with no Shift, in either order, previewed between (`data-range-preview`). `Labels.RangeStartAnnouncement` says the first end is chosen; Escape drops it. `IsRangeAllowed` refuses a range in every way of making one, and `Labels.RangeRefused` says so (tasks.md P97-T3).
+- **Fixed:** `WeekendDays` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had marked Saturday only (P97-T4).
+- **Fixed:** `aria-selected` follows the choice, not the keyboard cursor. A screen reader was told the cursor's day was chosen, and in `MultipleSelection` none of the chosen days; the themes filled the cursor's day to match. Now the picked day, days or range is selected and filled, the cursor has only the tab stop and the focus ring, and a grid where several days can be chosen is `aria-multiselectable`. CSS that used `[aria-selected]` to find the cursor should use `[tabindex="0"]` (tasks.md P97-T8).
+- **Fixed:** the weekday header cells carry `data-weekend` like the day cells, as in the other catalogs.
+
 ## 0.8.0 — 2026-12-16
 
 - Released to NuGet with the changes made in `lily-design-system-blazor-calendar/` since 0.7.1; see the monorepo history for this directory.

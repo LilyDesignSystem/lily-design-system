@@ -1090,4 +1090,132 @@ public class CalendarViewTests : TestContext
         var empty = RenderFields(events: Array.Empty<CalendarEvent>());
         Assert.NotNull(empty.Find("[data-calendar-export-format='csv'][disabled]"));
     }
+
+    // =====================================================================
+    // What is selected, and a range in two presses (tasks.md P97-T3, T4, T8; the numbers are the Svelte calendar's)
+    // =====================================================================
+
+    private static string[] Dates(IRenderedComponent<CalendarView> cut, string selector)
+        => cut.FindAll(selector).Select(x => x.GetAttribute("data-date")!).ToArray();
+
+    private static string[] Selected(IRenderedComponent<CalendarView> cut) => Dates(cut, "td[aria-selected='true']");
+
+    private static string[] InRange(IRenderedComponent<CalendarView> cut) => Dates(cut, "[data-in-range]");
+
+    private static string Status(IRenderedComponent<CalendarView> cut) => cut.Find(".calendar-view-status").TextContent.Trim();
+
+    private static string? Multiselectable(IRenderedComponent<CalendarView> cut)
+        => cut.Find(".calendar-table").GetAttribute("aria-multiselectable");
+
+    private (IRenderedComponent<CalendarView> Cut, List<CalendarSelectedRange> Chosen) Ranged(
+        Action<ComponentParameterCollectionBuilder<CalendarView>>? configure = null)
+    {
+        var chosen = new List<CalendarSelectedRange>();
+        var cut = Render(CalendarViewMode.Month, configure: p =>
+        {
+            p.Add(x => x.RangeSelection, true);
+            p.Add(x => x.OnRangeSelect, (CalendarSelectedRange r) => chosen.Add(r));
+            p.Add(x => x.Labels, Labels with
+            {
+                RangeStartAnnouncement = date => $"from {date}, choose the last day",
+                RangeAnnouncement = (start, end) => $"{start} to {end}",
+                RangeRefused = (start, end) => $"not {start} to {end}",
+            });
+            configure?.Invoke(p);
+        });
+        return (cut, chosen);
+    }
+
+    [Fact]
+    public void Section_8_153_Single_Only_The_Picked_Day_Is_Selected_Wherever_The_Cursor_Goes()
+    {
+        var cut = Render(CalendarViewMode.Month);
+        Assert.Empty(Selected(cut));
+        Assert.Null(Multiselectable(cut));
+        Cell(cut, "2026-01-07").Click();
+        Key(cut, "ArrowRight");
+        Assert.Equal("2026-01-08", Tabbable(cut).GetAttribute("data-date"));
+        Assert.Equal(new[] { "2026-01-07" }, Selected(cut));
+        Assert.False(Cell(cut, "2026-01-08").HasAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Section_8_154_Multiple_Every_Picked_Day_Is_Selected_And_The_Rest_Say_They_Are_Not()
+    {
+        var cut = Render(CalendarViewMode.Month, configure: p => p.Add(x => x.MultipleSelection, true));
+        Assert.Equal("true", Multiselectable(cut));
+        foreach (var date in new[] { "2026-01-08", "2026-01-06", "2026-01-10", "2026-01-10" }) Cell(cut, date).Click();
+        Assert.Equal(new[] { "2026-01-06", "2026-01-08" }, Selected(cut));
+        Assert.Equal("2026-01-10", Tabbable(cut).GetAttribute("data-date"));
+        Assert.Equal("false", Cell(cut, "2026-01-10").GetAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Section_8_155_A_Range_Made_With_Shift_In_Single_Mode_Is_Selected_Too()
+    {
+        var cut = Render(CalendarViewMode.Month);
+        for (var i = 0; i < 2; i++) cut.Find(".calendar-table").KeyDown(new KeyboardEventArgs { Key = "ArrowRight", ShiftKey = true });
+        Assert.Equal(new[] { "2026-01-06", "2026-01-07", "2026-01-08" }, Selected(cut));
+        Assert.Equal("true", Multiselectable(cut));
+    }
+
+    [Fact]
+    public void Section_8_149_Two_Clicks_Without_Shift_Choose_A_Range_In_Either_Order_Previewed_Between()
+    {
+        var (cut, chosen) = Ranged();
+        Cell(cut, "2026-01-15").Click();
+        Assert.Empty(chosen);
+        Assert.Equal("from 2026-01-15, choose the last day", Status(cut));
+        Cell(cut, "2026-01-13").TriggerEvent("onmouseenter", new MouseEventArgs());
+        Assert.Equal(new[] { "2026-01-13", "2026-01-14", "2026-01-15" }, InRange(cut));
+        Assert.True(Cell(cut, "2026-01-14").HasAttribute("data-range-preview"));
+        Cell(cut, "2026-01-12").Click();
+        Assert.Equal(new[] { new CalendarSelectedRange("2026-01-12", "2026-01-15") }, chosen);
+        Assert.Equal("2026-01-12 to 2026-01-15", Status(cut));
+        Assert.Equal(4, Selected(cut).Length);
+        Assert.Equal("false", Cell(cut, "2026-01-16").GetAttribute("aria-selected"));
+        Assert.Empty(cut.FindAll("[data-range-preview]"));
+        // At rest no cell listens for the pointer, so a moving mouse costs a Blazor Server app nothing.
+        Assert.Throws<MissingEventHandlerException>(() => Cell(cut, "2026-01-13").TriggerEvent("onmouseenter", new MouseEventArgs()));
+    }
+
+    [Fact]
+    public void Section_8_150_The_Keyboard_Does_The_Same_And_Escape_Keeps_The_Earlier_Range()
+    {
+        var (cut, chosen) = Ranged(p => p.Add(x => x.SelectedRange, new CalendarSelectedRange("2026-01-20", "2026-01-21")));
+        foreach (var key in new[] { "Enter", "ArrowRight", "ArrowRight" }) Key(cut, key);
+        Assert.Equal(new[] { "2026-01-06", "2026-01-07", "2026-01-08" }, InRange(cut));
+        Key(cut, "Escape");
+        Assert.Equal(new[] { "2026-01-20", "2026-01-21" }, InRange(cut));
+        Assert.Empty(chosen);
+        foreach (var key in new[] { "Enter", "ArrowDown", " " }) Key(cut, key);
+        Assert.Equal(new[] { new CalendarSelectedRange("2026-01-08", "2026-01-15") }, chosen);
+    }
+
+    [Fact]
+    public void Section_8_151_A_Refused_Range_Is_Announced_And_The_First_End_Stays_Chosen()
+    {
+        var (cut, chosen) = Ranged(p =>
+        {
+            p.Add(x => x.IsDisabled, d => d == "2026-01-14");
+            p.Add(x => x.IsRangeAllowed, (start, end) =>
+                !(string.CompareOrdinal(start, "2026-01-14") < 0 && string.CompareOrdinal(end, "2026-01-14") > 0));
+        });
+        Cell(cut, "2026-01-14").Click();
+        Assert.Empty(InRange(cut));
+        Cell(cut, "2026-01-12").Click();
+        Cell(cut, "2026-01-16").Click();
+        Assert.Equal("not 2026-01-12 to 2026-01-16", Status(cut));
+        Assert.Empty(chosen);
+        Cell(cut, "2026-01-13").Click();
+        Assert.Equal(new[] { new CalendarSelectedRange("2026-01-12", "2026-01-13") }, chosen);
+    }
+
+    [Fact]
+    public void Section_8_152_WeekendDays_Takes_7_For_Sunday()
+    {
+        var (cut, _) = Ranged(p => p.Add(x => x.WeekendDays, new[] { 6, 7 }));
+        Assert.Equal(new[] { true, true, false },
+            new[] { "2026-01-10", "2026-01-11", "2026-01-12" }.Select(d => Cell(cut, d).HasAttribute("data-weekend")));
+    }
 }

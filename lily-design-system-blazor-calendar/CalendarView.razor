@@ -125,7 +125,7 @@
                 <li class="calendar-view-agenda-day"
                     data-date="@d"
                     data-today="@(isToday ? "" : null)"
-                    data-weekend="@(WeekendDays?.Contains(weekday) == true ? "" : null)"
+                    data-weekend="@(IsWeekend(weekday) ? "" : null)"
                     data-range="@(dayRanges.Count > 0 ? string.Join(" ", dayRanges.Select(x => x.Kind ?? "range")) : null)"
                     aria-current="@(isToday ? "date" : null)">
                     <time class="calendar-view-agenda-date" datetime="@d">@(Labels.Day?.Invoke(d, weekday, false) ?? d)</time>
@@ -235,7 +235,11 @@
     }
     else
     {
-    <CalendarTable Label="@Label" data-consumer-keys="true" CssClass="calendar-view-table" @onkeydown="OnGridKeyDownAsync">
+    var gridDays = Days;
+    var gridCursor = EffectiveCursor(gridDays);
+    var shownRange = ShownRange(gridCursor);
+    var multiselectable = MultipleSelection || RangeSelection || shownRange is not null;
+    <CalendarTable Label="@Label" data-consumer-keys="true" aria-multiselectable="@(multiselectable ? "true" : null)" CssClass="calendar-view-table" @onkeydown="OnGridKeyDownAsync">
         <CalendarTableHead>
             <CalendarTableRow>
                 @if (ShowWeekNumbers)
@@ -245,7 +249,7 @@
                 @for (var i = 0; i < (View == CalendarViewMode.Day ? 1 : 7); i++)
                 {
                     var weekday = View == CalendarViewMode.Day ? DateTimePicker.WeekdayOf(EffectiveAnchor) : (FirstDay + i) % 7;
-                    <CalendarTableTH scope="col">
+                    <CalendarTableTH scope="col" data-weekend="@(IsWeekend(weekday) ? "" : null)">
                         @if (Labels.WeekdayAbbr is not null)
                         {
                             <abbr title="@(Labels.Weekday?.Invoke(weekday) ?? Labels.WeekdayAbbr(weekday))">@Labels.WeekdayAbbr(weekday)</abbr>
@@ -260,9 +264,9 @@
         </CalendarTableHead>
         <CalendarTableBody>
             @{
-                var weeks = Days;
+                var weeks = gridDays;
                 var eventMap = ShownEventsByDay();
-                var cursor = EffectiveCursor(weeks);
+                var cursor = gridCursor;
             }
             @foreach (var week in weeks)
             {
@@ -283,23 +287,25 @@
                         var picked = IsPicked(d);
                         var dayEvents = eventMap.TryGetValue(d, out var list) ? list : (IReadOnlyList<CalendarEvent>)Array.Empty<CalendarEvent>();
                         var isCursor = d == cursor;
-                        var inRange = InSelectedRange(d);
+                        var inRange = InRange(shownRange, d);
                         var dayRanges = RangesFor(d);
                         var rangeKinds = dayRanges.Count > 0 ? string.Join(" ", dayRanges.Select(x => x.Kind ?? "range")) : null;
                         <CalendarTableTD id="@CellId(d)"
                                          Label="@Labels.Day?.Invoke(d, DateTimePicker.WeekdayOf(d), outside)"
                                          tabindex="@(isCursor ? "0" : "-1")"
-                                         aria-selected="@(isCursor ? "true" : null)"
+                                         aria-selected="@(picked || inRange ? "true" : multiselectable ? "false" : null)"
                                          aria-current="@(isToday ? "date" : null)"
                                          aria-disabled="@(disabled ? "true" : null)"
                                          data-date="@d"
                                          data-outside-period="@(outside ? "" : null)"
-                                         data-weekend="@(WeekendDays?.Contains(DateTimePicker.WeekdayOf(d)) == true ? "" : null)"
+                                         data-weekend="@(IsWeekend(DateTimePicker.WeekdayOf(d)) ? "" : null)"
                                          data-selected="@(picked ? "" : null)"
                                          data-disabled="@(disabled ? "" : null)"
                                          data-in-range="@(inRange ? "" : null)"
-                                         data-range-start="@(SelectedRange?.Start == d ? "" : null)"
-                                         data-range-end="@(SelectedRange?.End == d ? "" : null)"
+                                         data-range-start="@(shownRange?.Start == d ? "" : null)"
+                                         data-range-end="@(shownRange?.End == d ? "" : null)"
+                                         data-range-preview="@(_rangeFrom is not null && inRange ? "" : null)"
+                                         @onmouseenter="@FollowPointer(d)"
                                          data-range="@rangeKinds"
                                          @onclick="@((MouseEventArgs e) => OnDayCellClickAsync(d, e))"
                                          @ondragover:preventDefault="@(_draggingEventId is not null && MoveEvents)"

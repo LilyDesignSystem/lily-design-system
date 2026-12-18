@@ -146,6 +146,12 @@ public sealed record CalendarViewLabels
     /// <summary>Announced as a range is extended with Shift+arrows or confirmed: (start, end).</summary>
     public Func<string, string, string>? RangeAnnouncement { get; init; }
 
+    /// <summary><c>RangeSelection</c>: announced when the first end is chosen, to say so and what to do next: (that date).</summary>
+    public Func<string, string>? RangeStartAnnouncement { get; init; }
+
+    /// <summary>Announced when <c>IsRangeAllowed</c> refuses a range: (its start, its end).</summary>
+    public Func<string, string, string>? RangeRefused { get; init; }
+
     /// <summary>Switcher label for the one-day view. Gates its button.</summary>
     public string? DayView { get; init; }
 
@@ -239,7 +245,10 @@ public partial class CalendarView : ComponentBase
     [Parameter] public CalendarSelectedRange? SelectedRange { get; set; }
     [Parameter] public EventCallback<CalendarSelectedRange?> SelectedRangeChanged { get; set; }
 
-    /// <summary>Raised when a range is confirmed: Enter on an extended range, or Shift+click.</summary>
+    /// <summary>Refuse a range, for example one that crosses a closed day: return <c>false</c> and <c>Labels.RangeRefused</c> is announced.</summary>
+    [Parameter] public Func<string, string, bool>? IsRangeAllowed { get; set; }
+
+    /// <summary>Raised when a range is confirmed: the second press with <c>RangeSelection</c>, Enter on an extended range, or Shift+click.</summary>
     [Parameter] public EventCallback<CalendarSelectedRange> OnRangeSelect { get; set; }
 
     /// <summary>Agenda view: also list days with no events. Default false (only days with events).</summary>
@@ -260,11 +269,17 @@ public partial class CalendarView : ComponentBase
     /// <summary>Month view: leave days outside the shown month empty (the cell keeps <c>data-outside-period</c>).</summary>
     [Parameter] public bool HideOutsideDays { get; set; }
 
-    /// <summary>Weekday numbers (0 = Sunday … 6 = Saturday) that are the weekend; those cells get <c>data-weekend</c>.</summary>
+    /// <summary>Weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 numbers work) that are the weekend; those cells get <c>data-weekend</c>.</summary>
     [Parameter] public IReadOnlyList<int>? WeekendDays { get; set; }
 
     /// <summary><c>Multiple</c>: Enter/Space or a click toggles a day in <c>SelectedDates</c> instead of setting <c>SelectedDate</c>.</summary>
     [Parameter] public bool MultipleSelection { get; set; }
+
+    /// <summary>
+    /// The first press chooses one end of a range and the second the other, in either order, by touch, mouse or keyboard, with no
+    /// Shift; the days between are previewed, and Escape drops the first end. It wins over <c>MultipleSelection</c>.
+    /// </summary>
+    [Parameter] public bool RangeSelection { get; set; }
 
     /// <summary>The picked days when <c>MultipleSelection</c> is on. Bindable: <c>@bind-SelectedDates</c>.</summary>
     [Parameter] public IReadOnlyList<string> SelectedDates { get; set; } = Array.Empty<string>();
@@ -357,6 +372,11 @@ public partial class CalendarView : ComponentBase
     private string _statusMessage = "";
     private bool _focusCursorPending;
     private string? _rangeAnchor;
+
+    // RangeSelection: the end chosen first, while the second is awaited, and the day under the pointer.
+    // SelectedRange changes only when the range is complete, so Escape leaves the earlier one in place.
+    private string? _rangeFrom;
+    private string? _hoveredDay;
     private static readonly HashSet<string> MoveKeys = new()
     {
         "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown",
@@ -393,6 +413,7 @@ public partial class CalendarView : ComponentBase
 
     private bool IsPicked(string d)
     {
+        if (RangeSelection) return false;
         if (!MultipleSelection) return SelectedDate == d;
         if (!ReferenceEquals(_selectedDatesSource, SelectedDates))
         {
@@ -800,8 +821,46 @@ public partial class CalendarView : ComponentBase
     // Range selection: Shift+arrows extend from an anchor; Enter confirms.
     // -------------------------------------------------------------------
 
-    private bool InSelectedRange(string d)
-        => SelectedRange is { } r && string.CompareOrdinal(d, r.Start) >= 0 && string.CompareOrdinal(d, r.End) <= 0;
+    private static CalendarSelectedRange InOrder(string a, string b)
+        => string.CompareOrdinal(a, b) <= 0 ? new(a, b) : new(b, a);
+
+    /// <summary>The range to show: the one being chosen, as far as the pointer or the cursor, or the chosen one.</summary>
+    private CalendarSelectedRange? ShownRange(string cursor)
+        => _rangeFrom is null ? SelectedRange : InOrder(_rangeFrom, _hoveredDay ?? cursor);
+
+    private static bool InRange(CalendarSelectedRange? range, string d)
+        => range is not null && string.CompareOrdinal(d, range.Start) >= 0 && string.CompareOrdinal(d, range.End) <= 0;
+
+    /// <summary>Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601's Sunday) is the same day as 0.</summary>
+    private bool IsWeekend(int weekday) => WeekendDays?.Any(day => day % 7 == weekday) == true;
+
+    /// <summary>Follow the pointer only between the two presses: at rest a moving mouse raises no event.</summary>
+    private EventCallback<MouseEventArgs> FollowPointer(string d)
+        => _rangeFrom is null ? default : EventCallback.Factory.Create<MouseEventArgs>(this, () => _hoveredDay = d);
+
+    /// <summary>Whether the consumer accepts the range; a refusal is announced.</summary>
+    private bool RangeAllowed(CalendarSelectedRange range)
+    {
+        if (IsRangeAllowed?.Invoke(range.Start, range.End) ?? true) return true;
+        if (Labels.RangeRefused?.Invoke(range.Start, range.End) is { } message) _statusMessage = message;
+        return false;
+    }
+
+    private async Task PickRangeEndAsync(string isoDate)
+    {
+        _hoveredDay = null;
+        if (_rangeFrom is null)
+        {
+            _rangeFrom = isoDate;
+            if (Labels.RangeStartAnnouncement?.Invoke(isoDate) is { } message) _statusMessage = message;
+            return;
+        }
+        var range = InOrder(_rangeFrom, isoDate);
+        if (!RangeAllowed(range)) return;
+        _rangeFrom = null;
+        await SetRangeAsync(range.Start, range.End);
+        await ConfirmRangeAsync(range);
+    }
 
     // The marked ranges per day, found once per day per Ranges change rather than once per cell per render.
     private IReadOnlyList<CalendarRange>? _rangesSource;
@@ -833,9 +892,8 @@ public partial class CalendarView : ComponentBase
         if (message is not null) _statusMessage = message;
     }
 
-    private async Task ConfirmRangeAsync()
+    private async Task ConfirmRangeAsync(CalendarSelectedRange range)
     {
-        if (SelectedRange is not { } range) return;
         _rangeAnchor = null;
         await OnRangeSelect.InvokeAsync(range);
     }
@@ -843,7 +901,11 @@ public partial class CalendarView : ComponentBase
     private async Task PickAsync(string isoDate)
     {
         if (IsDisabledDay(isoDate)) return;
-        if (MultipleSelection)
+        if (RangeSelection)
+        {
+            await PickRangeEndAsync(isoDate);
+        }
+        else if (MultipleSelection)
         {
             SelectedDates = SelectedDates.Contains(isoDate)
                 ? SelectedDates.Where(x => x != isoDate).ToList()
@@ -1000,7 +1062,9 @@ public partial class CalendarView : ComponentBase
         }
         var cursor = EffectiveCursor(Days);
         var offset = View == CalendarViewMode.Day ? 0 : (DateTimePicker.WeekdayOf(cursor) - FirstDay + 7) % 7;
-        var extending = args.ShiftKey && MoveKeys.Contains(args.Key);
+        if (MoveKeys.Contains(args.Key)) _hoveredDay = null;
+        // Between the two presses of a range every move previews it, so Shift adds nothing.
+        var extending = args.ShiftKey && _rangeFrom is null && MoveKeys.Contains(args.Key);
         if (extending && _rangeAnchor is null)
         {
             _rangeAnchor = !string.IsNullOrEmpty(SelectedDate) && SelectedRange is null ? SelectedDate : cursor;
@@ -1018,15 +1082,21 @@ public partial class CalendarView : ComponentBase
             case "PageDown": await PageCursorAsync(1, cursor); break;
             case "Enter":
             case " ":
-                if (_rangeAnchor is not null && SelectedRange is not null)
+                if (_rangeAnchor is not null && SelectedRange is { } extended)
                 {
-                    await ConfirmRangeAsync();
+                    if (RangeAllowed(extended)) await ConfirmRangeAsync(extended);
                     _focusCursorPending = true;
                 }
                 else await PickAsync(cursor);
                 break;
             case "Escape":
-                if (SelectedRange is not null || _rangeAnchor is not null)
+                if (_rangeFrom is not null)
+                {
+                    _rangeFrom = null;
+                    _hoveredDay = null;
+                    _focusCursorPending = true;
+                }
+                else if (SelectedRange is not null || _rangeAnchor is not null)
                 {
                     _rangeAnchor = null;
                     SelectedRange = null;
@@ -1049,13 +1119,15 @@ public partial class CalendarView : ComponentBase
 
     private async Task OnDayCellClickAsync(string isoDate, MouseEventArgs args)
     {
-        if (args.ShiftKey && !IsDisabledDay(isoDate))
+        if (args.ShiftKey && _rangeFrom is null && !IsDisabledDay(isoDate))
         {
             // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
             var from = !string.IsNullOrEmpty(SelectedDate) && SelectedRange is null ? SelectedDate! : EffectiveCursor(Days);
+            var range = InOrder(from, isoDate);
             _cursor = isoDate;
-            await SetRangeAsync(from, isoDate);
-            await ConfirmRangeAsync();
+            if (!RangeAllowed(range)) return;
+            await SetRangeAsync(range.Start, range.End);
+            await ConfirmRangeAsync(range);
             return;
         }
         _cursor = isoDate;

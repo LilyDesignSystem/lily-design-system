@@ -55,6 +55,36 @@ dotnet add package LilyDesignSystem.Blazor.Calendar
 Arrows move the cursor by a day or a week; Home/End go to the row's ends; PageUp/PageDown step by the
 view's length; Enter/Space pick the day; `t` goes to today. Disabled days stay focusable but cannot be picked.
 
+## Choosing a date range
+
+`RangeSelection="true"` lets people choose a range with two presses: the first day, then the last, in either order, by touch, mouse or
+keyboard. Nothing needs Shift. Put it in a `CalendarRangePicker` to name the question:
+
+```razor
+<CalendarRangePicker Label="Dates you will be away">
+  <CalendarView Label="Dates"
+                View="CalendarViewMode.Month"
+                AnchorDate="2026-01-15"
+                RangeSelection="true"
+                IsRangeAllowed="(start, end) => !closedDays.Any(d => string.CompareOrdinal(d, start) >= 0 && string.CompareOrdinal(d, end) <= 0)"
+                OnRangeSelect="range => Save(range.Start, range.End)"
+                Labels="labels" />
+</CalendarRangePicker>
+
+@code {
+    private CalendarViewLabels labels => words with
+    {
+        RangeStartAnnouncement = date => $"First day {Format(date)}. Choose the last day.",
+        RangeAnnouncement = (start, end) => $"{Format(start)} to {Format(end)}",
+        RangeRefused = (_, _) => "Those dates include a day we are closed. Choose a different last day.",
+    };
+}
+```
+
+- Escape drops the first day and keeps any earlier range.
+- `RangeRefused` is only announced to screen readers; show the same words on the page for everyone.
+- Offer typed dates too (`date-range` or two `date-field`s): a calendar is slow for dates a person already knows.
+
 ## Search, copy, keyboard, validation and undo (0.6.0)
 
 - Added search: `Labels.Search` renders a field and `SearchValue` (bindable) keeps the events whose title and field text contain every typed word, in any order, ignoring case and diacritics; Escape clears it; `Labels.SearchAnnouncement`. The field carries the headless `search-input` class (written by hand, not composed).
