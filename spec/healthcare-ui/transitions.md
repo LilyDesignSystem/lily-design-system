@@ -18,7 +18,7 @@ identity for every card (HC-C15). Not yet run: Blazor, Alpine.js, the Nunjucks c
 
 | Runtime        | Package                                     | Version | Runner                                                                                                                         | Each step applied by         |
 | -------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
-| Svelte         | `@lilydesignsystem/svelte-headless`         | 0.22.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)  | rerender with new props      |
+| Svelte         | `@lilydesignsystem/svelte-headless`         | 0.23.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)  | rerender with new props      |
 | React          | `@lilydesignsystem/react-headless`          | 0.17.0  | [`components/clinical-transitions.test.tsx`](../../lily-design-system-react-headless/components/clinical-transitions.test.tsx) | rerender with new props      |
 | Vue            | `@lilydesignsystem/vue-headless`            | 0.17.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-vue-headless/components/clinical-transitions.test.ts)     | reactive props and slot      |
 | Solid          | `@lilydesignsystem/solid-headless`          | 0.8.0   | [`components/clinical-transitions.test.tsx`](../../lily-design-system-solid-headless/components/clinical-transitions.test.tsx) | a signal holding the props   |
