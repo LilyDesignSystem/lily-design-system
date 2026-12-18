@@ -233,34 +233,36 @@ Event `requestclose`, `detail: { reason: "escape" | "close" }`. Remove `open` to
       aria-label
       novalidate
     >
-      <div
-        class="field record-editor-field"
-        data-key
-        data-kind
-        data-invalid
-      >
-        <label
-          class="field-label record-editor-label"
-          for
-          >…</label
+      <div class="record-editor-fields">
+        <div
+          class="field record-editor-field"
+          data-key
+          data-kind
+          data-invalid
         >
-        <p
-          class="field-description record-editor-hint"
-          id
-        >
-          …
-        </p>
-        <p
-          class="field-error record-editor-error"
-          id
-        >
-          …
-        </p>
-        <input
-          class="record-editor-input"
-          aria-describedby
-          aria-invalid
-        />
+          <label
+            class="field-label record-editor-label"
+            for
+            >…</label
+          >
+          <p
+            class="field-description record-editor-hint"
+            id
+          >
+            …
+          </p>
+          <p
+            class="field-error record-editor-error"
+            id
+          >
+            …
+          </p>
+          <input
+            class="record-editor-input"
+            aria-describedby
+            aria-invalid
+          />
+        </div>
       </div>
       <div class="record-editor-actions">
         <button

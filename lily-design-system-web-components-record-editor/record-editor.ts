@@ -221,12 +221,14 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         });
         this.parts = new Map();
         this.form = form;
+        const fields = document.createElement("div");
+        fields.className = "record-editor-fields";
         for (const field of draft.fields) {
             const wrapper = this.buildField(field);
-            form.append(this.parts.get(field.key)!.place, wrapper);
+            fields.append(this.parts.get(field.key)!.place, wrapper);
         }
-        form.append(...(this.extra ?? []));
-        form.append(this.buildActions());
+        fields.append(...(this.extra ?? []));
+        form.append(fields, this.buildActions());
         this.replaceChildren(form);
         this.sync();
         this.syncBusy();

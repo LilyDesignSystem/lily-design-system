@@ -202,133 +202,69 @@ const valueOfEvent = (event: Event) =>
         novalidate
         @submit.prevent="confirm"
     >
-        <template
-            v-for="field in shown"
-            :key="field.key"
-        >
-            <!-- This person may see the value but not change it: text, with no control. -->
-            <div
-                v-if="field.readOnly"
-                class="field record-editor-field"
-                :data-key="field.key"
-                :data-kind="field.kind"
-                data-read-only=""
+        <div class="record-editor-fields">
+            <template
+                v-for="field in shown"
+                :key="field.key"
             >
-                <slot
-                    v-if="field.kind === 'custom' || field.kind === 'list'"
-                    name="custom"
-                    v-bind="customField(field)"
-                />
-                <template v-else>
-                    <span
-                        class="field-label record-editor-label"
-                        :id="`${idOf(field.key)}-label`"
-                        >{{ field.label }}</span
-                    >
-                    <ul
-                        v-if="field.kind === 'set'"
-                        class="record-editor-value"
-                        :id="idOf(field.key)"
-                        :aria-labelledby="`${idOf(field.key)}-label`"
-                    >
-                        <li
-                            v-for="option in chosenOptions(field, snap.draft[field.key])"
-                            :key="option.value"
-                            :lang="option.lang"
-                        >
-                            {{ option.label }}
-                        </li>
-                    </ul>
-                    <span
-                        v-else
-                        class="record-editor-value"
-                        :id="idOf(field.key)"
-                        :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
-                        >{{ valueText(field, snap.draft[field.key]) }}</span
-                    >
-                    <p
-                        v-if="field.hint"
-                        class="field-description record-editor-hint"
-                        :id="`${idOf(field.key)}-hint`"
-                    >
-                        {{ field.hint }}
-                    </p>
-                </template>
-            </div>
-            <fieldset
-                v-else-if="field.kind === 'set'"
-                class="field record-editor-field"
-                :data-key="field.key"
-                :data-kind="field.kind"
-                :data-invalid="snap.errors[field.key] ? '' : undefined"
-                :aria-describedby="describedBy(field)"
-            >
-                <legend class="field-label record-editor-label">{{ field.label }}</legend>
-                <p
-                    v-if="field.hint"
-                    class="field-description record-editor-hint"
-                    :id="`${idOf(field.key)}-hint`"
+                <!-- This person may see the value but not change it: text, with no control. -->
+                <div
+                    v-if="field.readOnly"
+                    class="field record-editor-field"
+                    :data-key="field.key"
+                    :data-kind="field.kind"
+                    data-read-only=""
                 >
-                    {{ field.hint }}
-                </p>
-                <p
-                    v-if="snap.errors[field.key]"
-                    class="field-error record-editor-error"
-                    :id="`${idOf(field.key)}-error`"
-                >
-                    {{ snap.errors[field.key] }}
-                </p>
-                <label
-                    v-for="(option, index) in field.options ?? []"
-                    :key="option.value"
-                    class="record-editor-option"
-                >
-                    <input
-                        type="checkbox"
-                        :id="index === 0 ? idOf(field.key) : undefined"
-                        :value="option.value"
-                        :checked="itemsOf(snap.draft[field.key]).includes(option.value)"
-                        :disabled="option.disabled"
-                        @change="
-                            toggle(field, option.value, ($event.target as HTMLInputElement).checked)
-                        "
+                    <slot
+                        v-if="field.kind === 'custom' || field.kind === 'list'"
+                        name="custom"
+                        v-bind="customField(field)"
                     />
-                    {{ option.label }}
-                </label>
-            </fieldset>
-            <div
-                v-else
-                class="field record-editor-field"
-                :data-key="field.key"
-                :data-kind="field.kind"
-                :data-invalid="snap.errors[field.key] ? '' : undefined"
-            >
-                <template v-if="field.kind === 'fixed'">
-                    <span
-                        class="field-label record-editor-label"
-                        :id="`${idOf(field.key)}-label`"
-                        >{{ field.label }}</span
-                    >
-                    <span
-                        class="record-editor-fixed"
-                        :id="idOf(field.key)"
-                        :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
-                        >{{ snap.draft[field.key] }}</span
-                    >
-                    <p
-                        v-if="field.hint"
-                        class="field-description record-editor-hint"
-                        :id="`${idOf(field.key)}-hint`"
-                    >
-                        {{ field.hint }}
-                    </p>
-                </template>
-                <template v-else>
-                    <label
-                        class="field-label record-editor-label"
-                        :for="idOf(field.key)"
-                        >{{ field.label }}</label
-                    >
+                    <template v-else>
+                        <span
+                            class="field-label record-editor-label"
+                            :id="`${idOf(field.key)}-label`"
+                            >{{ field.label }}</span
+                        >
+                        <ul
+                            v-if="field.kind === 'set'"
+                            class="record-editor-value"
+                            :id="idOf(field.key)"
+                            :aria-labelledby="`${idOf(field.key)}-label`"
+                        >
+                            <li
+                                v-for="option in chosenOptions(field, snap.draft[field.key])"
+                                :key="option.value"
+                                :lang="option.lang"
+                            >
+                                {{ option.label }}
+                            </li>
+                        </ul>
+                        <span
+                            v-else
+                            class="record-editor-value"
+                            :id="idOf(field.key)"
+                            :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
+                            >{{ valueText(field, snap.draft[field.key]) }}</span
+                        >
+                        <p
+                            v-if="field.hint"
+                            class="field-description record-editor-hint"
+                            :id="`${idOf(field.key)}-hint`"
+                        >
+                            {{ field.hint }}
+                        </p>
+                    </template>
+                </div>
+                <fieldset
+                    v-else-if="field.kind === 'set'"
+                    class="field record-editor-field"
+                    :data-key="field.key"
+                    :data-kind="field.kind"
+                    :data-invalid="snap.errors[field.key] ? '' : undefined"
+                    :aria-describedby="describedBy(field)"
+                >
+                    <legend class="field-label record-editor-label">{{ field.label }}</legend>
                     <p
                         v-if="field.hint"
                         class="field-description record-editor-hint"
@@ -343,65 +279,135 @@ const valueOfEvent = (event: Event) =>
                     >
                         {{ snap.errors[field.key] }}
                     </p>
-                    <input
-                        v-if="field.kind === 'text' || field.kind === 'date'"
-                        class="record-editor-input"
-                        :type="field.kind"
-                        :id="idOf(field.key)"
-                        :value="snap.draft[field.key]"
-                        :aria-describedby="describedBy(field)"
-                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
-                        v-bind="field.attributes"
-                        @input="draft.change(field.key, valueOfEvent($event))"
-                    />
-                    <textarea
-                        v-else-if="field.kind === 'paragraph'"
-                        class="record-editor-textarea"
-                        :id="idOf(field.key)"
-                        :value="snap.draft[field.key]"
-                        :aria-describedby="describedBy(field)"
-                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
-                        v-bind="field.attributes"
-                        @input="draft.change(field.key, valueOfEvent($event))"
-                    ></textarea>
-                    <select
-                        v-else-if="field.kind === 'choice'"
-                        class="record-editor-select"
-                        :id="idOf(field.key)"
-                        :value="snap.draft[field.key]"
-                        :aria-describedby="describedBy(field)"
-                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
-                        v-bind="field.attributes"
-                        @change="draft.change(field.key, valueOfEvent($event))"
+                    <label
+                        v-for="(option, index) in field.options ?? []"
+                        :key="option.value"
+                        class="record-editor-option"
                     >
-                        <option
-                            v-if="!listed(field, snap.draft[field.key])"
-                            :value="snap.draft[field.key]"
-                            data-unlisted=""
-                        >
-                            {{
-                                field.unlistedLabel?.(snap.draft[field.key]) ??
-                                snap.draft[field.key]
-                            }}
-                        </option>
-                        <option
-                            v-for="option in field.options ?? []"
-                            :key="option.value"
+                        <input
+                            type="checkbox"
+                            :id="index === 0 ? idOf(field.key) : undefined"
                             :value="option.value"
+                            :checked="itemsOf(snap.draft[field.key]).includes(option.value)"
                             :disabled="option.disabled"
+                            @change="
+                                toggle(
+                                    field,
+                                    option.value,
+                                    ($event.target as HTMLInputElement).checked,
+                                )
+                            "
+                        />
+                        {{ option.label }}
+                    </label>
+                </fieldset>
+                <div
+                    v-else
+                    class="field record-editor-field"
+                    :data-key="field.key"
+                    :data-kind="field.kind"
+                    :data-invalid="snap.errors[field.key] ? '' : undefined"
+                >
+                    <template v-if="field.kind === 'fixed'">
+                        <span
+                            class="field-label record-editor-label"
+                            :id="`${idOf(field.key)}-label`"
+                            >{{ field.label }}</span
                         >
-                            {{ option.label }}
-                        </option>
-                    </select>
-                    <slot
-                        v-else
-                        name="custom"
-                        v-bind="customField(field)"
-                    />
-                </template>
-            </div>
-        </template>
-        <slot />
+                        <span
+                            class="record-editor-fixed"
+                            :id="idOf(field.key)"
+                            :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
+                            >{{ snap.draft[field.key] }}</span
+                        >
+                        <p
+                            v-if="field.hint"
+                            class="field-description record-editor-hint"
+                            :id="`${idOf(field.key)}-hint`"
+                        >
+                            {{ field.hint }}
+                        </p>
+                    </template>
+                    <template v-else>
+                        <label
+                            class="field-label record-editor-label"
+                            :for="idOf(field.key)"
+                            >{{ field.label }}</label
+                        >
+                        <p
+                            v-if="field.hint"
+                            class="field-description record-editor-hint"
+                            :id="`${idOf(field.key)}-hint`"
+                        >
+                            {{ field.hint }}
+                        </p>
+                        <p
+                            v-if="snap.errors[field.key]"
+                            class="field-error record-editor-error"
+                            :id="`${idOf(field.key)}-error`"
+                        >
+                            {{ snap.errors[field.key] }}
+                        </p>
+                        <input
+                            v-if="field.kind === 'text' || field.kind === 'date'"
+                            class="record-editor-input"
+                            :type="field.kind"
+                            :id="idOf(field.key)"
+                            :value="snap.draft[field.key]"
+                            :aria-describedby="describedBy(field)"
+                            :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                            v-bind="field.attributes"
+                            @input="draft.change(field.key, valueOfEvent($event))"
+                        />
+                        <textarea
+                            v-else-if="field.kind === 'paragraph'"
+                            class="record-editor-textarea"
+                            :id="idOf(field.key)"
+                            :value="snap.draft[field.key]"
+                            :aria-describedby="describedBy(field)"
+                            :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                            v-bind="field.attributes"
+                            @input="draft.change(field.key, valueOfEvent($event))"
+                        ></textarea>
+                        <select
+                            v-else-if="field.kind === 'choice'"
+                            class="record-editor-select"
+                            :id="idOf(field.key)"
+                            :value="snap.draft[field.key]"
+                            :aria-describedby="describedBy(field)"
+                            :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                            v-bind="field.attributes"
+                            @change="draft.change(field.key, valueOfEvent($event))"
+                        >
+                            <option
+                                v-if="!listed(field, snap.draft[field.key])"
+                                :value="snap.draft[field.key]"
+                                data-unlisted=""
+                            >
+                                {{
+                                    field.unlistedLabel?.(snap.draft[field.key]) ??
+                                    snap.draft[field.key]
+                                }}
+                            </option>
+                            <option
+                                v-for="option in field.options ?? []"
+                                :key="option.value"
+                                :value="option.value"
+                                :disabled="option.disabled"
+                            >
+                                {{ option.label }}
+                            </option>
+                        </select>
+                        <slot
+                            v-else
+                            name="custom"
+                            v-bind="customField(field)"
+                        />
+                    </template>
+                </div>
+            </template>
+            <slot />
+        </div>
         <slot
             v-if="$slots.actions"
             name="actions"

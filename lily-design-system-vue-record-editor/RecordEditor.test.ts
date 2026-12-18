@@ -314,6 +314,9 @@ describe("visibleWhen (tasks.md P86-T6)", () => {
         // Field's hooks beside the editor's own, so every theme's Field rules, spacing included, style it (P93-T3).
         const invalid = document.querySelector('[data-key="medicine"]')!;
         expect(invalid.className).toBe("field record-editor-field");
+        // The themes space the fields through this wrapper, and can pin the actions outside it.
+        expect(invalid.parentElement!.className).toBe("record-editor-fields");
+        expect(document.querySelector(".record-editor-fields .record-editor-actions")).toBeNull();
         expect(invalid.querySelector("label")!.className).toBe("field-label record-editor-label");
         expect(invalid.querySelector("p")!.className).toBe("field-error record-editor-error");
         expect(document.querySelector(".record-editor-error")!.textContent).toContain(

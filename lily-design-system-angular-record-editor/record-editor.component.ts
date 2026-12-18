@@ -77,6 +77,7 @@ let counter = 0;
       novalidate
       (submit)="onSubmit($event)"
     >
+      <div class="record-editor-fields">
       @for (field of shown(); track field.key) {
         @if (field.readOnly) {
           <!-- This person may see the value but not change it: text, with no control. -->
@@ -237,6 +238,7 @@ let counter = 0;
         }
       }
       <ng-content />
+      </div>
       @if (actions(); as tpl) {
         <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: actionContext() }" />
       } @else {

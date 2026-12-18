@@ -5,7 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Changed:** each field also carries Field's classes beside its own (`field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error`), as in Svelte, so a theme's Field rules style it: fields are no longer packed closer together than elsewhere (tasks.md P93-T3).
+- **Fixed:** the fields and the content after them are in `<div class="record-editor-fields">`, with the actions outside it, as in Svelte. The themes space the fields through it, so they no longer run into each other.
+- **Changed:** each field also carries Field's classes beside its own (`field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error`), as in Svelte, so a theme's Field rules reach it (tasks.md P93-T3).
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).
 - **Added:** `visibleWhen` on a field: show it only while a rule on the draft is true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated or patched, and has no error; its draft is kept, so showing it again restores what was typed. Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up goes with it. A value already saved is left alone: clear it yourself if hiding should. `draft.hidden` lists the hidden keys, and `reject()` throws on one (tasks.md P86-T6).
 

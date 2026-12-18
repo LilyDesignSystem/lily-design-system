@@ -409,11 +409,13 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             }}
             {...rest}
         >
-            {/* visibleWhen hides a field: the draft neither validates nor patches it, so it must not be drawn. */}
-            {props.draft.fields.map((field) => (
-                <Show when={!snap().hidden.includes(field.key)}>{renderField(field)}</Show>
-            ))}
-            {props.children}
+            <div class="record-editor-fields">
+                {/* visibleWhen hides a field: the draft neither validates nor patches it, so it must not be drawn. */}
+                {props.draft.fields.map((field) => (
+                    <Show when={!snap().hidden.includes(field.key)}>{renderField(field)}</Show>
+                ))}
+                {props.children}
+            </div>
             {props.renderActions ? (
                 props.renderActions({
                     get busy() {

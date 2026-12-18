@@ -202,61 +202,148 @@ function RecordEditorInner<K extends string>(
             onSubmit={handleSubmit}
             {...rest}
         >
-            {shown.map((field) => {
-                const id = idOf(field.key);
-                const value = snap.draft[field.key];
-                const error = snap.errors[field.key];
-                const hint = field.hint ? (
-                    <p
-                        className="field-description record-editor-hint"
-                        id={`${id}-hint`}
-                    >
-                        {field.hint}
-                    </p>
-                ) : null;
-                const errorText = error ? (
-                    <p
-                        className="field-error record-editor-error"
-                        id={`${id}-error`}
-                    >
-                        {error}
-                    </p>
-                ) : null;
-                const control = {
-                    id,
-                    "aria-describedby": describedBy(field),
-                    "aria-invalid": error ? ("true" as const) : undefined,
-                };
-                const drawCustom = () =>
-                    renderCustom?.({
-                        field,
-                        value,
-                        change: (next: string) => draft.change(field.key, next),
+            <div className="record-editor-fields">
+                {shown.map((field) => {
+                    const id = idOf(field.key);
+                    const value = snap.draft[field.key];
+                    const error = snap.errors[field.key];
+                    const hint = field.hint ? (
+                        <p
+                            className="field-description record-editor-hint"
+                            id={`${id}-hint`}
+                        >
+                            {field.hint}
+                        </p>
+                    ) : null;
+                    const errorText = error ? (
+                        <p
+                            className="field-error record-editor-error"
+                            id={`${id}-error`}
+                        >
+                            {error}
+                        </p>
+                    ) : null;
+                    const control = {
                         id,
-                        describedBy: describedBy(field),
-                        invalid: Boolean(error),
-                        error,
-                        label: field.label,
-                        hint: field.hint,
-                        hintId: `${id}-hint`,
-                        errorId: `${id}-error`,
-                        errorPrefix: undefined,
-                        readOnly: Boolean(field.readOnly),
-                    });
-                // This person may see the value but not change it: text, with no control.
-                if (field.readOnly) {
-                    const custom = field.kind === "custom" || field.kind === "list";
+                        "aria-describedby": describedBy(field),
+                        "aria-invalid": error ? ("true" as const) : undefined,
+                    };
+                    const drawCustom = () =>
+                        renderCustom?.({
+                            field,
+                            value,
+                            change: (next: string) => draft.change(field.key, next),
+                            id,
+                            describedBy: describedBy(field),
+                            invalid: Boolean(error),
+                            error,
+                            label: field.label,
+                            hint: field.hint,
+                            hintId: `${id}-hint`,
+                            errorId: `${id}-error`,
+                            errorPrefix: undefined,
+                            readOnly: Boolean(field.readOnly),
+                        });
+                    // This person may see the value but not change it: text, with no control.
+                    if (field.readOnly) {
+                        const custom = field.kind === "custom" || field.kind === "list";
+                        return (
+                            <div
+                                key={field.key}
+                                className="field record-editor-field"
+                                data-key={field.key}
+                                data-kind={field.kind}
+                                data-read-only=""
+                            >
+                                {custom ? (
+                                    drawCustom()
+                                ) : (
+                                    <>
+                                        <span
+                                            className="field-label record-editor-label"
+                                            id={`${id}-label`}
+                                        >
+                                            {field.label}
+                                        </span>
+                                        {field.kind === "set" ? (
+                                            <ul
+                                                className="record-editor-value"
+                                                id={id}
+                                                aria-labelledby={`${id}-label`}
+                                            >
+                                                {chosenOptions(field, value).map((option) => (
+                                                    <li
+                                                        key={option.value}
+                                                        lang={option.lang}
+                                                    >
+                                                        {option.label}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <span
+                                                className="record-editor-value"
+                                                id={id}
+                                                aria-labelledby={`${id}-label ${id}`}
+                                            >
+                                                {valueText(field, value)}
+                                            </span>
+                                        )}
+                                        {hint}
+                                    </>
+                                )}
+                            </div>
+                        );
+                    }
+                    if (field.kind === "set") {
+                        return (
+                            <fieldset
+                                key={field.key}
+                                className="field record-editor-field"
+                                data-key={field.key}
+                                data-kind={field.kind}
+                                data-invalid={error ? "" : undefined}
+                                aria-describedby={describedBy(field)}
+                            >
+                                <legend className="field-label record-editor-label">
+                                    {field.label}
+                                </legend>
+                                {hint}
+                                {errorText}
+                                {(field.options ?? []).map((option, index) => (
+                                    <label
+                                        key={option.value}
+                                        className="record-editor-option"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            id={index === 0 ? id : undefined}
+                                            value={option.value}
+                                            checked={itemsOf(value).includes(option.value)}
+                                            disabled={option.disabled}
+                                            onChange={(event) =>
+                                                toggle(
+                                                    field,
+                                                    option.value,
+                                                    event.currentTarget.checked,
+                                                )
+                                            }
+                                        />
+                                        {option.label}
+                                    </label>
+                                ))}
+                            </fieldset>
+                        );
+                    }
                     return (
                         <div
                             key={field.key}
                             className="field record-editor-field"
                             data-key={field.key}
                             data-kind={field.kind}
-                            data-read-only=""
+                            data-invalid={error ? "" : undefined}
                         >
-                            {custom ? (
-                                drawCustom()
-                            ) : (
+                            {field.kind === "fixed" ? (
                                 <>
                                     <span
                                         className="field-label record-editor-label"
@@ -264,165 +351,84 @@ function RecordEditorInner<K extends string>(
                                     >
                                         {field.label}
                                     </span>
-                                    {field.kind === "set" ? (
-                                        <ul
-                                            className="record-editor-value"
-                                            id={id}
-                                            aria-labelledby={`${id}-label`}
+                                    <span
+                                        className="record-editor-fixed"
+                                        id={id}
+                                        aria-labelledby={`${id}-label ${id}`}
+                                    >
+                                        {value}
+                                    </span>
+                                    {hint}
+                                </>
+                            ) : (
+                                <>
+                                    <label
+                                        className="field-label record-editor-label"
+                                        htmlFor={id}
+                                    >
+                                        {field.label}
+                                    </label>
+                                    {hint}
+                                    {errorText}
+                                    {field.kind === "text" || field.kind === "date" ? (
+                                        <input
+                                            className="record-editor-input"
+                                            type={field.kind}
+                                            {...control}
+                                            value={value}
+                                            onChange={(event) =>
+                                                draft.change(field.key, event.currentTarget.value)
+                                            }
+                                            {...field.attributes}
+                                        />
+                                    ) : field.kind === "paragraph" ? (
+                                        <textarea
+                                            className="record-editor-textarea"
+                                            {...control}
+                                            value={value}
+                                            onChange={(event) =>
+                                                draft.change(field.key, event.currentTarget.value)
+                                            }
+                                            {...field.attributes}
+                                        />
+                                    ) : field.kind === "choice" ? (
+                                        <select
+                                            className="record-editor-select"
+                                            {...control}
+                                            value={value}
+                                            onChange={(event) =>
+                                                draft.change(field.key, event.currentTarget.value)
+                                            }
+                                            {...field.attributes}
                                         >
-                                            {chosenOptions(field, value).map((option) => (
-                                                <li
+                                            {!listed(field, value) && (
+                                                <option
+                                                    value={value}
+                                                    data-unlisted=""
+                                                >
+                                                    {field.unlistedLabel?.(value) ?? value}
+                                                </option>
+                                            )}
+                                            {(field.options ?? []).map((option) => (
+                                                <option
                                                     key={option.value}
-                                                    lang={option.lang}
+                                                    value={option.value}
+                                                    disabled={option.disabled}
                                                 >
                                                     {option.label}
-                                                </li>
+                                                </option>
                                             ))}
-                                        </ul>
+                                        </select>
                                     ) : (
-                                        <span
-                                            className="record-editor-value"
-                                            id={id}
-                                            aria-labelledby={`${id}-label ${id}`}
-                                        >
-                                            {valueText(field, value)}
-                                        </span>
+                                        drawCustom()
                                     )}
-                                    {hint}
                                 </>
                             )}
                         </div>
                     );
-                }
-                if (field.kind === "set") {
-                    return (
-                        <fieldset
-                            key={field.key}
-                            className="field record-editor-field"
-                            data-key={field.key}
-                            data-kind={field.kind}
-                            data-invalid={error ? "" : undefined}
-                            aria-describedby={describedBy(field)}
-                        >
-                            <legend className="field-label record-editor-label">
-                                {field.label}
-                            </legend>
-                            {hint}
-                            {errorText}
-                            {(field.options ?? []).map((option, index) => (
-                                <label
-                                    key={option.value}
-                                    className="record-editor-option"
-                                >
-                                    <input
-                                        type="checkbox"
-                                        id={index === 0 ? id : undefined}
-                                        value={option.value}
-                                        checked={itemsOf(value).includes(option.value)}
-                                        disabled={option.disabled}
-                                        onChange={(event) =>
-                                            toggle(field, option.value, event.currentTarget.checked)
-                                        }
-                                    />
-                                    {option.label}
-                                </label>
-                            ))}
-                        </fieldset>
-                    );
-                }
-                return (
-                    <div
-                        key={field.key}
-                        className="field record-editor-field"
-                        data-key={field.key}
-                        data-kind={field.kind}
-                        data-invalid={error ? "" : undefined}
-                    >
-                        {field.kind === "fixed" ? (
-                            <>
-                                <span
-                                    className="field-label record-editor-label"
-                                    id={`${id}-label`}
-                                >
-                                    {field.label}
-                                </span>
-                                <span
-                                    className="record-editor-fixed"
-                                    id={id}
-                                    aria-labelledby={`${id}-label ${id}`}
-                                >
-                                    {value}
-                                </span>
-                                {hint}
-                            </>
-                        ) : (
-                            <>
-                                <label
-                                    className="field-label record-editor-label"
-                                    htmlFor={id}
-                                >
-                                    {field.label}
-                                </label>
-                                {hint}
-                                {errorText}
-                                {field.kind === "text" || field.kind === "date" ? (
-                                    <input
-                                        className="record-editor-input"
-                                        type={field.kind}
-                                        {...control}
-                                        value={value}
-                                        onChange={(event) =>
-                                            draft.change(field.key, event.currentTarget.value)
-                                        }
-                                        {...field.attributes}
-                                    />
-                                ) : field.kind === "paragraph" ? (
-                                    <textarea
-                                        className="record-editor-textarea"
-                                        {...control}
-                                        value={value}
-                                        onChange={(event) =>
-                                            draft.change(field.key, event.currentTarget.value)
-                                        }
-                                        {...field.attributes}
-                                    />
-                                ) : field.kind === "choice" ? (
-                                    <select
-                                        className="record-editor-select"
-                                        {...control}
-                                        value={value}
-                                        onChange={(event) =>
-                                            draft.change(field.key, event.currentTarget.value)
-                                        }
-                                        {...field.attributes}
-                                    >
-                                        {!listed(field, value) && (
-                                            <option
-                                                value={value}
-                                                data-unlisted=""
-                                            >
-                                                {field.unlistedLabel?.(value) ?? value}
-                                            </option>
-                                        )}
-                                        {(field.options ?? []).map((option) => (
-                                            <option
-                                                key={option.value}
-                                                value={option.value}
-                                                disabled={option.disabled}
-                                            >
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                ) : (
-                                    drawCustom()
-                                )}
-                            </>
-                        )}
-                    </div>
-                );
-            })}
-            {children}
+                })}
+                {children}
+            </div>
             {renderActions ? (
                 renderActions({ busy, confirm, cancel })
             ) : (
