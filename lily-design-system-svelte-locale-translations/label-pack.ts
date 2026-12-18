@@ -322,6 +322,7 @@ function build(
     template: LabelTemplate,
     params: string[],
     locale: string,
+    formatNumber?: (value: number) => string,
 ): (...args: unknown[]) => string {
     // A plural message (no "@" select, an object of CLDR forms) is chosen by the argument its spec marks with "#"
     // ("#matches"), else its `count` argument, else its only numeric one. Marking it matters where a message has several
@@ -329,8 +330,9 @@ function build(
     const plural =
         !params.some((p) => p.split("|").some((q) => q.startsWith("@"))) && isPluralForms(template);
     const rules = plural ? pluralRulesFor(locale) : undefined;
-    // Every pack names its locale, so the numbers are written in it.
-    const numbers = numberFormat(locale);
+    // Every pack names its locale, so the numbers are written in it, unless the app writes them itself. Either way the
+    // plural form is chosen from the number, before it is written.
+    const write = formatNumber ?? ((value: number) => numberFormat(locale).format(value));
     // Each plural form is compiled once, the first time it is chosen.
     const compiled = new Map<string, (...args: unknown[]) => string>();
     const marked = params.findIndex((p) => p.startsWith("#"));
@@ -347,7 +349,8 @@ function build(
             const forms = template as Record<string, string>;
             const chosenForm = Number.isFinite(n) ? choosePlural(forms, n, rules) : forms.other;
             let form = compiled.get(chosenForm);
-            if (!form) compiled.set(chosenForm, (form = build(chosenForm, params, locale)));
+            if (!form)
+                compiled.set(chosenForm, (form = build(chosenForm, params, locale, formatNumber)));
             return form(...args);
         }
         const values: Record<string, string> = {};
@@ -375,7 +378,7 @@ function build(
                     name === "format"
                         ? text(value).toUpperCase()
                         : typeof value === "number" && COUNT_PARAMS.has(name)
-                          ? numbers.format(value)
+                          ? write(value)
                           : text(value);
             }
         });
@@ -388,8 +391,17 @@ function build(
  * The `labels` object for one helper from a pack: plain strings as they are, function labels built from their templates.
  * Keys the pack lacks are left out, so the helper leaves that control unnamed (and says so in development) rather than
  * showing text from another language.
+ *
+ * A plural form need not name every number: "No matches" may leave out `{count}`, and `unknownPlaceholders` only rejects
+ * a placeholder the parameters do not supply. `formatNumber`, when given, writes the counts, positions and totals instead
+ * of the pack locale's `Intl.NumberFormat` (the Roadmaps tracker, 2026-12-18); the form is chosen from the number first.
+ * Identifiers, dates and other values are written as the app passes them.
  */
-export function labelsFor(helper: LabelHelper, pack: LabelPack): Record<string, unknown> {
+export function labelsFor(
+    helper: LabelHelper,
+    pack: LabelPack,
+    options: { formatNumber?: (value: number) => string } = {},
+): Record<string, unknown> {
     const merged = mergedLabels(helper, pack);
     const spec = SPEC[helper];
     // Three kinds of key become labels: a function label named in SPEC (built from its template), a plain string, and the object labels
@@ -401,7 +413,8 @@ export function labelsFor(helper: LabelHelper, pack: LabelPack): Record<string, 
             const names = value as Record<string, string>;
             out.operatorName = (operator: string) => names[operator] ?? "";
         } else if (OBJECT_LABELS.has(key)) out[key] = value;
-        else if (key in spec) out[key] = build(value as LabelTemplate, spec[key], pack.locale);
+        else if (key in spec)
+            out[key] = build(value as LabelTemplate, spec[key], pack.locale, options.formatNumber);
         else if (typeof value === "string") out[key] = value;
     }
     return out;

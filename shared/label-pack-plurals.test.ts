@@ -246,3 +246,37 @@ describe("unknownPlaceholders", () => {
         expect(unknownPlaceholders(["count"], "{count} {direction}")).toEqual(["direction"]);
     });
 });
+
+// The Roadmaps tracker, 2026-12-18: a translation may leave the count out of one form, and the app may write the numbers.
+describe("labelsFor: forms without the count, and the app's number formatter", () => {
+    const forms = {
+        "=0": "No matches in {total} cards",
+        one: "{matches} match",
+        other: "{matches} of {total} cards",
+    };
+    const kanban = pack("en-001", { searchAnnouncement: forms });
+
+    it("a form may leave out the count and keep the rest", () => {
+        expect(unknownPlaceholders(["#matches", "total"], forms)).toEqual([]);
+        const say = labelsFor("kanban-board", kanban).searchAnnouncement as (
+            m: number,
+            t: number,
+        ) => string;
+        expect(say(0, 1200)).toBe("No matches in 1,200 cards");
+        expect(say(1, 1200)).toBe("1 match");
+        expect(say(3, 1200)).toBe("3 of 1,200 cards");
+    });
+
+    it("formatNumber writes the counts after the form is chosen from the number", () => {
+        const written: number[] = [];
+        const say = labelsFor("kanban-board", kanban, {
+            formatNumber: (n) => (written.push(n), `[${n}]`),
+        }).searchAnnouncement as (m: number, t: number) => string;
+        // 1 still chooses "one", though the app writes it as "[1]".
+        expect(say(1, 1200)).toBe("[1] match");
+        expect(say(3, 1200)).toBe("[3] of [1200] cards");
+        // It is given the numbers, never text.
+        expect(written.every((n) => typeof n === "number")).toBe(true);
+        expect(written).toContain(1200);
+    });
+});

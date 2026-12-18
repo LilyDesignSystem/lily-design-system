@@ -5061,6 +5061,7 @@ only when two applications write the same code.
       dropping duplicated header comments); an entries browser test in the HTML or React examples; and, for the Roadmaps
       project to do, production builds against the entries, sign-in without the record-editor entry, the Light to Dark
       switch trial and 200% zoom checked by hand.
+- [x] P96-T68 (done 2026-12-18 in `shared/label-pack.ts`, every catalog's copy) From the Roadmaps tracker's "Lily, check placeholders per plural form": a plural form may leave out `{count}` ("No matches") and keep the rest, and `labelsFor(helper, pack, { formatNumber })` lets the app write the counts after the form is chosen; identifiers and dates stay as passed. `label-pack-plurals.test.ts`, bite-checked.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

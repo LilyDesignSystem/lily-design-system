@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `labelsFor(helper, pack, { formatNumber })`: the app writes the counts, positions and totals after the plural form is chosen from the number; a form may leave out `{count}` ("No matches") (the Roadmaps tracker, 2026-12-18).
+
 ## 0.9.0 — 2026-12-17
 
 - **Added:** a `forms` section in all 64 packs (required and optional markers, the error prefix, Save, Cancel, Close and the character counter's words; unreviewed drafts except English) and the helpers `fieldMessages`, `recordEditorMessages`, `recordEditorDialogMessages` and `characterCounterMessages` (the Roadmaps tracker, 2026-12-16).

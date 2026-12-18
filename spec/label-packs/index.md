@@ -255,3 +255,9 @@ leave `{count}` out ("One card").
 Status: the loader in `shared/label-pack.ts` (Svelte, React, Vue, Angular, HTML, Web Components) reads plural forms. The
 Blazor `LabelPack` (.NET has no CLDR plural rules) and the Nunjucks macros do not yet, so the shared packs hold none, and
 `bin/check-label-packs` fails a pack that does. An app may still pass plural forms in a pack of its own to `labelsFor`.
+
+A form need not name every number (added 2026-12-18, the Roadmaps tracker): "No matches" may leave out `{count}` and keep
+any name or destination, and `unknownPlaceholders` only rejects a placeholder the parameters do not supply. An app that
+writes its numbers itself passes `labelsFor(helper, pack, { formatNumber })`: the form is still chosen from the number,
+then `formatNumber` writes the counts, positions and totals in place of the pack locale's `Intl.NumberFormat`. Every other
+value, such as an identifier or a date, is written as the app passes it.
