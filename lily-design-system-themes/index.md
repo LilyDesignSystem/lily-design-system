@@ -152,7 +152,7 @@ A base rule is never duplicated: each rule is in one entry. Light and Dark (and 
 Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
 fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 
-`light` (full theme: 61837 gzip bytes)
+`light` (full theme: 61926 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -163,7 +163,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       1336 |               4695 |
 | `layout`        | tokens                                          |       2008 |               5367 |
 | `lists`         | tokens                                          |       1987 |               5346 |
-| `navigation`    | tokens, controls                                |       2722 |              11401 |
+| `navigation`    | tokens, controls                                |       2733 |              11412 |
 | `menus`         | tokens, controls                                |       2205 |              10884 |
 | `alerts`        | tokens, controls                                |       1899 |              10578 |
 | `dialogs`       | tokens, controls                                |       1590 |              10269 |
@@ -172,7 +172,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4210 |              19649 |
 | `record-editor` | tokens, controls, forms                         |       1998 |              12271 |
 
-`dark` (full theme: 61871 gzip bytes)
+`dark` (full theme: 61960 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -183,7 +183,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       1338 |               4729 |
 | `layout`        | tokens                                          |       2010 |               5401 |
 | `lists`         | tokens                                          |       1989 |               5380 |
-| `navigation`    | tokens, controls                                |       2724 |              11439 |
+| `navigation`    | tokens, controls                                |       2735 |              11450 |
 | `menus`         | tokens, controls                                |       2206 |              10921 |
 | `alerts`        | tokens, controls                                |       1900 |              10615 |
 | `dialogs`       | tokens, controls                                |       1591 |              10306 |
@@ -192,7 +192,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4211 |              19690 |
 | `record-editor` | tokens, controls, forms                         |       2000 |              12310 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 76161 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 76251 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -203,7 +203,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       3412 |               8928 |
 | `layout`        | tokens                                          |       4002 |               9518 |
 | `lists`         | tokens                                          |       3843 |               9359 |
-| `navigation`    | tokens, controls                                |       4602 |              17824 |
+| `navigation`    | tokens, controls                                |       4614 |              17836 |
 | `menus`         | tokens, controls                                |       4122 |              17344 |
 | `alerts`        | tokens, controls                                |       4005 |              17227 |
 | `dialogs`       | tokens, controls                                |       3430 |              16652 |
@@ -212,7 +212,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       6113 |              33527 |
 | `record-editor` | tokens, controls, forms                         |       3841 |              20502 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 73877 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 73964 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -223,7 +223,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       2980 |               8117 |
 | `layout`        | tokens                                          |       3558 |               8695 |
 | `lists`         | tokens                                          |       3382 |               8519 |
-| `navigation`    | tokens, controls                                |       4162 |              16547 |
+| `navigation`    | tokens, controls                                |       4174 |              16559 |
 | `menus`         | tokens, controls                                |       3690 |              16075 |
 | `alerts`        | tokens, controls                                |       3571 |              15956 |
 | `dialogs`       | tokens, controls                                |       2977 |              15362 |

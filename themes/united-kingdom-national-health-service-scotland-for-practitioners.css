@@ -5220,6 +5220,9 @@
             inset-inline-start: anchor(end);
             translate: 0 -50%;
             margin-inline-start: 0.25rem;
+            /* Never flip-block: the label is centred on its link, so a flip draws it a whole label too high, and WebKit keeps
+               a flip chosen before the rail scrolled the link into view. */
+            position-try: flip-inline;
         }
     }
 

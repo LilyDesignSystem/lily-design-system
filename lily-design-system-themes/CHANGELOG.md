@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks):** a folded `rail-nav`'s label (`rail-link-tooltip`, `rail-nav-tooltip`) stays level with its link in all 74 themes. When focus jumped to a link out of sight, or at the edge of the screen, the label was drawn a whole label too high, beside the link above (tasks.md P85-T36).
 - **Fixed (looks, barely visible):** the exceptional button in the NHS Wales patients and practitioners themes is DHCW 1.9.0's `#f5bb6b`, not `#f5bb66`; its text stays 8.4:1 (tasks.md P96-T29).
 - **Fixed (looks, layout):** `date-field` in all 74 themes. Its day, month and year boxes look like the theme's other text fields (they showed the browser's own), with the theme's hover, disabled, invalid and focus styles; each label sits above its box, the boxes share one row, and the hint and error take the rows below (tasks.md P86-T6).
 - **Fixed:** a focused `error-summary` or `record-editor-error-summary` draws the theme's focus ring, not the browser's own, and a record editor's stands clear of its first field, in all 74 themes (tasks.md P86-T6).

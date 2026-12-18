@@ -79,6 +79,21 @@ test("focus on a link further down scrolls to it and shows its label beside it; 
     expect(document.activeElement).toBe(link(25));
 });
 
+// The browser places the label before it scrolls to the link, when neither fits on the screen. A label that could flip
+// upwards did, and WebKit kept it there: 43px above its link, on every jump (tasks.md P85-T36).
+for (const n of [9, 12, 25, 30])
+    test(`a jump from the first link straight to link ${n}, out of sight, puts its label beside it`, async () => {
+        link(1).focus();
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        link(n).focus();
+        await expect.poll(() => label(n).matches(":popover-open")).toBe(true);
+        // WebKit scrolls to a focused link a frame later.
+        await expect
+            .poll(() => middle(link(n)) > 0 && middle(link(n)) < innerHeight)
+            .toBe(true);
+        await beside(n);
+    });
+
 test("the label follows its link when the rail scrolls, and is not left behind once the link is out of sight", async () => {
     link(1).focus();
     await userEvent.keyboard("{ArrowDown}");

@@ -4268,14 +4268,21 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Done 2026-12-18: Vue, Angular, Web Components and Blazor had it, when the form is written before the confirmation; fixed in
       each `modal-stack` (`returnPoint`), with a test in both orders that fails on the old code. React (tested in Chromium, Firefox
       and WebKit) and Solid (jsdom) never had it: their dialogs have left the page before focus is given back. Swift and Kotlin: not checked.
-- [ ] P85-T35 A WebKit browser test hung in CI once: run 50391209108 (2026-12-18) stopped reporting after every file but
+- [x] P85-T35 A WebKit browser test hung in CI once: run 50391209108 (2026-12-18) stopped reporting after every file but
       `timeout-dialog-escape.browser.ts` in WebKit had finished, and the Svelte job was cancelled at its 25 minutes. Not
       reproduced: 25 runs of that file in WebKit on macOS passed. If it happens again, make the browser step end sooner and
       name the file that never finished.
       Cause found 2026-12-18, after run 50393390130 hung at the same file: the endless search for where focus goes back, fixed in
       `280a128e47` (`seen` in `Dialog/modal.ts`). WebKit reuses the stack for a call in tail position, so the search looped for
       ever there (measured: 200 million calls and still going, where Chromium raises RangeError after 8,757), and a blocked page
-      cannot run the test's own timeout. Both hung runs are older than the fix. Tick this when a run with the fix passes.
+      cannot run the test's own timeout. Both hung runs are older than the fix. Confirmed 2026-12-18: with the fix the whole
+      suite finished in runs 50405024257 and 50406623136, and the Svelte job passed in the second.
+- [x] P85-T36 A folded rail's label stood 43px above its link when focus jumped to a link out of sight (CI run 50405024257,
+      WebKit). Cause: the label took `position-try-fallbacks` from `.tooltip`, `flip-block` included. It is centred on its
+      link, so a flip draws it a whole label too high; the browser chose the flip before the rail had scrolled, and WebKit
+      kept it. Chromium and Firefox did the same for a link at the screen's edge. Done 2026-12-18: `position-try: flip-inline`
+      on the rail labels in all 74 themes; `browser-tests/rail-scrolling-sidebar.browser.ts` jumps to links 9, 12, 25 and 30
+      and failed in all three engines before. Not yet released: an app on themes 0.16.0 has the fault.
 - [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite
