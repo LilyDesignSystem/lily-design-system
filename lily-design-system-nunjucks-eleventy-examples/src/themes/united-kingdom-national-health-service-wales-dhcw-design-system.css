@@ -4223,7 +4223,18 @@
     /* A narrow screen: the four steps back, the month, then the four steps on, each on its own row, so the dialog is no
        wider than its grid. On one row, 44px targets made it 476px wide, off the side of a phone (WCAG 1.4.10). */
     @media (max-width: 40rem) {
+        /* The dialog is placed across the page, not from the field's edge, so it is in view wherever the field sits. The
+           field then holds the tooltip. */
+        :where(.date-time-picker) {
+            position: static;
+        }
+        :where(.date-time-picker-field) {
+            position: relative;
+        }
         :where(.date-time-picker-dialog) {
+            inset-inline: 0;
+            inline-size: min-content;
+            margin-inline: auto;
             padding: var(--lily-space-xs);
         }
         :where(.date-time-picker-header) {

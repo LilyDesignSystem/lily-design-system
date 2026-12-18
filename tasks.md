@@ -5116,13 +5116,13 @@ other date-time-picker and calendar catalogs.
       `messages.weekNumber(week)`, as `calendar` does. Also fixed: the row's Thursday decides the number, so a week that starts on
       Sunday no longer shows the week before's. Check both in each catalog. Verify: the row header's accessible name is the consumer's text.
 - [ ] (Svelte done 2026-12-18, and the 74 themes; the other catalogs open) **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
-- [ ] **P97-T9 `date-time-picker` on a 320px touch screen.** Found in P97-T6, which fixed wider phones: seven 44px days and the page's
-      gutter need about 334px, so the dialog still runs about 14px past the edge. Decide whether the dialog may leave the field's edge
-      (centre it on the screen) or the days may be narrower there. Verify: no sideways scroll at 320px with `data-target-size="enhanced"`
-      and a 1rem gutter.
+- [x] **P97-T9 `date-time-picker` in view on a phone.** Found in P97-T6: a field near the far side of a phone put its dialog off the
+      screen, and at 320px with 44px targets it always was. Below 40rem the themes now centre the dialog on the page, just under its
+      field. Tested at 320px, and at 390px with the field at the far side, left-to-right and right-to-left, in Chromium, Firefox and
+      WebKit (2026-12-18).
 - [ ] (the questions are in the script as rows 38 and 39, 2026-12-18; the sessions need a person) **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
-- [ ] (Svelte done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
+- [ ] (Svelte and React done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
       a day cell is `aria-selected="true"` when the cursor is on it, and a picked day has only `data-selected`, so a screen reader is
       told the wrong day is chosen, or in `"multiple"` mode none of the chosen ones. The themes' selected look follows
       `aria-selected`, so change both together, with a test per mode.

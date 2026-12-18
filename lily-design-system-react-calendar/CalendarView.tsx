@@ -613,6 +613,8 @@ export function CalendarView({
         onRangeSelect?.(range.start, range.end);
     }
 
+    /** Whether more than one day can be chosen: a set, or a range made with Shift. */
+    const multiselectable = selectionMode !== "single" || !!selectedRange;
     const inSelectedRange = (isoDate: string) =>
         !!selectedRange && isoDate >= selectedRange.start && isoDate <= selectedRange.end;
 
@@ -1630,6 +1632,7 @@ export function CalendarView({
                     label={label}
                     data-consumer-keys="true"
                     className="calendar-view-table"
+                    aria-multiselectable={multiselectable || undefined}
                     onKeyDown={onGridKeyDown}
                 >
                     <CalendarTableHead>
@@ -1707,6 +1710,13 @@ export function CalendarView({
                                                 weekendDays?.includes(weekday) ? "" : undefined
                                             }
                                             data-selected={picked ? "" : undefined}
+                                            aria-selected={
+                                                picked || inRange
+                                                    ? true
+                                                    : multiselectable
+                                                      ? false
+                                                      : undefined
+                                            }
                                             data-disabled={disabled ? "" : undefined}
                                             data-in-range={inRange ? "" : undefined}
                                             data-range-start={

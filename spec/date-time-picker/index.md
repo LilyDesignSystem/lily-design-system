@@ -241,7 +241,8 @@ special case. The answers are the browser's ICU data.
 - `today` (ISO) replaces the device's date for the marked day, the opening month and the shortcuts.
 - `messages.month` and `messages.year` each add a native select, in the picker's calendar and within `min` and `max` (P97-T6; Svelte only so far).
 - Below 40rem the themes stack the dialog's header, in its own order, so the dialog is no wider than its day grid (318px with 44px
-  targets). At 320px wide with touch targets and a page gutter the grid itself is still about 14px too wide; seven 44px days leave no room.
+  targets), and centre the dialog on the page, just under its field, so it is wholly in view wherever the field sits (P97-T9).
+  It is placed from the nearest positioned ancestor, so a picker inside a narrow positioned box can still be cut off.
 - A weekday a consumer gives may be 0 or 7 for Sunday. Both stay at 1.0.
 - A row's Thursday decides its ISO week number, whatever day the week starts on; `messages.weekNumber(week)` names the cell.
 

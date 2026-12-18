@@ -2530,3 +2530,55 @@ describe("CalendarView — events with no day render prop (tasks.md P51-T7)", ()
         expect(container.querySelector("td .calendar-view-event")).toBeNull();
     });
 });
+
+// aria-selected says what is chosen, not where the cursor is (tasks.md P97-T8; the numbers are the Svelte calendar's).
+describe("CalendarView — aria-selected", () => {
+    const base = {
+        label: "Appointments",
+        defaultView: "month" as const,
+        defaultAnchorDate: "2026-01-06",
+        labels: LABELS,
+    };
+    const cell = (date: string) =>
+        document.querySelector<HTMLElement>(`td[data-date="${date}"]`) as HTMLElement;
+    const selected = () =>
+        Array.from(document.querySelectorAll<HTMLElement>('td[aria-selected="true"]')).map(
+            (td) => td.dataset.date,
+        );
+    const grid = () => screen.getByRole("grid");
+
+    test("§8.153 single: only the picked day is selected, wherever the cursor goes; none before a pick", () => {
+        render(<CalendarView {...base} />);
+        expect(selected()).toEqual([]);
+        expect(tabbableCells()).toHaveLength(1);
+        expect(grid().hasAttribute("aria-multiselectable")).toBe(false);
+        fireEvent.click(cell("2026-01-07"));
+        fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight" });
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-08");
+        expect(selected()).toEqual(["2026-01-07"]);
+        expect(cell("2026-01-08").hasAttribute("aria-selected")).toBe(false);
+    });
+
+    test("§8.154 multiple: every picked day is selected, the rest say they are not, and the grid is multiselectable", () => {
+        render(
+            <CalendarView
+                {...base}
+                selectionMode="multiple"
+            />,
+        );
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+        for (const date of ["2026-01-08", "2026-01-06", "2026-01-10", "2026-01-10"])
+            fireEvent.click(cell(date));
+        expect(selected()).toEqual(["2026-01-06", "2026-01-08"]);
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-10");
+        expect(cell("2026-01-10").getAttribute("aria-selected")).toBe("false");
+    });
+
+    test("§8.155 a range made with Shift in single mode is selected too", () => {
+        render(<CalendarView {...base} />);
+        fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        expect(selected()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+    });
+});
