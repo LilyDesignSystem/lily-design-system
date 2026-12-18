@@ -65,8 +65,31 @@ function pinned(
 
 export default defineConfig({
     plugins: [svelte()],
+    // browser-tests/calendar-range-themed.browser.ts mounts two helper packages from their source. CI's headless job does not
+    // install them, so what they import is found here, and there is one copy of Svelte (tasks.md P97-T3).
+    resolve: {
+        dedupe: ["svelte"],
+        alias: {
+            "@lilydesignsystem/svelte-headless": new URL("./dist/index.js", import.meta.url)
+                .pathname,
+            "@lilydesignsystem/svelte-date-time-picker": new URL(
+                "../lily-design-system-svelte-date-time-picker/index.ts",
+                import.meta.url,
+            ).pathname,
+        },
+    },
     // The recipes are read as text by browser-tests/layout-recipes.browser.ts, so their own CSS and markup are tested.
-    server: { fs: { allow: [".", "../recipes"] } },
+    server: {
+        fs: {
+            allow: [
+                ".",
+                "../recipes",
+                "../themes",
+                "../lily-design-system-svelte-calendar",
+                "../lily-design-system-svelte-date-time-picker",
+            ],
+        },
+    },
     test: {
         include: ["browser-tests/**/*.browser.ts"],
         browser: {

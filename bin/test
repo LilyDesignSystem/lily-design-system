@@ -355,7 +355,7 @@ test_lockfiles_are_tracked() (
     # Every pnpm-lock.yaml outside node_modules must be tracked, whether untracked or git-ignored. Found with find and
     # compared with git ls-files: `git ls-files --others -i` (ignored files) listed every ignored file, node_modules
     # included, and cost ~10 s of bin/test (tasks.md P12-T7).
-    found="$(cd "$top" && find . \( -name node_modules -o -name .git \) -prune -o -type f -name pnpm-lock.yaml -print \
+    found="$(cd "$top" && find . \( -name node_modules -o -name .git -o -path ./.claude/worktrees \) -prune -o -type f -name pnpm-lock.yaml -print \
         | sed 's|^\./||' | sort)"
     (cd "$top" && git ls-files '*pnpm-lock.yaml' | sort) > "${ERRFLAG}.locks"
     untracked="$(printf %s\\n "$found" | comm -23 - "${ERRFLAG}.locks")"

@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added (looks):** a `date-time-picker` step button at its limit (`aria-disabled`) is dimmed, and the limit's message (`.date-time-picker-limit`) has no margin, in all 74 themes (P97-T1).
 - **Changed (looks):** `data-variant="secondary"` and `data-variant="warning"` on a button are drawn by all 74 themes, from each theme's own surface, border and error colours. Only the four NHS Wales themes had them; in the rest both looked the same as the primary button (P96-T71).
 - **Added, changed (looks):** `--lily-success-text` in all 74 themes, used for a passed `validation-list-item` and the ticks of `check-list` and `do-list`, which had used the success fill's colour (1.96:1 in `light`) (P96-T71).
 - **Fixed (NHS Wales and DHCW themes):** a pressed (`aria-pressed="true"`) secondary, warning or exceptional button looks pressed (P96-T71).

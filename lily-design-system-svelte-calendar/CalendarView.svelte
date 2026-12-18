@@ -132,6 +132,10 @@
         weekNumberHeader?: string;
         /** Accessible name for a week-number cell (e.g. "Week 3"). Without it the bare number is the name. */
         weekNumber?: (week: number) => string;
+        /** `selectionMode="range"`: announced when the first end is chosen, to say so and what to do next: (that date). */
+        rangeStartAnnouncement?: (date: string) => string;
+        /** Announced when `isRangeAllowed` refuses a range: (its start, its end). */
+        rangeRefused?: (start: string, end: string) => string;
         /** Announced as a range is extended with Shift+arrows or confirmed. */
         rangeAnnouncement?: (start: string, end: string) => string;
         /** Visible title of the shown period (e.g. "January 2026"; `anchorDate` is the date the view is anchored on, so a month or agenda title can name its month), rendered between the previous and next buttons. Gates the title. */
@@ -202,7 +206,7 @@
         maxEvents?: number;
         /** Month view: leave days outside the shown month empty (no number, no events; the cell keeps `data-outside-period`). */
         hideOutsideDays?: boolean;
-        /** Weekday numbers (0 = Sunday … 6 = Saturday) that are the weekend; those cells get `data-weekend`. Lily assumes none, since weekends differ by country. */
+        /** Weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 and `Intl` numbers work) that are the weekend; those cells get `data-weekend`. Lily assumes none, since weekends differ by country. */
         weekendDays?: number[];
         /** Called when an event is moved to another day, by pointer drag-and-drop or Alt+arrow keys (a day, or a week with Up/Down) on a focused event element. The consumer updates `events`. Setting it turns the drag-and-drop on. */
         onEventMove?: (calendarEvent: CalendarEvent, toDate: string) => void;
@@ -215,8 +219,8 @@
         onNavigate?: (view: CalendarView, start: string, end: string) => void;
         /** ISO date the user has picked (Enter/Space or click). Bindable; distinct from the keyboard cursor. */
         selectedDate?: string;
-        /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. Default `"single"`. */
-        selectionMode?: "single" | "multiple";
+        /** `"multiple"`: Enter/Space or a click toggles a day in `selectedDates` instead of setting `selectedDate`. `"range"`: the first press chooses one end and the second the other, in either order, by touch, mouse or keyboard, with no Shift; the days between are previewed, and Escape drops the first end. Default `"single"`. */
+        selectionMode?: "single" | "multiple" | "range";
         /** The picked days in `"multiple"` mode. Two-way bindable. */
         selectedDates?: string[];
         /** Earliest pickable ISO date; earlier days get `aria-disabled`, Previous stops (`aria-disabled`, still focusable) once no earlier day exists, Today and keyboard moves are clamped to it, and `labels.rangeLimit` announces the stop. */
@@ -231,7 +235,9 @@
         ranges?: CalendarRange[];
         /** The picked range, bindable. Shift+arrows extend it from the cursor; Shift+click picks one; Escape clears it. */
         selectedRange?: SelectedRange;
-        /** Fired when a range is confirmed: Enter on an extended range, or Shift+click. */
+        /** Refuse a range, for example one that crosses a closed day: return `false` and `messages.rangeRefused` is announced. */
+        isRangeAllowed?: (start: string, end: string) => boolean;
+        /** Fired when a range is confirmed: the second press in `"range"` mode, Enter on an extended range, or Shift+click. */
         onRangeSelect?: (start: string, end: string) => void;
         /** Fired when an enabled day cell is activated (Enter/Space, or click). */
         onDayClick?: (isoDate: string) => void;
@@ -395,6 +401,7 @@
         ranges = [],
         selectedRange = $bindable(undefined),
         onRangeSelect = undefined,
+        isRangeAllowed = undefined,
         locale = undefined,
         messages: labels = undefined,
         onNavigate = undefined,
@@ -419,6 +426,9 @@
     let statusMessage = $state("");
 
     const firstDayOfWeek = $derived(firstDayOfWeekFor(locale));
+    // Weekdays are 0 to 6 in here; a consumer's 7 (ISO 8601 and Intl's Sunday) is the same day as 0.
+    const isWeekend = (weekday: number): boolean =>
+        weekendDays?.some((d) => d % 7 === weekday) ?? false;
     // A narrow screen shows the agenda: with `agendaBelow` set, a viewport narrower than that many pixels reads as the agenda view
     // (the `view` prop is untouched, so a wide screen goes back to it). A view the user picks on purpose is respected.
     let narrow = $state(false);
@@ -527,6 +537,39 @@
         if (message) statusMessage = message;
     }
 
+    /** Whether the consumer accepts the range; a refusal is announced. */
+    function rangeAllowed(start: string, end: string): boolean {
+        if (!isRangeAllowed || isRangeAllowed(start, end)) return true;
+        const message = labels?.rangeRefused?.(start, end);
+        if (message) statusMessage = message;
+        return false;
+    }
+
+    // selectionMode="range": the end chosen first, while the second is awaited, and the day under the pointer. The bound
+    // `selectedRange` changes only when the range is complete, so Escape leaves the earlier one in place.
+    let rangeFrom = $state<string | null>(null);
+    let hoveredDay = $state<string | null>(null);
+    const inOrder = (a: string, b: string): SelectedRange =>
+        a <= b ? { start: a, end: b } : { start: b, end: a };
+    const shownRange = $derived(
+        rangeFrom === null ? selectedRange : inOrder(rangeFrom, hoveredDay ?? cursor),
+    );
+
+    function pickRangeEnd(isoDate: string): void {
+        hoveredDay = null;
+        if (rangeFrom === null) {
+            rangeFrom = isoDate;
+            const message = labels?.rangeStartAnnouncement?.(isoDate);
+            if (message) statusMessage = message;
+            return;
+        }
+        const { start, end } = inOrder(rangeFrom, isoDate);
+        if (!rangeAllowed(start, end)) return;
+        rangeFrom = null;
+        setRange(start, end);
+        confirmRange();
+    }
+
     function confirmRange(): void {
         if (!selectedRange) return;
         rangeAnchor = null;
@@ -534,7 +577,7 @@
     }
 
     const inSelectedRange = (isoDate: string) =>
-        !!selectedRange && isoDate >= selectedRange.start && isoDate <= selectedRange.end;
+        !!shownRange && isoDate >= shownRange.start && isoDate <= shownRange.end;
 
     // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
     const rangesByDay = $derived.by(() => {
@@ -560,7 +603,9 @@
 
     function pick(isoDate: string): void {
         if (disabledDay(isoDate)) return;
-        if (selectionMode === "multiple") {
+        if (selectionMode === "range") {
+            pickRangeEnd(isoDate);
+        } else if (selectionMode === "multiple") {
             selectedDates = selectedDates.includes(isoDate)
                 ? selectedDates.filter((d) => d !== isoDate)
                 : [...selectedDates, isoDate].sort();
@@ -976,7 +1021,9 @@
                 return;
             }
         }
-        const extending = event.shiftKey && MOVE_KEYS.has(event.key);
+        if (MOVE_KEYS.has(event.key)) hoveredDay = null;
+        // Between the two presses of "range" mode every move previews the range, so Shift adds nothing.
+        const extending = event.shiftKey && rangeFrom === null && MOVE_KEYS.has(event.key);
         if (extending && rangeAnchor === null)
             rangeAnchor = selectedDate && !selectedRange ? selectedDate : cursor;
         if (!extending && MOVE_KEYS.has(event.key)) rangeAnchor = null;
@@ -1020,11 +1067,16 @@
             case "Enter":
             case " ":
                 event.preventDefault();
-                if (rangeAnchor !== null && selectedRange) confirmRange();
-                else pick(cursor);
+                if (rangeAnchor !== null && selectedRange) {
+                    if (rangeAllowed(selectedRange.start, selectedRange.end)) confirmRange();
+                } else pick(cursor);
                 break;
             case "Escape":
-                if (selectedRange || rangeAnchor !== null) {
+                if (rangeFrom !== null) {
+                    event.preventDefault();
+                    rangeFrom = null;
+                    hoveredDay = null;
+                } else if (selectedRange || rangeAnchor !== null) {
                     event.preventDefault();
                     rangeAnchor = null;
                     selectedRange = undefined;
@@ -1042,10 +1094,15 @@
     }
 
     function onDayCellClick(isoDate: string, event: MouseEvent): void {
-        if (event.shiftKey && !disabledDay(isoDate)) {
+        if (event.shiftKey && rangeFrom === null && !disabledDay(isoDate)) {
             // Shift+click picks a range from the picked day (or the cursor) to here, and confirms it.
-            setRange(selectedDate && !selectedRange ? selectedDate : cursor, isoDate);
+            const { start, end } = inOrder(
+                selectedDate && !selectedRange ? selectedDate : cursor,
+                isoDate,
+            );
             cursor = isoDate;
+            if (!rangeAllowed(start, end)) return;
+            setRange(start, end);
             confirmRange();
             return;
         }
@@ -1409,7 +1466,7 @@
                             view === "day" ? weekdayOf(anchorDate) : (firstDayOfWeek + i) % 7}
                         <CalendarTableTH
                             scope="col"
-                            data-weekend={weekendDays?.includes(weekday) ? "" : undefined}
+                            data-weekend={isWeekend(weekday) ? "" : undefined}
                         >
                             {#if labels?.weekdayAbbr}
                                 <abbr
@@ -1451,12 +1508,21 @@
                                 today={isToday}
                                 data-date={d}
                                 data-outside-period={outside ? "" : undefined}
-                                data-weekend={weekendDays?.includes(weekday) ? "" : undefined}
+                                data-weekend={isWeekend(weekday) ? "" : undefined}
                                 data-selected={picked ? "" : undefined}
                                 data-disabled={disabled ? "" : undefined}
                                 data-in-range={inRange ? "" : undefined}
-                                data-range-start={selectedRange?.start === d ? "" : undefined}
-                                data-range-end={selectedRange?.end === d ? "" : undefined}
+                                data-range-start={shownRange?.start === d ? "" : undefined}
+                                data-range-end={shownRange?.end === d ? "" : undefined}
+                                data-range-preview={rangeFrom !== null && inRange ? "" : undefined}
+                                {...selectionMode === "range"
+                                    ? {
+                                          "aria-selected": inRange ? "true" : "false",
+                                          onmouseenter: () => {
+                                              if (rangeFrom !== null) hoveredDay = d;
+                                          },
+                                      }
+                                    : {}}
                                 data-range={dayRanges.length
                                     ? dayRanges.map((r) => r.kind ?? "range").join(" ")
                                     : undefined}

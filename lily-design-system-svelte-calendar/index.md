@@ -92,6 +92,35 @@ when at least one view-switcher label is supplied.
 - **Typed event fields and editing** (0.5.0): `eventFields` + `event.values` show typed values in the agenda; `onFieldEdit` edits them in place. See [spec §16](./spec/index.md#16-typed-event-fields-inline-editing-export-hot-path-caching-050-2026-10-16).
 - **Export** (0.5.0): `messages.exportCsv` / `exportTsv` / `exportExcel` plus `messages.exportHeaders` add CSV, TSV and Excel buttons for the shown period's (or every) event.
 
+## Choosing a date range
+
+`selectionMode="range"` lets people choose a range with two presses: the first day, then the last, in either order, by touch, mouse or
+keyboard. Nothing needs Shift. Put it in a `CalendarRangePicker` to name the question:
+
+```svelte
+<CalendarRangePicker label="Dates you will be away">
+  <CalendarView
+    label="Dates"
+    view="month"
+    bind:anchorDate
+    selectionMode="range"
+    bind:selectedRange
+    isRangeAllowed={(start, end) => !closedDays.some((d) => d >= start && d <= end)}
+    onRangeSelect={(start, end) => save(start, end)}
+    messages={{
+      ...labels,
+      rangeStartAnnouncement: (date) => `First day ${format(date)}. Choose the last day.`,
+      rangeAnnouncement: (start, end) => `${format(start)} to ${format(end)}`,
+      rangeRefused: () => "Those dates include a day we are closed. Choose a different last day.",
+    }}
+  />
+</CalendarRangePicker>
+```
+
+- Escape drops the first day and keeps any earlier range.
+- `rangeRefused` is only announced to screen readers; show the same words on the page for everyone.
+- Offer typed dates too (`date-range` or two `date-field`s): a calendar is slow for dates a person already knows.
+
 ## Period announcements and limits (0.6.0)
 
 The shown period is announced (`messages.periodAnnouncement`) whenever it changes, however it changed. `minDate` / `maxDate` bound navigation as well as picking: Previous / Next go `aria-disabled` at the limit, Today is inert out of range, keyboard moves are clamped, and `messages.rangeLimit(limit, date)` announces the stop. See spec §18.

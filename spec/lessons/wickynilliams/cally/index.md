@@ -15,11 +15,12 @@ limit, several dates, and a `today` prop.
 
 **The main lesson is about Lily's own consistency.** Cally puts limits, today and paging in one shared base, so its three
 calendars cannot disagree. Lily's two helpers do: the `calendar` helper respects its limits when it pages, and the
-`date-time-picker` does not, which leaves a keyboard user stuck (below).
+`date-time-picker` did not, which left a keyboard user stuck (below).
 
-The tasks are in [tasks.md](../../../../tasks.md#phase-97--lessons-from-cally-2026-12-18). Nothing here is built yet.
+The tasks are in [tasks.md](../../../../tasks.md#phase-97--lessons-from-cally-2026-12-18). Items 1 to 5 were built in Svelte on 2026-12-18; the other
+catalogs follow.
 
-## A defect found in Lily
+## A defect found in Lily (fixed in Svelte on 2026-12-18)
 
 **Paging past `min` or `max` strands the keyboard.** Reproduced on 2026-12-18 in `svelte-date-time-picker` (a jsdom test,
 `min="2026-03-10"`, `max="2026-03-25"`):
@@ -57,11 +58,13 @@ limit's month is on screen, so focus stays on the button.
    say that the first day is chosen and what to do next, let Escape drop it, and let the consumer refuse a range that
    crosses an unavailable day (Cally accepts one).
 4. **One way to number weekdays, before 1.0 (P97-T4).** Lily's picker has 0 for Sunday to 6 for Saturday; ISO 8601 and
-   `Intl.Locale`'s week information have 1 for Monday to 7 for Sunday. Cally 0.10.0 moved to ISO and deprecated 0. Accept 7 as
-   Sunday now, which breaks nobody, and decide about 0 before 1.0.
+   `Intl.Locale`'s week information have 1 for Monday to 7 for Sunday. Cally 0.10.0 moved to ISO and deprecated 0. Lily
+   takes both: 0 and 7 are Sunday wherever a consumer gives a weekday, for good, so nobody's code breaks at 1.0. The picker's grid
+   already drew 7 correctly; `calendar`'s `weekendDays` and `gantt-chart`'s `weekends` did not mark it, and now do.
 5. **Week numbers that say "week" (P97-T5).** Cally's accessibility statement records that screen readers read the number
-   alone ("1, January 4th"). Lily's week cell is also a bare number. Take a `weekLabel(number)` from the consumer for the row
-   header's accessible name, and check it with screen readers.
+   alone ("1, January 4th"). The `calendar` helper already took `messages.weekNumber(week)` for the row header's name; the
+   picker did not, and now does. Building it found a second defect: with weeks starting on Sunday or Saturday, the picker showed
+   each row the number of the week before. Still to check with screen readers.
 
 ### Consider later
 

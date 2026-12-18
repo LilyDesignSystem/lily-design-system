@@ -91,42 +91,43 @@ each of which fixes a defect rather than adding taste, are in §9.
 
 ### 4.1 Props
 
-| Prop               | Type                               | Required | Default                              | Purpose                                                                                        |
-| ------------------ | ---------------------------------- | -------- | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `label`            | `string`                           | yes      | —                                    | Accessible name for **both** the trigger button and the dialog.                                |
-| `messages`         | `DateTimePickerMessages`           | yes      | —                                    | Every other user-facing string. See §4.2.                                                      |
-| `mode`             | `"date" \| "time" \| "datetime"`   | no       | `"date"`                             | What to collect.                                                                               |
-| `value`            | `string` (bindable)                | no       | `""`                                 | ISO value.                                                                                     |
-| `locale`           | `string`                           | no       | runtime default                      | BCP 47 tag driving all formatting.                                                             |
-| `calendar`         | `string`                           | no       | `"gregory"`                          | CLDR calendar for the day grid, heading and day names. The value stays ISO.                    |
-| `min`              | `string`                           | no       | —                                    | Earliest selectable date, ISO.                                                                 |
-| `max`              | `string`                           | no       | —                                    | Latest selectable date, ISO.                                                                   |
-| `isDateDisabled`   | `(isoDate: string) => boolean`     | no       | —                                    | Veto individual dates.                                                                         |
-| `firstDayOfWeek`   | `number`                           | no       | from `locale`                        | 0 = Sunday … 6 = Saturday.                                                                     |
-| `minuteStep`       | `number`                           | no       | `1`                                  | Granularity of the minute select.                                                              |
-| `hour12`           | `boolean`                          | no       | from `locale`                        | 12-hour clock.                                                                                 |
-| `showWeekNumbers`  | `boolean`                          | no       | `false`                              | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                          |
-| `shortcuts`        | `DateTimeShortcut[]`               | no       | `[]`                                 | Quick-pick buttons.                                                                            |
-| `confirmOnSelect`  | `boolean`                          | no       | `mode === "date"`                    | Commit and close on day click.                                                                 |
-| `name`             | `string`                           | no       | `"date-time"`                        | `name` of the hidden input.                                                                    |
-| `timeZone`         | `string` (bindable)                | no       | `""`                                 | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9. |
-| `timeZones`        | `string[]`                         | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select.                                                                   |
-| `timeZoneLabels`   | `Record<string, string>`           | no       | `{}`                                 | Display text per zone id; unlisted zones show their id.                                        |
-| `onTimeZoneChange` | `(timeZone: string) => void`       | no       | —                                    | Fires once per applied zone change.                                                            |
-| `inputId`          | `string`                           | no       | generated                            | `id` of the text field, for a consumer `<label for>`.                                          |
-| `describedBy`      | `string`                           | no       | —                                    | Forwarded as `aria-describedby`.                                                               |
-| `placeholder`      | `string`                           | no       | —                                    | Placeholder for the text field.                                                                |
-| `disabled`         | `boolean`                          | no       | `false`                              | Disable the whole control.                                                                     |
-| `readonly`         | `boolean`                          | no       | `false`                              | Show the value, refuse edits.                                                                  |
-| `required`         | `boolean`                          | no       | `false`                              | Mark the field required.                                                                       |
-| `formatValue`      | `(value: string) => string`        | no       | Intl                                 | Override field rendering.                                                                      |
-| `parseInput`       | `(text: string) => string \| null` | no       | §5.4                                 | Override typed-text parsing.                                                                   |
-| `children`         | `Snippet<[ChildArgs]>`             | no       | the calendar glyph                   | **Replaces the glyph inside the button.**                                                      |
-| `onChange`         | `(value: string) => void`          | no       | —                                    | Fires after a value is committed.                                                              |
-| `onShortcut`       | `(id, isoDate) => void`            | no       | —                                    | Fires when a shortcut is used.                                                                 |
-| `onInvalidInput`   | `(text: string) => void`           | no       | —                                    | Fires when typed text will not parse.                                                          |
-| `class`            | `string`                           | no       | `""`                                 | Extra CSS class on the root `<div>`.                                                           |
-| `...restProps`     | any HTML attributes                | no       | —                                    | Spread onto the root `<div>`.                                                                  |
+| Prop               | Type                               | Required | Default                              | Purpose                                                                                          |
+| ------------------ | ---------------------------------- | -------- | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `label`            | `string`                           | yes      | —                                    | Accessible name for **both** the trigger button and the dialog.                                  |
+| `messages`         | `DateTimePickerMessages`           | yes      | —                                    | Every other user-facing string. See §4.2.                                                        |
+| `mode`             | `"date" \| "time" \| "datetime"`   | no       | `"date"`                             | What to collect.                                                                                 |
+| `value`            | `string` (bindable)                | no       | `""`                                 | ISO value.                                                                                       |
+| `locale`           | `string`                           | no       | runtime default                      | BCP 47 tag driving all formatting.                                                               |
+| `calendar`         | `string`                           | no       | `"gregory"`                          | CLDR calendar for the day grid, heading and day names. The value stays ISO.                      |
+| `min`              | `string`                           | no       | —                                    | Earliest selectable date, ISO.                                                                   |
+| `max`              | `string`                           | no       | —                                    | Latest selectable date, ISO.                                                                     |
+| `isDateDisabled`   | `(isoDate: string) => boolean`     | no       | —                                    | Veto individual dates.                                                                           |
+| `today`            | `string`                           | no       | the device's date                    | Today's ISO date: the marked day, the month an empty picker opens on, the base of the shortcuts. |
+| `firstDayOfWeek`   | `number`                           | no       | from `locale`                        | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday.                                                      |
+| `minuteStep`       | `number`                           | no       | `1`                                  | Granularity of the minute select.                                                                |
+| `hour12`           | `boolean`                          | no       | from `locale`                        | 12-hour clock.                                                                                   |
+| `showWeekNumbers`  | `boolean`                          | no       | `false`                              | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                            |
+| `shortcuts`        | `DateTimeShortcut[]`               | no       | `[]`                                 | Quick-pick buttons.                                                                              |
+| `confirmOnSelect`  | `boolean`                          | no       | `mode === "date"`                    | Commit and close on day click.                                                                   |
+| `name`             | `string`                           | no       | `"date-time"`                        | `name` of the hidden input.                                                                      |
+| `timeZone`         | `string` (bindable)                | no       | `""`                                 | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9.   |
+| `timeZones`        | `string[]`                         | no       | `Intl.supportedValuesOf("timeZone")` | Zones offered by the select.                                                                     |
+| `timeZoneLabels`   | `Record<string, string>`           | no       | `{}`                                 | Display text per zone id; unlisted zones show their id.                                          |
+| `onTimeZoneChange` | `(timeZone: string) => void`       | no       | —                                    | Fires once per applied zone change.                                                              |
+| `inputId`          | `string`                           | no       | generated                            | `id` of the text field, for a consumer `<label for>`.                                            |
+| `describedBy`      | `string`                           | no       | —                                    | Forwarded as `aria-describedby`.                                                                 |
+| `placeholder`      | `string`                           | no       | —                                    | Placeholder for the text field.                                                                  |
+| `disabled`         | `boolean`                          | no       | `false`                              | Disable the whole control.                                                                       |
+| `readonly`         | `boolean`                          | no       | `false`                              | Show the value, refuse edits.                                                                    |
+| `required`         | `boolean`                          | no       | `false`                              | Mark the field required.                                                                         |
+| `formatValue`      | `(value: string) => string`        | no       | Intl                                 | Override field rendering.                                                                        |
+| `parseInput`       | `(text: string) => string \| null` | no       | §5.4                                 | Override typed-text parsing.                                                                     |
+| `children`         | `Snippet<[ChildArgs]>`             | no       | the calendar glyph                   | **Replaces the glyph inside the button.**                                                        |
+| `onChange`         | `(value: string) => void`          | no       | —                                    | Fires after a value is committed.                                                                |
+| `onShortcut`       | `(id, isoDate) => void`            | no       | —                                    | Fires when a shortcut is used.                                                                   |
+| `onInvalidInput`   | `(text: string) => void`           | no       | —                                    | Fires when typed text will not parse.                                                            |
+| `class`            | `string`                           | no       | `""`                                 | Extra CSS class on the root `<div>`.                                                             |
+| `...restProps`     | any HTML attributes                | no       | —                                    | Spread onto the root `<div>`.                                                                    |
 
 ### 4.2 `DateTimePickerMessages`
 
@@ -146,6 +147,8 @@ type DateTimePickerMessages = {
   minute?: string; // required when mode includes a time
   meridiem?: string; // required when hour12 resolves true
   week?: string; // required when showWeekNumbers
+  weekNumber?: (week: number) => string; // a week cell's accessible name, e.g. "Week 12"
+  rangeLimit?: (limit: "min" | "max", date: string) => string; // shown and announced when a move reaches a limit
   clear?: string; // the clear button renders only when supplied
   timeZone?: string; // the time-zone select renders only when supplied
   invalid?: string; // the invalid-input live region renders only when supplied
@@ -477,7 +480,7 @@ different one.
 
 ### 5.2 Opening
 
-On open the component samples today, seeds `pendingDate` from the
+On open the component samples today (or takes the `today` prop), seeds `pendingDate` from the
 committed value (or the nearest selectable day to today), seeds
 `pendingTime` from the committed time (or now, snapped down to
 `minuteStep`), points the view at that month, and moves focus to the grid
@@ -549,8 +552,15 @@ Clearing the field to empty commits `""`.
 for CSS) and refuses activation — never the `disabled` attribute, per
 §4.3. The keyboard cursor may still land on a vetoed day inside the
 range, with real focus and a screen-reader announcement — so arrowing
-across a blocked week works — but may not leave the `min`/`max` window at
-all, because there is nothing out there to navigate to.
+across a blocked week works. A move that would leave the `min`/`max`
+window lands on the limit instead, for every key and step button, and
+`messages.rangeLimit(limit, date)` is put in the dialog's
+`role="status"` line (`.date-time-picker-limit`), which is emptied by the
+next move that stays inside. Until 2026-12-18 such an arrow key was refused
+while `Page Up` / `Page Down` and the month and year buttons ignored the
+limits, so one page past `max` left every arrow key dead (tasks.md P97-T1).
+A committed value outside the limits still opens on its own month; the
+first move goes to the nearest limit.
 
 A shortcut resolving to a blocked date does nothing, rather than landing
 near it: a "+4 weeks" that quietly means "+27 days" is a booking error.
@@ -593,12 +603,15 @@ two different kinds of control:
 - **Week and day move the pending day.** The cursor steps ±7 / ±1 civil
   days (epoch-day arithmetic, never local-midnight `Date`), the pending
   selection follows it, and the grid pages only when the new day leaves
-  the shown month. A step past `min`/`max` is refused outright — there is
-  nothing out there to land on. A step onto a vetoed day moves the cursor
+  the shown month. A step past `min`/`max` lands on the limit (§5.5). A step onto a vetoed day moves the cursor
   (vetoed days are reachable, as with the arrow keys) but leaves the
   pending selection where it was. A step never commits, even under
   `confirmOnSelect`: it is navigation, and a dialog that closed on every
   "next day" could not be stepped twice.
+
+A button that can go no further (the limit's month is on screen, or the
+cursor is on the limit) is `aria-disabled="true"`, never `disabled`, so it
+keeps focus; pressing it moves nothing and repeats the limit.
 
 All eight keep focus on the button that was pressed (§7.53's rule), and
 all eight announce through the single `aria-live="polite"` period label.
@@ -821,6 +834,11 @@ carries its clause number.
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
+| §7.99  | A key past `min` or `max` lands on the limit, announces it, and the next key still moves; also with a value outside the limits and in another `calendar` (P97-T1).                                                                                                                                                                                                                                |
+| §7.100 | A step button at its limit is `aria-disabled`, keeps focus, moves nothing and repeats the limit; a year step stops at the limit (P97-T1).                                                                                                                                                                                                                                                         |
+| §7.101 | `today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
+| §7.102 | `firstDayOfWeek` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                         |
+| §7.103 | `messages.weekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                  |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

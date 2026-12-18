@@ -959,7 +959,7 @@ pages past them and leaves the keyboard stuck. The work, in order, Svelte first:
 - **Fix paging past `min` and `max`** in every catalog's `date-time-picker` (a defect, reproduced in Svelte).
 - **A `today` prop** on the picker, as `calendar` has.
 - **A range without Shift** in `calendar`, so touch can make one, and a worked `calendar-range-picker` example.
-- **ISO weekday numbers** settled before 1.0: accept 7 as Sunday, then decide about 0.
+- **ISO weekday numbers** settled before 1.0: 0 and 7 are both Sunday, and neither is deprecated.
 - **Week numbers that say "week"**, with the consumer's words.
 - Later: month and year selects. For the screen-reader sessions: a table against a grid, and dashes in ranges.
 
@@ -968,7 +968,7 @@ Declined: Cally as a dependency, English fallback words, a Monday default, `Date
 Findings: [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/index.md). Tasks:
 [tasks.md](tasks.md#phase-97--lessons-from-cally-2026-12-18).
 
-Status (2026-12-18): assessed; nothing built.
+Status (2026-12-18): the first five built in Svelte; the other catalogs, and the rest, open.
 
 ---
 

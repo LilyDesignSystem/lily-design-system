@@ -1540,3 +1540,166 @@ describe("P72-T7", () => {
         expect(onChange).toHaveBeenCalledWith("2026-12-07T16:30");
     });
 });
+
+describe("P97: limits, today, weekday and week numbers", () => {
+    const LIMITED = {
+        ...LABELS,
+        rangeLimit: (limit: string, date: string) => `${limit} ${date}`,
+    };
+    const settled = () => vi.advanceTimersByTimeAsync(1);
+    const key = async (name: string, init = {}) => {
+        await fireEvent.keyDown(document.activeElement as HTMLElement, { key: name, ...init });
+        await settled();
+    };
+    const step = (name: string) =>
+        document.querySelector(`.date-time-picker-${name}`) as HTMLButtonElement;
+    const limit = () => document.querySelector(".date-time-picker-limit")?.textContent?.trim();
+    const focused = () => (document.activeElement as HTMLElement).dataset.date;
+
+    test("§7.99 a key past max or min lands on the limit, says so, and the next key still moves", async () => {
+        render(DateTimePicker, {
+            props: base({
+                value: "2026-03-18",
+                min: "2026-03-10",
+                max: "2026-03-25",
+                messages: LIMITED,
+            }),
+        });
+        await open();
+        await settled();
+        expect(limit()).toBe("");
+        for (const [name, init] of [
+            ["PageDown", {}],
+            ["PageDown", { shiftKey: true }],
+        ] as const) {
+            await key(name, init);
+            expect([focused(), periodText(), limit()]).toEqual([
+                "2026-03-25",
+                "March 2026",
+                "max 2026-03-25",
+            ]);
+            await key("ArrowLeft");
+            expect([focused(), limit()]).toEqual(["2026-03-24", ""]);
+        }
+        await key("PageUp");
+        expect([focused(), limit()]).toEqual(["2026-03-10", "min 2026-03-10"]);
+        await key("ArrowUp");
+        expect(focused()).toBe("2026-03-10");
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-11");
+    });
+
+    test("§7.99 a value outside the limits does not strand the keyboard", async () => {
+        render(DateTimePicker, { props: base({ value: "2025-01-05", min: "2026-03-10" }) });
+        await open();
+        await settled();
+        expect(focused()).toBe("2025-01-05");
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-10");
+    });
+
+    test("§7.100 a step button at its limit is aria-disabled, keeps focus and does not move", async () => {
+        render(DateTimePicker, {
+            props: base({
+                value: "2026-03-18",
+                min: "2026-02-10",
+                max: "2026-03-25",
+                messages: LIMITED,
+            }),
+        });
+        await open();
+        await settled();
+        for (const name of ["next-month", "next-year"])
+            expect(step(name).getAttribute("aria-disabled"), name).toBe("true");
+        for (const name of ["previous-month", "previous-year", "next-day", "previous-day"])
+            expect(step(name).getAttribute("aria-disabled"), name).toBeNull();
+        step("next-month").focus();
+        await fireEvent.click(step("next-month"));
+        await settled();
+        expect(document.activeElement).toBe(step("next-month"));
+        expect(step("next-month").disabled).toBe(false);
+        expect([periodText(), cursorDate(), limit()]).toEqual([
+            "March 2026",
+            "2026-03-18",
+            "max 2026-03-25",
+        ]);
+        // A year back goes as far as the first allowed date, and no further.
+        step("previous-year").focus();
+        await fireEvent.click(step("previous-year"));
+        await settled();
+        expect([periodText(), cursorDate()]).toEqual(["February 2026", "2026-02-10"]);
+        expect(step("previous-day").getAttribute("aria-disabled")).toBe("true");
+    });
+
+    test("§7.99 the limits hold in another calendar", async () => {
+        render(DateTimePicker, {
+            props: base({ value: "2026-03-18", max: "2026-03-25", calendar: "persian" }),
+        });
+        await open();
+        await settled();
+        await key("PageDown");
+        expect(focused()).toBe("2026-03-25");
+        await key("ArrowLeft");
+        expect(focused()).toBe("2026-03-24");
+    });
+
+    test("§7.101 today is the consumer's: the marked day, the opening month and the shortcuts", async () => {
+        const onChange = vi.fn();
+        render(DateTimePicker, {
+            props: base({
+                today: "2026-04-02",
+                shortcuts: [{ id: "tomorrow", label: "Tomorrow", days: 1 }],
+                onChange,
+            }),
+        });
+        await open();
+        await settled();
+        expect(periodText()).toBe("April 2026");
+        expect(day("2026-04-02").getAttribute("aria-current")).toBe("date");
+        expect(document.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
+        await fireEvent.click(screen.getByText("Tomorrow"));
+        expect(onChange).toHaveBeenCalledWith("2026-04-03");
+    });
+
+    test("§7.102 firstDayOfWeek takes 7 for Sunday, as ISO 8601 does, as well as 0", async () => {
+        const first = async (firstDayOfWeek: number) => {
+            const { unmount } = render(DateTimePicker, {
+                props: base({ value: "2026-03-18", firstDayOfWeek }),
+            });
+            await open();
+            await settled();
+            const dates = days().map((d) => d.dataset.date);
+            const heading = document
+                .querySelector(".date-time-picker-weekday")
+                ?.getAttribute("abbr");
+            await key("Home");
+            const home = focused();
+            unmount();
+            return { dates, heading, home };
+        };
+        const seven = await first(7);
+        expect(seven).toEqual(await first(0));
+        expect([seven.heading, seven.home]).toEqual(["Sunday", "2026-03-15"]);
+    });
+
+    test("§7.103 a week number is named by the consumer, and the row's Thursday decides it", async () => {
+        for (const firstDayOfWeek of [0, 1, 6]) {
+            const { unmount } = render(DateTimePicker, {
+                props: base({
+                    value: "2026-01-07",
+                    firstDayOfWeek,
+                    showWeekNumbers: true,
+                    messages: { ...LABELS, week: "Wk", weekNumber: (n: number) => `Week ${n}` },
+                }),
+            });
+            await open();
+            const row = day("2026-01-08").closest("tr") as HTMLElement;
+            const header = row.querySelector(".date-time-picker-week") as HTMLElement;
+            expect([header.textContent?.trim(), header.getAttribute("aria-label")]).toEqual([
+                "2",
+                "Week 2",
+            ]);
+            unmount();
+        }
+    });
+});

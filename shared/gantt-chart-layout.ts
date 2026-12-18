@@ -274,16 +274,17 @@ export function nonWorkingColumns(
     });
 }
 
-/** Whether each day column falls on one of `weekends` (0 = Sunday); week and month columns never do. */
+/** Whether each day column falls on one of `weekends` (0 or 7 = Sunday, as `Intl` numbers it); week and month columns never do. */
 export function weekendColumns(
     columns: readonly GanttColumn[],
     weekends: readonly number[] | undefined,
 ): boolean[] {
+    const days = weekends?.map((day) => day % 7);
     return columns.map(
         (column) =>
-            !!weekends?.length &&
+            !!days?.length &&
             column.start === column.end &&
-            weekends.includes(weekdayOfEpochDay(parseISOToEpochDay(column.start))),
+            days.includes(weekdayOfEpochDay(parseISOToEpochDay(column.start))),
     );
 }
 

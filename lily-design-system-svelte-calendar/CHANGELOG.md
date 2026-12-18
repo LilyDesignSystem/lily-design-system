@@ -6,6 +6,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `selectionMode="range"`: a date range in two presses, by touch, mouse or keyboard, with no Shift, in either order, previewed between (`data-range-preview`), with `aria-selected` on the days in it. `messages.rangeStartAnnouncement(date)` says the first end is chosen; Escape drops it. `isRangeAllowed(start, end)` refuses a range in every way of making one, and `messages.rangeRefused(start, end)` says so (tasks.md P97-T3).
+- **Fixed:** `weekendDays` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had marked Saturday only (P97-T4).
+
 ## 0.8.0 — 2026-12-16
 
 - **Changed:** depends on `@lilydesignsystem/svelte-date-time-picker` `^0.2.2 || ^0.3.0` while 0.3.0 reaches npm, then `^0.3.0` for this release.

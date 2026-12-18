@@ -232,6 +232,16 @@ special case. The answers are the browser's ICU data.
 - **The `calendar` helper** (the five-view `CalendarView`) has no `calendar` prop yet. Open.
 - Week numbers stay ISO weeks.
 
+## Limits, today and week numbers
+
+(2026-12-18, tasks.md P97-T1, T2, T4, T5; Svelte first, the other catalogs open.)
+
+- Every key and step button stops on `min` or `max`; none goes past it. A step button that can go no further is `aria-disabled`, so it
+  keeps focus. `messages.rangeLimit(limit, date)` is shown and announced inside the dialog.
+- `today` (ISO) replaces the device's date for the marked day, the opening month and the shortcuts.
+- A weekday a consumer gives may be 0 or 7 for Sunday. Both stay at 1.0.
+- A row's Thursday decides its ISO week number, whatever day the week starts on; `messages.weekNumber(week)` names the cell.
+
 ## Acceptance criteria
 
 - [x] Shipped as its own package in all eight frameworks (`bin/list-helper-packages <framework>`, checked 2026-10-30).

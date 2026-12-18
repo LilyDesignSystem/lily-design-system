@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** `weekends` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had shaded Saturday only (tasks.md P97-T4).
+
 ## 0.8.3 — 2026-12-10
 
 - Changed: the chart's date arithmetic, columns, hierarchy, search and filter, column flags, zoom, bar moves and windowing moved into `gantt-chart-layout.ts`, a tested pure module shared with the other catalogs (tasks.md P12-T11); no change in behaviour, and `addDays`, `compareISO`, `endOfMonth`, `generateColumns`, `flattenTasks`, `effectiveRange` and `effectiveRanges` are still exported.

@@ -108,6 +108,13 @@
         meridiem?: string;
         /** Column heading for week numbers. Required when `showWeekNumbers`. */
         week?: string;
+        /** Accessible name of a week-number cell, e.g. "Week 12". Without it the bare number is the name. */
+        weekNumber?: (week: number) => string;
+        /**
+         * Shown and announced in the dialog when a key or a step button reaches `min` or `max`: (which limit, that
+         * date). Without it the stop is silent, though the step buttons still say they are unavailable.
+         */
+        rangeLimit?: (limit: "min" | "max", date: string) => string;
         /** Visible text of the clear button. The button renders only when set. */
         clear?: string;
         /**
@@ -163,7 +170,12 @@
         max?: string;
         /** Veto individual dates — true means "cannot be picked". */
         isDateDisabled?: (isoDate: string) => boolean;
-        /** 0 = Sunday … 6 = Saturday. Defaults to the locale's convention. */
+        /**
+         * Today's ISO date: the day marked as today, the month an empty picker opens on and the base of the shortcuts.
+         * Defaults to the device's date; pass the service's own when the two can differ (a clinic in another time zone).
+         */
+        today?: string;
+        /** 0 or 7 = Sunday, 1 = Monday … 6 = Saturday, so ISO 8601 numbers work too. Defaults to the locale's convention. */
         firstDayOfWeek?: number;
         /** Granularity of the minute select. */
         minuteStep?: number;
@@ -910,6 +922,7 @@
         min,
         max,
         isDateDisabled,
+        today: todayProp = undefined,
         firstDayOfWeek,
         minuteStep = 1,
         hour12,
@@ -1061,7 +1074,9 @@
      * re-seed the calendar out from under an open picker — that's what
      * makes it "initial".
      */
-    const initialAnchor = untrack(() => parseIsoDate(splitValue(value ?? "", mode).date));
+    const initialAnchor = untrack(
+        () => parseIsoDate(splitValue(value ?? "", mode).date) ?? parseIsoDate(todayProp ?? ""),
+    );
 
     // The month shown, named by the ISO date of its first day in `calendar`.
     let viewStart = $state(
@@ -1077,10 +1092,11 @@
      * a render, and a clock read per cell buys nothing over a clock read
      * per open.
      */
-    let today = $state("");
+    let deviceToday = $state("");
+    const today = $derived(todayProp ?? deviceToday);
 
     const committed = $derived(splitValue(value ?? "", mode));
-    const weekStart = $derived(firstDayOfWeek ?? firstDayOfWeekFor(locale));
+    const weekStart = $derived((firstDayOfWeek ?? firstDayOfWeekFor(locale)) % 7);
     const commitOnDay = $derived(confirmOnSelect ?? mode === "date");
     const usesDate = $derived(mode !== "time");
     const usesTime = $derived(mode !== "date");
@@ -1252,6 +1268,9 @@
     });
 
     const weeks = $derived(calendarMonthMatrix(viewStart, weekStart, calendar));
+    /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
+    const weekNumberOf = (week: string[]): number =>
+        isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
     const viewEnd = $derived(calendarAddMonths(viewStart, 1, calendar));
 
     // ---------------------------------------------------------------
@@ -1285,9 +1304,10 @@
     function openDialog(): void {
         if (disabled || readonly) return;
         const active = document.activeElement;
+        limitMessage = "";
         openerEl =
             active instanceof HTMLElement && rootEl?.contains(active) ? active : (buttonEl ?? null);
-        today = todayIso();
+        deviceToday = todayIso();
         pendingDate = committed.date || nearestSelectable(today);
         pendingTime = committed.time || defaultTime();
         cursor = pendingDate;
@@ -1391,16 +1411,45 @@
      * Move the cursor, paging the view when the target is off-screen.
      *
      * Disabled days are still reachable — the cursor lands on them and the
-     * button is `disabled`, so arrowing across a blocked range works. What
-     * is refused is leaving the min/max window entirely, because there is
-     * nothing out there to navigate to.
+     * button is `disabled`, so arrowing across a blocked range works. A
+     * move past `min` or `max` lands on the limit and says so. Refusing it
+     * instead stranded the keyboard once the cursor was outside the window
+     * (a value older than `min`, say), because every move was refused.
      */
-    function moveCursor(nextIso: string): void {
-        if (!withinRange(nextIso, min, max)) return;
-        cursor = nextIso;
-        if (parseIsoDate(nextIso)) viewStart = calendarMonthStart(nextIso, calendar);
+    function moveCursor(requested: string): void {
+        const next = landOn(requested);
+        cursor = next;
+        if (parseIsoDate(next)) viewStart = calendarMonthStart(next, calendar);
         queueMicrotask(() => focusCursor());
     }
+
+    /** The limit last reached, in the consumer's words; emptied by the next move that stays inside. */
+    let limitMessage = $state("");
+
+    function announceLimit(limit: "min" | "max"): void {
+        const date = limit === "min" ? min : max;
+        limitMessage = (date && labels.rangeLimit?.(limit, date)) || "";
+    }
+
+    /** `isoDate`, or the limit it is past, announcing that limit. */
+    function landOn(isoDate: string): string {
+        limitMessage = "";
+        if (min && isoDate < min) {
+            announceLimit("min");
+            return min;
+        }
+        if (max && isoDate > max) {
+            announceLimit("max");
+            return max;
+        }
+        return isoDate;
+    }
+
+    // Which step buttons can go no further. They stay focusable (aria-disabled), so reaching a limit never drops focus.
+    const atMinMonth = $derived(!!min && viewStart <= min);
+    const atMaxMonth = $derived(!!max && viewEnd > max);
+    const atMinDay = $derived(!!min && !!cursor && cursor <= min);
+    const atMaxDay = $derived(!!max && !!cursor && cursor >= max);
 
     function focusCursor(): void {
         if (!dialogEl || !cursor) return;
@@ -1423,24 +1472,27 @@
     }
 
     function shiftMonth(delta: number): void {
-        const next = calendarAddMonths(viewStart, delta, calendar);
         // Refocus the cursor only when focus is already in the grid: grid
         // paging (PageUp/PageDown, or a browser that focused nothing on
         // click) must carry focus, or it dies with the unrendered cell —
         // but a header button must keep focus, or its user is yanked into
         // the grid after one activation and cannot page twice.
         const hadGridFocus = gridEl?.contains(document.activeElement) === true;
-        viewStart = next;
-        // Carry the cursor into the new month rather than leaving the
-        // roving tabindex on a cell that is no longer rendered.
-        if (parseIsoDate(cursor)) {
-            const day = Math.min(
-                calendarDay(cursor, calendar),
-                calendarMonthLength(next, calendar),
-            );
-            cursor = addDays(next, day - 1);
-            if (hadGridFocus) queueMicrotask(() => focusCursor());
+        // A button whose limit is already on screen stops there. A page key in the grid goes on to the limit itself.
+        if (!hadGridFocus && (delta < 0 ? atMinMonth : atMaxMonth)) {
+            announceLimit(delta < 0 ? "min" : "max");
+            return;
         }
+        // Carry the cursor into the new month rather than leaving the
+        // roving tabindex on a cell that is no longer rendered, and never
+        // past `min` or `max`.
+        const next = calendarAddMonths(viewStart, delta, calendar);
+        const day = parseIsoDate(cursor)
+            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(next, calendar))
+            : 1;
+        cursor = landOn(addDays(next, day - 1));
+        viewStart = calendarMonthStart(cursor, calendar);
+        if (hadGridFocus) queueMicrotask(() => focusCursor());
     }
 
     function shiftYear(delta: number): void {
@@ -1451,8 +1503,8 @@
      * Week/day steps are the fine end of the header: unlike month/year,
      * which move the GRID and merely carry the cursor, these move the
      * pending day itself by ±7 / ±1 civil days and page the grid only
-     * when the new day leaves the shown month. A step off the min/max
-     * window is refused outright (nothing out there to land on); a step
+     * when the new day leaves the shown month. A step past `min` or
+     * `max` lands on the limit, as an arrow key does; a step
      * onto a vetoed day moves the cursor — vetoed days are reachable, as
      * with the arrow keys — but leaves the pending selection where it
      * was. No commit even under `confirmOnSelect`: a step is navigation,
@@ -1462,8 +1514,11 @@
     function shiftDays(delta: number): void {
         const from = parseIsoDate(cursor) ? cursor : pendingDate;
         if (!from) return;
-        const next = addDays(from, delta);
-        if (!withinRange(next, min, max)) return;
+        if (delta < 0 ? atMinDay : atMaxDay) {
+            announceLimit(delta < 0 ? "min" : "max");
+            return;
+        }
+        const next = landOn(addDays(from, delta));
         const hadGridFocus = gridEl?.contains(document.activeElement) === true;
         if (parseIsoDate(next)) viewStart = calendarMonthStart(next, calendar);
         cursor = next;
@@ -1699,7 +1754,7 @@
     // ---------------------------------------------------------------
 
     function applyShortcut(shortcut: DateTimeShortcut): void {
-        const base = todayIso();
+        const base = todayProp ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
         else if (shortcut.months !== undefined) {
@@ -1726,7 +1781,7 @@
     $effect(() => {
         if (initialised) return;
         initialised = true;
-        today = todayIso();
+        deviceToday = todayIso();
         const anchor = parseIsoDate(committed.date) ?? parseIsoDate(today);
         if (anchor) {
             viewStart = calendarMonthStart(formatIsoDate(anchor), calendar);
@@ -1890,6 +1945,7 @@
                     type="button"
                     class="date-time-picker-previous-year"
                     aria-label={labels.previousYear}
+                    aria-disabled={atMinMonth ? "true" : undefined}
                     onclick={() => shiftYear(-1)}
                 >
                     <span aria-hidden="true">&#171;</span>
@@ -1898,6 +1954,7 @@
                     type="button"
                     class="date-time-picker-previous-month"
                     aria-label={labels.previousMonth}
+                    aria-disabled={atMinMonth ? "true" : undefined}
                     onclick={() => shiftMonth(-1)}
                 >
                     <span aria-hidden="true">&#8249;</span>
@@ -1906,6 +1963,7 @@
                     type="button"
                     class="date-time-picker-previous-week"
                     aria-label={labels.previousWeek}
+                    aria-disabled={atMinDay ? "true" : undefined}
                     onclick={() => shiftDays(-7)}
                 >
                     <span aria-hidden="true">&#8249;&#8249;</span>
@@ -1914,6 +1972,7 @@
                     type="button"
                     class="date-time-picker-previous-day"
                     aria-label={labels.previousDay}
+                    aria-disabled={atMinDay ? "true" : undefined}
                     onclick={() => shiftDays(-1)}
                 >
                     <span aria-hidden="true">&#8249;</span>
@@ -1934,6 +1993,7 @@
                     type="button"
                     class="date-time-picker-next-day"
                     aria-label={labels.nextDay}
+                    aria-disabled={atMaxDay ? "true" : undefined}
                     onclick={() => shiftDays(1)}
                 >
                     <span aria-hidden="true">&#8250;</span>
@@ -1942,6 +2002,7 @@
                     type="button"
                     class="date-time-picker-next-week"
                     aria-label={labels.nextWeek}
+                    aria-disabled={atMaxDay ? "true" : undefined}
                     onclick={() => shiftDays(7)}
                 >
                     <span aria-hidden="true">&#8250;&#8250;</span>
@@ -1950,6 +2011,7 @@
                     type="button"
                     class="date-time-picker-next-month"
                     aria-label={labels.nextMonth}
+                    aria-disabled={atMaxMonth ? "true" : undefined}
                     onclick={() => shiftMonth(1)}
                 >
                     <span aria-hidden="true">&#8250;</span>
@@ -1958,6 +2020,7 @@
                     type="button"
                     class="date-time-picker-next-year"
                     aria-label={labels.nextYear}
+                    aria-disabled={atMaxMonth ? "true" : undefined}
                     onclick={() => shiftYear(1)}
                 >
                     <span aria-hidden="true">&#187;</span>
@@ -2031,8 +2094,9 @@
                                 <th
                                     class="date-time-picker-week"
                                     scope="row"
+                                    aria-label={labels.weekNumber?.(weekNumberOf(week))}
                                 >
-                                    {isoWeek(week[0])}
+                                    {weekNumberOf(week)}
                                 </th>
                             {/if}
                             {#each week as isoDate (isoDate)}
@@ -2078,6 +2142,17 @@
                     {/each}
                 </tbody>
             </table>
+
+            {#if labels.rangeLimit}
+                <!-- In the DOM before it has text, so the first limit is announced; inside the dialog, because a screen
+                     reader does not hear what is outside a modal one. -->
+                <p
+                    class="date-time-picker-limit"
+                    role="status"
+                >
+                    {limitMessage}
+                </p>
+            {/if}
         {/if}
 
         {#if usesTime}

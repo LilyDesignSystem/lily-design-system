@@ -106,6 +106,7 @@ describe("columns", () => {
         const week = generateColumns({ start: "2026-03-02", end: "2026-03-08" }, "week");
         expect(nonWorkingColumns(week, weekend)).toEqual([false]);
         expect(weekendColumns(days, [0, 6])).toEqual([false, true, true]);
+        expect(weekendColumns(days, [7, 6])).toEqual([false, true, true]);
         expect(weekendColumns(days, [5, 6])).toEqual([true, true, false]);
         expect(weekendColumns(days, [])).toEqual([false, false, false]);
         expect(weekendColumns(days, undefined)).toEqual([false, false, false]);

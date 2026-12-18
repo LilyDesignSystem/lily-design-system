@@ -3435,6 +3435,17 @@
         }
     }
 
+    /* A step button that has reached `min` or `max`: unavailable but still focusable, dimmed as a disabled button is. */
+    :where(.date-time-picker-header) > :where([aria-disabled="true"]) {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background-color: var(--lily-surface);
+    }
+
+    :where(.date-time-picker-limit) {
+        margin: 0;
+    }
+
     /* The commit action is the primary one on the dialog. */
     :where(.date-time-picker-confirm) {
         color: var(--color-primary-content);
