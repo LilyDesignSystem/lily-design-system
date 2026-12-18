@@ -114,28 +114,29 @@ Two decisions are specific to this port:
 
 ### 4.1 Observed attributes
 
-| Attribute           | Type                             | Required | Default           | Purpose                                                                                        |
-| ------------------- | -------------------------------- | -------- | ----------------- | ---------------------------------------------------------------------------------------------- |
-| `label`             | string                           | yes      | `""`              | Accessible name for **both** the trigger button and the dialog.                                |
-| `mode`              | `"date" \| "time" \| "datetime"` | no       | `"date"`          | What to collect. An unrecognised value falls back to `"date"`.                                 |
-| `value`             | string                           | no       | `""`              | ISO value.                                                                                     |
-| `locale`            | string                           | no       | runtime default   | BCP 47 tag driving all formatting.                                                             |
-| `min`               | string                           | no       | —                 | Earliest selectable date, ISO.                                                                 |
-| `max`               | string                           | no       | —                 | Latest selectable date, ISO.                                                                   |
-| `first-day-of-week` | number (`"0"`–`"6"`)             | no       | from `locale`     | 0 = Sunday … 6 = Saturday. Absent, empty, or out of range falls back to the locale.            |
-| `minute-step`       | number                           | no       | `1`               | Granularity of the minute select.                                                              |
-| `hour12`            | `"true" \| "false"`              | no       | from `locale`     | 12-hour clock. **Tri-state** — see below.                                                      |
-| `show-week-numbers` | boolean (presence)               | no       | `false`           | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                          |
-| `confirm-on-select` | `"true" \| "false"`              | no       | `mode === "date"` | Commit and close on day click. **Tri-state** — see below.                                      |
-| `name`              | string                           | no       | `"date-time"`     | `name` of the hidden input.                                                                    |
-| `time-zone`         | string                           | no       | `""`              | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9. |
-| `input-id`          | string                           | no       | generated         | `id` of the text field, for a consumer `<label for>`.                                          |
-| `described-by`      | string                           | no       | —                 | Forwarded as `aria-describedby`.                                                               |
-| `placeholder`       | string                           | no       | —                 | Placeholder for the text field.                                                                |
-| `disabled`          | boolean (presence)               | no       | `false`           | Disable the whole control.                                                                     |
-| `readonly`          | boolean (presence)               | no       | `false`           | Show the value, refuse edits.                                                                  |
-| `required`          | boolean (presence)               | no       | `false`           | Mark the field required.                                                                       |
-| `class`             | string                           | no       | `""`              | Extra CSS class on the rendered root `<div>`.                                                  |
+| Attribute           | Type                             | Required | Default           | Purpose                                                                                              |
+| ------------------- | -------------------------------- | -------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `label`             | string                           | yes      | `""`              | Accessible name for **both** the trigger button and the dialog.                                      |
+| `mode`              | `"date" \| "time" \| "datetime"` | no       | `"date"`          | What to collect. An unrecognised value falls back to `"date"`.                                       |
+| `value`             | string                           | no       | `""`              | ISO value.                                                                                           |
+| `locale`            | string                           | no       | runtime default   | BCP 47 tag driving all formatting.                                                                   |
+| `min`               | string                           | no       | —                 | Earliest selectable date, ISO.                                                                       |
+| `max`               | string                           | no       | —                 | Latest selectable date, ISO.                                                                         |
+| `today`             | ISO date string                  | no       | the device's date | Today's date: the marked day, the month an empty picker opens on and the base of the shortcuts.      |
+| `first-day-of-week` | number (`"0"`–`"7"`)             | no       | from `locale`     | 0 or 7 = Sunday, 1 = Monday … 6 = Saturday. Absent, empty, or out of range falls back to the locale. |
+| `minute-step`       | number                           | no       | `1`               | Granularity of the minute select.                                                                    |
+| `hour12`            | `"true" \| "false"`              | no       | from `locale`     | 12-hour clock. **Tri-state** — see below.                                                            |
+| `show-week-numbers` | boolean (presence)               | no       | `false`           | Render an ISO-8601 week column. ISO 8601 only; see Known limitations.                                |
+| `confirm-on-select` | `"true" \| "false"`              | no       | `mode === "date"` | Commit and close on day click. **Tri-state** — see below.                                            |
+| `name`              | string                           | no       | `"date-time"`     | `name` of the hidden input.                                                                          |
+| `time-zone`         | string                           | no       | `""`              | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. See §5.9.       |
+| `input-id`          | string                           | no       | generated         | `id` of the text field, for a consumer `<label for>`.                                                |
+| `described-by`      | string                           | no       | —                 | Forwarded as `aria-describedby`.                                                                     |
+| `placeholder`       | string                           | no       | —                 | Placeholder for the text field.                                                                      |
+| `disabled`          | boolean (presence)               | no       | `false`           | Disable the whole control.                                                                           |
+| `readonly`          | boolean (presence)               | no       | `false`           | Show the value, refuse edits.                                                                        |
+| `required`          | boolean (presence)               | no       | `false`           | Mark the field required.                                                                             |
+| `class`             | string                           | no       | `""`              | Extra CSS class on the rendered root `<div>`.                                                        |
 
 **Tri-state booleans (`hour12`, `confirm-on-select`).** This catalog's
 usual boolean-attribute convention — absent means `false`, present means
@@ -177,19 +178,19 @@ hidden input.
 
 Six parts of the canonical API cannot be attributes:
 
-| Member                                   | Type                                    | Why it cannot be an attribute                                                                                                                                                                                                                                                 | Paired event     |
-| ---------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `labels: DateTimePickerLabels`           | object, 6 required + 7 optional strings | See below.                                                                                                                                                                                                                                                                    | —                |
-| `shortcuts: DateTimeShortcut[]`          | array of objects                        | Each entry mixes a string `label` with optional numeric `days`/`months` and an optional ISO `date`; no single attribute encoding covers the shape without ambiguity, and this catalog's usual "comma-separated string" convention only handles a flat array of plain strings. | `shortcut`       |
-| `isDateDisabled`                         | `(isoDate: string) => boolean`          | Function.                                                                                                                                                                                                                                                                     | —                |
-| `formatValue`                            | `(value: string) => string`             | Function.                                                                                                                                                                                                                                                                     | —                |
-| `parseInput`                             | `(text: string) => string \| null`      | Function.                                                                                                                                                                                                                                                                     | —                |
-| `onChange`                               | `(value: string) => void`               | Function-valued callback.                                                                                                                                                                                                                                                     | `datetimechange` |
-| `onShortcut`                             | `(id: string, isoDate: string) => void` | Function-valued callback.                                                                                                                                                                                                                                                     | `shortcut`       |
-| `onInvalidInput`                         | `(text: string) => void`                | Function-valued callback.                                                                                                                                                                                                                                                     | `invalidinput`   |
-| `timeZones: string[] \| undefined`       | array of IANA zone ids                  | No single-string encoding fits an arbitrary-length list without a delimiter ambiguity, and this is set once at setup like `shortcuts`.                                                                                                                                        | —                |
-| `timeZoneLabels: Record<string, string>` | object                                  | Object-valued, same reasoning as `labels`.                                                                                                                                                                                                                                    | —                |
-| `onTimeZoneChange`                       | `(timeZone: string) => void`            | Function-valued callback.                                                                                                                                                                                                                                                     | `timezonechange` |
+| Member                                   | Type                                                                                             | Why it cannot be an attribute                                                                                                                                                                                                                                                 | Paired event     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `labels: DateTimePickerLabels`           | object, 10 required strings, the optional ones, and two functions, `weekNumber` and `rangeLimit` | See below.                                                                                                                                                                                                                                                                    | —                |
+| `shortcuts: DateTimeShortcut[]`          | array of objects                                                                                 | Each entry mixes a string `label` with optional numeric `days`/`months` and an optional ISO `date`; no single attribute encoding covers the shape without ambiguity, and this catalog's usual "comma-separated string" convention only handles a flat array of plain strings. | `shortcut`       |
+| `isDateDisabled`                         | `(isoDate: string) => boolean`                                                                   | Function.                                                                                                                                                                                                                                                                     | —                |
+| `formatValue`                            | `(value: string) => string`                                                                      | Function.                                                                                                                                                                                                                                                                     | —                |
+| `parseInput`                             | `(text: string) => string \| null`                                                               | Function.                                                                                                                                                                                                                                                                     | —                |
+| `onChange`                               | `(value: string) => void`                                                                        | Function-valued callback.                                                                                                                                                                                                                                                     | `datetimechange` |
+| `onShortcut`                             | `(id: string, isoDate: string) => void`                                                          | Function-valued callback.                                                                                                                                                                                                                                                     | `shortcut`       |
+| `onInvalidInput`                         | `(text: string) => void`                                                                         | Function-valued callback.                                                                                                                                                                                                                                                     | `invalidinput`   |
+| `timeZones: string[] \| undefined`       | array of IANA zone ids                                                                           | No single-string encoding fits an arbitrary-length list without a delimiter ambiguity, and this is set once at setup like `shortcuts`.                                                                                                                                        | —                |
+| `timeZoneLabels: Record<string, string>` | object                                                                                           | Object-valued, same reasoning as `labels`.                                                                                                                                                                                                                                    | —                |
+| `onTimeZoneChange`                       | `(timeZone: string) => void`                                                                     | Function-valued callback.                                                                                                                                                                                                                                                     | `timezonechange` |
 
 **Why `labels` is property-only rather than a JSON attribute.** This
 catalog does JSON-encode some object-valued attributes elsewhere
@@ -681,12 +682,39 @@ the live period label in the middle: year, month, week, day.
 - **Week and day move the pending day.** The cursor steps ±7 / ±1 civil
   days (epoch-day arithmetic, never local-midnight `Date`), the pending
   selection follows it, and the grid pages only when the new day leaves
-  the shown month. A step past `min`/`max` is refused outright. A step
+  the shown month. A step past `min`/`max` lands on the limit. A step
   onto a vetoed day moves the cursor but leaves the pending selection
   where it was. A step never commits, even under `confirm-on-select`.
 
+A button that can go no further (the limit's month is on screen, or the
+cursor is on the limit) is `aria-disabled="true"`, never `disabled`, so it
+keeps focus; pressing it moves nothing and repeats the limit.
+
+For every key and step button, a move that would leave the `min`/`max`
+window lands on the limit instead, and `labels.rangeLimit(limit, date)` is
+put in the dialog's `role="status"` line (`.date-time-picker-limit`), which
+is emptied by the next move that stays inside. Until 2026-12-18 such an arrow
+key was refused while `Page Up` / `Page Down` and the month and year buttons
+ignored the limits, so one page past `max` left every arrow key dead
+(tasks.md P97-T1). A committed value outside the limits still opens on its own
+month; the first move goes to the nearest limit.
+
 All eight keep focus on the button that was pressed, and all eight
 announce through the single `aria-live="polite"` period label.
+
+### 5.8.1 Month and year selects
+
+Opt-in through their labels, `labels.month` and `labels.year` (2026-12-18, tasks.md P97-T6). Each is a native
+`<select>` with a visible label, in a `.date-time-picker-month-year` row between the header and the grid, so a date years away
+is two choices and not many presses. They move the grid as the month and year buttons do: the cursor is carried along, the
+pending selection is untouched, and focus stays on the select.
+
+- The months are those of the year on screen in `calendar`, so a Hebrew leap year has thirteen; a month wholly outside
+  `min` and `max` is a `disabled` option.
+- The years run from `min`'s to `max`'s. Where one is not given, the list goes 100 years that way from the year on screen.
+- Another year keeps the month of the same name, or the month in the same place when that year has none of that name, and stops
+  on `min` or `max` (§5.8).
+- For a date a person knows by heart, such as a date of birth, typing it is still quicker: use the text field, or `date-field`.
 
 ### 5.9 Time zone
 
@@ -853,6 +881,14 @@ persistence, listener cleanup on disconnect, and SSR import safety.
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
+| §7.99  | A key past `min` or `max` lands on the limit, announces it, and the next key still moves; also with a value outside the limits and in another `calendar` (P97-T1).                                                                                                                                                                                                                                |
+| §7.100 | A step button at its limit is `aria-disabled`, keeps focus, moves nothing and repeats the limit; a year step stops at the limit (P97-T1).                                                                                                                                                                                                                                                         |
+| §7.101 | `today` sets the marked day, the opening month and the base of the shortcuts (P97-T2).                                                                                                                                                                                                                                                                                                            |
+| §7.102 | `first-day-of-week` 7 and 0 draw the same grid, starting on Sunday (P97-T4).                                                                                                                                                                                                                                                                                                                      |
+| §7.103 | `labels.weekNumber` names each week cell, and the row's Thursday decides the number, whatever day the week starts on (P97-T5).                                                                                                                                                                                                                                                                    |
+| §7.104 | The month and year selects render only with their labels, show the month on screen, go straight to another month or year, keep focus and choose no day (P97-T6).                                                                                                                                                                                                                                  |
+| §7.105 | The selects stay within `min` and `max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
+| §7.106 | The selects follow `calendar`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                  |
 
 ### Assistive technology (mirrors §4.4, §5.3, §5.4, §6)
 

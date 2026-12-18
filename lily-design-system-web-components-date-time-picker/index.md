@@ -82,25 +82,26 @@ in your own code, deliberately.
 
 ## Attributes
 
-| Attribute                            | Default           | Purpose                                                                              |
-| ------------------------------------ | ----------------- | ------------------------------------------------------------------------------------ |
-| `label`                              | `""`              | **Required.** Accessible name for the trigger and the dialog.                        |
-| `mode`                               | `"date"`          | `"date"` \| `"time"` \| `"datetime"`.                                                |
-| `value`                              | `""`              | ISO value.                                                                           |
-| `locale`                             | runtime default   | BCP 47 tag driving all formatting.                                                   |
-| `min` / `max`                        | —                 | Inclusive ISO date bounds.                                                           |
-| `first-day-of-week`                  | from `locale`     | `0`–`6`, 0 = Sunday.                                                                 |
-| `minute-step`                        | `1`               | Granularity of the minute select.                                                    |
-| `hour12`                             | from `locale`     | `"true"` \| `"false"`. Absent = auto (tri-state, see below).                         |
-| `show-week-numbers`                  | `false`           | Presence-based boolean.                                                              |
-| `confirm-on-select`                  | `mode === "date"` | `"true"` \| `"false"`. Absent = auto (tri-state, see below).                         |
-| `name`                               | `"date-time"`     | `name` of the hidden input.                                                          |
-| `time-zone`                          | `""`              | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`. |
-| `input-id`                           | generated         | `id` of the text field, for a `<label for>`.                                         |
-| `described-by`                       | —                 | Forwarded as `aria-describedby`.                                                     |
-| `placeholder`                        | —                 | Placeholder for the text field.                                                      |
-| `disabled` / `readonly` / `required` | `false`           | Presence-based booleans.                                                             |
-| `class`                              | `""`              | Extra class on the rendered root `<div>`.                                            |
+| Attribute                            | Default           | Purpose                                                                                                                                |
+| ------------------------------------ | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`                              | `""`              | **Required.** Accessible name for the trigger and the dialog.                                                                          |
+| `mode`                               | `"date"`          | `"date"` \| `"time"` \| `"datetime"`.                                                                                                  |
+| `value`                              | `""`              | ISO value.                                                                                                                             |
+| `locale`                             | runtime default   | BCP 47 tag driving all formatting.                                                                                                     |
+| `min` / `max`                        | —                 | Inclusive ISO date bounds.                                                                                                             |
+| `today`                              | the device's date | Today's ISO date, when the service's own can differ: the marked day, the month an empty picker opens on and the base of the shortcuts. |
+| `first-day-of-week`                  | from `locale`     | `0`–`7`; 0 and 7 are both Sunday.                                                                                                      |
+| `minute-step`                        | `1`               | Granularity of the minute select.                                                                                                      |
+| `hour12`                             | from `locale`     | `"true"` \| `"false"`. Absent = auto (tri-state, see below).                                                                           |
+| `show-week-numbers`                  | `false`           | Presence-based boolean.                                                                                                                |
+| `confirm-on-select`                  | `mode === "date"` | `"true"` \| `"false"`. Absent = auto (tri-state, see below).                                                                           |
+| `name`                               | `"date-time"`     | `name` of the hidden input.                                                                                                            |
+| `time-zone`                          | `""`              | Selected IANA zone, or `""` for none. Rides `{name}-time-zone` and `data-time-zone`.                                                   |
+| `input-id`                           | generated         | `id` of the text field, for a `<label for>`.                                                                                           |
+| `described-by`                       | —                 | Forwarded as `aria-describedby`.                                                                                                       |
+| `placeholder`                        | —                 | Placeholder for the text field.                                                                                                        |
+| `disabled` / `readonly` / `required` | `false`           | Presence-based booleans.                                                                                                               |
+| `class`                              | `""`              | Extra class on the rendered root `<div>`.                                                                                              |
 
 ### Tri-state booleans: `hour12` and `confirm-on-select`
 
@@ -200,6 +201,36 @@ can land on them and a screen reader announces them as unavailable,
 while activation is refused. Style them with
 `.date-time-picker-day[data-disabled]` (a `:disabled` selector will not
 match).
+
+A key or step button that would go past `min` or `max` stops on the limit, and
+the step buttons that can go no further are `aria-disabled`. Say so with
+`labels.rangeLimit`, which is shown in the dialog (class hook
+`date-time-picker-limit`) and announced:
+
+```js
+el.labels = {
+  ...labels,
+  rangeLimit: (limit, date) =>
+    `${format(date)} is the ${limit === "max" ? "last" : "first"} day you can choose`,
+};
+```
+
+## Jump to a month or year
+
+```js
+el.labels = { ...labels, month: "Month", year: "Year" };
+```
+
+Each label adds a native select above the grid, in the picker's own calendar
+and limited by `min` and `max` (100 years each way where one is not given).
+For a date a person knows by heart, such as a date of birth, typing it is
+still quicker.
+
+## Name the week numbers
+
+With `show-week-numbers`, `labels.weekNumber` is a function that gives each cell
+its accessible name ("Week 12"); without it a screen reader says the bare
+number. The row's Thursday decides the number, whatever day the week starts on.
 
 ## Announce refusals, and explain the keyboard
 
