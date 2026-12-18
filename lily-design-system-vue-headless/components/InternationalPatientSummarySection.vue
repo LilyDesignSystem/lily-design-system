@@ -25,6 +25,11 @@ const props = withDefaults(
         statusLabel?: string;
         /** Where a status other than "known" is said in words: "heading" (default) prints `statusLabel` under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice. */
         statusPlacement?: "heading" | "list";
+        /**
+         * How many entries you render, withdrawn ones not counted. With it, a section that says none are known and holds an entry leaves
+         * its `statusLabel` line out of server HTML too, so the record list inside says the conflict; give that list its `entryCount` too.
+         */
+        entryCount?: number;
         code?: string;
         required?: boolean;
         /** The section's level in the IPS: "required", "recommended" or "optional". Default the registry's level for the key; data-level. */
@@ -39,6 +44,7 @@ const props = withDefaults(
         status: "known",
         statusLabel: undefined,
         statusPlacement: "heading",
+        entryCount: undefined,
         code: undefined,
         required: undefined,
         level: undefined,
@@ -77,13 +83,16 @@ if (slots.narrative) {
 }
 // "None known" is never printed above a record list that holds an entry (HC-C17, tasks.md P50-T29).
 const root = ref<HTMLElement | null>(null);
-const listInConflict = ref(false);
+const found = ref(false);
+const listInConflict = computed(
+    () => (props.status === "none-known" && (props.entryCount ?? 0) > 0) || found.value,
+);
 watchEffect((onCleanup) => {
     if (props.status !== "none-known" || !root.value) {
-        listInConflict.value = false;
+        found.value = false;
         return;
     }
-    onCleanup(watchConflict(root.value, (found) => (listInConflict.value = found)));
+    onCleanup(watchConflict(root.value, (now) => (found.value = now)));
 });
 </script>
 

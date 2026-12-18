@@ -12,6 +12,12 @@ const props = defineProps<{
     label?: string;
     /** Your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; it never says both. */
     conflictLabel?: string;
+    /**
+     * How many entries you render, withdrawn ones (refuted, entered in error) not counted. With it, a list that says none are known
+     * and holds an entry shows the conflict in server HTML, a printed summary or a page whose script failed; without it the entries
+     * are found only once the script runs. Entries the count leaves out are still found then.
+     */
+    entryCount?: number;
     /** What this list is a view of, in the consumer's words: its window and order, what it leaves out and why, and which sources did not answer. Rendered first, as an item of its own (spec/lessons/zoblocks). */
     coverageLabel?: string;
 }>();

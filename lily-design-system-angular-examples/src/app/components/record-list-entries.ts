@@ -11,8 +11,8 @@ import { warnMissingProp } from "./dev-warning";
 import { RecordListState, recordListState, watchEntries } from "./record-list-state";
 
 /**
- * Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are read
- * from the page and watched. Internal: shared by the seven record lists. Call it in an injection context.
+ * Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are counted
+ * by the app (entryCount, which a server render sees, P86-T8) and read from the page, and watched. Internal: shared by the seven record lists. Call it in an injection context.
  */
 export function recordListShown(
     component: string,
@@ -22,10 +22,11 @@ export function recordListShown(
         status: Signal<string>;
         statusLabel: Signal<string>;
         conflictLabel: Signal<string>;
+        entryCount: Signal<number | undefined>;
         label: Signal<string>;
     },
 ): Signal<RecordListState> {
-    const entries = signal(false);
+    const found = signal(false);
     const shown = computed(() =>
         recordListState(
             {
@@ -34,7 +35,7 @@ export function recordListShown(
                 conflictLabel: given.conflictLabel(),
                 label: given.label() || undefined,
             },
-            entries(),
+            (given.entryCount() ?? 0) > 0 || found(),
         ),
     );
     let stop = () => {};
@@ -44,8 +45,8 @@ export function recordListShown(
         const watching = given.status() === "none-known" && element;
         stop();
         stop = () => {};
-        if (watching) stop = watchEntries(element, base, (found) => entries.set(found));
-        else entries.set(false);
+        if (watching) stop = watchEntries(element, base, (now) => found.set(now));
+        else found.set(false);
     });
     afterRenderEffect(() => {
         if (shown().conflict)

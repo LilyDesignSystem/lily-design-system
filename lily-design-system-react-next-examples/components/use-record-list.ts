@@ -1,5 +1,5 @@
-// Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are read
-// from the page and watched. Internal: shared by the seven record lists.
+// Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are counted
+// by the app (entryCount, which a server render sees, P86-T8) and read from the page, and watched. Internal: shared by the seven record lists.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { warnMissingProp } from "./dev-warning";
 import { recordListState, watchEntries, type RecordListState } from "./record-list-state";
@@ -14,23 +14,24 @@ export function useRecordList(
         status: string | undefined;
         statusLabel: string | undefined;
         conflictLabel?: string;
+        entryCount?: number;
         label?: string;
     },
     forwarded: unknown,
 ): RecordListState & { ref: Ref<HTMLUListElement> } {
     const list = useRef<HTMLUListElement | null>(null);
-    const [entries, setEntries] = useState(false);
-    const { status, conflictLabel } = given;
+    const [found, setFound] = useState(false);
+    const { status, conflictLabel, entryCount } = given;
 
     useBeforePaint(() => {
         if (status !== "none-known" || !list.current) {
-            setEntries(false);
+            setFound(false);
             return;
         }
-        return watchEntries(list.current, base, setEntries);
+        return watchEntries(list.current, base, setFound);
     }, [status, base]);
 
-    const state = recordListState(given, entries);
+    const state = recordListState(given, (entryCount ?? 0) > 0 || found);
     useEffect(() => {
         if (state.conflict)
             warnMissingProp(

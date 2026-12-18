@@ -13,6 +13,7 @@ See `components/international-patient-summary-section/index.md` for the canonica
 - `headingLevel`: 2 to 6 (default 2)
 - `status`: `"known" | "none-known" | "not-recorded" | "unavailable" | "omitted"` (default `"known"`); `data-status`
 - `statusLabel`: string — the status in words; required for any status but `known`
+- `entryCount`: number (optional) — how many entries you render, refuted and entered-in-error ones not counted. With it, a `none-known` section that holds one leaves its status line out of server HTML too; give the record list inside its `entryCount` as well
 - `code`: string (optional) — the LOINC code; default the IPS code for the key; `data-code`
 - `required`: boolean (optional) — default whether the IPS requires the section; `data-required`
 - `id`: string (optional) — default `international-patient-summary-{section}`

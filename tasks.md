@@ -4454,7 +4454,9 @@ Clinical safety (DCB0129, DCB0160):
       Svelte done 2026-12-15: `entryCount` on both lists; ssr-tests/record-list-conflict.ssr.ts (bite-checked) shows the
       conflict in server HTML. The other catalogs follow with P86-T3.
       2026-12-18: the other five Svelte record lists and InternationalPatientSummarySection had the same gap and take
-      `entryCount` too, each with a server test.
+      `entryCount` too, each with a server test. The same day React, Vue, Solid and Angular took it on all eight, with
+      server tests (bite-checked). Web Components need nothing: the script that counts the entries also writes the words.
+      Left: Blazor, to be checked with a static server render.
 
 ## Phase 87 — Svelte 1.0 (2026-12-15)
 

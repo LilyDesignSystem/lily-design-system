@@ -85,6 +85,7 @@ chromedriver's
 cislo
 Heddiw
 nvaccess
+ondismiss
 Toolpad
 wickynilliams
 číslo

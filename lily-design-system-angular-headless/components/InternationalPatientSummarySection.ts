@@ -60,6 +60,11 @@ export class InternationalPatientSummarySection implements OnInit {
     readonly statusLabel = input<string>("");
     /** Where a status other than "known" is said in words: "heading" (default) prints `statusLabel` under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice. */
     readonly statusPlacement = input<"heading" | "list">("heading");
+    /**
+     * How many entries you render, withdrawn ones not counted. With it, a section that says none are known and holds an entry leaves
+     * its `statusLabel` line out of server HTML too, so the record list inside says the conflict; give that list its `entryCount` too.
+     */
+    readonly entryCount = input<number | undefined>(undefined);
     /** The LOINC code; default the IPS code for the key. */
     readonly code = input<string | undefined>(undefined);
     /** Default whether the IPS requires the section. */
@@ -74,18 +79,19 @@ export class InternationalPatientSummarySection implements OnInit {
     readonly narrativeOpen = input<boolean>(false);
 
     // "None known" is never printed above a record list that holds an entry (HC-C17, tasks.md P50-T29).
-    protected readonly listInConflict = signal(false);
+    private readonly found = signal(false);
+    protected readonly listInConflict = computed(
+        () => (this.status() === "none-known" && (this.entryCount() ?? 0) > 0) || this.found(),
+    );
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
     constructor() {
         effect((onCleanup) => {
             if (this.status() !== "none-known") {
-                this.listInConflict.set(false);
+                this.found.set(false);
                 return;
             }
-            onCleanup(
-                watchConflict(this.host.nativeElement, (found) => this.listInConflict.set(found)),
-            );
+            onCleanup(watchConflict(this.host.nativeElement, (now) => this.found.set(now)));
         });
     }
 

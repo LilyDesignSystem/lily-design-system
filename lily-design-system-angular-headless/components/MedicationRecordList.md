@@ -12,6 +12,7 @@ See `components/medication-record-list/index.md` for the canonical documentation
 - `statusLabel`: string (required) — the status in words; names the list, and is its one item unless status is `known`
 - `label`: string (optional) — the accessible name, when it should differ from `statusLabel`
 - `conflictLabel`: string (optional) — your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; the list never says both
+- `entryCount`: number (optional) — how many entries you render, refuted and entered-in-error ones not counted; makes the conflict visible in server HTML, before the script runs. Entries it leaves out are still found by the script
 - `content`: slot (optional) — `medication-record-list-item` items
 
 ---

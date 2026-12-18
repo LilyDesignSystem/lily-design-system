@@ -71,7 +71,7 @@ The composition is documented in [`medical-banner`](../../../components/medical-
 at `/patient-banner` in the SvelteKit example app:
 
 - two identifiers; age beside the date of birth (`age-view`);
-- allergies through `allergy-record-list`, so "no known allergies", "not recorded" and "unavailable" never look alike; in Svelte pass `entryCount`, so server HTML or a print never says "none known" above an entry;
+- allergies through `allergy-record-list`, so "no known allergies", "not recorded" and "unavailable" never look alike; in Svelte, React, Vue, Solid and Angular pass `entryCount`, so server HTML or a print never says "none known" above an entry;
 - a missing value is words ("Not known"), never `?`, `-` or an empty cell;
 - a deceased patient: `data-deceased` for the theme, and a visible line of text, never colour alone;
 - no field truncated, clipped or hidden at any width; it wraps.

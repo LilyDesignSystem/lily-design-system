@@ -26,6 +26,11 @@ export interface InternationalPatientSummarySectionProps {
     statusLabel?: string;
     /** Where a status other than "known" is said in words: "heading" (default) prints `statusLabel` under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice. */
     statusPlacement?: "heading" | "list";
+    /**
+     * How many entries you render, withdrawn ones not counted. With it, a section that says none are known and holds an entry leaves
+     * its `statusLabel` line out of server HTML too, so the record list inside says the conflict; give that list its `entryCount` too.
+     */
+    entryCount?: number;
     /** The LOINC code; default the IPS code for the key. */
     code?: string;
     /** Default whether the IPS requires the section. */
@@ -55,6 +60,7 @@ export default function InternationalPatientSummarySection({
     status = "known",
     statusLabel,
     statusPlacement = "heading",
+    entryCount,
     code,
     required,
     level,
@@ -96,13 +102,14 @@ export default function InternationalPatientSummarySection({
     const Heading = `h${headingLevel}` as "h2";
     // "None known" is never printed above a record list that holds an entry (HC-C17, tasks.md P50-T29).
     const root = useRef<HTMLElement>(null);
-    const [listInConflict, setListInConflict] = useState(false);
+    const [found, setFound] = useState(false);
+    const listInConflict = (status === "none-known" && (entryCount ?? 0) > 0) || found;
     useEffect(() => {
         if (status !== "none-known" || !root.current) {
-            setListInConflict(false);
+            setFound(false);
             return;
         }
-        return watchConflict(root.current, setListInConflict);
+        return watchConflict(root.current, setFound);
     }, [status]);
     return (
         <section

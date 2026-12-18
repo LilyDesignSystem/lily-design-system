@@ -1,5 +1,5 @@
-// Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are read
-// from the page and watched. Internal: shared by the seven record lists.
+// Whether a record list that says "none known" holds an entry, and so what it shows (HC-C17, tasks.md P50-T2). The entries are counted
+// by the app (entryCount, which a server render sees, P86-T8) and read from the page, and watched. Internal: shared by the seven record lists.
 import { createEffect, createSignal } from "solid-js";
 import { warnMissingProp } from "./dev-warning";
 import { recordListState, watchEntries } from "./record-list-state";
@@ -8,21 +8,22 @@ interface Given {
     status: string;
     statusLabel: string;
     conflictLabel?: string;
+    entryCount?: number;
     label?: string;
 }
 
 export function useRecordList(component: string, base: string, given: Given) {
     let list: HTMLUListElement | undefined;
-    const [entries, setEntries] = createSignal(false);
+    const [found, setFound] = createSignal(false);
 
     createEffect(
         () => given.status,
         (status) => {
             if (status !== "none-known" || !list) {
-                setEntries(false);
+                setFound(false);
                 return;
             }
-            return watchEntries(list, base, (found) => setEntries(found));
+            return watchEntries(list, base, (now) => setFound(now));
         },
     );
 
@@ -34,7 +35,7 @@ export function useRecordList(component: string, base: string, given: Given) {
                 conflictLabel: given.conflictLabel,
                 label: given.label,
             },
-            entries(),
+            (given.entryCount ?? 0) > 0 || found(),
         );
     createEffect(
         () => ({ conflict: shown().conflict, words: given.conflictLabel }),

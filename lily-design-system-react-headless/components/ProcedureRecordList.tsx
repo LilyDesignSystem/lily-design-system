@@ -13,6 +13,12 @@ export interface ProcedureRecordListProps {
     label?: string;
     /** Your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; it never says both. */
     conflictLabel?: string;
+    /**
+     * How many entries you render, withdrawn ones (refuted, entered in error) not counted. With it, a list that says none are known
+     * and holds an entry shows the conflict in server HTML, a printed summary or a page whose script failed; without it the entries
+     * are found only once the script runs. Entries the count leaves out are still found then.
+     */
+    entryCount?: number;
     children?: React.ReactNode;
     [key: string]: unknown;
 }
@@ -23,6 +29,7 @@ export default function ProcedureRecordList({
     statusLabel,
     label,
     conflictLabel,
+    entryCount,
     children,
     ...restProps
 }: ProcedureRecordListProps) {
@@ -41,7 +48,7 @@ export default function ProcedureRecordList({
     const shown = useRecordList(
         "ProcedureRecordList",
         "procedure-record-list",
-        { status, statusLabel, conflictLabel, label },
+        { status, statusLabel, conflictLabel, entryCount, label },
         restProps.ref,
     );
     return (

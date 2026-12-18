@@ -235,6 +235,55 @@ describe("prerendering", () => {
         expect(empty).toEqual([]);
     });
 
+    // HC-C17, tasks.md P86-T8: "none known" is not said above an entry before the script runs, when the app gives entryCount.
+    const typeOf = (name: string) => components.find((c) => c.name === name)!.type;
+    for (const name of [
+        "AllergyRecordList",
+        "MedicationRecordList",
+        "ProblemRecordList",
+        "ImmunizationRecordList",
+        "ProcedureRecordList",
+        "DeviceRecordList",
+        "RecordList",
+    ]) {
+        it(`HC-C17: ${name} shows the conflict on the server when an entry is counted`, async () => {
+            const given = {
+                status: "none-known",
+                statusLabel: "None known",
+                conflictLabel: "Check: one is listed",
+            };
+            const counted = (await render(typeOf(name), { ...given, entryCount: 1 })).html;
+            expect(counted).toContain('data-status="conflict"');
+            expect(counted).toContain("Check: one is listed");
+            expect(counted).not.toContain("None known");
+            for (const inputs of [{ ...given, entryCount: 0 }, given]) {
+                const { html } = await render(typeOf(name), inputs);
+                expect(html).toContain('data-status="none-known"');
+                expect(html).toContain("None known");
+            }
+        });
+    }
+
+    it("HC-C17: InternationalPatientSummarySection leaves its status line out when an entry is counted", async () => {
+        const line = "international-patient-summary-section-status";
+        const section = async (inputs: Inputs) =>
+            (
+                await render(typeOf("InternationalPatientSummarySection"), {
+                    section: "problems",
+                    heading: "Problems",
+                    statusLabel: "None known",
+                    ...inputs,
+                })
+            ).html;
+        const counted = await section({ status: "none-known", entryCount: 1 });
+        expect(counted).toContain("Problems");
+        expect(counted).not.toContain(line);
+        expect(counted).not.toContain("None known");
+        expect(await section({ status: "none-known", entryCount: 0 })).toContain(line);
+        expect(await section({ status: "none-known" })).toContain(line);
+        expect(await section({ status: "unavailable", entryCount: 1 })).toContain(line);
+    });
+
     it("leaves popovers in the markup, not hidden", async () => {
         const stripped: string[] = [];
         for (const { name, type, inputs } of components) {
