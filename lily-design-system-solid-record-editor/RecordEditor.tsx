@@ -39,16 +39,19 @@ import {
     For,
     omit,
     Show,
+    untrack,
 } from "solid-js";
 import {
     controlOf,
     unreadInput,
+    clearUnread,
     isPromise,
     settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
     valueText,
+    isInputKind,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -160,6 +163,12 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             .join(" ") || undefined;
     const listed = (field: RecordField<K>, value: string) =>
         value === "" || (field.options ?? []).some((option) => option.value === value);
+
+    // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
+    createEffect(
+        () => snap().start,
+        () => clearUnread(form, props.draft, idOf),
+    );
 
     // Apply the pending update first, so a control's new error is in its description when focus reads it.
     function focusField(key: K) {
@@ -395,6 +404,12 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                 </div>
             );
         }
+        // Written only when it differs: half a number or date reads as blank, and writing that blank would wipe it.
+        let input: HTMLInputElement | undefined;
+        const initial = untrack(value);
+        createEffect(value, (now) => {
+            if (input && input.value !== now) input.value = now;
+        });
         const control = () => ({
             id,
             "aria-describedby": describedBy(field),
@@ -407,21 +422,42 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                 data-kind={field.kind}
                 data-invalid={error() ? "" : undefined}
             >
-                <label
-                    class="field-label record-editor-label"
-                    for={id}
-                >
-                    {field.label}
-                </label>
+                {field.kind === "checkbox" ? (
+                    <label class="record-editor-option">
+                        <input
+                            type="checkbox"
+                            {...control()}
+                            checked={value() === "true"}
+                            onChange={(event) =>
+                                props.draft.change(
+                                    field.key,
+                                    event.currentTarget.checked ? "true" : "",
+                                )
+                            }
+                            {...field.attributes}
+                        />
+                        {field.label}
+                    </label>
+                ) : (
+                    <label
+                        class="field-label record-editor-label"
+                        for={id}
+                    >
+                        {field.label}
+                    </label>
+                )}
                 {hint}
                 {errorText()}
-                {field.kind === "text" || field.kind === "date" ? (
+                {field.kind === "checkbox" ? null : isInputKind(field.kind) ? (
                     <input
                         class="record-editor-input"
                         type={field.kind}
+                        step={field.kind === "number" ? "any" : undefined}
                         {...control()}
-                        value={value()}
-                        defaultValue={value()}
+                        ref={(element) => {
+                            input = element;
+                        }}
+                        defaultValue={initial}
                         onInput={change(field.key)}
                         {...field.attributes}
                     />

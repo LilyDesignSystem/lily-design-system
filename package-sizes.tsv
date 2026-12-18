@@ -97,7 +97,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-motion-picker	8486	25449
 @lilydesignsystem/react-org-editor	15591	54489
 @lilydesignsystem/react-picker-bar	7967	23878
-@lilydesignsystem/react-record-editor	21526	78799
+@lilydesignsystem/react-record-editor	24277	88614
 @lilydesignsystem/react-search-picker	8069	24225
 @lilydesignsystem/react-settings-picker	6964	20501
 @lilydesignsystem/react-share-picker	9861	28849
@@ -121,7 +121,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-motion-picker	19462	81659
 @lilydesignsystem/solid-org-editor	43191	160166
 @lilydesignsystem/solid-picker-bar	13632	54584
-@lilydesignsystem/solid-record-editor	66764	256053
+@lilydesignsystem/solid-record-editor	73600	282348
 @lilydesignsystem/solid-search-picker	16612	67538
 @lilydesignsystem/solid-settings-picker	13769	59057
 @lilydesignsystem/solid-share-picker	21613	87106
@@ -145,7 +145,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-motion-picker	10063	31581
 @lilydesignsystem/svelte-org-editor	18932	66705
 @lilydesignsystem/svelte-picker-bar	9214	32940
-@lilydesignsystem/svelte-record-editor	37257	141592
+@lilydesignsystem/svelte-record-editor	41108	154847
 @lilydesignsystem/svelte-search-picker	8494	26050
 @lilydesignsystem/svelte-settings-picker	7547	22337
 @lilydesignsystem/svelte-share-picker	11502	36393

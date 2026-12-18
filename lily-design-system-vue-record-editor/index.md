@@ -105,18 +105,45 @@ Use the draft alone (in a test, or in another framework), the form alone (inline
 
 A closed set. A field descriptor cannot name an arbitrary component or write a dotted path into a domain object.
 
-| Kind        | Control                                                                   | Equality                       |
-| ----------- | ------------------------------------------------------------------------- | ------------------------------ |
-| `text`      | `<input type="text">`, trimmed by default                                 | after trimming                 |
-| `paragraph` | `<textarea>`                                                              | exact                          |
-| `date`      | `<input type="date">`; an unreadable date is `badInputMessage`            | exact (`YYYY-MM-DD`)           |
-| `choice`    | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
-| `set`       | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
-| `list`      | the `custom` slot (tags)                                                  | order counts                   |
-| `custom`    | the `custom` slot (an outline)                                            | exact, or the field's `equals` |
-| `fixed`     | read-only text; never validated or patched                                | —                              |
+| Kind                  | Control                                                                   | Equality                       |
+| --------------------- | ------------------------------------------------------------------------- | ------------------------------ |
+| `text`                | `<input type="text">`, trimmed by default                                 | after trimming                 |
+| `paragraph`           | `<textarea>`                                                              | exact                          |
+| `number`              | `<input type="number">`, any step; half a number is `badInputMessage`     | by amount (`1.50` is `1.5`)    |
+| `date`                | `<input type="date">`; an unreadable date is `badInputMessage`            | exact (`YYYY-MM-DD`)           |
+| `time`                | `<input type="time">`; half a time is `badInputMessage`                   | exact (`HH:MM`)                |
+| `email`, `url`, `tel` | an `<input>` of that type, trimmed by default                             | after trimming                 |
+| `checkbox`            | one checkbox with its label beside it; `"true"`, or `""` when not ticked  | ticked or not                  |
+| `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
+| `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
+| `list`                | the `custom` slot (tags)                                                  | order counts                   |
+| `custom`              | the `custom` slot (an outline)                                            | exact, or the field's `equals` |
+| `fixed`               | read-only text; never validated or patched                                | —                              |
 
 `set` and `list` values are one item per line (`itemsOf`, `valueOf`).
+
+### Numbers, true and false
+
+A draft holds strings. `toValues` and `toRecord` turn your own values into them and back:
+
+```js
+const draft = createRecordDraft(fields, toValues(fields, { dose: 0, agreed: false, seen: null }));
+// On confirm:
+save(toRecord(fields, result.patch)); // { dose: 1.5, agreed: true }
+```
+
+- A `number` is a number, a `checkbox` is true or false, a `set` or `list` is an array, and the rest is text. A blank number, date
+  or time is `null`. Text is accepted for every kind, so a decimal your database gives as `"12.50"` needs no change.
+- What cannot be held throws: `NaN`, a `Date`, or a whole number too long to be exact. A long number is an identifier: make it
+  `text`.
+- Give `number`, `date` and `time` fields a `badInputMessage`. Without one, half a number is an error in your code at confirm, not
+  a blank that is saved.
+- The browser shows a number in its reader's own format, with a decimal comma where that is usual; the value always has a point.
+- `required(message)` on a checkbox means it must be ticked. Nothing checks an email, an address or a telephone number for you:
+  add a `validate`.
+- A focused number field can change when the mouse wheel turns. For a dose, where a slip matters, consider `text` with
+  `attributes: { inputmode: "decimal" }` and your own `validate`.
+- A read-only `checkbox` is shown in your words: `options: [{ value: "true", label: "Yes" }, { value: "", label: "No" }]`.
 
 ## Follow-up questions
 

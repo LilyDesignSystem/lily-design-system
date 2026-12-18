@@ -18,6 +18,10 @@ import {
     settleOutcome,
     realDate,
     unreadInput,
+    clearUnread,
+    isInputKind,
+    toValues,
+    toRecord,
     type RecordField,
     type RecordValidator,
 } from "./record-draft.js";
@@ -1077,5 +1081,140 @@ describe("relabel: the same fields in another language (tasks.md P86-T6)", () =>
             expect(() => draft.relabel(wrong)).toThrow(/relabel needs the same fields/);
         expect(() => draft.relabel([...fields, fields[0]])).toThrow(/duplicate field key/);
         expect(draft.fields[0].label).toBe("Title");
+    });
+});
+
+describe("numbers, times, checkboxes and contact details (tasks.md P86-T6)", () => {
+    type Key = "dose" | "at" | "email" | "agree" | "wards" | "born" | "note";
+    const fields: RecordField<Key>[] = [
+        { key: "dose", kind: "number", label: "Dose", badInputMessage: "Enter a number" },
+        { key: "at", kind: "time", label: "Time", badInputMessage: "Enter a time" },
+        { key: "email", kind: "email", label: "Email" },
+        { key: "agree", kind: "checkbox", label: "I agree", validate: required("Tick to agree") },
+        { key: "wards", kind: "set", label: "Wards", options: [] },
+        { key: "born", kind: "date", label: "Born" },
+        { key: "note", kind: "text", label: "Note" },
+    ];
+    const record = {
+        dose: 0,
+        at: null,
+        email: "a@example.org",
+        agree: false,
+        wards: ["A", "B"],
+        note: "",
+    };
+
+    test("the application's values become a draft's strings and come back the same, 0, false and null included", () => {
+        const values = toValues(fields, record);
+        expect(values).toEqual({
+            dose: "0",
+            at: "",
+            email: "a@example.org",
+            agree: "",
+            wards: "A\nB",
+            note: "",
+        });
+        expect(toRecord(fields, values)).toEqual(record);
+        expect(
+            toRecord(fields, toValues(fields, { agree: true, dose: 1.5, born: null, at: "09:30" })),
+        ).toEqual({
+            agree: true,
+            dose: 1.5,
+            born: null,
+            at: "09:30",
+        });
+    });
+
+    test("what cannot be held is refused, not guessed at", () => {
+        expect(() => toValues(fields, { dose: NaN })).toThrow(
+            /NaN is not a value for number field "dose"/,
+        );
+        expect(() => toValues(fields, { agree: 1 })).toThrow(/checkbox field "agree"/);
+        expect(() => toValues(fields, { wards: {} })).toThrow(/set field "wards"/);
+        expect(() => toValues(fields, { born: new Date(0) })).toThrow(/date field "born"/);
+        for (const dose of ["9007199254740993", "12 mg", "1e999"])
+            expect(() => toRecord(fields, { dose })).toThrow(/cannot be held as a number/);
+    });
+
+    test("a number changes when its amount does, to the last digit, not when it is written another way", () => {
+        for (const [from, to, changed] of [
+            ["1.5", "1.50", false],
+            ["1", "01.0", false],
+            ["0", "-0.0", false],
+            [".5", "0.5", false],
+            ["100", "10", true],
+            ["1.5", "-1.5", true],
+            ["0", "", true],
+            ["9007199254740992", "9007199254740993", true],
+            ["1e5", "1e6", true],
+        ] as const) {
+            const draft = createRecordDraft(fields, { dose: from });
+            draft.change("dose", to);
+            expect([from, to, draft.changed.includes("dose")]).toEqual([from, to, changed]);
+        }
+    });
+
+    test("a checkbox is ticked or blank: required means ticked, and unticking again is no change", () => {
+        const draft = createRecordDraft(fields, { agree: "false" });
+        expect(draft.confirm()).toMatchObject({
+            kind: "invalid",
+            errors: { agree: "Tick to agree" },
+        });
+        draft.change("agree", "true");
+        expect(draft.confirm()).toMatchObject({ kind: "done", patch: { agree: "true" } });
+        draft.change("agree", "");
+        expect(draft.changed).toEqual([]);
+    });
+
+    test("an email is trimmed, and a read-only checkbox says its state in the consumer's words", () => {
+        const draft = createRecordDraft(fields, { email: "a@example.org", agree: "true" });
+        draft.change("email", " a@example.org ");
+        expect(draft.changed).toEqual([]);
+        const agree = {
+            ...fields[3],
+            options: [
+                { value: "true", label: "Yes" },
+                { value: "", label: "No" },
+            ],
+        };
+        expect([valueText(agree, "true"), valueText(agree, "false")]).toEqual(["Yes", "No"]);
+        expect(() => valueText(fields[3], "true")).toThrow(/needs options for "true" and ""/);
+    });
+
+    test("a half-typed number or time is reported, and a kind says whether it is one input", () => {
+        document.body.innerHTML = '<input id="dose"><input id="at"><input id="email">';
+        for (const id of ["dose", "at", "email"])
+            Object.defineProperty(document.getElementById(id), "validity", {
+                value: { badInput: true },
+            });
+        const draft = createRecordDraft(fields, {});
+        expect(unreadInput(document.body, draft, (key) => key)).toEqual(["dose", "at"]);
+        expect([isInputKind("number"), isInputKind("checkbox"), isInputKind("paragraph")]).toEqual([
+            true,
+            false,
+            false,
+        ]);
+    });
+
+    test("starting over clears a half-typed number, and leaves what the browser can read", () => {
+        document.body.innerHTML = '<input id="dose"><input id="email" value="kept">';
+        const [dose, email] = document.querySelectorAll("input");
+        dose.value = "-";
+        const validity = { badInput: true };
+        Object.defineProperty(dose, "validity", { value: validity });
+        const draft = createRecordDraft(fields, {});
+        clearUnread(document.body, draft, (key) => key);
+        expect([dose.value, email.value]).toEqual(["", "kept"]);
+        validity.badInput = false;
+        dose.value = "3";
+        clearUnread(document.body, draft, (key) => key);
+        expect(dose.value).toBe("3");
+    });
+
+    test("a number shown as text, in a read-only editor, is nothing unread", () => {
+        document.body.innerHTML = '<span id="dose">2</span>';
+        expect(
+            unreadInput(document.body, createRecordDraft(fields, { dose: "2" }), (key) => key),
+        ).toEqual([]);
     });
 });

@@ -38,8 +38,8 @@ Every type a public prop or callback uses is exported. Props and examples: the p
 ### 2.2 Values and fields
 
 1. **Values are strings.** A record is `Record<K, string>`. A `set` or `list` value is one item per line
-   (`itemsOf`, `valueOf`); a date is `YYYY-MM-DD`. Typed values are v1.1.
-2. **Kinds**: `text`, `paragraph`, `date`, `choice`, `set`, `list`, `custom` and `fixed` (`RECORD_FIELD_KINDS`). A
+   (`itemsOf`, `valueOf`); a date is `YYYY-MM-DD`; a checkbox is `"true"` or `""`. See section 3 item 8 for typed values.
+2. **Kinds**: `text`, `paragraph`, `number`, `date`, `time`, `email`, `url`, `tel`, `checkbox`, `choice`, `set`, `list`, `custom` and `fixed` (`RECORD_FIELD_KINDS`). A
    `fixed` field is shown, never edited, validated or patched.
 3. **A field** has a `key`, `kind` and visible `label` (its accessible name), and may have a `hint`, `options` (with an
    optional `lang` per option), `unlistedLabel` for a retired choice, `trim`, `validate`, `badInputMessage`, `equals`,
@@ -205,9 +205,12 @@ Each item names its task; each is additive, so v1 code keeps working.
    validators on the answers that confirm looked at, so none appears or goes; `reject`'s words are the caller's. This replaces
    the issue codes planned here (`{ code, params }` and a formatter): labels, hints and options had to change with the errors
    anyway, and existing validators work as they are.
-8. **Typed values.** `number`, `checkbox`, `time`, `email`, `url` and `tel` kinds with typed values (`0`, `false` and
-   `null` preserved), `parse` and `format`, and the shared [typed fields](../../shared/typed-fields.ts); string
-   values stay the default.
+8. **Typed values.** In v1 in all six ports (P86-T6, 2026-12-18): `number`, `time`, `email`, `url`, `tel` and `checkbox` kinds. The
+   draft still holds strings; `toValues(fields, record)` and `toRecord(fields, patch)` convert, keeping `0`, `false` and `null`, and throw
+   on what cannot be held. Numbers compare by amount, digit for digit. The browser's own controls do the parsing and
+   formatting, so a decimal comma works and there is no `parse` or `format`; the shared typed fields, which belong to the grids'
+   cells, are not used. Text the browser cannot read is never wiped while it is typed, is refused with `badInputMessage`, and is
+   cleared by a cancel, a reset or a new draft (`clearUnread`).
 9. **Multi-key custom fields.** A custom control declaring several keys (a time range updating `start` and `end`
    together), with one associated range error and only the changed keys in the patch.
 10. **Pending confirmation.** In v1 in all six ports (P86-T6, 2026-12-18): `onconfirm` may return a promise; until it settles the editor

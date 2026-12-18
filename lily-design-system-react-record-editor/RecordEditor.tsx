@@ -48,12 +48,14 @@ import {
 import {
     controlOf,
     unreadInput,
+    clearUnread,
     isPromise,
     settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
     valueText,
+    isInputKind,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -196,6 +198,12 @@ function RecordEditorInner<K extends string>(
     useEffect(() => {
         latest.current.onPendingChange?.(pending);
     }, [pending]);
+
+    // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
+    useEffect(() => {
+        clearUnread(form.current, draft, (key) => `${uid}-${key}`);
+        // Only a new start: `draft` and `uid` are read as they are then.
+    }, [snap.start, draft, uid]);
 
     // The outcome goes to the draft that was confirmed, even if another has replaced it since.
     const settle = (outcome: RecordEditorOutcome<K> | void) => {
@@ -438,18 +446,37 @@ function RecordEditorInner<K extends string>(
                                 </>
                             ) : (
                                 <>
-                                    <label
-                                        className="field-label record-editor-label"
-                                        htmlFor={id}
-                                    >
-                                        {field.label}
-                                    </label>
+                                    {field.kind === "checkbox" ? (
+                                        <label className="record-editor-option">
+                                            <input
+                                                type="checkbox"
+                                                {...control}
+                                                checked={value === "true"}
+                                                onChange={(event) =>
+                                                    draft.change(
+                                                        field.key,
+                                                        event.currentTarget.checked ? "true" : "",
+                                                    )
+                                                }
+                                                {...field.attributes}
+                                            />
+                                            {field.label}
+                                        </label>
+                                    ) : (
+                                        <label
+                                            className="field-label record-editor-label"
+                                            htmlFor={id}
+                                        >
+                                            {field.label}
+                                        </label>
+                                    )}
                                     {hint}
                                     {errorText}
-                                    {field.kind === "text" || field.kind === "date" ? (
+                                    {field.kind === "checkbox" ? null : isInputKind(field.kind) ? (
                                         <input
                                             className="record-editor-input"
                                             type={field.kind}
+                                            step={field.kind === "number" ? "any" : undefined}
                                             {...control}
                                             value={value}
                                             onChange={(event) =>

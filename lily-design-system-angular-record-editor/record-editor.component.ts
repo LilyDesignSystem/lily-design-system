@@ -49,12 +49,15 @@ import {
     signal,
     TemplateRef,
     viewChild,
+    untracked,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { FieldAttributesDirective } from "./field-attributes.directive";
+import { FieldValueDirective } from "./field-value.directive";
 import {
     controlOf,
     unreadInput,
+    clearUnread,
     isPromise,
     settleOutcome,
     itemsOf,
@@ -76,7 +79,7 @@ let counter = 0;
 @Component({
     selector: "lily-record-editor",
     standalone: true,
-    imports: [NgTemplateOutlet, FieldAttributesDirective],
+    imports: [NgTemplateOutlet, FieldAttributesDirective, FieldValueDirective],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
     <form
@@ -182,7 +185,22 @@ let counter = 0;
                 <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
               }
             } @else {
-              <label class="field-label record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
+              @if (field.kind === "checkbox") {
+                <label class="record-editor-option">
+                  <input
+                    type="checkbox"
+                    [id]="idOf(field.key)"
+                    [checked]="snap().draft[field.key] === 'true'"
+                    [attr.aria-describedby]="describedBy(field)"
+                    [attr.aria-invalid]="snap().errors[field.key] ? 'true' : null"
+                    [lilyFieldAttributes]="field.attributes"
+                    (change)="draft().change(field.key, $any($event.target).checked ? 'true' : '')"
+                  />
+                  {{ field.label }}
+                </label>
+              } @else {
+                <label class="field-label record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
+              }
               @if (field.hint) {
                 <p class="field-description record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
               }
@@ -225,6 +243,7 @@ let counter = 0;
                     }
                   </select>
                 }
+                @case ("checkbox") {}
                 @case ("custom") {
                   @for (start of [snap().start]; track start) {
                     <ng-container
@@ -245,8 +264,9 @@ let counter = 0;
                   <input
                     class="record-editor-input"
                     [type]="field.kind"
+                    [attr.step]="field.kind === 'number' ? 'any' : null"
                     [id]="idOf(field.key)"
-                    [value]="snap().draft[field.key]"
+                    [lilyFieldValue]="snap().draft[field.key]"
                     [attr.aria-describedby]="describedBy(field)"
                     [attr.aria-invalid]="snap().errors[field.key] ? 'true' : null"
                     [lilyFieldAttributes]="field.attributes"
@@ -322,6 +342,14 @@ export class RecordEditor<K extends string = string> implements OnInit {
     protected readonly working = computed(() => this.busy() || this.waiting() === this.draft());
 
     constructor() {
+        // After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
+        const start = computed(() => this.snap().start);
+        effect(() => {
+            start();
+            untracked(() =>
+                clearUnread(this.form().nativeElement, this.draft(), (key) => this.idOf(key)),
+            );
+        });
         effect(() => this.pending.set(this.waiting() === this.draft()));
         effect((onCleanup) => {
             const draft = this.draft();

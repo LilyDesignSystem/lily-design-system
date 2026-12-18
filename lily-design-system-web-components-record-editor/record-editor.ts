@@ -36,12 +36,14 @@
 import {
     controlOf,
     unreadInput,
+    clearUnread,
     isPromise,
     settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
     valueText,
+    isInputKind,
     type RecordDraft,
     type RecordDraftResult,
     type RecordEditorActions,
@@ -395,8 +397,11 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         }
 
         const label = document.createElement("label");
-        label.className = "field-label record-editor-label";
-        label.htmlFor = id;
+        if (field.kind === "checkbox") label.className = "record-editor-option";
+        else {
+            label.className = "field-label record-editor-label";
+            label.htmlFor = id;
+        }
         label.textContent = field.label;
         wrapper.append(label);
         if (hint) wrapper.append(hint);
@@ -439,19 +444,31 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             control = document.createElement("input");
             control.className = "record-editor-input";
             control.type = field.kind;
-            control.defaultValue = value;
+            if (field.kind === "checkbox") {
+                control.className = "";
+                control.defaultChecked = value === "true";
+            } else control.defaultValue = value;
+            if (field.kind === "number") control.step = "any";
         }
         control.id = id;
         for (const [name, attribute] of Object.entries(field.attributes ?? {})) {
             if (attribute === undefined || attribute === null || attribute === false) continue;
             control.setAttribute(name, attribute === true ? "" : String(attribute));
         }
-        control.addEventListener(field.kind === "choice" ? "change" : "input", () =>
-            this._draft?.change(field.key, control.value),
+        const read = () =>
+            field.kind !== "checkbox"
+                ? control.value
+                : (control as HTMLInputElement).checked
+                  ? "true"
+                  : "";
+        control.addEventListener(
+            isInputKind(field.kind) || field.kind === "paragraph" ? "input" : "change",
+            () => this._draft?.change(field.key, read()),
         );
         parts.control = control;
         parts.described = control;
-        wrapper.append(control);
+        if (field.kind === "checkbox") label.prepend(control);
+        else wrapper.append(control);
         return wrapper;
     }
 
@@ -596,6 +613,8 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
                     unlisted.textContent = field.unlistedLabel ? field.unlistedLabel(value) : value;
                 } else unlisted?.remove();
                 if (select.value !== value) select.value = value;
+            } else if (parts.control && field.kind === "checkbox") {
+                (parts.control as HTMLInputElement).checked = value === "true";
             } else if (parts.control && parts.control.value !== value) {
                 parts.control.value = value;
             }
@@ -625,6 +644,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             if (startedOver) parts.redraw?.();
             parts.update?.(this.customField(field));
         }
+        if (startedOver) clearUnread(this, draft, (key) => this.idOf(key));
     }
 
     private toggle(field: RecordField<K>, item: string, checked: boolean): void {

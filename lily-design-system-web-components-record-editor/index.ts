@@ -17,6 +17,8 @@ export {
     localToday,
     itemsOf,
     valueOf,
+    toValues,
+    toRecord,
     RECORD_FIELD_KINDS,
 } from "./record-draft.js";
 export type {
@@ -27,6 +29,7 @@ export type {
     RecordFieldKind,
     RecordChoice,
     RecordValues,
+    RecordTypedValue,
     Validator,
     ValidationContext,
     RecordValidator,

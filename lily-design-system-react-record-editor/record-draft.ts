@@ -20,12 +20,31 @@ import { measureText, textLength, type TextLength, type TextLengthOptions } from
 
 /** The closed set of field kinds. A field descriptor cannot name an arbitrary component. */
 export type RecordFieldKind =
-    "text" | "paragraph" | "date" | "choice" | "set" | "list" | "custom" | "fixed";
+    | "text"
+    | "paragraph"
+    | "number"
+    | "date"
+    | "time"
+    | "email"
+    | "url"
+    | "tel"
+    | "checkbox"
+    | "choice"
+    | "set"
+    | "list"
+    | "custom"
+    | "fixed";
 
 export const RECORD_FIELD_KINDS: readonly RecordFieldKind[] = [
     "text",
     "paragraph",
+    "number",
     "date",
+    "time",
+    "email",
+    "url",
+    "tel",
+    "checkbox",
     "choice",
     "set",
     "list",
@@ -93,16 +112,18 @@ export interface RecordField<K extends string> {
     label: string;
     /** Help text, linked to the control with aria-describedby. */
     hint?: string;
-    /** The choices of a `choice` or `set` field. */
+    /**
+     * The choices of a `choice` or `set` field. For a read-only `checkbox`, the words for its two states: `"true"` and `""`.
+     */
     options?: readonly RecordChoice[];
     /** How a `choice` field shows a current value that is no longer among the options (a retired choice). */
     unlistedLabel?: (value: string) => string;
-    /** Trim the value before comparing and returning it. Default: true for `text`, false otherwise. */
+    /** Trim the value before comparing and returning it. Default: true for `text`, `email`, `url` and `tel`, false otherwise. */
     trim?: boolean;
     /** Checked in order on confirm; the first message wins. */
     validate?: Validator<K> | readonly Validator<K>[];
     /**
-     * The message when the browser reports input it cannot read (an incomplete date), or when a `custom` field's value is
+     * The message when the browser reports input it cannot read (an incomplete date or time, a number that is not one), or when a `custom` field's value is
      * blank while one of its text boxes is not (a date in three parts with the month missing).
      */
     badInputMessage?: string;
@@ -274,6 +295,13 @@ function setEquals(a: string, b: string): boolean {
 
 /** A value as text, for a read-only field: a choice's label, a retired value by `unlistedLabel`, else the value. */
 export function valueText<K extends string>(field: RecordField<K>, value: string): string {
+    if (field.kind === "checkbox") {
+        const state = field.options?.find((option) => option.value === ticked(value));
+        if (state) return state.label;
+        throw new Error(
+            `valueText: read-only checkbox "${field.key}" needs options for "true" and "", the words for its two states`,
+        );
+    }
     if (field.kind !== "choice") return value;
     const chosen = field.options?.find((option) => option.value === value);
     return chosen?.label ?? (value === "" ? "" : (field.unlistedLabel?.(value) ?? value));
@@ -289,14 +317,94 @@ export function chosenOptions<K extends string>(
 }
 
 function trims<K extends string>(field: RecordField<K>): boolean {
-    return field.trim ?? field.kind === "text";
+    return field.trim ?? ["text", "email", "url", "tel"].includes(field.kind);
 }
 
 function equalsFor<K extends string>(field: RecordField<K>): (a: string, b: string) => boolean {
     if (field.equals) return field.equals;
     if (field.kind === "set") return setEquals;
     if (field.kind === "list") return (a, b) => valueOf(itemsOf(a)) === valueOf(itemsOf(b));
+    if (field.kind === "number") return (a, b) => decimal(a) === decimal(b);
     return (a, b) => a === b;
+}
+
+const INPUT_KINDS = ["text", "number", "date", "time", "email", "url", "tel"] as const;
+
+/** Whether a kind is one `<input>` of text, whose `type` is the kind's name. */
+export function isInputKind(kind: RecordFieldKind): kind is (typeof INPUT_KINDS)[number] {
+    return (INPUT_KINDS as readonly string[]).includes(kind);
+}
+
+/** A checkbox's value: "true", or "" for anything else. */
+const ticked = (value: string) => (value === "true" ? "true" : "");
+
+/** A number without the zeros that do not change it, as text: 1.50 is 1.5, and no digit of a long one is lost. */
+function decimal(value: string): string {
+    const [, sign, whole, part] = /^(-?)0*(\d*)(?:\.(\d*?)0*)?$/.exec(value) ?? [];
+    if (whole === undefined || value === "") return value;
+    const digits = (whole || "0") + (part ? `.${part}` : "");
+    return digits === "0" ? digits : sign + digits;
+}
+
+/** A field's value as the application holds it: see `toRecord`. */
+export type RecordTypedValue = string | number | boolean | null | string[];
+
+/**
+ * The strings a draft needs from the application's own values: a number, true or false for a checkbox, a list for a `set` or
+ * `list`, text for the rest; null is blank, and a field left out stays out. Text is taken as it is for every kind. Anything
+ * else (NaN, a Date) throws, since the draft would hold something nobody wrote.
+ */
+export function toValues<K extends string>(
+    fields: readonly RecordField<K>[],
+    record: Readonly<Partial<Record<K, unknown>>>,
+): Partial<RecordValues<K>> {
+    const values: Partial<RecordValues<K>> = {};
+    for (const { key, kind } of fields) {
+        const value = record[key];
+        if (value === undefined) continue;
+        if (value === null) values[key] = "";
+        else if (typeof value === "string") values[key] = value;
+        else if (kind === "checkbox" && typeof value === "boolean")
+            values[key] = value ? "true" : "";
+        else if (kind === "number" && Number.isFinite(value)) values[key] = String(value);
+        else if ((kind === "set" || kind === "list") && Array.isArray(value))
+            values[key] = valueOf(value);
+        else
+            throw new Error(`toValues: ${String(value)} is not a value for ${kind} field "${key}"`);
+    }
+    return values;
+}
+
+/**
+ * The application's own values from a draft's strings, such as a confirmed `patch`: a number, true or false for a checkbox, a
+ * list for a `set` or `list`, text for the rest. A blank number, date or time is null. A whole number too long to be exact as a
+ * number throws: it is an identifier, so make the field `text`.
+ */
+export function toRecord<K extends string>(
+    fields: readonly RecordField<K>[],
+    values: Readonly<Partial<RecordValues<K>>>,
+): Partial<Record<K, RecordTypedValue>> {
+    const record: Partial<Record<K, RecordTypedValue>> = {};
+    for (const { key, kind } of fields) {
+        const value = values[key];
+        if (value === undefined) continue;
+        if (kind === "checkbox") record[key] = value === "true";
+        else if (kind === "set" || kind === "list") record[key] = itemsOf(value);
+        else if (value === "" && (kind === "number" || kind === "date" || kind === "time"))
+            record[key] = null;
+        else if (kind === "number") {
+            const number = Number(value);
+            if (
+                !Number.isFinite(number) ||
+                (Number.isInteger(number) && !Number.isSafeInteger(number))
+            )
+                throw new Error(
+                    `toRecord: "${value}" in field "${key}" cannot be held as a number`,
+                );
+            record[key] = number;
+        } else record[key] = value;
+    }
+    return record;
 }
 
 function validatorsOf<K extends string>(field: RecordField<K>): readonly Validator<K>[] {
@@ -352,8 +460,10 @@ export function createRecordDraft<K extends string>(
     let formErrors: readonly string[] = Object.freeze([]);
     const listeners = new Set<() => void>();
 
-    const normalised = (field: RecordField<K>, value: string) =>
-        trims(field) ? value.trim() : value;
+    const normalised = (field: RecordField<K>, value: string) => {
+        if (field.kind === "checkbox") return ticked(value);
+        return trims(field) ? value.trim() : value;
+    };
     const isChanged = (field: RecordField<K>, value: string, from = baseline) =>
         !equalsFor(field)(normalised(field, value), normalised(field, from[field.key]));
     // What the rules see: the draft with trimming fields trimmed and every hidden field blank. Hidden is decided in field
@@ -857,8 +967,8 @@ export function controlOf(
 }
 
 /**
- * The fields holding something typed that their value does not have, for `draft.confirm({ badInput })`: a `date` the browser
- * cannot read, or a `custom` field with a `badInputMessage` whose value is blank while one of its text boxes is not (a
+ * The fields holding something typed that their value does not have, for `draft.confirm({ badInput })`: a `date`, `time` or
+ * `number` the browser cannot read, or a `custom` field with a `badInputMessage` whose value is blank while one of its text boxes is not (a
  * date with the month missing). Without this it would be saved as a blank.
  */
 export function unreadInput<K extends string>(
@@ -870,9 +980,9 @@ export function unreadInput<K extends string>(
     return draft.fields
         .filter((field) => {
             if (field.readOnly || (keys && !keys.includes(field.key))) return false;
-            if (field.kind === "date")
+            if (["date", "time", "number"].includes(field.kind))
                 return root?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`)
-                    ?.validity.badInput;
+                    ?.validity?.badInput;
             if (field.kind !== "custom" || field.badInputMessage === undefined) return false;
             if (draft.draft[field.key] !== "") return false;
             const boxes = root?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
@@ -881,6 +991,20 @@ export function unreadInput<K extends string>(
             return [...(boxes ?? [])].some((box) => box.value !== "");
         })
         .map((field) => field.key);
+}
+
+/**
+ * Puts every number, date or time the browser cannot read back to the draft's value, after a cancel or a reset. From blank to
+ * blank the value has not changed, so nothing else would clear the half-typed text.
+ */
+export function clearUnread<K extends string>(
+    root: ParentNode | null | undefined,
+    draft: Pick<RecordDraft<K>, "fields" | "draft">,
+    idOf: (key: K) => string,
+): void {
+    const typed = draft.fields.filter((field) => isInputKind(field.kind));
+    for (const key of unreadInput(root, { fields: typed, draft: draft.draft }, idOf))
+        (controlOf(root, key, idOf(key)) as HTMLInputElement).value = draft.draft[key];
 }
 
 /** The local date as YYYY-MM-DD, for `notAfterToday(localToday, …)`. */

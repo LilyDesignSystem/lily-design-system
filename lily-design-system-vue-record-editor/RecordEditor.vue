@@ -35,16 +35,18 @@
 // when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control,
 // which reads its error once.
 
-import { computed, nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
+import { computed, nextTick, ref, shallowRef, useId, useSlots, watch, watchEffect } from "vue";
 import {
     controlOf,
     unreadInput,
+    clearUnread,
     isPromise,
     settleOutcome,
     itemsOf,
     chosenOptions,
     valueOf,
     valueText,
+    isInputKind,
     type RecordDraft,
     type RecordDraftResult,
     type RecordDraftSnapshot,
@@ -173,6 +175,13 @@ const working = computed(() => props.busy || waiting.value === props.draft);
 watchEffect(() => {
     pending.value = waiting.value === props.draft;
 });
+
+// After a cancel, a reset or a new draft, text the browser could not read (half a number) goes too.
+watch(
+    () => snap.value.start,
+    () => clearUnread(form.value, props.draft, idOf),
+    { flush: "post" },
+);
 
 // The outcome goes to the draft that was confirmed, even if another has replaced it since.
 function settle(confirmed: RecordDraft<K>, outcome: RecordEditorOutcome<K> | void) {
@@ -395,6 +404,27 @@ const valueOfEvent = (event: Event) =>
                     </template>
                     <template v-else>
                         <label
+                            v-if="field.kind === 'checkbox'"
+                            class="record-editor-option"
+                        >
+                            <input
+                                type="checkbox"
+                                :id="idOf(field.key)"
+                                :checked="snap.draft[field.key] === 'true'"
+                                :aria-describedby="describedBy(field)"
+                                :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                                v-bind="field.attributes"
+                                @change="
+                                    draft.change(
+                                        field.key,
+                                        ($event.target as HTMLInputElement).checked ? 'true' : '',
+                                    )
+                                "
+                            />
+                            {{ field.label }}
+                        </label>
+                        <label
+                            v-else
                             class="field-label record-editor-label"
                             :for="idOf(field.key)"
                             >{{ field.label }}</label
@@ -414,9 +444,10 @@ const valueOfEvent = (event: Event) =>
                             {{ snap.errors[field.key] }}
                         </p>
                         <input
-                            v-if="field.kind === 'text' || field.kind === 'date'"
+                            v-if="isInputKind(field.kind)"
                             class="record-editor-input"
                             :type="field.kind"
+                            :step="field.kind === 'number' ? 'any' : undefined"
                             :id="idOf(field.key)"
                             :value="snap.draft[field.key]"
                             :aria-describedby="describedBy(field)"

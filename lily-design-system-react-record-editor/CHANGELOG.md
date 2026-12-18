@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** field kinds `number`, `time`, `email`, `url`, `tel` and `checkbox`, and `toValues` and `toRecord` to give a draft your own values (0, false, null) and get them back (tasks.md P86-T6).
+- **Fixed:** cancel, reset and a new draft clear a native date the browser could not read yet.
 - **Added:** `draft.relabel(fields, { validate })` changes the language of an open form: the same fields in other words, with everything typed kept and the errors on show put in the new words (tasks.md P86-T6).
 - **Added:** `onConfirm` may return a promise. The editor is busy until it settles, so a second press or Enter does not save twice, and `onPendingChange` tells the dialog around it. It may give `{ saved, errors, formErrors }`: what was saved is no longer a change, and what was refused is shown and focused (tasks.md P86-T6). If you already pass an `async` handler, the editor is now busy while it runs.
 - **Fixed:** `cancel`, `reset` and a new draft clear text that a `custom` or `list` field holds but its value does not, such as a date half typed. Those fields are drawn again, so state of their own (an open panel) starts over too.

@@ -3,7 +3,7 @@
     import RecordEditorDialog from "../RecordEditorDialog.svelte";
     import { createRecordDraft, required, type RecordDraft } from "../record-draft.js";
 
-    type Key = "title" | "status" | "when";
+    type Key = "title" | "status" | "when" | "dose" | "agree";
     // Not reactive state: only the editor's re-read on focus can bring a new value to the control.
     let today = "2026-12-14";
     const fields = [
@@ -19,7 +19,15 @@
             kind: "date" as const,
             label: "When",
             attributes: { max: () => today },
+            badInputMessage: "Enter a real date",
         },
+        {
+            key: "dose" as const,
+            kind: "number" as const,
+            label: "Dose",
+            badInputMessage: "Enter a number",
+        },
+        { key: "agree" as const, kind: "checkbox" as const, label: "Agreed" },
     ];
 
     let open = $state(false);
@@ -111,6 +119,11 @@
                 id="busy"
                 type="button"
                 onclick={() => (busy = !busy)}>Toggle busy</button
+            >
+            <button
+                id="restart"
+                type="button"
+                onclick={() => draft.cancel()}>Start again</button
             >
             <button
                 id="side"

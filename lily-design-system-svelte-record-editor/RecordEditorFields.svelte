@@ -25,15 +25,17 @@
     //
     // The controls have no `name`, so a native submission does not carry them: the patch comes from the draft.
 
-    import { tick, type Snippet } from "svelte";
+    import { tick, untrack, type Snippet } from "svelte";
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
     import {
         controlOf,
         unreadInput,
+        clearUnread,
         itemsOf,
         chosenOptions,
         valueOf,
         valueText,
+        isInputKind,
         resolveAttributes,
         type RecordDraft,
         type RecordDraftResult,
@@ -99,6 +101,13 @@
     const snap: RecordDraftSnapshot<K> = $derived.by(() => {
         void version;
         return draft.snapshot();
+    });
+
+    // After a cancel, a reset or a new draft, text the browser could not read goes too.
+    const start = $derived(snap.start);
+    $effect(() => {
+        void start;
+        untrack(() => clearUnread(root, draft, idOf));
     });
 
     // This instance's fields, whether or not visibleWhen shows them now.
@@ -383,10 +392,27 @@
                 {/key}
                 {@render adjacent?.(customField(field))}
             {:else}
-                <label
-                    class="field-label record-editor-label"
-                    for={id}>{field.label}</label
-                >
+                {#if field.kind === "checkbox"}
+                    <label class="record-editor-option">
+                        <input
+                            type="checkbox"
+                            {id}
+                            checked={value === "true"}
+                            aria-describedby={describedBy(field)}
+                            aria-invalid={error ? "true" : undefined}
+                            onchange={(event) =>
+                                draft.change(field.key, event.currentTarget.checked ? "true" : "")}
+                            onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                            {...resolveAttributes(field.attributes)}
+                        />
+                        {field.label}
+                    </label>
+                {:else}
+                    <label
+                        class="field-label record-editor-label"
+                        for={id}>{field.label}</label
+                    >
+                {/if}
                 {#if field.hint}<p
                         class="field-description record-editor-hint"
                         id={`${id}-hint`}
@@ -408,10 +434,11 @@
     {/if}
 {/snippet}
 {#snippet control(field: RecordField<K>, id: string, value: string, error: string | undefined)}
-    {#if field.kind === "text"}
+    {#if isInputKind(field.kind)}
         <input
             class="record-editor-input"
-            type="text"
+            type={field.kind}
+            step={field.kind === "number" ? "any" : undefined}
             {id}
             {value}
             aria-describedby={describedBy(field)}
@@ -430,18 +457,6 @@
             oninput={(event) => draft.change(field.key, event.currentTarget.value)}
             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
             {...resolveAttributes(field.attributes)}></textarea>
-    {:else if field.kind === "date"}
-        <input
-            class="record-editor-input"
-            type="date"
-            {id}
-            {value}
-            aria-describedby={describedBy(field)}
-            aria-invalid={error ? "true" : undefined}
-            oninput={(event) => draft.change(field.key, event.currentTarget.value)}
-            onfocus={(event) => refreshAttributes(event.currentTarget, field)}
-            {...resolveAttributes(field.attributes)}
-        />
     {:else if field.kind === "choice"}
         <select
             class="record-editor-select"
