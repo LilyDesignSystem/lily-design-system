@@ -102,5 +102,9 @@
       <li><code>children</code>: slot (required) -- the toast message content</li>
       <li><code>...restProps</code>: spread onto the <code>&lt;div&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html">Toast: a confirmation that goes by itself, and a warning that stays</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

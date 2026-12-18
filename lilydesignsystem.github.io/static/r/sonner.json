@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/sonner/",
   "markdown": "https://lilydesignsystem.com/components/sonner.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sonner/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sonner/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Toast: a confirmation that goes by itself, and a warning that stays",
+      "path": "recipes/toast/dismissible-with-a-timer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html"
+    }
+  ]
 }

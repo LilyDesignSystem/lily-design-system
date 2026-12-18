@@ -117,6 +117,11 @@
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"
+    },
+    {
+      "title": "Toast: a confirmation that goes by itself, and a warning that stays",
+      "path": "recipes/toast/dismissible-with-a-timer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html"
     }
   ]
 }

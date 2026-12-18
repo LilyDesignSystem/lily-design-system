@@ -49,5 +49,12 @@
     "decision": "native",
     "uses": "div role=\"tooltip\" popover=\"manual\" shown from the visible state",
     "could_use": "CSS anchor positioning (consumer sets position-anchor); popover=\"hint\" and interestfor later"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Rail nav: icon labels in a sidebar that scrolls",
+      "path": "recipes/rail-nav/scrolling-sidebar.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/rail-nav/scrolling-sidebar.html"
+    }
+  ]
 }

@@ -105,5 +105,9 @@
       <li>Closing (fixed): Escape, or the pointer and focus leaving, hides a revealed label</li>
       <li>Delay: a revealed label shows at once and hides 100 ms after the pointer leaves; both are fixed</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/rail-nav/scrolling-sidebar.html">Rail nav: icon labels in a sidebar that scrolls</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

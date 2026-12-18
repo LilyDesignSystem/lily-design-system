@@ -81,6 +81,7 @@ The consumer provides all CSS styling. Hooks: `.rail-nav[data-state]`, `.rail-na
 
 ## Known limitations
 
+- With more links than fit, the consumer's CSS makes the rail scroll: `recipes/rail-nav/scrolling-sidebar.html`.
 - Not yet checked with a screen reader.
 - Without script the rail stays as rendered: the links work, the fold button does nothing.
 - On a touch screen a compact rail reveals no label; offer the expanded rail or a drawer there.

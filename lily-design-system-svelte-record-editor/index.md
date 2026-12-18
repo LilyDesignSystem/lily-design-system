@@ -278,6 +278,54 @@ Methods: `confirm()`, `reject(errors, formErrors?)`, `badInput()`, `focusField(k
 - An error of the form as a whole has no field here: show the result's `formErrors` in your own form, and focus it.
 - A field that none of them draws is still validated, so its error would be seen by nobody: draw them all.
 
+## In a dialog of your own
+
+`RecordEditorDialog` is a convenience. `RecordEditor` works as well in the dialog your app already has, such as the `Dialog` of
+`@lilydesignsystem/svelte-headless`:
+
+```svelte
+<script>
+  let open = $state(false);
+  let pending = $state(false);
+  let draft = $state();
+
+  function edit() {
+    draft = createRecordDraft(fields, record); // a fresh draft on each opening
+    open = true;
+  }
+
+  async function save({ patch }) {
+    const formErrors = await send(patch); // your words, if it could not be saved
+    if (formErrors) return { formErrors };
+    open = false;
+  }
+</script>
+
+<Dialog
+  bind:open
+  dismissible={!pending}
+  aria-labelledby="edit-heading"
+>
+  <h2 id="edit-heading">Edit contact details</h2>
+  <RecordEditor
+    {draft}
+    label="Contact details"
+    confirmLabel="Save"
+    cancelLabel="Cancel"
+    onconfirm={save}
+    oncancel={() => (open = false)}
+    bind:pending
+  />
+</Dialog>
+```
+
+- **Closing is the dialog's job.** The editor handles no Escape. Close on `oncancel`, and hold the dialog open while `pending`,
+  or an Escape hides a save that may still fail.
+- **Focus.** The dialog must move focus to the first field on opening and give it back to the opener on closing. `Dialog` does.
+- **Warnings go inside the dialog, or in a modal of their own.** A modal is drawn above the whole page, and the page behind it
+  cannot be used. A message your app puts at the end of `<body>`, as many toast and portal libraries do, is under the dialog
+  whatever its `z-index`. For a failed save, return `formErrors`: the editor shows them in the form and moves focus there.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated

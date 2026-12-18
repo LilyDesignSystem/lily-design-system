@@ -102,5 +102,9 @@
       <li><code>id</code>: string (default: undefined) -- optional id for linking to a trigger element via <code>aria-describedby</code></li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the tooltip div</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/rail-nav/scrolling-sidebar.html">Rail nav: icon labels in a sidebar that scrolls</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

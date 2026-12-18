@@ -199,6 +199,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html"
     },
     {
+      "title": "Toast: a confirmation that goes by itself, and a warning that stays",
+      "path": "recipes/toast/dismissible-with-a-timer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html"
+    },
+    {
       "title": "Tool call: ask before acting",
       "path": "recipes/tool-call/permission-request.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"

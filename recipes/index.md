@@ -77,6 +77,8 @@ tags: [form, required]
 | [drawer/scroll-lock](drawer/scroll-lock.html)                                         | Two CSS rules that stop the page behind a modal from scrolling, with no sideways jump                  |
 | [alert/error-with-retry](alert/error-with-retry.html)                                 | A page error with an icon, a heading, Try again and a dismiss button, laid out by the themes           |
 | [alert/inline-message](alert/inline-message.html)                                     | A short inline message with no actions, which leave no gap                                             |
+| [toast/dismissible-with-a-timer](toast/dismissible-with-a-timer.html)                 | A confirmation that goes by itself, held while it is being read, and a warning that stays              |
+| [rail-nav/scrolling-sidebar](rail-nav/scrolling-sidebar.html)                         | A folded rail that scrolls: each label beside its icon, never cut off, in its own language             |
 | [checkbox-input/sizes](checkbox-input/sizes.html)                                     | The theme's checkbox, a 24px one in a dense table and a 40px roomy form choice                         |
 | [flex-stack/stack-cluster-inset](flex-stack/stack-cluster-inset.html)                 | Named theme gaps: a tight field stack, actions that wrap in order, an inset panel                      |
 | [flex-stack/on-a-list-or-form](flex-stack/on-a-list-or-form.html)                     | The same classes on a form and a list, with no wrapper                                                 |

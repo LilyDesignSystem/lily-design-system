@@ -3469,6 +3469,88 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="rail-nav-scrolling-sidebar">
+        <h2 id="rail-nav-scrolling-sidebar">Rail nav: icon labels in a sidebar that scrolls</h2>
+        <p>Uses <a href="/components/rail-nav/">rail-nav</a>, <a href="/components/rail-link/">rail-link</a>, <a href="/components/tooltip/">tooltip</a>. Tags: navigation, sidebar, tooltip, scroll, language. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/rail-nav/scrolling-sidebar.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RailNav</code>, <code>RailLink</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Rail navigation</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/rail-scrolling-sidebar.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/rail-scrolling-sidebar.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Rail nav: icon labels in a sidebar that scrolls markup"><code>&lt;!-- A folded navigation rail with more links than fit (tasks.md P85-T12). A folded link shows its icon only; its name
+     appears beside it on hover and on keyboard focus. Write no tooltip code of your own: RailLink brings the label, and it
+     is drawn in the browser&#x27;s top layer, so the scrolling sidebar cannot cut it off.
+
+     /* Stylesheet */
+     .rail-nav &#123; box-sizing: border-box; max-block-size: 100dvb; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 0.5rem; &#125;
+     /* End of stylesheet */
+
+     - The pointer can cross from the icon onto the label, which stays open (WCAG 1.4.13). Escape hides it and leaves focus
+       where it was.
+     - A link in another language: put lang on the list item, not on the link. The label sits beside the link, not inside it,
+       so a lang on the link alone does not reach it, and the label could be drawn with the wrong letter shapes.
+     - Do not add a title attribute: the browser would show a second label.
+
+     Host provides: the icons, the links and whether the rail is folded. --&gt;
+&lt;nav
+  class=&quot;rail-nav&quot;
+  aria-label=&quot;Main&quot;
+  data-state=&quot;compact&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;a
+        class=&quot;rail-link&quot;
+        href=&quot;/roadmaps&quot;
+        aria-current=&quot;page&quot;
+      &gt;
+        &lt;span
+          class=&quot;rail-link-icon&quot;
+          aria-hidden=&quot;true&quot;
+          &gt;R&lt;/span
+        &gt;
+        &lt;span class=&quot;rail-link-label&quot;&gt;Roadmaps&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div
+        class=&quot;tooltip rail-link-tooltip&quot;
+        popover=&quot;manual&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        Roadmaps
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li lang=&quot;cy&quot;&gt;
+      &lt;a
+        class=&quot;rail-link&quot;
+        href=&quot;/cymraeg&quot;
+      &gt;
+        &lt;span
+          class=&quot;rail-link-icon&quot;
+          aria-hidden=&quot;true&quot;
+          &gt;G&lt;/span
+        &gt;
+        &lt;span class=&quot;rail-link-label&quot;&gt;Gwasanaethau canser&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div
+        class=&quot;tooltip rail-link-tooltip&quot;
+        popover=&quot;manual&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        Gwasanaethau canser
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;!-- More links. --&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="screen-reader-span-speech-separators">
         <h2 id="screen-reader-span-speech-separators">Screen reader span: speech separators</h2>
         <p>Uses <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: accessibility, screen-reader, internationalization, link, heading. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/screen-reader-span/speech-separators.html">Source</a>.</p>
@@ -4358,6 +4440,115 @@ From GP practices&lt;/textarea
     &lt;/li&gt;
   &lt;/ul&gt;
   &lt;p role=&quot;status&quot;&gt;This detail cannot be indented: there is no detail above it at its level to go under.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="toast-dismissible-with-a-timer">
+        <h2 id="toast-dismissible-with-a-timer">Toast: a confirmation that goes by itself, and a warning that stays</h2>
+        <p>Uses <a href="/components/toast/">toast</a>, <a href="/components/sonner/">sonner</a>, <a href="/components/button/">button</a>, <a href="/components/hint/">hint</a>. Tags: toast, timer, dismiss, live-region, feedback. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Toast</code>, <code>Sonner</code>, <code>Button</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/dismissible-with-a-timer.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/dismissible-with-a-timer.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Toast: a confirmation that goes by itself, and a warning that stays markup"><code>&lt;!-- Feedback after an action (tasks.md P85-T12). Lily&#x27;s Toast has no timer on purpose: a message that goes before it is
+     read fails WCAG 2.2.1. Only use one where losing the message loses nothing:
+
+     - A confirmation may go by itself, if the page also shows the result for good, as &quot;Last saved at 14:32&quot; does here. That
+       line is plain text, not a live region, so it is not read out twice.
+     - A warning or an error never goes by itself. Give it no timer.
+     - Offer a setting that keeps every message until it is dismissed. Holding the timer is not enough on its own: a person
+       using a screen reader or a magnifier may be reading with neither the pointer nor the focus on the message.
+
+     The time is held while the pointer is on the message, while focus is inside it, and while the page is in a hidden tab.
+     It then starts again from the beginning. Your own script:
+
+     /* Script */
+     /** Calls dismiss after ms, unless the message is being used. Returns a function that stops the timer. */
+     export function dismissAfter(message, ms, dismiss) &#123;
+       const controller = new AbortController();
+       const &#123; signal &#125; = controller;
+       let timer;
+       let hovered = message.matches(&quot;:hover&quot;);
+       const update = () =&gt; &#123;
+         clearTimeout(timer);
+         if (hovered || message.contains(document.activeElement) || document.hidden) return;
+         timer = setTimeout(dismiss, ms);
+       &#125;;
+       const hover = (value) =&gt; () =&gt; &#123;
+         hovered = value;
+         update();
+       &#125;;
+       message.addEventListener(&quot;pointerenter&quot;, hover(true), &#123; signal &#125;);
+       message.addEventListener(&quot;pointerleave&quot;, hover(false), &#123; signal &#125;);
+       message.addEventListener(&quot;focusin&quot;, update, &#123; signal &#125;);
+       message.addEventListener(&quot;focusout&quot;, update, &#123; signal &#125;);
+       document.addEventListener(&quot;visibilitychange&quot;, update, &#123; signal &#125;);
+       update();
+       return () =&gt; &#123;
+         clearTimeout(timer);
+         controller.abort();
+       &#125;;
+     &#125;
+     /* End of script */
+
+     In Svelte, an attachment starts it with the message and stops it when the message leaves:
+
+     &lt;Toast &#123;@attach (node) =&gt; (ms ? dismissAfter(node, ms, remove) : undefined)&#125;&gt;…&lt;/Toast&gt;
+
+     The sonner is the live region. Keep it on the page while it is empty, because a region added together with its first
+     message is often not read out. The toasts inside it have no role or aria-live of their own, so each is read once
+     (Svelte: role=&#123;undefined&#125; live=&#123;null&#125;). The themes draw a sonner as a box; this makes it a plain stack:
+
+     /* Stylesheet */
+     .sonner &#123; flex-direction: column; align-items: stretch; padding: 0; border: 0; background: none; box-shadow: none; &#125;
+     .toast &#123; justify-content: space-between; &#125;
+     .toast &gt; p &#123; margin: 0; &#125;
+     /* End of stylesheet */
+
+     &quot;Dismiss&quot; is described by its message, so two of them can be told apart. A message dismissed from inside takes focus with
+     it: move focus to the next message&#x27;s button, or the one before it, or the control that caused the message. --&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Save
+&lt;/button&gt;
+&lt;p class=&quot;hint&quot;&gt;Last saved at &lt;time datetime=&quot;14:32&quot;&gt;14:32&lt;/time&gt;&lt;/p&gt;
+
+&lt;div
+  class=&quot;sonner&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Messages&quot;
+  aria-live=&quot;polite&quot;
+&gt;
+  &lt;div class=&quot;toast&quot;&gt;
+    &lt;p id=&quot;message-1&quot;&gt;Your changes are saved.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      aria-describedby=&quot;message-1&quot;
+    &gt;
+      Dismiss
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;toast&quot;&gt;
+    &lt;p id=&quot;message-2&quot;&gt;Two people could not be told. Try again later.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      aria-describedby=&quot;message-2&quot;
+    &gt;
+      Dismiss
+    &lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 </code></pre>
     </article>

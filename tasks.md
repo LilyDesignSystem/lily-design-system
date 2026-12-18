@@ -4218,6 +4218,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
       editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
       tooltips in a scrolling sidebar.
+      Done 2026-12-18 in Svelte and HTML: `toast/dismissible-with-a-timer`, `rail-nav/scrolling-sidebar`, and "In a dialog of
+      your own" in the Svelte record editor's docs, each with a browser test. Earlier recipes cover joined buttons
+      (`button-group/joined-pressed-buttons`), card-list loading (`skeleton/loading-list`) and directory rows
+      (`table/narrow-cards`, `expander/expandable-rows`). Left: a row kept expanded while the table becomes cards, and the
+      record editor section in the other five packages.
 - [x] P85-T14 Accept part of a saved draft [39] (2026-12-15): `draft.accept(values)` moves the baseline and opening value
       of the given fields and clears their errors; a retry after one addition saved and one removal failed sends only
       the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.
@@ -4254,6 +4259,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Done 2026-12-18: Vue, Angular, Web Components and Blazor had it, when the form is written before the confirmation; fixed in
       each `modal-stack` (`returnPoint`), with a test in both orders that fails on the old code. React (tested in Chromium, Firefox
       and WebKit) and Solid (jsdom) never had it: their dialogs have left the page before focus is given back. Swift and Kotlin: not checked.
+- [ ] P85-T35 A WebKit browser test hung in CI once: run 50391209108 (2026-12-18) stopped reporting after every file but
+      `timeout-dialog-escape.browser.ts` in WebKit had finished, and the Svelte job was cancelled at its 25 minutes. Not
+      reproduced: 25 runs of that file in WebKit on macOS passed. If it happens again, make the browser step end sooner and
+      name the file that never finished.
 - [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite

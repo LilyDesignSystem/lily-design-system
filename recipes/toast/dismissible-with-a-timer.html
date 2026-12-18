@@ -1,0 +1,103 @@
+---
+title: "Toast: a confirmation that goes by itself, and a warning that stays"
+components: [toast, sonner, button, hint]
+tags: [toast, timer, dismiss, live-region, feedback]
+built-against: ["@lilydesignsystem/svelte-headless@0.23.0", "@lilydesignsystem/themes@0.16.0"]
+imports: [Toast, Sonner, Button, Hint]
+theme-groups: ["Button variants"]
+keyboard-tests:
+  [lily-design-system-svelte-headless/browser-tests/dismissible-with-a-timer.browser.ts]
+---
+
+<!-- Feedback after an action (tasks.md P85-T12). Lily's Toast has no timer on purpose: a message that goes before it is
+     read fails WCAG 2.2.1. Only use one where losing the message loses nothing:
+
+     - A confirmation may go by itself, if the page also shows the result for good, as "Last saved at 14:32" does here. That
+       line is plain text, not a live region, so it is not read out twice.
+     - A warning or an error never goes by itself. Give it no timer.
+     - Offer a setting that keeps every message until it is dismissed. Holding the timer is not enough on its own: a person
+       using a screen reader or a magnifier may be reading with neither the pointer nor the focus on the message.
+
+     The time is held while the pointer is on the message, while focus is inside it, and while the page is in a hidden tab.
+     It then starts again from the beginning. Your own script:
+
+     /* Script */
+     /** Calls dismiss after ms, unless the message is being used. Returns a function that stops the timer. */
+     export function dismissAfter(message, ms, dismiss) {
+       const controller = new AbortController();
+       const { signal } = controller;
+       let timer;
+       let hovered = message.matches(":hover");
+       const update = () => {
+         clearTimeout(timer);
+         if (hovered || message.contains(document.activeElement) || document.hidden) return;
+         timer = setTimeout(dismiss, ms);
+       };
+       const hover = (value) => () => {
+         hovered = value;
+         update();
+       };
+       message.addEventListener("pointerenter", hover(true), { signal });
+       message.addEventListener("pointerleave", hover(false), { signal });
+       message.addEventListener("focusin", update, { signal });
+       message.addEventListener("focusout", update, { signal });
+       document.addEventListener("visibilitychange", update, { signal });
+       update();
+       return () => {
+         clearTimeout(timer);
+         controller.abort();
+       };
+     }
+     /* End of script */
+
+     In Svelte, an attachment starts it with the message and stops it when the message leaves:
+
+     <Toast {@attach (node) => (ms ? dismissAfter(node, ms, remove) : undefined)}>…</Toast>
+
+     The sonner is the live region. Keep it on the page while it is empty, because a region added together with its first
+     message is often not read out. The toasts inside it have no role or aria-live of their own, so each is read once
+     (Svelte: role={undefined} live={null}). The themes draw a sonner as a box; this makes it a plain stack:
+
+     /* Stylesheet */
+     .sonner { flex-direction: column; align-items: stretch; padding: 0; border: 0; background: none; box-shadow: none; }
+     .toast { justify-content: space-between; }
+     .toast > p { margin: 0; }
+     /* End of stylesheet */
+
+     "Dismiss" is described by its message, so two of them can be told apart. A message dismissed from inside takes focus with
+     it: move focus to the next message's button, or the one before it, or the control that caused the message. -->
+<button
+  class="button"
+  type="button"
+>
+  Save
+</button>
+<p class="hint">Last saved at <time datetime="14:32">14:32</time></p>
+
+<div
+  class="sonner"
+  role="region"
+  aria-label="Messages"
+  aria-live="polite"
+>
+  <div class="toast">
+    <p id="message-1">Your changes are saved.</p>
+    <button
+      class="button"
+      type="button"
+      aria-describedby="message-1"
+    >
+      Dismiss
+    </button>
+  </div>
+  <div class="toast">
+    <p id="message-2">Two people could not be told. Try again later.</p>
+    <button
+      class="button"
+      type="button"
+      aria-describedby="message-2"
+    >
+      Dismiss
+    </button>
+  </div>
+</div>
