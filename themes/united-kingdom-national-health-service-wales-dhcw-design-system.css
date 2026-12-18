@@ -698,8 +698,8 @@
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
        the control reads as inactive without losing its layout footprint. */
-    :where(:is([class$="-input"], [class*="-input "]), .input):disabled,
-    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-disabled="true"] {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .select):disabled,
+    :where(:is([class$="-input"], [class*="-input "]), .input, .select)[aria-disabled="true"] {
         color: var(--lily-text-muted);
         background-color: var(--lily-surface-alt);
         cursor: not-allowed;
@@ -710,8 +710,8 @@
        state that matches only after the user has interacted, so a required
        field is not styled invalid on load. Pairing a colour change with the
        ARIA state keeps WCAG 1.4.1 (no colour-only meaning) honest. */
-    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-invalid="true"],
-    :where(:is([class$="-input"], [class*="-input "]), .input):user-invalid {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .select)[aria-invalid="true"],
+    :where(:is([class$="-input"], [class*="-input "]), .input, .select):user-invalid {
         border-color: var(--color-error);
     }
 
@@ -3841,6 +3841,60 @@
     :where(.record-editor-field[data-invalid]) {
         border-inline-start: 0.25rem solid var(--color-error);
         padding-inline-start: var(--lily-space-sm);
+    }
+    /* The editor's select and textarea take this theme's own select and text area look. Their class does not end in
+       `-input`, so the input rules miss them, and they drew as the browser's 13px controls beside styled ones. */
+    :where(.record-editor-textarea) {
+        appearance: none;
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+        font-family: var(--lily-font-body);
+        color: var(--lily-text);
+        background-color: var(--lily-surface);
+        border: var(--border) solid var(--lily-border-strong);
+        border-radius: var(--lily-radius-md);
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+        min-height: 6rem;
+        line-height: 1.5;
+        resize: vertical;
+    }
+    :where(.record-editor-select) {
+        min-height: 2.5rem;
+        padding: 0.5rem 2rem 0.5rem 0.75rem;
+        font: inherit;
+        background-color: var(--lily-surface);
+        color: var(--lily-text);
+        border: var(--border) solid var(--lily-border-strong);
+        border-radius: var(--lily-radius-md);
+        appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, var(--lily-text) 50%), linear-gradient(135deg, var(--lily-text) 50%, transparent 50%);
+        background-position: calc(100% - 1.1rem) 1.1rem, calc(100% - 0.7rem) 1.1rem;
+        background-size: 0.4rem 0.4rem;
+        background-repeat: no-repeat;
+    }
+    @media (hover: hover) {
+        :where(.record-editor-select, .record-editor-textarea):hover:not(:disabled):not([aria-disabled="true"]) {
+            border-color: var(--color-primary);
+        }
+    }
+    :where(.record-editor-select, .record-editor-textarea):disabled,
+    :where(.record-editor-select, .record-editor-textarea)[aria-disabled="true"] {
+        color: var(--lily-text-muted);
+        background-color: var(--lily-surface-alt);
+        cursor: not-allowed;
+    }
+    :where(.record-editor-select, .record-editor-textarea)[aria-invalid="true"],
+    :where(.record-editor-select, .record-editor-textarea):user-invalid {
+        border-color: var(--color-error);
+    }
+    :where(.record-editor-select, .record-editor-textarea):focus-visible {
+        outline: 3px solid var(--lily-focus-ring);
+        outline-offset: 0;
+        box-shadow: inset 0 0 0 2px var(--lily-focus-ring-inner);
+    }
+    :where(.record-editor-textarea)::placeholder {
+        color: var(--lily-text-muted);
+        opacity: 1;
     }
     :where(.record-editor-input, .record-editor-textarea, .record-editor-select) {
         box-sizing: border-box;

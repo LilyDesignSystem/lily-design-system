@@ -7,6 +7,9 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks, the Roadmaps tracker):** the record editor's `select` and `textarea` (`.record-editor-select`, `.record-editor-textarea`) take each theme's own select and text area look in all 74 themes, with its hover, disabled, invalid and focus states. They had drawn as the browser's own controls: 13px text, a 24px select, no theme surface. The rules are in the `record-editor` entry (P96-T69).
+- **Fixed (looks):** a disabled or invalid `.select` looks it, as a text input does: the muted surface, or the error border (P96-T69).
+
 ## 0.16.0 — 2026-12-18
 
 - **Changed (looks, forced colours only):** the shared "Forced colours" section outlines status chips (`status-tag`, `badge`, `flair`, `tag`, `ai-label`, `red-amber-green-view`) and draws a `status-light`'s dot in the text colour. With colours forced, their fills had become the page colour, so the dot vanished and the chips lost their shape. Tested in Chromium, Firefox and WebKit (tasks.md P96-T56).

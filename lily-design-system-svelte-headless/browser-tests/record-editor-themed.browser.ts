@@ -107,3 +107,50 @@ test.each(names)(
         dialog.close();
     },
 );
+
+// The select and the textarea have no `-input` class, so they once drew as the browser's own 13px controls.
+test.each(names)(
+    "%s: the select and the textarea match the theme's select and text input",
+    async (path) => {
+        await page.viewport(800, 700);
+        load(path);
+        document.body.innerHTML = `<form class="record-editor">
+            <input class="text-input" id="input">
+            <select class="select" id="select"><option>Un</option></select>
+            <input class="record-editor-input" id="re-input">
+            <select class="record-editor-select" id="re-select"><option>Un</option></select>
+            <textarea class="record-editor-textarea" id="re-textarea"></textarea></form>`;
+        const el = (id: string) => document.getElementById(id)!;
+        const look = (id: string) => {
+            const s = getComputedStyle(el(id));
+            return [
+                s.fontSize,
+                s.color,
+                s.backgroundColor,
+                s.borderTopWidth,
+                s.borderTopColor,
+                s.borderTopLeftRadius,
+            ];
+        };
+        expect(look("re-select")).toEqual(look("select"));
+        expect(look("re-textarea")).toEqual(look("input"));
+        expect(look("re-input")).toEqual(look("input"));
+        const height = (id: string) => el(id).getBoundingClientRect().height;
+        expect(Math.abs(height("re-select") - height("select"))).toBeLessThanOrEqual(1);
+        // The practitioner themes are dense by design; no theme goes below 24px (WCAG 2.5.8).
+        expect(height("re-select")).toBeGreaterThanOrEqual(24);
+        // An invalid or disabled one looks it, as the text input does (a plain select too).
+        for (const id of ["re-select", "re-textarea", "select", "input"]) {
+            el(id).style.transition = "none";
+            el(id).setAttribute("aria-invalid", "true");
+        }
+        const invalid = getComputedStyle(el("input")).borderTopColor;
+        for (const id of ["re-select", "re-textarea", "select"])
+            expect(getComputedStyle(el(id)).borderTopColor, id).toBe(invalid);
+        for (const id of ["re-select", "re-textarea", "select", "input"])
+            (el(id) as HTMLInputElement).disabled = true;
+        const disabled = getComputedStyle(el("input")).backgroundColor;
+        for (const id of ["re-select", "re-textarea", "select"])
+            expect(getComputedStyle(el(id)).backgroundColor, id).toBe(disabled);
+    },
+);
