@@ -1,6 +1,6 @@
 // A session warning dismissed with a real Escape, then shown again (tasks.md P86-T3): the app hears of it, and the
 // browser's late close event from one warning never shuts the next one.
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
@@ -8,13 +8,15 @@ import { userEvent } from "vitest/browser";
 import TimeoutDialog from "../components/TimeoutDialog";
 
 let root: Root | undefined;
-let setOpen: (open: boolean) => void;
-let isOpen = false;
+// The page's state, as the app sees it, and a way to set it.
+const app = { open: false, set: (_open: boolean) => {} };
+const setOpen = (open: boolean) => flushSync(() => app.set(open));
 
 function Page() {
     const [open, set] = useState(false);
-    setOpen = (value) => flushSync(() => set(value));
-    isOpen = open;
+    useLayoutEffect(() => {
+        Object.assign(app, { open, set });
+    }, [open]);
     return (
         <TimeoutDialog
             label="Session about to expire"
@@ -49,7 +51,7 @@ test("Escape is reported, and the next warning opens", async () => {
         setOpen(true);
         await expect.poll(() => warning.matches(":modal")).toBe(true);
         await userEvent.keyboard("{Escape}");
-        await expect.poll(() => isOpen).toBe(false);
+        await expect.poll(() => app.open).toBe(false);
         expect(warning.open).toBe(false);
     }
 });
@@ -62,6 +64,6 @@ test("a warning shown again at once stays, whatever the last one's close event d
     await expect.poll(() => warning.open).toBe(false);
     setOpen(true);
     await settled();
-    expect(isOpen).toBe(true);
+    expect(app.open).toBe(true);
     expect(warning.matches(":modal")).toBe(true);
 });
