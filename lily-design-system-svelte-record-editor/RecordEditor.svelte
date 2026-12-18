@@ -167,19 +167,19 @@
                 key: field.key,
                 label: field.label,
                 message: snap.errors[field.key] as string,
-                id: idOf(field.key),
+                id: fieldId(field.key),
             })),
     );
     let summary: HTMLElement | undefined = $state();
 
-    /** Moves focus to a field's control (the first checkbox of a set), opening its section if it is closed. */
+    /** Moves focus to a field's control (the first of several), opening its section if it is closed. */
     export async function focusField(key: K) {
         await fields?.focusField(key);
     }
 
-    /** The DOM id of a field's control (the first checkbox of a set), for a link from an error summary. */
+    /** The DOM id of a field's control (the first of several), for a link from an error summary. */
     export function fieldId(key: K): string {
-        return idOf(key);
+        return fields?.fieldId(key) ?? idOf(key);
     }
 
     // After errors appear: the summary when there is one (the consumer's, or an error of the form as a whole), else the
@@ -214,7 +214,7 @@
         if (result.kind === "invalid") {
             void focusErrors(result.first);
             const fieldIds = Object.fromEntries(
-                Object.keys(result.errors).map((key) => [key, idOf(key)]),
+                Object.keys(result.errors).map((key) => [key, fieldId(key as K)]),
             ) as Partial<Record<K, string>>;
             oninvalid?.({ ...result, fieldIds, ...(intent === undefined ? {} : { intent }) });
         } else {

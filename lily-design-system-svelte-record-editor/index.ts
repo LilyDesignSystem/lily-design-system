@@ -8,6 +8,7 @@ export {
     maxLength,
     maxItemCodePoints,
     notAfterToday,
+    realDate,
     localToday,
     itemsOf,
     valueOf,

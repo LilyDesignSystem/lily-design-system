@@ -101,7 +101,10 @@ export interface RecordField<K extends string> {
     trim?: boolean;
     /** Checked in order on confirm; the first message wins. */
     validate?: Validator<K> | readonly Validator<K>[];
-    /** The message when the browser reports input it cannot read (an incomplete date). */
+    /**
+     * The message when the browser reports input it cannot read (an incomplete date), or when a `custom` field's value is
+     * blank while one of its text boxes is not (a date in three parts with the month missing).
+     */
     badInputMessage?: string;
     /** Replaces the kind's equality. */
     equals?: (a: string, b: string) => boolean;
@@ -693,6 +696,69 @@ export function notAfterToday<K extends string>(
 ): Validator<K> {
     return (value, { changed }) =>
         changed && value !== "" && value > today() ? message : undefined;
+}
+
+/**
+ * A date that is in the calendar: YYYY-MM-DD, or YYYY-MM or YYYY for a partial date. For a date typed in parts, where
+ * 31 February can be entered. A year before 1000 fails, since "26" typed for the year gives 0026. A blank passes.
+ */
+export function realDate<K extends string>(message: string): Validator<K> {
+    return (value) => {
+        if (value === "") return undefined;
+        const [, year, month = "01", day = "01"] =
+            /^([1-9]\d{3})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(value) ?? [];
+        if (year === undefined) return message;
+        // Out-of-range parts roll over (31 February is 3 March), so the date read back is not the one given.
+        const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+        return date.toISOString().startsWith(`${year}-${month}-${day}`) ? undefined : message;
+    };
+}
+
+const usable = ":not(:disabled, [type=hidden])";
+
+/**
+ * The control to focus for a field: the one with the field's id, else the first usable one the field holds, as in a
+ * `custom` field of several boxes (a date in three parts).
+ */
+export function controlOf(
+    root: ParentNode | null | undefined,
+    key: string,
+    id: string,
+): HTMLElement | null {
+    return (
+        root?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) ??
+        root?.querySelector<HTMLElement>(
+            `[data-key="${CSS.escape(key)}"] :is(input, select, textarea, button)${usable}`,
+        ) ??
+        null
+    );
+}
+
+/**
+ * The fields holding something typed that their value does not have, for `draft.confirm({ badInput })`: a `date` the browser
+ * cannot read, or a `custom` field with a `badInputMessage` whose value is blank while one of its text boxes is not (a
+ * date with the month missing). Without this it would be saved as a blank.
+ */
+export function unreadInput<K extends string>(
+    root: ParentNode | null | undefined,
+    draft: Pick<RecordDraft<K>, "fields" | "draft">,
+    idOf: (key: K) => string,
+    keys?: readonly K[],
+): K[] {
+    return draft.fields
+        .filter((field) => {
+            if (field.readOnly || (keys && !keys.includes(field.key))) return false;
+            if (field.kind === "date")
+                return root?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`)
+                    ?.validity.badInput;
+            if (field.kind !== "custom" || field.badInputMessage === undefined) return false;
+            if (draft.draft[field.key] !== "") return false;
+            const boxes = root?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+                `[data-key="${CSS.escape(field.key)}"] :is(input:not([type=checkbox], [type=radio], [type=button], [type=submit]), textarea)${usable}`,
+            );
+            return [...(boxes ?? [])].some((box) => box.value !== "");
+        })
+        .map((field) => field.key);
 }
 
 /** The local date as YYYY-MM-DD, for `notAfterToday(localToday, …)`. */

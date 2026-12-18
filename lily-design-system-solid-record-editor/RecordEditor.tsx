@@ -29,6 +29,8 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, flush, omit, Show } from "solid-js";
 import {
+    controlOf,
+    unreadInput,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -41,7 +43,7 @@ import {
 } from "./record-draft";
 
 export interface RecordEditorHandle<K extends string = string> {
-    /** Moves focus to a field's control (the first checkbox of a set). */
+    /** Moves focus to a field's control (the first of several). */
     focusField(key: K): void;
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void;
@@ -130,7 +132,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
     // Apply the pending update first, so a control's new error is in its description when focus reads it.
     function focusField(key: K) {
         flush();
-        form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+        controlOf(form, key, idOf(key))?.focus();
     }
     function focusFirst() {
         const first = props.draft.fields.find(
@@ -157,12 +159,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
 
     function confirm() {
         if (busy()) return;
-        const badInput: K[] = [];
-        for (const field of props.draft.fields) {
-            if (field.kind !== "date" || field.readOnly) continue;
-            const input = form?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`);
-            if (input?.validity.badInput) badInput.push(field.key);
-        }
+        const badInput = unreadInput(form, props.draft, idOf);
         const result = props.draft.confirm({ badInput });
         if (result.kind === "invalid") {
             focusErrors(result.first);

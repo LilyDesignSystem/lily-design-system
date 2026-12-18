@@ -283,13 +283,56 @@ only counts; it never stops typing.
 </RecordEditor>
 ```
 
+## A date in three parts
+
+For a date people know by heart, such as a date of birth, draw a `date-field` as a `custom` field. Its `precision` gives a
+month or a year alone, which `realDate` takes too.
+
+```svelte
+<script>
+  const draft = createRecordDraft(
+    [
+      {
+        key: "born",
+        kind: "custom",
+        ownLabel: true,
+        label: "Date of birth",
+        badInputMessage: "Enter the day, month and year",
+        validate: realDate("Enter a real date"),
+      },
+    ],
+    { born: "1970-01-31" },
+  );
+</script>
+
+{#snippet custom({ id, label, hint, value, change, error })}
+  <DateField
+    {id}
+    {label}
+    description={hint}
+    {error}
+    dayLabel="Day"
+    monthLabel="Month"
+    yearLabel="Year"
+    order="dmy"
+    bind:value={() => value, change}
+  />
+{/snippet}
+```
+
+- The parts have ids of their own, so focus and the error summary's link go to the first box.
+- `date-field` gives a blank value until every part is filled. With a `badInputMessage`, a date half typed is an error;
+  without one, it is saved as no date.
+- After `cancel` or `reset` from blank to blank, a `date-field` keeps half-typed parts: draw it again (a new key) if the form
+  stays open.
+
 ## Validators
 
 `maxLength(limit, message, options)` counts as `measureText` does (grapheme clusters by default; `unit` and `trim` as in `textLength`), the same count a `CharacterCounter` fed by `measureText` shows, so the counter and the error agree. `RecordEditorDialog` renders only while `open`.
 
 `required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
 value over its limit does not block an unrelated edit), `maxItemCodePoints(limit, message)` (each new tag),
-`notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
+`realDate(message)` (in the calendar; whole or partial), `notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
 validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 
 A rule between fields is a record validator, given to `createRecordDraft`. It sees the whole draft and returns messages by

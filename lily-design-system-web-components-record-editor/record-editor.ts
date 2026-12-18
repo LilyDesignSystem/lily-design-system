@@ -31,6 +31,8 @@
  * Unused means free: the element subscribes to its draft only while it is connected.
  */
 import {
+    controlOf,
+    unreadInput,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -132,16 +134,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     confirm(): void {
         const draft = this._draft;
         if (!draft || this.busy) return;
-        const badInput: K[] = [];
-        for (const field of draft.fields) {
-            const control = this.parts.get(field.key)?.control;
-            if (
-                field.kind === "date" &&
-                control instanceof HTMLInputElement &&
-                control.validity.badInput
-            )
-                badInput.push(field.key);
-        }
+        const badInput = unreadInput(this, draft, (key) => this.idOf(key));
         const result = draft.confirm({ badInput });
         // The draft has already told the form, so the error is linked before focus reads it.
         if (result.kind === "invalid") {
@@ -159,9 +152,9 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         this.emit("recordcancel", undefined);
     }
 
-    /** Moves focus to a field's control (the first checkbox of a set). */
+    /** Moves focus to a field's control (the first of several). */
     focusField(key: K): void {
-        this.querySelector<HTMLElement>(`#${CSS.escape(this.idOf(key))}`)?.focus();
+        controlOf(this, key, this.idOf(key))?.focus();
     }
 
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */

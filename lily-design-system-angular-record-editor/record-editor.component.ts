@@ -49,6 +49,8 @@ import {
 import { NgTemplateOutlet } from "@angular/common";
 import { FieldAttributesDirective } from "./field-attributes.directive";
 import {
+    controlOf,
+    unreadInput,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -375,22 +377,22 @@ export class RecordEditor<K extends string = string> implements OnInit {
         return { busy: this.busy(), confirm: () => this.confirm(), cancel: () => this.cancel() };
     }
 
-    /** Moves focus to a field's control (the first checkbox of a set), after the next render. */
+    /** Moves focus to a field's control (the first of several), after the next render. */
     focusField(key: K): void {
-        this.focusOn(`#${CSS.escape(this.idOf(key))}`);
+        this.focusOn((form) => controlOf(form, key, this.idOf(key)));
     }
 
     // After the render, so a control's new error is in its description when focus reads it.
-    private focusOn(selector: string): void {
-        afterNextRender(
-            () => this.form().nativeElement.querySelector<HTMLElement>(selector)?.focus(),
-            { injector: this.injector },
-        );
+    private focusOn(find: (form: HTMLFormElement) => HTMLElement | null): void {
+        afterNextRender(() => find(this.form().nativeElement)?.focus(), {
+            injector: this.injector,
+        });
     }
 
     // After errors appear: an error of the form as a whole, else the first invalid field.
     private focusErrors(first: K | undefined): void {
-        if (this.draft().formErrors.length > 0) this.focusOn(".record-editor-error-summary");
+        if (this.draft().formErrors.length > 0)
+            this.focusOn((form) => form.querySelector<HTMLElement>(".record-editor-error-summary"));
         else if (first !== undefined) this.focusField(first);
     }
 
@@ -417,14 +419,9 @@ export class RecordEditor<K extends string = string> implements OnInit {
 
     confirm(): void {
         if (this.busy()) return;
-        const badInput: K[] = [];
-        for (const field of this.draft().fields) {
-            if (field.kind !== "date" || field.readOnly) continue;
-            const control = this.form().nativeElement.querySelector<HTMLInputElement>(
-                `#${CSS.escape(this.idOf(field.key))}`,
-            );
-            if (control?.validity.badInput) badInput.push(field.key);
-        }
+        const badInput = unreadInput(this.form().nativeElement, this.draft(), (key) =>
+            this.idOf(key),
+        );
         const result = this.draft().confirm({ badInput });
         if (result.kind === "invalid") {
             this.focusErrors(result.first);

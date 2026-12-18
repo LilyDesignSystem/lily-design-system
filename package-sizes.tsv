@@ -24,7 +24,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-motion-picker	16459	65108
 @lilydesignsystem/angular-org-editor	32734	129859
 @lilydesignsystem/angular-picker-bar	16813	89981
-@lilydesignsystem/angular-record-editor	39196	166987
+@lilydesignsystem/angular-record-editor	44484	186933
 @lilydesignsystem/angular-search-picker	14321	57441
 @lilydesignsystem/angular-settings-picker	11263	45216
 @lilydesignsystem/angular-share-picker	19167	73865
@@ -121,7 +121,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-motion-picker	19462	81659
 @lilydesignsystem/solid-org-editor	43191	160166
 @lilydesignsystem/solid-picker-bar	13632	54584
-@lilydesignsystem/solid-record-editor	51256	201531
+@lilydesignsystem/solid-record-editor	59697	230858
 @lilydesignsystem/solid-search-picker	16612	67538
 @lilydesignsystem/solid-settings-picker	13769	59057
 @lilydesignsystem/solid-share-picker	21613	87106
@@ -170,7 +170,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-motion-picker	8471	22228
 @lilydesignsystem/vue-org-editor	15040	47761
 @lilydesignsystem/vue-picker-bar	9168	27187
-@lilydesignsystem/vue-record-editor	18750	60744
+@lilydesignsystem/vue-record-editor	21228	69568
 @lilydesignsystem/vue-search-picker	7871	20640
 @lilydesignsystem/vue-settings-picker	6874	17613
 @lilydesignsystem/vue-share-picker	10076	26322
@@ -194,7 +194,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-motion-picker	11931	38649
 @lilydesignsystem/web-components-org-editor	16724	57381
 @lilydesignsystem/web-components-picker-bar	9921	33474
-@lilydesignsystem/web-components-record-editor	20639	73544
+@lilydesignsystem/web-components-record-editor	23159	83025
 @lilydesignsystem/web-components-search-picker	10372	33939
 @lilydesignsystem/web-components-settings-picker	7932	24628
 @lilydesignsystem/web-components-share-picker	14651	48137

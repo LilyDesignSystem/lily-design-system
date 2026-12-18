@@ -34,6 +34,8 @@
 
 import { computed, nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
 import {
+    controlOf,
+    unreadInput,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -117,10 +119,10 @@ const describedBy = (field: RecordField<K>) =>
 const listed = (field: RecordField<K>, value: string) =>
     value === "" || (field.options ?? []).some((option) => option.value === value);
 
-/** Moves focus to a field's control (the first checkbox of a set), after the next render. */
+/** Moves focus to a field's control (the first of several), after the next render. */
 async function focusField(key: K) {
     await nextTick();
-    form.value?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+    controlOf(form.value, key, idOf(key))?.focus();
 }
 
 /** Moves focus to the first field that is not fixed, as after "Add and start another". */
@@ -156,14 +158,7 @@ defineExpose({ focusField, focusFirst, reject });
 
 function confirm() {
     if (props.busy) return;
-    const badInput: K[] = [];
-    for (const field of props.draft.fields) {
-        if (field.kind !== "date" || field.readOnly) continue;
-        const input = form.value?.querySelector<HTMLInputElement>(
-            `#${CSS.escape(idOf(field.key))}`,
-        );
-        if (input?.validity.badInput) badInput.push(field.key);
-    }
+    const badInput = unreadInput(form.value, props.draft, idOf);
     const result = props.draft.confirm({ badInput });
     if (result.kind === "invalid") {
         void focusErrors(result.first);

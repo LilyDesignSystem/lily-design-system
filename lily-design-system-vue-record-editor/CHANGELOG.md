@@ -5,6 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** a `custom` field of several boxes, such as a date in three parts, can be focused: when no control has the field's id, focus goes to its first one.
+- **Added:** a date half typed is no longer saved as a blank: a `custom` field with a `badInputMessage` shows it when its value is blank while one of its text boxes is not. If you gave a `custom` field that message, this is new behaviour.
+- **Added:** `realDate(message)`, a validator for a whole or partial date that is in the calendar, so not 31 February (tasks.md P86-T6).
 - **Added:** errors of the form as a whole, such as "Enter a telephone number or an email" or "Somebody else has changed this record": a record validator may return a string, and `draft.reject(errors, formErrors)` takes one or a list. The editor shows them above the fields, in `record-editor-error-summary`, and focuses them. New `reject(errors, formErrors?)` on the editor shows a refused write's errors and focuses them.
 - **Changed:** an invalid result's `first` is absent when only the form as a whole is in error, so check it before use (tasks.md P86-T6).
 - **Added:** `createRecordDraft(fields, values, { validate })`: record validators, for a rule between fields ("the end must be after the start"). Each returns messages by the key of the field that shows them (`RecordValidator`, `RecordValidationContext`, `CreateRecordDraftOptions`; tasks.md P86-T6).

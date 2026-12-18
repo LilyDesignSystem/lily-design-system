@@ -175,11 +175,25 @@ An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus i
   their baseline and opening value become the saved value and their errors clear. What failed stays changed, so a
   retry sends only it. For a set, pass the baseline with the saved items applied.
 
+## A date in three parts
+
+For a date people know by heart, such as a date of birth, draw a `date-field` as a `custom` field. Its `precision` gives a
+month or a year alone, which `realDate` takes too.
+
+Give the field `kind: "custom"`, `ownLabel: true`, a `badInputMessage` and `validate: realDate("Enter a real date")`, and draw
+a `date-field` with the field's `id`, `label`, `hint` and `error`, passing its new value to `change`.
+
+- The parts have ids of their own, so focus goes to the first box.
+- `date-field` gives a blank value until every part is filled. With a `badInputMessage`, a date half typed is an error;
+  without one, it is saved as no date.
+- After `cancel` or `reset` from blank to blank, a `date-field` keeps half-typed parts: draw it again (a new key) if the form
+  stays open.
+
 ## Validators
 
 `required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
 value over its limit does not block an unrelated edit), `maxItemCodePoints(limit, message)` (each new tag),
-`notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
+`realDate(message)` (in the calendar; whole or partial), `notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
 validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 
 A rule between fields is a record validator, given to `createRecordDraft`. It sees the whole draft and returns messages by

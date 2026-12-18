@@ -18,7 +18,7 @@
     // Methods:
     //   confirm() — validates the draft, shows the errors, focuses the first, and returns the draft's result. Call it from
     //     the form's submit handler. With several on one draft, pass every one's badInput() to draft.confirm instead.
-    //   badInput() — the date fields here whose text the browser cannot read, for draft.confirm({ badInput }).
+    //   badInput() — the fields here holding text their value does not have (a date half typed), for draft.confirm({ badInput }).
     //   reject(errors, formErrors?) — shows a refused write's errors and focuses the first.
     // An error of the form as a whole (draft.formErrors, or the result's) is the consumer's to show: it has no field here.
     //   openErrors() — opens each closed section with an error, once drawn (after a tick()). focusField(key), focusFirst(), fieldId(key).
@@ -28,6 +28,8 @@
     import { tick, type Snippet } from "svelte";
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
     import {
+        controlOf,
+        unreadInput,
         itemsOf,
         chosenOptions,
         valueOf,
@@ -176,15 +178,15 @@
         }
     }
 
-    /** The DOM id of a field's control (the first checkbox of a set), for a link from an error summary. */
+    /** The DOM id of a field's control (the first of several), for a link from an error summary. */
     export function fieldId(key: K): string {
-        return idOf(key);
+        return controlOf(root, key, idOf(key))?.id || idOf(key);
     }
 
-    /** Moves focus to a field's control (the first checkbox of a set), opening its section if it is closed. */
+    /** Moves focus to a field's control (the first of several), opening its section if it is closed. */
     export async function focusField(key: K) {
         await tick();
-        const control = root?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`);
+        const control = controlOf(root, key, idOf(key));
         // Nothing inside a closed <details> can take focus.
         const section = control?.closest<HTMLDetailsElement>("details.record-editor-section");
         if (section) section.open = true;
@@ -205,17 +207,14 @@
             section.open = true;
     }
 
-    /** The date fields here whose text the browser cannot read, for draft.confirm({ badInput }). */
+    /** The fields here holding text their value does not have (a date half typed), for draft.confirm({ badInput }). */
     export function badInput(): K[] {
-        return own
-            .filter((field) => {
-                if (field.kind !== "date" || field.readOnly) return false;
-                const input = root?.querySelector<HTMLInputElement>(
-                    `#${CSS.escape(idOf(field.key))}`,
-                );
-                return input?.validity?.badInput;
-            })
-            .map((field) => field.key);
+        return unreadInput(
+            root,
+            draft,
+            idOf,
+            own.map((field) => field.key),
+        );
     }
 
     async function focusErrors(first: K) {

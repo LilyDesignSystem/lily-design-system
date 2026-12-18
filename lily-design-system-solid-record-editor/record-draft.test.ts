@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, test, vi } from "vitest";
 import {
     resolveAttributes,
@@ -12,6 +13,9 @@ import {
     valueOf,
     valueText,
     chosenOptions,
+    controlOf,
+    realDate,
+    unreadInput,
     type RecordField,
     type RecordValidator,
 } from "./record-draft.js";
@@ -807,5 +811,93 @@ describe("an error of the form as a whole (tasks.md P86-T6)", () => {
         expect(draft.formErrors).toEqual(["A", "B"]);
         draft.reject({ email: "Taken" });
         expect(draft.formErrors).toEqual([]);
+    });
+});
+
+describe("a field made of several controls, such as a date in three parts (tasks.md P86-T6)", () => {
+    const pair: RecordField<"born" | "seen" | "notes">[] = [
+        {
+            key: "born",
+            kind: "custom",
+            label: "Date of birth",
+            badInputMessage: "Enter a whole date",
+        },
+        { key: "seen", kind: "date", label: "Last seen", badInputMessage: "Enter a real date" },
+        { key: "notes", kind: "custom", label: "Notes" },
+    ];
+    const idOf = (key: string) => `:r1:-${key}`;
+    const page = (born = "", notes = "") => {
+        const root = document.createElement("form");
+        root.innerHTML = `
+            <div data-key="born"><fieldset><input type="hidden" value="x"><input disabled value="x">
+                <input type="checkbox" value="on"><input id="day" value="${born}"><input id="year"></fieldset></div>
+            <div data-key="seen"><input type="date" id=":r1:-seen"></div>
+            <div data-key="notes"><textarea>${notes}</textarea></div>`;
+        return root;
+    };
+
+    test("controlOf is the control with the field's id, else the first that can take focus", () => {
+        const root = page();
+        expect(controlOf(root, "seen", idOf("seen"))?.id).toBe(":r1:-seen");
+        expect(controlOf(root, "born", idOf("born"))?.getAttribute("type")).toBe("checkbox");
+        expect(controlOf(root, "notes", idOf("notes"))?.tagName).toBe("TEXTAREA");
+        expect(controlOf(root, "gone", idOf("gone"))).toBeNull();
+        expect(controlOf(undefined, "born", idOf("born"))).toBeNull();
+    });
+
+    test("text in a custom field whose value is blank is unread, when it has a message for it", () => {
+        const draft = createRecordDraft(pair, {});
+        expect(unreadInput(page(), draft, idOf)).toEqual([]);
+        expect(unreadInput(page("31", "typed"), draft, idOf)).toEqual(["born"]);
+        expect(unreadInput(page("31"), draft, idOf, ["notes"])).toEqual([]);
+        expect(unreadInput(undefined, draft, idOf)).toEqual([]);
+        const root = page();
+        Object.defineProperty(root.querySelector("[type=date]"), "validity", {
+            value: { badInput: true },
+        });
+        expect(unreadInput(root, draft, idOf)).toEqual(["seen"]);
+        draft.change("born", "1970-01-31");
+        expect(unreadInput(page("31"), draft, idOf)).toEqual([]);
+    });
+
+    test("a read-only field has nothing to read", () => {
+        const draft = createRecordDraft(
+            pair.map((field) => ({ ...field, readOnly: true })),
+            {},
+        );
+        expect(unreadInput(page("31"), draft, idOf)).toEqual([]);
+    });
+
+    test("realDate takes a whole or partial date that is in the calendar", () => {
+        const check = (value: string) =>
+            realDate("Enter a real date")(value, {
+                key: "born",
+                changed: true,
+                opened: "",
+                baseline: "",
+                draft: {},
+            });
+        for (const good of [
+            "",
+            "2024-02-29",
+            "2000-02-29",
+            "1969-12-31",
+            "2026-04-30",
+            "2026-12",
+            "1926",
+        ])
+            expect(check(good), good).toBeUndefined();
+        for (const bad of [
+            "2026-02-29",
+            "1900-02-29",
+            "2026-04-31",
+            "2026-13-01",
+            "2026-00",
+            "2026-01-00",
+            "0026-01-01",
+            "31/01/2026",
+            "2026-1-1",
+        ])
+            expect(check(bad), bad).toBe("Enter a real date");
     });
 });

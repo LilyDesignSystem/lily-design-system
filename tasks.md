@@ -4390,8 +4390,7 @@ P1, svelte-record-editor for healthcare forms:
       and by `reject()`; five tests in `error-summary.test.ts`, three bite checks), `record-editor-control-row` (P93-T3);
       `closeIcon` and mounting only while open were already in; the 67 themes style `record-editor-control-row` and
       give `record-editor-error-summary` the error summary's look. `characterCount` with a `counter` snippet (2026-12-17). Checked radios and hidden inputs in the first focus, and the focusable scrolling body (2026-12-17, seven tests in
-      `dialog-focus.test.ts`, five bite checks). Left: the three-part date (open question in spec/record-editor v1.1
-      item 1: `date-field` has no element with the editor's control id), `RecordEditorFields` and `sections` (both done in Svelte 2026-12-18, seven tests in `fields.test.ts`, ten in `sections.test.ts`) and whole-editor `readOnly` in the other five ports
+      `dialog-focus.test.ts`, five bite checks). The three-part date, `date-field` as a `custom` field, in all six (2026-12-18, three tests in `date-parts.test.ts`, four in `record-draft.test.ts`). Left: `date-field` keeps half-typed parts after `cancel` or `reset` from blank to blank; `RecordEditorFields` and `sections` (both done in Svelte 2026-12-18, seven tests in `fields.test.ts`, ten in `sections.test.ts`) and whole-editor `readOnly` in the other five ports
       (`visibleWhen` and `readOnly` on one field done in all six 2026-12-18, nine and four tests each; record validators and errors of the form as a whole done in all six too). `readOnly` on the whole editor done 2026-12-17 (five tests in
       `read-only.test.ts`, five bite checks).
 

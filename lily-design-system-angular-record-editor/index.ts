@@ -6,6 +6,7 @@ export {
     maxCodePoints,
     maxItemCodePoints,
     notAfterToday,
+    realDate,
     localToday,
     itemsOf,
     valueOf,

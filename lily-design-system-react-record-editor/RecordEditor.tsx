@@ -42,6 +42,8 @@ import {
     type Ref,
 } from "react";
 import {
+    controlOf,
+    unreadInput,
     itemsOf,
     chosenOptions,
     valueOf,
@@ -54,7 +56,7 @@ import {
 } from "./record-draft";
 
 export interface RecordEditorHandle<K extends string = string> {
-    /** Moves focus to a field's control (the first checkbox of a set). */
+    /** Moves focus to a field's control (the first of several). */
     focusField(key: K): void;
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void;
@@ -134,22 +136,23 @@ function RecordEditorInner<K extends string>(
         value === "" || (field.options ?? []).some((option) => option.value === value);
 
     // Focus after the next commit, so a control's new error is in its description when focus reads it.
-    const pendingFocus = useRef<string | null>(null);
+    const pendingFocus = useRef<(() => HTMLElement | null | undefined) | null>(null);
     const [focusRequest, setFocusRequest] = useState(0);
     useEffect(() => {
-        const selector = pendingFocus.current;
-        if (selector === null) return;
+        const find = pendingFocus.current;
+        if (find === null) return;
         pendingFocus.current = null;
-        form.current?.querySelector<HTMLElement>(selector)?.focus();
+        find()?.focus();
     }, [focusRequest]);
-    const focusOn = (selector: string) => {
-        pendingFocus.current = selector;
+    const focusOn = (find: () => HTMLElement | null | undefined) => {
+        pendingFocus.current = find;
         setFocusRequest((n) => n + 1);
     };
-    const focusField = (key: K) => focusOn(`#${CSS.escape(idOf(key))}`);
+    const focusField = (key: K) => focusOn(() => controlOf(form.current, key, idOf(key)));
     // After errors appear: an error of the form as a whole, else the first invalid field.
     const focusErrors = (first: K | undefined) => {
-        if (draft.formErrors.length > 0) focusOn(".record-editor-error-summary");
+        if (draft.formErrors.length > 0)
+            focusOn(() => form.current?.querySelector<HTMLElement>(".record-editor-error-summary"));
         else if (first !== undefined) focusField(first);
     };
     const reject = (
@@ -171,14 +174,7 @@ function RecordEditorInner<K extends string>(
 
     function confirm() {
         if (busy) return;
-        const badInput: K[] = [];
-        for (const field of draft.fields) {
-            if (field.kind !== "date" || field.readOnly) continue;
-            const input = form.current?.querySelector<HTMLInputElement>(
-                `#${CSS.escape(idOf(field.key))}`,
-            );
-            if (input?.validity.badInput) badInput.push(field.key);
-        }
+        const badInput = unreadInput(form.current, draft, idOf);
         const result = draft.confirm({ badInput });
         if (result.kind === "invalid") {
             focusErrors(result.first);
