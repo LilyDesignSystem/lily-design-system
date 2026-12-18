@@ -4446,7 +4446,7 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
 
 Clinical safety (DCB0129, DCB0160):
 
-- [ ] P86-T8 Pre-hydration conflict (HC-C17, spec/healthcare-ui/requirements.md): AllergyRecordList and
+- [x] P86-T8 Pre-hydration conflict (HC-C17, spec/healthcare-ui/requirements.md): AllergyRecordList and
       MedicationRecordList find a "none known" beside active entries only after hydration, in an `$effect` that reads the
       DOM, so server HTML, a printed ward summary or a page whose script failed shows both with no conflict. Take an
       `entryCount` (or typed entries) prop so the server renders `conflictLabel` at once; the DOM check stays for children
@@ -4456,7 +4456,10 @@ Clinical safety (DCB0129, DCB0160):
       2026-12-18: the other five Svelte record lists and InternationalPatientSummarySection had the same gap and take
       `entryCount` too, each with a server test. The same day React, Vue, Solid and Angular took it on all eight, with
       server tests (bite-checked). Web Components need nothing: the script that counts the entries also writes the words.
-      Left: Blazor, to be checked with a static server render.
+      Blazor, checked with a static
+      server render (HtmlRenderer): its lists were right, but InternationalPatientSummarySection printed "none known" above a
+      list in conflict, since it was told only in OnAfterRender. Fixed, with RecordListStaticRenderTests.cs, and `EntryCount`
+      added for plain `<li>` entries.
 
 ## Phase 87 — Svelte 1.0 (2026-12-15)
 

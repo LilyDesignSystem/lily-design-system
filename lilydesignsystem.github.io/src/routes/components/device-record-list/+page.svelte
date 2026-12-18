@@ -96,7 +96,7 @@
       <li><code>statusLabel</code>: string (required) — the status in words; names the list, and is its one item unless status is <code>known</code></li>
       <li><code>label</code>: string (optional) — the accessible name, when it should differ from <code>statusLabel</code></li>
       <li><code>conflictLabel</code>: string (optional) — your words for a list that says none are known and holds an entry, shown instead of <code>statusLabel</code>; the list never says both</li>
-      <li><code>entryCount</code>: number (optional) — how many entries you render, refuted and entered-in-error ones not counted; makes the conflict visible before hydration. Entries it leaves out are still found by the script (Svelte, React, Vue, Solid and Angular <code>entryCount</code>)</li>
+      <li><code>entryCount</code>: number (optional) — how many entries you render, refuted and entered-in-error ones not counted; makes the conflict visible before hydration. Entries it leaves out are still found by the script (Svelte, React, Vue, Solid and Angular <code>entryCount</code>; Blazor <code>EntryCount</code>, needed there only for plain <code>&lt;li&gt;</code> entries, since Lily items count themselves)</li>
       <li><code>children</code>: slot (optional) — <code>device-record-list-item</code> items</li>
       <li><code>...restProps</code>: any — additional HTML attributes spread onto the root</li>
     </ul>

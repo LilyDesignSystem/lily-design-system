@@ -19,6 +19,8 @@
     [Parameter] public string? Label { get; set; }
     /// <summary>Your words for a list that says none are known and holds an entry, shown instead of StatusLabel; it never says both (HC-C17).</summary>
     [Parameter] public string? ConflictLabel { get; set; }
+    /// <summary>How many entries you render, withdrawn ones not counted. Lily items count themselves, so this is only for entries written as plain li elements, which the list cannot see (P86-T8).</summary>
+    [Parameter] public int? EntryCount { get; set; }
     /// <summary>What this list is a view of, in the consumer's words: its window and order, what it leaves out and why, and which sources did not answer. Rendered first, as an item of its own (spec/lessons/zoblocks).</summary>
     [Parameter] public string? CoverageLabel { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -32,7 +34,12 @@
 
     public void Dispose() => Section?.Set(this, false);
 
-    private RecordListState Shown => RecordListState.Of(Status, StatusLabel, ConflictLabel, Label, entries.Any);
+    private RecordListState Shown => RecordListState.Of(Status, StatusLabel, ConflictLabel, Label, entries.Any || EntryCount > 0);
 
-    public RecordList() => entries = new RecordListEntries(() => InvokeAsync(StateHasChanged));
+    public RecordList() => entries = new RecordListEntries(() =>
+    {
+        // Told now as well as after a render: a static server render has no after (P86-T8).
+        Section?.Set(this, Shown.Status == "conflict");
+        return InvokeAsync(StateHasChanged);
+    });
 }

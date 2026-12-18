@@ -17,7 +17,7 @@
         case 6: <h6 id="@HeadingId" class="international-patient-summary-section-heading">@Heading</h6> break;
         default: <h2 id="@HeadingId" class="international-patient-summary-section-heading">@Heading</h2> break;
     }
-    @if (Status != "known" && !string.IsNullOrEmpty(StatusLabel) && StatusPlacement != "list" && !(Status == "none-known" && conflicts.Any)) {<p class="international-patient-summary-section-status">@StatusLabel</p>}
+    @if (Status != "known" && !string.IsNullOrEmpty(StatusLabel) && StatusPlacement != "list" && !(Status == "none-known" && (conflicts.Any || EntryCount > 0))) {<p class="international-patient-summary-section-status">@StatusLabel</p>}
     @if (Meta is not null) {<div class="international-patient-summary-section-meta">@Meta</div>}
     @if (Warning is not null) {<div class="international-patient-summary-section-warning">@Warning</div>}
     <CascadingValue Value="conflicts" IsFixed="true">@ChildContent</CascadingValue>
@@ -35,6 +35,8 @@
     [Parameter] public string? StatusLabel { get; set; }
     /// <summary>Where a status other than "known" is said in words: "heading" (default) prints the status label under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice.</summary>
     [Parameter] public string StatusPlacement { get; set; } = "heading";
+    /// <summary>How many entries you render, withdrawn ones not counted: a none-known section that holds one leaves its status line out. A Lily record list inside says so by itself; this is for entries it cannot see (P86-T8).</summary>
+    [Parameter] public int? EntryCount { get; set; }
     /// <summary>The LOINC code; default the IPS code for the key.</summary>
     [Parameter] public string? Code { get; set; }
     /// <summary>Default whether the IPS requires the section.</summary>
