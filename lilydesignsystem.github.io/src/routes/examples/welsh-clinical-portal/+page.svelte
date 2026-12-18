@@ -486,7 +486,7 @@
         display: grid;
         font-weight: 700;
         line-height: 1.1;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .wcp-main {
         padding: 0.5rem 0.75rem 1rem;

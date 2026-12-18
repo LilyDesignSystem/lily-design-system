@@ -234,6 +234,6 @@
     :global(.vs-chart svg) {
         inline-size: 100%;
         block-size: auto;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
 </style>

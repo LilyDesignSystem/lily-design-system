@@ -144,7 +144,7 @@
     }
     .hc-main :global(h1) {
         margin-block: 0.25rem 0.5rem;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .hc-main :global(.hc-card) {
         background: var(--color-base-100, Canvas);

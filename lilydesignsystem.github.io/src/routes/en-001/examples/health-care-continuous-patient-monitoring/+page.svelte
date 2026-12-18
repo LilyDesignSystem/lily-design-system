@@ -158,7 +158,7 @@
   :global(.mo-spark svg) {
     inline-size: 6rem;
     block-size: 1.5rem;
-    color: var(--color-primary);
+    color: var(--lily-link);
   }
   .mo-trend-text {
     font-size: 0.8125rem;

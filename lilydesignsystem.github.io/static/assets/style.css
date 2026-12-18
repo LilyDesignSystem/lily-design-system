@@ -20,6 +20,11 @@
    * no other consumer, so it was removed rather than carried forward.) */
   --lily-primary: var(--color-primary, #2563eb);
   --lily-primary-hover: color-mix(in oklch, var(--color-primary, #2563eb) 85%, black);
+  /* Text in the theme's main colour: links, headings, tags. --color-primary is a fill, under 4.5:1 as text in 26 of the 74
+   * themes; the theme's --lily-link reads in all of them (reported 2026-12-18: footer links 3.39:1 in NHS Wales DHCW Dark;
+   * tests/link-contrast.spec.ts). The fallback is for the moment before a theme has loaded. */
+  --site-link: var(--lily-link, #2563eb);
+  --site-link-hover: var(--lily-link-hover, #1d4ed8);
   --lily-danger: #dc2626;
   --lily-warning: #f59e0b;
   --lily-success: #16a34a;
@@ -31,7 +36,8 @@
   --lily-page-bg: var(--color-base-200, #f9fafb);
   --lily-card-bg: var(--color-base-100, #ffffff);
   --lily-text: var(--color-base-content, #111827);
-  --lily-text-muted: color-mix(in oklch, var(--color-base-content, #111827) 72%, transparent);
+  /* 85%, not the themes' 70%: the menu and the icon labels read at 4.5:1 in every theme (tests/link-contrast.spec.ts). */
+  --lily-text-muted: color-mix(in oklch, var(--color-base-content, #111827) 85%, transparent);
   --lily-text-subtle: color-mix(in oklch, var(--color-base-content, #111827) 60%, transparent);
   --lily-border: color-mix(in oklch, var(--color-base-content, #111827) 16%, transparent);
   --lily-border-strong: color-mix(in oklch, var(--color-base-content, #111827) 32%, transparent);
@@ -65,17 +71,17 @@ body {
 }
 
 a {
-  color: var(--lily-primary);
+  color: var(--site-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-a:hover { color: var(--lily-primary-hover); }
+a:hover { color: var(--site-link-hover); }
 /* The link picker's menu entries are menu items, not prose links: the reference themes set
    text-decoration: none, but only at zero specificity, so the bare `a` rule above would win. */
 .link-picker-link,
 .link-picker-link:hover { text-decoration: none; }
 a:focus-visible {
-  outline: 3px solid var(--lily-primary);
+  outline: 3px solid var(--site-link);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -169,7 +175,7 @@ kbd {
   flex-shrink: 0;
   white-space: nowrap;
 }
-.site-brand:hover { color: var(--lily-primary); }
+.site-brand:hover { color: var(--site-link); }
 .site-brand-mark { width: 1.75rem; height: 1.75rem; display: inline-block; vertical-align: middle; }
 
 .site-nav {
@@ -191,7 +197,7 @@ kbd {
 }
 .site-nav a:hover { background: var(--lily-border); color: var(--lily-text); }
 .site-nav a[aria-current="page"] {
-  color: var(--lily-primary);
+  color: var(--site-link);
   font-weight: 600;
   background: var(--lily-tint);
 }
@@ -310,7 +316,7 @@ html[data-text-size='largest'] { font-size: 150%; }
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--lily-primary);
+  color: var(--site-link);
   background: var(--lily-tint);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
@@ -319,7 +325,7 @@ html[data-text-size='largest'] { font-size: 150%; }
 .page-intro h1 {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   margin: 0.5rem 0 1rem;
-  color: var(--lily-primary);
+  color: var(--site-link);
 }
 .page-intro-tagline {
   font-size: 1.25rem;
@@ -354,7 +360,7 @@ html[data-text-size='largest'] { font-size: 150%; }
 }
 .button-secondary {
   background: var(--lily-card-bg);
-  color: var(--lily-primary);
+  color: var(--site-link);
   border-color: var(--lily-primary);
 }
 .button-secondary:hover {
@@ -414,7 +420,7 @@ html[data-text-size='largest'] { font-size: 150%; }
 }
 .framework-icon-link:hover {
   background: var(--lily-card-bg);
-  color: var(--lily-primary);
+  color: var(--site-link);
 }
 .framework-icon-link img {
   width: 2.5rem;
@@ -557,7 +563,7 @@ a.card:hover { color: inherit; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--lily-primary);
+  color: var(--site-link);
   margin: 0 0 0.5rem;
 }
 .section-heading h2 {
@@ -579,7 +585,7 @@ a.card:hover { color: inherit; }
 .stat-value {
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--lily-primary);
+  color: var(--site-link);
   line-height: 1;
   margin: 0;
 }
@@ -651,7 +657,7 @@ a.card:hover { color: inherit; }
 .component-list-item-name {
   font-family: var(--lily-font-mono);
   font-size: 0.9rem;
-  color: var(--lily-primary);
+  color: var(--site-link);
   font-weight: 600;
 }
 .component-list-item-description {
@@ -707,7 +713,7 @@ a.card:hover { color: inherit; }
   outline: none;
 }
 .component-card:has(.component-list-item-link:focus-visible) {
-  outline: 2px solid var(--lily-primary);
+  outline: 2px solid var(--site-link);
   outline-offset: 2px;
 }
 .component-card-heading {
@@ -757,7 +763,7 @@ a.card:hover { color: inherit; }
   display: inline-block;
   font-size: 0.8125rem;
   background: var(--lily-tint);
-  color: var(--lily-primary);
+  color: var(--site-link);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
   font-weight: 600;
@@ -785,7 +791,7 @@ details.faq-item summary::after {
   content: "+";
   float: right;
   font-size: 1.25rem;
-  color: var(--lily-primary);
+  color: var(--site-link);
   font-weight: 400;
 }
 details.faq-item[open] summary::after { content: "−"; }

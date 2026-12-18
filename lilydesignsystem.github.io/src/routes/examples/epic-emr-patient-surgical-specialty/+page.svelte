@@ -163,7 +163,7 @@
     .pl-lists h2 {
         margin: 0.25rem 0;
         font-size: 0.9375rem;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .pl-lists h3 {
         margin: 0.5rem 0 0.125rem;
@@ -204,7 +204,7 @@
     .pl-head h2 {
         margin: 0;
         font-size: 1rem;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .pl-count,
     .pl-refresh {

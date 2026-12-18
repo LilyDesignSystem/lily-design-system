@@ -290,7 +290,7 @@
         font-size: 0.6875rem;
         font-weight: 700;
         text-transform: uppercase;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .emr-side dd {
         margin: 0;
@@ -331,7 +331,7 @@
     .emr-h1 {
         margin: 0 0 0.25rem;
         font-size: 1rem;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .emr-subtabs {
         margin-block-end: 0.75rem;

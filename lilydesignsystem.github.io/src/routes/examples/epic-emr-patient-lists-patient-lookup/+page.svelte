@@ -98,7 +98,7 @@
     .idx-cols :global(.idx-card h2) {
         margin: 0 0 0.25rem;
         font-size: 1rem;
-        color: var(--color-primary);
+        color: var(--lily-link);
     }
     .idx-links {
         display: grid;

@@ -409,7 +409,7 @@ body {
 }
 
 .site-main a {
-  color: var(--color-primary);
+  color: var(--lily-link);
 }
 
 /* Urgent advice: its heading on a band of the theme's error colour, in that colour's own text colour. */
