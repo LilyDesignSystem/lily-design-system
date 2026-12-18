@@ -755,6 +755,93 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="checkbox-group-select-all">
+        <h2 id="checkbox-group-select-all">&#x27;Checkbox group: a &quot;Select all&quot; checkbox&#x27;</h2>
+        <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice, select all, indeterminate. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.22.0</code>, <code>@lilydesignsystem/themes@0.15.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxGroup</code>, <code>CheckboxInput</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="&#x27;Checkbox group: a &quot;Select all&quot; checkbox&#x27; markup"><code>&lt;!-- A &quot;Select all&quot; checkbox for a long list of choices that are often all wanted (tasks.md P96-T56, nhsuk-frontend v10.6.0).
+     CheckboxGroup keeps no state, so the behaviour is your script, a few lines:
+     - When &quot;Select all&quot; changes, set every enabled option&#x27;s checked to match it, and fire each option&#x27;s input and change
+       events so your form state hears them.
+     - When an option changes, set &quot;Select all&quot; checked when every enabled option is checked, and indeterminate when some
+       but not all are. The browser draws the mixed state and tells assistive technology it is &quot;mixed&quot;: never add
+       aria-checked to a native checkbox.
+     - Set it once on load, for a form that comes back filled in, and again one tick after the form&#x27;s reset event.
+     &quot;Select all&quot; has no name, so it is never submitted: the options are the answer. Put it first, before the options, and
+     name it for what it chooses (&quot;All reminders&quot;, not &quot;All&quot;). Disabled options keep their state and do not count. Do not
+     put &quot;Select all&quot; in a group with an exclusive &quot;None&quot; option: use one or the other. A short list needs neither. --&gt;
+&lt;fieldset
+  class=&quot;checkbox-group&quot;
+  aria-describedby=&quot;reminders-hint&quot;
+&gt;
+  &lt;legend&gt;Which reminders should we send?&lt;/legend&gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;reminders-hint&quot;
+  &gt;
+    Select all that apply.
+  &lt;/p&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-all&quot;
+    aria-controls=&quot;reminders-text reminders-email reminders-letter&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-all&quot;
+    &gt;All reminders&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-text&quot;
+    name=&quot;reminders&quot;
+    value=&quot;text&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-text&quot;
+    &gt;Text message&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-email&quot;
+    name=&quot;reminders&quot;
+    value=&quot;email&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-email&quot;
+    &gt;Email&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-letter&quot;
+    name=&quot;reminders&quot;
+    value=&quot;letter&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-letter&quot;
+    &gt;Letter&lt;/label
+  &gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="checkbox-input-sizes">
         <h2 id="checkbox-input-sizes">Checkbox input: standard, dense and roomy sizes</h2>
         <p>Uses <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/table/">table</a>. Tags: form, choice, density. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Source</a>.</p>

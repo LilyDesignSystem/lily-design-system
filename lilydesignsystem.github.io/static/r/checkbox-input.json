@@ -62,6 +62,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"
     },
     {
+      "title": "'Checkbox group: a \"Select all\" checkbox'",
+      "path": "recipes/checkbox-group/select-all.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html"
+    },
+    {
       "title": "Checkbox input: standard, dense and roomy sizes",
       "path": "recipes/checkbox-input/sizes.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"

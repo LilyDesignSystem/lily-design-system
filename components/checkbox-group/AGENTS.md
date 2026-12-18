@@ -23,7 +23,7 @@
 - Consumer provides checkbox children (typically `<label>` elements wrapping `<input type="checkbox">`)
 - Spreads `restProps` onto the fieldset for consumer customization
 - No internal state management; checkbox selection is handled by native checkbox behavior
-- Supports a "Select all" pattern where the consumer can add a checkbox that toggles all options, with automatic indeterminate state when some but not all options are selected
+- Has no "Select all" of its own: the consumer adds a checkbox and a few lines of script that check every option and set it indeterminate when some but not all are checked (recipes/checkbox-group/select-all.html)
 
 ## ARIA
 

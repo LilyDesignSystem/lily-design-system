@@ -1,6 +1,6 @@
 # Checkbox Group
 
-CheckboxGroup is a headless fieldset container that groups related checkboxes under the ARIA `group` role. It manages a collection of checkboxes with shared state, supporting a "Select all" checkbox with automatic indeterminate state, group-level disabled state, and two-way binding of selected values.
+CheckboxGroup is a headless fieldset container that groups related checkboxes under the ARIA `group` role. It keeps no state: the checkboxes are native, and group-level disabled is the fieldset's own. A "Select all" checkbox is the consumer's few lines of script (`recipes/checkbox-group/select-all.html`).
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
@@ -13,7 +13,7 @@ Use CheckboxGroup when you need multiple checkboxes that share a logical relatio
 - Consumer provides checkbox children (typically `<label>` elements wrapping `<input type="checkbox">`)
 - Spreads `restProps` onto the fieldset for consumer customization
 - No internal state management; checkbox selection is handled by native checkbox behavior
-- Supports a "Select all" pattern where the consumer can add a checkbox that toggles all options, with automatic indeterminate state when some but not all options are selected
+- Has no "Select all" of its own: the consumer adds a checkbox and a few lines of script that check every option and set it indeterminate when some but not all are checked (`recipes/checkbox-group/select-all.html`)
 
 ## Props
 
@@ -104,7 +104,7 @@ The consumer provides all CSS styling. The component renders with a `.checkbox-g
 ## Advice
 
 - **Designers**: Stack checkbox options vertically for readability. Provide clear labels and ensure adequate spacing between items. When using "Select all," place it visually before the individual options and use an indeterminate indicator when only some items are selected.
-- **Developers**: Use the native `<fieldset>` `disabled` attribute for group-level disabling. For "Select all" behavior, manage the indeterminate state in your application logic by comparing the number of selected items to the total. Ensure all checkboxes within the group share the same `name` attribute for proper form submission.
+- **Developers**: Use the native `<fieldset>` `disabled` attribute for group-level disabling. For "Select all", follow recipes/checkbox-group/select-all.html: the native `indeterminate` property, never `aria-checked`, and no `name` on "Select all", so it is not submitted. Ensure all checkboxes within the group share the same `name` attribute for proper form submission.
 
 ## Composition
 

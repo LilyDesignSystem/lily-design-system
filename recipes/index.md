@@ -51,6 +51,7 @@ tags: [form, required]
 | [field/slider](field/slider.html)                                                 | A range with its scale explained in the hint                                                           |
 | [field/number-field](field/number-field.html)                                     | A number with limits                                                                                   |
 | [checkbox-group/select-all-that-apply](checkbox-group/select-all-that-apply.html) | Several checkboxes in a fieldset with a hint                                                           |
+| [checkbox-group/select-all](checkbox-group/select-all.html)                       | A "Select all" checkbox, indeterminate when some are chosen, never submitted                           |
 | [qr-code-image/pairing-code](qr-code-image/pairing-code.html)                     | Pair a device: the code as text beside the QR, a timer that is not live, revoke per device             |
 | [radio-group/one-choice](radio-group/one-choice.html)                             | One choice in a radio group                                                                            |
 | [radio-group/conditional-question](radio-group/conditional-question.html)         | A follow-up question shown for one answer, with "Not sure"                                             |

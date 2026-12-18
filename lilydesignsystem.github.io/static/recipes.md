@@ -692,6 +692,88 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
+## 'Checkbox group: a "Select all" checkbox'
+
+Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, choice, select all, indeterminate. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.22.0`, `@lilydesignsystem/themes@0.15.0`
+- Public imports: `CheckboxGroup`, `CheckboxInput`, `Label`, `Hint`
+- Minimum theme groups: `Group fieldsets`, `Checkbox / radio`, `Label`, `Hint`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts)
+
+```html
+<!-- A "Select all" checkbox for a long list of choices that are often all wanted (tasks.md P96-T56, nhsuk-frontend v10.6.0).
+     CheckboxGroup keeps no state, so the behaviour is your script, a few lines:
+     - When "Select all" changes, set every enabled option's checked to match it, and fire each option's input and change
+       events so your form state hears them.
+     - When an option changes, set "Select all" checked when every enabled option is checked, and indeterminate when some
+       but not all are. The browser draws the mixed state and tells assistive technology it is "mixed": never add
+       aria-checked to a native checkbox.
+     - Set it once on load, for a form that comes back filled in, and again one tick after the form's reset event.
+     "Select all" has no name, so it is never submitted: the options are the answer. Put it first, before the options, and
+     name it for what it chooses ("All reminders", not "All"). Disabled options keep their state and do not count. Do not
+     put "Select all" in a group with an exclusive "None" option: use one or the other. A short list needs neither. -->
+<fieldset
+  class="checkbox-group"
+  aria-describedby="reminders-hint"
+>
+  <legend>Which reminders should we send?</legend>
+  <p
+    class="hint"
+    id="reminders-hint"
+  >
+    Select all that apply.
+  </p>
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="reminders-all"
+    aria-controls="reminders-text reminders-email reminders-letter"
+  />
+  <label
+    class="label"
+    for="reminders-all"
+    >All reminders</label
+  >
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="reminders-text"
+    name="reminders"
+    value="text"
+  />
+  <label
+    class="label"
+    for="reminders-text"
+    >Text message</label
+  >
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="reminders-email"
+    name="reminders"
+    value="email"
+  />
+  <label
+    class="label"
+    for="reminders-email"
+    >Email</label
+  >
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="reminders-letter"
+    name="reminders"
+    value="letter"
+  />
+  <label
+    class="label"
+    for="reminders-letter"
+    >Letter</label
+  >
+</fieldset>
+```
+
 ## Checkbox input: standard, dense and roomy sizes
 
 Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [table](https://lilydesignsystem.com/components/table/). Tags: form, choice, density. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html).
