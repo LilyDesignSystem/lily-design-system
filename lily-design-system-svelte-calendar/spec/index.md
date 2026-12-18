@@ -229,6 +229,10 @@ never visual event-card design (see §9).
 - WAI-ARIA APG Grid pattern via `CalendarTable`'s own `role="grid"`.
 - Roving tabindex via `CalendarTableTD`'s `selected` prop — one cell
   `tabindex="0"` at a time.
+- `aria-selected` says what is chosen, never where the cursor is (2026-12-18, tasks.md P97-T8, tests §8.153–§8.155): the picked
+  day, the picked days, or every day of a range. With one choice the other days have no `aria-selected`; where several days
+  can be chosen they have `"false"` and the grid has `aria-multiselectable="true"`. Before, the cursor's day was the selected
+  one, so a screen reader was told the wrong day, and the themes filled it.
 - Every cell's accessible name comes from `messages.day` (e.g. "11,
   Tuesday, 6 January 2026") — a full, unambiguous name per cell,
   never a bare day number, per the accessibility research cited in
@@ -352,12 +356,12 @@ Tests §8.31–§8.50.
 - **`messages.periodTitle(view, start, end, anchorDate)`**: a visible title (`.calendar-view-title`) between the previous and next buttons.
 - **`hideOutsideDays`**: month view leaves outside days empty (the cell stays in the grid with `data-outside-period`).
 - **`weekendDays`**: weekday numbers (0 or 7 = Sunday, 1 = Monday … 6 = Saturday) whose cells get `data-weekend`; none by default, weekends differ by country.
-- **`selectionMode="multiple"`**: a click or Enter/Space toggles a day in the bindable `selectedDates` (each `data-selected`); `onDayClick` still fires.
+- **`selectionMode="multiple"`**: a click or Enter/Space toggles a day in the bindable `selectedDates` (each `data-selected` and `aria-selected="true"`); `onDayClick` still fires.
 
 - **`selectionMode="range"`** (2026-12-18, tasks.md P97-T3, tests §8.149–§8.152): the first press (a tap, a click, Enter or Space) chooses
   one end and the second the other, in either order; the same day twice is a one-day range. Between the two, moving the pointer or
   the cursor previews the range (`data-in-range`, `data-range-preview`); the bound `selectedRange` changes only when the range is complete,
-  so Escape drops the first end and leaves the earlier range. Days in the range are `aria-selected="true"` in this mode.
+  so Escape drops the first end and leaves the earlier range. Days in the range are `aria-selected="true"`.
   `messages.rangeStartAnnouncement(date)` should say what to do next; `rangeAnnouncement` says the finished range. A disabled day is never
   an end; whether a range may cross one is the consumer's `isRangeAllowed(start, end)`, which also governs Shift+arrows and Shift+click, with
   `messages.rangeRefused` for the reason. Shift+arrows and Shift+click still work in this mode before the first press.

@@ -5118,7 +5118,7 @@ other date-time-picker and calendar catalogs.
 - [ ] **P97-T6 Month and year selects** in the picker's header, opt-in through their labels and limited by `min` and `max`. After T1.
 - [ ] **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
-- [ ] **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
+- [ ] (Svelte done 2026-12-18; the other catalogs open, except Alpine's snippet, which was right) **P97-T8 `calendar`: `aria-selected` follows the cursor, not the choice.** Outside `selectionMode="range"` (fixed in P97-T3),
       a day cell is `aria-selected="true"` when the cursor is on it, and a picked day has only `data-selected`, so a screen reader is
       told the wrong day is chosen, or in `"multiple"` mode none of the chosen ones. The themes' selected look follows
       `aria-selected`, so change both together, with a test per mode.

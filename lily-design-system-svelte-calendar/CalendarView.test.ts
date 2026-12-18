@@ -2331,3 +2331,48 @@ describe("CalendarView — a range in two presses (§8.149–§8.152, P97-T3)", 
         expect(cellFor("2026-01-12")!.hasAttribute("data-weekend")).toBe(false);
     });
 });
+
+// =====================================================================
+// aria-selected says what is chosen, not where the cursor is (§8.153–§8.155, tasks.md P97-T8)
+// =====================================================================
+
+describe("CalendarView — aria-selected", () => {
+    const props = { label: "Appointments", view: "month" as const, anchorDate: "2026-01-06" };
+    const selected = () =>
+        [...document.querySelectorAll<HTMLElement>('td[aria-selected="true"]')].map(
+            (cell) => cell.dataset.date,
+        );
+    const grid = () => screen.getByRole("grid");
+
+    test("§8.153 single: only the picked day is selected, wherever the cursor goes; none before a pick", async () => {
+        render(CalendarView, { props });
+        expect(selected()).toEqual([]);
+        expect(tabbableCells()).toHaveLength(1);
+        expect(grid().hasAttribute("aria-multiselectable")).toBe(false);
+        await fireEvent.click(cellFor("2026-01-07")!);
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight" });
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-08");
+        expect(selected()).toEqual(["2026-01-07"]);
+        expect(cellFor("2026-01-08")!.hasAttribute("aria-selected")).toBe(false);
+    });
+
+    test("§8.154 multiple: every picked day is selected, the rest say they are not, and the grid is multiselectable", async () => {
+        render(CalendarView, { props: { ...props, selectionMode: "multiple" } });
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+        await fireEvent.click(cellFor("2026-01-08")!);
+        await fireEvent.click(cellFor("2026-01-06")!);
+        await fireEvent.click(cellFor("2026-01-10")!);
+        await fireEvent.click(cellFor("2026-01-10")!);
+        expect(selected()).toEqual(["2026-01-06", "2026-01-08"]);
+        expect(tabbableCells()[0].dataset.date).toBe("2026-01-10");
+        expect(cellFor("2026-01-10")!.getAttribute("aria-selected")).toBe("false");
+    });
+
+    test("§8.155 a range made with Shift in single mode is selected too", async () => {
+        render(CalendarView, { props });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
+        expect(selected()).toEqual(["2026-01-06", "2026-01-07", "2026-01-08"]);
+        expect(grid().getAttribute("aria-multiselectable")).toBe("true");
+    });
+});

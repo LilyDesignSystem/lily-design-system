@@ -601,6 +601,9 @@
         return isoWeek(thursday);
     }
 
+    /** Whether more than one day can be chosen: a set, or a range (one made with Shift in `"single"` mode included). */
+    const multiselectable = $derived(selectionMode !== "single" || !!shownRange);
+
     function pick(isoDate: string): void {
         if (disabledDay(isoDate)) return;
         if (selectionMode === "range") {
@@ -1450,6 +1453,7 @@
             {label}
             data-consumer-keys="true"
             class="calendar-view-table"
+            aria-multiselectable={multiselectable || undefined}
             onkeydown={onGridKeydown}
         >
             <CalendarTableHead>
@@ -1500,7 +1504,7 @@
                             {@const picked =
                                 selectionMode === "multiple"
                                     ? selectedDateSet.has(d)
-                                    : selectedDate === d}
+                                    : selectionMode === "single" && selectedDate === d}
                             {@const inRange = inSelectedRange(d)}
                             {@const dayRanges = rangesFor(d)}
                             <CalendarTableTD
@@ -1515,14 +1519,14 @@
                                 data-range-start={shownRange?.start === d ? "" : undefined}
                                 data-range-end={shownRange?.end === d ? "" : undefined}
                                 data-range-preview={rangeFrom !== null && inRange ? "" : undefined}
-                                {...selectionMode === "range"
-                                    ? {
-                                          "aria-selected": inRange ? "true" : "false",
-                                          onmouseenter: () => {
-                                              if (rangeFrom !== null) hoveredDay = d;
-                                          },
-                                      }
-                                    : {}}
+                                aria-selected={picked || inRange
+                                    ? "true"
+                                    : multiselectable
+                                      ? "false"
+                                      : undefined}
+                                onmouseenter={rangeFrom !== null
+                                    ? () => (hoveredDay = d)
+                                    : undefined}
                                 data-range={dayRanges.length
                                     ? dayRanges.map((r) => r.kind ?? "range").join(" ")
                                     : undefined}
