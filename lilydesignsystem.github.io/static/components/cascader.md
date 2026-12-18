@@ -16,6 +16,7 @@ selected value is a path through the hierarchy.
 - The trigger is a native `<button class="cascader-trigger" type="button">` showing `value` or `placeholder`
 - The panel is a `<div class="cascader-panel">` with `hidden` toggled by the `expanded` prop
 - `label` names the control and sets `aria-label` on the combobox container Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `disabled` disables the trigger button
 - Children populate the panel (typically nested option lists or trees)
 

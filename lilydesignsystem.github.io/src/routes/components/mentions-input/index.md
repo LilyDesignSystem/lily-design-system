@@ -17,6 +17,7 @@ another trigger.
 - Input gets `aria-haspopup="listbox"`, `aria-expanded`, `aria-autocomplete="list"`
 - Suggestions panel is `<div class="mentions-input-suggestions">` toggled by `hidden`
 - `label` names the control and is set as `aria-label` on the input Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `triggerChar` defaults to `"@"`
 - `disabled` disables the input
 - `value` is the current text; consumer manages input state via `oninput`/`onInput`

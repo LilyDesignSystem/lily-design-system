@@ -19,6 +19,7 @@
   ],
   "props": [
     "`label`: string (required) -- accessible name for the text-area-input via `aria-label`",
+    "`labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).",
     "`value`: string (default: \"\") -- bindable text-area-input value",
     "`maxLength`: number (required) -- maximum number of characters allowed",
     "`counterTemplate`: string (default: \"{count} of {max} characters\") -- template for the counter text; `{count}` and `{max}` are replaced with actual values",

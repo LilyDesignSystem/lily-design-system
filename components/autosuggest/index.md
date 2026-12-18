@@ -21,17 +21,18 @@ Use it for searches over large or remote datasets (countries, services, contacts
 
 ## Props
 
-| Prop           | Type                                        | Default | Description                                                                                                            |
-| -------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `label`        | string                                      | —       | Accessible name for the input; optional with `inputId` and a `<label for>`, and an empty label renders no `aria-label` |
-| `inputId`      | string                                      | —       | The input's id, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24)                   |
-| `value`        | string                                      | ""      | Bindable input value                                                                                                   |
-| `suggestions`  | array of `{ value: string; label: string }` | []      | Current suggestions to show                                                                                            |
-| `onInput`      | (query: string) => void                     | —       | Fired when the typed value changes; consumer recomputes suggestions                                                    |
-| `onSelect`     | (value: string) => void                     | —       | Fired when the user selects a suggestion                                                                               |
-| `placeholder`  | string                                      | —       | Placeholder text                                                                                                       |
-| `name`         | string                                      | —       | Form field name of the input                                                                                           |
-| `...restProps` | HTML attributes                             | —       | Spread onto the wrapper `<div>`                                                                                        |
+| Prop           | Type                                        | Default | Description                                                                                                                                              |
+| -------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`        | string                                      | —       | Accessible name for the input; optional with `inputId` and a `<label for>`, and an empty label renders no `aria-label`                                   |
+| `labelledBy`   | string                                      | —       | The id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control (tasks.md P85-T24; Svelte so far) |
+| `inputId`      | string                                      | —       | The input's id, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24)                                                     |
+| `value`        | string                                      | ""      | Bindable input value                                                                                                                                     |
+| `suggestions`  | array of `{ value: string; label: string }` | []      | Current suggestions to show                                                                                                                              |
+| `onInput`      | (query: string) => void                     | —       | Fired when the typed value changes; consumer recomputes suggestions                                                                                      |
+| `onSelect`     | (value: string) => void                     | —       | Fired when the user selects a suggestion                                                                                                                 |
+| `placeholder`  | string                                      | —       | Placeholder text                                                                                                                                         |
+| `name`         | string                                      | —       | Form field name of the input                                                                                                                             |
+| `...restProps` | HTML attributes                             | —       | Spread onto the wrapper `<div>`                                                                                                                          |
 
 ## Usage
 

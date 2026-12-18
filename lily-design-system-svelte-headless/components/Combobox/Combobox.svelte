@@ -85,6 +85,7 @@
         class: className = "",
         label = undefined,
         inputId = undefined,
+        labelledBy = undefined,
         describedBy = undefined,
         invalid = false,
         value = $bindable(""),
@@ -104,6 +105,8 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Ids for aria-describedby on the inner control, such as Field's describedBy (tasks.md P96-T17). */
         describedBy?: string;
         /** aria-invalid="true" on the inner control while an error is shown, such as Field's invalid. */
@@ -153,6 +156,7 @@
             "Combobox",
             label,
             inputId,
+            labelledBy,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -236,6 +240,7 @@
         type="text"
         role="combobox"
         id={inputId}
+        aria-labelledby={labelledBy}
         aria-label={label || undefined}
         aria-describedby={describedBy || undefined}
         aria-invalid={invalid || undefined}

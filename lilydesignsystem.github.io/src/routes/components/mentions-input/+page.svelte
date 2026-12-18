@@ -100,6 +100,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (REQUIRED)</li>
+      <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>value</code>: string (default: "")</li>
       <li><code>triggerChar</code>: string (default: "@")</li>
       <li><code>expanded</code>: boolean (default: false)</li>

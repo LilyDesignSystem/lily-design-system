@@ -58,6 +58,7 @@
         value = $bindable(""),
         label = undefined,
         inputId = undefined,
+        labelledBy = undefined,
         editing = $bindable(false),
         disabled = false,
         ...restProps
@@ -68,6 +69,8 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Whether the component is in edit mode. Bindable. */
         editing?: boolean;
         /** Whether editing is disabled. */
@@ -79,6 +82,7 @@
             "Editable",
             label,
             inputId,
+            labelledBy,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -135,6 +139,7 @@
             class="editable-input"
             type="text"
             id={inputId}
+            aria-labelledby={labelledBy}
             aria-label={label || undefined}
             bind:value={draft}
             {onkeydown}

@@ -35,6 +35,7 @@
 ## Props
 
 - `label`: string (REQUIRED) -- aria-label for the input
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `mask`: string (REQUIRED) -- format mask string
 - `value`: string (default: "") -- input value
 - `placeholder`: string (optional)

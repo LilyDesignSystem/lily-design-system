@@ -95,6 +95,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the text-area-input via <code>aria-label</code></li>
+      <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>value</code>: string (default: "") -- bindable text-area-input value</li>
       <li><code>maxLength</code>: number (required) -- maximum number of characters allowed</li>
       <li><code>counterTemplate</code>: string (default: "&#123;count&#125; of &#123;max&#125; characters") -- template for the counter text; <code>&#123;count&#125;</code> and <code>&#123;max&#125;</code> are replaced with actual values</li>

@@ -32,6 +32,7 @@
         class: className = "",
         label = undefined,
         inputId = undefined,
+        labelledBy = undefined,
         value = $bindable([]),
         size = undefined,
         required = false,
@@ -45,6 +46,8 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Selected option values. Bindable. */
         value?: string[];
         /** Number of visible rows. */
@@ -69,6 +72,7 @@
             "MultiSelectWithExtras",
             label,
             inputId,
+            labelledBy,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
@@ -86,6 +90,7 @@
     <select
         multiple
         id={inputId}
+        aria-labelledby={labelledBy}
         aria-label={label || undefined}
         {size}
         bind:value

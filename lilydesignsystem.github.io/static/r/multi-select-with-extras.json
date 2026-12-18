@@ -21,6 +21,7 @@
   "props": [
     "`className`: string (default: `\"\"`) -- CSS class on the wrapper",
     "`label`: string (required) -- accessible name for the select",
+    "`labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).",
     "`value`: string[] (default: `[]`) -- bindable selected values",
     "`size`: number (optional) -- visible rows",
     "`required`: boolean (default: `false`)",

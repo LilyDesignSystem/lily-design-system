@@ -17,6 +17,7 @@ one or many leaves or branches.
 - The trigger is a native `<button class="tree-select-trigger" type="button">`
 - The panel is a `<div class="tree-select-panel">` with `hidden` toggled by `expanded`
 - `label` names the control and sets `aria-label` on the combobox Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - Children typically include a TreeNav/TreeList component
 
 ## Props

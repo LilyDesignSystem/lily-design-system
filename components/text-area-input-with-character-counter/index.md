@@ -20,6 +20,7 @@ This component is useful for feedback forms, comment fields, bio inputs, and any
 ## Props
 
 - `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name for the text-area-input via `aria-label` An empty label renders no `aria-label`.
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `value`: string (default: "") -- bindable text-area-input value
 - `maxLength`: number (required) -- maximum number of characters allowed

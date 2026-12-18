@@ -35,6 +35,7 @@
 ## Props
 
 - `label`: string (required) -- accessible name for the password input via `aria-label`
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `value`: string (default: `""`) -- current password value; bindable with two-way `value` binding
 - `showToggle`: boolean (default: `true`) -- whether to render the show/hide toggle button
 - `toggleLabel`: string (required) -- accessible label for the toggle button

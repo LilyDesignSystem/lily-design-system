@@ -95,6 +95,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible label for the select element, applied via <code>aria-label</code></li>
+      <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>value</code>: string (default: <code>""</code>) -- the currently selected value; two-way bindable via <code>value</code></li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the select is required for form validation</li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the select is disabled</li>

@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `labelledBy` on the eleven composites that take `inputId` (Autosuggest, Cascader, Combobox, Editable, InputWithMask, MentionsInput, MultiSelectWithExtras, PasswordInputOrTextInputDiv, SelectWithExtras, TextAreaInputWithCharacterCounter, TreeSelect): the id of a visible label that is not a `<label>`, such as a heading, set as `aria-labelledby` on the inner control. An `aria-labelledby` in the rest props still lands on the wrapper, which names nothing a screen reader stops on (tasks.md P85-T24).
 - **Changed:** `TagInputDiv` with `parse`: when `onadd` rejects some of several tags added at once, by Enter or by a paste, the field keeps only the rejected tags, each followed by the separator that followed it, at the caret for a paste. Enter used to keep the whole text, so a retry added the accepted tags twice, and a paste dropped the rejected ones (tasks.md P96-T64, the Roadmaps tracker). A text whose tags were all rejected is kept as it was.
 
 ## 0.22.0 — 2026-12-17

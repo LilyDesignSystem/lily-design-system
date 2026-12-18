@@ -21,6 +21,7 @@ The component manages the input value and dropdown open state as bindable props,
 ## Props
 
 - `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name applied via `aria-label` on both the input and listbox. An empty label renders no `aria-label`.
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as `Field`'s description and error (its `describedBy`); rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17; Svelte, then React, Vue, Solid, Angular, Blazor (`DescribedBy`, `Invalid`), Web Components (`described-by`, `invalid`) and Nunjucks since 2026-12-17; in HTML and Alpine write the attributes on the `<input>`; Swift and Kotlin to follow).
 - `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown, such as `Field`'s `invalid` (tasks.md P96-T17; the same catalogs).

@@ -94,6 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the password input via <code>aria-label</code></li>
+      <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>value</code>: string (default: <code>""</code>) -- current password value; bindable with two-way <code>value</code> binding</li>
       <li><code>showToggle</code>: boolean (default: <code>true</code>) -- whether to render the show/hide toggle button</li>
       <li><code>toggleLabel</code>: string (required) -- accessible label for the toggle button</li>

@@ -98,6 +98,7 @@
     <ul>
       <li><code>value</code>: string (default: "") -- current text value; bindable</li>
       <li><code>label</code>: string (required) -- accessible name for the editable control, applied via <code>aria-label</code></li>
+      <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>editing</code>: boolean (default: false) -- whether the component is in edit mode; bindable</li>
       <li><code>disabled</code>: boolean (default: false) -- whether editing is disabled</li>
     </ul>

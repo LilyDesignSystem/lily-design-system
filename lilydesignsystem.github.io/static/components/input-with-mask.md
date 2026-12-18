@@ -13,6 +13,7 @@ identifiers that have a predictable character pattern.
 
 - Renders a wrapping `<div>` with class `input-with-mask` and `data-mask` attribute
 - `label` prop names the control — it sets `aria-label` on the `<input>` Optional when `inputId` and a visible `<label for>` (such as `Field`'s `inputId`) name the inner control; an empty label renders no `aria-label` (tasks.md P85-T24).
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `mask` prop is **required** — the format string displayed to the user
 - The mask display renders as `<span class="input-with-mask-display" aria-hidden="true">`
 - The actual input renders as `<input class="input-with-mask-control" type="text">`
