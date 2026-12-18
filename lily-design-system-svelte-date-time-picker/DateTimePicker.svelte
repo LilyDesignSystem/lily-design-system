@@ -115,6 +115,10 @@
          * date). Without it the stop is silent, though the step buttons still say they are unavailable.
          */
         rangeLimit?: (limit: "min" | "max", date: string) => string;
+        /** Label of the month select. The select renders only when set; a date years away is then two choices, not many presses. */
+        month?: string;
+        /** Label of the year select. The select renders only when set. */
+        year?: string;
         /** Visible text of the clear button. The button renders only when set. */
         clear?: string;
         /**
@@ -903,11 +907,14 @@
     import { untrack } from "svelte";
     import {
         calendarAddMonths,
+        calendarAddYears,
         calendarDay,
         calendarLocale,
         calendarMonthLength,
         calendarMonthMatrix,
         calendarMonthStart,
+        calendarYearMonths,
+        calendarYearStart,
     } from "./calendar-system";
     import { isRtl, logicalKey } from "./direction";
 
@@ -956,6 +963,8 @@
     const dialogId = `${baseId}-dialog`;
     const tooltipId = `${baseId}-tooltip`;
     const periodId = `${baseId}-period`;
+    const monthId = `${baseId}-month`;
+    const yearId = `${baseId}-year`;
     const hourId = `${baseId}-hour`;
     const minuteId = `${baseId}-minute`;
     const meridiemId = `${baseId}-meridiem`;
@@ -1483,16 +1492,77 @@
             announceLimit(delta < 0 ? "min" : "max");
             return;
         }
-        // Carry the cursor into the new month rather than leaving the
-        // roving tabindex on a cell that is no longer rendered, and never
-        // past `min` or `max`.
-        const next = calendarAddMonths(viewStart, delta, calendar);
-        const day = parseIsoDate(cursor)
-            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(next, calendar))
-            : 1;
-        cursor = landOn(addDays(next, day - 1));
-        viewStart = calendarMonthStart(cursor, calendar);
+        showMonth(calendarAddMonths(viewStart, delta, calendar));
         if (hadGridFocus) queueMicrotask(() => focusCursor());
+    }
+
+    /**
+     * Show the month starting on `start`, carrying the cursor into it rather than leaving the roving tabindex on a cell
+     * that is no longer rendered, and never past `min` or `max`.
+     */
+    function showMonth(start: string): void {
+        const day = parseIsoDate(cursor)
+            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(start, calendar))
+            : 1;
+        cursor = landOn(addDays(start, day - 1));
+        viewStart = calendarMonthStart(cursor, calendar);
+    }
+
+    // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
+    // until the dialog is open and their labels are given.
+
+    /** How far the years go either side of the one shown, where `min` or `max` does not say. */
+    const YEARS_EACH_WAY = 100;
+
+    const yearStart = $derived(calendarYearStart(viewStart, calendar));
+
+    function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
+        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
+            ...options,
+            timeZone: "UTC",
+        }).format(new Date(`${isoDate}T00:00:00Z`));
+    }
+    const monthName = (start: string): string => calendarText(start, { month: "long" });
+
+    const monthOptions = $derived(
+        open && labels.month
+            ? calendarYearMonths(yearStart, calendar).map((start) => ({
+                  value: start,
+                  label: monthName(start),
+                  disabled:
+                      (!!max && start > max) ||
+                      (!!min && calendarAddMonths(start, 1, calendar) <= min),
+              }))
+            : [],
+    );
+
+    const yearOptions = $derived.by(() => {
+        if (!open || !labels.year) return [];
+        const years = [yearStart];
+        for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
+            if (min && years[0] <= min) break;
+            years.unshift(calendarAddYears(years[0], -1, calendar));
+        }
+        for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
+            const next = calendarAddYears(years[years.length - 1], 1, calendar);
+            if (max && next > max) break;
+            years.push(next);
+        }
+        return years.map((start) => ({
+            value: start,
+            label: calendarText(start, { year: "numeric" }),
+        }));
+    });
+
+    /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
+    function chooseYear(start: string): void {
+        const months = calendarYearMonths(start, calendar);
+        const place = calendarYearMonths(yearStart, calendar).indexOf(viewStart);
+        const name = monthName(viewStart);
+        showMonth(
+            months.find((month) => monthName(month) === name) ??
+                months[Math.min(place, months.length - 1)],
+        );
     }
 
     function shiftYear(delta: number): void {
@@ -2049,6 +2119,48 @@
                             <option value={zone}>{timeZoneLabels[zone] ?? zone}</option>
                         {/each}
                     </select>
+                </div>
+            {/if}
+
+            {#if labels.month || labels.year}
+                <div class="date-time-picker-month-year">
+                    {#if labels.month}
+                        <label
+                            class="date-time-picker-month-year-label"
+                            for={monthId}
+                        >
+                            {labels.month}
+                        </label>
+                        <select
+                            class="date-time-picker-month-select"
+                            id={monthId}
+                            bind:value={() => viewStart, (start) => showMonth(start)}
+                        >
+                            {#each monthOptions as option (option.value)}
+                                <option
+                                    value={option.value}
+                                    disabled={option.disabled}>{option.label}</option
+                                >
+                            {/each}
+                        </select>
+                    {/if}
+                    {#if labels.year}
+                        <label
+                            class="date-time-picker-month-year-label"
+                            for={yearId}
+                        >
+                            {labels.year}
+                        </label>
+                        <select
+                            class="date-time-picker-year-select"
+                            id={yearId}
+                            bind:value={() => yearStart, (start) => chooseYear(start)}
+                        >
+                            {#each yearOptions as option (option.value)}
+                                <option value={option.value}>{option.label}</option>
+                            {/each}
+                        </select>
+                    {/if}
                 </div>
             {/if}
 

@@ -3446,6 +3446,24 @@
         margin: 0;
     }
 
+    /* A narrow screen: the four steps back, the month, then the four steps on, each on its own row, so the dialog is no
+       wider than its grid. On one row, 44px targets made it 476px wide, off the side of a phone (WCAG 1.4.10). */
+    @media (max-width: 40rem) {
+        :where(.date-time-picker-dialog) {
+            padding: var(--lily-space-xs);
+        }
+        :where(.date-time-picker-header) {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        :where(.date-time-picker-period) {
+            flex: 1 0 100%;
+        }
+        :where(.date-time-picker-calendar td) {
+            padding: 0;
+        }
+    }
+
     /* The commit action is the primary one on the dialog. */
     :where(.date-time-picker-confirm) {
         color: var(--color-primary-content);
@@ -3543,7 +3561,7 @@
         color: var(--lily-text-muted);
     }
 
-    :where(.date-time-picker-time-zone) {
+    :where(.date-time-picker-time-zone, .date-time-picker-month-year) {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -3551,7 +3569,7 @@
         margin-block-end: var(--lily-space-sm);
     }
 
-    :where(.date-time-picker-time-zone-label) {
+    :where(.date-time-picker-time-zone-label, .date-time-picker-month-year-label) {
         font-size: 0.8125em;
         color: var(--lily-text-muted);
     }
@@ -3560,7 +3578,9 @@
         .date-time-picker-hour,
         .date-time-picker-minute,
         .date-time-picker-meridiem,
-        .date-time-picker-time-zone-select
+        .date-time-picker-time-zone-select,
+        .date-time-picker-month-select,
+        .date-time-picker-year-select
     ) {
         padding: var(--lily-space-xs);
         font: inherit;

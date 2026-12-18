@@ -9,6 +9,7 @@ All notable changes to this package. Format follows
 - **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
 - **Fixed:** with `showWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
 - **Added:** step buttons that can go no further are `aria-disabled`; `messages.rangeLimit(limit, date)` is shown and announced at a limit (`.date-time-picker-limit`) (P97-T1).
+- **Added:** `messages.month` and `messages.year`: a native select for each, so a date years away is two choices (`.date-time-picker-month-year`) (P97-T6).
 - **Added:** `today`, the service's own date, for the marked day, the opening month and the shortcuts (P97-T2).
 - **Added:** `messages.weekNumber(week)`, the accessible name of a week cell (P97-T5). `firstDayOfWeek` documents and tests 7 as Sunday beside 0 (P97-T4).
 

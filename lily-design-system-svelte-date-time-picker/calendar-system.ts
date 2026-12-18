@@ -59,6 +59,72 @@ export function calendarAddMonths(start: string, delta: number, calendar = "greg
     return month;
 }
 
+const yearFormatters = new Map<string, Intl.DateTimeFormat>();
+
+/** Names the year of `calendar` holding `iso`, era included: the same text for two dates means the same year. */
+function yearKey(iso: string, calendar: string): string {
+    let formatter = yearFormatters.get(calendar);
+    if (!formatter) {
+        formatter = new Intl.DateTimeFormat(`en-u-ca-${calendar}-nu-latn`, {
+            year: "numeric",
+            era: "short",
+            timeZone: "UTC",
+        });
+        yearFormatters.set(calendar, formatter);
+    }
+    return formatter
+        .formatToParts(new Date(toMs(iso)))
+        .filter((p) => p.type !== "literal")
+        .map((p) => p.value)
+        .join(" ");
+}
+
+const monthBefore = (start: string, calendar: string): string =>
+    calendarMonthStart(shift(start, -1), calendar);
+
+/** The first day of the year holding the month starting on `start`. A year is the run of months with one year name. */
+export function calendarYearStart(start: string, calendar = "gregory"): string {
+    const key = yearKey(start, calendar);
+    let month = start;
+    for (
+        let before = monthBefore(month, calendar);
+        yearKey(before, calendar) === key;
+        before = monthBefore(month, calendar)
+    )
+        month = before;
+    return month;
+}
+
+/** The first day of each month of the year starting on `yearStart`: twelve, thirteen, or fewer where an era changes. */
+export function calendarYearMonths(yearStart: string, calendar = "gregory"): string[] {
+    const key = yearKey(yearStart, calendar);
+    const months = [yearStart];
+    for (;;) {
+        const next = calendarAddMonths(months[months.length - 1], 1, calendar);
+        if (yearKey(next, calendar) !== key) return months;
+        months.push(next);
+    }
+}
+
+/** The first day of the year `delta` years after the one starting on `yearStart`. */
+export function calendarAddYears(yearStart: string, delta: number, calendar = "gregory"): string {
+    let year = yearStart;
+    for (let i = 0; i < delta; i++) {
+        const key = yearKey(year, calendar);
+        // 390 days on is past the longest year (a Hebrew leap year, 385 days); then back to the month after this year.
+        let month = calendarMonthStart(shift(year, 390), calendar);
+        for (
+            let before = monthBefore(month, calendar);
+            yearKey(before, calendar) !== key;
+            before = monthBefore(month, calendar)
+        )
+            month = before;
+        year = month;
+    }
+    for (let i = 0; i > delta; i--) year = calendarYearStart(monthBefore(year, calendar), calendar);
+    return year;
+}
+
 /** Six rows of seven ISO dates holding the month, starting on `firstDayOfWeek` (0 = Sunday). */
 export function calendarMonthMatrix(
     start: string,

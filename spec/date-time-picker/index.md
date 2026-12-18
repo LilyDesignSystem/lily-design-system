@@ -239,6 +239,9 @@ special case. The answers are the browser's ICU data.
 - Every key and step button stops on `min` or `max`; none goes past it. A step button that can go no further is `aria-disabled`, so it
   keeps focus. `messages.rangeLimit(limit, date)` is shown and announced inside the dialog.
 - `today` (ISO) replaces the device's date for the marked day, the opening month and the shortcuts.
+- `messages.month` and `messages.year` each add a native select, in the picker's calendar and within `min` and `max` (P97-T6; Svelte only so far).
+- Below 40rem the themes stack the dialog's header, in its own order, so the dialog is no wider than its day grid (318px with 44px
+  targets). At 320px wide with touch targets and a page gutter the grid itself is still about 14px too wide; seven 44px days leave no room.
 - A weekday a consumer gives may be 0 or 7 for Sunday. Both stay at 1.0.
 - A row's Thursday decides its ISO week number, whatever day the week starts on; `messages.weekNumber(week)` names the cell.
 

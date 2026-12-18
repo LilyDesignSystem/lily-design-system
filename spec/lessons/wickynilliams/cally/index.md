@@ -17,7 +17,7 @@ limit, several dates, and a `today` prop.
 calendars cannot disagree. Lily's two helpers do: the `calendar` helper respects its limits when it pages, and the
 `date-time-picker` did not, which left a keyboard user stuck (below).
 
-The tasks are in [tasks.md](../../../../tasks.md#phase-97--lessons-from-cally-2026-12-18). Items 1 to 5 were built in Svelte on 2026-12-18; the other
+The tasks are in [tasks.md](../../../../tasks.md#phase-97--lessons-from-cally-2026-12-18). Items 1 to 6 were built in Svelte on 2026-12-18; the other
 catalogs follow.
 
 ## A defect found in Lily (fixed in Svelte on 2026-12-18)

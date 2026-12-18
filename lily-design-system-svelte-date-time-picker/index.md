@@ -105,6 +105,20 @@ The picker reads today from the device. Pass `today="2026-03-19"` when the
 service's day can differ, such as a clinic in another time zone: it sets the
 marked day, the month an empty picker opens on and the base of the shortcuts.
 
+### Jump to a month or year
+
+```svelte
+<DateTimePicker
+  {label}
+  messages={{ ...labels, month: "Month", year: "Year" }}
+/>
+```
+
+Each label adds a native select above the grid, in the picker's own calendar
+and limited by `min` and `max` (100 years each way where one is not given).
+For a date a person knows by heart, such as a date of birth, typing it is
+still quicker.
+
 ### Quick picks
 
 ```svelte

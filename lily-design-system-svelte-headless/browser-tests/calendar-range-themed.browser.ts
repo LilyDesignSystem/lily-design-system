@@ -13,6 +13,9 @@ afterEach(async () => {
     if (app) await unmount(app);
     style?.remove();
     document.body.innerHTML = "";
+    document.body.removeAttribute("style");
+    delete document.documentElement.dataset.targetSize;
+    await page.viewport(1280, 720);
 });
 function load() {
     style = document.createElement("style");
@@ -93,3 +96,50 @@ test("the picker's keyboard keeps working at its limit, and the limit is said", 
         getComputedStyle(document.querySelector(".date-time-picker-previous-month")!).opacity,
     ).toBe("1");
 });
+
+test.each([
+    ["320px wide, as at 400% zoom", 320, undefined],
+    ["360px wide with 44px touch targets", 360, "enhanced"],
+])(
+    "the month and year selects reach a date decades away, and the dialog fits: %s",
+    async (_name, width, size) => {
+        load();
+        document.body.style.paddingInline = "1rem";
+        if (size) document.documentElement.dataset.targetSize = size;
+        await page.viewport(width, 700);
+        app = mount(DateTimePicker, {
+            target: document.body,
+            props: {
+                label: "Date",
+                locale: "en-GB",
+                value: "2026-03-18",
+                messages: {
+                    previousYear: "Previous year",
+                    previousMonth: "Previous month",
+                    previousWeek: "Previous week",
+                    previousDay: "Previous day",
+                    nextDay: "Next day",
+                    nextWeek: "Next week",
+                    nextMonth: "Next month",
+                    nextYear: "Next year",
+                    confirm: "Choose",
+                    cancel: "Cancel",
+                    month: "Month",
+                    year: "Year",
+                },
+            },
+        });
+        await userEvent.click(page.getByRole("button", { name: "Date", exact: true }));
+        await userEvent.selectOptions(page.getByRole("combobox", { name: "Year" }), "1954");
+        await userEvent.selectOptions(page.getByRole("combobox", { name: "Month" }), "November");
+        await expect
+            .poll(() => document.querySelector(".date-time-picker-period")!.textContent?.trim())
+            .toBe("November 1954");
+        expect(document.querySelector('[data-date="1954-11-18"]')!.getAttribute("tabindex")).toBe(
+            "0",
+        );
+        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+        const box = getComputedStyle(document.querySelector(".date-time-picker-year-select")!);
+        expect(box.borderTopStyle).toBe("solid");
+    },
+);
