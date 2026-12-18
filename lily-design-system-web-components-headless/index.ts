@@ -1806,3 +1806,5 @@ export { WheelPicker } from "./components/wheel-picker.js";
 import { WheelPicker as _WheelPicker } from "./components/wheel-picker.js";
 if (!customElements.get("lily-wheel-picker")) customElements.define("lily-wheel-picker", _WheelPicker);
 
+export { measureText, textLength } from "./lib/text-length.js";
+export type { TextLength, TextLengthOptions, TextLengthUnit } from "./lib/text-length.js";

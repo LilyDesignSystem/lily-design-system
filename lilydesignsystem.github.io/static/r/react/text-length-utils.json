@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-length-utils",
+  "type": "registry:lib",
+  "title": "text-length.ts",
+  "description": "Shared helper module text-length.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/text-length.ts",
+      "content": "// Text length, measured once (the Roadmaps tracker's \"share the saved length calculation\", tasks.md P85-T26 notes): the\n// same function feeds a field's validator and the visible CharacterCounter, so trimming and Unicode counting rules are\n// written once. The count is of grapheme clusters by default, what a person sees as one character: an emoji with a skin\n// tone, a flag, or a Welsh w with a combining circumflex is one. A native maxlength counts UTF-16 code units, so \"utf16\"\n// is offered to match it; \"codepoint\" counts Unicode scalar values, as many databases do.\n\nexport type TextLengthUnit = \"grapheme\" | \"codepoint\" | \"utf16\";\n\nexport interface TextLengthOptions {\n    /** Count the value with leading and trailing white space removed, as most saves store it. Default false. */\n    trim?: boolean;\n    /** What one character is. Default \"grapheme\". */\n    unit?: TextLengthUnit;\n}\n\nexport interface TextLength {\n    /** The measured length. */\n    count: number;\n    /** The limit, when one was given. */\n    max?: number;\n    /** max minus count, negative when over; undefined without a limit. */\n    remaining?: number;\n    /** Whether the count is over the limit. */\n    over: boolean;\n}\n\nlet segmenter: Intl.Segmenter | undefined;\n\n/** The length of `value` in `unit`s, after trimming when asked. */\nexport function textLength(value: string, options: TextLengthOptions = {}): number {\n    const text = options.trim ? value.trim() : value;\n    const unit = options.unit ?? \"grapheme\";\n    if (unit === \"utf16\") return text.length;\n    if (unit === \"codepoint\") return [...text].length;\n    if (unit !== \"grapheme\") throw new RangeError(`textLength: unknown unit ${String(unit)}`);\n    segmenter ??= new Intl.Segmenter(undefined, { granularity: \"grapheme\" });\n    let count = 0;\n    for (const _ of segmenter.segment(text)) count += 1;\n    return count;\n}\n\n/**\n * Measure `value` against an optional limit: the count, the limit, what remains and whether it is over. Pass the result's\n * count and max to CharacterCounter, and use `over` in the field's validator. A limit that is not a whole number of 0 or\n * more is an error, not a default.\n */\nexport function measureText(\n    value: string,\n    max?: number,\n    options: TextLengthOptions = {},\n): TextLength {\n    if (max !== undefined && !(Number.isInteger(max) && max >= 0))\n        throw new RangeError(`measureText: max must be a whole number of 0 or more, not ${max}`);\n    const count = textLength(value, options);\n    return max === undefined\n        ? { count, over: false }\n        : { count, max, remaining: max - count, over: count > max };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/text-length.ts"
+    }
+  ]
+}

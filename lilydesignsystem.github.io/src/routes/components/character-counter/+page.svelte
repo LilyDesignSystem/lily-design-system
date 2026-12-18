@@ -96,13 +96,13 @@
     <ul>
       <li><code>count</code>: number (default: 0) -- current character count</li>
     </ul>
-    <p>  - To count the way the field's validator does, take both from <code>measureText(value, max, &#123; trim, unit &#125;)</code> (Svelte: <code>@lilydesignsystem/svelte-headless/text-length</code>): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; <code>unit: "utf16"</code> matches a native <code>maxlength</code> (tasks.md P85-T31).</p>
+    <p>  - To count the way the field's validator does, take both from <code>measureText(value, max, &#123; trim, unit &#125;)</code> (exported by the Svelte, React, Vue, Solid, Angular and Web Components packages; Svelte also has it alone, as <code>@lilydesignsystem/svelte-headless/text-length</code>): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; <code>unit: "utf16"</code> matches a native <code>maxlength</code> (tasks.md P85-T31).</p>
     <ul>
       <li><code>max</code>: number (optional) -- maximum allowed characters; when provided, enables remaining/over-limit tracking</li>
       <li><code>label</code>: string (optional) -- names the status, via <code>aria-label</code></li>
       <li><code>announceDelay</code>: number (default: 1000) -- milliseconds of quiet before the status takes the new count</li>
-      <li><code>threshold</code>: number (optional) -- the count from which the counter speaks: below it the status is empty and <code>data-below-threshold</code> is set (the Roadmaps audit, 2026-12-16; Svelte first)</li>
-      <li><code>format</code>: function (optional) -- your words for the count, given <code>&#123; count, max, remaining, over &#125;</code> (the shape <code>measureText</code> returns), for the visible text and the status; default "count / max", numbers only (Svelte first)</li>
+      <li><code>threshold</code>: number (optional) -- the count from which the counter speaks: below it the status is empty and <code>data-below-threshold</code> is set (the Roadmaps audit, 2026-12-16; Svelte, React, Vue, Solid, Angular and Web Components)</li>
+      <li><code>format</code>: function (optional) -- your words for the count, given <code>&#123; count, max, remaining, over &#125;</code> (the shape <code>measureText</code> returns), for the visible text and the status; default "count / max", numbers only (Svelte, React, Vue, Solid, Angular and Web Components, where it is a property, not an attribute)</li>
       <li>A count that has not changed starts no timer</li>
     </ul>
 </section>

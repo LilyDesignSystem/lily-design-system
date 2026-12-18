@@ -49,6 +49,7 @@
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
 import React, { useEffect, useState } from "react";
+import type { TextLength } from "./text-length";
 
 export interface CharacterCounterProps {
     className?: string;
@@ -60,6 +61,13 @@ export interface CharacterCounterProps {
     label?: string;
     /** Milliseconds of quiet before the status takes the new count */
     announceDelay?: number;
+    /** The count from which the counter speaks: below it the status is empty and data-below-threshold is set. */
+    threshold?: number;
+    /**
+     * Your words for the count, such as "12 characters left" or "3 characters too many", given the shape measureText
+     * returns. Without it the text is "count / max", numbers only.
+     */
+    format?: (measure: TextLength) => string;
     [key: string]: unknown;
 }
 
@@ -69,21 +77,32 @@ export default function CharacterCounter({
     max = undefined,
     label = undefined,
     announceDelay = 1000,
+    threshold,
+    format,
     ...restProps
 }: CharacterCounterProps) {
     const remaining = max != null ? max - count : undefined;
 
     const overLimit = max != null && count > max;
 
-    const displayText = max != null ? `${count} / ${max}` : `${count}`;
+    const belowThreshold = threshold != null && count < threshold;
+
+    const displayText = format
+        ? format({ count, max, remaining, over: overLimit })
+        : max != null
+          ? `${count} / ${max}`
+          : `${count}`;
+    // What the status should say: nothing below the threshold.
+    const statusText = belowThreshold ? "" : displayText;
 
     // The status takes the text only once the count has stopped changing for announceDelay ms, so a run of keystrokes is
-    // announced once, as GOV.UK's character count does. The visible count is hidden from assistive technology.
-    const [announced, setAnnounced] = useState(displayText);
+    // announced once, as GOV.UK's character count does; nothing new to say starts no timer. The visible count is hidden from assistive technology.
+    const [announced, setAnnounced] = useState(statusText);
     useEffect(() => {
-        const timer = setTimeout(() => setAnnounced(displayText), announceDelay);
+        if (statusText === announced) return;
+        const timer = setTimeout(() => setAnnounced(statusText), announceDelay);
         return () => clearTimeout(timer);
-    }, [displayText, announceDelay]);
+    }, [statusText, announced, announceDelay]);
 
     return (
         <span
@@ -92,6 +111,7 @@ export default function CharacterCounter({
             data-max={max}
             data-remaining={remaining}
             data-over-limit={overLimit || undefined}
+            data-below-threshold={belowThreshold || undefined}
             {...restProps}
         >
             <span

@@ -86,7 +86,10 @@ fs.writeFileSync(
         "// Barrel export + custom-element registration for every component in\n" +
         "// this partial catalog (see spec/index.md for scope).\n\n" +
         lines.join("\n") +
-        "\n",
+        "\n" +
+        // One count for a field's validator and its character counter (tasks.md P85-T31); a pure module, not a component.
+        'export { measureText, textLength } from "./lib/text-length.js";\n' +
+        'export type { TextLength, TextLengthOptions, TextLengthUnit } from "./lib/text-length.js";\n',
 );
 console.log(`generated index.ts (${files.length} components)`);
 // --barrel: write index.ts only, as bin/new-component does (tasks.md P66-T6).

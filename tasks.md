@@ -4340,7 +4340,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
       `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with
       emoji, a flag, a combining mark and trailing spaces), exported from the barrel and
-      `@lilydesignsystem/svelte-headless/text-length`. The other catalogs follow.
+      `@lilydesignsystem/svelte-headless/text-length`. Done 2026-12-18 in React, Vue, Solid, Angular and Web Components: the
+      module is exported from each barrel, and CharacterCounter has Svelte's `threshold` and `format` (two tests in each).
+      Still to do: HTML, Nunjucks, Alpine.js and Blazor, then Swift and Kotlin.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.

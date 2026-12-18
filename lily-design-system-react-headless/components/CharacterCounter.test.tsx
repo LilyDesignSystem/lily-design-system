@@ -112,4 +112,55 @@ describe("CharacterCounter", () => {
         render(<Subject data-testid="counter" />);
         expect(screen.getByTestId("counter").classList.contains("character-counter")).toBe(true);
     });
+
+    test("format gives your words to the visible text and the status", () => {
+        vi.useFakeTimers();
+        const format = ({ remaining, over }: { remaining?: number; over: boolean }) =>
+            over ? `${-remaining!} too many` : `${remaining} left`;
+        const { container, rerender } = render(
+            <Subject
+                count={8}
+                max={10}
+                format={format}
+            />,
+        );
+        const status = container.querySelector("[role=status]")!;
+        expect(visible(container).textContent).toBe("2 left");
+        expect(status.textContent).toBe("2 left");
+        rerender(
+            <Subject
+                count={13}
+                max={10}
+                format={format}
+            />,
+        );
+        act(() => vi.advanceTimersByTime(1000));
+        expect(visible(container).textContent).toBe("3 too many");
+        expect(status.textContent).toBe("3 too many");
+    });
+
+    test("below the threshold the status is empty and data-below-threshold is set", () => {
+        vi.useFakeTimers();
+        const { container, rerender } = render(
+            <Subject
+                count={5}
+                max={100}
+                threshold={75}
+            />,
+        );
+        const status = container.querySelector("[role=status]")!;
+        expect(status.textContent).toBe("");
+        expect(root(container).hasAttribute("data-below-threshold")).toBe(true);
+        expect(vi.getTimerCount()).toBe(0);
+        rerender(
+            <Subject
+                count={80}
+                max={100}
+                threshold={75}
+            />,
+        );
+        expect(root(container).hasAttribute("data-below-threshold")).toBe(false);
+        act(() => vi.advanceTimersByTime(1000));
+        expect(status.textContent).toBe("80 / 100");
+    });
 });

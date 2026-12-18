@@ -75,4 +75,48 @@ describe("CharacterCounter", () => {
         expect(el.getAttribute("data-remaining")).toBe("-2");
         expect(el.getAttribute("data-over-limit")).toBe("true");
     });
+
+    test("format gives your words to the visible text and the status", () => {
+        vi.useFakeTimers();
+        const fixture = TestBed.createComponent(CharacterCounter);
+        fixture.componentRef.setInput(
+            "format",
+            ({ remaining, over }: { remaining?: number; over: boolean }) =>
+                over ? `${-remaining!} too many` : `${remaining} left`,
+        );
+        fixture.componentRef.setInput("count", 8);
+        fixture.componentRef.setInput("max", 10);
+        fixture.detectChanges();
+        const text = (part: string) =>
+            fixture.nativeElement.querySelector(`.character-counter-${part}`).textContent;
+        expect(text("text")).toBe("2 left");
+        expect(text("status")).toBe("2 left");
+        fixture.componentRef.setInput("count", 13);
+        fixture.detectChanges();
+        vi.advanceTimersByTime(1000);
+        fixture.detectChanges();
+        expect(text("text")).toBe("3 too many");
+        expect(text("status")).toBe("3 too many");
+        vi.useRealTimers();
+    });
+
+    test("below the threshold the status is empty and data-below-threshold is set", () => {
+        vi.useFakeTimers();
+        const fixture = TestBed.createComponent(CharacterCounter);
+        fixture.componentRef.setInput("count", 5);
+        fixture.componentRef.setInput("max", 100);
+        fixture.componentRef.setInput("threshold", 75);
+        fixture.detectChanges();
+        const root = fixture.nativeElement.querySelector(".character-counter");
+        const status = root.querySelector(".character-counter-status");
+        expect(status.textContent).toBe("");
+        expect(root.hasAttribute("data-below-threshold")).toBe(true);
+        fixture.componentRef.setInput("count", 80);
+        fixture.detectChanges();
+        expect(root.hasAttribute("data-below-threshold")).toBe(false);
+        vi.advanceTimersByTime(1000);
+        fixture.detectChanges();
+        expect(status.textContent).toBe("80 / 100");
+        vi.useRealTimers();
+    });
 });

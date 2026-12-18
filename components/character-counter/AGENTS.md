@@ -34,12 +34,12 @@
 ## Props
 
 - `count`: number (default: 0) -- current character count
-  - To count the way the field's validator does, take both from `measureText(value, max, { trim, unit })` (Svelte: `@lilydesignsystem/svelte-headless/text-length`): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31).
+  - To count the way the field's validator does, take both from `measureText(value, max, { trim, unit })` (exported by the Svelte, React, Vue, Solid, Angular and Web Components packages; Svelte also has it alone, as `@lilydesignsystem/svelte-headless/text-length`): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31).
 - `max`: number (optional) -- maximum allowed characters; when provided, enables remaining/over-limit tracking
 - `label`: string (optional) -- names the status, via `aria-label`
 - `announceDelay`: number (default: 1000) -- milliseconds of quiet before the status takes the new count
-- `threshold`: number (optional) -- the count from which the counter speaks: below it the status is empty and `data-below-threshold` is set (the Roadmaps audit, 2026-12-16; Svelte first)
-- `format`: function (optional) -- your words for the count, given `{ count, max, remaining, over }` (the shape `measureText` returns), for the visible text and the status; default "count / max", numbers only (Svelte first)
+- `threshold`: number (optional) -- the count from which the counter speaks: below it the status is empty and `data-below-threshold` is set (the Roadmaps audit, 2026-12-16; Svelte, React, Vue, Solid, Angular and Web Components)
+- `format`: function (optional) -- your words for the count, given `{ count, max, remaining, over }` (the shape `measureText` returns), for the visible text and the status; default "count / max", numbers only (Svelte, React, Vue, Solid, Angular and Web Components, where it is a property, not an attribute)
 - A count that has not changed starts no timer
 
 ## Acceptance Criteria

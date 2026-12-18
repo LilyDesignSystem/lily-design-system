@@ -84,4 +84,34 @@ describe("CharacterCounter", () => {
         render(Subject, { attrs: { "data-testid": "counter" } });
         expect(screen.getByTestId("counter").classList.contains("character-counter")).toBe(true);
     });
+
+    test("format gives your words to the visible text and the status", async () => {
+        vi.useFakeTimers();
+        const format = ({ remaining, over }: { remaining?: number; over: boolean }) =>
+            over ? `${-remaining!} too many` : `${remaining} left`;
+        const { container, rerender } = render(Subject, { props: { count: 8, max: 10, format } });
+        expect(visible(container).textContent).toBe("2 left");
+        expect(screen.getByRole("status").textContent).toBe("2 left");
+        await rerender({ count: 13, max: 10, format });
+        vi.advanceTimersByTime(1000);
+        await nextTick();
+        expect(visible(container).textContent).toBe("3 too many");
+        expect(screen.getByRole("status").textContent).toBe("3 too many");
+    });
+
+    test("below the threshold the status is empty and data-below-threshold is set", async () => {
+        vi.useFakeTimers();
+        const { container, rerender } = render(Subject, {
+            props: { count: 5, max: 100, threshold: 75 },
+        });
+        expect(screen.getByRole("status").textContent).toBe("");
+        expect(root(container).hasAttribute("data-below-threshold")).toBe(true);
+        await rerender({ count: 6, max: 100, threshold: 75 });
+        expect(vi.getTimerCount()).toBe(0);
+        await rerender({ count: 80, max: 100, threshold: 75 });
+        expect(root(container).hasAttribute("data-below-threshold")).toBe(false);
+        vi.advanceTimersByTime(1000);
+        await nextTick();
+        expect(screen.getByRole("status").textContent).toBe("80 / 100");
+    });
 });

@@ -50,6 +50,7 @@
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
 import { computed, onBeforeUnmount, ref, watch } from "vue";
+import type { TextLength } from "./text-length";
 
 const props = withDefaults(
     defineProps<{
@@ -61,12 +62,21 @@ const props = withDefaults(
         label?: string;
         /** Milliseconds of quiet before the status takes the new count */
         announceDelay?: number;
+        /** The count from which the counter speaks: below it the status is empty and data-below-threshold is set. */
+        threshold?: number;
+        /**
+         * Your words for the count, such as "12 characters left" or "3 characters too many", given the shape measureText
+         * returns. Without it the text is "count / max", numbers only.
+         */
+        format?: (measure: TextLength) => string;
     }>(),
     {
         count: 0,
         max: undefined,
         label: undefined,
         announceDelay: 1000,
+        threshold: undefined,
+        format: undefined,
     },
 );
 
@@ -74,16 +84,23 @@ const remaining = computed(() => (props.max != null ? props.max - props.count : 
 
 const overLimit = computed(() => props.max != null && props.count > props.max);
 
-const displayText = computed(() =>
-    props.max != null ? `${props.count} / ${props.max}` : `${props.count}`,
-);
+const belowThreshold = computed(() => props.threshold != null && props.count < props.threshold);
+
+const displayText = computed(() => {
+    const { count, max, format } = props;
+    if (format) return format({ count, max, remaining: remaining.value, over: overLimit.value });
+    return max != null ? `${count} / ${max}` : `${count}`;
+});
+// What the status should say: nothing below the threshold.
+const statusText = computed(() => (belowThreshold.value ? "" : displayText.value));
 
 // The status takes the text only once the count has stopped changing for announceDelay ms, so a run of keystrokes is
 // announced once, as GOV.UK's character count does. The visible count is hidden from assistive technology.
-const announced = ref(displayText.value);
+const announced = ref(statusText.value);
 let timer: ReturnType<typeof setTimeout> | undefined;
-watch(displayText, (next) => {
+watch(statusText, (next) => {
     clearTimeout(timer);
+    if (next === announced.value) return;
     timer = setTimeout(() => (announced.value = next), props.announceDelay);
 });
 onBeforeUnmount(() => clearTimeout(timer));
@@ -97,6 +114,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         :data-max="max"
         :data-remaining="remaining"
         :data-over-limit="overLimit || undefined"
+        :data-below-threshold="belowThreshold || undefined"
     >
         <span
             class="character-counter-text"

@@ -50,6 +50,8 @@ const MODULE_EXPORTS = [
     'export type { AgePart, AgeUnit, DatePrecision, DurationParts, MeterScale, MeterScaleReason, ProportionKind, QuantityComparator } from "./components/clinical-format";',
     'export { IPS_REQUIRED_SECTIONS, IPS_SECTIONS, ipsContents, ipsMissingRequired, ipsSectionCode, ipsSectionId, ipsSectionIsRequired, ipsSectionLevel, IpsSectionsError } from "./components/ips-sections";',
     'export type { IpsContentsEntry, IpsSectionDefinition, IpsSectionEntry, IpsSectionLevel, IpsSectionsReason, IpsSectionStatus } from "./components/ips-sections";',
+    'export { measureText, textLength } from "./components/text-length";',
+    'export type { TextLength, TextLengthOptions, TextLengthUnit } from "./components/text-length";',
 ];
 
 fs.writeFileSync(

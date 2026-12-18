@@ -10,13 +10,20 @@
 //     enables remaining/over-limit tracking.
 //   announce-delay — number, default 1000. Milliseconds of quiet before the status takes the new count.
 //   label — optional. Accessible label via aria-label.
+//   threshold — number, optional. The count from which the counter speaks: below it the status is empty and
+//     data-below-threshold is set.
+//
+// Properties:
+//   format — function, optional. Your words for the count, given the shape measureText returns ({ count, max, remaining,
+//     over }); without it the text is "count / max", numbers only.
 //
 // References:
 //   - components/character-counter/index.md (canonical contract)
 
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import type { TextLength } from "../lib/text-length.js";
 
-const HANDLED = new Set(["count", "max", "label", "announce-delay"]);
+const HANDLED = new Set(["count", "max", "label", "announce-delay", "threshold"]);
 
 // The visible count (.character-counter-text) is aria-hidden; a visually hidden role="status" (.character-counter-status,
 // also .screen-reader-span) takes the same text once the count has stopped changing for `announce-delay` ms (default
@@ -24,13 +31,23 @@ const HANDLED = new Set(["count", "max", "label", "announce-delay"]);
 
 export class CharacterCounter extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["count", "max", "label", "announce-delay"];
+        return ["count", "max", "label", "announce-delay", "threshold"];
     }
 
     #span: HTMLSpanElement | null = null;
     #text: HTMLSpanElement | null = null;
     #status: HTMLSpanElement | null = null;
     #timer: ReturnType<typeof setTimeout> | undefined;
+    #format: ((measure: TextLength) => string) | undefined;
+
+    /** Your words for the count, in place of "count / max". */
+    get format(): ((measure: TextLength) => string) | undefined {
+        return this.#format;
+    }
+    set format(value: ((measure: TextLength) => string) | undefined) {
+        this.#format = value;
+        this.#sync();
+    }
 
     connectedCallback(): void {
         if (!this.#span) {
@@ -48,11 +65,8 @@ export class CharacterCounter extends HTMLElement {
             this.#span = span;
             this.#text = text;
             this.#status = status;
-        }
-        this.#sync();
-        // The first text is the status's at once.
-        if (this.#status && this.#text && !this.#status.textContent)
-            this.#status.textContent = this.#text.textContent;
+            this.#sync(true);
+        } else this.#sync();
     }
 
     disconnectedCallback(): void {
@@ -63,7 +77,8 @@ export class CharacterCounter extends HTMLElement {
         this.#sync();
     }
 
-    #sync(): void {
+    /** `first`: the first text is the status's at once. */
+    #sync(first = false): void {
         const span = this.#span;
         const text = this.#text;
         const status = this.#status;
@@ -76,28 +91,34 @@ export class CharacterCounter extends HTMLElement {
         if (label !== null) status.setAttribute("aria-label", label);
         else status.removeAttribute("aria-label");
 
-        span.setAttribute("data-count", String(count));
+        const max = maxAttr === null ? undefined : Number(maxAttr);
+        const remaining = max === undefined ? undefined : max - count;
+        const over = max !== undefined && count > max;
+        const threshold = this.getAttribute("threshold");
+        const belowThreshold = threshold !== null && count < Number(threshold);
+        const data = {
+            "data-count": count,
+            "data-max": max,
+            "data-remaining": remaining,
+            "data-over-limit": over || undefined,
+            "data-below-threshold": belowThreshold || undefined,
+        };
+        for (const [name, value] of Object.entries(data))
+            if (value === undefined) span.removeAttribute(name);
+            else span.setAttribute(name, String(value));
 
-        if (maxAttr !== null) {
-            const max = Number(maxAttr);
-            const remaining = max - count;
-            const overLimit = count > max;
-            text.textContent = `${count} / ${max}`;
-            span.setAttribute("data-max", String(max));
-            span.setAttribute("data-remaining", String(remaining));
-            if (overLimit) span.setAttribute("data-over-limit", "true");
-            else span.removeAttribute("data-over-limit");
-        } else {
-            text.textContent = String(count);
-            span.removeAttribute("data-max");
-            span.removeAttribute("data-remaining");
-            span.removeAttribute("data-over-limit");
-        }
+        const shown = this.#format
+            ? this.#format({ count, max, remaining, over })
+            : max === undefined
+              ? String(count)
+              : `${count} / ${max}`;
+        text.textContent = shown;
 
-        // The status takes the text only after announce-delay ms of quiet.
+        // The status takes the text only after announce-delay ms of quiet, and nothing below the threshold.
         clearTimeout(this.#timer);
-        const next = text.textContent;
-        if (status.textContent && status.textContent !== next)
+        const next = belowThreshold ? "" : shown;
+        if (first) status.textContent = next;
+        else if (status.textContent !== next)
             this.#timer = setTimeout(
                 () => (status.textContent = next),
                 Number(this.getAttribute("announce-delay") ?? 1000),

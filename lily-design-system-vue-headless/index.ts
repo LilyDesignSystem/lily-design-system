@@ -154,7 +154,6 @@ export { default as DropdownMenu } from "./components/DropdownMenu.vue";
 export { default as DurationView } from "./components/DurationView.vue";
 export { default as EarlyWarningScoreView } from "./components/EarlyWarningScoreView.vue";
 export { default as Editable } from "./components/Editable.vue";
-export { default as InlineEditForm } from "./components/InlineEditForm.vue";
 export { default as EmailInput } from "./components/EmailInput.vue";
 export { default as EmailLink } from "./components/EmailLink.vue";
 export { default as Emoji } from "./components/Emoji.vue";
@@ -237,6 +236,7 @@ export { default as ImmunizationRecordList } from "./components/ImmunizationReco
 export { default as ImmunizationRecordListItem } from "./components/ImmunizationRecordListItem.vue";
 export { default as InfoState } from "./components/InfoState.vue";
 export { default as InformationCallout } from "./components/InformationCallout.vue";
+export { default as InlineEditForm } from "./components/InlineEditForm.vue";
 export { default as Input } from "./components/Input.vue";
 export { default as InputGroup } from "./components/InputGroup.vue";
 export { default as InputWithMask } from "./components/InputWithMask.vue";
@@ -492,3 +492,5 @@ export { ageParts, durationParts, formatPartialDate, formatProportion, formatQua
 export type { AgePart, AgeUnit, DatePrecision, DurationParts, MeterScale, MeterScaleReason, ProportionKind, QuantityComparator } from "./components/clinical-format";
 export { IPS_REQUIRED_SECTIONS, IPS_SECTIONS, ipsContents, ipsMissingRequired, ipsSectionCode, ipsSectionId, ipsSectionIsRequired, ipsSectionLevel, IpsSectionsError } from "./components/ips-sections";
 export type { IpsContentsEntry, IpsSectionDefinition, IpsSectionEntry, IpsSectionLevel, IpsSectionsReason, IpsSectionStatus } from "./components/ips-sections";
+export { measureText, textLength } from "./components/text-length";
+export type { TextLength, TextLengthOptions, TextLengthUnit } from "./components/text-length";

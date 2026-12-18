@@ -51,6 +51,8 @@
 import { omit, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+import type { TextLength } from "./text-length";
+
 export interface CharacterCounterProps {
     class?: string;
     /** Current character count */
@@ -61,28 +63,54 @@ export interface CharacterCounterProps {
     label?: string;
     /** Milliseconds of quiet before the status takes the new count */
     announceDelay?: number;
+    /** The count from which the counter speaks: below it the status is empty and data-below-threshold is set. */
+    threshold?: number;
+    /**
+     * Your words for the count, such as "12 characters left" or "3 characters too many", given the shape measureText
+     * returns. Without it the text is "count / max", numbers only.
+     */
+    format?: (measure: TextLength) => string;
     [key: string]: unknown;
 }
 
 export default function CharacterCounter(props: CharacterCounterProps) {
     const p = withDefaults({ class: "" as const, count: 0, announceDelay: 1000 }, props);
-    const restProps = omit(p, "class", "count", "max", "label", "announceDelay");
+    const restProps = omit(
+        p,
+        "class",
+        "count",
+        "max",
+        "label",
+        "announceDelay",
+        "threshold",
+        "format",
+    );
     const remaining = () => (p.max != null ? p.max - p.count : undefined);
 
     const overLimit = () => p.max != null && p.count > p.max;
 
-    const displayText = () => (p.max != null ? `${p.count} / ${p.max}` : `${p.count}`);
+    const belowThreshold = () => p.threshold != null && p.count < p.threshold;
 
-    // The status takes the text only once the p.count has stopped changing for p.announceDelay ms, so a run of keystrokes is
-    // announced() once, as GOV.UK's character p.count does. The visible p.count is hidden from assistive technology.
-    const [announced, setAnnounced] = createSignal(displayText());
+    const displayText = () =>
+        p.format
+            ? p.format({ count: p.count, max: p.max, remaining: remaining(), over: overLimit() })
+            : p.max != null
+              ? `${p.count} / ${p.max}`
+              : `${p.count}`;
+    // What the status should say: nothing below the threshold.
+    const statusText = () => (belowThreshold() ? "" : displayText());
+
+    // The status takes the text only once the count has stopped changing for announceDelay ms, so a run of keystrokes is
+    // announced once, as GOV.UK's character count does; nothing new to say starts no timer. The visible count is hidden
+    // from assistive technology.
+    const [announced, setAnnounced] = createSignal(untrack(statusText));
     createEffect(
-        () => [displayText(), p.announceDelay],
-        () =>
-            untrack(() => {
-                const timer = setTimeout(() => setAnnounced(displayText()), p.announceDelay);
-                return () => clearTimeout(timer);
-            }),
+        () => [statusText(), p.announceDelay] as const,
+        ([next, delay]) => {
+            if (next === untrack(announced)) return;
+            const timer = setTimeout(() => setAnnounced(next), delay);
+            return () => clearTimeout(timer);
+        },
     );
 
     return (
@@ -92,6 +120,7 @@ export default function CharacterCounter(props: CharacterCounterProps) {
             data-max={attr(p.max)}
             data-remaining={attr(remaining())}
             data-over-limit={attr(overLimit() || undefined)}
+            data-below-threshold={attr(belowThreshold() || undefined)}
             {...restProps}
         >
             <span

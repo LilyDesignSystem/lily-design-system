@@ -92,4 +92,42 @@ describe("CharacterCounter", () => {
         expect(status.textContent).toBe("4 / 10");
         vi.useRealTimers();
     });
+
+    test("format gives your words to the visible text and the status", () => {
+        vi.useFakeTimers();
+        const host = render(
+            '<lily-character-counter count="8" max="10"></lily-character-counter>',
+        ) as CharacterCounter;
+        host.format = ({ remaining, over }) =>
+            over ? `${-remaining!} too many` : `${remaining} left`;
+        expect(host.format).toBeTypeOf("function");
+        const visible = host.querySelector(".character-counter-text")!;
+        const status = host.querySelector(".character-counter-status")!;
+        expect(visible.textContent).toBe("2 left");
+        host.setAttribute("count", "13");
+        vi.advanceTimersByTime(1000);
+        expect(visible.textContent).toBe("3 too many");
+        expect(status.textContent).toBe("3 too many");
+        vi.useRealTimers();
+    });
+
+    test("below the threshold the status is empty and data-below-threshold is set", () => {
+        vi.useFakeTimers();
+        const host = render(
+            '<lily-character-counter count="5" max="100" threshold="75"></lily-character-counter>',
+        );
+        const span = host.querySelector(".character-counter")!;
+        const status = host.querySelector(".character-counter-status")!;
+        expect(status.textContent).toBe("");
+        expect(span.hasAttribute("data-below-threshold")).toBe(true);
+        expect(vi.getTimerCount()).toBe(0);
+        host.setAttribute("count", "80");
+        expect(span.hasAttribute("data-below-threshold")).toBe(false);
+        vi.advanceTimersByTime(1000);
+        expect(status.textContent).toBe("80 / 100");
+        host.setAttribute("count", "20");
+        vi.advanceTimersByTime(1000);
+        expect(status.textContent).toBe("");
+        vi.useRealTimers();
+    });
 });

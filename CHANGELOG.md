@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** React, Vue, Solid, Angular and Web Components export `measureText` and `textLength`, one character count for a field's validator and its `CharacterCounter`, which takes `threshold` and `format` there as in Svelte (tasks.md P85-T31).
 - **Fixed (themes):** in all 74 themes, the label of a folded `rail-nav` link stays level with its link. When focus jumped to a link out of sight, or at the edge of the screen, the label was drawn beside the link above it (tasks.md P85-T36).
 - **Fixed:** in every web library, Enter or Space on a disabled menu item (`aria-disabled="true"`) ran its action, in `DropdownMenu` (Svelte and React were already fixed), `ContextMenu`, `Menu`, `MenuBar` and trees. `DropdownMenu` and `ContextMenu` now share one key handler, `popupMenuKeydown` in `shared/menu-keys.ts`: disabled, hidden and inert items are skipped, Tab closes the menu and goes on from what opened it, and a letter finds an item (tasks.md P87-T16).
 - **Fixed:** React: Enter on a disabled `DropdownMenu` item no longer runs its action. **Added**, as Svelte has: `closeOnBackdrop`, `AlertDialog` `headingLevel`, `TagInputDiv` `parse` (P85-T9, T16, T17).

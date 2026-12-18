@@ -180,7 +180,17 @@ EXTRA_TARGETS = {
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",
     ],
-    "text-length.ts": ["lily-design-system-svelte-headless/components/text-length.ts"],
+    "text-length.ts": [
+        "lily-design-system-svelte-headless/components/text-length.ts",
+        "lily-design-system-react-headless/components/text-length.ts",
+        "lily-design-system-vue-headless/components/text-length.ts",
+        "lily-design-system-solid-headless/components/text-length.ts",
+        "lily-design-system-angular-headless/components/text-length.ts",
+        "lily-design-system-web-components-headless/lib/text-length.ts",
+        "lily-design-system-react-next-examples/components/text-length.ts",
+        "lily-design-system-vue-nuxt-examples/components/text-length.ts",
+        "lily-design-system-angular-examples/src/app/components/text-length.ts",
+    ],
     "clinical-format.ts": [
         "lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js",
         "lily-design-system-html-css-js-examples/assets/js/clinical-format.js",

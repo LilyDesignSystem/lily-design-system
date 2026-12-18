@@ -1779,6 +1779,9 @@
       "title": "CharacterCounter",
       "description": "A counter showing remaining or used characters in a text field.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/text-length-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -11382,6 +11385,20 @@
           "path": "lily-design-system-react-headless/components/TextInputWithSearch.tsx",
           "type": "registry:component",
           "target": "@components/lily/TextInputWithSearch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-length-utils",
+      "type": "registry:lib",
+      "title": "text-length.ts",
+      "description": "Shared helper module text-length.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/text-length.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/text-length.ts"
         }
       ]
     },
