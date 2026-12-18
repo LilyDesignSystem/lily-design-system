@@ -53,3 +53,26 @@ test("a dialog already removed (focus lost to the page) returns it to the opener
     handle.close();
     assert.equal(document.activeElement, opener);
 });
+
+for (const formFirst of [true, false])
+    test(`a confirmation and the form beneath it closed at once return focus to what opened the form (form first: ${formFirst}; P85-T34)`, () => {
+        const { opener, lower, top } = setup();
+        const form = open(lower, false);
+        lower.querySelector("button").focus();
+        const question = open(top, false);
+        top.querySelector("button").focus();
+        for (const handle of formFirst ? [form, question] : [question, form]) handle.close();
+        assert.equal(document.activeElement, opener);
+    });
+
+test("two dialogs each opened from inside the other, both closed, leave focus alone", () => {
+    const { lower, top } = setup();
+    const first = open(lower, false);
+    const second = open(top, false);
+    first.close();
+    const again = open(lower, false);
+    second.close();
+    again.close();
+    // jsdom leaves focus on the closed dialog's button, where a browser gives it to the page; nothing moves it on.
+    assert.equal(document.activeElement, lower.querySelector("button"));
+});

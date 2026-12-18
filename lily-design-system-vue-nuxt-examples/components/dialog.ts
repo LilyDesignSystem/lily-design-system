@@ -7,7 +7,7 @@
 // attribute when `modal()` is false or showModal is missing (jsdom). Focus moves to the first focusable descendant
 // (as showModal does), else the dialog; when the element unmounts it is closed and focus returns to the opener.
 import { nextTick } from "vue";
-import { popModal, pushModal } from "./modal-stack";
+import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -47,12 +47,15 @@ export function modalDialogRef(modal: () => boolean = () => true): (el: unknown)
             // beneath must leave focus where it is (tasks.md P85-T20).
             const active = document.activeElement;
             const lost = !active || active === document.body || current.contains(active);
-            if (lost && opener && opener !== document.body && opener.isConnected) opener.focus();
+            const target = lost ? returnPoint(opener) : null;
+            if (target && target !== document.body) target.focus();
             opener = null;
         }
         current = node;
         if (!node) return;
-        opener = document.activeElement as HTMLElement | null;
+        const from = document.activeElement as HTMLElement | null;
+        opener = from;
+        noteReturn(node, () => from);
         if (node.isConnected) showDialog(node, modal());
         else void nextTick(() => current === node && showDialog(node, modal()));
     };

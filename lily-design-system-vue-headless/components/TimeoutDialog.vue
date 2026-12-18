@@ -17,6 +17,7 @@
 // Internationalization: no hardcoded strings; the label and content are the consumer's.
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { hideDialog, popupTakesEscape, showDialog } from "./dialog";
+import { noteReturn, returnPoint } from "./modal-stack";
 
 const props = withDefaults(
     defineProps<{
@@ -39,7 +40,9 @@ let opener: HTMLElement | null = null;
 function sync(wanted: boolean): void {
     const node = el.value;
     if (wanted && node && !shown) {
-        opener = document.activeElement as HTMLElement | null;
+        const from = document.activeElement as HTMLElement | null;
+        opener = from;
+        noteReturn(node, () => from);
         shown = node;
         showDialog(node);
     } else if (!wanted && shown) {
@@ -48,7 +51,8 @@ function sync(wanted: boolean): void {
         const lost = !active || active === document.body || shown.contains(active);
         hideDialog(shown);
         shown = null;
-        if (lost && opener && opener !== document.body && opener.isConnected) opener.focus();
+        const target = lost ? returnPoint(opener) : null;
+        if (target && target !== document.body) target.focus();
         opener = null;
     }
 }

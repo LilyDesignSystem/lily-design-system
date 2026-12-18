@@ -113,10 +113,30 @@ function pushModal(node, native) {
     syncPage();
 }
 
+// Where each dialog gives focus back, noted as it opens.
+const returnPoints = (globalThis[Symbol.for("lily.openModals.returns")] ??= new WeakMap());
+
+// Where focus can really go when a dialog closes: its target, unless that target closed with the dialog it was in, as when
+// "Discard changes" closes a confirmation and the form beneath it. Then it is where that dialog gives focus back
+// (tasks.md P85-T34). Null when there is nowhere.
+function returnPoint(target) {
+    const seen = new Set();
+    while (target) {
+        const beneath = target.closest("dialog");
+        if (target.isConnected && (!beneath || beneath.open)) return target;
+        // Two dialogs can each have been opened from inside the other.
+        if (!beneath || seen.has(beneath)) return null;
+        seen.add(beneath);
+        target = returnPoints.get(beneath)?.();
+    }
+    return null;
+}
+
 // `modal` (default true) opens with showModal(); false, or a missing showModal, with the open attribute. Also used by
 // Dialog, AlertDialog, FileDialog and TimeoutDialog (tasks.md P14-T4).
 export function open(dialog, modal = true) {
     const opener = document.activeElement;
+    returnPoints.set(dialog, () => opener);
     dialog.addEventListener("keydown", guardEscape);
     const native = modal && typeof dialog.showModal === "function";
     if (!dialog.open) {
@@ -139,8 +159,8 @@ export function open(dialog, modal = true) {
                 if (typeof dialog.close === "function") dialog.close();
                 else dialog.removeAttribute("open");
             }
-            if (hadFocus && opener && opener !== document.body && opener.isConnected)
-                opener.focus();
+            const target = hadFocus ? returnPoint(opener) : null;
+            if (target && target !== document.body) target.focus();
         },
     };
 }

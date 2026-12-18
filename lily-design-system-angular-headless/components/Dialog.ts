@@ -13,7 +13,7 @@ import {
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { warnMissingName } from "./dev-warning";
-import { popModal, pushModal } from "./modal-stack";
+import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -41,7 +41,9 @@ export class ModalDialog implements OnDestroy {
             const node = this.host.nativeElement;
             if (this.lilyModalDialog()) {
                 if (node.open) return;
-                this.opener = document.activeElement as HTMLElement | null;
+                const from = document.activeElement as HTMLElement | null;
+                this.opener = from;
+                noteReturn(node, () => from);
                 const native = this.modal() && typeof node.showModal === "function";
                 if (native) node.showModal();
                 else node.setAttribute("open", "");
@@ -56,10 +58,7 @@ export class ModalDialog implements OnDestroy {
                 const hadFocus = this.hasFocus(node);
                 if (typeof node.close === "function") node.close();
                 else node.removeAttribute("open");
-                const opener = this.opener;
-                this.opener = null;
-                if (hadFocus && opener && opener !== document.body && opener.isConnected)
-                    opener.focus();
+                this.giveFocusBack(hadFocus);
             }
         });
     }
@@ -72,9 +71,13 @@ export class ModalDialog implements OnDestroy {
         const hadFocus = this.hasFocus(node);
         if (typeof node.close === "function") node.close();
         else node.removeAttribute("open");
-        const opener = this.opener;
+        this.giveFocusBack(hadFocus);
+    }
+
+    private giveFocusBack(hadFocus: boolean): void {
+        const target = hadFocus ? returnPoint(this.opener) : null;
         this.opener = null;
-        if (hadFocus && opener && opener !== document.body && opener.isConnected) opener.focus();
+        if (target && target !== document.body) target.focus();
     }
 
     // Whether focus is with this dialog (or lost to the page): when another dialog is on top and holds focus, closing

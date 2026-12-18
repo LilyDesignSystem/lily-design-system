@@ -4247,9 +4247,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `recipes/dialog/form-with-confirmation.html`. The last found that Svelte lost focus when a confirmation and the form beneath
       it closed at once; fixed in `Dialog/modal.ts`. A modal in a hidden subtree: tested and documented in the dialog's "Known
       limitations"; decided, no portal prop. Left: the palette export.
-- [ ] P85-T34 The focus fix of P85-T18 in the other catalogs: close a confirmation and the form beneath it in one update, and
+- [x] P85-T34 The focus fix of P85-T18 in the other catalogs: close a confirmation and the form beneath it in one update, and
       check that focus goes to the button that opened the form (React, Vue, Solid, Angular, Web Components, Blazor; then Swift
       and Kotlin, whose platforms manage focus themselves).
+      Done 2026-12-18: Vue, Angular, Web Components and Blazor had it, when the form is written before the confirmation; fixed in
+      each `modal-stack` (`returnPoint`), with a test in both orders that fails on the old code. React (tested in Chromium, Firefox
+      and WebKit) and Solid (jsdom) never had it: their dialogs have left the page before focus is given back. Swift and Kotlin: not checked.
 - [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite

@@ -110,3 +110,35 @@ export function popModal(node: HTMLDialogElement): void {
     restoreInert(node);
     sync();
 }
+
+// Where each dialog gives focus back, noted as it opens.
+const returnPoints = (store[Symbol.for("lily.openModals.returns")] ??= new WeakMap()) as WeakMap<
+    Element,
+    () => HTMLElement | null | undefined
+>;
+
+/** Note, as a dialog opens, where it will give focus back. */
+export function noteReturn(
+    node: HTMLDialogElement,
+    target: () => HTMLElement | null | undefined,
+): void {
+    returnPoints.set(node, target);
+}
+
+/**
+ * Where focus can really go when a dialog closes: its target, unless that target closed with the dialog it was in, as
+ * when "Discard changes" closes a confirmation and the form beneath it. Then it is where that dialog gives focus back
+ * (tasks.md P85-T34). Null when there is nowhere.
+ */
+export function returnPoint(target: HTMLElement | null | undefined): HTMLElement | null {
+    const seen = new Set<Element>();
+    while (target) {
+        const beneath = target.closest("dialog");
+        if (target.isConnected && (!beneath || beneath.open)) return target;
+        // Two dialogs can each have been opened from inside the other.
+        if (!beneath || seen.has(beneath)) return null;
+        seen.add(beneath);
+        target = returnPoints.get(beneath)?.();
+    }
+    return null;
+}
