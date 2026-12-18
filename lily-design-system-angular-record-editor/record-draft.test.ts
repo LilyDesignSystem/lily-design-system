@@ -10,6 +10,8 @@ import {
     notAfterToday,
     required,
     valueOf,
+    valueText,
+    chosenOptions,
     type RecordField,
     type RecordValidator,
 } from "./record-draft.js";
@@ -693,9 +695,12 @@ describe("record validators (tasks.md P86-T6)", () => {
         ["not a field", { nope: "x" }, {}],
         ["hidden", { end: "x" }, { why: "ongoing" }],
         ["fixed", { id: "x" }, {}],
+        ["read-only", { why: "x" }, {}],
     ])("a message on a field that is %s throws: nobody could fix it", (what, errors, values) => {
         const draft = createRecordDraft(
-            some,
+            some.map((field) =>
+                what === "read-only" && field.key === "why" ? { ...field, readOnly: true } : field,
+            ),
             { start: "2026-12-10", ...values },
             { validate: () => errors as Partial<Record<Key, string>> },
         );
@@ -712,5 +717,31 @@ describe("record validators (tasks.md P86-T6)", () => {
         expect(draft.confirm()).toMatchObject({ kind: "done" });
         draft.reset({ start: "2026-12-10", end: "2026-12-01" });
         expect(draft.confirm()).toMatchObject({ kind: "invalid", first: "end" });
+    });
+});
+
+describe("a read-only field's value (tasks.md P86-T6)", () => {
+    const options = [
+        { value: "a", label: "Open" },
+        { value: "b", label: "Closed" },
+    ];
+
+    test("valueText is a choice's label, a retired value's unlistedLabel, else the value", () => {
+        const choice: RecordField<"s"> = { key: "s", kind: "choice", label: "Status", options };
+        expect(valueText(choice, "b")).toBe("Closed");
+        expect(valueText(choice, "")).toBe("");
+        expect(valueText(choice, "z")).toBe("z");
+        expect(valueText({ ...choice, unlistedLabel: (value) => `${value} (retired)` }, "z")).toBe(
+            "z (retired)",
+        );
+        expect(valueText({ ...choice, options: undefined }, "a")).toBe("a");
+        expect(valueText({ key: "s", kind: "text", label: "Status" }, "b")).toBe("b");
+    });
+
+    test("chosenOptions are in the options' order", () => {
+        const set: RecordField<"s"> = { key: "s", kind: "set", label: "Tags", options };
+        expect(chosenOptions(set, valueOf(["b", "a"]))).toEqual(options);
+        expect(chosenOptions(set, "b")).toEqual([options[1]]);
+        expect(chosenOptions({ ...set, options: undefined }, "a")).toEqual([]);
     });
 });
