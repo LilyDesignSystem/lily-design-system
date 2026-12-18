@@ -260,3 +260,79 @@ describe("RecordEditor", () => {
         expect(container.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
     });
 });
+
+describe("visibleWhen (tasks.md P86-T6)", () => {
+    const conditional: RecordField<"never" | "takes" | "medicine" | "notes">[] = [
+        { key: "never", kind: "text", label: "Never", visibleWhen: () => false },
+        {
+            key: "takes",
+            kind: "choice",
+            label: "Do you take any medicines?",
+            options: [
+                { value: "", label: "Choose" },
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "No" },
+            ],
+        },
+        {
+            key: "medicine",
+            kind: "text",
+            label: "Which medicine?",
+            visibleWhen: (draft) => draft.takes === "yes",
+            validate: required("Enter the medicine"),
+        },
+        { key: "notes", kind: "paragraph", label: "Notes" },
+    ];
+    const keys = () =>
+        [...document.querySelectorAll<HTMLElement>("[data-key]")].map((el) => el.dataset.key);
+    const medicine = () => document.querySelector<HTMLInputElement>('[data-key="medicine"] input')!;
+
+    test("a follow-up appears in its place, keeps its draft while hidden, and leaves with its error", () => {
+        const draft = createRecordDraft(conditional, {});
+        const handle = createRef<RecordEditorHandle<"never" | "takes" | "medicine" | "notes">>();
+        render(
+            <RecordEditor
+                ref={handle}
+                draft={draft}
+                label="Edit"
+                confirmLabel="Done"
+                cancelLabel="Cancel"
+            />,
+        );
+        expect(keys()).toEqual(["takes", "notes"]);
+        act(() => void draft.change("takes", "yes"));
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        act(() => void draft.confirm());
+        expect(document.querySelector(".record-editor-error")!.textContent).toContain(
+            "Enter the medicine",
+        );
+        act(() => void draft.change("medicine", "Aspirin"));
+        act(() => void draft.change("takes", "no"));
+        expect(keys()).toEqual(["takes", "notes"]);
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+        act(() => void draft.change("takes", "yes"));
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        expect(medicine().value).toBe("Aspirin");
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+    });
+
+    test("focusFirst passes over a hidden first field", async () => {
+        const draft = createRecordDraft(conditional, {});
+        const handle = createRef<RecordEditorHandle<"never" | "takes" | "medicine" | "notes">>();
+        render(
+            <RecordEditor
+                ref={handle}
+                draft={draft}
+                label="Edit"
+                confirmLabel="Done"
+                cancelLabel="Cancel"
+            />,
+        );
+        act(() => handle.current!.focusFirst());
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(
+                document.querySelector('[data-key="takes"] select'),
+            ),
+        );
+    });
+});

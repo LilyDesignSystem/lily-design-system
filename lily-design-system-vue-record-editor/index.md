@@ -118,6 +118,30 @@ A closed set. A field descriptor cannot name an arbitrary component or write a d
 
 `set` and `list` values are one item per line (`itemsOf`, `valueOf`).
 
+## Follow-up questions
+
+A field with `visibleWhen` shows only while its rule on the draft is true:
+
+```ts
+const fields = [
+  { key: "takes", kind: "choice", label: "Do you take any medicines?", options: yesNo },
+  {
+    key: "medicine",
+    kind: "text",
+    label: "Which medicine?",
+    visibleWhen: (draft) => draft.takes === "yes",
+    validate: required("Enter the medicine"),
+  },
+];
+```
+
+- A hidden field is not drawn, validated or patched, and has no error. Its draft is kept, so a change of mind loses nothing.
+- Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up is hidden too. Depend on
+  fields that come earlier. Validators see a hidden field as `""` as well.
+- **A value saved earlier stays saved.** When the answer goes from "Yes" to "No", the patch says only that; if the medicine on
+  the record should go too, clear it where you stage the patch. `draft.hidden` lists the hidden keys.
+- Put the follow-up straight after its question, and ask one simple thing; anything more is its own page.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated

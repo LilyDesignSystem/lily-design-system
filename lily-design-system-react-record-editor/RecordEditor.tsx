@@ -112,6 +112,9 @@ function RecordEditorInner<K extends string>(
     // a new draft prop starts over.
     const snap = useSyncExternalStore(draft.subscribe, draft.snapshot, draft.snapshot);
 
+    // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
+    const shown = draft.fields.filter((field) => !snap.hidden.includes(field.key));
+
     const idOf = (key: string) => `${uid}-${key}`;
     const describedBy = (field: RecordField<K>) =>
         [
@@ -137,7 +140,9 @@ function RecordEditorInner<K extends string>(
         setFocusRequest((n) => n + 1);
     };
     const focusFirst = () => {
-        const first = draft.fields.find((field) => field.kind !== "fixed");
+        const first = draft.fields.find(
+            (field) => field.kind !== "fixed" && !draft.hidden.includes(field.key),
+        );
         if (first) focusField(first.key);
     };
     useImperativeHandle(ref, () => ({ focusField, focusFirst }));
@@ -194,7 +199,7 @@ function RecordEditorInner<K extends string>(
             onSubmit={handleSubmit}
             {...rest}
         >
-            {draft.fields.map((field) => {
+            {shown.map((field) => {
                 const id = idOf(field.key);
                 const value = snap.draft[field.key];
                 const error = snap.errors[field.key];

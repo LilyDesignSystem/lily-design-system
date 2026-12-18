@@ -32,7 +32,7 @@
 // when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control,
 // which reads its error once.
 
-import { nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
+import { computed, nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
 import {
     itemsOf,
     valueOf,
@@ -99,6 +99,11 @@ watchEffect((onCleanup) => {
     );
 });
 
+// The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
+const shown = computed(() =>
+    props.draft.fields.filter((field) => !snap.value.hidden.includes(field.key)),
+);
+
 const idOf = (key: string) => `${uid}-${key}`;
 const describedBy = (field: RecordField<K>) =>
     [
@@ -118,7 +123,9 @@ async function focusField(key: K) {
 
 /** Moves focus to the first field that is not fixed, as after "Add and start another". */
 function focusFirst() {
-    const first = props.draft.fields.find((field) => field.kind !== "fixed");
+    const first = props.draft.fields.find(
+        (field) => field.kind !== "fixed" && !props.draft.hidden.includes(field.key),
+    );
     if (first) void focusField(first.key);
 }
 
@@ -192,7 +199,7 @@ const valueOfEvent = (event: Event) =>
         @submit.prevent="confirm"
     >
         <template
-            v-for="field in draft.fields"
+            v-for="field in shown"
             :key="field.key"
         >
             <fieldset

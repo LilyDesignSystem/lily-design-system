@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import { defineComponent, h, nextTick, ref } from "vue";
@@ -259,5 +259,95 @@ describe("RecordEditor", () => {
         const { container } = setup();
         expect(container.querySelector("style, [style]")).toBeNull();
         expect(container.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});
+
+describe("visibleWhen (tasks.md P86-T6)", () => {
+    const conditional: RecordField<"never" | "takes" | "medicine" | "notes">[] = [
+        { key: "never", kind: "text", label: "Never", visibleWhen: () => false },
+        {
+            key: "takes",
+            kind: "choice",
+            label: "Do you take any medicines?",
+            options: [
+                { value: "", label: "Choose" },
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "No" },
+            ],
+        },
+        {
+            key: "medicine",
+            kind: "text",
+            label: "Which medicine?",
+            visibleWhen: (draft) => draft.takes === "yes",
+            validate: required("Enter the medicine"),
+        },
+        { key: "notes", kind: "paragraph", label: "Notes" },
+    ];
+    // An earlier test's editor fails to mount and leaves its field behind.
+    beforeEach(() => document.body.replaceChildren());
+    const keys = () =>
+        [...document.querySelectorAll<HTMLElement>("[data-key]")].map((el) => el.dataset.key);
+    const medicine = () => document.querySelector<HTMLInputElement>('[data-key="medicine"] input')!;
+
+    test("a follow-up appears in its place, keeps its draft while hidden, and leaves with its error", async () => {
+        const draft = createRecordDraft(conditional, {});
+        const editor = ref<{ focusFirst(): void }>();
+        render(
+            defineComponent({
+                setup: () => () =>
+                    h(RecordEditor, {
+                        ref: editor,
+                        draft: loose(draft),
+                        label: "Edit",
+                        confirmLabel: "Done",
+                        cancelLabel: "Cancel",
+                    }),
+            }),
+        );
+        expect(keys()).toEqual(["takes", "notes"]);
+        draft.change("takes", "yes");
+        await nextTick();
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        draft.confirm();
+        await nextTick();
+        expect(document.querySelector(".record-editor-error")!.textContent).toContain(
+            "Enter the medicine",
+        );
+        medicine().value = "Aspirin";
+        medicine().dispatchEvent(new Event("input", { bubbles: true }));
+        await nextTick();
+        draft.change("takes", "no");
+        await nextTick();
+        expect(keys()).toEqual(["takes", "notes"]);
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+        draft.change("takes", "yes");
+        await nextTick();
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        expect(medicine().value).toBe("Aspirin");
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+    });
+
+    test("focusFirst passes over a hidden first field", async () => {
+        const draft = createRecordDraft(conditional, {});
+        const editor = ref<{ focusFirst(): void }>();
+        render(
+            defineComponent({
+                setup: () => () =>
+                    h(RecordEditor, {
+                        ref: editor,
+                        draft: loose(draft),
+                        label: "Edit",
+                        confirmLabel: "Done",
+                        cancelLabel: "Cancel",
+                    }),
+            }),
+        );
+        editor.value!.focusFirst();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(
+                document.querySelector('[data-key="takes"] select'),
+            ),
+        );
     });
 });

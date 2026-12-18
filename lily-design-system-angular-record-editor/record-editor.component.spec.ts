@@ -1,6 +1,6 @@
 import { Component, signal, viewChild } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 import { RecordEditor } from "./record-editor.component";
 import {
     createRecordDraft,
@@ -283,5 +283,84 @@ describe("RecordEditor", () => {
         const { root } = setup();
         expect(root.querySelector("style, [style]")).toBeNull();
         expect(root.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `<lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" />`,
+})
+class ConditionalHost {
+    editor = viewChild.required(RecordEditor);
+    draft = createRecordDraft<"never" | "takes" | "medicine" | "notes">(
+        [
+            { key: "never", kind: "text", label: "Never", visibleWhen: () => false },
+            {
+                key: "takes",
+                kind: "choice",
+                label: "Do you take any medicines?",
+                options: [
+                    { value: "", label: "Choose" },
+                    { value: "yes", label: "Yes" },
+                    { value: "no", label: "No" },
+                ],
+            },
+            {
+                key: "medicine",
+                kind: "text",
+                label: "Which medicine?",
+                visibleWhen: (draft) => draft.takes === "yes",
+                validate: required("Enter the medicine"),
+            },
+            { key: "notes", kind: "paragraph", label: "Notes" },
+        ],
+        {},
+    );
+}
+
+describe("visibleWhen (tasks.md P86-T6)", () => {
+    const keys = () =>
+        [...document.querySelectorAll<HTMLElement>("[data-key]")].map((el) => el.dataset.key);
+    const medicine = () => document.querySelector<HTMLInputElement>('[data-key="medicine"] input')!;
+    afterEach(() => document.querySelectorAll("div[id^=root]").forEach((el) => el.remove()));
+
+    test("a follow-up appears in its place, keeps its draft while hidden, and leaves with its error", () => {
+        const fixture = TestBed.createComponent(ConditionalHost);
+        document.body.append(fixture.nativeElement);
+        fixture.detectChanges();
+        const draft = fixture.componentInstance.draft;
+        expect(keys()).toEqual(["takes", "notes"]);
+        draft.change("takes", "yes");
+        fixture.detectChanges();
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        draft.confirm();
+        fixture.detectChanges();
+        expect(document.querySelector(".record-editor-error")!.textContent).toContain(
+            "Enter the medicine",
+        );
+        medicine().value = "Aspirin";
+        medicine().dispatchEvent(new Event("input", { bubbles: true }));
+        fixture.detectChanges();
+        draft.change("takes", "no");
+        fixture.detectChanges();
+        expect(keys()).toEqual(["takes", "notes"]);
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+        draft.change("takes", "yes");
+        fixture.detectChanges();
+        expect(keys()).toEqual(["takes", "medicine", "notes"]);
+        expect(medicine().value).toBe("Aspirin");
+        expect(document.querySelector(".record-editor-error")).toBeNull();
+    });
+
+    test("focusFirst passes over a hidden first field", async () => {
+        const fixture = TestBed.createComponent(ConditionalHost);
+        document.body.append(fixture.nativeElement);
+        fixture.detectChanges();
+        const draft = fixture.componentInstance.draft;
+        fixture.componentInstance.editor().focusFirst();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(document.querySelector('[data-key="takes"] select'));
     });
 });

@@ -169,6 +169,9 @@
         return draft.snapshot();
     });
 
+    // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
+    const shown = $derived(draft.fields.filter((field) => !snap.hidden.includes(field.key)));
+
     const idOf = (key: string) => `${uid}-${key}`;
     // The errors for the summary, in field order.
     const summaryItems = $derived(
@@ -250,9 +253,11 @@
         summary?.focus();
     }
 
-    /** Moves focus to the first field that is not fixed, as after "Add and start another". */
+    /** Moves focus to the first shown field that is not fixed, as after "Add and start another". */
     export function focusFirst() {
-        const first = draft.fields.find((field) => field.kind !== "fixed");
+        const first = draft.fields.find(
+            (field) => field.kind !== "fixed" && !draft.hidden.includes(field.key),
+        );
         if (first) void focusField(first.key);
     }
 
@@ -416,7 +421,7 @@
         </div>
     {/if}
     <div class="record-editor-fields">
-        {#each draft.fields as field (field.key)}
+        {#each shown as field (field.key)}
             {@const id = idOf(field.key)}
             {@const value = snap.draft[field.key]}
             {@const error = snap.errors[field.key]}

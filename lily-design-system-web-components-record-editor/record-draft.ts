@@ -96,6 +96,13 @@ export interface RecordField<K extends string> {
      */
     ownLabel?: boolean;
     /**
+     * Show the field only while this returns true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated
+     * or patched, and has no error; its draft is kept, so showing it again restores what was typed. Read in field order
+     * with every hidden field's value as "" and trimming fields trimmed, so a follow-up of a hidden follow-up is hidden too:
+     * depend on fields that come earlier. A value already saved is left as it is: clear it yourself if hiding should.
+     */
+    visibleWhen?: (draft: Readonly<Record<K, string>>) => boolean;
+    /**
      * A `text` or `paragraph` field shows a character count against `max`, measured as `measureText` measures (grapheme
      * clusters unless `unit` says otherwise), through the editor's `counter` snippet. It only counts: pair it with
      * `maxLength(max, message, options)` with the same options for the error, so the count and the error agree. Any other
@@ -128,8 +135,10 @@ export type RecordDraftResult<K extends string> =
 export interface RecordDraftSnapshot<K extends string> {
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
-    /** Keys whose draft value differs from the opening value, in field order. */
+    /** Keys whose draft value differs from the opening value, in field order; a hidden field is left out. */
     readonly changed: readonly K[];
+    /** Keys of the fields `visibleWhen` hides now, in field order: do not draw them. */
+    readonly hidden: readonly K[];
 }
 
 export interface ConfirmOptions<K extends string> {
@@ -145,6 +154,8 @@ export interface RecordDraft<K extends string> {
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
     readonly changed: readonly K[];
+    /** The fields `visibleWhen` hides now. */
+    readonly hidden: readonly K[];
     /** Sets one field's draft value. A fixed field, or a key that is not a field, is ignored. */
     change(key: K, value: string): void;
     /** Validates in field order; returns the first invalid field or the patch. Never writes anywhere. */
@@ -159,7 +170,7 @@ export interface RecordDraft<K extends string> {
     /**
      * Shows errors the caller got back from a refused write (a server's field errors), keeping the draft as it is so
      * a retry sends the current values. Returns the first field in field order, for focus, or undefined for none.
-     * Throws on a key that is not a field: an error the person cannot see or fix is a defect.
+     * Throws on a key that is not a field, or is hidden: an error the person cannot see or fix is a defect.
      */
     reject(errors: Partial<Record<K, string>>): K | undefined;
     /**
@@ -251,19 +262,41 @@ export function createRecordDraft<K extends string>(
         trims(field) ? value.trim() : value;
     const isChanged = (field: RecordField<K>, value: string) =>
         !equalsFor(field)(normalised(field, value), normalised(field, baseline[field.key]));
-    const changedKeys = () =>
-        fields.filter((field) => isChanged(field, draft[field.key])).map((field) => field.key);
+    // What the rules see: the draft with trimming fields trimmed and every hidden field blank. Hidden is decided in field
+    // order, so a field that depends on a hidden one sees "" and is hidden with it.
+    const look = () => {
+        const seen = Object.fromEntries(
+            fields.map((field) => [field.key, normalised(field, draft[field.key])]),
+        ) as RecordValues<K>;
+        const hidden = new Set<K>();
+        for (const field of fields) {
+            if (!field.visibleWhen || field.visibleWhen({ ...seen })) continue;
+            hidden.add(field.key);
+            seen[field.key] = "";
+        }
+        return { seen, hidden };
+    };
 
     let current: RecordDraftSnapshot<K> = {
         draft: { ...draft },
         errors: {} as Partial<Record<K, string>>,
         changed: [],
+        hidden: [],
     };
     const publish = () => {
+        const { hidden } = look();
+        errors = Object.fromEntries(
+            Object.entries(errors).filter(([key]) => !hidden.has(key as K)),
+        ) as Partial<Record<K, string>>;
         current = Object.freeze({
             draft: Object.freeze({ ...draft }),
             errors: Object.freeze({ ...errors }),
-            changed: Object.freeze(changedKeys()),
+            changed: Object.freeze(
+                fields
+                    .filter((field) => !hidden.has(field.key) && isChanged(field, draft[field.key]))
+                    .map((field) => field.key),
+            ),
+            hidden: Object.freeze([...hidden]),
         });
         for (const listener of [...listeners]) listener();
     };
@@ -286,6 +319,9 @@ export function createRecordDraft<K extends string>(
         get changed() {
             return current.changed;
         },
+        get hidden() {
+            return current.hidden;
+        },
         change(key, value) {
             const field = byKey.get(key);
             if (!field || field.kind === "fixed" || draft[key] === value) return;
@@ -294,12 +330,11 @@ export function createRecordDraft<K extends string>(
         },
         confirm(options = {}) {
             const bad = new Set<K>(options.badInput ?? []);
-            const trimmed = Object.fromEntries(
-                fields.map((field) => [field.key, normalised(field, draft[field.key])]),
-            ) as RecordValues<K>;
+            const { seen: trimmed, hidden } = look();
+            const drawn = fields.filter((field) => !hidden.has(field.key));
             const found: Partial<Record<K, string>> = {};
             let first: K | undefined;
-            for (const field of fields) {
+            for (const field of drawn) {
                 if (field.kind === "fixed") continue;
                 const value = trimmed[field.key];
                 let message: string | undefined;
@@ -332,7 +367,7 @@ export function createRecordDraft<K extends string>(
             if (first !== undefined) return { kind: "invalid", first, errors: { ...found } };
             const patch: Partial<Record<K, string>> = {};
             const base: Partial<Record<K, string>> = {};
-            for (const field of fields) {
+            for (const field of drawn) {
                 if (!isChanged(field, trimmed[field.key])) continue;
                 patch[field.key] = trimmed[field.key];
                 base[field.key] = baseline[field.key];
@@ -353,11 +388,16 @@ export function createRecordDraft<K extends string>(
             publish();
         },
         reject(refused) {
-            for (const key of Object.keys(refused))
+            for (const key of Object.keys(refused)) {
                 if (!byKey.has(key as K))
                     throw new Error(
                         `createRecordDraft: reject names "${key}", which is not a field`,
                     );
+                if (current.hidden.includes(key as K))
+                    throw new Error(
+                        `createRecordDraft: reject names "${key}", which is hidden (visibleWhen)`,
+                    );
+            }
             errors = Object.fromEntries(
                 fields
                     .filter((field) => refused[field.key] !== undefined)

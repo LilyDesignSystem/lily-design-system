@@ -27,7 +27,7 @@
 // which reads its error once.
 
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, createUniqueId, flush, omit } from "solid-js";
+import { createEffect, createSignal, createUniqueId, flush, omit, Show } from "solid-js";
 import {
     itemsOf,
     valueOf,
@@ -126,7 +126,9 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
         form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
     }
     function focusFirst() {
-        const first = props.draft.fields.find((field) => field.kind !== "fixed");
+        const first = props.draft.fields.find(
+            (field) => field.kind !== "fixed" && !props.draft.hidden.includes(field.key),
+        );
         if (first) focusField(first.key);
     }
     props.ref?.({ focusField, focusFirst });
@@ -354,7 +356,10 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
             }}
             {...rest}
         >
-            {props.draft.fields.map(renderField)}
+            {/* visibleWhen hides a field: the draft neither validates nor patches it, so it must not be drawn. */}
+            {props.draft.fields.map((field) => (
+                <Show when={!snap().hidden.includes(field.key)}>{renderField(field)}</Show>
+            ))}
             {props.children}
             {props.renderActions ? (
                 props.renderActions({

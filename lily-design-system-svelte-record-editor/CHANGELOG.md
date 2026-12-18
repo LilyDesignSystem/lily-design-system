@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `visibleWhen` on a field: show it only while a rule on the draft is true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated or patched, and has no error; its draft is kept, so showing it again restores what was typed. Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up goes with it. A value already saved is left alone: clear it yourself if hiding should. `draft.hidden` lists the hidden keys, and `reject()` throws on one (tasks.md P86-T6).
 - **Added:** two examples of the dialog parts: `examples/caller-owned-dialog.svelte` (RecordEditor in the caller's own dialog) and `examples/centred-dialog.svelte` (RecordEditorDialog with its heading, close button, scrolling body and footer), with tests. A table in the specification lists the parts it shares with the confirmation and timeout dialogs (tasks.md P96-T21).
 
 - **Added:** `readOnly` on `RecordEditor`: every field's label and value as selectable text, in `record-editor-value` named by its label (a set's chosen options as a list, each in its language; a choice by its option's label, a retired one by `unlistedLabel`), with no controls, errors, counts or actions, and `data-read-only` on the form. `confirm()` does nothing, and the confirm and cancel labels are not required. `custom` and `list` fields are drawn by `custom`, whose argument now has `readOnly` (tasks.md P86-T6).

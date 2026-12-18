@@ -75,7 +75,7 @@ let counter = 0;
       novalidate
       (submit)="onSubmit($event)"
     >
-      @for (field of draft().fields; track field.key) {
+      @for (field of shown(); track field.key) {
         @if (field.kind === "set") {
           <fieldset
             class="record-editor-field"
@@ -246,6 +246,10 @@ export class RecordEditor<K extends string = string> implements OnInit {
         this.version();
         return this.draft().snapshot();
     });
+    // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
+    protected readonly shown = computed(() =>
+        this.draft().fields.filter((field) => !this.snap().hidden.includes(field.key)),
+    );
 
     constructor() {
         effect((onCleanup) => {
@@ -332,7 +336,9 @@ export class RecordEditor<K extends string = string> implements OnInit {
 
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void {
-        const first = this.draft().fields.find((field) => field.kind !== "fixed");
+        const first = this.draft().fields.find(
+            (field) => field.kind !== "fixed" && !this.draft().hidden.includes(field.key),
+        );
         if (first) this.focusField(first.key);
     }
 

@@ -45,6 +45,12 @@ Every type a public prop or callback uses is exported. Props and examples: the p
    optional `lang` per option), `unlistedLabel` for a retired choice, `trim`, `validate`, `badInputMessage`, `equals`,
    `attributes` (a function is read when the control renders and again when it takes focus) and `ownLabel` (a `custom`
    or `list` field that draws its own label, hint and error; any other kind throws).
+   `visibleWhen(draft)` shows the field only while it returns true (P86-T6). A hidden field is not drawn, validated or
+   patched, is not in `changed` and has no error; its draft is kept, so showing it again restores what was typed. Rules are
+   read in field order and see trimming fields trimmed and every hidden field as `""`, so a follow-up of a hidden follow-up
+   is hidden too: a rule depends on earlier fields. Validators see a hidden field as `""` as well. A saved value of a hidden
+   field is not in the patch, so it stays as it is: an application whose rule should clear it does so itself.
+   `draft.hidden` lists the hidden keys, for a caller that draws the fields.
 4. **Equality by kind.** `text` after trimming, `set` ignoring order and duplicates, `list` by items in order,
    otherwise exact; a field's `equals` overrides.
 
@@ -61,7 +67,8 @@ Every type a public prop or callback uses is exported. Props and examples: the p
 8. **Commands.** `change(key, value)` (a fixed field or unknown key is ignored), `confirm(options)`, `cancel()`,
    `reset(values, options)` ("Add and start another"), `reject(errors)` (a refused write's field errors, the draft
    kept; returns the first field for focus), `accept(values)` (part of the draft was saved; what did not save stays
-   changed), `snapshot()` and `subscribe(listener)`. `reject` and `accept` throw on a key that is not a field.
+   changed), `snapshot()` and `subscribe(listener)`. `reject` and `accept` throw on a key that is not a field,
+   and `reject` on a hidden one, whose error could not be seen.
 9. **Configuration errors throw**: duplicate field keys; a `list` or `custom` field with no `custom` snippet; the default
    buttons without `confirmLabel` and `cancelLabel`; `ownLabel` on another kind.
 
@@ -175,13 +182,12 @@ Each item names its task; each is additive, so v1 code keeps working.
    bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
 4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps
    its draft and errors and expands to reveal its first invalid field.
-5. **`visibleWhen(draft)` and `readOnly`.** A hidden, disabled or read-only field keeps its draft, is not validated and is
-   not patched; showing it again restores the draft. A modal read-only view needs the consumer's close label. Already in
+5. **`readOnly` on one field.** A read-only field keeps its draft, is not validated and is not patched. A modal read-only view needs the consumer's close label. Already in
    v1 (P86-T6, 2026-12-17): `readOnly` on the whole editor, which renders each field's label and value as selectable
    text (`record-editor-value`, a set as a list, a choice by its option's label), with no controls, errors, counts or
-   actions, `data-read-only` on the form, and a `confirm()` that does nothing; `custom` is told `readOnly`. Left: a
-   read-only or hidden single field and `visibleWhen`, which change what `confirm()` validates and patches in the
-   shared draft, so all six ports at once.
+   actions, `data-read-only` on the form, and a `confirm()` that does nothing; `custom` is told `readOnly`. `visibleWhen` is in v1
+   too (rule 3, 2026-12-18, all six). Left: a read-only single field, which changes what `confirm()` validates and patches in
+   the shared draft, so all six ports at once.
 6. **Record validators.** A validator on the whole draft that can name a field or the form, run after the field
    validators.
 7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's

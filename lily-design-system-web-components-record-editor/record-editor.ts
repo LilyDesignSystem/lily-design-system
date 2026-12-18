@@ -45,6 +45,8 @@ type Drawn<T> = Node | { node: Node; update(value: T): void };
 interface FieldParts<K extends string> {
     field: RecordField<K>;
     wrapper: HTMLElement;
+    /** Marks the field's place in the form while `visibleWhen` keeps its wrapper out of it. */
+    place: Text;
     /** The element the error goes before. */
     errorAnchor: Node;
     /** The element that carries aria-describedby. */
@@ -160,7 +162,9 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
 
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     focusFirst(): void {
-        const first = this._draft?.fields.find((field) => field.kind !== "fixed");
+        const first = this._draft?.fields.find(
+            (field) => field.kind !== "fixed" && !this._draft!.hidden.includes(field.key),
+        );
         if (first) this.focusField(first.key);
     }
 
@@ -212,7 +216,10 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         });
         this.parts = new Map();
         this.form = form;
-        for (const field of draft.fields) form.append(this.buildField(field));
+        for (const field of draft.fields) {
+            const wrapper = this.buildField(field);
+            form.append(this.parts.get(field.key)!.place, wrapper);
+        }
         form.append(...(this.extra ?? []));
         form.append(this.buildActions());
         this.replaceChildren(form);
@@ -236,6 +243,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         const parts: FieldParts<K> = {
             field,
             wrapper: document.createElement(field.kind === "set" ? "fieldset" : "div"),
+            place: document.createTextNode(""),
             errorAnchor: document.createTextNode(""),
             described: null,
             control: null,
@@ -420,6 +428,10 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             const { field } = parts;
             const value = draft.draft[field.key];
             const error = draft.errors[field.key];
+
+            // Out of the form, not just hidden: the draft neither validates nor patches a field visibleWhen hides.
+            if (draft.hidden.includes(field.key)) parts.wrapper.remove();
+            else if (!parts.wrapper.parentNode) parts.place.after(parts.wrapper);
 
             if (parts.fixed) {
                 parts.fixed.textContent = value;

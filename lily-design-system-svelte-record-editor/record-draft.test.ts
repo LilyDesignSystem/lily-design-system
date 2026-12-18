@@ -462,3 +462,119 @@ describe("characterCount (P86-T6)", () => {
         ).toThrow(RangeError);
     });
 });
+
+describe("visibleWhen (tasks.md P86-T6)", () => {
+    type Key = "takes" | "medicine" | "dose" | "notes";
+    const conditional: RecordField<Key>[] = [
+        { key: "takes", kind: "choice", label: "Do you take any medicines?" },
+        {
+            key: "medicine",
+            kind: "text",
+            label: "Which medicine?",
+            visibleWhen: (draft) => draft.takes === "yes",
+            validate: required("Enter the medicine"),
+            badInputMessage: "Check the medicine",
+        },
+        {
+            key: "dose",
+            kind: "text",
+            label: "Which dose?",
+            visibleWhen: (draft) => draft.medicine !== "",
+            validate: required("Enter the dose"),
+        },
+        { key: "notes", kind: "paragraph", label: "Notes" },
+    ];
+
+    test("a hidden field is not validated, not patched and not counted as changed", () => {
+        const draft = createRecordDraft(conditional, { takes: "no" });
+        expect(draft.hidden).toEqual(["medicine", "dose"]);
+        draft.change("notes", "Seen today");
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { notes: "Seen today" },
+            base: { notes: "" },
+        });
+    });
+
+    test("hiding keeps the draft and showing restores it; what was saved is left alone", () => {
+        const draft = createRecordDraft(conditional, {
+            takes: "yes",
+            medicine: "Aspirin",
+            dose: "75 mg",
+        });
+        draft.change("medicine", "Ibuprofen");
+        draft.change("takes", "no");
+        expect(draft.changed).toEqual(["takes"]);
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { takes: "no" },
+            base: { takes: "yes" },
+        });
+        draft.change("takes", "yes");
+        expect(draft.hidden).toEqual([]);
+        expect(draft.draft.medicine).toBe("Ibuprofen");
+        expect(draft.changed).toEqual(["medicine"]);
+    });
+
+    test("a rule sees a hidden answer as blank, so a follow-up's own follow-up goes with it", () => {
+        const draft = createRecordDraft(conditional, {});
+        draft.change("takes", "yes");
+        draft.change("medicine", "Aspirin");
+        expect(draft.hidden).toEqual([]);
+        draft.change("takes", "no");
+        expect(draft.hidden).toEqual(["medicine", "dose"]);
+        expect(draft.confirm()).toMatchObject({ kind: "done", patch: { takes: "no" } });
+    });
+
+    test("a validator sees a hidden answer as blank too", () => {
+        const seen: string[] = [];
+        const draft = createRecordDraft<"a" | "b" | "c">(
+            [
+                { key: "a", kind: "text", label: "A" },
+                { key: "b", kind: "text", label: "B", visibleWhen: ({ a }) => a === "yes" },
+                {
+                    key: "c",
+                    kind: "text",
+                    label: "C",
+                    validate: (_value, context) => {
+                        seen.push(context.draft.b);
+                        return undefined;
+                    },
+                },
+            ],
+            { a: "no", b: "stale" },
+        );
+        draft.confirm();
+        draft.change("a", "yes");
+        draft.confirm();
+        expect(seen).toEqual(["", "stale"]);
+    });
+
+    test("hiding a field drops its error, and bad input in a hidden control is ignored", () => {
+        const draft = createRecordDraft(conditional, { takes: "yes" });
+        expect(draft.confirm()).toMatchObject({ kind: "invalid", first: "medicine" });
+        draft.change("takes", "no");
+        expect(draft.errors).toEqual({});
+        expect(draft.confirm({ badInput: ["medicine"] })).toMatchObject({ kind: "done" });
+        draft.change("takes", "yes");
+        expect(draft.errors).toEqual({});
+    });
+
+    test("reject on a hidden field throws: its error could not be seen", () => {
+        const draft = createRecordDraft(conditional, { takes: "no" });
+        expect(() => draft.reject({ medicine: "Unknown medicine" })).toThrow(/"medicine".*hidden/);
+        expect(draft.errors).toEqual({});
+    });
+
+    test("spaces round an answer do not change what shows", () => {
+        const draft = createRecordDraft<"a" | "b">(
+            [
+                { key: "a", kind: "text", label: "A" },
+                { key: "b", kind: "text", label: "B", visibleWhen: ({ a }) => a !== "" },
+            ],
+            {},
+        );
+        draft.change("a", "  ");
+        expect(draft.hidden).toEqual(["b"]);
+    });
+});
