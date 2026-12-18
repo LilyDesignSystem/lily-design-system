@@ -4209,6 +4209,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.
+      React TagInputDiv `parse` done 2026-12-18; the splitting is now `shared/tag-entry.ts`, for Svelte, React and the catalogs to come.
 - [x] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded. Done in Svelte
       (2026-12-16): `trigger`, the element itself (with `bind:this`), wins over `triggerId`; two tests. The decision is in
       components/tooltip/AGENTS.md `## Native platform`. Other catalogs keep `triggerId`.
@@ -4244,12 +4245,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       not), never when `dismissible` is false; `backdropDismiss` in `Dialog/modal.ts`, listeners on the dialog only. Nine
       unit tests and a three-engine browser test (backdrop click closes and focus returns to the opener; a click inside
       does not); each guard bite-checked. Left: the other nine catalogs.
+      React done 2026-12-18: `AlertDialog.options.test.tsx`, `backdrop-dismiss.test.tsx` and its three-engine browser test.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole
       and reachable without anchor positioning (`browser-tests/popup-placement-edge.browser.ts`); `.menu-group-heading`
       (`menu-group-heading.browser.ts`); with every item disabled focus goes to the menu and Escape closes it
       (`menu-open-focus.test.ts`). Left: the other catalogs.
+      React done 2026-12-18, with P87-T16's `menuLabel` and Tab: `DropdownMenu.parity.test.tsx`, `browser-tests/dropdown-menu-tab.browser.tsx`.
 - [x] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
@@ -4325,6 +4328,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       docs/patterns/tailwind, checked with Tailwind v4.3.5 in three browsers (without `layer(lily)` the theme beat
       `rounded-none`). InsetText done in Svelte 2026-12-16: `role={undefined}` removes the note role, tested. The other
       catalogs remain.
+      React AlertDialog classes done 2026-12-18.
 - [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
       `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with
@@ -4635,6 +4639,7 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       Progress (2026-12-16): `TextAreaInput` `autoResize` done in Svelte, both paths browser-tested; SearchInput's Escape
       done. DropdownMenu `menuLabel` and Tab done.
       Tooltip `trigger` done (P85-T10). Still open: the other catalogs.
+      React DropdownMenu done 2026-12-18 (P85-T17).
 
 Release:
 

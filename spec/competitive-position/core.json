@@ -3884,11 +3884,12 @@
             "status": "met",
             "met": true,
             "testFiles": [
+              "lily-design-system-react-headless/components/AlertDialog.options.test.tsx",
               "lily-design-system-react-headless/components/AlertDialog.pattern.test.tsx",
               "lily-design-system-react-headless/components/AlertDialog.test.tsx"
             ],
-            "keyEvent": "lily-design-system-react-headless/components/AlertDialog.pattern.test.tsx",
-            "ariaAssertion": "lily-design-system-react-headless/components/AlertDialog.pattern.test.tsx"
+            "keyEvent": "lily-design-system-react-headless/components/AlertDialog.options.test.tsx",
+            "ariaAssertion": "lily-design-system-react-headless/components/AlertDialog.options.test.tsx"
           },
           "vue": {
             "status": "met",
@@ -4744,10 +4745,11 @@
             "status": "met",
             "met": true,
             "testFiles": [
+              "lily-design-system-react-headless/components/DropdownMenu.parity.test.tsx",
               "lily-design-system-react-headless/components/DropdownMenu.test.tsx"
             ],
-            "keyEvent": "lily-design-system-react-headless/components/DropdownMenu.test.tsx",
-            "ariaAssertion": "lily-design-system-react-headless/components/DropdownMenu.test.tsx"
+            "keyEvent": "lily-design-system-react-headless/components/DropdownMenu.parity.test.tsx",
+            "ariaAssertion": "lily-design-system-react-headless/components/DropdownMenu.parity.test.tsx"
           },
           "vue": {
             "status": "met",

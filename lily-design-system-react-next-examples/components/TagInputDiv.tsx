@@ -47,8 +47,9 @@
 // References:
 //   - WAI-ARIA textbox role: https://www.w3.org/TR/wai-aria-1.2/#textbox
 
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { warnMissingName } from "./dev-warning";
+import { offerTags, tagsIn } from "./tag-entry";
 
 export interface TagInputDivProps {
     className?: string;
@@ -58,7 +59,9 @@ export interface TagInputDivProps {
     value?: string;
     /**
      * Callback when a tag is submitted. Return `false` to reject it (a duplicate, too long, not allowed): the field then
-     * keeps the text instead of clearing, so the draft survives the rejection (tasks.md P96-T16).
+     * keeps the text instead of clearing, so the draft survives the rejection (tasks.md P96-T16). With `parse`, Enter or a
+     * paste of several tags leaves only the rejected ones in the field, each followed by the separator that followed it in
+     * the text, so a retry never adds an accepted tag twice (tasks.md P96-T64).
      */
     onAdd?: (value: string) => void | boolean;
     /** Whether disabled. */
@@ -73,9 +76,14 @@ export interface TagInputDivProps {
     required?: boolean;
     /**
      * More attributes for the inner `<input>` (id, autoComplete, maxLength, aria-describedby, inputMode). Its value,
-     * onChange and onKeyDown stay the component's (tasks.md P96-T53, as Svelte's inputAttributes).
+     * onChange, onKeyDown and onPaste stay the component's (tasks.md P96-T53, as Svelte's inputAttributes).
      */
     inputAttributes?: React.InputHTMLAttributes<HTMLInputElement>;
+    /**
+     * Splits text into tags, such as on commas and line breaks. With it, Enter adds every tag it returns, and a paste that
+     * splits into more than one adds them all instead of inserting the text; a paste of one stays a paste (tasks.md P85-T9).
+     */
+    parse?: (text: string) => string[];
     /** The tags so far. */
     children?: React.ReactNode;
     [key: string]: unknown;
@@ -92,16 +100,45 @@ export default function TagInputDiv({
     name,
     required = false,
     inputAttributes,
+    parse,
     children,
     ...restProps
 }: TagInputDivProps) {
     warnMissingName("TagInputDiv", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    const field = useRef<HTMLInputElement>(null);
+    const caret = useRef<number | null>(null);
+
     function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.key === "Enter" && !event.nativeEvent.isComposing && value.trim()) {
-            event.preventDefault();
-            if (onAdd?.(value.trim()) !== false) onChange?.("");
-        }
+        if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+        const tags = tagsIn(value, parse);
+        if (tags.length === 0) return;
+        event.preventDefault();
+        const rest = offerTags(value, tags, onAdd);
+        if (rest !== value) onChange?.(rest);
     }
+
+    function handlePaste(event: React.ClipboardEvent<HTMLInputElement>) {
+        if (!parse) return;
+        const text = event.clipboardData.getData("text/plain");
+        const tags = tagsIn(text, parse);
+        if (tags.length < 2) return;
+        event.preventDefault();
+        const rest = offerTags(text, tags, onAdd);
+        if (!rest) return;
+        // The refused text goes where the paste would have, with the caret after it.
+        // a text input always has a selection (null is only for types without one)
+        const start = event.currentTarget.selectionStart!;
+        const end = event.currentTarget.selectionEnd!;
+        caret.current = start + rest.length;
+        onChange?.(value.slice(0, start) + rest + value.slice(end));
+    }
+
+    // React puts the caret at the end of a value set from outside; put it after the refused text once that is in the field.
+    useLayoutEffect(() => {
+        if (caret.current === null) return;
+        field.current!.setSelectionRange(caret.current, caret.current);
+        caret.current = null;
+    }, [value]);
 
     return (
         <div
@@ -112,6 +149,7 @@ export default function TagInputDiv({
         >
             {children}
             <input
+                ref={field}
                 className="tag-input-div-field"
                 type="text"
                 aria-label={label || undefined}
@@ -123,6 +161,7 @@ export default function TagInputDiv({
                 value={value}
                 onChange={(e) => onChange?.(e.target.value)}
                 onKeyDown={handleKeyDown}
+                onPaste={handlePaste}
             />
         </div>
     );

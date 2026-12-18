@@ -173,6 +173,11 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-headless/components/record-list-state.spec.ts",  # Angular runs *.spec.ts
         "lily-design-system-web-components-headless/lib/record-list-state.test.ts",
     ],
+    "tag-entry.ts": [
+        "lily-design-system-svelte-headless/components/TagInputDiv/tag-entry.ts",
+        "lily-design-system-react-headless/components/tag-entry.ts",
+        "lily-design-system-react-next-examples/components/tag-entry.ts",
+    ],
     "text-length.ts": ["lily-design-system-svelte-headless/components/text-length.ts"],
     "clinical-format.ts": [
         "lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js",

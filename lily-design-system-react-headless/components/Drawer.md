@@ -17,6 +17,7 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 ## Props
 
 - `open`: boolean (default: false) -- whether the drawer is visible; controlled
+- `closeOnBackdrop`: boolean (default: false) -- a click on the backdrop closes it; the press must start there too
 - `label`: string (required) -- accessible name for the drawer
 - `side`: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from
 - `children`: ReactNode (required) -- drawer content

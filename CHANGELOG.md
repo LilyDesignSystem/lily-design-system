@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed:** React: Enter on a disabled `DropdownMenu` item no longer runs its action. **Added**, as Svelte has: `closeOnBackdrop`, `AlertDialog` `headingLevel`, `TagInputDiv` `parse` (P85-T9, T16, T17).
 - **Fixed:** React: thirteen components, `CheckboxInput`, `SwitchButton` and `DropdownMenu` among them, show a changed prop at once, not one render late (P96-T60).
 - **Added:** docs: [what a theme changes on your own plain elements](docs/patterns/css-layers/index.md), the same short list in all 74 themes, kept by a browser test (P85-T11).
 - **Added:** example: the `RecordTable` composition takes row actions and details; an open row stays open, and focus stays on the same button, as the table becomes cards (P85-T12).

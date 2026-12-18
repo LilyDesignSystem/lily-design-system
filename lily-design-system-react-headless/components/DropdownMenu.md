@@ -9,10 +9,12 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 - Renders a wrapper `<div>` containing a `<button>` trigger and a conditionally rendered menu `<div>`
 - Supports controlled component usage for the `open` prop
 - Uses `useRef` to track the `menuRef` DOM reference for querying menu items
-- Uses `useEffect` to auto-focus the first `[role="menuitem"]` element when the menu opens
-- Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`
+- Enter, Space and ArrowDown open the menu on the checked item or the first, ArrowUp on the last; a pointer opening focuses the menu itself
+- Menu items are found in the page when a key is pressed, so they can change while the menu is open
 - ArrowDown/ArrowUp navigation wraps around from last to first and first to last
 - Home and End keys jump to first and last menu items respectively
+- Tab closes the menu and goes on from the button; Shift+Tab goes to the control before it
+- A typed letter moves to the next item that starts with it; disabled, hidden and nested-submenu items are skipped, and Enter never runs a disabled item
 - Escape key closes the menu; when Escape or a chosen item closes it with focus inside, focus goes to the trigger
 - The trigger button displays the `label` text and uses it as `aria-label`
 - Spreads `restProps` onto the outer wrapper `<div>`
@@ -20,6 +22,12 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 ## Props
 
 - `label`: string (required) -- accessible name for the menu button, also displayed as button text
+- `menuLabel`: string (optional) -- the menu's own name, when the button's `label` also says the current value ("Language: English"); defaults to `label`
+- `subjectLabel`: string (optional) -- what the menu acts on, shown first in the menu and naming it
+- `trigger`: ReactNode (optional) -- the button's content in place of `label`, which still names it
+- `initialFocus`: "checked" | "first" (default: "checked") -- where a key opening puts focus; "first" for actions followed by a group of choices
+- `triggerAttributes`: object (optional) -- more attributes for the button, such as `disabled`, a class or a style with `anchorName`; its ARIA stays the component's
+- `popupAttributes`: object (optional) -- more attributes for the popup, such as a class or a style with `positionAnchor`
 - `open`: boolean (default: false) -- whether the menu is visible; controlled
 - `children`: ReactNode (required) -- menu items, each should have `role="menuitem"` and `tabindex="-1"`
 

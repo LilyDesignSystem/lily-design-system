@@ -192,6 +192,48 @@ export function useOpenProp(openProp: boolean): [boolean, (open: boolean) => voi
     return useFollowedProp(openProp, openProp);
 }
 
+/**
+ * Close a modal dialog when its backdrop is clicked, if the consumer opted in (tasks.md P85-T16). A click on the backdrop
+ * reaches the `<dialog>` itself, at a point outside its box. The press must start there too: a text selection dragged from
+ * inside the dialog and released outside it ends with the same click, and must not close it.
+ */
+export function useBackdropDismiss(
+    ref: React.RefObject<HTMLDialogElement | null>,
+    enabled: boolean,
+    close: () => void,
+): void {
+    const latest = useRef(close);
+    latest.current = close;
+    useEffect(() => {
+        const node = ref.current;
+        if (!enabled || !node) return;
+        let pressedOutside = false;
+        const outside = (event: MouseEvent) => {
+            if (event.target !== node) return false;
+            const box = node.getBoundingClientRect();
+            return (
+                event.clientX < box.left ||
+                event.clientX > box.right ||
+                event.clientY < box.top ||
+                event.clientY > box.bottom
+            );
+        };
+        const onPress = (event: PointerEvent) => {
+            pressedOutside = outside(event);
+        };
+        const onClick = (event: MouseEvent) => {
+            if (pressedOutside && outside(event)) latest.current();
+            pressedOutside = false;
+        };
+        node.addEventListener("pointerdown", onPress);
+        node.addEventListener("click", onClick);
+        return () => {
+            node.removeEventListener("pointerdown", onPress);
+            node.removeEventListener("click", onClick);
+        };
+    }, [ref, enabled]);
+}
+
 export interface DialogProps {
     className?: string;
     /** Whether the dialog is visible. Bindable. */
@@ -202,6 +244,11 @@ export interface DialogProps {
     modal?: boolean;
     /** When false, Escape and the native cancel request do not close it. */
     dismissible?: boolean;
+    /**
+     * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box, and it never
+     * closes when `dismissible` is false (tasks.md P85-T16).
+     */
+    closeOnBackdrop?: boolean;
     /** Where focus goes on opening, instead of the first focusable element. */
     initialFocus?: FocusTarget;
     /** Where focus goes on closing, instead of the element that opened it (tasks.md P96-T53). */
@@ -219,6 +266,7 @@ export default function Dialog({
     label,
     modal = true,
     dismissible = true,
+    closeOnBackdrop = false,
     initialFocus,
     returnFocus,
     onChange,
@@ -235,6 +283,7 @@ export default function Dialog({
         setOpen(false);
         onChange?.(false);
     }
+    useBackdropDismiss(ref, open && closeOnBackdrop && dismissible, dismiss);
 
     function handleKeyDown(event: React.KeyboardEvent) {
         if (

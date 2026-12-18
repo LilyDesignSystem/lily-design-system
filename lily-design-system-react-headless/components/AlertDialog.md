@@ -19,7 +19,8 @@ critical error messages that require acknowledgment.
 - Controlled `open` prop for managing dialog visibility
 - Conditionally rendered to remove from DOM when closed
 - `aria-modal="true"` signals modal behavior to assistive technologies
-- Title rendered in a `<p><strong>` element, referenced by `aria-labelledby`
+- Title rendered in a `<p><strong>` element, or a heading with `headingLevel`, referenced by `aria-labelledby`
+- Class hooks: `alert-dialog-content`, `alert-dialog-title` and `alert-dialog-description`
 - Description rendered in a `<p>` element, referenced by `aria-describedby` when present
 - The dialog opens with `showModal()`: the browser traps focus and fires `cancel` on Escape, which closes it
 
@@ -28,6 +29,10 @@ critical error messages that require acknowledgment.
 - `open`: boolean (default: false, controlled) -- whether the dialog is visible
 - `title`: string (required) -- dialog heading, referenced by aria-labelledby
 - `description`: string (optional) -- dialog message, referenced by aria-describedby
+- `headingLevel`: 1 to 6 (optional) -- renders the title as a heading of this level, where the page's outline should include it
+- `dismissible`: boolean (default: true) -- false refuses Escape, for a decision that must be answered with a button
+- `initialFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on opening; for a destructive action, the least destructive button
+- `returnFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on closing, instead of the element that opened it
 - `children`: ReactNode -- action buttons and additional content
 - `...restProps`: Any additional HTML attributes
 
@@ -83,8 +88,8 @@ const [showAlert, setShowAlert] = useState(false);
 
 ## Keyboard Interactions
 
-- Escape: Closes the dialog (consumer must implement via onKeyDown)
-- Tab: Focus should be trapped within the dialog (consumer responsibility)
+- Escape: asks to close through `onChange(false)`, unless `dismissible` is false; an open popup inside takes the first Escape
+- Tab: stays inside the dialog, which the browser does for a modal
 
 ## ARIA
 

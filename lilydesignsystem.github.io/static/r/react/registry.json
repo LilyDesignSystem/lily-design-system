@@ -3556,6 +3556,7 @@
       "registryDependencies": [
         "@lily/dev-warning-utils",
         "@lily/followed-prop-utils",
+        "@lily/menu-keys-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -11109,6 +11110,20 @@
       ]
     },
     {
+      "name": "tag-entry-utils",
+      "type": "registry:lib",
+      "title": "tag-entry.ts",
+      "description": "Shared helper module tag-entry.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/tag-entry.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/tag-entry.ts"
+        }
+      ]
+    },
+    {
       "name": "tag-group",
       "type": "registry:component",
       "title": "TagGroup",
@@ -11132,7 +11147,8 @@
       "description": "An input for adding and removing tags.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/tag-entry-utils"
       ],
       "categories": [
         "content"

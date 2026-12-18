@@ -64,7 +64,7 @@
 
 import React, { useId, useRef } from "react";
 
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog, type FocusTarget } from "./Dialog";
 
 export interface AlertDialogProps {
     className?: string;
@@ -74,6 +74,17 @@ export interface AlertDialogProps {
     title: string;
     /** The dialog description/message for aria-describedby */
     description?: string;
+    /**
+     * Render the title as a heading of this level (`<h2>` for 2) instead of a paragraph, where the page's outline should
+     * include it. The class and id are the same either way (tasks.md P85-T16).
+     */
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** When false, Escape does not close it: for a decision that must be answered with one of its buttons. Default true. */
+    dismissible?: boolean;
+    /** Where focus goes on opening; for a destructive action, the least destructive button (WAI-ARIA APG). */
+    initialFocus?: FocusTarget;
+    /** Where focus goes on closing, instead of the element that opened it. */
+    returnFocus?: FocusTarget;
     /** The dialog action buttons and content */
     children: React.ReactNode;
     /** Callback when open changes. */
@@ -86,6 +97,10 @@ export default function AlertDialog({
     open = false,
     title,
     description = undefined,
+    headingLevel,
+    dismissible = true,
+    initialFocus,
+    returnFocus,
     onChange,
     children,
     ...restProps
@@ -96,12 +111,26 @@ export default function AlertDialog({
     const ref = useRef<HTMLDialogElement>(null);
 
     // A real modal (tasks.md P14-T4): showModal() makes the page behind inert and traps Tab; Escape fires `cancel`.
-    useModalDialog(ref, open);
+    useModalDialog(ref, open, true, { initialFocus, returnFocus });
+
+    function handleKeyDown(event: React.KeyboardEvent) {
+        // An open popup inside takes the first Escape (tasks.md P76-T4).
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget)
+        ) {
+            event.preventDefault();
+            if (dismissible) onChange?.(false);
+        }
+    }
 
     function handleCancel(event: React.SyntheticEvent) {
         event.preventDefault();
-        onChange?.(false);
+        if (dismissible) onChange?.(false);
     }
+
+    const Title = headingLevel ? (`h${headingLevel}` as const) : "p";
 
     return (
         <>
@@ -114,17 +143,26 @@ export default function AlertDialog({
                         aria-labelledby={titleId}
                         aria-describedby={description ? descriptionId : undefined}
                         aria-modal="true"
+                        onKeyDown={handleKeyDown}
                         onCancel={handleCancel}
                         onClose={() => onChange?.(false)}
                         {...restProps}
                     >
-                        <div>
-                            <p id={titleId}>
-                                <strong>{title}</strong>
-                            </p>
+                        <div className="alert-dialog-content">
+                            <Title
+                                className="alert-dialog-title"
+                                id={titleId}
+                            >
+                                {headingLevel ? title : <strong>{title}</strong>}
+                            </Title>
                             {description && (
                                 <>
-                                    <p id={descriptionId}>{description}</p>
+                                    <p
+                                        className="alert-dialog-description"
+                                        id={descriptionId}
+                                    >
+                                        {description}
+                                    </p>
                                 </>
                             )}
                             {children}

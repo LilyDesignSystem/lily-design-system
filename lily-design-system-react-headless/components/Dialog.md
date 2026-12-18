@@ -22,6 +22,7 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 - `open`: boolean (default: false) -- whether the dialog is visible; controlled
 - `label`: string (required) -- accessible name for the dialog
 - `modal`: boolean (default: true) -- whether the dialog behaves as a modal
+- `closeOnBackdrop`: boolean (default: false) -- a click on the backdrop closes it; the press must start there too, and never when `dismissible` is false
 - `initialFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on opening, instead of the first focusable element
 - `returnFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on closing, instead of the element that opened it (tasks.md P96-T53)
 - `children`: ReactNode (required) -- dialog body content

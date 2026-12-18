@@ -53,7 +53,7 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import React, { useRef } from "react";
-import { popupTakesEscape, useModalDialog, useOpenProp } from "./Dialog";
+import { popupTakesEscape, useBackdropDismiss, useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface DrawerProps {
@@ -64,6 +64,8 @@ export interface DrawerProps {
     open?: boolean;
     /** Edge the panel enters from. */
     side?: "left" | "right" | "top" | "bottom";
+    /** Whether a click on the backdrop closes it. Off by default; the press must start and end outside the panel (tasks.md P85-T16). */
+    closeOnBackdrop?: boolean;
     /** Panel content. */
     children: React.ReactNode;
     /** Callback when open changes. */
@@ -76,6 +78,7 @@ export default function Drawer({
     label,
     open: openProp = false,
     side = "left",
+    closeOnBackdrop = false,
     onChange,
     children,
     ...restProps
@@ -93,6 +96,7 @@ export default function Drawer({
         setOpen(false);
         onChange?.(false);
     }
+    useBackdropDismiss(ref, open && closeOnBackdrop, dismiss);
 
     function handleKeyDown(event: React.KeyboardEvent) {
         if (

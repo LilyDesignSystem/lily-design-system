@@ -53,6 +53,7 @@
 
     import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { offerTags, tagsIn } from "./tag-entry";
     import { tick, type Snippet } from "svelte";
 
     let {
@@ -124,53 +125,21 @@
         ),
     );
 
-    // The tags in some text: each item the consumer's parse returns, trimmed, blanks dropped; without parse, the text.
-    function tagsIn(text: string): string[] {
-        return (parse ? parse(text) : [text]).map((tag) => tag.trim()).filter(Boolean);
-    }
-
-    // Offers each tag to onadd; returns the text to keep: "" when all were accepted, the text itself when all were
-    // rejected, otherwise the rejected tags as they stood in it, each followed by the separator that followed it there
-    // (tasks.md P96-T64). A tag parse changed, so not found in the text, falls back to rejected tags joined by a space.
-    function add(text: string, tags: string[]): string {
-        const refused = tags.map((tag) => onadd?.(tag) === false);
-        if (!refused.includes(true)) return "";
-        if (!refused.includes(false)) return text;
-        const spans: [number, number][] = [];
-        let at = 0;
-        for (const tag of tags) {
-            const start = text.indexOf(tag, at);
-            if (start < 0) return tags.filter((_, i) => refused[i]).join(" ");
-            spans.push([start, start + tag.length]);
-            at = start + tag.length;
-        }
-        const kept = spans.filter((_, i) => refused[i]);
-        return kept
-            .map(([start, end], n) => {
-                // a rejected tag before the last keeps the separator up to the tag after it in the text
-                return text.slice(
-                    start,
-                    n < kept.length - 1 ? spans[spans.indexOf(kept[n]) + 1][0] : end,
-                );
-            })
-            .join("");
-    }
-
     function onkeydown(event: KeyboardEvent) {
         if (event.key !== "Enter" || event.isComposing) return;
-        const tags = tagsIn(value);
+        const tags = tagsIn(value, parse);
         if (tags.length === 0) return;
         event.preventDefault();
-        value = add(value, tags);
+        value = offerTags(value, tags, onadd);
     }
 
     function onpaste(event: ClipboardEvent) {
         if (!parse) return;
         const text = event.clipboardData?.getData("text/plain") ?? "";
-        const tags = tagsIn(text);
+        const tags = tagsIn(text, parse);
         if (tags.length < 2) return;
         event.preventDefault();
-        const rest = add(text, tags);
+        const rest = offerTags(text, tags, onadd);
         if (!rest) return;
         // The refused text goes where the paste would have, with the caret after it.
         const field = event.currentTarget as HTMLInputElement;
