@@ -490,7 +490,7 @@ It stays until the next confirm, or until the draft is cancelled, reset or accep
 | `sections`                    | `RecordEditorSection<K>[]`                            | no                                    | —       | Groups the fields under legends.                                    |
 | `children`, `className`, rest |                                                       | no                                    |         | After the fields; onto the `<form>`.                                |
 
-A `ref` (`RecordEditorHandle`) gives `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this) and `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors).
+A `ref` (`RecordEditorHandle`) gives `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this) and `reject(errors, formErrors?)` (a refused write: `draft.reject`, then focus on the errors), and `fieldId(key)`.
 
 ### RecordEditorDialog
 
