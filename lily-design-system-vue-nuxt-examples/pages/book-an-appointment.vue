@@ -233,22 +233,38 @@ function statusFor(n: 1 | 2 | 3 | 4): "waiting" | "in-progress" | "finished" {
             <StepListItem
                 :status="statusFor(1)"
                 :current="step === 1"
-                >Reason</StepListItem
+                ><span :aria-current="step === 1 ? 'step' : undefined"
+                    >Reason<ScreenReaderSpan v-if="statusFor(1) === 'finished'"
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></span
+                ></StepListItem
             >
             <StepListItem
                 :status="statusFor(2)"
                 :current="step === 2"
-                >Date and time</StepListItem
+                ><span :aria-current="step === 2 ? 'step' : undefined"
+                    >Date and time<ScreenReaderSpan v-if="statusFor(2) === 'finished'"
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></span
+                ></StepListItem
             >
             <StepListItem
                 :status="statusFor(3)"
                 :current="step === 3"
-                >Your details</StepListItem
+                ><span :aria-current="step === 3 ? 'step' : undefined"
+                    >Your details<ScreenReaderSpan v-if="statusFor(3) === 'finished'"
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></span
+                ></StepListItem
             >
             <StepListItem
                 :status="statusFor(4)"
                 :current="step === 4"
-                >Check your answers</StepListItem
+                ><span :aria-current="step === 4 ? 'step' : undefined"
+                    >Check your answers<ScreenReaderSpan v-if="statusFor(4) === 'finished'"
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></span
+                ></StepListItem
             >
         </StepList>
 
@@ -673,10 +689,26 @@ function statusFor(n: 1 | 2 | 3 | 4): "waiting" | "in-progress" | "finished" {
             </SuccessPanel>
 
             <StepList label="Booking progress">
-                <StepListItem status="finished">Reason</StepListItem>
-                <StepListItem status="finished">Date and time</StepListItem>
-                <StepListItem status="finished">Your details</StepListItem>
-                <StepListItem status="finished">Check your answers</StepListItem>
+                <StepListItem status="finished"
+                    >Reason<ScreenReaderSpan
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></StepListItem
+                >
+                <StepListItem status="finished"
+                    >Date and time<ScreenReaderSpan
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></StepListItem
+                >
+                <StepListItem status="finished"
+                    >Your details<ScreenReaderSpan
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></StepListItem
+                >
+                <StepListItem status="finished"
+                    >Check your answers<ScreenReaderSpan
+                        >{{ "\xa0" }}(completed)</ScreenReaderSpan
+                    ></StepListItem
+                >
             </StepList>
 
             <Panel label="What happens next">

@@ -224,10 +224,10 @@ title: Book an Appointment
   </div>
 
   <ol class="step-list" aria-label="Booking progress">
-    <li class="step-list-item" data-status="finished">Reason</li>
-    <li class="step-list-item" data-status="finished">Date and time</li>
-    <li class="step-list-item" data-status="finished">Your details</li>
-    <li class="step-list-item" data-status="finished">Check your answers</li>
+    <li class="step-list-item" data-status="finished">Reason<span class="screen-reader-span">&nbsp;(completed)</span></li>
+    <li class="step-list-item" data-status="finished">Date and time<span class="screen-reader-span">&nbsp;(completed)</span></li>
+    <li class="step-list-item" data-status="finished">Your details<span class="screen-reader-span">&nbsp;(completed)</span></li>
+    <li class="step-list-item" data-status="finished">Check your answers<span class="screen-reader-span">&nbsp;(completed)</span></li>
   </ol>
 
   <section class="panel" aria-label="What happens next">
@@ -460,6 +460,15 @@ title: Book an Appointment
       item.setAttribute('data-status', status);
       if (i === n) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
+      // Said as well as drawn: a finished step is not told by colour alone (tasks.md P96-T70).
+      var done = item.querySelector('.screen-reader-span');
+      if (done) done.remove();
+      if (status === 'finished') {
+        done = document.createElement('span');
+        done.className = 'screen-reader-span';
+        done.textContent = '\xa0(completed)';
+        item.appendChild(done);
+      }
     });
     if (n === 4) updateSummary();
   }

@@ -4235,6 +4235,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       does not); each guard bite-checked. Left: the other nine catalogs.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
+      Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole
+      and reachable without anchor positioning (`browser-tests/popup-placement-edge.browser.ts`); `.menu-group-heading`
+      (`menu-group-heading.browser.ts`); with every item disabled focus goes to the menu and Escape closes it
+      (`menu-open-focus.test.ts`). Left: the other catalogs.
 - [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
@@ -5127,7 +5131,7 @@ only when two applications write the same code.
       themes (reported: 3.39:1 in NHS Wales DHCW Dark); they now use `--lily-link`. The example pages' link buttons and status marks, painted with
       the secondary, success, warning and error fills, take the link colour or a status colour mixed into the text colour (a "due" mark was 1:1 in
       some dark themes). `tests/link-contrast.spec.ts` checks five pages in every theme.
-- [ ] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). Left: the same words in the other eight booking pages (React, Vue, Angular, Solid if it has one, Blazor, HTML, Nunjucks, Alpine).
+- [x] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). The other booking pages, 2026-12-18: React, Vue, HTML, Alpine and Nunjucks now mark the current step and say "(completed)", each with the same test; Angular and Blazor already said each step's state; Solid has no booking page.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

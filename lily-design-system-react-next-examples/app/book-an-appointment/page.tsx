@@ -40,6 +40,7 @@ import Details from "@lily/Details";
 import Button from "@lily/Button";
 import StepList from "@lily/StepList";
 import StepListItem from "@lily/StepListItem";
+import ScreenReaderSpan from "@lily/ScreenReaderSpan";
 import Form from "@lily/Form";
 import Field from "@lily/Field";
 import Fieldset from "@lily/Fieldset";
@@ -93,6 +94,18 @@ function statusFor(step: Step, n: 1 | 2 | 3 | 4): "waiting" | "in-progress" | "f
     if (n < step) return "finished";
     if (n === step) return "in-progress";
     return "waiting";
+}
+
+/** A step's name, marked current, or said to be completed: never by colour alone (tasks.md P96-T70). */
+function StepName({ step, n, children }: { step: Step; n: 1 | 2 | 3 | 4; children: string }) {
+    return (
+        <span aria-current={step === n ? "step" : undefined}>
+            {children}
+            {statusFor(step, n) === "finished" && (
+                <ScreenReaderSpan>{"\xa0"}(completed)</ScreenReaderSpan>
+            )}
+        </span>
+    );
 }
 
 export default function BookAnAppointmentPage() {
@@ -277,25 +290,45 @@ export default function BookAnAppointmentPage() {
                         status={statusFor(step, 1)}
                         current={step === 1}
                     >
-                        Reason
+                        <StepName
+                            step={step}
+                            n={1}
+                        >
+                            Reason
+                        </StepName>
                     </StepListItem>
                     <StepListItem
                         status={statusFor(step, 2)}
                         current={step === 2}
                     >
-                        Date and time
+                        <StepName
+                            step={step}
+                            n={2}
+                        >
+                            Date and time
+                        </StepName>
                     </StepListItem>
                     <StepListItem
                         status={statusFor(step, 3)}
                         current={step === 3}
                     >
-                        Your details
+                        <StepName
+                            step={step}
+                            n={3}
+                        >
+                            Your details
+                        </StepName>
                     </StepListItem>
                     <StepListItem
                         status={statusFor(step, 4)}
                         current={step === 4}
                     >
-                        Check your answers
+                        <StepName
+                            step={step}
+                            n={4}
+                        >
+                            Check your answers
+                        </StepName>
                     </StepListItem>
                 </StepList>
             )}
@@ -813,10 +846,38 @@ export default function BookAnAppointmentPage() {
                     </SuccessPanel>
 
                     <StepList label="Booking progress">
-                        <StepListItem status="finished">Reason</StepListItem>
-                        <StepListItem status="finished">Date and time</StepListItem>
-                        <StepListItem status="finished">Your details</StepListItem>
-                        <StepListItem status="finished">Check your answers</StepListItem>
+                        <StepListItem status="finished">
+                            <StepName
+                                step={step}
+                                n={1}
+                            >
+                                Reason
+                            </StepName>
+                        </StepListItem>
+                        <StepListItem status="finished">
+                            <StepName
+                                step={step}
+                                n={2}
+                            >
+                                Date and time
+                            </StepName>
+                        </StepListItem>
+                        <StepListItem status="finished">
+                            <StepName
+                                step={step}
+                                n={3}
+                            >
+                                Your details
+                            </StepName>
+                        </StepListItem>
+                        <StepListItem status="finished">
+                            <StepName
+                                step={step}
+                                n={4}
+                            >
+                                Check your answers
+                            </StepName>
+                        </StepListItem>
                     </StepList>
 
                     <Panel label="What happens next">

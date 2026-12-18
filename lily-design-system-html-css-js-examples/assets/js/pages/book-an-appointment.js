@@ -221,6 +221,16 @@
             } else {
                 li.removeAttribute("aria-current");
             }
+            // Said as well as drawn: a finished step is not told by colour alone (tasks.md P96-T70).
+            var done = li.querySelector(".screen-reader-span");
+            if (done) done.remove();
+            if (status === "finished") {
+                li.textContent = li.textContent.trim();
+                done = document.createElement("span");
+                done.className = "screen-reader-span";
+                done.textContent = "\xa0(completed)";
+                li.appendChild(done);
+            }
         }
     }
 

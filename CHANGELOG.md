@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Accessibility:** the React, Vue, HTML, Alpine and Nunjucks booking examples say which steps are completed, not by colour alone (P96-T70).
 - **Docs:** a tested recipe for a dialog that leaves with motion and stays modal until the motion ends, so a double click cannot reach the page behind (P85-T21).
 - **Accessibility:** `Field` in React, Vue, Solid, Angular, Blazor and Web Components follows Svelte: the error is no longer an alert that interrupts the screen reader, and `required` adds no asterisk but your own `requiredText` (P86-T3, P86-T10). In Blazor, the read-only `DescribedBy` is now `DescribedByIds`, and `DescribedBy` is a parameter for more ids.
 - **Clinical safety:** `TimeoutDialog` in React, Vue, Solid and Blazor tells the app when Escape closes a session warning, so the next one opens; before, it never showed again. In Svelte, a warning shown again at once is no longer shut by the last one's late `close` event. `dismissible` is in all six (P86-T3).
