@@ -17,6 +17,7 @@ describe("exports (spec 2.1)", () => {
     test("resolveAttributes and the documented functions are exported", () => {
         for (const name of [
             "RecordEditor",
+            "RecordEditorFields",
             "RecordEditorDialog",
             "createRecordDraft",
             "required",

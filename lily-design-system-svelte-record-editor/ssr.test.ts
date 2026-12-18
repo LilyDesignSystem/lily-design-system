@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { render as renderOnServer } from "svelte/server";
 import RecordEditor from "./RecordEditor.svelte";
 import RecordEditorDialog from "./RecordEditorDialog.svelte";
+import RecordEditorFields from "./RecordEditorFields.svelte";
 import { createRecordDraft, type RecordDraft } from "./record-draft.js";
 
 describe("server rendering", () => {
@@ -21,6 +22,11 @@ describe("server rendering", () => {
         });
         expect(form.body).toContain('class="record-editor');
         expect(form.body).toContain('value="A"');
+        const fields = renderOnServer(RecordEditorFields, {
+            props: { draft: draft as unknown as RecordDraft<string> },
+        });
+        expect(fields.body).toContain('value="A"');
+        expect(fields.body).not.toContain("<form");
         const closed = renderOnServer(RecordEditorDialog, {
             props: { heading: "Edit", closeLabel: "Close", children: (() => {}) as never },
         });

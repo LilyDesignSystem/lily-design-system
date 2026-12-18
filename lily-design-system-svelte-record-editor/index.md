@@ -172,6 +172,50 @@ same with and without it.
 - A section whose every field is hidden by `visibleWhen` is not drawn.
 - Do not close a section that holds something the person must answer: they may never open it.
 
+## In your own form
+
+`RecordEditorFields` is the fields and their errors alone, with no `<form>`, buttons or error summary, for a form you already
+have. `RecordEditor` draws its own fields with it, so they look and behave the same.
+
+```svelte
+<script>
+  let fields;
+  function onsubmit(event) {
+    event.preventDefault();
+    const result = fields.confirm(); // shows the errors and focuses the first
+    if (result.kind === "done") save(result.patch);
+  }
+</script>
+
+<form
+  {onsubmit}
+  novalidate
+>
+  <RecordEditorFields
+    bind:this={fields}
+    {draft}
+  />
+  <button type="submit">Save</button>
+</form>
+```
+
+| Prop                                                                               | Type             | Purpose                                                                               |
+| ---------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| `draft`                                                                            | `RecordDraft<K>` | Required.                                                                             |
+| `fields`                                                                           | `readonly K[]`   | Only these fields, in the draft's order: one column or step of a form. Default: all.  |
+| `idPrefix`                                                                         | `string`         | The start of every control's id, `{idPrefix}-{key}`. Default: unique to the instance. |
+| `custom`, `adjacent`, `errorPrefix`, `counter`, `readOnly`, `sections`, `children` |                  | As on `RecordEditor`.                                                                 |
+| `class`, rest                                                                      |                  | Onto the root `<div class="record-editor-fields">`.                                   |
+
+Methods: `confirm()`, `reject(errors)`, `badInput()`, `focusField(key)`, `focusFirst()`, `fieldId(key)`, `openErrors()`.
+
+- Put `novalidate` on your form, so the browser's own messages do not appear beside the editor's.
+- The controls have no `name`: a native submission does not carry them. Send the patch.
+- Several may share one draft, each with its own `fields`: they show the same values and errors. Confirm the draft once:
+  `draft.confirm({ badInput: [...a.badInput(), ...b.badInput()] })`, then `focusField(result.first)` on each; the one that
+  draws the field takes focus.
+- A field that none of them draws is still validated, so its error would be seen by nobody: draw them all.
+
 ## What Done returns
 
 `{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated

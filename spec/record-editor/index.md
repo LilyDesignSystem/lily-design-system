@@ -181,8 +181,11 @@ Each item names its task; each is additive, so v1 code keeps working.
    given id (a contract change in nine catalogs) or the editor gets a `date-parts` kind (in six ports).
 2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
    implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
-3. **`RecordEditorFields`.** The same fields and errors inside a consumer's existing form, with no `<form>` or action
-   bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
+3. **`RecordEditorFields`.** In v1 in Svelte (P86-T6, 2026-12-18): the same fields and errors inside a consumer's existing
+   form, with no `<form>`, action bar or summary. `RecordEditor` draws its fields with it, so there is one implementation.
+   Several may share one draft, each drawing the `fields` it names, with the same values and errors; `confirm()`,
+   `badInput()` and `reject()` serve the consumer's submit handler, and busy belongs to the consumer's form. Left: the other
+   five ports.
 4. **Sections.** In v1 in Svelte (P86-T6, 2026-12-18): `sections`, a list of `{ key, legend, fields, collapsible?, open? }`,
    drawn as a `<fieldset>` with a `<legend>`, or a `<details>` when collapsible. It only groups what is drawn; the draft does
    not know of it. Together the sections hold every field once, in the draft's order, or the editor throws. A closed section

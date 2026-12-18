@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `RecordEditorFields`, the fields and their errors inside a form you already have, with no `<form>` or buttons; several may share one draft. `RecordEditor` now draws its fields with it, with the same markup (tasks.md P86-T6).
 - **Added:** `createRecordDraft(fields, values, { validate })`: record validators, for a rule between fields ("the end must be after the start"). Each returns messages by the key of the field that shows them (`RecordValidator`, `RecordValidationContext`, `CreateRecordDraftOptions`; tasks.md P86-T6).
 - **Added:** `sections` groups the fields under legends, some of them collapsible (`RecordEditorSection`). A closed section keeps its drafts and errors, and an invalid confirmation opens every section with an error (tasks.md P86-T6).
 - **Fixed:** `RecordEditorDialog` no longer tries to focus a field inside a closed `<details>`, which cannot take focus; it focuses the summary.

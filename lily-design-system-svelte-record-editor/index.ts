@@ -1,4 +1,5 @@
 export { default, default as RecordEditor } from "./RecordEditor.svelte";
+export { default as RecordEditorFields } from "./RecordEditorFields.svelte";
 export { default as RecordEditorDialog } from "./RecordEditorDialog.svelte";
 export {
     createRecordDraft,
