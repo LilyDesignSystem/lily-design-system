@@ -267,6 +267,37 @@ describe("RecordEditor", () => {
         expect(after.parentElement!.nextElementSibling!.className).toBe("record-editor-actions");
     });
 
+    test("cancel and reset clear what a custom field holds but its value does not", () => {
+        const draft = createRecordDraft<"born">(
+            [{ key: "born", kind: "custom", label: "Born" }],
+            {},
+        );
+        const el = document.createElement("lily-record-editor") as RecordEditor<"born">;
+        el.setAttribute("label", "Edit");
+        el.setAttribute("confirm-label", "Done");
+        el.setAttribute("cancel-label", "Cancel");
+        const updated: string[] = [];
+        el.renderCustom = (field) => {
+            const box = document.createElement("input");
+            box.id = field.id;
+            return { node: box, update: (next) => updated.push(next.value) };
+        };
+        el.draft = draft;
+        document.body.append(el);
+        const born = () => el.querySelector<HTMLInputElement>("input")!;
+        born().value = "31";
+        el.confirm();
+        expect(born().value).toBe("31");
+        el.cancel();
+        expect(born().value).toBe("");
+        born().value = "30";
+        draft.reset({});
+        expect(born().value).toBe("");
+        expect(el.querySelectorAll("input")).toHaveLength(1);
+        draft.change("born", "x");
+        expect(updated.at(-1)).toBe("x");
+    });
+
     test("renderActions replaces the buttons, needs no labels, and hears busy", () => {
         const el = document.createElement("lily-record-editor") as RecordEditor<Key>;
         el.setAttribute("label", "Edit");

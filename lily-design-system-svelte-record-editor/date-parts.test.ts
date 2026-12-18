@@ -1,6 +1,7 @@
 // A date in three parts as a custom field (tasks.md P86-T6): focus, the summary's link and a date left half typed.
 import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/svelte";
+import { tick } from "svelte";
 import userEvent from "@testing-library/user-event";
 import Harness from "./RecordEditorDatePartsHarness.test.svelte";
 import { createRecordDraft, realDate, type RecordDraft } from "./record-draft.js";
@@ -43,6 +44,25 @@ describe("a date in three parts", () => {
         await user.type(box("month"), "01");
         await user.click(save());
         expect(ondone).toHaveBeenCalledExactlyOnceWith({ born: "1970-01-31" });
+    });
+
+    test("cancel, reset and a new draft clear a date half typed; an error and a change keep it", async () => {
+        const user = userEvent.setup();
+        const draft = newDraft();
+        const { rerender } = render(Harness, { props: { draft } });
+        await user.type(box("day"), "31");
+        await user.type(screen.getByRole("textbox", { name: "Notes" }), "n");
+        await user.click(save());
+        expect((box("day") as HTMLInputElement).value).toBe("31");
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect((box("day") as HTMLInputElement).value).toBe("");
+        await user.type(box("day"), "30");
+        draft.reset({});
+        await tick();
+        expect((box("day") as HTMLInputElement).value).toBe("");
+        await user.type(box("day"), "29");
+        await rerender({ draft: newDraft() });
+        expect((box("day") as HTMLInputElement).value).toBe("");
     });
 
     test("left blank, it is no date and no error", async () => {

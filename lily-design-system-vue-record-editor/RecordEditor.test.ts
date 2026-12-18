@@ -217,6 +217,33 @@ describe("RecordEditor", () => {
         expect(screen.getByText("One per line").id).toBe(tags.getAttribute("aria-describedby"));
     });
 
+    test("cancel and reset clear what a custom field holds but its value does not", async () => {
+        const user = userEvent.setup();
+        const draft = createRecordDraft<"born">(
+            [{ key: "born", kind: "custom", label: "Born" }],
+            {},
+        );
+        render(RecordEditor, {
+            props: {
+                draft: loose(draft),
+                label: "Edit",
+                confirmLabel: "Done",
+                cancelLabel: "Cancel",
+            },
+            slots: { custom: (field: { id: string }) => h("input", { id: field.id }) },
+        });
+        const born = () => screen.getByRole("textbox", { name: "Born" }) as HTMLInputElement;
+        await user.type(born(), "31");
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        expect(born().value).toBe("31");
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(born().value).toBe("");
+        await user.type(born(), "30");
+        draft.reset({});
+        await nextTick();
+        expect(born().value).toBe("");
+    });
+
     test("focusFirst, exposed, skips the fixed field", async () => {
         const draft = createRecordDraft(fields, values);
         const editor = ref<{ focusFirst(): void }>();

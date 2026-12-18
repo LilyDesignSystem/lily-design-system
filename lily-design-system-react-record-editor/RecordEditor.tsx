@@ -28,6 +28,7 @@
 // control, which reads its error once.
 
 import {
+    Fragment,
     forwardRef,
     useEffect,
     useId,
@@ -450,7 +451,7 @@ function RecordEditorInner<K extends string>(
                                             ))}
                                         </select>
                                     ) : (
-                                        drawCustom()
+                                        <Fragment key={snap.start}>{drawCustom()}</Fragment>
                                     )}
                                 </>
                             )}

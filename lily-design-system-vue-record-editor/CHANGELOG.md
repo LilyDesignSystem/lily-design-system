@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** `cancel`, `reset` and a new draft clear text that a `custom` or `list` field holds but its value does not, such as a date half typed. Those fields are drawn again, so state of their own (an open panel) starts over too.
+- **Added:** `snapshot().start`, a number that changes when a draft starts over, for keying a control you draw yourself (tasks.md P86-T6).
 - **Fixed:** a `custom` field of several boxes, such as a date in three parts, can be focused: when no control has the field's id, focus goes to its first one.
 - **Added:** a date half typed is no longer saved as a blank: a `custom` field with a `badInputMessage` shows it when its value is blank while one of its text boxes is not. If you gave a `custom` field that message, this is new behaviour.
 - **Added:** `realDate(message)`, a validator for a whole or partial date that is in the calendar, so not 31 February (tasks.md P86-T6).

@@ -377,7 +377,9 @@
                         {field.hint}
                     </p>{/if}
             {:else if field.ownLabel && custom}
-                {@render custom(customField(field))}
+                {#key snap.start}
+                    {@render custom(customField(field))}
+                {/key}
                 {@render adjacent?.(customField(field))}
             {:else}
                 <label
@@ -465,7 +467,9 @@
             {/each}
         </select>
     {:else if custom}
-        {@render custom(customField(field))}
+        {#key snap.start}
+            {@render custom(customField(field))}
+        {/key}
     {/if}
 {/snippet}
 <div

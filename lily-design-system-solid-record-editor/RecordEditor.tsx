@@ -404,7 +404,12 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                         ))}
                     </select>
                 ) : (
-                    drawCustom()
+                    <Show
+                        keyed
+                        when={snap().start}
+                    >
+                        {(_start) => drawCustom()}
+                    </Show>
                 )}
             </div>
         );

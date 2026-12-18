@@ -166,8 +166,8 @@ a `date-field` with the field's `id`, `label`, `hint` and `error`, passing its n
 - The parts have ids of their own, so focus goes to the first box.
 - `date-field` gives a blank value until every part is filled. With a `badInputMessage`, a date half typed is an error;
   without one, it is saved as no date.
-- After `cancel` or `reset` from blank to blank, a `date-field` keeps half-typed parts: draw it again (a new key) if the form
-  stays open.
+- `cancel`, `reset` and a new draft draw every `custom` and `list` field again, so half-typed parts are cleared. Anything
+  else such a field keeps to itself, an open panel for example, starts over too.
 
 ## Validators
 

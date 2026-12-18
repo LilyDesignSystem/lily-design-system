@@ -219,6 +219,37 @@ describe("RecordEditor", () => {
         );
     });
 
+    test("cancel and reset clear what a custom field holds but its value does not", async () => {
+        const user = userEvent.setup();
+        const draft = createRecordDraft<"born">(
+            [{ key: "born", kind: "custom", label: "Born" }],
+            {},
+        );
+        render(
+            <RecordEditor
+                draft={draft}
+                label="Edit"
+                confirmLabel="Done"
+                cancelLabel="Cancel"
+                renderCustom={({ id }) => (
+                    <input
+                        id={id}
+                        defaultValue=""
+                    />
+                )}
+            />,
+        );
+        const born = () => screen.getByRole("textbox", { name: "Born" }) as HTMLInputElement;
+        await user.type(born(), "31");
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        expect(born().value).toBe("31");
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(born().value).toBe("");
+        await user.type(born(), "30");
+        act(() => draft.reset({}));
+        expect(born().value).toBe("");
+    });
+
     test("the ref's focusFirst skips the fixed field", async () => {
         const ref = createRef<RecordEditorHandle<Key>>();
         const draft = createRecordDraft(fields, values);

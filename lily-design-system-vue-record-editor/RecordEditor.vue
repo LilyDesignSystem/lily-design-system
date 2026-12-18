@@ -426,11 +426,18 @@ const valueOfEvent = (event: Event) =>
                                 {{ option.label }}
                             </option>
                         </select>
-                        <slot
-                            v-else
-                            name="custom"
-                            v-bind="customField(field)"
-                        />
+                        <template v-else>
+                            <!-- Keyed, so starting over clears what the field holds but its value does not. -->
+                            <template
+                                v-for="start in [snap.start]"
+                                :key="start"
+                            >
+                                <slot
+                                    name="custom"
+                                    v-bind="customField(field)"
+                                />
+                            </template>
+                        </template>
                     </template>
                 </div>
             </template>

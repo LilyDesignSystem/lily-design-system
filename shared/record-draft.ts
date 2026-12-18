@@ -186,6 +186,11 @@ export interface RecordDraftSnapshot<K extends string> {
     readonly changed: readonly K[];
     /** Keys of the fields `visibleWhen` hides now, in field order: do not draw them. */
     readonly hidden: readonly K[];
+    /**
+     * A number no other start has: a new one for each draft, `cancel` and `reset`. Key a control that holds text its
+     * value does not (a date half typed) on it, so starting over draws the control again, empty.
+     */
+    readonly start: number;
 }
 
 export interface ConfirmOptions<K extends string> {
@@ -289,6 +294,9 @@ function validatorsOf<K extends string>(field: RecordField<K>): readonly Validat
     return typeof field.validate === "function" ? [field.validate] : field.validate;
 }
 
+// Counted across drafts, so a new draft in place of an old one is a new start too.
+let starts = 0;
+
 /**
  * Captures a draft from the opening values. A field missing from `values` opens as "".
  * Throws on a duplicate key, because two controls would write one value.
@@ -348,12 +356,14 @@ export function createRecordDraft<K extends string>(
         return { seen, hidden };
     };
 
+    let start = ++starts;
     let current: RecordDraftSnapshot<K> = {
         draft: { ...draft },
         errors: {} as Partial<Record<K, string>>,
         formErrors,
         changed: [],
         hidden: [],
+        start,
     };
     const publish = () => {
         const { hidden } = look();
@@ -375,6 +385,7 @@ export function createRecordDraft<K extends string>(
                     .map((field) => field.key),
             ),
             hidden: Object.freeze([...hidden]),
+            start,
         });
         for (const listener of [...listeners]) listener();
     };
@@ -492,6 +503,7 @@ export function createRecordDraft<K extends string>(
             draft = { ...opened };
             errors = {};
             formErrors = Object.freeze([]);
+            start = ++starts;
             publish();
             return { kind: "cancel" };
         },
@@ -501,6 +513,7 @@ export function createRecordDraft<K extends string>(
             draft = capture(values);
             errors = {};
             formErrors = Object.freeze([]);
+            start = ++starts;
             publish();
         },
         reject(refused, ofForm = []) {

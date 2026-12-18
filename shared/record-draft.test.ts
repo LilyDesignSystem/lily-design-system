@@ -901,3 +901,21 @@ describe("a field made of several controls, such as a date in three parts (tasks
             expect(check(bad), bad).toBe("Enter a real date");
     });
 });
+
+describe("where a draft starts over", () => {
+    test("cancel, reset and a new draft each have a start of their own; a change, confirm, reject and accept keep it", () => {
+        const field: RecordField<"born"> = { key: "born", kind: "custom", label: "Born" };
+        const draft = createRecordDraft([field], {});
+        const starts = [draft.snapshot().start];
+        draft.change("born", "x");
+        draft.confirm();
+        draft.reject({ born: "No" });
+        draft.accept({ born: "x" });
+        expect(draft.snapshot().start).toBe(starts[0]);
+        draft.cancel();
+        starts.push(draft.snapshot().start);
+        draft.reset({});
+        starts.push(draft.snapshot().start, createRecordDraft([field], {}).snapshot().start);
+        expect(new Set(starts).size).toBe(4);
+    });
+});

@@ -8,8 +8,8 @@
  *   draft — RecordDraft<K>, REQUIRED. From createRecordDraft(fields, values), made by the caller when the editor
  *     opens. Setting a new draft builds the form again; a refresh of the caller's data must not make a new one.
  *   renderCustom — (field: RecordEditorCustomField<K>) => Node | { node: Node; update(field): void }. Draws
- *     `custom` and `list` fields; called once per draft. Return `update` to hear later changes (an external
- *     draft.change(), a new error). REQUIRED when a field is custom or list.
+ *     `custom` and `list` fields; called once per draft, and again after a cancel or a reset. Return `update` to
+ *     hear later changes (an external draft.change(), a new error). REQUIRED when a field is custom or list.
  *   renderActions — (actions: RecordEditorActions) => Node | { node: Node; update(actions): void }. Replaces the
  *     two default buttons.
  *
@@ -59,6 +59,8 @@ interface FieldParts<K extends string> {
     boxes: HTMLInputElement[];
     fixed: HTMLElement | null;
     update: ((field: RecordEditorCustomField<K>) => void) | null;
+    /** Draws a `custom` or `list` field again, from its value. */
+    redraw?: () => void;
     error: HTMLElement | null;
 }
 
@@ -87,6 +89,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private parts = new Map<string, FieldParts<K>>();
     private confirmButton: HTMLButtonElement | null = null;
     private cancelButton: HTMLButtonElement | null = null;
+    private start = 0;
     private actionsUpdate: ((actions: RecordEditorActions) => void) | null = null;
     private unsubscribe: (() => void) | null = null;
     private extra: Node[] | null = null;
@@ -242,6 +245,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         fields.append(...(this.extra ?? []));
         form.append(fields, this.buildActions());
         this.replaceChildren(form);
+        this.start = draft.snapshot().start;
         this.sync();
         this.syncBusy();
         this.unsubscribe = draft.subscribe(() => this.sync());
@@ -337,9 +341,17 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
         wrapper.append(parts.errorAnchor);
 
         if (field.kind === "custom" || field.kind === "list") {
-            const drawn = drawnNode(this.renderCustom!(this.customField(field)));
-            parts.update = drawn.update;
-            wrapper.append(drawn.node);
+            // Kept between two comments, so starting over can draw it again whatever node it is (a fragment included).
+            const from = document.createComment("");
+            const to = document.createComment("");
+            wrapper.append(from, to);
+            parts.redraw = () => {
+                while (from.nextSibling !== to) from.nextSibling!.remove();
+                const drawn = drawnNode(this.renderCustom!(this.customField(field)));
+                parts.update = drawn.update;
+                to.before(drawn.node);
+            };
+            parts.redraw();
             return wrapper;
         }
 
@@ -456,6 +468,10 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
     private sync(): void {
         const draft = this._draft;
         if (!draft) return;
+        // After a cancel or a reset, a field the consumer draws is drawn again: it may hold text its value does not.
+        const { start } = draft.snapshot();
+        const startedOver = this.start !== start;
+        this.start = start;
         if (draft.formErrors.length === 0) {
             this.formErrors?.remove();
             this.formErrors = null;
@@ -537,6 +553,7 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
                 this.setOrRemove(parts.described, "aria-describedby", this.describedBy(field));
             if (parts.control)
                 this.setOrRemove(parts.control, "aria-invalid", error ? "true" : null);
+            if (startedOver) parts.redraw?.();
             parts.update?.(this.customField(field));
         }
     }

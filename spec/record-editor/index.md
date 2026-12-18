@@ -177,8 +177,7 @@ Each item names its task; each is additive, so v1 code keeps working.
    the theme rules, `characterCount`, checked radios in the first focus and the focusable scrolling body.) A date in three parts is in v1 (2026-12-18): `date-field` drawn as a `custom` field, with no change to it. Where no control has
    the field's id, focus and a summary's link go to the first one the field holds, and a `custom` field with a `badInputMessage` is
    in error when its value is blank while one of its text boxes is not, so a date half typed is never saved as none.
-   `realDate` refuses a date not in the calendar. Left: `date-field` keeps half-typed parts when its value goes from blank to
-   blank, as on `cancel` and `reset`.
+   `realDate` refuses a date not in the calendar. `cancel`, `reset` and a new draft draw `custom` and `list` fields again (keyed on `snapshot().start`), so half-typed parts go.
 2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
    implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
 3. **`RecordEditorFields`.** In v1 in Svelte (P86-T6, 2026-12-18): the same fields and errors inside a consumer's existing

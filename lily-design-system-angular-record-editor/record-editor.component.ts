@@ -218,16 +218,20 @@ let counter = 0;
                   </select>
                 }
                 @case ("custom") {
-                  <ng-container
-                    [ngTemplateOutlet]="custom() ?? null"
-                    [ngTemplateOutletContext]="{ $implicit: customField(field) }"
-                  />
+                  @for (start of [snap().start]; track start) {
+                    <ng-container
+                      [ngTemplateOutlet]="custom() ?? null"
+                      [ngTemplateOutletContext]="{ $implicit: customField(field) }"
+                    />
+                  }
                 }
                 @case ("list") {
-                  <ng-container
-                    [ngTemplateOutlet]="custom() ?? null"
-                    [ngTemplateOutletContext]="{ $implicit: customField(field) }"
-                  />
+                  @for (start of [snap().start]; track start) {
+                    <ng-container
+                      [ngTemplateOutlet]="custom() ?? null"
+                      [ngTemplateOutletContext]="{ $implicit: customField(field) }"
+                    />
+                  }
                 }
                 @default {
                   <input

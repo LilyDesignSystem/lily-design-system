@@ -101,6 +101,18 @@ class CustomHost {
     standalone: true,
     imports: [RecordEditor],
     template: `
+    <lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" [custom]="born" />
+    <ng-template #born let-f><input class="born" [id]="f.id" /></ng-template>
+  `,
+})
+class BlankHost {
+    draft = createRecordDraft<"born">([{ key: "born", kind: "custom", label: "Born" }], {});
+}
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `
     <lily-record-editor [draft]="draft" label="Edit" [actions]="mine" />
     <ng-template #mine let-a><button class="mine" type="button" (click)="a.confirm()">mine</button></ng-template>
   `,
@@ -264,6 +276,26 @@ describe("RecordEditor", () => {
             root.querySelector(".record-editor-hint")!.id,
         );
         expect(root.querySelector(".record-editor .after-fields")).toBeTruthy();
+    });
+
+    test("cancel and reset clear what a custom field holds but its value does not", () => {
+        const fixture = TestBed.createComponent(BlankHost);
+        fixture.detectChanges();
+        const root: HTMLElement = fixture.nativeElement;
+        const born = () => root.querySelector<HTMLInputElement>(".born")!;
+        const press = (name: string) => {
+            root.querySelector<HTMLButtonElement>(`.record-editor-${name}`)!.click();
+            fixture.detectChanges();
+        };
+        born().value = "31";
+        press("confirm");
+        expect(born().value).toBe("31");
+        press("cancel");
+        expect(born().value).toBe("");
+        born().value = "30";
+        fixture.componentInstance.draft.reset({});
+        fixture.detectChanges();
+        expect(born().value).toBe("");
     });
 
     test("an actions template replaces the buttons and needs no labels", () => {
