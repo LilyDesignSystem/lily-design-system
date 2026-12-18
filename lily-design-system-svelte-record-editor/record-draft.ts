@@ -32,6 +32,7 @@ export type RecordFieldKind =
     | "choice"
     | "set"
     | "list"
+    | "group"
     | "custom"
     | "fixed";
 
@@ -48,6 +49,7 @@ export const RECORD_FIELD_KINDS: readonly RecordFieldKind[] = [
     "choice",
     "set",
     "list",
+    "group",
     "custom",
     "fixed",
 ];
@@ -139,6 +141,13 @@ export interface RecordField<K extends string> {
      * editor draws none of them and passes their ids, text and the error prefix to the drawer. Any other kind throws.
      */
     ownLabel?: boolean;
+    /**
+     * The `group` this field is a part of: "Opening hours" holding a start and an end. The group comes first and its parts
+     * straight after it. A group has a label, a hint and an error, and no value of its own: each part is changed, checked and
+     * patched by itself, and a rule between them goes on the group's `validate`, which sees the whole draft. A part is hidden
+     * or read-only when its group is.
+     */
+    partOf?: K;
     /**
      * Show the field only while this returns true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated
      * or patched, and has no error; its draft is kept, so showing it again restores what was typed. Read in field order
@@ -387,7 +396,7 @@ export function toRecord<K extends string>(
     const record: Partial<Record<K, RecordTypedValue>> = {};
     for (const { key, kind } of fields) {
         const value = values[key];
-        if (value === undefined) continue;
+        if (value === undefined || kind === "group") continue;
         if (kind === "checkbox") record[key] = value === "true";
         else if (kind === "set" || kind === "list") record[key] = itemsOf(value);
         else if (value === "" && (kind === "number" || kind === "date" || kind === "time"))
@@ -412,9 +421,22 @@ function validatorsOf<K extends string>(field: RecordField<K>): readonly Validat
     return typeof field.validate === "function" ? [field.validate] : field.validate;
 }
 
-function checkFields<K extends string>(fields: readonly RecordField<K>[]): void {
+/** Throws on fields that cannot work; gives them back, with the parts of a read-only group read-only too. */
+function checkFields<K extends string>(
+    fields: readonly RecordField<K>[],
+): readonly RecordField<K>[] {
     const keys = new Set<string>();
-    for (const field of fields) {
+    let group: RecordField<K> | undefined;
+    for (const [index, field] of fields.entries()) {
+        if (field.partOf === undefined) group = field.kind === "group" ? field : undefined;
+        else if (field.partOf !== group?.key)
+            throw new Error(
+                `createRecordDraft: field "${field.key}" is part of "${field.partOf}", so it must follow that group`,
+            );
+        if (field.kind === "group" && (field.partOf ?? fields[index + 1]?.partOf) !== field.key)
+            throw new Error(
+                `createRecordDraft: group "${field.key}" needs parts after it, and cannot be a part itself`,
+            );
         if (field.ownLabel && field.kind !== "custom" && field.kind !== "list")
             throw new Error(
                 `createRecordDraft: field "${field.key}" is ${field.kind}; only custom and list fields draw their own label`,
@@ -430,6 +452,15 @@ function checkFields<K extends string>(fields: readonly RecordField<K>[]): void 
             throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
         keys.add(field.key);
     }
+    const locked = new Set(
+        fields.filter((field) => field.kind === "group" && field.readOnly).map(({ key }) => key),
+    );
+    if (locked.size === 0) return fields;
+    return fields.map((field) =>
+        field.partOf !== undefined && locked.has(field.partOf)
+            ? { ...field, readOnly: true }
+            : field,
+    );
 }
 
 // Counted across drafts, so a new draft in place of an old one is a new start too.
@@ -444,8 +475,7 @@ export function createRecordDraft<K extends string>(
     values: Partial<RecordValues<K>>,
     options: CreateRecordDraftOptions<K> = {},
 ): RecordDraft<K> {
-    checkFields(definitions);
-    let fields = definitions;
+    let fields = checkFields(definitions);
     let recordValidators = options.validate ? [options.validate].flat() : [];
     let byKey = new Map(fields.map((field) => [field.key, field] as const));
     const capture = (from: Partial<RecordValues<K>>) =>
@@ -474,7 +504,8 @@ export function createRecordDraft<K extends string>(
         ) as RecordValues<K>;
         const hidden = new Set<K>();
         for (const field of fields) {
-            if (!field.visibleWhen || field.visibleWhen({ ...seen })) continue;
+            const shown = !field.visibleWhen || field.visibleWhen({ ...seen });
+            if (shown && !(field.partOf !== undefined && hidden.has(field.partOf))) continue;
             hidden.add(field.key);
             seen[field.key] = "";
         }
@@ -614,7 +645,8 @@ export function createRecordDraft<K extends string>(
         },
         change(key, value) {
             const field = byKey.get(key);
-            if (!field || field.kind === "fixed" || field.readOnly || draft[key] === value) return;
+            if (!field || field.kind === "fixed" || field.kind === "group") return;
+            if (field.readOnly || draft[key] === value) return;
             draft = { ...draft, [key]: value };
             publish();
         },
@@ -708,14 +740,14 @@ export function createRecordDraft<K extends string>(
             publish();
         },
         relabel(next, relabelOptions = {}) {
-            checkFields(next);
+            const checked = checkFields(next);
             const shape = (list: readonly RecordField<K>[]) =>
                 list.map((field) => `${field.key} (${field.kind})`).join(", ");
             if (shape(next) !== shape(fields))
                 throw new Error(
                     `createRecordDraft: relabel needs the same fields, ${shape(fields)}; it was given ${shape(next)}`,
                 );
-            fields = next;
+            fields = checked;
             byKey = new Map(fields.map((field) => [field.key, field] as const));
             recordValidators = relabelOptions.validate ? [relabelOptions.validate].flat() : [];
             if (asked) {

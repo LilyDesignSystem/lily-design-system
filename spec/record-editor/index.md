@@ -39,7 +39,7 @@ Every type a public prop or callback uses is exported. Props and examples: the p
 
 1. **Values are strings.** A record is `Record<K, string>`. A `set` or `list` value is one item per line
    (`itemsOf`, `valueOf`); a date is `YYYY-MM-DD`; a checkbox is `"true"` or `""`. See section 3 item 8 for typed values.
-2. **Kinds**: `text`, `paragraph`, `number`, `date`, `time`, `email`, `url`, `tel`, `checkbox`, `choice`, `set`, `list`, `custom` and `fixed` (`RECORD_FIELD_KINDS`). A
+2. **Kinds**: `text`, `paragraph`, `number`, `date`, `time`, `email`, `url`, `tel`, `checkbox`, `choice`, `set`, `list`, `group`, `custom` and `fixed` (`RECORD_FIELD_KINDS`). A
    `fixed` field is shown, never edited, validated or patched.
 3. **A field** has a `key`, `kind` and visible `label` (its accessible name), and may have a `hint`, `options` (with an
    optional `lang` per option), `unlistedLabel` for a retired choice, `trim`, `validate`, `badInputMessage`, `equals`,
@@ -211,8 +211,11 @@ Each item names its task; each is additive, so v1 code keeps working.
    formatting, so a decimal comma works and there is no `parse` or `format`; the shared typed fields, which belong to the grids'
    cells, are not used. Text the browser cannot read is never wiped while it is typed, is refused with `badInputMessage`, and is
    cleared by a cancel, a reset or a new draft (`clearUnread`).
-9. **Multi-key custom fields.** A custom control declaring several keys (a time range updating `start` and `end`
-   together), with one associated range error and only the changed keys in the patch.
+9. **Several values under one question.** In Svelte (P86-T6, 2026-12-18); the other five throw on it until they draw it. A
+   `group` field has a label, a hint and an error but no value; the fields straight after it that are `partOf` it are its
+   parts, each changed, validated and patched by itself. A rule between them is the group's `validate`: one error, which
+   describes each part. A group's `visibleWhen` and `readOnly` cover its parts. This replaces a custom control declaring
+   several keys; one control that writes several keys, such as a range calendar, is not covered.
 10. **Pending confirmation.** In v1 in all six ports (P86-T6, 2026-12-18): `onconfirm` may return a promise; until it settles the editor
     is busy (one call for repeated clicks and Enter) and `pending`, bindable, says so. It may give
     `{ saved?, errors?, formErrors? }`: `saved` is accepted as the new baseline, the errors are shown as by `reject()`, and the

@@ -109,6 +109,7 @@ A closed set. A field descriptor cannot name an arbitrary component or write a d
 | `choice`              | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
 | `set`                 | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
 | `list`                | the `custom` snippet (tags)                                               | order counts                   |
+| `group`               | a `<fieldset>` around the fields that are `partOf` it                     | — (no value)                   |
 | `custom`              | the `custom` snippet (an outline)                                         | exact, or the field's `equals` |
 | `fixed`               | read-only text; never validated or patched                                | —                              |
 
@@ -160,6 +161,39 @@ const fields = [
 - **A value saved earlier stays saved.** When the answer goes from "Yes" to "No", the patch says only that; if the medicine on
   the record should go too, clear it where you stage the patch. `draft.hidden` lists the hidden keys.
 - Put the follow-up straight after its question, and ask one simple thing; anything more is its own page.
+
+## Several values under one question
+
+A `group` holds fields that answer one question together, such as a start and an end time:
+
+```js
+const fields = [
+  {
+    key: "hours",
+    kind: "group",
+    label: "Opening hours",
+    validate: (_value, { draft }) =>
+      draft.start && draft.end && draft.end <= draft.start
+        ? "The end must be after the start"
+        : undefined,
+  },
+  {
+    key: "start",
+    kind: "time",
+    label: "From",
+    partOf: "hours",
+    badInputMessage: "Enter a real time",
+  },
+  { key: "end", kind: "time", label: "To", partOf: "hours", badInputMessage: "Enter a real time" },
+];
+```
+
+- The group is a `<fieldset>` with its label as the `<legend>`. It comes first, with its parts straight after it, or the draft throws.
+- Each part is an ordinary field of any kind but `group`, with its own label, rules and place in the patch: change the end, and
+  the patch has only `end`. The group has no value and is never patched.
+- A rule between the parts goes on the group's `validate`, which sees the whole draft. Its one error is shown under the legend,
+  each part is marked invalid and described by it, and focus goes to the first part.
+- `visibleWhen` and `readOnly` on the group cover its parts. `sections` and the `fields` of `RecordEditorFields` name the group only.
 
 ## Read-only fields
 

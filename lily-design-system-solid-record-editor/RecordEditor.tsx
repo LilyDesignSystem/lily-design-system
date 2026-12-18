@@ -114,6 +114,11 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
     const undrawn = props.draft.fields.find(
         (field) => (field.kind === "custom" || field.kind === "list") && !props.renderCustom,
     );
+    const group = props.draft.fields.find((field) => field.kind === "group");
+    if (group)
+        throw new Error(
+            `RecordEditor: field "${group.key}" is a group, which only the Svelte editor draws so far`,
+        );
     if (undrawn)
         throw new Error(
             `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no renderCustom draws it`,

@@ -24,7 +24,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-motion-picker	16459	65108
 @lilydesignsystem/angular-org-editor	32734	129859
 @lilydesignsystem/angular-picker-bar	16813	89981
-@lilydesignsystem/angular-record-editor	49638	206605
+@lilydesignsystem/angular-record-editor	55759	231642
 @lilydesignsystem/angular-search-picker	14321	57441
 @lilydesignsystem/angular-settings-picker	11263	45216
 @lilydesignsystem/angular-share-picker	19167	73865
@@ -170,7 +170,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-motion-picker	8471	22228
 @lilydesignsystem/vue-org-editor	15040	47761
 @lilydesignsystem/vue-picker-bar	9168	27187
-@lilydesignsystem/vue-record-editor	23436	77034
+@lilydesignsystem/vue-record-editor	25928	85504
 @lilydesignsystem/vue-search-picker	7871	20640
 @lilydesignsystem/vue-settings-picker	6874	17613
 @lilydesignsystem/vue-share-picker	10076	26322

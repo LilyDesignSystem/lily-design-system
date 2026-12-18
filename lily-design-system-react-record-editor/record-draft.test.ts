@@ -1218,3 +1218,96 @@ describe("numbers, times, checkboxes and contact details (tasks.md P86-T6)", () 
         ).toEqual([]);
     });
 });
+
+describe("a group of parts (tasks.md P86-T6)", () => {
+    type Key = "name" | "hours" | "start" | "end";
+    const fields: RecordField<Key>[] = [
+        { key: "name", kind: "text", label: "Name" },
+        {
+            key: "hours",
+            kind: "group",
+            label: "Opening hours",
+            validate: (_value, { draft }) =>
+                draft.start && draft.end && draft.end <= draft.start ? "Must end later" : undefined,
+        },
+        { key: "start", kind: "time", label: "From", partOf: "hours" },
+        {
+            key: "end",
+            kind: "time",
+            label: "To",
+            partOf: "hours",
+            validate: required("Enter an end"),
+        },
+    ];
+    const values = { start: "09:00", end: "17:00" };
+
+    test("only the parts that changed are patched, and the group has no value", () => {
+        const draft = createRecordDraft(fields, values);
+        draft.change("end", "18:00");
+        draft.change("hours", "anything");
+        expect(draft.draft.hours).toBe("");
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { end: "18:00" },
+            base: { end: "17:00" },
+        });
+        expect(toRecord(fields, draft.draft)).toEqual({ name: "", start: "09:00", end: "18:00" });
+    });
+
+    test("a rule between the parts is the group's one error; a part's own error is its own", () => {
+        const draft = createRecordDraft(fields, values);
+        draft.change("end", "08:00");
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "hours",
+            errors: { hours: "Must end later" },
+        });
+        draft.change("end", "");
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "end",
+            errors: { end: "Enter an end" },
+        });
+    });
+
+    test("the parts are hidden, and read-only, with their group", () => {
+        const hiding = fields.map((field) =>
+            field.key === "hours"
+                ? { ...field, visibleWhen: (draft: { name: string }) => draft.name !== "" }
+                : field,
+        );
+        const draft = createRecordDraft(hiding, {});
+        expect(draft.hidden).toEqual(["hours", "start", "end"]);
+        expect(draft.confirm()).toMatchObject({ kind: "done" });
+        draft.change("name", "Clinic");
+        expect(draft.hidden).toEqual([]);
+        const locked = createRecordDraft(
+            fields.map((field) => (field.key === "hours" ? { ...field, readOnly: true } : field)),
+            values,
+        );
+        locked.change("end", "18:00");
+        expect(locked.changed).toEqual([]);
+        expect(locked.fields.map((field) => Boolean(field.readOnly))).toEqual([
+            false,
+            true,
+            true,
+            true,
+        ]);
+    });
+
+    test("parts out of place are a defect", () => {
+        const [name, hours, start, end] = fields;
+        for (const wrong of [
+            [start, hours, end],
+            [hours, start, name, end],
+            [{ ...name, key: "hours" as const }, start],
+        ])
+            expect(() => createRecordDraft(wrong, {})).toThrow(/must follow that group/);
+        for (const wrong of [
+            [hours],
+            [hours, name],
+            [hours, { ...hours, key: "name" as const, partOf: "hours" as const }],
+        ])
+            expect(() => createRecordDraft(wrong, {})).toThrow(/needs parts after it/);
+    });
+});

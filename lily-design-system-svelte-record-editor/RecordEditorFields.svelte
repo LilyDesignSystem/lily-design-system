@@ -113,7 +113,9 @@
     // This instance's fields, whether or not visibleWhen shows them now.
     const own = $derived.by(() => {
         void version; // draft.relabel gives the same draft new fields.
-        return fields ? draft.fields.filter((field) => fields.includes(field.key)) : draft.fields;
+        return fields
+            ? draft.fields.filter((field) => fields.includes(field.partOf ?? field.key))
+            : draft.fields;
     });
 
     // A field drawn by the consumer needs the snippet that draws it; rendering nothing would hide the field.
@@ -121,7 +123,16 @@
         const unknown = fields?.find((key) => !draft.fields.some((field) => field.key === key));
         if (unknown !== undefined)
             throw new Error(`RecordEditor: fields names "${unknown}", which is not a field`);
-        if (sections) checkSections(own, sections);
+        const part = draft.fields.find((field) => field.partOf && fields?.includes(field.key));
+        if (part)
+            throw new Error(
+                `RecordEditor: fields names "${part.key}", a part of "${part.partOf}"; name the group`,
+            );
+        if (sections)
+            checkSections(
+                own.filter((field) => field.partOf === undefined),
+                sections,
+            );
         const undrawn = own.find(
             (field) => (field.kind === "custom" || field.kind === "list") && !custom,
         );
@@ -139,14 +150,20 @@
     });
     let root: HTMLElement | undefined = $state();
     // The fields to draw: visibleWhen hides the rest, and the draft neither validates nor patches those.
-    const shown = $derived(own.filter((field) => !snap.hidden.includes(field.key)));
+    const visible = $derived(own.filter((field) => !snap.hidden.includes(field.key)));
+    // A group draws its own parts.
+    const shown = $derived(visible.filter((field) => field.partOf === undefined));
 
     const idOf = (key: string) => `${idPrefix}-${key}`;
+    // An error between a group's parts is each part's error too: focus goes to a part, which must say what is wrong.
+    const inError = (field: RecordField<K>) =>
+        Boolean(snap.errors[field.key] ?? (field.partOf && snap.errors[field.partOf]));
     const describedBy = (field: RecordField<K>) =>
         [
             field.hint ? `${idOf(field.key)}-hint` : "",
             field.characterCount ? `${idOf(field.key)}-counter` : "",
             snap.errors[field.key] ? `${idOf(field.key)}-error` : "",
+            field.partOf && snap.errors[field.partOf] ? `${idOf(field.partOf)}-error` : "",
         ]
             .filter(Boolean)
             .join(" ") || undefined;
@@ -167,7 +184,7 @@
         change: (next: string) => draft.change(field.key, next),
         id: idOf(field.key),
         describedBy: describedBy(field),
-        invalid: Boolean(snap.errors[field.key]),
+        invalid: inError(field),
         error: snap.errors[field.key],
         label: field.label,
         hint: field.hint,
@@ -289,7 +306,28 @@
     {@const id = idOf(field.key)}
     {@const value = snap.draft[field.key]}
     {@const error = snap.errors[field.key]}
-    {#if readOnly || field.readOnly}
+    {#if field.kind === "group"}
+        <fieldset
+            class="field record-editor-field"
+            data-key={field.key}
+            data-kind={field.kind}
+            data-invalid={error ? "" : undefined}
+            data-read-only={field.readOnly ? "" : undefined}
+            aria-describedby={field.hint ? `${id}-hint` : undefined}
+        >
+            <legend class="field-label record-editor-label">{field.label}</legend>
+            {#if field.hint}<p
+                    class="field-description record-editor-hint"
+                    id={`${id}-hint`}
+                >
+                    {field.hint}
+                </p>{/if}
+            {#if error}{@render errorText(id, error)}{/if}
+            {#each visible.filter((part) => part.partOf === field.key) as part (part.key)}
+                {@render row(part)}
+            {/each}
+        </fieldset>
+    {:else if readOnly || field.readOnly}
         <div
             class="field record-editor-field"
             data-key={field.key}
@@ -399,7 +437,7 @@
                             {id}
                             checked={value === "true"}
                             aria-describedby={describedBy(field)}
-                            aria-invalid={error ? "true" : undefined}
+                            aria-invalid={inError(field) ? "true" : undefined}
                             onchange={(event) =>
                                 draft.change(field.key, event.currentTarget.checked ? "true" : "")}
                             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
@@ -442,7 +480,7 @@
             {id}
             {value}
             aria-describedby={describedBy(field)}
-            aria-invalid={error ? "true" : undefined}
+            aria-invalid={inError(field) ? "true" : undefined}
             oninput={(event) => draft.change(field.key, event.currentTarget.value)}
             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
             {...resolveAttributes(field.attributes)}
@@ -453,7 +491,7 @@
             {id}
             {value}
             aria-describedby={describedBy(field)}
-            aria-invalid={error ? "true" : undefined}
+            aria-invalid={inError(field) ? "true" : undefined}
             oninput={(event) => draft.change(field.key, event.currentTarget.value)}
             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
             {...resolveAttributes(field.attributes)}></textarea>
@@ -463,7 +501,7 @@
             {id}
             {value}
             aria-describedby={describedBy(field)}
-            aria-invalid={error ? "true" : undefined}
+            aria-invalid={inError(field) ? "true" : undefined}
             onchange={(event) => draft.change(field.key, event.currentTarget.value)}
             onfocus={(event) => refreshAttributes(event.currentTarget, field)}
             {...resolveAttributes(field.attributes)}
@@ -496,7 +534,10 @@
     {#if sections}
         {#each sections as section (section.key)}
             {@const inside = shown.filter((field) => section.fields.includes(field.key))}
-            {@const invalid = inside.some((field) => snap.errors[field.key])}
+            {@const invalid = visible.some(
+                (field) =>
+                    section.fields.includes(field.partOf ?? field.key) && snap.errors[field.key],
+            )}
             {#if inside.length && section.collapsible}
                 <details
                     class="record-editor-section"
