@@ -8,7 +8,7 @@ minimumReleaseAgeExclude:
   - "@lilydesignsystem/angular-time-zone-picker@0.1.0"
   - "@lilydesignsystem/angular-theme-picker@0.4.0 || 0.5.0 || 0.6.0"
 
-# @angular/build pins vite exactly (8.3.0 in 22.2.4), below the 8.3.3 security fix;
+# The @angular/build here pins vite exactly, below the 8.3.7 security fix (GHSA-p4f5-76q4-ffq7); 22.3.2 ships 8.3.8;
 # drop this override once @angular/build ships a patched vite.
 overrides:
-  vite: "8.3.5"
+  vite: "8.3.8"
