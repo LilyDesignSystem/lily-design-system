@@ -174,8 +174,9 @@
         if (!rest) return;
         // The refused text goes where the paste would have, with the caret after it.
         const field = event.currentTarget as HTMLInputElement;
-        const start = field.selectionStart ?? value.length;
-        const end = field.selectionEnd ?? start;
+        // a text input always has a selection (null is only for types without one)
+        const start = field.selectionStart!;
+        const end = field.selectionEnd!;
         value = value.slice(0, start) + rest + value.slice(end);
         const caret = start + rest.length;
         tick().then(() => field.setSelectionRange(caret, caret));
