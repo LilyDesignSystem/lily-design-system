@@ -19,10 +19,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "vitest": "^5.1.2"
   },
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",
