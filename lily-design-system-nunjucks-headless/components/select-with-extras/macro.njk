@@ -8,6 +8,8 @@
   Params: id (the select's), name, label, required, disabled, multiple,
     before, after (raw HTML either side of the select), classes,
     attributes (on the wrapper). Caller provides <option> children.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/select-with-extras/macro.njk" import selectWithExtras %}
@@ -22,8 +24,9 @@
 >
   {%- if p.before %}{{ p.before | safe }}{% endif %}
   <select
-    {%- if p.id %} id="{{ p.id }}"{% endif %}
+    {%- if p.inputId or p.id %} id="{{ p.inputId or p.id }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}

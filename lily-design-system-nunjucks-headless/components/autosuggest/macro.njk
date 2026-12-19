@@ -16,6 +16,8 @@
     import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/autosuggest/autosuggest.js";
     autoInit();
   It dispatches "autosuggest-select" with detail.value. Filtering is the consumer's.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/autosuggest/macro.njk" import autosuggest %}
@@ -34,6 +36,8 @@
     type="text"
     role="combobox"
     autocomplete="off"
+    {%- if p.inputId %} id="{{ p.inputId }}"{% endif %}
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     aria-autocomplete="list"
     aria-expanded="false"
@@ -46,6 +50,7 @@
     class="autosuggest-list"
     role="listbox"
     id="{{ listId }}"
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     hidden
   >

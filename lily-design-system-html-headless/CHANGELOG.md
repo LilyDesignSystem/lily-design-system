@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Fixed (accessibility):** `editable` with no `aria-label` of its own, named by visible text instead, no longer gives its button a name ending in a comma ("Ward 4, ") after an edit (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).
 - **Changed:** `check-list-item` is a label holding a native checkbox with `name` and `value`, and an optional description after the label linked with `aria-describedby`; the placeholder `aria-label` on the `<li>` is gone (tasks.md P96-T43, as Svelte's P96-T30).
 - **Fixed:** `drawer`, `sheet` and `slide-out-drawer` join the shared modal stack (the same `Symbol.for` globals as the other catalogs): modals beneath the top one are inert, and without `showModal()` the page behind is inert and `aria-hidden="true"` until the last such modal closes, each element's own values given back (tasks.md P96-T43, the port of P96-T31).

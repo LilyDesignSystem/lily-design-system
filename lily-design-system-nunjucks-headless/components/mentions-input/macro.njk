@@ -11,7 +11,7 @@
     - aria-label is REQUIRED (on the inner input).
 
   Params:
-    label        string   REQUIRED. aria-label for the inner input.
+    label        string    aria-label for the inner input.
     value        string   Input value. Default "".
     triggerChar  string   Character that opens the suggestions panel.
                           Default "@". Exposed as data-trigger-char.
@@ -27,6 +27,8 @@
                           (rendered via `| safe`).
     classes      string   Consumer-provided extra CSS classes.
     attributes   object   Extra HTML attributes on the root element.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/mentions-input/macro.njk" import mentionsInput %}
@@ -50,9 +52,10 @@
     aria-autocomplete="list"
     aria-controls="{{ suggestionsId }}"
     aria-expanded="{{ 'true' if p.expanded else 'false' }}"
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     value="{{ p.value | default('') }}"
-    {%- if p.id %} id="{{ p.id }}"{% endif %}
+    {%- if p.inputId or p.id %} id="{{ p.inputId or p.id }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
     {%- if p.disabled %} disabled{% endif %}

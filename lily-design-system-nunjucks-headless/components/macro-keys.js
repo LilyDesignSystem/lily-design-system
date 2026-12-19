@@ -420,21 +420,31 @@ export function attachEditable(root) {
     const input = root.querySelector(".editable-input");
     if (!button || !input) return () => {};
     const label = input.getAttribute("aria-label") ?? "";
+    // inputId is for a <label for>: it goes to the control that shows, but a button with a value is named by that value.
+    const inputId = button.hasAttribute("aria-labelledby") ? "" : input.id || button.id;
+    const placeId = () => {
+        if (!inputId) return;
+        const onButton = !button.hidden && !button.textContent.trim();
+        (onButton ? input : button).removeAttribute("id");
+        (onButton ? button : input).id = inputId;
+    };
     const begin = () => {
         if (button.disabled) return;
         input.value = button.textContent.trim();
         button.hidden = true;
         input.hidden = false;
+        placeId();
         input.focus();
     };
     const end = (keep) => {
         const value = input.value;
         if (keep) {
             button.textContent = value;
-            button.setAttribute("aria-label", value ? `${value}, ${label}` : label);
+            if (label) button.setAttribute("aria-label", value ? `${value}, ${label}` : label);
         }
         input.hidden = true;
         button.hidden = false;
+        placeId();
         button.focus();
         if (keep) emit(root, "editable-change", { value });
     };

@@ -19,6 +19,8 @@
   The macro is markup only. The keys, typing, blur and pointer are combobox.js:
     import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js";
     autoInit();
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/combobox/macro.njk" import combobox %}
@@ -26,7 +28,7 @@
 #}
 {%- macro combobox(params) -%}
 {%- set p = params | default({}) -%}
-{%- set inputId = p.id | default('combobox') ~ "-input" -%}
+{%- set inputId = p.inputId or ((p.id | default('combobox')) ~ "-input") -%}
 {%- set listboxId = p.listboxId | default(p.id | default('combobox') ~ "-listbox") -%}
 <div
   class="combobox{% if p.classes %} {{ p.classes }}{% endif %}"
@@ -43,6 +45,7 @@
     aria-expanded="{{ 'true' if p.expanded else 'false' }}"
     aria-controls="{{ listboxId }}"
     aria-autocomplete="list"
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     {%- if p.describedBy %} aria-describedby="{{ p.describedBy }}"{% endif %}
     {%- if p.invalid %} aria-invalid="true"{% endif %}
@@ -54,7 +57,7 @@
   <input type="hidden" name="{{ p.name }}" value="{{ p.selected | default('') }}"
     {%- if p.form %} form="{{ p.form }}"{% endif %}>
   {%- endif %}
-  <ul class="combobox-listbox" role="listbox" id="{{ listboxId }}"{% if p.label %} aria-label="{{ p.label }}"{% endif %}{% if not p.expanded %} hidden{% endif %}>
+  <ul class="combobox-listbox" role="listbox" id="{{ listboxId }}"{% if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}{% if p.label %} aria-label="{{ p.label }}"{% endif %}{% if not p.expanded %} hidden{% endif %}>
     {%- if p.html -%}{{ p.html | safe }}
     {%- elif caller -%}{{ caller() }}
     {%- endif -%}

@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Changed (accessibility):** visible text can name every input and group, as in Svelte. `labelledBy` and `inputId` (for a `<label for>`) name the control inside `autosuggest`, `cascader`, `combobox`, `editable`, `inputWithMask`, `mentionsInput`, `multiSelectWithExtras`, `passwordInputOrTextInputDiv`, `selectWithExtras`, `textAreaInputWithCharacterCounter` and `treeSelect`; `labelledBy` names `wheelPicker` and the eight groups such as `dateRange` and `tagInputDiv`, with their unnamed fields (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
+- **Fixed:** `dateTimeNowInput` wrote `aria-label` twice on its date and time fields, which is not valid HTML; `quantityInputDiv` wrote an empty one with no `label`; and `editable` with no `label` named its button "Ward 4, " (tasks.md P85-T24).
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. Tab closes the menu and goes on from what opened it (tasks.md P87-T16, as Svelte).
 - **Added:** `check-list-item` `description` / `descriptionHtml` / `descriptionId`: text after the label, linked to the checkbox with `aria-describedby` (tasks.md P96-T43, as Svelte's P96-T30).
 

@@ -9,6 +9,8 @@
     id (required for labelling), name, value, label,
     showLabel, hideLabel,
     required, disabled, classes, attributes.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/password-input-or-text-input-div/macro.njk" import passwordInputOrTextInputDiv %}
@@ -25,11 +27,12 @@
   <input
     class="password-input-or-text-input-div-input"
     type="password"
-    {%- if p.id %} id="{{ p.id }}-input"{% endif %}
+    {%- if p.inputId or p.id %} id="{{ p.inputId or (p.id ~ '-input') }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}
     value="{{ p.value | default('') }}"
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     autocomplete="current-password"
     spellcheck="false"

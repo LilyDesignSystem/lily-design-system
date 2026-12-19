@@ -13,6 +13,8 @@
       placeholders, e.g. "Digit {position} of {length}"; without it each
       input is named by label — no English default),
     required, disabled, classes, attributes.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
+      own; label is then optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/pin-input-div/macro.njk" import pinInputDiv %}
@@ -27,6 +29,7 @@
 <div
   class="pin-input-div{% if p.classes %} {{ p.classes }}{% endif %}"
   role="group"
+  {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   data-pin-length="{{ length }}"
@@ -43,7 +46,8 @@
     id="{{ baseId }}-{{ i }}"
     {%- if baseName %} name="{{ baseName }}-{{ i }}"{% endif %}
     value="{{ value[i] if i < value | length else '' }}"
-    aria-label="{{ p.digitLabel | replace('{position}', i + 1) | replace('{length}', length) if p.digitLabel else p.label }}"
+    {%- if p.digitLabel or p.label %} aria-label="{{ p.digitLabel | replace('{position}', i + 1) | replace('{length}', length) if p.digitLabel else p.label }}"
+    {%- elif p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >

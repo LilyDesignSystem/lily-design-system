@@ -86,3 +86,33 @@ describe("Editable keyboard", function () {
         );
     });
 });
+
+// Named by visible text (tasks.md P85-T24): with no aria-label on the field, an edit must not give the button one.
+describe("Editable named by visible text", function () {
+    it("keeps aria-labelledby alone on the button after an edit", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "editable.html"));
+        await browser.execute(() => {
+            // A clone has no listeners, so the script runs on it afresh, as it would on a page written this way.
+            const old = document.querySelector(".editable");
+            const root = old.cloneNode(true);
+            old.replaceWith(root);
+            const button = root.querySelector("button");
+            button.id = "ward-button";
+            button.removeAttribute("aria-label");
+            button.setAttribute("aria-labelledby", "ward-button heading");
+            root.querySelector("input").removeAttribute("aria-label");
+            const script = document.createElement("script");
+            script.textContent = document.querySelector("script").textContent;
+            document.body.append(script);
+            button.focus();
+        });
+        await browser.keys("Enter");
+        await browser.execute(() => document.activeElement.select());
+        await browser.keys("Ward 5");
+        await browser.keys("Enter");
+        const button = await $(".editable-button");
+        expect(await button.getText()).toBe("Ward 5");
+        expect(await button.getAttribute("aria-label")).toBeNull();
+        expect(await button.getAttribute("aria-labelledby")).toBe("ward-button heading");
+    });
+});

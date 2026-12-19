@@ -11,7 +11,7 @@
       control; consumers should label nested options separately.
 
   Params:
-    label        string   REQUIRED. aria-label for the combobox.
+    label        string    aria-label for the combobox.
     expanded     boolean  Whether the panel is open. Default false.
     disabled     boolean  Disables the trigger button.
     placeholder  string   Placeholder text on the trigger when no
@@ -23,6 +23,8 @@
     classes      string   Consumer-provided extra CSS classes.
     attributes   object   Extra HTML attributes as key/value pairs on
                           the root element.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/cascader/macro.njk" import cascader %}
@@ -48,6 +50,8 @@
     aria-haspopup="tree"
     aria-expanded="{{ 'true' if p.expanded else 'false' }}"
     aria-controls="{{ panelId }}"
+    {%- if p.inputId %} id="{{ p.inputId }}"{% endif %}
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >

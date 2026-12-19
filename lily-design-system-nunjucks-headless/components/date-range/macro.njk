@@ -8,6 +8,8 @@
     label (group name), startLabel, endLabel (each input's accessible name),
     start, end (YYYY-MM-DD values), startName, endName (form field names),
     id, classes, attributes.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
+      own; label is then optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/date-range/macro.njk" import dateRange %}
@@ -18,6 +20,7 @@
 <fieldset
   class="date-range{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
+  {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

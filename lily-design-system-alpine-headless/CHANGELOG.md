@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Fixed (accessibility):** `editable` with no `aria-label` of its own, named by visible text instead, no longer gives its button a name ending in a comma ("Ward 4, ") (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).
 - **Changed:** `check-list-item` is the HTML catalog's new markup (a label holding a native checkbox with `name` and `value`, an optional linked description); bind it with `x-model` on the checkbox (tasks.md P96-T43, as Svelte's P96-T30).
 

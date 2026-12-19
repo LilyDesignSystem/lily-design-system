@@ -9,7 +9,7 @@
     - The input carries the accessible name via aria-label.
 
   Params:
-    label        string   REQUIRED. aria-label for the input.
+    label        string    aria-label for the input.
     mask         string   REQUIRED. Format mask (e.g. "(___) ___-____").
     value        string   Default "". Input value.
     placeholder  string   Optional placeholder.
@@ -22,6 +22,8 @@
     id           string   id for the outer <div>.
     classes      string
     attributes   object   Rendered on the outer <div>.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/input-with-mask/macro.njk" import inputWithMask %}
@@ -42,6 +44,7 @@
   <input
     class="input-with-mask-control"
     type="text"
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     {%- if p.inputId %} id="{{ p.inputId }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}

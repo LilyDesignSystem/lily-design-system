@@ -8,7 +8,7 @@
   Keyboard: native only.
 
   Params:
-    label       string   Accessible name — aria-label on the <select>. Required.
+    label       string   Accessible name — aria-label on the <select>.
     id          string   id of the <select>.
     name        string   name of the <select>.
     value       array    Selected option values.
@@ -21,6 +21,8 @@
     after       string   Raw HTML rendered after the select.
     classes     string   Appended to the wrapper's class.
     attributes  object   Extra attributes on the WRAPPER.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/multi-select-with-extras/macro.njk" import multiSelectWithExtras %}
@@ -34,8 +36,9 @@
   {%- if params.before %}{{ params.before | safe }}{% endif -%}
   <select
     multiple
+    {%- if params.labelledBy %} aria-labelledby="{{ params.labelledBy }}"{% endif %}
     {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
-    {%- if params.id %} id="{{ params.id }}"{% endif %}
+    {%- if params.inputId or params.id %} id="{{ params.inputId or params.id }}"{% endif %}
     {%- if params.name %} name="{{ params.name }}"{% endif %}
     {%- if params.size %} size="{{ params.size }}"{% endif %}
     {%- if params.required %} required{% endif %}

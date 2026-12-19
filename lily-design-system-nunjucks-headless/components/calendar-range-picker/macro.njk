@@ -5,6 +5,8 @@
   CSS class: calendar-range-picker
 
   Params: label, start (ISO), end (ISO), id, classes, attributes.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
+      own; label is then optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/calendar-range-picker/macro.njk" import calendarRangePicker %}
@@ -15,6 +17,7 @@
 <div
   class="calendar-range-picker{% if p.classes %} {{ p.classes }}{% endif %}"
   role="group"
+  {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   data-module="calendar-range-picker"
   {%- if p.id %} id="{{ p.id }}"{% endif %}

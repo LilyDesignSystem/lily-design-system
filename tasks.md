@@ -4306,7 +4306,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [x] P85-T23 Theme defects from the Roadmaps analysis [53, 54, 59]: suffix selectors that miss a class list (all 67
       themes, `bin/check-theme` rule 26), the shared link rule replacing the DHCW link colour (`--lily-theme-link`), and
       the practitioner theme's 24.5px minimum. Migration guide corrected.
-- [ ] P85-T24 Visible names for every input [61]: the 35 Svelte inputs that still require `label` (`SearchInput`,
+- [x] P85-T24 Visible names for every input [61]: the 35 Svelte inputs that still require `label` (`SearchInput`,
       `EmailInput`, `DateInput` and the rest) get P85-T6's treatment, in all catalogs.
       Svelte done 2026-12-16: 37 components whose root is the input, select or textarea; components/visible-names-inputs.test.ts
       (a `<label for>` names each with no aria-label and no warning; an empty label renders none; bite-checked). The
@@ -4329,7 +4329,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       each); in Svelte too, suggestion lists and the fields inside TagInputDiv and PinInputDiv now take the visible name.
       Blazor 2026-12-19, all 66 (`VisibleNamesAllTests.cs`); it spreads attributes, so it never had P85-T37's gap.
       Web Components 2026-12-19, all 66 (`visible-names-all.test.ts`; `nameControl` in `lib/dom-utils.ts`).
-      Still to do: HTML, Nunjucks and Alpine.js.
+      Nunjucks 2026-12-19, all 66 (`components/visible-names.test.js`). In HTML and Alpine.js the naming attributes are in
+      the markup the consumer writes, so only `editable`'s script needed a change (tested in each). Done in every web
+      catalog.
 - [ ] P85-T37 Angular: `aria-labelledby` on a component stays on its host element, where it names nothing, because Angular
       passes no attributes to the element inside; the missing-name warning counted it as a name, so nobody was told. Found
       2026-12-19. Fixed in the 40 single inputs and the nine fieldset groups: an input aliased `aria-labelledby`, put on the

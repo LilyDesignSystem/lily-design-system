@@ -9,6 +9,8 @@
     label, placeholder, disabled, classes, attributes,
     removeLabel (function: tag => the remove button's accessible name;
       without it the tags have no remove button).
+    labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
+      own; label is then optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/tag-input-div/macro.njk" import tagInputDiv %}
@@ -22,6 +24,7 @@
   class="tag-input-div{% if p.classes %} {{ p.classes }}{% endif %}"
   role="group"
   data-module="tag-input-div"
+  {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
@@ -41,7 +44,8 @@
     class="tag-input-div-field"
     type="text"
     {%- if p.id %} id="{{ p.id }}-field"{% endif %}
-    {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
+    {%- if p.label %} aria-label="{{ p.label }}"
+    {%- elif p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >

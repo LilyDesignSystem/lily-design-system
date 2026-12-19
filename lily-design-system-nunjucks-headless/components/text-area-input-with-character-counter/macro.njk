@@ -13,6 +13,8 @@
     counterTemplate: the counter's words in the page's language, {count} and {max} filled in.
       Default "{count} / {max}".
     announceDelay: milliseconds of quiet before the status takes the count. Default 1000.
+    labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
+      inputId: the id of the control inside, for a <label for>. With either, label is optional (tasks.md P85-T24).
 
   Usage:
     {% from "components/text-area-input-with-character-counter/macro.njk" import textAreaInputWithCharacterCounter %}
@@ -28,10 +30,11 @@
 >
   <textarea
     class="text-area-input-with-character-counter-textarea"
-    id="{{ textAreaInputId }}-textarea"
+    id="{{ p.inputId or (textAreaInputId ~ '-textarea') }}"
     rows="{{ p.rows | default(5) }}"
     {%- if p.name %} name="{{ p.name }}"{% endif %}
     {%- if p.maximum %} maxlength="{{ p.maximum }}" aria-describedby="{{ textAreaInputId }}-counter"{% endif %}
+    {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
     {%- if p.required %} required{% endif %}

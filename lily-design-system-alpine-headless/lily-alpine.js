@@ -2509,6 +2509,7 @@ export default function lily(Alpine) {
                 return this.disabled;
             },
             ":aria-label"() {
+                if (!this.label) return null; // a <label for> or aria-labelledby names it (tasks.md P85-T24)
                 return this.value ? `${this.value}, ${this.label}` : this.label;
             },
             ":hidden"() {
@@ -2525,7 +2526,7 @@ export default function lily(Alpine) {
             type: "text",
             "x-ref": "input",
             ":aria-label"() {
-                return this.label;
+                return this.label || null;
             },
             ":value"() {
                 return this.draft;
