@@ -25,16 +25,20 @@ import { warnMissingName } from "./dev-warning";
       class="inline-edit-form {{ className() }}"
       tabindex="-1"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       (submit)="onSubmit($event)"
       (keydown)="onKeydown($event)"
     ><ng-content /></form>
   }`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InlineEditForm implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whether the form is showing. Two-way bindable; submit and Escape set it to false. */
     readonly editing = model<boolean>(false);
     readonly className = input<string>("");
@@ -69,7 +73,7 @@ export class InlineEditForm implements OnInit {
             "InlineEditForm",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

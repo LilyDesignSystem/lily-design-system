@@ -49,10 +49,12 @@ import { warnMissingName } from "./dev-warning";
     #tree
     class="file-tree {{ className() }}"
     role="tree"
-    [attr.aria-label]="label()"
+    [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     (keydown)="onKeydown($event)"
     (focusin)="onFocusin($event)"
   ><ng-content /></ul>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileTree implements OnInit {
@@ -60,6 +62,8 @@ export class FileTree implements OnInit {
 
     /** Accessible label, applied to aria-label. */
     readonly label = input.required<string>();
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 
     private readonly tree = viewChild.required<ElementRef<HTMLElement>>("tree");
@@ -247,7 +251,7 @@ export class FileTree implements OnInit {
             "FileTree",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

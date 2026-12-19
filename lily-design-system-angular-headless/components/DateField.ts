@@ -67,6 +67,7 @@ function join(p: Parts, shown: Part[]): string {
     providers: [provideFormValue(() => DateField, "value")],
     standalone: true,
     template: `<fieldset
+        [attr.aria-labelledby]="ariaLabelledby() || null"
         class="date-field {{ className() }}"
         [attr.data-precision]="precision() === 'day' ? null : precision()"
         [attr.aria-describedby]="describedBy()"
@@ -96,6 +97,7 @@ function join(p: Parts, shown: Part[]): string {
             <p [id]="baseId() + '-error'" role="alert">{{ error() }}</p>
         }
     </fieldset>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateField implements OnInit {
@@ -103,6 +105,8 @@ export class DateField implements OnInit {
 
     /** The legend, naming the whole date. */
     readonly label = input.required<string>();
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The day part's label; required when precision is "day". */
     readonly dayLabel = input<string>("");
     /** The month part's label; required unless precision is "year". */
@@ -187,7 +191,7 @@ export class DateField implements OnInit {
             "DateField",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
         if (this.shown().includes("day"))
             warnMissingProp(

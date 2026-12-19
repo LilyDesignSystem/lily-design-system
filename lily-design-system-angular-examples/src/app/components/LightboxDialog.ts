@@ -28,6 +28,7 @@ import { warnMissingName } from "./dev-warning";
       tabindex="-1"
       aria-modal="true"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       (keydown)="onKeydown($event)"
       (cancel)="onCancel($event)"
       (close)="$any($event.currentTarget).open || open.set(false)"
@@ -46,6 +47,7 @@ import { warnMissingName } from "./dev-warning";
     </dialog>
   }`,
     imports: [ModalDialog],
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LightboxDialog implements OnInit {
@@ -53,6 +55,8 @@ export class LightboxDialog implements OnInit {
 
     /** The dialog's name. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The close button's text. */
     readonly closeLabel = input<string>("");
     /** A previous button with this text. */
@@ -100,7 +104,7 @@ export class LightboxDialog implements OnInit {
             "LightboxDialog",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

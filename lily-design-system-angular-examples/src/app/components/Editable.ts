@@ -13,6 +13,8 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
+let nextId = 0;
+
 /**
  * Editable — an inline-editable text element that toggles between view and edit modes
  *
@@ -30,6 +32,7 @@ import { warnMissingName } from "./dev-warning";
       class="editable-input"
       type="text"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [value]="draft()"
       (input)="draft.set($any($event.target).value)"
       (keydown)="onInputKeydown($event)"
@@ -39,18 +42,23 @@ import { warnMissingName } from "./dev-warning";
       #view
       class="editable-button"
       type="button"
-      [attr.aria-label]="value() ? value() + ', ' + label() : label() || null"
+      [id]="viewId"
+      [attr.aria-label]="value() && label() ? value() + ', ' + label() : label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() ? viewId + ' ' + ariaLabelledby() : null"
       [disabled]="disabled()"
       (click)="startEditing()"
     >{{ value() }}</button>
   }
 </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Editable implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The committed value. Two-way bindable. */
     readonly value = model<string>("");
     /** Whether the text field is showing. Two-way bindable. */
@@ -58,6 +66,8 @@ export class Editable implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
+    /** With aria-labelledby, the button's name is its own value, then the visible text. */
+    protected readonly viewId = `editable-${++nextId}`;
     protected readonly draft = signal("");
     private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
     private readonly view = viewChild<ElementRef<HTMLButtonElement>>("view");
@@ -100,7 +110,7 @@ export class Editable implements OnInit {
             "Editable",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

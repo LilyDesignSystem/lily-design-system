@@ -27,10 +27,12 @@ import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger
     template: `<div
         class="tooltip {{ className() }}"
         role="tooltip"
+        [attr.aria-labelledby]="ariaLabelledby() || null"
         #panel
         popover="manual"
         [attr.id]="id() || null"
     >{{ label() }}</div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Tooltip implements OnInit {
@@ -63,6 +65,8 @@ export class Tooltip implements OnInit {
     });
     private readonly detach = inject(DestroyRef).onDestroy(() => this.controller?.destroy());
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly visible = input<boolean>(false);
     readonly id = input<string>("");
     /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and visible is not read. */
@@ -75,7 +79,7 @@ export class Tooltip implements OnInit {
             "Tooltip",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

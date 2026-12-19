@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    OnInit,
-    computed,
-    inject,
-    input,
-    model,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, computed, input, model } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
 
@@ -22,12 +13,15 @@ let nextId = 0;
     selector: "lily-numeric-rating-scale-picker",
     providers: [provideFormValue(() => NumericRatingScalePicker, "value")],
     standalone: true,
-    template: `<fieldset class="numeric-rating-scale-picker {{ className() }}"><legend class="numeric-rating-scale-picker-legend">{{ label() }}</legend>@if (minLabel()) {<span class="numeric-rating-scale-picker-min-label" [id]="id + '-min'">{{ minLabel() }}</span>}<span class="numeric-rating-scale-picker-options">@for (step of steps(); track step; let i = $index, last = $last) {<label class="numeric-rating-scale-picker-option"><input type="radio" [name]="name()" [value]="'' + step" [checked]="value() === '' + step" [required]="required() && i === 0" [attr.aria-describedby]="i === 0 && minLabel() ? id + '-min' : last && maxLabel() ? id + '-max' : null" (change)="value.set('' + step)" /> {{ step }}</label>}</span>@if (maxLabel()) {<span class="numeric-rating-scale-picker-max-label" [id]="id + '-max'">{{ maxLabel() }}</span>}</fieldset>`,
+    template: `<fieldset class="numeric-rating-scale-picker {{ className() }}" [attr.aria-labelledby]="ariaLabelledby() || null"><legend class="numeric-rating-scale-picker-legend">{{ label() }}</legend>@if (minLabel()) {<span class="numeric-rating-scale-picker-min-label" [id]="id + '-min'">{{ minLabel() }}</span>}<span class="numeric-rating-scale-picker-options">@for (step of steps(); track step; let i = $index, last = $last) {<label class="numeric-rating-scale-picker-option"><input type="radio" [name]="name()" [value]="'' + step" [checked]="value() === '' + step" [required]="required() && i === 0" [attr.aria-describedby]="i === 0 && minLabel() ? id + '-min' : last && maxLabel() ? id + '-max' : null" (change)="value.set('' + step)" /> {{ step }}</label>}</span>@if (maxLabel()) {<span class="numeric-rating-scale-picker-max-label" [id]="id + '-max'">{{ maxLabel() }}</span>}</fieldset>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NumericRatingScalePicker implements OnInit {
     /** The question, rendered as the legend. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
     readonly min = input<number>(0);
     readonly max = input<number>(10);
@@ -40,13 +34,8 @@ export class NumericRatingScalePicker implements OnInit {
     protected readonly steps = computed(() =>
         Array.from({ length: Math.max(0, this.max() - this.min() + 1) }, (_, i) => this.min() + i),
     );
-    private readonly lilyHost = inject(ElementRef);
 
     ngOnInit(): void {
-        warnMissingName(
-            "NumericRatingScalePicker",
-            this.label(),
-            this.lilyHost.nativeElement.getAttribute("aria-labelledby"),
-        );
+        warnMissingName("NumericRatingScalePicker", this.label(), this.ariaLabelledby());
     }
 }

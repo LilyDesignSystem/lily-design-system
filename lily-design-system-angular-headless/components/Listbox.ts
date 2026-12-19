@@ -54,6 +54,7 @@ export type ListboxNavigation = "roving-focus" | "active-descendant";
     class="{{ baseClass() }} {{ className() }}"
     role="listbox"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.tabindex]="navigation() === 'active-descendant' ? -1 : null"
     [attr.aria-activedescendant]="activeId()"
     [attr.hidden]="hidden() ? '' : null"
@@ -64,18 +65,21 @@ export type ListboxNavigation = "roving-focus" | "active-descendant";
     class="{{ baseClass() }} {{ className() }}"
     role="listbox"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.tabindex]="navigation() === 'active-descendant' ? -1 : null"
     [attr.aria-activedescendant]="activeId()"
     [attr.hidden]="hidden() ? '' : null"
     (keydown)="onKeydown($event)"
   ><ng-container [ngTemplateOutlet]="items" /></div>}`,
-    host: { style: "display: contents" },
+    host: { "[attr.aria-labelledby]": "null", style: "display: contents" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Listbox implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
     /** The root element: "ul" when the options are li. */
     readonly as = input<"div" | "ul">("div");
@@ -159,7 +163,7 @@ export class Listbox implements OnInit {
             "Listbox",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

@@ -24,7 +24,8 @@ export type CookieDecision = "accepted" | "rejected";
     standalone: true,
     template: `<section
         class="cookie-banner {{ className() }}"
-        [attr.aria-label]="label()"
+        [attr.aria-label]="label() || null"
+        [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-decision]="decision() ?? null"
         [hidden]="hidden()"
     >
@@ -56,11 +57,14 @@ export type CookieDecision = "accepted" | "rejected";
             </button>
         }
     </section>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CookieBanner implements OnInit {
     /** The region's name. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The accept button's text. */
     readonly acceptLabel = input<string>("");
     /** The reject button's text. */
@@ -85,7 +89,7 @@ export class CookieBanner implements OnInit {
             "CookieBanner",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 

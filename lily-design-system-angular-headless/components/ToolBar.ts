@@ -69,13 +69,17 @@ import { attachToolbar } from "./widget-keys";
     class="tool-bar {{ className() }}"
     role="toolbar"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
   ><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToolBar implements OnInit, AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 
     private readonly keysDestroy = inject(DestroyRef);
@@ -92,7 +96,7 @@ export class ToolBar implements OnInit, AfterViewInit {
             "ToolBar",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

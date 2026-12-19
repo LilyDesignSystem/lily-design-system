@@ -88,6 +88,10 @@
         ),
     );
 
+    const uid = $props.id();
+    // The button's name starts with its own value, so a visible label named by labelledBy is added to it, not put in its place.
+    const buttonId = `editable-${uid}`;
+
     let draft = $state(value);
     let input: HTMLInputElement | undefined = $state();
     let button: HTMLButtonElement | undefined = $state();
@@ -149,7 +153,9 @@
             bind:this={button}
             class="editable-button"
             type="button"
-            aria-label={value ? `${value}, ${label}` : label}
+            id={value || labelledBy ? buttonId : (inputId ?? buttonId)}
+            aria-labelledby={labelledBy ? `${buttonId} ${labelledBy}` : undefined}
+            aria-label={label ? (value ? `${value}, ${label}` : label) : undefined}
             {disabled}
             onclick={startEditing}
         >

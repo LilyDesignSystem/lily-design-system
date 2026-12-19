@@ -25,7 +25,8 @@ export type PageFeedbackAnswer = "yes" | "no";
     standalone: true,
     template: `<section
         class="page-feedback {{ className() }}"
-        [attr.aria-label]="label()"
+        [attr.aria-label]="label() || null"
+        [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-answer]="answer() ?? null"
     >
         <div class="page-feedback-question" [hidden]="answer() !== undefined">
@@ -42,11 +43,14 @@ export type PageFeedbackAnswer = "yes" | "no";
             <ng-content select="[noResponse]" />
         </div>
     </section>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageFeedback implements OnInit {
     /** The region's name. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The yes button's text. */
     readonly yesLabel = input<string>("");
     /** The no button's text. */
@@ -66,7 +70,7 @@ export class PageFeedback implements OnInit {
             "PageFeedback",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 

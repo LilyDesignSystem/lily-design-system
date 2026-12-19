@@ -27,11 +27,13 @@ import { warnMissingName } from "./dev-warning";
     role="separator"
     tabindex="0"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-orientation]="orientation()"
     [attr.aria-valuenow]="value()"
     [attr.aria-valuemin]="min()"
     [attr.aria-valuemax]="max()"
   ></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Splitter implements OnInit {
@@ -65,6 +67,8 @@ export class Splitter implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 
     ngOnInit(): void {
@@ -73,7 +77,7 @@ export class Splitter implements OnInit {
             "Splitter",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

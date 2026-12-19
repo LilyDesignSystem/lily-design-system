@@ -94,7 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>className</code>: string (default: <code>""</code>) -- CSS class on the wrapper</li>
-      <li><code>label</code>: string (required) -- accessible name for the select</li>
+      <li><code>label</code>: string (optional when a <code>&lt;label for&gt;</code> (through <code>inputId</code>) or <code>labelledBy</code> names the select; tasks.md P85-T24) -- accessible name for the select</li>
       <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>value</code>: string[] (default: <code>[]</code>) -- bindable selected values</li>
       <li><code>size</code>: number (optional) -- visible rows</li>

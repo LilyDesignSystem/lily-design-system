@@ -35,7 +35,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the wrapper group via `aria-label`
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) -- accessible name for the wrapper group via `aria-label`
 - `dateLabel`: string (required, no default) -- accessible name for the date input via `aria-label`
 - `timeLabel`: string (required, no default) -- accessible name for the time input via `aria-label`
 - `nowLabel`: string (required, no default) -- accessible label and text for the "Now" button

@@ -46,6 +46,7 @@ let nextId = 0;
       role="combobox"
       [attr.id]="inputId() || null"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-describedby]="describedBy() || null"
       [attr.aria-invalid]="invalid() ? 'true' : null"
       [attr.aria-expanded]="open() ? 'true' : 'false'"
@@ -57,11 +58,12 @@ let nextId = 0;
     @if (name()) {
       <input #hidden type="hidden" [attr.name]="name()" [value]="selectedValue()" [attr.form]="form() || null" />
     }
-    <div #panel popover="manual" role="listbox" [id]="listboxId" [attr.aria-label]="label()"><ng-content /></div>
+    <div #panel popover="manual" role="listbox" [id]="listboxId" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></div>
     @if (resultsLabel() || noResultsLabel()) {
       <p class="combobox-status" role="status" [attr.data-results]="resultCount() ?? null">{{ status() }}</p>
     }
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Combobox implements OnInit, AfterViewInit {
@@ -81,6 +83,8 @@ export class Combobox implements OnInit, AfterViewInit {
     });
     /** Accessible label, on both the input and the listbox. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /**
      * Ids for aria-describedby on the inner input, such as Field's description and error; attributes on the host
      * cannot reach the input (tasks.md P96-T17).
@@ -168,7 +172,7 @@ export class Combobox implements OnInit, AfterViewInit {
             "Combobox",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

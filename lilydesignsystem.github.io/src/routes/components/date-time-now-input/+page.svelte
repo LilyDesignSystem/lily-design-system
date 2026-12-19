@@ -95,7 +95,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the wrapper group via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible name for the wrapper group via <code>aria-label</code></li>
       <li><code>dateLabel</code>: string (required, no default) -- accessible name for the date input via <code>aria-label</code></li>
       <li><code>timeLabel</code>: string (required, no default) -- accessible name for the time input via <code>aria-label</code></li>
       <li><code>nowLabel</code>: string (required, no default) -- accessible label and text for the "Now" button</li>

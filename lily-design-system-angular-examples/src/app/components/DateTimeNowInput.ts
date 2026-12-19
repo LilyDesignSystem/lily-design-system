@@ -25,7 +25,7 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-time-now-input",
     standalone: true,
-    template: `<div class="date-time-now-input {{ className() }}" role="group" [attr.aria-label]="label()">
+    template: `<div class="date-time-now-input {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <input
             type="date"
             [attr.aria-label]="dateLabel()"
@@ -46,13 +46,16 @@ import { restoreOnFormReset } from "./form-reset";
             {{ nowLabel() }}
         </button>
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateTimeNowInput implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     /** Accessible name for the group (required). */
-    readonly label = input.required<string>();
+    readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Accessible name of the date input (required; dateTimeNowInputLabels(pack) gives all three). */
     readonly dateLabel = input.required<string>();
     /** Accessible name of the time input (required). */
@@ -88,7 +91,7 @@ export class DateTimeNowInput implements OnInit {
             "DateTimeNowInput",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

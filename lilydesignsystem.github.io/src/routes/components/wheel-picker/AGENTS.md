@@ -43,7 +43,7 @@
 ## Props
 
 - `class`: string (default: `""`) -- appended to the base class
-- `label`: string (required) -- accessible name
+- `label`: string (optional when `labelledBy` names the wheel; tasks.md P85-T24) -- accessible name
 - `options`: `{ value: string, label: string, disabled?: boolean }[]` (required)
 - `value`: string (default: `""`) -- the chosen option's value; bindable (Svelte `bind:value`, Vue `v-model`, Angular `[(value)]`, Blazor `@bind-Value`, React controlled with `onChange`)
 - `loop`: boolean (default: false)

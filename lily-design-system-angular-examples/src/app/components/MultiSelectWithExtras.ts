@@ -35,7 +35,8 @@ import { provideFormValue } from "./form-value";
     <select
       #select
       multiple
-      [attr.aria-label]="label()"
+      [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.size]="size() ?? null"
       [required]="required()"
       [disabled]="disabled()"
@@ -43,13 +44,16 @@ import { provideFormValue } from "./form-value";
     ><ng-content /></select>
     <ng-content select="[after]" />
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MultiSelectWithExtras implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     /** Accessible label, applied to the select's aria-label. */
-    readonly label = input.required<string>();
+    readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
     /** Bindable selected option values. */
     readonly value = model<string[]>([]);
@@ -79,7 +83,7 @@ export class MultiSelectWithExtras implements OnInit {
             "MultiSelectWithExtras",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

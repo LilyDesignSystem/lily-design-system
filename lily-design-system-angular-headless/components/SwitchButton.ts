@@ -29,6 +29,7 @@ import { restoreOnOwnFormReset } from "./form-reset";
     role="switch"
     [attr.aria-checked]="checked()"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [disabled]="disabled()"
     (click)="toggle()"
   >@if (name()) {<input
@@ -39,12 +40,15 @@ import { restoreOnOwnFormReset } from "./form-reset";
       [attr.form]="form() || null"
       [disabled]="!checked() || disabled()"
     />}<ng-content /></button>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SwitchButton implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whether the control is on. Two-way bindable. */
     readonly checked = model<boolean>(false);
     readonly disabled = input<boolean>(false);
@@ -84,7 +88,7 @@ export class SwitchButton implements OnInit {
             "SwitchButton",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

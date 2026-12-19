@@ -37,12 +37,14 @@ import { warnMissingName } from "./dev-warning";
     selector: "lily-thinking",
     standalone: true,
     template: `<details
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     class="thinking {{ className() }}"
     [open]="open()"
     [attr.data-streaming]="streaming() ? 'true' : null"
     [attr.aria-busy]="streaming() ? 'true' : null"
     (toggle)="open.set($any($event.target).open)"
   ><summary class="thinking-summary">{{ label() }}</summary><div class="thinking-content"><ng-content /></div></details>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Thinking implements OnInit {
@@ -50,6 +52,8 @@ export class Thinking implements OnInit {
 
     /** The summary text. */
     readonly label = input.required<string>();
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
     /** Whether the details is open. Bindable. */
     readonly open = model<boolean>(false);
@@ -62,7 +66,7 @@ export class Thinking implements OnInit {
             "Thinking",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

@@ -100,7 +100,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>class</code>: string (default: <code>""</code>) -- appended to the base class</li>
-      <li><code>label</code>: string (required) -- accessible name</li>
+      <li><code>label</code>: string (optional when <code>labelledBy</code> names the wheel; tasks.md P85-T24) -- accessible name</li>
       <li><code>options</code>: <code>&#123; value: string, label: string, disabled?: boolean &#125;[]</code> (required)</li>
       <li><code>value</code>: string (default: <code>""</code>) -- the chosen option's value; bindable (Svelte <code>bind:value</code>, Vue <code>v-model</code>, Angular <code>[(value)]</code>, Blazor <code>@bind-Value</code>, React controlled with <code>onChange</code>)</li>
       <li><code>loop</code>: boolean (default: false)</li>

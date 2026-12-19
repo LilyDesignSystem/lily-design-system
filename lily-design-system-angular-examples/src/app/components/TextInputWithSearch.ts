@@ -22,7 +22,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-text-input-with-search",
     providers: [provideFormValue(() => TextInputWithSearch, "value")],
     standalone: true,
-    template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || null">
+    template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <input
             type="text"
             [attr.aria-label]="inputLabel() || null"
@@ -42,12 +42,15 @@ import { provideFormValue } from "./form-value";
             {{ searchLabel() }}
         </button>
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextInputWithSearch implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly inputLabel = input.required<string>();
     readonly searchLabel = input.required<string>();
     readonly value = model<string>("");
@@ -74,7 +77,7 @@ export class TextInputWithSearch implements OnInit {
             "TextInputWithSearch",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

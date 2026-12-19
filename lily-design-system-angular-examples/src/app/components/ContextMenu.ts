@@ -36,18 +36,21 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
     class="context-menu {{ className() }}"
     role="menu"
     [attr.aria-label]="subjectLabel() ? null : label() || null"
-    [attr.aria-labelledby]="subjectLabel() ? subjectId : null"
+    [attr.aria-labelledby]="subjectLabel() ? subjectId : ariaLabelledby() || null"
     popover="auto"
     (toggle)="open.set(toggled($event))"
     (keydown)="onKeydown($event)"
       (click)="onMenuClick($event)"
   >@if (subjectLabel()) {<div class="context-menu-subject" [id]="subjectId" role="none">{{ subjectLabel() }}</div>}<ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContextMenu implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whose record or what the menu acts on, in the consumer's words: a non-interactive first part, .context-menu-subject, that names the menu (aria-labelledby). */
     readonly subjectLabel = input<string>("");
     protected readonly subjectId = `context-menu-subject-${++nextSubjectId}`;
@@ -115,7 +118,7 @@ export class ContextMenu implements OnInit {
             "ContextMenu",
             this.label() || this.subjectLabel(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

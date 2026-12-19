@@ -27,7 +27,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-pin-input-div",
     providers: [provideFormValue(() => PinInputDiv, "value")],
     standalone: true,
-    template: `<div class="pin-input-div {{ className() }}" role="group" [attr.aria-label]="label() || null">
+    template: `<div class="pin-input-div {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     @for (i of indexes(); track i) {
       <input
         #digit
@@ -42,12 +42,15 @@ import { provideFormValue } from "./form-value";
       />
     }
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PinInputDiv implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly length = input<number>(4);
     /** Accessible name of one box, e.g. `(n, total) => ...`. Falls back to `label`. */
     readonly digitLabel = input<((position: number, length: number) => string) | undefined>(
@@ -97,7 +100,7 @@ export class PinInputDiv implements OnInit {
             "PinInputDiv",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
         const v = this.value();
         this.initialDigits = Array.from({ length: this.length() }, (_, i) =>

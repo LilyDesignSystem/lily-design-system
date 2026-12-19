@@ -21,7 +21,7 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-range",
     standalone: true,
-    template: `<fieldset class="date-range {{ className() }}" [attr.aria-label]="label() || null">
+    template: `<fieldset class="date-range {{ className() }}" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <input
       class="date-input"
       type="date"
@@ -37,6 +37,7 @@ import { restoreOnFormReset } from "./form-reset";
       (input)="end.set($any($event.target).value)"
     />
   </fieldset>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRange implements OnInit {
@@ -44,6 +45,8 @@ export class DateRange implements OnInit {
 
     /** Accessible group label, applied to the fieldset via aria-label. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Accessible label for the start date input. */
     readonly startLabel = input<string>("");
     /** Accessible label for the end date input. */
@@ -66,7 +69,7 @@ export class DateRange implements OnInit {
             "DateRange",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

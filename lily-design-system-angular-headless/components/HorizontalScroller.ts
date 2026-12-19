@@ -59,14 +59,18 @@ import { warnMissingName } from "./dev-warning";
     role="region"
     tabindex="0"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     (keydown)="onKeydown($event)"
   ><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HorizontalScroller implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Pixels scrolled by ArrowLeft / ArrowRight. */
     readonly step = input<number>(100);
     readonly className = input<string>("");
@@ -104,7 +108,7 @@ export class HorizontalScroller implements OnInit {
             "HorizontalScroller",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

@@ -29,12 +29,14 @@ import { provideFormValue } from "./form-value";
       class="tag-input-div {{ className() }}"
       role="group"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
     >
       <ng-content />
       <input
         class="tag-input-div-field"
         type="text"
         [attr.aria-label]="label() || null"
+        [attr.aria-labelledby]="ariaLabelledby() || null"
         autocomplete="off"
         [value]="value()"
         (input)="value.set($any($event.target).value)"
@@ -45,6 +47,7 @@ import { provideFormValue } from "./form-value";
         [attr.name]="name() || null"
       />
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagInputDiv implements OnInit {
@@ -52,6 +55,8 @@ export class TagInputDiv implements OnInit {
 
     /** Accessible label, applied to aria-label on the group and the field. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Bindable input value. */
@@ -92,7 +97,7 @@ export class TagInputDiv implements OnInit {
             "TagInputDiv",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

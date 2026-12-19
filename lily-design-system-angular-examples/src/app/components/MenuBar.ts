@@ -71,7 +71,9 @@ import { attachMenu } from "./menu-keys";
     class="menu-bar {{ className() }}"
     role="menubar"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
   ><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuBar implements OnInit, AfterViewInit {
@@ -79,6 +81,8 @@ export class MenuBar implements OnInit, AfterViewInit {
     private readonly destroyRef = inject(DestroyRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 
     /** The keys, one tab stop and submenus: menu-keys.ts, the module the catalogs share. */
@@ -93,7 +97,7 @@ export class MenuBar implements OnInit, AfterViewInit {
             "MenuBar",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

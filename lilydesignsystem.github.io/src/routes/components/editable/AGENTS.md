@@ -26,6 +26,7 @@
 ## ARIA
 
 - `aria-label` -- the accessible name: in edit mode the `label`; in display mode `"value, label"` (the label alone when the value is empty), so the visible text is part of the name (WCAG 2.5.3 label in name)
+- `aria-labelledby` -- with visible text elsewhere naming the control: in display mode the button's own value, then that text
 - A native `<button>` in display mode: no `role` to add
 - `disabled` on the button when `disabled` is true
 

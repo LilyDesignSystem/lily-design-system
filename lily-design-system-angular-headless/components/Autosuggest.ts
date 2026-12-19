@@ -47,7 +47,8 @@ export interface AutosuggestSuggestion {
       type="text"
       role="combobox"
       autocomplete="off"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       aria-autocomplete="list"
       [attr.aria-expanded]="open() ? 'true' : 'false'"
       [attr.aria-controls]="listId"
@@ -63,7 +64,8 @@ export interface AutosuggestSuggestion {
       class="autosuggest-list"
       role="listbox"
       [id]="listId"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [hidden]="!open()"
       (mousedown)="$event.preventDefault()"
     >
@@ -79,6 +81,7 @@ export interface AutosuggestSuggestion {
       }
     </ul>
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Autosuggest implements OnInit {
@@ -86,6 +89,8 @@ export class Autosuggest implements OnInit {
 
     /** Accessible label, on both the input and the listbox. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The input's text. Two-way bindable. */
     readonly value = model<string>("");
     /** The options to show. */
@@ -189,7 +194,7 @@ export class Autosuggest implements OnInit {
             "Autosuggest",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

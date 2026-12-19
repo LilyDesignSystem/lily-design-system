@@ -25,6 +25,7 @@ import { provideFormValue } from "./form-value";
         <ng-content select="[before]" />
         <select
             [attr.aria-label]="label() || null"
+            [attr.aria-labelledby]="ariaLabelledby() || null"
             [required]="required()"
             [disabled]="disabled()"
             [value]="value()"
@@ -34,12 +35,15 @@ import { provideFormValue } from "./form-value";
         </select>
         <ng-content select="[after]" />
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectWithExtras implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly value = model<string>("");
     readonly required = input<boolean>(false);
     readonly disabled = input<boolean>(false);
@@ -55,7 +59,7 @@ export class SelectWithExtras implements OnInit {
             "SelectWithExtras",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

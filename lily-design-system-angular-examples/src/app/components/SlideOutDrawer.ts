@@ -31,18 +31,22 @@ import { warnMissingName } from "./dev-warning";
       tabindex="-1"
       aria-modal="true"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       (keydown)="onKeydown($event)"
       (cancel)="onCancel($event)"
       (close)="$any($event.currentTarget).open || open.set(false)"
     ><ng-content /></dialog>
   }`,
     imports: [ModalDialog],
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SlideOutDrawer implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whether the panel is shown. Two-way bindable; Escape sets it to false. */
     readonly open = model<boolean>(false);
     readonly className = input<string>("");
@@ -65,7 +69,7 @@ export class SlideOutDrawer implements OnInit {
             "SlideOutDrawer",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

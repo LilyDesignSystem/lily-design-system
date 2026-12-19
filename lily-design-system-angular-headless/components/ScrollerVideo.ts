@@ -22,7 +22,7 @@ import { ScrollerBase } from "./ScrollerBase";
     selector: "lily-scroller-video",
     standalone: true,
     imports: [ScrollerBase],
-    template: `<div class="scroller-video {{ className() }}" [attr.role]="label() ? 'group' : null" [attr.aria-label]="label() || null">
+    template: `<div class="scroller-video {{ className() }}" [attr.role]="label() ? 'group' : null" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <div
             class="scroller-video-background"
             role="img"
@@ -40,6 +40,7 @@ import { ScrollerBase } from "./ScrollerBase";
             <ng-content />
         </lily-scroller-base>
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScrollerVideo implements OnInit {
@@ -47,6 +48,8 @@ export class ScrollerVideo implements OnInit {
 
     readonly src = input.required<string>();
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly alt = input.required<string>();
     readonly offset = input<number>(0.5);
     readonly className = input<string>("");
@@ -68,7 +71,7 @@ export class ScrollerVideo implements OnInit {
             "ScrollerVideo",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

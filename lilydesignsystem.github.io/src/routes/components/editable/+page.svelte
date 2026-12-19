@@ -84,6 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>aria-label</code> -- the accessible name: in edit mode the <code>label</code>; in display mode <code>"value, label"</code> (the label alone when the value is empty), so the visible text is part of the name (WCAG 2.5.3 label in name)</li>
+      <li><code>aria-labelledby</code> -- with visible text elsewhere naming the control: in display mode the button's own value, then that text</li>
       <li>A native <code>&lt;button&gt;</code> in display mode: no <code>role</code> to add</li>
       <li><code>disabled</code> on the button when <code>disabled</code> is true</li>
     </ul>

@@ -25,8 +25,10 @@ import { attachTabs } from "./widget-keys";
     class="tab-bar {{ className() }}"
     role="tablist"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-orientation]="orientation() ?? null"
   ><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabBar implements OnInit, AfterViewInit {
@@ -34,6 +36,8 @@ export class TabBar implements OnInit, AfterViewInit {
     private readonly keysDestroy = inject(DestroyRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
     /** "vertical" for a vertical tab bar: aria-orientation, and Up and Down move between tabs. */
     readonly orientation = input<"horizontal" | "vertical" | undefined>(undefined);
@@ -50,7 +54,7 @@ export class TabBar implements OnInit, AfterViewInit {
             "TabBar",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

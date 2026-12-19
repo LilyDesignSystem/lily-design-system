@@ -21,7 +21,7 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-video-player",
     standalone: true,
-    template: `<figure class="video-player {{ className() }}" [attr.aria-label]="label() || null">
+    template: `<figure class="video-player {{ className() }}" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <video
             #video
             class="video-player-element"
@@ -35,6 +35,7 @@ import { warnMissingName } from "./dev-warning";
         <ng-content select="[controls]" />
         <ng-content select="[caption]" />
     </figure>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VideoPlayer implements OnInit {
@@ -42,6 +43,8 @@ export class VideoPlayer implements OnInit {
 
     readonly src = input.required<string>();
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly poster = input<string>("");
     /** Play while at least half of the video is in view. */
     readonly autoplay = input<boolean>(false);
@@ -77,7 +80,7 @@ export class VideoPlayer implements OnInit {
             "VideoPlayer",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

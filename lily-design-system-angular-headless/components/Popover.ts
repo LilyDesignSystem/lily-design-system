@@ -83,14 +83,18 @@ export function toggleOpened(event: Event): boolean {
     popover="auto"
     [attr.id]="elementId() || null"
     [attr.aria-label]="label() || null"
+    [attr.aria-labelledby]="ariaLabelledby() || null"
     (toggle)="onToggle($event)"
   ><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Popover implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whether the popover is open. Two-way bindable; the browser's toggle (Escape, light dismiss) writes back. */
     readonly open = model<boolean>(false);
     /** id of the inner popover element, for a commandfor / popovertarget trigger. */
@@ -113,7 +117,7 @@ export class Popover implements OnInit {
             "Popover",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

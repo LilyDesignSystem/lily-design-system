@@ -32,7 +32,7 @@ let nextId = 0;
 @Component({
     selector: "lily-split-button",
     standalone: true,
-    template: `<div class="split-button {{ className() }}" role="group" [attr.aria-label]="label() || null">
+    template: `<div class="split-button {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <button
       class="split-button-primary"
       type="button"
@@ -62,6 +62,7 @@ let nextId = 0;
       (click)="onMenuClick($event)"
     ><ng-content /></div>
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SplitButton implements OnInit {
@@ -69,6 +70,8 @@ export class SplitButton implements OnInit {
 
     /** Accessible label for the group. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Visible text of the primary button. */
     readonly primaryLabel = input<string>("");
     /** Accessible label for the menu trigger. */
@@ -120,7 +123,7 @@ export class SplitButton implements OnInit {
             "SplitButton",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

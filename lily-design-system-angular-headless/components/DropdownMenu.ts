@@ -38,6 +38,7 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       aria-haspopup="true"
       [attr.aria-expanded]="open()"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-controls]="menuId"
       command="toggle-popover"
       [attr.commandfor]="menuId"
@@ -52,19 +53,22 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       role="menu"
       tabindex="-1"
       [attr.aria-label]="subjectLabel() ? null : label() || null"
-      [attr.aria-labelledby]="subjectLabel() ? subjectId : null"
+      [attr.aria-labelledby]="subjectLabel() ? subjectId : ariaLabelledby() || null"
       popover="auto"
       (toggle)="open.set(toggled($event))"
       (keydown)="onKeydown($event)"
       (click)="onMenuClick($event)"
     >@if (subjectLabel()) {<div class="dropdown-menu-subject" [id]="subjectId" role="none">{{ subjectLabel() }}</div>}<ng-content /></div>
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownMenu implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Whose record or what the menu acts on, in the consumer's words: a non-interactive first part, .dropdown-menu-subject, that names the menu (aria-labelledby). */
     readonly subjectLabel = input<string>("");
     /** Whether the menu is open. Two-way bindable; Escape sets it to false. */
@@ -175,7 +179,7 @@ export class DropdownMenu implements OnInit {
             "DropdownMenu",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

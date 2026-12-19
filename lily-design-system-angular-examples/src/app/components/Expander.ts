@@ -33,6 +33,7 @@ const FOCUSABLE =
         <button
             type="button"
             [attr.aria-expanded]="expanded()"
+            [attr.aria-labelledby]="label() ? null : ariaLabelledby() || null"
             #trigger
             [attr.aria-controls]="expanded() ? contentId : null"
             (click)="expanded.set(!expanded())"
@@ -40,17 +41,20 @@ const FOCUSABLE =
             {{ label() }}
         </button>
         @if (expanded()) {
-            <div #region [attr.id]="contentId" role="region" [attr.aria-label]="label() || null">
+            <div #region [attr.id]="contentId" role="region" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
                 <ng-content />
             </div>
         }
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Expander implements OnInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly expanded = model<boolean>(false);
     /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
     readonly focusOnOpen = input<boolean>(false);
@@ -97,7 +101,7 @@ export class Expander implements OnInit {
             "Expander",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }

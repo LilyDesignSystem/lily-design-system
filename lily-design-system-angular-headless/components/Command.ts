@@ -27,19 +27,21 @@ let nextId = 0;
 @Component({
     selector: "lily-command",
     standalone: true,
-    template: `<div class="command {{ className() }}" role="search" [attr.aria-label]="label() || null">
+    template: `<div class="command {{ className() }}" role="search" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <input
       #field
       type="search"
       autocomplete="off"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-controls]="listId"
       [attr.placeholder]="placeholder()"
       [value]="value()"
       (input)="value.set($any($event.target).value)"
     />
-    <div #list role="listbox" [id]="listId" [attr.aria-label]="label() || null"><ng-content /></div>
+    <div #list role="listbox" [id]="listId" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></div>
   </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Command implements OnInit, AfterViewInit {
@@ -49,6 +51,8 @@ export class Command implements OnInit, AfterViewInit {
     private readonly list = viewChild<ElementRef<HTMLElement>>("list");
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly placeholder = input<string | null>(null);
     /** The input's text. Two-way bindable. */
     readonly value = model<string>("");
@@ -72,7 +76,7 @@ export class Command implements OnInit, AfterViewInit {
             "Command",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
         );
     }
 }
