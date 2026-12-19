@@ -24,7 +24,7 @@ public static class ComponentExamples
         ["alba-community-health-index-input"] = new("html", "<Field\n  label=\"Community Health Index\"\n  required\n>\n  <AlbaCommunityHealthIndexInput\n    label=\"Community Health Index\"\n    value=\"{value}\"\n    required\n  />\n  <Hint\n    >10 digits encoding date of birth (DDMMYY) + two random digits + a sex digit (odd male, even\n    female) + a Modulus-11 check digit</Hint\n  >\n  <ErrorMessage>Please enter a valid Community Health Index</ErrorMessage>\n</Field>\n", new List<ExampleVariant> { }),
         ["alba-community-health-index-view"] = new("razor", "<AlbaCommunityHealthIndexView Label=\"Community Health Index\">...</AlbaCommunityHealthIndexView>\n", new List<ExampleVariant> { }),
         ["alert"] = new("razor", "<Alert>\n    Content\n</Alert>\n", new List<ExampleVariant> { }),
-        ["alert-dialog"] = new("razor", "<AlertDialog>\n    Content\n</AlertDialog>\n", new List<ExampleVariant> { }),
+        ["alert-dialog"] = new("razor", "<AlertDialog Title=\"...\" Description=\"...\" @bind-Open=\"isOpen\">\n    Content\n</AlertDialog>\n", new List<ExampleVariant> { }),
         ["angle-slider-range-input"] = new("razor", "<AngleSliderRangeInput Label=\"...\">\n    Content\n</AngleSliderRangeInput>\n", new List<ExampleVariant> { }),
         ["announcement-banner"] = new("html", "<div class=\"announcement-banner\" role=\"region\" aria-label=\"a banner highlighting important messages for all users\">AnnouncementBanner</div>\n", new List<ExampleVariant> { }),
         ["answer"] = new("razor", "<Answer>\n    Content\n</Answer>\n", new List<ExampleVariant> { }),

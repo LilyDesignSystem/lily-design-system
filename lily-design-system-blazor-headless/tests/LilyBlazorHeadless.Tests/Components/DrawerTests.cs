@@ -105,4 +105,14 @@ public class DrawerTests : TestContext
         Assert.Empty(cut.FindAll("dialog"));
         Assert.Single(_handle.Invocations, i => i.Identifier == "close");
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CloseOnBackdrop_is_off_unless_asked_for(bool asked)
+    {
+        Open(p => { if (asked) p.Add(x => x.CloseOnBackdrop, true); });
+        var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
+        Assert.Equal(asked, open.Arguments[4]);
+    }
 }

@@ -9,6 +9,7 @@ See `components/drawer/index.md` for canonical documentation.
 - `Label`: string (required) — accessible label set on `aria-label`
 - `Open`: bool (default false) — whether the panel is shown; two-way bindable with `@bind-Open`; Escape sets it to false
 - `Side`: "left" | "right" | "top" | "bottom" (default "left") — exposed as `data-side`
+- `CloseOnBackdrop`: bool (default false) — a click on the backdrop closes it; a text selection dragged out of it does not
 - `CssClass`: string — extra CSS classes appended to `drawer`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes

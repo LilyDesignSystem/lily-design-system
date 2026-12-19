@@ -12,7 +12,8 @@
 
     Parameters: Label (required), Open / OpenChanged (@bind-Open), Modal (default true), Dismissible (default true:
     when false, Escape and the native cancel request leave it open for a mandatory action; tasks.md P85-T19),
-    ChildContent, CssClass, AdditionalAttributes.
+    InitialFocus and ReturnFocus (where focus goes on opening and closing), CloseOnBackdrop (default false; tasks.md
+    P85-T16), ChildContent, CssClass, AdditionalAttributes.
 *@
 
 @if (Open)
@@ -26,11 +27,29 @@
     [Parameter] public bool Modal { get; set; } = true;
     /// <summary>When false, Escape and the native cancel request leave the dialog open (a mandatory action). Default true.</summary>
     [Parameter] public bool Dismissible { get; set; } = true;
+    /// <summary>
+    /// Where focus goes on opening, instead of the first focusable element: <c>InitialFocus="() => _cancel"</c>, with
+    /// <c>@ref="_cancel"</c> on an element inside. A function, because a reference has a value only once it is rendered.
+    /// </summary>
+    [Parameter] public Func<ElementReference?>? InitialFocus { get; set; }
+    /// <summary>Where focus goes on closing, instead of the element that opened it. Ignored once it has left the page.</summary>
+    [Parameter] public Func<ElementReference?>? ReturnFocus { get; set; }
+    /// <summary>
+    /// Whether a click on the backdrop closes it. Default false. The press must start on the backdrop too, so a text
+    /// selection dragged out of the dialog does not close it, and it never closes when <see cref="Dismissible"/> is false. Read when it opens.
+    /// </summary>
+    [Parameter] public bool CloseOnBackdrop { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     protected override bool IsModal => Modal;
+
+    protected override ElementReference? InitialFocusElement => Rendered(InitialFocus);
+
+    protected override ElementReference? ReturnFocusElement => Rendered(ReturnFocus);
+
+    protected override bool ClosesOnBackdrop => CloseOnBackdrop;
 
     private async Task OnKeyDown(KeyboardEventArgs e)
     {

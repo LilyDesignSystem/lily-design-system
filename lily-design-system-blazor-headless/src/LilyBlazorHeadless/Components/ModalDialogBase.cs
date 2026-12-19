@@ -28,6 +28,19 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
     /// <summary>Whether to open with <c>showModal()</c>. Default true.</summary>
     protected virtual bool IsModal => true;
 
+    /// <summary>The element to focus on opening, instead of the first focusable one; ignored outside the dialog.</summary>
+    protected virtual ElementReference? InitialFocusElement => null;
+
+    /// <summary>The element to focus on closing, instead of the opener; ignored once it has left the page.</summary>
+    protected virtual ElementReference? ReturnFocusElement => null;
+
+    /// <summary>Whether a click on the backdrop asks to close, as a native <c>cancel</c> event. Read when the dialog opens.</summary>
+    protected virtual bool ClosesOnBackdrop => false;
+
+    /// <summary>The element a parameter names now; null while it has not been rendered, when its reference has no id.</summary>
+    protected static ElementReference? Rendered(Func<ElementReference?>? find) =>
+        find?.Invoke() is { Id: not null } element ? element : null;
+
     private IJSObjectReference? _module;
     private IJSObjectReference? _handle;
 
@@ -36,7 +49,8 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
         if (Open && _handle is null)
         {
             _module ??= await JS.InvokeAsync<IJSObjectReference>("import", Drawer.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("open", DialogElement, IsModal);
+            _handle = await _module.InvokeAsync<IJSObjectReference>(
+                "open", DialogElement, IsModal, InitialFocusElement, ReturnFocusElement, ClosesOnBackdrop);
         }
         else if (!Open && _handle is not null)
         {
@@ -60,7 +74,9 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
         var handle = _handle;
         _handle = null;
         if (handle is null) return;
-        await handle.InvokeVoidAsync("close");
+        // Asked again: what the app wants focused may have changed while the dialog was open.
+        if (ReturnFocusElement is { } target) await handle.InvokeVoidAsync("close", target);
+        else await handle.InvokeVoidAsync("close");
         await handle.DisposeAsync();
     }
 

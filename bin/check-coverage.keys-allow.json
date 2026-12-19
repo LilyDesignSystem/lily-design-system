@@ -101,7 +101,6 @@
   "angular:tooltip": "tested elsewhere: Escape is in the Tooltip trigger test files and shared/tooltip-trigger.test.ts, not in this catalog's main tooltip test (P67-T1)",
   "angular:tree-nav": "contract: the arrow keys belong to its TreeList child (\"managed by TreeList\"); tree-nav handles none itself (P12-T5a)",
   "angular:week-input": "native: a native week input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
-  "blazor:alert-dialog": "native: showModal() makes the browser fire cancel on Escape and keep Tab inside, which jsdom and bUnit do not do; Escape and focus return are checked in a real browser by the Blazor example's e2e/dialog-modality.spec.ts (P12-T5a)",
   "blazor:angle-slider-range-input": "native: a native range input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "blazor:calendar-table-td": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "blazor:carousel": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",

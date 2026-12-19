@@ -115,4 +115,50 @@ public class DialogTests : TestContext
         var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
         Assert.Equal(false, open.Arguments[1]);
     }
+
+    // Focus targets (tasks.md P85-T16): a function, because a reference has a value only once it is rendered.
+    private ElementReference _cancel;
+
+    private RenderFragment CancelButton => builder =>
+    {
+        builder.OpenElement(0, "button");
+        builder.AddElementReferenceCapture(1, element => _cancel = element);
+        builder.CloseElement();
+    };
+
+    [Fact]
+    public void InitialFocus_and_ReturnFocus_go_to_the_module_once_rendered()
+    {
+        var cut = Render(p => p.Add(x => x.ChildContent, CancelButton)
+            .Add(x => x.InitialFocus, () => _cancel)
+            .Add(x => x.ReturnFocus, () => _cancel));
+        Assert.NotNull(_cancel.Id);
+        var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
+        Assert.Equal(_cancel, open.Arguments[2]);
+        Assert.Equal(_cancel, open.Arguments[3]);
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        var close = Assert.Single(JSInterop.Invocations, i => i.Identifier == "close");
+        Assert.Equal(_cancel, Assert.Single(close.Arguments));
+    }
+
+    [Fact]
+    public void A_focus_target_not_rendered_yet_is_left_out()
+    {
+        var cut = Render(p => p.Add(x => x.InitialFocus, () => default(ElementReference)).Add(x => x.ReturnFocus, () => null));
+        var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
+        Assert.Null(open.Arguments[2]);
+        Assert.Null(open.Arguments[3]);
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        Assert.Empty(Assert.Single(JSInterop.Invocations, i => i.Identifier == "close").Arguments);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CloseOnBackdrop_is_off_unless_asked_for(bool asked)
+    {
+        Render(p => { if (asked) p.Add(x => x.CloseOnBackdrop, true); });
+        var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
+        Assert.Equal(asked, open.Arguments[4]);
+    }
 }

@@ -132,11 +132,52 @@ function returnPoint(target) {
     return null;
 }
 
+// Closing by the backdrop (tasks.md P85-T16; the rule of shared/dialog-options.ts): a click on the backdrop reaches the
+// dialog itself, at a point outside its box. The press must start there too, so a text selection dragged out of the
+// dialog does not close it. It asks with a `cancel` event, the way Escape does, so the component decides.
+function attachBackdrop(dialog) {
+    let pressedOutside = false;
+    const outside = (event) => {
+        if (event.target !== dialog) return false;
+        const box = dialog.getBoundingClientRect();
+        return (
+            event.clientX < box.left ||
+            event.clientX > box.right ||
+            event.clientY < box.top ||
+            event.clientY > box.bottom
+        );
+    };
+    const onPress = (event) => {
+        pressedOutside = outside(event);
+    };
+    const onClick = (event) => {
+        if (pressedOutside && outside(event))
+            dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+        pressedOutside = false;
+    };
+    dialog.addEventListener("pointerdown", onPress);
+    dialog.addEventListener("click", onClick);
+    return () => {
+        dialog.removeEventListener("pointerdown", onPress);
+        dialog.removeEventListener("click", onClick);
+    };
+}
+
 // `modal` (default true) opens with showModal(); false, or a missing showModal, with the open attribute. Also used by
-// Dialog, AlertDialog, FileDialog and TimeoutDialog (tasks.md P14-T4).
-export function open(dialog, modal = true) {
+// Dialog, AlertDialog, FileDialog and TimeoutDialog (tasks.md P14-T4). `initialFocus` and `returnFocus` are the elements
+// to focus on opening and closing instead of the first focusable one and the opener; `backdrop` closes on a click outside.
+export function open(
+    dialog,
+    modal = true,
+    initialFocus = null,
+    returnFocus = null,
+    backdrop = false,
+) {
     const opener = document.activeElement;
-    returnPoints.set(dialog, () => opener);
+    let chosen = returnFocus;
+    const target = () => (chosen?.isConnected ? chosen : opener);
+    returnPoints.set(dialog, target);
+    const stopBackdrop = backdrop ? attachBackdrop(dialog) : null;
     dialog.addEventListener("keydown", guardEscape);
     const native = modal && typeof dialog.showModal === "function";
     if (!dialog.open) {
@@ -145,10 +186,13 @@ export function open(dialog, modal = true) {
     }
     if (modal) pushModal(dialog, native);
     // showModal() focuses the first focusable descendant itself; do the same otherwise, else the dialog.
-    if (!dialog.contains(document.activeElement))
+    if (initialFocus && dialog.contains(initialFocus)) initialFocus.focus();
+    else if (!dialog.contains(document.activeElement))
         (dialog.querySelector(FOCUSABLE) ?? dialog).focus();
     return {
-        close() {
+        close(nowReturnFocus = chosen) {
+            chosen = nowReturnFocus;
+            stopBackdrop?.();
             dialog.removeEventListener("keydown", guardEscape);
             // Only when focus is with this dialog (or lost to the page, as when Blazor has already removed it): when
             // another dialog is on top and holds focus, closing the one beneath must leave focus there (P85-T20).
@@ -159,8 +203,8 @@ export function open(dialog, modal = true) {
                 if (typeof dialog.close === "function") dialog.close();
                 else dialog.removeAttribute("open");
             }
-            const target = hadFocus ? returnPoint(opener) : null;
-            if (target && target !== document.body) target.focus();
+            const back = hadFocus ? returnPoint(target()) : null;
+            if (back && back !== document.body) back.focus();
         },
     };
 }

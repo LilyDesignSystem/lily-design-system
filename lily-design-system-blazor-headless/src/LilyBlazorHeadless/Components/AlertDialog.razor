@@ -10,18 +10,28 @@
     Opened with showModal() (ModalDialogBase, tasks.md P14-T4); the native cancel (Escape) and close events set Open
     false and raise OpenChanged. Ported from the Svelte reference on 2026-10-30; it was a stub with Label before.
 
-    Parameters: Title (required), Description, Open / OpenChanged (@bind-Open), ChildContent, CssClass,
-    AdditionalAttributes.
+    Parameters: Title (required), Description, HeadingLevel (1 to 6: the title is that heading, not a paragraph),
+    Dismissible (default true: when false, Escape leaves it open), InitialFocus and ReturnFocus (where focus goes on
+    opening and closing; tasks.md P85-T16), Open / OpenChanged (@bind-Open), ChildContent, CssClass, AdditionalAttributes.
 *@
 
 @if (Open)
 {
-    <dialog class="@($"alert-dialog {CssClass}".Trim())" role="alertdialog" aria-labelledby="@_titleId" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)" aria-modal="true" @ref="DialogElement" @oncancel="CloseAsync" @oncancel:preventDefault @onclose="CloseAsync" @attributes="AdditionalAttributes">
-        <div>
-            <p id="@_titleId"><strong>@Title</strong></p>
+    <dialog class="@($"alert-dialog {CssClass}".Trim())" role="alertdialog" aria-labelledby="@_titleId" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)" aria-modal="true" @ref="DialogElement" @onkeydown="OnKeyDown" @oncancel="OnCancel" @oncancel:preventDefault @onclose="CloseAsync" @attributes="AdditionalAttributes">
+        <div class="alert-dialog-content">
+            @switch (HeadingLevel)
+            {
+                case 1: <h1 class="alert-dialog-title" id="@_titleId">@Title</h1> break;
+                case 2: <h2 class="alert-dialog-title" id="@_titleId">@Title</h2> break;
+                case 3: <h3 class="alert-dialog-title" id="@_titleId">@Title</h3> break;
+                case 4: <h4 class="alert-dialog-title" id="@_titleId">@Title</h4> break;
+                case 5: <h5 class="alert-dialog-title" id="@_titleId">@Title</h5> break;
+                case 6: <h6 class="alert-dialog-title" id="@_titleId">@Title</h6> break;
+                default: <p class="alert-dialog-title" id="@_titleId"><strong>@Title</strong></p> break;
+            }
             @if (!string.IsNullOrEmpty(Description))
             {
-                <p id="@_descriptionId">@Description</p>
+                <p class="alert-dialog-description" id="@_descriptionId">@Description</p>
             }
             @ChildContent
         </div>
@@ -31,9 +41,34 @@
 @code {
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Description { get; set; }
+    /// <summary>Render the title as a heading of this level, 1 to 6, instead of a paragraph; its class and id are the same.</summary>
+    [Parameter] public int? HeadingLevel { get; set; }
+    /// <summary>When false, Escape leaves it open: for a decision that must be answered with one of its buttons. Default true.</summary>
+    [Parameter] public bool Dismissible { get; set; } = true;
+    /// <summary>
+    /// Where focus goes on opening, instead of the first focusable element: <c>InitialFocus="() => _cancel"</c>, with
+    /// <c>@ref="_cancel"</c> on an element inside. A function, because a reference has a value only once it is rendered.
+    /// </summary>
+    [Parameter] public Func<ElementReference?>? InitialFocus { get; set; }
+    /// <summary>Where focus goes on closing, instead of the element that opened it. Ignored once it has left the page.</summary>
+    [Parameter] public Func<ElementReference?>? ReturnFocus { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    protected override ElementReference? InitialFocusElement => Rendered(InitialFocus);
+
+    protected override ElementReference? ReturnFocusElement => Rendered(ReturnFocus);
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape" && Dismissible) await CloseAsync();
+    }
+
+    private async Task OnCancel()
+    {
+        if (Dismissible) await CloseAsync();
+    }
 
     private readonly string _titleId = $"alert-dialog-title-{Guid.NewGuid():N}";
     private readonly string _descriptionId = $"alert-dialog-description-{Guid.NewGuid():N}";

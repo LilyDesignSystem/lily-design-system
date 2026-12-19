@@ -11,6 +11,7 @@
             (@bind-Open). Escape sets it to false.
         Side — "left" | "right" | "top" | "bottom", default "left". Exposed as data-side
             for consumer positioning CSS.
+        CloseOnBackdrop — bool, default false. A click on the backdrop closes it; a selection dragged out of it does not.
         ChildContent, CssClass, AdditionalAttributes — as every component.
 
     Modal (tasks.md P18-T6): while Open it renders a native <dialog> with
@@ -31,12 +32,19 @@
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public string Side { get; set; } = "left";
+    /// <summary>
+    /// Whether a click on the backdrop closes it. Default false. The press must start on the backdrop too, so a text
+    /// selection dragged out of the dialog does not close it. Read when it opens.
+    /// </summary>
+    [Parameter] public bool CloseOnBackdrop { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     /// <summary>Module path, relative to the app base (static web asset of this library). Shared by Drawer, Sheet and SlideOutDrawer.</summary>
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Drawer.razor.js";
+
+    protected override bool ClosesOnBackdrop => CloseOnBackdrop;
 
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
