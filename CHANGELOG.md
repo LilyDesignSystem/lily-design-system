@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** in HTML, Nunjucks and Alpine.js too, a dialog or drawer can close on a backdrop click (off by default), a dialog can name the element focused on closing, and an alert dialog can refuse to close on Escape (tasks.md P85-T16).
 - **Added:** in Blazor too, a dialog can be told where focus goes on opening and on closing, a dialog or drawer can close on a backdrop click (off by default), and an alert dialog can have a real heading as its title and refuse to close on Escape (tasks.md P85-T16).
 - **Added:** in Vue, Solid, Angular and Web Components, as in Svelte and React, a dialog can be told where focus goes on opening and on closing, and a dialog or drawer can close on a backdrop click (off by default). An alert dialog can have a real heading as its title, and can refuse to close on Escape (tasks.md P85-T16).
 - **Added:** in HTML, Nunjucks, Alpine.js and Blazor, as in Svelte, the character counter can count what a person sees as one character, stay quiet below a threshold and use your own words (tasks.md P85-T31).

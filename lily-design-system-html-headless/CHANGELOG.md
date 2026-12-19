@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `data-close-on-backdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not. `data-return-focus="id"` names the element focused on closing, instead of the opener. `data-dismissible="false"` keeps an `alert-dialog` open on Escape (tasks.md P85-T16).
 - **Added:** `character-counter` can count what a person sees as one character, so an emoji is 1 (`data-unit="grapheme"`; the default still counts as a native `maxlength` does), stay quiet below `data-threshold`, and use your own words through `data-counter-template` and `data-over-template` (tasks.md P85-T31).
 - **Fixed (accessibility):** `editable` with no `aria-label` of its own, named by visible text instead, no longer gives its button a name ending in a comma ("Ward 4, ") after an edit (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).

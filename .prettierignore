@@ -41,6 +41,8 @@ lily-design-system-alpine-headless/middle-truncation.js
 lily-design-system-alpine-headless/clinical-format.js
 lily-design-system-alpine-headless/wheel-picker.js
 lily-design-system-alpine-headless/text-length.js
+lily-design-system-alpine-headless/dialog-options.js
+lily-design-system-alpine-headless/dialog-attributes.js
 lily-design-system-alpine-headless/overflow-navigation.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NavigationMenu.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Field.razor.js
@@ -142,6 +144,8 @@ lily-design-system-solid-headless-identifiers/index.ts
 shared/aria-baseline.json
 lily-design-system-nunjucks-headless/components/wheel-picker.js
 lily-design-system-nunjucks-headless/components/text-length.js
+lily-design-system-nunjucks-headless/components/dialog-options.js
+lily-design-system-nunjucks-headless/components/dialog-attributes.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/wheel-picker.js
 lily-design-system-nunjucks-headless/components/navigation-menu/overflow-navigation.js
 

@@ -571,6 +571,11 @@ const panels = () => [...document.querySelectorAll(".tab-panel")];`,
         tag: "dialog",
         keyboard: "Tab cycles focus inside, Escape closes",
         aria: 'native <dialog> opened with showModal(); aria-label names it; aria-modal="true"',
+        notes: [
+            "data-close-on-backdrop on the <dialog>: a click on the backdrop closes it; off by default (tasks.md P85-T16)",
+            'data-return-focus="id" on the <dialog>: the element focused on closing; autofocus on one inside: on opening',
+            'x-data="lilyDialog(false, false)": mandatory, so Escape and the backdrop leave it open',
+        ],
         markup: `<div x-data="lilyDialog(false)">
   <button class="dialog-trigger" x-bind="trigger">
     <!-- Consumer provides trigger content -->

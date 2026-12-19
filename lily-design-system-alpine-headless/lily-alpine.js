@@ -24,6 +24,7 @@ import { attach as attachSortableList } from "./sortable-list.js";
 import { attach as attachPageFeedback } from "./page-feedback.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { textLength } from "./text-length.js";
+import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
 // A form reset for a hidden form field the component renders (SwitchButton's and Combobox's, tasks.md P96-T45): a hidden
@@ -965,6 +966,12 @@ export default function lily(Alpine) {
         },
         dialog: {
             "x-ref": "dialog",
+            // data-close-on-backdrop and data-return-focus="id" (tasks.md P85-T16).
+            "x-init"() {
+                attachDialogAttributes(this.$el, () => {
+                    if (this.dismissible) this.open = false;
+                });
+            },
             "aria-modal": "true",
             // close() queues the close event: a dialog opened again before it arrives is open, and stays so (P85-T20).
             "@close"(event) {
@@ -1147,6 +1154,12 @@ export default function lily(Alpine) {
         },
         surface: {
             "x-ref": "surface",
+            // data-close-on-backdrop and data-return-focus="id" (tasks.md P85-T16).
+            "x-init"() {
+                attachDialogAttributes(this.$el, () => {
+                    this.open = false;
+                });
+            },
             "aria-modal": "true",
             ":data-open"() {
                 return String(this.open);

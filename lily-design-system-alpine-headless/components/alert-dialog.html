@@ -6,6 +6,8 @@
   CSS class: alert-dialog
   Keyboard: Tab cycles focus inside, Escape closes
   Accessibility: native <dialog> opened with showModal(); role="alertdialog"; aria-label names it; aria-modal="true"
+  data-return-focus="id" on the <dialog>: the element focused on closing; autofocus on one inside: on opening
+  x-data="lilyDialog(false, false)": mandatory, so Escape leaves it open
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

@@ -60,6 +60,10 @@ const modalSurface = (slug, extra, doc) => ({
     keyboard:
         "focus moves in on open; Tab stays inside (showModal()); Escape or the native cancel event closes and returns focus to the trigger",
     aria: `native <dialog> opened with showModal() (open-attribute fallback where it is missing); aria-label names it; aria-modal="true" (true: the page behind is inert); tabindex -1 so it can take focus; ${doc}`,
+    notes: [
+        "data-close-on-backdrop on the <dialog>: a click on the backdrop closes it; off by default (tasks.md P85-T16)",
+        'data-return-focus="id" on the <dialog>: the element focused on closing; autofocus on one inside: on opening',
+    ],
     markup: `<div x-data="lilyModalSurface(false)">
   <button class="${slug}-trigger" x-bind="trigger" aria-controls="${slug}-1"><!-- Consumer provides trigger label --></button>
   <dialog class="${slug}" id="${slug}-1" aria-label="" tabindex="-1"${extra} x-bind="surface">
@@ -133,6 +137,15 @@ const nativeDialog = (slug, role) => ({
     tag: "dialog",
     keyboard: "Tab cycles focus inside, Escape closes",
     aria: `native <dialog> opened with showModal()${role ? `; role="${role}"` : ""}; aria-label names it; aria-modal="true"`,
+    notes: [
+        ...(role === "alertdialog"
+            ? []
+            : [
+                  "data-close-on-backdrop on the <dialog>: a click on the backdrop closes it; off by default (tasks.md P85-T16)",
+              ]),
+        'data-return-focus="id" on the <dialog>: the element focused on closing; autofocus on one inside: on opening',
+        'x-data="lilyDialog(false, false)": mandatory, so Escape leaves it open',
+    ],
     markup: `<div x-data="lilyDialog(false)">
   <button class="${slug}-trigger" x-bind="trigger"><!-- Consumer provides trigger label --></button>
   <dialog class="${slug}"${role ? ` role="${role}"` : ""} aria-label="" x-bind="dialog">

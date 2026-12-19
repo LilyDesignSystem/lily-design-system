@@ -37,6 +37,7 @@ import {
     attachTour,
     attachWheelPicker,
 } from "./macro-keys.js";
+import { attachDialogAttributes } from "./dialog-attributes.js";
 import { setupOverflowNavigation } from "./navigation-menu/overflow-navigation.js";
 import { initTreeList } from "./tree-list/tree.js";
 
@@ -129,6 +130,10 @@ export function autoInit(doc = document) {
         ...all(".show-more", attachShowMore),
         ...all("button[data-disabled-focusable]", refuseWhileDisabled),
         ...all("dialog[data-dismissible='false']", keepOpen),
+        // Closing by the backdrop, and where focus goes on closing (tasks.md P85-T16).
+        ...all("dialog[data-close-on-backdrop], dialog[data-return-focus]", (el) =>
+            attachDialogAttributes(el, () => el.close()),
+        ),
         ...all("dialog[data-modal][open]", showModal),
         ...all(".navigation-menu[data-overflow='true']", (el) => {
             const overflow = setupOverflowNavigation(el);

@@ -4251,7 +4251,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Blazor done 2026-12-19: the same rules in `Drawer.razor.js`; `InitialFocus` and `ReturnFocus` are functions, because a
       reference has a value only once rendered; the backdrop asks with a `cancel` event, as Escape does
       (`tests/js/drawer-options.test.mjs` and bUnit; not yet run in a real browser).
-      Left: HTML, Nunjucks, Alpine.js, Swift and Kotlin.
+      HTML, Nunjucks and Alpine.js done 2026-12-19 with attributes (`shared/dialog-attributes.ts`): `data-close-on-backdrop`,
+      `data-return-focus`, `data-dismissible`, and the native `autofocus`; a title is the page's own heading. Checked with real
+      presses in Chrome (`dialog-options.test.js` in HTML). Left: Swift and Kotlin.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole

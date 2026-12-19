@@ -66,6 +66,8 @@
     "overflow-navigation.js",
     "wheel-picker.js",
     "text-length.js",
+    "dialog-options.js",
+    "dialog-attributes.js",
     "components/*.html",
     "index.md",
     "README.md"

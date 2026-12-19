@@ -1,6 +1,6 @@
 // What a dialog's caller may choose (tasks.md P85-T16): where focus goes on opening and on closing, and whether a click on
-// the backdrop closes it. Shared by the Vue, Solid, Angular and Web Components dialogs; Svelte's Dialog/modal.ts and React's
-// Dialog.tsx have the same rules.
+// the backdrop closes it. Shared by every web catalog but Svelte (Dialog/modal.ts), React (Dialog.tsx) and Blazor
+// (Drawer.razor.js), which have the same rules.
 
 /** An element to focus, or a function that finds one when it is needed. */
 export type FocusTarget = HTMLElement | null | undefined | (() => HTMLElement | null | undefined);

@@ -188,6 +188,19 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-headless/components/dialog-options.ts",
         "lily-design-system-angular-examples/src/app/components/dialog-options.ts",
         "lily-design-system-web-components-headless/lib/dialog-options.ts",
+        "lily-design-system-nunjucks-headless/components/dialog-options.js",
+        "lily-design-system-alpine-headless/dialog-options.js",
+        "lily-design-system-html-headless/components/dialog.html",
+        "lily-design-system-html-headless/components/alert-dialog.html",
+        "lily-design-system-html-headless/components/drawer.html",
+    ],
+    # The same choices written as attributes, for the dialogs that are markup; after the module it imports.
+    "dialog-attributes.ts": [
+        "lily-design-system-nunjucks-headless/components/dialog-attributes.js",
+        "lily-design-system-alpine-headless/dialog-attributes.js",
+        "lily-design-system-html-headless/components/dialog.html",
+        "lily-design-system-html-headless/components/alert-dialog.html",
+        "lily-design-system-html-headless/components/drawer.html",
     ],
     "text-length.ts": [
         "lily-design-system-svelte-headless/components/text-length.ts",

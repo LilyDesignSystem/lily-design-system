@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** with `widget-init.js`, `closeOnBackdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not; `returnFocus` names the element a `dialog` or `alertDialog` focuses on closing; and `alertDialog` takes `dismissible: false`, which keeps it open on Escape (tasks.md P85-T16).
 - **Fixed:** the scripts the docs tell you to import, such as `@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js`, could not be loaded by Node or by a bundler that follows `exports`: the package used a form of `exports` that Node removed in version 17.
 - **Added:** `characterCounter` can count what a person sees as one character, so an emoji is 1 (`unit: "grapheme"`; the default still counts as a native `maxlength` does), stay quiet below a `threshold`, and use your own words through `counterTemplate` and `overTemplate` (tasks.md P85-T31).
 - **Changed (accessibility):** visible text can name every input and group, as in Svelte. `labelledBy` and `inputId` (for a `<label for>`) name the control inside `autosuggest`, `cascader`, `combobox`, `editable`, `inputWithMask`, `mentionsInput`, `multiSelectWithExtras`, `passwordInputOrTextInputDiv`, `selectWithExtras`, `textAreaInputWithCharacterCounter` and `treeSelect`; `labelledBy` names `wheelPicker` and the eight groups such as `dateRange` and `tagInputDiv`, with their unnamed fields (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
