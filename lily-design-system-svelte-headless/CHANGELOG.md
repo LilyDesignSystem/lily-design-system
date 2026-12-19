@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** a `TextAreaInput` with `autoResize` keeps `rows` as its smallest height and its own width in every browser; CSS `field-sizing: content`, used before, ignored both. A `content-box` field is no longer taller than its text by its padding (tasks.md P87-T16).
 - **Fixed (accessibility):** `labelledBy` also names the suggestion list of `Autosuggest` and `Combobox`, and `aria-labelledby` on `TagInputDiv` or `PinInputDiv` also names the fields inside. They had no name when no `label` was given (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed (accessibility):** `Editable` named by `labelledBy` or `inputId`, without `label`, called its button "Ward 4, undefined". The button is now named by its value, then the visible label `labelledBy` points to (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed:** in `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. `ContextMenu` also skips disabled, hidden and inert items, closes on Tab and goes on from what opened it, finds an item by its first letter, and takes checkbox and radio items (tasks.md P87-T16).

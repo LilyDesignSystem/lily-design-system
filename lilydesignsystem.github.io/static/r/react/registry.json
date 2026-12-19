@@ -713,6 +713,20 @@
       ]
     },
     {
+      "name": "auto-resize-utils",
+      "type": "registry:lib",
+      "title": "auto-resize.ts",
+      "description": "Shared helper module auto-resize.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/auto-resize.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/auto-resize.ts"
+        }
+      ]
+    },
+    {
       "name": "autosuggest",
       "type": "registry:component",
       "title": "Autosuggest",
@@ -11335,6 +11349,7 @@
       "description": "A multi-line text input area.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/auto-resize-utils",
         "@lily/name-warning-utils"
       ],
       "categories": [

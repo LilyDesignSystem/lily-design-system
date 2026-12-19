@@ -66,14 +66,14 @@ function supported(node) {
     return typeof node.showPopover === "function" && typeof node.hidePopover === "function";
 }
 
-function sync(node, open) {
+function sync(node, open, source) {
     if (!supported(node)) {
         node.removeAttribute("popover");
         node.hidden = !open;
         return;
     }
     try {
-        if (open) node.showPopover();
+        if (open) node.showPopover(source ? { source } : undefined);
         else node.hidePopover();
     } catch {
         // Already in that state (older engines throw): nothing to do.
@@ -92,6 +92,8 @@ export function attach(node, dotnet, open, trigger, options) {
     // on the checked item or the first, ArrowUp on the last, and a pointer opening focuses the menu itself.
     const policy = Boolean(menu && options.openFocus);
     let openFocus = "first";
+    // "first": always the first item, though a later one is checked, for actions followed by choices (tasks.md P85-T8).
+    let initialFocus = options?.initialFocus;
     const focusOnOpen = () => {
         const list = ownItems(node);
         const target = !policy
@@ -100,7 +102,9 @@ export function attach(node, dotnet, open, trigger, options) {
               ? node
               : openFocus === "last"
                 ? list[list.length - 1]
-                : (list.find((item) => item.getAttribute("aria-checked") === "true") ?? list[0]);
+                : (initialFocus !== "first" &&
+                      list.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                  list[0];
         target?.focus();
         openFocus = "first";
     };
@@ -112,7 +116,8 @@ export function attach(node, dotnet, open, trigger, options) {
             event.preventDefault();
             openFocus = event.key === "ArrowDown" ? "first" : "last";
             if (isOpen()) return;
-            sync(node, true);
+            // The trigger as the source is the menu's anchor, as a click makes it, for CSS anchor positioning.
+            sync(node, true, trigger);
             // With the API the toggle event reports the opening and focuses; the fallback has no toggle event.
             if (!supported(node)) opened(true);
         }
@@ -175,6 +180,9 @@ export function attach(node, dotnet, open, trigger, options) {
             sync(node, value);
             // With the API the toggle event focuses the first item; the fallback has no toggle event.
             if (value && menu && !supported(node)) focusOnOpen();
+        },
+        setInitialFocus(value) {
+            initialFocus = value;
         },
         dispose() {
             stopReleaseWatch?.();

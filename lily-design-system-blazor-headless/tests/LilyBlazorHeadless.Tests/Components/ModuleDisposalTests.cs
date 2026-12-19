@@ -22,6 +22,7 @@ public class ModuleDisposalTests : TestContext
         ["Drawer"] = "calls open, not attach, and only when opened",
         ["Combobox"] = "attaches the Popover module and attachDotNet",
         ["Tooltip"] = "attaches its trigger module only with TriggerId",
+        ["TextAreaInput"] = "attaches only with AutoResize",
         ["NavigationMenu"] = "attaches only with overflow navigation",
     };
 

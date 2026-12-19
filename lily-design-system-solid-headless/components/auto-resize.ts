@@ -1,39 +1,32 @@
-// A text area that grows and shrinks with its text (tasks.md P87-T16): CSS `field-sizing: content` where the browser has it,
-// else the height fitted to the text, again on `refit()` and when the width changes. Shared by Vue, Solid, Angular and Web
-// Components; Svelte's and React's TextAreaInput have the same rules. Nothing runs until it is attached, or after `stop()`.
+// A text area that grows and shrinks with its text (tasks.md P87-T16): the height is fitted to the text, again on `refit()` and
+// when the width changes. Shared by every web catalog; the markup catalogs and Blazor use attachFieldAutoResize, which also
+// hears typing and a form reset. Nothing runs until it is attached, or after `stop()`.
+//
+// Not CSS `field-sizing: content`, which the first version used: Chromium, Firefox and WebKit then ignore `rows`, so an empty
+// five-row field was one line tall, and a field with no width of its own shrank to its text.
 
 export interface AutoResize {
-    /** Fit again, after the text changed by script or by typing. Nothing to do where the browser sizes the field. */
+    /** Fit again, after the text changed by script or by typing. */
     refit: () => void;
     /** Stop, and give the field its own height back. */
     stop: () => void;
-}
-
-function nativeFieldSizing(): boolean {
-    return (
-        typeof CSS !== "undefined" &&
-        typeof CSS.supports === "function" &&
-        CSS.supports("field-sizing", "content")
-    );
 }
 
 // Physical height, because scrollHeight is physical. `rows` stays the smallest height.
 function fit(node: HTMLTextAreaElement): void {
     node.style.height = "auto";
     const style = getComputedStyle(node);
-    const borders =
+    const sum = (...lengths: string[]): number =>
+        lengths.reduce((total, length) => total + (parseFloat(length) || 0), 0);
+    // scrollHeight holds the padding but not the borders; `height` holds both in a border-box and neither in a content-box.
+    const extra =
         style.boxSizing === "border-box"
-            ? // A computed border width is always a length, "0px" with no border.
-              parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
-            : 0;
-    node.style.height = `${node.scrollHeight + borders}px`;
+            ? sum(style.borderTopWidth, style.borderBottomWidth)
+            : -sum(style.paddingTop, style.paddingBottom);
+    node.style.height = `${node.scrollHeight + extra}px`;
 }
 
 export function attachAutoResize(node: HTMLTextAreaElement): AutoResize {
-    if (nativeFieldSizing()) {
-        node.style.setProperty("field-sizing", "content");
-        return { refit: () => {}, stop: () => node.style.removeProperty("field-sizing") };
-    }
     fit(node);
     // A narrower field wraps more lines: refit when the width changes (not the height, which fit() itself changes).
     let observer: ResizeObserver | undefined;
@@ -51,6 +44,31 @@ export function attachAutoResize(node: HTMLTextAreaElement): AutoResize {
         stop: () => {
             observer?.disconnect();
             node.style.removeProperty("height");
+        },
+    };
+}
+
+/**
+ * attachAutoResize for a field no framework watches: it refits on typing and after its form is reset. Text set by a script fires
+ * no event, so call `refit()` then, or dispatch `input` on the field.
+ */
+export function attachFieldAutoResize(node: HTMLTextAreaElement): AutoResize {
+    const { refit, stop } = attachAutoResize(node);
+    const form = node.form;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // The browser writes the fields back after the reset event.
+    const onReset = (): void => {
+        timer = setTimeout(refit, 0);
+    };
+    node.addEventListener("input", refit);
+    form?.addEventListener("reset", onReset);
+    return {
+        refit,
+        stop: () => {
+            clearTimeout(timer);
+            node.removeEventListener("input", refit);
+            form?.removeEventListener("reset", onReset);
+            stop();
         },
     };
 }

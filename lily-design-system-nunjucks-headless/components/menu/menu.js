@@ -101,8 +101,9 @@ function focusOnOpen(root) {
                 ? root
                 : where === "last"
                   ? items[items.length - 1]
-                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                    items[0]);
+                  : (root.dataset.initialFocus !== "first" &&
+                        items.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                    items[0];
         target?.focus();
         where = "first";
     };
@@ -116,7 +117,9 @@ function focusOnOpen(root) {
         else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             where = event.key === "ArrowDown" ? "first" : "last";
-            if (!open && typeof root.showPopover === "function") root.showPopover();
+            // The trigger as the source is the menu's anchor, as a click makes it, for CSS anchor positioning.
+            if (!open && typeof root.showPopover === "function")
+                root.showPopover({ source: trigger });
         }
     };
     root.addEventListener("toggle", onToggle);

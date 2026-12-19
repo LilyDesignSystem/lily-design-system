@@ -104,6 +104,18 @@ describe("DropdownMenu keyboard", function () {
         await expanded("true");
         expect(await active()).toBe("b");
     });
+    it('data-initial-focus="first" opens on the first item, not the checked one', async function () {
+        await load(
+            '<div id="a" role="menuitem" tabindex="-1">a</div><div id="b" role="menuitemradio" aria-checked="true" tabindex="-1">b</div>',
+        );
+        await browser.execute(() => {
+            document.querySelector(".dropdown-menu [role=menu]").dataset.initialFocus = "first";
+            document.querySelector(".dropdown-menu button").focus();
+        });
+        await browser.keys("ArrowDown");
+        await expanded("true");
+        expect(await active()).toBe("a");
+    });
     it("arrows wrap, Home and End jump", async function () {
         await load(ITEMS);
         await openMenu();

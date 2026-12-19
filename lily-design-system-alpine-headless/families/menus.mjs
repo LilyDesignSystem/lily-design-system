@@ -150,7 +150,11 @@ export default {
         tag: "div",
         keyboard: "Enter/Space/ArrowDown open, arrows move, Escape closes",
         aria: 'trigger: aria-haspopup="menu" + aria-expanded; popup: role="menu"; items: role="menuitem"',
-        notes: popoverNotes("popup"),
+        notes: [
+            ...popoverNotes("popup"),
+            '  First focus: data-initial-focus="first" on the popup opens it on its first item though a later one is checked, for',
+            "    actions followed by a group of choices (tasks.md P85-T8)",
+        ],
         markup: `<div class="dropdown-menu" x-data="lilyDropdownMenu(false)" x-bind="root">
   <button class="dropdown-menu-trigger" x-bind="trigger" aria-controls="dropdown-menu-1"${popoverTriggerAttributes("dropdown-menu-1")}><!-- Consumer provides trigger label --></button>
   <div class="dropdown-menu-popup" id="dropdown-menu-1" aria-label="" popover="auto" x-bind="menu">
@@ -185,6 +189,18 @@ export default {
         items()[1].click();
         await tick();
         expect(document.activeElement).toBe(trigger());
+    });
+
+    it('data-initial-focus="first" opens on the first item, not the checked one (tasks.md P85-T8)', async () => {
+        for (const [first, index] of [[false, 1], [true, 0]]) {
+            await mount("dropdown-menu");
+            items()[1].setAttribute("aria-checked", "true");
+            if (first) document.querySelector(".dropdown-menu-popup").dataset.initialFocus = "first";
+            trigger().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+            await tick();
+            await tick();
+            expect(document.activeElement).toBe(items()[index]);
+        }
     });
 
     it("focus an item's action moved elsewhere stays there", async () => {

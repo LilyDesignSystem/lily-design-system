@@ -26,6 +26,10 @@
     maxlength     number
     spellcheck    boolean
     wrap          string   "hard" | "soft".
+    autoResize    boolean  Grow and shrink with the text; rows stays the
+                           smallest height. Needs widget-init.js. After
+                           setting the text by script, dispatch an input
+                           event on the field (tasks.md P87-T16).
     classes       string   Consumer-provided extra CSS classes.
     attributes    object   Extra HTML attributes as key/value pairs.
 
@@ -53,6 +57,7 @@
   {%- if params.maxlength %} maxlength="{{ params.maxlength }}"{% endif %}
   {%- if params.wrap %} wrap="{{ params.wrap }}"{% endif %}
   {%- if params.spellcheck is defined %} spellcheck="{{ params.spellcheck }}"{% endif %}
+  {%- if params.autoResize %} data-auto-resize=""{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >{{ params.value | default('') }}</textarea>
 {%- endmacro -%}

@@ -76,6 +76,7 @@
     "components/text-length.js",
     "components/dialog-options.js",
     "components/dialog-attributes.js",
+    "components/auto-resize.js",
     "components/navigation-menu/overflow-navigation.js",
     "components/tab-bar/tab-bar.js",
     "components/contents-nav/spy.js",

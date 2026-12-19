@@ -36,7 +36,7 @@
 - `rows`: number (default: undefined) -- number of visible text rows (browser default if unset)
 - `required`: boolean (default: false) -- whether the text-area-input is required for form submission
 - `disabled`: boolean (default: false) -- whether the text-area-input is disabled
-- `autoResize`: boolean (default: false) -- grow and shrink with the text: CSS `field-sizing: content` where the browser has it, else a height fitted on each change and when the width changes (`rows` is the floor); sets `data-auto-resize`. Without `field-sizing`, a field that grew with pasted lines shrinks back to one row when they are deleted with Backspace (`browser-tests/text-area-auto-resize.browser.ts`, every engine; tasks.md P87-T16, P96-T26). Svelte first
+- `autoResize`: boolean (default: false) -- grow and shrink with the text: the height is fitted on each change and when the width changes, and `rows` is the floor (not CSS `field-sizing: content`, which ignores `rows` and shrinks an unsized field to its text, in all three engines); sets `data-auto-resize`. A field that grew with pasted lines shrinks back to one row when they are deleted with Backspace (`browser-tests/text-area-auto-resize.browser.ts`, every engine; tasks.md P87-T16, P96-T26). Svelte first
 - `...restProps`: unknown -- additional attributes spread onto the text-area-input element
 
 ## Acceptance Criteria

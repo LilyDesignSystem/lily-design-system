@@ -37,6 +37,7 @@ import {
     attachTour,
     attachWheelPicker,
 } from "./macro-keys.js";
+import { attachFieldAutoResize } from "./auto-resize.js";
 import { attachDialogAttributes } from "./dialog-attributes.js";
 import { setupOverflowNavigation } from "./navigation-menu/overflow-navigation.js";
 import { initTreeList } from "./tree-list/tree.js";
@@ -116,6 +117,7 @@ export function autoInit(doc = document) {
         ...all(".wheel-picker", attachWheelPicker),
         ...all(".character-counter[data-for]", attachCharacterCounter),
         ...all(".text-area-input-with-character-counter", attachCountedTextarea),
+        ...all(".text-area-input[data-auto-resize]", (el) => attachFieldAutoResize(el).stop),
         ...all(".horizontal-scroller", attachHorizontalScroller),
         ...all(".editable", attachEditable),
         ...all(".inline-edit-form", attachInlineEditForm),

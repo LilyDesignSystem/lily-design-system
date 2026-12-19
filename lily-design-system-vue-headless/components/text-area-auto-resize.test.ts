@@ -8,13 +8,10 @@ let text = 72;
 beforeEach(() => {
     text = 72;
     vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockImplementation(() => text);
-    // jsdom's CSS.supports says yes to field-sizing, so make it say no to take the script path.
-    vi.stubGlobal("CSS", { supports: () => false });
 });
 
 afterEach(() => {
     vi.restoreAllMocks();
-    vi.unstubAllGlobals();
 });
 
 const field = () => screen.getByRole("textbox") as HTMLTextAreaElement;

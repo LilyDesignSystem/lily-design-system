@@ -110,3 +110,26 @@ test("Escape with the Popover API closes the menu and focuses the trigger", () =
     assert.equal(document.activeElement, trigger);
     handle.dispose();
 });
+
+test("initialFocus first opens on the first item, not the checked one, and can change", () => {
+    const options = { menu: true, openFocus: true, initialFocus: "first" };
+    const { trigger, menu, handle } = setup(radios, options);
+    key(trigger, "ArrowDown");
+    assert.equal(document.activeElement.textContent, "English");
+    key(menu, "Escape");
+    handle.setInitialFocus("checked");
+    key(trigger, "ArrowDown");
+    assert.equal(document.activeElement.textContent, "Cymraeg");
+    handle.dispose();
+});
+
+test("with the Popover API, ArrowDown passes the trigger as the source, for anchor positioning", () => {
+    const { trigger, menu, handle } = setup(plain);
+    const calls = [];
+    menu.matches = () => false;
+    menu.showPopover = (shown) => calls.push(shown);
+    menu.hidePopover = () => {};
+    key(trigger, "ArrowDown");
+    assert.deepEqual(calls, [{ source: trigger }]);
+    handle.dispose();
+});

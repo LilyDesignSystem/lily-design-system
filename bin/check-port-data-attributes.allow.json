@@ -31,9 +31,5 @@
   "nunjucks:combobox:data-results": "A state the static markup does not show: the result count exists only once the consumer's script has filtered the options, and that script sets data-results on the combobox-status region",
   "nunjucks:currency-input:data-amount-invalid": "The markup-only ports render the input and do not read the typed text; the consumer's script reads it (readAmount in shared/amount-text.ts) and sets the attribute (tasks.md P54-T2).",
   "nunjucks:file-upload:data-drag-over": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
-  "nunjucks:file-upload:data-drop-zone": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
-  "alpine:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "blazor:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "html:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "nunjucks:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16"
+  "nunjucks:file-upload:data-drop-zone": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute"
 }

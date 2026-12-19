@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
-const html =
-    '<textarea\n  class="text-area-input"\n  aria-label="Example"\n>\n  <!-- Consumer provides content -->\n</textarea>';
+const html = '<textarea class="text-area-input" aria-label="Example"></textarea>';
 
 const meta = {
     title: "Headless/Text Area Input",

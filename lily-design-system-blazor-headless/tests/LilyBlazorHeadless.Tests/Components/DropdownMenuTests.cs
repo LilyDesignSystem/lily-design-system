@@ -92,4 +92,51 @@ public class DropdownMenuTests : TestContext
         Assert.Null(menu.GetAttribute("aria-label"));
         Assert.Equal(subject.Id, menu.GetAttribute("aria-labelledby"));
     }
+
+    // tasks.md P85-T8, P87-T16, as Svelte's.
+    [Fact]
+    public void MenuLabel_names_the_menu_apart_from_the_button()
+    {
+        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "Language: English").Add(x => x.MenuLabel, "Language"));
+        Assert.Equal("Language: English", cut.Find(".dropdown-menu-trigger").GetAttribute("aria-label"));
+        Assert.Equal("Language", cut.Find(".dropdown-menu-popup").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Part_attributes_reach_their_elements_and_the_component_keeps_its_own_aria()
+    {
+        var cut = RenderComponent<DropdownMenu>(p => p
+            .Add(x => x.Label, "More")
+            .Add(x => x.TriggerAttributes, new Dictionary<string, object> { ["class"] = "compact", ["data-size"] = "small", ["disabled"] = true, ["aria-expanded"] = "true" })
+            .Add(x => x.PopupAttributes, new Dictionary<string, object> { ["class"] = "below", ["style"] = "position-anchor: --more", ["role"] = "list" }));
+        var trigger = cut.Find("button");
+        Assert.Equal("dropdown-menu-trigger compact", trigger.GetAttribute("class"));
+        Assert.Equal("small", trigger.GetAttribute("data-size"));
+        Assert.True(trigger.HasAttribute("disabled"));
+        Assert.Equal("false", trigger.GetAttribute("aria-expanded"));
+        var menu = cut.Find(".dropdown-menu-popup");
+        Assert.Equal("dropdown-menu-popup below", menu.GetAttribute("class"));
+        Assert.Equal("position-anchor: --more", menu.GetAttribute("style"));
+        Assert.Equal("menu", menu.GetAttribute("role"));
+    }
+
+    [Fact]
+    public void Part_attributes_without_a_class_leave_the_hook_alone()
+    {
+        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.TriggerAttributes, new Dictionary<string, object> { ["data-size"] = "small" }));
+        Assert.Equal("dropdown-menu-trigger", cut.Find("button").GetAttribute("class"));
+    }
+
+    [Fact]
+    public void A_change_of_InitialFocus_reaches_the_script()
+    {
+        JSInterop.Mode = JSRuntimeMode.Strict;
+        var module = JSInterop.SetupModule(Popover.ModulePath);
+        var handle = module.SetupModule("attach", _ => true);
+        handle.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "More"));
+        handle.VerifyNotInvoke("setInitialFocus");
+        cut.SetParametersAndRender(p => p.Add(x => x.InitialFocus, "first"));
+        Assert.Equal("first", handle.VerifyInvoke("setInitialFocus").Arguments[0]);
+    }
 }

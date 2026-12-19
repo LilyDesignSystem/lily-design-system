@@ -62,6 +62,10 @@ Enter/Space/ArrowDown open, arrows move, Escape closes
 
 trigger: aria-haspopup="menu" + aria-expanded; popup: role="menu"; items: role="menuitem"
 
+## First focus
+
+`data-initial-focus="first"` on the popup opens it on its first item though a later one is checked, for actions followed by a group of choices (tasks.md P85-T8).
+
 ## Popover API
 
 the popup is popover="auto" and the trigger names it with command="toggle-popover" commandfor (and popovertarget), so it opens, and closes on Escape and on a click outside, even before Alpine starts

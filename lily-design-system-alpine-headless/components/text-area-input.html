@@ -4,14 +4,15 @@
   Description: a multi-line text input area
   HTML tag: <textarea>
   CSS class: text-area-input
-  Keyboard: native <textarea> behaviour only; no script is shipped
+  Keyboard: native <textarea> behaviour only
   Accessibility: aria-label for accessible name
+    Auto-resize: add x-lily-auto-resize and the field grows and shrinks with its text, rows staying its smallest height.
+      With x-model write the name it binds,
+      x-lily-auto-resize="text", so it also refits when a script changes the text (tasks.md P87-T16)
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
 <textarea
   class="text-area-input"
   aria-label="Example"
->
-  <!-- Consumer provides content -->
-</textarea>
+></textarea>

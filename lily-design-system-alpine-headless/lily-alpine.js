@@ -24,6 +24,7 @@ import { attach as attachSortableList } from "./sortable-list.js";
 import { attach as attachPageFeedback } from "./page-feedback.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { textLength } from "./text-length.js";
+import { attachFieldAutoResize } from "./auto-resize.js";
 import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
@@ -395,6 +396,20 @@ export default function lily(Alpine) {
     Alpine.directive("lily-grid", (el, _, { cleanup }) => {
         cleanup(attachGrid(el));
     });
+
+    // A text area that grows and shrinks with its text: x-lily-auto-resize, or x-lily-auto-resize="text" with the name its x-model
+    // binds, so it also refits when a script changes the text, which fires no event (tasks.md P87-T16).
+    Alpine.directive(
+        "lily-auto-resize",
+        (el, { expression }, { cleanup, effect, evaluateLater }) => {
+            el.setAttribute("data-auto-resize", "");
+            const resizer = attachFieldAutoResize(el);
+            cleanup(resizer.stop);
+            if (!expression) return;
+            const read = evaluateLater(expression);
+            effect(() => read(() => Alpine.nextTick(resizer.refit)));
+        },
+    );
 
     Alpine.directive("lily-toolbar", (el, { expression }, { cleanup }) => {
         cleanup(attachToolbar(el, expression ? { dismiss: expression } : {}));
@@ -1375,8 +1390,10 @@ export default function lily(Alpine) {
                     ? this.$refs.menu
                     : this.openFocus === "last"
                       ? items[items.length - 1]
-                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                        items[0]);
+                      : // data-initial-focus="first" on the popup: always the first item (tasks.md P85-T8).
+                        (this.$refs.menu.dataset.initialFocus !== "first" &&
+                            items.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                        items[0];
             target?.focus();
             this.openFocus = "first";
         },
@@ -1411,6 +1428,9 @@ export default function lily(Alpine) {
                 else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                     event.preventDefault();
                     this.openFocus = event.key === "ArrowDown" ? "first" : "last";
+                    // The trigger as the source is the popup's anchor, as a click makes it, for CSS anchor positioning.
+                    if (!this.open && this.native())
+                        this.$refs.menu.showPopover({ source: this.$refs.trigger });
                     this.open = true;
                 }
             },

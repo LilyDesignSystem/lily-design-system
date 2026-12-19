@@ -38,4 +38,64 @@ public class TextAreaInputTests : TestContext
         var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("textarea.text-area-input").GetAttribute("aria-label"));
     }
+
+    // AutoResize (tasks.md P87-T16); the measuring is tested in shared/auto-resize.test.ts.
+    [Fact]
+    public void Without_AutoResize_renders_no_attribute_and_loads_no_script()
+    {
+        var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.Value, "a"));
+        Assert.False(cut.Find("textarea").HasAttribute("data-auto-resize"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void AutoResize_attaches_refits_on_a_new_value_and_stops_when_turned_off()
+    {
+        var module = JSInterop.SetupModule(TextAreaInput.ModulePath);
+        var resizer = module.SetupModule("attachFieldAutoResize", _ => true);
+        resizer.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.Value, "a").Add(x => x.AutoResize, true));
+        Assert.True(cut.Find("textarea").HasAttribute("data-auto-resize"));
+        module.VerifyInvoke("attachFieldAutoResize");
+        resizer.VerifyNotInvoke("refit");
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, "b"));
+        resizer.VerifyInvoke("refit");
+        cut.SetParametersAndRender(p => p.Add(x => x.AutoResize, false));
+        resizer.VerifyInvoke("stop");
+        Assert.False(cut.Find("textarea").HasAttribute("data-auto-resize"));
+    }
+
+    [Fact]
+    public async Task Disposing_stops_it()
+    {
+        var module = JSInterop.SetupModule(TextAreaInput.ModulePath);
+        var resizer = module.SetupModule("attachFieldAutoResize", _ => true);
+        resizer.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.AutoResize, true));
+        await cut.Instance.DisposeAsync();
+        resizer.VerifyInvoke("stop");
+    }
+
+    [Fact]
+    public async Task A_disconnected_circuit_during_disposal_is_not_an_error()
+    {
+        var module = JSInterop.SetupModule(TextAreaInput.ModulePath);
+        var resizer = module.SetupModule("attachFieldAutoResize", _ => true);
+        resizer.SetupVoid("stop").SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.AutoResize, true));
+        await cut.Instance.DisposeAsync();
+        resizer.VerifyInvoke("stop");
+    }
+
+    [Fact]
+    public void AutoResize_can_be_turned_on_again_with_the_module_already_loaded()
+    {
+        var module = JSInterop.SetupModule(TextAreaInput.ModulePath);
+        module.SetupModule("attachFieldAutoResize", _ => true).Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<TextAreaInput>(p => p.Add(x => x.AutoResize, true));
+        cut.SetParametersAndRender(p => p.Add(x => x.AutoResize, false));
+        cut.SetParametersAndRender(p => p.Add(x => x.AutoResize, true));
+        module.VerifyInvoke("attachFieldAutoResize", 2);
+        JSInterop.VerifyInvoke("import", 1);
+    }
 }

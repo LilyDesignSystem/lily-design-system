@@ -7,8 +7,7 @@
 //   value — initial text; also a live `value` property.
 //   rows — number of visible text rows (browser default if unset).
 //   required, disabled — presence-based booleans.
-//   auto-resize — presence-based: grow and shrink with the text: CSS field-sizing: content where the browser has it, else
-//     the height is fitted to the text. Sets data-auto-resize. Nothing runs while it is off (tasks.md P87-T16).
+//   auto-resize — presence-based: grow and shrink with the text; rows stays the smallest height. Sets data-auto-resize. Nothing runs while it is off (tasks.md P87-T16).
 //   ...rest — spread onto the <textarea>.
 //
 // Keyboard: standard native textarea editing; Enter inserts a new line

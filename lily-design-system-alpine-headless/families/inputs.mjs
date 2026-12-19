@@ -93,6 +93,40 @@ export default {
   });`,
     },
 
+    "text-area-input": {
+        tag: "textarea",
+        keyboard: "native <textarea> behaviour only",
+        aria: "aria-label for accessible name",
+        notes: [
+            "  Auto-resize: add x-lily-auto-resize and the field grows and shrinks with its text, rows staying its smallest height.",
+            "    With x-model write the name it binds,",
+            '    x-lily-auto-resize="text", so it also refits when a script changes the text (tasks.md P87-T16)',
+        ],
+        markup: `<textarea class="text-area-input" aria-label="Example"></textarea>`,
+        sel: "textarea.text-area-input",
+        extra: withSnippet(),
+        test: `
+  it("x-lily-auto-resize fits the height to the text, on typing and when the bound text changes; without it nothing is set", async () => {
+    await mount("text-area-input");
+    expect(el().hasAttribute("data-auto-resize")).toBe(false);
+    expect(el().style.height).toBe("");
+    let height = 72;
+    const spy = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockImplementation(() => height);
+    await mount("text-area-input", '<div x-data="{ text: 1 }"><textarea class="text-area-input" aria-label="Notes" x-model="text" x-lily-auto-resize="text"></textarea><button @click="text = 2">Set</button></div>');
+    expect(el().getAttribute("data-auto-resize")).toBe("");
+    expect(el().style.height).toBe("72px");
+    height = 24;
+    await type(el(), "");
+    expect(el().style.height).toBe("24px");
+    height = 48;
+    document.querySelector("button").click(); await tick();
+    expect(el().style.height).toBe("48px");
+    await mount("text-area-input", '<textarea class="text-area-input" aria-label="Notes" x-lily-auto-resize></textarea>');
+    expect(el().style.height).toBe("48px");
+    spy.mockRestore();
+  });`,
+    },
+
     "text-area-input-with-character-counter": {
         tag: "div",
         keyboard: "native textarea keys; the counter updates as you type",

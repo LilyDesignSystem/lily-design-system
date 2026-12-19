@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `textAreaInput` takes `autoResize` (with `widget-init.js`): the field grows and shrinks with its text, never below `rows`. `dropdownMenu` takes `initialFocus: "first"`: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).
 - **Added:** with `widget-init.js`, `closeOnBackdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not; `returnFocus` names the element a `dialog` or `alertDialog` focuses on closing; and `alertDialog` takes `dismissible: false`, which keeps it open on Escape (tasks.md P85-T16).
 - **Fixed:** the scripts the docs tell you to import, such as `@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js`, could not be loaded by Node or by a bundler that follows `exports`: the package used a form of `exports` that Node removed in version 17.
 - **Added:** `characterCounter` can count what a person sees as one character, so an emoji is 1 (`unit: "grapheme"`; the default still counts as a native `maxlength` does), stay quiet below a `threshold`, and use your own words through `counterTemplate` and `overTemplate` (tasks.md P85-T31).

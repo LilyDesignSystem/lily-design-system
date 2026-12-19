@@ -105,7 +105,7 @@
   ],
   "counts": {
     "candidates": 40,
-    "keyboard": 40,
+    "keyboard": 39,
     "e2e": 40,
     "screenReader": 0,
     "core": 0,
@@ -117,7 +117,7 @@
       "html": 40,
       "web-components": 40,
       "nunjucks": 40,
-      "blazor": 40
+      "blazor": 39
     },
     "matrixRows": 40,
     "matrixCellsFilled": 0,
@@ -1825,8 +1825,8 @@
       "group": "form family",
       "helper": false,
       "keyboard": {
-        "met": true,
-        "metCount": 8,
+        "met": false,
+        "metCount": 7,
         "keyboardContract": "keys",
         "libraries": {
           "svelte": {
@@ -1900,12 +1900,12 @@
             "ariaAssertion": "lily-design-system-nunjucks-headless/components/text-area-input/keyboard.test.js"
           },
           "blazor": {
-            "status": "met",
-            "met": true,
+            "status": "no key event",
+            "met": false,
             "testFiles": [
               "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs"
             ],
-            "keyEvent": "not sendable (no key handler in the component, and the test runner runs no browser)",
+            "keyEvent": null,
             "ariaAssertion": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs"
           }
         }

@@ -202,8 +202,7 @@ test("search input in a modal dialog: Escape clears the search first, then close
 });
 
 // TextAreaInput's autoResize, as the Svelte catalog's text-area-auto-resize.browser.ts: it grows with the lines typed,
-// shrinks back to one row when they are deleted, and grows again when the field gets narrower. Each engine takes the
-// path it has: CSS field-sizing, or the script fallback.
+// shrinks back to one row when they are deleted, and grows again when the field gets narrower.
 function AutoResizePage() {
     const [value, setValue] = useState("");
     return (
@@ -261,12 +260,23 @@ test(
     growsAndShrinks,
 );
 
-test("text area autoResize: the script fallback does the same where field-sizing is missing", async () => {
-    const real = globalThis.CSS;
-    vi.stubGlobal("CSS", {
-        supports: (property: string, value?: string) =>
-            property === "field-sizing" ? false : real.supports(property, value as string),
-    });
-    await growsAndShrinks();
-    expect($("textarea").style.height).toMatch(/px$/);
+test("text area autoResize: rows stays the smallest height, and the width is left alone", () => {
+    const size = (autoResize: boolean, value: string) => {
+        show(() => (
+            <TextAreaInput
+                label="Details"
+                rows={5}
+                autoResize={autoResize}
+                value={value}
+            />
+        ));
+        // show() adds each page after the last.
+        const { offsetWidth, offsetHeight } = [...document.querySelectorAll("textarea")].at(-1)!;
+        return { offsetWidth, offsetHeight };
+    };
+    const plain = size(false, "");
+    expect(size(true, "one line")).toEqual(plain);
+    const grown = size(true, Array(12).fill("line").join("\n"));
+    expect(grown.offsetHeight).toBeGreaterThan(plain.offsetHeight + 40);
+    expect(grown.offsetWidth).toBe(plain.offsetWidth);
 });

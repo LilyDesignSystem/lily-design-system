@@ -6,6 +6,8 @@
   CSS class: dropdown-menu
   Keyboard: Enter/Space/ArrowDown on the button open the menu on its checked item or its first, ArrowUp on its last, and a click focuses the menu itself (tasks.md P85-T8, APG menu button); in the menu ArrowDown/ArrowUp move (wrapping), Home/End jump, Enter/Space activate the focused item, Escape or choosing an item closes and returns focus to the button, Tab closes it and goes on from the button, a letter moves to the next item that starts with it, and disabled or hidden items are skipped
   Accessibility: button: aria-haspopup="true", aria-expanded, aria-controls, aria-label; panel: role="menu", aria-label; items are role="menuitem" tabindex="-1"
+  First focus: data-initial-focus="first" on the menu opens it on its first item though a later one is checked, for actions
+    followed by a group of choices (tasks.md P85-T8)
   Subject: when the menu acts on a record, name it first with a non-interactive part,
     <div class="dropdown-menu-subject" id="…-subject" role="none">Ada Lovelace, blood pressure 3 Nov</div>,
     and give the menu aria-labelledby="…-subject" instead of aria-label (spec/lessons/zoblocks).
@@ -358,7 +360,10 @@ function attach(
               : openFocus === "last"
                 ? list[list.length - 1]
                 : list.filter(function (item) {
-                    return item.getAttribute("aria-checked") === "true";
+                    return (
+                      menu.getAttribute("data-initial-focus") !== "first" &&
+                      item.getAttribute("aria-checked") === "true"
+                    );
                   })[0] || list[0];
           if (target) target.focus();
           openFocus = "first";
@@ -379,7 +384,8 @@ function attach(
           e.preventDefault();
           openFocus = e.key === "ArrowDown" ? "first" : "last";
           if (native) {
-            if (!menu.matches(":popover-open")) menu.showPopover();
+            // The button as the source is the menu's anchor, as a click makes it, for CSS anchor positioning.
+            if (!menu.matches(":popover-open")) menu.showPopover({ source: button });
           } else if (menu.hidden) {
             menu.hidden = false;
             opened(true);

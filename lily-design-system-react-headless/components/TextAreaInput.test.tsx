@@ -69,12 +69,10 @@ describe("TextAreaInput autoResize (tasks.md P96-T53, as in the Svelte catalog)"
         expect(field.style.height).toBe("");
     });
 
-    test("without field-sizing it fits the height to the text, and refits as the value changes", () => {
+    test("it fits the height to the text, and refits as the value changes", () => {
         const height = vi
             .spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get")
             .mockReturnValue(72);
-        // jsdom's CSS.supports says yes to field-sizing, so make it say no to take the script path.
-        vi.stubGlobal("CSS", { supports: () => false });
         try {
             const { rerender } = render(
                 <Subject
@@ -104,29 +102,10 @@ describe("TextAreaInput autoResize (tasks.md P96-T53, as in the Svelte catalog)"
             expect(field.style.height).toBe("");
         } finally {
             height.mockRestore();
-            vi.unstubAllGlobals();
         }
     });
 
-    test("with field-sizing it uses it and fits nothing by script", () => {
-        vi.stubGlobal("CSS", { supports: (property: string) => property === "field-sizing" });
-        try {
-            render(
-                <Subject
-                    label="C"
-                    value="one"
-                    autoResize
-                />,
-            );
-            const field = screen.getByRole("textbox") as HTMLTextAreaElement;
-            expect(field.style.getPropertyValue("field-sizing")).toBe("content");
-            expect(field.style.height).toBe("");
-        } finally {
-            vi.unstubAllGlobals();
-        }
-    });
-
-    test("without field-sizing it refits when the width changes, not when only the height does", () => {
+    test("it refits when the width changes, not when only the height does", () => {
         const height = vi
             .spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get")
             .mockReturnValue(40);
@@ -136,7 +115,6 @@ describe("TextAreaInput autoResize (tasks.md P96-T53, as in the Svelte catalog)"
             .mockImplementation(() => width);
         let notify: () => void = () => {};
         const disconnect = vi.fn();
-        vi.stubGlobal("CSS", { supports: () => false });
         vi.stubGlobal(
             "ResizeObserver",
             class {

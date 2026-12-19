@@ -5,7 +5,8 @@
   CSS class: dropdown-menu
 
   Params: label (required; no default), subjectLabel (whose record or what the menu acts on: a non-interactive first part,
-    .dropdown-menu-subject, that names the menu by aria-labelledby), open (default false), id (default "dropdown-menu"), classes, attributes.
+    .dropdown-menu-subject, that names the menu by aria-labelledby), open (default false), initialFocus ("first": menu.js
+    opens it on its first item though a later one is checked, for actions followed by choices; tasks.md P85-T8), id (default "dropdown-menu"), classes, attributes.
   Caller provides content.
 
   No script (tasks.md P18-T11): the menu is popover="auto", so the consumer's trigger button opens it with
@@ -32,6 +33,7 @@
   tabindex="-1"
   {%- if p.subjectLabel %} aria-labelledby="{{ p.id | default('dropdown-menu') }}-subject"{% elif p.label %} aria-label="{{ p.label }}"{% endif %}
   id="{{ p.id | default('dropdown-menu') }}"
+  {%- if p.initialFocus == "first" %} data-initial-focus="first"{% endif %}
   {%- if not p.open %} popover="auto"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

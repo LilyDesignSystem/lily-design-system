@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed:** in Svelte and React, a text area that grows with its text keeps its `rows` and its width; before, an empty five-row field was one line tall. Blazor, HTML, Nunjucks and Alpine.js now have the option too, and the dropdown menu's first-focus choice (tasks.md P85-T17, P87-T16).
 - **Added:** in Vue, Solid, Angular and Web Components, as in Svelte and React, a dropdown menu can have its own name, choose its first focus and take attributes for its button and popup (tasks.md P85-T8, P87-T16).
 - **Added:** in Vue, Solid, Angular and Web Components, as in Svelte and React, a text area can grow and shrink with its text (tasks.md P87-T16).
 - **Added:** in HTML, Nunjucks and Alpine.js too, a dialog or drawer can close on a backdrop click (off by default), a dialog can name the element focused on closing, and an alert dialog can refuse to close on Escape (tasks.md P85-T16).

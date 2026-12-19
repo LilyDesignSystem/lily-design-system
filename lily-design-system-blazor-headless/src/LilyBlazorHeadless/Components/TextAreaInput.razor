@@ -1,15 +1,75 @@
 @namespace LilyBlazorHeadless.Components
 @inherits ValueInputBase
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @*
     TextAreaInput component
     a multi-line text input area
+
+    AutoResize, off by default: grow and shrink with the text, through TextAreaInput.razor.js. Sets data-auto-resize; rows stays the smallest height (tasks.md P87-T16).
 *@
 
-<textarea class="@($"text-area-input {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" @attributes="AdditionalAttributes"></textarea>
+<textarea class="@($"text-area-input {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" data-auto-resize="@(AutoResize ? "" : null)" @ref="_field" @attributes="AdditionalAttributes"></textarea>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>Grow and shrink with the text. Off by default (tasks.md P87-T16).</summary>
+    [Parameter] public bool AutoResize { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>The module AutoResize loads.</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/TextAreaInput.razor.js";
+
+    private ElementReference _field;
+    private IJSObjectReference? _module;
+    private Task<IJSObjectReference>? _resizer;
+    private string? _fitted;
+
+    // The task is kept, not its result, so a change that comes while the module loads waits for it.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!AutoResize)
+        {
+            await StopAsync();
+        }
+        else if (_resizer is null)
+        {
+            _fitted = Value;
+            _resizer = AttachAsync();
+            await _resizer;
+        }
+        else if (_fitted != Value)
+        {
+            _fitted = Value;
+            await (await _resizer).InvokeVoidAsync("refit");
+        }
+    }
+
+    private async Task<IJSObjectReference> AttachAsync()
+    {
+        _module ??= await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        return await _module.InvokeAsync<IJSObjectReference>("attachFieldAutoResize", _field);
+    }
+
+    private async Task StopAsync()
+    {
+        if (_resizer is null) return;
+        var resizer = await _resizer;
+        _resizer = null;
+        await resizer.InvokeVoidAsync("stop");
+        await resizer.DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await StopAsync();
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
 }

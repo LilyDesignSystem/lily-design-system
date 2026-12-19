@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `x-lily-auto-resize` on a `text-area-input`: the field grows and shrinks with its text, never below `rows`. `data-initial-focus="first"` on a `dropdown-menu`'s popup: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).
 - **Added:** `data-close-on-backdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not. `data-return-focus="id"` names the element focused on closing, instead of the opener (tasks.md P85-T16).
 - **Added:** `lilyCharacterCounter` can count what a person sees as one character, so an emoji is 1 (`unit: "grapheme"`; the default still counts as a native `maxlength` does), stay quiet below a `threshold`, and use your own words through `format`, all in a new fourth argument; `textLength` and `measureText` are at `@lilydesignsystem/alpine-headless/text-length` for your validators (tasks.md P85-T31).
 - **Fixed (accessibility):** `editable` with no `aria-label` of its own, named by visible text instead, no longer gives its button a name ending in a comma ("Ward 4, ") (WCAG 4.1.2; tasks.md P85-T24).

@@ -16,12 +16,12 @@ A candidate enters Core only when all three hold:
 
 | Criterion | Candidates meeting it |
 | --- | --- |
-| (a) keyboard and ARIA-state tests, all eight libraries | 40 of 40 |
+| (a) keyboard and ARIA-state tests, all eight libraries | 39 of 40 |
 | (b) e2e configured for Chromium, Firefox and WebKit | 40 of 40 |
 | (c) screen-reader row filled, six combinations | 0 of 40 |
 | All three (Core) | 0 of 40 |
 
-Per library, candidates meeting (a): Svelte 40, React 40, Vue 40, Angular 40, HTML 40, Web Components 40, Nunjucks 40, Blazor 40.
+Per library, candidates meeting (a): Svelte 40, React 40, Vue 40, Angular 40, HTML 40, Web Components 40, Nunjucks 40, Blazor 39.
 
 Browsers any e2e app is configured to run: Chromium, Firefox, WebKit. Screen-reader matrix cells with any result: 0 of 222. Candidates with a matrix row: 40 of 40.
 
@@ -41,7 +41,7 @@ Browsers any e2e app is configured to run: Chromium, Firefox, WebKit. Screen-rea
 | [email-input](#email-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 26) | no |
 | [password-input](#password-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 27) | no |
 | [number-input](#number-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 28) | no |
-| [text-area-input](#text-area-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 29) | no |
+| [text-area-input](#text-area-input) | form family | 7 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 29) | no |
 | [date-input](#date-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 15) | no |
 | [select](#select) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 13) | no |
 | [checkbox-input](#checkbox-input) | form family | 8 of 8 | Chromium, Firefox, WebKit | 0 of 6 (row 14) | no |
@@ -378,7 +378,7 @@ Catalog component; keyboard contract: none declared in AGENTS.md.
 
 Catalog component; keyboard contract: keys named.
 
-- (a) met, 8 of 8 libraries:
+- (a) not met, 7 of 8 libraries:
   - Svelte: met. [lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts](../lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts), [lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.test.ts](../lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.test.ts)
   - React: met. [lily-design-system-react-headless/components/TextAreaInput.keyboard.test.tsx](../lily-design-system-react-headless/components/TextAreaInput.keyboard.test.tsx), [lily-design-system-react-headless/components/TextAreaInput.test.tsx](../lily-design-system-react-headless/components/TextAreaInput.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/TextAreaInput.keyboard.test.ts](../lily-design-system-vue-headless/components/TextAreaInput.keyboard.test.ts), [lily-design-system-vue-headless/components/TextAreaInput.test.ts](../lily-design-system-vue-headless/components/TextAreaInput.test.ts)
@@ -386,7 +386,7 @@ Catalog component; keyboard contract: keys named.
   - HTML: met. [lily-design-system-html-headless/components/text-area-input.keyboard.test.js](../lily-design-system-html-headless/components/text-area-input.keyboard.test.js), [lily-design-system-html-headless/components/text-area-input.test.js](../lily-design-system-html-headless/components/text-area-input.test.js)
   - Web Components: met. [lily-design-system-web-components-headless/components/text-area-input.keyboard.test.ts](../lily-design-system-web-components-headless/components/text-area-input.keyboard.test.ts), [lily-design-system-web-components-headless/components/text-area-input.test.ts](../lily-design-system-web-components-headless/components/text-area-input.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/text-area-input/keyboard.test.js](../lily-design-system-nunjucks-headless/components/text-area-input/keyboard.test.js), [lily-design-system-nunjucks-headless/components/text-area-input/macro.test.js](../lily-design-system-nunjucks-headless/components/text-area-input/macro.test.js)
-  - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs)
+  - Blazor: no key event. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TextAreaInputTests.cs)
 - (b) met; browsers: Chromium, Firefox, WebKit; 8 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/text-area-input.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/text-area-input.spec.ts) (Chromium)
   - [lily-design-system-react-next-examples/e2e/components/text-area-input.spec.ts](../lily-design-system-react-next-examples/e2e/components/text-area-input.spec.ts) (Chromium)

@@ -13,9 +13,8 @@
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
 //   disabled — boolean, default false. Whether the text-area-input is disabled.
-//   autoResize — boolean, default false. Grow and shrink with the text: CSS field-sizing: content where the browser has
-//     it, else the height is fitted to the text on each change and when the width changes; rows stays the smallest
-//     height in the fallback. Sets data-auto-resize. Nothing runs while it is off (tasks.md P96-T53, as in Svelte).
+//   autoResize — boolean, default false. Grow and shrink with the text: the height is fitted to it on each change and when
+//     the width changes; rows stays the smallest height. Sets data-auto-resize. Nothing runs while it is off (tasks.md P96-T53, as in Svelte).
 //   ...restProps — additional HTML attributes spread onto the <textarea>.
 //
 // Syntax:
@@ -49,6 +48,7 @@
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { attachAutoResize, type AutoResize } from "./auto-resize";
 import { useNameWarning } from "./name-warning";
 
 export interface TextAreaInputProps {
@@ -73,26 +73,6 @@ export interface TextAreaInputProps {
 // Fitted before paint, so the field never shows a frame at the old height; useEffect on the server, where neither runs.
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-function nativeFieldSizing(): boolean {
-    return (
-        typeof CSS !== "undefined" &&
-        typeof CSS.supports === "function" &&
-        CSS.supports("field-sizing", "content")
-    );
-}
-
-// Physical height, because scrollHeight is physical.
-function fit(node: HTMLTextAreaElement): void {
-    node.style.height = "auto";
-    const style = getComputedStyle(node);
-    const borders =
-        style.boxSizing === "border-box"
-            ? // A computed border width is always a length, "0px" with no border.
-              parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
-            : 0;
-    node.style.height = `${node.scrollHeight + borders}px`;
-}
-
 export default function TextAreaInput({
     className = "",
     label,
@@ -113,36 +93,18 @@ export default function TextAreaInput({
         element,
     );
 
-    // Auto-resize: native where it can be, otherwise fitted while it is on, and nothing at all while it is off.
+    // Auto-resize: fitted while it is on, and nothing at all while it is off.
+    const resizer = useRef<AutoResize | null>(null);
     useBeforePaint(() => {
-        const node = element.current;
-        if (!node || !autoResize) return;
-        if (nativeFieldSizing()) {
-            node.style.setProperty("field-sizing", "content");
-            return () => {
-                node.style.removeProperty("field-sizing");
-            };
-        }
-        fit(node);
+        if (!element.current || !autoResize) return;
+        const attached = attachAutoResize(element.current);
+        resizer.current = attached;
         return () => {
-            node.style.removeProperty("height");
+            attached.stop();
+            resizer.current = null;
         };
-    }, [autoResize, value]);
-
-    // A narrower field wraps more lines: refit when the width changes (not the height, which fit() itself changes).
-    useEffect(() => {
-        const node = element.current;
-        if (!node || !autoResize || nativeFieldSizing() || typeof ResizeObserver === "undefined")
-            return;
-        let width = node.clientWidth;
-        const observer = new ResizeObserver(() => {
-            if (node.clientWidth === width) return;
-            width = node.clientWidth;
-            fit(node);
-        });
-        observer.observe(node);
-        return () => observer.disconnect();
     }, [autoResize]);
+    useBeforePaint(() => resizer.current?.refit(), [value]);
 
     return (
         <textarea

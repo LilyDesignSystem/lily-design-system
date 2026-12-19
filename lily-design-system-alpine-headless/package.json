@@ -68,6 +68,7 @@
     "text-length.js",
     "dialog-options.js",
     "dialog-attributes.js",
+    "auto-resize.js",
     "components/*.html",
     "index.md",
     "README.md"

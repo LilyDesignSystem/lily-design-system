@@ -201,6 +201,24 @@ describe("DropdownMenu focus return (tasks.md P96-T35)", () => {
         expect(document.activeElement).toBe(trigger());
     });
 
+    it('data-initial-focus="first" opens on the first item, not the checked one (tasks.md P85-T8)', async () => {
+        for (const [first, index] of [
+            [false, 1],
+            [true, 0],
+        ]) {
+            await mount("dropdown-menu");
+            items()[1].setAttribute("aria-checked", "true");
+            if (first)
+                document.querySelector(".dropdown-menu-popup").dataset.initialFocus = "first";
+            trigger().dispatchEvent(
+                new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+            );
+            await tick();
+            await tick();
+            expect(document.activeElement).toBe(items()[index]);
+        }
+    });
+
     it("focus an item's action moved elsewhere stays there", async () => {
         await opened();
         const elsewhere = document.body.appendChild(document.createElement("button"));

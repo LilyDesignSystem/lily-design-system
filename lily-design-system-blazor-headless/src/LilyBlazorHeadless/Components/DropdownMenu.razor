@@ -15,6 +15,11 @@
         Label — string, required. The trigger's text and the accessible name of both.
         Trigger — RenderFragment, optional. The trigger's content in place of Label (an icon, an
             endonym with its own lang; tasks.md P85-T8); Label still names it.
+        MenuLabel — the menu's own name, when the button's holds the current value ("Language: English", WCAG 2.5.3);
+            defaults to Label, and SubjectLabel wins over both (tasks.md P87-T16).
+        InitialFocus — "checked" (default) or "first": where a key opening puts focus (tasks.md P85-T8).
+        TriggerAttributes, PopupAttributes — more attributes for the two parts; a class joins the hook, and the ARIA and
+            popover attributes stay the component's (tasks.md P85-T8).
         Open / OpenChanged — two-way (@bind-Open).
         ChildContent — the menu items. CssClass, AdditionalAttributes (root).
 
@@ -36,8 +41,9 @@
 *@
 
 <div class="@($"dropdown-menu {CssClass}".Trim())" @attributes="AdditionalAttributes">
-    <button type="button"
-            class="dropdown-menu-trigger"
+    <button @attributes="TriggerAttributes"
+            type="button"
+            class="@PartClass("dropdown-menu-trigger", TriggerAttributes)"
             aria-haspopup="true"
             aria-expanded="@(Open ? "true" : "false")"
             aria-label="@Label"
@@ -46,13 +52,23 @@
             commandfor="@_menuId"
             popovertarget="@_menuId"
             @ref="_trigger">@if (Trigger is not null) {@Trigger} else {@Label}</button>
-    <div id="@_menuId" class="dropdown-menu-popup" role="menu" tabindex="-1" aria-label="@(string.IsNullOrEmpty(SubjectLabel) ? Label : null)" aria-labelledby="@(string.IsNullOrEmpty(SubjectLabel) ? null : $"{_menuId}-subject")" popover="auto" @ref="_menu">@if (!string.IsNullOrEmpty(SubjectLabel)) {<div class="dropdown-menu-subject" id="@($"{_menuId}-subject")" role="none">@SubjectLabel</div>}@ChildContent</div>
+    <div @attributes="PopupAttributes" id="@_menuId" class="@PartClass("dropdown-menu-popup", PopupAttributes)" role="menu" tabindex="-1" aria-label="@(string.IsNullOrEmpty(SubjectLabel) ? MenuLabel ?? Label : null)" aria-labelledby="@(string.IsNullOrEmpty(SubjectLabel) ? null : $"{_menuId}-subject")" popover="auto" @ref="_menu">@if (!string.IsNullOrEmpty(SubjectLabel)) {<div class="dropdown-menu-subject" id="@($"{_menuId}-subject")" role="none">@SubjectLabel</div>}@ChildContent</div>
 </div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     /// <summary>Whose record or what the menu acts on, in the consumer's words: a non-interactive first part that names the menu (aria-labelledby).</summary>
     [Parameter] public string? SubjectLabel { get; set; }
+    /// <summary>The menu's own name, when it differs from the button's: a trigger that shows the current value keeps that text
+    /// in its Label ("Language: English") while the menu is named "Language". Defaults to Label (tasks.md P87-T16).</summary>
+    [Parameter] public string? MenuLabel { get; set; }
+    /// <summary>Where focus goes when a key opens the menu: "checked", the checked item or else the first; "first", always the
+    /// first, for a menu of actions followed by a group of choices (tasks.md P85-T8).</summary>
+    [Parameter] public string InitialFocus { get; set; } = "checked";
+    /// <summary>More attributes for the trigger button: disabled, data-*, a class, a style with anchor-name (tasks.md P85-T8).</summary>
+    [Parameter] public Dictionary<string, object>? TriggerAttributes { get; set; }
+    /// <summary>More attributes for the popup, such as a style with position-anchor (tasks.md P85-T8).</summary>
+    [Parameter] public Dictionary<string, object>? PopupAttributes { get; set; }
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     /// <summary>The trigger's content in place of Label: an icon, a visually hidden label, or an endonym with its own
@@ -69,6 +85,10 @@
     private IJSObjectReference? _handle;
     private DotNetObjectReference<DropdownMenu>? _self;
     private bool _synced;
+    private string? _initialFocus;
+
+    private static string PartClass(string hook, Dictionary<string, object>? attributes) =>
+        attributes is not null && attributes.TryGetValue("class", out var added) ? $"{hook} {added}".Trim() : hook;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -76,13 +96,19 @@
         {
             _self = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, _trigger, new { menu = true, openFocus = true });
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, _trigger, new { menu = true, openFocus = true, initialFocus = InitialFocus });
+            _initialFocus = InitialFocus;
             _synced = Open;
         }
         else if (_handle is not null && _synced != Open)
         {
             _synced = Open;
             await _handle.InvokeVoidAsync("set", Open);
+        }
+        if (_handle is not null && _initialFocus != InitialFocus)
+        {
+            _initialFocus = InitialFocus;
+            await _handle.InvokeVoidAsync("setInitialFocus", InitialFocus);
         }
     }
 
