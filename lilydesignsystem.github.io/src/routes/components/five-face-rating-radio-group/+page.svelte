@@ -96,7 +96,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the group, applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a <code>&lt;legend&gt;</code> written inside or <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible name for the group, applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- the <code>FiveFaceRatingRadioInput</code> elements</li>
       <li><code>...restProps</code>: any additional HTML attributes spread onto the fieldset</li>
     </ul>

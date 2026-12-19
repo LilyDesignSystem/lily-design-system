@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useAttrs } from "vue";
-import { warnMissingName } from "./dev-warning";
+import { ref } from "vue";
+import { useNameWarning } from "./name-warning";
 // CheckboxGroup component
 //
 // A headless fieldset container that groups related checkboxes under the ARIA
@@ -10,7 +10,7 @@ import { warnMissingName } from "./dev-warning";
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible label for the checkbox group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the checkbox group via aria-label.
 //   disabled — boolean, default false. Disables the entire group via fieldset disabled.
 //   default slot. Checkbox elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
@@ -55,8 +55,8 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible label for the group. */
-        label: string;
+        /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Disables the entire group. */
         disabled?: boolean;
     }>(),
@@ -65,20 +65,17 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "CheckboxGroup",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
+const field = ref<HTMLFieldSetElement | null>(null);
+useNameWarning("CheckboxGroup", props, field);
 </script>
 
 <template>
     <!-- CheckboxGroup.vue -->
     <fieldset
+        ref="field"
         class="checkbox-group"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
         :disabled="disabled"
     >
         <slot />

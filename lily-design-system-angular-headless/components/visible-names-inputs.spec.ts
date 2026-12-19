@@ -63,12 +63,9 @@ const WARNS = [
     "WeekInput",
 ];
 
-// Lazy, so only each component loads, never a story beside it.
-const modules = import.meta.glob<Record<string, Type<unknown>>>([
-    "./*.ts",
-    "!./*.spec.ts",
-    "!./*.stories.ts",
-]);
+const modules = import.meta.glob(["./*.ts", "!./*.spec.ts", "!./*.stories.ts"], {
+    eager: true,
+}) as Record<string, Record<string, Type<unknown>>>;
 
 /** Inputs some components cannot do without. */
 const REQUIRED: Record<string, Record<string, unknown>> = {
@@ -77,7 +74,7 @@ const REQUIRED: Record<string, Record<string, unknown>> = {
 };
 
 async function show(name: string, inputs: Record<string, unknown>, container = page("")) {
-    const fixture = TestBed.createComponent((await modules[`./${name}.ts`]())[name]!);
+    const fixture = TestBed.createComponent(modules[`./${name}.ts`]![name]!);
     for (const [input, value] of Object.entries({ ...REQUIRED[name], ...inputs }))
         fixture.componentRef.setInput(input, value);
     container.append(fixture.nativeElement);
@@ -122,6 +119,15 @@ describe.each(NAMES)("%s", (name) => {
     test("a wrapping <label> names it, with no warning", async () => {
         await show(name, {}, page("<label>Ward</label>").querySelector("label")!);
         expect(field().labels).toHaveLength(1);
+        expect(warnings()).not.toContain("has no accessible name");
+    });
+
+    test("aria-labelledby names it, on the field alone, with no warning", async () => {
+        page('<h2 id="ward-heading">Ward</h2>');
+        await show(name, { "aria-labelledby": "ward-heading" });
+        expect(field().getAttribute("aria-labelledby")).toBe("ward-heading");
+        expect(document.querySelectorAll("[aria-labelledby]")).toHaveLength(1);
+        expect(field().hasAttribute("aria-label")).toBe(false);
         expect(warnings()).not.toContain("has no accessible name");
     });
 

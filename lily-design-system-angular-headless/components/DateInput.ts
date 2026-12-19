@@ -27,6 +27,7 @@ import { provideFormValue } from "./form-value";
       class="date-input {{ className() }}"
       type="date"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       autocomplete="off"
       [attr.min]="min() ?? null"
       [attr.max]="max() ?? null"
@@ -35,7 +36,7 @@ import { provideFormValue } from "./form-value";
       [disabled]="disabled()"
       [required]="required()"
     />`,
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateInput implements AfterViewInit {
@@ -43,6 +44,8 @@ export class DateInput implements AfterViewInit {
 
     /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
     /** Extra CSS classes appended to the base class. */
@@ -69,7 +72,7 @@ export class DateInput implements AfterViewInit {
             "DateInput",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
             host.querySelector("input")?.labels?.length,
         );
     }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useAttrs } from "vue";
-import { warnMissingName } from "./dev-warning";
+import { ref } from "vue";
+import { useNameWarning } from "./name-warning";
 // RedOrangeYellowGreenBlueRadioGroup component
 //
 // A headless fieldset container that groups related radio buttons under the ARIA
@@ -11,7 +11,7 @@ import { warnMissingName } from "./dev-warning";
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible label for the radio group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the radio group via aria-label.
 //   default slot. Radio button elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
@@ -50,24 +50,21 @@ import { warnMissingName } from "./dev-warning";
 //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
 const props = defineProps<{
-    /** Accessible label for the group. */
-    label: string;
+    /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+    label?: string;
 }>();
 
-warnMissingName(
-    "RedOrangeYellowGreenBlueRadioGroup",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
+const field = ref<HTMLFieldSetElement | null>(null);
+useNameWarning("RedOrangeYellowGreenBlueRadioGroup", props, field);
 </script>
 
 <template>
     <!-- RedOrangeYellowGreenBlueRadioGroup.vue -->
     <fieldset
+        ref="field"
         class="red-orange-yellow-green-blue-radio-group"
         role="radiogroup"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <slot />
     </fieldset>

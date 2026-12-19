@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible label for the checkbox group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the checkbox group via aria-label.
 //   disabled — boolean, default false. Disables the entire group via fieldset disabled.
 //   children — JSX.Element, required. Checkbox elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
@@ -52,12 +52,12 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface CheckboxGroupProps {
     class?: string;
-    /** Accessible label for the group. */
-    label: string;
+    /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+    label?: string;
     /** Disables the entire group. */
     disabled?: boolean;
     /** Checkbox elements. */
@@ -68,12 +68,12 @@ export interface CheckboxGroupProps {
 export default function CheckboxGroup(props: CheckboxGroupProps) {
     const p = withDefaults({ class: "" as const, disabled: false }, props);
     const restProps = omit(p, "class", "label", "disabled", "children");
-    warnMissingName("CheckboxGroup", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <fieldset
+            ref={nameWarning("CheckboxGroup", p)}
             class={`checkbox-group ${p.class}`}
             role="group"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             disabled={p.disabled}
             {...restProps}
         >

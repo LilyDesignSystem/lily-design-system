@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   label — string, required. Accessible label for the radio group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the radio group via aria-label.
 //   children — JSX.Element, required. Radio button elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
@@ -49,12 +49,12 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { warnMissingName } from "./dev-warning";
+import { nameWarning } from "./name-warning";
 
 export interface RadioGroupProps {
     class?: string;
-    /** Accessible label for the group. */
-    label: string;
+    /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+    label?: string;
     /** Radio button elements. */
     children: JSX.Element;
     [key: string]: unknown;
@@ -63,12 +63,12 @@ export interface RadioGroupProps {
 export default function RadioGroup(props: RadioGroupProps) {
     const p = withDefaults({ class: "" as const }, props);
     const restProps = omit(p, "class", "label", "children");
-    warnMissingName("RadioGroup", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <fieldset
+            ref={nameWarning("RadioGroup", p)}
             class={`radio-group ${p.class}`}
             role="radiogroup"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             {p.children}

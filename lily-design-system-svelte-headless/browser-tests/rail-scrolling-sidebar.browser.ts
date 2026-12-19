@@ -88,9 +88,7 @@ for (const n of [9, 12, 25, 30])
         link(n).focus();
         await expect.poll(() => label(n).matches(":popover-open")).toBe(true);
         // WebKit scrolls to a focused link a frame later.
-        await expect
-            .poll(() => middle(link(n)) > 0 && middle(link(n)) < innerHeight)
-            .toBe(true);
+        await expect.poll(() => middle(link(n)) > 0 && middle(link(n)) < innerHeight).toBe(true);
         await beside(n);
     });
 

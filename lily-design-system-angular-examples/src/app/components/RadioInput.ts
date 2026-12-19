@@ -15,6 +15,7 @@ import { ChangeDetectionStrategy, Component, input, model } from "@angular/core"
       class="radio-input {{ className() }}"
       type="radio"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       autocomplete="off"
       [attr.name]="name() ?? null"
       [checked]="checked()"
@@ -23,12 +24,14 @@ import { ChangeDetectionStrategy, Component, input, model } from "@angular/core"
       [disabled]="disabled()"
       [required]="required()"
     />`,
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioInput {
     /** Accessible label, applied to aria-label. */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
     /** Extra CSS classes appended to the base class. */

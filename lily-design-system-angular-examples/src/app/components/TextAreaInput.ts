@@ -26,6 +26,7 @@ import { provideFormValue } from "./form-value";
       [attr.id]="id() ?? null"
       class="text-area-input {{ className() }}"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.rows]="rows()"
       [value]="value()"
       (input)="value.set($any($event.target).value)"
@@ -33,7 +34,7 @@ import { provideFormValue } from "./form-value";
       [required]="required()"
     ></textarea>`,
     // The id belongs on the field: left on the host too it would be a duplicate.
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextAreaInput implements AfterViewInit {
@@ -41,6 +42,8 @@ export class TextAreaInput implements AfterViewInit {
 
     /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
     /** Extra CSS classes appended to the base class. */
@@ -65,7 +68,7 @@ export class TextAreaInput implements AfterViewInit {
             "TextAreaInput",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
             host.querySelector("textarea")?.labels?.length,
         );
     }

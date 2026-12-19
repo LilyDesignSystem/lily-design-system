@@ -111,6 +111,15 @@ describe.each(NAMES)("%s", (name) => {
         expect(warnings()).not.toContain("has no accessible name");
     });
 
+    test("aria-labelledby names it, on the field alone, with no warning", async () => {
+        page('<h2 id="ward-heading">Ward</h2>');
+        await show(name, { "aria-labelledby": "ward-heading" });
+        expect(field().getAttribute("aria-labelledby")).toBe("ward-heading");
+        expect(document.querySelectorAll("[aria-labelledby]")).toHaveLength(1);
+        expect(field().hasAttribute("aria-label")).toBe(false);
+        expect(warnings()).not.toContain("has no accessible name");
+    });
+
     test("an empty label renders no aria-label, and a label is still its name", async () => {
         await show(name, { label: "" });
         expect(field().hasAttribute("aria-label")).toBe(false);

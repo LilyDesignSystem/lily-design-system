@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Changed (accessibility):** in React, Vue, Solid and Angular, as in Svelte, a `<legend>` can name any of the nine fieldset groups, and `label` is optional. In Angular, `aria-labelledby` on an input or a group now names the field inside; before, it named nothing (tasks.md P85-T24, P85-T37).
 - **Changed (accessibility):** in React, Vue, Solid and Angular, as in Svelte, a visible `<label>` can name any of the 37 input components: `label` is optional, and an empty one no longer hides the visible text from a screen reader. Angular's `Select`, `MultiSelect`, `TextAreaInput` and `ThemeSelect` put `id` on the field, so a `<label for>` reaches it (tasks.md P85-T24).
 - **Added:** React, Vue, Solid, Angular and Web Components export `measureText` and `textLength`, one character count for a field's validator and its `CharacterCounter`, which takes `threshold` and `format` there as in Svelte (tasks.md P85-T31).
 - **Fixed (themes):** in all 74 themes, the label of a folded `rail-nav` link stays level with its link. When focus jumped to a link out of sight, or at the edge of the screen, the label was drawn beside the link above it (tasks.md P85-T36).

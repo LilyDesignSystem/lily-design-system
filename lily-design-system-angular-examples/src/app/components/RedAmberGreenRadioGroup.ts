@@ -3,7 +3,7 @@ import {
     Component,
     input,
     ElementRef,
-    OnInit,
+    AfterViewInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -18,22 +18,27 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-red-amber-green-radio-group",
     standalone: true,
-    template: `<fieldset class="red-amber-green-radio-group {{ className() }}" role="radiogroup" [attr.aria-label]="label() || null"><ng-content /></fieldset>`,
+    template: `<fieldset class="red-amber-green-radio-group {{ className() }}" role="radiogroup" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></fieldset>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RedAmberGreenRadioGroup implements OnInit {
+export class RedAmberGreenRadioGroup implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 
-    ngOnInit(): void {
+    // After the view, so a <legend> written inside counts as a name too (tasks.md P85-T24).
+    ngAfterViewInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "RedAmberGreenRadioGroup",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
+            host.querySelector("fieldset > legend")?.textContent?.trim(),
         );
     }
 }

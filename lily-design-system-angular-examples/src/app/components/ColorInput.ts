@@ -17,6 +17,7 @@ import { provideFormValue } from "./form-value";
       class="color-input {{ className() }}"
       type="color"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       autocomplete="off"
       [attr.name]="name() ?? null"
       [attr.id]="id() ?? null"
@@ -26,12 +27,14 @@ import { provideFormValue } from "./form-value";
       [required]="required()"
     />`,
     // The id belongs on the input: left on the host too it would be a duplicate.
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColorInput {
     /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Form field name. */

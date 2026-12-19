@@ -8,7 +8,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible label for the radio group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the radio group via aria-label.
 //   children — ReactNode, required. Radio button elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
@@ -47,12 +47,12 @@
 //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface ColorRadioGroupProps {
     className?: string;
-    /** Accessible label for the group. */
-    label: string;
+    /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+    label?: string;
     /** Radio button elements. */
     children: React.ReactNode;
     [key: string]: unknown;
@@ -64,18 +64,14 @@ export default function ColorRadioGroup({
     children,
     ...restProps
 }: ColorRadioGroupProps) {
-    warnMissingName(
-        "ColorRadioGroup",
-        label,
-        restProps["aria-label"],
-        restProps["aria-labelledby"],
-    );
+    const setField = useNameWarning<HTMLFieldSetElement>("ColorRadioGroup", label, restProps);
     return (
         <fieldset
             className={`color-radio-group ${className}`}
             role="radiogroup"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
+            ref={setField}
         >
             {children}
         </fieldset>

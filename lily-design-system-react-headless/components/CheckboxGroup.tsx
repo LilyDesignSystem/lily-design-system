@@ -7,7 +7,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible label for the checkbox group via aria-label.
+//   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the checkbox group via aria-label.
 //   disabled — boolean, default false. Disables the entire group via fieldset disabled.
 //   children — ReactNode, required. Checkbox elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
@@ -50,12 +50,12 @@
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
 import React from "react";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface CheckboxGroupProps {
     className?: string;
-    /** Accessible label for the group. */
-    label: string;
+    /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+    label?: string;
     /** Disables the entire group. */
     disabled?: boolean;
     /** Checkbox elements. */
@@ -70,14 +70,15 @@ export default function CheckboxGroup({
     children,
     ...restProps
 }: CheckboxGroupProps) {
-    warnMissingName("CheckboxGroup", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    const setField = useNameWarning<HTMLFieldSetElement>("CheckboxGroup", label, restProps);
     return (
         <fieldset
             className={`checkbox-group ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             disabled={disabled}
             {...restProps}
+            ref={setField}
         >
             {children}
         </fieldset>

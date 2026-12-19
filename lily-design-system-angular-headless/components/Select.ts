@@ -22,15 +22,17 @@ import { provideFormValue } from "./form-value";
     selector: "lily-select",
     providers: [provideFormValue(() => Select, "value")],
     standalone: true,
-    template: `<select [attr.id]="id() ?? null" class="select {{ className() }}" [attr.aria-label]="label() || null" [required]="required()" [disabled]="disabled()" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
+    template: `<select [attr.id]="id() ?? null" class="select {{ className() }}" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null" [required]="required()" [disabled]="disabled()" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
     // The id belongs on the field: left on the host too it would be a duplicate.
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Select implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);
     readonly className = input<string>("");
@@ -50,7 +52,7 @@ export class Select implements AfterViewInit {
             "Select",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
             host.querySelector("select")?.labels?.length,
         );
     }

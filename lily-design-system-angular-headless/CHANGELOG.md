@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Changed (accessibility):** a `<legend>` written inside, or `aria-labelledby`, can name any of the nine fieldset groups (`RadioGroup`, `CheckboxGroup` and the rating and colour groups): `label` is optional, an empty one renders no `aria-label`, and the development warning counts the legend (tasks.md P85-T24).
+- **Fixed (accessibility):** `aria-labelledby` on an input or a fieldset group now goes on the field or `<fieldset>` inside. It stayed on the wrapper element, where it named nothing, and it silenced the missing-name warning (WCAG 4.1.2; tasks.md P85-T37).
 - **Changed (accessibility):** a visible label can name any of the 37 input components (`EmailInput`, `DateInput`, `Select` and the rest): with a `<label for>`, a wrapping `<label>` or `aria-labelledby`, `label` is optional. An empty `label` no longer renders an empty `aria-label`, and the development warning no longer fires for a field its visible label names (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
 - **Fixed (accessibility):** `Select`, `MultiSelect`, `TextAreaInput` and `ThemeSelect` take `id` and put it on the field, as the other inputs do. It stayed on the wrapper element, so a `<label for>` did not name the field (WCAG 1.3.1, 4.1.2; tasks.md P85-T24).
 - **Added:** `measureText` and `textLength`: one count, with its limit, what remains and whether it is over, for a field's validator and its `CharacterCounter`. It counts what a person sees as one character (an emoji with a skin tone is one); `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31).

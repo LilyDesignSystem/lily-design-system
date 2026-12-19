@@ -42,7 +42,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the group, applied via `aria-label`
+- `label`: string (optional when a `<legend>` written inside or `aria-labelledby` names the group; tasks.md P85-T24) -- accessible name for the group, applied via `aria-label`
 - `children`: slot (required) -- the `RedAmberGreenRadioInput` elements
 - `...restProps`: any additional HTML attributes spread onto the fieldset
 

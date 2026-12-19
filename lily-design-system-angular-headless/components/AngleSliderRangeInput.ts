@@ -26,6 +26,7 @@ import { provideFormValue } from "./form-value";
       class="angle-slider-range-input {{ className() }}"
       type="range"
       [attr.aria-label]="label() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
       autocomplete="off"
       [min]="min()"
       [max]="max()"
@@ -42,7 +43,7 @@ import { provideFormValue } from "./form-value";
       [required]="required()"
     />`,
     // The id belongs on the input: left on the host too it would be a duplicate.
-    host: { "[attr.id]": "null" },
+    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AngleSliderRangeInput implements AfterViewInit {
@@ -50,6 +51,8 @@ export class AngleSliderRangeInput implements AfterViewInit {
 
     /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Smallest angle. */
@@ -82,7 +85,7 @@ export class AngleSliderRangeInput implements AfterViewInit {
             "AngleSliderRangeInput",
             this.label(),
             host.getAttribute("aria-label"),
-            host.getAttribute("aria-labelledby"),
+            this.ariaLabelledby(),
             host.querySelector("input")?.labels?.length,
         );
     }

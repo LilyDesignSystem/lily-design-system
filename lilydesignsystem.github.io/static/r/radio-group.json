@@ -18,7 +18,7 @@
     "Space: Selects the focused radio button (native radio behavior)"
   ],
   "props": [
-    "`label`: string (required) -- accessible label for the radio group, applied via `aria-label`",
+    "`label`: string (optional when a `<legend>` written inside or `aria-labelledby` names the group; tasks.md P85-T24) -- accessible label for the radio group, applied via `aria-label`",
     "`children`: slot (required) -- radio button elements to render inside the fieldset",
     "`...restProps`: unknown -- additional attributes spread onto the `<fieldset>` element"
   ],

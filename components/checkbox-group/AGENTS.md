@@ -38,7 +38,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible label for the checkbox group, applied via `aria-label`
+- `label`: string (optional when a `<legend>` written inside or `aria-labelledby` names the group; tasks.md P85-T24) -- accessible label for the checkbox group, applied via `aria-label`
 - `children`: slot (required) -- checkbox elements to render inside the fieldset
 - `disabled`: boolean (default: false) -- disables the entire group via the fieldset `disabled` attribute
 - `...restProps`: unknown -- additional attributes spread onto the `<fieldset>` element

@@ -1925,7 +1925,7 @@
       "description": "A group component that manages a collection of checkboxes with shared state.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -2248,7 +2248,7 @@
       "description": "A fieldset radio group for selecting a color swatch.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -3841,7 +3841,7 @@
       "description": "A fieldset radio group for selecting an emoji character.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -4292,7 +4292,7 @@
       "description": "A fieldset radio group for selecting a 1-5 satisfaction rating using face labels.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -4346,7 +4346,7 @@
       "description": "A fieldset radio group for selecting a 1-5 star rating.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -7665,7 +7665,7 @@
       "description": "A fieldset radio group for selecting a 0-10 Net Promoter Score.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9100,7 +9100,7 @@
       "description": "A group of radio buttons for selecting one option.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9297,7 +9297,7 @@
       "description": "A fieldset radio group for selecting a red/amber/green status.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9351,7 +9351,7 @@
       "description": "A fieldset radio group for selecting a five-level color status.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
