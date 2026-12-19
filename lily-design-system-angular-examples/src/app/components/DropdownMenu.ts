@@ -15,10 +15,25 @@ import {
 import { warnMissingName } from "./dev-warning";
 
 import { ownItems, popupMenuKeydown } from "./menu-keys";
+import { applyPartAttributes, type PartAttributes } from "./part-attributes";
 import { popoverSupported, syncPopover, toggleOpened } from "./Popover";
 
 let nextId = 0;
 const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+
+// The attributes the component owns on its two parts; a consumer's cannot replace them.
+const TRIGGER_OWN = [
+    "type",
+    "aria-haspopup",
+    "aria-expanded",
+    "aria-label",
+    "aria-labelledby",
+    "aria-controls",
+    "command",
+    "commandfor",
+    "popovertarget",
+];
+const POPUP_OWN = ["id", "role", "tabindex", "aria-label", "aria-labelledby", "popover", "hidden"];
 
 /**
  * DropdownMenu — a menu that opens below a trigger button
@@ -52,8 +67,8 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       class="dropdown-menu-popup"
       role="menu"
       tabindex="-1"
-      [attr.aria-label]="subjectLabel() ? null : label() || ariaLabel() || null"
-      [attr.aria-labelledby]="subjectLabel() ? subjectId : ariaLabelledby() || null"
+      [attr.aria-label]="subjectLabel() ? null : menuLabel() || label() || ariaLabel() || null"
+      [attr.aria-labelledby]="subjectLabel() ? subjectId : menuLabel() ? null : ariaLabelledby() || null"
       popover="auto"
       (toggle)="open.set(toggled($event))"
       (keydown)="onKeydown($event)"
@@ -71,6 +86,28 @@ export class DropdownMenu implements OnInit {
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Whose record or what the menu acts on, in the consumer's words: a non-interactive first part, .dropdown-menu-subject, that names the menu (aria-labelledby). */
     readonly subjectLabel = input<string>("");
+    /**
+     * The menu's own name, when it differs from the button's: a trigger that shows the current value ("English") keeps that
+     * text in its `label` ("Language: English", WCAG 2.5.3) while the menu is named "Language". Defaults to `label`;
+     * `subjectLabel` wins over both (tasks.md P87-T16).
+     */
+    readonly menuLabel = input<string | undefined>(undefined);
+    /**
+     * Where focus goes when Enter, Space or ArrowDown opens the menu: "checked", the checked radio or checkbox item, or else
+     * the first; "first", always the first item, for a menu of actions followed by a group of choices (tasks.md P85-T8).
+     */
+    readonly initialFocus = input<"checked" | "first">("checked");
+    /**
+     * More attributes for the trigger button (.dropdown-menu-trigger): `disabled`, `data-*`, a class, or a style that sets
+     * `anchor-name` for CSS anchor positioning. Its class joins the hook; a click on it is heard on the component's tag;
+     * the ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    readonly triggerAttributes = input<PartAttributes | undefined>(undefined);
+    /**
+     * More attributes for the popup (.dropdown-menu-popup), such as a style with `position-anchor`. Its class joins the hook;
+     * the role, ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    readonly popupAttributes = input<PartAttributes | undefined>(undefined);
     /** Whether the menu is open. Two-way bindable; Escape sets it to false. */
     readonly open = model<boolean>(false);
     readonly className = input<string>("");
@@ -88,6 +125,16 @@ export class DropdownMenu implements OnInit {
         afterRenderEffect(() => {
             const menu = this.menu()?.nativeElement;
             if (menu) syncPopover(menu, this.open());
+        });
+        // Attributes on the two parts, taken off again before new ones go on (tasks.md P85-T8).
+        effect((onCleanup) => {
+            const trigger = this.trigger()?.nativeElement;
+            if (trigger)
+                onCleanup(applyPartAttributes(trigger, this.triggerAttributes(), TRIGGER_OWN));
+        });
+        effect((onCleanup) => {
+            const menu = this.menu()?.nativeElement;
+            if (menu) onCleanup(applyPartAttributes(menu, this.popupAttributes(), POPUP_OWN));
         });
         const injector = inject(Injector);
         effect(() => {
@@ -113,8 +160,9 @@ export class DropdownMenu implements OnInit {
                 ? menu
                 : this.openFocus === "last"
                   ? items[items.length - 1]
-                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                    items[0]);
+                  : (this.initialFocus() === "checked" &&
+                        items.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                    items[0];
         target?.focus();
         this.openFocus = "first";
     }
@@ -128,7 +176,9 @@ export class DropdownMenu implements OnInit {
             this.openFocus = event.key === "ArrowDown" ? "first" : "last";
             if (this.open()) return;
             const menu = this.menu()?.nativeElement;
-            if (menu && popoverSupported(menu)) menu.showPopover();
+            // `source` makes the trigger the popup's anchor, as a click does, so an ArrowDown opening is placed under it too.
+            if (menu && popoverSupported(menu))
+                menu.showPopover({ source: this.trigger()?.nativeElement } as never);
             else this.open.set(true);
         }
     }

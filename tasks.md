@@ -4262,6 +4262,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (`menu-group-heading.browser.ts`); with every item disabled focus goes to the menu and Escape closes it
       (`menu-open-focus.test.ts`). Left: the other catalogs.
       React done 2026-12-18, with P87-T16's `menuLabel` and Tab: `DropdownMenu.parity.test.tsx`, `browser-tests/dropdown-menu-tab.browser.tsx`.
+      Vue, Solid, Angular and Web Components done 2026-12-19: `menuLabel`, `initialFocus`, `triggerAttributes`, `popupAttributes`
+      and the popover's source on ArrowDown (`dropdown-menu-options` tests, jsdom only; `shared/part-attributes.ts`). Left: Blazor,
+      HTML, Nunjucks and Alpine.js.
 - [x] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
@@ -4681,7 +4684,8 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       React DropdownMenu done 2026-12-18 (P85-T17).
       Menu keys done in all eight web catalogs 2026-12-18: `popupMenuKeydown` in `shared/menu-keys.ts` runs every
       DropdownMenu and ContextMenu. Before it, Enter or Space on an `aria-disabled` item ran its action (in Svelte too, in
-      ContextMenu, Menu, MenuBar and trees). Still open: `menuLabel` in the other catalogs, and Tooltip there.
+      ContextMenu, Menu, MenuBar and trees). Still open: `menuLabel` in Blazor, HTML, Nunjucks and Alpine.js,
+      and Tooltip in the other catalogs.
       `TextAreaInput` `autoResize` done in Vue, Solid, Angular and Web Components 2026-12-19 (`shared/auto-resize.ts`; React had
       it from P96-T53); Blazor, HTML, Nunjucks and Alpine.js remain.
 

@@ -180,6 +180,12 @@ EXTRA_TARGETS = {
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",
     ],
+    # A consumer's attributes on a part a component renders (tasks.md P85-T8).
+    "part-attributes.ts": [
+        "lily-design-system-angular-headless/components/part-attributes.ts",
+        "lily-design-system-angular-examples/src/app/components/part-attributes.ts",
+        "lily-design-system-web-components-headless/lib/part-attributes.ts",
+    ],
     # A text area that grows with its text (tasks.md P87-T16).
     "auto-resize.ts": [
         "lily-design-system-vue-headless/components/auto-resize.ts",

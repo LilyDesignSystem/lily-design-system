@@ -74,12 +74,39 @@ import { ownItems, popupMenuKeydown } from "./menu-keys";
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
 
+/** showPopover's `source` option, newer than TypeScript's own DOM types. */
+type SourcePopover = { showPopover(options: { source: HTMLElement | null | undefined }): void };
+type DataAttributes = { [key: `data-${string}`]: unknown };
+type PartHandler = ((event: Event) => void) | undefined;
+
 export interface DropdownMenuProps {
     class?: string;
     /** Accessible name for the menu button. */
     label: string;
     /** Whose record or what the menu acts on, in the consumer's words: a non-interactive first part, .dropdown-menu-subject, that names the menu (aria-labelledby). */
     subjectLabel?: string;
+    /**
+     * The menu's own name, when it differs from the button's: a trigger that shows the current value ("English") keeps that
+     * text in its `label` ("Language: English", WCAG 2.5.3) while the menu is named "Language". Defaults to `label`;
+     * `subjectLabel` wins over both (tasks.md P87-T16).
+     */
+    menuLabel?: string;
+    /**
+     * Where focus goes when Enter, Space or ArrowDown opens the menu: "checked", the checked radio or checkbox item, or else
+     * the first; "first", always the first item, for a menu of actions followed by a group of choices (tasks.md P85-T8).
+     */
+    initialFocus?: "checked" | "first";
+    /**
+     * More attributes for the trigger button (.dropdown-menu-trigger): `disabled`, `data-*`, a class, or a style that sets
+     * `anchor-name` for CSS anchor positioning. Its class joins the hook; `onClick` and `onKeyDown` run after the component's;
+     * the ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    triggerAttributes?: JSX.ButtonHTMLAttributes<HTMLButtonElement> & DataAttributes;
+    /**
+     * More attributes for the popup (.dropdown-menu-popup), such as a style with `position-anchor`. Its class joins the hook;
+     * the role, ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    popupAttributes?: JSX.HTMLAttributes<HTMLDivElement> & DataAttributes;
     /** Whether the menu is open. Bindable. */
     open?: boolean;
     /**
@@ -95,12 +122,19 @@ export interface DropdownMenuProps {
 }
 
 export default function DropdownMenu(props: DropdownMenuProps) {
-    const p = withDefaults({ class: "" as const, open: false }, props);
+    const p = withDefaults(
+        { class: "" as const, open: false, initialFocus: "checked" as const },
+        props,
+    );
     const restProps = omit(
         p,
         "class",
         "label",
         "subjectLabel",
+        "menuLabel",
+        "initialFocus",
+        "triggerAttributes",
+        "popupAttributes",
         "open",
         "onChange",
         "trigger",
@@ -135,8 +169,9 @@ export default function DropdownMenu(props: DropdownMenuProps) {
                 ? menu
                 : openFocus.current === "last"
                   ? items[items.length - 1]
-                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                    items[0]);
+                  : (p.initialFocus === "checked" &&
+                        items.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                    items[0];
         target?.focus();
         openFocus.current = "first";
     }
@@ -153,7 +188,11 @@ export default function DropdownMenu(props: DropdownMenuProps) {
             event.preventDefault();
             openFocus.current = event.key === "ArrowDown" ? "first" : "last";
             if (open()) return;
-            if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.showPopover();
+            // `source` makes the trigger the popup's anchor, as a click does, so an ArrowDown opening is placed under it too.
+            if (menuRef.current && popoverSupported(menuRef.current))
+                (menuRef.current as unknown as SourcePopover).showPopover({
+                    source: triggerRef.current,
+                });
             else change(true);
         }
     }
@@ -193,25 +232,33 @@ export default function DropdownMenu(props: DropdownMenuProps) {
             {...restProps}
         >
             <button
+                {...p.triggerAttributes}
                 ref={(el) => (triggerRef.current = el)}
                 type="button"
-                class="dropdown-menu-trigger"
+                class={`dropdown-menu-trigger ${p.triggerAttributes?.class ?? ""}`.trim()}
                 aria-haspopup="true"
                 aria-expanded={attr(open())}
                 aria-label={p.label}
                 aria-controls={menuId()}
                 popovertarget={menuId()}
                 {...{ command: "toggle-popover", commandfor: menuId() }}
-                onClick={toggleMenu}
-                onKeyDown={onTriggerKeydown}
+                onClick={(event) => {
+                    toggleMenu(event);
+                    (p.triggerAttributes?.onClick as PartHandler)?.(event);
+                }}
+                onKeyDown={(event) => {
+                    onTriggerKeydown(event);
+                    (p.triggerAttributes?.onKeyDown as PartHandler)?.(event);
+                }}
             >
                 {p.trigger ?? p.label}
             </button>
             <div
+                {...p.popupAttributes}
                 id={menuId()}
-                class="dropdown-menu-popup"
+                class={`dropdown-menu-popup ${p.popupAttributes?.class ?? ""}`.trim()}
                 role="menu"
-                aria-label={p.subjectLabel ? undefined : p.label}
+                aria-label={p.subjectLabel ? undefined : (p.menuLabel ?? p.label)}
                 aria-labelledby={p.subjectLabel ? subjectId() : undefined}
                 tabindex={-1}
                 popover="auto"

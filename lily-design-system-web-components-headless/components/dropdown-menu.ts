@@ -10,7 +10,15 @@
 //   label — REQUIRED. Accessible name for the menu button; also displayed
 //     as the button's visible text (per the canonical contract).
 //   open — presence-based boolean; bindable.
+//   menu-label — the menu's own name, when the button's holds the current value ("Language: English"); defaults to
+//     label, and subject-label wins over both (tasks.md P87-T16).
+//   initial-focus — "checked" (default): opening by key focuses the checked item, or else the first; "first": always the
+//     first (tasks.md P85-T8).
 //   ...rest — spread onto the outer wrapper.
+//
+// Properties:
+//   triggerAttributes, popupAttributes — more attributes for the trigger and the popup, as an object. A class joins the
+//     hook; the attributes the component owns stay its own (tasks.md P85-T8).
 //
 // Keyboard:
 //   Enter/Space on the button — toggles the menu open/closed (native
@@ -61,13 +69,31 @@ function syncSubject(
 }
 
 import { ownItems, popupMenuKeydown } from "../lib/menu-keys.js";
+import { applyPartAttributes, type PartAttributes } from "../lib/part-attributes.js";
 import { popoverSupported, syncPopover, toggleOpened } from "./popover.js";
 
 const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
 
+/** showPopover's `source` option, newer than TypeScript's own DOM types. */
+type SourcePopover = { showPopover(options: { source: HTMLElement | null | undefined }): void };
+
+// The attributes the component owns on its two parts; a consumer's cannot replace them.
+const TRIGGER_OWN = [
+    "type",
+    "aria-haspopup",
+    "aria-expanded",
+    "aria-label",
+    "aria-labelledby",
+    "aria-controls",
+    "command",
+    "commandfor",
+    "popovertarget",
+];
+const POPUP_OWN = ["id", "role", "tabindex", "aria-label", "aria-labelledby", "popover", "hidden"];
+
 export class DropdownMenu extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "subject-label", "open"];
+        return ["label", "subject-label", "menu-label", "open"];
     }
 
     #built = false;
@@ -79,6 +105,46 @@ export class DropdownMenu extends HTMLElement {
     #customTrigger = false;
     // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
     #openFocus: "first" | "last" | "menu" = "first";
+
+    #triggerAttributes: PartAttributes | undefined;
+    #popupAttributes: PartAttributes | undefined;
+    #undoTrigger: (() => void) | undefined;
+    #undoPopup: (() => void) | undefined;
+
+    /**
+     * More attributes for the trigger button (.dropdown-menu-trigger): `disabled`, `data-*`, a class, or a style that sets
+     * `anchor-name` for CSS anchor positioning. Its class joins the hook;
+     * the ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    get triggerAttributes(): PartAttributes | undefined {
+        return this.#triggerAttributes;
+    }
+
+    set triggerAttributes(attributes: PartAttributes | undefined) {
+        this.#triggerAttributes = attributes;
+        this.#applyParts();
+    }
+
+    /**
+     * More attributes for the popup (.dropdown-menu-popup), such as a style with `position-anchor`. Its class joins the hook;
+     * the role, ARIA and popover attributes stay the component's (tasks.md P85-T8).
+     */
+    get popupAttributes(): PartAttributes | undefined {
+        return this.#popupAttributes;
+    }
+
+    set popupAttributes(attributes: PartAttributes | undefined) {
+        this.#popupAttributes = attributes;
+        this.#applyParts();
+    }
+
+    #applyParts(): void {
+        if (!this.#button || !this.#menu) return;
+        this.#undoTrigger?.();
+        this.#undoPopup?.();
+        this.#undoTrigger = applyPartAttributes(this.#button, this.#triggerAttributes, TRIGGER_OWN);
+        this.#undoPopup = applyPartAttributes(this.#menu, this.#popupAttributes, POPUP_OWN);
+    }
 
     connectedCallback(): void {
         if (!this.#built) {
@@ -120,6 +186,7 @@ export class DropdownMenu extends HTMLElement {
             this.appendChild(menu);
             this.#button = button;
             this.#menu = menu;
+            this.#applyParts();
         }
         this.#sync();
     }
@@ -137,9 +204,11 @@ export class DropdownMenu extends HTMLElement {
         button.setAttribute("aria-haspopup", "true");
         button.setAttribute("aria-label", label);
         if (!this.#customTrigger) button.textContent = label;
-        menu.setAttribute("aria-label", label);
+        // menu-label: the menu's own name, when the button's holds the current value (WCAG 2.5.3, tasks.md P87-T16).
+        const menuLabel = this.getAttribute("menu-label") ?? label;
+        menu.setAttribute("aria-label", menuLabel);
         // subject-label: whose record or what the menu acts on; a non-interactive first part that names the menu.
-        syncSubject(menu, this.getAttribute("subject-label"), `${this.#menuId}-subject`, label);
+        syncSubject(menu, this.getAttribute("subject-label"), `${this.#menuId}-subject`, menuLabel);
 
         const open = this.hasAttribute("open");
         button.setAttribute("aria-expanded", open ? "true" : "false");
@@ -152,8 +221,10 @@ export class DropdownMenu extends HTMLElement {
                     ? menu
                     : this.#openFocus === "last"
                       ? items[items.length - 1]
-                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                        items[0]);
+                      : // initial-focus="first": always the first item, for actions followed by choices (tasks.md P85-T8).
+                        (this.getAttribute("initial-focus") !== "first" &&
+                            items.find((item) => item.getAttribute("aria-checked") === "true")) ||
+                        items[0];
             target?.focus();
             this.#openFocus = "first";
         }
@@ -171,7 +242,11 @@ export class DropdownMenu extends HTMLElement {
         else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             this.#openFocus = event.key === "ArrowDown" ? "first" : "last";
-            if (!this.hasAttribute("open")) this.setAttribute("open", "");
+            if (this.hasAttribute("open")) return;
+            // `source` makes the trigger the popup's anchor, as a click does, so an ArrowDown opening is placed under it too.
+            if (this.#menu && popoverSupported(this.#menu))
+                (this.#menu as unknown as SourcePopover).showPopover({ source: this.#button });
+            this.setAttribute("open", "");
         }
     };
 

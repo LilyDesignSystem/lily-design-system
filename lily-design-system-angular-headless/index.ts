@@ -495,6 +495,7 @@ export { LilyFormControl } from "./components/form-control";
 export { TruncationStrategy, TruncateMiddleOptions, TruncateMiddleReason, TruncateMiddleError } from "./components/middle-truncation";
 export { NestDirection, NestOptions, NestController } from "./components/nest-nav";
 export { OverflowNavigation } from "./components/overflow-navigation";
+export { PartAttributes } from "./components/part-attributes";
 export { ShortcutKey } from "./components/quick-exit";
 export { SearchSegment } from "./components/search-text";
 export { TooltipTriggerOptions, TooltipTriggerController, RailController } from "./components/tooltip-trigger";
