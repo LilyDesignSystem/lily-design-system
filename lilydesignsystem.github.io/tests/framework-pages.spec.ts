@@ -67,7 +67,10 @@ test("each framework says how it is used: markup to copy, a macro, an element, a
     await expect(page.getByLabel("Snippet path")).toHaveText(
         "node_modules/@lilydesignsystem/html-headless/components/alert.html",
     );
-    await expect(page.getByLabel("Alert source")).toContainText('class="alert"');
+    // The component's own page shows the markup; without one, a source block does.
+    await expect(page.locator("h2:text-is('Markup') ~ pre").first()).toContainText(
+        'class="alert"',
+    );
 
     await page.goto("/nunjucks/components/alert/");
     await expect(page.getByLabel("Import statement")).toHaveText(
@@ -75,7 +78,7 @@ test("each framework says how it is used: markup to copy, a macro, an element, a
     );
 
     await page.goto("/web-components/components/alert/");
-    await expect(page.getByText("<lily-alert>")).toBeVisible();
+    await expect(page.getByText("<lily-alert>").first()).toBeVisible();
 
     await page.goto("/blazor/components/alert/");
     await expect(page.getByLabel("Install command")).toHaveText(
