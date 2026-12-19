@@ -39,6 +39,8 @@ const middle = (el: Element) => {
 
 /** The label is drawn whole, outside the rail, level with its link. */
 async function beside(n: number) {
+    // WebKit scrolls to a focused link a frame later; until then the label can be level with its link, both out of sight.
+    await expect.poll(() => middle(link(n)) > 0 && middle(link(n)) < innerHeight).toBe(true);
     await expect.poll(() => Math.abs(middle(label(n)) - middle(link(n)))).toBeLessThan(3);
     const box = label(n).getBoundingClientRect();
     const icon = link(n).getBoundingClientRect();
@@ -87,8 +89,6 @@ for (const n of [9, 12, 25, 30])
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         link(n).focus();
         await expect.poll(() => label(n).matches(":popover-open")).toBe(true);
-        // WebKit scrolls to a focused link a frame later.
-        await expect.poll(() => middle(link(n)) > 0 && middle(link(n)) < innerHeight).toBe(true);
         await beside(n);
     });
 
