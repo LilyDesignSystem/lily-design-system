@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 
-import { ModalDialog } from "./Dialog";
+import { ModalDialog, popupTakesEscape } from "./Dialog";
+import type { FocusTarget } from "./dialog-options";
 
 let nextId = 0;
 
@@ -23,13 +24,38 @@ let nextId = 0;
     [attr.aria-labelledby]="titleId"
     [attr.aria-describedby]="description() ? descriptionId : null"
     [lilyModalDialog]="open()"
+    [initialFocus]="initialFocus()"
+    [returnFocus]="returnFocus()"
+    (keydown)="onKeydown($event)"
     (cancel)="onCancel($event)"
     (close)="$any($event.currentTarget).open || open.set(false)"
   >
-    <div>
-      <p [id]="titleId"><strong>{{ title() }}</strong></p>
+    <div class="alert-dialog-content">
+      @switch (headingLevel()) {
+        @case (1) {
+          <h1 class="alert-dialog-title" [id]="titleId">{{ title() }}</h1>
+        }
+        @case (2) {
+          <h2 class="alert-dialog-title" [id]="titleId">{{ title() }}</h2>
+        }
+        @case (3) {
+          <h3 class="alert-dialog-title" [id]="titleId">{{ title() }}</h3>
+        }
+        @case (4) {
+          <h4 class="alert-dialog-title" [id]="titleId">{{ title() }}</h4>
+        }
+        @case (5) {
+          <h5 class="alert-dialog-title" [id]="titleId">{{ title() }}</h5>
+        }
+        @case (6) {
+          <h6 class="alert-dialog-title" [id]="titleId">{{ title() }}</h6>
+        }
+        @default {
+          <p class="alert-dialog-title" [id]="titleId"><strong>{{ title() }}</strong></p>
+        }
+      }
       @if (description()) {
-        <p [id]="descriptionId">{{ description() }}</p>
+        <p class="alert-dialog-description" [id]="descriptionId">{{ description() }}</p>
       }
       <ng-content />
     </div>
@@ -42,6 +68,17 @@ export class AlertDialog {
     readonly title = input<string>("");
     /** The dialog message, referenced by aria-describedby. */
     readonly description = input<string>("");
+    /**
+     * Render the title as a heading of this level (`<h2>` for 2) instead of a paragraph, where the page's outline should
+     * include it. The class and id are the same either way (tasks.md P85-T16).
+     */
+    readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6 | undefined>(undefined);
+    /** When false, Escape does not close it: for a decision that must be answered with one of its buttons. */
+    readonly dismissible = input<boolean>(true);
+    /** Where focus goes on opening, instead of the first focusable element: an element, or a function that finds one. */
+    readonly initialFocus = input<FocusTarget>(undefined);
+    /** Where focus goes on closing, instead of the element that opened it. */
+    readonly returnFocus = input<FocusTarget>(undefined);
     /** Whether the dialog is shown. Two-way bindable; Escape sets it to false. */
     readonly open = model<boolean>(false);
     readonly className = input<string>("");
@@ -52,6 +89,18 @@ export class AlertDialog {
 
     protected onCancel(event: Event): void {
         event.preventDefault();
-        this.open.set(false);
+        if (this.dismissible()) this.open.set(false);
+    }
+
+    protected onKeydown(event: KeyboardEvent): void {
+        // An open popup inside takes the first Escape (tasks.md P76-T4).
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
+            event.preventDefault();
+            if (this.dismissible()) this.open.set(false);
+        }
     }
 }

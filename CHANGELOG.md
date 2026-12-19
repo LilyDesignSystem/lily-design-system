@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** in Vue, Solid, Angular and Web Components, as in Svelte and React, a dialog can be told where focus goes on opening and on closing, and a dialog or drawer can close on a backdrop click (off by default). An alert dialog can have a real heading as its title, and can refuse to close on Escape (tasks.md P85-T16).
 - **Added:** in HTML, Nunjucks, Alpine.js and Blazor, as in Svelte, the character counter can count what a person sees as one character, stay quiet below a threshold and use your own words (tasks.md P85-T31).
 - **Fixed:** the Nunjucks packages' scripts could not be imported by name in Node; their `exports` used a form Node removed in version 17.
 - **Fixed (accessibility):** in Angular, `aria-label`, `aria-describedby` and `aria-invalid` written on a component's tag reach the element inside, instead of staying on the host, where they did nothing (tasks.md P85-T37).

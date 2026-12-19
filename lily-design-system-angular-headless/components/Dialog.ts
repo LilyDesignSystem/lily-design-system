@@ -9,10 +9,18 @@ import {
     model,
     OnDestroy,
     OnInit,
+    output,
     PLATFORM_ID,
+    untracked,
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { warnMissingName } from "./dev-warning";
+import {
+    attachBackdropDismiss,
+    focusChosen,
+    returnTarget,
+    type FocusTarget,
+} from "./dialog-options";
 import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -30,9 +38,14 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
 export class ModalDialog implements OnDestroy {
     readonly lilyModalDialog = input<boolean>(false);
     readonly modal = input<boolean>(true);
+    readonly initialFocus = input<FocusTarget>(undefined);
+    readonly returnFocus = input<FocusTarget>(undefined);
+    /** The backdrop was clicked; the component decides whether that closes it (tasks.md P85-T16). */
+    readonly backdropClick = output<void>();
     private readonly host = inject<ElementRef<HTMLDialogElement>>(ElementRef);
     private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
     private opener: HTMLElement | null = null;
+    private stopBackdrop: (() => void) | undefined;
 
     constructor() {
         effect(() => {
@@ -43,17 +56,25 @@ export class ModalDialog implements OnDestroy {
                 if (node.open) return;
                 const from = document.activeElement as HTMLElement | null;
                 this.opener = from;
-                noteReturn(node, () => from);
+                noteReturn(node, () => returnTarget(this.returnFocus(), from));
+                this.stopBackdrop = attachBackdropDismiss(node, () => this.backdropClick.emit());
                 const native = this.modal() && typeof node.showModal === "function";
                 if (native) node.showModal();
                 else node.setAttribute("open", "");
                 // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert
                 // and aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
                 if (this.modal()) pushModal(node, native);
-                if (!node.contains(document.activeElement)) {
+                if (
+                    !focusChosen(
+                        node,
+                        untracked(() => this.initialFocus()),
+                    ) &&
+                    !node.contains(document.activeElement)
+                ) {
                     (node.querySelector<HTMLElement>(FOCUSABLE) ?? node).focus();
                 }
             } else if (node.open) {
+                this.stopBackdrop?.();
                 popModal(node);
                 const hadFocus = this.hasFocus(node);
                 if (typeof node.close === "function") node.close();
@@ -66,6 +87,7 @@ export class ModalDialog implements OnDestroy {
     ngOnDestroy(): void {
         const node = this.host.nativeElement;
         if (!this.browser) return;
+        this.stopBackdrop?.();
         popModal(node);
         if (!node.open) return;
         const hadFocus = this.hasFocus(node);
@@ -75,7 +97,14 @@ export class ModalDialog implements OnDestroy {
     }
 
     private giveFocusBack(hadFocus: boolean): void {
-        const target = hadFocus ? returnPoint(this.opener) : null;
+        const target = hadFocus
+            ? returnPoint(
+                  returnTarget(
+                      untracked(() => this.returnFocus()),
+                      this.opener,
+                  ),
+              )
+            : null;
         this.opener = null;
         if (target && target !== document.body) target.focus();
     }
@@ -107,6 +136,9 @@ export class ModalDialog implements OnDestroy {
     [attr.aria-modal]="modal() ? 'true' : null"
     [lilyModalDialog]="open()"
     [modal]="modal()"
+    [initialFocus]="initialFocus()"
+    [returnFocus]="returnFocus()"
+    (backdropClick)="onBackdrop()"
     (keydown)="onKeydown($event)"
     (cancel)="onCancel($event)"
     (close)="onClose($event)"
@@ -130,7 +162,20 @@ export class Dialog implements OnInit {
      * or sign-in; the caller closes it by setting `open` to false (tasks.md P85-T19).
      */
     readonly dismissible = input<boolean>(true);
+    /** Where focus goes on opening, instead of the first focusable element: an element, or a function that finds one. */
+    readonly initialFocus = input<FocusTarget>(undefined);
+    /** Where focus goes on closing, instead of the element that opened it. */
+    readonly returnFocus = input<FocusTarget>(undefined);
+    /**
+     * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box, and it never
+     * closes when `dismissible` is false (tasks.md P85-T16).
+     */
+    readonly closeOnBackdrop = input<boolean>(false);
     readonly className = input<string>("");
+
+    protected onBackdrop(): void {
+        if (this.closeOnBackdrop() && this.dismissible()) this.open.set(false);
+    }
 
     protected onCancel(event: Event): void {
         event.preventDefault();

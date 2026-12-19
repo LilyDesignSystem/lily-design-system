@@ -12,6 +12,7 @@
 //   open — boolean, default false. Whether the drawer is visible; bindable.
 //   label — string, required. Accessible name for the drawer.
 //   side — "left" | "right" | "top" | "bottom", default "left". Edge the drawer enters from.
+//   closeOnBackdrop — boolean, default false. A click on the backdrop closes it; a selection dragged out of it does not.
 //   default slot. Drawer content.
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
@@ -63,9 +64,14 @@ const props = withDefaults(
         label: string;
         /** Edge the drawer enters from. */
         side?: "left" | "right" | "top" | "bottom";
+        /**
+         * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box (tasks.md P85-T16).
+         */
+        closeOnBackdrop?: boolean;
     }>(),
     {
         side: "left",
+        closeOnBackdrop: false,
     },
 );
 
@@ -87,7 +93,9 @@ function onkeydown(event: KeyboardEvent) {
 // A real modal, by this catalog's one open-and-focus helper (dialog.ts; tasks.md P50-T31): showModal() puts the
 // <dialog> in the top layer, makes the page behind it inert and traps Tab; focus moves inside on open and returns to
 // the element that had it once the panel closes. A function ref, so it runs as the element mounts and unmounts.
-const setDialog = modalDialogRef();
+const setDialog = modalDialogRef(undefined, undefined, () => {
+    if (props.closeOnBackdrop) open.value = false;
+});
 
 function oncancel(event: Event) {
     event.preventDefault();

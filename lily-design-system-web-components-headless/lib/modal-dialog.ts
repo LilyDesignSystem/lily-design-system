@@ -7,18 +7,22 @@
 // (jsdom). Opening moves focus to the first focusable descendant (as showModal does), else the dialog; closing
 // returns focus to the element that had it when the dialog opened.
 
+import { focusChosen, returnTarget, type DialogFocus } from "./dialog-options.js";
 import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack.js";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export class ModalDialogState {
     readonly #dialog: HTMLDialogElement;
+    readonly #focus: DialogFocus;
     #opener: HTMLElement | null = null;
     // Whether this dialog is open as a modal, and whether showModal() opened it, for the stack (modal-stack.ts).
     #modal: { native: boolean } | null = null;
 
-    constructor(dialog: HTMLDialogElement) {
+    /** `focus` is read when it is needed: the custom element itself, with its initialFocus and returnFocus properties. */
+    constructor(dialog: HTMLDialogElement, focus: DialogFocus = {}) {
         this.#dialog = dialog;
+        this.#focus = focus;
     }
 
     sync(open: boolean, modal = true): void {
@@ -26,7 +30,7 @@ export class ModalDialogState {
         if (open && !dialog.open) {
             const from = document.activeElement as HTMLElement | null;
             this.#opener = from;
-            noteReturn(dialog, () => from);
+            noteReturn(dialog, () => returnTarget(this.#focus.returnFocus, from));
             const native = modal && dialog.isConnected && typeof dialog.showModal === "function";
             if (native) dialog.showModal();
             else dialog.setAttribute("open", "");
@@ -36,7 +40,10 @@ export class ModalDialogState {
                 this.#modal = { native };
                 pushModal(dialog, native);
             }
-            if (!dialog.contains(document.activeElement)) {
+            if (
+                !focusChosen(dialog, this.#focus.initialFocus) &&
+                !dialog.contains(document.activeElement)
+            ) {
                 (dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog).focus();
             }
         } else if (!open && dialog.open) {
@@ -48,7 +55,9 @@ export class ModalDialogState {
             popModal(dialog);
             if (typeof dialog.close === "function") dialog.close();
             else dialog.removeAttribute("open");
-            const target = hadFocus ? returnPoint(this.#opener) : null;
+            const target = hadFocus
+                ? returnPoint(returnTarget(this.#focus.returnFocus, this.#opener))
+                : null;
             this.#opener = null;
             if (target && target !== document.body) target.focus();
         }

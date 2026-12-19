@@ -19,6 +19,7 @@ import { warnMissingName } from "./dev-warning";
     template: `@if (open()) {
     <dialog
       [lilyModalDialog]="true"
+      (backdropClick)="closeOnBackdrop() && open.set(false)"
       class="drawer {{ className() }}"
       tabindex="-1"
       aria-modal="true"
@@ -44,6 +45,10 @@ export class Drawer implements OnInit {
     readonly open = model<boolean>(false);
     /** Edge the panel attaches to; exposed as `data-side`. */
     readonly side = input<"left" | "right" | "top" | "bottom">("left");
+    /**
+     * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box (tasks.md P85-T16).
+     */
+    readonly closeOnBackdrop = input<boolean>(false);
     readonly className = input<string>("");
 
     protected onKeydown(event: KeyboardEvent): void {

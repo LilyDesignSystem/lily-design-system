@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useId } from "vue";
-import { modalDialogRef } from "./dialog";
+import { modalDialogRef, popupTakesEscape } from "./dialog";
+import type { FocusTarget } from "./dialog-options";
 
 // AlertDialog component
 //
@@ -19,6 +20,10 @@ import { modalDialogRef } from "./dialog";
 //   title       — string, required. Dialog heading, referenced by aria-labelledby.
 //   description — string, optional. Dialog message, referenced by aria-describedby.
 //   children    — Snippet, required. Action buttons and additional content.
+//   headingLevel — 1 to 6, optional. Renders the title as a heading of this level, not a paragraph.
+//   dismissible — boolean, default true. When false, Escape does not close it: the decision needs one of its buttons.
+//   initialFocus — element or function, optional. Where focus goes on opening, instead of the first focusable element.
+//   returnFocus — element or function, optional. Where focus goes on closing, instead of the element that opened it.
 //   ...restProps — additional HTML attributes spread onto <dialog>.
 //
 // Syntax:
@@ -66,15 +71,30 @@ import { modalDialogRef } from "./dialog";
 //   - WAI-ARIA alertdialog role: https://www.w3.org/TR/wai-aria-1.2/#alertdialog
 //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         /** The dialog title for the heading and aria-labelledby */
         title: string;
         /** The dialog description/message for aria-describedby */
         description?: string;
+        /**
+         * Render the title as a heading of this level (`<h2>` for 2) instead of a paragraph, where the page's outline should
+         * include it. The class and id are the same either way (tasks.md P85-T16).
+         */
+        headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+        /** When false, Escape does not close it: for a decision that must be answered with one of its buttons. */
+        dismissible?: boolean;
+        /** Where focus goes on opening, instead of the first focusable element. */
+        initialFocus?: FocusTarget;
+        /** Where focus goes on closing, instead of the element that opened it. */
+        returnFocus?: FocusTarget;
     }>(),
     {
         description: undefined,
+        headingLevel: undefined,
+        dismissible: true,
+        initialFocus: undefined,
+        returnFocus: undefined,
     },
 );
 
@@ -85,11 +105,23 @@ const titleId = `alert-dialog-title-${uid}`;
 const descriptionId = `alert-dialog-description-${uid}`;
 
 // A real modal (tasks.md P14-T4): showModal() makes the page behind inert and traps Tab; Escape fires `cancel`.
-const dialogRef = modalDialogRef();
+const dialogRef = modalDialogRef(undefined, () => props);
 
 function oncancel(event: Event) {
     event.preventDefault();
-    open.value = false;
+    if (props.dismissible) open.value = false;
+}
+
+function onkeydown(event: KeyboardEvent) {
+    // An open popup inside takes the first Escape (tasks.md P76-T4).
+    if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !popupTakesEscape(event.currentTarget as Element)
+    ) {
+        event.preventDefault();
+        if (props.dismissible) open.value = false;
+    }
 }
 </script>
 
@@ -103,15 +135,22 @@ function oncancel(event: Event) {
         :aria-labelledby="titleId"
         :aria-describedby="description ? descriptionId : undefined"
         aria-modal="true"
+        @keydown="onkeydown"
         @cancel="oncancel"
         @close="(event: Event) => (event.currentTarget as Element).isConnected && (open = false)"
     >
-        <div>
-            <p :id="titleId">
-                <strong>{{ title }}</strong>
-            </p>
+        <div class="alert-dialog-content">
+            <component
+                :is="headingLevel ? `h${headingLevel}` : 'p'"
+                :id="titleId"
+                class="alert-dialog-title"
+            >
+                <template v-if="headingLevel">{{ title }}</template>
+                <strong v-else>{{ title }}</strong>
+            </component>
             <p
                 v-if="description"
+                class="alert-dialog-description"
                 :id="descriptionId"
             >
                 {{ description }}

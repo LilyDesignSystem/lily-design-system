@@ -14,6 +14,10 @@
 //   open        — boolean, default false, bindable. Whether the dialog is visible.
 //   title       — string, required. Dialog heading, referenced by aria-labelledby.
 //   description — string, optional. Dialog message, referenced by aria-describedby.
+//   headingLevel — 1 to 6, optional. Renders the title as a heading of this level, not a paragraph.
+//   dismissible — boolean, default true. When false, Escape does not close it: the decision needs one of its buttons.
+//   initialFocus — element or function, optional. Where focus goes on opening, instead of the first focusable element.
+//   returnFocus — element or function, optional. Where focus goes on closing, instead of the element that opened it.
 //   children    — JSX.Element, required. Action buttons and additional content.
 //   ...restProps — additional HTML attributes spread onto <dialog>.
 //
@@ -62,10 +66,11 @@
 //   - WAI-ARIA alertdialog role: https://www.w3.org/TR/wai-aria-1.2/#alertdialog
 //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
-import type { JSX } from "@solidjs/web";
+import { dynamic, type JSX } from "@solidjs/web";
 import { omit, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog } from "./Dialog";
+import type { FocusTarget } from "./dialog-options";
 
 export interface AlertDialogProps {
     class?: string;
@@ -75,6 +80,17 @@ export interface AlertDialogProps {
     title: string;
     /** The dialog description/message for aria-describedby */
     description?: string;
+    /**
+     * Render the title as a heading of this level (`<h2>` for 2) instead of a paragraph, where the page's outline should
+     * include it. The class and id are the same either way (tasks.md P85-T16).
+     */
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** When false, Escape does not close it: for a decision that must be answered with one of its buttons. Default true. */
+    dismissible?: boolean;
+    /** Where focus goes on opening, instead of the first focusable element. */
+    initialFocus?: FocusTarget;
+    /** Where focus goes on closing, instead of the element that opened it. */
+    returnFocus?: FocusTarget;
     /** The dialog action buttons and content */
     children: JSX.Element;
     /** Callback when open changes. */
@@ -83,19 +99,52 @@ export interface AlertDialogProps {
 }
 
 export default function AlertDialog(props: AlertDialogProps) {
-    const p = withDefaults({ class: "" as const, open: false }, props);
-    const restProps = omit(p, "class", "open", "title", "description", "onChange", "children");
+    const p = withDefaults({ class: "" as const, open: false, dismissible: true }, props);
+    const restProps = omit(
+        p,
+        "class",
+        "open",
+        "title",
+        "description",
+        "headingLevel",
+        "dismissible",
+        "initialFocus",
+        "returnFocus",
+        "onChange",
+        "children",
+    );
     const uid = createUniqueId();
     const titleId = () => `alert-dialog-title-${uid}`;
     const descriptionId = () => `alert-dialog-description-${uid}`;
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     // A real modal (tasks.md P14-T4): showModal() makes the page behind inert and traps Tab; Escape fires `cancel`.
-    useModalDialog(ref, () => p.open);
+    useModalDialog(
+        ref,
+        () => p.open,
+        undefined,
+        () => ({ initialFocus: p.initialFocus, returnFocus: p.returnFocus }),
+    );
+
+    const Title = dynamic(
+        () => (p.headingLevel ? `h${p.headingLevel}` : "p") as keyof JSX.IntrinsicElements,
+    );
+
+    function handleKeyDown(event: KeyboardEvent) {
+        // An open popup inside takes the first Escape (tasks.md P76-T4).
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
+            event.preventDefault();
+            if (p.dismissible) p.onChange?.(false);
+        }
+    }
 
     function handleCancel(event: Event) {
         event.preventDefault();
-        p.onChange?.(false);
+        if (p.dismissible) p.onChange?.(false);
     }
 
     return (
@@ -109,6 +158,7 @@ export default function AlertDialog(props: AlertDialogProps) {
                         aria-labelledby={titleId()}
                         aria-describedby={p.description ? descriptionId() : undefined}
                         aria-modal="true"
+                        onKeyDown={handleKeyDown}
                         onCancel={handleCancel}
                         onClose={(event: Event) => {
                             // A dialog already taken out of the page closes late; ignore it (tasks.md P85-T20).
@@ -116,13 +166,21 @@ export default function AlertDialog(props: AlertDialogProps) {
                         }}
                         {...restProps}
                     >
-                        <div>
-                            <p id={titleId()}>
-                                <strong>{p.title}</strong>
-                            </p>
+                        <div class="alert-dialog-content">
+                            <Title
+                                class="alert-dialog-title"
+                                id={titleId()}
+                            >
+                                {p.headingLevel ? p.title : <strong>{p.title}</strong>}
+                            </Title>
                             {p.description && (
                                 <>
-                                    <p id={descriptionId()}>{p.description}</p>
+                                    <p
+                                        class="alert-dialog-description"
+                                        id={descriptionId()}
+                                    >
+                                        {p.description}
+                                    </p>
                                 </>
                             )}
                             {p.children}

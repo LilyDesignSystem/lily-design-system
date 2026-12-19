@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { AlertDialog } from "./alert-dialog.js";
 
@@ -52,13 +52,25 @@ describe("AlertDialog", () => {
         expect(host.querySelector("dialog")!.hasAttribute("aria-describedby")).toBe(false);
     });
 
-    test("does not handle Escape itself", () => {
+    test("Escape closes it once, and never when dismissible is false (tasks.md P85-T16)", () => {
+        const escape = () =>
+            new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
         const host = render('<lily-alert-dialog title="Delete item" open></lily-alert-dialog>');
-        const dialog = host.querySelector("dialog") as HTMLDialogElement;
+        const closed = vi.fn();
+        host.addEventListener("lily-close", closed);
+        host.querySelector("dialog")!.dispatchEvent(escape());
+        expect(host.hasAttribute("open")).toBe(false);
+        expect(closed).toHaveBeenCalledOnce();
 
-        dialog.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-
+        const fixed = render(
+            '<lily-alert-dialog title="Delete item" dismissible="false" open></lily-alert-dialog>',
+        );
+        const dialog = fixed.querySelector("dialog")!;
+        dialog.dispatchEvent(escape());
+        const cancel = new Event("cancel", { cancelable: true });
+        dialog.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(true);
+        expect(fixed.hasAttribute("open")).toBe(true);
         expect(dialog.open).toBe(true);
-        expect(host.hasAttribute("open")).toBe(true);
     });
 });

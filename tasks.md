@@ -4246,6 +4246,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       unit tests and a three-engine browser test (backdrop click closes and focus returns to the opener; a click inside
       does not); each guard bite-checked. Left: the other nine catalogs.
       React done 2026-12-18: `AlertDialog.options.test.tsx`, `backdrop-dismiss.test.tsx` and its three-engine browser test.
+      Vue, Solid, Angular and Web Components done 2026-12-19 on one shared helper, `shared/dialog-options.ts` (each guard
+      bite-checked), with a `dialog-options.parity` test file in each; not yet run in a real browser there.
+      Left: Blazor, HTML, Nunjucks, Alpine.js, Swift and Kotlin.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole

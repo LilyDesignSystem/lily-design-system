@@ -11,6 +11,7 @@
 //   open — boolean, default false. Whether the drawer is visible; bindable.
 //   label — string, required. Accessible name for the drawer.
 //   side — "left" | "right" | "top" | "bottom", default "left". Edge the drawer enters from.
+//   closeOnBackdrop — boolean, default false. A click on the backdrop closes it; a selection dragged out of it does not.
 //   children — JSX.Element, required. Drawer content.
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
@@ -67,6 +68,10 @@ export interface DrawerProps {
     open?: boolean;
     /** Edge the panel enters from. */
     side?: "left" | "right" | "top" | "bottom";
+    /**
+     * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box (tasks.md P85-T16).
+     */
+    closeOnBackdrop?: boolean;
     /** Panel content. */
     children: JSX.Element;
     /** Callback when open changes. */
@@ -75,8 +80,20 @@ export interface DrawerProps {
 }
 
 export default function Drawer(props: DrawerProps) {
-    const p = withDefaults({ class: "" as const, open: false, side: "left" as const }, props);
-    const restProps = omit(p, "class", "label", "open", "side", "onChange", "children");
+    const p = withDefaults(
+        { class: "" as const, open: false, side: "left" as const, closeOnBackdrop: false },
+        props,
+    );
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "open",
+        "side",
+        "closeOnBackdrop",
+        "onChange",
+        "children",
+    );
     warnMissingName("Drawer", p.label, p["aria-label"], p["aria-labelledby"]);
     const [open, setOpen] = createSignal(() => p.open);
     const ref: { current: HTMLDialogElement | null } = { current: null };
@@ -86,7 +103,9 @@ export default function Drawer(props: DrawerProps) {
     // A real modal, by this catalog's one open-and-focus hook (Dialog's useModalDialog; tasks.md P50-T31): showModal()
     // puts the <dialog> in the top layer, makes the page behind it inert and traps Tab, focus moves inside on open and
     // returns to the element that had it once the panel closes.
-    useModalDialog(ref, open);
+    useModalDialog(ref, open, undefined, undefined, () => {
+        if (p.closeOnBackdrop) dismiss();
+    });
 
     function dismiss() {
         setOpen(false);

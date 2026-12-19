@@ -23,10 +23,11 @@
 //   - components/drawer/index.md (canonical contract)
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+import { attachBackdropDismiss } from "../lib/dialog-options.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
-const HANDLED = new Set(["open", "label", "side"]);
+const HANDLED = new Set(["open", "label", "side", "close-on-backdrop"]);
 
 export class Drawer extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -50,6 +51,10 @@ export class Drawer extends HTMLElement {
         dialog.addEventListener("keydown", this.#onKeydown);
         dialog.addEventListener("cancel", this.#onCancel);
         dialog.addEventListener("close", this.#onClose);
+        // Off unless close-on-backdrop is set (tasks.md P85-T16).
+        attachBackdropDismiss(dialog, () => {
+            if (this.hasAttribute("close-on-backdrop")) this.#dismiss();
+        });
 
         moveChildrenInto(this, dialog);
         this.appendChild(dialog);

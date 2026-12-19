@@ -25,14 +25,20 @@
 //   - components/dialog/index.md (canonical contract)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { attachBackdropDismiss, type FocusTarget } from "../lib/dialog-options.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 
-const HANDLED = new Set(["open", "label", "modal", "dismissible"]);
+const HANDLED = new Set(["open", "label", "modal", "dismissible", "close-on-backdrop"]);
 
 export class Dialog extends HTMLElement {
     static get observedAttributes(): string[] {
         return ["open", "label", "modal", "dismissible"];
     }
+
+    /** Where focus goes on opening, instead of the first focusable element: an element or a function. Set it before opening. */
+    declare initialFocus?: FocusTarget;
+    /** Where focus goes on closing, instead of the element that opened it. */
+    declare returnFocus?: FocusTarget;
 
     #dialog: HTMLDialogElement | null = null;
     #modal: ModalDialogState | null = null;
@@ -49,11 +55,15 @@ export class Dialog extends HTMLElement {
         passThroughAttributes(this, dialog, HANDLED);
         dialog.addEventListener("keydown", this.#onKeydown);
         dialog.addEventListener("cancel", this.#onCancel);
+        // Off unless close-on-backdrop is set; #close refuses when dismissible is "false" (tasks.md P85-T16).
+        attachBackdropDismiss(dialog, () => {
+            if (this.hasAttribute("close-on-backdrop")) this.#close();
+        });
 
         moveChildrenInto(this, dialog);
         this.appendChild(dialog);
         this.#dialog = dialog;
-        this.#modal = new ModalDialogState(dialog);
+        this.#modal = new ModalDialogState(dialog, this);
         this.#sync();
     }
 

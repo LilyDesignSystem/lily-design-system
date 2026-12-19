@@ -10,6 +10,9 @@
 //   open — boolean, default false. Whether the dialog is visible; bindable.
 //   label — string, required. Accessible name for the dialog.
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
+//   initialFocus — element or function, optional. Where focus goes on opening, instead of the first focusable element.
+//   returnFocus — element or function, optional. Where focus goes on closing, instead of the element that opened it.
+//   closeOnBackdrop — boolean, default false. A click on the backdrop closes it; a selection dragged out of it does not.
 //   children — JSX.Element, required. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
@@ -59,6 +62,13 @@ import { createEffect, createSignal, omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
+import {
+    attachBackdropDismiss,
+    focusChosen,
+    returnTarget,
+    type DialogFocus,
+    type FocusTarget,
+} from "./dialog-options";
 import { popModal, pushModal } from "./modal-stack";
 
 /**
@@ -66,12 +76,15 @@ import { popModal, pushModal } from "./modal-stack";
  * Escape fires `cancel`), else with the `open` attribute. Where `showModal` is missing (jsdom) it falls back to the
  * attribute. Focus moves in on open and returns, on close, to the element that had it (tasks.md P14-T4; the same
  * logic as the Svelte catalog's Dialog/modal.ts). Drawer, Sheet and SlideOutDrawer use it too: the one copy in this
- * catalog (tasks.md P50-T31).
+ * catalog (tasks.md P50-T31). `focus` gives the caller's choices when they are needed; `backdrop` is called when the
+ * backdrop is clicked (tasks.md P85-T16).
  */
 export function useModalDialog(
     ref: { current: HTMLDialogElement | null },
     active: () => boolean,
     modal: () => boolean = () => true,
+    focus: () => DialogFocus = () => ({}),
+    backdrop?: () => void,
 ): void {
     createEffect(
         () => [active(), modal()] as const,
@@ -88,23 +101,29 @@ export function useModalDialog(
             // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
             if (isModal) pushModal(node, native);
             // showModal() focuses the first focusable descendant itself; where it is missing do the same, else the dialog.
-            if (!node.contains(document.activeElement)) {
+            if (
+                !focusChosen(node, focus().initialFocus) &&
+                !node.contains(document.activeElement)
+            ) {
                 const first = node.querySelector<HTMLElement>(
                     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
                 );
                 (first ?? node).focus();
             }
+            const stop = backdrop && attachBackdropDismiss(node, backdrop);
             return () => {
+                stop?.();
                 if (isModal) popModal(node);
                 if (node.open) {
                     if (typeof node.close === "function") node.close();
                     else node.removeAttribute("open");
                 }
-                if (!opener || opener === document.body || !opener.isConnected) return;
+                const target = returnTarget(focus().returnFocus, opener);
+                if (!target || target === document.body || !target.isConnected) return;
                 // Only when focus went with this dialog: when another dialog is on top and holds focus, closing the one
                 // beneath must leave focus where it is (tasks.md P85-T20).
                 const active = document.activeElement;
-                if (!active || active === document.body || node.contains(active)) opener.focus();
+                if (!active || active === document.body || node.contains(active)) target.focus();
             };
         },
     );
@@ -120,6 +139,15 @@ export interface DialogProps {
     modal?: boolean;
     /** When false, Escape and the native cancel request do not close it. */
     dismissible?: boolean;
+    /** Where focus goes on opening, instead of the first focusable element. */
+    initialFocus?: FocusTarget;
+    /** Where focus goes on closing, instead of the element that opened it. */
+    returnFocus?: FocusTarget;
+    /**
+     * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box, and it never
+     * closes when `dismissible` is false (tasks.md P85-T16).
+     */
+    closeOnBackdrop?: boolean;
     /** Dialog content. */
     children: JSX.Element;
     /** Callback when open changes. */
@@ -129,7 +157,7 @@ export interface DialogProps {
 
 export default function Dialog(props: DialogProps) {
     const p = withDefaults(
-        { class: "" as const, open: false, modal: true, dismissible: true },
+        { class: "" as const, open: false, modal: true, dismissible: true, closeOnBackdrop: false },
         props,
     );
     const restProps = omit(
@@ -139,6 +167,9 @@ export default function Dialog(props: DialogProps) {
         "label",
         "modal",
         "dismissible",
+        "initialFocus",
+        "returnFocus",
+        "closeOnBackdrop",
         "onChange",
         "children",
     );
@@ -146,7 +177,15 @@ export default function Dialog(props: DialogProps) {
     const [open, setOpen] = createSignal(() => p.open);
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
-    useModalDialog(ref, open, () => p.modal);
+    useModalDialog(
+        ref,
+        open,
+        () => p.modal,
+        () => ({ initialFocus: p.initialFocus, returnFocus: p.returnFocus }),
+        () => {
+            if (p.closeOnBackdrop && p.dismissible) dismiss();
+        },
+    );
 
     function dismiss() {
         setOpen(false);

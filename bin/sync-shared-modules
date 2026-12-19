@@ -180,6 +180,15 @@ EXTRA_TARGETS = {
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",
     ],
+    # Where a dialog's focus goes, and closing by the backdrop (tasks.md P85-T16).
+    "dialog-options.ts": [
+        "lily-design-system-vue-headless/components/dialog-options.ts",
+        "lily-design-system-vue-nuxt-examples/components/dialog-options.ts",
+        "lily-design-system-solid-headless/components/dialog-options.ts",
+        "lily-design-system-angular-headless/components/dialog-options.ts",
+        "lily-design-system-angular-examples/src/app/components/dialog-options.ts",
+        "lily-design-system-web-components-headless/lib/dialog-options.ts",
+    ],
     "text-length.ts": [
         "lily-design-system-svelte-headless/components/text-length.ts",
         "lily-design-system-react-headless/components/text-length.ts",

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAttrs } from "vue";
 import { modalDialogRef, popupTakesEscape } from "./dialog";
+import type { FocusTarget } from "./dialog-options";
 import { warnMissingName } from "./dev-warning";
 // Dialog component
 //
@@ -17,6 +18,9 @@ import { warnMissingName } from "./dev-warning";
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
 //   dismissible — boolean, default true. When false, Escape and the native cancel request leave the dialog open,
 //     for a mandatory action; the caller closes it by setting open to false.
+//   initialFocus — element or function, optional. Where focus goes on opening, instead of the first focusable element.
+//   returnFocus — element or function, optional. Where focus goes on closing, instead of the element that opened it.
+//   closeOnBackdrop — boolean, default false. A click on the backdrop closes it; a selection dragged out of it does not.
 //   default slot. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
@@ -68,11 +72,23 @@ const props = withDefaults(
         modal?: boolean;
         /** When false, Escape and the native cancel request do not close it. */
         dismissible?: boolean;
+        /** Where focus goes on opening, instead of the first focusable element. */
+        initialFocus?: FocusTarget;
+        /** Where focus goes on closing, instead of the element that opened it. */
+        returnFocus?: FocusTarget;
+        /**
+         * Whether a click on the backdrop closes it. Off by default; a press must start and end outside the box, and it never
+         * closes when `dismissible` is false (tasks.md P85-T16).
+         */
+        closeOnBackdrop?: boolean;
     }>(),
     {
         label: undefined,
         modal: true,
         dismissible: true,
+        initialFocus: undefined,
+        returnFocus: undefined,
+        closeOnBackdrop: false,
     },
 );
 
@@ -80,7 +96,13 @@ warnMissingName("Dialog", props.label, useAttrs()["aria-label"], useAttrs()["ari
 
 const open = defineModel<boolean>("open", { default: false });
 
-const dialogRef = modalDialogRef(() => props.modal);
+const dialogRef = modalDialogRef(
+    () => props.modal,
+    () => props,
+    () => {
+        if (props.closeOnBackdrop && props.dismissible) open.value = false;
+    },
+);
 
 function oncancel(event: Event) {
     event.preventDefault();
