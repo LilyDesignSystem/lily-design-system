@@ -25,11 +25,51 @@
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
+import { applyPartAttributes, type PartAttributes } from "../lib/part-attributes.js";
+import { offerTags, pasteTags, tagsIn } from "../lib/tag-entry.js";
 
 const HANDLED = new Set(["label", "value", "disabled", "required", "placeholder", "name"]);
+// The attributes the component owns on its field; a consumer's cannot replace them.
+const FIELD_OWN = [
+    "type",
+    "value",
+    "aria-label",
+    "aria-labelledby",
+    "disabled",
+    "required",
+    "placeholder",
+    "name",
+];
 
 export class TagInputDiv extends HTMLElement {
     #input: HTMLInputElement | null = null;
+    #inputAttributes: PartAttributes | undefined;
+    #undoAttributes: (() => void) | undefined;
+
+    /**
+     * Splits text into tags, such as on commas and line breaks. With it, Enter adds every tag it returns, and a paste that
+     * splits into more than one adds them all instead of inserting the text. Rejected tags stay in the field, each with the
+     * separator that followed it, so a retry adds none twice (tasks.md P85-T9, P96-T64).
+     */
+    parse: ((text: string) => string[]) | undefined;
+
+    /**
+     * More attributes for the inner `<input>` (id, autocomplete, maxlength, aria-describedby, inputmode; tasks.md P85-T9).
+     */
+    get inputAttributes(): PartAttributes | undefined {
+        return this.#inputAttributes;
+    }
+
+    set inputAttributes(attributes: PartAttributes | undefined) {
+        this.#inputAttributes = attributes;
+        this.#applyAttributes();
+    }
+
+    #applyAttributes(): void {
+        if (!this.#input) return;
+        this.#undoAttributes?.();
+        this.#undoAttributes = applyPartAttributes(this.#input, this.#inputAttributes, FIELD_OWN);
+    }
 
     // A change to label, value (the default), disabled, required, placeholder, name or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -75,11 +115,13 @@ export class TagInputDiv extends HTMLElement {
             if (value !== null) input.setAttribute(name, value);
         }
         input.addEventListener("keydown", this.#onKeydown);
+        input.addEventListener("paste", (event) => pasteTags(event, input, this.parse, this.#add));
 
         moveChildrenInto(this, root);
         root.appendChild(input);
         this.appendChild(root);
         this.#input = input;
+        this.#applyAttributes();
     }
 
     get value(): string {
@@ -91,23 +133,24 @@ export class TagInputDiv extends HTMLElement {
         else this.setAttribute("value", v);
     }
 
-    #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key !== "Enter" || event.isComposing) return;
-        const input = this.#input;
-        if (!input) return;
-        const trimmed = input.value.trim();
-        if (!trimmed) return;
-        event.preventDefault();
-        // Cancelable: a listener that calls preventDefault() rejects the tag, and the field keeps the text (tasks.md
-        // P96-T16), so the person can correct it.
-        const accepted = this.dispatchEvent(
+    // Cancelable: a listener that calls preventDefault() rejects the tag, and the field keeps the text (tasks.md P96-T16), so
+    // the person can correct it.
+    #add = (tag: string): boolean =>
+        this.dispatchEvent(
             new CustomEvent("lily-add", {
-                detail: { value: trimmed },
+                detail: { value: tag },
                 bubbles: true,
                 cancelable: true,
                 composed: true,
             }),
         );
-        if (accepted) input.value = "";
+
+    #onKeydown = (event: KeyboardEvent): void => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        const input = event.currentTarget as HTMLInputElement;
+        const tags = tagsIn(input.value, this.parse);
+        if (tags.length === 0) return;
+        event.preventDefault();
+        input.value = offerTags(input.value, tags, this.#add);
     };
 }

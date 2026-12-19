@@ -95,4 +95,54 @@ public class TagInputDivTests : TestContext
         Assert.Null(value);
         Assert.Equal("too long", cut.Find("input").GetAttribute("value"));
     }
+
+    // P85-T9: Parse, as offerTags in shared/tag-entry.ts.
+    [Theory]
+    [InlineData("a, b ,c,d", "b,d", "b ,d", "a,c")]
+    [InlineData("a,b", "", "", "a,b")]
+    [InlineData(" a, b ", "a,b", " a, b ", "")]
+    [InlineData("a;a,b", "b", "b", "a,a")]
+    [InlineData(" , ", "", " , ", "")]
+    public async Task With_Parse_Enter_adds_every_tag_and_keeps_the_rejected(string text, string refused, string kept, string added)
+    {
+        var adds = new List<string>();
+        var cut = Make(p => p
+            .Add(x => x.Value, text)
+            .Add(x => x.Parse, (Func<string, IEnumerable<string>>)(t => t.Split(',', ';')))
+            .Add(x => x.CanAdd, (Func<string, bool>)(tag => !refused.Split(',').Contains(tag)))
+            .Add(x => x.OnAdd, (string tag) => adds.Add(tag)));
+        Assert.Equal(kept, await cut.InvokeAsync(() => cut.Instance.OnTagsAdd(text)));
+        Assert.Equal(added, string.Join(",", adds));
+        Assert.Equal(kept, cut.Find("input").GetAttribute("value") ?? "");
+    }
+
+    [Fact]
+    public async Task A_tag_Parse_changed_falls_back_to_the_rejected_joined_by_a_space()
+    {
+        var cut = Make(p => p
+            .Add(x => x.Parse, (Func<string, IEnumerable<string>>)(t => t.ToUpperInvariant().Split(',')))
+            .Add(x => x.CanAdd, (Func<string, bool>)(tag => tag == "A")));
+        Assert.Equal("B C", await cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b,c")));
+    }
+
+    [Fact]
+    public async Task With_Parse_a_paste_of_one_comes_back_and_a_paste_of_two_is_added()
+    {
+        var adds = new List<string>();
+        var cut = Make(p => p
+            .Add(x => x.Parse, (Func<string, IEnumerable<string>>)(t => t.Split(',')))
+            .Add(x => x.OnAdd, (string tag) => adds.Add(tag)));
+        Assert.Equal("a ", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a ")));
+        Assert.Empty(adds);
+        Assert.Equal("", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a,b")));
+        Assert.Equal(new[] { "a", "b" }, adds);
+    }
+
+    [Fact]
+    public void InputAttributes_go_on_the_field()
+    {
+        var field = Make(p => p.Add(x => x.InputAttributes, new Dictionary<string, object> { ["id"] = "draft", ["maxlength"] = 30 })).Find("input.tag-input-div-field");
+        Assert.Equal("draft", field.GetAttribute("id"));
+        Assert.Equal("30", field.GetAttribute("maxlength"));
+    }
 }

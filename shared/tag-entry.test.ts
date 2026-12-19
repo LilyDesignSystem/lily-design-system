@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { offerTags, tagsIn } from "./tag-entry";
+import { offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 const commas = (text: string) => text.split(",");
 const refuse =
@@ -35,5 +35,48 @@ describe("offerTags", () => {
     });
     it("joins with a space when parse changed the tags", () => {
         expect(offerTags("a,b,c", ["A", "B", "C"], refuse("B", "C"))).toBe("B C");
+    });
+});
+
+describe("pasteTags", () => {
+    const paste = (text: string | null) => ({
+        clipboardData: text === null ? null : { getData: () => text },
+        preventDefault: vi.fn(),
+    });
+    const run = (
+        event: ReturnType<typeof paste>,
+        parse: typeof commas | undefined,
+        add = refuse(),
+    ) => {
+        const field = { selectionStart: 1, selectionEnd: 2, setRangeText: vi.fn() };
+        const taken = pasteTags(
+            event as unknown as ClipboardEvent,
+            field as unknown as HTMLInputElement,
+            parse,
+            add,
+        );
+        return { taken, put: field.setRangeText.mock.calls };
+    };
+    it("adds two tags or more in place of the text", () => {
+        const event = paste("a,b");
+        expect(run(event, commas)).toEqual({ taken: true, put: [] });
+        expect(event.preventDefault).toHaveBeenCalledOnce();
+    });
+    it("puts refused text where the paste would have gone, caret after it", () => {
+        expect(run(paste("a,b"), commas, refuse("b"))).toEqual({
+            taken: true,
+            put: [["b", 1, 2, "end"]],
+        });
+    });
+    it("leaves a paste of one tag, of no text, or with no parse to the browser", () => {
+        for (const [text, parse] of [
+            ["a", commas],
+            [null, commas],
+            ["a,b", undefined],
+        ] as const) {
+            const event = paste(text);
+            expect(run(event, parse)).toEqual({ taken: false, put: [] });
+            expect(event.preventDefault).not.toHaveBeenCalled();
+        }
     });
 });

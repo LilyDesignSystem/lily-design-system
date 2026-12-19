@@ -19,6 +19,11 @@
         CanAdd — Func<string, bool>, optional. Asked with the trimmed text first; false rejects the tag: OnAdd is not raised
             and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16; Svelte's onadd returning
             false). An EventCallback cannot answer back, so a rejection needs this parameter.
+        Parse — Func<string, IEnumerable<string>>, optional. Splits text into tags, such as on commas. With it, Enter adds every
+            tag, and a paste of more than one adds them all instead of inserting the text. Rejected tags stay in the field, each
+            with the separator that followed it (tasks.md P85-T9, P96-T64). Read when the module attaches.
+        InputAttributes — IReadOnlyDictionary<string, object>, optional. More attributes for the field (id, autocomplete,
+            maxlength, inputmode, aria-describedby).
         Disabled — bool. Native disabled on the field.
         Placeholder, Name, Required — set on the field.
         ChildContent — the tags so far.
@@ -27,7 +32,7 @@
 
 <div class="@($"tag-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     @ChildContent
-    <input class="tag-input-div-field" type="text" aria-labelledby="@(string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+    <input class="tag-input-div-field" type="text" @attributes="InputAttributes" aria-labelledby="@(string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 </div>
 
 @code {
@@ -35,6 +40,10 @@
     [Parameter] public EventCallback<string> OnAdd { get; set; }
     /// <summary>Asked before a tag is added; false rejects it and the field keeps the text (tasks.md P96-T16).</summary>
     [Parameter] public Func<string, bool>? CanAdd { get; set; }
+    /// <summary>Splits text into tags; each is trimmed and blanks are dropped (tasks.md P85-T9).</summary>
+    [Parameter] public Func<string, IEnumerable<string>>? Parse { get; set; }
+    /// <summary>More attributes for the inner field (tasks.md P85-T9).</summary>
+    [Parameter] public IReadOnlyDictionary<string, object>? InputAttributes { get; set; }
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? Name { get; set; }
@@ -54,7 +63,7 @@
     {
         if (!firstRender) return;
         _self = DotNetObjectReference.Create(this);
-        _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self);
+        _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self, Parse is not null);
     }
 
     /// <summary>Called from JS: Enter with this trimmed text.</summary>
@@ -66,6 +75,56 @@
         await OnAdd.InvokeAsync(value);
         StateHasChanged();
         return true;
+    }
+
+    /// <summary>Called from JS with Parse: Enter with this text. Returns the text to keep.</summary>
+    [JSInvokable]
+    public async Task<string> OnTagsAdd(string text)
+    {
+        var tags = TagsIn(text);
+        if (tags.Count == 0) return text;
+        var rest = await OfferAsync(text, tags);
+        await SetValueAsync(rest);
+        StateHasChanged();
+        return rest;
+    }
+
+    /// <summary>Called from JS with Parse: a paste of this text. Returns the text to insert: all of it unless it holds two tags or more.</summary>
+    [JSInvokable]
+    public async Task<string> OnTagsPaste(string text)
+    {
+        var tags = TagsIn(text);
+        if (tags.Count < 2) return text;
+        var rest = await OfferAsync(text, tags);
+        StateHasChanged();
+        return rest;
+    }
+
+    private List<string> TagsIn(string text) => Parse!(text).Select(tag => tag.Trim()).Where(tag => tag.Length > 0).ToList();
+
+    // As offerTags in shared/tag-entry.ts: "" when all were accepted, the text itself when all were rejected, otherwise the
+    // rejected tags as they stood in it, each followed by the separator that followed it there.
+    private async Task<string> OfferAsync(string text, List<string> tags)
+    {
+        var refused = new List<int>();
+        for (var i = 0; i < tags.Count; i++)
+        {
+            if (CanAdd?.Invoke(tags[i]) == false) refused.Add(i);
+            else await OnAdd.InvokeAsync(tags[i]);
+        }
+        if (refused.Count == 0) return "";
+        if (refused.Count == tags.Count) return text;
+        var starts = new List<int>();
+        var at = 0;
+        foreach (var tag in tags)
+        {
+            var start = text.IndexOf(tag, at, StringComparison.Ordinal);
+            // A tag Parse changed is not in the text.
+            if (start < 0) return string.Join(" ", refused.Select(i => tags[i]));
+            starts.Add(start);
+            at = start + tag.Length;
+        }
+        return string.Concat(refused.Select(i => i == refused[^1] ? tags[i] : text[starts[i]..starts[i + 1]]));
     }
 
     public async ValueTask DisposeAsync()

@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `lily-tag-input-div` takes two properties: `parse`, which splits text into tags for Enter and paste and keeps only the rejected ones in the field, and `inputAttributes`, more attributes for the field (tasks.md P85-T9).
 - **Added:** `lily-tooltip` takes a `trigger` property, the element itself, for one with no id, in a portal or a shadow root (tasks.md P85-T10). `lily-splitter` takes `unit-size`, pixels per unit, for a drag relative to where it was pressed. `lily-clipboard-copy-button` takes `copy` (the text at click time), `fallback` (an element whose text is selected when the copy fails) as properties and `duration` as an attribute; a second copy starts the time again (tasks.md P85-T9).
 - **Added:** `DropdownMenu` takes `menu-label`, `initial-focus` and the properties `triggerAttributes` and `popupAttributes`: a menu name apart from the button's, opening on the first item though a later choice is checked, and more attributes for the trigger and the popup. An ArrowDown opening passes the trigger as the popover's source, so CSS anchor positioning places it under the button (tasks.md P85-T8, P87-T16).
 - **Added:** `TextAreaInput` takes `auto-resize`, off by default: the field grows and shrinks with its text, never below `rows` (tasks.md P87-T16).

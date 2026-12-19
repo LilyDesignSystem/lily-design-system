@@ -20,7 +20,7 @@ Core is drawn from the 40 interactive components an external audit would look at
 
 ## Where the candidates stand
 
-Keyboard and ARIA-state tests in all eight libraries: 40 of 40. End-to-end in all three browsers: 40 of 40. Screen-reader row filled: 0 of 40. All three: 0.
+Keyboard and ARIA-state tests in all eight libraries: 39 of 40. End-to-end in all three browsers: 40 of 40. Screen-reader row filled: 0 of 40. All three: 0.
 
 Why none has met them: the [screen-reader matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) has 0 of 222 cells filled, because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed. The end-to-end suites are configured to run in Chromium, Firefox, WebKit.
 
@@ -40,7 +40,7 @@ Why none has met them: the [screen-reader matrix](https://github.com/LilyDesignS
 | [email-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#email-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
 | [password-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#password-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
 | [number-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#number-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
-| [text-area-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#text-area-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
+| [text-area-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#text-area-input) | 7 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
 | [date-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#date-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
 | [select](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#select) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |
 | [checkbox-input](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/core.md#checkbox-input) | 8 of 8 libraries | Chromium, Firefox, WebKit | 0 of 6 filled | no |

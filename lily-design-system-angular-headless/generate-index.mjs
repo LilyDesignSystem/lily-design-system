@@ -49,6 +49,7 @@ function isComponentSource(name) {
             "record-list-entries.ts",
             "record-list-state.ts",
             "select-text.ts",
+            "tag-entry.ts",
         ].includes(name)
     )
         return false;

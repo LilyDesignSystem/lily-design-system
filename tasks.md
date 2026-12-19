@@ -4206,8 +4206,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       unmount. Eight tests, four guards bite-checked. Svelte TagInputDiv done 2026-12-17: `inputAttributes` on the field
       (keydown and paste stay the component's) and `parse` (Enter adds each tag; a paste of two or more adds them, a paste
       of one stays a paste); eight tests, three guards bite-checked. ClipboardCopyButton and `unitSize` done in React, Vue,
-      Solid, Angular, Web Components and Blazor 2026-12-19 (`shared/select-text.ts`). Still open: TagInputDiv outside Svelte
-      and React; `unitSize` in HTML, Nunjucks and Alpine.js; the copy button's three options there; in Blazor and Web
+      Solid, Angular, Web Components and Blazor 2026-12-19 (`shared/select-text.ts`). TagInputDiv `parse` and
+      `inputAttributes` done in Vue, Solid, Angular, Web Components and Blazor the same day (`pasteTags` in
+      `shared/tag-entry.ts`). Still open in HTML, Nunjucks and Alpine.js: `unitSize`, the copy button's options and `parse`; in Blazor and Web
       Components a Splitter value changed from outside does not move `--splitter-position`.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280

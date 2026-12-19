@@ -49,6 +49,7 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
+import { offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 export interface TagInputDivProps {
     class?: string;
@@ -71,6 +72,16 @@ export interface TagInputDivProps {
     name?: string;
     /** Whether the field is required. */
     required?: boolean;
+    /**
+     * More attributes for the inner `<input>` (id, autocomplete, maxlength, aria-describedby, inputmode; tasks.md P85-T9).
+     */
+    inputAttributes?: JSX.InputHTMLAttributes<HTMLInputElement>;
+    /**
+     * Splits text into tags, such as on commas and line breaks. With it, Enter adds every tag it returns, and a paste that
+     * splits into more than one adds them all instead of inserting the text. Rejected tags stay in the field, each with the
+     * separator that followed it, so a retry adds none twice (tasks.md P85-T9, P96-T64).
+     */
+    parse?: (text: string) => string[];
     /** The tags so far. */
     children?: JSX.Element;
     [key: string]: unknown;
@@ -92,14 +103,26 @@ export default function TagInputDiv(props: TagInputDivProps) {
         "placeholder",
         "name",
         "required",
+        "inputAttributes",
+        "parse",
         "children",
     );
     warnMissingName("TagInputDiv", p.label, p["aria-label"], p["aria-labelledby"]);
+    const add = (tag: string) => p.onAdd?.(tag);
+
     function handleKeyDown(event: KeyboardEvent) {
-        if (event.key === "Enter" && !event.isComposing && p.value.trim()) {
-            event.preventDefault();
-            if (p.onAdd?.(p.value.trim()) !== false) p.onChange?.("");
-        }
+        if (event.key !== "Enter" || event.isComposing) return;
+        const tags = tagsIn(p.value, p.parse);
+        if (tags.length === 0) return;
+        event.preventDefault();
+        const rest = offerTags(p.value, tags, add);
+        if (rest !== p.value) p.onChange?.(rest);
+    }
+
+    function handlePaste(event: ClipboardEvent & { currentTarget: HTMLInputElement }) {
+        const field = event.currentTarget;
+        if (pasteTags(event, field, p.parse, add) && field.value !== p.value)
+            p.onChange?.(field.value);
     }
 
     return (
@@ -115,14 +138,16 @@ export default function TagInputDiv(props: TagInputDivProps) {
                 type="text"
                 aria-labelledby={p.label ? undefined : (p["aria-labelledby"] as string | undefined)}
                 aria-label={p.label || undefined}
-                value={p.value}
-                defaultValue={p.value}
-                onInput={(e) => p.onChange?.(e.currentTarget.value)}
-                onKeyDown={handleKeyDown}
                 disabled={p.disabled}
                 placeholder={p.placeholder}
                 name={p.name}
                 required={p.required}
+                {...p.inputAttributes}
+                value={p.value}
+                defaultValue={p.value}
+                onInput={(e) => p.onChange?.(e.currentTarget.value)}
+                onKeyDown={handleKeyDown}
+                onPaste={handlePaste}
             />
         </div>
     );

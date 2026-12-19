@@ -53,8 +53,8 @@
 
     import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { offerTags, tagsIn } from "./tag-entry";
-    import { tick, type Snippet } from "svelte";
+    import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -134,21 +134,8 @@
     }
 
     function onpaste(event: ClipboardEvent) {
-        if (!parse) return;
-        const text = event.clipboardData?.getData("text/plain") ?? "";
-        const tags = tagsIn(text, parse);
-        if (tags.length < 2) return;
-        event.preventDefault();
-        const rest = offerTags(text, tags, onadd);
-        if (!rest) return;
-        // The refused text goes where the paste would have, with the caret after it.
         const field = event.currentTarget as HTMLInputElement;
-        // a text input always has a selection (null is only for types without one)
-        const start = field.selectionStart!;
-        const end = field.selectionEnd!;
-        value = value.slice(0, start) + rest + value.slice(end);
-        const caret = start + rest.length;
-        tick().then(() => field.setSelectionRange(caret, caret));
+        if (pasteTags(event, field, parse, onadd)) value = field.value;
     }
 </script>
 

@@ -7,6 +7,30 @@ export function tagsIn(text: string, parse?: (text: string) => string[]): string
 }
 
 /**
+ * A paste into `field` with parse: two tags or more are offered to `add` in place of the text, and any refused text goes
+ * where the paste would have, with the caret after it. True when it did so, and the field's value may have changed; a
+ * paste of one tag, or with no parse, stays the browser's.
+ */
+export function pasteTags(
+    event: ClipboardEvent,
+    field: HTMLInputElement,
+    parse: ((text: string) => string[]) | undefined,
+    add: ((tag: string) => void | boolean) | undefined,
+): boolean {
+    if (!parse) return false;
+    const text = event.clipboardData?.getData("text/plain") ?? "";
+    const tags = tagsIn(text, parse);
+    if (tags.length < 2) return false;
+    event.preventDefault();
+    // a text input always has a selection (null is only for types without one)
+    const start = field.selectionStart!;
+    const end = field.selectionEnd!;
+    const rest = offerTags(text, tags, add);
+    if (rest) field.setRangeText(rest, start, end, "end");
+    return true;
+}
+
+/**
  * Offers each tag to `add`, which returns false to reject it, and returns the text to keep: "" when all were accepted, the
  * text itself when all were rejected, otherwise the rejected tags as they stood in it, each followed by the separator that
  * followed it there, so a retry never adds an accepted tag twice. A tag parse changed, so not found in the text, falls

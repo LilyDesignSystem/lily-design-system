@@ -17,6 +17,8 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true 
 const { document, KeyboardEvent, Event } = dom.window;
 // Details.razor.js listens for beforeprint and afterprint on the window.
 globalThis.window = dom.window;
+// TagInputDiv.razor.js dispatches an input event of its own.
+globalThis.Event = Event;
 const modules = "../../src/LilyBlazorHeadless/Components/";
 const tagInputDiv = await import(`${modules}TagInputDiv.razor.js`);
 const scroller = await import(`${modules}HorizontalScroller.razor.js`);
@@ -59,6 +61,75 @@ test("TagInputDiv: a tag .NET rejects keeps the text", async () => {
     assert.deepEqual(calls, [["OnTagAdd", "too long"]]);
     await new Promise((resolve) => setTimeout(resolve));
     assert.equal(input.value, "too long");
+});
+
+const answering = (answer) => {
+    const calls = [];
+    return { calls, invokeMethodAsync: (...args) => (calls.push(args), Promise.resolve(answer)) };
+};
+const paste = (node, text) => {
+    const event = new Event("paste", { bubbles: true, cancelable: true });
+    event.clipboardData = { getData: () => text };
+    node.dispatchEvent(event);
+    return event;
+};
+const settled = () => new Promise((resolve) => setTimeout(resolve));
+
+// P85-T9: with Parse, .NET splits the text and answers with what to keep or insert.
+test("TagInputDiv with Parse: Enter sends the whole text and keeps what .NET refuses", async () => {
+    const input = field("a, b");
+    const dotnet = answering("b");
+    tagInputDiv.attach(input, dotnet, true);
+    assert.equal(press(input, "Enter").defaultPrevented, true);
+    assert.deepEqual(dotnet.calls, [["OnTagsAdd", "a, b"]]);
+    await settled();
+    assert.equal(input.value, "b");
+});
+
+test("TagInputDiv with Parse: a paste puts .NET's answer where the selection was", async () => {
+    const input = document.body.appendChild(field("xy"));
+    input.setSelectionRange(1, 1);
+    let inputs = 0;
+    input.addEventListener("input", () => inputs++);
+    const dotnet = answering("b");
+    const handle = tagInputDiv.attach(input, dotnet, true);
+    assert.equal(paste(input, "a,b").defaultPrevented, true);
+    assert.deepEqual(dotnet.calls, [["OnTagsPaste", "a,b"]]);
+    await settled();
+    assert.equal(input.value, "xby");
+    assert.equal(input.selectionStart, 2);
+    assert.equal(inputs, 1);
+    handle.dispose();
+    assert.equal(paste(input, "c").defaultPrevented, false);
+    input.remove();
+});
+
+test("TagInputDiv with Parse: a paste whose tags were all added inserts nothing", async () => {
+    const input = field("x");
+    tagInputDiv.attach(input, answering(""), true);
+    paste(input, "a,b");
+    await settled();
+    assert.equal(input.value, "x");
+});
+
+test("TagInputDiv: the browser's own insertText is used where it has it, for undo and maxlength", async () => {
+    const input = field("");
+    const commands = [];
+    document.execCommand = (...args) => (commands.push(args), true);
+    tagInputDiv.attach(input, answering("a"), true);
+    paste(input, "a");
+    await settled();
+    delete document.execCommand;
+    assert.deepEqual(commands, [["insertText", false, "a"]]);
+    assert.equal(input.value, "");
+});
+
+test("TagInputDiv with no Parse leaves a paste alone", () => {
+    const input = field("");
+    const dotnet = recorder();
+    tagInputDiv.attach(input, dotnet, false);
+    assert.equal(paste(input, "a,b").defaultPrevented, false);
+    assert.deepEqual(dotnet.calls, []);
 });
 
 test("TagInputDiv: Enter with no text is a normal Enter, so a form can submit", () => {

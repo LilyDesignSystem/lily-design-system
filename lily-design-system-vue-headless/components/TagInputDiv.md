@@ -20,6 +20,8 @@ This component is commonly used alongside TagGroup to build tag management inter
 - `onadd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value, before the `add` event. Return `false` to reject the tag: the field keeps the text instead of clearing (tasks.md P96-T16). The `add` event still fires; an event cannot answer back, so a rejection needs this callback
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `placeholder`, `name`, `required` -- set on the field
+- `inputAttributes`: object (optional) -- more attributes for the inner field, such as `id`, `autocomplete`, `maxlength`, `inputmode` or `aria-describedby`
+- `parse`: `(text: string) => string[]` (optional) -- splits text into tags, such as on commas and line breaks. Enter then adds every tag, and a paste that splits into more than one adds them all; rejected tags stay in the field
 - `children`: slot (optional) -- the tags so far, rendered before the field
 - `...restProps`: unknown -- additional attributes spread onto the root `<div>`
 

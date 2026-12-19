@@ -48,9 +48,10 @@
 // References:
 //   - WAI-ARIA textbox role: https://www.w3.org/TR/wai-aria-1.2/#textbox
 
-import { ref, useAttrs } from "vue";
+import { ref, useAttrs, type InputHTMLAttributes } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 const props = withDefaults(
     defineProps<{
@@ -65,6 +66,16 @@ const props = withDefaults(
         /** Whether the field is required. */
         required?: boolean;
         /**
+         * More attributes for the inner `<input>` (id, autocomplete, maxlength, aria-describedby, inputmode; tasks.md P85-T9).
+         */
+        inputAttributes?: InputHTMLAttributes;
+        /**
+         * Splits text into tags, such as on commas and line breaks. With it, Enter adds every tag it returns, and a paste that
+         * splits into more than one adds them all instead of inserting the text. Rejected tags stay in the field, each with the
+         * separator that followed it, so a retry adds none twice (tasks.md P85-T9, P96-T64).
+         */
+        parse?: (text: string) => string[];
+        /**
          * Called with the trimmed text before `add` is emitted. Return `false` to reject it (a duplicate, too long, not
          * allowed): the field then keeps the text instead of clearing, so the draft survives the rejection (tasks.md
          * P96-T16). An event cannot answer back, so a rejection needs this callback.
@@ -76,6 +87,8 @@ const props = withDefaults(
         placeholder: undefined,
         name: undefined,
         required: false,
+        inputAttributes: undefined,
+        parse: undefined,
         onadd: undefined,
     },
 );
@@ -93,14 +106,23 @@ const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 useFormReset(modelValue, field);
 
+function add(tag: string): boolean {
+    const accepted = props.onadd?.(tag) !== false;
+    emit("add", tag);
+    return accepted;
+}
+
 function onkeydown(event: KeyboardEvent) {
-    if (event.key === "Enter" && !event.isComposing && modelValue.value.trim()) {
-        event.preventDefault();
-        const value = modelValue.value.trim();
-        const accepted = props.onadd?.(value) !== false;
-        emit("add", value);
-        if (accepted) modelValue.value = "";
-    }
+    if (event.key !== "Enter" || event.isComposing) return;
+    const tags = tagsIn(modelValue.value, props.parse);
+    if (tags.length === 0) return;
+    event.preventDefault();
+    modelValue.value = offerTags(modelValue.value, tags, add);
+}
+
+function onpaste(event: ClipboardEvent) {
+    const input = event.currentTarget as HTMLInputElement;
+    if (pasteTags(event, input, props.parse, add)) modelValue.value = input.value;
 }
 </script>
 
@@ -119,11 +141,13 @@ function onkeydown(event: KeyboardEvent) {
             :aria-label="label || undefined"
             ref="field"
             v-model="modelValue"
-            @keydown="onkeydown"
             :disabled="disabled"
             :placeholder="placeholder"
             :name="name"
             :required="required"
+            v-bind="inputAttributes"
+            @keydown="onkeydown"
+            @paste="onpaste"
         />
     </div>
 </template>

@@ -19,6 +19,11 @@ From the Storybook story, `components/tag-input-div.stories.ts`.
 - `disabled`, `required` — presence-based booleans, on the field.
 - `placeholder`, `name` — on the field.
 
+## Properties
+
+- `parse` — `(text: string) => string[]`, optional. It splits text into tags, such as on commas and line breaks. Enter then adds every tag, and a paste that splits into more than one adds them all; rejected tags stay in the field.
+- `inputAttributes` — an object of attributes, optional: more attributes for the inner field, such as `id`, `autocomplete`, `maxlength`, `inputmode` or `aria-describedby`. The attributes the host sets stay the component's.
+
 ## Keyboard
 
 - `Enter` — when non-empty (trimmed), fires "lily-add" and clears the field

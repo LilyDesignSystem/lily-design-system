@@ -25,6 +25,10 @@ Projected content is the consumer's tags, rendered before the field.
 rejects it: `added` is not emitted and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16;
 Svelte's `onadd` returning false). An output cannot answer back, so a rejection needs this input.
 
+`parse` — `(text: string) => string[]`, optional. It splits text into tags, such as on commas and line breaks. Enter then adds every tag, and a paste that splits into more than one adds them all; rejected tags stay in the field.
+
+`inputAttributes` — an object of attributes, optional: more attributes for the inner field, such as `id`, `autocomplete`, `maxlength`, `inputmode` or `aria-describedby`. The attributes the other inputs set stay the component's.
+
 ## Angular forms
 
 Works with `formControlName`, `[formControl]` and `ngModel` through `LilyFormControl`, the forms adapter

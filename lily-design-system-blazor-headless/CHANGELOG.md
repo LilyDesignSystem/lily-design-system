@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `TagInputDiv` takes `Parse`, which splits text into tags for Enter and paste and keeps only the rejected ones in the field, and `InputAttributes`, more attributes for the field (tasks.md P85-T9).
 - **Added:** `Tooltip` takes `Trigger`, a function that returns the trigger's `ElementReference`, for one with no id (tasks.md P85-T10). `Splitter` takes `UnitSize`, pixels per unit, for a drag relative to where it was pressed. `ClipboardCopyButton` takes `Copy` (the text at click time), `Fallback` (an element whose text is selected when the copy fails) and `Duration` (tasks.md P85-T9).
 - **Added:** `TextAreaInput` takes `AutoResize`, off by default: the field grows and shrinks with its text, never below `rows`. `DropdownMenu` takes `MenuLabel`, `InitialFocus`, `TriggerAttributes` and `PopupAttributes` (tasks.md P85-T8, P87-T16).
 - **Added:** `TextLength.Measure` and `TextLength.Of` count a text once for a field's validator and its counter, by what a person sees as one character, by code point or as a native `maxlength` does. `CharacterCounter` takes `Threshold`, below which it says nothing, and `Format`, for your own words (tasks.md P85-T31).

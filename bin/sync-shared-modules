@@ -179,6 +179,12 @@ EXTRA_TARGETS = {
         "lily-design-system-svelte-headless/components/TagInputDiv/tag-entry.ts",
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",
+        "lily-design-system-vue-headless/components/tag-entry.ts",
+        "lily-design-system-vue-nuxt-examples/components/tag-entry.ts",
+        "lily-design-system-solid-headless/components/tag-entry.ts",
+        "lily-design-system-angular-headless/components/tag-entry.ts",
+        "lily-design-system-angular-examples/src/app/components/tag-entry.ts",
+        "lily-design-system-web-components-headless/lib/tag-entry.ts",
     ],
     # A consumer's attributes on a part a component renders (tasks.md P85-T8).
     "part-attributes.ts": [

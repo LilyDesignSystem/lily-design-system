@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added:** TagInputDiv `parse` and `inputAttributes` in Vue, Solid, Angular, Web Components and Blazor, as Svelte and React have them (tasks.md P85-T9).
 - **Added:** Tooltip `trigger`, Splitter `unitSize` and ClipboardCopyButton `copy`, `fallback` and `duration` in React, Vue, Solid, Angular, Web Components and Blazor, as Svelte has them. A tooltip showing when its trigger element is taken away now hides, in Svelte too (tasks.md P85-T9, P85-T10).
 - **Fixed:** in Svelte and React, a text area that grows with its text keeps its `rows` and its width; before, an empty five-row field was one line tall. Blazor, HTML, Nunjucks and Alpine.js now have the option too, and the dropdown menu's first-focus choice (tasks.md P85-T17, P87-T16).
 - **Added:** in Vue, Solid, Angular and Web Components, as in Svelte and React, a dropdown menu can have its own name, choose its first focus and take attributes for its button and popup (tasks.md P85-T8, P87-T16).
