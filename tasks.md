@@ -4238,6 +4238,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Svelte done 2026-12-16: `aria-disabled="true"`, no native `disabled`, the click cancelled (so a submit or reset
       never runs); Button.test.ts and browser-tests/button-disabled-focusable.browser.ts (implicit submission in four
       browser projects), both bite-checked. The other catalogs follow.
+      Checked 2026-12-19: React, Vue, Solid, Angular, Web Components, Blazor and Nunjucks have it. Left: HTML and Alpine.js.
 - [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
       Svelte done 2026-12-17: `initialFocus`, `returnFocus` and `headingLevel` (2026-12-16), and `closeOnBackdrop` on Dialog
@@ -4680,7 +4681,9 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       React DropdownMenu done 2026-12-18 (P85-T17).
       Menu keys done in all eight web catalogs 2026-12-18: `popupMenuKeydown` in `shared/menu-keys.ts` runs every
       DropdownMenu and ContextMenu. Before it, Enter or Space on an `aria-disabled` item ran its action (in Svelte too, in
-      ContextMenu, Menu, MenuBar and trees). Still open: `menuLabel` in the other catalogs; Tooltip and TextAreaInput there.
+      ContextMenu, Menu, MenuBar and trees). Still open: `menuLabel` in the other catalogs, and Tooltip there.
+      `TextAreaInput` `autoResize` done in Vue, Solid, Angular and Web Components 2026-12-19 (`shared/auto-resize.ts`; React had
+      it from P96-T53); Blazor, HTML, Nunjucks and Alpine.js remain.
 
 Release:
 

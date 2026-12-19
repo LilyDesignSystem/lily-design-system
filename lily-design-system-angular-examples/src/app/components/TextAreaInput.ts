@@ -1,4 +1,5 @@
 import {
+    afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
     input,
@@ -6,7 +7,9 @@ import {
     ElementRef,
     AfterViewInit,
     inject,
+    viewChild,
 } from "@angular/core";
+import { attachAutoResize, type AutoResize } from "./auto-resize";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -23,6 +26,7 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => TextAreaInput, "value")],
     standalone: true,
     template: `<textarea
+      #field
       [attr.id]="id() ?? null"
       class="text-area-input {{ className() }}"
       [attr.aria-label]="label() || ariaLabel() || null"
@@ -32,6 +36,7 @@ import { provideFormValue } from "./form-value";
       (input)="value.set($any($event.target).value)"
       [disabled]="disabled()"
       [required]="required()"
+      [attr.data-auto-resize]="autoResize() ? '' : null"
     ></textarea>`,
     // The id belongs on the field: left on the host too it would be a duplicate.
     host: {
@@ -70,9 +75,27 @@ export class TextAreaInput implements AfterViewInit {
     readonly required = input<boolean>(false);
     /** Whether the input is disabled. */
     readonly disabled = input<boolean>(false);
+    /** Grow and shrink with the text (tasks.md P87-T16). `rows` stays the smallest height. Sets `data-auto-resize`. Off by default. */
+    readonly autoResize = input<boolean>(false);
+
+    private readonly field = viewChild.required<ElementRef<HTMLTextAreaElement>>("field");
+    private resizer: AutoResize | undefined;
 
     constructor() {
         restoreOnFormReset(this.value);
+        afterRenderEffect((onCleanup) => {
+            if (!this.autoResize()) return;
+            const attached = attachAutoResize(this.field().nativeElement);
+            this.resizer = attached;
+            onCleanup(() => {
+                attached.stop();
+                this.resizer = undefined;
+            });
+        });
+        afterRenderEffect(() => {
+            this.value();
+            this.resizer?.refit();
+        });
     }
 
     // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).

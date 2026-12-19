@@ -180,6 +180,15 @@ EXTRA_TARGETS = {
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",
     ],
+    # A text area that grows with its text (tasks.md P87-T16).
+    "auto-resize.ts": [
+        "lily-design-system-vue-headless/components/auto-resize.ts",
+        "lily-design-system-vue-nuxt-examples/components/auto-resize.ts",
+        "lily-design-system-solid-headless/components/auto-resize.ts",
+        "lily-design-system-angular-headless/components/auto-resize.ts",
+        "lily-design-system-angular-examples/src/app/components/auto-resize.ts",
+        "lily-design-system-web-components-headless/lib/auto-resize.ts",
+    ],
     # Where a dialog's focus goes, and closing by the backdrop (tasks.md P85-T16).
     "dialog-options.ts": [
         "lily-design-system-vue-headless/components/dialog-options.ts",

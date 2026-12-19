@@ -14,6 +14,8 @@
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
 //   disabled — boolean, default false. Whether the text-area-input is disabled.
+//   autoResize — boolean, default false. Grow and shrink with the text: CSS field-sizing: content where the browser has
+//     it, else the height is fitted to the text. Sets data-auto-resize. Nothing runs while it is off (tasks.md P87-T16).
 //   ...restProps — additional HTML attributes spread onto the <textarea>.
 //
 // Syntax:
@@ -46,7 +48,8 @@
 // References:
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
-import { ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { attachAutoResize, type AutoResize } from "./auto-resize";
 import { useFormReset } from "./form-reset";
 import { useNameWarning } from "./name-warning";
 
@@ -60,11 +63,14 @@ const props = withDefaults(
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
+        /** Grow and shrink with the text (tasks.md P87-T16). `rows` stays the smallest height. Sets `data-auto-resize`. Off by default. */
+        autoResize?: boolean;
     }>(),
     {
         rows: undefined,
         required: false,
         disabled: false,
+        autoResize: false,
     },
 );
 
@@ -72,6 +78,18 @@ const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 useNameWarning("TextAreaInput", props, field);
 useFormReset(modelValue, field);
+
+let resizer: AutoResize | undefined;
+function setResizer() {
+    resizer?.stop();
+    resizer = props.autoResize ? attachAutoResize(field.value as HTMLTextAreaElement) : undefined;
+}
+onMounted(() => {
+    if (props.autoResize) setResizer();
+});
+watch(() => props.autoResize, setResizer, { flush: "post" });
+watch(modelValue, () => resizer?.refit(), { flush: "post" });
+onBeforeUnmount(() => resizer?.stop());
 </script>
 
 <template>
@@ -84,5 +102,6 @@ useFormReset(modelValue, field);
         :rows="rows"
         :required="required"
         :disabled="disabled"
+        :data-auto-resize="autoResize ? '' : undefined"
     ></textarea>
 </template>

@@ -13,6 +13,8 @@
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
 //   disabled — boolean, default false. Whether the text-area-input is disabled.
+//   autoResize — boolean, default false. Grow and shrink with the text: CSS field-sizing: content where the browser has
+//     it, else the height is fitted to the text. Sets data-auto-resize. Nothing runs while it is off (tasks.md P87-T16).
 //   ...restProps — additional HTML attributes spread onto the <textarea>.
 //
 // Syntax:
@@ -45,7 +47,8 @@
 // References:
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
-import { omit } from "solid-js";
+import { createEffect, omit } from "solid-js";
+import { attachAutoResize, type AutoResize } from "./auto-resize";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
 
@@ -61,6 +64,8 @@ export interface TextAreaInputProps {
     required?: boolean;
     /** Whether disabled. */
     disabled?: boolean;
+    /** Grow and shrink with the text (tasks.md P87-T16). `rows` stays the smallest height. Sets `data-auto-resize`. Off by default. */
+    autoResize?: boolean;
     /** Callback when value changes. */
     onChange?: (value: string) => void;
     [key: string]: unknown;
@@ -68,7 +73,13 @@ export interface TextAreaInputProps {
 
 export default function TextAreaInput(props: TextAreaInputProps) {
     const p = withDefaults(
-        { class: "" as const, value: "" as const, required: false, disabled: false },
+        {
+            class: "" as const,
+            value: "" as const,
+            required: false,
+            disabled: false,
+            autoResize: false,
+        },
         props,
     );
     const restProps = omit(
@@ -79,11 +90,34 @@ export default function TextAreaInput(props: TextAreaInputProps) {
         "rows",
         "required",
         "disabled",
+        "autoResize",
         "onChange",
+    );
+    const warn = nameWarning("TextAreaInput", p);
+    let node!: HTMLTextAreaElement;
+    let resizer: AutoResize | undefined;
+    createEffect(
+        () => p.autoResize,
+        (on) => {
+            if (!on) return;
+            const attached = attachAutoResize(node);
+            resizer = attached;
+            return () => {
+                attached.stop();
+                resizer = undefined;
+            };
+        },
+    );
+    createEffect(
+        () => p.value,
+        () => resizer?.refit(),
     );
     return (
         <textarea
-            ref={nameWarning("TextAreaInput", p)}
+            ref={(el: HTMLTextAreaElement) => {
+                node = el;
+                warn(el);
+            }}
             class={`text-area-input ${p.class}`}
             aria-label={p.label || undefined}
             value={p.value}
@@ -92,6 +126,7 @@ export default function TextAreaInput(props: TextAreaInputProps) {
             rows={p.rows}
             required={p.required}
             disabled={p.disabled}
+            data-auto-resize={p.autoResize ? "" : undefined}
             {...restProps}
         ></textarea>
     );

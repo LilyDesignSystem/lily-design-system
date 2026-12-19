@@ -33,11 +33,7 @@
   "nunjucks:file-upload:data-drag-over": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
   "nunjucks:file-upload:data-drop-zone": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
   "alpine:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "angular:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "blazor:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "html:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "nunjucks:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "solid:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "vue:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "web-components:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16"
+  "nunjucks:text-area-input:data-auto-resize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16"
 }
