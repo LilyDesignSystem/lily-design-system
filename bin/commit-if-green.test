@@ -76,7 +76,31 @@ if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- lily-design-sy
 [ "$(git diff --cached --name-only)" = staged.md ] || fail "a failing lint changed what is staged"
 echo 'export const y = 1;' > shared/y.ts
 if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- shared/y.ts > /dev/null 2>&1; then fail "a failing lint on shared/ exited 0"; fi
-rm -rf lily-design-system-x shared
+rm -rf lily-design-system-x
+
+# By default, committing shared/y.ts does NOT run coverage-report (fast local commit); --coverage invokes --floor-only --only shared.
+cat > bin/coverage-report <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" > .coverage-args
+exit "${FAKE_COVERAGE_EXIT:-0}"
+EOF
+chmod +x bin/coverage-report
+echo '.coverage-args' >> .gitignore
+rm -f .coverage-args
+FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 bin/commit-if-green -m "fast default" -- shared/y.ts > /dev/null || fail "default commit on shared/ failed"
+[ ! -e .coverage-args ] || fail "default commit on shared/ unexpectedly ran coverage-report"
+git reset -q --hard HEAD~1
+mkdir -p shared
+echo 'export const y = 1;' > shared/y.ts
+if FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 FAKE_COVERAGE_EXIT=1 bin/commit-if-green --coverage -m "cov fail" -- shared/y.ts > /dev/null 2>&1; then fail "failing --coverage committed"; fi
+[ "$(cat .coverage-args)" = "--floor-only --only shared" ] || fail "--coverage passed wrong args: $(cat .coverage-args)"
+FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 FAKE_COVERAGE_EXIT=0 bin/commit-if-green --coverage -m "cov pass" -- shared/y.ts > /dev/null || fail "passing --coverage did not commit"
+git reset -q --hard HEAD~1
+rm -rf shared .coverage-args bin/coverage-report
+echo changed > a.md
+echo mine > staged.md
+git add staged.md
+
 FAKE_ESLINT_EXIT=1 FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.md > /dev/null || fail "a Markdown file was linted"
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "a passing bin/test made no commit"
 [ "$(git show --name-only --format= HEAD)" = a.md ] || fail "the commit holds more than the named path"

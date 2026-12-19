@@ -1,6 +1,6 @@
 import { createServer } from "node:net";
 import { describe, expect, test } from "vitest";
-import { E2E_HOST, e2ePort, e2eURL } from "./e2e-port";
+import { E2E_HOST, e2ePort, e2eURL, e2eWorkers } from "./e2e-port";
 
 describe("e2ePort", () => {
     test("picks a free port and hands it down in LILY_E2E_PORT", async () => {
@@ -31,5 +31,21 @@ describe("e2ePort", () => {
 
     test("e2eURL names 127.0.0.1, not localhost, so every browser reaches the same server", () => {
         expect(e2eURL(5000)).toBe("http://127.0.0.1:5000");
+    });
+
+    test("e2eWorkers respects LILY_CI_WORKERS and validates positive integers", () => {
+        expect(e2eWorkers({ LILY_CI_WORKERS: "6" }, 16, 0)).toBe(6);
+        for (const bad of ["0", "-2", "1.5", "abc"]) {
+            expect(() => e2eWorkers({ LILY_CI_WORKERS: bad }, 16, 0)).toThrow(/LILY_CI_WORKERS/);
+        }
+    });
+
+    test("e2eWorkers leaves CI unbounded and caps local workers with load backoff", () => {
+        expect(e2eWorkers({ CI: "true" }, 16, 0)).toBeUndefined();
+        expect(e2eWorkers({ LILY_CI_WORKERS: "" }, 16, 2)).toBe(4);
+        expect(e2eWorkers({}, 4, 0)).toBe(2);
+        expect(e2eWorkers({}, 16, 10)).toBe(2);
+        expect(e2eWorkers({}, 4, 3)).toBe(1);
+        expect(typeof e2eWorkers({})).toBe("number");
     });
 });

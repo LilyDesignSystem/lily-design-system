@@ -12,6 +12,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 # A newer push to a pull request cancels the run it supersedes (tasks.md P24-T4). On main a run that has started is never
 # cancelled (P48-T8: on 2026-11-29 a push every half hour cancelled each run before it finished, leaving hours of commits
@@ -48,6 +49,11 @@ jobs:
           EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "Manual dispatch; running every job."
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo "No usable base commit; treating the change as code."
             echo "code=true" >> "$GITHUB_OUTPUT"

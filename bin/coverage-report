@@ -13,7 +13,8 @@
 // Usage:
 //   bin/coverage-report                 run the three suites with coverage, write both files, and check the floor
 //   bin/coverage-report --update-floor  the same, then rewrite coverage-floor.tsv to what was just measured
-//   bin/coverage-report --floor-only    measure and check the floor, writing nothing (bin/ci --job coverage-floor)
+//   bin/coverage-report --floor-only [--only <key>[,<key>...]]
+//                                       measure and check the floor, writing nothing (bin/ci --job coverage-floor)
 //
 // The floor (coverage-floor.tsv, spec/lessons/openehr-rust item 8) is the uncovered lines and branches each package may
 // have. It only moves up: more uncovered than the floor fails, and fewer also fails until the floor is lowered with
@@ -32,7 +33,7 @@ import {
     statSync,
     writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -82,10 +83,17 @@ function vitestCoverage(dir, include, exclude = []) {
     ];
     // A fixed fast-check seed (shared/fast-check-seed.setup.ts), so the property tests reach the same branches on every run and the
     // floor does not move by a branch or two from one run to the next.
-    execFileSync("npx", args, {
+    const env = { ...process.env, FAST_CHECK_SEED: "20261124" };
+    if (!env.CI && !env.VITEST_MAX_WORKERS) {
+        env.VITEST_MAX_WORKERS = String(Math.max(2, Math.min(4, Math.floor(availableParallelism() / 4))));
+    }
+    const vitestBin = join(cwd, "node_modules/.bin/vitest");
+    const cmd = existsSync(vitestBin) ? vitestBin : "npx";
+    const cmdArgs = existsSync(vitestBin) ? args.slice(1) : args;
+    execFileSync(cmd, cmdArgs, {
         cwd,
         stdio: ["ignore", "ignore", "inherit"],
-        env: { ...process.env, FAST_CHECK_SEED: "20261124" },
+        env,
     });
     const total = JSON.parse(
         readFileSync(join(cwd, "reports/coverage/coverage-summary.json"), "utf8"),
@@ -165,7 +173,40 @@ const cell = (m) =>
         ? `${pct(m).toFixed(1)}% (${m.covered.toLocaleString("en")} of ${m.total.toLocaleString("en")})`
         : "—";
 
-const rows = PACKAGES.map((p) => {
+const onlyIndex = process.argv.indexOf("--only");
+const onlyEq = process.argv.find((a) => a.startsWith("--only="));
+let onlyRaw = null;
+if (onlyIndex >= 0) {
+    onlyRaw = process.argv[onlyIndex + 1];
+    if (!onlyRaw || onlyRaw.startsWith("--")) {
+        console.error("coverage-report: --only needs a key (shared, svelte-headless, blazor-headless)");
+        process.exit(2);
+    }
+} else if (onlyEq) {
+    onlyRaw = onlyEq.slice("--only=".length);
+}
+const writeDocs = !process.argv.includes("--floor-only");
+const updateFloor = process.argv.includes("--update-floor");
+let selectedPackages = PACKAGES;
+if (onlyRaw !== null) {
+    if (writeDocs || updateFloor) {
+        console.error(
+            "coverage-report: --only requires --floor-only so docs/coverage.md is never written from a partial run",
+        );
+        process.exit(2);
+    }
+    const keys = onlyRaw.split(",").filter(Boolean);
+    const valid = new Set(PACKAGES.map((p) => p.key));
+    for (const k of keys) {
+        if (!valid.has(k)) {
+            console.error(`coverage-report: unknown --only key '${k}' (valid: ${[...valid].join(", ")})`);
+            process.exit(2);
+        }
+    }
+    selectedPackages = PACKAGES.filter((p) => keys.includes(p.key));
+}
+
+const rows = selectedPackages.map((p) => {
     console.log(`coverage: ${p.name}`);
     return { name: p.name, ...p.run() };
 });
@@ -196,7 +237,6 @@ const prettier = (text, file) =>
         encoding: "utf-8",
     });
 
-const writeDocs = !process.argv.includes("--floor-only");
 if (writeDocs) {
     writeFileSync(
         join(top, "docs/coverage.md"),

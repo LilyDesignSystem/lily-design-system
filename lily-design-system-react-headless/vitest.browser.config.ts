@@ -37,12 +37,14 @@ export default defineConfig({
             headless: true,
             screenshotFailures: false,
             provider: playwright(),
-            instances: [
-                pinned("en-GB UTC", "en-GB", "UTC", 0),
-                pinned("ar Asia/Kolkata", "ar", "Asia/Kolkata", 330),
-                pinned("Firefox en-GB UTC", "en-GB", "UTC", 0, "firefox"),
-                pinned("WebKit en-GB UTC", "en-GB", "UTC", 0, "webkit"),
-            ],
+            instances: process.env.LILY_BROWSER_SMOKE
+                ? [pinned("en-GB UTC", "en-GB", "UTC", 0)]
+                : [
+                      pinned("en-GB UTC", "en-GB", "UTC", 0),
+                      pinned("ar Asia/Kolkata", "ar", "Asia/Kolkata", 330),
+                      pinned("Firefox en-GB UTC", "en-GB", "UTC", 0, "firefox"),
+                      pinned("WebKit en-GB UTC", "en-GB", "UTC", 0, "webkit"),
+                  ],
         },
     },
 });

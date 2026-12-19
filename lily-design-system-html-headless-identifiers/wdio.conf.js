@@ -1,10 +1,13 @@
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 exports.config = {
     runner: "local",
     specs: ["./components/*.test.js"],
-    maxInstances: Number(process.env.LILY_CI_WORKERS) || 8,
+    maxInstances:
+        Number(process.env.LILY_CI_WORKERS) ||
+        (process.env.CI ? 8 : Math.max(2, Math.min(4, Math.floor(os.availableParallelism() / 4)))),
     capabilities: [
         {
             browserName: "chrome",

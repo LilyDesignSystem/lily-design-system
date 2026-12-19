@@ -23,16 +23,16 @@ always exits 0.
 
 ### Catalog, scaffolding and listing
 
-| Script                             | Purpose                                                                                                                                           |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list-components-as-kebab-case`    | Print every component slug (column 1 of `components.tsv`), one per line.                                                                          |
-| `list-components-as-pascal-case`   | Print every component PascalCase name, one per line.                                                                                              |
-| `list-implementations`             | List the implementation subprojects: top-level dirs matching `lily-design-system-*`, sorted (213 on 2026-10-30, skills and `themes` included).    |
-| `list-helper-packages <framework>` | List one framework's top-level helper packages in dependency (build) order (20 each; Nunjucks 21 with `nunjucks-listbox-behavior`; Alpine 6).     |
-| `create-component-directory`       | Scaffold one `components/{slug}/` directory with the standard file set; `--dry-run` lists paths without writing (gate: the tree must not change). |
-| `create-implementation-directory`  | Scaffold one implementation subproject directory with the standard file set; `--dry-run` as above.                                                |
-| `new-component`                    | End-to-end scaffolder for one new placeholder component across every layer `bin/test` verifies; `--dry-run` as above.                             |
-| `generate-component-categories`    | Regenerate `components-categories.tsv` (HTML tag and category per component). No `--check`.                                                       |
+| Script                                | Purpose                                                                                                                                               |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list-components-as-kebab-case`       | Print every component slug (column 1 of `components.tsv`), one per line.                                                                              |
+| `list-components-as-pascal-case`      | Print every component PascalCase name, one per line.                                                                                                  |
+| `list-implementations`                | List the implementation subprojects: top-level dirs matching `lily-design-system-*`, sorted (213 on 2026-10-30, skills and `themes` included).        |
+| `list-helper-packages <framework>...` | List one or more frameworks' top-level helper packages in dependency (build) order (20 each; Nunjucks 21 with `nunjucks-listbox-behavior`; Alpine 6). |
+| `create-component-directory`          | Scaffold one `components/{slug}/` directory with the standard file set; `--dry-run` lists paths without writing (gate: the tree must not change).     |
+| `create-implementation-directory`     | Scaffold one implementation subproject directory with the standard file set; `--dry-run` as above.                                                    |
+| `new-component`                       | End-to-end scaffolder for one new placeholder component across every layer `bin/test` verifies; `--dry-run` as above.                                 |
+| `generate-component-categories`       | Regenerate `components-categories.tsv` (HTML tag and category per component). No `--check`.                                                           |
 
 ### Generators (edit the source, never the output; see the Generated files table in `AGENTS/lily.md`)
 
@@ -152,6 +152,8 @@ prerender sweep, about 20 seconds, skipped with a note when `lily-design-system-
 
 It also checks that `AGENTS/responsive.md` and `spec/responsive/index.md` exist and that `AGENTS.md` loads the former.
 
+`bin/test` supports `--smoke` (fast root/catalog/contract checks via `test_structure_fast()`), `--changed [--base <ref>]` (smoke plus checks triggered by changed paths), and `--no-cache` (force an uncached run). Locally, checks run in bounded parallel waves (`LILY_TEST_JOBS`) with content-addressed caching under `.ci/test-cache/` while excluding `.claude/` worktrees; CI (`CI` or `GITHUB_ACTIONS`) and `--no-cache` always run every check without cache.
+
 ## Sync model
 
 ### bin/sync-special-files
@@ -203,7 +205,7 @@ done
 
 ## Local CI
 
-The gate today is `bin/test` plus 13 GitHub Actions jobs. A tiered `bin/ci`, a pre-push hook and a run receipt let the same checks run on the maintainer's machine first: [local-ci](../local-ci/index.md).
+The gate today is `bin/test` plus 13 GitHub Actions jobs. A tiered `bin/ci` (`--smoke`, `--changed`, `--fast`, `--full`, `--remote`), a pre-push hook and a run receipt let the fast checks run locally and defer full cross-browser and coverage matrices to free GitHub Actions CI: [local-ci](../local-ci/index.md).
 
 CI's job is to prove the **clean-room** result for an outside observer and to hold the OIDC identity for publishing; the maintainer's gate is `bin/ci` (tasks.md P24-T10).
 

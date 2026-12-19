@@ -24,6 +24,7 @@ import angular from "@analogjs/vite-plugin-angular";
 export default defineConfig({
     plugins: [angular()],
     test: {
+        maxWorkers: process.env.CI ? undefined : "25%",
         globals: true,
         environment: "jsdom",
         setupFiles: ["./vitest-setup.ts"],

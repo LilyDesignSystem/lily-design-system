@@ -1,30 +1,32 @@
 #!/usr/bin/env bash
 # bin/commit-if-green — commit only when the checks pass (tasks.md P48-T8).
 #
-# Runs bin/test, and bin/ci --job coverage-floor when a change touches the Svelte headless library, the Blazor headless
-# library or shared/ (CI fails above coverage-floor.tsv, and bin/test does not run it). Only if every check exits 0 does it
+# Runs bin/test, and optionally bin/coverage-report --floor-only --only <keys> when --coverage is passed (by default,
+# full coverage-floor is deferred to remote GitHub Actions CI so local commits stay fast). Only if every check exits 0 does it
 # stage the paths given and commit those paths only, leaving anything else that was staged as it was. A failing check leaves no commit and nothing staged, so a shared
 # working tree with another session's edits is safe. First it runs the repository's Prettier in --check mode over the paths
 # given, because CI's lint job does and bin/test does not (2026-11-30: fb10a6154 went green here and red in CI on format),
 # and CI's spell check over the paths it covers (2026-11-30: 3b1f9fc63 went red in CI on one word), and ESLint over the paths
-# CI's eslint job covers (2026-12-03).
+# CI's eslint job covers (2026-12-03), plus fast targeted unit smoke tests for committed shared/ or svelte-headless code.
 #
-# Usage: bin/commit-if-green -m "message" [--push] [--no-coverage] -- path [path ...]
-#        bin/commit-if-green -F message-file [--push] -- path [path ...]
+# Usage: bin/commit-if-green -m "message" [--push] [--coverage] [--no-coverage] [--no-unit-smoke] -- path [path ...]
+#        bin/commit-if-green -F message-file [--push] [--coverage] [--no-coverage] [--no-unit-smoke] -- path [path ...]
 set -euo pipefail
 
 top="$(git rev-parse --show-toplevel)"
 cd "$top"
 
-message="" message_file="" push=0 coverage=auto
+message="" message_file="" push=0 coverage=no unit_smoke=1
 while [ $# -gt 0 ]; do
     case "$1" in
         -m) message="$2"; shift 2 ;;
         -F) message_file="$2"; shift 2 ;;
         --push) push=1; shift ;;
+        --coverage) coverage=auto; shift ;;
         --no-coverage) coverage=no; shift ;;
+        --no-unit-smoke) unit_smoke=0; shift ;;
         --) shift; break ;;
-        -h|--help) sed -n 2,12p "$0"; exit 0 ;;
+        -h|--help) sed -n 2,13p "$0"; exit 0 ;;
         *) echo "commit-if-green: unknown option $1 (paths go after --)" >&2; exit 2 ;;
     esac
 done
@@ -32,10 +34,16 @@ paths=("$@")
 if [ ${#paths[@]} -eq 0 ]; then echo "commit-if-green: name the paths to commit after --" >&2; exit 2; fi
 if [ -z "$message" ] && [ -z "$message_file" ]; then echo "commit-if-green: give -m or -F" >&2; exit 2; fi
 
+coverage_keys=""
 if [ "$coverage" = auto ]; then
-    coverage=no
     changed="$(git status --porcelain -- "${paths[@]}" | cut -c4-)"
-    if printf '%s\n' "$changed" | grep -qE '^(lily-design-system-svelte-headless|lily-design-system-blazor-headless|shared)/'; then coverage=yes; fi
+    keys=()
+    if printf '%s\n' "$changed" | grep -qE '^shared/.*\.(ts|js|mjs)$'; then keys+=(shared); fi
+    if printf '%s\n' "$changed" | grep -qE '^lily-design-system-svelte-headless/components/.*\.(ts|svelte)$'; then keys+=(svelte-headless); fi
+    if printf '%s\n' "$changed" | grep -qE '^lily-design-system-blazor-headless/.*\.(cs|razor)$'; then keys+=(blazor-headless); fi
+    if [ "${#keys[@]}" -gt 0 ]; then
+        coverage_keys="$(IFS=,; echo "${keys[*]}")"
+    fi
 fi
 
 prettier="$top/node_modules/.bin/prettier"
@@ -108,12 +116,63 @@ for p in "${paths[@]}"; do
         lilydesignsystem.github.io/src/routes/why/*.svelte) spelled+=("$p") ;;
     esac
 done
-if [ ${#spelled[@]} -gt 0 ]; then
-    echo "commit-if-green: spell check"
-    # shellcheck disable=SC2086 # the command is words, as in bin/ci
-    if ! ${COMMIT_IF_GREEN_CSPELL:-npx --yes cspell} --no-progress --no-must-find-files -- "${spelled[@]}"; then
-        echo "commit-if-green: a word is unknown (fix it, or add a real name to .cspell/project-words.txt); nothing committed" >&2
-        exit 1
+if [ -n "${COMMIT_IF_GREEN_CSPELL:-}" ]; then
+    if [ ${#spelled[@]} -gt 0 ]; then
+        echo "commit-if-green: spell check"
+        # shellcheck disable=SC2086 # the command is words, as in bin/ci
+        if ! ${COMMIT_IF_GREEN_CSPELL} --no-progress --no-must-find-files -- "${spelled[@]}"; then
+            echo "commit-if-green: a word is unknown (fix it, or add a real name to .cspell/project-words.txt); nothing committed" >&2
+            exit 1
+        fi
+    fi
+elif [ ${#spelled[@]} -gt 0 ]; then
+    if [ -x "$top/node_modules/.bin/cspell" ]; then
+        echo "commit-if-green: spell check"
+        if ! "$top/node_modules/.bin/cspell" --no-progress --no-must-find-files -- "${spelled[@]}"; then
+            echo "commit-if-green: a word is unknown (fix it, or add a real name to .cspell/project-words.txt); nothing committed" >&2
+            exit 1
+        fi
+    elif command -v cspell >/dev/null 2>&1; then
+        echo "commit-if-green: spell check"
+        if ! cspell --no-progress --no-must-find-files -- "${spelled[@]}"; then
+            echo "commit-if-green: a word is unknown (fix it, or add a real name to .cspell/project-words.txt); nothing committed" >&2
+            exit 1
+        fi
+    elif npx --offline --no -- cspell --version >/dev/null 2>&1; then
+        echo "commit-if-green: spell check"
+        if ! npx --offline --no -- cspell --no-progress --no-must-find-files -- "${spelled[@]}"; then
+            echo "commit-if-green: a word is unknown (fix it, or add a real name to .cspell/project-words.txt); nothing committed" >&2
+            exit 1
+        fi
+    else
+        echo "commit-if-green: cspell not cached locally, so spell check is deferred to GitHub CI"
+    fi
+fi
+
+if [ "$unit_smoke" = 1 ]; then
+    shared_smoke=()
+    svelte_smoke=()
+    for p in "${paths[@]}"; do
+        [ -e "$p" ] && [ ! -L "$p" ] || continue
+        case "$p" in
+            shared/*.ts|shared/*.js|shared/*.mjs) shared_smoke+=("${p#shared/}") ;;
+            lily-design-system-svelte-headless/components/*.ts|lily-design-system-svelte-headless/components/*.svelte)
+                case "$p" in *.stories.*) ;; *) svelte_smoke+=("${p#lily-design-system-svelte-headless/}") ;; esac ;;
+        esac
+    done
+    if [ "${#shared_smoke[@]}" -gt 0 ] && [ -x "$top/shared/node_modules/.bin/vitest" ]; then
+        echo "commit-if-green: shared vitest related"
+        if ! (cd "$top/shared" && ./node_modules/.bin/vitest related --run "${shared_smoke[@]}"); then
+            echo "commit-if-green: targeted shared unit tests failed; nothing committed" >&2
+            exit 1
+        fi
+    fi
+    if [ "${#svelte_smoke[@]}" -gt 0 ] && [ -x "$top/lily-design-system-svelte-headless/node_modules/.bin/vitest" ]; then
+        echo "commit-if-green: svelte-headless vitest related"
+        if ! (cd "$top/lily-design-system-svelte-headless" && ./node_modules/.bin/vitest related --run "${svelte_smoke[@]}"); then
+            echo "commit-if-green: targeted svelte-headless unit tests failed; nothing committed" >&2
+            exit 1
+        fi
     fi
 fi
 
@@ -122,9 +181,9 @@ if ! "$top/bin/test"; then
     echo "commit-if-green: bin/test failed; nothing committed" >&2
     exit 1
 fi
-if [ "$coverage" = yes ]; then
-    echo "commit-if-green: bin/ci --job coverage-floor"
-    if ! "$top/bin/ci" --job coverage-floor; then
+if [ -n "$coverage_keys" ]; then
+    echo "commit-if-green: bin/coverage-report --floor-only --only $coverage_keys"
+    if ! "$top/bin/coverage-report" --floor-only --only "$coverage_keys"; then
         echo "commit-if-green: the coverage floor failed; nothing committed" >&2
         exit 1
     fi

@@ -7,6 +7,7 @@ export default defineConfig({
     plugins: [solid()],
     resolve: { conditions: ["browser", "development"] },
     test: {
+        maxWorkers: process.env.CI ? undefined : "25%",
         environment: "jsdom",
         globals: true,
         include: ["components/**/*.test.{ts,tsx}"],

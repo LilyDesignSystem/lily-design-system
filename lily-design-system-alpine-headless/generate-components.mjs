@@ -769,9 +769,16 @@ if (process.argv.includes("--list")) {
     process.exit(0);
 }
 const prettier = createRequire(join(root, "..", "package.json"))("prettier");
+const configByExt = new Map();
 const drift = [];
 for (const [file, text] of outputs) {
-    const options = { ...(await prettier.resolveConfig(file)), filepath: file };
+    const ext = file.slice(file.lastIndexOf("."));
+    let baseConfig = configByExt.get(ext);
+    if (!baseConfig) {
+        baseConfig = (await prettier.resolveConfig(file)) ?? {};
+        configByExt.set(ext, baseConfig);
+    }
+    const options = { ...baseConfig, filepath: file };
     let formatted;
     try {
         formatted = await prettier.format(text, options);

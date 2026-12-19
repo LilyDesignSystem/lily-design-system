@@ -102,14 +102,16 @@ export default defineConfig({
             screenshotFailures: false,
             commands: { mouseDown, mouseUp, mouseWheel, emulateMedia },
             provider: playwright(),
-            instances: [
-                pinned("en-GB UTC", "en-GB", "UTC", 0),
-                pinned("ar Asia/Kolkata", "ar", "Asia/Kolkata", 330),
-                // Firefox and WebKit too (tasks.md P75-T1): WebKit found that a right-click's own pointerup closed the
-                // context menu it had just opened.
-                pinned("Firefox en-GB UTC", "en-GB", "UTC", 0, "firefox"),
-                pinned("WebKit en-GB UTC", "en-GB", "UTC", 0, "webkit"),
-            ],
+            instances: process.env.LILY_BROWSER_SMOKE
+                ? [pinned("en-GB UTC", "en-GB", "UTC", 0)]
+                : [
+                      pinned("en-GB UTC", "en-GB", "UTC", 0),
+                      pinned("ar Asia/Kolkata", "ar", "Asia/Kolkata", 330),
+                      // Firefox and WebKit too (tasks.md P75-T1): WebKit found that a right-click's own pointerup closed the
+                      // context menu it had just opened.
+                      pinned("Firefox en-GB UTC", "en-GB", "UTC", 0, "firefox"),
+                      pinned("WebKit en-GB UTC", "en-GB", "UTC", 0, "webkit"),
+                  ],
         },
     },
 });

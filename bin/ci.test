@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# bin/ci.test — regression tests for bin/ci (--verify-receipt, --changed), bin/list-helper-packages, and bin/coverage-report.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+top="$(dirname "$here")"
+unset $(git rev-parse --local-env-vars)
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+
+fail() { echo "FAIL ci.test: $1" >&2; exit 1; }
+
+# 1. Multi-framework bin/list-helper-packages matches the concatenation of single-framework calls.
+one_by_one="$(
+    "$top/bin/list-helper-packages" svelte
+    "$top/bin/list-helper-packages" react
+)"
+multi="$("$top/bin/list-helper-packages" svelte react)"
+[ "$one_by_one" = "$multi" ] || fail "multi-framework list-helper-packages output differed"
+
+# 2. bin/coverage-report --only requires --floor-only (exit 2).
+rc=0
+node "$top/bin/coverage-report" --only shared >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 2 ] || fail "coverage-report --only without --floor-only exited $rc, expected 2"
+
+# 3. Scratch git repository for --verify-receipt and --changed tests.
+repo="$scratch/repo"
+fake="$scratch/fake"
+mkdir -p "$repo/bin" "$fake"
+cp "$top/bin/ci" "$top/bin/check-ci-green" "$repo/bin/"
+cat > "$repo/bin/test" <<'EOF'
+#!/usr/bin/env bash
+exit "${FAKE_BIN_TEST_EXIT:-0}"
+EOF
+chmod +x "$repo/bin/ci" "$repo/bin/check-ci-green" "$repo/bin/test"
+
+# Stand-in gh CLI controlled by FAKE_GH_VERDICT (green|skipped|red).
+cat > "$fake/gh" <<'EOF'
+#!/usr/bin/env bash
+if [ "${1:-} ${2:-}" = "run view" ]; then
+    if [ "${FAKE_GH_VERDICT:-green}" = "skipped" ]; then
+        echo '{"jobs":[{"name":"verify","conclusion":"success"},{"name":"headless","conclusion":"skipped"}]}'
+    else
+        echo '{"jobs":[{"name":"verify","conclusion":"success"},{"name":"headless","conclusion":"success"}]}'
+    fi
+    exit 0
+fi
+if [ "${FAKE_GH_VERDICT:-green}" = "red" ]; then
+    echo '[{"status":"completed","conclusion":"failure","databaseId":2}]'
+else
+    echo '[{"status":"completed","conclusion":"success","databaseId":1}]'
+fi
+EOF
+chmod +x "$fake/gh"
+
+cd "$repo"
+git init -q
+git config user.email test@example.com
+git config user.name test
+git config commit.gpgsign false
+echo "# Readme" > README.md
+git add -A
+git commit -q -m "initial"
+sha="$(git rev-parse HEAD)"
+
+# 3a. Regression test (Codex audit): empty steps: [] receipt must be refused even when clean=true and sha=HEAD.
+mkdir -p .ci
+printf '{"sha":"%s","clean":true,"steps":[]}\n' "$sha" > .ci/receipt.json
+if PATH="$fake:$PATH" FAKE_GH_VERDICT=green bin/ci --verify-receipt >/dev/null 2>&1; then
+    fail "--verify-receipt accepted empty steps: [] receipt"
+fi
+
+# 3b. Without a local receipt for HEAD, a clean tree accepts a green unskipped GitHub CI run.
+rm -f .ci/receipt.json
+PATH="$fake:$PATH" FAKE_GH_VERDICT=green bin/ci --verify-receipt >/dev/null 2>&1 \
+    || fail "--verify-receipt refused clean tree with green GitHub CI"
+
+# 3c. Skipped GitHub jobs or red GitHub CI must be refused.
+if PATH="$fake:$PATH" FAKE_GH_VERDICT=skipped bin/ci --verify-receipt >/dev/null 2>&1; then
+    fail "--verify-receipt accepted GitHub CI with skipped jobs"
+fi
+if PATH="$fake:$PATH" FAKE_GH_VERDICT=red bin/ci --verify-receipt >/dev/null 2>&1; then
+    fail "--verify-receipt accepted red GitHub CI"
+fi
+
+# 3d. Dirty tree must be refused even with green GitHub CI.
+echo "edit" >> README.md
+if PATH="$fake:$PATH" FAKE_GH_VERDICT=green bin/ci --verify-receipt >/dev/null 2>&1; then
+    fail "--verify-receipt accepted dirty working tree"
+fi
+
+# 4. bin/ci --changed: Markdown edit exits 0 and skips code runners; failing bin/test --changed fails fast.
+if ! bin/ci --changed >/dev/null 2>&1; then
+    fail "bin/ci --changed failed on clean Markdown edit"
+fi
+if FAKE_BIN_TEST_EXIT=1 bin/ci --changed >/dev/null 2>&1; then
+    fail "bin/ci --changed exited 0 when bin/test --changed failed"
+fi
+
+# Clean tree with single commit and no upstream: bin/ci --changed prints no changed files or diffs HEAD~1..HEAD cleanly.
+git checkout -q -- README.md
+bin/ci --changed >/dev/null 2>&1 || fail "bin/ci --changed failed on clean repo"
+
+echo "ci.test: OK"

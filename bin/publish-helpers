@@ -73,7 +73,7 @@ only_matches() { [ -z "$ONLY" ] || [ "$(basename "$1")" = "$ONLY" ]; }
 # bin/list-helper-packages but are not yet published, so they are refused too.
 if [ "$prev" = "--only" ]; then echo "--only needs a helper package directory" >&2; exit 2; fi
 if [ -n "$ONLY" ]; then
-  known="$(for fw in svelte react solid vue html web-components nunjucks alpine angular blazor; do "$ROOT/bin/list-helper-packages" "$fw"; done
+  known="$("$ROOT/bin/list-helper-packages" svelte react solid vue html web-components nunjucks alpine angular blazor
     printf '%s\n' lily-design-system-pattern-testers lily-design-system-locale-translations)"
   if ! printf '%s\n' "$known" | grep -qx -- "$ONLY"; then
     echo "--only $ONLY names no package bin/publish-helpers publishes (bin/list-helper-packages <framework> lists them)" >&2

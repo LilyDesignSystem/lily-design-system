@@ -5,6 +5,7 @@ import { configDefaults, defineConfig } from "vitest/config";
 // `customElements`, `HTMLElement`, and the DOM the tests exercise.
 export default defineConfig({
     test: {
+        maxWorkers: process.env.CI ? undefined : "25%",
         environment: "jsdom",
         setupFiles: ["./vitest-setup.ts"],
         // A recipe is its own package, with its own JSX transform and install.

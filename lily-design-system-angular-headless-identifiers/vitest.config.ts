@@ -9,6 +9,7 @@ import angular from "@analogjs/vite-plugin-angular";
 
 export default defineConfig({
     test: {
+        maxWorkers: process.env.CI ? undefined : "25%",
         projects: [
             {
                 plugins: [angular()],

@@ -30,18 +30,41 @@ PY
 
 passes
 
-# A stale or incomplete size table.
-awk -F'\t' 'BEGIN{OFS="\t"} $1=="light" && $2=="controls" {$3=$3+1} {print}' "$pkg/entry-sizes.tsv" > "$scratch/sizes.tsv"
-refuses "light controls is stale" "a byte count that changed" --sizes "$scratch/sizes.tsv"
-awk -F'\t' '!($1=="dark" && $2=="record-editor")' "$pkg/entry-sizes.tsv" > "$scratch/sizes.tsv"
-refuses "no row for dark record-editor" "a missing row" --sizes "$scratch/sizes.tsv"
+run_case() {
+    local name="$1"; shift
+    local dir="$scratch/$name"
+    mkdir -p "$dir"
+    (
+        set -euo pipefail
+        "$@"
+    ) >"$dir/case.log" 2>&1
+    echo "$?" >"$dir/status"
+}
 
-# A stale combined bundle table (P96-T65): one step's bytes changed.
-awk -F'\t' 'BEGIN{OFS="\t"} $1=="+ forms" {$2=$2+1} {print}' "$pkg/combined-sizes.tsv" > "$scratch/combined.tsv"
-refuses "+ forms is stale" "a combined bundle size that changed" --combined "$scratch/combined.tsv"
+refuses_in() {
+    local dir="$1" want="$2" why="$3"; shift 3
+    if "$check" "$@" > "$dir/out" 2>&1; then fail "accepted $why"; fi
+    grep -qF -- "$want" "$dir/out" || { cat "$dir/out" >&2; fail "refused $why without saying: $want"; }
+}
 
-# The index's sizes block edited by hand: one figure in it changed.
-python3 -I - "$pkg/index.md" "$scratch/index.md" <<'PY'
+case_sizes_bytes() {
+    local dir="$scratch/case1"
+    awk -F'\t' 'BEGIN{OFS="\t"} $1=="light" && $2=="controls" {$3=$3+1} {print}' "$pkg/entry-sizes.tsv" > "$dir/sizes.tsv"
+    refuses_in "$dir" "light controls is stale" "a byte count that changed" --sizes "$dir/sizes.tsv"
+}
+case_sizes_missing() {
+    local dir="$scratch/case2"
+    awk -F'\t' '!($1=="dark" && $2=="record-editor")' "$pkg/entry-sizes.tsv" > "$dir/sizes.tsv"
+    refuses_in "$dir" "no row for dark record-editor" "a missing row" --sizes "$dir/sizes.tsv"
+}
+case_combined() {
+    local dir="$scratch/case3"
+    awk -F'\t' 'BEGIN{OFS="\t"} $1=="+ forms" {$2=$2+1} {print}' "$pkg/combined-sizes.tsv" > "$dir/combined.tsv"
+    refuses_in "$dir" "+ forms is stale" "a combined bundle size that changed" --combined "$dir/combined.tsv"
+}
+case_readme() {
+    local dir="$scratch/case4"
+    python3 -I - "$pkg/index.md" "$dir/index.md" <<'PY'
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
 start = text.index("entry-sizes:begin")
@@ -49,39 +72,72 @@ m = re.compile(r"\|\s+(\d+) \|").search(text, start)
 text = text[: m.start(1)] + str(int(m.group(1)) + 1) + text[m.end(1) :]
 open(sys.argv[2], "w", encoding="utf-8").write(text)
 PY
-refuses "differs from entry-sizes.tsv" "an edited sizes block" --readme "$scratch/index.md"
-
-# An entry the package does not export.
-python3 -I - "$pkg/package.json" "$scratch/package.json" <<'PY'
+    refuses_in "$dir" "differs from entry-sizes.tsv" "an edited sizes block" --readme "$dir/index.md"
+}
+case_pkg() {
+    local dir="$scratch/case5"
+    python3 -I - "$pkg/package.json" "$dir/package.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 del p["exports"]["./*/record-editor.css"]
 json.dump(p, open(sys.argv[2], "w", encoding="utf-8"), indent=2)
 PY
-refuses "does not export ./{theme}/record-editor.css" "a missing export" --package "$scratch/package.json"
+    refuses_in "$dir" "does not export ./{theme}/record-editor.css" "a missing export" --package "$dir/package.json"
+}
 
-themes="$scratch/themes"
-reset_themes() { rm -rf "$themes"; mkdir -p "$themes"; cp "$top/themes/light.css" "$top/themes/dark.css" "$themes/"; }
+reset_themes() { rm -rf "$1"; mkdir -p "$1"; cp "$top/themes/light.css" "$top/themes/dark.css" "$1/"; }
 
-# A section the split does not classify.
-reset_themes
-printf '\n/* ==========\n * A brand new section\n * ========== */\n:where(.card) { color: red; }\n' >> "$themes/light.css"
-refuses "theme section not classified for split entries: A brand new section" "an unclassified section" --themes "$themes"
+case_unclassified() {
+    local dir="$scratch/case6" themes="$scratch/case6/themes"
+    reset_themes "$themes"
+    printf '\n/* ==========\n * A brand new section\n * ========== */\n:where(.card) { color: red; }\n' >> "$themes/light.css"
+    refuses_in "$dir" "theme section not classified for split entries: A brand new section" "an unclassified section" --themes "$themes"
+}
+case_record_editor_in_controls() {
+    local dir="$scratch/case7" themes="$scratch/case7/themes"
+    reset_themes "$themes"
+    plant "$themes/light.css" "Inputs" ':where(.button) :where(.record-editor-planted) { color: red; }'
+    refuses_in "$dir" "light/controls: holds a rule for .record-editor-planted" "a Record Editor rule in controls" --themes "$themes"
+}
+case_late_token() {
+    local dir="$scratch/case8" themes="$scratch/case8/themes"
+    reset_themes "$themes"
+    plant "$themes/light.css" "Inputs" ':where(.input) { color: var(--planted-colour); }'
+    plant "$themes/light.css" "Cards, panels, surfaces" ':where(.card) { --planted-colour: red; }'
+    refuses_in "$dir" "light/controls: reads --planted-colour" "a token declared in a later entry" --themes "$themes"
+}
+case_scheme_diff() {
+    local dir="$scratch/case9" themes="$scratch/case9/themes"
+    reset_themes "$themes"
+    plant "$themes/dark.css" "Buttons" ':where(.button) { letter-spacing: 0.1em; }'
+    refuses_in "$dir" "light and dark: the controls entry differs" "two schemes with different structure" --themes "$themes"
+}
 
-# A Record Editor rule that would land in controls.
-reset_themes
-plant "$themes/light.css" "Inputs" ':where(.button) :where(.record-editor-planted) { color: red; }'
-refuses "light/controls: holds a rule for .record-editor-planted" "a Record Editor rule in controls" --themes "$themes"
-
-# A token that only a later entry declares.
-reset_themes
-plant "$themes/light.css" "Inputs" ':where(.input) { color: var(--planted-colour); }'
-plant "$themes/light.css" "Cards, panels, surfaces" ':where(.card) { --planted-colour: red; }'
-refuses "light/controls: reads --planted-colour" "a token declared in a later entry" --themes "$themes"
-
-# Light and Dark whose structure differs.
-reset_themes
-plant "$themes/dark.css" "Buttons" ':where(.button) { letter-spacing: 0.1em; }'
-refuses "light and dark: the controls entry differs" "two schemes with different structure" --themes "$themes"
+cases=(
+    case1:case_sizes_bytes
+    case2:case_sizes_missing
+    case3:case_combined
+    case4:case_readme
+    case5:case_pkg
+    case6:case_unclassified
+    case7:case_record_editor_in_controls
+    case8:case_late_token
+    case9:case_scheme_diff
+)
+max_jobs="${LILY_TEST_JOBS:-4}"
+for entry in "${cases[@]}"; do
+    name="${entry%%:*}"
+    fn="${entry#*:}"
+    while [ "$(jobs -rp | wc -l | tr -d ' ')" -ge "$max_jobs" ]; do sleep 0.2; done
+    run_case "$name" "$fn" &
+done
+wait
+for entry in "${cases[@]}"; do
+    name="${entry%%:*}"
+    if [ "$(cat "$scratch/$name/status" 2>/dev/null || echo 1)" != "0" ]; then
+        cat "$scratch/$name/case.log" >&2
+        exit 1
+    fi
+done
 
 echo "check-theme-entries.test: OK"

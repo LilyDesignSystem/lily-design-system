@@ -24,9 +24,13 @@ const national = read("components-categories.tsv")
     .filter((l) => l.split("\t")[2] === "national").length;
 const themes = fs.readdirSync(path.join(top, "themes")).filter((f) => f.endsWith(".css")).length;
 const packs = fs.readdirSync(path.join(top, "shared/label-packs")).filter((f) => f.endsWith(".json")).length;
-const helpers = ["svelte", "react", "vue", "angular", "html", "web-components", "nunjucks", "blazor", "solid", "alpine"]
-    .map((fw) => execFileSync(path.join(top, "bin/list-helper-packages"), [fw], { encoding: "utf8" }).split("\n").filter(Boolean).length)
-    .reduce((a, b) => a + b, 0);
+const helpers = execFileSync(
+    path.join(top, "bin/list-helper-packages"),
+    ["svelte", "react", "vue", "angular", "html", "web-components", "nunjucks", "blazor", "solid", "alpine"],
+    { encoding: "utf8" },
+)
+    .split("\n")
+    .filter(Boolean).length;
 
 const RULES = [
     { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },

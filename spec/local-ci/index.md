@@ -233,6 +233,18 @@ caches what has not changed:
 
 Coverage is the same: no test, browser or sweep was removed, and a cached unit is replayed only when nothing it reads changed.
 
+## Smoke-first, changed-only, and remote-deferred testing (2026-12-18)
+
+A baseline `bin/test` run on a 16-core Mac reached **764.6 s (12m 44s)** and load average **43.3**. Five local bottlenecks caused most of that cost: unpruned `find` and `git grep --untracked` walks traversing agent worktrees under `.claude/worktrees/`, per-component shell subshells and thousands of small process forks, serial execution of independent checks, uncached `prettier.resolveConfig` calls in the Alpine generator (`generate-components.mjs`), and serial Vite builds inside `bin/check-theme-entries.test`.
+
+Local verification now uses four tiers, leaving full uncached cross-framework and cross-browser sweeps to free public GitHub Actions runners:
+
+- **Smoke-first (`bin/test --smoke`, `bin/ci --smoke`, `make test-smoke`).** Runs the fast structural and catalog checks (`test_structure_fast()` in Node) so broken files, missing docs, or catalog drift fail in seconds before heavier tools start.
+- **Changed-only (`bin/test --changed`, `bin/ci --changed [--base R] [--with-e2e]`, `make test-changed`).** Fails fast on smoke and path-scoped lint, runs only the checks relevant to modified paths, and scopes framework suites to `vitest related`, WebdriverIO `--spec`, `dotnet test --filter`, and optional Chromium-only browser smoke (`LILY_BROWSER_SMOKE=1`).
+- **Cached parallel full gate (`bin/test`, `bin/test --no-cache`).** Runs `bin/test` checks in bounded parallel waves (`LILY_TEST_JOBS`) backed by content-addressed cache entries in `.ci/test-cache/` keyed over tracked file hashes and dirty working-tree OIDs. Both `CI=true` runners and `--no-cache` bypass the cache so CI always runs every check from scratch.
+- **Remote deferral (`bin/ci --remote [--watch] [--dispatch]`, `make test-remote`).** `.github/workflows/ci.yml` includes `workflow_dispatch`, letting maintainers check, watch, or manually trigger full remote CI without burning local CPU. `bin/ci --verify-receipt` rejects empty `steps: []` receipts and accepts either a complete local `.ci/receipt.json` + `consumer-smoke` pass or a clean `HEAD` verified by `bin/check-ci-green`.
+- **Load-aware local worker throttling and fast commits.** `e2eWorkers()` in `shared/e2e-port.ts` (Playwright), `maxWorkers: "25%"` in local Vitest configs, `LILY_BROWSER_SMOKE=1`, WebdriverIO `maxInstances` caps, and `bin/coverage-report --only` bound local CPU saturation while leaving `CI` runs unchanged. `bin/commit-if-green` runs Prettier `--check`, targeted `vitest related` smoke when `shared/` or Svelte headless files are committed, and `bin/test` by default, deferring full `coverage-floor` runs to CI unless `--coverage` is passed.
+
 ## What is not adopted
 
 - **A paid CI service or larger runners.** No problem measured needs them.

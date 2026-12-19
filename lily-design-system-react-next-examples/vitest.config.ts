@@ -13,6 +13,7 @@ export default defineConfig({
         },
     },
     test: {
+        maxWorkers: process.env.CI ? undefined : "25%",
         environment: "jsdom",
         setupFiles: ["./vitest-setup.ts"],
         exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**", "**/*.stories.*"],

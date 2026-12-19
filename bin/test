@@ -2,6 +2,39 @@
 set -euf
 
 ## https://github.com/sixarm/unix-shell-script-kit
+# Usage:
+#   bin/test                      full verification gate (parallel + content-cached locally)
+#   bin/test --smoke              instant structural & catalog smoke gate (<2s)
+#   bin/test --changed [--base R] smoke checks + only checks covering changed files
+#   bin/test --no-cache           full verification gate without reading/writing .ci/test-cache/
+
+MODE="all"
+USE_CACHE=1
+BASE_REF=""
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --smoke|--fast) MODE="smoke"; shift ;;
+        --changed) MODE="changed"; shift ;;
+        --no-cache|--full) USE_CACHE=0; shift ;;
+        --base)
+            [ "$#" -ge 2 ] || { >&2 printf %s\\n "bin/test: --base requires a git ref"; exit 2; }
+            BASE_REF="$2"
+            shift 2
+            ;;
+        --base=*) BASE_REF="${1#--base=}"; shift ;;
+        -h|--help)
+            sed -n '5,10p' "$0" | sed 's/^# \{0,1\}//'
+            exit 0
+            ;;
+        *)
+            >&2 printf %s\\n "bin/test: unknown option: $1"
+            exit 2
+            ;;
+    esac
+done
+if [ -n "${CI:-}" ] || [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${LILY_TEST_NO_CACHE:-}" ]; then
+    USE_CACHE=0
+fi
 
 # Errors are collected via a flag file (functions below run in
 # subshells, so a plain variable would not survive); the script
@@ -10,7 +43,7 @@ ERRFLAG="$(mktemp)"
 # The output of the check that is running, which check_err prints: without it a check that crashed reads like a stale file
 # (tasks.md P48-T5).
 CHECKLOG="$(mktemp)"
-trap 'rm -f "$ERRFLAG" "$CHECKLOG"' EXIT
+trap 'rm -f "$ERRFLAG" "$CHECKLOG" "${ERRFLAG}.slugs" "${ERRFLAG}.dirs" "${ERRFLAG}.locks"' EXIT
 
 err() { >&2 printf %s\\n "Error: ${*}"; printf 1 >> "$ERRFLAG"; }
 check_err() {
@@ -27,11 +60,9 @@ check_err() {
 # ...`: under `set -e`, bash 3.2 (Apple's frozen last-GPLv2 build, the
 # `/bin/sh` this script actually runs under on macOS) pays a severe
 # per-call penalty for a function whose body chains `&&`/`||` — not a
-# POSIX requirement, just that build's own quirk — and with ~491
+# POSIX requirement, just that build's own quirk — and with ~674
 # components x several implementations x several checks each, that
-# penalty is most of bin/test's wall-clock (see plan P7-T2: measured
-# a single 491-component loop drop from ~13s to ~0.05s from this
-# rewrite alone, same pass/fail results). `if`/`else` is exempt.
+# penalty is most of bin/test's wall-clock (see plan P7-T2). `if`/`else` is exempt.
 directory_exists_or_err() { if test -d "$1"; then :; else err "Directory should exist: $1"; fi; }
 file_exists_or_err() { if test -f "$1"; then :; else err "File should exist: $1"; fi; }
 file_size_or_err() { if file_exists_or_err "$1" && test -s "$1"; then :; else err "File should have size: $1"; fi; }
@@ -41,19 +72,18 @@ task_exists_or_err() { if grep -q -m 1 "^- \[" "$1"; then :; else err "task shou
 # No AGENTS.md or spec/index.md, tracked or new, still says "Not yet implemented." One git grep over the repo
 # (ignored files excluded) instead of two greps per directory, which cost ~6 s (tasks.md P12-T7).
 implemented_everywhere_or_err() {
-    if stubs="$(git -C "$top" grep -l --untracked -F "Not yet implemented." -- '*AGENTS.md' '*spec/index.md')"; then
+    if stubs="$(git -C "$top" grep -l --untracked -F "Not yet implemented." -- '*AGENTS.md' '*spec/index.md' ':(exclude).claude')"; then
         err "not yet implemented: $stubs"
     fi
 }
 
-## Utilities
+## Utilities (brace groups, not subshells, to avoid thousands of forks in macOS /bin/sh)
 
-repo_setup_exists_or_err() (
-    # dir="$1"
+repo_setup_exists_or_err() {
     file_size_or_err "$1/CITATION.cff"
     file_size_or_err "$1/CODE_OF_CONDUCT.md"
     file_size_or_err "$1/LICENSE.md"
-)
+}
 
 # Every subproject carries the top-level special files -- above all
 # LICENSE.md, because a published package (npm tarballs include LICENSE*)
@@ -62,29 +92,24 @@ repo_setup_exists_or_err() (
 # was also its own public subtree repository; those mirrors are gone.)
 # The root is canonical and bin/sync-special-files propagates the set.
 # Spec: spec/special-files-for-public-repos/index.md
-special_files_exist_or_err() (
-    # dir="$1"
-    for f in \
+special_files_exist_or_err() {
+    for _sf in \
         LICENSE.md CITATION.cff NEWS.md COMPARE.md BENCHMARKS.md \
         INSTALL.md CONTRIBUTING.md CODEOWNERS MAINTAINERS.md CHANGELOG.md \
         AI_STATEMENT.md GOVERNANCE.md SECURITY.md CODE_OF_CONDUCT.md RFC.md
     do
-        file_size_or_err "$1/$f"
+        file_size_or_err "$1/$_sf"
     done
-)
+}
 
-ai_exists_or_err() (
-    # dir="$1" — the spec-driven-development convention is a spec/
-    # directory of specification files per directory, entered via
-    # spec/index.md; older single-file spec.md (and the still-older
-    # plan.md / tasks.md split) have been merged into it.
+ai_exists_or_err() {
     directory_exists_or_err "$1"
     file_size_or_err "$1/index.md"
     symlink_exists_or_err "$1/README.md"
     file_size_or_err "$1/AGENTS.md"
     directory_exists_or_err "$1/spec"
     file_size_or_err "$1/spec/index.md"
-)
+}
 
 ## Main
 
@@ -93,9 +118,9 @@ top="$(git rev-parse --show-toplevel)"
 # repo_root_ai_exists_or_err is identical to ai_exists_or_err now that
 # every dir uses spec/index.md; kept as an alias for callers that read
 # more naturally with the repo-root phrasing.
-repo_root_ai_exists_or_err() (
+repo_root_ai_exists_or_err() {
     ai_exists_or_err "$1"
-)
+}
 
 test_repository() {
     repo_setup_exists_or_err "$top"
@@ -156,520 +181,716 @@ test_catalog_consistency() {
     registry_count_or_err "$top/index.md" '^- \[.*\](components/'
 }
 
-test_components() {
-    "$top/bin/list-components-as-kebab-case" |
-    while read -r component; do
-        ai_exists_or_err "$top/components/$component"
-        # Maturity: exactly one valid Status bullet per component
-        # (spec/components § Maturity). The site registry is generated
-        # from it, so a missing or misspelled one breaks the build there
-        # too — this catches it at the source with a better message.
-        n="$(grep -cE '^- Status: (stable|beta|experimental|deprecated|discouraged)( |$)' "$top/components/$component/AGENTS.md" || true)"
-        test "$n" = "1" || err "components/$component/AGENTS.md needs exactly one valid '- Status:' bullet (has $n)"
-    done
+test_structure_fast() {
+    if ! node - "$top" <<'JS'
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = process.argv[2];
+let failed = false;
+function err(msg) {
+    failed = true;
+    process.stderr.write(`Error: ${msg}\n`);
+}
+function dirExists(p) {
+    try {
+        if (fs.statSync(p).isDirectory()) return true;
+    } catch {}
+    err(`Directory should exist: ${p}`);
+    return false;
+}
+function fileSize(p) {
+    try {
+        const st = fs.statSync(p);
+        if (st.isFile() && st.size > 0) return true;
+        if (st.isFile()) {
+            err(`File should have size: ${p}`);
+            return false;
+        }
+    } catch {}
+    err(`File should exist: ${p}`);
+    err(`File should have size: ${p}`);
+    return false;
+}
+function symlinkExists(p) {
+    try {
+        if (fs.lstatSync(p).isSymbolicLink()) return true;
+    } catch {}
+    err(`Symlink should exist: ${p}`);
+}
+function aiExists(dir) {
+    dirExists(dir);
+    fileSize(path.join(dir, "index.md"));
+    symlinkExists(path.join(dir, "README.md"));
+    fileSize(path.join(dir, "AGENTS.md"));
+    dirExists(path.join(dir, "spec"));
+    fileSize(path.join(dir, "spec/index.md"));
+}
+const SPECIAL = [
+    "LICENSE.md", "CITATION.cff", "NEWS.md", "COMPARE.md", "BENCHMARKS.md",
+    "INSTALL.md", "CONTRIBUTING.md", "CODEOWNERS", "MAINTAINERS.md", "CHANGELOG.md",
+    "AI_STATEMENT.md", "GOVERNANCE.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "RFC.md",
+];
+function specialExists(dir) {
+    for (const f of SPECIAL) fileSize(path.join(dir, f));
 }
 
-test_lilydesignsystem_github_io() {
-    special_files_exist_or_err "$top/lilydesignsystem.github.io"
-    "$top/bin/list-components-as-kebab-case" |
-    while read -r component; do
-        dir="$top/lilydesignsystem.github.io/src/routes/components/$component"
-        ai_exists_or_err "$dir"
-        file_size_or_err "$dir/+page.svelte"
-    done
+const rows = fs
+    .readFileSync(path.join(top, "components.tsv"), "utf8")
+    .split("\n")
+    .filter((l) => l.trim())
+    .map((l) => {
+        const [slug, name] = l.split("\t");
+        return { slug, name };
+    });
+
+const statusRe = /^- Status: (stable|beta|experimental|deprecated|discouraged)( |$)/;
+for (const { slug } of rows) {
+    const compDir = path.join(top, "components", slug);
+    aiExists(compDir);
+    let count = 0;
+    try {
+        const lines = fs.readFileSync(path.join(compDir, "AGENTS.md"), "utf8").split("\n");
+        for (const line of lines) if (statusRe.test(line)) count++;
+    } catch {}
+    if (count !== 1) {
+        err(`components/${slug}/AGENTS.md needs exactly one valid '- Status:' bullet (has ${count})`);
+    }
 }
 
-test_implementations() {
-    "$top/bin/list-implementations" |
-    while read -r implementation; do
-        dir="$top/$implementation"
-        ai_exists_or_err "$dir"
-        special_files_exist_or_err "$dir"
-    done
+specialExists(path.join(top, "lilydesignsystem.github.io"));
+for (const { slug } of rows) {
+    const dir = path.join(top, "lilydesignsystem.github.io/src/routes/components", slug);
+    aiExists(dir);
+    fileSize(path.join(dir, "+page.svelte"));
 }
 
-test_implementations_with_vite() {
-    "$top/bin/list-implementations" | grep \(react-next-examples\|svelte-sveltekit-examples\|vue-nuxt-examples\) |
-    while read -r implementation; do
-        dir="$top/$implementation"
-        file_size_or_err "$dir/package.json"
-        file_size_or_err "$dir/pnpm-lock.yaml"
-        file_size_or_err "$dir/tsconfig.json"
-        file_size_or_err "$dir/vite.config.ts"
-        file_size_or_err "$dir/vitest-setup.js"
-    done
+const implementations = fs
+    .readdirSync(top, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name.startsWith("lily-design-system-"))
+    .map((d) => d.name)
+    .sort();
+
+for (const impl of implementations) {
+    const dir = path.join(top, impl);
+    aiExists(dir);
+    specialExists(dir);
+    if (/react-next-examples|svelte-sveltekit-examples|vue-nuxt-examples/.test(impl)) {
+        for (const f of ["package.json", "pnpm-lock.yaml", "tsconfig.json", "vitest.config.ts"]) {
+            fileSize(path.join(dir, f));
+        }
+        const setup = impl.includes("svelte-sveltekit-examples") ? "vitest-setup.js" : "vitest-setup.ts";
+        fileSize(path.join(dir, setup));
+    }
 }
 
-test_implementations_with_svelte() {
-    # The two full-catalog svelte subprojects: the headless library keeps
-    # its components in components/ (what build.mjs publishes; its old
-    # src/lib/components/ mirror was removed 2026-10-11), the SvelteKit
-    # example app in src/lib/components/. Named outright rather than
-    # excluded piecemeal, because every other lily-design-system-svelte-*
-    # subproject (each helper package, each *-skill) is something else.
-    "$top/bin/list-implementations" | grep -E -- '^lily-design-system-svelte-(headless|sveltekit-examples)$' |
-    while read -r implementation; do
-        case "$implementation" in
-            *-headless) root="$top/$implementation/components" ;;
-            *) root="$top/$implementation/src/lib/components" ;;
-        esac
-        "$top/bin/list-components-as-pascal-case" |
-        while read -r component; do
-            dir="$root/$component"
-            # A national identifier lives in the -headless-identifiers package (spec/headless-identifiers).
-            alt="$(printf '%s' "$dir" | sed 's#-headless/#-headless-identifiers/#')"
-            if test ! -d "$dir" && test -d "$alt"; then dir="$alt"; fi
-            file_size_or_err "$dir/index.md"
-            file_size_or_err "$dir/$component.svelte"
-            file_size_or_err "$dir/$component.stories.svelte"
-            file_size_or_err "$dir/$component.test.ts"
-            if test -e "$dir/$component.md"; then rm -f "$dir/$component.md"; fi
-        done
-    done
+for (const impl of ["lily-design-system-svelte-headless", "lily-design-system-svelte-sveltekit-examples"]) {
+    const isHeadless = impl.endsWith("-headless");
+    const root = isHeadless ? path.join(top, impl, "components") : path.join(top, impl, "src/lib/components");
+    for (const { name } of rows) {
+        let dir = path.join(root, name);
+        if (isHeadless && !fs.existsSync(dir)) {
+            const alt = path.join(top, `${impl}-identifiers/components`, name);
+            if (fs.existsSync(alt)) dir = alt;
+        }
+        fileSize(path.join(dir, "index.md"));
+        fileSize(path.join(dir, `${name}.svelte`));
+        fileSize(path.join(dir, `${name}.stories.svelte`));
+        fileSize(path.join(dir, `${name}.test.ts`));
+        const legacyMd = path.join(dir, `${name}.md`);
+        if (fs.existsSync(legacyMd)) fs.rmSync(legacyMd, { force: true });
+    }
 }
 
-test_implementation_nunjucks_headless() {
-    # Exclude lily-design-system-nunjucks-headless-skill: it matches the
-    # "nunjucks-headless" substring but is documentation for an AI agent,
-    # not the macro catalog itself.
-    "$top/bin/list-implementations" | grep -x -- 'lily-design-system-nunjucks-headless' |
-    while read -r implementation; do
-        "$top/bin/list-components-as-kebab-case" |
-        while read -r component; do
-            dir="$top/$implementation/components/$component"
-            # A national identifier lives in the -headless-identifiers package (spec/headless-identifiers).
-            alt="$top/$implementation-identifiers/components/$component"
-            if test ! -d "$dir" && test -d "$alt"; then dir="$alt"; fi
-            file_size_or_err "$dir/macro.njk"
-            file_size_or_err "$dir/macro.test.js"
-            file_size_or_err "$dir/index.md"
-        done
-    done
+for (const { slug } of rows) {
+    let dir = path.join(top, "lily-design-system-nunjucks-headless/components", slug);
+    const alt = path.join(top, "lily-design-system-nunjucks-headless-identifiers/components", slug);
+    if (!fs.existsSync(dir) && fs.existsSync(alt)) dir = alt;
+    fileSize(path.join(dir, "macro.njk"));
+    fileSize(path.join(dir, "macro.test.js"));
+    fileSize(path.join(dir, "index.md"));
 }
 
-test_implementation_nunjucks_example() {
-    "$top/bin/list-implementations" | grep nunjucks-example |
-    while read -r implementation; do
-        "$top/bin/list-components-as-kebab-case" |
-        while read -r component; do
-            dir="$top/$implementation/components"
-            file_size_or_err "$dir/$component.njk"
-        done
-    done
+const njkEx = path.join(top, "lily-design-system-nunjucks-eleventy-examples/components");
+for (const { slug } of rows) {
+    fileSize(path.join(njkEx, `${slug}.njk`));
 }
 
-##
-# Helper picker glyphs must appear as bare literal characters in the places
-# that RENDER them: the exported constant, and the icon markup. Reversed
-# 2026-09-03 (was: glyphs must be escaped) — the glyph is visual, so a bare
-# character is easy to type and easy to proofread by eye, where an escape
-# has to be mentally decoded to confirm which character it even is.
-#
-# Code contexts must hold the glyph directly, not an escape ("\u27A4");
-# markup contexts must hold it directly too, not an HTML entity (&#10148;).
-# Prose is not checked: a changelog explaining that the glyph moved from
-# one character to another has to show both.
-#
-# ASCII "A" (U+0041) is exempt either way — it cannot be mangled, so
-# nothing here checks it.
-#
-# 2026-09-16: five of the six picker glyphs (theme, locale, text-size,
-# motion, share) were reversed again — from Unicode characters to bundled
-# SVG icons — so CIRCLE_WITH_RIGHT_HALF_BLACK, GLOBE_WITH_MERIDIANS,
-# BLACK_RIGHTWARDS_ARROWHEAD, and PAUSE_SIGN no longer exist as exported
-# constants; the patterns below simply find nothing for them now, which is
-# correct (not a bug in this check). Only date-time-picker's CALENDAR
-# constant is still a Unicode glyph and still covered — joined 2026-10-02
-# by search-picker's RETURN_SYMBOL (⏎, U+23CE), the submit button's
-# visible label.
-##
-test_helper_glyphs_are_bare() (
-    # NOTE: this script runs under `set -euf`; -f disables globbing, so
-    # file lists come from find, as everywhere else here.
-    #
-    # `-prune` on node_modules/.git (rather than filtering them out
-    # with `-not -path` after the fact) matters here: `-not -path`
-    # only hides matched results, it doesn't stop find from descending
-    # into every node_modules tree first — across this monorepo's ~20
-    # of them that's several GB of files walked for nothing. Pruning
-    # cut this one find from ~2.5s to ~0.2s (plan P7-T2).
-    find "$top" \( -name node_modules -o -name .git \) -prune -o \
-        -type d -name 'lily-design-system-*-picker' -print \
-    | while IFS= read -r pkg; do
-        find "$pkg" -maxdepth 1 -type f \
-            \( -name '*.ts' -o -name '*.tsx' -o -name '*.vue' -o -name '*.svelte' \
-               -o -name '*.cs' -o -name '*.js' -o -name '*.njk' -o -name '*.razor' \) \
-        | while IFS= read -r file; do
-            case "$file" in *.test.*|*.spec.*|*Tests.cs) continue ;; esac
+// Helper picker glyphs must appear as bare literal characters in the places that render them.
+const glyphConstRe = /(CIRCLE_WITH_RIGHT_HALF_BLACK|GLOBE_WITH_MERIDIANS|BLACK_RIGHTWARDS_ARROWHEAD|CALENDAR|PAUSE_SIGN|CircleWithRightHalfBlack|GlobeWithMeridians|BlackRightwardsArrowhead|Calendar|PauseSign|RETURN_SYMBOL|ReturnSymbol) *=/;
+const pickerMarkupRe = /-picker-icon|-picker-submit-symbol/;
+const pickerCodeRe = /\.(ts|tsx|vue|svelte|cs|js|njk|razor)$/;
+const pickerTestRe = /(\.test\.|\.spec\.|Tests\.cs$)/;
+for (const impl of implementations) {
+    if (!impl.endsWith("-picker")) continue;
+    const pkgDir = path.join(top, impl);
+    for (const ent of fs.readdirSync(pkgDir, { withFileTypes: true })) {
+        if (!ent.isFile() || !pickerCodeRe.test(ent.name) || pickerTestRe.test(ent.name)) continue;
+        const full = path.join(pkgDir, ent.name);
+        const lines = fs.readFileSync(full, "utf8").split("\n");
+        if (lines.some((l) => glyphConstRe.test(l) && l.includes("\\u"))) {
+            err(`glyph constant holds an escape; use the bare glyph character directly: ${full}`);
+        }
+        if (lines.some((l) => pickerMarkupRe.test(l) && l.includes("&#"))) {
+            err(`icon markup holds an HTML entity; use the bare glyph character directly: ${full}`);
+        }
+    }
+}
 
-            # The exported glyph constant, in any framework's spelling.
-            if grep -e 'CIRCLE_WITH_RIGHT_HALF_BLACK *=' -e 'GLOBE_WITH_MERIDIANS *=' \
-                    -e 'BLACK_RIGHTWARDS_ARROWHEAD *=' -e 'CALENDAR *=' -e 'PAUSE_SIGN *=' \
-                    -e 'CircleWithRightHalfBlack *=' -e 'GlobeWithMeridians *=' \
-                    -e 'BlackRightwardsArrowhead *=' -e 'Calendar *=' -e 'PauseSign *=' \
-                    -e 'RETURN_SYMBOL *=' -e 'ReturnSymbol *=' "$file" \
-               | grep -q -e '\\u'; then
-                err "glyph constant holds an escape; use the bare glyph character directly: $file"
-            fi
+// Every locale directory is <language>-<region>, never a bare language like "en".
+const routesDir = path.join(top, "lilydesignsystem.github.io/src/routes");
+if (fs.existsSync(routesDir)) {
+    const dirNames = fs
+        .readdirSync(routesDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name);
+    const dirSet = new Set(dirNames);
+    const localeRe = /^[a-z]{2,3}-([a-z]{2}|[0-9]{3})(-[a-z0-9]+)?$/;
+    const bareLangs = new Set();
+    for (const n of dirNames) {
+        if (localeRe.test(n)) bareLangs.add(n.split("-")[0]);
+    }
+    const badLocales = [...bareLangs].filter((l) => dirSet.has(l)).sort();
+    if (badLocales.length) {
+        err(`locale directories must be <language>-<region>, found: ${badLocales.join(" ")} `);
+    }
+    const legacyLocales = path.join(routesDir, "locales");
+    if (fs.existsSync(legacyLocales)) {
+        const subs = fs
+            .readdirSync(legacyLocales, { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .map((d) => path.join(legacyLocales, d.name));
+        if (subs.length) {
+            err(`locale routes live at /<code>/, not under /locales/: ${subs.join(" ")} `);
+        }
+    }
+}
 
-            # The icon markup that emits the glyph.
-            if grep -e '-picker-icon' -e '-picker-submit-symbol' "$file" | grep -q -e '&#'; then
-                err "icon markup holds an HTML entity; use the bare glyph character directly: $file"
-            fi
-        done
-    done
-)
+// No package.json carries a pnpm.overrides block (overrides live in pnpm-workspace.yaml).
+const { execFileSync } = require("node:child_process");
+const trackedPkgs = execFileSync("git", ["ls-files", "*package.json", "package.json"], {
+    cwd: top,
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+})
+    .split("\n")
+    .filter(Boolean);
+const pkgCandidates = new Set(trackedPkgs);
+for (const base of ["package.json", "shared/package.json", "lilydesignsystem.github.io/package.json"]) {
+    if (fs.existsSync(path.join(top, base))) pkgCandidates.add(base);
+}
+for (const impl of implementations) {
+    const rel = `${impl}/package.json`;
+    if (fs.existsSync(path.join(top, rel))) pkgCandidates.add(rel);
+}
+for (const rel of [...pkgCandidates].sort()) {
+    const full = path.join(top, rel);
+    try {
+        const text = fs.readFileSync(full, "utf8");
+        if (text.includes('"pnpm"') && text.includes('"overrides"')) {
+            err(`package.json pnpm.overrides is ignored by pnpm 10+; move it to pnpm-workspace.yaml \`overrides:\`: ${full}`);
+        }
+    } catch {}
+}
+
+// Every pnpm-lock.yaml outside node_modules must be tracked in git.
+const PRUNE_DIRS = new Set([
+    "node_modules", ".git", ".claude", ".ci", "components", "themes", "assets", "recipes",
+    "docs", "spec", "AGENTS", "dist", "build", "_site", ".svelte-kit", ".next", ".nuxt",
+    ".angular", "obj", "test-results", "playwright-report", "storybook-static",
+    "src", "static", "pages", "e2e", "tests", "test", "browser-tests",
+]);
+const diskLocks = [];
+function walkLocks(dir, relPrefix) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (ent.isDirectory()) {
+            if (PRUNE_DIRS.has(ent.name)) continue;
+            walkLocks(path.join(dir, ent.name), relPrefix ? `${relPrefix}/${ent.name}` : ent.name);
+        } else if (ent.isFile() && ent.name === "pnpm-lock.yaml") {
+            diskLocks.push(relPrefix ? `${relPrefix}/${ent.name}` : ent.name);
+        }
+    }
+}
+walkLocks(top, "");
+const trackedLocks = new Set(
+    execFileSync("git", ["ls-files", "*pnpm-lock.yaml", "pnpm-lock.yaml"], {
+        cwd: top,
+        encoding: "utf8",
+    })
+        .split("\n")
+        .filter(Boolean),
+);
+const untrackedLocks = diskLocks.filter((f) => !trackedLocks.has(f)).sort();
+if (untrackedLocks.length) {
+    err(`lockfiles must be committed (spec/tooling): ${untrackedLocks.join("\n")}`);
+}
+
+const retiredSubtreeFiles = execFileSync("git", ["ls-files", "*.git-subtree-push", "bin/git-subtree-push"], {
+    cwd: top,
+    encoding: "utf8",
+}).trim();
+if (retiredSubtreeFiles) {
+    err(`subtree push files are retired (packages publish from the monorepo): ${retiredSubtreeFiles}`);
+}
+
+process.exit(failed ? 1 : 0);
+JS
+    then
+        printf 1 >> "$ERRFLAG"
+    fi
+}
 
 test_repository
 test_catalog_consistency
-test_components
-test_lilydesignsystem_github_io
-test_implementations
-test_implementations_with_vite
-test_implementations_with_svelte
-test_implementation_nunjucks_headless
-test_implementation_nunjucks_example
-# Lockfiles are always committed (spec/tooling): an untracked or
-# gitignored pnpm-lock.yaml means CI, fresh clones, and published
-# packages resolve a different dependency graph than was tested.
-##
-# pnpm 10+ reads `overrides` from pnpm-workspace.yaml, NOT from
-# package.json's "pnpm" key. The 2026-09-03 Dependabot pass (P8-T4)
-# found five subprojects carrying `"pnpm": { "overrides": {...} }`
-# blocks that had been silent no-ops since the pnpm 10 upgrade -- one
-# held 13 accumulated CVE-fix entries that never applied. A block like
-# that reads as a fixed vulnerability while fixing nothing, so fail
-# loudly and point at the file that actually works.
-##
-test_no_package_json_pnpm_overrides() (
-    find "$top" \( -name node_modules -o -name .git \) -prune -o \
-        -type f -name package.json -print \
-    | while IFS= read -r file; do
-        if grep -q '"pnpm"' "$file" && grep -q '"overrides"' "$file"; then
-            err "package.json pnpm.overrides is ignored by pnpm 10+; move it to pnpm-workspace.yaml \`overrides:\`: $file"
-        fi
-    done
-)
-
-test_lockfiles_are_tracked() (
-    # Every pnpm-lock.yaml outside node_modules must be tracked, whether untracked or git-ignored. Found with find and
-    # compared with git ls-files: `git ls-files --others -i` (ignored files) listed every ignored file, node_modules
-    # included, and cost ~10 s of bin/test (tasks.md P12-T7).
-    found="$(cd "$top" && find . \( -name node_modules -o -name .git -o -path ./.claude/worktrees \) -prune -o -type f -name pnpm-lock.yaml -print \
-        | sed 's|^\./||' | sort)"
-    (cd "$top" && git ls-files '*pnpm-lock.yaml' | sort) > "${ERRFLAG}.locks"
-    untracked="$(printf %s\\n "$found" | comm -23 - "${ERRFLAG}.locks")"
-    rm -f "${ERRFLAG}.locks"
-    test -z "$untracked" || err "lockfiles must be committed (spec/tooling): $untracked"
-)
-
-# Every locale directory is <language>-<region> (e.g. cy-gb, en-001), never a bare language like
-# "en" (lilydesignsystem.github.io/spec/locales-for-global-sharing-with-svelte, "Locale directory names").
-test_locale_directories_have_a_region() (
-    dir="$top/lilydesignsystem.github.io/src/routes"
-    [ -d "$dir" ] || return 0
-    # Locale routes live at /<code>/ (no /locales/ prefix since 2026-10-07). A bare language
-    # directory (two or three letters, no region) is the forbidden shape; find, not a glob: this
-    # script runs with globbing off (set -f).
-    names="$(find "$dir" -mindepth 1 -maxdepth 1 -type d -exec basename {} \;)"
-    langs="$(printf %s\\n "$names" | grep -Ex '[a-z]{2,3}-([a-z]{2}|[0-9]{3})(-[a-z0-9]+)?' | cut -d- -f1 | sort -u || true)"
-    bad=""
-    for l in $langs; do
-        if printf %s\\n "$names" | grep -qx "$l"; then bad="$bad$l "; fi
-    done
-    test -z "$bad" || err "locale directories must be <language>-<region>, found: $bad"
-    sub="$(find "$dir/locales" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | tr '\n' ' ' || true)"
-    test -z "$sub" || err "locale routes live at /<code>/, not under /locales/: $sub"
-)
-
-# The per-subproject subtree mirrors were deleted 2026-10-10: every
-# subproject lives only in this monorepo. A link to a mirror is a 404 (the
-# docs site carried dozens), and a .git-subtree-push file or the old push
-# script would bring the mirror workflow back. Link to the subproject's
-# directory instead: https://github.com/LilyDesignSystem/lily-design-system/tree/main/<name>
-# (docs/superpowers holds dated plans, kept as written).
-test_no_subtree_mirrors() (
-    cd "$top" || return
-    # lily-design-system-swift is the one export repository besides the docs site (spec/monorepo-github-pages, P44-T6).
-    links="$(git grep -nIiE '(github\.com|codeberg\.org|gitlab\.com)[/:]lilydesignsystem/lily-design-system-[a-z]' \
-        -- . ':!docs/superpowers' ':!bin/test' | grep -viE 'lilydesignsystem/lily-design-system-swift(\.git|[^-a-z]|$)' || true)"
-    test -z "$links" || err "links to a deleted subtree mirror (link the monorepo directory instead):
-$links"
-    files="$(git ls-files '*.git-subtree-push' 'bin/git-subtree-push')"
-    test -z "$files" || err "subtree push files are retired (packages publish from the monorepo): $files"
-)
-
-test_helper_glyphs_are_bare
-test_locale_directories_have_a_region
-test_no_subtree_mirrors
-test_no_package_json_pnpm_overrides
-test_lockfiles_are_tracked
+test_structure_fast
 implemented_everywhere_or_err
-"$top/bin/check-theme" >"$CHECKLOG" 2>&1 \
-    || check_err "theme conformance failed; run bin/check-theme"
-"$top/bin/check-theme" --overlay >"$CHECKLOG" 2>&1 \
-    || check_err "a brand overlay failed; run bin/check-theme --overlay"
-"$top/bin/check-theme" --contrast --gate >"$CHECKLOG" 2>&1 \
-    || check_err "a theme colour pair is below WCAG AA (4.5:1) or unparsed; run bin/check-theme --contrast --suggest"
-"$top/bin/check-lifecycle" >"$CHECKLOG" 2>&1 \
-    || check_err "a deprecated or discouraged component lacks its fields; run bin/check-lifecycle"
-"$top/bin/check-dev-warnings" >"$CHECKLOG" 2>&1 \
-    || check_err "a component with a required label does not warn when it is missing; run bin/check-dev-warnings"
-"$top/bin/check-picker-icons" >"$CHECKLOG" 2>&1 \
-    || check_err "a picker icon breaks the icon contract; run bin/check-picker-icons"
-# The recipes layer (tasks.md P22-T27): real slugs, parsing markup, named controls, existing ids.
-"$top/bin/check-tutorials" --syntax >"$CHECKLOG" 2>&1 \
-    || check_err "a project tutorial page is not whole; run bin/check-tutorials --syntax"
-"$top/bin/check-drawn-surfaces" >"$CHECKLOG" 2>&1 \
-    || check_err "a drawn component (*-chart, *-pad, *-map) has no equivalent on record in spec/accessibility; run bin/check-drawn-surfaces"
-"$top/bin/check-readme-imports" >"$CHECKLOG" 2>&1 \
-    || check_err "a package README or index.md imports a path or name its package does not export; run bin/check-readme-imports"
-"$top/bin/check-recipes" >"$CHECKLOG" 2>&1 \
-    || check_err "a recipe is not a sound composition of catalog components; run bin/check-recipes"
 
-# Every request that shipped code makes is listed in docs/network-requests.md, which says Lily sends no telemetry
-# (tasks.md P82-T3).
-"$top/bin/check-network-requests" >"$CHECKLOG" 2>&1 \
-    || check_err "shipped code makes a request docs/network-requests.md does not list, or a row is stale; run bin/check-network-requests"
-"$top/bin/check-theme-references" --offline >"$CHECKLOG" 2>&1 \
-    || check_err "themes/references.tsv or themes/identity-changes.tsv is malformed; run bin/check-theme-references --offline"
-"$top/bin/generate-theme-tokens" --check >"$CHECKLOG" 2>&1 \
-    || check_err "theme token blocks drift from themes/tokens/*.json; run bin/generate-theme-tokens"
-"$top/bin/check-dtcg-tokens" >"$CHECKLOG" 2>&1 \
-    || check_err "themes/tokens/*.json or lily.resolver.json is not strict DTCG 2025.10; run bin/check-dtcg-tokens"
-"$top/bin/check-dhcw-role-mapping.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/check-dhcw-role-mapping no longer refuses what it should; see bin/check-dhcw-role-mapping.test"
-"$top/bin/check-theme-entries.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/check-theme-entries no longer refuses what it should; see bin/check-theme-entries.test"
-"$top/bin/check-theme-entries" >"$CHECKLOG" 2>&1 \
-    || check_err "a split theme entry is unsound or lily-design-system-themes/entry-sizes.tsv is stale; run bin/check-theme-entries, then bin/generate-theme-entries"
-"$top/bin/check-dhcw-role-mapping" >"$CHECKLOG" 2>&1 \
-    || check_err "a DHCW theme colour differs from its documented source, or themes/dhcw-role-mapping.tsv is out of step; run bin/check-dhcw-role-mapping"
-"$top/bin/check-class-names" >"$CHECKLOG" 2>&1 \
-    || check_err "a headless implementation lacks its base class hook; run bin/check-class-names"
-"$top/bin/check-html-tags" >"$CHECKLOG" 2>&1 \
-    || check_err "a headless root element differs from its contract's HTML tag (and is not listed); run bin/check-html-tags"
-"$top/bin/check-known-limitations" >"$CHECKLOG" 2>&1 \
-    || check_err "a component document lacks its Known limitations section or required disabled-control guidance; run bin/check-known-limitations"
-"$top/bin/check-component-guidance" >"$CHECKLOG" 2>&1 \
-    || check_err "a component lacks its purpose, prominence or misuse guidance, or the purpose allow-list is stale; run bin/check-component-guidance"
-
-# Every task and phase number in tasks.md and tasks-archive.md is used once (tasks.md P48-T17).
-"$top/bin/check-task-ids" >"$CHECKLOG" 2>&1 \
-    || check_err "a task or phase number is used twice in tasks.md or tasks-archive.md; run bin/check-task-ids"
-# Every national identifier type is validated, recorded as having no usable check (with the reason), or open (tasks.md P63-T4).
-"$top/bin/check-identifier-validation" >"$CHECKLOG" 2>&1 \
-    || check_err "shared/national-identifiers.tsv disagrees with the catalog or the validators; run bin/check-identifier-validation"
-# The SvelteKit, Next.js, Nuxt and Angular examples keep copies of their
-# headless library's components; the library is the source (P10-T13).
-"$top/bin/sync-example-components" --check >"$CHECKLOG" 2>&1 \
-    || check_err "an example app's component copy differs from its headless library; run bin/sync-example-components"
-"$top/bin/sync-shared-modules" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a package's copy of a shared module differs from shared/; run bin/sync-shared-modules"
-"$top/bin/check-helper-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "a Svelte helper's docs are out of step with its props or non-goals; run bin/check-helper-docs"
-"$top/bin/check-issue-forms" >"$CHECKLOG" 2>&1 \
-    || check_err "an issue form breaks GitHub's limits, so it opens as a blank issue; run bin/check-issue-forms"
-"$top/bin/check-label-packs" >"$CHECKLOG" 2>&1 \
-    || check_err "a label pack in shared/label-packs differs from the English pack (keys or placeholders); run bin/check-label-packs"
-"$top/bin/check-text-zoom" --self-test >"$CHECKLOG" 2>&1 \
-    || check_err "bin/check-text-zoom no longer finds what it should; run bin/check-text-zoom --self-test"
-"$top/bin/check-text-zoom" >"$CHECKLOG" 2>&1 \
-    || check_err "a page blocks browser zoom (maximum-scale, user-scalable=no) or sets the root font size in px; run bin/check-text-zoom"
-"$top/bin/generate-zone-names" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a zone-name pack in shared/zone-names is missing or differs from the CLDR in this Node; run bin/generate-zone-names"
-
-# Packages publish from the monorepo, so every published manifest must
-# name it as its source repository (npm --provenance rejects a mismatch).
-"$top/bin/check-package-metadata" >"$CHECKLOG" 2>&1 \
-    || check_err "a published package names a repository other than the monorepo; run bin/check-package-metadata"
-# The responsive rules (spec/responsive) are loaded by AGENTS.md like the other AGENTS/*.md.
+# The responsive and visual-identity rules are loaded by AGENTS.md like the other AGENTS/*.md.
 test -s "$top/AGENTS/responsive.md" && test -s "$top/spec/responsive/index.md" \
     && grep -q '^@AGENTS/responsive.md$' "$top/AGENTS.md" \
     || err "AGENTS/responsive.md or spec/responsive/index.md is missing, or AGENTS.md does not load it"
-# The visual identity rules (spec/visual-identity) are loaded by AGENTS.md too.
 test -s "$top/AGENTS/visual-identity.md" && test -s "$top/spec/visual-identity/index.md" \
     && grep -q '^@AGENTS/visual-identity.md$' "$top/AGENTS.md" \
     || err "AGENTS/visual-identity.md or spec/visual-identity/index.md is missing, or AGENTS.md does not load it"
-"$top/bin/generate-comparisons" --check >"$CHECKLOG" 2>&1 \
-    || check_err "compare/index.md differs from compare/compare.tsv; run bin/generate-comparisons"
-"$top/bin/generate-browser-support" --check >"$CHECKLOG" 2>&1 \
-    || check_err "docs/supported-browsers.md is stale; run bin/generate-browser-support"
-"$top/bin/generate-site-helpers" --check >"$CHECKLOG" 2>&1 \
-    || check_err "the docs site's helper list (lilydesignsystem.github.io/src/lib/helpers.json) is stale; run bin/generate-site-helpers"
-"$top/bin/generate-third-party-licences" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a third-party dependency is unrecorded or not allowed, or docs/third-party-licences.md is stale; run bin/generate-third-party-licences"
-# These two format their output with the root Prettier. Without the root install they cannot run, which is not the same
-# as stale output, so say which it is (a clean worktree found the misleading message, tasks.md P24-T6).
-if test -e "$top/node_modules/prettier/package.json"; then
-    "$top/bin/generate-framework-matrix" --check >"$CHECKLOG" 2>&1 \
-        || check_err "docs/framework-comparison.md is stale; run bin/generate-framework-matrix"
-    "$top/bin/generate-bootstrap-migration" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the Bootstrap migration mapping is stale or names a missing Lily slug; run bin/generate-bootstrap-migration"
-    "$top/bin/generate-government-migration" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the government design system migration mapping is stale or names a missing Lily slug; run bin/generate-government-migration"
-    "$top/bin/generate-library-migrations" --check >"$CHECKLOG" 2>&1 \
-        || check_err "a component library migration mapping (docs/migrating/*.tsv) is stale or names a missing Lily slug; run bin/generate-library-migrations"
-    "$top/bin/generate-clinical-transitions" --check >"$CHECKLOG" 2>&1 \
-        || check_err "spec/healthcare-ui/transitions.md is stale, a runner is missing, or a package's clinical-transitions.ts differs; run bin/generate-clinical-transitions"
-    "$top/bin/generate-gallery" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the docs site's gallery (lilydesignsystem.github.io/src/lib/gallery.json) does not match the HTML example app's page list or its thumbnails; run bin/generate-gallery"
-else
-    err "the framework matrix and migration checks need the root install (Prettier); run pnpm install"
-fi
-# Lily Core (P16-T2) and its self-assessed ACR (P16-T7): fails when a recorded Core member loses evidence, or an output is stale.
-"$top/bin/check-port-data-attributes" >"$CHECKLOG" 2>&1 \
-    || check_err "a port lacks a data-* attribute Svelte renders, or a listed gap is fixed; run bin/check-port-data-attributes"
-"$top/bin/check-built-english" >"$CHECKLOG" 2>&1 \
-    || check_err "a headless component builds English around a value, or a listed finding is gone; run bin/check-built-english"
-"$top/bin/check-identifier-inputs" >"$CHECKLOG" 2>&1 \
-    || check_err "a national identifier input lacks autocomplete=off or spellcheck=false; run bin/check-identifier-inputs"
-"$top/bin/check-phi-attributes" >"$CHECKLOG" 2>&1 \
-    || check_err "a healthcare component binds an attribute PHI.md does not list; run bin/check-phi-attributes"
-"$top/bin/check-identifier-views" >"$CHECKLOG" 2>&1 \
-    || check_err "a national identifier view writes an attribute that could hold the identifier; run bin/check-identifier-views"
-"$top/bin/check-healthcare-requirements" >"$CHECKLOG" 2>&1 \
-    || check_err "the healthcare requirement ids and the tests that cite them disagree; run bin/check-healthcare-requirements"
-"$top/bin/check-solid-form-reset" >"$CHECKLOG" 2>&1 \
-    || check_err "a Solid field binds value or checked with no default, so a form reset would clear it; run bin/check-solid-form-reset"
-"$top/bin/generate-core" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a Lily Core member lost evidence, or core.json / docs/core.md / the ACR / the /quality page is stale; run bin/generate-core --check"
-"$top/bin/generate-theme-contrast" --check >"$CHECKLOG" 2>&1 \
-    || check_err "docs/theme-contrast.md or the site's /theme-contrast page is stale; run bin/generate-theme-contrast"
-"$top/bin/generate-api-docs" --check >"$CHECKLOG" 2>&1 \
-    || check_err "site contract sections drift from components/*/AGENTS.md; run bin/generate-api-docs"
-"$top/bin/sync-site-component-docs" --check >"$CHECKLOG" 2>&1 \
-    || check_err "site component Markdown copies drift from components/*; run bin/sync-site-component-docs"
-# Every code-bearing Web Components helper is generated from its HTML custom-element source (P12-T9).
-"$top/bin/sync-web-components-helpers" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a generated Web Components helper or reviewed difference patch drifted; run bin/sync-web-components-helpers"
-# Every Svelte overlay or popup component records its native-platform decision (spec/competitive-position, P16-T4).
-"$top/bin/check-native-primitives" >"$CHECKLOG" 2>&1 \
-    || check_err "a native-platform decision is missing or out of step with spec/competitive-position/native-primitives.tsv; run bin/check-native-primitives"
-# Every component has an Apple and an Android decision, and every ARIA name has a mobile mapping (spec/apple-swift, P43-T1, T2).
-"$top/bin/check-mobile-catalog" >"$CHECKLOG" 2>&1 \
-    || check_err "a mobile decision or semantics mapping is missing; run bin/check-mobile-catalog"
-# The .NET MAUI core's copies of Blazor's pure C# equal their sources but for the namespace (spec/dotnet-maui, P56-T2).
-"$top/bin/sync-maui-core" --check >"$CHECKLOG" 2>&1 \
-    || check_err "the .NET MAUI core's copy of a Blazor module drifted; run bin/sync-maui-core"
-"$top/bin/generate-mobile-tokens" --check >"$CHECKLOG" 2>&1 \
-    || check_err "the Swift, Kotlin or .NET MAUI theme tokens are stale; run bin/generate-mobile-tokens"
-"$top/bin/generate-page-markdown" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a site page's .md twin is missing or stale; run bin/generate-page-markdown"
-"$top/bin/extract-site-pages" --check >"$CHECKLOG" 2>&1 \
-    || check_err "site pages' English sources drift from their routes; run bin/extract-site-pages"
-"$top/bin/check-site-page-translations" >"$CHECKLOG" 2>&1 \
-    || check_err "a translated site page differs in structure or is missing; run bin/check-site-page-translations"
-"$top/bin/generate-locale-pages" --check >"$CHECKLOG" 2>&1 \
-    || check_err "locale page routes are out of date; run bin/generate-locale-pages"
-"$top/bin/sync" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a copy of AGENTS/, themes/, NEWS.md, plan.md or a vendored picker script differs; run bin/sync"
-"$top/bin/sync-special-files" --check >"$CHECKLOG" 2>&1 \
-    || check_err "special files are out of sync; run bin/sync-special-files"
-"$top/bin/generate-framework-docs" --check >"$CHECKLOG" 2>&1 \
-    || check_err "the docs site's framework pages are stale (a headless package's version, docs or files changed); run bin/generate-framework-docs, then bin/generate-sitemap"
-"$top/bin/generate-component-images" --check >"$CHECKLOG" 2>&1 \
-    || check_err "a component card image is missing, stale or not unique; add a recipe in bin/component-images/ and run bin/generate-component-images"
-"$top/bin/generate-registries" --check >"$CHECKLOG" 2>&1 \
-    || check_err "example-app registries or the shadcn registry (static/r/react/) are stale; run bin/generate-registries"
-# --dry-run must write nothing: the working tree is identical before and after.
-dry_before="$(git -C "$top" status --porcelain | cksum)"
-"$top/bin/new-component" --dry-run --purpose show bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
-    || check_err "bin/new-component --dry-run failed"
-"$top/bin/create-component-directory" --dry-run bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
-    || check_err "bin/create-component-directory --dry-run failed"
-"$top/bin/create-implementation-directory" --dry-run lily-design-system-bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
-    || check_err "bin/create-implementation-directory --dry-run failed"
-test "$dry_before" = "$(git -C "$top" status --porcelain | cksum)" \
-    || err "a scaffolder --dry-run changed the working tree"
-"$top/bin/check-counts" >"$CHECKLOG" 2>&1 \
-    || check_err "a count in spec/index.md or AGENTS/*.md disagrees with the repository; run bin/check-counts"
-# Every pnpm-lock.yaml lists what its package.json asks for (tasks.md P48-T15), so a frozen install and a release agree.
-"$top/bin/check-lockfiles" >"$CHECKLOG" 2>&1 \
-    || check_err "a pnpm-lock.yaml disagrees with its package.json; run bin/check-lockfiles, then pnpm install where it says"
-"$top/bin/check-ci-green.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/check-ci-green would let a publish through without green CI; run bin/check-ci-green.test"
-"$top/bin/release.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/release orders a release wrongly or accepts what it should refuse; run bin/release.test"
-"$top/bin/commit-if-green.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/commit-if-green would commit past a failing bin/test, or commit more than the paths named; see bin/commit-if-green.test"
-"$top/bin/check-generated-files" >"$CHECKLOG" 2>&1 \
-    || check_err "the Generated files table in AGENTS/lily.md disagrees with bin/; run bin/check-generated-files"
-"$top/bin/check-port-parity" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "a port (Web Components, Alpine) drifted from its reference; run bin/check-port-parity"
-"$top/bin/check-aria-baseline" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "an HTML or Blazor root differs from what Svelte renders; run bin/check-aria-baseline"
-"$top/bin/check-generic-names" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "an HTML or Blazor component names a generic root; run bin/check-generic-names"
-"$top/bin/check-port-logic" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "an Angular or Blazor port has no logic where Svelte has behaviour; run bin/check-port-logic"
-"$top/bin/check-web-components-live" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "a Web Components element observes no attribute and is not listed; run bin/check-web-components-live"
-if test -e "$top/lily-design-system-angular-headless/node_modules/.bin/vitest"; then
-    (cd "$top/lily-design-system-angular-headless" && pnpm exec vitest run --project prerender >"$CHECKLOG" 2>&1) \
-        || check_err "an Angular component breaks while prerendering; run pnpm run test:prerender in lily-design-system-angular-headless"
-else
-    printf %s\\n "bin/test: skipped the Angular prerender sweep (no node_modules; run pnpm install there)"
-fi
 
-# Coverage drift across the 7 headless catalogs, including components with a keyboard contract whose test sends no
-# key (tasks.md P12-T5; today's gaps are listed in bin/check-coverage.keys-allow.json and may only shrink).
-"$top/bin/check-crypto-inventory.test" >"$CHECKLOG" 2>&1 \
-    || check_err "bin/check-crypto-inventory no longer refuses what it should; see bin/check-crypto-inventory.test"
-"$top/bin/check-crypto-inventory" >"$CHECKLOG" 2>&1 \
-    || check_err "a use of cryptography is missing from spec/post-quantum-cryptography/inventory.tsv, or TLS is pinned or weakened; run bin/check-crypto-inventory"
-
-"$top/bin/check-worldwide" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "a single-region default (currency, weekend or English locale) is back in shipped code; run bin/check-worldwide"
-# No example app but SvelteKit's shows Svelte as its usage (tasks.md P65-T27). Every file is named: a pattern that
-# also matched no file would make grep fail even where it found one.
+# No example app but SvelteKit's shows Svelte as its usage (tasks.md P65-T27).
 grep -l '"usage":{"lang":"svelte"' \
     "$top/lily-design-system-react-next-examples/app/data/component-examples.ts" \
     "$top/lily-design-system-vue-nuxt-examples/data/component-examples.ts" \
     "$top/lily-design-system-angular-examples/src/app/component-examples.ts" \
     "$top/lily-design-system-solid-examples/src/data/component-examples.ts" >"$CHECKLOG" \
-    && check_err "an example app shows Svelte code as its own usage; run bin/generate-examples"
-"$top/bin/check-barrels" >"$CHECKLOG" 2>&1 \
-    || check_err "a headless library's index.ts does not export one of its components; run bin/check-barrels"
-"$top/bin/check-modified-keys" >"$CHECKLOG" 2>&1 \
-    || check_err "a key handler takes Alt, Ctrl or Meta arrows from the browser; run bin/check-modified-keys"
-"$top/bin/check-documented-props" >"$CHECKLOG" 2>&1 \
-    || check_err "a component contract documents a prop the component does not have; run bin/check-documented-props"
-"$top/bin/check-vue-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "a Vue component doc shows another framework's code, or an example its component does not accept; run bin/check-vue-docs"
-"$top/bin/check-solid-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs"
-"$top/bin/check-react-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "a React component page has an example that does not type-check; run bin/check-react-docs"
-"$top/bin/check-html-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "an HTML or Alpine Usage note disagrees with its markup, or an HTML or Alpine component page's Markup is stale; run bin/check-html-docs"
-"$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \
-    || check_err "content is passed to a component that renders none; run bin/check-dropped-children"
-"$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \
-    || check_err "headless coverage drifted (a missing file, or a keyboard contract without a key test); run bin/check-coverage"
-"$top/bin/check-links" >"$CHECKLOG" 2>&1 \
-    || check_err "a relative markdown link does not resolve; run bin/check-links"
-# The generators under test read Markdown with the docs site's marked and format with the root Prettier.
-if test -e "$top/node_modules/prettier/package.json" && test -e "$top/lilydesignsystem.github.io/node_modules/marked/package.json"; then
-    "$top/bin/test-generators" >"$CHECKLOG" 2>&1 \
-        || check_err "a generator's output differs from its golden; run bin/test-generators (then --update-goldens if intended)"
-    "$top/bin/generate-examples" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the demonstration pages' usage examples are stale; run bin/generate-examples"
-    "$top/bin/generate-site-pages" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the docs-site component pages are stale; run bin/generate-site-pages"
-else
-    err "bin/test-generators needs the root install and the docs site's (marked); run pnpm install in both"
+    && check_err "an example app shows Svelte code as its own usage; run bin/generate-examples" || true
+
+if test "$MODE" = "smoke"; then
+    "$top/bin/check-lockfiles" >"$CHECKLOG" 2>&1 \
+        || check_err "a pnpm-lock.yaml disagrees with its package.json; run bin/check-lockfiles, then pnpm install where it says"
+    if test -s "$ERRFLAG"; then
+        >&2 printf %s\\n "bin/test --smoke: FAILED"
+        exit 1
+    fi
+    exit 0
 fi
-# The publish scripts' --tag option (tasks.md P42-T10), checked with a fake npm: nothing is published.
-"$top/bin/test-publish-tag" >"$CHECKLOG" 2>&1 \
-    || check_err "the --tag option of bin/publish-helpers or bin/publish-headless is wrong; run bin/test-publish-tag"
-# The Alpine snippets are generated (tasks.md P12-T5b). The generator formats with the root Prettier, so it needs the
-# root install; where that is missing (CI's verify job) the lint job runs the same check.
-if test -e "$top/node_modules/prettier/package.json"; then
-    node "$top/lily-design-system-alpine-headless/generate-components.mjs" --check >"$CHECKLOG" 2>&1 \
-        || check_err "the Alpine snippets differ from their generator; run node lily-design-system-alpine-headless/generate-components.mjs --check"
-else
-    printf %s\\n "bin/test: skipped the Alpine generator check (no root node_modules; run pnpm install)"
+
+# Scaffolder --dry-run must write nothing: run synchronously BEFORE parallel checks so temporary
+# .docs-check directories created by check-*-docs cannot race with git status --porcelain.
+run_scaffolder_dry_run=1
+if test "$MODE" = "changed"; then
+    # Only run scaffolder dry-run if a scaffolder or catalog changed
+    run_scaffolder_dry_run="$(node - "$top" "$BASE_REF" <<'JS'
+const { execFileSync } = require("node:child_process");
+const [top, baseRef] = process.argv.slice(2);
+const lines = (cmd, args) => {
+    try { return execFileSync(cmd, args, { cwd: top, encoding: "utf8" }).split("\n").filter(Boolean); }
+    catch { return []; }
+};
+const changed = new Set([
+    ...lines("git", ["diff", "--name-only", "HEAD"]),
+    ...lines("git", ["ls-files", "--others", "--exclude-standard"]),
+    ...(baseRef ? lines("git", ["diff", "--name-only", `${baseRef}...HEAD`]) : []),
+]);
+if (changed.size === 0) {
+    for (const f of lines("git", ["diff", "--name-only", "@{upstream}...HEAD"])) changed.add(f);
+    if (changed.size === 0) for (const f of lines("git", ["diff", "--name-only", "HEAD~1...HEAD"])) changed.add(f);
+}
+const watch = /^(bin\/(new-component|create-component-directory|create-implementation-directory|test)|components\.tsv|components-categories\.tsv)/;
+console.log([...changed].some((f) => watch.test(f)) ? "1" : "0");
+JS
+)"
+fi
+if test "$run_scaffolder_dry_run" = "1"; then
+    dry_before="$(git -C "$top" status --porcelain -- . ':(exclude).claude' | cksum)"
+    "$top/bin/new-component" --dry-run --purpose show bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
+        || check_err "bin/new-component --dry-run failed"
+    "$top/bin/create-component-directory" --dry-run bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
+        || check_err "bin/create-component-directory --dry-run failed"
+    "$top/bin/create-implementation-directory" --dry-run lily-design-system-bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
+        || check_err "bin/create-implementation-directory --dry-run failed"
+    test "$dry_before" = "$(git -C "$top" status --porcelain -- . ':(exclude).claude' | cksum)" \
+        || err "a scaffolder --dry-run changed the working tree"
+fi
+
+# Parallel + content-cached runner for external checks and Angular prerender sweep.
+if ! node - "$top" "$MODE" "$USE_CACHE" "$BASE_REF" <<'JS'
+"use strict";
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const { execFileSync, spawn } = require("node:child_process");
+
+const [top, mode, useCacheArg, baseRef] = process.argv.slice(2);
+const useCache = useCacheArg === "1" && (mode === "all" || mode === "changed");
+const cacheDir = path.join(top, ".ci", "test-cache");
+const hasPrettier = fs.existsSync(path.join(top, "node_modules/prettier/package.json"));
+const hasMarked = fs.existsSync(path.join(top, "lilydesignsystem.github.io/node_modules/marked/package.json"));
+const hasAngularVitest = fs.existsSync(path.join(top, "lily-design-system-angular-headless/node_modules/.bin/vitest"));
+
+function gitLines(args) {
+    try {
+        return execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+            .split("\n")
+            .filter(Boolean);
+    } catch {
+        return [];
+    }
+}
+
+// One snapshot of tracked + dirty/untracked files in memory (milliseconds total, zero per-check git forks).
+const trackedOids = new Map();
+const lsRaw = execFileSync("git", ["ls-files", "-s", "-z"], {
+    cwd: top,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+});
+for (const entry of lsRaw.split("\0")) {
+    if (!entry) continue;
+    const tab = entry.indexOf("\t");
+    if (tab < 0) continue;
+    const meta = entry.slice(0, tab).split(" ");
+    const file = entry.slice(tab + 1);
+    trackedOids.set(file, meta[1]);
+}
+
+const dirtySet = new Set();
+const statusRaw = execFileSync("git", ["status", "--porcelain=v1", "-z", "-uall", "--", ".", ":(exclude).claude"], {
+    cwd: top,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+});
+const tokens = statusRaw.split("\0");
+for (let i = 0; i < tokens.length; i++) {
+    const rec = tokens[i];
+    if (!rec) continue;
+    const xy = rec.slice(0, 2);
+    const file = rec.slice(3);
+    if (!file) continue;
+    dirtySet.add(file);
+    if (xy[0] === "R" || xy[0] === "C") {
+        const orig = tokens[++i];
+        if (orig) dirtySet.add(orig);
+    }
+    const full = path.join(top, file);
+    if (!fs.existsSync(full)) {
+        trackedOids.delete(file);
+    } else {
+        try {
+            const st = fs.lstatSync(full);
+            if (st.isSymbolicLink()) {
+                trackedOids.set(file, "link:" + fs.readlinkSync(full));
+            } else if (st.isFile()) {
+                const oid = execFileSync("git", ["hash-object", "--", file], { cwd: top, encoding: "utf8" }).trim();
+                trackedOids.set(file, oid);
+            }
+        } catch {
+            trackedOids.delete(file);
+        }
+    }
+}
+
+const allFiles = [...trackedOids.keys()].sort();
+
+// Changed paths for --changed mode.
+let changedFiles = null;
+if (mode === "changed") {
+    const changed = new Set(dirtySet);
+    if (baseRef) {
+        for (const f of gitLines(["diff", "--name-only", `${baseRef}...HEAD`])) changed.add(f);
+    } else if (changed.size === 0) {
+        for (const f of gitLines(["diff", "--name-only", "@{upstream}...HEAD"])) changed.add(f);
+        if (changed.size === 0) for (const f of gitLines(["diff", "--name-only", "HEAD~1...HEAD"])) changed.add(f);
+    }
+    changedFiles = [...changed];
+}
+
+// Fast collision-resistant 128-bit fingerprint over sorted (file, oid) pairs.
+function fingerprint(matchFn, extra) {
+    let h1 = 0xcbf29ce484222325n;
+    let h2 = 0x84222325cbf29ce4n;
+    const p1 = 0x100000001b3n;
+    const p2 = 0x100000001b5n;
+    const mask = 0xffffffffffffffffn;
+    const feed = (str) => {
+        for (let i = 0; i < str.length; i++) {
+            const c = BigInt(str.charCodeAt(i));
+            h1 = ((h1 ^ c) * p1) & mask;
+            h2 = ((h2 + c) * p2) & mask;
+        }
+    };
+    let count = 0;
+    const crcChunks = [];
+    for (const f of allFiles) {
+        if (!matchFn(f)) continue;
+        count++;
+        const line = `${f}\0${trackedOids.get(f)}\n`;
+        feed(line);
+        crcChunks.push(line);
+    }
+    feed(`extra:${extra}\0count:${count}`);
+    const crc = zlib.crc32(Buffer.from(crcChunks.join("") + extra));
+    return `${h1.toString(16).padStart(16, "0")}-${h2.toString(16).padStart(16, "0")}-${crc.toString(16).padStart(8, "0")}-${count}`;
+}
+
+const binTestOid = trackedOids.get("bin/test") || "unknown";
+const pythonVersion = (() => {
+    try { return execFileSync("python3", ["--version"], { encoding: "utf8" }).trim(); }
+    catch { return "none"; }
+})();
+const toolStamp = `${process.version}|${pythonVersion}|${binTestOid}`;
+
+const isPkgOrShared = (f) => f.startsWith("shared/") || /^lily-design-system-[^/]+\//.test(f);
+const isHeadless = (f) => /^lily-design-system-[^/]+-headless(?:-identifiers)?\//.test(f);
+const isExample = (f) => /^lily-design-system-[^/]+-examples\//.test(f);
+const isSite = (f) => f.startsWith("lilydesignsystem.github.io/");
+const isTheme = (f) => f.startsWith("themes/") || f.startsWith("brand-overlays/") || f.startsWith("lily-design-system-themes/");
+const isCatalog = (f) => f === "components.tsv" || f === "components-categories.tsv" || f === "components-purposes.tsv" || f === "css-style-sheet-template.css";
+const isCompDocs = (f) => f.startsWith("components/") || isCatalog(f);
+const isHelperPkg = (f) => /^lily-design-system-[^/]+\//.test(f) && !isHeadless(f) && !isExample(f) && !f.endsWith("-skill/");
+
+// Helper for building a matcher from path prefixes, predicate functions, and regexes.
+const matchAny = (...preds) => (f) =>
+    preds.some((p) => (typeof p === "string" ? (p.endsWith("/") ? f.startsWith(p) : f === p) : typeof p === "function" ? p(f) : p.test(f)));
+
+const CODE_EXT = /\.(ts|tsx|js|mjs|cjs|svelte|vue|njk|html|cs|razor|swift|kt|kts|java|py|go|rs|sh)$/;
+const MARKUP_OR_STYLE = /\.(html|njk|svelte|tsx|jsx|vue|razor|cshtml|astro|ts|js|mjs|cjs|css|scss)$/;
+
+// Every check from bin/test with its exact failure message, prerequisites, and input matchers.
+// `wave`: 1 = runs before wave 2 (check-crypto-inventory runs in wave 1 so wave 2's check-*-docs .docs-check/ never races with it).
+const checks = [
+    { id: "no-subtree-mirrors", cmd: ["/bin/sh", "-c", "links=\"$(git grep -nIiE '(github\\.com|codeberg\\.org|gitlab\\.com)[/:]lilydesignsystem/lily-design-system-[a-z]' -- . ':!docs/superpowers' ':!bin/test' | grep -viE 'lilydesignsystem/lily-design-system-swift(\\.git|[^-a-z]|$)' || true)\"; if test -n \"$links\"; then printf '%s\\n' \"$links\"; exit 1; fi"], err: "links to a deleted subtree mirror (link the monorepo directory instead)", watch: (f) => !f.startsWith("docs/superpowers/") && f !== "bin/test" },
+    { id: "check-theme", cmd: ["bin/check-theme"], err: "theme conformance failed; run bin/check-theme", watch: matchAny("bin/check-theme", isTheme, isCatalog, "bin/list-helper-packages") },
+    { id: "check-theme-overlay", cmd: ["bin/check-theme", "--overlay"], err: "a brand overlay failed; run bin/check-theme --overlay", watch: matchAny("bin/check-theme", isTheme, isCatalog) },
+    { id: "check-theme-contrast", cmd: ["bin/check-theme", "--contrast", "--gate"], err: "a theme colour pair is below WCAG AA (4.5:1) or unparsed; run bin/check-theme --contrast --suggest", watch: matchAny("bin/check-theme", "themes/") },
+    { id: "check-lifecycle", cmd: ["bin/check-lifecycle"], err: "a deprecated or discouraged component lacks its fields; run bin/check-lifecycle", watch: matchAny("bin/check-lifecycle", isCompDocs, "docs/adopters.md") },
+    { id: "check-dev-warnings", cmd: ["bin/check-dev-warnings"], err: "a component with a required label does not warn when it is missing; run bin/check-dev-warnings", watch: matchAny("bin/check-dev-warnings", "components/", "components.tsv", /^lily-design-system-(svelte|react|vue|angular)-headless(?:-identifiers)?\//) },
+    { id: "check-picker-icons", cmd: ["bin/check-picker-icons"], err: "a picker icon breaks the icon contract; run bin/check-picker-icons", watch: matchAny("bin/check-picker-icons", /^lily-design-system-.*-picker\//, "shared/") },
+    { id: "check-tutorials-syntax", cmd: ["bin/check-tutorials", "--syntax"], err: "a project tutorial page is not whole; run bin/check-tutorials --syntax", watch: matchAny("bin/check-tutorials", "lilydesignsystem.github.io/src/routes/tutorials/", "lilydesignsystem.github.io/static/tutorials/", "spec/tutorials/") },
+    { id: "check-drawn-surfaces", cmd: ["bin/check-drawn-surfaces"], err: "a drawn component (*-chart, *-pad, *-map) has no equivalent on record in spec/accessibility; run bin/check-drawn-surfaces", watch: matchAny("bin/check-drawn-surfaces", "components.tsv", "spec/accessibility/") },
+    { id: "check-readme-imports", cmd: ["bin/check-readme-imports"], err: "a package README or index.md imports a path or name its package does not export; run bin/check-readme-imports", watch: matchAny("bin/check-readme-imports", /^lily-design-system-[^/]+\/(index\.md|README\.md|package\.json|index\.ts|src\/)/) },
+    { id: "check-recipes", cmd: ["bin/check-recipes"], err: "a recipe is not a sound composition of catalog components; run bin/check-recipes", watch: matchAny("bin/check-recipes", "recipes/", "components.tsv", "components-categories.tsv") },
+    { id: "check-network-requests", cmd: ["bin/check-network-requests"], err: "shipped code makes a request docs/network-requests.md does not list, or a row is stale; run bin/check-network-requests", watch: matchAny("bin/check-network-requests", "docs/network-requests.md", "shared/", /^lily-design-system-[^/]+\/.*\.(ts|js|mjs|svelte|vue|tsx|jsx|razor|cs|njk|html|swift|kt)$/) },
+    { id: "check-theme-references", cmd: ["bin/check-theme-references", "--offline"], err: "themes/references.tsv or themes/identity-changes.tsv is malformed; run bin/check-theme-references --offline", watch: matchAny("bin/check-theme-references", "themes/") },
+    { id: "generate-theme-tokens", cmd: ["bin/generate-theme-tokens", "--check"], err: "theme token blocks drift from themes/tokens/*.json; run bin/generate-theme-tokens", watch: matchAny("bin/generate-theme-tokens", "themes/") },
+    { id: "check-dtcg-tokens", cmd: ["bin/check-dtcg-tokens"], err: "themes/tokens/*.json or lily.resolver.json is not strict DTCG 2025.10; run bin/check-dtcg-tokens", watch: matchAny("bin/check-dtcg-tokens", "themes/tokens/") },
+    { id: "check-dhcw-role-mapping-test", cmd: ["bin/check-dhcw-role-mapping.test"], err: "bin/check-dhcw-role-mapping no longer refuses what it should; see bin/check-dhcw-role-mapping.test", watch: matchAny("bin/check-dhcw-role-mapping", "bin/check-dhcw-role-mapping.test", "themes/") },
+    { id: "check-theme-entries-test", cmd: ["bin/check-theme-entries.test"], err: "bin/check-theme-entries no longer refuses what it should; see bin/check-theme-entries.test", watch: matchAny("bin/check-theme-entries", "bin/check-theme-entries.test", "bin/generate-theme-entries", "themes/light.css", "themes/dark.css", "lily-design-system-themes/", "components.tsv") },
+    { id: "check-theme-entries", cmd: ["bin/check-theme-entries"], err: "a split theme entry is unsound or lily-design-system-themes/entry-sizes.tsv is stale; run bin/check-theme-entries, then bin/generate-theme-entries", watch: matchAny("bin/check-theme-entries", "bin/generate-theme-entries", "themes/", "lily-design-system-themes/", "components.tsv") },
+    { id: "check-dhcw-role-mapping", cmd: ["bin/check-dhcw-role-mapping"], err: "a DHCW theme colour differs from its documented source, or themes/dhcw-role-mapping.tsv is out of step; run bin/check-dhcw-role-mapping", watch: matchAny("bin/check-dhcw-role-mapping", "themes/") },
+    { id: "check-class-names", cmd: ["bin/check-class-names"], err: "a headless implementation lacks its base class hook; run bin/check-class-names", watch: matchAny("bin/check-class-names", isHeadless, "components.tsv") },
+    { id: "check-html-tags", cmd: ["bin/check-html-tags"], err: "a headless root element differs from its contract's HTML tag (and is not listed); run bin/check-html-tags", watch: matchAny("bin/check-html-tags", "bin/check-html-tags.allow.json", isHeadless, isCompDocs) },
+    { id: "check-known-limitations", cmd: ["bin/check-known-limitations"], err: "a component document lacks its Known limitations section or required disabled-control guidance; run bin/check-known-limitations", watch: matchAny("bin/check-known-limitations", isCompDocs) },
+    { id: "check-component-guidance", cmd: ["bin/check-component-guidance"], err: "a component lacks its purpose, prominence or misuse guidance, or the purpose allow-list is stale; run bin/check-component-guidance", watch: matchAny("bin/check-component-guidance", "bin/check-component-guidance.allow.json", isCompDocs) },
+    { id: "check-task-ids", cmd: ["bin/check-task-ids"], err: "a task or phase number is used twice in tasks.md or tasks-archive.md; run bin/check-task-ids", watch: matchAny("bin/check-task-ids", "tasks.md", "tasks-archive.md") },
+    { id: "check-identifier-validation", cmd: ["bin/check-identifier-validation"], err: "shared/national-identifiers.tsv disagrees with the catalog or the validators; run bin/check-identifier-validation", watch: matchAny("bin/check-identifier-validation", "shared/", isCatalog) },
+    { id: "sync-example-components", cmd: ["bin/sync-example-components", "--check"], err: "an example app's component copy differs from its headless library; run bin/sync-example-components", watch: matchAny("bin/sync-example-components", isHeadless, isExample, "components.tsv") },
+    { id: "sync-shared-modules", cmd: ["bin/sync-shared-modules", "--check"], err: "a package's copy of a shared module differs from shared/; run bin/sync-shared-modules", watch: matchAny("bin/sync-shared-modules", "shared/", isPkgOrShared) },
+    { id: "check-helper-docs", cmd: ["bin/check-helper-docs"], err: "a Svelte helper's docs are out of step with its props or non-goals; run bin/check-helper-docs", watch: matchAny("bin/check-helper-docs", /^lily-design-system-svelte-/) },
+    { id: "check-issue-forms", cmd: ["bin/check-issue-forms"], err: "an issue form breaks GitHub's limits, so it opens as a blank issue; run bin/check-issue-forms", watch: matchAny("bin/check-issue-forms", ".github/ISSUE_TEMPLATE/") },
+    { id: "check-label-packs", cmd: ["bin/check-label-packs"], err: "a label pack in shared/label-packs differs from the English pack (keys or placeholders); run bin/check-label-packs", watch: matchAny("bin/check-label-packs", "shared/label-packs/", /^lily-design-system-.*-(picker|calendar|gantt-chart|kanban-board|data-grid|filter|markdown-editor|org-editor|record-editor)\//) },
+    { id: "check-text-zoom-self", cmd: ["bin/check-text-zoom", "--self-test"], err: "bin/check-text-zoom no longer finds what it should; run bin/check-text-zoom --self-test", watch: matchAny("bin/check-text-zoom") },
+    { id: "check-text-zoom", cmd: ["bin/check-text-zoom"], err: "a page blocks browser zoom (maximum-scale, user-scalable=no) or sets the root font size in px; run bin/check-text-zoom", watch: matchAny("bin/check-text-zoom", MARKUP_OR_STYLE) },
+    { id: "generate-zone-names", cmd: ["bin/generate-zone-names", "--check"], err: "a zone-name pack in shared/zone-names is missing or differs from the CLDR in this Node; run bin/generate-zone-names", watch: matchAny("bin/generate-zone-names", "shared/label-packs/", "shared/zone-names/", /^lily-design-system-.*locale-translations\//) },
+    { id: "check-package-metadata", cmd: ["bin/check-package-metadata"], err: "a published package names a repository other than the monorepo; run bin/check-package-metadata", watch: matchAny("bin/check-package-metadata", "bin/check-package-metadata.changelog-allow.json", /package\.json$|\.csproj$|CHANGELOG\.md$/) },
+    { id: "generate-comparisons", cmd: ["bin/generate-comparisons", "--check"], err: "compare/index.md differs from compare/compare.tsv; run bin/generate-comparisons", watch: matchAny("bin/generate-comparisons", "compare/") },
+    { id: "generate-browser-support", cmd: ["bin/generate-browser-support", "--check"], err: "docs/supported-browsers.md is stale; run bin/generate-browser-support", watch: matchAny("bin/generate-browser-support", "docs/supported-browsers.md", /playwright\.config\.ts$|wdio\.conf\.js$|package\.json$/) },
+    { id: "generate-site-helpers", cmd: ["bin/generate-site-helpers", "--check"], err: "the docs site's helper list (lilydesignsystem.github.io/src/lib/helpers.json) is stale; run bin/generate-site-helpers", watch: matchAny("bin/generate-site-helpers", "bin/list-helper-packages", "lilydesignsystem.github.io/src/lib/helpers.json", /^lily-design-system-svelte-.*\/package\.json$/) },
+    { id: "generate-third-party-licences", cmd: ["bin/generate-third-party-licences", "--check"], err: "a third-party dependency is unrecorded or not allowed, or docs/third-party-licences.md is stale; run bin/generate-third-party-licences", watch: matchAny("bin/generate-third-party-licences", "docs/third-party-licences.tsv", "docs/third-party-licences.md", /package\.json$|\.csproj$/) },
+    { id: "generate-framework-matrix", cmd: ["bin/generate-framework-matrix", "--check"], err: "docs/framework-comparison.md is stale; run bin/generate-framework-matrix", need: "prettier", watch: matchAny("bin/generate-framework-matrix", "bin/list-helper-packages", "docs/framework-comparison.md", isHeadless, isCatalog, "package.json") },
+    { id: "generate-bootstrap-migration", cmd: ["bin/generate-bootstrap-migration", "--check"], err: "the Bootstrap migration mapping is stale or names a missing Lily slug; run bin/generate-bootstrap-migration", need: "prettier", watch: matchAny("bin/generate-bootstrap-migration", "docs/migrating/bootstrap.tsv", "MIGRATING-FROM-BOOTSTRAP.md", "lilydesignsystem.github.io/src/routes/migrating/from-bootstrap/", "components.tsv") },
+    { id: "generate-government-migration", cmd: ["bin/generate-government-migration", "--check"], err: "the government design system migration mapping is stale or names a missing Lily slug; run bin/generate-government-migration", need: "prettier", watch: matchAny("bin/generate-government-migration", "docs/migrating/government-design-system.tsv", "docs/migrating/government-design-system.md", "components.tsv") },
+    { id: "generate-library-migrations", cmd: ["bin/generate-library-migrations", "--check"], err: "a component library migration mapping (docs/migrating/*.tsv) is stale or names a missing Lily slug; run bin/generate-library-migrations", need: "prettier", watch: matchAny("bin/generate-library-migrations", "docs/migrating/", "components.tsv") },
+    { id: "generate-clinical-transitions", cmd: ["bin/generate-clinical-transitions", "--check"], err: "spec/healthcare-ui/transitions.md is stale, a runner is missing, or a package's clinical-transitions.ts differs; run bin/generate-clinical-transitions", need: "prettier", watch: matchAny("bin/generate-clinical-transitions", "shared/clinical-transitions.ts", "spec/healthcare-ui/transitions.md", /clinical-transitions\.ts$|package\.json$/) },
+    { id: "generate-gallery", cmd: ["bin/generate-gallery", "--check"], err: "the docs site's gallery (lilydesignsystem.github.io/src/lib/gallery.json) does not match the HTML example app's page list or its thumbnails; run bin/generate-gallery", need: "prettier", watch: matchAny("bin/generate-gallery", "lily-design-system-html-css-js-examples/pages/", "lilydesignsystem.github.io/static/gallery/", "lilydesignsystem.github.io/src/lib/gallery.json") },
+    { id: "check-port-data-attributes", cmd: ["bin/check-port-data-attributes"], err: "a port lacks a data-* attribute Svelte renders, or a listed gap is fixed; run bin/check-port-data-attributes", watch: matchAny("bin/check-port-data-attributes", "bin/check-port-data-attributes.allow.json", isHeadless, "components.tsv") },
+    { id: "check-built-english", cmd: ["bin/check-built-english"], err: "a headless component builds English around a value, or a listed finding is gone; run bin/check-built-english", watch: matchAny("bin/check-built-english", "bin/check-built-english.allow.json", isHeadless) },
+    { id: "check-identifier-inputs", cmd: ["bin/check-identifier-inputs"], err: "a national identifier input lacks autocomplete=off or spellcheck=false; run bin/check-identifier-inputs", watch: matchAny("bin/check-identifier-inputs", isHeadless, "components-categories.tsv", "components.tsv") },
+    { id: "check-phi-attributes", cmd: ["bin/check-phi-attributes"], err: "a healthcare component binds an attribute PHI.md does not list; run bin/check-phi-attributes", watch: matchAny("bin/check-phi-attributes", "phi-attributes.tsv", "PHI.md", /^lily-design-system-svelte-headless/) },
+    { id: "check-identifier-views", cmd: ["bin/check-identifier-views"], err: "a national identifier view writes an attribute that could hold the identifier; run bin/check-identifier-views", watch: matchAny("bin/check-identifier-views", isHeadless, "components-categories.tsv", "components.tsv") },
+    { id: "check-healthcare-requirements", cmd: ["bin/check-healthcare-requirements"], err: "the healthcare requirement ids and the tests that cite them disagree; run bin/check-healthcare-requirements", watch: matchAny("bin/check-healthcare-requirements", "spec/healthcare-ui/requirements.md", "bin/", /\.(test|spec)\.(tsx?|js)$|Tests\.cs$|Tests\.swift$|Test\.kt$/) },
+    { id: "check-solid-form-reset", cmd: ["bin/check-solid-form-reset"], err: "a Solid field binds value or checked with no default, so a form reset would clear it; run bin/check-solid-form-reset", watch: matchAny("bin/check-solid-form-reset", /^lily-design-system-solid-/) },
+    { id: "generate-core", cmd: ["bin/generate-core", "--check"], err: "a Lily Core member lost evidence, or core.json / docs/core.md / the ACR / the /quality page is stale; run bin/generate-core --check", watch: matchAny("bin/generate-core", "spec/competitive-position/core.json", "docs/", "components/", isHeadless, isExample, isHelperPkg, "shared/", "lilydesignsystem.github.io/src/routes/quality/", "components.tsv") },
+    { id: "generate-theme-contrast", cmd: ["bin/generate-theme-contrast", "--check"], err: "docs/theme-contrast.md or the site's /theme-contrast page is stale; run bin/generate-theme-contrast", watch: matchAny("bin/generate-theme-contrast", "themes/", "docs/theme-contrast.md", "lilydesignsystem.github.io/src/routes/theme-contrast/") },
+    { id: "generate-api-docs", cmd: ["bin/generate-api-docs", "--check"], err: "site contract sections drift from components/*/AGENTS.md; run bin/generate-api-docs", watch: matchAny("bin/generate-api-docs", "components/", "components-categories.tsv", "components.tsv", "recipes/", "lilydesignsystem.github.io/src/routes/components/", "lilydesignsystem.github.io/static/") },
+    { id: "sync-site-component-docs", cmd: ["bin/sync-site-component-docs", "--check"], err: "site component Markdown copies drift from components/*; run bin/sync-site-component-docs", watch: matchAny("bin/sync-site-component-docs", "components/", "components.tsv", "lilydesignsystem.github.io/src/routes/components/") },
+    { id: "sync-web-components-helpers", cmd: ["bin/sync-web-components-helpers", "--check"], err: "a generated Web Components helper or reviewed difference patch drifted; run bin/sync-web-components-helpers", watch: matchAny("bin/sync-web-components-helpers", "bin/sync-web-components-helpers.patches/", /^lily-design-system-(html|web-components)-/) },
+    { id: "check-native-primitives", cmd: ["bin/check-native-primitives"], err: "a native-platform decision is missing or out of step with spec/competitive-position/native-primitives.tsv; run bin/check-native-primitives", watch: matchAny("bin/check-native-primitives", "spec/competitive-position/native-primitives.tsv", "components/", "components.tsv") },
+    { id: "check-mobile-catalog", cmd: ["bin/check-mobile-catalog"], err: "a mobile decision or semantics mapping is missing; run bin/check-mobile-catalog", watch: matchAny("bin/check-mobile-catalog", "mobile/", "components/", "components.tsv") },
+    { id: "sync-maui-core", cmd: ["bin/sync-maui-core", "--check"], err: "the .NET MAUI core's copy of a Blazor module drifted; run bin/sync-maui-core", watch: matchAny("bin/sync-maui-core", "lily-design-system-blazor-headless/", "lily-design-system-maui/") },
+    { id: "generate-mobile-tokens", cmd: ["bin/generate-mobile-tokens", "--check"], err: "the Swift, Kotlin or .NET MAUI theme tokens are stale; run bin/generate-mobile-tokens", watch: matchAny("bin/generate-mobile-tokens", "themes/tokens/", "lily-design-system-swift/", "lily-design-system-kotlin/", "lily-design-system-maui/") },
+    { id: "generate-page-markdown", cmd: ["bin/generate-page-markdown", "--check"], err: "a site page's .md twin is missing or stale; run bin/generate-page-markdown", watch: matchAny("bin/generate-page-markdown", "bin/generate-page-markdown.allow.json", isSite, "docs/theme-contrast.md") },
+    { id: "extract-site-pages", cmd: ["bin/extract-site-pages", "--check"], err: "site pages' English sources drift from their routes; run bin/extract-site-pages", watch: matchAny("bin/extract-site-pages", "lilydesignsystem.github.io/src/") },
+    { id: "check-site-page-translations", cmd: ["bin/check-site-page-translations"], err: "a translated site page differs in structure or is missing; run bin/check-site-page-translations", watch: matchAny("bin/check-site-page-translations", "lilydesignsystem.github.io/src/lib/pages/") },
+    { id: "generate-locale-pages", cmd: ["bin/generate-locale-pages", "--check"], err: "locale page routes are out of date; run bin/generate-locale-pages", watch: matchAny("bin/generate-locale-pages", "lilydesignsystem.github.io/src/") },
+    { id: "sync", cmd: ["bin/sync", "--check"], err: "a copy of AGENTS/, themes/, NEWS.md, plan.md or a vendored picker script differs; run bin/sync", watch: matchAny("bin/sync", "AGENTS/", "themes/", "NEWS.md", "plan.md", "docs/faq/", "docs/best-practices/", "docs/accessibility-recipes/", "locales/en-gb/migrating/", "LICENSE.md", "LICENSES/", "phi-attributes.tsv", /^lily-design-system-/, isSite) },
+    { id: "sync-special-files", cmd: ["bin/sync-special-files", "--check"], err: "special files are out of sync; run bin/sync-special-files", watch: matchAny("bin/sync-special-files", "components-categories.tsv", /^(LICENSE|CITATION|NEWS|COMPARE|BENCHMARKS|INSTALL|CONTRIBUTING|CODEOWNERS|MAINTAINERS|CHANGELOG|AI_STATEMENT|GOVERNANCE|SECURITY|CODE_OF_CONDUCT|RFC)/, /^lily-design-system-[^/]+\/[^/]+$/, /^lilydesignsystem\.github\.io\/[^/]+$/) },
+    { id: "generate-framework-docs", cmd: ["bin/generate-framework-docs", "--check"], err: "the docs site's framework pages are stale (a headless package's version, docs or files changed); run bin/generate-framework-docs, then bin/generate-sitemap", watch: matchAny("bin/generate-framework-docs", isHeadless, "components.tsv", "lilydesignsystem.github.io/src/lib/") },
+    { id: "generate-component-images", cmd: ["bin/generate-component-images", "--check"], err: "a component card image is missing, stale or not unique; add a recipe in bin/component-images/ and run bin/generate-component-images", watch: matchAny("bin/generate-component-images", "bin/component-images/", "assets/images/components/", "lilydesignsystem.github.io/static/assets/images/components/", "components.tsv", "components-categories.tsv") },
+    { id: "generate-registries", cmd: ["bin/generate-registries", "--check"], err: "example-app registries or the shadcn registry (static/r/react/) are stale; run bin/generate-registries", watch: matchAny("bin/generate-registries", "bin/generate-component-categories", isCatalog, isExample, "lilydesignsystem.github.io/src/lib/components.ts", "lilydesignsystem.github.io/static/r/react/", "index.md") },
+    { id: "check-counts", cmd: ["bin/check-counts"], err: "a count in spec/index.md or AGENTS/*.md disagrees with the repository; run bin/check-counts", watch: matchAny("bin/check-counts", "bin/list-helper-packages", isCatalog, "themes/", "shared/label-packs/", "spec/", "AGENTS/", "llms.txt", "llms.json", "lilydesignsystem.github.io/static/llms.txt", "lilydesignsystem.github.io/static/llms.json", "index.md", "INSTALL.md", "COMPARE.md", /^lily-design-system-[^/]+\/(package\.json|.*\.csproj)$/) },
+    { id: "check-lockfiles", cmd: ["bin/check-lockfiles"], err: "a pnpm-lock.yaml disagrees with its package.json; run bin/check-lockfiles, then pnpm install where it says", watch: matchAny("bin/check-lockfiles", /package\.json$|pnpm-lock\.yaml$/) },
+    { id: "check-ci-green-test", cmd: ["bin/check-ci-green.test"], err: "bin/check-ci-green would let a publish through without green CI; run bin/check-ci-green.test", watch: matchAny("bin/check-ci-green", "bin/check-ci-green.test") },
+    { id: "release-test", cmd: ["bin/release.test"], err: "bin/release orders a release wrongly or accepts what it should refuse; run bin/release.test", watch: matchAny("bin/release", "bin/release.test", "bin/check-package-metadata.changelog-allow.json") },
+    { id: "commit-if-green-test", cmd: ["bin/commit-if-green.test"], err: "bin/commit-if-green would commit past a failing bin/test, or commit more than the paths named; see bin/commit-if-green.test", watch: matchAny("bin/commit-if-green", "bin/commit-if-green.test") },
+    { id: "ci-test", cmd: ["bin/ci.test"], err: "bin/ci self-tests failed; see bin/ci.test", watch: matchAny("bin/ci", "bin/ci.test", "bin/check-ci-green", "bin/list-helper-packages", "bin/coverage-report") },
+    { id: "check-generated-files", cmd: ["bin/check-generated-files"], err: "the Generated files table in AGENTS/lily.md disagrees with bin/; run bin/check-generated-files", watch: matchAny("bin/check-generated-files", "AGENTS/lily.md", "bin/") },
+    { id: "check-port-parity", cmd: ["bin/check-port-parity", "--quiet"], err: "a port (Web Components, Alpine) drifted from its reference; run bin/check-port-parity", watch: matchAny("bin/check-port-parity", "bin/check-port-parity.allow.json", "bin/list-helper-packages", isHelperPkg) },
+    { id: "check-aria-baseline", cmd: ["bin/check-aria-baseline", "--quiet"], err: "an HTML or Blazor root differs from what Svelte renders; run bin/check-aria-baseline", watch: matchAny("bin/check-aria-baseline", "shared/aria-baseline.json", /^lily-design-system-(html|blazor|svelte)-headless/, "components.tsv") },
+    { id: "check-generic-names", cmd: ["bin/check-generic-names", "--quiet"], err: "an HTML or Blazor component names a generic root; run bin/check-generic-names", watch: matchAny("bin/check-generic-names", "bin/check-generic-names.allow.json", /^lily-design-system-(html|blazor)-headless/, "components.tsv") },
+    { id: "check-port-logic", cmd: ["bin/check-port-logic", "--quiet"], err: "an Angular or Blazor port has no logic where Svelte has behaviour; run bin/check-port-logic", watch: matchAny("bin/check-port-logic", "bin/check-port-logic.allow.json", isHeadless, "components.tsv") },
+    { id: "check-web-components-live", cmd: ["bin/check-web-components-live", "--quiet"], err: "a Web Components element observes no attribute and is not listed; run bin/check-web-components-live", watch: matchAny("bin/check-web-components-live", "bin/check-web-components-live.allow.json", /^lily-design-system-web-components-headless/, "components.tsv") },
+    { id: "angular-prerender", cmd: ["./node_modules/.bin/vitest", "run", "--project", "prerender"], cwd: "lily-design-system-angular-headless", err: "an Angular component breaks while prerendering; run pnpm run test:prerender in lily-design-system-angular-headless", need: "angular-vitest", watch: matchAny(/^lily-design-system-angular-headless(?:-identifiers)?\/(components|prerender)\//, "lily-design-system-angular-headless/index.ts", "lily-design-system-angular-headless/vitest.config.ts", "lily-design-system-angular-headless/package.json", "lily-design-system-angular-headless/pnpm-lock.yaml", "components.tsv") },
+    { id: "check-crypto-inventory-test", cmd: ["bin/check-crypto-inventory.test"], err: "bin/check-crypto-inventory no longer refuses what it should; see bin/check-crypto-inventory.test", wave: 1, watch: matchAny("bin/check-crypto-inventory", "bin/check-crypto-inventory.test") },
+    { id: "check-crypto-inventory", cmd: ["bin/check-crypto-inventory"], err: "a use of cryptography is missing from spec/post-quantum-cryptography/inventory.tsv, or TLS is pinned or weakened; run bin/check-crypto-inventory", wave: 1, watch: matchAny("bin/check-crypto-inventory", "spec/post-quantum-cryptography/inventory.tsv", CODE_EXT, /\.ya?ml$|package\.json$|\.csproj$|Directory\.Packages\.props$|\.gradle\.kts$|libs\.versions\.toml$|Package\.swift$|Cargo\.toml$|pyproject\.toml$|go\.mod$|lilydesignsystem\.github\.io\/static\/tutorials\/.*\.md$/) },
+    { id: "check-worldwide", cmd: ["bin/check-worldwide", "--quiet"], err: "a single-region default (currency, weekend or English locale) is back in shipped code; run bin/check-worldwide", watch: matchAny("bin/check-worldwide", "bin/check-worldwide.allow.json", "AGENTS/national-person-identifiers.tsv", "shared/", /^lily-design-system-[^/]+\/.*\.(ts|tsx|js|mjs|svelte|vue|njk|razor|cs|html)$/) },
+    { id: "check-barrels", cmd: ["bin/check-barrels"], err: "a headless library's index.ts does not export one of its components; run bin/check-barrels", watch: matchAny("bin/check-barrels", isHeadless, "components.tsv") },
+    { id: "check-modified-keys", cmd: ["bin/check-modified-keys"], err: "a key handler takes Alt, Ctrl or Meta arrows from the browser; run bin/check-modified-keys", watch: matchAny("bin/check-modified-keys", isHeadless, "shared/") },
+    { id: "check-documented-props", cmd: ["bin/check-documented-props"], err: "a component contract documents a prop the component does not have; run bin/check-documented-props", watch: matchAny("bin/check-documented-props", "bin/check-documented-props.allow.json", "components/", "components.tsv", /^lily-design-system-svelte-headless/) },
+    { id: "check-vue-docs", cmd: ["bin/check-vue-docs"], err: "a Vue component doc shows another framework's code, or an example its component does not accept; run bin/check-vue-docs", wave: 2, watch: matchAny("bin/check-vue-docs", /^lily-design-system-vue-headless/) },
+    { id: "check-solid-docs", cmd: ["bin/check-solid-docs"], err: "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs", wave: 2, watch: matchAny("bin/check-solid-docs", /^lily-design-system-solid-headless/) },
+    { id: "check-react-docs", cmd: ["bin/check-react-docs"], err: "a React component page has an example that does not type-check; run bin/check-react-docs", wave: 2, watch: matchAny("bin/check-react-docs", /^lily-design-system-react-headless/) },
+    { id: "check-html-docs", cmd: ["bin/check-html-docs"], err: "an HTML or Alpine Usage note disagrees with its markup, or an HTML or Alpine component page's Markup is stale; run bin/check-html-docs", watch: matchAny("bin/check-html-docs", /^lily-design-system-(html|alpine)-headless/) },
+    { id: "check-dropped-children", cmd: ["bin/check-dropped-children"], err: "content is passed to a component that renders none; run bin/check-dropped-children", watch: matchAny("bin/check-dropped-children", isHeadless, isExample, /\.(tsx|jsx|svelte|vue|ts|html)$/) },
+    { id: "check-coverage", cmd: ["bin/check-coverage", "--quiet"], err: "headless coverage drifted (a missing file, or a keyboard contract without a key test); run bin/check-coverage", watch: matchAny("bin/check-coverage", "bin/check-coverage.keys-allow.json", isHeadless, "components/", isCatalog, "lily-design-system-svelte-sveltekit-examples/src/lib/data/component-demos.ts") },
+    { id: "check-links", cmd: ["bin/check-links"], err: "a relative markdown link does not resolve; run bin/check-links", watch: matchAny("bin/check-links", /\.md$/) },
+    { id: "test-generators", cmd: ["bin/test-generators"], err: "a generator's output differs from its golden; run bin/test-generators (then --update-goldens if intended)", need: "prettier+marked", watch: matchAny("bin/test-generators", "bin/generate-api-docs", "bin/generate-registries", "bin/generate-examples", "bin/generate-site-pages", "bin/generate-component-categories", "test/generators/") },
+    { id: "generate-examples", cmd: ["bin/generate-examples", "--check"], err: "the demonstration pages' usage examples are stale; run bin/generate-examples", need: "prettier+marked", watch: matchAny("bin/generate-examples", "components/", "components.tsv", "component-variants.json", "lily-design-system-svelte-sveltekit-examples/src/lib/data/component-demos.ts", isHeadless) },
+    { id: "generate-site-pages", cmd: ["bin/generate-site-pages", "--check"], err: "the docs-site component pages are stale; run bin/generate-site-pages", need: "prettier+marked", watch: matchAny("bin/generate-site-pages", "components/", "components.tsv", "lily-design-system-svelte-sveltekit-examples/src/lib/data/component-demos.ts", "lily-design-system-svelte-sveltekit-examples/src/lib/data/component-examples.ts", "lilydesignsystem.github.io/src/routes/components/") },
+    { id: "test-publish-tag", cmd: ["bin/test-publish-tag"], err: "the --tag option of bin/publish-helpers or bin/publish-headless is wrong; run bin/test-publish-tag", watch: matchAny("bin/test-publish-tag", "bin/publish-helpers", "bin/publish-headless", "bin/list-helper-packages", "lily-design-system-svelte-theme-picker/package.json", "lily-design-system-html-headless/package.json") },
+    { id: "alpine-generate-components", cmd: ["node", "lily-design-system-alpine-headless/generate-components.mjs", "--check"], err: "the Alpine snippets differ from their generator; run node lily-design-system-alpine-headless/generate-components.mjs --check", need: "prettier-optional", watch: matchAny("lily-design-system-alpine-headless/", /^lily-design-system-html-headless(?:-identifiers)?\/components\//, "components.tsv", ".prettierrc.json") },
+];
+
+// Handle missing prerequisites exactly as bin/test always has.
+let failed = 0;
+function reportErr(msg, logText) {
+    failed = 1;
+    process.stderr.write(`Error: ${msg}\n`);
+    if (logText !== undefined) {
+        const trimmed = logText.trimEnd();
+        if (trimmed) {
+            process.stderr.write("  its last lines:\n");
+            for (const line of trimmed.split("\n").slice(-12)) {
+                process.stderr.write(`    ${line.slice(0, 300)}\n`);
+            }
+        } else {
+            process.stderr.write("  it printed nothing\n");
+        }
+    }
+}
+
+if (!hasPrettier) {
+    reportErr("the framework matrix and migration checks need the root install (Prettier); run pnpm install");
+    process.stdout.write("bin/test: skipped the Alpine generator check (no root node_modules; run pnpm install)\n");
+}
+if (!hasPrettier || !hasMarked) {
+    reportErr("bin/test-generators needs the root install and the docs site's (marked); run pnpm install in both");
+}
+if (!hasAngularVitest) {
+    process.stdout.write("bin/test: skipped the Angular prerender sweep (no node_modules; run pnpm install there)\n");
+}
+
+const runAllInChanged =
+    mode === "changed" &&
+    changedFiles.some((f) => f === "bin/test" || f === "components.tsv" || f === "components-categories.tsv");
+
+// Select checks for this mode and check prerequisites.
+const runnable = [];
+for (const c of checks) {
+    if (c.need === "prettier" && !hasPrettier) continue;
+    if (c.need === "prettier-optional" && !hasPrettier) continue;
+    if (c.need === "prettier+marked" && (!hasPrettier || !hasMarked)) continue;
+    if (c.need === "angular-vitest" && !hasAngularVitest) continue;
+    if (mode === "changed" && !runAllInChanged) {
+        if (changedFiles.length === 0) continue;
+        if (!changedFiles.some((f) => c.watch(f))) continue;
+    }
+    runnable.push(c);
+}
+
+if (useCache) fs.mkdirSync(cacheDir, { recursive: true });
+
+const cpus = os.availableParallelism();
+const busy = os.loadavg()[0] > cpus / 2;
+const defaultJobs = busy ? Math.min(2, cpus) : Math.max(2, Math.min(4, cpus));
+const maxJobs = Math.max(1, Number(process.env.LILY_TEST_JOBS || defaultJobs));
+const localVitestWorkers = process.env.VITEST_MAX_WORKERS || String(Math.max(2, Math.min(4, Math.floor(cpus / 4))));
+
+function runCheck(c) {
+    return new Promise((resolve) => {
+        const keyFile = path.join(cacheDir, `${c.id}.key`);
+        let key = "";
+        if (useCache) {
+            key = fingerprint(c.watch, `${toolStamp}|${c.cmd.join(" ")}`);
+            try {
+                if (fs.existsSync(keyFile) && fs.readFileSync(keyFile, "utf8").trim() === key) {
+                    return resolve({ ok: true, cached: true });
+                }
+            } catch {
+                // Ignore corrupt cache read and re-run.
+            }
+        }
+        const cwd = c.cwd ? path.join(top, c.cwd) : top;
+        const cmd =
+            c.cmd[0] === "node"
+                ? process.execPath
+                : c.cmd[0].startsWith("bin/")
+                  ? path.join(top, c.cmd[0])
+                  : c.cmd[0];
+        const args = c.cmd.slice(1);
+        const env = { ...process.env };
+        if (!env.CI && !env.VITEST_MAX_WORKERS) env.VITEST_MAX_WORKERS = localVitestWorkers;
+        let child;
+        try {
+            child = spawn(cmd, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
+        } catch (e) {
+            reportErr(c.err, String(e));
+            return resolve({ ok: false });
+        }
+        const chunks = [];
+        child.stdout.on("data", (d) => chunks.push(d));
+        child.stderr.on("data", (d) => chunks.push(d));
+        child.on("error", (e) => {
+            reportErr(c.err, String(e));
+            resolve({ ok: false });
+        });
+        child.on("close", (code) => {
+            if (code === 0) {
+                if (useCache && key) {
+                    try {
+                        fs.writeFileSync(keyFile, key + "\n");
+                    } catch {
+                        // Cache write failure is non-fatal.
+                    }
+                }
+                resolve({ ok: true, cached: false });
+            } else {
+                reportErr(c.err, Buffer.concat(chunks).toString("utf8"));
+                resolve({ ok: false });
+            }
+        });
+    });
+}
+
+async function runBatch(list) {
+    let idx = 0;
+    const workers = Array.from({ length: Math.min(maxJobs, list.length) }, async () => {
+        while (idx < list.length) {
+            const c = list[idx++];
+            await runCheck(c);
+        }
+    });
+    await Promise.all(workers);
+}
+
+(async () => {
+    const wave1 = runnable.filter((c) => c.wave === 1);
+    const wave2 = runnable.filter((c) => c.wave !== 1);
+    if (wave1.length) await runBatch(wave1);
+    if (wave2.length) await runBatch(wave2);
+    process.exit(failed);
+})();
+JS
+then
+    err "external verification checks failed"
 fi
 
 if test -s "$ERRFLAG"; then

@@ -2,6 +2,11 @@
 # bin/ci — the CI gate, runnable on the maintainer's machine (tasks.md P24-T2, spec/local-ci).
 #
 #   bin/ci --list                 the jobs, in the order --full runs them
+#   bin/ci --smoke                seconds: structural smoke checks + lint/format on dirty files
+#   bin/ci --changed [--base R] [--with-e2e]
+#                                 smoke-first + changed-only local tests, deferring full suites to GitHub CI
+#   bin/ci --remote [--watch] [--dispatch]
+#                                 check, watch, or dispatch free remote GitHub Actions CI
 #   bin/ci --job <name> [arg...]  one job; a matrix job takes its matrix values (default: all of them)
 #   bin/ci --fast                 seconds: the checks that need no per-package install (generated files, links,
 #                                 coverage, class names); bin/test in it needs the root and docs-site installs
@@ -10,7 +15,7 @@
 #                                 while what it reads is unchanged (.ci/cache/); --serial runs one job at a time, in order,
 #                                 --no-cache runs everything. Ends with a table of step, result and seconds, and writes
 #                                 .ci/receipt.json (git-ignored)
-#   bin/ci --verify-receipt        is there a receipt for HEAD, from a clean tree, with every job passing, consumer-smoke included? (the publish gate)
+#   bin/ci --verify-receipt        is there a clean green receipt (local or GitHub CI) for HEAD? (the publish gate)
 #   bin/ci --clean [mode]         a clean-room mode: runs a mode (default --full) in a fresh git worktree of HEAD,
 #                                 e.g. `bin/ci --clean --job verify` (tasks.md P24-T6)
 #
@@ -111,19 +116,349 @@ no_junk() {
     fi
 }
 
+# Cap local worker counts for standalone --smoke, --changed, --fast, and --job runs so local runs stay responsive.
+configure_local_workers() {
+    if [ -n "${CI:-}" ] || [ -n "${GITHUB_ACTIONS:-}" ]; then return 0; fi
+    export DOTNET_CLI_TELEMETRY_OPTOUT="${DOTNET_CLI_TELEMETRY_OPTOUT:-1}"
+    local cores base
+    cores="$(node -p 'require("node:os").availableParallelism()')"
+    base=$((cores / 4))
+    [ "$base" -lt 2 ] && base=2
+    [ "$base" -gt 4 ] && base=4
+    if node -e 'const os=require("node:os");process.exit(os.loadavg()[0]>os.availableParallelism()/2?0:1)'; then
+        base=$((base / 2))
+        [ "$base" -lt 1 ] && base=1
+    fi
+    export LILY_CI_WORKERS="${LILY_CI_WORKERS:-$base}"
+    export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-$base}"
+    export LILY_CI_FIREFOX_WORKERS="${LILY_CI_FIREFOX_WORKERS:-$(((base + 1) / 2))}"
+}
+
 fast_checks() {
     local failed=0
     step "no tracked node_modules or dist" no_junk || failed=1
-    # bin/test owns check-links, the registries, check-coverage, check-class-names and check-package-metadata; they are
-    # not run a second time here (tasks.md P72-T15).
+    # bin/test owns check-links, the registries, check-coverage, check-class-names, check-package-metadata and Alpine generator check.
     step "bin/test" bin/test || failed=1
-    # The generator formats with the root Prettier; without the root install the lint job runs it, as in bin/test.
-    if test -e node_modules/prettier/package.json; then
-        step "Alpine snippets match their generator" node lily-design-system-alpine-headless/generate-components.mjs --check || failed=1
-    else
-        echo "bin/ci: skipped the Alpine generator check (no root node_modules; the lint job runs it)"
+    return "$failed"
+}
+
+# Run Prettier, ESLint and (when locally available) cspell only on the given repo-relative paths.
+lint_paths() {
+    local p prettier_bin="$top/node_modules/.bin/prettier" eslint_bin="$top/node_modules/.bin/eslint"
+    local fmt=() lint=() spell=()
+    for p in "$@"; do
+        [ -e "$p" ] && [ ! -L "$p" ] || continue
+        case "$p" in
+            lily-design-system-alpine-headless/components/*.html) fmt+=("$p") ;;
+            lily-design-system-*/*.ts|lily-design-system-*/*.tsx|lily-design-system-*/*.js|lily-design-system-*/*.mjs|lily-design-system-*/*.cjs|lily-design-system-*/*.vue|lily-design-system-*/*.svelte|lily-design-system-*/*.css|lily-design-system-*/*.json|lily-design-system-*/*.yaml|lily-design-system-*/*.yml) fmt+=("$p") ;;
+            *.md|shared/*.ts|shared/*.js|shared/*.mjs|shared/*.json|eslint.config.mjs|package.json|.prettierrc.json) fmt+=("$p") ;;
+        esac
+        case "$p" in
+            lily-design-system-*/*.js|lily-design-system-*/*.mjs|lily-design-system-*/*.cjs|lily-design-system-*/*.ts|lily-design-system-*/*.tsx|lily-design-system-*/*.vue|lily-design-system-*/*.svelte) lint+=("$p") ;;
+            shared/*.js|shared/*.mjs|shared/*.cjs|shared/*.ts|shared/*.tsx) lint+=("$p") ;;
+        esac
+        case "$p" in
+            */*.md) case "$p" in docs/*|help/*) spell+=("$p") ;; esac ;;
+            *.md) spell+=("$p") ;;
+            lilydesignsystem.github.io/src/routes/+page.svelte|lilydesignsystem.github.io/src/routes/about/*.svelte|lilydesignsystem.github.io/src/routes/accessibility/*.svelte|lilydesignsystem.github.io/src/routes/comparisons/*.svelte|lilydesignsystem.github.io/src/routes/examples/*.svelte|lilydesignsystem.github.io/src/routes/help/*.svelte|lilydesignsystem.github.io/src/routes/lily-claude-*/*.svelte|lilydesignsystem.github.io/src/routes/lily-figma/*.svelte|lilydesignsystem.github.io/src/routes/tutorials/*.svelte|lilydesignsystem.github.io/src/routes/why/*.svelte) spell+=("$p") ;;
+        esac
+    done
+    local failed=0
+    if [ "${#fmt[@]}" -gt 0 ] && [ -x "$prettier_bin" ]; then
+        step "lint: prettier (changed)" "$prettier_bin" --check --ignore-unknown --log-level warn -- "${fmt[@]}" || failed=1
+    fi
+    if [ "${#lint[@]}" -gt 0 ] && [ -x "$eslint_bin" ]; then
+        step "lint: eslint (changed)" "$eslint_bin" --quiet --no-warn-ignored -- "${lint[@]}" || failed=1
+    fi
+    if [ "${#spell[@]}" -gt 0 ]; then
+        if [ -x "$top/node_modules/.bin/cspell" ]; then
+            step "lint: cspell (changed)" "$top/node_modules/.bin/cspell" --no-progress --no-must-find-files -- "${spell[@]}" || failed=1
+        elif command -v cspell >/dev/null 2>&1; then
+            step "lint: cspell (changed)" cspell --no-progress --no-must-find-files -- "${spell[@]}" || failed=1
+        elif npx --offline --no -- cspell --version >/dev/null 2>&1; then
+            step "lint: cspell (changed)" npx --offline --no -- cspell --no-progress --no-must-find-files -- "${spell[@]}" || failed=1
+        else
+            echo "bin/ci: skipped cspell locally (not cached; runs on GitHub CI)"
+        fi
     fi
     return "$failed"
+}
+
+resolve_changed_files() {
+    local base_ref="${1:-}"
+    node - "$top" "$base_ref" <<'JS'
+const { execFileSync } = require("node:child_process");
+const [top, baseRef] = process.argv.slice(2);
+const lines = (args) => {
+    try {
+        return execFileSync("git", args, { cwd: top, encoding: "utf8" })
+            .split("\n")
+            .filter((l) => l && !l.startsWith(".claude/"));
+    } catch {
+        return [];
+    }
+};
+const out = new Set();
+if (baseRef) {
+    for (const f of lines(["diff", "--name-only", `${baseRef}...HEAD`])) out.add(f);
+    for (const f of lines(["diff", "--name-only", "HEAD"])) out.add(f);
+    for (const f of lines(["ls-files", "--others", "--exclude-standard", "--", ".", ":(exclude).claude"])) out.add(f);
+} else {
+    for (const f of lines(["diff", "--name-only", "HEAD"])) out.add(f);
+    for (const f of lines(["ls-files", "--others", "--exclude-standard", "--", ".", ":(exclude).claude"])) out.add(f);
+    if (out.size === 0) {
+        for (const f of lines(["diff", "--name-only", "@{upstream}...HEAD"])) out.add(f);
+        if (out.size === 0) for (const f of lines(["diff", "--name-only", "HEAD~1...HEAD"])) out.add(f);
+    }
+}
+process.stdout.write([...out].sort().join("\n") + (out.size ? "\n" : ""));
+JS
+}
+
+smoke_checks() {
+    local failed=0 dirty=()
+    step "smoke: no tracked node_modules or dist" no_junk || failed=1
+    step "smoke: bin/test --smoke" bin/test --smoke || failed=1
+    while IFS= read -r line; do
+        [ -n "$line" ] && dirty+=("$line")
+    done < <(resolve_changed_files "")
+    if [ "${#dirty[@]}" -gt 0 ]; then
+        lint_paths "${dirty[@]}" || failed=1
+    fi
+    return "$failed"
+}
+
+changed_checks() {
+    local base_ref="" with_e2e=0 failed=0
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --base)
+                [ "$#" -ge 2 ] || usage
+                base_ref="$2"; shift 2 ;;
+            --base=*) base_ref="${1#--base=}"; shift ;;
+            --with-e2e) with_e2e=1; shift ;;
+            *) usage ;;
+        esac
+    done
+    local changed=()
+    while IFS= read -r line; do
+        [ -n "$line" ] && changed+=("$line")
+    done < <(resolve_changed_files "$base_ref")
+    if [ "${#changed[@]}" -eq 0 ]; then
+        echo "bin/ci --changed: no changed files"
+        return 0
+    fi
+
+    # Stage 1: smoke-first, fail-fast.
+    step "changed: no tracked node_modules or dist" no_junk || return 1
+    lint_paths "${changed[@]}" || return 1
+    if [ -n "$base_ref" ]; then
+        step "changed: bin/test --changed" bin/test --changed --base "$base_ref" || return 1
+    else
+        step "changed: bin/test --changed" bin/test --changed || return 1
+    fi
+
+    # Stage 2: targeted unit/smoke tests only in changed code packages.
+    local plan_tsv
+    plan_tsv="$(WITH_E2E="$with_e2e" node - "$top" "${changed[@]}" <<'JS'
+const fs = require("node:fs");
+const path = require("node:path");
+const top = process.argv[2];
+const files = process.argv.slice(3);
+const withE2e = process.env.WITH_E2E === "1";
+
+const isDoc = (f) =>
+    f.endsWith(".md") ||
+    /(^|\/)(LICENSE|CITATION\.cff|NEWS\.md|COMPARE\.md|BENCHMARKS\.md|INSTALL\.md|CONTRIBUTING\.md|CODEOWNERS|MAINTAINERS\.md|CHANGELOG\.md|AI_STATEMENT\.md|GOVERNANCE\.md|SECURITY\.md|CODE_OF_CONDUCT\.md|RFC\.md)$/.test(f) ||
+    f.startsWith("AGENTS/") ||
+    f.startsWith("spec/") ||
+    f.startsWith("docs/") ||
+    /\.stories\./.test(f);
+
+const byPkg = new Map();
+for (const f of files) {
+    if (isDoc(f)) continue;
+    const slash = f.indexOf("/");
+    if (slash < 0) continue;
+    const pkg = f.slice(0, slash);
+    if (pkg.endsWith("-skill")) continue;
+    if (!byPkg.has(pkg)) byPkg.set(pkg, []);
+    byPkg.get(pkg).push(f.slice(slash + 1));
+}
+
+for (const [pkg, rels] of [...byPkg.entries()].sort()) {
+    const pkgDir = path.join(top, pkg);
+    if (!fs.existsSync(pkgDir)) continue;
+    if (pkg === "shared") {
+        const ts = rels.filter((r) => /\.(ts|js|mjs|json)$/.test(r));
+        if (ts.length) console.log(["shared", pkg, ...ts].join("\t"));
+        continue;
+    }
+    if (pkg.startsWith("lily-design-system-blazor-")) {
+        const csprojs = [];
+        const walk = (d) => {
+            for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+                if (ent.isDirectory() && !["bin", "obj", "node_modules"].includes(ent.name)) walk(path.join(d, ent.name));
+                else if (ent.isFile() && ent.name.endsWith(".csproj") && /Tests?\.csproj$/i.test(ent.name)) csprojs.push(path.relative(top, path.join(d, ent.name)));
+            }
+        };
+        walk(pkgDir);
+        const jsTests = rels.filter((r) => r.startsWith("tests/js/") && /\.(js|mjs|ts)$/.test(r));
+        if (jsTests.length) console.log(["node-test", pkg, ...jsTests].join("\t"));
+        if (csprojs.length) {
+            const compNames = [...new Set(rels.map((r) => {
+                const m = r.match(/(?:Components|Pages)\/([A-Z][A-Za-z0-9]+?)(?:Tests)?\.(?:razor|cs)$/);
+                return m ? m[1] : null;
+            }).filter(Boolean))];
+            if (compNames.length && compNames.length === rels.filter((r) => /\.(razor|cs)$/.test(r)).length && compNames.length <= 10) {
+                console.log(["dotnet-filter", csprojs[0], ...compNames].join("\t"));
+            } else if (rels.some((r) => /\.(razor|cs|csproj)$/.test(r))) {
+                console.log(["dotnet", csprojs[0]].join("\t"));
+            }
+        }
+        continue;
+    }
+    if (pkg === "lily-design-system-html-headless" || pkg === "lily-design-system-html-headless-identifiers") {
+        const slugs = [...new Set(rels.map((r) => (r.match(/^components\/([a-z0-9-]+)\.(?:html|js|test\.js)$/) || [])[1]).filter(Boolean))];
+        if (slugs.length && slugs.length <= 15) console.log(["wdio", pkg, ...slugs].join("\t"));
+        else if (rels.length) console.log(["wdio-all", pkg].join("\t"));
+        continue;
+    }
+    const browserFiles = rels.filter((r) => /^browser-tests\/.*\.browser\.(ts|tsx|js)$/.test(r));
+    if (browserFiles.length) console.log(["vitest-browser-smoke", pkg, ...browserFiles].join("\t"));
+    const e2eFiles = rels.filter((r) => /^e2e\/.*\.(spec|test)\.(ts|tsx|js)$/.test(r));
+    if (e2eFiles.length || (withE2e && pkg.endsWith("-examples"))) {
+        console.log(["playwright-chromium", pkg, ...(e2eFiles.length ? e2eFiles : ["e2e/accessibility.spec.ts"])].join("\t"));
+    }
+    const unitRels = rels.filter((r) => !/^browser-tests\//.test(r) && !/^e2e\//.test(r) && /\.(ts|tsx|js|mjs|cjs|svelte|vue|njk|html|json)$/.test(r));
+    if (unitRels.length) {
+        const kind = unitRels.some((r) => r === "package.json" || r === "tsconfig.json" || r === "vitest.config.ts" || r === "vite.config.ts")
+            ? "vitest-all"
+            : "vitest-related";
+        console.log([kind, pkg, ...unitRels].join("\t"));
+    }
+}
+JS
+)"
+
+    local kind arg1 rest
+    while IFS=$'\t' read -r kind arg1 rest; do
+        [ -n "$kind" ] || continue
+        local items=()
+        if [ -n "${rest:-}" ]; then
+            IFS=$'\t' read -r -a items <<< "$rest"
+        fi
+        case "$kind" in
+            shared|vitest-related)
+                if [ -x "$arg1/node_modules/.bin/vitest" ]; then
+                    local extra=()
+                    if [ "$arg1" = "lily-design-system-angular-headless" ] || [ "$arg1" = "lily-design-system-angular-headless-identifiers" ]; then
+                        extra=(--project unit)
+                    fi
+                    step "changed: $arg1 (vitest related)" in_dir "$arg1" ./node_modules/.bin/vitest related --run ${extra[@]+"${extra[@]}"} "${items[@]}" || failed=1
+                else
+                    echo "bin/ci --changed: skipped $arg1 unit tests (not installed locally; deferred to GitHub CI)"
+                fi
+                ;;
+            vitest-all)
+                if [ -x "$arg1/node_modules/.bin/vitest" ]; then
+                    local extra=()
+                    if [ "$arg1" = "lily-design-system-angular-headless" ] || [ "$arg1" = "lily-design-system-angular-headless-identifiers" ]; then
+                        extra=(--project unit)
+                    fi
+                    step "changed: $arg1 (vitest)" in_dir "$arg1" ./node_modules/.bin/vitest run ${extra[@]+"${extra[@]}"} || failed=1
+                else
+                    echo "bin/ci --changed: skipped $arg1 unit tests (not installed locally; deferred to GitHub CI)"
+                fi
+                ;;
+            vitest-browser-smoke)
+                if [ -x "$arg1/node_modules/.bin/vitest" ]; then
+                    step "changed: $arg1 (chromium browser smoke)" env LILY_BROWSER_SMOKE=1 in_dir "$arg1" ./node_modules/.bin/vitest run --config vitest.browser.config.ts "${items[@]}" || failed=1
+                else
+                    echo "bin/ci --changed: skipped $arg1 browser smoke (not installed locally; deferred to GitHub CI)"
+                fi
+                ;;
+            wdio)
+                if [ -x "$arg1/node_modules/.bin/wdio" ]; then
+                    local specs=() s
+                    for s in "${items[@]}"; do
+                        [ -f "$arg1/components/$s.test.js" ] && specs+=(--spec "./components/$s.test.js")
+                    done
+                    if [ "${#specs[@]}" -gt 0 ]; then
+                        step "changed: $arg1 (wdio targeted)" in_dir "$arg1" ./node_modules/.bin/wdio run wdio.conf.js "${specs[@]}" || failed=1
+                    fi
+                else
+                    echo "bin/ci --changed: skipped $arg1 wdio (not installed locally; deferred to GitHub CI)"
+                fi
+                ;;
+            wdio-all)
+                echo "bin/ci --changed: deferred full $arg1 WebdriverIO suite (>15 files) to GitHub CI (or run bin/ci --job html-headless)"
+                ;;
+            dotnet)
+                step "changed: $arg1 (dotnet test)" dotnet test "$arg1" || failed=1
+                ;;
+            dotnet-filter)
+                local filter="" c
+                for c in "${items[@]}"; do
+                    filter="${filter:+$filter|}FullyQualifiedName~${c}Tests"
+                done
+                step "changed: $arg1 (dotnet test --filter)" dotnet test "$arg1" --filter "$filter" || failed=1
+                ;;
+            node-test)
+                if [ -d "$SCRATCH/jsdom/node_modules/jsdom" ]; then
+                    step "changed: $arg1 tests/js" env JSDOM_PATH="$SCRATCH/jsdom/node_modules/jsdom" in_dir "$arg1" node --test "${items[@]}" || failed=1
+                else
+                    echo "bin/ci --changed: skipped $arg1 tests/js (no scratch jsdom; deferred to GitHub CI)"
+                fi
+                ;;
+            playwright-chromium)
+                if [ -x "$arg1/node_modules/.bin/playwright" ]; then
+                    local specs=() s
+                    for s in "${items[@]}"; do
+                        [ -f "$arg1/$s" ] && specs+=("$s")
+                    done
+                    if [ "${#specs[@]}" -gt 0 ]; then
+                        step "changed: $arg1 (playwright chromium)" in_dir "$arg1" ./node_modules/.bin/playwright test --project=chromium "${specs[@]}" || failed=1
+                    fi
+                else
+                    echo "bin/ci --changed: skipped $arg1 playwright (not installed locally; deferred to GitHub CI)"
+                fi
+                ;;
+        esac
+    done <<< "$plan_tsv"
+
+    echo "bin/ci --changed: full cross-framework matrices, Firefox/WebKit suites, coverage-floor, consumer-smoke, and shadcn-registry run on free GitHub Actions CI (bin/ci --remote)."
+    return "$failed"
+}
+
+remote_ci() {
+    local watch=0 dispatch=0 sha branch run_id
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --watch) watch=1; shift ;;
+            --dispatch) dispatch=1; shift ;;
+            *) usage ;;
+        esac
+    done
+    command -v gh >/dev/null 2>&1 || { echo "bin/ci --remote: GitHub CLI (gh) is required" >&2; return 1; }
+    sha="$(git rev-parse HEAD)"
+    branch="$(git branch --show-current)"
+    if [ "$dispatch" -eq 1 ]; then
+        [ -n "$branch" ] || { echo "bin/ci --remote --dispatch: detached HEAD; checkout a branch first" >&2; return 1; }
+        gh workflow run ci.yml --ref "$branch" || return 1
+        echo "bin/ci --remote: dispatched ci.yml on branch $branch ($sha)"
+    fi
+    gh run list --workflow ci.yml --commit "$sha" --limit 5 || gh run list --workflow ci.yml --branch "${branch:-main}" --limit 5 || true
+    if [ "$watch" -eq 1 ]; then
+        run_id="$(gh run list --workflow ci.yml --commit "$sha" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+        if [ -z "$run_id" ] && [ -n "$branch" ]; then
+            run_id="$(gh run list --workflow ci.yml --branch "$branch" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+        fi
+        if [ -n "$run_id" ]; then
+            gh run watch "$run_id" --exit-status || return 1
+        fi
+    fi
+    "$top/bin/check-ci-green" "$sha"
 }
 
 # --- the jobs, one per ci.yml job ---
@@ -609,24 +944,46 @@ write_receipt() {
     echo "bin/ci: wrote .ci/receipt.json for $sha ($([ "$clean" = true ] && echo clean || echo "dirty tree"))"
 }
 
-# The publish gate: exit 0 only for a receipt of HEAD, written from a clean tree that is still clean, with every step passing.
+# The publish gate: exit 0 only for a receipt of HEAD, written from a clean tree that is still clean, with every step passing,
+# or a clean tree whose commit passed full unskipped CI on GitHub Actions.
 # A --full run skips consumer-smoke, so the gate needs its pass for this commit from elsewhere, and says where (P48-T6).
 # There is no environment-variable bypass (P1-1, 2026-11-30).
 check_receipt() {
-    local problem skipped smoke=""
+    local sha dirty problem skipped smoke="" has_local_for_head=""
+    sha="$(git rev-parse HEAD)"
+    dirty="$(git status --porcelain | head -1)"
+    if [ -z "$dirty" ]; then
+        has_local_for_head="$(SHA="$sha" node --input-type=module -e '
+            import { existsSync, readFileSync } from "node:fs";
+            if (existsSync(".ci/receipt.json")) {
+                try {
+                    const r = JSON.parse(readFileSync(".ci/receipt.json", "utf8"));
+                    if (r.sha === process.env.SHA) console.log("1");
+                } catch {}
+            }
+        ')"
+        if [ -z "$has_local_for_head" ] && command -v gh >/dev/null 2>&1 && "$top/bin/check-ci-green" "$sha" >/dev/null 2>&1; then
+            echo "bin/ci: $(git rev-parse --short HEAD) is clean and passed full CI on GitHub"
+            return 0
+        fi
+    fi
     skipped="$(node --input-type=module -e '
         import { existsSync, readFileSync } from "node:fs";
-        if (existsSync(".ci/receipt.json"))
-            console.log(JSON.parse(readFileSync(".ci/receipt.json", "utf8")).steps.filter((s) => s.result.startsWith("skipped")).map((s) => s.name).join(", "));
+        if (existsSync(".ci/receipt.json")) {
+            const r = JSON.parse(readFileSync(".ci/receipt.json", "utf8"));
+            const steps = Array.isArray(r.steps) ? r.steps : [];
+            console.log(steps.filter((s) => s.result.startsWith("skipped")).map((s) => s.name).join(", "));
+        }
     ')"
-    [ -n "$skipped" ] && smoke="$(consumer_smoke_evidence "$(git rev-parse HEAD)")"
-    problem="$(SMOKE="$smoke" SHA="$(git rev-parse HEAD)" DIRTY="$(git status --porcelain | head -1)" node --input-type=module -e '
+    [ -n "$skipped" ] && smoke="$(consumer_smoke_evidence "$sha")"
+    problem="$(SMOKE="$smoke" SHA="$sha" DIRTY="$dirty" node --input-type=module -e '
         import { existsSync, readFileSync } from "node:fs";
         const file = ".ci/receipt.json";
-        if (!existsSync(file)) { console.log("there is no .ci/receipt.json; run bin/ci --full"); process.exit(0); }
+        if (!existsSync(file)) { console.log("there is no .ci/receipt.json and remote GitHub CI has not passed for HEAD; run bin/ci --full or wait for GitHub CI"); process.exit(0); }
         const r = JSON.parse(readFileSync(file, "utf8"));
-        if (r.sha !== process.env.SHA) console.log(`the receipt is for ${r.sha}, not HEAD ${process.env.SHA}; run bin/ci --full`);
+        if (r.sha !== process.env.SHA) console.log(`the receipt is for ${r.sha}, not HEAD ${process.env.SHA}; run bin/ci --full or wait for GitHub CI`);
         else if (!r.clean) console.log("the receipt was written from a dirty tree; commit or stash, then run bin/ci --full");
+        else if (!Array.isArray(r.steps) || r.steps.length === 0) console.log("the receipt records no completed steps; run bin/ci --full");
         else {
             const bad = r.steps.filter((s) => !s.result.startsWith("pass") && !(s.name === "consumer-smoke" && s.result.startsWith("skipped")));
             if (bad.length) console.log("not every step passed: " + bad.map((s) => `${s.name} (${s.result})`).join(", "));
@@ -815,7 +1172,7 @@ table() {
 }
 
 usage() {
-    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
     exit 2
 }
 
@@ -835,16 +1192,37 @@ case "${1:-}" in
         printf '%s\n' "${JOBS[@]}"
         printf '%s (weekly; not in --full)\n' "${WEEKLY_JOBS[@]}"
         ;;
+    --smoke)
+        configure_local_workers
+        smoke_checks
+        status=$?
+        table
+        exit "$status"
+        ;;
+    --changed)
+        shift
+        configure_local_workers
+        changed_checks "$@"
+        status=$?
+        table
+        exit "$status"
+        ;;
+    --remote)
+        shift
+        remote_ci "$@"
+        ;;
     --job)
         [ -n "${2:-}" ] || usage
         name="$2"
         shift 2
+        configure_local_workers
         run_job "$name" "$@"
         status=$?
         table
         exit "$status"
         ;;
     --fast)
+        configure_local_workers
         # A tree that already passed the fast tier is not checked again (a push right after a commit, a second push): the
         # marker is keyed on the tree object of HEAD and written only from a clean tree.
         fast_marker=".ci/fast-$(git rev-parse 'HEAD^{tree}').ok"
@@ -888,7 +1266,7 @@ case "${1:-}" in
         # discarded: the publish gate needs a receipt from the real checkout.
         shift
         [ "$#" -eq 0 ] && set -- --full
-        case "$1" in --fast | --full | --job | --list) ;; *) usage ;; esac
+        case "$1" in --smoke | --changed | --fast | --full | --job | --list) ;; *) usage ;; esac
         worktree_dir="$(mktemp -d -t ci-clean-XXXXXX)"
         cleanup_worktree() {
             git worktree remove --force "$worktree_dir" 2>/dev/null

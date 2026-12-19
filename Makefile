@@ -83,6 +83,27 @@ test:
 	./bin/test
 
 ##
+# make test-smoke: Run fast structural and lint smoke checks on uncommitted edits.
+##
+.PHONY: test-smoke
+test-smoke:
+	./bin/ci --smoke
+
+##
+# make test-changed: Run smoke checks plus targeted tests on changed packages only.
+##
+.PHONY: test-changed
+test-changed:
+	./bin/ci --changed
+
+##
+# make test-remote: Check or watch the remote GitHub Actions CI run for HEAD.
+##
+.PHONY: test-remote
+test-remote:
+	./bin/ci --remote
+
+##
 # make test-github-discussions: Test GitHub Discussions.
 ##
 .PHONY: test-github-discussions

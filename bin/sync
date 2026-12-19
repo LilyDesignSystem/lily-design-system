@@ -13,9 +13,7 @@ esac
 # Helper packages (one top-level subproject each) keep the helper AGENTS/
 # set (conventions, testing, ssr, shared principles) they carried over from
 # their *-helpers catalog, rather than the canonical root AGENTS/ set.
-helper_packages="$(for fw in angular blazor html nunjucks react solid svelte vue web-components; do
-    "$top/bin/list-helper-packages" "$fw"
-done)"
+helper_packages="$("$top/bin/list-helper-packages" angular blazor html nunjucks react solid svelte vue web-components)"
 
 agents_targets="$("$top/bin/list-implementations" | while read -r implementation; do
     case "$implementation" in

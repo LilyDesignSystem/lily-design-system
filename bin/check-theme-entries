@@ -16,7 +16,7 @@
 //      must not pull them in);
 //   7. light and dark, or DHCW Light and Dark, differ in any entry but tokens (one copy of the structure serves both);
 //   8. lily-design-system-themes/entry-sizes.tsv is stale: a row missing or extra, a byte count different, or a gzip
-//      size more than 1% off (zlib may differ a little between Node releases);
+//      size more than 3% off (zlib may differ across Node releases and OSes while raw bytes are exact);
 //   9. the sizes block in lily-design-system-themes/index.md differs from the table;
 //  10. the package does not export every entry (./{theme}/{entry}.css), entries.json and the table.
 //
@@ -87,7 +87,7 @@ const PAIRS = [
         const lines = fs.existsSync(sizesFile) ? fs.readFileSync(sizesFile, "utf-8").trim().split("\n") : [];
         const recorded = new Map(lines.slice(1).map((l) => l.split("\t")).map((r) => [r[0] + "/" + r[1], r]));
         if (lines[0] !== lib.SIZE_COLUMNS.join("\t")) failures.push(path.basename(sizesFile) + ": the header is not " + lib.SIZE_COLUMNS.join(", "));
-        const near = (a, b) => Math.abs(Number(a) - b) <= Math.max(16, b * 0.01);
+        const near = (a, b) => Math.abs(Number(a) - b) <= Math.max(32, b * 0.03);
         for (const r of want) {
             const got = recorded.get(r[0] + "/" + r[1]);
             if (!got) failures.push(path.basename(sizesFile) + ": no row for " + r[0] + " " + r[1] + "; run bin/generate-theme-entries");

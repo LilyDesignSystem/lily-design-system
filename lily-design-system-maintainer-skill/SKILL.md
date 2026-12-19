@@ -96,7 +96,7 @@ tests and stories), the two example apps `bin/test` verifies, and the docs-site 
 | `list-components-as-kebab-case` / `-as-pascal-case`                                                                                           | Enumerate the catalog.                                                                                                                                                                                                       |
 | `list-implementations`                                                                                                                        | Enumerate the implementation subprojects.                                                                                                                                                                                    |
 | `create-component-directory` / `create-implementation-directory`                                                                              | Scaffold the required-files skeleton.                                                                                                                                                                                        |
-| `test`                                                                                                                                        | Verify required files + catalog consistency + per-framework coverage across the whole repo. Exits non-zero on failure. Run this before every commit.                                                                         |
+| `test`                                                                                                                                        | Verify required files + catalog consistency + per-framework coverage across the repo (`--smoke`, `--changed`, default cached parallel waves, or `--no-cache`). Exits non-zero on failure.                                    |
 | `sync`                                                                                                                                        | rsync shared root files (`AGENTS.md`, `AGENTS/*.md`, …) into every subproject — not symlinks, because a copy stays correct when a subproject is packaged or copied out on its own                                            |
 | `sync-special-files`                                                                                                                          | Propagate the 12 copied + 2 generated (`CITATION.cff`, `INSTALL.md`) special files into every `lily-design-system-*` subproject. Idempotent.                                                                                 |
 | `update`                                                                                                                                      | Start Claude Code with a standing "update, upgrade, fix, harmonize, audit, test" prompt over every subproject.                                                                                                               |
@@ -148,13 +148,11 @@ rely on memory, the rules are the binding source:
 
 ## Verify
 
-`bin/test` from the repo root. It should exit 0; if it doesn't, the error
-lines name the exact file or check that failed.
+Run `bin/test --smoke` (~2–3 s) for quick structure feedback, `bin/test --changed` (smoke + checks relevant to modified paths) during iteration, `bin/test` (content-cached parallel full gate), or `bin/test --no-cache` for an uncached CI-equivalent run from the repo root. Any non-zero exit names the exact file or check that failed.
 
 ## Landing, releasing, governance
 
-- `bin/ci` is the maintainer's local gate (`bin/ci --list`, `--fast`, `--job <name>`, `--full`). `bin/commit-if-green -m "msg" [--push] -- path ...` runs `bin/test`
-  (plus the coverage-floor job when relevant), Prettier check and spell check, and only then stages exactly the named paths and commits, so a shared working tree
+- `bin/ci` is the maintainer's local gate (`bin/ci --list`, `--smoke`, `--changed [--base R] [--with-e2e]`, `--fast`, `--job <name>`, `--full`, `--remote [--watch] [--dispatch]`). `bin/commit-if-green -m "msg" [--push] [--coverage] -- path ...` runs Prettier check, targeted `vitest related` unit smoke on committed `shared/` or Svelte headless code (`--no-unit-smoke` skips), `bin/test` (plus targeted `--coverage` via `bin/coverage-report --floor-only --only` when requested, deferring the full `coverage-floor` suite to GitHub Actions CI by default), and spell check, and only then stages exactly the named paths and commits, so a shared working tree
   with another session's edits is safe; `bin/setup-hooks`
   installs hooks; `bin/check-ci-green` confirms CI is green for a commit before a real publish. CI workflows live in `.github/workflows/`
   (`ci.yml`, `publish.yml`, `security-audit.yml`, `dependency-review.yml`, `example-browser-suites.yml`).

@@ -69,8 +69,18 @@ const headless = new Set(
         .map((s) => `lily-design-system-${s}`),
 );
 const helpers = new Set(
-    ["svelte", "react", "solid", "vue", "angular", "html", "web-components", "nunjucks", "alpine"]
-        .flatMap((fw) => sh(path.join(top, "bin/list-helper-packages"), [fw]).split(/\s+/))
+    sh(path.join(top, "bin/list-helper-packages"), [
+        "svelte",
+        "react",
+        "solid",
+        "vue",
+        "angular",
+        "html",
+        "web-components",
+        "nunjucks",
+        "alpine",
+    ])
+        .split(/\s+/)
         .filter(Boolean)
         .concat(["lily-design-system-pattern-testers", "lily-design-system-locale-translations"]),
 );
