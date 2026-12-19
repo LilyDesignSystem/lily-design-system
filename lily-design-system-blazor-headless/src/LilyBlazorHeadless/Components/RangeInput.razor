@@ -5,10 +5,10 @@
     a slider input for selecting a value within a range <input type="range">
 *@
 
-<input class="@($"range-input {CssClass}".Trim())" type="range" min="@Min.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@Label" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input class="@($"range-input {CssClass}".Trim())" type="range" min="@Min.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>The current number.</summary>
     [Parameter] public double Value { get; set; } = 50;
     /// <summary>The lowest value (0, as Svelte).</summary>

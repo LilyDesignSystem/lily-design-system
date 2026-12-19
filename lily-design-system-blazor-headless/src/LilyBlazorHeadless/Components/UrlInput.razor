@@ -6,10 +6,10 @@
     an input for entering a URL <input type="url">
 *@
 
-<input class="@($"url-input {CssClass}".Trim())" type="url" aria-label="@Label" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" @attributes="AdditionalAttributes" />
+<input class="@($"url-input {CssClass}".Trim())" type="url" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" @attributes="AdditionalAttributes" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

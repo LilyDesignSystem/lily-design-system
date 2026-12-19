@@ -9,7 +9,7 @@
 
     Props:
       CssClass — string, optional. CSS class name, added after the base class hook on the root.
-      Label — string, required. Accessible name describing the picker purpose.
+      Label — string, optional when visible text names it (tasks.md P85-T24). Accessible name describing the picker purpose.
       ChildContent — RenderFragment, required. Calendar grid content including date cells and navigation controls.
       AdditionalAttributes — Dictionary<string, object>, captures unmatched attributes and splats them onto the root with @attributes.
 
@@ -48,10 +48,10 @@
       - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 *@
 
-<div class="@($"calendar-range-picker {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"calendar-range-picker {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

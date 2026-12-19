@@ -7,7 +7,7 @@
     a textarea with a character count
 
     Parameters:
-        Label — string, required. The textarea's name.
+        Label — string, optional when visible text names it (tasks.md P85-T24). The textarea's name.
         MaxLength — int, required.
         CounterTemplate — string, required. The counter's text; {count} and {max} are filled in. No default: the words
             are the consumer's, in the consumer's language.
@@ -21,7 +21,7 @@
 *@
 
 <div class="@($"text-area-input-with-character-counter {CssClass}".Trim())" @attributes="AdditionalAttributes">
-    <textarea aria-label="@Label" aria-describedby="@_counterId" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
+    <textarea id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" aria-describedby="@_counterId" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
     <span id="@_counterId"><span aria-hidden="true">@CounterText</span><span class="screen-reader-span" role="status"><DelayedContent Content="@StatusText" Version="@_version" /></span></span>
 </div>
 
@@ -29,7 +29,11 @@
 
 @code {
     [Parameter] public int AnnounceDelay { get; set; } = 1000;
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
+    [Parameter] public string? InputId { get; set; }
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     [Parameter, EditorRequired] public int MaxLength { get; set; }
     [Parameter, EditorRequired] public string CounterTemplate { get; set; } = "";
     [Parameter] public int? Rows { get; set; }

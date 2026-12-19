@@ -9,7 +9,7 @@
     the one -input component whose root is not an <input>.
 
     Parameters:
-        Label — string, required. The group's accessible name (aria-label).
+        Label — string, optional when visible text names it (tasks.md P85-T24). The group's accessible name (aria-label).
         ChildContent — the address fields.
         CssClass, AdditionalAttributes (spread onto the div).
 *@
@@ -17,7 +17,7 @@
 <div class="@($"address-input {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

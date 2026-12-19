@@ -25,7 +25,7 @@
     <div @ref="_list"
          class="wheel-picker-list"
          role="listbox"
-         aria-label="@Label"
+         aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
          aria-orientation="@(Orientation == "horizontal" ? "horizontal" : "vertical")"
          aria-disabled="@(Disabled ? "true" : null)"
          aria-activedescendant="@(SelectedIndex >= 0 ? $"{_uid}-option-{SelectedIndex}" : null)"
@@ -105,7 +105,9 @@
     private (string Prefix, long At) _typeahead = ("", 0);
 
     /// <summary>Accessible name of the listbox.</summary>
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     /// <summary>The choices.</summary>
     [Parameter, EditorRequired] public IReadOnlyList<WheelPickerOption> Options { get; set; } = [];
     /// <summary>The selected option's value; empty or unknown selects nothing.</summary>

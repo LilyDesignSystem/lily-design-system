@@ -10,16 +10,16 @@
     It does not apply the theme: the consumer reacts to Value.
 
     Parameters:
-        Label — string, required. aria-label.
+        Label — string, optional when visible text names it (tasks.md P85-T24). aria-label.
         Value / ValueChanged — the chosen option's value, two-way (@bind-Value).
         ChildContent — the options.
         CssClass, AdditionalAttributes (spread onto the select).
 *@
 
-<select class="@($"theme-select {CssClass}".Trim())" aria-label="@Label" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))" @attributes="AdditionalAttributes">@ChildContent</select>
+<select class="@($"theme-select {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))" @attributes="AdditionalAttributes">@ChildContent</select>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

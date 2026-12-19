@@ -260,8 +260,8 @@ public class ComboboxTests : TestContext
         cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
 
         Assert.True(open);
-        Assert.Empty(popoverHandle.Invocations.Where(i => i.Identifier == "set"));
-        Assert.Empty(keysHandle.Invocations.Where(i => i.Identifier == "sync"));
+        Assert.DoesNotContain(popoverHandle.Invocations, i => i.Identifier == "set");
+        Assert.DoesNotContain(keysHandle.Invocations, i => i.Identifier == "sync");
         Assert.Equal("false", cut.Find("input").GetAttribute("aria-expanded"));
     }
 
@@ -279,8 +279,8 @@ public class ComboboxTests : TestContext
         cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
 
         Assert.Equal("true", cut.Find("input").GetAttribute("aria-expanded"));
-        Assert.Single(popoverHandle.Invocations.Where(i => i.Identifier == "set"));
-        var sync = Assert.Single(keysHandle.Invocations.Where(i => i.Identifier == "sync"));
+        Assert.Single(popoverHandle.Invocations, i => i.Identifier == "set");
+        var sync = Assert.Single(keysHandle.Invocations, i => i.Identifier == "sync");
         Assert.Equal(true, sync.Arguments[0]);
     }
 

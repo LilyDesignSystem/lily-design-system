@@ -8,12 +8,16 @@
 *@
 
 <div @ref="Root" class="@($"tree-select {CssClass}".Trim())" data-multiple="@(Multiple ? "true" : null)" @attributes="AdditionalAttributes">
-    <button class="tree-select-trigger" type="button" role="combobox" aria-haspopup="tree" aria-expanded="@(Expanded ? "true" : "false")" aria-label="@Label" disabled="@Disabled">@(Value ?? Placeholder)</button>
+    <button class="tree-select-trigger" type="button" role="combobox" aria-haspopup="tree" aria-expanded="@(Expanded ? "true" : "false")" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled">@(Value ?? Placeholder)</button>
     <div class="tree-select-panel" popover="manual" @ref="Panel">@ChildContent</div>
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
+    [Parameter] public string? InputId { get; set; }
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     /// <summary>Whether the panel is open, bindable.</summary>
     [Parameter] public bool Expanded { get; set; }
     [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }

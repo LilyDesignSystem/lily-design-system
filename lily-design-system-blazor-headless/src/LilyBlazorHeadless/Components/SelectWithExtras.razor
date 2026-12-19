@@ -6,7 +6,7 @@
     a select with content before and after it
 
     Parameters:
-        Label — string, required. aria-label of the select.
+        Label — string, optional when visible text names it (tasks.md P85-T24). aria-label of the select.
         Value / ValueChanged — two-way (@bind-Value). Empty leaves the browser's own choice, as in Select.
         Required, Disabled — bool.
         ChildContent — the options. Before, After — RenderFragment.
@@ -15,12 +15,16 @@
 
 <div class="@($"select-with-extras {CssClass}".Trim())" @attributes="AdditionalAttributes">
     @Before
-    <select aria-label="@Label" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
+    <select id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
     @After
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
+    [Parameter] public string? InputId { get; set; }
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     [Parameter] public bool Required { get; set; }
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }

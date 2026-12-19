@@ -8,7 +8,7 @@
     elements. Native keyboard only.
 
     Parameters:
-        Label — string, required. Accessible name via aria-label.
+        Label — string, optional when visible text names it (tasks.md P85-T24). Accessible name via aria-label.
         Value — string[], bindable via @bind-Value: the selected option values.
         Size — int?, optional number of visible rows.
         Required / Disabled — native attributes.
@@ -17,7 +17,7 @@
 
 <select class="@($"multi-select {CssClass}".Trim())"
         multiple
-        aria-label="@Label"
+        aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
         size="@Size"
         required="@Required"
         disabled="@Disabled"
@@ -27,7 +27,7 @@
         @attributes="AdditionalAttributes">@ChildContent</select>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public string[] Value { get; set; } = Array.Empty<string>();
     [Parameter] public EventCallback<string[]> ValueChanged { get; set; }
     [Parameter] public int? Size { get; set; }

@@ -13,7 +13,7 @@
     consumer's: ChildContent renders before the field. The root is the contract's <div>.
 
     Parameters:
-        Label — string, required. aria-label of the group and of the field.
+        Label — string, optional when visible text names it (tasks.md P85-T24). aria-label of the group and of the field.
         Value / ValueChanged — the field's text, two-way (@bind-Value).
         OnAdd — EventCallback<string>. The trimmed text.
         CanAdd — Func<string, bool>, optional. Asked with the trimmed text first; false rejects the tag: OnAdd is not raised
@@ -25,13 +25,13 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"tag-input-div {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">
+<div class="@($"tag-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     @ChildContent
-    <input class="tag-input-div-field" type="text" aria-label="@Label" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+    <input class="tag-input-div-field" type="text" aria-labelledby="@(string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public EventCallback<string> OnAdd { get; set; }
     /// <summary>Asked before a tag is added; false rejects it and the field keeps the text (tasks.md P96-T16).</summary>
     [Parameter] public Func<string, bool>? CanAdd { get; set; }

@@ -7,7 +7,7 @@
 @{
     var chosen = Units.FirstOrDefault(u => u.Value == CurrentUnit) ?? Units.FirstOrDefault();
 }
-<div class="@($"quantity-input-div {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">
+<div class="@($"quantity-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     <label for="@($"{BaseId}-magnitude")">@MagnitudeLabel</label>
     <input class="quantity-input-div-magnitude" id="@($"{BaseId}-magnitude")" name="@(string.IsNullOrEmpty(Name) ? null : $"{Name}-magnitude")"
            type="number" inputmode="decimal" min="@chosen?.Min" max="@chosen?.Max" step="@chosen?.Step"
@@ -35,7 +35,7 @@
 </div>
 @code {
     /// <summary>The group's name.</summary>
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>The number input's label.</summary>
     [Parameter, EditorRequired] public string MagnitudeLabel { get; set; } = "";
     /// <summary>The unit select's label; required when there is more than one unit.</summary>

@@ -13,7 +13,7 @@
     selectors, and choosing from large option sets.
 
     Parameters:
-        Label — string, required. Accessible name via aria-label on both
+        Label — string, optional when visible text names it (tasks.md P85-T24). Accessible name via aria-label on both
                 the input and the listbox.
         DescribedBy — string, optional. Ids for aria-describedby on the inner
                 input, such as a field's description and error (P96-T17).
@@ -67,7 +67,7 @@
         type="text"
         role="combobox"
         id="@(string.IsNullOrEmpty(InputId) ? null : InputId)"
-        aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
+        aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
         aria-describedby="@(string.IsNullOrEmpty(DescribedBy) ? null : DescribedBy)"
         aria-invalid="@(Invalid ? "true" : null)"
         aria-expanded="@_expanded.ToString().ToLowerInvariant()"
@@ -81,7 +81,7 @@
     {
         <input @ref="_hidden" type="hidden" name="@Name" value="@Selected" form="@(string.IsNullOrEmpty(Form) ? null : Form)" />
     }
-    <div role="listbox" id="@ListboxId" aria-label="@Label" popover="manual" @ref="_listbox">
+    <div role="listbox" id="@ListboxId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" popover="manual" @ref="_listbox">
         @ChildContent
     </div>
     @if (ResultsLabel is not null || NoResultsLabel is not null)
@@ -91,7 +91,9 @@
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     /// <summary>
     /// Ids for aria-describedby on the inner input, such as a field's description and error; AdditionalAttributes go
     /// to the wrapper and cannot reach the input (tasks.md P96-T17).

@@ -12,20 +12,20 @@
     C# cannot prevent a default per key, so that is in TextInputWithSearch.razor.js.
 
     Parameters:
-        Label, InputLabel, SearchLabel — string, required. The landmark's, the field's and the button's names.
+        Label, InputLabel, SearchLabel — string, optional when visible text names it (tasks.md P85-T24). The landmark's, the field's and the button's names.
         Value / ValueChanged — two-way (@bind-Value).
         Placeholder — string. Required, Disabled — bool.
         OnSearch — EventCallback<string>. The field's text.
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"text-input-with-search {CssClass}".Trim())" role="search" aria-label="@Label" @attributes="AdditionalAttributes">
+<div class="@($"text-input-with-search {CssClass}".Trim())" role="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     <input type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
     <button type="button" aria-label="@SearchLabel" disabled="@Disabled" @onclick="@(() => OnSearch.InvokeAsync(Value))">@SearchLabel</button>
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public string InputLabel { get; set; } = "";
     [Parameter, EditorRequired] public string SearchLabel { get; set; } = "";
     [Parameter] public string? Placeholder { get; set; }

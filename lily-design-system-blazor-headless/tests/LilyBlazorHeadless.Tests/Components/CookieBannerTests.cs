@@ -51,7 +51,6 @@ public class CookieBannerTests : TestContext
         Assert.True(cut.Find(".cookie-banner-question").HasAttribute("hidden"));
         Assert.False(cut.Find($".cookie-banner-{decision}").HasAttribute("hidden"));
         var focus = Assert.Single(JSInterop.Invocations, i => i.Identifier == "Blazor._internal.domWrapper.focus");
-        Assert.NotNull(focus);
     }
 
     [Fact]

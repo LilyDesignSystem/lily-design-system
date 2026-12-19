@@ -19,16 +19,20 @@
 <div class="@($"editable {CssClass}".Trim())" @attributes="AdditionalAttributes">
     @if (Editing)
     {
-        <input @ref="_input" class="editable-input" type="text" aria-label="@Label" value="@_draft" @oninput="e => _draft = e.Value?.ToString() ?? string.Empty" @onkeydown="OnInputKeyDown" />
+        <input @ref="_input" class="editable-input" type="text" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" value="@_draft" @oninput="e => _draft = e.Value?.ToString() ?? string.Empty" @onkeydown="OnInputKeyDown" />
     }
     else
     {
-        <button @ref="_button" type="button" class="editable-button" aria-label="@AccessibleName" disabled="@Disabled" @onclick="StartEditing">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Value)))</button>
+        <button @ref="_button" type="button" class="editable-button" id="@ButtonId" aria-labelledby="@(string.IsNullOrEmpty(LabelledBy) ? null : $"{ButtonId} {LabelledBy}")" aria-label="@AccessibleName" disabled="@Disabled" @onclick="StartEditing">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Value)))</button>
     }
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
+    [Parameter] public string? InputId { get; set; }
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     /// <summary>The visible text. Bindable. When given, the accessible name is "value, label" so the visible text is part of the name (WCAG 2.5.3).</summary>
     [Parameter] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
@@ -58,7 +62,13 @@
         }
         catch (InvalidOperationException) { } // not interactive (static rendering): nothing to focus
     }
-    private string AccessibleName => string.IsNullOrEmpty(Value) ? Label : $"{Value}, {Label}";
+    private string? AccessibleName =>
+        string.IsNullOrEmpty(Label) ? null : string.IsNullOrEmpty(Value) ? Label : $"{Value}, {Label}";
+    private readonly string _buttonId = $"editable-{Guid.NewGuid():N}";
+    // The button's name starts with its own value; the visible label LabelledBy points to is added to it. An empty button
+    // takes InputId, so a <label for> names it.
+    private string ButtonId =>
+        string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(LabelledBy) && !string.IsNullOrEmpty(InputId) ? InputId : _buttonId;
 
     protected override void OnInitialized() => _draft = Value;
 

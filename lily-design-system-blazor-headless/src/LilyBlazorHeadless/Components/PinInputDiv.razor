@@ -16,7 +16,7 @@
     Unmatched attributes spread onto the root <div>.
 *@
 
-<div @ref="_root" class="@($"pin-input-div {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">
+<div @ref="_root" class="@($"pin-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     @for (var i = 0; i < Length; i++)
     {
         var index = i;
@@ -24,7 +24,7 @@
                type="text"
                inputmode="numeric"
                maxlength="1"
-               aria-label="@(DigitLabel is null ? Label : DigitLabel(index + 1, Length))"
+               aria-labelledby="@(DigitLabel is null && string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(DigitLabel is null ? (string.IsNullOrEmpty(Label) ? null : Label) : DigitLabel(index + 1, Length))"
                @bind:get="_digits[index]"
                @bind:set="text => OnInput(index, text)"
                @bind:event="oninput"
@@ -34,7 +34,7 @@
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>Number of digit inputs.</summary>
     [Parameter] public int Length { get; set; } = 4;
     /// <summary>Each digit input's accessible name, e.g. (n, of) => $"Digit {n} of {of}". Without it, Label.</summary>

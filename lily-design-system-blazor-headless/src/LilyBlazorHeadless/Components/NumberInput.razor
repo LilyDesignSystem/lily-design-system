@@ -5,10 +5,10 @@
     an input for entering a numeric value with validation <input type="number">
 *@
 
-<input class="@($"number-input {CssClass}".Trim())" type="number" aria-label="@Label" @bind:get="Value" @bind:set="SetValueAsync" @attributes="AdditionalAttributes" />
+<input class="@($"number-input {CssClass}".Trim())" type="number" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @attributes="AdditionalAttributes" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>The current number.</summary>
     [Parameter] public double? Value { get; set; }
     [Parameter] public EventCallback<double?> ValueChanged { get; set; }

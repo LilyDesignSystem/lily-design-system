@@ -11,7 +11,7 @@
     LilyDesignSystem.Blazor.LocaleTranslations gives all three in 64 locales.
 *@
 
-<div class="@($"date-time-now-input {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">
+<div class="@($"date-time-now-input {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     <input type="date"
            aria-label="@DateLabel"
            value="@DateValue"
@@ -29,7 +29,7 @@
 
 @code {
     /// <summary>Accessible name of the group.</summary>
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>Accessible name of the date input (from a locale pack).</summary>
     [Parameter, EditorRequired] public string? DateLabel { get; set; }
     /// <summary>Accessible name of the time input (from a locale pack).</summary>

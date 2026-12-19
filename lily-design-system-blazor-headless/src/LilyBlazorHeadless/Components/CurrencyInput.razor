@@ -30,10 +30,10 @@
       - Never default currencyCode (AGENTS/internationalization.md)
 *@
 
-<input class="@($"currency-input {CssClass}".Trim())" type="text" inputmode="decimal" aria-label="@Label" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" data-amount-invalid="@_invalid" data-amount-out-of-range="@OutOfRange" aria-invalid="@(OutOfRange is null ? null : "true")" min="@Min?.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max?.ToString(System.Globalization.CultureInfo.InvariantCulture)" value="@_text" @onchange="OnChangeAsync" @attributes="AdditionalAttributes" />
+<input class="@($"currency-input {CssClass}".Trim())" type="text" inputmode="decimal" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" data-amount-invalid="@_invalid" data-amount-out-of-range="@OutOfRange" aria-invalid="@(OutOfRange is null ? null : "true")" min="@Min?.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max?.ToString(System.Globalization.CultureInfo.InvariantCulture)" value="@_text" @onchange="OnChangeAsync" @attributes="AdditionalAttributes" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>ISO 4217 currency code. Required; never defaulted.</summary>
     [Parameter, EditorRequired] public string CurrencyCode { get; set; } = "";
     /// <summary>The current number.</summary>

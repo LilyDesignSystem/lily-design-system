@@ -8,7 +8,7 @@
     <select multiple>. Same shape as SelectWithExtras.
 
     Parameters:
-        Label — string, required. Accessible name via aria-label on the <select>.
+        Label — string, optional when visible text names it (tasks.md P85-T24). Accessible name via aria-label on the <select>.
         Value — string[], bindable via @bind-Value.
         Size — int?, optional number of visible rows.
         Required / Disabled — native attributes on the <select>.
@@ -20,7 +20,7 @@
 <div class="@($"multi-select-with-extras {CssClass}".Trim())" @attributes="AdditionalAttributes">
     @Before
     <select multiple
-            aria-label="@Label"
+            id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
             size="@Size"
             required="@Required"
             disabled="@Disabled"
@@ -31,7 +31,11 @@
 </div>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
+    [Parameter] public string? InputId { get; set; }
+    /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
+    [Parameter] public string? LabelledBy { get; set; }
     [Parameter] public string[] Value { get; set; } = Array.Empty<string>();
     [Parameter] public EventCallback<string[]> ValueChanged { get; set; }
     [Parameter] public int? Size { get; set; }

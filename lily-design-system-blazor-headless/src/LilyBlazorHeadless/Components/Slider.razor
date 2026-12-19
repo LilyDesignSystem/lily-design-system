@@ -9,17 +9,17 @@
     because the browser clamps the value to the limits present when the value arrives.
 
     Parameters:
-        Label — string, required. aria-label.
+        Label — string, optional when visible text names it (tasks.md P85-T24). aria-label.
         Value / ValueChanged — double, default 50, two-way (@bind-Value).
         Min — double, default 0. Max — double, default 100. Step — double, default 1.
         Disabled — bool. Native disabled.
         CssClass, AdditionalAttributes (spread onto the input; aria-valuetext goes here).
 *@
 
-<input class="@($"slider {CssClass}".Trim())" type="range" aria-label="@Label" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input class="@($"slider {CssClass}".Trim())" type="range" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public double Value { get; set; } = 50;
     [Parameter] public EventCallback<double> ValueChanged { get; set; }
     [Parameter] public double Min { get; set; } = 0;

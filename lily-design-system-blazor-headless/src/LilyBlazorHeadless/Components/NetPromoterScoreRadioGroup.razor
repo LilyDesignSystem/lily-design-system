@@ -5,10 +5,10 @@
     a fieldset radio group for selecting a 0-10 Net Promoter Score
 *@
 
-<fieldset class="@($"net-promoter-score-radio-group {CssClass}".Trim())" role="radiogroup" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</fieldset>
+<fieldset class="@($"net-promoter-score-radio-group {CssClass}".Trim())" role="radiogroup" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</fieldset>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

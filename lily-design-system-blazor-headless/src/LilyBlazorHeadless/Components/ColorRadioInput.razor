@@ -5,10 +5,10 @@
     a radio input for one choice of a color swatch <input type="radio">
 *@
 
-<input class="@($"color-radio-input {CssClass}".Trim())" type="radio" aria-label="@Label" value="@(Value ?? Color)" data-color="@Color" style="@($"--color-radio-input-color: {Color}")" @attributes="AdditionalAttributes" />
+<input class="@($"color-radio-input {CssClass}".Trim())" type="radio" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" value="@(Value ?? Color)" data-color="@Color" style="@($"--color-radio-input-color: {Color}")" @attributes="AdditionalAttributes" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public string Color { get; set; } = "";
     [Parameter] public string? Value { get; set; }
     [Parameter] public string CssClass { get; set; } = "";

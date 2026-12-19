@@ -5,10 +5,10 @@
     a range input for selecting an angle in degrees
 *@
 
-<input class="@($"angle-slider-range-input {CssClass}".Trim())" type="range" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" aria-valuemin="@Number(Min)" aria-valuemax="@Number(Max)" aria-valuenow="@Number(Value)" aria-valuetext="@($"{Number(Value)}{ValueTextSuffix}")" aria-label="@Label" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input class="@($"angle-slider-range-input {CssClass}".Trim())" type="range" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" aria-valuemin="@Number(Min)" aria-valuemax="@Number(Max)" aria-valuenow="@Number(Value)" aria-valuetext="@($"{Number(Value)}{ValueTextSuffix}")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>The current number.</summary>
     [Parameter] public double Value { get; set; } = 0;
     [Parameter] public EventCallback<double> ValueChanged { get; set; }
