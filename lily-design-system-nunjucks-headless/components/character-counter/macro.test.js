@@ -84,4 +84,57 @@ describe("character-counter", () => {
         expect(over.hasAttribute("data-over-limit")).toBe(true);
         expect(over.dataset.remaining).toBe("-20");
     });
+
+    it("speaks from the threshold, in the consumer's words, counting what a person sees", () => {
+        const { document } = render("character-counter", {
+            count: 0,
+            max: 4,
+            for: "msg",
+            threshold: 2,
+            unit: "grapheme",
+            counterTemplate: "Left: {remaining}",
+            overTemplate: "Over: {over}",
+        });
+        const el = document.querySelector("span.character-counter");
+        const shown = el.querySelector(".character-counter-text");
+        const status = el.querySelector('[role="status"]');
+        expect([shown.textContent, status.textContent]).toEqual(["Left: 4", ""]);
+        expect(el.hasAttribute("data-below-threshold")).toBe(true);
+        const field = document.createElement("input");
+        field.id = "msg";
+        document.body.append(field);
+        vi.useFakeTimers();
+        autoInit(document);
+        const type = (text) => {
+            field.value = text;
+            field.dispatchEvent(new document.defaultView.Event("input"));
+            vi.advanceTimersByTime(1000);
+        };
+        type("a👍🏽");
+        expect([shown.textContent, status.textContent]).toEqual(["Left: 2", "Left: 2"]);
+        expect(el.hasAttribute("data-below-threshold")).toBe(false);
+        type("abcdef");
+        expect(status.textContent).toBe("Over: 2");
+        type("a");
+        expect([shown.textContent, status.textContent]).toEqual(["Left: 3", ""]);
+        vi.useRealTimers();
+    });
+
+    it("renders the over-limit words on the server too", () => {
+        const { document } = render("character-counter", {
+            count: 12,
+            max: 10,
+            counterTemplate: "Left: {remaining}",
+            overTemplate: "Over: {over}",
+        });
+        expect(document.querySelector(".character-counter-status").textContent).toBe("Over: 2");
+    });
+
+    it("a threshold that is not a number is an error", () => {
+        const { document } = render("character-counter", { for: "msg", threshold: "many" });
+        const field = document.createElement("input");
+        field.id = "msg";
+        document.body.append(field);
+        expect(() => autoInit(document)).toThrow(RangeError);
+    });
 });

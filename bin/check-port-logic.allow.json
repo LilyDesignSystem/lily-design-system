@@ -59,8 +59,6 @@
   "blazor prop dialog.initialFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
   "angular prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
   "blazor prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
-  "blazor prop character-counter.threshold": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
-  "blazor prop character-counter.format": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
   "angular prop text-area-input.autoResize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "blazor prop text-area-input.autoResize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "angular prop dropdown-menu.menuLabel": "menuLabel is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",

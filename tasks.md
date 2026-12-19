@@ -4360,7 +4360,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       emoji, a flag, a combining mark and trailing spaces), exported from the barrel and
       `@lilydesignsystem/svelte-headless/text-length`. Done 2026-12-18 in React, Vue, Solid, Angular and Web Components: the
       module is exported from each barrel, and CharacterCounter has Svelte's `threshold` and `format` (two tests in each).
-      Still to do: HTML, Nunjucks, Alpine.js and Blazor, then Swift and Kotlin.
+      Done 2026-12-19 in HTML, Nunjucks, Alpine.js (a `text-length` copy in each, `threshold`, `unit` and words from the app;
+      their default stays `utf16`, as they follow a field with a native maxlength) and Blazor (`TextLength.cs`). Found on the
+      way: the Nunjucks packages' `exports` used `"./components/"`, which Node dropped in 17, so no documented script import
+      worked; fixed, with `test/package-exports.test.js`. Still to do: Swift and Kotlin.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.

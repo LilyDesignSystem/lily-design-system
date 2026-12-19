@@ -42,6 +42,7 @@
     ".": "./index.js",
     "./plugin": "./lily-alpine.js",
     "./page-check": "./page-check.js",
+    "./text-length": "./text-length.js",
     "./components/*": "./components/*",
     "./package.json": "./package.json"
   },
@@ -64,6 +65,7 @@
     "middle-truncation.js",
     "overflow-navigation.js",
     "wheel-picker.js",
+    "text-length.js",
     "components/*.html",
     "index.md",
     "README.md"

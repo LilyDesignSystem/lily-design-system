@@ -12,6 +12,12 @@
     maximum     number  Maximum allowed characters (optional). (max also works.)
     text        string  The words to show, in the page's language. Default: the numbers alone, "12 / 200" or
                         "12", as in Svelte: no English.
+    counterTemplate string Your words for the count, with {count}, {max} and {remaining}: "Characters left: {remaining}". Put the
+                        number last and the words are right for every count, in every language.
+    overTemplate string Your words past the limit, where {over} is how many too many: "Characters over the limit: {over}".
+    threshold   number  The count from which the status speaks; below it the status is empty and data-below-threshold is set.
+    unit        string  What one character is, when `for` is given: "utf16" (default, as a native maxlength counts),
+                        "grapheme" (what a person sees as one, so an emoji is 1) or "codepoint".
     label       string  Names the status, e.g. "Characters used".
     for         string  id of the field this counter counts (rendered as data-for; widget-init.js follows it).
     announceDelay number Milliseconds of quiet before the status takes the count. Default 1000.
@@ -30,6 +36,12 @@
 {%- set value = p.value | default(p.count) | default(0) -%}
 {%- set maximum = p.maximum | default(p.max) -%}
 {%- set text = p.text -%}
+{%- set over = maximum and value > maximum -%}
+{%- set template = p.overTemplate if over and p.overTemplate else p.counterTemplate -%}
+{%- if not text and template -%}
+  {%- set text = template | replace("{count}", value ~ "") | replace("{max}", maximum ~ "") | replace("{remaining}", (maximum - value) ~ "") | replace("{over}", (value - maximum) ~ "") -%}
+{%- endif -%}
+{%- set below = p.threshold is defined and value < p.threshold -%}
 {%- if not text -%}
   {%- set text = (value ~ " / " ~ maximum) if maximum else (value ~ "") -%}
 {%- endif -%}
@@ -37,10 +49,15 @@
   class="character-counter{% if p.classes %} {{ p.classes }}{% endif %}"
   data-count="{{ value }}"
   {%- if maximum %} data-max="{{ maximum }}" data-remaining="{{ maximum - value }}"{% endif %}
-  {%- if maximum and value > maximum %} data-over-limit{% endif %}
+  {%- if over %} data-over-limit{% endif %}
+  {%- if below %} data-below-threshold{% endif %}
+  {%- if p.threshold is defined %} data-threshold="{{ p.threshold }}"{% endif %}
+  {%- if p.unit %} data-unit="{{ p.unit }}"{% endif %}
+  {%- if p.counterTemplate %} data-counter-template="{{ p.counterTemplate }}"{% endif %}
+  {%- if p.overTemplate %} data-over-template="{{ p.overTemplate }}"{% endif %}
   {%- if p.for %} data-for="{{ p.for }}"{% endif %}
   {%- if p.announceDelay %} data-announce-delay="{{ p.announceDelay }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
-><span class="character-counter-text" aria-hidden="true">{{ text }}</span><span class="character-counter-status screen-reader-span" role="status"{% if p.label %} aria-label="{{ p.label }}"{% endif %}>{{ text }}</span></span>
+><span class="character-counter-text" aria-hidden="true">{{ text }}</span><span class="character-counter-status screen-reader-span" role="status"{% if p.label %} aria-label="{{ p.label }}"{% endif %}>{% if not below %}{{ text }}{% endif %}</span></span>
 {%- endmacro -%}

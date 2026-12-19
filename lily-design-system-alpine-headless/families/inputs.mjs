@@ -21,7 +21,7 @@ export default {
     "character-counter": {
         tag: "span",
         keyboard: "None (passive element)",
-        aria: 'the visible count is aria-hidden; a visually hidden role="status" (named by aria-label) takes it once typing pauses (announceDelay, default 1000 ms), so a run of keystrokes is announced once; data-count, data-max, data-remaining, data-over-limit on the root',
+        aria: 'the visible count is aria-hidden; a visually hidden role="status" (named by aria-label) takes it once typing pauses (announceDelay, default 1000 ms), so a run of keystrokes is announced once; data-count, data-max, data-remaining, data-over-limit, data-below-threshold on the root. The fourth argument of lilyCharacterCounter takes threshold (below it the status says nothing), unit ("utf16" by default, as a native maxlength counts; "grapheme" counts an emoji as one; "codepoint") and format (your words, given count, max, remaining and over)',
         markup: `<input id="character-counter-field-1" type="text" aria-label="">
 <span class="character-counter" x-data="lilyCharacterCounter(20, 'character-counter-field-1')" x-bind="counter"><span class="character-counter-text" x-bind="counterShown"></span><span class="character-counter-status screen-reader-span" aria-label="" x-bind="counterStatus"></span></span>`,
         sel: "span.character-counter",
@@ -64,6 +64,24 @@ export default {
     expect(status().textContent).toBe("0 / 20");
     await vi.advanceTimersByTimeAsync(1000);
     expect(status().textContent).toBe("3 / 20");
+    vi.useRealTimers();
+  });
+  it("speaks from the threshold, in the consumer's words, counting what a person sees", async () => {
+    const options = "20, 'character-counter-field-1', 1000, { threshold: 2, unit: 'grapheme', format: (m) => m.over ? 'Over: ' + (m.count - m.max) : 'Left: ' + m.remaining })";
+    await mount("character-counter", snippet("character-counter").replace("20, 'character-counter-field-1')", options));
+    expect(shown().textContent).toBe("Left: 20");
+    expect(status().textContent).toBe("");
+    expect(el().hasAttribute("data-below-threshold")).toBe(true);
+    vi.useFakeTimers();
+    field().value = "a👍🏽";
+    field().dispatchEvent(new Event("input"));
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(status().textContent).toBe("Left: 18");
+    expect(el().hasAttribute("data-below-threshold")).toBe(false);
+    field().value = "x".repeat(23);
+    field().dispatchEvent(new Event("input"));
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(status().textContent).toBe("Over: 3");
     vi.useRealTimers();
   });
   it("without a maximum it shows just the count", async () => {

@@ -46,7 +46,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
         var value = input.value;
         if (confirm) {
           button.textContent = value;
-          button.setAttribute("aria-label", value ? value + ", " + label : label);
+          if (label) button.setAttribute("aria-label", value ? value + ", " + label : label);
         }
         input.hidden = true;
         button.hidden = false;

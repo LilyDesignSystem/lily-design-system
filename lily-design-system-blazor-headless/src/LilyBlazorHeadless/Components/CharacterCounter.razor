@@ -12,13 +12,17 @@
         Label — string. Names the status (aria-label).
         ChildContent — the consumer's own words; when given they replace the numbers. No English default.
         AnnounceDelay — int, default 1000. Milliseconds of quiet before the status takes the new count.
+        Threshold — int?. The count from which the counter speaks: below it the status is empty and data-below-threshold is
+            set, so the consumer's CSS can hide the visible count too (GOV.UK shows it from 75%).
+        Format — Func<TextMeasure, string>?. Your words for the count, given what TextLength.Measure returns: "Characters
+            left: 12". ChildContent wins over it.
 
     The visible count (.character-counter-text) is aria-hidden; a visually hidden role="status" (.character-counter-status,
     also .screen-reader-span) takes the same content once Count has stopped changing for AnnounceDelay ms, so a run of
     keystrokes is announced once, as GOV.UK's character count does.
 *@
 
-<span class="@($"character-counter {CssClass}".Trim())" data-count="@Num(Count)" data-max="@(Max is { } max ? Num(max) : null)" data-remaining="@(Max is { } m ? Num(m - Count) : null)" data-over-limit="@(Max is { } l && Count > l ? "" : null)" @attributes="AdditionalAttributes"><span class="character-counter-text" aria-hidden="true">@Shown</span><span class="character-counter-status screen-reader-span" role="status" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"><DelayedContent Content="@Shown" Version="@_version" /></span></span>
+<span class="@($"character-counter {CssClass}".Trim())" data-count="@Num(Count)" data-max="@(Max is { } max ? Num(max) : null)" data-remaining="@(Max is { } m ? Num(m - Count) : null)" data-over-limit="@(Max is { } l && Count > l ? "" : null)" data-below-threshold="@(BelowThreshold ? "" : null)" @attributes="AdditionalAttributes"><span class="character-counter-text" aria-hidden="true">@Shown</span><span class="character-counter-status screen-reader-span" role="status" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"><DelayedContent Content="@(BelowThreshold ? Nothing : Shown)" Version="@_version" /></span></span>
 
 @implements IDisposable
 
@@ -26,6 +30,8 @@
     [Parameter] public int Count { get; set; }
     [Parameter] public int AnnounceDelay { get; set; } = 1000;
     [Parameter] public int? Max { get; set; }
+    [Parameter] public int? Threshold { get; set; }
+    [Parameter] public Func<TextMeasure, string>? Format { get; set; }
     [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
@@ -33,7 +39,14 @@
 
     private static string Num(int n) => n.ToString(CultureInfo.InvariantCulture);
 
-    private RenderFragment Shown => ChildContent ?? (b => b.AddContent(0, Max is { } total ? $"{Num(Count)} / {Num(total)}" : Num(Count)));
+    private static readonly RenderFragment Nothing = _ => { };
+
+    private bool BelowThreshold => Count < Threshold;
+
+    private RenderFragment Shown => ChildContent ?? (b => b.AddContent(0, Words));
+
+    private string Words => Format is { } format ? format(new TextMeasure(Count, Max, Max - Count, Count > Max))
+        : Max is { } total ? $"{Num(Count)} / {Num(total)}" : Num(Count);
 
     private readonly Debounce _debounce = new();
     private int _version;

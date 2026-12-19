@@ -85,4 +85,28 @@ public class CharacterCounterTests : TestContext
         Assert.Equal("0 / 10", cut.Find(".character-counter-status").TextContent);
         cut.WaitForAssertion(() => Assert.Equal("3 / 10", cut.Find(".character-counter-status").TextContent));
     }
+
+    [Fact]
+    public void Says_nothing_below_the_threshold()
+    {
+        var cut = RenderComponent<CharacterCounter>(p => p.Add(x => x.Count, 7).Add(x => x.Max, 10).Add(x => x.Threshold, 8).Add(x => x.AnnounceDelay, 10));
+        Assert.True(cut.Find(".character-counter").HasAttribute("data-below-threshold"));
+        Assert.Equal("7 / 10", cut.Find(".character-counter-text").TextContent);
+        Assert.Equal("", cut.Find(".character-counter-status").TextContent);
+        cut.SetParametersAndRender(p => p.Add(x => x.Count, 8));
+        Assert.False(cut.Find(".character-counter").HasAttribute("data-below-threshold"));
+        cut.WaitForAssertion(() => Assert.Equal("8 / 10", cut.Find(".character-counter-status").TextContent));
+    }
+
+    [Theory]
+    [InlineData(7, 10, "Left: 3")]
+    [InlineData(12, 10, "Over: 2")]
+    [InlineData(4, null, "Used: 4")]
+    public void Format_gives_the_consumers_words(int count, int? max, string expected)
+    {
+        var root = RenderComponent<CharacterCounter>(p => p.Add(x => x.Count, count).Add(x => x.Max, max)
+            .Add(x => x.Format, m => m.Over ? $"Over: {m.Count - m.Max}" : m.Remaining is { } left ? $"Left: {left}" : $"Used: {m.Count}")).Find(".character-counter");
+        Assert.Equal(expected, root.QuerySelector(".character-counter-text")!.TextContent);
+        Assert.Equal(expected, root.QuerySelector(".character-counter-status")!.TextContent);
+    }
 }

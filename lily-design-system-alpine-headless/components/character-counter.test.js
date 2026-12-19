@@ -67,6 +67,28 @@ describe("CharacterCounter", () => {
         expect(status().textContent).toBe("3 / 20");
         vi.useRealTimers();
     });
+    it("speaks from the threshold, in the consumer's words, counting what a person sees", async () => {
+        const options =
+            "20, 'character-counter-field-1', 1000, { threshold: 2, unit: 'grapheme', format: (m) => m.over ? 'Over: ' + (m.count - m.max) : 'Left: ' + m.remaining })";
+        await mount(
+            "character-counter",
+            snippet("character-counter").replace("20, 'character-counter-field-1')", options),
+        );
+        expect(shown().textContent).toBe("Left: 20");
+        expect(status().textContent).toBe("");
+        expect(el().hasAttribute("data-below-threshold")).toBe(true);
+        vi.useFakeTimers();
+        field().value = "a👍🏽";
+        field().dispatchEvent(new Event("input"));
+        await vi.advanceTimersByTimeAsync(1100);
+        expect(status().textContent).toBe("Left: 18");
+        expect(el().hasAttribute("data-below-threshold")).toBe(false);
+        field().value = "x".repeat(23);
+        field().dispatchEvent(new Event("input"));
+        await vi.advanceTimersByTimeAsync(1100);
+        expect(status().textContent).toBe("Over: 3");
+        vi.useRealTimers();
+    });
     it("without a maximum it shows just the count", async () => {
         await mount(
             "character-counter",

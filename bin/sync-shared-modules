@@ -190,6 +190,9 @@ EXTRA_TARGETS = {
         "lily-design-system-react-next-examples/components/text-length.ts",
         "lily-design-system-vue-nuxt-examples/components/text-length.ts",
         "lily-design-system-angular-examples/src/app/components/text-length.ts",
+        "lily-design-system-nunjucks-headless/components/text-length.js",
+        "lily-design-system-alpine-headless/text-length.js",
+        "lily-design-system-html-headless/components/character-counter.html",
     ],
     "clinical-format.ts": [
         "lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js",

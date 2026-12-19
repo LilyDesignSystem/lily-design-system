@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `TextLength.Measure` and `TextLength.Of` count a text once for a field's validator and its counter, by what a person sees as one character, by code point or as a native `maxlength` does. `CharacterCounter` takes `Threshold`, below which it says nothing, and `Format`, for your own words (tasks.md P85-T31).
 - **Changed (accessibility):** visible text can name every input and group, as in Svelte. `Label` is optional on 66 components, and an empty one renders no `aria-label`. `InputId` (for a `<label for>`) and `LabelledBy` name the control inside `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`, `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and `TreeSelect`; `LabelledBy` names `WheelPicker`. The fields inside `TagInputDiv` and `PinInputDiv` take the group's name (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
 - **Fixed:** in `DropdownMenu` and `ContextMenu`, Enter or Space on a disabled item (`aria-disabled="true"`) ran its action. It no longer does, and nor does it in `Menu`, `MenuBar` or a tree. The arrow keys skip disabled, hidden and inert items, Tab closes the menu and goes on from what opened it, and a letter moves to the next item that starts with it (tasks.md P87-T16, as Svelte).
 - **Added:** `CheckListItem` `CheckedChanged` (`@bind-Checked`), `Name`, `Value` and `Description` (after the label, linked with `aria-describedby`) (tasks.md P96-T43, as Svelte's P96-T30).

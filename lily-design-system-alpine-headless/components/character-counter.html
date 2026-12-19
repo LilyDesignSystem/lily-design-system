@@ -5,7 +5,7 @@
   HTML tag: <span>
   CSS class: character-counter
   Keyboard: None (passive element)
-  Accessibility: the visible count is aria-hidden; a visually hidden role="status" (named by aria-label) takes it once typing pauses (announceDelay, default 1000 ms), so a run of keystrokes is announced once; data-count, data-max, data-remaining, data-over-limit on the root
+  Accessibility: the visible count is aria-hidden; a visually hidden role="status" (named by aria-label) takes it once typing pauses (announceDelay, default 1000 ms), so a run of keystrokes is announced once; data-count, data-max, data-remaining, data-over-limit, data-below-threshold on the root. The fourth argument of lilyCharacterCounter takes threshold (below it the status says nothing), unit ("utf16" by default, as a native maxlength counts; "grapheme" counts an emoji as one; "codepoint") and format (your words, given count, max, remaining and over)
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

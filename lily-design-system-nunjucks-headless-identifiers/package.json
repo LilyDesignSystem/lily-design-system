@@ -38,7 +38,7 @@
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
-    "./components/": "./components/",
+    "./components/*": "./components/*",
     "./package.json": "./package.json"
   },
   "files": [

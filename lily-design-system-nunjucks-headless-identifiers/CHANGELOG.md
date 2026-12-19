@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** importing a file under `components/` by the package's name failed: the package used a form of `exports` that Node removed in version 17.
+
 ## 0.4.0 — 2026-12-16
 
 - Released to npm `latest` with the changes made in `lily-design-system-nunjucks-headless-identifiers/` since 0.3.0; see the monorepo history for this directory.

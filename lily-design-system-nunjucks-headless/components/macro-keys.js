@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { textLength } from "./text-length.js";
 import {
     isWheelRtl,
     isWheelTypeaheadKey,
@@ -345,7 +346,7 @@ export function attachWheelPicker(root) {
  * A character counter (spec/detent-lessons, P26-T9): the visible count changes as the field does, and the visually hidden
  * role="status" takes the same text only once the field has been quiet for data-announce-delay ms (default 1000), so a run
  * of keystrokes is announced once, as GOV.UK's character count does. `field` is the textarea or input it counts, `format`
- * builds the text from the length.
+ * builds the text from the field's value. While the root has data-below-threshold the status says nothing.
  */
 function attachCounter(root, field, format) {
     const shown = root.querySelector('[aria-hidden="true"]');
@@ -354,10 +355,11 @@ function attachCounter(root, field, format) {
     const delay = number(root, "data-announce-delay", 1000);
     let timer;
     const update = () => {
-        const text = format(field.value.length);
+        const text = format(field.value);
         shown.textContent = text;
         clearTimeout(timer);
-        timer = setTimeout(() => (status.textContent = text), delay);
+        const said = root.hasAttribute("data-below-threshold") ? "" : text;
+        timer = setTimeout(() => (status.textContent = said), delay);
     };
     const stop = listen(field, "input", update);
     return () => {
@@ -366,17 +368,35 @@ function attachCounter(root, field, format) {
     };
 }
 
-/** The standalone counter: with data-for, it counts that field and keeps its data attributes up to date. */
+/**
+ * The standalone counter: with data-for, it counts that field and keeps its data attributes up to date. data-unit is what one
+ * character is ("utf16" by default, as a native maxlength counts), data-threshold the count from which it speaks, and
+ * data-counter-template and data-over-template your words (tasks.md P85-T31).
+ */
 export function attachCharacterCounter(root) {
     const field = root.ownerDocument.getElementById(root.getAttribute("data-for") ?? "");
     const max = root.hasAttribute("data-max") ? Number(root.getAttribute("data-max")) : null;
-    return attachCounter(root, field, (count) => {
+    const unit = root.getAttribute("data-unit") ?? "utf16";
+    const threshold = Number(root.getAttribute("data-threshold") ?? 0);
+    if (!(threshold >= 0))
+        throw new RangeError("character-counter: data-threshold must be 0 or more");
+    const template =
+        root.getAttribute("data-counter-template") ??
+        (max === null ? "{count}" : "{count} / {max}");
+    const overTemplate = root.getAttribute("data-over-template") ?? template;
+    return attachCounter(root, field, (value) => {
+        const count = textLength(value, { unit });
         root.setAttribute("data-count", String(count));
+        root.toggleAttribute("data-below-threshold", count < threshold);
         if (max !== null) {
             root.setAttribute("data-remaining", String(max - count));
             root.toggleAttribute("data-over-limit", count > max);
         }
-        return max === null ? String(count) : `${count} / ${max}`;
+        return (max !== null && count > max ? overTemplate : template)
+            .replace("{count}", String(count))
+            .replace("{max}", String(max))
+            .replace("{remaining}", String(max - count))
+            .replace("{over}", String(count - max));
     });
 }
 
@@ -386,8 +406,8 @@ export function attachCountedTextarea(root) {
     if (!counter) return () => {};
     const template = counter.getAttribute("data-counter-template") ?? "{count} / {max}";
     const max = counter.getAttribute("data-maximum") ?? "";
-    return attachCounter(counter, root.querySelector("textarea"), (count) =>
-        template.replace("{count}", String(count)).replace("{max}", max),
+    return attachCounter(counter, root.querySelector("textarea"), (value) =>
+        template.replace("{count}", String(value.length)).replace("{max}", max),
     );
 }
 

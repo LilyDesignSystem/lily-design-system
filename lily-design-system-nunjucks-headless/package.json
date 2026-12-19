@@ -38,7 +38,7 @@
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
-    "./components/": "./components/",
+    "./components/*": "./components/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -73,6 +73,7 @@
     "components/widget-keys.js",
     "components/macro-keys.js",
     "components/wheel-picker.js",
+    "components/text-length.js",
     "components/navigation-menu/overflow-navigation.js",
     "components/tab-bar/tab-bar.js",
     "components/contents-nav/spy.js",

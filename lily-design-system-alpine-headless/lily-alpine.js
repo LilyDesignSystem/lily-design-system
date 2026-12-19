@@ -23,6 +23,7 @@ import { attach as attachLightbox } from "./lightbox-dialog.js";
 import { attach as attachSortableList } from "./sortable-list.js";
 import { attach as attachPageFeedback } from "./page-feedback.js";
 import { truncateMiddle } from "./middle-truncation.js";
+import { textLength } from "./text-length.js";
 import { linkFieldMarkup } from "./field-control.js";
 
 // A form reset for a hidden form field the component renders (SwitchButton's and Combobox's, tasks.md P96-T45): a hidden
@@ -2098,9 +2099,9 @@ export default function lily(Alpine) {
     const counterText = function () {
         return this.max == null ? String(this.count) : `${this.count} / ${this.max}`;
     };
-    const announceCount = function () {
-        this.announced = this.counterText;
-        this.$watch("counterText", (next) => {
+    const announceCount = function (said) {
+        this.announced = this[said];
+        this.$watch(said, (next) => {
             clearTimeout(this._announceTimer);
             this._announceTimer = setTimeout(() => (this.announced = next), this.announceDelay);
         });
@@ -2130,32 +2131,61 @@ export default function lily(Alpine) {
         ":data-over-limit"() {
             return this.max != null && this.count > this.max ? "" : null;
         },
+        ":data-below-threshold"() {
+            return this.belowThreshold ? "" : null;
+        },
     };
 
-    Alpine.data("lilyCharacterCounter", (max = null, forId = "", announceDelay = 1000) => ({
-        count: 0,
-        max,
-        announceDelay,
-        announced: "",
-        get counterText() {
-            return counterText.call(this);
-        },
-        destroy() {
-            clearTimeout(this._announceTimer);
-        },
-        init() {
-            const field = forId && document.getElementById(forId);
-            if (field) this.count = field.value.length;
-            announceCount.call(this);
-            if (!field) return;
-            field.addEventListener("input", () => {
-                this.count = field.value.length;
-            });
-        },
-        counter: counterBind,
-        counterShown: counterShownBind,
-        counterStatus: counterStatusBind,
-    }));
+    // The fourth argument (tasks.md P85-T31): { threshold, unit, format }. Below `threshold` the status says nothing; `unit`
+    // is what one character is ("utf16", the default, counts as a native maxlength does; "grapheme" counts an emoji as
+    // one; "codepoint"); `format` is your words, given { count, max, remaining, over }.
+    Alpine.data(
+        "lilyCharacterCounter",
+        (
+            max = null,
+            forId = "",
+            announceDelay = 1000,
+            { threshold = 0, unit = "utf16", format } = {},
+        ) => ({
+            count: 0,
+            max,
+            announceDelay,
+            announced: "",
+            get belowThreshold() {
+                return this.count < threshold;
+            },
+            get counterText() {
+                if (!format) return counterText.call(this);
+                const measure = {
+                    count: this.count,
+                    over: this.max != null && this.count > this.max,
+                };
+                return format(
+                    this.max == null
+                        ? measure
+                        : { ...measure, max: this.max, remaining: this.max - this.count },
+                );
+            },
+            get statusText() {
+                return this.belowThreshold ? "" : this.counterText;
+            },
+            destroy() {
+                clearTimeout(this._announceTimer);
+            },
+            init() {
+                const field = forId && document.getElementById(forId);
+                if (field) this.count = textLength(field.value, { unit });
+                announceCount.call(this, "statusText");
+                if (!field) return;
+                field.addEventListener("input", () => {
+                    this.count = textLength(field.value, { unit });
+                });
+            },
+            counter: counterBind,
+            counterShown: counterShownBind,
+            counterStatus: counterStatusBind,
+        }),
+    );
 
     // A textarea with its own counter, linked by aria-describedby.
     Alpine.data("lilyCountedTextarea", (max = null, value = "", announceDelay = 1000) => ({
@@ -2170,7 +2200,7 @@ export default function lily(Alpine) {
             return counterText.call(this);
         },
         init() {
-            announceCount.call(this);
+            announceCount.call(this, "counterText");
         },
         destroy() {
             clearTimeout(this._announceTimer);
