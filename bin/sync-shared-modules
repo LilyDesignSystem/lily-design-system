@@ -189,6 +189,7 @@ EXTRA_TARGETS = {
     # A text area that grows with its text (tasks.md P87-T16).
     "auto-resize.ts": [
         "lily-design-system-svelte-headless/components/auto-resize.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/auto-resize.ts",
         "lily-design-system-react-headless/components/auto-resize.ts",
         "lily-design-system-react-next-examples/components/auto-resize.ts",
         "lily-design-system-vue-headless/components/auto-resize.ts",

@@ -31,6 +31,7 @@ example's copy directly.
 
 import filecmp
 import os
+import re
 import shutil
 import sys
 
@@ -113,6 +114,27 @@ def pairs():
             yield src, dst, ('from "./', 'from "../../components/')
 
 
+RELATIVE_IMPORT = re.compile(r"""(?:\bfrom|\bimport)\s*\(?\s*["'](\.{1,2}/[^"'?]+)""")
+
+
+def unresolved(files):
+    """Each relative import in the copies that names no file: a shared module the library has and the example lacks."""
+    missing = []
+    for path in files:
+        if not path.endswith((".ts", ".tsx", ".vue", ".svelte")) or not os.path.isfile(path):
+            continue
+        with open(path) as f:
+            # Examples in comments name files that are not there.
+            code = re.sub(r"^\s*(?://|\*).*$", "", re.sub(r"<!--.*?-->", "", f.read(), flags=re.S), flags=re.M)
+        for spec in sorted(set(RELATIVE_IMPORT.findall(code))):
+            at = os.path.normpath(os.path.join(os.path.dirname(path), spec))
+            stem = at[:-3] if at.endswith(".js") else at
+            tries = [at, *(stem + end for end in (".ts", ".tsx", ".js", "/index.ts", ".svelte.ts"))]
+            if not any(os.path.isfile(one) for one in tries):
+                missing.append(f"{os.path.relpath(path, TOP)} imports {spec}, which is not there")
+    return missing
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
     drift = []
@@ -133,6 +155,9 @@ def main() -> int:
             else:
                 with open(dst, "w") as f:
                     f.write(want)
+    missing = unresolved(sorted({dst for _, dst, _ in pairs()}))
+    for line in missing:
+        print(f"Error: {line}; add the example to its bin/sync-shared-modules targets", file=sys.stderr)
     if check:
         if drift:
             for path in drift[:20]:
@@ -142,10 +167,12 @@ def main() -> int:
             print(f"sync-example-components: FAILED ({len(drift)} drifting; run bin/sync-example-components)",
                   file=sys.stderr)
             return 1
-        print("sync-example-components: OK (example copies match their libraries)")
+        if missing:
+            return 1
+        print("sync-example-components: OK (example copies match their libraries, and their imports resolve)")
         return 0
     print(f"sync-example-components: {len(drift)} files copied")
-    return 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
