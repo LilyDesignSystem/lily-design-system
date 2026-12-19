@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import nunjucks from "nunjucks";
@@ -62,41 +62,17 @@ export default function (eleventyConfig) {
             "assets/js/share-picker.client.js",
         "../lily-design-system-nunjucks-date-time-picker/dist/index.js":
             "assets/js/date-time-picker.client.js",
-        // The keyboard behaviour of the catalog's macros, so a demo page has the same keys a consumer gets.
-        "../lily-design-system-nunjucks-headless/components/nest-nav/nest-nav.js":
-            "assets/js/headless/nest-nav/nest-nav.js",
-        "../lily-design-system-nunjucks-headless/components/nest-nav/nest-nav-controller.js":
-            "assets/js/headless/nest-nav/nest-nav-controller.js",
-        "../lily-design-system-nunjucks-headless/components/roving.js":
-            "assets/js/headless/roving.js",
-        "../lily-design-system-nunjucks-headless/components/tab-bar/tab-bar.js":
-            "assets/js/headless/tab-bar/tab-bar.js",
-        "../lily-design-system-nunjucks-headless/components/menu/menu.js":
-            "assets/js/headless/menu/menu.js",
-        "../lily-design-system-nunjucks-headless/components/menu/menu-keys.js":
-            "assets/js/headless/menu/menu-keys.js",
-        "../lily-design-system-nunjucks-headless/components/menu-bar/menu-bar.js":
-            "assets/js/headless/menu-bar/menu-bar.js",
-        "../lily-design-system-nunjucks-headless/components/tree-list/tree.js":
-            "assets/js/headless/tree-list/tree.js",
-        "../lily-design-system-nunjucks-headless/components/rail-nav/rail-nav.js":
-            "assets/js/headless/rail-nav/rail-nav.js",
-        "../lily-design-system-nunjucks-headless/components/combobox/combobox.js":
-            "assets/js/headless/combobox/combobox.js",
-        "../lily-design-system-nunjucks-headless/components/sortable-list/sortable-list.js":
-            "assets/js/headless/sortable-list/sortable-list.js",
-        "../lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js":
-            "assets/js/headless/tooltip/tooltip-trigger.js",
-        "../lily-design-system-nunjucks-headless/components/widget-init.js":
-            "assets/js/headless/widget-init.js",
-        "../lily-design-system-nunjucks-headless/components/widget-keys.js":
-            "assets/js/headless/widget-keys.js",
-        "../lily-design-system-nunjucks-headless/components/macro-keys.js":
-            "assets/js/headless/macro-keys.js",
-        "../lily-design-system-nunjucks-headless/components/wheel-picker.js":
-            "assets/js/headless/wheel-picker.js",
-        "../lily-design-system-nunjucks-headless/components/navigation-menu/overflow-navigation.js":
-            "assets/js/headless/navigation-menu/overflow-navigation.js",
+        // The keyboard behaviour of the catalog's macros, so a demo page has the same keys a consumer gets. Every script, not a
+        // list: one script imports another, and one missing import stops them all.
+        ...Object.fromEntries(
+            readdirSync(path.join(headlessRoot, "components"), { recursive: true })
+                .map((file) => file.split(path.sep).join("/"))
+                .filter((file) => file.endsWith(".js") && !file.endsWith(".test.js"))
+                .map((file) => [
+                    `../lily-design-system-nunjucks-headless/components/${file}`,
+                    `assets/js/headless/${file}`,
+                ]),
+        ),
     };
     // A passthrough copy skips a missing source without a word, which would
     // ship a site whose pickers silently never open. dist/index.js needs
