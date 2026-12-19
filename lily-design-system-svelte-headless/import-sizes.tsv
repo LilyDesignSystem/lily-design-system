@@ -23,7 +23,7 @@ Answer	714	440
 AreaChart	1090	579
 ArticleLayout	712	434
 AspectRatioContainer	776	455
-Autosuggest	4590	1739
+Autosuggest	4634	1743
 Avatar	664	421
 AvatarGroup	1031	576
 AvatarImage	624	405
@@ -90,7 +90,7 @@ ColorInput	896	499
 ColorRadioGroup	1515	829
 ColorRadioInput	989	530
 ColumnChart	1100	581
-Combobox	7411	2668
+Combobox	7455	2672
 Command	3583	1563
 Comment	717	441
 ComposedChart	1110	582
@@ -323,7 +323,7 @@ PhotoPack	678	428
 Pictogram	1684	753
 Picture	627	395
 PieChart	1085	577
-PinInputDiv	3420	1530
+PinInputDiv	3522	1549
 Place	687	425
 PopconfirmDialog	2434	1031
 Popover	1929	953
@@ -428,7 +428,7 @@ TableTD	768	451
 TableTH	826	475
 Tag	1333	631
 TagGroup	675	426
-TagInputDiv	3248	1455
+TagInputDiv	3306	1469
 TaskBar	3025	1439
 TaskBarButton	727	441
 TaskList	672	425

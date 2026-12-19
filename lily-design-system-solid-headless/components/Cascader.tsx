@@ -53,7 +53,11 @@ import { usePopoverState } from "./Popover";
 export interface CascaderProps {
     class?: string;
     /** aria-label for the combobox (required) */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Whether the panel is open */
     expanded?: boolean;
     /** Called when the keys or the trigger open or close it. */
@@ -79,6 +83,8 @@ export default function Cascader(props: CascaderProps) {
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "expanded",
         "onExpandedChange",
         "onSelect",
@@ -119,7 +125,9 @@ export default function Cascader(props: CascaderProps) {
                 role="combobox"
                 aria-haspopup="tree"
                 aria-expanded={attr(p.expanded)}
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 disabled={p.disabled}
                 onClick={p.onClick}
             >

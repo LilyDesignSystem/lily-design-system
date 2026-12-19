@@ -33,7 +33,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible group label applied to the fieldset via `aria-label`
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) -- accessible group label applied to the fieldset via `aria-label`
 - `startLabel`: string (required) -- accessible label for the start date input
 - `endLabel`: string (required) -- accessible label for the end date input
 - `start`: string (default: "") -- start date value in YYYY-MM-DD format; bindable

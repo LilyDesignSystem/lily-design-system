@@ -39,7 +39,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible label for the group via aria-label
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) -- accessible label for the group via aria-label
 - `length`: number (default: 4) -- number of digit inputs
 - `digitLabel`: (position: number, length: number) => string (optional) -- each input's accessible name; defaults to `label`
 - `value`: string (default: "") -- bindable combined string of all digits

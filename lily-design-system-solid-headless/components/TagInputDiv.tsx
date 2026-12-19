@@ -53,7 +53,7 @@ import { warnMissingName } from "./dev-warning";
 export interface TagInputDivProps {
     class?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
     /** Current input value. Bindable. */
     value?: string;
     /**
@@ -106,14 +106,15 @@ export default function TagInputDiv(props: TagInputDivProps) {
         <div
             class={`tag-input-div ${p.class}`}
             role="group"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             {p.children}
             <input
                 class="tag-input-div-field"
                 type="text"
-                aria-label={p.label}
+                aria-labelledby={p.label ? undefined : (p["aria-labelledby"] as string | undefined)}
+                aria-label={p.label || undefined}
                 value={p.value}
                 defaultValue={p.value}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}

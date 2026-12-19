@@ -10,7 +10,7 @@ type Unit = { value: string; label: string; min?: number; max?: number; step?: n
 const props = withDefaults(
     defineProps<{
         /** The group's name. */
-        label: string;
+        label?: string;
         /** The number input's label. */
         magnitudeLabel: string;
         /** The unit select's label; required when there is more than one unit. */
@@ -82,7 +82,7 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
         ref="root"
         class="quantity-input-div"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <label :for="`${baseId}-magnitude`">{{ magnitudeLabel }}</label>
         <input

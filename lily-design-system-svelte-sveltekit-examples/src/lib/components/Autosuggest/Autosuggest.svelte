@@ -219,6 +219,7 @@
         class="autosuggest-list"
         role="listbox"
         id={listId}
+        aria-labelledby={labelledBy}
         aria-label={label || undefined}
         hidden={!open}
         onmousedown={(event) => event.preventDefault()}

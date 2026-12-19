@@ -44,7 +44,11 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         maxLength: number;
         counterTemplate?: string;
         /** Milliseconds of quiet before the counter's status takes the new count. */
@@ -67,6 +71,8 @@ const props = withDefaults(
 warnMissingName(
     "TextAreaInputWithCharacterCounter",
     props.label,
+    props.inputId,
+    props.labelledBy,
     useAttrs()["aria-label"],
     useAttrs()["aria-labelledby"],
 );
@@ -97,7 +103,9 @@ onBeforeUnmount(() => clearTimeout(timer));
     <!-- TextAreaInputWithCharacterCounter.vue -->
     <div class="text-area-input-with-character-counter">
         <textarea
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             :aria-describedby="counterId"
             ref="field"
             v-model="modelValue"

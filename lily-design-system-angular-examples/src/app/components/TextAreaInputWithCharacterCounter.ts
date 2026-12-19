@@ -32,7 +32,7 @@ let nextId = 0;
     template: `<div class="text-area-input-with-character-counter {{ className() }}">
         <textarea
             [attr.aria-label]="label() || null"
-            [attr.aria-labelledby]="ariaLabelledby() || null"
+            [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             [attr.aria-describedby]="counterId"
             [attr.maxlength]="maxLength()"
             [attr.rows]="rows()"
@@ -53,6 +53,10 @@ export class TextAreaInputWithCharacterCounter implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     readonly maxLength = input.required<number>();
     readonly counterTemplate = input.required<string>();
     readonly value = model<string>("");
@@ -92,6 +96,8 @@ export class TextAreaInputWithCharacterCounter implements OnInit {
             "TextAreaInputWithCharacterCounter",
             this.label(),
             host.getAttribute("aria-label"),
+            this.inputId(),
+            this.labelledBy(),
             this.ariaLabelledby(),
         );
     }

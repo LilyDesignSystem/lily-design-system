@@ -31,7 +31,7 @@
 
 ## Props
 
-- `label`: string (required) (default: —) — The group's accessible name, on `aria-label`
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) (default: —) — The group's accessible name, on `aria-label`
 - `children`: slot (required) (default: —) — The labelled address fields
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`
 

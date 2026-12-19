@@ -210,7 +210,8 @@
             type="text"
             inputmode="numeric"
             maxlength="1"
-            aria-label={digitLabel ? digitLabel(index + 1, length) : label}
+            aria-labelledby={digitLabel || label ? undefined : restProps["aria-labelledby"]}
+            aria-label={digitLabel ? digitLabel(index + 1, length) : label || undefined}
             value={digits[index]}
             {disabled}
             oninput={(e) => handleInput(index, e)}

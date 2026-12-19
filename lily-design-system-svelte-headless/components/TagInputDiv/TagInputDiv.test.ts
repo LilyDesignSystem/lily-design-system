@@ -108,3 +108,12 @@ describe("TagInputDiv", () => {
         expect(field("T").value).toBe("B C");
     });
 });
+
+test("aria-labelledby names the group and the fields inside it (tasks.md P85-T24)", () => {
+    const { container } = render(Subject, { props: { "aria-labelledby": "heading" } });
+    for (const field of container.querySelectorAll("input")) {
+        expect(field.getAttribute("aria-labelledby")).toBe("heading");
+        expect(field.hasAttribute("aria-label")).toBe(false);
+    }
+    expect(container.querySelector("input")).not.toBeNull();
+});

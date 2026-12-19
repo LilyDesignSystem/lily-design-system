@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (REQUIRED) -- aria-label for the input</li>
+      <li><code>label</code>: string (optional when a <code>&lt;label for&gt;</code> (through <code>inputId</code>) or <code>labelledBy</code> names the control; tasks.md P85-T24) -- aria-label for the input</li>
       <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>mask</code>: string (REQUIRED) -- format mask string</li>
       <li><code>value</code>: string (default: "") -- input value</li>

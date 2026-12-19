@@ -29,7 +29,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name describing the picker purpose, applied via `aria-label`
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) -- accessible name describing the picker purpose, applied via `aria-label`
 - `children`: slot (required) -- the calendar grid content including date cells and navigation controls
 
 ## Acceptance Criteria

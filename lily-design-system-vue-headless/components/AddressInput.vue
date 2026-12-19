@@ -36,7 +36,7 @@ import { warnMissingName } from "./dev-warning";
 //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
 
 const props = defineProps<{
-    label: string;
+    label?: string;
 }>();
 
 warnMissingName(
@@ -52,7 +52,7 @@ warnMissingName(
     <div
         class="address-input"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <slot />
     </div>

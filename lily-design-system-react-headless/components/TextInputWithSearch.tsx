@@ -48,7 +48,7 @@ import { warnMissingName } from "./dev-warning";
 export interface TextInputWithSearchProps {
     className?: string;
     /** Accessible name for the search region */
-    label: string;
+    label?: string;
     /** Accessible name for the text input */
     inputLabel: string;
     /** Accessible label and text for the search button */
@@ -102,7 +102,7 @@ export default function TextInputWithSearch({
         <div
             className={`text-input-with-search ${className}`}
             role="search"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             <input

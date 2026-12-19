@@ -61,7 +61,7 @@ import { warnMissingName } from "./dev-warning";
 const props = withDefaults(
     defineProps<{
         /** Accessible label for the group of inputs */
-        label: string;
+        label?: string;
         /** Number of digit inputs to render */
         length?: number;
         /**
@@ -184,7 +184,7 @@ watchEffect(() => {
         ref="root"
         class="pin-input-div"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <input
             v-for="index in Array.from({ length: props.length }, (_, i) => i)"
@@ -197,7 +197,10 @@ watchEffect(() => {
             type="text"
             inputmode="numeric"
             maxlength="1"
-            :aria-label="digitLabel ? digitLabel(index + 1, length) : label"
+            :aria-labelledby="
+                digitLabel || label ? undefined : ($attrs['aria-labelledby'] as string | undefined)
+            "
+            :aria-label="digitLabel ? digitLabel(index + 1, length) : label || undefined"
             :value="digits[index]"
             :disabled="disabled"
             @input="(e: any) => handleInput(index, e)"

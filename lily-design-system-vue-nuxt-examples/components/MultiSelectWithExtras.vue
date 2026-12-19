@@ -18,7 +18,11 @@ import { warnMissingName } from "./dev-warning";
 const props = withDefaults(
     defineProps<{
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Number of visible rows. */
         size?: number;
         /** Whether required. */
@@ -36,6 +40,8 @@ const props = withDefaults(
 warnMissingName(
     "MultiSelectWithExtras",
     props.label,
+    props.inputId,
+    props.labelledBy,
     useAttrs()["aria-label"],
     useAttrs()["aria-labelledby"],
 );
@@ -51,7 +57,9 @@ useFormReset(modelValue, field);
         <slot name="before" />
         <select
             multiple
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             :size="size"
             ref="field"
             v-model="modelValue"

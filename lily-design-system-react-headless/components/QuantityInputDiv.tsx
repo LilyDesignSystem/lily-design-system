@@ -16,7 +16,7 @@ export interface QuantityUnit {
 export interface QuantityInputDivProps {
     className?: string;
     /** The group's name. */
-    label: string;
+    label?: string;
     /** The number input's label. */
     magnitudeLabel: string;
     /** The unit select's label; required when there is more than one unit. */
@@ -97,7 +97,7 @@ export default function QuantityInputDiv({
             ref={root}
             className={`quantity-input-div ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             <label htmlFor={`${baseId}-magnitude`}>{magnitudeLabel}</label>

@@ -51,10 +51,13 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-calendar-range-picker",
     standalone: true,
-    template: `<div class="calendar-range-picker {{ className() }}" role="group" [attr.aria-label]="label() || null"><ng-content /></div>`,
+    template: `<div class="calendar-range-picker {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CalendarRangePicker {
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     readonly className = input<string>("");
 }

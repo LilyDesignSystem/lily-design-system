@@ -100,7 +100,7 @@
     <p>Project a <code>role="tree"</code> into the panel. A single choice closes it; a multiple one (<code>multiple</code>) stays open and toggles <code>aria-selected</code>. From <code>shared/widget-keys.ts</code>, held to the <code>tree-popup</code> contract. An item's value is its <code>data-value</code>, else its own text; the choice reports its value, path and every selected value.</p>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (REQUIRED)</li>
+      <li><code>label</code>: string (optional when a <code>&lt;label for&gt;</code> (through <code>inputId</code>) or <code>labelledBy</code> names the control; tasks.md P85-T24)</li>
       <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>expanded</code>: boolean (default: false)</li>
       <li><code>disabled</code>: boolean (default: false)</li>

@@ -47,13 +47,17 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nextTick, ref, useAttrs } from "vue";
+import { nextTick, ref, useAttrs, useId } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
         /** Accessible label for the editable control. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Whether editing is disabled. */
         disabled?: boolean;
     }>(),
@@ -62,7 +66,16 @@ const props = withDefaults(
     },
 );
 
-warnMissingName("Editable", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
+// The button's name starts with its own value; the visible label labelledBy points to is added to it.
+const buttonId = `editable-${useId()}`;
+warnMissingName(
+    "Editable",
+    props.label,
+    props.inputId,
+    props.labelledBy,
+    useAttrs()["aria-label"],
+    useAttrs()["aria-labelledby"],
+);
 
 const modelValue = defineModel<string>({ default: "" });
 
@@ -116,7 +129,9 @@ function onkeydown(event: KeyboardEvent) {
             ref="input"
             class="editable-input"
             type="text"
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             v-model="draft"
             @keydown="onkeydown"
         />
@@ -125,7 +140,9 @@ function onkeydown(event: KeyboardEvent) {
             ref="button"
             class="editable-button"
             type="button"
-            :aria-label="modelValue ? `${modelValue}, ${label}` : label"
+            :id="modelValue || labelledBy ? buttonId : (inputId ?? buttonId)"
+            :aria-labelledby="labelledBy ? `${buttonId} ${labelledBy}` : undefined"
+            :aria-label="label ? (modelValue ? `${modelValue}, ${label}` : label) : undefined"
             :disabled="disabled"
             @click="startEditing"
         >

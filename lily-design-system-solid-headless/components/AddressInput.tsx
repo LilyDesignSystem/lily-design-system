@@ -37,7 +37,7 @@ import { warnMissingName } from "./dev-warning";
 
 export interface AddressInputProps {
     class?: string;
-    label: string;
+    label?: string;
     children: JSX.Element;
     [key: string]: unknown;
 }
@@ -50,7 +50,7 @@ export default function AddressInput(props: AddressInputProps) {
         <div
             class={`address-input ${p.class}`}
             role="group"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             {p.children}

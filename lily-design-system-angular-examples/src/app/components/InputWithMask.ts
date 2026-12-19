@@ -17,17 +17,24 @@ import { provideFormValue } from "./form-value";
         <input
             class="input-with-mask-control"
             type="text"
-            [attr.aria-label]="label() || null"
+            [attr.aria-label]="label() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             [value]="value()"
             [attr.placeholder]="placeholder() || null"
             [disabled]="disabled()"
             (input)="value.set($any($event.target).value)"
         />
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputWithMask {
-    readonly label = input.required<string>();
+    readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     readonly mask = input.required<string>();
     readonly value = model<string>("");
     readonly placeholder = input<string>("");

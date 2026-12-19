@@ -37,7 +37,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the search region via `aria-label`
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) -- accessible name for the search region via `aria-label`
 - `inputLabel`: string (required) -- accessible name for the text input via `aria-label`
 - `searchLabel`: string (required) -- accessible label and text for the search button
 - `value`: string (default: "") -- bindable text input value

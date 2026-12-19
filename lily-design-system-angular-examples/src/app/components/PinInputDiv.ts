@@ -34,7 +34,7 @@ import { provideFormValue } from "./form-value";
         type="text"
         inputmode="numeric"
         maxlength="1"
-        [attr.aria-label]="digitName(i)"
+        [attr.aria-labelledby]="digitName(i) ? null : ariaLabelledby() || null" [attr.aria-label]="digitName(i) || null"
         [value]="digits()[i] ?? ''"
         [disabled]="disabled()"
         (input)="onInput(i, $event)"

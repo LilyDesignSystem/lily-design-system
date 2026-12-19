@@ -95,7 +95,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible group label applied to the fieldset via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible group label applied to the fieldset via <code>aria-label</code></li>
       <li><code>startLabel</code>: string (required) -- accessible label for the start date input</li>
       <li><code>endLabel</code>: string (required) -- accessible label for the end date input</li>
       <li><code>start</code>: string (default: "") -- start date value in YYYY-MM-DD format; bindable</li>

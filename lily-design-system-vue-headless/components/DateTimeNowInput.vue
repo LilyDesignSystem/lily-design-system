@@ -60,7 +60,7 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        label?: string;
         dateLabel: string;
         timeLabel: string;
         nowLabel: string;
@@ -104,7 +104,7 @@ function handleNow() {
     <div
         class="date-time-now-input"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <input
             type="date"

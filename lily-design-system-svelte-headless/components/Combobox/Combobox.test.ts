@@ -220,3 +220,12 @@ describe("Combobox", () => {
         });
     });
 });
+
+test("labelledBy names the suggestion list as it names the field (tasks.md P85-T24)", () => {
+    const { container } = render(Subject, {
+        props: { labelledBy: "heading", children: optionsSnippet() },
+    });
+    const list = container.querySelector('[role="listbox"]')!;
+    expect(list.getAttribute("aria-labelledby")).toBe("heading");
+    expect(list.hasAttribute("aria-label")).toBe(false);
+});

@@ -34,7 +34,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the text-area-input via `aria-label`
+- `label`: string (optional when a `<label for>` (through `inputId`) or `labelledBy` names the control; tasks.md P85-T24) -- accessible name for the text-area-input via `aria-label`
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `value`: string (default: "") -- bindable text-area-input value
 - `maxLength`: number (required) -- maximum number of characters allowed

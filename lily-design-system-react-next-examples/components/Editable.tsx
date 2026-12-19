@@ -46,7 +46,7 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useId, useEffect, useRef, useState } from "react";
 import { warnMissingName } from "./dev-warning";
 
 export interface EditableProps {
@@ -54,7 +54,11 @@ export interface EditableProps {
     /** Current text value. Bindable. */
     value?: string;
     /** Accessible label for the editable control. */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Whether the component is in edit mode. Bindable. */
     editing?: boolean;
     /** Whether editing is disabled. */
@@ -70,13 +74,24 @@ export default function Editable({
     className = "",
     value = "",
     label,
+    inputId,
+    labelledBy,
     editing: editingProp = false,
     disabled = false,
     onValueChange,
     onEditingChange,
     ...restProps
 }: EditableProps) {
-    warnMissingName("Editable", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    // The button's name starts with its own value; the visible label labelledBy points to is added to it.
+    const buttonId = `editable-${useId()}`;
+    warnMissingName(
+        "Editable",
+        label,
+        inputId,
+        labelledBy,
+        restProps["aria-label"],
+        restProps["aria-labelledby"],
+    );
     const [internalEditing, setInternalEditing] = useState(editingProp);
     const [internalValue, setInternalValue] = useState(value);
     const [draft, setDraft] = useState(value);
@@ -143,7 +158,9 @@ export default function Editable({
                     ref={inputRef}
                     className="editable-input"
                     type="text"
-                    aria-label={label}
+                    id={inputId}
+                    aria-labelledby={labelledBy}
+                    aria-label={label || undefined}
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={handleKeyDown}
@@ -153,7 +170,11 @@ export default function Editable({
                     ref={buttonRef}
                     className="editable-button"
                     type="button"
-                    aria-label={currentValue ? `${currentValue}, ${label}` : label}
+                    id={currentValue || labelledBy ? buttonId : (inputId ?? buttonId)}
+                    aria-labelledby={labelledBy ? `${buttonId} ${labelledBy}` : undefined}
+                    aria-label={
+                        label ? (currentValue ? `${currentValue}, ${label}` : label) : undefined
+                    }
                     disabled={disabled}
                     onClick={startEditing}
                 >

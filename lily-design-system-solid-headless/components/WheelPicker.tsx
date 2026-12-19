@@ -57,7 +57,9 @@ export type { WheelOption, WheelOrientation };
 export interface WheelPickerProps {
     class?: string;
     /** Accessible name. */
-    label: string;
+    label?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** The choices. */
     options: WheelOption[];
     /** The selected option's value. */
@@ -95,6 +97,7 @@ export default function WheelPicker(props: WheelPickerProps) {
         p,
         "class",
         "label",
+        "labelledBy",
         "options",
         "value",
         "onChange",
@@ -105,7 +108,7 @@ export default function WheelPicker(props: WheelPickerProps) {
         "name",
         "form",
     );
-    warnMissingName("WheelPicker", p.label, p["aria-label"], p["aria-labelledby"]);
+    warnMissingName("WheelPicker", p.label, p.labelledBy, p["aria-label"], p["aria-labelledby"]);
     const uid = createUniqueId();
     const list: { current: HTMLDivElement | null } = { current: null };
     const typeahead: { current: WheelTypeahead } = { current: { prefix: "", at: 0 } };
@@ -238,7 +241,8 @@ export default function WheelPicker(props: WheelPickerProps) {
                 ref={(el) => (list.current = el)}
                 class="wheel-picker-list"
                 role="listbox"
-                aria-label={p.label}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 aria-orientation={attr(p.orientation)}
                 aria-disabled={attr(p.disabled ? "true" : undefined)}
                 aria-activedescendant={

@@ -39,7 +39,7 @@ Project a `role="tree"` into the panel. A single choice closes it; a multiple on
 
 ## Props
 
-- `label`: string (REQUIRED) -- aria-label
+- `label`: string (optional when a `<label for>` (through `inputId`) or `labelledBy` names the control; tasks.md P85-T24) -- aria-label
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `expanded`: boolean (default: false)
 - `disabled`: boolean (default: false)

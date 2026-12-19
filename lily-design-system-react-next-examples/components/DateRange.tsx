@@ -56,7 +56,7 @@ import { warnMissingName } from "./dev-warning";
 export interface DateRangeProps {
     className?: string;
     /** Accessible group label. */
-    label: string;
+    label?: string;
     /** Start date label. */
     startLabel: string;
     /** End date label. */
@@ -87,7 +87,7 @@ export default function DateRange({
     return (
         <fieldset
             className={`date-range ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             <input

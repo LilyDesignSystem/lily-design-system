@@ -46,7 +46,7 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface CalendarRangePickerProps {
     class?: string;
-    label: string;
+    label?: string;
     children: JSX.Element;
     [key: string]: unknown;
 }
@@ -58,7 +58,7 @@ export default function CalendarRangePicker(props: CalendarRangePickerProps) {
         <div
             class={`calendar-range-picker ${p.class}`}
             role="group"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             {p.children}

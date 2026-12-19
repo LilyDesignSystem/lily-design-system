@@ -42,7 +42,11 @@ import { usePopoverState } from "./Popover";
 export interface MentionsInputProps {
     className?: string;
     /** aria-label for the input (required) */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Input value */
     value?: string;
     /** Character that opens the suggestions panel */
@@ -69,6 +73,8 @@ export interface MentionsInputProps {
 export default function MentionsInput({
     className = "",
     label,
+    inputId,
+    labelledBy,
     value = "",
     triggerChar = "@",
     expanded = false,
@@ -108,7 +114,9 @@ export default function MentionsInput({
                 className="mentions-input-control"
                 type="text"
                 role="combobox"
-                aria-label={label}
+                id={inputId}
+                aria-labelledby={labelledBy}
+                aria-label={label || undefined}
                 aria-haspopup="listbox"
                 aria-controls={suggestionsId}
                 aria-expanded={expanded}

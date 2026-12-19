@@ -78,7 +78,9 @@ import { warnMissingName } from "./dev-warning";
 const props = withDefaults(
     defineProps<{
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** The id of the inner input, for a <label for> such as Field's. */
         inputId?: string;
         /** Form field name: a hidden input sends the chosen option's value, not the words in the field (tasks.md P96-T45). */
@@ -111,7 +113,14 @@ const props = withDefaults(
     },
 );
 
-warnMissingName("Combobox", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
+warnMissingName(
+    "Combobox",
+    props.label,
+    props.inputId,
+    props.labelledBy,
+    useAttrs()["aria-label"],
+    useAttrs()["aria-labelledby"],
+);
 
 const emit = defineEmits<{ select: [value: string] }>();
 
@@ -189,6 +198,7 @@ watch(open, (isOpen) => {
             type="text"
             role="combobox"
             :id="inputId"
+            :aria-labelledby="labelledBy"
             :aria-label="label || undefined"
             :aria-describedby="describedBy || undefined"
             :aria-invalid="invalid || undefined"
@@ -212,7 +222,8 @@ watch(open, (isOpen) => {
             popover="manual"
             role="listbox"
             :id="listboxId"
-            :aria-label="label"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
         >
             <slot />
         </div>

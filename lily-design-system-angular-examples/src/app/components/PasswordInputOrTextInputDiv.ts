@@ -25,7 +25,7 @@ import { provideFormValue } from "./form-value";
         <input
             [type]="visible() ? 'text' : 'password'"
             [attr.aria-label]="label() || null"
-            [attr.aria-labelledby]="ariaLabelledby() || null"
+            [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             [value]="value()"
             [required]="required()"
             [disabled]="disabled()"
@@ -53,6 +53,10 @@ export class PasswordInputOrTextInputDiv implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     readonly toggleLabel = input.required<string>();
     readonly value = model<string>("");
     readonly showToggle = input<boolean>(true);
@@ -72,6 +76,8 @@ export class PasswordInputOrTextInputDiv implements OnInit {
             "PasswordInputOrTextInputDiv",
             this.label(),
             host.getAttribute("aria-label"),
+            this.inputId(),
+            this.labelledBy(),
             this.ariaLabelledby(),
         );
     }

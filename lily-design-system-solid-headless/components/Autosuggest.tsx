@@ -59,7 +59,11 @@ export interface AutosuggestSuggestion {
 export interface AutosuggestProps {
     class?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** The input's text; controlled when given. */
     value?: string;
     /** The starting text when uncontrolled. */
@@ -90,6 +94,8 @@ export default function Autosuggest(props: AutosuggestProps) {
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "value",
         "defaultValue",
         "suggestions",
@@ -98,7 +104,14 @@ export default function Autosuggest(props: AutosuggestProps) {
         "placeholder",
         "name",
     );
-    warnMissingName("Autosuggest", p.label, p["aria-label"], p["aria-labelledby"]);
+    warnMissingName(
+        "Autosuggest",
+        p.label,
+        p.inputId,
+        p.labelledBy,
+        p["aria-label"],
+        p["aria-labelledby"],
+    );
     const uid = createUniqueId();
     const listId = () => `autosuggest-list-${uid}`;
     const optionId = (index: number) => `autosuggest-option-${uid}-${index}`;
@@ -203,7 +216,9 @@ export default function Autosuggest(props: AutosuggestProps) {
                 type="text"
                 role="combobox"
                 autocomplete="off"
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 aria-autocomplete="list"
                 aria-expanded={attr(open())}
                 aria-controls={listId()}
@@ -220,7 +235,8 @@ export default function Autosuggest(props: AutosuggestProps) {
                 class="autosuggest-list"
                 role="listbox"
                 id={listId()}
-                aria-label={p.label}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 hidden={!open()}
                 onMouseDown={(event) => event.preventDefault()}
             >

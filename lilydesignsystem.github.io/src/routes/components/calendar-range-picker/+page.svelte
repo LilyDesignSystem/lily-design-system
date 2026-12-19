@@ -92,7 +92,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name describing the picker purpose, applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible name describing the picker purpose, applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- the calendar grid content including date cells and navigation controls</li>
     </ul>
 </section>

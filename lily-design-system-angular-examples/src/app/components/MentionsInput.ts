@@ -36,7 +36,7 @@ let nextId = 0;
             class="mentions-input-control"
             type="text"
             role="combobox"
-            [attr.aria-label]="label()"
+            [attr.aria-label]="label() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             aria-haspopup="listbox"
             [attr.aria-controls]="suggestionsId"
             [attr.aria-expanded]="expanded() ? 'true' : 'false'"
@@ -50,6 +50,7 @@ let nextId = 0;
             <ng-content />
         </div>
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MentionsInput {
@@ -74,7 +75,13 @@ export class MentionsInput {
         if (el) syncPopover(el, this.expanded());
     });
     /** Accessible name of the input (required). */
-    readonly label = input.required<string>();
+    readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     /** The text (two-way). */
     readonly value = model<string>("");
     /** The character that opens the suggestions, published as data-trigger-char. */

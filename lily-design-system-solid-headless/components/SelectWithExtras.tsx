@@ -70,7 +70,11 @@ import { useFormReset } from "./form-reset";
 export interface SelectWithExtrasProps {
     class?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -97,6 +101,8 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "value",
         "required",
         "disabled",
@@ -105,7 +111,14 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
         "onChange",
         "children",
     );
-    warnMissingName("SelectWithExtras", p.label, p["aria-label"], p["aria-labelledby"]);
+    warnMissingName(
+        "SelectWithExtras",
+        p.label,
+        p.inputId,
+        p.labelledBy,
+        p["aria-label"],
+        p["aria-labelledby"],
+    );
     // A form reset puts a select back to its options' selected attributes, which Solid never writes (it sets the
     // value property), so the reset would show another option than the one bound. Put the bound value back.
     let selectEl: HTMLSelectElement | undefined;
@@ -123,7 +136,9 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
             {p.before && p.before}
             <select
                 ref={(el) => (selectEl = el)}
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 value={p.value}
                 onChange={(e) => p.onChange?.(e.currentTarget.value)}
                 required={p.required}

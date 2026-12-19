@@ -1,4 +1,5 @@
 import {
+    computed,
     afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
@@ -32,7 +33,7 @@ let nextId = 0;
       class="editable-input"
       type="text"
       [attr.aria-label]="label() || null"
-      [attr.aria-labelledby]="ariaLabelledby() || null"
+      [attr.id]="inputId() || null" [attr.aria-labelledby]="namedBy() || null"
       [value]="draft()"
       (input)="draft.set($any($event.target).value)"
       (keydown)="onInputKeydown($event)"
@@ -42,9 +43,9 @@ let nextId = 0;
       #view
       class="editable-button"
       type="button"
-      [id]="viewId"
+      [id]="value() || namedBy() ? viewId : inputId() || viewId"
       [attr.aria-label]="value() && label() ? value() + ', ' + label() : label() || null"
-      [attr.aria-labelledby]="ariaLabelledby() ? viewId + ' ' + ariaLabelledby() : null"
+      [attr.aria-labelledby]="namedBy() ? viewId + ' ' + namedBy() : null"
       [disabled]="disabled()"
       (click)="startEditing()"
     >{{ value() }}</button>
@@ -59,6 +60,10 @@ export class Editable implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     /** The committed value. Two-way bindable. */
     readonly value = model<string>("");
     /** Whether the text field is showing. Two-way bindable. */
@@ -66,6 +71,7 @@ export class Editable implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
+    protected readonly namedBy = computed(() => this.labelledBy() || this.ariaLabelledby());
     /** With aria-labelledby, the button's name is its own value, then the visible text. */
     protected readonly viewId = `editable-${++nextId}`;
     protected readonly draft = signal("");
@@ -110,6 +116,8 @@ export class Editable implements OnInit {
             "Editable",
             this.label(),
             host.getAttribute("aria-label"),
+            this.inputId(),
+            this.labelledBy(),
             this.ariaLabelledby(),
         );
     }

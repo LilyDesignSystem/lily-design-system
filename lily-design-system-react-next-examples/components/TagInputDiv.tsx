@@ -54,7 +54,7 @@ import { offerTags, tagsIn } from "./tag-entry";
 export interface TagInputDivProps {
     className?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
     /** Current input value. Bindable. */
     value?: string;
     /**
@@ -144,7 +144,7 @@ export default function TagInputDiv({
         <div
             className={`tag-input-div ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             {children}
@@ -152,6 +152,9 @@ export default function TagInputDiv({
                 ref={field}
                 className="tag-input-div-field"
                 type="text"
+                aria-labelledby={
+                    label ? undefined : (restProps["aria-labelledby"] as string | undefined)
+                }
                 aria-label={label || undefined}
                 disabled={disabled}
                 placeholder={placeholder}

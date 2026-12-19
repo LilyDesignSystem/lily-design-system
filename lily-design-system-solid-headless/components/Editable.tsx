@@ -46,7 +46,7 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { omit, createEffect, createSignal, untrack, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 
@@ -55,7 +55,11 @@ export interface EditableProps {
     /** Current text value. Bindable. */
     value?: string;
     /** Accessible label for the editable control. */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Whether the component is in edit mode. Bindable. */
     editing?: boolean;
     /** Whether editing is disabled. */
@@ -77,12 +81,23 @@ export default function Editable(props: EditableProps) {
         "class",
         "value",
         "label",
+        "inputId",
+        "labelledBy",
         "editing",
         "disabled",
         "onValueChange",
         "onEditingChange",
     );
-    warnMissingName("Editable", p.label, p["aria-label"], p["aria-labelledby"]);
+    // The button's name starts with its own value; the visible label labelledBy points to is added to it.
+    const buttonId = `editable-${createUniqueId()}`;
+    warnMissingName(
+        "Editable",
+        p.label,
+        p.inputId,
+        p.labelledBy,
+        p["aria-label"],
+        p["aria-labelledby"],
+    );
     const [internalEditing, setInternalEditing] = createSignal(untrack(() => p.editing));
     const [internalValue, setInternalValue] = createSignal(untrack(() => p.value));
     const [draft, setDraft] = createSignal(untrack(() => p.value));
@@ -153,7 +168,9 @@ export default function Editable(props: EditableProps) {
                     ref={(el) => (inputRef.current = el)}
                     class="editable-input"
                     type="text"
-                    aria-label={p.label}
+                    id={p.inputId}
+                    aria-labelledby={p.labelledBy}
+                    aria-label={p.label || undefined}
                     value={draft()}
                     defaultValue={draft()}
                     onInput={(e) => setDraft(e.currentTarget.value)}
@@ -164,7 +181,15 @@ export default function Editable(props: EditableProps) {
                     ref={(el) => (buttonRef.current = el)}
                     class="editable-button"
                     type="button"
-                    aria-label={currentValue() ? `${currentValue()}, ${p.label}` : p.label}
+                    id={currentValue() || p.labelledBy ? buttonId : (p.inputId ?? buttonId)}
+                    aria-labelledby={p.labelledBy ? `${buttonId} ${p.labelledBy}` : undefined}
+                    aria-label={
+                        p.label
+                            ? currentValue()
+                                ? `${currentValue()}, ${p.label}`
+                                : p.label
+                            : undefined
+                    }
                     disabled={p.disabled}
                     onClick={startEditing}
                 >

@@ -60,7 +60,7 @@ import { warnMissingName } from "./dev-warning";
 
 export interface DateTimeNowInputProps {
     class?: string;
-    label: string;
+    label?: string;
     /** Accessible name of the date input (required; dateTimeNowInputLabels(pack) gives it). */
     dateLabel: string;
     /** Accessible name of the time input (required). */
@@ -119,7 +119,7 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
         <div
             class={`date-time-now-input ${p.class}`}
             role="group"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             <input

@@ -50,7 +50,9 @@ import {
 const props = withDefaults(
     defineProps<{
         /** Accessible name. */
-        label: string;
+        label?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** The choices. */
         options: WheelOption[];
         /** Arrow keys wrap at the ends. */
@@ -79,6 +81,7 @@ const props = withDefaults(
 warnMissingName(
     "WheelPicker",
     props.label,
+    props.labelledBy,
     useAttrs()["aria-label"],
     useAttrs()["aria-labelledby"],
 );
@@ -187,7 +190,8 @@ onBeforeUnmount(() => {
             ref="list"
             class="wheel-picker-list"
             role="listbox"
-            :aria-label="label"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             :aria-orientation="orientation"
             :aria-disabled="disabled ? 'true' : undefined"
             :aria-activedescendant="

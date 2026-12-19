@@ -49,7 +49,7 @@ import React from "react";
 
 export interface CalendarRangePickerProps {
     className?: string;
-    label: string;
+    label?: string;
     children: React.ReactNode;
     [key: string]: unknown;
 }
@@ -64,7 +64,7 @@ export default function CalendarRangePicker({
         <div
             className={`calendar-range-picker ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             {children}

@@ -54,7 +54,7 @@ import { warnMissingName } from "./dev-warning";
 
 const props = defineProps<{
     /** Accessible group label. */
-    label: string;
+    label?: string;
     /** Start date label. */
     startLabel: string;
     /** End date label. */
@@ -76,7 +76,7 @@ useFormReset(end, endField);
     <!-- DateRange.vue -->
     <fieldset
         class="date-range"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <input
             class="date-input"

@@ -43,7 +43,7 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        label?: string;
         inputLabel: string;
         searchLabel: string;
         placeholder?: string;
@@ -89,7 +89,7 @@ function handleKeydown(e: KeyboardEvent) {
     <div
         class="text-input-with-search"
         role="search"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <input
             type="text"

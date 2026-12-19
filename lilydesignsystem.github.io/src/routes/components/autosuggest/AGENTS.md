@@ -42,7 +42,7 @@
 
 ## Props
 
-- `label`: string (required) (default: —) — Accessible name for the input
+- `label`: string (optional when a `<label for>` (through `inputId`) or `labelledBy` names the control; tasks.md P85-T24) (default: —) — Accessible name for the input
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `value`: string (default: "") — Bindable input value
 - `suggestions`: array of `{ value: string; label: string }` (default: []) — Current suggestions to show

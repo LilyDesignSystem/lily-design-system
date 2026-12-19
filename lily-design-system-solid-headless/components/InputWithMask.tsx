@@ -47,7 +47,11 @@ import { attr } from "./attr";
 export interface InputWithMaskProps {
     class?: string;
     /** aria-label for the input (required for accessibility) */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Format mask, e.g. "(___) ___-____" */
     mask: string;
     /** Input value */
@@ -67,6 +71,8 @@ export default function InputWithMask(props: InputWithMaskProps) {
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "mask",
         "value",
         "placeholder",
@@ -88,7 +94,9 @@ export default function InputWithMask(props: InputWithMaskProps) {
             <input
                 class="input-with-mask-control"
                 type="text"
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 value={p.value}
                 defaultValue={p.value}
                 placeholder={p.placeholder}

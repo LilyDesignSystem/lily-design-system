@@ -30,7 +30,7 @@
 
 ## Props
 
-- `label`: string (required) — the group's name ("Weight")
+- `label`: string (optional when `aria-labelledby` names the group; tasks.md P85-T24) — the group's name ("Weight")
 - `magnitudeLabel`: string (required) — the number input's label ("Amount")
 - `unitLabel`: string (required when there is more than one unit) — the unit select's label ("Unit")
 - `units`: { value, label, min?, max?, step? }[] (required) — the units offered, in the consumer's words; the first is the default

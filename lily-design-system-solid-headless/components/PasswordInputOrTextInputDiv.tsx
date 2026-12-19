@@ -58,7 +58,11 @@ import { warnMissingName } from "./dev-warning";
 
 export interface PasswordInputOrTextInputDivProps {
     class?: string;
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     value?: string;
     showToggle?: boolean;
     toggleLabel: string;
@@ -84,6 +88,8 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "value",
         "showToggle",
         "toggleLabel",
@@ -91,7 +97,14 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         "disabled",
         "onChange",
     );
-    warnMissingName("PasswordInputOrTextInputDiv", p.label, p["aria-label"], p["aria-labelledby"]);
+    warnMissingName(
+        "PasswordInputOrTextInputDiv",
+        p.label,
+        p.inputId,
+        p.labelledBy,
+        p["aria-label"],
+        p["aria-labelledby"],
+    );
     const [visible, setVisible] = createSignal(false);
 
     return (
@@ -101,7 +114,9 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         >
             <input
                 type={visible() ? "text" : "password"}
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 value={p.value}
                 defaultValue={p.value}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}

@@ -76,7 +76,9 @@ import { attachCombobox, setActiveOption } from "./combobox-keys";
 export interface ComboboxProps {
     class?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** The id of the inner input, for a <label for> such as Field's (its inputId). */
     inputId?: string;
     /** The chosen option's value (data-value, else its text); "" while nothing is chosen. Typing clears it. */
@@ -129,6 +131,7 @@ export default function Combobox(props: ComboboxProps) {
         p,
         "class",
         "label",
+        "labelledBy",
         "inputId",
         "selected",
         "onSelectedChange",
@@ -147,7 +150,14 @@ export default function Combobox(props: ComboboxProps) {
         "statusDelay",
         "children",
     );
-    warnMissingName("Combobox", p.label, p["aria-label"], p["aria-labelledby"]);
+    warnMissingName(
+        "Combobox",
+        p.label,
+        p.inputId,
+        p.labelledBy,
+        p["aria-label"],
+        p["aria-labelledby"],
+    );
     const listboxId = `combobox-listbox-${createUniqueId()}`;
     const listboxRef: { current: HTMLDivElement | null } = { current: null };
     usePopoverState(listboxRef, () => p.open);
@@ -239,6 +249,7 @@ export default function Combobox(props: ComboboxProps) {
                 type="text"
                 role="combobox"
                 id={p.inputId}
+                aria-labelledby={p.labelledBy}
                 aria-label={p.label || undefined}
                 aria-describedby={p.describedBy || undefined}
                 aria-invalid={attr(p.invalid || undefined)}
@@ -266,7 +277,8 @@ export default function Combobox(props: ComboboxProps) {
                 role="listbox"
                 popover="manual"
                 id={listboxId}
-                aria-label={p.label}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
             >
                 {p.children}
             </div>

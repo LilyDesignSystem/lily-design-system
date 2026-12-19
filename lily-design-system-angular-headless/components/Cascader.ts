@@ -26,11 +26,12 @@ import { attachTreePopup, type TreeSelection } from "./widget-keys";
         class="cascader {{ className() }}"
         [attr.data-multiple]="multiple() ? 'true' : null"
     >
-        <button class="cascader-trigger" type="button" role="combobox" aria-haspopup="tree" [attr.aria-expanded]="expanded() ? 'true' : 'false'" [attr.aria-label]="label()" [disabled]="disabled()" (click)="triggerClick.emit($event)">
+        <button class="cascader-trigger" type="button" role="combobox" aria-haspopup="tree" [attr.aria-expanded]="expanded() ? 'true' : 'false'" [attr.aria-label]="label() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [disabled]="disabled()" (click)="triggerClick.emit($event)">
             {{ value() || placeholder() }}
         </button>
         <div #panel popover="manual" class="cascader-panel"><ng-content /></div>
     </div>`,
+    host: { "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Cascader {
@@ -44,6 +45,12 @@ export class Cascader {
     });
 
     readonly label = input<string>("");
+    /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
+    readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    readonly inputId = input<string | undefined>();
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    readonly labelledBy = input<string | undefined>();
     /** Whether the panel is open. Two-way bindable. */
     readonly expanded = model<boolean>(false);
     readonly disabled = input<boolean>(false);

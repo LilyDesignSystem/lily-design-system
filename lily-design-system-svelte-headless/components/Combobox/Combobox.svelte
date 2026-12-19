@@ -266,6 +266,7 @@
         popover="manual"
         use:popoverState={open}
         id={listboxId}
+        aria-labelledby={labelledBy}
         aria-label={label || undefined}
     >
         {@render children?.()}

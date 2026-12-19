@@ -49,7 +49,11 @@ import { warnMissingName } from "./dev-warning";
 export interface TextAreaInputWithCharacterCounterProps {
     class?: string;
     /** Accessible name for the text-area-input */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Current text-area-input value */
     value?: string;
     /** Maximum number of characters allowed */
@@ -89,6 +93,8 @@ export default function TextAreaInputWithCharacterCounter(
         p,
         "class",
         "label",
+        "inputId",
+        "labelledBy",
         "value",
         "maxLength",
         "counterTemplate",
@@ -102,6 +108,8 @@ export default function TextAreaInputWithCharacterCounter(
     warnMissingName(
         "TextAreaInputWithCharacterCounter",
         p.label,
+        p.inputId,
+        p.labelledBy,
         p["aria-label"],
         p["aria-labelledby"],
     );
@@ -128,7 +136,9 @@ export default function TextAreaInputWithCharacterCounter(
             {...restProps}
         >
             <textarea
-                aria-label={p.label}
+                id={p.inputId}
+                aria-labelledby={p.labelledBy}
+                aria-label={p.label || undefined}
                 aria-describedby={counterId}
                 value={p.value}
                 defaultValue={p.value}

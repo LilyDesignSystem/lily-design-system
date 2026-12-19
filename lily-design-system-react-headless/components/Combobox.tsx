@@ -68,7 +68,9 @@ import { attachCombobox, setActiveOption } from "./combobox-keys";
 export interface ComboboxProps {
     className?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** The id of the inner input, for a <label for> such as Field's (its inputId). */
     inputId?: string;
     /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
@@ -109,6 +111,7 @@ export interface ComboboxProps {
 export default function Combobox({
     className = "",
     label,
+    labelledBy,
     inputId,
     describedBy,
     invalid = false,
@@ -128,7 +131,14 @@ export default function Combobox({
     children,
     ...restProps
 }: ComboboxProps) {
-    warnMissingName("Combobox", label, restProps["aria-label"], restProps["aria-labelledby"]);
+    warnMissingName(
+        "Combobox",
+        label,
+        inputId,
+        labelledBy,
+        restProps["aria-label"],
+        restProps["aria-labelledby"],
+    );
     const listboxId = `combobox-listbox-${useId()}`;
     const listboxRef = React.useRef<HTMLDivElement>(null);
     usePopoverState(listboxRef, open);
@@ -246,6 +256,7 @@ export default function Combobox({
                 type="text"
                 role="combobox"
                 id={inputId}
+                aria-labelledby={labelledBy}
                 aria-label={label || undefined}
                 aria-describedby={describedBy || undefined}
                 aria-invalid={invalid || undefined}
@@ -273,7 +284,8 @@ export default function Combobox({
                 role="listbox"
                 popover="manual"
                 id={listboxId}
-                aria-label={label}
+                aria-labelledby={labelledBy}
+                aria-label={label || undefined}
             >
                 {children}
             </div>

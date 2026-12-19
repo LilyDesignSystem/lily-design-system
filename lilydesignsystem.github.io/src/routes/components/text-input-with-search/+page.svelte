@@ -96,7 +96,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the search region via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible name for the search region via <code>aria-label</code></li>
       <li><code>inputLabel</code>: string (required) -- accessible name for the text input via <code>aria-label</code></li>
       <li><code>searchLabel</code>: string (required) -- accessible label and text for the search button</li>
       <li><code>value</code>: string (default: "") -- bindable text input value</li>

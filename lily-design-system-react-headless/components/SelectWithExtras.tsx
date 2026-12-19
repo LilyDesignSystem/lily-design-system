@@ -67,7 +67,11 @@ import { warnMissingName } from "./dev-warning";
 export interface SelectWithExtrasProps {
     className?: string;
     /** Accessible label. */
-    label: string;
+    label?: string;
+    /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+    inputId?: string;
+    /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+    labelledBy?: string;
     /** Selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -88,6 +92,8 @@ export interface SelectWithExtrasProps {
 export default function SelectWithExtras({
     className = "",
     label,
+    inputId,
+    labelledBy,
     value = "",
     required = false,
     disabled = false,
@@ -100,6 +106,8 @@ export default function SelectWithExtras({
     warnMissingName(
         "SelectWithExtras",
         label,
+        inputId,
+        labelledBy,
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
@@ -110,7 +118,9 @@ export default function SelectWithExtras({
         >
             {before && before}
             <select
-                aria-label={label}
+                id={inputId}
+                aria-labelledby={labelledBy}
+                aria-label={label || undefined}
                 value={value}
                 onChange={(e) => onChange?.(e.target.value)}
                 required={required}

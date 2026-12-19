@@ -55,7 +55,7 @@ import { warnMissingName } from "./dev-warning";
 export interface PinInputDivProps {
     className?: string;
     /** Accessible label for the group of inputs */
-    label: string;
+    label?: string;
     /** Number of digit inputs to render */
     length?: number;
     /**
@@ -179,7 +179,7 @@ export default function PinInputDiv({
             ref={rootRef}
             className={`pin-input-div ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             {Array.from({ length }, (_, index) => (
@@ -191,7 +191,12 @@ export default function PinInputDiv({
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
-                    aria-label={digitLabel ? digitLabel(index + 1, length) : label}
+                    aria-labelledby={
+                        digitLabel || label
+                            ? undefined
+                            : (restProps["aria-labelledby"] as string | undefined)
+                    }
+                    aria-label={digitLabel ? digitLabel(index + 1, length) : label || undefined}
                     value={digits[index]}
                     disabled={disabled}
                     onInput={(e) => handleInput(index, e)}

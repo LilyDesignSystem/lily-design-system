@@ -55,7 +55,7 @@ import { warnMissingName } from "./dev-warning";
 const props = withDefaults(
     defineProps<{
         /** Accessible label. */
-        label: string;
+        label?: string;
         /** Whether disabled. */
         disabled?: boolean;
         /** The field's placeholder. */
@@ -109,13 +109,14 @@ function onkeydown(event: KeyboardEvent) {
     <div
         class="tag-input-div"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <slot />
         <input
             class="tag-input-div-field"
             type="text"
-            :aria-label="label"
+            :aria-labelledby="label ? undefined : ($attrs['aria-labelledby'] as string | undefined)"
+            :aria-label="label || undefined"
             ref="field"
             v-model="modelValue"
             @keydown="onkeydown"

@@ -35,7 +35,7 @@ import { warnMissingName } from "./dev-warning";
 
 export interface AddressInputProps {
     className?: string;
-    label: string;
+    label?: string;
     children: React.ReactNode;
     [key: string]: unknown;
 }
@@ -51,7 +51,7 @@ export default function AddressInput({
         <div
             className={`address-input ${className}`}
             role="group"
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             {children}

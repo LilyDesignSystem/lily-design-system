@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) — the group's name ("Weight")</li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) — the group's name ("Weight")</li>
       <li><code>magnitudeLabel</code>: string (required) — the number input's label ("Amount")</li>
       <li><code>unitLabel</code>: string (required when there is more than one unit) — the unit select's label ("Unit")</li>
       <li><code>units</code>: &#123; value, label, min?, max?, step? &#125;[] (required) — the units offered, in the consumer's words; the first is the default</li>

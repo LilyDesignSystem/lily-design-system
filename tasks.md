@@ -4324,8 +4324,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       the wrapper); components/visible-names-composites.test.ts, 11 more tests, bite-checked.
       The 37 inputs in React, Vue, Solid and Angular done 2026-12-18 (`visible-names-inputs` tests in each). They found that
       Angular's Select, MultiSelect, TextAreaInput and ThemeSelect left `id` on the host, so a `<label for>` named nothing;
-      fixed. The nine groups in those four the same day (`visible-names-groups` tests). Still to do: the composites in those
-      four, then Web Components, Blazor, HTML, Nunjucks and Alpine.js.
+      fixed. The nine groups in those four the same day (`visible-names-groups` tests). The eleven composites, the
+      eight groups of several controls and WheelPicker in those four 2026-12-19 (`visible-names-composites` tests, 46 in
+      each); in Svelte too, suggestion lists and the fields inside TagInputDiv and PinInputDiv now take the visible name.
+      Still to do: Web Components, Blazor, HTML, Nunjucks and Alpine.js.
 - [ ] P85-T37 Angular: `aria-labelledby` on a component stays on its host element, where it names nothing, because Angular
       passes no attributes to the element inside; the missing-name warning counted it as a name, so nobody was told. Found
       2026-12-19. Fixed in the 40 single inputs and the nine fieldset groups: an input aliased `aria-labelledby`, put on the

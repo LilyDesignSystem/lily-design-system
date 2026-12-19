@@ -40,7 +40,11 @@ import { useFormResetToProp } from "./form-reset";
 const props = withDefaults(
     defineProps<{
         /** Accessible label (REQUIRED). */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Format mask string (REQUIRED). */
         mask: string;
         /** Input value. */
@@ -79,7 +83,9 @@ defineEmits<{
         <input
             class="input-with-mask-control"
             type="text"
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             ref="field"
             :value="value"
             :placeholder="placeholder"

@@ -33,7 +33,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible label for the select element, applied via `aria-label`
+- `label`: string (optional when a `<label for>` (through `inputId`) or `labelledBy` names the control; tasks.md P85-T24) -- accessible label for the select element, applied via `aria-label`
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `value`: string (default: `""`) -- the currently selected value; two-way bindable via `value`
 - `required`: boolean (default: `false`) -- whether the select is required for form validation

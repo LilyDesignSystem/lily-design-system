@@ -98,7 +98,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible label for the group via aria-label</li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible label for the group via aria-label</li>
       <li><code>length</code>: number (default: 4) -- number of digit inputs</li>
       <li><code>digitLabel</code>: (position: number, length: number) =&gt; string (optional) -- each input's accessible name; defaults to <code>label</code></li>
       <li><code>value</code>: string (default: "") -- bindable combined string of all digits</li>

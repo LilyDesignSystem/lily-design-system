@@ -40,7 +40,7 @@ Filtering is the consumer's, from the query it is told. From `shared/widget-keys
 
 ## Props
 
-- `label`: string (REQUIRED)
+- `label`: string (optional when a `<label for>` (through `inputId`) or `labelledBy` names the control; tasks.md P85-T24)
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `value`: string (default: "")
 - `triggerChar`: string (default: "@")

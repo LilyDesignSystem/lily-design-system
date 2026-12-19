@@ -163,6 +163,7 @@
     <input
         class="tag-input-div-field"
         type="text"
+        aria-labelledby={label ? undefined : restProps["aria-labelledby"]}
         aria-label={label || undefined}
         bind:value
         {disabled}

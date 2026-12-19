@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) (default: —) — The group's accessible name, on <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when <code>aria-labelledby</code> names the group; tasks.md P85-T24) (default: —) — The group's accessible name, on <code>aria-label</code></li>
       <li><code>children</code>: slot (required) (default: —) — The labelled address fields</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
     </ul>

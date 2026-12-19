@@ -44,7 +44,11 @@ import { computed } from "vue";
 const props = withDefaults(
     defineProps<{
         /** Accessible label (REQUIRED). */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** Whether the panel is open. */
         expanded?: boolean;
         /** Whether disabled. */
@@ -98,7 +102,9 @@ onBeforeUnmount(() => detach?.());
             role="combobox"
             aria-haspopup="tree"
             :aria-expanded="expanded"
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             :disabled="disabled"
             @click="$emit('click', $event)"
         >

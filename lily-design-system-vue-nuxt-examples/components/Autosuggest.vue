@@ -52,7 +52,11 @@ import { warnMissingName } from "./dev-warning";
 const props = withDefaults(
     defineProps<{
         /** Accessible label. */
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
+        labelledBy?: string;
         /** The options to show. */
         suggestions?: { value: string; label: string }[];
         /** Placeholder text. */
@@ -70,6 +74,8 @@ const props = withDefaults(
 warnMissingName(
     "Autosuggest",
     props.label,
+    props.inputId,
+    props.labelledBy,
     useAttrs()["aria-label"],
     useAttrs()["aria-labelledby"],
 );
@@ -170,7 +176,9 @@ function onblur() {
             type="text"
             role="combobox"
             autocomplete="off"
-            :aria-label="label"
+            :id="inputId"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             aria-autocomplete="list"
             :aria-expanded="open"
             :aria-controls="listId"
@@ -186,7 +194,8 @@ function onblur() {
             :id="listId"
             class="autosuggest-list"
             role="listbox"
-            :aria-label="label"
+            :aria-labelledby="labelledBy"
+            :aria-label="label || undefined"
             :hidden="!open"
             @mousedown.prevent
         >

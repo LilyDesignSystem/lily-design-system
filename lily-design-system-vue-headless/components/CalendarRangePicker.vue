@@ -47,7 +47,7 @@
 //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
 defineProps<{
-    label: string;
+    label?: string;
 }>();
 </script>
 
@@ -56,7 +56,7 @@ defineProps<{
     <div
         class="calendar-range-picker"
         role="group"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <slot />
     </div>
