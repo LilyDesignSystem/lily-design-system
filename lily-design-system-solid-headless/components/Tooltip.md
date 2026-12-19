@@ -7,6 +7,8 @@ A headless tooltip that displays brief, contextual information when made visible
 - `class` — string, optional. CSS class name.
 - `label` — string, required. The tooltip text content.
 - `visible` — boolean, default false. Controls visibility; consumer manages via trigger events.
+- `triggerId` — string, default undefined. Id of the trigger: the tooltip then shows on its hover and keyboard focus, and Escape dismisses it.
+- `trigger` — HTMLElement, default undefined. The trigger element itself, for one with no id, in a portal or a shadow root; it wins over `triggerId`.
 - `id` — string, default undefined. Optional id for aria-describedby linking to trigger element.
 - `...restProps` — additional HTML attributes spread onto the tooltip `<div>`.
 

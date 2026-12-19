@@ -54,6 +54,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { selectText } from "../select-text";
     import type { Snippet } from "svelte";
 
     let {
@@ -104,20 +105,6 @@
     // A pending reset is the only thing this button keeps; it goes when the button does.
     $effect(() => () => clearTimeout(timer));
 
-    // Select the fallback's text, so a copy the browser refused can be made by hand.
-    function selectFallback(element: HTMLElement) {
-        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
-            element.focus();
-            element.select();
-            return;
-        }
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        const selection = window.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-    }
-
     async function handleClick() {
         clearTimeout(timer);
         copied = false;
@@ -131,7 +118,7 @@
                 copied = false;
             }, duration);
         } catch (err) {
-            if (fallback) selectFallback(fallback);
+            if (fallback) selectText(fallback);
             onerror?.(err);
         }
     }

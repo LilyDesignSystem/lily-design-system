@@ -6,10 +6,9 @@ Tooltips are used to clarify the function or meaning of an element without clutt
 
 ## Implementation Notes
 
-- Renders a `<div>` with `role="tooltip"` when visible, removed from the DOM when hidden
-- Conditionally rendered, so the tooltip is fully removed from the DOM when not shown
+- Renders a `<div role="tooltip" popover="manual">`, always in the DOM and hidden when not shown
 - Supports controlled component usage for the `visible` prop
-- The consumer is responsible for managing visibility (e.g., on hover/focus of a trigger element)
+- With `triggerId` or `trigger` the component manages visibility; without them the consumer does (e.g., on hover/focus of a trigger element)
 - The `id` prop enables linking the tooltip to its trigger element via `aria-describedby`
 - Spreads `restProps` onto the div element for consumer extensibility
 
@@ -17,6 +16,8 @@ Tooltips are used to clarify the function or meaning of an element without clutt
 
 - `label`: string (required) -- the tooltip text content
 - `visible`: boolean (default: false) -- controlled boolean indicating whether the tooltip is shown
+- `triggerId`: string (default: undefined) -- id of the trigger: the tooltip then shows on its hover and keyboard focus, and Escape dismisses it
+- `trigger`: HTMLElement (default: undefined) -- the trigger element itself, for one with no id, in a portal or a shadow root; it wins over `triggerId`
 - `id`: string (default: undefined) -- optional id for linking to a trigger element via `aria-describedby`
 - `...restProps`: unknown -- additional attributes spread onto the tooltip div
 

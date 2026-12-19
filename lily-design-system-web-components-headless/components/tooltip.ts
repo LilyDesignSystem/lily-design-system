@@ -40,8 +40,22 @@ export class Tooltip extends HTMLElement {
 
     #tooltip: HTMLDivElement | null = null;
     #controller: TooltipTriggerController | undefined;
-    #attached: string | null = null;
+    #attached: HTMLElement | string | null = null;
+    #trigger: HTMLElement | null = null;
     #triggered = false;
+
+    /**
+     * The trigger element itself, instead of its id: for a trigger with no id, in a portal or a shadow root. It wins over
+     * `trigger-id`; set null to let it go (tasks.md P85-T10).
+     */
+    get trigger(): HTMLElement | null {
+        return this.#trigger;
+    }
+
+    set trigger(element: HTMLElement | null) {
+        this.#trigger = element;
+        this.#attach();
+    }
 
     connectedCallback(): void {
         if (!this.#tooltip) {
@@ -66,12 +80,13 @@ export class Tooltip extends HTMLElement {
 
     #attach(): void {
         const id = this.getAttribute("trigger-id");
-        if (!this.#tooltip || !this.isConnected || id === this.#attached) return;
+        const wanted = this.#trigger ?? id;
+        if (!this.#tooltip || !this.isConnected || wanted === this.#attached) return;
         this.#controller?.destroy();
         this.#controller = undefined;
         this.#triggered = false;
-        this.#attached = id;
-        const trigger = id ? document.getElementById(id) : null;
+        this.#attached = wanted;
+        const trigger = this.#trigger ?? (id ? document.getElementById(id) : null);
         if (trigger) {
             this.#controller = tooltipTrigger(trigger, this.#tooltip, {
                 onChange: (next) => {
@@ -102,9 +117,10 @@ export class Tooltip extends HTMLElement {
             tooltip.id = id;
             this.removeAttribute("id");
         }
-        const shown = this.hasAttribute("trigger-id")
-            ? this.#triggered
-            : this.hasAttribute("visible");
+        const shown =
+            this.#trigger || this.hasAttribute("trigger-id")
+                ? this.#triggered
+                : this.hasAttribute("visible");
         syncManualPopover(tooltip, shown);
     }
 }

@@ -48,7 +48,7 @@
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
 import React, { useEffect, useRef } from "react";
-import { attachSplitter } from "./widget-keys";
+import { attachSplitter, splitterPosition } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface SplitterProps {
@@ -65,6 +65,11 @@ export interface SplitterProps {
     max?: number;
     /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
     step?: number;
+    /**
+     * Pixels per unit. With it a drag is relative to where it was pressed, so pressing does not jump; with 1 the value is in
+     * CSS pixels. Without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9).
+     */
+    unitSize?: number;
     /** Called with each new position. */
     onChange?: (value: number) => void;
     /**
@@ -83,6 +88,7 @@ export default function Splitter({
     min = 0,
     max = 100,
     step = 1,
+    unitSize = undefined,
     onChange = undefined,
     onCommit = undefined,
     ...restProps
@@ -97,10 +103,20 @@ export default function Splitter({
         () =>
             attachSplitter(separator.current!, {
                 step,
+                unitSize,
                 onChange: (next) => latest.current?.(next),
                 onCommit: (next) => latestCommit.current?.(next),
             }),
-        [step],
+        [step, unitSize],
+    );
+    // A value set from outside moves the position too.
+    useEffect(
+        () =>
+            separator.current!.style.setProperty(
+                "--splitter-position",
+                splitterPosition(value, unitSize),
+            ),
+        [value, unitSize],
     );
 
     return (

@@ -47,10 +47,10 @@
 //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
-import { omit, onSettled, untrack } from "solid-js";
+import { createEffect, omit, onSettled, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { attachSplitter } from "./widget-keys";
+import { attachSplitter, splitterPosition } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface SplitterProps {
@@ -67,6 +67,11 @@ export interface SplitterProps {
     max?: number;
     /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
     step?: number;
+    /**
+     * Pixels per unit. With it a drag is relative to where it was pressed, so pressing does not jump; with 1 the value is in
+     * CSS pixels. Without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9).
+     */
+    unitSize?: number;
     /** Called with each new position. */
     onChange?: (value: number) => void;
     /**
@@ -98,6 +103,7 @@ export default function Splitter(props: SplitterProps) {
         "min",
         "max",
         "step",
+        "unitSize",
         "onChange",
         "onCommit",
     );
@@ -113,10 +119,17 @@ export default function Splitter(props: SplitterProps) {
         untrack(() =>
             attachSplitter(separator.current!, {
                 step: p.step,
+                unitSize: p.unitSize,
                 onChange: (next) => latest.current?.(next),
                 onCommit: (next) => p.onCommit?.(next),
             }),
         ),
+    );
+
+    // A value set from outside moves the position too.
+    createEffect(
+        () => splitterPosition(p.value, p.unitSize),
+        (position) => separator.current!.style.setProperty("--splitter-position", position),
     );
 
     return (

@@ -10,8 +10,7 @@ Use Splitter between two adjacent panels to provide a visual and interactive han
 - Sets `tabindex="0"` to make the separator keyboard-focusable
 - Includes `aria-orientation` to indicate whether the split is horizontal or vertical
 - Includes `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` for communicating the current split position as a percentage (default: 50, min: 0, max: 100)
-- Consumer should update `aria-valuenow` dynamically as the user drags the splitter
-- Consumer is responsible for implementing keyboard handlers (arrow keys to adjust position) and pointer/drag handlers
+- The component handles the arrow keys, Home, End, Enter and a pointer drag, and sets `--splitter-position` for your CSS
 - Spreads `restProps` onto the div for consumer customization
 - Uses TypeScript typed props
 
@@ -19,6 +18,8 @@ Use Splitter between two adjacent panels to provide a visual and interactive han
 
 - `label`: string (required) -- accessible label for the splitter, applied via `aria-label`
 - `orientation`: `"horizontal" | "vertical"` (default: `"vertical"`) -- the orientation of the split direction
+- `step`: number (default: 1) -- how far one arrow press moves it; Shift moves ten
+- `unitSize`: number (default: undefined) -- pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels; without it the value is a percentage of the parent
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
 ## Usage

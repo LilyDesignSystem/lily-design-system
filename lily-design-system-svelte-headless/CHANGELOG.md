@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** a `Tooltip` showing when its `trigger` is taken away hides, instead of staying on the page (tasks.md P85-T10).
 - **Fixed:** a `TextAreaInput` with `autoResize` keeps `rows` as its smallest height and its own width in every browser; CSS `field-sizing: content`, used before, ignored both. A `content-box` field is no longer taller than its text by its padding (tasks.md P87-T16).
 - **Fixed (accessibility):** `labelledBy` also names the suggestion list of `Autosuggest` and `Combobox`, and `aria-labelledby` on `TagInputDiv` or `PinInputDiv` also names the fields inside. They had no name when no `label` was given (WCAG 4.1.2; tasks.md P85-T24).
 - **Fixed (accessibility):** `Editable` named by `labelledBy` or `inputId`, without `label`, called its button "Ward 4, undefined". The button is now named by its value, then the visible label `labelledBy` points to (WCAG 4.1.2; tasks.md P85-T24).

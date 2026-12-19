@@ -98,7 +98,11 @@
         const controller = tooltipTrigger(target, node, {
             onChange: (next) => (visible = next),
         });
-        return () => controller.destroy();
+        return () => {
+            controller.destroy();
+            // A trigger removed while it is hovered or focused sends no leaving event.
+            visible = false;
+        };
     });
 </script>
 

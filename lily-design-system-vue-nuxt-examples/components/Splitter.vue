@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
-import { attachSplitter } from "./widget-keys";
+import { onBeforeUnmount, onMounted, ref, useAttrs, watch } from "vue";
+import { attachSplitter, splitterPosition } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 // Splitter component
 //
@@ -63,12 +63,18 @@ const props = withDefaults(
         max?: number;
         /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
         step?: number;
+        /**
+         * Pixels per unit. With it a drag is relative to where it was pressed, so pressing does not jump; with 1 the value is in
+         * CSS pixels. Without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9).
+         */
+        unitSize?: number;
     }>(),
     {
         orientation: "vertical",
         min: 0,
         max: 100,
         step: 1,
+        unitSize: undefined,
     },
 );
 
@@ -85,6 +91,7 @@ let detach: (() => void) | undefined;
 onMounted(() => {
     detach = attachSplitter(separator.value!, {
         step: props.step,
+        unitSize: props.unitSize,
         onChange(next) {
             value.value = next;
         },
@@ -92,6 +99,16 @@ onMounted(() => {
     });
 });
 onBeforeUnmount(() => detach?.());
+// A value set from outside moves the position too.
+watch(
+    value,
+    (now) =>
+        separator.value?.style.setProperty(
+            "--splitter-position",
+            splitterPosition(now, props.unitSize),
+        ),
+    { flush: "post" },
+);
 
 warnMissingName("Splitter", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
 </script>

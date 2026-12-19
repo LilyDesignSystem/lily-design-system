@@ -7,6 +7,8 @@ in the canonical repo root for the cross-framework documentation.
 
 Angular inputs do not reach the inner element, so name the anchor in CSS on the class hook: `.tooltip { position-anchor: --feature; }`.
 
+With `triggerId`, the tooltip shows on that element's hover and keyboard focus, and Escape dismisses it. `[trigger]` takes the element itself, such as a template variable (`#save` on the button, `[trigger]="save"` here), and wins over `triggerId`.
+
 ## Selector
 
 ```html

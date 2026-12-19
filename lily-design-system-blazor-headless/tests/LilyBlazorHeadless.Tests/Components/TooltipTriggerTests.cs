@@ -45,4 +45,17 @@ public class TooltipTriggerTests : TestContext
 
         Assert.Empty(module.Invocations);
     }
+
+    [Fact]
+    public void A_trigger_element_wins_over_the_id()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var module = JSInterop.SetupModule(Tooltip.ModulePath);
+        module.SetupModule("attach", _ => true);
+        var button = new Microsoft.AspNetCore.Components.ElementReference("button");
+
+        RenderComponent<Tooltip>(p => p.Add(c => c.Label, "Save").Add(c => c.TriggerId, "save").Add(c => c.Trigger, () => button));
+
+        Assert.Equal(button, Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[1]);
+    }
 }

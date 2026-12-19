@@ -2083,7 +2083,8 @@
       "description": "A button that copies text to the clipboard.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/select-text-utils"
       ],
       "categories": [
         "buttons"
@@ -10025,6 +10026,20 @@
           "path": "lily-design-system-react-headless/components/Select.tsx",
           "type": "registry:component",
           "target": "@components/lily/Select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-text-utils",
+      "type": "registry:lib",
+      "title": "select-text.ts",
+      "description": "Shared helper module select-text.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/select-text.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/select-text.ts"
         }
       ]
     },

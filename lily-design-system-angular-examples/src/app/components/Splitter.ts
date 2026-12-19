@@ -1,4 +1,5 @@
 import {
+    afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
     DestroyRef,
@@ -9,7 +10,7 @@ import {
     model,
     output,
 } from "@angular/core";
-import { attachSplitter } from "./widget-keys";
+import { attachSplitter, splitterPosition } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -48,16 +49,30 @@ export class Splitter implements OnInit {
     /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
     readonly step = input<number>(1);
     /**
+     * Pixels per unit. With it a drag is relative to where it was pressed, so pressing does not jump; with 1 the value is in
+     * CSS pixels. Without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9).
+     */
+    readonly unitSize = input<number | undefined>(undefined);
+    /**
      * The settled position: once per key press that moves it, once at the end of a pointer drag (pointerup,
      * pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
      */
     readonly commit = output<number>();
+
+    // A value set from outside moves the position too.
+    private readonly syncPosition = afterRenderEffect(() => {
+        const position = splitterPosition(this.value(), this.unitSize());
+        this.keysHost.nativeElement
+            .querySelector(".splitter")
+            .style.setProperty("--splitter-position", position);
+    });
 
     ngAfterViewInit(): void {
         const separator = this.keysHost.nativeElement.querySelector(".splitter");
         this.keysDestroy.onDestroy(
             attachSplitter(separator, {
                 step: this.step(),
+                unitSize: this.unitSize(),
                 onChange: (next) => this.value.set(next),
                 onCommit: (next) => this.commit.emit(next),
             }),

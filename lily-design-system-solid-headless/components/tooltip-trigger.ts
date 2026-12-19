@@ -50,12 +50,16 @@ function showElement(tooltip: HTMLElement, visible: boolean, announce = true): v
     }
 }
 
-/** Wire a tooltip in plain markup to the element with id `triggerId`. `dispose()` is for Blazor, `destroy()` for the rest. */
+/**
+ * Wire a tooltip in plain markup to its trigger: an id, or the element itself (Blazor's Trigger, tasks.md P85-T10).
+ * `dispose()` is for Blazor, `destroy()` for the rest.
+ */
 export function attach(
     tooltip: HTMLElement,
-    triggerId: string,
+    triggerId: string | HTMLElement,
 ): { destroy(): void; dispose(): void } {
-    const trigger = tooltip.ownerDocument.getElementById(triggerId);
+    const trigger =
+        typeof triggerId === "string" ? tooltip.ownerDocument.getElementById(triggerId) : triggerId;
     if (!trigger) {
         console.warn(`[Lily] tooltip: nothing has the id "${triggerId}", so it never shows.`);
         return { destroy() {}, dispose() {} };

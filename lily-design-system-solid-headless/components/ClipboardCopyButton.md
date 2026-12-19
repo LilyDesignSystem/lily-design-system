@@ -5,7 +5,10 @@ A headless button that copies specified text to the system clipboard using the C
 ## Props
 
 - `class` — string, optional. CSS class name.
-- `text` — string, required. The text to copy to the clipboard.
+- `text` — string, required unless `copy` is given. The text to copy to the clipboard.
+- `copy` — () => string | Promise\<string>, default undefined. Returns the text at click time; wins over `text`.
+- `fallback` — HTMLElement, default undefined. Its text is selected for a manual copy when the copy fails.
+- `duration` — number, default 2000. Milliseconds `data-copied` stays "true".
 - `label` — string, required. Accessible label for the copy button via aria-label.
 - `onSuccess` — () => void, default undefined. Callback invoked after a successful copy.
 - `onError` — (error: unknown) => void, default undefined. Callback invoked if the copy fails.

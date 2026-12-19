@@ -24,3 +24,24 @@ describe("lily-tooltip with trigger-id", () => {
         expect(panel.hidden).toBe(true);
     });
 });
+
+describe("Tooltip with the trigger element itself (tasks.md P85-T10)", () => {
+    test("shows on its keyboard focus, and hides when the trigger is taken away", async () => {
+        const button = document.body.appendChild(document.createElement("button"));
+        document.body.insertAdjacentHTML("beforeend", '<lily-tooltip label="Save"></lily-tooltip>');
+        const host = document.querySelector<Tooltip>("lily-tooltip")!;
+        host.trigger = button;
+        expect(host.trigger).toBe(button);
+        await Promise.resolve();
+        expect(document.querySelector<HTMLElement>(".tooltip")!.hidden).toBe(true);
+        // jsdom forgets keyboard focus after the test above; the shared tests cover :focus-visible itself.
+        button.matches = () => true;
+        button.focus();
+        await Promise.resolve();
+        expect(document.querySelector<HTMLElement>(".tooltip")!.hidden).toBe(false);
+        host.trigger = null;
+        await Promise.resolve();
+        expect(document.querySelector<HTMLElement>(".tooltip")!.hidden).toBe(true);
+        button.remove();
+    });
+});

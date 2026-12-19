@@ -19,6 +19,8 @@ From the Storybook story, `components/splitter.stories.ts`.
 
 - `label` — REQUIRED. Accessible name, via aria-label.
 - `orientation` — "horizontal" | "vertical", default "vertical".
+- `step` — how far one arrow press moves it, default 1; Shift moves ten.
+- `unit-size` — pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels.
 
 ## References
 

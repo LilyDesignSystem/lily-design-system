@@ -2,13 +2,16 @@
 //
 // A headless button that copies specified text to the system clipboard
 // using the Clipboard API. It tracks a `copied` state that automatically
-// resets after 2 seconds and exposes it via a `data-copied` attribute for
+// resets after `duration` (2 seconds) and exposes it via a `data-copied` attribute for
 // CSS-based feedback. Commonly used for copy-to-clipboard buttons on code
 // snippets, URLs, or shareable content.
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   text — string, required. The text to copy to the clipboard.
+//   text — string, required unless copy is given. The text to copy to the clipboard.
+//   copy — () => string | Promise<string>, default undefined. Returns the text at click time; wins over text.
+//   fallback — HTMLElement, default undefined. Its text is selected when the copy fails.
+//   duration — number, default 2000. Milliseconds data-copied stays "true".
 //   label — string, required. Accessible label for the copy button via aria-label.
 //   onSuccess — () => void, default undefined. Callback invoked after a successful copy.
 //   onError — (error: unknown) => void, default undefined. Callback invoked if the copy fails.
@@ -39,19 +42,26 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - The copied state auto-resets after 2 seconds via setTimeout
+//   - The copied state auto-resets after `duration` (2 seconds) via setTimeout
 //   - Consumer can use [data-copied="true"] CSS selector for feedback styling
 //
 // References:
 //   - Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { warnMissingName } from "./dev-warning";
+import { selectText } from "./select-text";
 
 export interface ClipboardCopyButtonProps {
     className?: string;
-    /** The text to copy to clipboard */
-    text: string;
+    /** The text to copy to the clipboard; required unless `copy` is given */
+    text?: string;
+    /** Returns the text to copy at click time, after any work it needs (wins over `text`; tasks.md P85-T9) */
+    copy?: () => string | Promise<string>;
+    /** An element whose text is selected for a manual copy when the copy fails */
+    fallback?: HTMLElement | null;
+    /** Milliseconds `data-copied` stays "true" after a copy (default 2000) */
+    duration?: number;
     /** Accessible label for the copy button */
     label: string;
     /** Callback on successful copy */
@@ -65,7 +75,10 @@ export interface ClipboardCopyButtonProps {
 
 export default function ClipboardCopyButton({
     className = "",
-    text,
+    text = undefined,
+    copy = undefined,
+    fallback = undefined,
+    duration = 2000,
     label,
     onSuccess = undefined,
     onError = undefined,
@@ -79,14 +92,20 @@ export default function ClipboardCopyButton({
         restProps["aria-labelledby"],
     );
     const [copied, setCopied] = useState(false);
+    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    useEffect(() => () => clearTimeout(timer.current), []);
 
     async function handleClick() {
+        clearTimeout(timer.current);
+        setCopied(false);
         try {
-            await navigator.clipboard.writeText(text);
+            // `text` is required unless `copy` is given; no default text is invented for neither.
+            await navigator.clipboard.writeText(copy ? await copy() : text!);
             setCopied(true);
             onSuccess?.();
-            setTimeout(() => setCopied(false), 2000);
+            timer.current = setTimeout(() => setCopied(false), duration);
         } catch (error) {
+            if (fallback) selectText(fallback);
             onError?.(error);
         }
     }

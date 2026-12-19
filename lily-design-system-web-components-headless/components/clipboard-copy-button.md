@@ -18,8 +18,14 @@ From the Storybook story, `components/clipboard-copy-button.stories.ts`.
 
 ## Attributes
 
-- `text` — REQUIRED. The text to copy.
+- `text` — REQUIRED unless `copy` is set. The text to copy.
 - `label` — REQUIRED. Accessible name, via aria-label.
+- `duration` — milliseconds `data-copied` stays "true" after a copy, default 2000.
+
+Properties:
+
+- `copy` — a function that returns the text, or a promise of it, at click time; wins over `text`.
+- `fallback` — an HTMLElement whose text is selected for a manual copy when the copy fails.
 
 Fires (on the host, bubbling + composed):
 

@@ -22,10 +22,15 @@ From the Storybook story, `components/tooltip.stories.ts`.
 - `label` — REQUIRED. The tooltip text content.
 - `visible` — presence-based boolean; bindable. Absent by default (the tooltip starts hidden).
 - `id` — optional; for linking to a trigger element via aria-describedby.
+- `trigger-id` — optional; the trigger's id. The tooltip then shows on its hover and keyboard focus, and Escape dismisses it.
+
+## Properties
+
+- `trigger` — HTMLElement or null. The trigger element itself, for one with no id, in a portal or a shadow root; it wins over `trigger-id`.
 
 ## Keyboard
 
-none built in — the consumer hides the tooltip on Escape by toggling `visible` (per the canonical contract).
+With `trigger-id` or `trigger`, Escape hides a showing tooltip. Without them, the consumer hides it by toggling `visible`.
 
 ## References
 

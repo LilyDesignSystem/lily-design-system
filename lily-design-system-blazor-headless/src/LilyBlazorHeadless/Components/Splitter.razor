@@ -23,6 +23,8 @@
     [Parameter] public double Max { get; set; } = 100;
     /// <summary>How far one arrow press moves it; Shift moves ten. Read when the keys attach.</summary>
     [Parameter] public double Step { get; set; } = 1;
+    /// <summary>Pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels. Read when the keys attach (tasks.md P85-T9).</summary>
+    [Parameter] public double? UnitSize { get; set; }
     /// <summary>The settled value: once per key press that moves it, once at the end of a drag. The place to save it.</summary>
     [Parameter] public EventCallback<double> OnCommit { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
@@ -30,7 +32,7 @@
 
     protected override string Kind => "splitter";
 
-    protected override object? KeyOptions => new { step = Step };
+    protected override object? KeyOptions => new { step = Step, unitSize = UnitSize };
 
     protected override Task KeyedCommit(double value) => OnCommit.InvokeAsync(value);
 

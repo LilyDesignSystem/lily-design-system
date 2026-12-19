@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-text-utils",
+  "type": "registry:lib",
+  "title": "select-text.ts",
+  "description": "Shared helper module select-text.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/select-text.ts",
+      "content": "// Selects an element's text, so a copy the browser refused can be made by hand (tasks.md P85-T9): the fallback of\n// clipboard-copy-button in every catalog. bin/sync-shared-modules copies this into the catalogs. Edit it here.\n\n/** A field is focused and its value selected; for any other element, its contents are selected. */\nexport function selectText(element: HTMLElement): void {\n    if (\"select\" in element) {\n        element.focus();\n        (element as HTMLInputElement).select();\n        return;\n    }\n    const range = document.createRange();\n    range.selectNodeContents(element);\n    const selection = window.getSelection();\n    selection?.removeAllRanges();\n    selection?.addRange(range);\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/select-text.ts"
+    }
+  ]
+}

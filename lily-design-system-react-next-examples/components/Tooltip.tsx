@@ -60,6 +60,11 @@ export interface TooltipProps {
     id?: string;
     /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and `visible` is not read. */
     triggerId?: string;
+    /**
+     * The trigger element itself, instead of its id: for a trigger with no id, in a portal or a shadow root. It wins over
+     * `triggerId`; the tooltip wires to it once it is set, such as from a callback ref held in state (tasks.md P85-T10).
+     */
+    trigger?: HTMLElement | null;
     [key: string]: unknown;
 }
 
@@ -69,6 +74,7 @@ export default function Tooltip({
     visible = false,
     id = undefined,
     triggerId = undefined,
+    trigger = undefined,
     ...restProps
 }: TooltipProps) {
     warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]);
@@ -76,9 +82,9 @@ export default function Tooltip({
     const [triggered, setTriggered] = React.useState(false);
     React.useEffect(() => {
         const panel = panelRef.current;
-        if (!triggerId || !panel) return;
-        const trigger = document.getElementById(triggerId);
-        if (!trigger) {
+        if ((!trigger && !triggerId) || !panel) return;
+        const target = trigger ?? document.getElementById(triggerId!);
+        if (!target) {
             warnMissingProp(
                 "Tooltip",
                 "trigger element",
@@ -87,13 +93,13 @@ export default function Tooltip({
             );
             return;
         }
-        const controller = tooltipTrigger(trigger, panel, { onChange: setTriggered });
+        const controller = tooltipTrigger(target, panel, { onChange: setTriggered });
         return () => {
             controller.destroy();
             setTriggered(false);
         };
-    }, [triggerId]);
-    usePopoverState(panelRef, triggerId ? triggered : visible);
+    }, [trigger, triggerId]);
+    usePopoverState(panelRef, trigger || triggerId ? triggered : visible);
     return (
         <div
             className={`tooltip ${className}`}

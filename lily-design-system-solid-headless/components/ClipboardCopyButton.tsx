@@ -2,13 +2,16 @@
 //
 // A headless button that copies specified text to the system clipboard
 // using the Clipboard API. It tracks a `copied` state that automatically
-// resets after 2 seconds and exposes it via a `data-copied` attribute for
+// resets after `duration` (2 seconds) and exposes it via a `data-copied` attribute for
 // CSS-based feedback. Commonly used for copy-to-clipboard buttons on code
 // snippets, URLs, or shareable content.
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   text — string, required. The text to copy to the clipboard.
+//   text — string, required unless copy is given. The text to copy to the clipboard.
+//   copy — () => string | Promise<string>, default undefined. Returns the text at click time; wins over text.
+//   fallback — HTMLElement, default undefined. Its text is selected when the copy fails.
+//   duration — number, default 2000. Milliseconds data-copied stays "true".
 //   label — string, required. Accessible label for the copy button via aria-label.
 //   onSuccess — () => void, default undefined. Callback invoked after a successful copy.
 //   onError — (error: unknown) => void, default undefined. Callback invoked if the copy fails.
@@ -39,22 +42,29 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - The copied state auto-resets after 2 seconds via setTimeout
+//   - The copied state auto-resets after `duration` (2 seconds) via setTimeout
 //   - Consumer can use [data-copied="true"] CSS selector for feedback styling
 //
 // References:
 //   - Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, onCleanup } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
+import { selectText } from "./select-text";
 
 export interface ClipboardCopyButtonProps {
     class?: string;
-    /** The text to copy to clipboard */
-    text: string;
+    /** The text to copy to the clipboard; required unless `copy` is given */
+    text?: string;
+    /** Returns the text to copy at click time, after any work it needs (wins over `text`; tasks.md P85-T9) */
+    copy?: () => string | Promise<string>;
+    /** An element whose text is selected for a manual copy when the copy fails */
+    fallback?: HTMLElement | null;
+    /** Milliseconds `data-copied` stays "true" after a copy (default 2000) */
+    duration?: number;
     /** Accessible label for the copy button */
     label: string;
     /** Callback on successful copy */
@@ -67,18 +77,36 @@ export interface ClipboardCopyButtonProps {
 }
 
 export default function ClipboardCopyButton(props: ClipboardCopyButtonProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "text", "label", "onSuccess", "onError", "children");
+    const p = withDefaults({ class: "" as const, duration: 2000 }, props);
+    const restProps = omit(
+        p,
+        "class",
+        "text",
+        "copy",
+        "fallback",
+        "duration",
+        "label",
+        "onSuccess",
+        "onError",
+        "children",
+    );
     warnMissingName("ClipboardCopyButton", p.label, p["aria-label"], p["aria-labelledby"]);
     const [copied, setCopied] = createSignal(false);
 
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    onCleanup(() => clearTimeout(timer));
+
     async function handleClick() {
+        clearTimeout(timer);
+        setCopied(false);
         try {
-            await navigator.clipboard.writeText(p.text);
+            // `text` is required unless `copy` is given; no default text is invented for neither.
+            await navigator.clipboard.writeText(p.copy ? await p.copy() : p.text!);
             setCopied(true);
             p.onSuccess?.();
-            setTimeout(() => setCopied(false), 2000);
+            timer = setTimeout(() => setCopied(false), p.duration);
         } catch (error) {
+            if (p.fallback) selectText(p.fallback);
             p.onError?.(error);
         }
     }

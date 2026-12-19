@@ -7,10 +7,15 @@
     ClipboardCopyButton component
     a button that copies text to the clipboard
 
-    data-copied is "true" for two seconds after a copy, for the consumer's CSS. The words that say so are the consumer's.
+    data-copied is "true" for Duration after a copy, for the consumer's CSS. The words that say so are the consumer's.
 
     Parameters:
-        Text, Label — string, required. What to copy, and the button's aria-label.
+        Text — string, required unless Copy is given. What to copy.
+        Copy — Func<Task<string>>, optional. Returns the text at click time, after any work it needs; wins over Text.
+        Fallback — Func<ElementReference?>, optional. An element whose text is selected for a manual copy when the copy
+            fails, by ClipboardCopyButton.razor.js (generated from shared/select-text.ts), loaded only then.
+        Duration — int, default 2000. Milliseconds data-copied stays "true".
+        Label — string, required. The button's aria-label.
         OnSuccess — EventCallback. OnError — EventCallback<string>, with the browser's message: copying needs a secure
             context and a user gesture.
         ChildContent, CssClass, AdditionalAttributes (spread onto the button).
@@ -19,7 +24,13 @@
 <button class="@($"clipboard-copy-button {CssClass}".Trim())" type="button" aria-label="@Label" data-copied="@(_copied ? "true" : "false")" @onclick="CopyAsync" @attributes="AdditionalAttributes">@ChildContent</button>
 
 @code {
-    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Text { get; set; } = "";
+    /// <summary>Returns the text to copy at click time; wins over Text (tasks.md P85-T9).</summary>
+    [Parameter] public Func<Task<string>>? Copy { get; set; }
+    /// <summary>An element whose text is selected for a manual copy when the copy fails.</summary>
+    [Parameter] public Func<ElementReference?>? Fallback { get; set; }
+    /// <summary>Milliseconds data-copied stays "true" after a copy.</summary>
+    [Parameter] public int Duration { get; set; } = 2000;
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public EventCallback OnSuccess { get; set; }
     [Parameter] public EventCallback<string> OnError { get; set; }
@@ -27,17 +38,28 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/ClipboardCopyButton.razor.js";
+
     private bool _copied;
     private CancellationTokenSource? _reset;
 
     private async Task CopyAsync()
     {
+        _reset?.Cancel();
+        _copied = false;
         try
         {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Text);
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Copy is null ? Text : await Copy());
         }
-        catch (JSException error)
+        // Any error: Copy is the consumer's, and its failure copies nothing and is reported, as a refused copy is.
+        catch (Exception error)
         {
+            if (Fallback is not null)
+            {
+                await using var module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+                await module.InvokeVoidAsync("selectText", Fallback());
+            }
             await OnError.InvokeAsync(error.Message);
             return;
         }
@@ -48,11 +70,10 @@
 
     private async Task ResetAsync()
     {
-        _reset?.Cancel();
         _reset = new CancellationTokenSource();
         try
         {
-            await Task.Delay(TimeSpan.FromSeconds(2), _reset.Token);
+            await Task.Delay(Duration, _reset.Token);
             _copied = false;
             await InvokeAsync(StateHasChanged);
         }

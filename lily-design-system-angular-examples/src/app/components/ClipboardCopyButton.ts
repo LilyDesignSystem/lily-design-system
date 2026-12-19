@@ -9,11 +9,12 @@ import {
     signal,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { selectText } from "./select-text";
 
 /**
  * ClipboardCopyButton — a button that copies text to the clipboard
  *
- * Headless Angular component. data-copied is true for two seconds after a copy, for the consumer's CSS; the words that say
+ * Headless Angular component. data-copied is true for `duration` (two seconds) after a copy, for the consumer's CSS; the words that say
  * so are the consumer's. Copying needs a secure context and a user gesture, so listen for `copyError`. Ships zero CSS.
  */
 @Component({
@@ -25,13 +26,20 @@ import { warnMissingName } from "./dev-warning";
         [attr.aria-label]="label() || ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-copied]="copied()"
-        (click)="copy()"
+        (click)="press()"
     ><ng-content /></button>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClipboardCopyButton implements OnInit {
-    readonly text = input.required<string>();
+    /** The text to copy to the clipboard; required unless `copy` is given */
+    readonly text = input<string | undefined>(undefined);
+    /** Returns the text to copy at click time, after any work it needs (wins over `text`; tasks.md P85-T9) */
+    readonly copy = input<(() => string | Promise<string>) | undefined>(undefined);
+    /** An element whose text is selected for a manual copy when the copy fails */
+    readonly fallback = input<HTMLElement | null | undefined>(undefined);
+    /** Milliseconds `data-copied` stays "true" after a copy (default 2000) */
+    readonly duration = input<number>(2000);
     /** Accessible name. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
@@ -50,17 +58,22 @@ export class ClipboardCopyButton implements OnInit {
         inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer));
     }
 
-    protected async copy(): Promise<void> {
+    protected async press(): Promise<void> {
+        clearTimeout(this.resetTimer);
+        this.copied.set(false);
         try {
-            await navigator.clipboard.writeText(this.text());
+            const copy = this.copy();
+            // `text` is required unless `copy` is given; no default text is invented for neither.
+            await navigator.clipboard.writeText(copy ? await copy() : this.text()!);
         } catch (error) {
+            const fallback = this.fallback();
+            if (fallback) selectText(fallback);
             this.copyError.emit(error);
             return;
         }
         this.copied.set(true);
         this.copySuccess.emit();
-        clearTimeout(this.resetTimer);
-        this.resetTimer = setTimeout(() => this.copied.set(false), 2000);
+        this.resetTimer = setTimeout(() => this.copied.set(false), this.duration());
     }
 
     ngOnInit(): void {

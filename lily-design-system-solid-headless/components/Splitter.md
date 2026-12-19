@@ -7,6 +7,8 @@ A headless draggable separator between resizable panels that uses the ARIA separ
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible label for the splitter via aria-label.
 - `orientation` — "horizontal" | "vertical", default "vertical". The split direction.
+- `step` — number, default 1. How far one arrow press moves it; Shift moves ten.
+- `unitSize` — number, default undefined. Pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
 ## Usage

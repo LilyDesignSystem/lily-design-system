@@ -186,6 +186,20 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/components/part-attributes.ts",
         "lily-design-system-web-components-headless/lib/part-attributes.ts",
     ],
+    # The text a refused copy selects (tasks.md P85-T9).
+    "select-text.ts": [
+        "lily-design-system-svelte-headless/components/select-text.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/select-text.ts",
+        "lily-design-system-react-headless/components/select-text.ts",
+        "lily-design-system-react-next-examples/components/select-text.ts",
+        "lily-design-system-vue-headless/components/select-text.ts",
+        "lily-design-system-vue-nuxt-examples/components/select-text.ts",
+        "lily-design-system-solid-headless/components/select-text.ts",
+        "lily-design-system-angular-headless/components/select-text.ts",
+        "lily-design-system-angular-examples/src/app/components/select-text.ts",
+        "lily-design-system-web-components-headless/lib/select-text.ts",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ClipboardCopyButton.razor.js",
+    ],
     # A text area that grows with its text (tasks.md P87-T16).
     "auto-resize.ts": [
         "lily-design-system-svelte-headless/components/auto-resize.ts",

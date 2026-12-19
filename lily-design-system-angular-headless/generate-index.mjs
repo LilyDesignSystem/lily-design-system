@@ -48,6 +48,7 @@ function isComponentSource(name) {
             "print-open.ts",
             "record-list-entries.ts",
             "record-list-state.ts",
+            "select-text.ts",
         ].includes(name)
     )
         return false;

@@ -827,7 +827,7 @@
    "test": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ClipboardCopyButtonTests.cs",
    "use": "@using LilyBlazorHeadless.Components",
    "docPath": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ClipboardCopyButton.md",
-   "doc": "# ClipboardCopyButton\n\nA button that copies text to the clipboard.\n\nSee `components/clipboard-copy-button/index.md` for canonical documentation.\n\n`data-copied` is `true` for two seconds after a copy. Copying needs a secure context and a user gesture, so handle `OnError`.\n\n## Parameters\n\n- `Text`, `Label`: string (required)\n- `OnSuccess`: EventCallback; `OnError`: EventCallback<string>\n- `ChildContent`, `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<ClipboardCopyButton Text=\"@link\" Label=\"Copy link\" OnSuccess=\"Copied\">Copy</ClipboardCopyButton>\n```\n"
+   "doc": "# ClipboardCopyButton\n\nA button that copies text to the clipboard.\n\nSee `components/clipboard-copy-button/index.md` for canonical documentation.\n\n`data-copied` is `true` for `Duration` after a copy. Copying needs a secure context and a user gesture, so handle `OnError`.\n\n## Parameters\n\n- `Label`: string (required)\n- `Text`: string (required unless `Copy` is given)\n- `Copy`: `Func<Task<string>>` — returns the text at click time; wins over `Text`\n- `Fallback`: `Func<ElementReference?>` — an element whose text is selected for a manual copy when the copy fails\n- `Duration`: int (default: 2000) — milliseconds `data-copied` stays `true`\n- `OnSuccess`: EventCallback; `OnError`: EventCallback<string>\n- `ChildContent`, `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<ClipboardCopyButton Text=\"@link\" Label=\"Copy link\" OnSuccess=\"Copied\">Copy</ClipboardCopyButton>\n```\n"
   },
   "coachmark": {
    "name": "Coachmark",
@@ -4127,7 +4127,7 @@
    "test": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/SplitterTests.cs",
    "use": "@using LilyBlazorHeadless.Components",
    "docPath": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Splitter.md",
-   "doc": "# Splitter\n\nA draggable divider for resizing adjacent panels.\n\nSee `components/splitter/index.md` for canonical documentation.\n\n## Parameters\n\n- `Label`: string (required) — accessible label set on `aria-label`\n- `CssClass`: string — extra CSS classes appended to `splitter`\n- `ChildContent`: RenderFragment — component content\n- `AdditionalAttributes`: catches unmatched HTML attributes\n\n## Usage\n\n```razor\n<Splitter Label=\"...\">\n    Content\n</Splitter>\n```\n"
+   "doc": "# Splitter\n\nA draggable divider for resizing adjacent panels.\n\nSee `components/splitter/index.md` for canonical documentation.\n\n## Parameters\n\n- `Label`: string (required) — accessible label set on `aria-label`\n- `Step`: double (default: 1) — how far one arrow press moves it; Shift moves ten\n- `UnitSize`: double? — pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels\n- `CssClass`: string — extra CSS classes appended to `splitter`\n- `ChildContent`: RenderFragment — component content\n- `AdditionalAttributes`: catches unmatched HTML attributes\n\n## Usage\n\n```razor\n<Splitter Label=\"...\">\n    Content\n</Splitter>\n```\n"
   },
   "statistic": {
    "name": "Statistic",
@@ -4717,7 +4717,7 @@
    "test": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TooltipTests.cs",
    "use": "@using LilyBlazorHeadless.Components",
    "docPath": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Tooltip.md",
-   "doc": "# Tooltip\n\nA small popup showing descriptive text on hover or focus.\n\nSee `components/tooltip/index.md` for canonical documentation.\n\nThe consumer's trigger sets `Visible` on hover and focus.\n\n## Parameters\n\n- `Label`: string (required) — the text\n- `Visible`: bool — the consumer owns it\n- `Id`: string — for `aria-describedby`\n- `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<Tooltip Id=\"tip\" Label=\"Help\" Visible=\"visible\" style=\"position-anchor: --trigger\" />\n```\n"
+   "doc": "# Tooltip\n\nA small popup showing descriptive text on hover or focus.\n\nSee `components/tooltip/index.md` for canonical documentation.\n\nWith `TriggerId` or `Trigger` it shows on the trigger's hover and keyboard focus, and Escape dismisses it. Without them, the consumer's trigger sets `Visible`.\n\n## Parameters\n\n- `Label`: string (required) — the text\n- `Visible`: bool — the consumer owns it\n- `TriggerId`: string — the trigger's id\n- `Trigger`: `Func<ElementReference?>` — the trigger element itself, read after the first render; it wins over `TriggerId`\n- `Id`: string — for `aria-describedby`\n- `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<Tooltip Id=\"tip\" Label=\"Help\" Visible=\"visible\" style=\"position-anchor: --trigger\" />\n```\n"
   },
   "tour": {
    "name": "Tour",

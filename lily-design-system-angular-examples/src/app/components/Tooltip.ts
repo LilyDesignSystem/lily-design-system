@@ -1,11 +1,8 @@
 import {
-    afterNextRender,
     afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
-    DestroyRef,
     ElementRef,
-    inject,
     input,
     OnInit,
     signal,
@@ -13,7 +10,7 @@ import {
 } from "@angular/core";
 import { syncPopover } from "./Popover";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
-import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger";
+import { tooltipTrigger } from "./tooltip-trigger";
 
 /**
  * Tooltip — a small popup showing descriptive text on hover or focus
@@ -40,16 +37,17 @@ export class Tooltip implements OnInit {
 
     private readonly syncPanel = afterRenderEffect(() => {
         const el = this.panel()?.nativeElement;
-        if (el) syncPopover(el, this.triggerId() ? this.triggered() : this.visible());
+        if (el)
+            syncPopover(el, this.trigger() || this.triggerId() ? this.triggered() : this.visible());
     });
     private readonly triggered = signal(false);
-    private controller: TooltipTriggerController | undefined;
-    private readonly attachTrigger = afterNextRender(() => {
+    private readonly attachTrigger = afterRenderEffect((onCleanup) => {
+        const trigger = this.trigger();
         const id = this.triggerId();
         const panel = this.panel()?.nativeElement;
-        if (!id || !panel) return;
-        const trigger = document.getElementById(id);
-        if (!trigger) {
+        if ((!trigger && !id) || !panel) return;
+        const target = trigger ?? document.getElementById(id);
+        if (!target) {
             warnMissingProp(
                 "Tooltip",
                 "trigger element",
@@ -58,11 +56,14 @@ export class Tooltip implements OnInit {
             );
             return;
         }
-        this.controller = tooltipTrigger(trigger, panel, {
+        const controller = tooltipTrigger(target, panel, {
             onChange: (next) => this.triggered.set(next),
         });
+        onCleanup(() => {
+            controller.destroy();
+            this.triggered.set(false);
+        });
     });
-    private readonly detach = inject(DestroyRef).onDestroy(() => this.controller?.destroy());
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
@@ -72,6 +73,11 @@ export class Tooltip implements OnInit {
     readonly id = input<string>("");
     /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and visible is not read. */
     readonly triggerId = input<string>("");
+    /**
+     * The trigger element itself, instead of its id: for a trigger with no id, in a portal or a shadow root. It wins over
+     * `triggerId`; the tooltip wires to it once it is set, such as from a template variable (tasks.md P85-T10).
+     */
+    readonly trigger = input<HTMLElement | null | undefined>(undefined);
     readonly className = input<string>("");
 
     ngOnInit(): void {

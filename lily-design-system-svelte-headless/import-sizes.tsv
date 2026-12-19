@@ -79,7 +79,7 @@ CheckboxInput	1757	877
 ChoroplethChart	1120	585
 Citation	928	544
 ClampText	825	489
-ClipboardCopyButton	2442	1178
+ClipboardCopyButton	2444	1156
 Coachmark	2073	982
 Code	612	392
 CodeBlock	725	446
@@ -464,7 +464,7 @@ ToolCallInput	737	452
 ToolCallName	638	407
 ToolCallOutput	740	452
 ToolCallStatus	713	431
-Tooltip	3966	1682
+Tooltip	3983	1688
 Tour	943	560
 TourList	935	557
 TourListItem	1127	611

@@ -4205,14 +4205,19 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       a field focused, when the copy fails) and `duration`; the reset timer restarts on a second copy and is cleared on
       unmount. Eight tests, four guards bite-checked. Svelte TagInputDiv done 2026-12-17: `inputAttributes` on the field
       (keydown and paste stay the component's) and `parse` (Enter adds each tag; a paste of two or more adds them, a paste
-      of one stays a paste); eight tests, three guards bite-checked. The other catalogs remain.
+      of one stays a paste); eight tests, three guards bite-checked. ClipboardCopyButton and `unitSize` done in React, Vue,
+      Solid, Angular, Web Components and Blazor 2026-12-19 (`shared/select-text.ts`). Still open: TagInputDiv outside Svelte
+      and React; `unitSize` in HTML, Nunjucks and Alpine.js; the copy button's three options there; in Blazor and Web
+      Components a Splitter value changed from outside does not move `--splitter-position`.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.
       React TagInputDiv `parse` done 2026-12-18; the splitting is now `shared/tag-entry.ts`, for Svelte, React and the catalogs to come.
 - [x] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded. Done in Svelte
       (2026-12-16): `trigger`, the element itself (with `bind:this`), wins over `triggerId`; two tests. The decision is in
-      components/tooltip/AGENTS.md `## Native platform`. Other catalogs keep `triggerId`.
+      components/tooltip/AGENTS.md `## Native platform`. Done in React, Vue, Solid, Angular, Web Components and Blazor
+      2026-12-19; HTML, Nunjucks and Alpine.js take the id. The same day: a tooltip showing when its trigger is taken away
+      hides, in Svelte too.
 - [x] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,
       tested by computed colours.
@@ -4684,7 +4689,7 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       React DropdownMenu done 2026-12-18 (P85-T17).
       Menu keys done in all eight web catalogs 2026-12-18: `popupMenuKeydown` in `shared/menu-keys.ts` runs every
       DropdownMenu and ContextMenu. Before it, Enter or Space on an `aria-disabled` item ran its action (in Svelte too, in
-      ContextMenu, Menu, MenuBar and trees). Still open: Tooltip in the other catalogs.
+      ContextMenu, Menu, MenuBar and trees). Tooltip done in the other catalogs 2026-12-19 (P85-T10).
       `TextAreaInput` `autoResize` done in Vue, Solid, Angular and Web Components 2026-12-19 (`shared/auto-resize.ts`; React had
       it from P96-T53); then Blazor, HTML, Nunjucks and Alpine.js.
       Fixed the same day in every catalog: `field-sizing: content` ignores `rows` and shrinks an unsized field to its text in all

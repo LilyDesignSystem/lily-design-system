@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, useAttrs } from "vue";
+import { onMounted, shallowRef, useAttrs, watch } from "vue";
 import { usePopoverState } from "./popover";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
-import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger";
+import { tooltipTrigger } from "./tooltip-trigger";
 // Tooltip component
 //
 // A headless tooltip that displays brief, contextual information when made
@@ -58,10 +58,16 @@ const props = withDefaults(
         id?: string;
         /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, and Escape dismisses it. */
         triggerId?: string;
+        /**
+         * The trigger element itself, instead of its id: for a trigger with no id, in a portal or a shadow root. It wins over
+         * `triggerId`; the tooltip wires to it once it is set, such as from a template ref (tasks.md P85-T10).
+         */
+        trigger?: HTMLElement | null;
     }>(),
     {
         id: undefined,
         triggerId: undefined,
+        trigger: undefined,
     },
 );
 
@@ -71,24 +77,33 @@ const visible = defineModel<boolean>("visible", { default: false });
 const panelEl = shallowRef<HTMLElement | null>(null);
 usePopoverState(panelEl, visible);
 
-let controller: TooltipTriggerController | undefined;
-onMounted(() => {
-    if (!props.triggerId || !panelEl.value) return;
-    const trigger = document.getElementById(props.triggerId);
-    if (!trigger) {
-        warnMissingProp(
-            "Tooltip",
-            "trigger element",
-            undefined,
-            `Nothing has the id "${props.triggerId}", so it never shows.`,
-        );
-        return;
-    }
-    controller = tooltipTrigger(trigger, panelEl.value, {
-        onChange: (next) => (visible.value = next),
-    });
-});
-onBeforeUnmount(() => controller?.destroy());
+onMounted(() =>
+    watch(
+        () => [props.trigger, props.triggerId] as const,
+        ([trigger, triggerId], _old, onCleanup) => {
+            if (!trigger && !triggerId) return;
+            const target = trigger ?? document.getElementById(triggerId!);
+            if (!target) {
+                warnMissingProp(
+                    "Tooltip",
+                    "trigger element",
+                    undefined,
+                    `Nothing has the id "${triggerId}", so it never shows.`,
+                );
+                return;
+            }
+            const controller = tooltipTrigger(target, panelEl.value!, {
+                onChange: (next) => (visible.value = next),
+            });
+            onCleanup(() => {
+                controller.destroy();
+                // A trigger removed while it is hovered or focused sends no leaving event.
+                visible.value = false;
+            });
+        },
+        { immediate: true, flush: "post" },
+    ),
+);
 </script>
 
 <template>

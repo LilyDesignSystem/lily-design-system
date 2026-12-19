@@ -52,4 +52,31 @@ public class ClipboardCopyButtonTests : TestContext
         cut.WaitForAssertion(() => Assert.Equal("denied", error));
         Assert.Equal("false", cut.Find("button").GetAttribute("data-copied"));
     }
+
+    [Fact]
+    public void Copy_gives_the_text_at_click_time_and_wins_over_Text()
+    {
+        var plan = JSInterop.SetupVoid("navigator.clipboard.writeText", "new");
+        plan.SetVoidResult();
+        var cut = Make(p => p.Add(x => x.Copy, () => Task.FromResult("new")).Add(x => x.Duration, 60000));
+        cut.Find("button").Click();
+        cut.WaitForAssertion(() => Assert.Equal("true", cut.Find("button").GetAttribute("data-copied")));
+        Assert.Single(plan.Invocations);
+    }
+
+    [Fact]
+    public void A_Copy_that_throws_copies_nothing_selects_the_fallback_and_reports()
+    {
+        var module = JSInterop.SetupModule(ClipboardCopyButton.ModulePath);
+        var select = module.SetupVoid("selectText", _ => true);
+        select.SetVoidResult();
+        string? error = null;
+        var field = new Microsoft.AspNetCore.Components.ElementReference("field");
+        var cut = Make(p => p.Add(x => x.Copy, () => Task.FromException<string>(new InvalidOperationException("offline")))
+            .Add(x => x.Fallback, () => field).Add(x => x.OnError, (string e) => error = e));
+        cut.Find("button").Click();
+        cut.WaitForAssertion(() => Assert.Equal("offline", error));
+        Assert.Equal(field, Assert.Single(select.Invocations).Arguments[0]);
+        Assert.DoesNotContain(JSInterop.Invocations, i => i.Identifier == "navigator.clipboard.writeText");
+    }
 }

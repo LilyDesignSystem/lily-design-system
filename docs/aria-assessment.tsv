@@ -80,7 +80,7 @@ checkbox-group	automated evidence complete	yes	yes	no	yes	8	8	yes	-
 checkbox-input	automated evidence complete	yes	yes	no	yes	8	8	yes	-
 citation	automated evidence complete	no	no	no	no	1	8	no	-
 clamp-text	automated evidence complete	no	no	no	yes	1	8	no	-
-clipboard-copy-button	key evidence incomplete	no	yes	no	yes	4	6	no	-
+clipboard-copy-button	key evidence incomplete	no	yes	no	yes	3	6	no	-
 coachmark	key evidence incomplete	no	yes	yes	yes	1	8	no	-
 code	automated evidence complete	no	no	no	no	1	8	no	-
 code-block	ARIA evidence incomplete	no	no	no	yes	1	7	no	-

@@ -35,4 +35,13 @@ public class SplitterCommitTests : TestContext
         var cut = RenderComponent<ActionBar>();
         await cut.InvokeAsync(() => cut.Instance.OnKeyedCommit(1));
     }
+
+    [Fact]
+    public void The_keys_attach_with_UnitSize()
+    {
+        var module = JSInterop.SetupModule(KeyedComponentBase.ModulePath);
+        RenderComponent<Splitter>(p => p.Add(x => x.Label, "Width").Add(x => x.UnitSize, 1));
+        var options = Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[2]!;
+        Assert.Equal(1.0, options.GetType().GetProperty("unitSize")!.GetValue(options));
+    }
 }

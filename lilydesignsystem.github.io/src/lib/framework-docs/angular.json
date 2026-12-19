@@ -909,7 +909,7 @@
    "story": "lily-design-system-angular-headless/components/ClipboardCopyButton.stories.ts",
    "use": "import { ClipboardCopyButton } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/ClipboardCopyButton.md",
-   "doc": "# ClipboardCopyButton\n\na button that copies text to the clipboard\n\nThis is the Angular headless implementation. See `components/clipboard-copy-button/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n`data-copied` is true for two seconds after a copy. Copying needs a secure context, so listen for `copyError`.\n\n## Selector\n\n```html\n<lily-clipboard-copy-button\n  [text]=\"link\"\n  label=\"Copy link\"\n  (copySuccess)=\"copied()\"\n  >Copy</lily-clipboard-copy-button\n>\n```\n\n## Files\n\n- `ClipboardCopyButton.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `ClipboardCopyButton.spec.ts` — vitest + TestBed render test\n"
+   "doc": "# ClipboardCopyButton\n\na button that copies text to the clipboard\n\nThis is the Angular headless implementation. See `components/clipboard-copy-button/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n`data-copied` is true for `duration` (two seconds) after a copy. `[copy]` is a function that returns the text at click time and wins over `text`; `[fallback]` is an element whose text is selected when the copy fails. Copying needs a secure context, so listen for `copyError`.\n\n## Selector\n\n```html\n<lily-clipboard-copy-button\n  [text]=\"link\"\n  label=\"Copy link\"\n  (copySuccess)=\"copied()\"\n  >Copy</lily-clipboard-copy-button\n>\n```\n\n## Files\n\n- `ClipboardCopyButton.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `ClipboardCopyButton.spec.ts` — vitest + TestBed render test\n"
   },
   "coachmark": {
    "name": "Coachmark",
@@ -4539,7 +4539,7 @@
    "story": "lily-design-system-angular-headless/components/Splitter.stories.ts",
    "use": "import { Splitter } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/Splitter.md",
-   "doc": "# Splitter\n\na draggable divider for resizing adjacent panels\n\nThis is the Angular headless implementation. See `components/splitter/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-splitter></lily-splitter>\n```\n\n## Files\n\n- `Splitter.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Splitter.spec.ts` — vitest + TestBed render test\n"
+   "doc": "# Splitter\n\na draggable divider for resizing adjacent panels\n\nThis is the Angular headless implementation. See `components/splitter/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n`[unitSize]` is the pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels. Without it the value is a percentage of the parent.\n\n## Selector\n\n```html\n<lily-splitter></lily-splitter>\n```\n\n## Files\n\n- `Splitter.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Splitter.spec.ts` — vitest + TestBed render test\n"
   },
   "statistic": {
    "name": "Statistic",
@@ -5188,7 +5188,7 @@
    "story": "lily-design-system-angular-headless/components/Tooltip.stories.ts",
    "use": "import { Tooltip } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/Tooltip.md",
-   "doc": "# Tooltip\n\na small popup showing descriptive text on hover or focus\n\nThis is the Angular headless implementation. See `components/tooltip/index.md`\nin the canonical repo root for the cross-framework documentation.\n\nAngular inputs do not reach the inner element, so name the anchor in CSS on the class hook: `.tooltip { position-anchor: --feature; }`.\n\n## Selector\n\n```html\n<lily-tooltip\n  id=\"tip\"\n  label=\"Help\"\n  [visible]=\"visible()\"\n/>\n```\n\n## Files\n\n- `Tooltip.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Tooltip.spec.ts` — vitest + TestBed render test\n"
+   "doc": "# Tooltip\n\na small popup showing descriptive text on hover or focus\n\nThis is the Angular headless implementation. See `components/tooltip/index.md`\nin the canonical repo root for the cross-framework documentation.\n\nAngular inputs do not reach the inner element, so name the anchor in CSS on the class hook: `.tooltip { position-anchor: --feature; }`.\n\nWith `triggerId`, the tooltip shows on that element's hover and keyboard focus, and Escape dismisses it. `[trigger]` takes the element itself, such as a template variable (`#save` on the button, `[trigger]=\"save\"` here), and wins over `triggerId`.\n\n## Selector\n\n```html\n<lily-tooltip\n  id=\"tip\"\n  label=\"Help\"\n  [visible]=\"visible()\"\n/>\n```\n\n## Files\n\n- `Tooltip.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Tooltip.spec.ts` — vitest + TestBed render test\n"
   },
   "tour": {
    "name": "Tour",

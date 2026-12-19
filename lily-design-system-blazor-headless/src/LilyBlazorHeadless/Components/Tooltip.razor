@@ -13,8 +13,10 @@
 
     Parameters:
         Label — string, required. The tooltip's text.
-        Visible — bool. The consumer owns it. Not read when TriggerId is set.
+        Visible — bool. The consumer owns it. Not read when TriggerId or Trigger is set.
         TriggerId — string, optional. The trigger's id.
+        Trigger — Func<ElementReference?>, optional. The trigger element itself, read after the first render, for one with no
+            id. It wins over TriggerId (tasks.md P85-T10).
         Id — string, optional.
         CssClass, AdditionalAttributes (spread onto the root).
 *@
@@ -31,7 +33,12 @@
     /// <summary>Id of the trigger. When set, hover, keyboard focus and Escape on it show and hide the tooltip.</summary>
     [Parameter] public string? TriggerId { get; set; }
 
-    protected override bool Shown => string.IsNullOrEmpty(TriggerId) && Visible;
+    /// <summary>The trigger element itself, read after the first render, for one with no id; it wins over TriggerId (tasks.md P85-T10).</summary>
+    [Parameter] public Func<ElementReference?>? Trigger { get; set; }
+
+    private bool HasTrigger => Trigger is not null || !string.IsNullOrEmpty(TriggerId);
+
+    protected override bool Shown => !HasTrigger && Visible;
 
     /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Tooltip.razor.js";
@@ -42,9 +49,9 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await base.OnAfterRenderAsync(firstRender);
-        if (!firstRender || string.IsNullOrEmpty(TriggerId)) return;
+        if (!firstRender || !HasTrigger) return;
         _triggerModule = await TriggerJS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-        _trigger = await _triggerModule.InvokeAsync<IJSObjectReference>("attach", Root, TriggerId);
+        _trigger = await _triggerModule.InvokeAsync<IJSObjectReference>("attach", Root, Trigger is null ? TriggerId : Trigger());
     }
 
     public override async ValueTask DisposeAsync()

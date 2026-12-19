@@ -189,6 +189,15 @@ describe("edges", () => {
         wired.dispose();
     });
 
+    test("the trigger element itself, with no id, is wired the same (tasks.md P85-T10)", () => {
+        const button = document.body.appendChild(document.createElement("button"));
+        const tip = document.body.appendChild(document.createElement("div"));
+        const wired = attach(tip, button);
+        pointer(button, "pointerenter");
+        expect(tip.hidden).toBe(false);
+        wired.destroy();
+    });
+
     test("a trigger id that names nothing gives a controller that does nothing", () => {
         const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
         const wired = attach(document.createElement("div"), "nothing");
