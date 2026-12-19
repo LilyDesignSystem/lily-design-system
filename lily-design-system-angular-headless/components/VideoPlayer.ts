@@ -21,7 +21,7 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-video-player",
     standalone: true,
-    template: `<figure class="video-player {{ className() }}" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<figure class="video-player {{ className() }}" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <video
             #video
             class="video-player-element"
@@ -35,16 +35,16 @@ import { warnMissingName } from "./dev-warning";
         <ng-content select="[controls]" />
         <ng-content select="[caption]" />
     </figure>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VideoPlayer implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly src = input.required<string>();
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly poster = input<string>("");
     /** Play while at least half of the video is in view. */
     readonly autoplay = input<boolean>(false);
@@ -75,12 +75,6 @@ export class VideoPlayer implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "VideoPlayer",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("VideoPlayer", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

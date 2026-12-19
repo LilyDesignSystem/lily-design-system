@@ -67,10 +67,10 @@ import { warnMissingName } from "./dev-warning";
     template: `<div
     class="task-bar {{ className() }}"
     role="toolbar"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskBar implements OnInit {
@@ -82,20 +82,14 @@ export class TaskBar implements OnInit {
         this.keysDestroy.onDestroy(attachToolbar(root));
     }
 
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "TaskBar",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("TaskBar", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

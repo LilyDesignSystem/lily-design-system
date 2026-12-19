@@ -7,7 +7,6 @@ import {
     model,
     viewChild,
     OnInit,
-    inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
@@ -35,7 +34,7 @@ import { provideFormValue } from "./form-value";
     <select
       #select
       multiple
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
       [attr.size]="size() ?? null"
       [required]="required()"
@@ -44,16 +43,16 @@ import { provideFormValue } from "./form-value";
     ><ng-content /></select>
     <ng-content select="[after]" />
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MultiSelectWithExtras implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible label, applied to the select's aria-label. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
@@ -82,11 +81,10 @@ export class MultiSelectWithExtras implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "MultiSelectWithExtras",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.inputId(),
             this.labelledBy(),
             this.ariaLabelledby(),

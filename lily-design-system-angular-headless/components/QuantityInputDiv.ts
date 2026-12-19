@@ -30,7 +30,7 @@ export interface QuantityUnit {
 @Component({
     selector: "lily-quantity-input-div",
     standalone: true,
-    template: `<div class="quantity-input-div {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="quantity-input-div {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <label [attr.for]="baseId() + '-magnitude'">{{ magnitudeLabel() }}</label>
         <input
             class="quantity-input-div-magnitude"
@@ -68,7 +68,7 @@ export interface QuantityUnit {
             }
         }
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuantityInputDiv implements OnInit {
@@ -79,6 +79,8 @@ export class QuantityInputDiv implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The number input's label. */
     readonly magnitudeLabel = input<string>("");
     /** The unit select's label; required when there is more than one unit. */
@@ -119,13 +121,7 @@ export class QuantityInputDiv implements OnInit {
     }
 
     ngOnInit(): void {
-        const host = this.lilyHost.nativeElement;
-        warnMissingName(
-            "QuantityInputDiv",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("QuantityInputDiv", this.label(), this.ariaLabel(), this.ariaLabelledby());
         warnMissingProp(
             "QuantityInputDiv",
             "magnitudeLabel",

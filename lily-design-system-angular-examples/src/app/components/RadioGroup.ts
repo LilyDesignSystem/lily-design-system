@@ -18,8 +18,13 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-radio-group",
     standalone: true,
-    template: `<fieldset class="radio-group {{ className() }}" role="radiogroup" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></fieldset>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    template: `<fieldset class="radio-group {{ className() }}" role="radiogroup" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"><ng-content /></fieldset>`,
+    host: {
+        "[attr.aria-label]": "null",
+        "[attr.aria-describedby]": "null",
+        "[attr.aria-invalid]": "null",
+        "[attr.aria-labelledby]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioGroup implements AfterViewInit {
@@ -28,6 +33,14 @@ export class RadioGroup implements AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
+    /** The ids of the description and error text, written as `aria-describedby`; they go on the element inside. */
+    readonly ariaDescribedby = input<string | undefined>(undefined, { alias: "aria-describedby" });
+    /** `aria-invalid`, for an error found by a script or the server; it goes on the element inside. */
+    readonly ariaInvalid = input<boolean | string | undefined>(undefined, {
+        alias: "aria-invalid",
+    });
     readonly className = input<string>("");
 
     // After the view, so a <legend> written inside counts as a name too (tasks.md P85-T24).
@@ -36,7 +49,7 @@ export class RadioGroup implements AfterViewInit {
         warnMissingName(
             "RadioGroup",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.ariaLabelledby(),
             host.querySelector("fieldset > legend")?.textContent?.trim(),
         );

@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -37,23 +29,23 @@ import { warnMissingName } from "./dev-warning";
     selector: "lily-thinking",
     standalone: true,
     template: `<details
-    [attr.aria-labelledby]="ariaLabelledby() || null"
+    [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"
     class="thinking {{ className() }}"
     [open]="open()"
     [attr.data-streaming]="streaming() ? 'true' : null"
     [attr.aria-busy]="streaming() ? 'true' : null"
     (toggle)="open.set($any($event.target).open)"
   ><summary class="thinking-summary">{{ label() }}</summary><div class="thinking-content"><ng-content /></div></details>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Thinking implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** The summary text. */
     readonly label = input.required<string>();
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
     /** Whether the details is open. Bindable. */
     readonly open = model<boolean>(false);
@@ -61,12 +53,6 @@ export class Thinking implements OnInit {
     readonly streaming = input<boolean>(false);
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Thinking",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Thinking", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

@@ -24,11 +24,11 @@ import { attachTabs } from "./widget-keys";
     template: `<div
     class="tab-bar {{ className() }}"
     role="tablist"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-orientation]="orientation() ?? null"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabBar implements OnInit, AfterViewInit {
@@ -38,6 +38,8 @@ export class TabBar implements OnInit, AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
     /** "vertical" for a vertical tab bar: aria-orientation, and Up and Down move between tabs. */
     readonly orientation = input<"horizontal" | "vertical" | undefined>(undefined);
@@ -49,12 +51,6 @@ export class TabBar implements OnInit, AfterViewInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "TabBar",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("TabBar", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

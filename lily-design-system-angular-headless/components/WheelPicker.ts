@@ -51,18 +51,18 @@ let nextUid = 0;
     selector: "lily-wheel-picker",
     providers: [provideFormValue(() => WheelPicker, "value")],
     standalone: true,
-    template: `<div class="wheel-picker {{ className() }}"><div #list class="wheel-picker-list" role="listbox" [attr.aria-label]="label() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-orientation]="orientation()" [attr.aria-disabled]="disabled() ? 'true' : null" [attr.aria-activedescendant]="selectedIndex() >= 0 ? uid + '-option-' + selectedIndex() : null" [attr.tabindex]="disabled() ? -1 : 0" (keydown)="onKeydown($event)" (click)="onClick($event)">@for (option of options(); track option.value; let i = $index) {<div class="wheel-picker-option" role="option" [attr.id]="uid + '-option-' + i" [attr.aria-selected]="i === selectedIndex()" [attr.aria-disabled]="option.disabled ? 'true' : null" [attr.data-value]="option.value" [attr.data-index]="i">{{ option.label }}</div>}</div>@if (name()) {<input type="hidden" [attr.name]="name()" [value]="value()" [attr.form]="form() ?? null" [disabled]="disabled()" />}</div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    template: `<div class="wheel-picker {{ className() }}"><div #list class="wheel-picker-list" role="listbox" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-orientation]="orientation()" [attr.aria-disabled]="disabled() ? 'true' : null" [attr.aria-activedescendant]="selectedIndex() >= 0 ? uid + '-option-' + selectedIndex() : null" [attr.tabindex]="disabled() ? -1 : 0" (keydown)="onKeydown($event)" (click)="onClick($event)">@for (option of options(); track option.value; let i = $index) {<div class="wheel-picker-option" role="option" [attr.id]="uid + '-option-' + i" [attr.aria-selected]="i === selectedIndex()" [attr.aria-disabled]="option.disabled ? 'true' : null" [attr.data-value]="option.value" [attr.data-index]="i">{{ option.label }}</div>}</div>@if (name()) {<input type="hidden" [attr.name]="name()" [value]="value()" [attr.form]="form() ?? null" [disabled]="disabled()" />}</div>`,
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WheelPicker implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly className = input<string>("");
     /** Accessible name. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
     /** The choices. */
@@ -167,11 +167,10 @@ export class WheelPicker implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "WheelPicker",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.labelledBy(),
             this.ariaLabelledby(),
         );

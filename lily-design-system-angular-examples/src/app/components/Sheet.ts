@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    inject,
-    input,
-    model,
-    OnInit,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { ModalDialog, popupTakesEscape } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
@@ -30,7 +22,7 @@ import { warnMissingName } from "./dev-warning";
       class="sheet {{ className() }}"
       tabindex="-1"
       aria-modal="true"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.data-side]="side()"
       (keydown)="onKeydown($event)"
@@ -39,15 +31,15 @@ import { warnMissingName } from "./dev-warning";
     ><ng-content /></dialog>
   }`,
     imports: [ModalDialog],
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sheet implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Whether the panel is shown. Two-way bindable; Escape sets it to false. */
     readonly open = model<boolean>(false);
     /** Edge the panel attaches to; exposed as `data-side`. */
@@ -71,12 +63,6 @@ export class Sheet implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Sheet",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Sheet", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

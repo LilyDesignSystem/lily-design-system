@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    computed,
-    ElementRef,
-    inject,
-    input,
-    model,
-    OnInit,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -33,7 +24,7 @@ let nextId = 0;
             type="checkbox"
             class="accordion-checkbox-input"
             [attr.id]="checkboxId()"
-            [attr.aria-labelledby]="ariaLabelledby() || null"
+            [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"
             [attr.aria-controls]="panelId()"
             [attr.aria-expanded]="checked()"
             [checked]="checked()"
@@ -50,15 +41,15 @@ let nextId = 0;
             <ng-content />
         </div>
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccordionCheckbox implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly checked = model<boolean>(false);
     /** Base id for the checkbox and the panel. */
     readonly id = input<string | undefined>(undefined);
@@ -74,12 +65,6 @@ export class AccordionCheckbox implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "AccordionCheckbox",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("AccordionCheckbox", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

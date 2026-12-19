@@ -6,9 +6,7 @@ import {
     model,
     output,
     signal,
-    ElementRef,
     OnInit,
-    inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
@@ -47,7 +45,7 @@ export interface AutosuggestSuggestion {
       type="text"
       role="combobox"
       autocomplete="off"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
       aria-autocomplete="list"
       [attr.aria-expanded]="open() ? 'true' : 'false'"
@@ -64,7 +62,7 @@ export interface AutosuggestSuggestion {
       class="autosuggest-list"
       role="listbox"
       [id]="listId"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
       [hidden]="!open()"
       (mousedown)="$event.preventDefault()"
@@ -81,16 +79,16 @@ export interface AutosuggestSuggestion {
       }
     </ul>
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Autosuggest implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible label, on both the input and the listbox. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
@@ -193,11 +191,10 @@ export class Autosuggest implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "Autosuggest",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.inputId(),
             this.labelledBy(),
             this.ariaLabelledby(),

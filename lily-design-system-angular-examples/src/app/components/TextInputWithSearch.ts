@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    inject,
-    input,
-    model,
-    OnInit,
-    output,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit, output } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
@@ -22,7 +13,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-text-input-with-search",
     providers: [provideFormValue(() => TextInputWithSearch, "value")],
     standalone: true,
-    template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <input
             type="text"
             [attr.aria-label]="inputLabel() || null"
@@ -42,15 +33,15 @@ import { provideFormValue } from "./form-value";
             {{ searchLabel() }}
         </button>
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextInputWithSearch implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly inputLabel = input.required<string>();
     readonly searchLabel = input.required<string>();
     readonly value = model<string>("");
@@ -72,11 +63,10 @@ export class TextInputWithSearch implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "TextInputWithSearch",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.ariaLabelledby(),
         );
     }

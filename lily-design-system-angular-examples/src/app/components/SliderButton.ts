@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    output,
-    signal,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, output, signal, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -25,7 +16,7 @@ import { warnMissingName } from "./dev-warning";
     class="slider-button {{ className() }}"
     type="button"
     role="slider"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-valuenow]="position()"
     aria-valuemin="0"
@@ -33,16 +24,16 @@ import { warnMissingName } from "./dev-warning";
     [disabled]="disabled()"
     (keydown)="onKeydown($event)"
   ><ng-content /></button>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SliderButton implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible label describing the confirmation action. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** How far one arrow press moves the slider, in percent. */
     readonly step = input<number>(10);
     readonly disabled = input<boolean>(false);
@@ -95,12 +86,6 @@ export class SliderButton implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "SliderButton",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("SliderButton", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

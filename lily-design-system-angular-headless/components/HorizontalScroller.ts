@@ -1,11 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -58,19 +51,19 @@ import { warnMissingName } from "./dev-warning";
     class="horizontal-scroller {{ className() }}"
     role="region"
     tabindex="0"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     (keydown)="onKeydown($event)"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HorizontalScroller implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Pixels scrolled by ArrowLeft / ArrowRight. */
     readonly step = input<number>(100);
     readonly className = input<string>("");
@@ -103,11 +96,10 @@ export class HorizontalScroller implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "HorizontalScroller",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.ariaLabelledby(),
         );
     }

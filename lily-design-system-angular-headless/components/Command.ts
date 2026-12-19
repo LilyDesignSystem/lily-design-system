@@ -27,25 +27,24 @@ let nextId = 0;
 @Component({
     selector: "lily-command",
     standalone: true,
-    template: `<div class="command {{ className() }}" role="search" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="command {{ className() }}" role="search" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <input
       #field
       type="search"
       autocomplete="off"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-controls]="listId"
       [attr.placeholder]="placeholder()"
       [value]="value()"
       (input)="value.set($any($event.target).value)"
     />
-    <div #list role="listbox" [id]="listId" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></div>
+    <div #list role="listbox" [id]="listId" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><ng-content /></div>
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Command implements OnInit, AfterViewInit {
-    private readonly lilyHost = inject(ElementRef);
     private readonly destroyRef = inject(DestroyRef);
     private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
     private readonly list = viewChild<ElementRef<HTMLElement>>("list");
@@ -53,6 +52,8 @@ export class Command implements OnInit, AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly placeholder = input<string | null>(null);
     /** The input's text. Two-way bindable. */
     readonly value = model<string>("");
@@ -71,12 +72,6 @@ export class Command implements OnInit, AfterViewInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Command",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Command", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

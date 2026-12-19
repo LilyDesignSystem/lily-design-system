@@ -68,10 +68,10 @@ import { attachToolbar } from "./widget-keys";
     template: `<div
     class="tool-bar {{ className() }}"
     role="toolbar"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToolBar implements OnInit, AfterViewInit {
@@ -80,6 +80,8 @@ export class ToolBar implements OnInit, AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
 
     private readonly keysDestroy = inject(DestroyRef);
@@ -91,12 +93,6 @@ export class ToolBar implements OnInit, AfterViewInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "ToolBar",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("ToolBar", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

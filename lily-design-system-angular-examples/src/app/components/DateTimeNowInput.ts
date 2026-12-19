@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 
@@ -25,7 +17,7 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-time-now-input",
     standalone: true,
-    template: `<div class="date-time-now-input {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="date-time-now-input {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <input
             type="date"
             [attr.aria-label]="dateLabel()"
@@ -46,16 +38,16 @@ import { restoreOnFormReset } from "./form-reset";
             {{ nowLabel() }}
         </button>
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateTimeNowInput implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible name for the group (required). */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Accessible name of the date input (required; dateTimeNowInputLabels(pack) gives all three). */
     readonly dateLabel = input.required<string>();
     /** Accessible name of the time input (required). */
@@ -86,12 +78,6 @@ export class DateTimeNowInput implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "DateTimeNowInput",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("DateTimeNowInput", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

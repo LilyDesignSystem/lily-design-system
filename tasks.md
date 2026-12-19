@@ -4332,13 +4332,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Nunjucks 2026-12-19, all 66 (`components/visible-names.test.js`). In HTML and Alpine.js the naming attributes are in
       the markup the consumer writes, so only `editable`'s script needed a change (tested in each). Done in every web
       catalog.
-- [ ] P85-T37 Angular: `aria-labelledby` on a component stays on its host element, where it names nothing, because Angular
+- [x] P85-T37 Angular: `aria-labelledby` on a component stays on its host element, where it names nothing, because Angular
       passes no attributes to the element inside; the missing-name warning counted it as a name, so nobody was told. Found
       2026-12-19. Fixed in the 40 single inputs and the nine fieldset groups: an input aliased `aria-labelledby`, put on the
       inner element and taken off the host. The 70 other components that read it from the host done 2026-12-19, by the same
-      pattern, with `components/visible-names-labelledby.spec.ts`. Still to do: `aria-describedby` and `aria-label`
-      written on an Angular host. Blazor and Web Components do not have the gap: both put the attribute on the element
-      inside. Web Components also leaves a copy on the host, which names nothing; harmless, left as it is.
+      pattern, with `components/visible-names-labelledby.spec.ts`. `aria-label` (124
+      components), `aria-describedby` and `aria-invalid` (the single inputs and fieldset groups) done 2026-12-19, with
+      `components/host-aria.spec.ts`, which finds the components by their inputs. Blazor and Web Components do not have
+      the gap: both put the attribute on the element inside. Web Components also leaves a copy on the host, which names nothing; harmless, left as it is.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are

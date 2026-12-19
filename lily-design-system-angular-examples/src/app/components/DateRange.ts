@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 
@@ -21,7 +13,7 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-range",
     standalone: true,
-    template: `<fieldset class="date-range {{ className() }}" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<fieldset class="date-range {{ className() }}" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <input
       class="date-input"
       type="date"
@@ -37,16 +29,16 @@ import { restoreOnFormReset } from "./form-reset";
       (input)="end.set($any($event.target).value)"
     />
   </fieldset>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRange implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible group label, applied to the fieldset via aria-label. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Accessible label for the start date input. */
     readonly startLabel = input<string>("");
     /** Accessible label for the end date input. */
@@ -64,12 +56,6 @@ export class DateRange implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "DateRange",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("DateRange", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

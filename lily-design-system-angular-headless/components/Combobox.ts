@@ -45,7 +45,7 @@ let nextId = 0;
       type="text"
       role="combobox"
       [attr.id]="inputId() || null"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
       [attr.aria-describedby]="describedBy() || null"
       [attr.aria-invalid]="invalid() ? 'true' : null"
@@ -58,16 +58,15 @@ let nextId = 0;
     @if (name()) {
       <input #hidden type="hidden" [attr.name]="name()" [value]="selectedValue()" [attr.form]="form() || null" />
     }
-    <div #panel popover="manual" role="listbox" [id]="listboxId" [attr.aria-label]="label() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"><ng-content /></div>
+    <div #panel popover="manual" role="listbox" [id]="listboxId" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"><ng-content /></div>
     @if (resultsLabel() || noResultsLabel()) {
       <p class="combobox-status" role="status" [attr.data-results]="resultCount() ?? null">{{ status() }}</p>
     }
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Combobox implements OnInit, AfterViewInit {
-    private readonly lilyHost = inject(ElementRef);
     private readonly destroyRef = inject(DestroyRef);
 
     private readonly panel = viewChild<ElementRef<HTMLElement>>("panel");
@@ -85,6 +84,8 @@ export class Combobox implements OnInit, AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
     /**
@@ -169,11 +170,10 @@ export class Combobox implements OnInit, AfterViewInit {
 
     ngOnInit(): void {
         this.initialSelected = this.selectedValue();
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "Combobox",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.inputId(),
             this.labelledBy(),
             this.ariaLabelledby(),

@@ -24,7 +24,7 @@ export type CookieDecision = "accepted" | "rejected";
     standalone: true,
     template: `<section
         class="cookie-banner {{ className() }}"
-        [attr.aria-label]="label() || null"
+        [attr.aria-label]="label() || ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-decision]="decision() ?? null"
         [hidden]="hidden()"
@@ -57,7 +57,7 @@ export type CookieDecision = "accepted" | "rejected";
             </button>
         }
     </section>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CookieBanner implements OnInit {
@@ -65,6 +65,8 @@ export class CookieBanner implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The accept button's text. */
     readonly acceptLabel = input<string>("");
     /** The reject button's text. */
@@ -81,16 +83,9 @@ export class CookieBanner implements OnInit {
     private readonly rejectedEl = viewChild.required<ElementRef<HTMLElement>>("rejected");
 
     private readonly changes = inject(ChangeDetectorRef);
-    private readonly lilyHost = inject(ElementRef);
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "CookieBanner",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("CookieBanner", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 
     choose(next: CookieDecision): void {

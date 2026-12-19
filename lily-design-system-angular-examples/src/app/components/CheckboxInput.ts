@@ -25,8 +25,8 @@ import { provideFormValue } from "./form-value";
     template: `<input
       class="checkbox-input {{ className() }}"
       type="checkbox"
-      [attr.aria-label]="label() || null"
-      [attr.aria-labelledby]="ariaLabelledby() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"
       autocomplete="off"
       [attr.name]="name() ?? null"
       [attr.id]="id() ?? null"
@@ -37,7 +37,13 @@ import { provideFormValue } from "./form-value";
       [required]="required()"
     />`,
     // The id belongs on the input: left on the host too it would be a duplicate.
-    host: { "[attr.id]": "null", "[attr.aria-labelledby]": "null" },
+    host: {
+        "[attr.id]": "null",
+        "[attr.aria-label]": "null",
+        "[attr.aria-describedby]": "null",
+        "[attr.aria-invalid]": "null",
+        "[attr.aria-labelledby]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxInput implements AfterViewInit {
@@ -47,6 +53,14 @@ export class CheckboxInput implements AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
+    /** The ids of the description and error text, written as `aria-describedby`; they go on the element inside. */
+    readonly ariaDescribedby = input<string | undefined>(undefined, { alias: "aria-describedby" });
+    /** `aria-invalid`, for an error found by a script or the server; it goes on the element inside. */
+    readonly ariaInvalid = input<boolean | string | undefined>(undefined, {
+        alias: "aria-invalid",
+    });
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Whether the box is checked; two-way. */
@@ -72,7 +86,7 @@ export class CheckboxInput implements AfterViewInit {
         warnMissingName(
             "CheckboxInput",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.ariaLabelledby(),
             host.querySelector("input")?.labels?.length,
         );

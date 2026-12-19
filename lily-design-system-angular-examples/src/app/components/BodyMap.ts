@@ -23,8 +23,8 @@ export interface BodyMapRegion {
 @Component({
     selector: "lily-body-map",
     standalone: true,
-    template: `<fieldset class="body-map {{ className() }}" [attr.aria-labelledby]="ariaLabelledby() || null"><legend class="body-map-legend">{{ label() }}</legend><div #figure class="body-map-figure" aria-hidden="true" (click)="onFigureClick($event)"><ng-content /></div><ul class="body-map-regions">@for (region of regions(); track region.id) {<li><label class="body-map-region"><input type="checkbox" [attr.name]="name() || null" [value]="region.id" [checked]="selected().includes(region.id)" (change)="toggle(region.id)" /> {{ region.label }}</label></li>}</ul></fieldset>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    template: `<fieldset class="body-map {{ className() }}" [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><legend class="body-map-legend">{{ label() }}</legend><div #figure class="body-map-figure" aria-hidden="true" (click)="onFigureClick($event)"><ng-content /></div><ul class="body-map-regions">@for (region of regions(); track region.id) {<li><label class="body-map-region"><input type="checkbox" [attr.name]="name() || null" [value]="region.id" [checked]="selected().includes(region.id)" (change)="toggle(region.id)" /> {{ region.label }}</label></li>}</ul></fieldset>`,
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BodyMap implements OnInit {
@@ -32,6 +32,8 @@ export class BodyMap implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
     readonly regions = input<BodyMapRegion[]>([]);
     /** The checkboxes' form name. */
@@ -52,7 +54,7 @@ export class BodyMap implements OnInit {
     }
 
     ngOnInit(): void {
-        warnMissingName("BodyMap", this.label(), this.ariaLabelledby());
+        warnMissingName("BodyMap", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 
     protected toggle(id: string): void {

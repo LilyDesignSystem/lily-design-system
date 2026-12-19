@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    inject,
-    input,
-    OnInit,
-    output,
-    signal,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, OnInit, output, signal } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -23,7 +14,7 @@ import { warnMissingName } from "./dev-warning";
                 class="medical-banner {{ className() }}"
                 role="region"
                 [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
-                [attr.aria-label]="label() || null"
+                [attr.aria-label]="label() || ariaLabel() || null"
                 [attr.aria-labelledby]="ariaLabelledby() || null"
                 [attr.data-type]="type()"
                 data-context="medical"
@@ -34,7 +25,7 @@ import { warnMissingName } from "./dev-warning";
                 }
             </div>
         }`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MedicalBanner implements OnInit {
@@ -42,11 +33,12 @@ export class MedicalBanner implements OnInit {
     readonly live = input<"assertive" | "polite" | "off">("polite");
     /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
     readonly atomic = input<boolean | undefined>(undefined);
-    private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly type = input<"info" | "success" | "warning" | "error">("info");
     readonly dismissible = input<boolean>(false);
     readonly closeLabel = input<string>("");
@@ -61,12 +53,6 @@ export class MedicalBanner implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "MedicalBanner",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("MedicalBanner", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

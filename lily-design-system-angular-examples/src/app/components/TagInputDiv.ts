@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    output,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, output, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -28,14 +19,14 @@ import { provideFormValue } from "./form-value";
     template: `<div
       class="tag-input-div {{ className() }}"
       role="group"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
     >
       <ng-content />
       <input
         class="tag-input-div-field"
         type="text"
-        [attr.aria-label]="label() || null"
+        [attr.aria-label]="label() || ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
         autocomplete="off"
         [value]="value()"
@@ -47,16 +38,16 @@ import { provideFormValue } from "./form-value";
         [attr.name]="name() || null"
       />
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagInputDiv implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible label, applied to aria-label on the group and the field. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
     /** Bindable input value. */
@@ -92,12 +83,6 @@ export class TagInputDiv implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "TagInputDiv",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("TagInputDiv", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

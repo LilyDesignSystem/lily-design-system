@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (accessibility):** in Angular, `aria-label`, `aria-describedby` and `aria-invalid` written on a component's tag reach the element inside, instead of staying on the host, where they did nothing (tasks.md P85-T37).
 - **Changed (accessibility):** in Nunjucks, as in Svelte, visible text can name every input and group, through `labelledBy` and `inputId`. `dateTimeNowInput` no longer writes `aria-label` twice. In HTML, Nunjucks and Alpine.js, `editable` named by visible text no longer gets a name ending in a comma (tasks.md P85-T24).
 - **Changed (accessibility):** in Web Components, as in Svelte, visible text can name every input and group: an empty `label` names nothing, and `input-id` and `labelled-by` name the control inside a composite (tasks.md P85-T24).
 - **Changed (accessibility):** in Blazor, as in Svelte, visible text can name every input and group: `Label` is optional on 66 components, with `InputId` and `LabelledBy` for the control inside (tasks.md P85-T24).

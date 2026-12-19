@@ -3,7 +3,6 @@ import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
-    inject,
     input,
     OnInit,
     output,
@@ -22,7 +21,7 @@ import { ScrollerBase } from "./ScrollerBase";
     selector: "lily-scroller-video",
     standalone: true,
     imports: [ScrollerBase],
-    template: `<div class="scroller-video {{ className() }}" [attr.role]="label() ? 'group' : null" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="scroller-video {{ className() }}" [attr.role]="label() ? 'group' : null" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <div
             class="scroller-video-background"
             role="img"
@@ -40,16 +39,16 @@ import { ScrollerBase } from "./ScrollerBase";
             <ng-content />
         </lily-scroller-base>
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScrollerVideo implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly src = input.required<string>();
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly alt = input.required<string>();
     readonly offset = input<number>(0.5);
     readonly className = input<string>("");
@@ -66,12 +65,6 @@ export class ScrollerVideo implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "ScrollerVideo",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("ScrollerVideo", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

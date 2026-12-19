@@ -8,7 +8,6 @@ import {
     output,
     viewChild,
     OnInit,
-    inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
@@ -32,7 +31,7 @@ let nextId = 0;
 @Component({
     selector: "lily-split-button",
     standalone: true,
-    template: `<div class="split-button {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="split-button {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <button
       class="split-button-primary"
       type="button"
@@ -62,16 +61,16 @@ let nextId = 0;
       (click)="onMenuClick($event)"
     ><ng-content /></div>
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SplitButton implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Accessible label for the group. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Visible text of the primary button. */
     readonly primaryLabel = input<string>("");
     /** Accessible label for the menu trigger. */
@@ -118,12 +117,6 @@ export class SplitButton implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "SplitButton",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("SplitButton", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

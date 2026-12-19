@@ -27,7 +27,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-pin-input-div",
     providers: [provideFormValue(() => PinInputDiv, "value")],
     standalone: true,
-    template: `<div class="pin-input-div {{ className() }}" role="group" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<div class="pin-input-div {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     @for (i of indexes(); track i) {
       <input
         #digit
@@ -42,7 +42,7 @@ import { provideFormValue } from "./form-value";
       />
     }
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PinInputDiv implements OnInit {
@@ -51,6 +51,8 @@ export class PinInputDiv implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly length = input<number>(4);
     /** Accessible name of one box, e.g. `(n, total) => ...`. Falls back to `label`. */
     readonly digitLabel = input<((position: number, length: number) => string) | undefined>(
@@ -96,12 +98,7 @@ export class PinInputDiv implements OnInit {
 
     ngOnInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "PinInputDiv",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("PinInputDiv", this.label(), this.ariaLabel(), this.ariaLabelledby());
         const v = this.value();
         this.initialDigits = Array.from({ length: this.length() }, (_, i) =>
             /^[0-9]$/.test(v[i] ?? "") ? v[i] : "",

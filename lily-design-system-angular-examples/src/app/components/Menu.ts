@@ -24,10 +24,10 @@ import { attachMenu } from "./menu-keys";
     template: `<div
     class="menu {{ className() }}"
     role="menu"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Menu implements OnInit, AfterViewInit {
@@ -37,6 +37,8 @@ export class Menu implements OnInit, AfterViewInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
 
     /** The keys, one tab stop and submenus: menu-keys.ts, the module the catalogs share. */
@@ -46,12 +48,6 @@ export class Menu implements OnInit, AfterViewInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Menu",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Menu", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

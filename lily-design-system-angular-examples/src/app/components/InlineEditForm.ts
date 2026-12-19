@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    output,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, output, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -24,21 +15,21 @@ import { warnMissingName } from "./dev-warning";
     <form
       class="inline-edit-form {{ className() }}"
       tabindex="-1"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       (submit)="onSubmit($event)"
       (keydown)="onKeydown($event)"
     ><ng-content /></form>
   }`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InlineEditForm implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Whether the form is showing. Two-way bindable; submit and Escape set it to false. */
     readonly editing = model<boolean>(false);
     readonly className = input<string>("");
@@ -68,12 +59,6 @@ export class InlineEditForm implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "InlineEditForm",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("InlineEditForm", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

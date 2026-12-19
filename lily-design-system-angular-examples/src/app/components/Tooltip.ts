@@ -27,16 +27,15 @@ import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger
     template: `<div
         class="tooltip {{ className() }}"
         role="tooltip"
-        [attr.aria-labelledby]="ariaLabelledby() || null"
+        [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"
         #panel
         popover="manual"
         [attr.id]="id() || null"
     >{{ label() }}</div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Tooltip implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
     private readonly panel = viewChild<ElementRef<HTMLElement>>("panel");
 
     private readonly syncPanel = afterRenderEffect(() => {
@@ -67,6 +66,8 @@ export class Tooltip implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly visible = input<boolean>(false);
     readonly id = input<string>("");
     /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and visible is not read. */
@@ -74,12 +75,6 @@ export class Tooltip implements OnInit {
     readonly className = input<string>("");
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Tooltip",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Tooltip", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

@@ -37,7 +37,7 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       class="dropdown-menu-trigger"
       aria-haspopup="true"
       [attr.aria-expanded]="open()"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-controls]="menuId"
       command="toggle-popover"
@@ -52,7 +52,7 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       class="dropdown-menu-popup"
       role="menu"
       tabindex="-1"
-      [attr.aria-label]="subjectLabel() ? null : label() || null"
+      [attr.aria-label]="subjectLabel() ? null : label() || ariaLabel() || null"
       [attr.aria-labelledby]="subjectLabel() ? subjectId : ariaLabelledby() || null"
       popover="auto"
       (toggle)="open.set(toggled($event))"
@@ -60,15 +60,15 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
       (click)="onMenuClick($event)"
     >@if (subjectLabel()) {<div class="dropdown-menu-subject" [id]="subjectId" role="none">{{ subjectLabel() }}</div>}<ng-content /></div>
   </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownMenu implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Whose record or what the menu acts on, in the consumer's words: a non-interactive first part, .dropdown-menu-subject, that names the menu (aria-labelledby). */
     readonly subjectLabel = input<string>("");
     /** Whether the menu is open. Two-way bindable; Escape sets it to false. */
@@ -174,12 +174,6 @@ export class DropdownMenu implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "DropdownMenu",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("DropdownMenu", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

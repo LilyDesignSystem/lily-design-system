@@ -25,7 +25,7 @@ export type PageFeedbackAnswer = "yes" | "no";
     standalone: true,
     template: `<section
         class="page-feedback {{ className() }}"
-        [attr.aria-label]="label() || null"
+        [attr.aria-label]="label() || ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-answer]="answer() ?? null"
     >
@@ -43,7 +43,7 @@ export type PageFeedbackAnswer = "yes" | "no";
             <ng-content select="[noResponse]" />
         </div>
     </section>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageFeedback implements OnInit {
@@ -51,6 +51,8 @@ export class PageFeedback implements OnInit {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The yes button's text. */
     readonly yesLabel = input<string>("");
     /** The no button's text. */
@@ -62,16 +64,9 @@ export class PageFeedback implements OnInit {
     private readonly yesEl = viewChild.required<ElementRef<HTMLElement>>("yes");
     private readonly noEl = viewChild.required<ElementRef<HTMLElement>>("no");
     private readonly changes = inject(ChangeDetectorRef);
-    private readonly lilyHost = inject(ElementRef);
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "PageFeedback",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("PageFeedback", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 
     choose(next: PageFeedbackAnswer): void {

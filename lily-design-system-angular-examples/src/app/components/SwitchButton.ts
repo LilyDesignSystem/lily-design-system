@@ -5,7 +5,6 @@ import {
     model,
     ElementRef,
     OnInit,
-    inject,
     viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -28,7 +27,7 @@ import { restoreOnOwnFormReset } from "./form-reset";
     type="button"
     role="switch"
     [attr.aria-checked]="checked()"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [disabled]="disabled()"
     (click)="toggle()"
@@ -40,15 +39,15 @@ import { restoreOnOwnFormReset } from "./form-reset";
       [attr.form]="form() || null"
       [disabled]="!checked() || disabled()"
     />}<ng-content /></button>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SwitchButton implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** Whether the control is on. Two-way bindable. */
     readonly checked = model<boolean>(false);
     readonly disabled = input<boolean>(false);
@@ -83,12 +82,6 @@ export class SwitchButton implements OnInit {
 
     ngOnInit(): void {
         this.initialChecked = this.checked();
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "SwitchButton",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("SwitchButton", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

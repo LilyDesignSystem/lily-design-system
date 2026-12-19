@@ -9,7 +9,6 @@ import {
     model,
     output,
     OnInit,
-    inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { initialListboxState, listboxKeydown } from "./listbox-machine";
@@ -53,7 +52,7 @@ export type ListboxNavigation = "roving-focus" | "active-descendant";
     [id]="elementId() || null"
     class="{{ baseClass() }} {{ className() }}"
     role="listbox"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.tabindex]="navigation() === 'active-descendant' ? -1 : null"
     [attr.aria-activedescendant]="activeId()"
@@ -64,22 +63,26 @@ export type ListboxNavigation = "roving-focus" | "active-descendant";
     [id]="elementId() || null"
     class="{{ baseClass() }} {{ className() }}"
     role="listbox"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.tabindex]="navigation() === 'active-descendant' ? -1 : null"
     [attr.aria-activedescendant]="activeId()"
     [attr.hidden]="hidden() ? '' : null"
     (keydown)="onKeydown($event)"
   ><ng-container [ngTemplateOutlet]="items" /></div>}`,
-    host: { "[attr.aria-labelledby]": "null", style: "display: contents" },
+    host: {
+        "[attr.aria-label]": "null",
+        "[attr.aria-labelledby]": "null",
+        style: "display: contents",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Listbox implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly className = input<string>("");
     /** The root element: "ul" when the options are li. */
     readonly as = input<"div" | "ul">("div");
@@ -158,12 +161,6 @@ export class Listbox implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "Listbox",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("Listbox", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

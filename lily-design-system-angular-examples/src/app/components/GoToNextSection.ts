@@ -1,11 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -47,28 +40,22 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-go-to-next-section",
     standalone: true,
-    template: `<a class="go-to-next-section {{ className() }}" [attr.href]="href() || null" [attr.aria-label]="label() || null" [attr.aria-labelledby]="ariaLabelledby() || null">{{ label() }}</a>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    template: `<a class="go-to-next-section {{ className() }}" [attr.href]="href() || null" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">{{ label() }}</a>`,
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoToNextSection implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** Visible text and accessible name. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The next section's fragment, for example "#results". */
     readonly href = input<string>("");
     readonly className = input<string>("");
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "GoToNextSection",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("GoToNextSection", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    input,
-    model,
-    ElementRef,
-    OnInit,
-    inject,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -28,7 +20,7 @@ import { warnMissingName } from "./dev-warning";
     class="scroll-bar {{ className() }}"
     role="scrollbar"
     tabindex="0"
-    [attr.aria-label]="label() || null"
+    [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-orientation]="orientation()"
     [attr.aria-controls]="controls() || null"
@@ -37,15 +29,15 @@ import { warnMissingName } from "./dev-warning";
     [attr.aria-valuemax]="max()"
     (keydown)="onKeydown($event)"
   ><ng-content /></div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScrollBar implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly orientation = input<"vertical" | "horizontal">("vertical");
     /** Scroll position. Two-way bindable. */
     readonly value = model<number>(0);
@@ -102,12 +94,6 @@ export class ScrollBar implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "ScrollBar",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("ScrollBar", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }

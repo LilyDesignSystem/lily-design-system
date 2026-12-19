@@ -36,7 +36,7 @@ let nextId = 0;
             class="mentions-input-control"
             type="text"
             role="combobox"
-            [attr.aria-label]="label() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
+            [attr.aria-label]="label() || ariaLabel() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             aria-haspopup="listbox"
             [attr.aria-controls]="suggestionsId"
             [attr.aria-expanded]="expanded() ? 'true' : 'false'"
@@ -50,7 +50,7 @@ let nextId = 0;
             <ng-content />
         </div>
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MentionsInput {
@@ -78,6 +78,8 @@ export class MentionsInput {
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */

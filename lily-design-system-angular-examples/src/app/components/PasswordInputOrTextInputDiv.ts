@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    inject,
-    input,
-    model,
-    OnInit,
-    signal,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit, signal } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
@@ -24,7 +15,7 @@ import { provideFormValue } from "./form-value";
     template: `<div class="password-input-or-text-input-div {{ className() }}">
         <input
             [type]="visible() ? 'text' : 'password'"
-            [attr.aria-label]="label() || null"
+            [attr.aria-label]="label() || ariaLabel() || null"
             [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             [value]="value()"
             [required]="required()"
@@ -44,15 +35,15 @@ import { provideFormValue } from "./form-value";
             </button>
         }
     </div>`,
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordInputOrTextInputDiv implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
@@ -71,11 +62,10 @@ export class PasswordInputOrTextInputDiv implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName(
             "PasswordInputOrTextInputDiv",
             this.label(),
-            host.getAttribute("aria-label"),
+            this.ariaLabel(),
             this.inputId(),
             this.labelledBy(),
             this.ariaLabelledby(),

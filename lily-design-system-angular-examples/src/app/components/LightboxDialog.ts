@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    ElementRef,
-    inject,
-    input,
-    model,
-    OnInit,
-    output,
-} from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model, OnInit, output } from "@angular/core";
 import { ModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
@@ -27,7 +18,7 @@ import { warnMissingName } from "./dev-warning";
       class="lightbox-dialog {{ className() }}"
       tabindex="-1"
       aria-modal="true"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       (keydown)="onKeydown($event)"
       (cancel)="onCancel($event)"
@@ -47,16 +38,16 @@ import { warnMissingName } from "./dev-warning";
     </dialog>
   }`,
     imports: [ModalDialog],
-    host: { "[attr.aria-labelledby]": "null" },
+    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LightboxDialog implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     /** The dialog's name. */
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
+    /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
+    readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The close button's text. */
     readonly closeLabel = input<string>("");
     /** A previous button with this text. */
@@ -99,12 +90,6 @@ export class LightboxDialog implements OnInit {
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
-        warnMissingName(
-            "LightboxDialog",
-            this.label(),
-            host.getAttribute("aria-label"),
-            this.ariaLabelledby(),
-        );
+        warnMissingName("LightboxDialog", this.label(), this.ariaLabel(), this.ariaLabelledby());
     }
 }
