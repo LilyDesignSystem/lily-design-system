@@ -5,7 +5,7 @@
 // browser provides the native date-picker UI.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — bindable date string (YYYY-MM-DD); also exposed as a live
 //     `value` property that proxies to the inner <input>.
 //   min, max — optional YYYY-MM-DD bounds.
@@ -39,7 +39,7 @@ export class DateInput extends HTMLElement {
         input.type = "date";
         input.className = rootClassName(this, "date-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "";
         const min = this.getAttribute("min");
         if (min !== null) input.min = min;

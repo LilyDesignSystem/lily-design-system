@@ -6,7 +6,7 @@
 // work. The consumer owns verification; nothing is validated or submitted.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   length — REQUIRED number of characters (maxlength, data-length). No default.
 //   value — initial value; also a live `value` property proxying the <input>.
 //   inputmode — virtual keyboard hint, default "numeric" (use "text" for
@@ -72,7 +72,7 @@ export class OneTimePasswordInput extends HTMLElement {
         input.spellcheck = false;
         input.setAttribute("autocapitalize", "off");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         input.defaultValue = this.getAttribute("value") ?? "";

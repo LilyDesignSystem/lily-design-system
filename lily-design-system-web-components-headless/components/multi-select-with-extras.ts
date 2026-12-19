@@ -7,7 +7,7 @@
 // children marked slot="before" / slot="after" flank it.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name on the <select>, via aria-label.
+//   label — optional when visible text names it. Accessible name on the <select>, via aria-label.
 //   value — initial selection (JSON array or comma-separated); also a live
 //     `value` property of type string[]. See MultiSelect for the deviation.
 //   size — optional number of visible rows.
@@ -19,7 +19,7 @@
 // References:
 //   - components/multi-select-with-extras/index.md (canonical contract)
 
-import { applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
 import { defaultValues, followSelect, parseValues, selectValues } from "../lib/list-values.js";
 
 export class MultiSelectWithExtras extends HTMLElement {
@@ -27,7 +27,16 @@ export class MultiSelectWithExtras extends HTMLElement {
 
     // A change to label, value (the default choice), size, required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "value", "size", "required", "disabled", "class"];
+        return [
+            "input-id",
+            "labelled-by",
+            "label",
+            "value",
+            "size",
+            "required",
+            "disabled",
+            "class",
+        ];
     }
 
     attributeChangedCallback(name: string): void {
@@ -36,6 +45,7 @@ export class MultiSelectWithExtras extends HTMLElement {
         if (!this.classList.contains("multi-select-with-extras"))
             applySelfClassName(this, "multi-select-with-extras");
         followSelect(this, select);
+        nameControl(this, select);
         if (name === "value") defaultValues(select, parseValues(this.getAttribute("value")));
     }
 
@@ -49,8 +59,7 @@ export class MultiSelectWithExtras extends HTMLElement {
 
         const select = document.createElement("select");
         select.multiple = true;
-        const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        nameControl(this, select);
         const size = this.getAttribute("size");
         if (size !== null) select.setAttribute("size", size);
         if (this.hasAttribute("required")) select.required = true;

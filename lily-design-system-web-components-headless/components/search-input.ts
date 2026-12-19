@@ -5,7 +5,7 @@
 // unlike TextInput/EmailInput/TelInput which rely on the implicit role).
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial value; also a live `value` property.
 //   required, disabled — presence-based booleans.
 //   ...rest — spread onto the <input>.
@@ -40,7 +40,7 @@ export class SearchInput extends HTMLElement {
         input.type = "search";
         input.className = rootClassName(this, "search-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

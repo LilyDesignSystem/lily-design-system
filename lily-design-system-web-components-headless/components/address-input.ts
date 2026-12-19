@@ -7,7 +7,7 @@
 // address search is the consumer's.
 //
 // Attributes:
-//   label — REQUIRED. The group's accessible name, via aria-label.
+//   label — optional when visible text names it. The group's accessible name, via aria-label.
 //   ...rest — spread onto the <div>. Children move into it unchanged.
 //
 // References:

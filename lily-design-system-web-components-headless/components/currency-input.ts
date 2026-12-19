@@ -8,7 +8,7 @@
 // back off the DOM.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — numeric string; also exposed as a live numeric `value`
 //     property (undefined when empty) that proxies to the inner <input>.
 //   currency-code — REQUIRED ISO 4217 code, never defaulted; reflected as
@@ -94,7 +94,7 @@ export class CurrencyInput extends HTMLElement {
         input.inputMode = "decimal";
         input.className = rootClassName(this, "currency-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         const value = this.getAttribute("value");
         if (value !== null) input.defaultValue = this.#shown(value);
         const currencyCode = this.getAttribute("currency-code");

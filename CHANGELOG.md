@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Changed (accessibility):** in Web Components, as in Svelte, visible text can name every input and group: an empty `label` names nothing, and `input-id` and `labelled-by` name the control inside a composite (tasks.md P85-T24).
 - **Changed (accessibility):** in Blazor, as in Svelte, visible text can name every input and group: `Label` is optional on 66 components, with `InputId` and `LabelledBy` for the control inside (tasks.md P85-T24).
 - **Changed (accessibility):** in React, Vue, Solid and Angular, as in Svelte, a visible label can name the twenty inputs made of several parts, such as `Combobox`, `Editable`, `WheelPicker` and `DateRange`. In all five, suggestion lists and the fields inside `TagInputDiv` and `PinInputDiv` take that name too (tasks.md P85-T24).
 - **Fixed (accessibility):** in Angular, `aria-labelledby` names the element inside in the remaining 70 components; before, it named nothing. In Svelte, `Editable` without a `label` no longer says "undefined" in its button's name (tasks.md P85-T37, P85-T24).

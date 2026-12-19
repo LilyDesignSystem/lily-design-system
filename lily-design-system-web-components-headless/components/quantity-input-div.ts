@@ -4,6 +4,7 @@
 // Attributes: label, magnitude-label, unit-label, units (a JSON array of { value, label, min?, max?, step? }), magnitude,
 //   unit, name, required, disabled, id (read once). Properties: magnitude, unit.
 import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 type Unit = { value: string; label: string; min?: number; max?: number; step?: number | "any" };
 
@@ -58,7 +59,7 @@ export class QuantityInputDiv extends HTMLElement {
         const select = this.#select;
         const chosen = select && !select.selectedOptions[0]?.defaultSelected ? select.value : null;
         root.className = rootClassName(this, "quantity-input-div");
-        root.setAttribute("aria-label", this.getAttribute("label") ?? "");
+        setOrRemove(root, "aria-label", this.getAttribute("label"));
         root.replaceChildren();
         this.#select = null;
         this.#fill(root);
@@ -80,7 +81,7 @@ export class QuantityInputDiv extends HTMLElement {
         const root = document.createElement("div");
         root.className = rootClassName(this, "quantity-input-div");
         root.setAttribute("role", "group");
-        root.setAttribute("aria-label", this.getAttribute("label") ?? "");
+        setOrRemove(root, "aria-label", this.getAttribute("label"));
         passThroughAttributes(this, root, HANDLED);
         this.#fill(root);
         this.#root = root;

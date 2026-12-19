@@ -16,7 +16,7 @@
 // finished replacing itself with a real <option> the browser can match.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial selected theme; also a live `value` property.
 //   ...rest — spread onto the <select> (no `disabled`/`required` is
 //     documented for this component specifically, but either still
@@ -45,7 +45,7 @@ export class ThemeSelect extends HTMLElement {
         if (!select) return;
         select.className = rootClassName(this, "theme-select");
         const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        if (label) select.setAttribute("aria-label", label);
         else select.removeAttribute("aria-label");
         const value = this.getAttribute("value");
         if (name === "value" && value !== null) defaultValues(select, [value]);
@@ -57,7 +57,7 @@ export class ThemeSelect extends HTMLElement {
         const select = document.createElement("select");
         select.className = rootClassName(this, "theme-select");
         const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        if (label) select.setAttribute("aria-label", label);
         passThroughAttributes(this, select, HANDLED);
 
         moveChildrenInto(this, select);

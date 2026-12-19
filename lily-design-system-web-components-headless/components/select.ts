@@ -4,7 +4,7 @@
 // children.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial selected value, applied after the option children
 //     have been moved in (so it can actually match one); also a live
 //     `value` property.
@@ -51,7 +51,7 @@ export class Select extends HTMLElement {
         const select = document.createElement("select");
         select.className = rootClassName(this, "select");
         const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        if (label) select.setAttribute("aria-label", label);
         if (this.hasAttribute("required")) select.required = true;
         if (this.hasAttribute("disabled")) select.disabled = true;
         passThroughAttributes(this, select, HANDLED);

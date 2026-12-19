@@ -6,7 +6,7 @@
 // native five-star-rating-radio-input behaviour.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the group, via aria-label.
+//   label — optional when visible text names it. Accessible name for the group, via aria-label.
 //   ...rest — spread onto the <fieldset>.
 //
 // References:
@@ -38,7 +38,7 @@ export class FiveStarRatingRadioGroup extends HTMLElement {
         fieldset.className = rootClassName(this, "five-star-rating-radio-group");
         fieldset.setAttribute("role", "radiogroup");
         const label = this.getAttribute("label");
-        if (label !== null) fieldset.setAttribute("aria-label", label);
+        if (label) fieldset.setAttribute("aria-label", label);
         passThroughAttributes(this, fieldset, HANDLED);
 
         moveChildrenInto(this, fieldset);

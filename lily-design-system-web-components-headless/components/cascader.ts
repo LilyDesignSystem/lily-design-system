@@ -14,7 +14,7 @@
 // html-headless's real click-to-toggle script.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name via aria-label.
+//   label — optional when visible text names it. Accessible name via aria-label.
 //   expanded — presence-based boolean; bindable. Shows/hides the panel.
 //   disabled — presence-based boolean; disables the trigger button.
 //   placeholder — shown on the trigger when no value is set.
@@ -28,12 +28,12 @@
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { attachTreePopup } from "../lib/widget-keys.js";
-import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class Cascader extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["expanded", "label", "disabled", "placeholder", "value"];
+        return ["input-id", "labelled-by", "expanded", "label", "disabled", "placeholder", "value"];
     }
 
     #built = false;
@@ -81,8 +81,7 @@ export class Cascader extends HTMLElement {
         this.#trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
         syncManualPopover(this.#panel, expanded);
 
-        const label = this.getAttribute("label");
-        if (label !== null) this.#trigger.setAttribute("aria-label", label);
+        nameControl(this, this.#trigger);
 
         this.#trigger.disabled = this.hasAttribute("disabled");
         this.#trigger.textContent =

@@ -8,7 +8,7 @@
 // collection and renders it as children, with its own remove buttons.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name of the group and the field, via aria-label.
+//   label — optional when visible text names it. Accessible name of the group and the field, via aria-label.
 //   value — initial value; also exposed as a live `value` property.
 //   disabled, required — presence-based booleans, on the field.
 //   placeholder, name — on the field.
@@ -44,6 +44,7 @@ export class TagInputDiv extends HTMLElement {
         const label = this.getAttribute("label");
         setOrRemove(root, "aria-label", label);
         setOrRemove(input, "aria-label", label);
+        setOrRemove(input, "aria-labelledby", label ? null : root.getAttribute("aria-labelledby"));
         input.defaultValue = this.getAttribute("value") ?? "";
         input.disabled = this.hasAttribute("disabled");
         input.required = this.hasAttribute("required");
@@ -58,13 +59,14 @@ export class TagInputDiv extends HTMLElement {
         root.className = rootClassName(this, "tag-input-div");
         root.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) root.setAttribute("aria-label", label);
+        if (label) root.setAttribute("aria-label", label);
         passThroughAttributes(this, root, HANDLED);
 
         const input = document.createElement("input");
         input.type = "text";
         input.className = "tag-input-div-field";
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
+        else setOrRemove(input, "aria-labelledby", this.getAttribute("aria-labelledby"));
         input.defaultValue = this.getAttribute("value") ?? "";
         input.disabled = this.hasAttribute("disabled");
         input.required = this.hasAttribute("required");

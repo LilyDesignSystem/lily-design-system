@@ -15,7 +15,7 @@
 // among whatever is currently present.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label on both the input
+//   label — optional when visible text names it (input-id, labelled-by). Accessible name, via aria-label on both the input
 //     and the listbox.
 //   described-by — optional. Ids put in aria-describedby on the inner input, such as Field's description and
 //     error (its describedBy); an aria-describedby on the host would describe the wrapper, not the input
@@ -50,7 +50,7 @@
 //   - components/combobox/index.md (canonical contract)
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
 import { attachCombobox, setActiveOption } from "../lib/combobox-keys.js";
 import { syncManualPopover } from "./popover.js";
 
@@ -59,6 +59,7 @@ export class Combobox extends HTMLElement {
 
     static get observedAttributes(): string[] {
         return [
+            "labelled-by",
             "label",
             "input-id",
             "selected",
@@ -204,14 +205,7 @@ export class Combobox extends HTMLElement {
                 );
         }
 
-        const label = this.getAttribute("label");
-        if (label !== null) {
-            input.setAttribute("aria-label", label);
-            listbox.setAttribute("aria-label", label);
-        }
-
-        const inputId = this.getAttribute("input-id");
-        if (inputId) input.id = inputId;
+        nameControl(this, input, listbox);
         // A combobox with no name is no form field.
         this.#internals?.setFormValue?.(this.hasAttribute("name") ? this.selected : null);
 

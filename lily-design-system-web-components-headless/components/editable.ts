@@ -11,7 +11,7 @@
 // conditional mount."
 //
 // Attributes:
-//   label — REQUIRED. Accessible name in both display and edit modes,
+//   label — optional when visible text names it. Accessible name in both display and edit modes,
 //     via aria-label.
 //   value — bindable current text value; also a live `value` property.
 //   editing — presence-based boolean; bindable edit-mode state.
@@ -29,14 +29,16 @@
 //   - components/editable/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { nameControl, nextId, applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 export class Editable extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "value", "editing", "disabled"];
+        return ["input-id", "labelled-by", "label", "value", "editing", "disabled"];
     }
 
     #built = false;
+    #displayId = nextId("lily-editable");
     #display: HTMLButtonElement | null = null;
     #input: HTMLInputElement | null = null;
 
@@ -87,10 +89,16 @@ export class Editable extends HTMLElement {
         const display = this.#display!;
         const input = this.#input!;
 
-        if (label !== null) {
-            display.setAttribute("aria-label", value ? `${value}, ${label}` : label);
-            input.setAttribute("aria-label", label);
-        }
+        nameControl(this, input);
+        // Both controls are in the page, one hidden, so the id a <label for> points to goes to the one that shows. The
+        // button's name starts with its own value; the visible label labelled-by points to is added to it.
+        const labelledBy = this.getAttribute("labelled-by");
+        const inputId = this.getAttribute("input-id");
+        const byId = !editing && !value && !labelledBy && inputId;
+        display.id = byId || this.#displayId;
+        if (byId) input.removeAttribute("id");
+        setOrRemove(display, "aria-labelledby", labelledBy && `${display.id} ${labelledBy}`);
+        setOrRemove(display, "aria-label", label && (value ? `${value}, ${label}` : label));
         display.textContent = value;
         display.disabled = disabled;
 

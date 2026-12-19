@@ -12,7 +12,7 @@
 // consumer; this component only keeps the DOM in sync with that decision.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the input, via aria-label.
+//   label — optional when visible text names it. Accessible name for the input, via aria-label.
 //   value — initial value; also exposed as a live `value` property.
 //   trigger-char — default "@". Exposed as data-trigger-char on the host.
 //   expanded — presence-based boolean; bindable. Toggles aria-expanded on
@@ -26,12 +26,21 @@
 //   - Ant Design Mentions: https://ant.design/components/mentions
 
 import { attachMentions } from "../lib/widget-keys.js";
-import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class MentionsInput extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "value", "trigger-char", "expanded", "placeholder", "disabled"];
+        return [
+            "input-id",
+            "labelled-by",
+            "label",
+            "value",
+            "trigger-char",
+            "expanded",
+            "placeholder",
+            "disabled",
+        ];
     }
 
     #input: HTMLInputElement | null = null;
@@ -81,8 +90,7 @@ export class MentionsInput extends HTMLElement {
         const suggestions = this.#suggestions;
         if (!input || !suggestions) return;
 
-        const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        nameControl(this, input);
 
         const value = this.getAttribute("value");
         // defaultValue too: a form reset restores an input to its default, so the initial value must be it.

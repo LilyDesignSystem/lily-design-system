@@ -5,7 +5,7 @@
 // directly (see lib/dom-utils.applySelfClassName).
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the input, via aria-label.
+//   label — optional when visible text names it. Accessible name for the input, via aria-label.
 //   mask — REQUIRED. Format mask string (e.g. "(___) ___-____"),
 //     rendered both as data-mask on the wrapper and as the decorative
 //     mask-display span's text content.
@@ -23,7 +23,7 @@
 //   - US Web Design System Input Mask: https://designsystem.digital.gov/components/input-mask/
 //   - WAI-ARIA aria-hidden: https://www.w3.org/TR/wai-aria-1.2/#aria-hidden
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class InputWithMask extends HTMLElement {
@@ -31,7 +31,16 @@ export class InputWithMask extends HTMLElement {
 
     // A change to mask, label, value (the default), placeholder, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["mask", "label", "value", "placeholder", "disabled", "class"];
+        return [
+            "input-id",
+            "labelled-by",
+            "mask",
+            "label",
+            "value",
+            "placeholder",
+            "disabled",
+            "class",
+        ];
     }
 
     attributeChangedCallback(): void {
@@ -43,7 +52,7 @@ export class InputWithMask extends HTMLElement {
         const mask = this.getAttribute("mask") ?? "";
         this.setAttribute("data-mask", mask);
         display.textContent = mask;
-        setOrRemove(input, "aria-label", this.getAttribute("label"));
+        nameControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         setOrRemove(input, "placeholder", this.getAttribute("placeholder"));
         input.disabled = this.hasAttribute("disabled");
@@ -64,8 +73,7 @@ export class InputWithMask extends HTMLElement {
         const input = document.createElement("input");
         input.type = "text";
         input.className = "input-with-mask-control";
-        const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        nameControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         const placeholder = this.getAttribute("placeholder");
         if (placeholder !== null) input.placeholder = placeholder;

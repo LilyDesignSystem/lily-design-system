@@ -4,7 +4,7 @@
 // children. Native keyboard and pointer behaviour only.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial selection, a JSON array (`value='["a","b"]'`) or a
 //     comma-separated list. Applied after the options are moved in. Also a
 //     live `value` property of type string[] (the selected option values).
@@ -47,7 +47,7 @@ export class MultiSelect extends HTMLElement {
         select.className = rootClassName(this, "multi-select");
         select.multiple = true;
         const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        if (label) select.setAttribute("aria-label", label);
         const size = this.getAttribute("size");
         if (size !== null) select.setAttribute("size", size);
         if (this.hasAttribute("required")) select.required = true;

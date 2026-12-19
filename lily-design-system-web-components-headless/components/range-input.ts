@@ -4,7 +4,7 @@
 // within a range. Same shape as TextInput, plus min/max/step.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial value, default "50"; also a live `value` property.
 //   min — default "0".
 //   max — default "100".
@@ -50,7 +50,7 @@ export class RangeInput extends HTMLElement {
         input.type = "range";
         input.className = rootClassName(this, "range-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "50";
         input.min = this.getAttribute("min") ?? "0";
         input.max = this.getAttribute("max") ?? "100";

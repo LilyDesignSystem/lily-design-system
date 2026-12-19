@@ -6,7 +6,7 @@
 // control for free.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the group, via aria-label.
+//   label — optional when visible text names it. Accessible name for the group, via aria-label.
 //   disabled — presence-based boolean; disables every checkbox inside.
 //
 // Usage:
@@ -44,7 +44,7 @@ export class CheckboxGroup extends HTMLElement {
         fieldset.className = rootClassName(this, "checkbox-group");
         fieldset.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) fieldset.setAttribute("aria-label", label);
+        if (label) fieldset.setAttribute("aria-label", label);
         if (this.hasAttribute("disabled")) fieldset.disabled = true;
         passThroughAttributes(this, fieldset, HANDLED);
 

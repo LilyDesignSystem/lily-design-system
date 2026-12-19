@@ -4,7 +4,7 @@
 // system. No visible <label> is included; consumers can add their own.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   accept — comma-separated list of accepted file types (MIME types or
 //     extensions).
 //   multiple — presence-based boolean; allows selecting more than one file.
@@ -44,7 +44,7 @@ export class FileInput extends HTMLElement {
         input.type = "file";
         input.className = rootClassName(this, "file-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         const accept = this.getAttribute("accept");
         if (accept !== null) input.accept = accept;
         if (this.hasAttribute("multiple")) input.multiple = true;

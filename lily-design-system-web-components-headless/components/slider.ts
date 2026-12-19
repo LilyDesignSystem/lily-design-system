@@ -16,7 +16,7 @@
 // `<div>` root its AGENTS.md's Metadata table specifies.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — default 50.
 //   min — default 0.
 //   max — default 100.
@@ -83,7 +83,7 @@ export class Slider extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
         this.setAttribute("aria-valuemin", String(this.#min));
         this.setAttribute("aria-valuemax", String(this.#max));
         this.setAttribute("aria-valuenow", String(this.value));

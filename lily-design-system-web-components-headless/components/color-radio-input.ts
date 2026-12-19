@@ -9,7 +9,7 @@
 // Attributes:
 //   color — REQUIRED. The CSS colour: data-color and the
 //     --color-radio-input-color custom property; also the default value.
-//   label — REQUIRED. Accessible name, via aria-label: the colour's name in words.
+//   label — optional when visible text names it. Accessible name, via aria-label: the colour's name in words.
 //   name — radio group name for mutual exclusion.
 //   value — the value representing this radio option (default: the colour).
 //   checked, disabled — presence-based booleans.
@@ -56,7 +56,7 @@ export class ColorRadioInput extends HTMLElement {
         input.type = "radio";
         input.className = rootClassName(this, "color-radio-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         const value = this.getAttribute("value");

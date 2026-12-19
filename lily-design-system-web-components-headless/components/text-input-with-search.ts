@@ -7,7 +7,7 @@
 // <input type="text"> and a <button type="button"> as children.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the search region, via
+//   label — optional when visible text names it. Accessible name for the search region, via
 //     aria-label.
 //   input-label — required. Accessible name for the text input.
 //   search-label — required. Accessible label and visible text
@@ -73,7 +73,7 @@ export class TextInputWithSearch extends HTMLElement {
         applySelfClassName(this, "text-input-with-search");
         this.setAttribute("role", "search");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
 
         const input = document.createElement("input");
         input.type = "text";

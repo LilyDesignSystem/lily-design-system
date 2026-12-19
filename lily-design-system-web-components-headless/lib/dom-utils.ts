@@ -63,7 +63,7 @@ export function followLabel(
     const target = labelled ? root.querySelector(`:scope > ${labelled}`) : root;
     if (!target) return;
     const label = host.getAttribute("label");
-    if (label !== null) target.setAttribute("aria-label", label);
+    if (label) target.setAttribute("aria-label", label);
     else target.removeAttribute("aria-label");
 }
 
@@ -80,7 +80,7 @@ export function followInput(
 ): void {
     input.className = rootClassName(host, baseClass);
     const label = host.getAttribute("label");
-    if (label !== null) input.setAttribute("aria-label", label);
+    if (label) input.setAttribute("aria-label", label);
     else input.removeAttribute("aria-label");
     input.defaultValue = host.getAttribute("value") ?? "";
     input.required = host.hasAttribute("required");
@@ -123,7 +123,7 @@ export function followChoice(host: HTMLElement, selector: string, baseClass: str
         ["value", "value"],
     ]) {
         const value = host.getAttribute(from);
-        if (value !== null) input.setAttribute(to, value);
+        if (value !== null && (value || from !== "label")) input.setAttribute(to, value);
         else if (from !== "value") input.removeAttribute(to);
     }
     input.defaultChecked = host.hasAttribute("checked");
@@ -146,7 +146,7 @@ export function followSelf(
     }
     if (name !== "label") return;
     const label = host.getAttribute("label");
-    if (label === null) {
+    if (!label) {
         host.removeAttribute("aria-label");
         return;
     }
@@ -167,7 +167,7 @@ export function followChart(
 ): void {
     figure.className = rootClassName(host, baseClass);
     const label = host.getAttribute("label");
-    if (label !== null) graphic.setAttribute("aria-label", label);
+    if (label) graphic.setAttribute("aria-label", label);
     else graphic.removeAttribute("aria-label");
     const description = host.getAttribute("description");
     let caption = graphic.querySelector<HTMLElement>(
@@ -247,6 +247,21 @@ export function passThroughAttributes(
     // aria-labelledby reach it: move it off the host rather than leave two elements with the same id (P38-T3).
     if (!handled.has("id") && host.hasAttribute("id") && LABELABLE.has(target.localName))
         host.removeAttribute("id");
+}
+
+/**
+ * Name the control inside a composite from its host (tasks.md P85-T24): `input-id` is the control's id, for a <label for>;
+ * `labelled-by` is its aria-labelledby; `label` its aria-label. An empty one names nothing. A popup list, which has no
+ * <label>, takes the last two.
+ */
+export function nameControl(host: Element, control: Element, popup?: Element | null): void {
+    const set = (el: Element, name: string, value: string | null) =>
+        value ? el.setAttribute(name, value) : el.removeAttribute(name);
+    set(control, "id", host.getAttribute("input-id"));
+    for (const el of popup ? [control, popup] : [control]) {
+        set(el, "aria-labelledby", host.getAttribute("labelled-by"));
+        set(el, "aria-label", host.getAttribute("label"));
+    }
 }
 
 /** The elements a <label> can label (HTML's labelable elements, less the form-associated custom elements). */

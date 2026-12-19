@@ -5,7 +5,7 @@
 // postal-code-view.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial value; also a live `value` property.
 //   required, disabled — presence-based booleans.
 //   ...rest — spread onto the <input> (placeholder, pattern, maxlength, …).
@@ -37,7 +37,7 @@ export class PostalCodeInput extends HTMLElement {
         input.autocomplete = "postal-code";
         input.className = rootClassName(this, "postal-code-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

@@ -32,7 +32,7 @@ export function defaultValues(select: HTMLSelectElement, values: string[]): void
 /** Bring a built select in step with its host's label, size, required and disabled (tasks.md P50-T28). */
 export function followSelect(host: HTMLElement, select: HTMLSelectElement): void {
     const label = host.getAttribute("label");
-    if (label !== null) select.setAttribute("aria-label", label);
+    if (label) select.setAttribute("aria-label", label);
     else select.removeAttribute("aria-label");
     const size = host.getAttribute("size");
     if (size !== null) select.setAttribute("size", size);

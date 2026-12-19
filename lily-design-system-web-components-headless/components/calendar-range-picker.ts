@@ -10,7 +10,7 @@
 // semantics and the accessible name.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name describing the picker purpose,
+//   label — optional when visible text names it. Accessible name describing the picker purpose,
 //     via aria-label.
 //
 // Keyboard: none — this is a passive element; the consumer implements
@@ -41,6 +41,6 @@ export class CalendarRangePicker extends HTMLElement {
         applySelfClassName(this, "calendar-range-picker");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
     }
 }

@@ -8,7 +8,7 @@
 // `date-input` class and its own accessible name.
 //
 // Attributes:
-//   label — REQUIRED. Accessible group name, via aria-label on the fieldset.
+//   label — optional when visible text names it. Accessible group name, via aria-label on the fieldset.
 //   start-label — REQUIRED. Accessible name for the start date input.
 //   end-label — REQUIRED. Accessible name for the end date input.
 //   start — bindable start date value (YYYY-MM-DD); also a live `start`
@@ -56,7 +56,7 @@ export class DateRange extends HTMLElement {
         const span = document.createElement("fieldset");
         span.className = rootClassName(this, "date-range");
         const label = this.getAttribute("label");
-        if (label !== null) span.setAttribute("aria-label", label);
+        if (label) span.setAttribute("aria-label", label);
         passThroughAttributes(this, span, HANDLED);
 
         const start = document.createElement("input");

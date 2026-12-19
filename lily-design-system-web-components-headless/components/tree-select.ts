@@ -10,7 +10,7 @@
 // can observe the toggle without polling attributes.
 //
 // Attributes:
-//   label — REQUIRED. aria-label for the combobox.
+//   label — optional when visible text names it. aria-label for the combobox.
 //   expanded — presence-based boolean; bindable (also a JS `expanded`
 //     property, mirroring split-button's `menuOpen`).
 //   disabled — presence-based boolean; disables the trigger.
@@ -33,7 +33,7 @@
 //   - WAI-ARIA Tree Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 
 import { attachTreePopup } from "../lib/widget-keys.js";
-import { applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class TreeSelect extends HTMLElement {
@@ -43,7 +43,17 @@ export class TreeSelect extends HTMLElement {
 
     // A change to label, value, placeholder, disabled, multiple, expanded or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "value", "placeholder", "disabled", "multiple", "expanded", "class"];
+        return [
+            "input-id",
+            "labelled-by",
+            "label",
+            "value",
+            "placeholder",
+            "disabled",
+            "multiple",
+            "expanded",
+            "class",
+        ];
     }
 
     attributeChangedCallback(name: string): void {
@@ -56,9 +66,7 @@ export class TreeSelect extends HTMLElement {
         if (!this.classList.contains("tree-select")) applySelfClassName(this, "tree-select");
         if (this.hasAttribute("multiple")) this.setAttribute("data-multiple", "true");
         else this.removeAttribute("data-multiple");
-        const label = this.getAttribute("label");
-        if (label !== null) trigger.setAttribute("aria-label", label);
-        else trigger.removeAttribute("aria-label");
+        nameControl(this, trigger);
         trigger.textContent = this.getAttribute("value") ?? this.getAttribute("placeholder") ?? "";
         trigger.disabled = this.hasAttribute("disabled");
     }
@@ -75,8 +83,7 @@ export class TreeSelect extends HTMLElement {
         trigger.className = "tree-select-trigger";
         trigger.setAttribute("role", "combobox");
         trigger.setAttribute("aria-haspopup", "tree");
-        const label = this.getAttribute("label");
-        if (label !== null) trigger.setAttribute("aria-label", label);
+        nameControl(this, trigger);
         trigger.textContent = this.getAttribute("value") ?? this.getAttribute("placeholder") ?? "";
         trigger.disabled = this.hasAttribute("disabled");
 

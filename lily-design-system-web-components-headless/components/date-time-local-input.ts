@@ -6,7 +6,7 @@
 // provides the native datetime-picker UI.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — bindable datetime string (YYYY-MM-DDThh:mm); also exposed as
 //     a live `value` property that proxies to the inner <input>.
 //   min, max — optional datetime bounds.
@@ -40,7 +40,7 @@ export class DateTimeLocalInput extends HTMLElement {
         input.type = "datetime-local";
         input.className = rootClassName(this, "date-time-local-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "";
         const min = this.getAttribute("min");
         if (min !== null) input.min = min;

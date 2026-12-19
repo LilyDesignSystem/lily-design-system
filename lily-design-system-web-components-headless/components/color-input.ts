@@ -3,7 +3,7 @@
 // A native <input type="color"> for browser-native colour picking.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — default "#000000"; also exposed as a live `value` property
 //     that proxies to the inner <input>.
 //   disabled — presence-based boolean.
@@ -42,7 +42,7 @@ export class ColorInput extends HTMLElement {
         input.type = "color";
         input.className = rootClassName(this, "color-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.defaultValue = this.getAttribute("value") ?? "#000000";
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);

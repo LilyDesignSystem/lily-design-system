@@ -3,7 +3,7 @@
 // A native <textarea> for multi-line text entry.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — initial text; also a live `value` property.
 //   rows — number of visible text rows (browser default if unset).
 //   required, disabled — presence-based booleans.
@@ -46,7 +46,7 @@ export class TextAreaInput extends HTMLElement {
         const textarea = document.createElement("textarea");
         textarea.className = rootClassName(this, "text-area-input");
         const label = this.getAttribute("label");
-        if (label !== null) textarea.setAttribute("aria-label", label);
+        if (label) textarea.setAttribute("aria-label", label);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         const rows = this.getAttribute("rows");
         if (rows !== null) textarea.rows = Number(rows);

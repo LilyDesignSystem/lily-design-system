@@ -8,7 +8,7 @@
 // connects; set the `options` property to replace them later.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name of the listbox.
+//   label — optional when visible text names it. Accessible name of the listbox.
 //   value — the selected option's value; absent or unknown selects nothing. Reflects the current selection.
 //   loop — boolean. Arrow keys wrap from the last enabled option to the first and back.
 //   page-size — number, default 5. Enabled options PageUp / PageDown move by.
@@ -38,7 +38,7 @@
 // References:
 //   - components/wheel-picker/index.md (canonical contract)
 
-import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { nameControl, nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import {
     isWheelRtl,
     isWheelTypeaheadKey,
@@ -53,6 +53,7 @@ import {
 } from "../lib/wheel-picker.js";
 
 const HANDLED = new Set([
+    "labelled-by",
     "label",
     "value",
     "loop",
@@ -65,7 +66,17 @@ const HANDLED = new Set([
 
 export class WheelPicker extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "value", "loop", "page-size", "disabled", "orientation", "name", "form"];
+        return [
+            "labelled-by",
+            "label",
+            "value",
+            "loop",
+            "page-size",
+            "disabled",
+            "orientation",
+            "name",
+            "form",
+        ];
     }
 
     #root: HTMLDivElement | null = null;
@@ -177,7 +188,7 @@ export class WheelPicker extends HTMLElement {
         if (!list || !root) return;
         const selected = this.#selectedIndex;
 
-        list.setAttribute("aria-label", this.getAttribute("label") ?? "");
+        nameControl(this, list);
         list.setAttribute("aria-orientation", this.#orientation);
         if (this.#isDisabled) list.setAttribute("aria-disabled", "true");
         else list.removeAttribute("aria-disabled");

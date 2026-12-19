@@ -8,7 +8,7 @@
 // length is expected to be static").
 //
 // Attributes:
-//   label — REQUIRED. Accessible label for the group, via aria-label.
+//   label — optional when visible text names it. Accessible label for the group, via aria-label.
 //   length — default 4. Number of digit inputs.
 //   value — initial combined string of digits; also exposed as a live
 //     `value` property.
@@ -32,6 +32,7 @@
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 export class PinInputDiv extends HTMLElement {
     #inputs: HTMLInputElement[] = [];
@@ -42,16 +43,20 @@ export class PinInputDiv extends HTMLElement {
     }
     set digitLabel(fn: ((position: number, length: number) => string) | undefined) {
         this.#digitLabel = fn;
-        this.#inputs.forEach((input, index) =>
-            input.setAttribute("aria-label", this.#inputLabel(index)),
-        );
+        this.#inputs.forEach((input, index) => this.#nameInput(input, index));
     }
 
-    #inputLabel(index: number): string {
-        const length = this.#inputs.length || Number(this.getAttribute("length") ?? "4") || 4;
-        return this.#digitLabel
+    /** A digit's own name, else the group's: its label, or the visible text its aria-labelledby points to (tasks.md P85-T24). */
+    #nameInput(
+        input: HTMLInputElement,
+        index: number,
+        length = this.#inputs.length || Number(this.getAttribute("length") ?? "4") || 4,
+    ): void {
+        const name = this.#digitLabel
             ? this.#digitLabel(index + 1, length)
-            : (this.getAttribute("label") ?? "");
+            : this.getAttribute("label");
+        setOrRemove(input, "aria-label", name);
+        setOrRemove(input, "aria-labelledby", name ? null : this.getAttribute("aria-labelledby"));
     }
 
     // A change to label, length, value (the default digits), disabled or class is shown (tasks.md P50-T28). A new length builds the
@@ -64,7 +69,7 @@ export class PinInputDiv extends HTMLElement {
         if (this.#inputs.length === 0) return;
         if (!this.classList.contains("pin-input-div")) applySelfClassName(this, "pin-input-div");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
         else this.removeAttribute("aria-label");
         if (name === "length") {
             const typed = this.#inputs.map((input) =>
@@ -81,7 +86,7 @@ export class PinInputDiv extends HTMLElement {
         }
         const initial = this.getAttribute("value") ?? "";
         this.#inputs.forEach((input, index) => {
-            input.setAttribute("aria-label", this.#inputLabel(index));
+            this.#nameInput(input, index);
             input.defaultValue = initial[index] ?? "";
             input.disabled = this.hasAttribute("disabled");
         });
@@ -93,12 +98,11 @@ export class PinInputDiv extends HTMLElement {
         applySelfClassName(this, "pin-input-div");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
         this.#build();
     }
 
     #build(): void {
-        const label = this.getAttribute("label");
         const length = Math.max(1, Number(this.getAttribute("length") ?? "4") || 4);
         const initial = this.getAttribute("value") ?? "";
         const disabled = this.hasAttribute("disabled");
@@ -108,10 +112,7 @@ export class PinInputDiv extends HTMLElement {
             input.type = "text";
             input.inputMode = "numeric";
             input.maxLength = 1;
-            input.setAttribute(
-                "aria-label",
-                this.#digitLabel ? this.#digitLabel(index + 1, length) : (label ?? ""),
-            );
+            this.#nameInput(input, index, length);
             // `defaultValue`, not `value`: a form reset restores an input to its
             // default, so the initial digits — not empty fields — come back.
             input.defaultValue = initial[index] ?? "";

@@ -11,7 +11,7 @@
 // convention) are moved to flank it instead.
 //
 // Attributes:
-//   label — REQUIRED. Accessible label for the select, via aria-label.
+//   label — optional when visible text names it. Accessible label for the select, via aria-label.
 //   value — initial value; also a live `value` property that proxies to
 //     the inner <select>.
 //   required, disabled — presence-based booleans.
@@ -20,7 +20,7 @@
 //   - components/select-with-extras/index.md (canonical contract)
 //   - HTML <select> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
-import { applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
 import { defaultValues, followSelect } from "../lib/list-values.js";
 
 export class SelectWithExtras extends HTMLElement {
@@ -28,7 +28,7 @@ export class SelectWithExtras extends HTMLElement {
 
     // A change to label, value (the default choice), required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "value", "required", "disabled", "class"];
+        return ["input-id", "labelled-by", "label", "value", "required", "disabled", "class"];
     }
 
     attributeChangedCallback(name: string): void {
@@ -37,6 +37,7 @@ export class SelectWithExtras extends HTMLElement {
         if (!this.classList.contains("select-with-extras"))
             applySelfClassName(this, "select-with-extras");
         followSelect(this, select);
+        nameControl(this, select);
         const value = this.getAttribute("value");
         if (name === "value" && value !== null) defaultValues(select, [value]);
     }
@@ -50,8 +51,7 @@ export class SelectWithExtras extends HTMLElement {
         after?.remove();
 
         const select = document.createElement("select");
-        const label = this.getAttribute("label");
-        if (label !== null) select.setAttribute("aria-label", label);
+        nameControl(this, select);
         if (this.hasAttribute("required")) select.required = true;
         if (this.hasAttribute("disabled")) select.disabled = true;
 

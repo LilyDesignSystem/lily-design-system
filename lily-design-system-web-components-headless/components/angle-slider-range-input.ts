@@ -6,7 +6,7 @@
 // thumb currently reports.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   value — default 0; also exposed as a live numeric `value` property
 //     that proxies to the inner <input>.
 //   min, max, step — default 0, 360, 1.
@@ -52,7 +52,7 @@ export class AngleSliderRangeInput extends HTMLElement {
         input.type = "range";
         input.className = rootClassName(this, "angle-slider-range-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         input.min = this.getAttribute("min") ?? "0";
         input.max = this.getAttribute("max") ?? "360";
         input.step = this.getAttribute("step") ?? "1";

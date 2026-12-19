@@ -7,7 +7,7 @@
 // its own children.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the group, via aria-label.
+//   label — optional when visible text names it. Accessible name for the group, via aria-label.
 //   date-label — REQUIRED. Accessible name for the date input.
 //   time-label — REQUIRED. Accessible name for the time input.
 //   now-label — REQUIRED. Accessible name and visible text for the
@@ -68,7 +68,7 @@ export class DateTimeNowInput extends HTMLElement {
         if (!this.classList.contains("date-time-now-input"))
             applySelfClassName(this, "date-time-now-input");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
         else this.removeAttribute("aria-label");
         const disabled = this.hasAttribute("disabled");
         const required = this.hasAttribute("required");
@@ -93,7 +93,7 @@ export class DateTimeNowInput extends HTMLElement {
         applySelfClassName(this, "date-time-now-input");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        if (label) this.setAttribute("aria-label", label);
 
         const disabled = this.hasAttribute("disabled");
         const required = this.hasAttribute("required");

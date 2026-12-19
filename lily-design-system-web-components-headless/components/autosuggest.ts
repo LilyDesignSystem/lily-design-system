@@ -14,7 +14,7 @@
 // a "lily-input" listener, and reopens or closes it to match.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name of the input and the listbox, via aria-label.
+//   label — optional when visible text names it. Accessible name of the input and the listbox, via aria-label.
 //   value — initial input value; also a live `value` property.
 //   placeholder — placeholder text for the input.
 //   name — form field name of the input.
@@ -44,11 +44,11 @@
 //   - components/autosuggest/index.md (canonical contract)
 //   - WAI-ARIA Combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
 
 export class Autosuggest extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "placeholder", "name"];
+        return ["input-id", "labelled-by", "label", "placeholder", "name"];
     }
 
     #built = false;
@@ -113,11 +113,7 @@ export class Autosuggest extends HTMLElement {
 
     #sync(): void {
         if (!this.#built || !this.#input || !this.#list) return;
-        const label = this.getAttribute("label");
-        if (label !== null) {
-            this.#input.setAttribute("aria-label", label);
-            this.#list.setAttribute("aria-label", label);
-        }
+        nameControl(this, this.#input, this.#list);
         const placeholder = this.getAttribute("placeholder");
         if (placeholder !== null) this.#input.placeholder = placeholder;
         const name = this.getAttribute("name");

@@ -9,7 +9,7 @@
 // counter <span> as children: a visible, aria-hidden count and a delayed status.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name for the textarea, via aria-label.
+//   label — optional when visible text names it. Accessible name for the textarea, via aria-label.
 //   value — initial value; also exposed as a live `value` property.
 //   max-length — REQUIRED. Maximum number of characters allowed.
 //   counter-template — default "{count} / {max}", the numbers alone: no English. `{count}`
@@ -22,7 +22,7 @@
 //   - components/text-area-input-with-character-counter/index.md (canonical contract)
 //   - MDN textarea: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea
 
-import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class TextAreaInputWithCharacterCounter extends HTMLElement {
@@ -39,6 +39,8 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
     // shown (tasks.md P50-T28), and the count is written again.
     static get observedAttributes(): string[] {
         return [
+            "input-id",
+            "labelled-by",
             "label",
             "value",
             "max-length",
@@ -56,7 +58,7 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
         if (!textarea) return;
         if (!this.classList.contains("text-area-input-with-character-counter"))
             applySelfClassName(this, "text-area-input-with-character-counter");
-        setOrRemove(textarea, "aria-label", this.getAttribute("label"));
+        nameControl(this, textarea);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         this.#maxLength = Number(this.getAttribute("max-length") ?? "0") || 0;
         textarea.maxLength = this.#maxLength;
@@ -75,8 +77,7 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
         applySelfClassName(this, "text-area-input-with-character-counter");
 
         const textarea = document.createElement("textarea");
-        const label = this.getAttribute("label");
-        if (label !== null) textarea.setAttribute("aria-label", label);
+        nameControl(this, textarea);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         this.#maxLength = Number(this.getAttribute("max-length") ?? "0") || 0;
         textarea.maxLength = this.#maxLength;

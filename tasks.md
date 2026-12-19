@@ -4328,13 +4328,15 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       eight groups of several controls and WheelPicker in those four 2026-12-19 (`visible-names-composites` tests, 46 in
       each); in Svelte too, suggestion lists and the fields inside TagInputDiv and PinInputDiv now take the visible name.
       Blazor 2026-12-19, all 66 (`VisibleNamesAllTests.cs`); it spreads attributes, so it never had P85-T37's gap.
-      Still to do: Web Components, HTML, Nunjucks and Alpine.js.
+      Web Components 2026-12-19, all 66 (`visible-names-all.test.ts`; `nameControl` in `lib/dom-utils.ts`).
+      Still to do: HTML, Nunjucks and Alpine.js.
 - [ ] P85-T37 Angular: `aria-labelledby` on a component stays on its host element, where it names nothing, because Angular
       passes no attributes to the element inside; the missing-name warning counted it as a name, so nobody was told. Found
       2026-12-19. Fixed in the 40 single inputs and the nine fieldset groups: an input aliased `aria-labelledby`, put on the
       inner element and taken off the host. The 70 other components that read it from the host done 2026-12-19, by the same
       pattern, with `components/visible-names-labelledby.spec.ts`. Still to do: `aria-describedby` and `aria-label`
-      written on a host, and whether Blazor and Web Components have the same gap.
+      written on an Angular host. Blazor and Web Components do not have the gap: both put the attribute on the element
+      inside. Web Components also leaves a copy on the host, which names nothing; harmless, left as it is.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are

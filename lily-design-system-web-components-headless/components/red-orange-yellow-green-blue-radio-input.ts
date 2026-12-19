@@ -7,7 +7,7 @@
 // event handlers, matching native radio behaviour.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   name — radio group name for mutual exclusion.
 //   value — the value representing this radio option.
 //   checked, disabled — presence-based booleans.
@@ -41,7 +41,7 @@ export class RedOrangeYellowGreenBlueRadioInput extends HTMLElement {
         input.type = "radio";
         input.className = rootClassName(this, "red-orange-yellow-green-blue-radio-input");
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         const value = this.getAttribute("value");

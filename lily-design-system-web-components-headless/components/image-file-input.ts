@@ -3,7 +3,7 @@
 // A native <input type="file"> pre-configured to accept images.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — optional when visible text names it. Accessible name, via aria-label.
 //   accept — default "image/*"; narrow to specific MIME types (e.g.
 //     "image/png, image/jpeg").
 //   required, disabled — presence-based booleans.
@@ -43,7 +43,7 @@ export class ImageFileInput extends HTMLElement {
         input.className = rootClassName(this, "image-file-input");
         input.accept = this.getAttribute("accept") ?? "image/*";
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        if (label) input.setAttribute("aria-label", label);
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);
