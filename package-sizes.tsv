@@ -15,7 +15,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-gantt-chart	114015	459428
 @lilydesignsystem/angular-headless	590170	4593272
 @lilydesignsystem/angular-headless-identifiers	84199	1693877
-@lilydesignsystem/angular-kanban-board	105264	456644
+@lilydesignsystem/angular-kanban-board	115841	492266
 @lilydesignsystem/angular-link-picker	13497	53345
 @lilydesignsystem/angular-locale-picker	37095	132154
 @lilydesignsystem/angular-locale-translations	342998	1696900
@@ -130,7 +130,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-time-zone-picker	31873	117331
 @lilydesignsystem/svelte-calendar	50075	187767
 @lilydesignsystem/svelte-color-picker	14494	47214
-@lilydesignsystem/svelte-data-grid	64474	237492
+@lilydesignsystem/svelte-data-grid	71070	259789
 @lilydesignsystem/svelte-date-time-picker	41009	141301
 @lilydesignsystem/svelte-filter	27618	101242
 @lilydesignsystem/svelte-gantt-chart	66435	237331
