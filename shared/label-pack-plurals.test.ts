@@ -309,10 +309,12 @@ describe("pluralCategories", () => {
         it(`${locale} agrees with Intl`, () => {
             const rules = new Intl.PluralRules(tag);
             const table = shipped(locale).pluralCategories;
-            // Cornish differs from 1,000 up, which the table cannot say.
+            const cldrMajor = Number((process.versions.cldr ?? "0").split(".")[0]);
+            // Cornish differs from 1,000 up, which the table cannot say; CLDR 49 moved Vietnamese 0 and 1 from other to one (Node 26.15.0 ships CLDR 48, 26.15.1 ships CLDR 49).
             const wrong = samples.filter(
                 (n) =>
                     !(locale === "kw-001" && n >= 1_000) &&
+                    !(locale === "vi-001" && cldrMajor < 49 && (n === 0 || n === 1)) &&
                     pluralCategoryIn(table, n) !== rules.select(n),
             );
             expect(wrong).toEqual([]);

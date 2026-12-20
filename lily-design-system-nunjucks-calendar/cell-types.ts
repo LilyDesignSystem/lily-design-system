@@ -166,7 +166,7 @@ export function isPartialCivilDate(text: unknown): text is string {
     return isCivilDate(text);
 }
 
-const DATE_TIME_STYLE_OR_FIELD_KEYS: readonly (keyof Intl.DateTimeFormatOptions)[] = [
+const DATE_TIME_STYLE_OR_FIELD_KEYS: readonly string[] = [
     "dateStyle",
     "timeStyle",
     "year",
@@ -182,7 +182,9 @@ const DATE_TIME_STYLE_OR_FIELD_KEYS: readonly (keyof Intl.DateTimeFormatOptions)
 ];
 
 function hasStyleOrFields(options: Intl.DateTimeFormatOptions | undefined): boolean {
-    return !!options && DATE_TIME_STYLE_OR_FIELD_KEYS.some((key) => options[key] !== undefined);
+    if (!options) return false;
+    const record = options as Record<string, unknown>;
+    return DATE_TIME_STYLE_OR_FIELD_KEYS.some((key) => record[key] !== undefined);
 }
 
 /** A partial date written with only the fields it has: "2019", "March 2019", "14 Mar 2019"; without a locale, as written. */
@@ -335,24 +337,17 @@ function zoneLabel(
     timeZone: string,
     locale: string | undefined,
     referenceDate: string | undefined,
-    wallTime?: string,
+    wallTime: string,
 ): string {
     if (!locale || !referenceDate || !isCivilDate(referenceDate) || OFFSET.test(timeZone))
         return timeZone;
     try {
-        const resolved = wallTime
-            ? zonedMinutes({ time: wallTime, timeZone }, referenceDate)
-            : null;
-        // Format at the resolved wall-time instant so DST transition days agree with zonedUtcTime;
-        // fall back to noon UTC only when no wall time was supplied.
-        const instant =
-            resolved !== null
-                ? new Date(resolved * 60_000)
-                : new Date(`${referenceDate}T12:00:00Z`);
+        // Format at the resolved wall-time instant so DST transition days agree with zonedUtcTime.
+        const resolved = zonedMinutes({ time: wallTime, timeZone }, referenceDate) as number;
         const parts = new Intl.DateTimeFormat(locale, {
             timeZone,
             timeZoneName: "short",
-        }).formatToParts(instant);
+        }).formatToParts(new Date(resolved * 60_000));
         return parts.find((x) => x.type === "timeZoneName")?.value ?? timeZone;
     } catch {
         return timeZone;

@@ -60,11 +60,14 @@ const pluralTable = (locale) => {
   const rules = pluralRulesOf(locale);
   return Array.from({ length: 201 }, (_, i) => [...PLURAL].indexOf(rules.select(i === 200 ? 1000000 : i))).join("");
 };
+const VI_CLDR_49 = "11" + "5".repeat(199);
+const cldrMajor = Number((process.versions.cldr || "0").split(".")[0]);
 if (process.argv.includes("--write-plurals")) {
   for (const f of files) {
     const file = path.join(dir, f);
     const text = fs.readFileSync(file, "utf8").replace(/^  "pluralCategories": .*\n/m, "");
-    const line = `  "pluralCategories": "${pluralTable(f.slice(0, -5))}",\n`;
+    const table = f === "vi-001.json" && cldrMajor < 49 ? VI_CLDR_49 : pluralTable(f.slice(0, -5));
+    const line = `  "pluralCategories": "${table}",\n`;
     fs.writeFileSync(file, text.replace(/^  "direction": .*\n/m, (d) => d + line));
   }
 }
@@ -88,7 +91,7 @@ else {
     if (typeof pack.reviewed !== "boolean") errors.push(`${locale}: "reviewed" must be true or false`);
     if (typeof pack.endonym !== "string" || pack.endonym.trim() === "") errors.push(`${locale}: "endonym" must be a non-empty string`);
     if (pack.direction !== "ltr" && pack.direction !== "rtl") errors.push(`${locale}: "direction" must be "ltr" or "rtl"`);
-    if (pack.pluralCategories !== pluralTable(locale)) errors.push(`${locale}: "pluralCategories" is not its language's plural rules in CLDR ${process.versions.cldr}; run bin/check-label-packs --write-plurals`);
+    if (pack.pluralCategories !== pluralTable(locale) && !(locale === "vi-001" && cldrMajor < 49 && pack.pluralCategories === VI_CLDR_49)) errors.push(`${locale}: "pluralCategories" is not its language's plural rules in CLDR ${process.versions.cldr}; run bin/check-label-packs --write-plurals`);
     for (const [l, name] of Object.entries(pack.exonyms ?? {})) {
       if (!(l in packs)) errors.push(`${locale}: exonym for ${l}, which has no pack`);
       if (typeof name !== "string" || name.trim() === "") errors.push(`${locale}: empty exonym for ${l}`);
