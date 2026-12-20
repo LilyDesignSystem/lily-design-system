@@ -16,6 +16,10 @@ node_modules/
 test-results/
 playwright-report/
 
+# Coverage reports
+coverage/
+**/coverage/
+
 # bin/ci --full receipts (tasks.md P24-T5)
 .ci/
 

@@ -11,7 +11,7 @@ for people working _on_ this monorepo (the original two); nine
 framework-umbrella skills, one per framework family, added 2026-09-05 (Solid 2026-11-18);
 and nineteen framework-specific skills, one headless-skill and one
 helpers-skill per framework, added 2026-09-04, plus
-`lily-design-system-alpine-headless-skill` (2026-10-21; it also covers the four Alpine helpers and the
+`lily-design-system-alpine-headless-skill` (2026-10-21; it also covers the six Alpine helpers and the
 example app, so there is no separate helpers-skill or umbrella yet); and four
 task-shaped playbooks added 2026-11-19, a fifth (`lily-design-system-compose-journey`) on 2026-12-01; and `lily-design-system-maui-skill` for .NET MAUI, added 2026-11-26. All thirty-six follow the
 same `lily-design-system-` naming convention and get identical
@@ -193,7 +193,7 @@ exception with only two subprojects to map, not three, because no
 Web Components example application exists yet — the skill says so
 explicitly rather than implying otherwise.
 
-### The eight framework-umbrella skills
+### The nine framework-umbrella skills
 
 One per framework family, each pointing down into its headless-skill and
 helpers-skill siblings (see the next table) and, uniquely among the three
@@ -206,11 +206,12 @@ tiers, covering that framework's example app directly:
 | HTML           | [`lily-design-system-html-skill`](../../lily-design-system-html-skill/)                     | [`lily-design-system-html-css-js-examples`](../../lily-design-system-html-css-js-examples/)             |
 | Nunjucks       | [`lily-design-system-nunjucks-skill`](../../lily-design-system-nunjucks-skill/)             | [`lily-design-system-nunjucks-eleventy-examples`](../../lily-design-system-nunjucks-eleventy-examples/) |
 | React          | [`lily-design-system-react-skill`](../../lily-design-system-react-skill/)                   | [`lily-design-system-react-next-examples`](../../lily-design-system-react-next-examples/)               |
+| Solid          | [`lily-design-system-solid-skill`](../../lily-design-system-solid-skill/)                   | [`lily-design-system-solid-examples`](../../lily-design-system-solid-examples/)                         |
 | Svelte         | [`lily-design-system-svelte-skill`](../../lily-design-system-svelte-skill/)                 | [`lily-design-system-svelte-sveltekit-examples`](../../lily-design-system-svelte-sveltekit-examples/)   |
 | Vue            | [`lily-design-system-vue-skill`](../../lily-design-system-vue-skill/)                       | [`lily-design-system-vue-nuxt-examples`](../../lily-design-system-vue-nuxt-examples/)                   |
 | Web Components | [`lily-design-system-web-components-skill`](../../lily-design-system-web-components-skill/) | **none exists yet** — states the gap rather than inventing one                                          |
 
-### The sixteen framework-specific skills
+### The eighteen framework-specific skills
 
 One `headless-skill` and one `helpers-skill` per framework family, each
 covering exactly the one real subproject it is named after:
@@ -222,9 +223,10 @@ covering exactly the one real subproject it is named after:
 | HTML           | [`lily-design-system-html-headless-skill`](../../lily-design-system-html-headless-skill/) → [`@lilydesignsystem/html-headless`](../../lily-design-system-html-headless/)                                                                              | [`lily-design-system-html-helpers-skill`](../../lily-design-system-html-helpers-skill/) → [the HTML helper packages](../helpers/index.md#html-helper-packages)                                                                                                          |
 | Nunjucks       | [`lily-design-system-nunjucks-headless-skill`](../../lily-design-system-nunjucks-headless-skill/) → [`@lilydesignsystem/nunjucks-headless`](../../lily-design-system-nunjucks-headless/)                                                              | [`lily-design-system-nunjucks-helpers-skill`](../../lily-design-system-nunjucks-helpers-skill/) → [the Nunjucks helper packages](../helpers/index.md#nunjucks-helper-packages)                                                                                          |
 | React          | [`lily-design-system-react-headless-skill`](../../lily-design-system-react-headless-skill/) → [`@lilydesignsystem/react-headless`](../../lily-design-system-react-headless/)                                                                          | [`lily-design-system-react-helpers-skill`](../../lily-design-system-react-helpers-skill/) → [the React helper packages](../helpers/index.md#react-helper-packages)                                                                                                      |
+| Solid          | [`lily-design-system-solid-headless-skill`](../../lily-design-system-solid-headless-skill/) → [`@lilydesignsystem/solid-headless`](../../lily-design-system-solid-headless/)                                                                          | [`lily-design-system-solid-helpers-skill`](../../lily-design-system-solid-helpers-skill/) → [the Solid helper packages](../helpers/index.md#solid-helper-packages)                                                                                                      |
 | Svelte         | [`lily-design-system-svelte-headless-skill`](../../lily-design-system-svelte-headless-skill/) → [`@lilydesignsystem/svelte-headless`](../../lily-design-system-svelte-headless/)                                                                      | [`lily-design-system-svelte-helpers-skill`](../../lily-design-system-svelte-helpers-skill/) → [the Svelte helper packages](../helpers/index.md#svelte-helper-packages)                                                                                                  |
 | Vue            | [`lily-design-system-vue-headless-skill`](../../lily-design-system-vue-headless-skill/) → [`@lilydesignsystem/vue-headless`](../../lily-design-system-vue-headless/)                                                                                  | [`lily-design-system-vue-helpers-skill`](../../lily-design-system-vue-helpers-skill/) → [the Vue helper packages](../helpers/index.md#vue-helper-packages)                                                                                                              |
-| Web Components | [`lily-design-system-web-components-headless-skill`](../../lily-design-system-web-components-headless-skill/) → [`@lilydesignsystem/web-components-headless`](../../lily-design-system-web-components-headless/) (626/661, its full achievable scope) | [`lily-design-system-web-components-helpers-skill`](../../lily-design-system-web-components-helpers-skill/) → [the Web Components helper packages](../helpers/index.md#web-components-helper-packages) (an independent copy of the HTML helpers, `<lily-*>` tag prefix) |
+| Web Components | [`lily-design-system-web-components-headless-skill`](../../lily-design-system-web-components-headless-skill/) → [`@lilydesignsystem/web-components-headless`](../../lily-design-system-web-components-headless/) (639/674, its full achievable scope) | [`lily-design-system-web-components-helpers-skill`](../../lily-design-system-web-components-helpers-skill/) → [the Web Components helper packages](../helpers/index.md#web-components-helper-packages) (an independent copy of the HTML helpers, `<lily-*>` tag prefix) |
 
 ### The five task-shaped skills
 

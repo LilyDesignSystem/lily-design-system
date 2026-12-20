@@ -33,11 +33,11 @@ labelled field and a button, and add a theme, in any of the ten frameworks.
 
 ## How the pieces fit
 
-Lily is a stack of layers, each owning one job: the **catalog** (666 named components, `components.tsv` — 478 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (74 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
+Lily is a stack of layers, each owning one job: the **catalog** (674 named components, `components.tsv` — 486 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (202 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations, record editor), **themes** (74 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (36 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
 
 ## AI agent support
 
-Thirty-five [Claude Skills](https://code.claude.com/docs/en/skills) give an AI
+Thirty-six [Claude Skills](https://code.claude.com/docs/en/skills) give an AI
 coding agent a curated entry point:
 [lily-design-system-skill](lily-design-system-skill) for people
 building _with_ Lily (concepts, naming, composition patterns),
@@ -53,8 +53,8 @@ the one real subproject it covers,
 [lily-design-system-alpine-headless-skill](lily-design-system-alpine-headless-skill)
 for the Alpine.js catalog,
 [lily-design-system-maui-skill](lily-design-system-maui-skill) for .NET MAUI,
-plus four task playbooks for installation, adding a
-component, theme authoring, and Bootstrap migration. All 35 live at this monorepo's root (their
+plus five task playbooks for installation, adding a
+component, theme authoring, Bootstrap migration, and composing a service journey. All 36 live at this monorepo's root (their
 standalone mirror repositories were retired on 2026-10-10). See
 [spec/agent-skills/](spec/agent-skills/index.md) for the full list, or
 the docs site's [Lily + Claude Code](https://lilydesignsystem.com/skills/)
@@ -97,7 +97,7 @@ Headless versions if you want to use components with all your own styles (each s
 - [Blazor headless](lily-design-system-blazor-headless)
 - [Nunjucks headless](lily-design-system-nunjucks-headless)
 - [Solid headless](lily-design-system-solid-headless)
-- [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (631 of 666; the remaining 35 are permanently excluded, not backlog)
+- [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (639 of 674; the remaining 35 are permanently excluded, not backlog)
 - [Alpine.js headless](lily-design-system-alpine-headless) — all 674 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
 - Native mobile libraries (early-stage clinical/core subset): [Swift](lily-design-system-swift), [Kotlin](lily-design-system-kotlin), [.NET MAUI](lily-design-system-maui)
 

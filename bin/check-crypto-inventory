@@ -28,6 +28,7 @@ AT_RISK = {"now", "later", "no", "theirs"}
 # dependencies; a direct use is in a manifest.
 NOT_SCANNED = [":!spec/post-quantum-cryptography", ":!tasks*.md", ":!bin/check-crypto-inventory*",
                ":!bin/check-pqc-hops", ":!*pnpm-lock.yaml", ":!*packages.lock.json",
+               ":!coverage", ":!**/coverage",
                # Component documentation rendered as pages: prose about an API, not a use of it.
                ":!lilydesignsystem.github.io/src/routes/components"]
 CODE = ["*.ts", "*.tsx", "*.js", "*.mjs", "*.cjs", "*.svelte", "*.vue", "*.njk", "*.html", "*.cs", "*.razor", "*.swift",

@@ -12,22 +12,35 @@ the summary a reader, a reporter, or an evaluator wants first.
 
 ## Status at a glance
 
-_Updated 2026-10-21._
+_Updated 2026-12-20._
 
-|             |                                                                                                                                                                                                                                                                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Version     | 0.9.0 (pre-1.0; minor versions may break)                                                                                                                                                                                                                                                                                      |
-| Started     | 2025-08-09                                                                                                                                                                                                                                                                                                                     |
-| Catalog     | 607 components                                                                                                                                                                                                                                                                                                                 |
-| Frameworks  | 7 full-catalog — HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks — plus an 8th, Web Components, at its full achievable scope (572/607; the remaining 35 are permanently excluded, not backlog), and a 9th, Alpine.js, covering all 607 as HTML snippets plus one plugin (unpublished; with an example app and six helpers) |
-| Layers      | 9 headless libraries, 8 example applications, 167 helper packages (one top-level subproject each since 2026-10-10)                                                                                                                                                                                                             |
-| Themes      | 63 reference stylesheets                                                                                                                                                                                                                                                                                                       |
-| Published   | 6 of 7 full-catalog headless libraries and the JS helper packages on npm (see [CHANGELOG.md](CHANGELOG.md) for exact per-package status); the 6 Blazor NuGet packages are packed, push pending credentials; Web Components headless and helpers are built but not yet subtree-pushed or published                              |
-| License     | MIT, Apache-2.0, GPL-2.0-only, GPL-3.0-only, BSD-3-Clause, OGL-UK-3.0, CC-BY-SA-4.0, or CECILL-B, at your option                                                                                                                                                                                                               |
-| Maintainers | 1                                                                                                                                                                                                                                                                                                                              |
-| Funding     | [GitHub Sponsors](https://github.com/sponsors/joelparkerhenderson) live; Open Collective planned — see [CONTRIBUTING.md](CONTRIBUTING.md) for what money buys and does not                                                                                                                                                     |
+|             |                                                                                                                                                                                                                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Version     | 0.9.1 (pre-1.0; minor versions may break)                                                                                                                                                                                                                                                                      |
+| Started     | 2025-08-09                                                                                                                                                                                                                                                                                                     |
+| Catalog     | 674 components (486 core, 188 national personal identifiers)                                                                                                                                                                                                                                                   |
+| Frameworks  | 8 full-catalog — HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid — plus Web Components at its full achievable scope (639/674; the remaining 35 are permanently excluded, not backlog), Alpine.js (674/674 as HTML snippets plus one plugin), and early-stage Swift, Kotlin, and .NET MAUI libraries |
+| Layers      | 10 web headless libraries, 10 `-headless-identifiers` add-ons, 9 web + 2 native example applications, 202 helper packages, 3 native mobile libraries, 36 Claude Skills                                                                                                                                         |
+| Themes      | 74 reference stylesheets (with DTCG 2025.10 tokens)                                                                                                                                                                                                                                                            |
+| Published   | All npm and NuGet packages publish exclusively via GitHub Actions (`.github/workflows/publish.yml`) with OIDC Trusted Publishing and human approval in the `production` environment; run `bin/verify-published` for live registry state                                                                        |
+| License     | MIT, Apache-2.0, GPL-2.0-only, GPL-3.0-only, BSD-3-Clause, OGL-UK-3.0, CC-BY-SA-4.0, or CECILL-B, at your option                                                                                                                                                                                               |
+| Maintainers | 1                                                                                                                                                                                                                                                                                                              |
+| Funding     | [GitHub Sponsors](https://github.com/sponsors/joelparkerhenderson) live; Open Collective planned — see [CONTRIBUTING.md](CONTRIBUTING.md) for what money buys and does not                                                                                                                                     |
 
 ## Recent news
+
+### 2026-12-20 — Audit triage, PQC re-measurement, and November–December milestones (0.9.1)
+
+Since the October snapshot below, Lily added a 10th web catalog (Solid), split all 188 national personal
+identifier components into per-framework `*-headless-identifiers` add-on packages, introduced early-stage
+Swift, Kotlin, and .NET MAUI libraries, expanded the helper suite to 202 packages (including `color-picker`
+and `record-editor`), grew the theme collection to 74 DTCG-backed stylesheets, added the `compose-journey`
+playbook (36 Claude Skills total), and adopted OIDC Trusted Publishing for both npm and NuGet. On
+2026-12-20, the December 14 Codex audit was triaged into `tasks.md` Phase 98 with immediate fixes in
+`shared/` (`cell-types.ts`, `data-grid-pipeline.ts`, `amount-text.ts`, `listbox-machine.ts`) and
+`coverage/` scan exclusions; `bin/check-pqc-hops` confirmed `registry.npmjs.org` upgraded to TLS 1.3
+`X25519MLKEM768` and `codefloe.com` SSH upgraded to `mlkem768x25519-sha256`; Schema.org JSON-LD now lists
+all eight SPDX licenses and a `WebSite` `SearchAction`; and `AGENTS/lily.md` was trimmed under 40 KB.
 
 ### 2026-10-21 — A 9th headless catalog, Alpine.js, covers all 571 components
 

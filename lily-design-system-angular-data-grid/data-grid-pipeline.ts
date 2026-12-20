@@ -43,11 +43,12 @@ export function filterEntries<Row>(
     const index = terms.length > 0 ? options.index() : null;
     const only = options.field ? options.columnIds.indexOf(options.field) : -1;
     const rowText = (i: number): string => (only >= 0 ? index![i][only] : index![i].join(" "));
-    return entries.filter(
-        (entry, i) =>
-            (!rowFilter || rowFilter(entry.row)) &&
-            (!index || terms.every((term) => rowText(i).includes(term))),
-    );
+    return entries.filter((entry, i) => {
+        if (rowFilter && !rowFilter(entry.row)) return false;
+        if (!index) return true;
+        const text = rowText(i);
+        return terms.every((term) => text.includes(term));
+    });
 }
 
 export type SortDirection = "ascending" | "descending" | "none" | undefined;

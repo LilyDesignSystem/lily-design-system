@@ -671,3 +671,80 @@ describe("partial-date cells", () => {
         expect(read.exportValue({ when: null })).toBeNull();
     });
 });
+
+describe("audit regressions (tasks.md Phase 98)", () => {
+    test("rejects impossible bare time-zone offsets", () => {
+        expect(isValidTimeZone("+01:00")).toBe(true);
+        expect(isValidTimeZone("-23:59")).toBe(true);
+        expect(isValidTimeZone("+25:00")).toBe(false);
+        expect(isValidTimeZone("+01:90")).toBe(false);
+        expect(isValidTimeZone("-24:00")).toBe(false);
+    });
+
+    test("formats time-zone label at the resolved wall-time instant on DST transition days", () => {
+        const col = resolveColumn(
+            { id: "at", type: "time-zone", referenceDate: "2026-03-29" },
+            "en-GB",
+        );
+        expect(col.format!({ time: "00:30", timeZone: "Europe/London" }, {})).toBe("00:30 GMT");
+        expect(col.format!({ time: "02:30", timeZone: "Europe/London" }, {})).toBe("02:30 BST");
+        expect(zonedUtcTime({ time: "00:30", timeZone: "Europe/London" }, "2026-03-29")).toBe(
+            "00:30",
+        );
+        expect(zonedUtcTime({ time: "02:30", timeZone: "Europe/London" }, "2026-03-29")).toBe(
+            "01:30",
+        );
+    });
+
+    test("does not inject dateStyle or timeStyle alongside explicit Intl fields", () => {
+        const dateCol = resolveColumn(
+            { id: "d", type: "date", dateFormat: { year: "numeric", month: "2-digit" } },
+            "en-GB",
+        );
+        expect(() => dateCol.format!("2026-03-15", {})).not.toThrow();
+
+        const partialCol = resolveColumn(
+            { id: "p", type: "partial-date", dateFormat: { year: "numeric", month: "short" } },
+            "en-GB",
+        );
+        expect(() => partialCol.format!("2026-03-15", {})).not.toThrow();
+
+        const timeCol = resolveColumn(
+            { id: "t", type: "time", timeFormat: { hour: "2-digit", minute: "2-digit" } },
+            "en-GB",
+        );
+        expect(() => timeCol.format!("14:05", {})).not.toThrow();
+
+        const zonedCol = resolveColumn(
+            {
+                id: "z",
+                type: "time-zone",
+                referenceDate: "2026-03-15",
+                timeFormat: { hour: "2-digit", minute: "2-digit" },
+            },
+            "en-GB",
+        );
+        expect(() =>
+            zonedCol.format!({ time: "14:05", timeZone: "Europe/London" }, {}),
+        ).not.toThrow();
+
+        const rollupDate = resolveColumn(
+            {
+                id: "r",
+                type: "rollup",
+                resultType: "date",
+                dateFormat: { year: "numeric", month: "short" },
+                reduce: () => "2026-03-15",
+            },
+            "en-GB",
+        );
+        expect(() => rollupDate.format!("2026-03-15", {})).not.toThrow();
+    });
+
+    test("computes range aggregation without spreading large arrays onto the call stack", () => {
+        const values = Array.from({ length: 200_000 }, (_, i) => i);
+        expect(aggregateValues("range", values)).toBe(199_999);
+        expect(aggregateValues("range", [])).toBeNull();
+        expect(aggregateValues("range", ["a", NaN, Infinity])).toBeNull();
+    });
+});

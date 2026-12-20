@@ -13,9 +13,14 @@ test("the home page describes the project as free, open-source software", async 
     expect(blocks).toHaveLength(1);
     const graph = blocks[0]["@graph"] as Record<string, any>[];
     const software = graph.find((node) => node["@type"] === "SoftwareSourceCode")!;
+    const website = graph.find((node) => node["@type"] === "WebSite")!;
     expect(software.codeRepository).toBe("https://github.com/LilyDesignSystem/lily-design-system");
     expect(software.isAccessibleForFree).toBe(true);
     expect(software.description).toMatch(/\d+ accessible components/);
+    expect(software.license).toHaveLength(8);
+    expect(software.license).toContain("https://spdx.org/licenses/CECILL-B.html");
+    expect(website.potentialAction?.["@type"]).toBe("SearchAction");
+    expect(website.potentialAction?.target).toContain("/components/?{search_term_string}");
     expect(graph.map((node) => node["@type"]).sort()).toEqual([
         "Organization",
         "SoftwareSourceCode",

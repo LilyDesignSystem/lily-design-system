@@ -33,6 +33,11 @@ export function projectData(componentCount: number): Record<string, unknown> {
                 url: SITE,
                 inLanguage: "en",
                 publisher: { "@id": `${SITE}#project` },
+                potentialAction: {
+                    "@type": "SearchAction",
+                    target: `${SITE}components/?{search_term_string}`,
+                    "query-input": "required name=search_term_string",
+                },
             },
             {
                 "@type": "SoftwareSourceCode",
@@ -47,9 +52,20 @@ export function projectData(componentCount: number): Record<string, unknown> {
                     "https://spdx.org/licenses/GPL-2.0-only.html",
                     "https://spdx.org/licenses/GPL-3.0-only.html",
                     "https://spdx.org/licenses/BSD-3-Clause.html",
+                    "https://spdx.org/licenses/OGL-UK-3.0.html",
+                    "https://spdx.org/licenses/CC-BY-SA-4.0.html",
+                    "https://spdx.org/licenses/CECILL-B.html",
                 ],
                 isAccessibleForFree: true,
-                programmingLanguage: ["TypeScript", "JavaScript", "HTML", "CSS", "C#"],
+                programmingLanguage: [
+                    "TypeScript",
+                    "JavaScript",
+                    "HTML",
+                    "CSS",
+                    "C#",
+                    "Swift",
+                    "Kotlin",
+                ],
                 keywords: [
                     "design system",
                     "headless components",

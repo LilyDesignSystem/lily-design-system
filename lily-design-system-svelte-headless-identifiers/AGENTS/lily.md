@@ -8,20 +8,15 @@ Canonical component list: [components.tsv](../components.tsv) — 674 components
 
 ## Subprojects for headless components
 
-The eight framework pairs below (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid, added 2026-11-17) are the canonical, full-catalog (666/666, with their national identifier add-ons)
-headless libraries. Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06. Another headless catalog joined 2026-09-03:
+The eight framework pairs below (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid) are the canonical, full-catalog (674/674, with their national identifier add-ons)
+headless libraries. Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`.
 [Lily Design System: Web Components headless](../lily-design-system-web-components-headless)
-ships its full achievable scope: 626 of the 661 (since `mutually-exclusive` was removed, 2026-11-09)
-components as native custom elements (no framework runtime). The other 35
-are permanently excluded by a real architectural limitation (table
-sub-elements and interactive `*ListItem` families — no wrapper-host-safe
-registration mechanism exists for autonomous custom elements), not open
-backlog. See its own `spec/index.md` for the architecture decisions
-(autonomous custom elements over customized built-ins, light-DOM-only)
-and the exact scope.
+ships its full achievable scope: 639 of 674 components as native custom elements (no framework runtime). The other 35
+are permanently excluded (table sub-elements and interactive `*ListItem` families — no wrapper-host-safe
+registration mechanism exists for autonomous custom elements). See its own `spec/index.md`.
 
 A 10th web catalog, [Lily Design System: Alpine.js headless](../lily-design-system-alpine-headless)
-(added 2026-10-21; `@lilydesignsystem/alpine-headless`, first published 0.1.0 on 2026-11-14), covers all 674 components as annotated HTML
+(`@lilydesignsystem/alpine-headless`), covers all 674 components as annotated HTML
 snippets (`components/{slug}.html`) plus one Alpine plugin (`lily-alpine.js`)
 whose `Alpine.data` behaviours own state and keyboard for the interactive ones. Its example app is [`lily-design-system-alpine-examples`](../lily-design-system-alpine-examples); its six helpers are `lily-design-system-alpine-{data-grid,kanban-board,calendar,gantt-chart,markdown-editor,org-editor}` (`@lilydesignsystem/alpine-*`), each a subset of its Svelte reference. See its `spec/index.md`.
 
@@ -37,7 +32,7 @@ whose `Alpine.data` behaviours own state and keyboard for the interactive ones. 
 ## Subprojects for headless national identifiers
 
 The catalog's 674 components are 486 core components and 188 national personal identifier components (an `-input` and a
-`-view` for each of 94 identifier types). Since 2026-11-18 each headless library ships the 473, and the 188 are an add-on
+`-view` for each of 94 identifier types). Each headless library ships the 486 core components, and the 188 are an add-on
 package per catalog, `lily-design-system-{framework}-headless-identifiers`: npm `@lilydesignsystem/{framework}-headless-identifiers`,
 NuGet `LilyDesignSystem.Blazor.Headless.Identifiers`. Each keeps its catalog's file layout, so a root check finds an identifier
 by its headless path with `-headless/` read as `-headless-identifiers/`; the Blazor one depends on the headless package (for
@@ -92,12 +87,7 @@ The Svelte helpers (canonical reference) are one top-level subproject per packag
 - [`lily-design-system-svelte-locale-translations`](../lily-design-system-svelte-locale-translations) — `@lilydesignsystem/svelte-locale-translations` — the 64 label packs and the CLDR zone-name packs as per-locale exports
 - [`lily-design-system-svelte-markdown-editor`](../lily-design-system-svelte-markdown-editor) — `@lilydesignsystem/svelte-markdown-editor` — a Markdown editor: a textarea with a toolbar of rich-text buttons that write Markdown (added 2026-10-24; ported to the other eight catalogs the same day)
 - [`lily-design-system-svelte-org-editor`](../lily-design-system-svelte-org-editor) — `@lilydesignsystem/svelte-org-editor` — an Emacs Org editor: a textarea with a toolbar for text effects, tasks, priorities, planning, properties, drawers and contacts (added 2026-10-24; ported to the other eight catalogs the same day)
-- [`lily-design-system-svelte-record-editor`](../lily-design-system-svelte-record-editor) — `@lilydesignsystem/svelte-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; never reads or writes a data source (Svelte only, made for the Roadmaps staff editor; tasks.md P84-T1).
-- [`lily-design-system-react-record-editor`](../lily-design-system-react-record-editor) — `@lilydesignsystem/react-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; the React port (P84-T2), sharing the draft module through `shared/`.
-- [`lily-design-system-vue-record-editor`](../lily-design-system-vue-record-editor) — `@lilydesignsystem/vue-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; the Vue port (P84-T2), sharing the draft module through `shared/`.
-- [`lily-design-system-solid-record-editor`](../lily-design-system-solid-record-editor) — `@lilydesignsystem/solid-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; the Solid 2 port (P84-T2), sharing the draft module through `shared/`.
-- [`lily-design-system-angular-record-editor`](../lily-design-system-angular-record-editor) — `@lilydesignsystem/angular-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; the Angular port (P84-T2), sharing the draft module through `shared/`.
-- [`lily-design-system-web-components-record-editor`](../lily-design-system-web-components-record-editor) — `@lilydesignsystem/web-components-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; the Web Components port (P84-T2), sharing the draft module through `shared/`.
+- [`lily-design-system-svelte-record-editor`](../lily-design-system-svelte-record-editor) — `@lilydesignsystem/svelte-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; never reads or writes a data source (`P84-T1`). Also ported to React, Vue, Solid 2, Angular, and Web Components (`lily-design-system-{react,vue,solid,angular,web-components}-record-editor`, sharing the draft module via `shared/`; `P84-T2`).
 - [`lily-design-system-svelte-text-size-picker`](../lily-design-system-svelte-text-size-picker) — `@lilydesignsystem/svelte-text-size-picker`
 - [`lily-design-system-svelte-time-zone-picker`](../lily-design-system-svelte-time-zone-picker) — `@lilydesignsystem/svelte-time-zone-picker` — time zones by UTC offset with `Intl` full names (added 2026-10-24; ported to all eight catalogs the same day)
 - [`lily-design-system-svelte-theme-picker`](../lily-design-system-svelte-theme-picker) — `@lilydesignsystem/svelte-theme-picker`
@@ -126,17 +116,17 @@ The [themes/](../themes) directory ships 74 standalone theme stylesheets (NHS En
 
 ## Agent skills
 
-Thirty-five top-level Claude Skill packages, including four cross-framework task playbooks and a .NET MAUI skill, spec: [spec/agent-skills/index.md](../spec/agent-skills/index.md).
+Thirty-six top-level Claude Skill packages, including five cross-framework task playbooks and a .NET MAUI skill, spec: [spec/agent-skills/index.md](../spec/agent-skills/index.md).
 
 - [lily-design-system-skill](../lily-design-system-skill) — general-purpose: concepts, terminology, naming conventions, composition patterns, for people building _with_ Lily.
 - [lily-design-system-maintainer-skill](../lily-design-system-maintainer-skill) — technical: required files, `bin/` tooling, the spec-driven workflow, for people working _on_ this monorepo.
-- Nine framework-umbrella skills (2026-09-05; Solid 2026-11-18), one `{framework}-skill` per framework family, each mapping that framework's three layers (headless library, helper packages, example app — the one layer neither sibling skill below covers) and pointing down into them: `lily-design-system-angular-skill`, `lily-design-system-blazor-skill`, `lily-design-system-html-skill`, `lily-design-system-nunjucks-skill`, `lily-design-system-react-skill`, `lily-design-system-svelte-skill`, `lily-design-system-vue-skill`, `lily-design-system-web-components-skill` (two layers only: there is no Web Components example app), and `lily-design-system-solid-skill` (2026-11-18).
-- [lily-design-system-alpine-headless-skill](../lily-design-system-alpine-headless-skill) (2026-10-21) — the Alpine.js headless catalog: the snippet-plus-plugin idiom, behaviours, events. Alpine now has an example app and six helpers, but no helpers-skill or umbrella skill yet.
-- Eighteen framework-specific skills (2026-09-04; Solid 2026-11-18), one `{framework}-headless-skill` and one `{framework}-helpers-skill` per framework family, each scoped to that framework's headless library or its helper packages: `lily-design-system-angular-headless-skill`, `lily-design-system-angular-helpers-skill`, `lily-design-system-blazor-headless-skill`, `lily-design-system-blazor-helpers-skill`, `lily-design-system-html-headless-skill`, `lily-design-system-html-helpers-skill`, `lily-design-system-nunjucks-headless-skill`, `lily-design-system-nunjucks-helpers-skill`, `lily-design-system-react-headless-skill`, `lily-design-system-react-helpers-skill`, `lily-design-system-svelte-headless-skill`, `lily-design-system-svelte-helpers-skill`, `lily-design-system-vue-headless-skill`, `lily-design-system-vue-helpers-skill`, `lily-design-system-web-components-headless-skill` (covers its full achievable scope), `lily-design-system-web-components-helpers-skill`, and (2026-11-18) `lily-design-system-solid-headless-skill`, `lily-design-system-solid-helpers-skill`.
-- [lily-design-system-maui-skill](../lily-design-system-maui-skill) (2026-11-26) — .NET MAUI: the native controls of `lily-design-system-maui`, and the full catalog through Blazor Hybrid.
-- Five task-shaped skills: `lily-design-system-install`, `lily-design-system-add-component`, `lily-design-system-theme`, and `lily-design-system-migrate-from-bootstrap` (2026-11-19), and `lily-design-system-compose-journey` (2026-12-01, P60-T1). They are local playbooks; public registry publication remains separately gated.
+- Nine framework-umbrella skills, one `{framework}-skill` per framework family, each mapping that framework's three layers (headless library, helper packages, example app) and pointing down into them: `lily-design-system-{angular,blazor,html,nunjucks,react,solid,svelte,vue,web-components}-skill` (Web Components has no example app).
+- [lily-design-system-alpine-headless-skill](../lily-design-system-alpine-headless-skill) — Alpine.js headless catalog (snippets, plugin, behaviours, events); Alpine has no helpers-skill or umbrella skill yet.
+- Eighteen framework-specific skills, one `{framework}-headless-skill` and one `{framework}-helpers-skill` per framework family (`angular`, `blazor`, `html`, `nunjucks`, `react`, `solid`, `svelte`, `vue`, `web-components`).
+- [lily-design-system-maui-skill](../lily-design-system-maui-skill) — .NET MAUI: native controls and Blazor Hybrid full catalog.
+- Five task-shaped skills: `lily-design-system-{install,add-component,theme,migrate-from-bootstrap,compose-journey}` (local playbooks; public registry publication remains separately gated).
 
-All thirty-five follow the `lily-design-system-` prefix and get full subproject treatment (see [spec/agent-skills/index.md](../spec/agent-skills/index.md)).
+All thirty-six follow the `lily-design-system-` prefix and get full subproject treatment (see [spec/agent-skills/index.md](../spec/agent-skills/index.md)).
 
 ## AI guidance files
 

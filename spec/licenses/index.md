@@ -16,7 +16,7 @@ license files, manifests, and documentation keep that statement consistent.
    listed by the Free Software Foundation, and rejected `OGL-UK-3.0` and `CC-BY-SA-4.0` with a 400
    (2026-11-24). A `.csproj` therefore carries the five-license subset `MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause`, a valid subset of the
    expression because `OR` lets the recipient choose; `bin/check-package-metadata` enforces it. The monorepo's
-   `LICENSE.md` still lists all seven.
+   `LICENSE.md` still lists all eight (and `CECILL-B`, added 2026-12-09, is FSF-listed but not OSI-approved, so NuGet and Kotlin Maven metadata omit it too).
 4. Documentation that lists the licenses (`README.md`, `CITATION.cff`, `INSTALL.md`,
    and similar) agrees with this table.
 5. When this table changes, `LICENSE.md`, the manifests, and the documentation change
@@ -33,6 +33,7 @@ license files, manifests, and documentation keep that statement consistent.
 | [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0-standalone.html)                       | [`GPL-3.0-only`](https://spdx.org/licenses/GPL-3.0-only.html) |
 | [UK Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | [`OGL-UK-3.0`](https://spdx.org/licenses/OGL-UK-3.0.html)     |
 | [Creative Commons Attribution Share Alike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) | [`CC-BY-SA-4.0`](https://spdx.org/licenses/CC-BY-SA-4.0.html) |
+| [CeCILL-B Free Software License Agreement](https://cecill.info/licences/Licence_CeCILL-B_V1-en.html)          | [`CECILL-B`](https://spdx.org/licenses/CECILL-B.html)         |
 
 Custom license terms are available by arrangement.
 
@@ -42,7 +43,7 @@ Custom license terms are available by arrangement.
 MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ```
 
-## Notes on the two newer licenses
+## Notes on the newer licenses
 
 - **OGL-UK-3.0** (UK Open Government Licence v3.0) permits free reuse, including
   commercial reuse, of information with attribution. It suits specification text,
@@ -52,6 +53,9 @@ MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 
   non-commercial clause kept the offer from being open source and made nuget.org reject it. It
   is FSF-libre, not OSI-approved, and Creative Commons itself advises against it for software. It suits
   documentation and content more than code.
+- **CECILL-B** (added 2026-12-09) is a BSD-style free software license under French law,
+  published in French and English with equal value. It is FSF-listed, not OSI-approved, so
+  NuGet and Kotlin Maven metadata (which accept only OSI-approved licenses) omit it.
 
 ---
 

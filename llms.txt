@@ -70,9 +70,9 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [spec/frameworks/index.md](spec/frameworks/index.md): the framework
   pairs (plus Web Components, Alpine.js, and Solid), per-framework
   file shapes, and the copy-pattern.
-- [spec/agent-skills/index.md](spec/agent-skills/index.md): the 35 Claude
+- [spec/agent-skills/index.md](spec/agent-skills/index.md): the 36 Claude
   Skills (end-user, maintainer, nine framework umbrellas, eighteen
-  headless/helpers skills, Alpine headless, .NET MAUI, and four task playbooks).
+  headless/helpers skills, Alpine headless, .NET MAUI, and five task playbooks).
 - [spec/examples/index.md](spec/examples/index.md): the example apps and the
   demonstration-page contract (live demo, variants, real usage example).
 - [spec/tooling/index.md](spec/tooling/index.md): the `bin/` scripts, sync
@@ -88,7 +88,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   fully styled reference app for the same catalog.
 - [Svelte helper packages](spec/helpers/index.md#svelte-helper-packages):
   the canonical helpers, one top-level subproject each — the twelve pickers,
-  picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages).
+  picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, record-editor, locale-translations (22 packages).
 - [@lilydesignsystem/alpine-headless](lily-design-system-alpine-headless/index.md):
   all 674 components as Alpine.js snippets plus one plugin.
 - The other headless, identifier, example, and helper subprojects (for

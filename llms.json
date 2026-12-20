@@ -144,7 +144,7 @@
         {
           "title": "spec/agent-skills/index.md",
           "url": "spec/agent-skills/index.md",
-          "description": "The 35 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, Alpine headless, .NET MAUI, and four task playbooks)."
+          "description": "The 36 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, Alpine headless, .NET MAUI, and five task playbooks)."
         },
         {
           "title": "spec/examples/index.md",
@@ -179,7 +179,7 @@
         {
           "title": "Svelte helper packages",
           "url": "spec/helpers/index.md#svelte-helper-packages",
-          "description": "The canonical helpers, one top-level subproject each — the twelve pickers, picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages)."
+          "description": "The canonical helpers, one top-level subproject each — the twelve pickers, picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, record-editor, locale-translations (22 packages)."
         },
         {
           "title": "@lilydesignsystem/alpine-headless",

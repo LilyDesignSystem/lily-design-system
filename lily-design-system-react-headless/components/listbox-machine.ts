@@ -139,17 +139,27 @@ function activeDescendantKeydown(
     const { labels } = context;
     const count = labels.length;
     const clamp = config.clamp ?? false;
+    // If the option list shrank while an item was active, normalize before dispatch
+    // so Enter/Space cannot activate a missing option and typeahead never throws.
+    const active = state.activeIndex >= 0 && state.activeIndex < count ? state.activeIndex : -1;
+    const normalized = active === state.activeIndex ? state : { ...state, activeIndex: active };
     const move = (delta: number): ListboxTransition => {
-        if (count === 0) return { state, preventDefault: true };
-        const activeIndex = stepListboxIndex(state.activeIndex, delta, count, clamp);
+        if (count === 0) {
+            return {
+                state: normalized,
+                preventDefault: true,
+                ...(active !== state.activeIndex ? { setActiveIndex: -1 } : {}),
+            };
+        }
+        const activeIndex = stepListboxIndex(active, delta, count, clamp);
         return {
-            state: { ...state, activeIndex },
+            state: { ...normalized, activeIndex },
             preventDefault: true,
             setActiveIndex: activeIndex,
         };
     };
     const jump = (activeIndex: number): ListboxTransition => ({
-        state: { ...state, activeIndex },
+        state: { ...normalized, activeIndex },
         preventDefault: true,
         setActiveIndex: activeIndex,
     });
@@ -169,28 +179,28 @@ function activeDescendantKeydown(
             return move(-pageSize);
         case "Enter":
         case " ":
-            return state.activeIndex >= 0
-                ? { state, preventDefault: true, activate: state.activeIndex }
-                : { state, preventDefault: true };
+            return active >= 0
+                ? { state: normalized, preventDefault: true, activate: active }
+                : {
+                      state: normalized,
+                      preventDefault: true,
+                      ...(active !== state.activeIndex ? { setActiveIndex: -1 } : {}),
+                  };
         case "Escape":
-            return { state, preventDefault: true, escape: true };
+            return { state: normalized, preventDefault: true, escape: true };
         case "Tab":
-            return { state, preventDefault: false, tabOut: true };
+            return { state: normalized, preventDefault: false, tabOut: true };
     }
     if (!config.typeahead || !isTypeaheadKey(event) || count === 0)
-        return { state, preventDefault: false };
+        return { state: normalized, preventDefault: false };
     const typeahead = nextTypeaheadState(
-        state.typeahead,
+        normalized.typeahead,
         event.key,
         context.now ?? 0,
         config.typeaheadResetMs ?? LISTBOX_TYPEAHEAD_RESET_MS,
     );
-    const match = findTypeaheadMatch(
-        labels,
-        state.activeIndex < 0 ? 0 : state.activeIndex,
-        typeahead.prefix,
-    );
-    if (match < 0) return { state: { ...state, typeahead }, preventDefault: false };
+    const match = findTypeaheadMatch(labels, active < 0 ? 0 : active, typeahead.prefix);
+    if (match < 0) return { state: { ...normalized, typeahead }, preventDefault: false };
     return {
         state: { activeIndex: match, typeahead },
         preventDefault: false,

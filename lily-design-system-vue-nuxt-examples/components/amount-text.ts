@@ -111,7 +111,9 @@ export function readAmount(text: string, locale: string, currencyCode: string): 
     const decimals = plain.includes(".") ? plain.split(".")[1].length : 0;
     if (decimals > currencyDecimals(locale, currencyCode))
         return { kind: "invalid", reason: "decimals" };
-    return { kind: "amount", value: Number(plain) };
+    const value = Number(plain);
+    if (!Number.isFinite(value)) return { kind: "invalid", reason: "not-a-number" };
+    return { kind: "amount", value };
 }
 
 /**
@@ -134,7 +136,9 @@ export function readCurrencyText(
     const trimmed = text.trim();
     if (trimmed === "") return { value: undefined };
     const parsed = Number(trimmed);
-    return Number.isNaN(parsed) ? { value: undefined, invalid: "not-a-number" } : { value: parsed };
+    return !Number.isFinite(parsed)
+        ? { value: undefined, invalid: "not-a-number" }
+        : { value: parsed };
 }
 
 export type AmountRange = {

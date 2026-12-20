@@ -109,14 +109,14 @@ These are not style preferences; they are the contracts Lily exists to hold.
   sub-class (`breadcrumb-list-item`) breaks consumer CSS. It is a breaking change
   and needs a reason.
 - **Cross-framework parity.** A behaviour change to one framework's component
-  usually needs the same change in the other six. If it genuinely should not —
+  usually needs the same change in the other nine web catalogs. If it genuinely should not —
   Blazor's async event ordering has justified an exception before — say so in the PR
   and record why.
 
 ## Adding a component
 
 Open a [component proposal](.github/ISSUE_TEMPLATE/component-proposal.yml) first. A new
-component means work in 14 subprojects plus docs, so agreeing it exists is cheaper than
+component means work across all ten web catalogs plus docs, so agreeing it exists is cheaper than
 reverting it. A proposal is agreed when it meets these criteria:
 
 - **A purpose.** One or two sentences saying what it is, what it is for and how it does
@@ -137,13 +137,13 @@ reverting it. A proposal is agreed when it meets these criteria:
 Once agreed, the mechanical path:
 
 ```sh
-bin/create-component-directory <kebab-case-slug>
+bin/new-component <kebab-case-slug> --purpose "<one-line purpose>"
 ```
 
-Then add the row to [components.tsv](components.tsv), implement it in the seven
-headless libraries, add tests and a Storybook story, add the demo to the canonical
-demo map, and run `bin/generate-registries`. `bin/test` will tell you what is still
-missing.
+That adds the `components.tsv` row, docs directory (`bin/create-component-directory`), CSS hook,
+placeholder implementations across the full-catalog headless libraries (plus tests and stories),
+example-app entries, and docs-site route, then runs the generators. Replace the placeholders and
+run `bin/test` to see anything still missing.
 
 ## Commit and pull request conventions
 
@@ -167,13 +167,15 @@ missing.
 
 ## Releases
 
-Deciding what a release contains is the maintainer's alone. Deciding a specific,
-already-prepared release is ready, and running the publish, is also authorized
-in an agentic Claude Code session against the written criteria in
-[GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority — not a contributor
-action either way. The process itself is documented so it is checkable regardless
-of who runs it: [docs/releasing.md](docs/releasing.md) — version lines, the two
-stable contracts, dry-run and consumer-smoke gates, deprecation policy.
+Deciding what a release contains, signing off on readiness, and triggering a real
+publish are the maintainer's alone. AI coding agents may prepare releases (version
+bumps, changelogs, and `--dry-run` checks) but never push real packages to npm or
+NuGet — real publishes run exclusively through
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) inside the
+human-approved `production` GitHub Environment using OIDC Trusted Publishing
+([GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority). The process itself
+is documented so it is checkable: [docs/releasing.md](docs/releasing.md) — version
+lines, the two stable contracts, dry-run and consumer-smoke gates, deprecation policy.
 
 ## Licensing your contribution
 
@@ -258,8 +260,11 @@ announced in [NEWS.md](NEWS.md) rather than quietly made.
 
 ## Reporting security issues
 
-Email <joel@joelparkerhenderson.com> rather than opening an issue, and say so in the
-subject line. There is no security team; the maintainer is the whole path.
+Do not open a public issue. Email <joel@joelparkerhenderson.com> with `SECURITY` in
+the subject line, or use GitHub Private Vulnerability Reporting at
+<https://github.com/LilyDesignSystem/lily-design-system/security/advisories/new>.
+See [SECURITY.md](SECURITY.md) for response targets and scope. There is no security
+team; the maintainer is the whole path.
 
 ## Becoming a maintainer
 

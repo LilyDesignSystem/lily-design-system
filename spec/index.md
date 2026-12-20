@@ -66,7 +66,7 @@ coding agents.
 - [dependabot](dependabot/index.md): Repo-level security updates: the grouped-weekly-PR `.github/dependabot.yml`, 44 entries.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
 - [post-quantum-cryptography](post-quantum-cryptography/index.md): Guidance on post-quantum cryptography, and [how it applies here](post-quantum-cryptography/project.md): the inventory, `bin/check-crypto-inventory` and the measured connections.
-- [agent-skills](agent-skills/index.md): The 35 Claude Skills: end-user, maintainer, framework, headless and helpers skills, and four task playbooks.
+- [agent-skills](agent-skills/index.md): The 36 Claude Skills: end-user, maintainer, framework, headless and helpers skills, and five task playbooks.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
 - [lessons](lessons/index.md): What Lily took from reviews of other design systems, health records and books, each a topic of planned work and what was declined.
 - [roadmaps-adoption](roadmaps-adoption/index.md): An advisory blueprint for Lily and the Roadmaps apps (2026-12-16), checked against the code: three theme tiers, RecordEditor with Field's hooks, and what is already planned or done.
@@ -122,7 +122,7 @@ committing.
 ### In scope
 
 - A canonical catalog of 674 components (`components.tsv`).
-- Eight full-catalog headless component libraries: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid (Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06) — plus native custom elements (Web Components, added 2026-09-03) at its full achievable scope: 626 of 661, the remaining 35 permanently excluded by a real architectural limitation, not backlog, and Alpine.js headless (661/661 as snippets + plugin).
+- Eight full-catalog headless component libraries: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid (Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06) — plus native custom elements (Web Components, added 2026-09-03) at its full achievable scope: 639 of 674, the remaining 35 permanently excluded by a real architectural limitation, not backlog, and Alpine.js headless (674/674 as snippets + plugin).
 - Nine web example applications: HTML+CSS+JS, SvelteKit, Next.js, Nuxt.js,
   Angular Analog, Blazor Web, Nunjucks Eleventy, Alpine.js, and Solid (plus native Swift and .NET MAUI example apps).
 - A CSS style-sheet template (`css-style-sheet-template.css`) declaring every
@@ -170,7 +170,7 @@ multi-forge source hosting: [spec/architecture/](architecture/index.md).
 
 - **Headless** (9 full-catalog subprojects + 1 at its full achievable
   scope, plus 10 `-headless-identifiers` add-ons) — framework libraries mirroring the full 674-component catalog
-  (Web Components mirrors 626 of it): unstyled, accessible, zero CSS.
+  (Web Components mirrors 639 of it): unstyled, accessible, zero CSS.
 - **Examples** (9 web subprojects + 2 native mobile apps) — complete styled reference applications
   demonstrating every component with the NHS UK visual reference.
 - **Helpers** (202 helper packages) — opinionated packages,
@@ -226,7 +226,7 @@ Themes live in example CSS and the optional `ThemeProvider` (flat token
 object → `--theme-{path}` custom properties; variants via `data-theme`).
 The headless layer bakes in no colour, spacing, typography, or
 breakpoints — the forbidden-literal list is in the AGENTS file. The
-root [`themes/`](../themes/) directory ships 65 ready-to-use reference theme
+root [`themes/`](../themes/) directory ships 74 ready-to-use reference theme
 stylesheets (NHS England/Scotland/Wales patient + practitioner
 variants, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and
 general-purpose themes) that the `theme-picker` helper loads at runtime
@@ -484,7 +484,7 @@ routes and sizes are in [spec/testing](testing/index.md).
 
 ### 11.7 Storybook coverage
 
-661 / 661 stories in svelte, react, vue, html, nunjucks, angular (and 626 / 626 in Web Components, its full achievable scope); Solid and Blazor have none — there is no
+674 / 674 stories in svelte, react, vue, html, nunjucks, angular (and 639 / 639 in Web Components, its full achievable scope); Solid and Blazor have none — there is no
 idiomatic `@storybook/blazor`, and bUnit + `dotnet watch` covers the
 same exploration use case. Angular uses the webpack-based
 `@storybook/angular` builder rather than Vite. Full table:
@@ -542,9 +542,9 @@ Long-term: versioned releases per subproject npm/NuGet package
 ## 14. Tracking
 
 - Package: lily
-- Version: 0.9.0
+- Version: 0.9.1
 - Created: 2025-08-09
-- Updated: 2026-11-30
+- Updated: 2026-12-20
 - License: `MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B`
   (SPDX expression; or contact for other terms). See
   [LICENSE.md](../LICENSE.md) — it is the single source of truth, and every

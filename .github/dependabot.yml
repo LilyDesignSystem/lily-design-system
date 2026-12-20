@@ -1132,6 +1132,36 @@ updates:
         patterns:
           - "*"
 
+  - package-ecosystem: "npm"
+    # Solid recipe test fixture inside web-components-headless (2026-12-20 audit).
+    directory: "/lily-design-system-web-components-headless/recipes/solid"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      lily:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "nuget"
+    # .NET MAUI library and example projects (2026-12-20 audit).
+    directories:
+      - "/lily-design-system-maui/src/LilyDesignSystem.Maui"
+      - "/lily-design-system-maui/src/LilyDesignSystem.Maui.Core"
+      - "/lily-design-system-maui/tests/LilyDesignSystem.Maui.Tests"
+      - "/lily-design-system-maui-examples/src/LilyMauiExamples"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      lily:
+        patterns:
+          - "*"
+
   - package-ecosystem: "nuget"
     # Their test projects (2026-10-25 audit).
     directories:

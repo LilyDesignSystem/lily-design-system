@@ -158,6 +158,26 @@ describe("the locale's own digits and direction marks (P65-T6)", () => {
         expect(formatAmountText(12.5, undefined)).toBe("12.5");
         expect(formatAmountText(undefined, "de-DE")).toBe("");
     });
+
+    test("rejects numeric overflow instead of returning Infinity (tasks.md Phase 98)", () => {
+        const huge = "9".repeat(310);
+        expect(readAmount(huge, "en-GB", "GBP")).toEqual({
+            kind: "invalid",
+            reason: "not-a-number",
+        });
+        expect(readCurrencyText(huge, "en-GB", "GBP")).toEqual({
+            value: undefined,
+            invalid: "not-a-number",
+        });
+        expect(readCurrencyText("1e309", undefined, "GBP")).toEqual({
+            value: undefined,
+            invalid: "not-a-number",
+        });
+        expect(readCurrencyText("-1e309", undefined, "GBP")).toEqual({
+            value: undefined,
+            invalid: "not-a-number",
+        });
+    });
 });
 
 describe("limits (tasks.md P65-T18)", () => {

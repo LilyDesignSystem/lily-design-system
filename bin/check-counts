@@ -33,7 +33,7 @@ const helpers = execFileSync(
     .filter(Boolean).length;
 
 const RULES = [
-    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },
+    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: (?:named )?components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },
     { name: "core components", want: components - national, re: /(\d+) core(?: components\b| and \d+ national)/g },
     { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)|\d+ core and (\d+) national/g },
     // components.tsv's own size, "(674 rows" or "holds exactly 674 rows", and a whole-catalog fraction, "674/674 as markup".
@@ -57,6 +57,8 @@ const files = [
     "spec/frameworks/index.md",
     "spec/components/index.md",
     "spec/helpers/index.md",
+    "lily-design-system-skill/SKILL.md",
+    "lily-design-system-maintainer-skill/SKILL.md",
     ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
 ];
 const DATED = /\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s–-]+20\d\d\b/i;
@@ -91,11 +93,21 @@ for (const file of files) {
             }
         });
 }
-// The entry-point spec stays small enough to load into every session, as the AGENTS files are (tasks.md P48-T17).
+// The entry-point spec and AGENTS files stay under 40 KB so they load cleanly into every session.
 const SPEC_LIMIT = 40 * 1024;
 const specBytes = fs.statSync(path.join(top, "spec/index.md")).size;
 if (specBytes >= SPEC_LIMIT)
     failures.push(`spec/index.md is ${Math.round(specBytes / 1024)} KB, at or over 40 KB: move dated history to spec/history/ and detail to its topic`);
+const AGENTS_LIMIT = 40_000;
+const agentsSizeFiles = [
+    "AGENTS.md",
+    ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
+];
+for (const af of agentsSizeFiles) {
+    const bytes = fs.statSync(path.join(top, af)).size;
+    if (bytes >= AGENTS_LIMIT)
+        failures.push(`${af} is ${bytes} bytes, at or over 40000 bytes (keep AGENTS files < 40 KB)`);
+}
 for (const f of failures) console.log("FAIL " + f);
 console.log(
     `check-counts: ${components} components (${components - national} core, ${national} national), ${themes} themes, ${packs} label packs, ${helpers} helper packages; ${failures.length ? failures.length + " stale" : "OK"}`,

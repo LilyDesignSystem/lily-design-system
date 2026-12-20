@@ -166,6 +166,25 @@ export function isPartialCivilDate(text: unknown): text is string {
     return isCivilDate(text);
 }
 
+const DATE_TIME_STYLE_OR_FIELD_KEYS: readonly (keyof Intl.DateTimeFormatOptions)[] = [
+    "dateStyle",
+    "timeStyle",
+    "year",
+    "month",
+    "day",
+    "weekday",
+    "era",
+    "hour",
+    "minute",
+    "second",
+    "fractionalSecondDigits",
+    "dayPeriod",
+];
+
+function hasStyleOrFields(options: Intl.DateTimeFormatOptions | undefined): boolean {
+    return !!options && DATE_TIME_STYLE_OR_FIELD_KEYS.some((key) => options[key] !== undefined);
+}
+
 /** A partial date written with only the fields it has: "2019", "March 2019", "14 Mar 2019"; without a locale, as written. */
 function partialDateFormatter(
     locale: string | undefined,
@@ -180,7 +199,9 @@ function partialDateFormatter(
         date.setUTCFullYear(y);
         const fields: Intl.DateTimeFormatOptions =
             d !== undefined
-                ? { dateStyle: "medium", ...options }
+                ? hasStyleOrFields(options)
+                    ? { ...options }
+                    : { dateStyle: "medium", ...options }
                 : m !== undefined
                   ? { year: "numeric", month: "long" }
                   : { year: "numeric" };
@@ -213,7 +234,12 @@ const OFFSET = /^([+-])(\d{2}):?(\d{2})$/;
 /** The zone's offset from UTC, in minutes, at an instant. A bare offset (`+01:00`) is its own answer. Null when the zone is unknown. */
 function zoneOffsetMinutes(timeZone: string, instantMs: number): number | null {
     const bare = OFFSET.exec(timeZone);
-    if (bare) return (bare[1] === "-" ? -1 : 1) * (Number(bare[2]) * 60 + Number(bare[3]));
+    if (bare) {
+        const hours = Number(bare[2]);
+        const minutes = Number(bare[3]);
+        if (hours > 23 || minutes > 59) return null;
+        return (bare[1] === "-" ? -1 : 1) * (hours * 60 + minutes);
+    }
     try {
         const parts = new Intl.DateTimeFormat("en-US", {
             timeZone,
@@ -309,15 +335,24 @@ function zoneLabel(
     timeZone: string,
     locale: string | undefined,
     referenceDate: string | undefined,
+    wallTime?: string,
 ): string {
     if (!locale || !referenceDate || !isCivilDate(referenceDate) || OFFSET.test(timeZone))
         return timeZone;
     try {
+        const resolved = wallTime
+            ? zonedMinutes({ time: wallTime, timeZone }, referenceDate)
+            : null;
+        // Format at the resolved wall-time instant so DST transition days agree with zonedUtcTime;
+        // fall back to noon UTC only when no wall time was supplied.
+        const instant =
+            resolved !== null
+                ? new Date(resolved * 60_000)
+                : new Date(`${referenceDate}T12:00:00Z`);
         const parts = new Intl.DateTimeFormat(locale, {
             timeZone,
             timeZoneName: "short",
-            // Noon UTC, so the date is the same calendar day in every zone and the short name is that day's (BST vs GMT).
-        }).formatToParts(new Date(`${referenceDate}T12:00:00Z`));
+        }).formatToParts(instant);
         return parts.find((x) => x.type === "timeZoneName")?.value ?? timeZone;
     } catch {
         return timeZone;
@@ -386,8 +421,17 @@ export function aggregateValues(kind: DataGridAggregate, values: unknown[]): unk
                 (kind === "min" ? b < a : b > a) ? b : a,
             );
         }
-        case "range":
-            return numbers.length === 0 ? null : Math.max(...numbers) - Math.min(...numbers);
+        case "range": {
+            if (numbers.length === 0) return null;
+            let min = numbers[0];
+            let max = numbers[0];
+            for (let i = 1; i < numbers.length; i++) {
+                const n = numbers[i];
+                if (n < min) min = n;
+                if (n > max) max = n;
+            }
+            return max - min;
+        }
         case "percentTrue": {
             const booleans = values.filter((v): v is boolean => typeof v === "boolean");
             return booleans.length === 0
@@ -456,8 +500,9 @@ function resultFormatter(
         const formatter =
             locale || column.dateFormat
                 ? new Intl.DateTimeFormat(locale, {
-                      dateStyle: "medium",
-                      ...column.dateFormat,
+                      ...(hasStyleOrFields(column.dateFormat)
+                          ? column.dateFormat
+                          : { dateStyle: "medium", ...column.dateFormat }),
                       timeZone: "UTC",
                   })
                 : null;
@@ -478,14 +523,14 @@ function resultFormatter(
 function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Partial<TypedColumn> {
     const locale = column.locale ?? gridLocale;
     switch (column.type) {
-        case "text":
+        case "text": {
+            const collator = locale ? new Intl.Collator(locale) : null;
             return {
                 align: "start",
                 editor: "text",
-                ...(locale
-                    ? { compare: (a, b) => new Intl.Collator(locale).compare(String(a), String(b)) }
-                    : {}),
+                ...(collator ? { compare: (a, b) => collator.compare(String(a), String(b)) } : {}),
             };
+        }
         case "number": {
             const formatter =
                 locale || column.numberFormat
@@ -504,7 +549,8 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                     : {}),
             };
         }
-        case "link":
+        case "link": {
+            const collator = locale ? new Intl.Collator(locale) : null;
             return {
                 align: "start",
                 editor: "link",
@@ -516,13 +562,7 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                 compare: (a, b) => {
                     const x = linkLabel(a);
                     const y = linkLabel(b);
-                    return locale
-                        ? new Intl.Collator(locale).compare(x, y)
-                        : x < y
-                          ? -1
-                          : x > y
-                            ? 1
-                            : 0;
+                    return collator ? collator.compare(x, y) : x < y ? -1 : x > y ? 1 : 0;
                 },
                 exportValue: (row) =>
                     linkLabel(column.accessor ? column.accessor(row) : row[column.id]),
@@ -539,12 +579,14 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                         : href;
                 },
             };
+        }
         case "date": {
             const formatter =
                 locale || column.dateFormat
                     ? new Intl.DateTimeFormat(locale, {
-                          dateStyle: "medium",
-                          ...column.dateFormat,
+                          ...(hasStyleOrFields(column.dateFormat)
+                              ? column.dateFormat
+                              : { dateStyle: "medium", ...column.dateFormat }),
                           timeZone: "UTC",
                       })
                     : null;
@@ -577,8 +619,9 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
             const formatter =
                 locale || column.timeFormat
                     ? new Intl.DateTimeFormat(locale, {
-                          timeStyle: "short",
-                          ...column.timeFormat,
+                          ...(hasStyleOrFields(column.timeFormat)
+                              ? column.timeFormat
+                              : { timeStyle: "short", ...column.timeFormat }),
                           timeZone: "UTC",
                       })
                     : null;
@@ -600,8 +643,9 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
             const formatter =
                 locale || column.timeFormat
                     ? new Intl.DateTimeFormat(locale, {
-                          timeStyle: "short",
-                          ...column.timeFormat,
+                          ...(hasStyleOrFields(column.timeFormat)
+                              ? column.timeFormat
+                              : { timeStyle: "short", ...column.timeFormat }),
                           timeZone: "UTC",
                       })
                     : null;
@@ -613,7 +657,7 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                           new Date(`1970-01-01T${v.time.length === 5 ? `${v.time}:00` : v.time}Z`),
                       )
                     : v.time;
-                return `${time} ${zoneLabel(v.timeZone, locale, column.referenceDate)}`;
+                return `${time} ${zoneLabel(v.timeZone, locale, column.referenceDate, v.time)}`;
             };
             return {
                 align: "start",
@@ -682,6 +726,7 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
         case "select":
         case "radio": {
             const order = new Map((column.options ?? []).map((o, i) => [o.id, i]));
+            const collator = locale ? new Intl.Collator(locale) : null;
             return {
                 align: "start",
                 editor: column.type === "select" ? "select" : "radio",
@@ -692,17 +737,11 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                         ? (a, b) =>
                               (order.get(a as string) ?? Infinity) -
                               (order.get(b as string) ?? Infinity)
-                        : (a, b) =>
-                              locale
-                                  ? new Intl.Collator(locale).compare(
-                                        optionLabel(column, a),
-                                        optionLabel(column, b),
-                                    )
-                                  : optionLabel(column, a) < optionLabel(column, b)
-                                    ? -1
-                                    : optionLabel(column, a) > optionLabel(column, b)
-                                      ? 1
-                                      : 0,
+                        : (a, b) => {
+                              const x = optionLabel(column, a);
+                              const y = optionLabel(column, b);
+                              return collator ? collator.compare(x, y) : x < y ? -1 : x > y ? 1 : 0;
+                          },
                 exportValue: (row) => {
                     const id = column.accessor ? column.accessor(row) : row[column.id];
                     return column.exportAs === "id"

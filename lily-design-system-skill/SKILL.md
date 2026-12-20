@@ -1,15 +1,15 @@
 ---
 name: lily-design-system-skill
-description: Explains Lily Design System™ concepts, terminology, and usage patterns — the headless-versus-example layers, the 661-component catalog (473 core plus identifier add-ons), naming, composition, theming, helpers, and the supported frameworks. Use when someone asks what Lily is, which package to install, what a Lily term means, how to compose a pattern, or wants a working example in a framework. For working on the Lily monorepo itself, use lily-design-system-maintainer-skill.
+description: Explains Lily Design System™ concepts, terminology, and usage patterns — the headless-versus-example layers, the 674-component catalog (486 core plus 188 national identifier add-ons), naming, composition, theming, helpers, and the supported frameworks. Use when someone asks what Lily is, which package to install, what a Lily term means, how to compose a pattern, or wants a working example in a framework. For working on the Lily monorepo itself, use lily-design-system-maintainer-skill.
 license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ---
 
 # Lily Design System™ — concepts & usage
 
 Lily is a free, open-source, **headless** design system: a canonical catalog
-of 661 accessible components (`components.tsv`), implemented in eight frameworks in full
-(HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), plus Web Components (626 of 661) and Alpine.js
-snippets (all 661), that ship
+of 674 accessible components (`components.tsv`), implemented in eight frameworks in full
+(HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), plus Web Components (639 of 674) and Alpine.js
+snippets (all 674), that ship
 semantic HTML, ARIA, focus management, and keyboard behaviour — and **no
 CSS**. A paired set of **example** apps shows the same catalog fully styled
 (the current visual reference is NHS UK) so adopters can see it working
@@ -43,7 +43,7 @@ the headless layer.
 | **Slug**       | The kebab-case identifier for a component, also its CSS class hook (`.breadcrumb-nav`).                                                                                                                                                                                                                                              |
 | **Class hook** | The one stable CSS class every component's root element carries. Consumer CSS targets it; nothing else is a contract to rely on unless the component's docs name a sub-class.                                                                                                                                                        |
 | **Helper**     | A small opinionated package (`theme-picker`, `locale-picker`, `share-picker`, `date-time-picker`, `data-grid`, …) that owns one whole interaction — not just markup, but the popup, the keyboard behaviour, and (for the preference pickers) applying + persisting a preference. Helpers are a layer above plain catalog components. |
-| **Theme**      | A ready-to-use stylesheet (65 stylesheets under `themes/`) targeting the class hooks — NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, and general-purpose light/dark. The `theme-picker` helper swaps between them at runtime.                                                                         |
+| **Theme**      | A ready-to-use stylesheet (74 stylesheets under `themes/`) targeting the class hooks — NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, and general-purpose light/dark. The `theme-picker` helper swaps between them at runtime.                                                                         |
 | **Subproject** | One top-level directory of the monorepo: a headless library or example app for one framework (e.g. `@lilydesignsystem/react-headless`), or one helper package. All publish from the one monorepo.                                                                                                                                    |
 
 ## Naming conventions
@@ -65,10 +65,10 @@ several frameworks: [reference/composition-patterns.md](reference/composition-pa
 
 ## The catalog at a glance
 
-661 components, grouped by category and by purpose (show, collect, navigate, inform, structure, act) in
-`components-categories.tsv` and `components-purposes.tsv`; they include 164 national personal identifier components
-(input/view pairs). Each headless library ships the 473 core components and the identifiers as a separate
-`*-headless-identifiers` add-on package (the repo's own docs do not always add up to 661; trust `components.tsv`).
+674 components, grouped by category and by purpose (show, collect, navigate, inform, structure, act) in
+`components-categories.tsv` and `components-purposes.tsv`; they include 188 national personal identifier components
+(input/view pairs). Each headless library ships the 486 core components and the identifiers as a separate
+`*-headless-identifiers` add-on package.
 Full listing: `components.tsv` in the canonical repo, or browse it at
 <https://lilydesignsystem.com/components/>.
 
@@ -76,8 +76,8 @@ Full listing: `components.tsv` in the canonical repo, or browse it at
 
 Eight frameworks ship a headless library at full catalog scope, each with a styled example app (nine example
 apps in all, counting Alpine.js): HTML, Svelte 5, React 19, Vue 3, Angular, Blazor (.NET), Nunjucks and Solid. Two more catalogs:
-Web Components (native custom elements, 626 of 661; table sub-elements and interactive list items cannot be autonomous
-custom elements; no example app) and Alpine.js (all 661 as annotated snippets plus one plugin, with an example app).
+Web Components (native custom elements, 639 of 674; table sub-elements and interactive list items cannot be autonomous
+custom elements; no example app) and Alpine.js (all 674 as annotated snippets plus one plugin, with an example app).
 Slugs, props and ARIA/keyboard contracts are the same everywhere — pick whichever matches your stack. Packages are
 named like `@lilydesignsystem/react-headless` (npm) and `LilyDesignSystem.Blazor.Headless` (NuGet); check the package's
 `INSTALL.md` or `docs/faq/index.md` ("Which package do I install for my framework?") for current versions. Each framework also
@@ -89,7 +89,7 @@ advising on them.
 
 Above the headless catalog sit the **helper packages**, one top-level package each: icon-button pickers (theme, locale, text size,
 motion, share, search, link, menu, settings, time zone) plus the `date-time-picker` and `color-picker` form fields, `picker-bar`, the grid-like `data-grid`,
-`kanban-board`, `gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, and `locale-translations`, in each
+`kanban-board`, `gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, `record-editor` (Svelte, React, Vue, Solid, Angular, Web Components), and `locale-translations`, in each
 framework catalog (Alpine has the grid-like four and the two editors). The grid-like helpers take a large `labels` object and ship no English; the
 repository's `shared/label-packs/` holds that object ready-made for 64 locales (English reviewed, 63 machine drafts awaiting native-speaker
 review). Ask for `spec/label-packs/index.md` before writing labels by hand.
@@ -124,7 +124,7 @@ consumer supplies.
 
 - Try one component with no install: the FAQ at `docs/faq/index.md` (site: <https://lilydesignsystem.com/faq/>) has a one-file HTML example and install commands per framework.
 - Guided tour: <https://lilydesignsystem.com/getting-started/>. Per-component docs: `components/{slug}/index.md`. Specification: `spec/index.md`. Binding rules: `AGENTS/*.md`.
-- Task playbooks (installation, adding a component, theme authoring, Bootstrap migration) are the skills `lily-design-system-install`, `lily-design-system-add-component`, `lily-design-system-theme`, `lily-design-system-migrate-from-bootstrap`.
+- Task playbooks (installation, adding a component, theme authoring, Bootstrap migration, and composing a service journey) are the skills `lily-design-system-install`, `lily-design-system-add-component`, `lily-design-system-theme`, `lily-design-system-migrate-from-bootstrap`, and `lily-design-system-compose-journey`.
 - Accessibility target is WCAG 2.2 AAA; read `docs/accessibility-statement.md` for exactly what that does and does not claim.
 
 ## Troubleshooting

@@ -11,17 +11,11 @@ Enable GitHub Dependabot .github/dependabot.yml for scheduled update PRs.
   via `gh api -X PUT repos/LilyDesignSystem/lily-design-system/{vulnerability-alerts,automated-security-fixes}`.
   Verified: `GET .../vulnerability-alerts` returns 204 (enabled);
   `GET .../automated-security-fixes` returns `{"enabled":true,"paused":false}`.
-- **[.github/dependabot.yml](../../.github/dependabot.yml)**: 44 `updates`
-  entries — one `github-actions` entry for `.github/workflows/`, 27 `npm`
-  entries (one per pnpm-workspace root; each catalog's `pnpm-workspace.yaml`
-  lets one entry cover its nested helper packages, per
-  [helpers](../helpers/index.md); the helper-package entries instead list
-  their top-level helper packages under `directories:`, since 2026-10-10), and 16 `nuget` entries (one per `.csproj`
-  directory — NuGet has no workspace concept to consolidate them the way
-  pnpm does). Every entry runs weekly and groups all its updates into a
+- **[.github/dependabot.yml](../../.github/dependabot.yml)**: 56 `updates`
+  entries (checked 2026-12-20) — one `github-actions` entry for `.github/workflows/`, 36 `npm`
+  entries (including `lily-design-system-web-components-headless/recipes/solid`), and 19 `nuget` entries (including the 4 `.NET MAUI` `.csproj` directories added 2026-12-20). Every entry runs weekly and groups all its updates into a
   single PR (`groups: lily: patterns: ["*"]`), because one PR per outdated
-  package across the 44 entries would be dozens of PRs a week for a single
-  maintainer.
+  package would be dozens of PRs a week for a single maintainer.
 - **Scope note**: this covers the canonical monorepo, which since 2026-10-10
   is the only source repository (the per-subproject subtree mirrors were
   deleted). The docs site's own repository (`lilydesignsystem.github.io`,

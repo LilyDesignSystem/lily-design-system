@@ -233,6 +233,19 @@ describe("sortEntries", () => {
         // two missing values tie, and the sort is stable
         expect(ids(sortEntries(entries, [asc(col("v"))], { read })).slice(2)).toEqual(["a", "c"]);
     });
+    test("two missing primary values (null and undefined) fall through to the secondary sort key", () => {
+        const entries = [
+            entry("a", { g: null, v: 2 }),
+            entry("b", { g: undefined, v: 1 }),
+            entry("c", { g: 10, v: 9 }),
+        ];
+        expect(
+            ids(sortEntries(entries, [asc(col("g")), asc(col("v"))], { read, nulls: "last" })),
+        ).toEqual(["c", "b", "a"]);
+        expect(
+            ids(sortEntries(entries, [desc(col("g")), asc(col("v"))], { read, nulls: "first" })),
+        ).toEqual(["b", "a", "c"]);
+    });
     test("equal values fall through to the next key", () => {
         const entries = [
             entry("a", { g: 1, v: 2 }),

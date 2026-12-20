@@ -14,20 +14,20 @@ the canonical monorepo with `spec/index.md` as the living specification and
 
 ## Repository shape
 
-- **225 implementation subprojects** per `spec/index.md` §3 (re-check with `bin/list-implementations` and `bin/list-helper-packages <framework>`):
+- **275 `lily-design-system-*` subprojects** (re-check with `bin/list-implementations` and `bin/list-helper-packages <framework>`):
   8 full-catalog headless libraries (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), Web Components
-  at 626/661, Alpine.js at 661/661 as snippets, a `-headless-identifiers` add-on for each (the 164 national identifiers are
-  separate from the 473 core components), 9 example apps and about 196 helper packages (one top-level subproject
-  each), plus `kotlin`, `maui` and related subprojects. Packages publish from this monorepo; the per-subproject subtree mirrors were deleted
+  at 639/674, Alpine.js at 674/674 as snippets, a `-headless-identifiers` add-on for each (the 188 national identifiers are
+  separate from the 486 core components), 9 web + 2 native example apps and 202 helper packages (one top-level subproject
+  each), plus `swift`, `kotlin`, `maui`, 3 framework-neutral packages, and 36 Claude Skills. Packages publish from this monorepo; the per-subproject subtree mirrors were deleted
   2026-10-10 and only the docs site (`lilydesignsystem.github.io`) is still pushed to its own repository (`make publish-github-pages`).
   Directory names start with `lily-design-system-`, which is what `bin/list-implementations` and `bin/sync-special-files` scope on.
-- **Skills live at the repo root** as `lily-design-system-*-skill` directories (about 35; see `spec/agent-skills/index.md`), plus task playbooks
-  (`-install`, `-add-component`, `-theme`, `-migrate-from-bootstrap`). Each is a subproject, so `bin/sync-special-files` copies the 14 special
+- **Skills live at the repo root** as `lily-design-system-*-skill` directories (see `spec/agent-skills/index.md`), plus five task playbooks
+  (`-install`, `-add-component`, `-theme`, `-migrate-from-bootstrap`, `-compose-journey`; 36 total). Each is a subproject, so `bin/sync-special-files` copies the 14 special
   files into it; only its `SKILL.md` carries skill content.
-- **661 catalog entries** in `components.tsv` (one row per component, no header); one directory each under `components/{slug}/`.
+- **674 catalog entries** in `components.tsv` (one row per component, no header); one directory each under `components/{slug}/`.
 - **Root canon**: `components.tsv`, `components-categories.tsv`, `components-purposes.tsv`, `css-style-sheet-template.css`
   (one class hook per component), `AGENTS/*.md` (design-principle rules loaded into every subproject's `AGENTS.md`),
-  `themes/` (65 reference stylesheets, DTCG tokens under `themes/tokens/`), `shared/` (single source for modules ports copy), `spec/`
+  `themes/` (74 reference stylesheets, DTCG tokens under `themes/tokens/`), `shared/` (single source for modules ports copy), `spec/`
   (entered via `spec/index.md`), `docs/` (releasing, accessibility, FAQ, audits), `plan.md`, `tasks.md`, `GOVERNANCE.md`, `CHANGELOG.md`.
 
 ## Required files, and how to get them right the first time

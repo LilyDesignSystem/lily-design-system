@@ -5316,3 +5316,105 @@ other date-time-picker and calendar catalogs.
 
 Declined, with the reason in the lessons page: Cally as a dependency, English fallback words, a Monday default, `Date` objects
 in events.
+
+## Phase 98 — Codex code audit of 14 December 2026 (2026-12-20)
+
+From `docs/audits/codex/index.md` (audited at `2ec7b79907`, Node 26.15.0 on macOS; deleted from the tree after
+triaging here, kept in history as `git show 91880e7f9f:docs/audits/codex/index.md`). Priorities are ordered by
+impact on release integrity, form data safety, data correctness, keyboard access/i18n, and performance.
+
+- [ ] **P98-T1 (P0) Harden `bin/ci` receipt generation and verification beyond empty-`steps` checks.**
+      Advice: `check_receipt` now rejects empty `steps: []`, but `--full` should also invalidate any prior
+      `.ci/receipt.json` at startup, record both initial install results and overall exit status, compare
+      completed units against the expected unit set for that run, require matching clean `HEAD` at start and
+      finish, and replace the receipt atomically (`tmp` + `mv`). Verify: `bin/ci.test` covers failed install,
+      missing worker result, missing `consumer-smoke` result, failed step, and complete cached/uncached runs.
+- [ ] **P98-T2 (P0) Align `date-time-picker` form submission validity across Svelte and all eight ports.**
+      Advice: excluded/disabled, rejected, and unresolved drafts must never submit a stale committed value in
+      hidden form inputs (`new FormData(form)` or submit event). Wire native custom validity with the
+      consumer's error message, document blocking behavior when no message is supplied, and clear errors on
+      correction, Escape, reset, and dialog commit. Verify: real form tests cover `required`, invalid typed
+      dates (e.g. `2026-02-31`), `disabled` with zone enabled, optional fields, and submit while focused.
+- [ ] **P98-T3 (P0) Keep `date-time-picker` keyboard cursor separate from valid selection when all days are blocked.**
+      Advice: `nearestSelectable` returns its input after searching 366 days, letting `commit()` emit a vetoed
+      day. Clamp initial cursor to distant `min`/`max` boundaries and re-verify `!dayDisabled(pendingDate)` at
+      commit time (including after prop changes). Port to all nine catalogs. Verify: tests cover all days
+      disabled, `min` more than a year ahead, newly blocked selection, and time-only mode.
+- [ ] **P98-T4 (P1) Anchor `data-grid` Shift-selection by stable row ID instead of numeric index.**
+      Advice: sorting, filtering, or paging between clicks shifts numeric indices and exports the wrong
+      contiguous range. Store the anchor row ID, resolve its position in the current filtered order, and reset
+      when the anchor row disappears. Port across Svelte, React, and sibling catalogs. Verify: reversing sort
+      between click A and Shift-click C selects `C, B, A` (not `A, D, C`) and matches exported IDs.
+- [ ] **P98-T5 (P1) Guard `data-grid` undo/redo against read-only columns, replaced records, and concurrent edits.**
+      Advice: before emitting an undo/redo edit, verify the column is still editable, the record identity still
+      exists, and the current value matches the expected side of the history entry; provide an invalidation hook
+      for dataset replacement. Port across Svelte, React, and sibling catalogs. Verify: regression tests cover
+      removed rows, changed permissions, rejected edits, concurrent updates, and normal controlled updates.
+- [x] **P98-T6 (P1) Validate bare time-zone offsets and format DST `zoneLabel` at the resolved wall-time instant.**
+      (done 2026-12-20 in `shared/cell-types.ts` and synced via `bin/sync-shared-modules`: rejected bare offsets
+      with hours `> 23` or minutes `> 59`, and passed `v.time` to `zoneLabel` so `00:30` `Europe/London` on
+      `2026-03-29` formats as `00:30 GMT`, agreeing with `zonedUtcTime`.) Verify: `cd shared && pnpm exec vitest run cell-types.test.ts`.
+- [x] **P98-T7 (P1) Avoid injecting `dateStyle`/`timeStyle` alongside explicit `Intl.DateTimeFormat` fields.**
+      (done 2026-12-20 in `shared/cell-types.ts` and synced: added `hasStyleOrFields` shared across
+      `partialDateFormatter`, `resultFormatter`, and `typeDefaults` for `date`, `time`, and `time-zone`.)
+      Verify: `cd shared && pnpm exec vitest run cell-types.test.ts`.
+- [ ] **P98-T8 (P1) Fix `shared/critical-path.ts` backward-pass upper bound across long closures and validate lags.**
+      Advice: bound the search by the project's latest feasible finish rather than lag plus a fixed margin,
+      solve the monotone constraint over the actual calendar, validate `lag` as a finite integer before the
+      working-day loop, and compare against exhaustive search on small generated calendars (including negative
+      lags, long closures, and sparse working weeks). Verify: the 2026-01-05..2026-02-05 closure repro marks
+      task A movable (positive slack, non-critical).
+- [ ] **P98-T9 (P1) Preserve keyboard focus in `shared/overflow-navigation.ts` in both resize directions.**
+      Advice: when shrinking hides a focused link inside the closed `More` disclosure, move focus to `More` (or
+      open the disclosure and retain focus); when widening hides a focused `More`, focus the first restored
+      link. Leave focus outside the nav alone. Verify: Chromium, Firefox, and WebKit Playwright tests cover
+      both directions alongside the existing open-list test.
+- [ ] **P98-T10 (P1) Skip disabled, hidden, and inert controls in `shared/data-grid-cells.ts` `enterCell`.**
+      Advice: query only focusable enabled/visible/non-inert controls and verify `document.activeElement` moved
+      before returning `true` and marking the cell entered. Verify: cross-browser tests cover first control
+      disabled, all controls unavailable, hidden inputs, and Escape after entry.
+- [x] **P98-T11 (P1) Normalize stale `activeIndex` in `shared/listbox-machine.ts` when options shrink.**
+      (done 2026-12-20 in `shared/listbox-machine.ts` and synced to all six adapter libraries: normalized
+      `activeIndex` against `labels.length` so `Enter`/`Space` cannot activate a missing option, stale cursors
+      clear to `-1`, and typeahead never throws `findTypeaheadMatch` out of bounds.) Verify:
+      `cd shared && pnpm exec vitest run listbox-machine.test.ts`.
+- [ ] **P98-T12 (P1) Parse localized 12-hour `datetime` suffixes and guard IME composition in `date-time-picker`.**
+      Advice: splitting on only the final token drops `01:30` from `Mar 15, 2026 01:30 PM`, leaving `PM`. Parse
+      a complete date prefix and time suffix preserving spaces and localized day-period words; guard Enter with
+      `event.isComposing || event.keyCode === 229` across Svelte, React, Solid, Vue, Angular, HTML, and Web
+      Components. Verify: round-trip tests cover midnight, noon, non-Latin digits, ISO input, single edited
+      minute, and IME composition.
+- [x] **P98-T13 (P2) Prevent `aggregateValues("range")` call-stack overflow and reuse `Intl.Collator` per column.**
+      (done 2026-12-20 in `shared/cell-types.ts` and synced: replaced `Math.max(...numbers) - Math.min(...numbers)`
+      with a single-pass loop and hoisted `Intl.Collator` creation outside `compare` for `text`, `link`, and
+      `select` columns; also computed `rowText(i)` once per row in `shared/data-grid-pipeline.ts`
+      `filterEntries`.) Verify: `cd shared && pnpm exec vitest run cell-types.test.ts data-grid-pipeline.test.ts`.
+- [x] **P98-T14 (P2) Secondary sort ties on two missing values (`null` and `undefined`) fall through to next key.**
+      (already fixed in `shared/data-grid-pipeline.ts`; regression test added 2026-12-20 for ascending/descending
+      and `nulls: "first" | "last"`.) Verify: `cd shared && pnpm exec vitest run data-grid-pipeline.test.ts`.
+- [x] **P98-T15 (P2) Reject numeric overflow (`Infinity`) in `shared/amount-text.ts`.**
+      (done 2026-12-20 in `shared/amount-text.ts` and synced: checked `Number.isFinite` in `readAmount` and
+      no-locale `readCurrencyText`. Cross-language `quantityProblem` + `shared/vectors/form-parts.json` overflow
+      vectors remain open in P98-T16.) Verify: `cd shared && pnpm exec vitest run amount-text.test.ts`.
+- [ ] **P98-T16 (P2) Remaining P2 reliability, UX, and cross-language items from the Codex audit.**
+      Advice: (a) `CurrencyInput`: reformat committed values when `locale` or `currencyCode` changes while
+      preserving unfinished drafts in their original parsing context; (b) `shared/form-parts.ts` +
+      `shared/vectors/form-parts.json`: reject positive/negative overflow and verify Swift, Kotlin, and .NET
+      MAUI runners; (c) `DataGrid`: track view-persistence restore state per storage key and validate saved
+      fields; (d) `DateTimePicker`: document (or stage with the date) time-zone changes on Cancel/Escape and
+      update the stale `Dialog` `showModal()` rationale comment; (e) `shared/critical-path.ts`: replace queue
+      shifting and linear search with a queue cursor and indegree counts; (f) add collator-reuse sorting
+      benchmarks to `shared/benchmarks.bench.ts`. Verify: targeted regression tests plus benchmark output.
+- [x] **P98-T17 (hygiene) Exclude generated `coverage/` directories from Git, `bin/check-worldwide`, and `bin/check-crypto-inventory`.**
+      (done 2026-12-20: added `coverage/` and `**/coverage/` to `.gitignore`, `"coverage"` to `SKIP_DIRS` in
+      `bin/check-worldwide`, and `:!coverage` / `:!**/coverage` to `NOT_SCANNED` in `bin/check-crypto-inventory`;
+      `bin/generate-bootstrap-migration --check` and `AGENTS/examples.md` 674 count are already current.)
+      Verify: `bin/test --smoke` and `bin/check-crypto-inventory`.
+- [ ] **P98-T18 (deps) Review and land the 22 open Dependabot PRs (#572–#601).**
+      Advice: as of 2026-12-20 there are 0 open Dependabot security alerts, 9 green grouped PRs (#575, #576,
+      #579, #583, #587, #590, #591, #592, #593 — 9 total), and 13 PRs with a failing check (notably `@playwright/test`
+      1.66.0 triggering `bin/test` drift checks on #572/#580 and `alpine-headless` on #588; major bumps include
+      `@sveltejs/adapter-auto` 10 and `@sveltejs/package` 3). Apply in one coordinated batch with
+      `bin/generate-browser-support`, regenerate lockfiles, pass CI, then close superseded PRs. (Note:
+      `shared/label-packs/vi-001.json` was updated on 2026-12-20 via `bin/check-label-packs --write-plurals` for CLDR 49.0.)
+      Verify: `gh pr list -R LilyDesignSystem/lily-design-system --author app/dependabot --state open` is empty.
