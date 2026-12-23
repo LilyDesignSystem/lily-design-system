@@ -20,21 +20,21 @@
     "@lilydesignsystem/vue-theme-picker": "0.6.0",
     "@lilydesignsystem/vue-locale-translations": "0.7.0",
     "nuxt": "^4.7.1",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
-    "@storybook/vue3-vite": "^11.0.3",
-    "@testing-library/user-event": "^14.6.14",
+    "@playwright/test": "^1.66.1",
+    "@storybook/vue3-vite": "^11.0.7",
+    "@testing-library/user-event": "^14.6.15",
     "@testing-library/vue": "^8.1.0",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "jsdom": "^31.0.1",
-    "storybook": "^11.0.3",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^31.3.0",
+    "storybook": "^11.0.7",
     "typescript": "^5.9.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   },
   "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B",
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",
