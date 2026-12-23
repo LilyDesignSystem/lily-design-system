@@ -93,6 +93,23 @@ public class ControlTests
     }
 
     [Fact]
+    public void ALiveTagKeepsOneSpokenCopyAcrossBlankStates()
+    {
+        const string blank = "\u00A0\t\u3000";
+        var tag = new Tag { Text = "  新着  ", Label = blank, Live = true };
+        Assert.Equal("  新着  ", SemanticProperties.GetDescription(tag));
+        tag.Text = blank;
+        Assert.Equal(string.Empty, SemanticProperties.GetDescription(tag));
+        tag.Label = "Status";
+        Assert.Equal("Status", SemanticProperties.GetDescription(tag));
+        tag.Text = "Ready";
+        Assert.Equal("Status\nReady", SemanticProperties.GetDescription(tag));
+        tag.Live = false;
+        tag.Text = tag.Label = blank;
+        Assert.Equal(string.Empty, SemanticProperties.GetDescription(tag));
+    }
+
+    [Fact]
     public void ATagFollowsItsTextAndLiveSetting()
     {
         var tag = new Tag { Text = "High", Label = "Priority" };

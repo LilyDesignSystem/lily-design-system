@@ -69,12 +69,21 @@ public struct Tag: View {
             .accessibilityElement(children: .ignore)
             .accessibilityAddTraits(.isStaticText)
             .accessibilityLabel(Text(verbatim: LilySemantics.tagLabel(text: text, label: label, live: live)))
-            .accessibilityValue(Text(verbatim: live ? text : ""))
+            .accessibilityValue(Text(verbatim: spokenValue))
             .onChange(of: text, textChanged)
     }
 
+    var spokenValue: String {
+        // With no context the name already contains the visible text.
+        live && !label.allSatisfy(\.isWhitespace) && !text.allSatisfy(\.isWhitespace) ? text : ""
+    }
+
+    func announcement(for newText: String) -> AttributedString? {
+        guard live, !newText.allSatisfy(\.isWhitespace) else { return nil }
+        return LilySemantics.announcement(heading: label, message: newText, politeness: .polite)
+    }
+
     func textChanged(from _: String, to newText: String) {
-        guard live else { return }
-        LilySemantics.announce(LilySemantics.announcement(heading: label, message: newText, politeness: .polite))
+        LilySemantics.announce(announcement(for: newText))
     }
 }

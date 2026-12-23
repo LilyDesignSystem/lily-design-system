@@ -83,7 +83,7 @@ public static class LilySemantics
 
     /// <summary>A tag's spoken name: the text then the label, or, when live, the label then the text (its state).</summary>
     public static string TagLabel(string text, string label, bool live) =>
-        (live ? Spoken(label, text) : Spoken(text, label)) ?? text;
+        (live ? Spoken(label, text) : Spoken(text, label)) ?? string.Empty;
 }
 
 /// <summary>Where a row of a nest level stands against the open path.</summary>

@@ -40,7 +40,8 @@ public object LilySemantics {
     public fun badgeLabel(text: String, label: String?): String = if (label.isNullOrBlank()) text else label
 
     /** A tag's spoken name: the text then the label, or, when live, the label alone (its text is the state). */
-    public fun tagLabel(text: String, label: String, live: Boolean): String = if (live) label else spoken(text, label) ?: text
+    public fun tagLabel(text: String, label: String, live: Boolean): String =
+        if (live && label.isNotBlank()) label else spoken(text, label).orEmpty()
 
     /** The live region for a politeness, or `null` for [Politeness.Off]. */
     public fun liveRegion(politeness: Politeness): LiveRegionMode? = when (politeness) {

@@ -210,6 +210,19 @@ private struct CustomInsetStyle: InsetTextStyle {
     #expect(height(services(["services", "missing"])) == below)
 }
 
+@MainActor @Test func liveTagKeepsOneSpokenCopyAndSkipsBlankUpdates() {
+    let blank = "\t\u{00A0}\u{3000}"
+    let tag = Tag("  新着  ", label: blank, live: true)
+    #expect(LilySemantics.tagLabel(text: "  新着  ", label: blank, live: true) == "  新着  ")
+    #expect(tag.spokenValue.isEmpty)
+    #expect(tag.announcement(for: blank) == nil)
+    #expect(tag.announcement(for: "  新着  ") == LilySemantics.announcement(heading: nil, message: "  新着  ", politeness: .polite))
+    #expect(Tag(blank, label: "Status", live: true).spokenValue.isEmpty)
+    #expect(Tag("Ready", label: "Status", live: true).spokenValue == "Ready")
+    #expect(Tag("Ready", label: "Status").announcement(for: "Done") == nil)
+    #expect(LilySemantics.tagLabel(text: blank, label: blank, live: false).isEmpty)
+}
+
 @MainActor @Test func tagRendersStaticAndLiveInBothStyles() {
     #expect(render(Tag("High", label: "priority")))
     #expect(render(Tag("Running", label: "Job status", live: true).tagStyle(CustomTagStyle())))

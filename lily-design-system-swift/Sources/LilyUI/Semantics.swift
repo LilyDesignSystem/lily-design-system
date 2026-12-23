@@ -56,7 +56,8 @@ public enum LilySemantics {
 
     /// A tag's spoken name: the text then the label, or, when live, the label alone (its text is the value).
     public static func tagLabel(text: String, label: String, live: Bool) -> String {
-        live ? label : (spoken(text, label) ?? text)
+        if live && !label.allSatisfy(\.isWhitespace) { return label }
+        return spoken(text, label) ?? ""
     }
 
     /// The accessibility heading level for a Lily heading level.

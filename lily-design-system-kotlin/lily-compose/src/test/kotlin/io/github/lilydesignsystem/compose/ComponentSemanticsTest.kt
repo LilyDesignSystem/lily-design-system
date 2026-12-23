@@ -197,6 +197,27 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("新着").assert(hasNoLiveRegion)
     }
 
+    @Test fun liveTagSpeaksTheFallbackOnceAndDoesNotAnnounceBlankState() {
+        var label by mutableStateOf("\u00A0\t")
+        var text by mutableStateOf("  新着  ")
+        rule.setContent { Tag(text, label = label, live = true) }
+        rule.onNodeWithContentDescription("  新着  ")
+            .assert(hasLiveRegion(LiveRegionMode.Polite))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
+        rule.runOnIdle {
+            label = "Status"
+            text = "\u3000"
+        }
+        rule.onNodeWithContentDescription("Status")
+            .assert(hasNoLiveRegion)
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
+        rule.runOnIdle { text = "Ready" }
+        rule.onNodeWithContentDescription("Status")
+            .assert(hasLiveRegion(LiveRegionMode.Polite))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Ready"))
+        assertEquals("", LilySemantics.tagLabel(" ", "\t", false))
+    }
+
     @Test fun tagSpeaksTextThenLabelAndIsLiveOnlyWhenAsked() {
         rule.setContent {
             Tag("High", label = "priority")

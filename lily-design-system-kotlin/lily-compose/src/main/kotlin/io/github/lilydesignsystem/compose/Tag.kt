@@ -23,8 +23,8 @@ public fun Tag(text: String, label: String, modifier: Modifier = Modifier, live:
         style = LocalLilyTextStyles.current.small,
         modifier = modifier.clearAndSetSemantics {
             contentDescription = LilySemantics.tagLabel(text, label, live)
-            if (live) {
-                stateDescription = text
+            if (live && text.isNotBlank()) {
+                if (label.isNotBlank()) stateDescription = text
                 liveRegion = LiveRegionMode.Polite
             }
         }.then(LocalLilyDecoration.current.tag()),
