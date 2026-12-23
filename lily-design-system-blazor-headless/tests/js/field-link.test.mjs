@@ -64,6 +64,34 @@ test("accordion reset follows the native owner, preserves subsequent edits and r
     assert.equal(calls.length, 1);
 });
 
+test("an initially expanded accordion keeps an immediate edit after reset and reports the next reset once", async () => {
+    document.body.innerHTML =
+        '<form><input type="checkbox" checked><div role="region"></div></form>';
+    const form = document.forms[0];
+    const box = form.querySelector("input");
+    const calls = [];
+    const handle = attachAccordion(
+        box,
+        form.querySelector("div"),
+        { invokeMethodAsync: (name) => calls.push(name) },
+        true,
+    );
+    box.click();
+    box.defaultChecked = false;
+    handle.set(false);
+    assert.equal(box.checked, false);
+    form.reset();
+    box.click();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.equal(box.checked, false);
+    assert.deepEqual(calls, []);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.equal(box.checked, true);
+    assert.deepEqual(calls, ["OnFormReset"]);
+    handle.dispose();
+});
+
 test("Field puts its ids first on the control, keeps the consumer's, and takes back only its own", () => {
     document.body.innerHTML = `<div class="field"><label for="medicine">Medicine</label>
         <p id="medicine-desc">As on the label</p>

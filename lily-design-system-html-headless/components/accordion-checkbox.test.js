@@ -8,6 +8,29 @@ describe("AccordionCheckbox", function () {
         await browser.url("file://" + path.resolve(__dirname, "accordion-checkbox.html"));
     });
 
+    it("uses a checked native default for a toggle in the same task as reset", async function () {
+        const states = await browser.execute(async () => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.append(document.querySelector(".accordion-checkbox"));
+            const box = form.querySelector("input");
+            const panel = form.querySelector('[role="region"]');
+            const state = () => [box.checked, box.getAttribute("aria-expanded"), panel.hidden];
+            box.defaultChecked = true;
+            box.click();
+            form.reset();
+            box.click();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            const edited = state();
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            return [edited, state()];
+        });
+        expect(states).toEqual([
+            [false, "false", true],
+            [true, "true", false],
+        ]);
+    });
+
     it("keeps the open panel and its keyboard focus after a cancelled form reset", async function () {
         await browser.execute(() => {
             const form = document.body.appendChild(document.createElement("form"));

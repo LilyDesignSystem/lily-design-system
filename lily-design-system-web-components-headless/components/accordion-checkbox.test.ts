@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { AccordionCheckbox } from "./accordion-checkbox.js";
@@ -161,4 +162,42 @@ describe("AccordionCheckbox", () => {
         const secondId = second.querySelector("input")!.id;
         expect(firstId).not.toBe(secondId);
     });
+});
+
+test("Space opens the panel and only a successful reset returns keyboard focus", async () => {
+    render(
+        '<form><lily-accordion-checkbox label="More"><button type="button">Inside</button></lily-accordion-checkbox></form>',
+    );
+    const form = document.querySelector("form")!;
+    const box = form.querySelector("input")!;
+    const panel = form.querySelector<HTMLElement>('[role="region"]')!;
+    const child = panel.querySelector("button")!;
+    const changed = vi.fn();
+    form.addEventListener("lily-change", changed);
+    const user = userEvent.setup({ document });
+    box.focus();
+    await user.keyboard(" ");
+
+    expect(box.checked).toBe(true);
+    expect(box.getAttribute("aria-controls")).toBe(panel.id);
+    expect(box.getAttribute("aria-expanded")).toBe("true");
+    expect(panel.hidden).toBe(false);
+    await user.tab();
+    expect(document.activeElement).toBe(child);
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(document.activeElement).toBe(child);
+    expect(box.checked).toBe(true);
+    expect(panel.hidden).toBe(false);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(document.activeElement).toBe(box);
+    expect(box.checked).toBe(false);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+    expect(changed).toHaveBeenCalledOnce();
+    expect(changed.mock.calls[0][0].detail).toEqual({ checked: true });
 });

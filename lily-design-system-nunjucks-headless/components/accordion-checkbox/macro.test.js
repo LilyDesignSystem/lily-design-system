@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest";
 import { render } from "../../test/render.js";
 
@@ -190,4 +191,43 @@ describe("accordion-checkbox", () => {
         expect(html).not.toContain("<script");
         expect(html).not.toContain("style=");
     });
+});
+
+it("Space opens the panel and only a successful reset returns keyboard focus", async () => {
+    const { document } = render("accordion-checkbox", {
+        label: "More",
+        id: "show",
+        html: '<button type="button">Inside</button>',
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.append(document.querySelector(".accordion-checkbox"));
+    const stops = autoInit(document);
+    const box = form.querySelector("input");
+    const panel = form.querySelector('[role="region"]');
+    const child = panel.querySelector("button");
+    const user = userEvent.setup({ document });
+    box.focus();
+    await user.keyboard(" ");
+
+    expect(box.checked).toBe(true);
+    expect(box.getAttribute("aria-controls")).toBe(panel.id);
+    expect(box.getAttribute("aria-expanded")).toBe("true");
+    expect(panel.hidden).toBe(false);
+    await user.tab();
+    expect(document.activeElement).toBe(child);
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(document.activeElement).toBe(child);
+    expect(box.checked).toBe(true);
+    expect(panel.hidden).toBe(false);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(document.activeElement).toBe(box);
+    expect(box.checked).toBe(false);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+    stops.forEach((stop) => stop());
 });

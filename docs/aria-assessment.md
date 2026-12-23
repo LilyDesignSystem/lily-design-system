@@ -15,13 +15,13 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Band                              | Components | What it means                                                                      |
 | --------------------------------- | ---------- | ---------------------------------------------------------------------------------- |
 | 1. axe failure                    | 0          | Listed in `e2e/axe-sweep.allow.json`: a WCAG A or AA rule fails on its Nunjucks page |
-| 2. Key evidence incomplete        | 97         | Its contract names keys, and fewer than eight libraries have a test that sends one |
+| 2. Key evidence incomplete        | 96         | Its contract names keys, and fewer than eight libraries have a test that sends one |
 | 3. ARIA evidence incomplete       | 331        | Its contract names ARIA, and fewer than eight libraries assert it                  |
-| 4. Automated evidence complete    | 246        | Nothing above. This is a floor, not a pass                                         |
+| 4. Automated evidence complete    | 247        | Nothing above. This is a floor, not a pass                                         |
 
 | Measure                                                   | Result     |
 | --------------------------------------------------------- | ---------- |
-| Key contracts with a key test in all eight libraries      | 83 of 180  |
+| Key contracts with a key test in all eight libraries      | 84 of 180  |
 | Custom-key widgets (arrows, Home, End, Escape), all eight | 72 of 108  |
 | Custom-key cells (widget by library): tested              | 456        |
 | Custom-key cells: the browser's, or another part's        | 398        |

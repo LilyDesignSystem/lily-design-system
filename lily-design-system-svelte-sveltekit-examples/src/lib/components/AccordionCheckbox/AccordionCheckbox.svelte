@@ -57,7 +57,7 @@
     //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
     //   - MDN aria-controls: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls
 
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack, type Snippet } from "svelte";
@@ -91,6 +91,9 @@
         ),
     );
 
+    // A reset callback can follow another click. Read the live checkbox
+    // so that a newer edit wins over the original default. During hydration,
+    // Svelte supplies the live value before bind:this sets the reference.
     let checkbox: HTMLInputElement;
     let panel: HTMLDivElement;
 
@@ -122,9 +125,9 @@
         id={checkboxId}
         aria-controls={panelId}
         aria-expanded={checked}
-        bind:checked
+        bind:checked={() => checked, (next) => (checked = checkbox?.checked ?? next)}
         defaultChecked={initialChecked}
-        use:syncIsolatedReset={(input) => (checked = input.checked)}
+        {@attach inputReset(null, (input) => (checked = input.checked))}
     />
     <label
         class="accordion-checkbox-label"

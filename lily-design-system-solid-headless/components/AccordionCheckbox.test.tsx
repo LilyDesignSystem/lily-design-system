@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { fireEvent, render } from "./test-utils";
 import { act } from "./test-act";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
@@ -185,4 +186,38 @@ describe("AccordionCheckbox", () => {
         expect(input.id).toBe("custom-checkbox");
         expect(panel.id).toBe("custom-panel");
     });
+});
+
+test("the first toggle after reset starts at the checked default", async () => {
+    const [checked, setChecked] = createSignal(true);
+    const { container } = render(() => (
+        <form>
+            <Subject
+                label="Show"
+                checked={checked()}
+                onChange={setChecked}
+            >
+                Body
+            </Subject>
+        </form>
+    ));
+    const box = container.querySelector("input")!;
+    const form = box.form!;
+    const panel = container.querySelector<HTMLElement>('[role="region"]')!;
+    fireEvent.click(box);
+    expect(box.checked).toBe(false);
+    await act(async () => {
+        form.reset();
+        fireEvent.click(box);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    });
+    expect(box.checked).toBe(false);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+    await act(async () => {
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    });
+    expect(box.checked).toBe(true);
+    expect(panel.hidden).toBe(false);
 });

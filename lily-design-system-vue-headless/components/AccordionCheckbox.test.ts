@@ -159,3 +159,27 @@ describe("AccordionCheckbox", () => {
         expect(panel.id).toBe("custom-panel");
     });
 });
+
+test("the first toggle after reset starts at the checked default", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    render(Subject, {
+        container: form,
+        props: { label: "Show", checked: true },
+        slots: { default: "Body" },
+    });
+    const box = form.querySelector("input")!;
+    const panel = form.querySelector<HTMLElement>('[role="region"]')!;
+    await userEvent.setup().click(box);
+    expect(box.checked).toBe(false);
+    form.reset();
+    box.click();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(box.checked).toBe(false);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(box.checked).toBe(true);
+    expect(panel.hidden).toBe(false);
+    form.remove();
+});

@@ -2,6 +2,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    afterNextRender,
     afterRenderEffect,
     ElementRef,
     input,
@@ -77,6 +78,11 @@ export class AccordionCheckbox implements OnInit {
 
     constructor() {
         restoreOnFormReset(this.checked);
+        // Native reset runs before the deferred model update. A click in that
+        // interval must toggle from the original value, even when initially open.
+        afterNextRender(() => {
+            this.field()!.nativeElement.defaultChecked = this.checked();
+        });
         afterRenderEffect(() => {
             const body = this.panel()?.nativeElement;
             if (

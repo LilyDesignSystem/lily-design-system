@@ -1,9 +1,10 @@
 // Svelte can report a field's value while the component is still mounting, before the element is bound:
 // a range input always has a value, and a reader can type into server-rendered HTML before the script arrives.
 import { render } from "@testing-library/svelte";
-import { hydrate, unmount, type Component } from "svelte";
+import { hydrate, tick, unmount, type Component } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
 
+import AccordionCheckbox from "../AccordionCheckbox/AccordionCheckbox.svelte";
 import AngleSliderRangeInput from "../AngleSliderRangeInput/AngleSliderRangeInput.svelte";
 import Autosuggest from "../Autosuggest/Autosuggest.svelte";
 import Combobox from "../Combobox/Combobox.svelte";
@@ -63,4 +64,27 @@ test.each([
     expect(bound.value).toBe("asp");
     void unmount(app);
     warn.mockRestore();
+});
+
+test("AccordionCheckbox preserves a toggle made before hydration and keeps the original reset default", async () => {
+    const target = document.body.appendChild(document.createElement("form"));
+    target.innerHTML = `<!--[--><!--$s1--><div class="accordion-checkbox"><input type="checkbox" class="accordion-checkbox-input" id="accordion-checkbox-s1-checkbox" aria-controls="accordion-checkbox-s1-panel" aria-expanded="false"/> <label class="accordion-checkbox-label" for="accordion-checkbox-s1-checkbox">Show</label> <div class="accordion-checkbox-panel" id="accordion-checkbox-s1-panel" role="region" aria-labelledby="accordion-checkbox-s1-checkbox" hidden=""><!----></div></div><!--]-->`;
+    const input = target.querySelector("input")!;
+    input.click();
+    const app = hydrate(AccordionCheckbox as unknown as Component, {
+        target,
+        props: { label: "Show" },
+    });
+    try {
+        await tick();
+        expect(target.querySelector("input")).toBe(input);
+        expect(input.checked).toBe(true);
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+        target.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(input.checked).toBe(false);
+        expect(input.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+        await unmount(app);
+    }
 });

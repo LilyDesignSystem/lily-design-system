@@ -52,7 +52,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
-import { computed, ref, useAttrs, useId, watch } from "vue";
+import { computed, onMounted, ref, useAttrs, useId, watch } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -74,6 +74,10 @@ const checked = defineModel<boolean>("checked", { default: false });
 const field = ref<HTMLInputElement | null>(null);
 const panel = ref<HTMLElement | null>(null);
 useFormReset(checked, field);
+// Give the browser the same starting point as the deferred model reset.
+onMounted(() => {
+    field.value!.defaultChecked = checked.value;
+});
 watch(checked, (open) => {
     const body = panel.value;
     if (!open && body?.contains((body.getRootNode() as Document | ShadowRoot).activeElement))

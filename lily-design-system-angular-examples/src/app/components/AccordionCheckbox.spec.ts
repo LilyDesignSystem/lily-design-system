@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
@@ -112,13 +113,72 @@ describe("AccordionCheckbox", () => {
 });
 
 describe("AccordionCheckbox in a host", () => {
-    function hosted() {
+    function hosted(checked = false) {
         const fixture = TestBed.createComponent(Host);
+        fixture.componentInstance.on.set(checked);
         document.body.appendChild(fixture.nativeElement);
         fixture.detectChanges();
         const el = fixture.nativeElement as HTMLElement;
         return { fixture, el, box: el.querySelector<HTMLInputElement>("input")! };
     }
+
+    test("the first toggle after reset starts at the checked default", async () => {
+        const { fixture, box } = hosted(true);
+        try {
+            await fixture.whenStable();
+            box.click();
+            fixture.detectChanges();
+            expect(box.checked).toBe(false);
+            box.form!.reset();
+            box.click();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            fixture.detectChanges();
+            expect(box.checked).toBe(false);
+            expect(fixture.componentInstance.on()).toBe(false);
+            expect(box.getAttribute("aria-expanded")).toBe("false");
+            box.form!.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            fixture.detectChanges();
+            expect(box.checked).toBe(true);
+            expect(fixture.componentInstance.on()).toBe(true);
+        } finally {
+            fixture.nativeElement.remove();
+        }
+    });
+
+    test("Space opens the panel and only a successful reset returns keyboard focus", async () => {
+        const { fixture, el, box } = hosted();
+        await fixture.whenStable();
+        const form = el.querySelector("form")!;
+        const panel = form.querySelector<HTMLElement>('[role="region"]')!;
+        const child = panel.appendChild(document.createElement("button"));
+        const user = userEvent.setup({ document });
+        box.focus();
+        await user.keyboard(" ");
+        fixture.detectChanges();
+        expect(box.checked).toBe(true);
+        expect(box.getAttribute("aria-controls")).toBe(panel.id);
+        expect(box.getAttribute("aria-expanded")).toBe("true");
+        expect(panel.hidden).toBe(false);
+        await user.tab();
+        expect(document.activeElement).toBe(child);
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(document.activeElement).toBe(child);
+        expect(box.checked).toBe(true);
+        expect(panel.hidden).toBe(false);
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(document.activeElement).toBe(box);
+        expect(box.checked).toBe(false);
+        expect(box.getAttribute("aria-expanded")).toBe("false");
+        expect(panel.hidden).toBe(true);
+        expect(fixture.componentInstance.on()).toBe(false);
+        fixture.nativeElement.remove();
+    });
 
     test("[(checked)] is two-way", () => {
         const { fixture, box } = hosted();
