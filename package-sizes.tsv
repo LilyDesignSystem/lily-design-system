@@ -13,7 +13,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-date-time-picker	71436	300689
 @lilydesignsystem/angular-filter	48736	201110
 @lilydesignsystem/angular-gantt-chart	114015	459428
-@lilydesignsystem/angular-headless	590170	4593272
+@lilydesignsystem/angular-headless	669224	5300564
 @lilydesignsystem/angular-headless-identifiers	84199	1693877
 @lilydesignsystem/angular-kanban-board	115841	492266
 @lilydesignsystem/angular-link-picker	13497	53345
@@ -37,7 +37,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-date-time-picker	33974	127264
 @lilydesignsystem/html-filter	21779	78893
 @lilydesignsystem/html-gantt-chart	51104	183493
-@lilydesignsystem/html-headless	374486	1537961
+@lilydesignsystem/html-headless	465262	1889013
 @lilydesignsystem/html-headless-identifiers	28207	170264
 @lilydesignsystem/html-kanban-board	48341	181906
 @lilydesignsystem/html-link-picker	8633	27387
@@ -61,7 +61,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/nunjucks-date-time-picker	28413	109563
 @lilydesignsystem/nunjucks-filter	21435	77044
 @lilydesignsystem/nunjucks-gantt-chart	47349	173723
-@lilydesignsystem/nunjucks-headless	312564	1469109
+@lilydesignsystem/nunjucks-headless	348564	1602321
 @lilydesignsystem/nunjucks-headless-identifiers	46825	392620
 @lilydesignsystem/nunjucks-kanban-board	41733	164624
 @lilydesignsystem/nunjucks-link-picker	8621	25745
@@ -86,7 +86,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-date-time-picker	26337	98319
 @lilydesignsystem/react-filter	19986	73916
 @lilydesignsystem/react-gantt-chart	44256	168531
-@lilydesignsystem/react-headless	176060	938404
+@lilydesignsystem/react-headless	196708	1020548
 @lilydesignsystem/react-headless-identifiers	32017	305278
 @lilydesignsystem/react-kanban-board	39636	156220
 @lilydesignsystem/react-link-picker	7641	22970
@@ -134,7 +134,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-date-time-picker	41009	141301
 @lilydesignsystem/svelte-filter	27618	101242
 @lilydesignsystem/svelte-gantt-chart	66435	237331
-@lilydesignsystem/svelte-headless	462576	2215034
+@lilydesignsystem/svelte-headless	544751	2495074
 @lilydesignsystem/svelte-headless-identifiers	71093	592222
 @lilydesignsystem/svelte-kanban-board	61268	233977
 @lilydesignsystem/svelte-link-picker	8446	26284
@@ -159,7 +159,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-date-time-picker	25764	80959
 @lilydesignsystem/vue-filter	20452	67119
 @lilydesignsystem/vue-gantt-chart	45400	149067
-@lilydesignsystem/vue-headless	180286	1031285
+@lilydesignsystem/vue-headless	199367	1087732
 @lilydesignsystem/vue-headless-identifiers	34868	325651
 @lilydesignsystem/vue-kanban-board	40643	135375
 @lilydesignsystem/vue-link-picker	7684	20069
