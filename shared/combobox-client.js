@@ -429,33 +429,53 @@ export function initCombobox(root, hook = "combobox") {
         text: previous?.input === input ? previous.initial.text : input.value,
         selected: previous && previous.field === field ? previous.initial.selected : field?.value,
     };
+    // The browser resets the text input itself. Only an open list or a
+    // changed selection needs help. A hidden input can change form owners
+    // between choosing and resetting, so follow it until restored.
+    let stop;
+    function trackReset() {
+        const changed = field && (field.value !== initial.selected || input.value !== initial.text);
+        if (isOpen(input) || changed) {
+            stop ??= afterFieldReset(field ?? input, restore, input);
+        } else {
+            stop?.();
+            stop = undefined;
+        }
+    }
     const clear = () => {
         if (field) field.value = "";
     };
     const binding = attach(input, list, {
         setOpen(open) {
             showList(list, open);
+            trackReset();
             if (!open) root.dispatchEvent(new CustomEvent(`${hook}-close`, { bubbles: true }));
         },
         choose(value) {
             stop?.takeReset();
             input.value = value;
             if (field) field.value = value;
+            trackReset();
             root.dispatchEvent(
                 new CustomEvent(`${hook}-select`, { bubbles: true, detail: { value } }),
             );
         },
     });
     input.addEventListener("input", clear);
-    const restore = () => {
+    function restore() {
         input.value = initial.text;
         if (field) field.value = initial.selected;
         binding.sync(false);
         showList(list, false);
-    };
-    const stop = afterFieldReset(field ?? input, restore, input);
+        trackReset();
+    }
     const handle = {
         ...binding,
+        sync(open) {
+            if (handles.get(root)?.handle !== handle) return;
+            binding.sync(open);
+            trackReset();
+        },
         dispose() {
             if (handles.get(root)?.handle !== handle) return;
             handles.delete(root);
@@ -465,6 +485,7 @@ export function initCombobox(root, hook = "combobox") {
         },
     };
     handles.set(root, { input, list, field, form, initial, handle });
+    trackReset();
     return handle;
 }
 
