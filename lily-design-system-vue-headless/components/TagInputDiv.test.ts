@@ -15,6 +15,22 @@ describe("TagInputDiv", () => {
         expect(root.classList.contains("extra")).toBe(true);
     });
 
+    test("the group and field share the caller's visible label", () => {
+        const label = document.createElement("span");
+        label.id = "tag-heading";
+        label.textContent = "Étiquettes";
+        document.body.append(label);
+        try {
+            render(Subject, { attrs: { "aria-labelledby": label.id } });
+            const group = screen.getByRole("group", { name: label.textContent });
+            expect(group.getAttribute("aria-labelledby")).toBe(label.id);
+            expect(field(label.textContent).getAttribute("aria-labelledby")).toBe(label.id);
+            expect(field(label.textContent).hasAttribute("aria-label")).toBe(false);
+        } finally {
+            label.remove();
+        }
+    });
+
     test("holds a named text field", () => {
         render(Subject, { props: { label: "New tag" } });
         expect(field("New tag").type).toBe("text");
@@ -111,4 +127,34 @@ describe("TagInputDiv add event", () => {
         await fireEvent.keyDown(field("Add tag"), { key: "Enter" });
         expect(emitted()["update:modelValue"]).toEqual([[""]]);
     });
+});
+
+test("cancelled, composing and non-editable actions leave the draft and parser alone", () => {
+    const parse = vi.fn((text: string) => text.split(","));
+    const add = vi.fn();
+    render(Subject, { props: { label: "Tags", modelValue: "draft", parse, onadd: add } });
+    const input = field("Tags");
+    const enterKey = (extra: KeyboardEventInit = {}) =>
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...extra });
+    const cancelled = enterKey();
+    cancelled.preventDefault();
+    input.dispatchEvent(cancelled);
+    expect(input.dispatchEvent(enterKey({ keyCode: 229 }))).toBe(true);
+    input.readOnly = true;
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    input.readOnly = false;
+    const group = document.createElement("fieldset");
+    group.disabled = true;
+    input.before(group);
+    group.append(input);
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    const pasteEvent = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(pasteEvent, "clipboardData", { value: { getData: () => "a,b" } });
+    expect(input.dispatchEvent(pasteEvent)).toBe(true);
+    expect(input.value).toBe("draft");
+    expect(parse).not.toHaveBeenCalled();
+    expect(add).not.toHaveBeenCalled();
+    group.disabled = false;
+    expect(input.dispatchEvent(enterKey())).toBe(false);
+    expect(add).toHaveBeenCalledOnce();
 });

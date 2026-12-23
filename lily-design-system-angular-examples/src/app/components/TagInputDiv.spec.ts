@@ -117,3 +117,32 @@ describe("TagInputDiv", () => {
         expect(fixture.componentInstance.value()).toBe("");
     });
 });
+
+test("cancelled, composing and non-editable actions leave the draft and parser alone", () => {
+    const parse = vi.fn((text: string) => text.split(","));
+    const add = vi.fn();
+    const { field: input } = make({ value: "draft", parse, canAdd: add });
+    const enterKey = (extra: KeyboardEventInit = {}) =>
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...extra });
+    const cancelled = enterKey();
+    cancelled.preventDefault();
+    input.dispatchEvent(cancelled);
+    expect(input.dispatchEvent(enterKey({ keyCode: 229 }))).toBe(true);
+    input.readOnly = true;
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    input.readOnly = false;
+    const group = document.createElement("fieldset");
+    group.disabled = true;
+    input.before(group);
+    group.append(input);
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    const pasteEvent = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(pasteEvent, "clipboardData", { value: { getData: () => "a,b" } });
+    expect(input.dispatchEvent(pasteEvent)).toBe(true);
+    expect(input.value).toBe("draft");
+    expect(parse).not.toHaveBeenCalled();
+    expect(add).not.toHaveBeenCalled();
+    group.disabled = false;
+    expect(input.dispatchEvent(enterKey())).toBe(false);
+    expect(add).toHaveBeenCalledOnce();
+});

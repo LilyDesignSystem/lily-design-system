@@ -49,7 +49,7 @@
 
 import React, { useLayoutEffect, useRef } from "react";
 import { warnMissingName } from "./dev-warning";
-import { offerTags, tagsIn } from "./tag-entry";
+import { isTagEnter, offerTags, tagsIn } from "./tag-entry";
 
 export interface TagInputDivProps {
     className?: string;
@@ -109,19 +109,14 @@ export default function TagInputDiv({
     const caret = useRef<{ value: string; position: number } | null>(null);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-        if (
-            event.key !== "Enter" ||
-            event.nativeEvent.isComposing ||
-            event.nativeEvent.keyCode === 229 ||
-            event.defaultPrevented
-        )
-            return;
-        if (event.currentTarget.readOnly || event.currentTarget.matches(":disabled")) return;
+        const input = event.currentTarget;
+        if (!isTagEnter(event.nativeEvent, input)) return;
+        const draft = input.value;
         const tags = tagsIn(value, parse);
         if (tags.length === 0) return;
         event.preventDefault();
         const rest = offerTags(value, tags, onAdd);
-        if (rest !== value) onChange?.(rest);
+        if (input.value === draft && rest !== value) onChange?.(rest);
     }
 
     function handlePaste(event: React.ClipboardEvent<HTMLInputElement>) {
@@ -133,10 +128,18 @@ export default function TagInputDiv({
         const tags = tagsIn(text, parse);
         if (tags.length < 2) return;
         event.preventDefault();
+        const draft = input.value;
         const start = input.selectionStart!;
         const end = input.selectionEnd!;
         const rest = offerTags(text, tags, onAdd);
-        if (!rest || !onChange) return;
+        if (
+            !rest ||
+            !onChange ||
+            input.value !== draft ||
+            input.readOnly ||
+            input.matches(":disabled")
+        )
+            return;
         const next = value.slice(0, start) + rest + value.slice(end);
         const position = start + rest.length;
         // Replacing a selection with identical text won't trigger a React update.

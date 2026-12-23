@@ -78,3 +78,24 @@ describe("TagInputDiv parse", () => {
         expect([field.selectionStart, field.selectionEnd]).toEqual([2, 2]);
     });
 });
+
+test("a rejected paste cannot replace a draft updated synchronously by the consumer", () => {
+    const onChange = vi.fn();
+    render(
+        <TagInputDiv
+            label="Tags"
+            value="xyz"
+            onChange={onChange}
+            parse={commas}
+            onAdd={(tag) => {
+                input.value = "next";
+                return tag !== "b";
+            }}
+        />,
+    );
+    const input = document.querySelector("input")!;
+    input.setSelectionRange(1, 2);
+    fireEvent.paste(input, { clipboardData: { getData: () => "a,b" } });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input.value).toBe("next");
+});

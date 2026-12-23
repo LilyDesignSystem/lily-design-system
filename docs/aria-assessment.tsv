@@ -440,7 +440,7 @@ table-td	automated evidence complete	no	no	no	no	1	0	no	-
 table-th	automated evidence complete	no	no	no	no	7	0	no	-
 tag	automated evidence complete	no	no	no	yes	1	8	yes	-
 tag-group	ARIA evidence incomplete	no	no	no	yes	8	4	no	-
-tag-input-div	key evidence incomplete	no	yes	no	yes	7	7	no	-
+tag-input-div	automated evidence complete	no	yes	no	yes	8	8	no	-
 task-bar	automated evidence complete	no	yes	yes	yes	8	8	no	-
 task-bar-button	key evidence incomplete	no	yes	no	yes	1	2	no	-
 task-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-

@@ -1,5 +1,6 @@
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.AspNetCore.Components;
 using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
@@ -94,6 +95,74 @@ public class TagInputDivTests : TestContext
         Assert.Null(added);
         Assert.Null(value);
         Assert.Equal("too long", cut.Find("input").GetAttribute("value"));
+    }
+
+    [Fact]
+    public async Task Disabled_or_obsolete_interop_calls_preserve_the_draft()
+    {
+        var module = JSInterop.SetupModule(TagInputDiv.ModulePath);
+        var handle = module.SetupModule("attach", _ => true);
+        handle.Mode = JSRuntimeMode.Loose;
+        var added = new List<string>();
+        var cut = Make(p => p.Add(x => x.Value, "draft")
+            .Add(x => x.Disabled, true)
+            .Add(x => x.Parse, text => text.Split(','))
+            .Add(x => x.OnAdd, (string tag) => added.Add(tag)));
+        Assert.False(await cut.InvokeAsync(() => cut.Instance.OnTagAdd("one")));
+        Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b")));
+        Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a,b")));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false).Add(x => x.Parse, null));
+        Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b")));
+        Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a,b")));
+        Assert.False(Assert.IsType<bool>(Assert.Single(handle.Invocations, i => i.Identifier == "set").Arguments[0]));
+        Assert.Equal("draft", cut.Instance.Value);
+        Assert.Empty(added);
+    }
+
+    [Fact]
+    public async Task A_slow_tag_callback_does_not_replace_a_newer_edit()
+    {
+        var started = new TaskCompletionSource();
+        var done = new TaskCompletionSource();
+        var cut = Make(p => p.Add(x => x.Value, "a,b")
+            .Add(x => x.Parse, text => text.Split(','))
+            .Add(x => x.OnAdd, EventCallback.Factory.Create<string>(this, (string _) =>
+            {
+                started.TrySetResult();
+                return done.Task;
+            })));
+        var adding = cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b"));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        cut.Find("input").Input("next");
+        done.SetResult();
+        await adding;
+        Assert.Equal("next", cut.Instance.Value);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Disabling_during_a_callback_stops_the_remaining_tags(bool paste)
+    {
+        var added = new List<string>();
+        var started = new TaskCompletionSource();
+        var done = new TaskCompletionSource();
+        async Task OnAdd(string tag)
+        {
+            added.Add(tag);
+            started.TrySetResult();
+            await done.Task;
+        }
+        var cut = Make(p => p.Add(x => x.Value, "a,b")
+            .Add(x => x.Parse, text => text.Split(','))
+            .Add(x => x.OnAdd, EventCallback.Factory.Create<string>(this, OnAdd)));
+        var adding = cut.InvokeAsync(() => paste ? cut.Instance.OnTagsPaste("a,b") : cut.Instance.OnTagsAdd("a,b"));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        done.SetResult();
+        await adding;
+        Assert.Equal(["a"], added);
+        Assert.Equal("a,b", cut.Instance.Value);
     }
 
     // P85-T9: Parse, as offerTags in shared/tag-entry.ts.

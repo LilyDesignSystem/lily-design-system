@@ -51,7 +51,7 @@
 import { ref, useAttrs, type InputHTMLAttributes } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
-import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 const props = withDefaults(
     defineProps<{
@@ -113,11 +113,16 @@ function add(tag: string): boolean {
 }
 
 function onkeydown(event: KeyboardEvent) {
-    if (event.key !== "Enter" || event.isComposing) return;
-    const tags = tagsIn(modelValue.value, props.parse);
+    const input = event.currentTarget as HTMLInputElement;
+    if (!isTagEnter(event, input)) return;
+    const draft = input.value;
+    const text = modelValue.value;
+    const tags = tagsIn(text, props.parse);
     if (tags.length === 0) return;
     event.preventDefault();
-    modelValue.value = offerTags(modelValue.value, tags, add);
+    const rest = offerTags(text, tags, add);
+    if (input.value !== draft || modelValue.value !== text) return;
+    modelValue.value = rest;
 }
 
 function onpaste(event: ClipboardEvent) {

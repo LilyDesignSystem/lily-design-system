@@ -1,6 +1,22 @@
 // Adding tags from typed or pasted text, for tag-input-div in every catalog (tasks.md P85-T9, P96-T64): which tags some
 // text holds, and what stays in the field when the consumer rejects one of them.
 
+function editable(field: HTMLInputElement): boolean {
+    // A disabled fieldset can disable the input while its own disabled property is false.
+    return !field.readOnly && !field.matches(":disabled");
+}
+
+/** Enter can still confirm composition when an IME has already cleared isComposing. */
+export function isTagEnter(event: KeyboardEvent, field: HTMLInputElement): boolean {
+    return (
+        event.key === "Enter" &&
+        !event.defaultPrevented &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        editable(field)
+    );
+}
+
 /** The tags in some text: each item the consumer's parse returns, trimmed, blanks dropped; without parse, the text. */
 export function tagsIn(text: string, parse?: (text: string) => string[]): string[] {
     return (parse ? parse(text) : [text]).map((tag) => tag.trim()).filter(Boolean);
@@ -8,7 +24,7 @@ export function tagsIn(text: string, parse?: (text: string) => string[]): string
 
 /**
  * A paste into `field` with parse: two tags or more are offered to `add` in place of the text, and any refused text goes
- * where the paste would have, with the caret after it. True when it did so, and the field's value may have changed; a
+ * where the paste would have, with the caret after it. True when the caller should sync the field back to its model; a
  * paste of one tag, or with no parse, stays the browser's.
  */
 export function pasteTags(
@@ -17,7 +33,8 @@ export function pasteTags(
     parse: ((text: string) => string[]) | undefined,
     add: ((tag: string) => void | boolean) | undefined,
 ): boolean {
-    if (!parse || event.defaultPrevented || field.readOnly || field.disabled) return false;
+    if (!parse || event.defaultPrevented || !editable(field)) return false;
+    const draft = field.value;
     const text = event.clipboardData?.getData("text/plain") ?? "";
     const tags = tagsIn(text, parse);
     if (tags.length < 2) return false;
@@ -26,6 +43,8 @@ export function pasteTags(
     const start = field.selectionStart!;
     const end = field.selectionEnd!;
     const rest = offerTags(text, tags, add);
+    // An add listener may start a different draft or reset the form.
+    if (field.value !== draft || !editable(field)) return false;
     if (rest) field.setRangeText(rest, start, end, "end");
     return true;
 }

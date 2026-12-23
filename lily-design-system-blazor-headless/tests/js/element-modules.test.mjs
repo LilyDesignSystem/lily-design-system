@@ -113,13 +113,15 @@ test("TagInputDiv with Parse: a paste whose tags were all added inserts nothing"
 });
 
 test("TagInputDiv: the browser's own insertText is used where it has it, for undo and maxlength", async () => {
-    const input = field("");
+    const input = document.body.appendChild(field(""));
+    input.focus();
     const commands = [];
     document.execCommand = (...args) => (commands.push(args), true);
     tagInputDiv.attach(input, answering("a"), true);
     paste(input, "a");
     await settled();
     delete document.execCommand;
+    input.remove();
     assert.deepEqual(commands, [["insertText", false, "a"]]);
     assert.equal(input.value, "");
 });

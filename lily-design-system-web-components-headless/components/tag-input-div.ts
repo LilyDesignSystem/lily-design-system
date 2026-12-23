@@ -26,7 +26,7 @@
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { applyPartAttributes, type PartAttributes } from "../lib/part-attributes.js";
-import { offerTags, pasteTags, tagsIn } from "../lib/tag-entry.js";
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "../lib/tag-entry.js";
 
 const HANDLED = new Set(["label", "value", "disabled", "required", "placeholder", "name"]);
 // The attributes the component owns on its field; a consumer's cannot replace them.
@@ -146,11 +146,14 @@ export class TagInputDiv extends HTMLElement {
         );
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key !== "Enter" || event.isComposing) return;
         const input = event.currentTarget as HTMLInputElement;
-        const tags = tagsIn(input.value, this.parse);
+        if (!isTagEnter(event, input)) return;
+        const draft = input.value;
+        const tags = tagsIn(draft, this.parse);
         if (tags.length === 0) return;
         event.preventDefault();
-        input.value = offerTags(input.value, tags, this.#add);
+        const rest = offerTags(draft, tags, this.#add);
+        if (input.value !== draft) return;
+        input.value = rest;
     };
 }

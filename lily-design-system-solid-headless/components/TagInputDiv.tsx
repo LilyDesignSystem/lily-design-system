@@ -49,7 +49,7 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
-import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 export interface TagInputDivProps {
     class?: string;
@@ -111,11 +111,15 @@ export default function TagInputDiv(props: TagInputDivProps) {
     const add = (tag: string) => p.onAdd?.(tag);
 
     function handleKeyDown(event: KeyboardEvent) {
-        if (event.key !== "Enter" || event.isComposing) return;
-        const tags = tagsIn(p.value, p.parse);
+        const input = event.currentTarget as HTMLInputElement;
+        if (!isTagEnter(event, input)) return;
+        const draft = input.value;
+        const text = p.value;
+        const tags = tagsIn(text, p.parse);
         if (tags.length === 0) return;
         event.preventDefault();
-        const rest = offerTags(p.value, tags, add);
+        const rest = offerTags(text, tags, add);
+        if (input.value !== draft || p.value !== text) return;
         if (rest !== p.value) p.onChange?.(rest);
     }
 

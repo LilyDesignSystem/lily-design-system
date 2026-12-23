@@ -8,6 +8,40 @@ describe("TagInputDiv", function () {
         await browser.url("file://" + path.resolve(__dirname, "tag-input-div.html"));
     });
 
+    it("protects a composing or locked draft and lets a listener start the next tag", async function () {
+        const result = await browser.execute(() => {
+            const input = document.querySelector(".tag-input-div-field");
+            const added = [];
+            document.addEventListener("tag-input-div-add", (event) => {
+                added.push(event.detail.value);
+                input.value = "next";
+            });
+            const enter = (keyCode = 13) =>
+                input.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "Enter",
+                        keyCode,
+                        bubbles: true,
+                        cancelable: true,
+                    }),
+                );
+            input.value = "draft";
+            enter(229);
+            input.readOnly = true;
+            enter();
+            input.readOnly = false;
+            input.addEventListener("keydown", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            enter();
+            const before = added.length;
+            enter();
+            return [before, added, input.value];
+        });
+        expect(result).toEqual([0, ["draft"], "next"]);
+    });
+
     it("should render the div element with correct class and role", async function () {
         const el = await $("div.tag-input-div");
         await expect(el).toExist();

@@ -2416,12 +2416,21 @@ export default function lily(Alpine) {
         input: {
             type: "text",
             "@keydown"(event) {
-                if (event.key === "Enter" && this.$el.value.trim()) {
+                if (
+                    event.defaultPrevented ||
+                    event.isComposing ||
+                    event.keyCode === 229 ||
+                    this.$el.readOnly ||
+                    this.$el.matches(":disabled")
+                )
+                    return;
+                const draft = this.$el.value;
+                if (event.key === "Enter" && draft.trim()) {
                     event.preventDefault();
-                    const tag = this.$el.value.trim();
+                    const tag = draft.trim();
                     if (!this.tags.includes(tag) && options.onadd?.(tag) === false) return;
                     this.add(tag);
-                    this.$el.value = "";
+                    if (this.$el.value === draft) this.$el.value = "";
                 } else if (event.key === "Backspace" && !this.$el.value && this.tags.length) {
                     this.remove(this.tags[this.tags.length - 1]);
                 }

@@ -53,7 +53,7 @@
 
     import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+    import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
     import { untrack, type Snippet } from "svelte";
     import { inputReset } from "../Form/isolated-reset";
 
@@ -128,24 +128,20 @@
     );
 
     function onkeydown(event: KeyboardEvent) {
-        if (
-            event.key !== "Enter" ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.defaultPrevented
-        )
-            return;
-        const field = event.currentTarget as HTMLInputElement;
-        if (field.readOnly || field.matches(":disabled")) return;
-        const tags = tagsIn(value, parse);
+        const input = event.currentTarget as HTMLInputElement;
+        if (!isTagEnter(event, input)) return;
+        const draft = input.value;
+        const text = value;
+        const tags = tagsIn(text, parse);
         if (tags.length === 0) return;
         event.preventDefault();
-        value = offerTags(value, tags, onadd);
+        const rest = offerTags(text, tags, onadd);
+        if (input.value !== draft || value !== text) return;
+        value = rest;
     }
 
     function onpaste(event: ClipboardEvent) {
         const field = event.currentTarget as HTMLInputElement;
-        if (field.matches(":disabled")) return;
         if (pasteTags(event, field, parse, onadd)) value = field.value;
     }
 </script>

@@ -13,7 +13,7 @@ import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
 import { applyPartAttributes, type PartAttributes } from "./part-attributes";
-import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
 
 // The attributes the component owns on its field; a consumer's cannot replace them.
 const FIELD_OWN = [
@@ -122,11 +122,16 @@ export class TagInputDiv implements OnInit {
     };
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (event.key !== "Enter" || event.isComposing) return;
-        const tags = tagsIn(this.value(), this.parse());
+        const input = event.currentTarget as HTMLInputElement;
+        if (!isTagEnter(event, input)) return;
+        const draft = input.value;
+        const text = this.value();
+        const tags = tagsIn(text, this.parse());
         if (tags.length === 0) return;
         event.preventDefault();
-        this.value.set(offerTags(this.value(), tags, this.add));
+        const rest = offerTags(text, tags, this.add);
+        if (input.value !== draft || this.value() !== text) return;
+        this.value.set(rest);
     }
 
     protected onPaste(event: ClipboardEvent): void {

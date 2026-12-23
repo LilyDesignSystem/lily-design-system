@@ -6,46 +6,71 @@
 // Puts text where the selection was, as typing would: insertText keeps undo and maxlength, and fires input itself.
 function insert(field, text, start, end) {
     field.setSelectionRange(start, end);
-    if (field.ownerDocument.execCommand?.("insertText", false, text)) return;
+    // insertText targets the focused control, which may have changed while .NET answered.
+    if (field.matches(":focus") && field.ownerDocument.execCommand?.("insertText", false, text))
+        return;
     field.setRangeText(text, start, end, "end");
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new field.ownerDocument.defaultView.Event("input", { bubbles: true }));
 }
 
 /** `parse` is true when the consumer gave Parse: .NET then splits the text (tasks.md P85-T9). */
 export function attach(field, dotnet, parse = false) {
+    let revision = 0;
+    const invalidate = () => {
+        revision++;
+    };
+    const editable = () => !field.readOnly && !field.matches(":disabled");
     const onKeydown = (event) => {
-        if (event.key !== "Enter" || event.isComposing) return;
+        if (
+            event.key !== "Enter" ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.defaultPrevented ||
+            !editable()
+        )
+            return;
         const text = field.value;
         const value = text.trim();
         if (!value) return;
         event.preventDefault();
-        if (parse) {
-            // .NET answers with the text to keep: the rejected tags, or "".
-            void dotnet.invokeMethodAsync("OnTagsAdd", text).then((rest) => {
-                if (field.value === text) field.value = rest;
-            });
-            return;
-        }
-        // .NET answers whether the tag was accepted: CanAdd returning false rejects it, and the field keeps the text
-        // (tasks.md P96-T16). The field clears only if it still holds the text that was added.
-        Promise.resolve(dotnet.invokeMethodAsync("OnTagAdd", value)).then((accepted) => {
-            if (accepted !== false && field.value.trim() === value) field.value = "";
+        const action = ++revision;
+        const result = parse
+            ? dotnet.invokeMethodAsync("OnTagsAdd", text)
+            : dotnet.invokeMethodAsync("OnTagAdd", value);
+        void Promise.resolve(result).then((answer) => {
+            if (action !== revision || text !== field.value || !editable()) return;
+            if (parse) field.value = answer;
+            else if (answer !== false) field.value = "";
         });
     };
     // The paste must be stopped before .NET can say how many tags it holds, so a paste of one tag comes back as it was.
     const onPaste = (event) => {
+        if (event.defaultPrevented || !editable()) return;
         const text = event.clipboardData?.getData("text/plain");
         if (!text) return;
         event.preventDefault();
-        const { selectionStart, selectionEnd } = field;
+        const { selectionStart, selectionEnd, value } = field;
+        const action = ++revision;
         void dotnet.invokeMethodAsync("OnTagsPaste", text).then((rest) => {
-            if (rest) insert(field, rest, selectionStart, selectionEnd);
+            if (rest && action === revision && value === field.value && editable()) {
+                insert(field, rest, selectionStart, selectionEnd);
+            }
         });
     };
+    field.addEventListener("input", invalidate);
     field.addEventListener("keydown", onKeydown);
     if (parse) field.addEventListener("paste", onPaste);
     return {
+        set(nextParse) {
+            if (nextParse === parse) return;
+            invalidate();
+            parse = nextParse;
+            if (parse) field.addEventListener("paste", onPaste);
+            else field.removeEventListener("paste", onPaste);
+        },
         dispose() {
+            invalidate();
+            field.removeEventListener("input", invalidate);
             field.removeEventListener("keydown", onKeydown);
             field.removeEventListener("paste", onPaste);
         },

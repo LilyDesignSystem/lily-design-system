@@ -116,3 +116,76 @@ describe("tag-input-div", () => {
         expect(field.value).toBe("too long");
     });
 });
+
+it("ignores unavailable keys and keeps a newer draft written by the add listener", () => {
+    const { root, field } = wired();
+    const add = vi.fn(() => {
+        field.value = "next";
+    });
+    root.addEventListener("tag-input-div-add", add);
+    field.value = "draft";
+    expect(enter(field, { keyCode: 229 }).defaultPrevented).toBe(false);
+    field.readOnly = true;
+    expect(enter(field).defaultPrevented).toBe(false);
+    field.readOnly = false;
+    field.addEventListener("keydown", (e) => e.preventDefault(), { once: true, capture: true });
+    enter(field);
+    expect(add).not.toHaveBeenCalled();
+    expect(field.value).toBe("draft");
+    enter(field);
+    expect(add).toHaveBeenCalledOnce();
+    expect(field.value).toBe("next");
+});
+it("a disabled or cancelled removal preserves the submitted tag values", () => {
+    const { root } = wired();
+    const button = root.querySelector("button");
+    const form = document.createElement("form");
+    document.body.append(form);
+    form.append(root);
+    const remove = vi.fn();
+    root.addEventListener("tag-input-div-remove", remove);
+    const click = () =>
+        button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    button.disabled = true;
+    click();
+    button.disabled = false;
+    button.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    click();
+    expect(new FormData(form).getAll("tags[]")).toEqual(params.tags);
+    expect(remove).not.toHaveBeenCalled();
+    click();
+    expect(new FormData(form).getAll("tags[]")).toEqual(["hypertension"]);
+    expect(remove).toHaveBeenCalledOnce();
+});
+
+it("removing a nested tag respects a focus move made by its consumer", () => {
+    const { root } = wired();
+    const { html } = render("tag-input-div", { ...params, id: "nested" });
+    root.insertAdjacentHTML("beforeend", html);
+    const nested = root.querySelector("#nested");
+    initTagInputDiv(nested);
+    const next = document.body.appendChild(document.createElement("button"));
+    const removed = vi.fn(() => next.focus());
+    root.addEventListener("tag-input-div-remove", removed);
+    const button = nested.querySelector("button");
+    button.focus();
+    button.click();
+    expect(removed).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(next);
+    expect(root.querySelectorAll(":scope > ul > li")).toHaveLength(2);
+    expect(nested.querySelectorAll("li")).toHaveLength(1);
+});
+
+it("can dispatch a tag in a document without a window", () => {
+    const doc = document.implementation.createHTMLDocument();
+    doc.body.innerHTML = render("tag-input-div", params).html;
+    const root = doc.querySelector(".tag-input-div");
+    const field = root.querySelector(".tag-input-div-field");
+    const add = vi.fn();
+    root.addEventListener("tag-input-div-add", add);
+    initTagInputDiv(root);
+    field.value = "asthma";
+    enter(field);
+    expect(add).toHaveBeenCalledOnce();
+    expect(field.value).toBe("");
+});

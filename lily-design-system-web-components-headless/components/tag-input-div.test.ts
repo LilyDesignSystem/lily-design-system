@@ -166,3 +166,58 @@ describe("TagInputDiv rejects a tag (P96-T16)", () => {
         expect(enter.defaultPrevented).toBe(true);
     });
 });
+
+test("cancelled, composing and non-editable actions leave the draft and parser alone", () => {
+    const parse = vi.fn((text: string) => text.split(","));
+    const add = vi.fn();
+    const host = render(
+        '<lily-tag-input-div label="Tags" value="draft"></lily-tag-input-div>',
+    ) as TagInputDiv;
+    host.parse = parse;
+    host.addEventListener("lily-add", add);
+    const input = host.querySelector("input")!;
+    const enterKey = (extra: KeyboardEventInit = {}) =>
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...extra });
+    const cancelled = enterKey();
+    cancelled.preventDefault();
+    input.dispatchEvent(cancelled);
+    expect(input.dispatchEvent(enterKey({ keyCode: 229 }))).toBe(true);
+    input.readOnly = true;
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    input.readOnly = false;
+    const group = document.createElement("fieldset");
+    group.disabled = true;
+    input.before(group);
+    group.append(input);
+    expect(input.dispatchEvent(enterKey())).toBe(true);
+    const pasteEvent = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(pasteEvent, "clipboardData", { value: { getData: () => "a,b" } });
+    expect(input.dispatchEvent(pasteEvent)).toBe(true);
+    expect(input.value).toBe("draft");
+    expect(parse).not.toHaveBeenCalled();
+    expect(add).not.toHaveBeenCalled();
+    group.disabled = false;
+    expect(input.dispatchEvent(enterKey())).toBe(false);
+    expect(add).toHaveBeenCalledOnce();
+});
+
+test("an add listener may replace the draft on Enter and on a rejected paste", () => {
+    const host = render(
+        '<lily-tag-input-div label="Tags" value="first"></lily-tag-input-div>',
+    ) as TagInputDiv;
+    const input = host.querySelector("input")!;
+    host.parse = (text) => text.split(",");
+    host.addEventListener("lily-add", (event) => {
+        host.value = "next";
+        if ((event as CustomEvent).detail.value === "b") event.preventDefault();
+    });
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", cancelable: true }));
+    expect(host.value).toBe("next");
+    host.value = "xyz";
+    input.setSelectionRange(1, 2);
+    const event = new Event("paste", { cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: { getData: () => "a,b" } });
+    input.dispatchEvent(event);
+    expect(host.value).toBe("next");
+    expect(input.selectionStart).toBe(4);
+});

@@ -1,5 +1,6 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { offerTags, pasteTags, tagsIn } from "./tag-entry";
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry.js";
 
 const commas = (text: string) => text.split(",");
 const refuse =
@@ -48,6 +49,31 @@ describe("offerTags", () => {
     });
 });
 
+describe("tag input actions", () => {
+    it("leaves composing, cancelled and non-editable keystrokes to the browser", () => {
+        const group = document.createElement("fieldset");
+        const field = group.appendChild(document.createElement("input"));
+        const key = (init: KeyboardEventInit = {}) =>
+            new KeyboardEvent("keydown", { key: "Enter", cancelable: true, ...init });
+        const cancelled = key();
+        cancelled.preventDefault();
+        for (const event of [
+            cancelled,
+            key({ key: "Tab" }),
+            key({ keyCode: 229 }),
+            key({ isComposing: true }),
+        ])
+            expect(isTagEnter(event, field)).toBe(false);
+        field.readOnly = true;
+        expect(isTagEnter(key(), field)).toBe(false);
+        field.readOnly = false;
+        group.disabled = true;
+        expect(isTagEnter(key(), field)).toBe(false);
+        group.disabled = false;
+        expect(isTagEnter(key(), field)).toBe(true);
+    });
+});
+
 describe("pasteTags", () => {
     const paste = (text: string | null) => ({
         clipboardData: text === null ? null : { getData: () => text },
@@ -58,35 +84,46 @@ describe("pasteTags", () => {
         parse: typeof commas | undefined,
         add = refuse(),
     ) => {
-        const field = { selectionStart: 1, selectionEnd: 2, setRangeText: vi.fn() };
-        const taken = pasteTags(
-            event as unknown as ClipboardEvent,
-            field as unknown as HTMLInputElement,
-            parse,
-            add,
-        );
-        return { taken, put: field.setRangeText.mock.calls };
+        const field = document.createElement("input");
+        field.value = "xyz";
+        field.setSelectionRange(1, 2);
+        const put = vi.spyOn(field, "setRangeText");
+        const taken = pasteTags(event as unknown as ClipboardEvent, field, parse, add);
+        return { taken, put: put.mock.calls };
     };
     it.each(["defaultPrevented", "disabled", "readOnly"])(
         "ignores a paste when %s is set",
         (flag) => {
             const event = { ...paste("a,b"), defaultPrevented: flag === "defaultPrevented" };
-            const field = { disabled: flag === "disabled", readOnly: flag === "readOnly" };
+            const field = document.createElement("input");
+            field.disabled = flag === "disabled";
+            field.readOnly = flag === "readOnly";
             const parse = vi.fn(commas);
             const add = vi.fn();
-            expect(
-                pasteTags(
-                    event as unknown as ClipboardEvent,
-                    field as HTMLInputElement,
-                    parse,
-                    add,
-                ),
-            ).toBe(false);
+            expect(pasteTags(event as unknown as ClipboardEvent, field, parse, add)).toBe(false);
             expect(parse).not.toHaveBeenCalled();
             expect(add).not.toHaveBeenCalled();
             expect(event.preventDefault).not.toHaveBeenCalled();
         },
     );
+    it("does not parse a disabled fieldset or overwrite a callback's new draft", () => {
+        const group = document.createElement("fieldset");
+        const field = group.appendChild(document.createElement("input"));
+        field.value = "xyz";
+        field.setSelectionRange(1, 2);
+        const add = vi.fn((tag: string) => {
+            field.value = "次";
+            return tag !== "b";
+        });
+        const event = paste("a,b") as unknown as ClipboardEvent;
+        group.disabled = true;
+        expect(pasteTags(event, field, commas, add)).toBe(false);
+        expect(add).not.toHaveBeenCalled();
+        group.disabled = false;
+        expect(pasteTags(event, field, commas, add)).toBe(false);
+        expect(event.preventDefault).toHaveBeenCalledOnce();
+        expect(field.value).toBe("次");
+    });
     it("adds two tags or more in place of the text", () => {
         const event = paste("a,b");
         expect(run(event, commas)).toEqual({ taken: true, put: [] });
