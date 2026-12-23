@@ -15,7 +15,11 @@ function afterFormReset(form         , restore            , field          ) {
 
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
-function afterFieldReset(field                  , restore            , editor          ) {
+function afterFieldReset(
+    field                                        ,
+    restore            ,
+    editor          ,
+) {
     return listenForReset(field.getRootNode(), () => field.form, restore, editor);
 }
 
@@ -113,6 +117,41 @@ export function attachFormReset(field, dotnet, method) {
             stop();
             button?.removeEventListener("click", beforeClick);
             input?.removeEventListener("lily:combobox-choose", choose);
+        },
+    };
+}
+
+// Blazor may leave the DOM untouched when its model already holds the initial
+// value. Restore the native radios too, unless a newer input won the race.
+export function attachRatingReset(group, dotnet, method, initial) {
+    const restore = () => {
+        for (const radio of group.querySelectorAll('input[type="radio"]'))
+            radio.checked = radio.value === initial;
+        return dotnet.invokeMethodAsync(method);
+    };
+    return { dispose: afterFieldReset(group, restore, group) };
+}
+
+// A checkbox edit changes one member of a set. Deliver a completed reset
+// before Blazor's delegated change handler so the other regions reset too.
+export function attachRegionReset(group, dotnet, method, initial) {
+    const selected = new Set(initial);
+    const restore = (edited) => {
+        for (const box of group.querySelectorAll(':scope > .body-map-regions input[type="checkbox"]')) {
+            box.checked = selected.has(box.value) !== (box === edited);
+        }
+        return dotnet.invokeMethodAsync(method);
+    };
+    const stop = afterFieldReset(group, restore);
+    const beforeChange = (event) => {
+        if (event.target.matches('.body-map-regions input[type="checkbox"]') && stop.takeReset())
+            restore(event.target);
+    };
+    group.addEventListener("change", beforeChange);
+    return {
+        dispose() {
+            stop();
+            group.removeEventListener("change", beforeChange);
         },
     };
 }

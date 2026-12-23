@@ -13,6 +13,7 @@
                      by aria-describedby, with a hidden field when name is given
     magnitude, unit  the starting values
     name             base name: {name}-magnitude and {name}-unit
+    form             id of the form that owns both fields, including when outside it
     required, disabled, id, classes, attributes
 
   The limits rendered are the starting unit's; the client script (or the consumer) updates them when the unit changes.
@@ -38,19 +39,19 @@
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
   <label for="{{ baseId }}-magnitude">{{ p.magnitudeLabel }}</label>
-  <input class="quantity-input-div-magnitude" id="{{ baseId }}-magnitude"{% if p.name %} name="{{ p.name }}-magnitude"{% endif %} type="number" inputmode="decimal"
+  <input class="quantity-input-div-magnitude" id="{{ baseId }}-magnitude"{% if p.form %} form="{{ p.form }}"{% endif %}{% if p.name %} name="{{ p.name }}-magnitude"{% endif %} type="number" inputmode="decimal"
     {%- if chosen.min is defined %} min="{{ chosen.min }}"{% endif %}{% if chosen.max is defined %} max="{{ chosen.max }}"{% endif %}{% if chosen.step is defined %} step="{{ chosen.step }}"{% endif %}
-    {%- if p.magnitude %} value="{{ p.magnitude }}"{% endif %}{% if units | length == 1 %} aria-describedby="{{ baseId }}-unit"{% endif %}{% if p.required %} required{% endif %}{% if p.disabled %} disabled{% endif %}>
+    {%- if p.magnitude or p.magnitude === 0 %} value="{{ p.magnitude }}"{% endif %}{% if units | length == 1 %} aria-describedby="{{ baseId }}-unit"{% endif %}{% if p.required %} required{% endif %}{% if p.disabled %} disabled{% endif %}>
   {%- if units | length > 1 %}
   <label for="{{ baseId }}-unit">{{ p.unitLabel }}</label>
-  <select class="quantity-input-div-unit" id="{{ baseId }}-unit"{% if p.name %} name="{{ p.name }}-unit"{% endif %}{% if p.required %} required{% endif %}{% if p.disabled %} disabled{% endif %}>
+  <select class="quantity-input-div-unit" id="{{ baseId }}-unit"{% if p.form %} form="{{ p.form }}"{% endif %}{% if p.name %} name="{{ p.name }}-unit"{% endif %}{% if p.required %} required{% endif %}{% if p.disabled %} disabled{% endif %}>
     {%- for u in units %}
     <option value="{{ u.value }}"{% if u.value == current %} selected{% endif %}{% if u.min is defined %} data-min="{{ u.min }}"{% endif %}{% if u.max is defined %} data-max="{{ u.max }}"{% endif %}{% if u.step is defined %} data-step="{{ u.step }}"{% endif %}>{{ u.label }}</option>
     {%- endfor %}
   </select>
   {%- elif units | length == 1 %}
   <span class="quantity-input-div-unit" id="{{ baseId }}-unit">{{ units[0].label }}</span>
-  {%- if p.name %}<input type="hidden" name="{{ p.name }}-unit" value="{{ units[0].value }}"{% if p.disabled %} disabled{% endif %}>{% endif %}
+  {%- if p.name %}<input type="hidden"{% if p.form %} form="{{ p.form }}"{% endif %} name="{{ p.name }}-unit" value="{{ units[0].value }}"{% if p.disabled %} disabled{% endif %}>{% endif %}
   {%- endif %}
 </div>
 {%- endmacro -%}

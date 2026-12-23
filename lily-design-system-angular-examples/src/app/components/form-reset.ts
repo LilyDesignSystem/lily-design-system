@@ -13,7 +13,9 @@
 // `formId`, when it returns an id, names the form to follow instead of the one around the host (a control whose
 // `form` attribute puts it in a form elsewhere).
 
-import { afterFormReset, followReset, formOwner } from "./after-form-reset";
+import { LILY_FORM_MANAGED } from "./form-value";
+import { restoreRating } from "./rating-scale";
+import { followReset, formOwner } from "./after-form-reset";
 import {
     DestroyRef,
     ElementRef,
@@ -73,28 +75,25 @@ export function restoreOnFormReset<T>(
     return follow.takeReset;
 }
 
-// restoreRadiosOnFormReset — the same for a radio group whose model holds the checked radio's value.
-//
-// Angular binds `[checked]` as a property, so each radio's default is unchecked and the browser's
-// reset clears the group. One tick after an uncancelled `reset`, the model goes back to its value
-// after the first render and the radio whose value matches it is checked again.
-export function restoreRadiosOnFormReset<T>(model: ModelSignal<T>): void {
+/** Angular binds checked as a property. Restore the selected radio even if
+ * the signal is unchanged. A forms adapter supplies its own reset value. */
+export function restoreRadiosOnFormReset(
+    model: ModelSignal<string>,
+    formId: () => string | undefined,
+) {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
-    const destroyRef = inject(DestroyRef);
+    const managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
+    let initial: string;
     afterNextRender(() => {
-        const form = host.nativeElement.closest("form");
-        if (!form) return;
-        const initial = model();
-        destroyRef.onDestroy(
-            afterFormReset(form, () => {
-                model.set(initial);
-                for (const radio of host.nativeElement.querySelectorAll<HTMLInputElement>(
-                    'input[type="radio"]',
-                ))
-                    radio.checked = radio.value === String(initial);
-            }),
-        );
+        initial = model();
     });
+    return restoreOnOwnFormReset(
+        () => formOwner(host.nativeElement.querySelector("fieldset"), formId()),
+        () => {
+            if (!managed) model.set(initial);
+            restoreRating(host.nativeElement, model());
+        },
+    );
 }
 
 /** Read the form after the view query and native form attribute have settled.

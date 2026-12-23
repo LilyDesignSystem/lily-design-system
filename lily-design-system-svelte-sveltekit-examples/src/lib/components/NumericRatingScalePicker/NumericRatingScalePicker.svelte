@@ -27,6 +27,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { afterFormReset, formOwner } from "../after-form-reset";
+    import { ratingDescription } from "../rating-scale";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -61,10 +62,13 @@
 
     // Form reset restores the first value, as the other pickers do.
     let root: HTMLFieldSetElement | undefined = $state();
+    let stopReset: ReturnType<typeof afterFormReset> | undefined;
     const initialValue = untrack(() => value);
     $effect(() => {
         const form = formOwner(root, restProps.form ?? undefined);
-        if (form) return afterFormReset(form, () => (value = initialValue));
+        if (!form) return;
+        stopReset = afterFormReset(form, () => (value = initialValue));
+        return stopReset;
     });
 
     // Write the native default once. Reassigning defaultChecked after a
@@ -76,10 +80,9 @@
         }
     }
 
-    function description(index: number) {
-        const first = index === 0 && minLabel ? `${id}-min` : undefined;
-        const last = index === steps.length - 1 && maxLabel ? `${id}-max` : undefined;
-        return first && last ? `${first} ${last}` : (first ?? last);
+    function choose(step: number) {
+        stopReset?.takeReset();
+        value = String(step);
     }
 </script>
 
@@ -105,8 +108,14 @@
                     use:setInitialSelection
                     checked={value === String(step)}
                     required={required && i === 0}
-                    aria-describedby={description(i)}
-                    onchange={() => (value = String(step))}
+                    aria-describedby={ratingDescription(
+                        id,
+                        i === 0,
+                        i === steps.length - 1,
+                        minLabel,
+                        maxLabel,
+                    )}
+                    onchange={() => choose(step)}
                 />{` ${step}`}</label
             >
         {/each}

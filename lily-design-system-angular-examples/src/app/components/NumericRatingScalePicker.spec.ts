@@ -44,3 +44,69 @@ describe("NumericRatingScalePicker", () => {
         expect(fixture.componentInstance.value()).toBe("4");
     });
 });
+
+test("an external form restores the starting rating but keeps a newer choice", async () => {
+    const form = document.createElement("form");
+    form.id = "rating-survey";
+    document.body.append(form);
+    try {
+        const fixture = TestBed.createComponent(NumericRatingScalePicker);
+        for (const [key, value] of Object.entries({
+            label: "Rating",
+            value: "4",
+            form: form.id,
+            name: "score",
+        }))
+            fixture.componentRef.setInput(key, value);
+        fixture.detectChanges();
+        const container: HTMLElement = fixture.nativeElement;
+        const radios = container.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+        const choose = (i: number) => radios[i].click();
+        const read = () => new FormData(form).getAll("score");
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            fixture.detectChanges();
+        };
+        expect(read()).toEqual(["4"]);
+        choose(7);
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.reset();
+        choose(0);
+        await settle();
+        expect(read()).toEqual(["0"]);
+        expect(fixture.componentInstance.value()).toBe("0");
+        form.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["4"]);
+        expect(fixture.componentInstance.value()).toBe("4");
+    } finally {
+        form.remove();
+    }
+});
+
+test("a single radio is described by both endpoint labels in scale order", () => {
+    const fixture = TestBed.createComponent(NumericRatingScalePicker);
+    for (const [key, value] of Object.entries({
+        label: "Rating",
+        min: 3,
+        max: 3,
+        minLabel: "Minimum",
+        maxLabel: "Maximum",
+    }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const container: HTMLElement = fixture.nativeElement;
+    const radio = container.querySelector("input")!;
+    const ids = radio.getAttribute("aria-describedby")!.split(" ");
+    expect(ids.map((id) => document.getElementById(id)?.textContent?.trim())).toEqual([
+        "Minimum",
+        "Maximum",
+    ]);
+});

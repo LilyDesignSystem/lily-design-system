@@ -32,6 +32,22 @@ public class QuantityInputDivTests : TestContext
     }
 
     [Fact]
+    public void Replacing_units_and_form_updates_both_fields_without_converting_zero()
+    {
+        var cut = Make(TwoUnits, p => p.Add(x => x.Form, "first").Add(x => x.Name, "mass")
+            .Add(x => x.Magnitude, "0").Add(x => x.Unit, "[lb_av]"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Form, "second")
+            .Add(x => x.Units, new[] { new QuantityUnit("g", "グラム", 0, 1000, 1) }));
+        Assert.Empty(cut.FindAll("select"));
+        Assert.Equal("second", cut.Find("[name=mass-unit]").GetAttribute("form"));
+        Assert.Equal("second", cut.Find("[name=mass-magnitude]").GetAttribute("form"));
+        Assert.Equal("g", cut.Find("[name=mass-unit]").GetAttribute("value"));
+        Assert.Equal("0", cut.Find("[name=mass-magnitude]").GetAttribute("value"));
+        Assert.Equal("1000", cut.Find("[name=mass-magnitude]").GetAttribute("max"));
+        Assert.Equal("グラム", cut.Find("span.quantity-input-div-unit").TextContent);
+    }
+
+    [Fact]
     public void Removing_the_selected_unit_keeps_the_selection_and_limits_in_sync()
     {
         var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "[lb_av]").Add(x => x.Magnitude, "70"));

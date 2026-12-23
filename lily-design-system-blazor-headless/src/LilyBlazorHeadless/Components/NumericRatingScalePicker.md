@@ -15,6 +15,7 @@ See `components/numeric-rating-scale-picker/index.md` for the canonical document
 - `MaxLabel`: string (optional) — the words for the highest value
 - `Value`: string (optional) — the chosen value (bindable or controlled)
 - `Name`: string (optional) — the radios' form name, default `rating`
+- `Form` optionally identifies a separate form. Each radio submits to that form.
 - `Required`: boolean (optional) — the form needs an answer
 
 ---

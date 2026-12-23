@@ -25,6 +25,12 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
     import { afterFormReset, formOwner } from "../after-form-reset";
+    import {
+        clickedRegion,
+        markRegions,
+        toggleRegion,
+        restoreRegions,
+    } from "../body-map-selection";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -52,51 +58,32 @@
     let figure: HTMLDivElement | undefined = $state();
     const initialSelection = untrack(() => [...selected]);
 
+    let stopReset: ReturnType<typeof afterFormReset> | undefined;
     $effect(() => {
-        // The checkboxes belong to their enclosing form. A form attribute on
-        // the fieldset itself does not change the owner of its descendants.
         const owner = formOwner(group, restProps.form ?? undefined);
-        if (owner) return afterFormReset(owner, () => (selected = [...initialSelection]));
+        stopReset = owner
+            ? afterFormReset(owner, () => {
+                  selected = [...initialSelection];
+                  restoreRegions(group, initialSelection);
+              })
+            : undefined;
+        return stopReset;
     });
 
     function toggle(id: string) {
         if (group.matches(":disabled")) return;
-        selected = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
+        const reset = stopReset?.takeReset();
+        selected = toggleRegion(reset ? initialSelection : selected, id);
+        if (reset) restoreRegions(group, selected);
     }
 
     function onFigureClick(event: MouseEvent) {
-        if (event.defaultPrevented || !figure) return;
-        const shape = (event.target as Element).closest("[data-region]");
-        if (!shape || !figure.contains(shape)) return;
-        const id = shape.getAttribute("data-region");
-        if (id && regions.some((r) => r.id === id)) toggle(id);
-    }
-
-    function markRegions(drawing: HTMLDivElement) {
-        const chosen = new Set(selected);
-        for (const shape of drawing.querySelectorAll("[data-region]")) {
-            if (chosen.has(shape.getAttribute("data-region")!))
-                shape.setAttribute("data-selected", "true");
-            else shape.removeAttribute("data-selected");
-        }
+        const id = clickedRegion(event, regions);
+        if (id) toggle(id);
     }
 
     $effect(() => {
-        if (figure) markRegions(figure);
-    });
-
-    // The consumer may replace a drawing or change its region IDs while
-    // the selection stays the same. Ignore our own data-selected updates.
-    $effect(() => {
-        const drawing = figure;
-        if (!drawing) return;
-        const observer = new MutationObserver(() => markRegions(drawing));
-        observer.observe(drawing, {
-            subtree: true,
-            childList: true,
-            attributeFilter: ["data-region"],
-        });
-        return () => observer.disconnect();
+        if (figure) return markRegions(figure, selected);
     });
 </script>
 

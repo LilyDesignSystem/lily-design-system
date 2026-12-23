@@ -32,3 +32,52 @@ describe("NumericRatingScalePicker", () => {
         expect(emitted()["update:modelValue"]?.at(-1)).toEqual(["4"]);
     });
 });
+
+test("an external form restores the starting rating but keeps a newer choice", async () => {
+    const form = document.createElement("form");
+    form.id = "rating-survey";
+    document.body.append(form);
+    try {
+        const { container } = render(Subject, {
+            props: { label: "Rating", modelValue: "4", form: form.id, name: "score" },
+        });
+        const radios = container.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+        const choose = (i: number) => radios[i].click();
+        const read = () => new FormData(form).getAll("score");
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        };
+        expect(read()).toEqual(["4"]);
+        choose(7);
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.reset();
+        choose(0);
+        await settle();
+        expect(read()).toEqual(["0"]);
+
+        form.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["4"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("a single radio is described by both endpoint labels in scale order", () => {
+    const { container } = render(Subject, {
+        props: { label: "Rating", min: 3, max: 3, minLabel: "Minimum", maxLabel: "Maximum" },
+    });
+    const radio = container.querySelector("input")!;
+    const ids = radio.getAttribute("aria-describedby")!.split(" ");
+    expect(ids.map((id) => document.getElementById(id)?.textContent?.trim())).toEqual([
+        "Minimum",
+        "Maximum",
+    ]);
+});

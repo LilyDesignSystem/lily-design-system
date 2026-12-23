@@ -8,6 +8,33 @@ public class BodyMapTests : TestContext
 {
     private static readonly BodyMapRegion[] Regions = [new("head", "Head"), new("left-arm", "Left arm")];
 
+    public BodyMapTests()
+    {
+        var module = JSInterop.SetupModule(BodyMap.FormResetModulePath);
+        var handle = module.SetupModule("attachRegionReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
+    [Fact]
+    public async Task External_reset_restores_initial_regions_and_drawing_once()
+    {
+        var initial = new List<string> { "head" };
+        var changes = new List<string>();
+        var cut = RenderComponent<BodyMap>(p => p.Add(x => x.Label, "Pain").Add(x => x.Regions, Regions)
+            .Add(x => x.Form, "survey").Add(x => x.Name, "sites").Add(x => x.Selected, initial)
+            .Add(x => x.SelectedChanged, (IReadOnlyList<string> s) => changes.Add(string.Join(",", s)))
+            .Add(x => x.Drawing, (IReadOnlyList<string> selected) => b => b.AddContent(0, string.Join(",", selected))));
+        Assert.Equal("survey", cut.Find("fieldset").GetAttribute("form"));
+        Assert.All(cut.FindAll("input"), box => Assert.Equal("survey", box.GetAttribute("form")));
+        cut.Find("input[value='left-arm']").Change(true);
+        initial.Clear();
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Equal(["head,left-arm", "head"], changes);
+        Assert.Equal("head", cut.Find("input[checked]").GetAttribute("value"));
+        Assert.Equal("head", cut.Find(".body-map-figure").TextContent);
+    }
+
     [Fact]
     public void Is_a_fieldset_whose_regions_are_checkboxes_and_whose_drawing_gets_the_choice()
     {

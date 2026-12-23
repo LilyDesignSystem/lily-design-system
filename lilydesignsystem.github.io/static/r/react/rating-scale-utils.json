@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-scale-utils",
+  "type": "registry:lib",
+  "title": "rating-scale.ts",
+  "description": "Shared helper module rating-scale.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/rating-scale.ts",
+      "content": "/** Both anchors describe the same radio on a one-point scale. */\nexport function ratingDescription(\n    id: string,\n    first: boolean,\n    last: boolean,\n    minLabel?: string,\n    maxLabel?: string,\n): string | undefined {\n    const low = first && minLabel?.trim() ? `${id}-min` : undefined;\n    const high = last && maxLabel?.trim() ? `${id}-max` : undefined;\n    return low && high ? `${low} ${high}` : (low ?? high);\n}\n\n/** A native reset can clear radios even when the framework model hasn't\n * changed. Only update the inputs belonging to this scale. */\nexport function restoreRating(root: Element | null, value: string) {\n    if (!root) return;\n    for (const radio of root.querySelectorAll<HTMLInputElement>(\n        \".numeric-rating-scale-picker-option > input[type=radio]\",\n    )) {\n        radio.checked = radio.value === value;\n    }\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/rating-scale.ts"
+    }
+  ]
+}

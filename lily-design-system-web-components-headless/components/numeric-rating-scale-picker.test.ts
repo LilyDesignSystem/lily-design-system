@@ -70,3 +70,84 @@ describe("NumericRatingScalePicker follows its attributes (P50-T28)", () => {
         expect(radios().find((r) => r.defaultChecked)?.value).toBe("1");
     });
 });
+
+test("an external form restores the starting rating but keeps a newer choice", async () => {
+    const form = document.createElement("form");
+    form.id = "rating-survey";
+    document.body.append(form);
+    try {
+        const container = document.createElement("lily-numeric-rating-scale-picker");
+        for (const [key, value] of Object.entries({
+            label: "Rating",
+            value: "4",
+            form: form.id,
+            name: "score",
+        }))
+            container.setAttribute(key, String(value));
+        document.body.append(container);
+        const radios = container.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+        const choose = (i: number) => radios[i].click();
+        const read = () => new FormData(form).getAll("score");
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        };
+        expect(read()).toEqual(["4"]);
+        choose(7);
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.reset();
+        choose(0);
+        await settle();
+        expect(read()).toEqual(["0"]);
+
+        form.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["4"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("a single radio is described by both endpoint labels in scale order", () => {
+    const container = document.createElement("lily-numeric-rating-scale-picker");
+    for (const [key, value] of Object.entries({
+        label: "Rating",
+        min: 3,
+        max: 3,
+        "min-label": "Minimum",
+        "max-label": "Maximum",
+    }))
+        container.setAttribute(key, String(value));
+    document.body.append(container);
+    const radio = container.querySelector("input")!;
+    const ids = radio.getAttribute("aria-describedby")!.split(" ");
+    expect(ids.map((id) => document.getElementById(id)?.textContent?.trim())).toEqual([
+        "Minimum",
+        "Maximum",
+    ]);
+});
+
+test("changing owners retains a choice, and a removed default is not a submitted value", () => {
+    document.body.innerHTML =
+        '<form id="first"></form><form id="second"></form><lily-numeric-rating-scale-picker label="Score" value="4" form="first"></lily-numeric-rating-scale-picker>';
+    const [a, b] = document.forms;
+    const host = document.querySelector(
+        "lily-numeric-rating-scale-picker",
+    ) as NumericRatingScalePicker;
+    host.querySelector<HTMLInputElement>('input[value="2"]')!.click();
+    host.setAttribute("form", "second");
+    a.reset();
+    expect(new FormData(a).has("rating")).toBe(false);
+    expect(new FormData(b).get("rating")).toBe("2");
+    b.reset();
+    expect(host.value).toBe("4");
+    host.setAttribute("max", "3");
+    expect(new FormData(b).has("rating")).toBe(false);
+    expect(host.value).toBe("");
+});

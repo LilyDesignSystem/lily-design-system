@@ -10,6 +10,9 @@ import { inject, InjectionToken, type ModelSignal, type Provider, type Type } fr
 /** The two-way model that holds a Lily form control's value. */
 export const LILY_FORM_VALUE = new InjectionToken<ModelSignal<unknown>>("LILY_FORM_VALUE");
 
+/** The forms directive owns reset values, including null for nullable controls. */
+export const LILY_FORM_MANAGED = new InjectionToken<boolean>("LILY_FORM_MANAGED");
+
 /** Provide `type`'s model named `key` as the component's form value. `type` is a thunk, read when first injected. */
 export function provideFormValue<T>(type: () => Type<T>, key: keyof T & string): Provider {
     return {

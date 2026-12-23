@@ -102,16 +102,23 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
     // A form reset puts the native controls back; put the state back with them.
     let number: HTMLInputElement | undefined;
     const initial = untrack(() => ({ magnitude: magnitude(), unit: unit() }));
-    useFormReset(
+    // Keep the two resets independent if just one part is edited before the timer.
+    const takeMagnitudeReset = useFormReset(
         () => number,
         () => {
             setMagnitude(initial.magnitude);
+            if (number) number.value = initial.magnitude;
+        },
+        () => p.form,
+    );
+    const takeUnitReset = useFormReset(
+        () => number,
+        () => {
             setUnit(
                 p.units.find((option) => option.value === initial.unit)?.value ??
                     p.units[0]?.value ??
                     "",
             );
-            if (number) number.value = initial.magnitude;
         },
         () => p.form,
     );
@@ -139,6 +146,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                 value={magnitude()}
                 defaultValue={magnitude()}
                 onInput={(event) => {
+                    takeMagnitudeReset();
                     setMagnitude(event.target.value);
                     p.onMagnitudeChange?.(event.target.value);
                 }}
@@ -156,6 +164,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                         name={p.name ? `${p.name}-unit` : undefined}
                         value={chosen()?.value}
                         onChange={(event) => {
+                            takeUnitReset();
                             setUnit(event.target.value);
                             p.onUnitChange?.(event.target.value);
                         }}

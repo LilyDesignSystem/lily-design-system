@@ -47,6 +47,7 @@ const OPTIONS = [
 ];
 const DATA: Record<string, Inputs> = {
     Autosuggest: { suggestions: OPTIONS, value: "a" },
+    BodyMap: { regions: [{ id: "head", label: "Head" }], selected: ["head"], form: "survey" },
     FileUpload: { selectedLabel: (count: number) => `${count}` },
     ImageCropper: { crop: { x: 10, y: 10, width: 50, height: 50 } },
     Listbox: { navigation: "active-descendant" },
@@ -172,7 +173,9 @@ function closedInputs(name: string, inputs: string[]): Inputs {
     };
 }
 
-function openedInputs(inputs: string[]): Inputs {
+function openedInputs(name: string, inputs: string[]): Inputs {
+    // BodyMap selects a set of region IDs, unlike boolean selected inputs.
+    if (name === "BodyMap") return { selected: ["head"] };
     return Object.fromEntries(inputs.filter((k) => OPENING.test(k)).map((k) => [k, true]));
 }
 
@@ -200,11 +203,11 @@ describe("prerendering", () => {
         closed: (name: string, inputs: string[]) => closedInputs(name, inputs),
         open: (name: string, inputs: string[]) => ({
             ...closedInputs(name, inputs),
-            ...openedInputs(inputs),
+            ...openedInputs(name, inputs),
         }),
         populated: (name: string, inputs: string[]) => ({
             ...closedInputs(name, inputs),
-            ...openedInputs(inputs),
+            ...openedInputs(name, inputs),
             ...DATA[name],
         }),
     };
@@ -237,6 +240,19 @@ describe("prerendering", () => {
 
     // HC-C17, tasks.md P86-T8: "none known" is not said above an entry before the script runs, when the app gives entryCount.
     const typeOf = (name: string) => components.find((c) => c.name === name)!.type;
+    it("renders the submitted body region and external owner on the server", async () => {
+        const { errors, html } = await render(typeOf("BodyMap"), {
+            label: "Pain",
+            name: "sites",
+            ...DATA.BodyMap,
+        });
+        expect(errors).toEqual([]);
+        const checkbox = html.match(/<input[^>]*>/)?.[0];
+        expect(checkbox).toContain('form="survey"');
+        expect(checkbox).toContain('value="head"');
+        expect(checkbox).toContain("checked");
+    });
+
     for (const name of [
         "AllergyRecordList",
         "MedicationRecordList",

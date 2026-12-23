@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { LilyFormControl } from "./form-control";
 import { CheckboxInput } from "./CheckboxInput";
 import { Combobox } from "./Combobox";
+import { NumericRatingScalePicker } from "./NumericRatingScalePicker";
 import { RadioGroup } from "./RadioGroup";
 import { RadioInput } from "./RadioInput";
 import { Select } from "./Select";
@@ -264,4 +265,30 @@ describe("LilyFormControl's selector", () => {
         for (const tag of tags)
             expect(provided.includes(tag) || tag.endsWith("radio-group"), tag).toBe(true);
     });
+});
+
+test("a native form reset respects nullable and nonnullable rating controls", async () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, NumericRatingScalePicker],
+        template: `<form [formGroup]="form"><lily-numeric-rating-scale-picker label="First" name="first" formControlName="first" /><lily-numeric-rating-scale-picker label="Second" name="second" formControlName="second" /></form>`,
+    })
+    class Ratings {
+        readonly form = new FormGroup({
+            first: new FormControl("2"),
+            second: new FormControl("3", { nonNullable: true }),
+        });
+    }
+    const fixture = TestBed.createComponent(Ratings);
+    fixture.detectChanges();
+    const form = fixture.nativeElement.querySelector("form") as HTMLFormElement;
+    form.querySelector<HTMLInputElement>('input[name=first][value="1"]')!.click();
+    form.querySelector<HTMLInputElement>('input[name=second][value="5"]')!.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.form.value).toEqual({ first: "1", second: "5" });
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.form.value).toEqual({ first: null, second: "3" });
+    expect(Object.fromEntries(new FormData(form))).toEqual({ second: "3" });
 });

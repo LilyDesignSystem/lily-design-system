@@ -83,14 +83,16 @@ export default function QuantityInputDiv({
     const number = useRef<HTMLInputElement>(null);
     const select = useRef<HTMLSelectElement>(null);
     const initial = useRef({ magnitude, unit });
-    useFormReset(number, () => {
-        const start = initial.current;
-        const restored = units.find((option) => option.value === start.unit) ?? units[0];
-        setMagnitude(start.magnitude);
+    // An edit just after reset supersedes only its own part of the quantity.
+    const takeMagnitudeReset = useFormReset(number, () => {
+        setMagnitude(initial.current.magnitude);
+        if (number.current) number.current.value = initial.current.magnitude;
+    });
+    const takeUnitReset = useFormReset(number, () => {
+        const restored = units.find((option) => option.value === initial.current.unit) ?? units[0];
         setUnit(restored?.value ?? "");
         // Native reset can move the select to the first option even when state is unchanged.
         if (select.current) select.current.value = restored?.value ?? "";
-        if (number.current) number.current.value = start.magnitude;
     });
 
     return (
@@ -114,6 +116,7 @@ export default function QuantityInputDiv({
                 step={chosen?.step}
                 value={magnitude}
                 onChange={(event) => {
+                    takeMagnitudeReset();
                     setMagnitude(event.target.value);
                     onMagnitudeChange?.(event.target.value);
                 }}
@@ -132,6 +135,7 @@ export default function QuantityInputDiv({
                         name={name ? `${name}-unit` : undefined}
                         value={chosen?.value}
                         onChange={(event) => {
+                            takeUnitReset();
                             setUnit(event.target.value);
                             onUnitChange?.(event.target.value);
                         }}

@@ -1,7 +1,8 @@
 // <lily-numeric-rating-scale-picker>: a 0 to 10 rating such as a numeric pain rating scale (spec/healthcare-ui item 12).
 // Renders a light-DOM <fieldset class="numeric-rating-scale-picker"> named by its legend, one native radio per number, the
-// consumer's anchor words linked to the end radios. Attributes: label, min, max, min-label, max-label, value, name,
+// consumer's anchor words linked to the end radios. Attributes: label, min, max, min-label, max-label, value, name, form,
 // required. Fires a bubbling "change" from the chosen radio; the host's value property reads the choice.
+import { ratingDescription } from "../lib/rating-scale.js";
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
@@ -12,6 +13,7 @@ const HANDLED = new Set([
     "max-label",
     "value",
     "name",
+    "form",
     "required",
 ]);
 let nextId = 0;
@@ -52,6 +54,9 @@ export class NumericRatingScalePicker extends HTMLElement {
 
     #fill(fieldset: HTMLFieldSetElement): void {
         const attr = (name: string) => this.getAttribute(name) ?? "";
+        const form = this.getAttribute("form");
+        if (form === null) fieldset.removeAttribute("form");
+        else fieldset.setAttribute("form", form);
         const min = Number(this.getAttribute("min") ?? 0);
         const max = Number(this.getAttribute("max") ?? 10);
         const id = this.#id;
@@ -74,14 +79,19 @@ export class NumericRatingScalePicker extends HTMLElement {
             label.className = "numeric-rating-scale-picker-option";
             const input = document.createElement("input");
             input.type = "radio";
+            if (form !== null) input.setAttribute("form", form);
             input.name = attr("name") || "rating";
             input.value = String(step);
             input.defaultChecked = attr("value") === String(step);
             if (step === min && this.hasAttribute("required")) input.required = true;
-            if (step === min && attr("min-label"))
-                input.setAttribute("aria-describedby", `${id}-min`);
-            else if (step === max && attr("max-label"))
-                input.setAttribute("aria-describedby", `${id}-max`);
+            const description = ratingDescription(
+                id,
+                step === min,
+                step === max,
+                attr("min-label"),
+                attr("max-label"),
+            );
+            if (description) input.setAttribute("aria-describedby", description);
             label.append(input, ` ${step}`);
             options.append(label);
         }
@@ -90,10 +100,7 @@ export class NumericRatingScalePicker extends HTMLElement {
     }
 
     get value(): string {
-        return (
-            this.#fieldset?.querySelector<HTMLInputElement>("input:checked")?.value ??
-            this.getAttribute("value") ??
-            ""
-        );
+        if (!this.#fieldset) return this.getAttribute("value") ?? "";
+        return this.#fieldset.querySelector<HTMLInputElement>("input:checked")?.value ?? "";
     }
 }

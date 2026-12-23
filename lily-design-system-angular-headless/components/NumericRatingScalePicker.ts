@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, input, model } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { restoreRadiosOnFormReset } from "./form-reset";
+import { ratingDescription } from "./rating-scale";
 import { provideFormValue } from "./form-value";
 
 let nextId = 0;
@@ -13,7 +15,7 @@ let nextId = 0;
     selector: "lily-numeric-rating-scale-picker",
     providers: [provideFormValue(() => NumericRatingScalePicker, "value")],
     standalone: true,
-    template: `<fieldset class="numeric-rating-scale-picker {{ className() }}" [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><legend class="numeric-rating-scale-picker-legend">{{ label() }}</legend>@if (minLabel()) {<span class="numeric-rating-scale-picker-min-label" [id]="id + '-min'">{{ minLabel() }}</span>}<span class="numeric-rating-scale-picker-options">@for (step of steps(); track step; let i = $index, last = $last) {<label class="numeric-rating-scale-picker-option"><input type="radio" [name]="name()" [value]="'' + step" [checked]="value() === '' + step" [required]="required() && i === 0" [attr.aria-describedby]="i === 0 && minLabel() ? id + '-min' : last && maxLabel() ? id + '-max' : null" (change)="value.set('' + step)" /> {{ step }}</label>}</span>@if (maxLabel()) {<span class="numeric-rating-scale-picker-max-label" [id]="id + '-max'">{{ maxLabel() }}</span>}</fieldset>`,
+    template: `<fieldset class="numeric-rating-scale-picker {{ className() }}" [attr.form]="form() ?? null" [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"><legend class="numeric-rating-scale-picker-legend">{{ label() }}</legend>@if (minLabel()) {<span class="numeric-rating-scale-picker-min-label" [id]="id + '-min'">{{ minLabel() }}</span>}<span class="numeric-rating-scale-picker-options">@for (step of steps(); track step; let i = $index, last = $last) {<label class="numeric-rating-scale-picker-option"><input type="radio" [attr.form]="form() ?? null" [name]="name()" [value]="'' + step" [checked]="value() === '' + step" [required]="required() && i === 0" [attr.aria-describedby]="description(id, i === 0, last, minLabel(), maxLabel())" (change)="takeReset(); value.set('' + step)" /> {{ step }}</label>}</span>@if (maxLabel()) {<span class="numeric-rating-scale-picker-max-label" [id]="id + '-max'">{{ maxLabel() }}</span>}</fieldset>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -30,8 +32,12 @@ export class NumericRatingScalePicker implements OnInit {
     readonly minLabel = input<string>("");
     readonly maxLabel = input<string>("");
     readonly name = input<string>("rating");
+    /** Id of the form that receives the chosen rating. */
+    readonly form = input<string>();
     readonly required = input<boolean>(false);
     readonly value = model<string>("");
+    protected readonly takeReset = restoreRadiosOnFormReset(this.value, this.form);
+    protected readonly description = ratingDescription;
     protected readonly id = `numeric-rating-scale-picker-${++nextId}`;
     protected readonly steps = computed(() =>
         Array.from({ length: Math.max(0, this.max() - this.min() + 1) }, (_, i) => this.min() + i),

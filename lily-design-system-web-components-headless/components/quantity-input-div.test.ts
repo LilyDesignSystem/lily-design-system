@@ -156,3 +156,50 @@ test.each([1, 2])(
         }
     },
 );
+
+test.each(["magnitude", "unit"])(
+    "an immediate %s edit leaves the other part to reset",
+    async (part) => {
+        const form = document.createElement("form");
+        form.id = "weight-form";
+        document.body.append(form);
+        try {
+            const container = document.createElement("div");
+            document.body.append(container);
+            container.innerHTML = `<lily-quantity-input-div label="Weight" magnitude-label="Amount" unit-label="Unit" units='${UNITS}' name="weight" magnitude="75" unit="[lb_av]" form="weight-form"></lily-quantity-input-div>`;
+            const amount = container.querySelector<HTMLInputElement>('input[type="number"]')!;
+            const unit = container.querySelector("select")!;
+            const type = (value: string) => {
+                amount.value = value;
+                amount.dispatchEvent(new Event("input", { bubbles: true }));
+            };
+            const choose = (value: string) => {
+                unit.value = value;
+                unit.dispatchEvent(new Event("change", { bubbles: true }));
+            };
+            const values = () => [
+                new FormData(form).get("weight-magnitude"),
+                new FormData(form).get("weight-unit"),
+                amount.max,
+            ];
+            await type("30");
+            await choose("kg");
+
+            expect(values()).toEqual(["30", "kg", "300"]);
+            form.reset();
+            if (part === "magnitude") await type("41");
+            else await choose("kg");
+            form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(values()).toEqual(
+                part === "magnitude" ? ["41", "[lb_av]", "660"] : ["75", "kg", "300"],
+            );
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(values()).toEqual(["75", "[lb_av]", "660"]);
+        } finally {
+            form.remove();
+        }
+    },
+);

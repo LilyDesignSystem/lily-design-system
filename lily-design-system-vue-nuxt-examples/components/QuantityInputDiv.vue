@@ -3,7 +3,7 @@
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
 import { computed, ref, useAttrs, useId, watch } from "vue";
-import { useFormReset } from "./form-reset";
+import { useFormReset, useFormResetOf } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 type Unit = { value: string; label: string; min?: number; max?: number; step?: number | "any" };
@@ -65,7 +65,8 @@ watch(
 const number = ref<HTMLInputElement | null>(null);
 const select = ref<HTMLSelectElement | null>(null);
 const initialUnit = unit.value;
-useFormReset(magnitude, number, () => {
+useFormReset(magnitude, number);
+const takeUnitReset = useFormResetOf(select, () => {
     const restored = props.units.find((option) => option.value === initialUnit) ?? props.units[0];
     unit.value = restored?.value ?? "";
     if (select.value) select.value.value = restored?.value ?? "";
@@ -104,7 +105,10 @@ useFormReset(magnitude, number, () => {
                 ref="select"
                 :form="form"
                 :value="chosen?.value"
-                @change="unit = ($event.target as HTMLSelectElement).value"
+                @change="
+                    takeUnitReset();
+                    unit = ($event.target as HTMLSelectElement).value;
+                "
                 class="quantity-input-div-unit"
                 :name="name ? `${name}-unit` : undefined"
                 :required="required"

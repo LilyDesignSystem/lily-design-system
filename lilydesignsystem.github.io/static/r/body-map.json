@@ -24,6 +24,7 @@
     "`regions`: { id, label }[] (required) — the regions, in the order the list shows them",
     "`selected`: string[] (optional) — the chosen region ids (bindable or controlled)",
     "`name`: string (optional) — the checkboxes' form name",
+    "`form` (optional) names an external form. Apply it to the fieldset and each checkbox when writing static HTML.",
     "`children`: slot (optional) — the drawing; mark each clickable shape with `data-region`",
     "`...restProps`: any — additional HTML attributes spread onto the root"
   ],

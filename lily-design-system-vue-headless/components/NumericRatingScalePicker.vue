@@ -2,7 +2,9 @@
 // NumericRatingScalePicker: a 0 to 10 rating such as a numeric pain rating scale (spec/healthcare-ui item 12). A fieldset
 // named by its legend, one native radio per number, the consumer's anchor words linked to the end radios. v-model.
 // Props: NumericRatingScalePicker.md.
-import { computed, useAttrs, useId } from "vue";
+import { computed, ref, useAttrs, useId } from "vue";
+import { useFormResetOf } from "./form-reset";
+import { ratingDescription, restoreRating } from "./rating-scale";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -14,6 +16,7 @@ const props = withDefaults(
         minLabel?: string;
         maxLabel?: string;
         name?: string;
+        form?: string;
         required?: boolean;
     }>(),
     { min: 0, max: 10, name: "rating", required: false },
@@ -26,16 +29,25 @@ const id = `numeric-rating-scale-picker-${useId()}`;
 const steps = computed(() =>
     Array.from({ length: Math.max(0, props.max - props.min + 1) }, (_, i) => props.min + i),
 );
-function describedBy(i: number) {
-    if (i === 0 && props.minLabel) return `${id}-min`;
-    if (i === steps.value.length - 1 && props.maxLabel) return `${id}-max`;
-    return undefined;
+const root = ref<HTMLFieldSetElement | null>(null);
+const initial = value.value;
+const takeReset = useFormResetOf(root, () => {
+    value.value = initial;
+    restoreRating(root.value, initial);
+});
+function choose(step: number) {
+    takeReset();
+    value.value = String(step);
 }
 </script>
 
 <template>
     <!-- NumericRatingScalePicker.vue -->
-    <fieldset class="numeric-rating-scale-picker">
+    <fieldset
+        ref="root"
+        class="numeric-rating-scale-picker"
+        :form="form"
+    >
         <legend class="numeric-rating-scale-picker-legend">{{ label }}</legend>
         <span
             v-if="minLabel"
@@ -52,11 +64,14 @@ function describedBy(i: number) {
                 <input
                     type="radio"
                     :name="name"
+                    :form="form"
                     :value="String(step)"
                     :checked="value === String(step)"
                     :required="required && i === 0"
-                    :aria-describedby="describedBy(i)"
-                    @change="value = String(step)"
+                    :aria-describedby="
+                        ratingDescription(id, i === 0, i === steps.length - 1, minLabel, maxLabel)
+                    "
+                    @change="choose(step)"
                 />
                 {{ step }}
             </label>

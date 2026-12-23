@@ -2,7 +2,9 @@
 // BodyMap: marking regions of the body on a consumer-supplied drawing (spec/healthcare-ui item 11). A fieldset named by
 // its legend; the drawing (default slot) is aria-hidden; every region is a real checkbox in a list, which submits with
 // the form, and a click on a shape marked data-region toggles it. v-model:selected. Props: BodyMap.md.
-import { onMounted, ref, useAttrs, watch } from "vue";
+import { ref, useAttrs, watchPostEffect } from "vue";
+import { clickedRegion, markRegions, toggleRegion, restoreRegions } from "./body-map-selection";
+import { useFormResetOf } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 const props = defineProps<{
@@ -11,37 +13,44 @@ const props = defineProps<{
     regions: { id: string; label: string }[];
     /** The checkboxes' form name. */
     name?: string;
+    form?: string;
 }>();
 const selected = defineModel<string[]>("selected", { default: () => [] });
 warnMissingName("BodyMap", props.label, useAttrs()["aria-labelledby"]);
 
 const figure = ref<HTMLDivElement | null>(null);
 
+const root = ref<HTMLFieldSetElement | null>(null);
+const initial = [...selected.value];
+const takeReset = useFormResetOf(root, () => {
+    selected.value = [...initial];
+    restoreRegions(root.value, initial);
+});
+
 function toggle(id: string) {
-    selected.value = selected.value.includes(id)
-        ? selected.value.filter((s) => s !== id)
-        : [...selected.value, id];
+    const reset = takeReset();
+    const next = toggleRegion(reset ? initial : selected.value, id);
+    if (reset) restoreRegions(root.value, next);
+    selected.value = next;
 }
 
 function onFigureClick(event: MouseEvent) {
-    const id = (event.target as Element).closest("[data-region]")?.getAttribute("data-region");
-    if (id && props.regions.some((r) => r.id === id)) toggle(id);
+    const id = clickedRegion(event, props.regions);
+    if (id) toggle(id);
 }
 
-function mirror() {
-    for (const shape of figure.value?.querySelectorAll("[data-region]") ?? []) {
-        if (selected.value.includes(shape.getAttribute("data-region") ?? ""))
-            shape.setAttribute("data-selected", "true");
-        else shape.removeAttribute("data-selected");
-    }
-}
-onMounted(mirror);
-watch(selected, mirror, { flush: "post" });
+watchPostEffect((cleanup) => {
+    if (figure.value) cleanup(markRegions(figure.value, selected.value));
+});
 </script>
 
 <template>
     <!-- BodyMap.vue -->
-    <fieldset class="body-map">
+    <fieldset
+        ref="root"
+        class="body-map"
+        :form="form"
+    >
         <legend class="body-map-legend">{{ label }}</legend>
         <div
             v-if="$slots.default"
@@ -61,6 +70,8 @@ watch(selected, mirror, { flush: "post" });
                     ><input
                         type="checkbox"
                         :name="name"
+                        :form="form"
+                        :defaultChecked="initial.includes(region.id)"
                         :value="region.id"
                         :checked="selected.includes(region.id)"
                         @change="toggle(region.id)"

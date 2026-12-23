@@ -4,6 +4,8 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, omit, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
+import { clickedRegion, markRegions, toggleRegion, restoreRegions } from "./body-map-selection";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export interface BodyMapRegion {
@@ -23,6 +25,8 @@ export interface BodyMapProps {
     onChange?: (selected: string[]) => void;
     /** The checkboxes' form name. */
     name?: string;
+    /** The form id for the group and each checkbox. */
+    form?: string;
     /** The drawing; mark each clickable shape with data-region. */
     children?: JSX.Element;
     [key: string]: unknown;
@@ -42,43 +46,54 @@ export default function BodyMap(props: BodyMapProps) {
         "children",
     );
     warnMissingName("BodyMap", p.label, p["aria-labelledby"]);
-    const [inner, setInner] = createSignal<string[]>(untrack(() => p.defaultSelected));
+    const initial = untrack(() => [...p.defaultSelected]);
+    const [inner, setInner] = createSignal<string[]>(initial);
     const current = () => p.selected ?? inner();
-    const figure: { current: HTMLDivElement | null } = { current: null };
+    let root: HTMLFieldSetElement | undefined;
+    const [figure, setFigure] = createSignal<HTMLDivElement>();
+    const takeReset = useFormReset(
+        () => root,
+        () => {
+            setInner(initial);
+            restoreRegions(root, p.selected ?? initial);
+        },
+        () => p.form,
+    );
 
     function toggle(id: string) {
-        const next = current().includes(id)
-            ? current().filter((s) => s !== id)
-            : [...current(), id];
+        const reset = takeReset();
+        const next = toggleRegion(reset ? (p.selected ?? initial) : current(), id);
         setInner(next);
+        if (reset || p.selected) restoreRegions(root, p.selected ?? next);
         p.onChange?.(next);
     }
 
-    // Mark the consumer's shapes for the chosen regions, whenever the choice changes.
-    createEffect(current, (chosen) => {
-        for (const shape of figure.current?.querySelectorAll("[data-region]") ?? []) {
-            if (chosen.includes(shape.getAttribute("data-region") ?? ""))
-                shape.setAttribute("data-selected", "true");
-            else shape.removeAttribute("data-selected");
-        }
-    });
+    createEffect(
+        () => [figure(), current()] as const,
+        ([drawing, chosen]) => {
+            if (drawing) return markRegions(drawing, chosen);
+        },
+    );
 
     return (
         <fieldset
+            ref={(element) => {
+                root = element;
+            }}
             class={`body-map ${p.class}`}
             {...restProps}
         >
             <legend class="body-map-legend">{p.label}</legend>
             {p.children ? (
                 <div
-                    ref={(el) => (figure.current = el)}
+                    ref={(el) => {
+                        setFigure(el);
+                    }}
                     class="body-map-figure"
                     aria-hidden="true"
                     onClick={(event) => {
-                        const id = (event.target as Element)
-                            .closest("[data-region]")
-                            ?.getAttribute("data-region");
-                        if (id && p.regions.some((r) => r.id === id)) toggle(id);
+                        const id = clickedRegion(event, p.regions);
+                        if (id) toggle(id);
                     }}
                 >
                     {p.children}
@@ -91,9 +106,10 @@ export default function BodyMap(props: BodyMapProps) {
                             <input
                                 type="checkbox"
                                 name={p.name}
+                                form={p.form}
                                 value={region.id}
                                 checked={current().includes(region.id)}
-                                defaultChecked={current().includes(region.id)}
+                                defaultChecked={initial.includes(region.id)}
                                 onChange={() => toggle(region.id)}
                             />{" "}
                             {region.label}

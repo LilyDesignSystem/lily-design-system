@@ -16,4 +16,18 @@ describe("QuantityInputDiv", () => {
         await mount("quantity-input-div");
         expect(el().tagName.toLowerCase()).toBe("div");
     });
+    it("resets both parts without discarding edits on a cancelled reset", async () => {
+        await mount("quantity-input-div");
+        const form = document.createElement("form");
+        document.body.append(form);
+        form.append(el());
+        const values = () => Array.from(new FormData(form).values());
+        form.querySelector("input").value = "0";
+        form.querySelector("select").value = "[lb_av]";
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        expect(values()).toEqual(["0", "[lb_av]"]);
+        form.reset();
+        expect(values()).toEqual(["", "kg"]);
+    });
 });

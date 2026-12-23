@@ -12,6 +12,7 @@ A quantity entered as a number and a unit, each unit with its own min, max and s
 - `units`: units (required) -- `{ value, label, min?, max?, step? }`, the first the default; the number takes the chosen unit's limits
 - `magnitude`, `unit`: string -- the number as typed and the unit chosen; two-way
 - `name`: string (optional) -- base name for `-magnitude` and `-unit`
+- `form` optionally names the form that receives both fields, even when the group is outside it.
 
 ## Usage
 

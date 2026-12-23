@@ -1130,7 +1130,9 @@
       "description": "A picker for marking regions of the body on a consumer-supplied drawing, with a checkbox for each region.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/body-map-selection-utils",
+        "@lily/dev-warning-utils",
+        "@lily/form-reset-utils"
       ],
       "categories": [
         "forms"
@@ -1140,6 +1142,20 @@
           "path": "lily-design-system-react-headless/components/BodyMap.tsx",
           "type": "registry:component",
           "target": "@components/lily/BodyMap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "body-map-selection-utils",
+      "type": "registry:lib",
+      "title": "body-map-selection.ts",
+      "description": "Shared helper module body-map-selection.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/body-map-selection.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/body-map-selection.ts"
         }
       ]
     },
@@ -8253,7 +8269,9 @@
       "description": "A picker for a 0 to 10 rating, such as pain, with the consumer's words at each end.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/form-reset-utils",
+        "@lily/rating-scale-utils"
       ],
       "categories": [
         "pickers"
@@ -9654,6 +9672,20 @@
           "path": "lily-design-system-react-headless/components/range-value.ts",
           "type": "registry:lib",
           "target": "@components/lily/range-value.ts"
+        }
+      ]
+    },
+    {
+      "name": "rating-scale-utils",
+      "type": "registry:lib",
+      "title": "rating-scale.ts",
+      "description": "Shared helper module rating-scale.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/rating-scale.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/rating-scale.ts"
         }
       ]
     },

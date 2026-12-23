@@ -2,8 +2,10 @@
 // light-DOM <fieldset class="body-map"> named by its legend; the element's children (the drawing) move into an
 // aria-hidden .body-map-figure; every region is a real checkbox in a list, which submits with the form, and a click on
 // a shape marked data-region toggles it. Chosen shapes get data-selected.
-// Attributes: label, regions (JSON [{id,label}]), selected (JSON array of ids), name. Fires a bubbling "change"; the
+// Attributes: label, regions (JSON [{id,label}]), selected (JSON array of ids), name, form (external form id), disabled. Fires a bubbling "change"; the
 // host's selected property reads the choice.
+import { afterFieldReset } from "../lib/after-form-reset.js";
+import { clickedRegion, markRegions } from "../lib/body-map-selection.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "regions", "selected", "name"]);
@@ -19,18 +21,28 @@ function parseList<T>(raw: string | null): T[] {
 }
 
 export class BodyMap extends HTMLElement {
+    #stopReset?: () => void;
+    #stopDrawing?: () => void;
     #fieldset: HTMLFieldSetElement | null = null;
 
     // A change to label, regions, selected, name or class is shown (tasks.md P50-T28): the regions are built again. selected is
     // the default, as a checkbox's checked attribute is: a region the person ticked or unticked keeps their choice.
     static get observedAttributes(): string[] {
-        return [...HANDLED, "class"];
+        return [...HANDLED, "class", "form", "disabled"];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(attribute: string): void {
         const fieldset = this.#fieldset;
         const list = fieldset?.querySelector<HTMLElement>(":scope > .body-map-regions");
         if (!fieldset || !list) return;
+        if (attribute === "disabled") {
+            fieldset.disabled = this.hasAttribute("disabled");
+            return;
+        }
+        if (attribute === "form") {
+            for (const field of [fieldset, ...list.querySelectorAll("input")]) this.#setForm(field);
+            return;
+        }
         fieldset.className = rootClassName(this, "body-map");
         const legend = fieldset.querySelector(":scope > .body-map-legend");
         if (legend) legend.textContent = this.getAttribute("label") ?? "";
@@ -43,7 +55,10 @@ export class BodyMap extends HTMLElement {
     }
 
     connectedCallback(): void {
-        if (this.#fieldset) return;
+        if (this.#fieldset) {
+            this.#listen(this.#fieldset);
+            return;
+        }
         const fieldset = document.createElement("fieldset");
         fieldset.className = rootClassName(this, "body-map");
         passThroughAttributes(this, fieldset, HANDLED);
@@ -64,20 +79,35 @@ export class BodyMap extends HTMLElement {
         fieldset.append(this.#regions(new Map()));
 
         figure?.addEventListener("click", (event) => {
-            const id = (event.target as Element | null)
-                ?.closest("[data-region]")
-                ?.getAttribute("data-region");
-            const box = id
-                ? fieldset.querySelector<HTMLInputElement>(`input[value="${CSS.escape(id)}"]`)
-                : null;
-            if (!box) return;
-            box.checked = !box.checked;
-            box.dispatchEvent(new Event("change", { bubbles: true }));
+            const boxes = [
+                ...fieldset.querySelectorAll<HTMLInputElement>(":scope > .body-map-regions input"),
+            ];
+            const id = clickedRegion(
+                event,
+                boxes.map((box) => ({ id: box.value })),
+            );
+            if (id) boxes.find((box) => box.value === id)?.click();
         });
 
         this.appendChild(fieldset);
         this.#fieldset = fieldset;
+        this.#listen(fieldset);
+    }
+
+    #listen(fieldset: HTMLFieldSetElement): void {
+        this.#stopReset = afterFieldReset(fieldset, () => this.#mirror());
         this.#mirror();
+    }
+
+    disconnectedCallback(): void {
+        this.#stopReset?.();
+        this.#stopDrawing?.();
+    }
+
+    #setForm(field: HTMLElement): void {
+        const form = this.getAttribute("form");
+        if (form === null) field.removeAttribute("form");
+        else field.setAttribute("form", form);
     }
 
     #regions(changed: Map<string, boolean>): HTMLUListElement {
@@ -91,6 +121,7 @@ export class BodyMap extends HTMLElement {
             label.className = "body-map-region";
             const input = document.createElement("input");
             input.type = "checkbox";
+            this.#setForm(input);
             if (this.getAttribute("name")) input.name = this.getAttribute("name") as string;
             input.value = region.id;
             input.defaultChecked = chosen.has(region.id);
@@ -106,18 +137,14 @@ export class BodyMap extends HTMLElement {
     get selected(): string[] {
         return [
             ...(this.#fieldset?.querySelectorAll<HTMLInputElement>(
-                ".body-map-regions input:checked",
+                ":scope > .body-map-regions input:checked",
             ) ?? []),
         ].map((i) => i.value);
     }
 
     #mirror(): void {
-        const chosen = this.selected;
-        for (const shape of this.#fieldset?.querySelectorAll(".body-map-figure [data-region]") ??
-            []) {
-            if (chosen.includes(shape.getAttribute("data-region") ?? ""))
-                shape.setAttribute("data-selected", "true");
-            else shape.removeAttribute("data-selected");
-        }
+        this.#stopDrawing?.();
+        const figure = this.#fieldset?.querySelector(":scope > .body-map-figure");
+        if (figure && this.isConnected) this.#stopDrawing = markRegions(figure, this.selected);
     }
 }

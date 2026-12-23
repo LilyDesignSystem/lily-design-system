@@ -25,6 +25,70 @@ const withoutStyleAttribute = (example, ...rest) => [
 ];
 
 export default {
+    "body-map": {
+        test: `
+  it("Tab and Space choose multiple regions and respect cancelled resets", async () => {
+    await mount("body-map");
+    const form = document.createElement("form");
+    document.body.append(form);
+    form.append(el());
+    const [head,chest] = form.querySelectorAll("input");
+    const { default: userEvent } = await import("@testing-library/user-event");
+    const user = userEvent.setup();
+    await user.tab();
+    expect(document.activeElement).toBe(head);
+    await user.keyboard(" ");
+    await user.tab();
+    expect(document.activeElement).toBe(chest);
+    await user.keyboard(" ");
+    expect(new FormData(form).getAll("sites")).toEqual(["head","chest"]);
+    form.addEventListener("reset",event=>event.preventDefault(),{once:true});
+    form.reset();
+    expect(chest.checked).toBe(true);
+    form.reset();
+    expect(new FormData(form).has("sites")).toBe(false);
+  });`,
+    },
+    "numeric-rating-scale-picker": {
+        test: `
+  it("submits zero, preserves it on cancellation and clears the unanswered scale on reset", async () => {
+    await mount("numeric-rating-scale-picker");
+    const form = document.createElement("form");
+    document.body.append(form);
+    form.append(el());
+    const zero = form.querySelector('input[value="0"]');
+    const { default: userEvent } = await import("@testing-library/user-event");
+    const user = userEvent.setup();
+    await user.tab();
+    expect(document.activeElement).toBe(zero);
+    await user.keyboard("{ArrowRight}");
+    expect(new FormData(form).getAll(zero.name)).toEqual(["1"]);
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(zero);
+    form.addEventListener("reset", event => event.preventDefault(), {once:true});
+    form.reset();
+    expect(new FormData(form).getAll(zero.name)).toEqual(["0"]);
+    form.reset();
+    expect(new FormData(form).has(zero.name)).toBe(false);
+  });`,
+    },
+    "quantity-input-div": {
+        test: `
+  it("resets both parts without discarding edits on a cancelled reset", async () => {
+    await mount("quantity-input-div");
+    const form = document.createElement("form");
+    document.body.append(form);
+    form.append(el());
+    const values = () => Array.from(new FormData(form).values());
+    form.querySelector("input").value = "0";
+    form.querySelector("select").value = "[lb_av]";
+    form.addEventListener("reset", event => event.preventDefault(), {once: true});
+    form.reset();
+    expect(values()).toEqual(["0", "[lb_av]"]);
+    form.reset();
+    expect(values()).toEqual(["", "kg"]);
+  });`,
+    },
     badge: {
         aria: 'Plain text by default. Add role="status" for live updates or role="img" with a nonblank aria-label for a static count.',
         storyText: "New",

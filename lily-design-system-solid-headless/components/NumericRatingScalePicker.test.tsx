@@ -1,3 +1,4 @@
+import { createSignal, flush } from "solid-js";
 import { render, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -55,4 +56,83 @@ describe("NumericRatingScalePicker", () => {
             "5",
         ]);
     });
+});
+
+test("an external form restores the starting rating but keeps a newer choice", async () => {
+    const form = document.createElement("form");
+    form.id = "rating-survey";
+    document.body.append(form);
+    try {
+        const { container } = render(() => (
+            <Subject {...{ label: "Rating", defaultValue: "4", form: form.id, name: "score" }} />
+        ));
+        const radios = container.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+        const choose = (i: number) => radios[i].click();
+        const read = () => new FormData(form).getAll("score");
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            flush();
+        };
+        expect(read()).toEqual(["4"]);
+        choose(7);
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["7"]);
+        form.reset();
+        choose(0);
+        await settle();
+        expect(read()).toEqual(["0"]);
+
+        form.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settle();
+        expect(read()).toEqual(["4"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("a single radio is described by both endpoint labels in scale order", () => {
+    const { container } = render(() => (
+        <Subject
+            {...{ label: "Rating", min: 3, max: 3, minLabel: "Minimum", maxLabel: "Maximum" }}
+        />
+    ));
+    const radio = container.querySelector("input")!;
+    const ids = radio.getAttribute("aria-describedby")!.split(" ");
+    expect(ids.map((id) => document.getElementById(id)?.textContent?.trim())).toEqual([
+        "Minimum",
+        "Maximum",
+    ]);
+});
+
+test("reset follows a changed controlled rating without reporting a user edit", async () => {
+    const form = document.createElement("form");
+    form.id = "controlled-score";
+    document.body.append(form);
+    const changed = vi.fn();
+    try {
+        const [score, setScore] = createSignal("3");
+        render(() => (
+            <Subject
+                label="Rating"
+                form={form.id}
+                value={score()}
+                onChange={changed}
+            />
+        ));
+        setScore("7");
+        flush();
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        flush();
+        expect(new FormData(form).get("rating")).toBe("7");
+        expect(changed).not.toHaveBeenCalled();
+    } finally {
+        form.remove();
+    }
 });

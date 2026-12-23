@@ -641,8 +641,8 @@ medication-view	ARIA evidence incomplete	no	no	no	yes	1	0	yes	-
 decision-support-card	key evidence incomplete	no	yes	no	yes	7	8	no	-
 early-warning-score-view	ARIA evidence incomplete	no	no	no	yes	1	0	yes	-
 age-view	automated evidence complete	no	no	no	yes	1	8	yes	-
-numeric-rating-scale-picker	key evidence incomplete	no	yes	yes	no	7	6	no	-
-body-map	key evidence incomplete	no	yes	no	yes	7	8	no	-
+numeric-rating-scale-picker	automated evidence complete	no	yes	yes	no	8	8	no	-
+body-map	automated evidence complete	no	yes	no	yes	8	8	no	-
 record-list	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 medication-record-list	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 problem-record-list	ARIA evidence incomplete	no	no	no	yes	1	5	yes	-

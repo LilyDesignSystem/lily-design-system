@@ -9,7 +9,7 @@ import {
     model,
     OnInit,
 } from "@angular/core";
-import { restoreOnFormReset } from "./form-reset";
+import { restoreOnFormReset, restoreOnOwnFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 let nextId = 0;
@@ -53,7 +53,7 @@ export interface QuantityUnit {
                 class="quantity-input-div-unit"
                 [id]="baseId() + '-unit'"
                 [attr.form]="form() ?? null" [attr.name]="name() ? name() + '-unit' : null"
-                (change)="unit.set($any($event.target).value)"
+                (change)="takeUnitReset(); unit.set($any($event.target).value)"
                 [required]="required()"
                 [disabled]="disabled()"
             >
@@ -104,19 +104,28 @@ export class QuantityInputDiv implements OnInit {
         () => this.units().find((u) => u.value === this.currentUnit()) ?? this.units()[0],
     );
 
+    protected readonly takeUnitReset: () => boolean;
+
     constructor() {
         // A form reset puts the native controls back; put the models back with them.
         let initialUnit: string;
         afterNextRender(() => {
             initialUnit = this.chosen()?.value ?? "";
         });
-        restoreOnFormReset(this.magnitude, 0, this.form, () => {
-            const restored =
-                this.units().find((option) => option.value === initialUnit) ?? this.units()[0];
-            this.unit.set(restored?.value ?? "");
-            const select = this.lilyHost.nativeElement.querySelector("select");
-            if (select) select.value = restored?.value ?? "";
-        });
+        restoreOnFormReset(this.magnitude, 0, this.form);
+        this.takeUnitReset = restoreOnOwnFormReset(
+            () => {
+                this.form();
+                return this.lilyHost.nativeElement.querySelector("input")?.form ?? null;
+            },
+            () => {
+                const restored =
+                    this.units().find((option) => option.value === initialUnit) ?? this.units()[0];
+                this.unit.set(restored?.value ?? "");
+                const select = this.lilyHost.nativeElement.querySelector("select");
+                if (select) select.value = restored?.value ?? "";
+            },
+        );
     }
 
     ngOnInit(): void {

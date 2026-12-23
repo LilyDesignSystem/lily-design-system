@@ -63,3 +63,92 @@ describe("BodyMap follows its attributes (P50-T28)", () => {
         expect(box("knee").checked).toBe(false);
     });
 });
+
+test("the external form, checkboxes and drawing agree after cancellation, reset and immediate edits", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "map-owner";
+    try {
+        const host = document.createElement("lily-body-map") as BodyMap;
+        host.setAttribute("form", form.id);
+        host.setAttribute("name", "sites");
+        host.setAttribute(
+            "regions",
+            '[{"id":"head","label":"Head"},{"id":"left-arm","label":"Left arm"}]',
+        );
+        host.setAttribute("selected", '["head"]');
+        host.innerHTML = '<svg><circle data-region="head"/><rect data-region="left-arm"/></svg>';
+        document.body.append(host);
+        const group = document.querySelector<HTMLFieldSetElement>("fieldset.body-map")!;
+        const [head, arm] = group.querySelectorAll<HTMLInputElement>("input");
+        const shape = group.querySelector("rect")!;
+        const clickShape = () =>
+            shape.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        const check = (values: string[]) => {
+            expect(new FormData(form).getAll("sites")).toEqual(values);
+            expect([head.checked, arm.checked]).toEqual(
+                ["head", "left-arm"].map((id) => values.includes(id)),
+            );
+            expect(
+                [...group.querySelectorAll("[data-selected]")].map((node) =>
+                    node.getAttribute("data-region"),
+                ),
+            ).toEqual(values);
+            expect(host.selected).toEqual(values);
+        };
+        const settle = async (action: () => void) => {
+            action();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        };
+        check(["head"]);
+        await settle(() => head.click());
+        check([]);
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        await settle(() => form.reset());
+        check([]);
+        await settle(() => {
+            form.reset();
+            clickShape();
+        });
+        check(["head", "left-arm"]);
+        await settle(() => {
+            form.reset();
+            head.click();
+        });
+        check([]);
+        await settle(() => form.reset());
+        check(["head"]);
+        shape.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        await settle(clickShape);
+        check(["head"]);
+        group.disabled = true;
+        await settle(clickShape);
+        group.disabled = false;
+        check(["head"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("changing the owner and reconnecting keeps edits and follows only the new form", async () => {
+    document.body.innerHTML = `<form id="a"></form><form id="b"></form><lily-body-map form="a" name="sites" regions='[{"id":"head","label":"Head"}]'><span data-region="head"></span></lily-body-map>`;
+    const host = document.querySelector("lily-body-map") as BodyMap;
+    const shape = host.querySelector("span")!;
+    const [first, second] = document.forms;
+    host.setAttribute("disabled", "");
+    shape.click();
+    expect(host.selected).toEqual([]);
+    host.removeAttribute("disabled");
+    shape.click();
+    host.setAttribute("form", "b");
+    host.remove();
+    document.body.append(host);
+    first.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(new FormData(first).has("sites")).toBe(false);
+    expect(new FormData(second).getAll("sites")).toEqual(["head"]);
+    expect(shape.dataset.selected).toBe("true");
+    second.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(host.selected).toEqual([]);
+    expect(shape.dataset.selected).toBeUndefined();
+});

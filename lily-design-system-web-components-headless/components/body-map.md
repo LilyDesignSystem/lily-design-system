@@ -18,4 +18,4 @@ From the Storybook story, `components/body-map.stories.ts`.
 
 ## Attributes
 
-label, regions (JSON [{id,label}]), selected (JSON array of ids), name. Fires a bubbling "change"; the host's selected property reads the choice.
+label, regions (JSON [{id,label}]), selected (JSON array of ids), name, form (external form id), disabled. Fires a bubbling "change"; the host's selected property reads the choice.

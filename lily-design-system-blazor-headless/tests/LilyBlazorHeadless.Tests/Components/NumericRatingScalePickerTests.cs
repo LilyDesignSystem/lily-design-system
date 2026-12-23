@@ -6,6 +6,38 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class NumericRatingScalePickerTests : TestContext
 {
+    public NumericRatingScalePickerTests()
+    {
+        var module = JSInterop.SetupModule(NumericRatingScalePicker.FormResetModulePath);
+        var handle = module.SetupModule("attachRatingReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
+    [Fact]
+    public async Task An_external_form_resets_the_chosen_rating_without_repeating_notifications()
+    {
+        var changes = new List<string>();
+        var cut = RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
+            .Add(x => x.Form, "survey").Add(x => x.Value, "4")
+            .Add(x => x.ValueChanged, (string v) => changes.Add(v)));
+        Assert.Equal("survey", cut.Find("fieldset").GetAttribute("form"));
+        Assert.All(cut.FindAll("input"), radio => Assert.Equal("survey", radio.GetAttribute("form")));
+        cut.Find("input[value='0']").Change("0");
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Equal(["0", "4"], changes);
+        Assert.Equal("4", cut.Find("input[checked]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void One_point_has_both_descriptions()
+    {
+        var cut = RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
+            .Add(x => x.Min, 0).Add(x => x.Max, 0).Add(x => x.MinLabel, "Low").Add(x => x.MaxLabel, "High"));
+        var ids = cut.Find("input").GetAttribute("aria-describedby")!.Split(' ');
+        Assert.Equal(["Low", "High"], ids.Select(id => cut.Find("#" + id).TextContent));
+    }
+
     [Fact]
     public void Is_a_fieldset_with_a_legend_radios_and_described_ends()
     {

@@ -2,6 +2,8 @@
 // its legend; the drawing is aria-hidden; every region is a real checkbox in a list, which submits with the form, and a
 // click on a shape marked data-region toggles it. Props: BodyMap.md.
 import React, { useEffect, useRef, useState } from "react";
+import { clickedRegion, markRegions, toggleRegion, restoreRegions } from "./body-map-selection";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export interface BodyMapRegion {
@@ -21,6 +23,8 @@ export interface BodyMapProps {
     onChange?: (selected: string[]) => void;
     /** The checkboxes' form name. */
     name?: string;
+    /** The form id for the group and each checkbox. */
+    form?: string;
     /** The drawing; mark each clickable shape with data-region. */
     children?: React.ReactNode;
     [key: string]: unknown;
@@ -34,30 +38,42 @@ export default function BodyMap({
     defaultSelected = [],
     onChange,
     name,
+    form,
     children,
     ...restProps
 }: BodyMapProps) {
     warnMissingName("BodyMap", label, restProps["aria-labelledby"]);
-    const [inner, setInner] = useState<string[]>(defaultSelected);
+    const [initial] = useState(() => [...defaultSelected]);
+    const [inner, setInner] = useState(initial);
     const current = selected ?? inner;
     const figure = useRef<HTMLDivElement>(null);
 
+    const root = useRef<HTMLFieldSetElement>(null);
+    const takeReset = useFormReset(
+        root,
+        () => {
+            setInner(initial);
+            restoreRegions(root.current, selected ?? initial);
+        },
+        form,
+    );
+
     function toggle(id: string) {
-        const next = current.includes(id) ? current.filter((s) => s !== id) : [...current, id];
+        const reset = takeReset();
+        const next = toggleRegion(reset ? (selected ?? initial) : current, id);
+        if (reset) restoreRegions(root.current, selected ?? next);
         setInner(next);
         onChange?.(next);
     }
 
     useEffect(() => {
-        for (const shape of figure.current?.querySelectorAll("[data-region]") ?? []) {
-            if (current.includes(shape.getAttribute("data-region") ?? ""))
-                shape.setAttribute("data-selected", "true");
-            else shape.removeAttribute("data-selected");
-        }
-    });
+        if (figure.current) return markRegions(figure.current, current);
+    }, [current, children]);
 
     return (
         <fieldset
+            ref={root}
+            form={form}
             className={`body-map ${className}`}
             {...restProps}
         >
@@ -68,10 +84,8 @@ export default function BodyMap({
                     className="body-map-figure"
                     aria-hidden="true"
                     onClick={(event) => {
-                        const id = (event.target as Element)
-                            .closest("[data-region]")
-                            ?.getAttribute("data-region");
-                        if (id && regions.some((r) => r.id === id)) toggle(id);
+                        const id = clickedRegion(event, regions);
+                        if (id) toggle(id);
                     }}
                 >
                     {children}
@@ -84,6 +98,7 @@ export default function BodyMap({
                             <input
                                 type="checkbox"
                                 name={name}
+                                form={form}
                                 value={region.id}
                                 checked={current.includes(region.id)}
                                 onChange={() => toggle(region.id)}

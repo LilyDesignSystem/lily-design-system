@@ -8,7 +8,7 @@
   CSS class: body-map (parts: -legend, -figure, -regions, -region)
 
   Params:
-    label (required, the legend), regions ([{ id, label }], required), selected (array of ids), name, drawing (HTML),
+    label (required, the legend), regions ([{ id, label }], required), selected (array of ids), name, form (external form id), drawing (HTML),
     id, classes, attributes
 
   Usage:
@@ -20,6 +20,7 @@
 {%- set chosen = p.selected or [] -%}
 <fieldset
   class="body-map{% if p.classes %} {{ p.classes }}{% endif %}"
+  {%- if p.form %} form="{{ p.form }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 ><legend class="body-map-legend">{{ p.label }}</legend>
@@ -27,7 +28,7 @@
 {%- if drawing | trim %}<div class="body-map-figure" aria-hidden="true">{{ drawing }}</div>{% endif -%}
 <ul class="body-map-regions">
 {%- for region in p.regions or [] -%}
-<li><label class="body-map-region"><input type="checkbox"{% if p.name %} name="{{ p.name }}"{% endif %} value="{{ region.id }}"{% if region.id in chosen %} checked{% endif %}> {{ region.label }}</label></li>
+<li><label class="body-map-region"><input type="checkbox"{% if p.form %} form="{{ p.form }}"{% endif %}{% if p.name %} name="{{ p.name }}"{% endif %} value="{{ region.id }}"{% if region.id in chosen %} checked{% endif %}> {{ region.label }}</label></li>
 {%- endfor -%}
 </ul></fieldset>
 {%- endmacro -%}

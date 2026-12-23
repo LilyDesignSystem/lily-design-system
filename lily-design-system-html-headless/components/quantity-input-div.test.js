@@ -19,6 +19,28 @@ describe("QuantityInputDiv", function () {
         await expect($('label[for="weight-unit"]')).toExist();
     });
 
+    it("resets both submitted fields and preserves an immediate edit", async function () {
+        const values = await browser.execute(() => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            form.append(document.querySelector(".quantity-input-div"));
+            const number = form.querySelector("input");
+            const select = form.querySelector("select");
+            number.value = "0";
+            select.value = "[lb_av]";
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            const before = Array.from(new FormData(form).values());
+            form.reset();
+            number.value = "40";
+            return [before, Array.from(new FormData(form).values())];
+        });
+        expect(values).toEqual([
+            ["0", "[lb_av]"],
+            ["40", "kg"],
+        ]);
+    });
+
     it("each unit's limits sit on its option, for the consumer's script", async function () {
         expect(await $('option[value="[lb_av]"]').getAttribute("data-max")).toBe("660");
     });

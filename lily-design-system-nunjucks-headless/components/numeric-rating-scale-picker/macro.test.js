@@ -48,3 +48,26 @@ describe("numeric-rating-scale-picker", () => {
         expect(radios[2].checked).toBe(true);
     });
 });
+
+it("associates a single zero rating with its external owner and both descriptions", () => {
+    const { document } = render("numeric-rating-scale-picker", {
+        label: "Score",
+        min: 0,
+        max: 0,
+        value: 0,
+        form: "outside",
+        minLabel: "Minimum",
+        maxLabel: "Maximum",
+    });
+    const form = document.createElement("form");
+    form.id = "outside";
+    document.body.append(form);
+    const radio = document.querySelector("input");
+    expect(radio.form).toBe(form);
+    expect(new document.defaultView.FormData(form).get("rating")).toBe("0");
+    const ids = radio.getAttribute("aria-describedby").split(" ");
+    expect(ids.map((id) => document.getElementById(id).textContent)).toEqual([
+        "Minimum",
+        "Maximum",
+    ]);
+});

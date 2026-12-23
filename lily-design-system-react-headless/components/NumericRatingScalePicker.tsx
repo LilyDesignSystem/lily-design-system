@@ -1,7 +1,9 @@
 // NumericRatingScalePicker: a 0 to 10 rating such as a numeric pain rating scale (spec/healthcare-ui item 12). A fieldset
 // named by its legend, one native radio per number, the consumer's anchor words linked to the end radios. Props:
 // NumericRatingScalePicker.md.
-import React, { useId, useState } from "react";
+import React, { useId, useRef, useState } from "react";
+import { useFormReset } from "./form-reset";
+import { ratingDescription, restoreRating } from "./rating-scale";
 import { warnMissingName } from "./dev-warning";
 
 export interface NumericRatingScalePickerProps {
@@ -20,6 +22,8 @@ export interface NumericRatingScalePickerProps {
     defaultValue?: string;
     onChange?: (value: string) => void;
     name?: string;
+    /** Form id for the group and every radio. */
+    form?: string;
     required?: boolean;
     [key: string]: unknown;
 }
@@ -35,6 +39,7 @@ export default function NumericRatingScalePicker({
     defaultValue = "",
     onChange,
     name = "rating",
+    form,
     required = false,
     ...restProps
 }: NumericRatingScalePickerProps) {
@@ -42,9 +47,21 @@ export default function NumericRatingScalePicker({
     const id = useId();
     const [inner, setInner] = useState(defaultValue);
     const current = value ?? inner;
+    const initial = useRef(defaultValue);
+    const root = useRef<HTMLFieldSetElement>(null);
+    const takeReset = useFormReset(
+        root,
+        () => {
+            setInner(initial.current);
+            restoreRating(root.current, value ?? initial.current);
+        },
+        form,
+    );
     const steps = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
     return (
         <fieldset
+            ref={root}
+            form={form}
             className={`numeric-rating-scale-picker ${className}`}
             {...restProps}
         >
@@ -66,17 +83,19 @@ export default function NumericRatingScalePicker({
                         <input
                             type="radio"
                             name={name}
+                            form={form}
                             value={String(step)}
                             checked={current === String(step)}
                             required={required && i === 0}
-                            aria-describedby={
-                                i === 0 && minLabel
-                                    ? `${id}-min`
-                                    : i === steps.length - 1 && maxLabel
-                                      ? `${id}-max`
-                                      : undefined
-                            }
+                            aria-describedby={ratingDescription(
+                                id,
+                                i === 0,
+                                i === steps.length - 1,
+                                minLabel,
+                                maxLabel,
+                            )}
                             onChange={() => {
+                                takeReset();
                                 setInner(String(step));
                                 onChange?.(String(step));
                             }}

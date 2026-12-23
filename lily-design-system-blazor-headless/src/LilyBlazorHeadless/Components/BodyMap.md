@@ -12,7 +12,8 @@ See `components/body-map/index.md` for the canonical documentation, and [spec/he
 - `Regions`: { id, label }[] (required) — the regions, in the order the list shows them
 - `Selected`: string[] (optional) — the chosen region ids (bindable or controlled)
 - `Name`: string (optional) — the checkboxes' form name
-- `ChildContent`: slot (optional) — the drawing; mark each clickable shape with `data-region`
+- `Form` (optional) names the form that submits and resets each checkbox. Omit it to use the surrounding form.
+- `Drawing` (optional) receives the chosen IDs so the caller can mark its shapes. Interactive rendering also restores the initial selection and notifies `SelectedChanged` on reset.
 
 ---
 

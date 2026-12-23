@@ -8,7 +8,11 @@ export function afterFormReset(form: Element, restore: () => void, field?: Eleme
 
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
-export function afterFieldReset(field: HTMLInputElement, restore: () => void, editor?: Element) {
+export function afterFieldReset(
+    field: HTMLInputElement | HTMLFieldSetElement,
+    restore: () => void,
+    editor?: Element,
+) {
     return listenForReset(field.getRootNode(), () => field.form, restore, editor);
 }
 

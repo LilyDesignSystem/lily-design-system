@@ -17,7 +17,8 @@ for (const k of ["window", "document", "HTMLElement", "Node", "MutationObserver"
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
 const { attach } = await import("../../src/LilyBlazorHeadless/Components/Field.razor.js");
-const { attachFormReset } = await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
+const { attachFormReset, attachRatingReset, attachRegionReset } =
+    await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
 
 test("Field puts its ids first on the control, keeps the consumer's, and takes back only its own", () => {
     document.body.innerHTML = `<div class="field"><label for="medicine">Medicine</label>
@@ -114,4 +115,94 @@ test("a switch sends its pending reset before the delegated click and stops on d
     handle.dispose();
     button.click();
     assert.deepEqual(calls, ["reset", "toggle", "toggle"]);
+});
+
+test("a rating fieldset follows its owner and keeps later choices", async () => {
+    document.body.innerHTML =
+        '<form id="one"></form><form id="two"></form><fieldset form="one"><input type="radio" name="rating" value="0" form="one"><input type="radio" name="rating" value="4" form="one"></fieldset>';
+    const [first, second] = document.forms;
+    const group = document.querySelector("fieldset");
+    const [zero, four] = group.querySelectorAll("input");
+    const calls = [];
+    const handle = attachRatingReset(
+        group,
+        {
+            invokeMethodAsync(method) {
+                calls.push(method);
+            },
+        },
+        "Reset",
+        "4",
+    );
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 0));
+    first.reset();
+    zero.click();
+    await wait();
+    assert.deepEqual(calls, []);
+    assert.equal(zero.checked, true);
+    first.reset();
+    first.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    first.reset();
+    await wait();
+    assert.deepEqual(calls, ["Reset"]);
+    assert.equal(four.checked, true);
+    for (const part of [group, zero, four]) part.setAttribute("form", "two");
+    first.reset();
+    await wait();
+    assert.deepEqual(calls, ["Reset"]);
+    second.reset();
+    handle.dispose();
+    await wait();
+    assert.deepEqual(calls, ["Reset"]);
+});
+
+test("a map resets all other regions before the newer change reaches Blazor", async () => {
+    document.body.innerHTML =
+        '<form id="owner"></form><fieldset form="owner"><div class="body-map-figure"><input type="checkbox" checked></div><div class="body-map-regions"><input type="checkbox" name="sites" value="head" form="owner"><input type="checkbox" name="sites" value="arm" form="owner"></div></fieldset>';
+    const form = document.forms[0];
+    const group = document.querySelector("fieldset");
+    const [extra, head, arm] = group.querySelectorAll("input");
+    const calls = [];
+    const handle = attachRegionReset(
+        group,
+        {
+            invokeMethodAsync(method) {
+                calls.push(method);
+            },
+        },
+        "reset",
+        ["head"],
+    );
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const onChange = () => calls.push("change");
+    document.addEventListener("change", onChange);
+    try {
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        await wait();
+        assert.deepEqual(calls, []);
+        form.reset();
+        arm.click();
+        await wait();
+        assert.deepEqual(calls, ["reset", "change"]);
+        assert.equal(head.checked, true);
+        assert.equal(arm.checked, true);
+        assert.equal(extra.checked, true);
+        form.reset();
+        head.click();
+        await wait();
+        assert.equal(head.checked, false);
+        assert.equal(arm.checked, false);
+        form.reset();
+        await wait();
+        assert.equal(head.checked, true);
+        assert.equal(arm.checked, false);
+        form.reset();
+        handle.dispose();
+        await wait();
+        assert.deepEqual(calls, ["reset", "change", "reset", "change", "reset"]);
+    } finally {
+        document.removeEventListener("change", onChange);
+        handle.dispose();
+    }
 });

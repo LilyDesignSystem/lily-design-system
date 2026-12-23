@@ -21,4 +21,26 @@ describe("BodyMap", function () {
         await browser.keys([" "]);
         expect(await head.isSelected()).toBe(false);
     });
+
+    it("Tab and Space submit both regions and reset to the original choice", async function () {
+        await browser.execute(() => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            form.append(document.querySelector(".body-map"));
+            form.querySelector("input").defaultChecked = true;
+        });
+        await browser.keys(["Tab"]);
+        await browser.keys(["Tab"]);
+        await browser.keys([" "]);
+        const values = await browser.execute(() => {
+            const form = document.forms[0];
+            const sites = () => new FormData(form).getAll("sites");
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            const both = sites();
+            form.reset();
+            return [both, sites()];
+        });
+        expect(values).toEqual([["head", "chest"], ["head"]]);
+    });
 });

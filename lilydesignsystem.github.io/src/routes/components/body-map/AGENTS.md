@@ -15,7 +15,7 @@
 
 - Renders `<fieldset class="body-map">` with a `<legend>`, the drawing in `.body-map-figure` (`aria-hidden`), and `.body-map-regions`, a list of checkboxes
 - The checkboxes are the control: they submit with the form under `name`, and a keyboard or screen-reader user chooses with them
-- Where script runs, a click on a drawing shape marked `data-region` toggles its checkbox, and chosen shapes get `data-selected` for the theme (Svelte, React, Vue, Angular, Web Components)
+- Where script runs, a click on a drawing shape marked `data-region` toggles its checkbox, and chosen shapes get `data-selected` for the theme (Svelte, React, Solid, Vue, Angular, Web Components)
 - Blazor cannot read the click or mark shapes without JS interop: its `Drawing` fragment receives the chosen ids, so the consumer marks its own shapes; HTML, Nunjucks and Alpine leave the drawing to the consumer's script
 
 ## ARIA
@@ -32,6 +32,7 @@
 - `regions`: { id, label }[] (required) — the regions, in the order the list shows them
 - `selected`: string[] (optional) — the chosen region ids (bindable or controlled)
 - `name`: string (optional) — the checkboxes' form name
+- `form` (optional) names an external form. Apply it to the fieldset and each checkbox when writing static HTML.
 - `children`: slot (optional) — the drawing; mark each clickable shape with `data-region`
 - `...restProps`: any — additional HTML attributes spread onto the root
 

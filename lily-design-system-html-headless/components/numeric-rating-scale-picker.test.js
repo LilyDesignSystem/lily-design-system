@@ -17,6 +17,27 @@ describe("NumericRatingScalePicker", function () {
         expect(await $('input[value="10"]').getAttribute("aria-describedby")).toBe("nrs-demo-max");
     });
 
+    it("submits zero and preserves a new selection after reset", async function () {
+        const scores = await browser.execute(() => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            form.append(document.querySelector("fieldset"));
+            const radios = form.querySelectorAll("input");
+            radios[4].defaultChecked = true;
+            radios[7].click();
+            form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            form.reset();
+            const read = () => new FormData(form).getAll(radios[0].name);
+            const cancelled = read();
+            form.reset();
+            radios[0].click();
+            const edited = read();
+            form.reset();
+            return [cancelled, edited, read()];
+        });
+        expect(scores).toEqual([["7"], ["0"], ["4"]]);
+    });
+
     it("arrow keys move and choose", async function () {
         await $('input[value="3"]').click();
         await browser.keys(["ArrowRight"]);

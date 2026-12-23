@@ -28,7 +28,7 @@ import {
     Injector,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import { LILY_FORM_VALUE } from "./form-value";
+import { LILY_FORM_MANAGED, LILY_FORM_VALUE } from "./form-value";
 
 const CONTROLS = "input, select, textarea, button, fieldset";
 
@@ -101,6 +101,7 @@ function empty(value: unknown, current: unknown): unknown {
         lily-red-orange-yellow-green-blue-radio-group[formControlName], lily-red-orange-yellow-green-blue-radio-group[formControl], lily-red-orange-yellow-green-blue-radio-group[ngModel]`,
     standalone: true,
     providers: [
+        { provide: LILY_FORM_MANAGED, useValue: true },
         {
             provide: NG_VALUE_ACCESSOR,
             useExisting: forwardRef(() => LilyFormControl),

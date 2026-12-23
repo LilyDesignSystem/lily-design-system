@@ -70,3 +70,33 @@ it("P65-T7: a disabled quantity submits neither the number nor the unit", () => 
         expect([...data.keys()]).toEqual(disabled ? [] : ["weight-magnitude", "weight-unit"]);
     }
 });
+
+it.each([1, 2])("an external form resets zero and the chosen unit with %i choices", (count) => {
+    const { document } = render("quantity-input-div", {
+        label: "Weight",
+        magnitudeLabel: "Amount",
+        unitLabel: "Unit",
+        units: units.slice(0, count),
+        name: "weight",
+        magnitude: 0,
+        unit: "[lb_av]",
+        form: "outside",
+    });
+    const form = document.createElement("form");
+    form.id = "outside";
+    document.body.append(form);
+    const amount = document.querySelector('input[type="number"]');
+    const unit = document.querySelector('[name="weight-unit"]');
+    expect(amount.form).toBe(form);
+    expect(unit.form).toBe(form);
+    const data = () => Object.fromEntries(new document.defaultView.FormData(form));
+    const initial = { "weight-magnitude": "0", "weight-unit": count === 1 ? "kg" : "[lb_av]" };
+    expect(data()).toEqual(initial);
+    amount.value = "54";
+    if (count === 2) unit.value = "kg";
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    expect(data()).toEqual({ "weight-magnitude": "54", "weight-unit": "kg" });
+    form.reset();
+    expect(data()).toEqual(initial);
+});
