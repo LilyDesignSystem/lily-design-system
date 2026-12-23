@@ -31,8 +31,9 @@ svelte-headless 0.15.0; the Roadmaps repository is not cloned here, so what it p
 **Done this session:** P50-T6's Angular runner (`lily-design-system-angular-headless/components/clinical-transitions.spec.ts`),
 six runtimes now; the generated healthcare requirements table and the hazard log's evidence name Angular.
 
-**Codeberg refuses pushes** ("check access rights") since at least 2026-12-17 20:55: the `origin` push stops there, so push
-the codefloe.com mirror by URL afterwards and confirm each mirror with `git ls-remote`. Fixing the Codeberg key or access needs the maintainer.
+**CodeFloe replaced Codeberg (2026-12-23).** The Forgejo mirror is `git@codefloe.com:LilyDesignSystem/lily-design-system.git`; the
+Codeberg repositories no longer answer ("Cannot find repository"). Confirm each mirror with `git ls-remote` after a push. Open, for the maintainer: create
+`LilyDesignSystem/lilydesignsystem.github.io` on CodeFloe, then add it to the `github-pages` push URLs.
 
 **Next, for an agent:**
 
@@ -1686,9 +1687,9 @@ Nothing below was built when the phase was written. Web claims are marked unveri
   Verify: the clean run fails on a dependency missing from a lockfile that a normal run does not notice. _(2026-11-21: the worktree half is built. `bin/ci --clean [mode]` takes any mode and removes its worktree on any exit. The first runs found no lockfile gap, two misleading `bin/test` messages (fixed) and an Alpine step that made `--fast` need an install (now skipped without one); see [spec/local-ci](spec/local-ci/index.md#6-a-clean-room-mode). Open: the container for the Linux jobs, and an injected missing lockfile entry.)_
 - [ ] **P24-T7 Trial `act` on one job.** Run `verify` and one Playwright job with `act` (not installed); record what does not work and what the arm64 versus amd64 images change. Reported gaps (concurrency, parts of the `github` context, `workflow_dispatch` inputs, service containers) are from secondary sources and unverified. Not a gate.
       Verify: the notes in `spec/local-ci` list each failure with its job.
-- [ ] **P24-T8 Trial a Forgejo runner with the unchanged `ci.yml`.** Register a Forgejo Actions runner on the Mac or a small VM against Codeberg and run one job from the same file.
+- [ ] **P24-T8 Trial a Forgejo runner with the unchanged `ci.yml`.** Register a Forgejo Actions runner on the Mac or a small VM against CodeFloe (the mirror moved from Codeberg 2026-12-23) and run one job from the same file.
       Verify: one job runs green on the Forgejo runner, or the notes name why it cannot.
-- [ ] **P24-T9 Decide on a second forge's CI.** _(Maintainer decision.)_ Options: Woodpecker on Codeberg by request form (hosted, "as-is and might break at any time", `linux/amd64` only), Forgejo Actions on your own runner (T8), a self-hosted GitHub runner, or none. A self-hosted runner on this public repository must run only `push` on `main`, never pull requests from forks. GitLab's open source program and the postponed GitHub self-hosted fee are unverified for 2026.
+- [ ] **P24-T9 Decide on a second forge's CI.** _(Maintainer decision.)_ Options (written for Codeberg; what CI CodeFloe offers is unchecked): Woodpecker on Codeberg by request form (hosted, "as-is and might break at any time", `linux/amd64` only), Forgejo Actions on your own runner (T8), a self-hosted GitHub runner, or none. A self-hosted runner on this public repository must run only `push` on `main`, never pull requests from forks. GitLab's open source program and the postponed GitHub self-hosted fee are unverified for 2026.
       Verify: the decision and its reason are recorded in `spec/local-ci`.
 - [x] **P24-T10 Say what CI is for.** Once T2 exists: CI proves the clean-room result for an outside observer and holds the OIDC identity for publishing; the maintainer's gate is `bin/ci`. State it in `spec/tooling` and `docs/releasing.md`.
       Verify: both documents say it, and `bin/check-links` passes. _(2026-11-13: done in be89a5556; `spec/tooling` and `docs/releasing.md` both say it, and `bin/check-links` passes.)_

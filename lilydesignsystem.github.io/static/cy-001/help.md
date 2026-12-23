@@ -271,7 +271,7 @@ Agorwch issues a PRs yn [github.com/LilyDesignSystem/lily-design-system](https:/
 
 - **Cwestiynau ac adroddiadau namau** — agorwch issue yn [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-bost** — mae'r cynhaliwr yn darllen [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ac yn croesawu cydweithio, arweiniad, ac adborth.
-- **Drychau** — mae Lily hefyd yn cael ei wthio i [Codeberg](https://codeberg.org/LilyDesignSystem) and [GitLab](https://gitlab.com/LilyDesignSystem), fel y gallwch gymryd rhan o'r efail sydd orau gennych.
+- **Drychau** — mae Lily hefyd yn cael ei wthio i [CodeFloe](https://codefloe.com/LilyDesignSystem) and [GitLab](https://gitlab.com/LilyDesignSystem), fel y gallwch gymryd rhan o'r efail sydd orau gennych.
 - **Ymddygiad** — mae'r prosiect yn dilyn cod ymddygiad safonol; byddwch yn garedig, rhagdybiwch ewyllys da.
 
 ## Cwestiynau cyffredin

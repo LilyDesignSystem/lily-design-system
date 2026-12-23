@@ -271,7 +271,7 @@ Lily فتيّ ويرحب بالتعاون. وأنفع المساهمات حال�
 
 - **الأسئلة وتقارير الأخطاء** — افتح مشكلة على [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **البريد الإلكتروني** — يقرأ القائم على الصيانة [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ويرحب بالتعاون والإرشاد والملاحظات.
-- **المرايا** — يُدفَع Lily أيضًا إلى [Codeberg](https://codeberg.org/LilyDesignSystem) و[GitLab](https://gitlab.com/LilyDesignSystem)، فيمكنك المشاركة من المنصة التي تفضّلها.
+- **المرايا** — يُدفَع Lily أيضًا إلى [CodeFloe](https://codefloe.com/LilyDesignSystem) و[GitLab](https://gitlab.com/LilyDesignSystem)، فيمكنك المشاركة من المنصة التي تفضّلها.
 - **السلوك** — يتبع المشروع مدونة سلوك معيارية؛ كن لطيفًا وافترض حسن النية.
 
 ## الأسئلة الشائعة

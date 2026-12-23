@@ -224,7 +224,7 @@ This document is rendered on the website at
 [/roadmap/](https://lilydesignsystem.com/roadmap/)). There is no
 newsletter or social account yet. Watch the repository on
 [GitHub](https://github.com/LilyDesignSystem/lily-design-system/), or the mirrors
-on GitLab and Codeberg. The outreach plan that would change this is written down
+on GitLab and CodeFloe. The outreach plan that would change this is written down
 in [help/outreach/index.md](help/outreach/index.md).
 
 ---

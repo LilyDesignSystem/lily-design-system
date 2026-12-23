@@ -271,7 +271,7 @@ Opret issues og PR'er på [github.com/LilyDesignSystem/lily-design-system](https
 
 - **Spørgsmål og fejlrapporter** – opret en issue på [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** – vedligeholderen læser [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) og byder samarbejde, vejledning og feedback velkommen.
-- **Spejle** – Lily pushes også til [Codeberg](https://codeberg.org/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), så du kan deltage fra den forge, du foretrækker.
+- **Spejle** – Lily pushes også til [CodeFloe](https://codefloe.com/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), så du kan deltage fra den forge, du foretrækker.
 - **Adfærd** – projektet følger en standardadfærdskodeks; vær venlig og antag god tro.
 
 ## FAQ

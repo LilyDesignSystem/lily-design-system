@@ -271,7 +271,7 @@ Atidarykite issue ir PR adresu [github.com/LilyDesignSystem/lily-design-system](
 
 - **Klausimai ir klaidų ataskaitos** — atidarykite issue adresu [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **El. paštas** — prižiūrėtojas skaito [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ir sveikina bendradarbiavimą, patarimus ir atsiliepimus.
-- **Veidrodžiai** — Lily taip pat siunčiamas į [Codeberg](https://codeberg.org/LilyDesignSystem) ir [GitLab](https://gitlab.com/LilyDesignSystem), kad galėtumėte dalyvauti iš jums patinkančios forge.
+- **Veidrodžiai** — Lily taip pat siunčiamas į [CodeFloe](https://codefloe.com/LilyDesignSystem) ir [GitLab](https://gitlab.com/LilyDesignSystem), kad galėtumėte dalyvauti iš jums patinkančios forge.
 - **Elgesys** — projektas laikosi standartinio elgesio kodekso; būkite malonūs, pripažinkite gerą valią.
 
 ## DUK

@@ -271,7 +271,7 @@ Otvárajte issue a PR na [github.com/LilyDesignSystem/lily-design-system](https:
 
 - **Otázky a hlásenia chýb** — otvorte issue na [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** — správca číta [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) a víta spoluprácu, vedenie a spätnú väzbu.
-- **Zrkadlá** — Lily sa tiež odosiela na [Codeberg](https://codeberg.org/LilyDesignSystem) a [GitLab](https://gitlab.com/LilyDesignSystem), takže sa môžete zúčastniť z forge, ktorý uprednostňujete.
+- **Zrkadlá** — Lily sa tiež odosiela na [CodeFloe](https://codefloe.com/LilyDesignSystem) a [GitLab](https://gitlab.com/LilyDesignSystem), takže sa môžete zúčastniť z forge, ktorý uprednostňujete.
 - **Správanie** — projekt sa riadi štandardným kódexom správania; buďte láskaví, predpokladajte dobrú vieru.
 
 ## FAQ

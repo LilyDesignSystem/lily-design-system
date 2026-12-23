@@ -162,7 +162,7 @@ spec/tooling) or pin a commit.
 2. Bump spec §14's version and date in the same commit.
 3. Annotated tag on that commit: `git tag -a vX.Y.Z <sha> -m "<one-line>"`,
    then `git push origin vX.Y.Z` (origin fans out to GitHub, GitLab,
-   and Codeberg).
+   and CodeFloe).
 4. GitHub Release from the CHANGELOG section:
    `gh release create vX.Y.Z --title "X.Y.Z — <name>" --notes-file <notes> --verify-tag`.
 5. `make publish-github-pages` if the docs site changed (the site is the one

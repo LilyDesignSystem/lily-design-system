@@ -271,7 +271,7 @@ Nyiss issue-kat és PR-eket itt: [github.com/LilyDesignSystem/lily-design-system
 
 - **Kérdések és hibajelentések** – nyiss egy issue-t itt: [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** – a karbantartó olvassa a [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) címet, és szívesen fogadja az együttműködést, az útmutatást és a visszajelzést.
-- **Tükrök** – a Lily ide is fel van töltve: [Codeberg](https://codeberg.org/LilyDesignSystem) és [GitLab](https://gitlab.com/LilyDesignSystem), hogy az általad preferált forge-ról is részt vehess.
+- **Tükrök** – a Lily ide is fel van töltve: [CodeFloe](https://codefloe.com/LilyDesignSystem) és [GitLab](https://gitlab.com/LilyDesignSystem), hogy az általad preferált forge-ról is részt vehess.
 - **Magatartás** – a projekt egy szokásos magatartási kódexet követ; légy kedves, feltételezz jóhiszeműséget.
 
 ## GYIK

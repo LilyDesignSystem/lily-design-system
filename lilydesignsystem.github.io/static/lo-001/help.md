@@ -271,7 +271,7 @@ Lily ຍັງໜຸ່ມ ແລະຍິນດີຕ້ອນຮັບກາ�
 
 - **ຄຳຖາມ ແລະລາຍງານບັກ** — ເປີດ issue ທີ່ [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **ອີເມວ** — ຜູ້ບຳລຸງຮັກສາອ່ານ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ແລະຍິນດີຕ້ອນຮັບການຮ່ວມມື, ຄຳແນະນຳ ແລະຄຳຕິຊົມ.
-- **ກະຈົກ** — Lily ຍັງຖືກ push ໄປທີ່ [Codeberg](https://codeberg.org/LilyDesignSystem) ແລະ [GitLab](https://gitlab.com/LilyDesignSystem), ເພື່ອໃຫ້ທ່ານເຂົ້າຮ່ວມຈາກ forge ທີ່ທ່ານມັກ.
+- **ກະຈົກ** — Lily ຍັງຖືກ push ໄປທີ່ [CodeFloe](https://codefloe.com/LilyDesignSystem) ແລະ [GitLab](https://gitlab.com/LilyDesignSystem), ເພື່ອໃຫ້ທ່ານເຂົ້າຮ່ວມຈາກ forge ທີ່ທ່ານມັກ.
 - **ຄວາມປະພຶດ** — ໂຄງການປະຕິບັດຕາມຈັນຍາບັນມາດຕະຖານ; ຈົ່ງເປັນມິດ, ສົມມຸດເຈດຕະນາດີ.
 
 ## ຄຳຖາມທີ່ພົບເລື້ອຍ

@@ -271,7 +271,7 @@ Ava teemad ja PR-id aadressil [github.com/LilyDesignSystem/lily-design-system](h
 
 - **Küsimused ja veaaruanded** – ava teema aadressil [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-post** – haldaja loeb [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ja tervitab koostööd, juhiseid ja tagasisidet.
-- **Peeglid** – Lily lükatakse ka [Codeberg](https://codeberg.org/LilyDesignSystem) ja [GitLab](https://gitlab.com/LilyDesignSystem)hoidlasse, et saaksid osaleda oma eelistatud forgest.
+- **Peeglid** – Lily lükatakse ka [CodeFloe](https://codefloe.com/LilyDesignSystem) ja [GitLab](https://gitlab.com/LilyDesignSystem)hoidlasse, et saaksid osaleda oma eelistatud forgest.
 - **Käitumine** – projekt järgib tavalist käitumisjuhendit; ole lahke, eelda head usku.
 
 ## KKK

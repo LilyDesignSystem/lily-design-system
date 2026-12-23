@@ -271,7 +271,7 @@ Maacht Issues a PRs op [github.com/LilyDesignSystem/lily-design-system](https://
 
 - **Froen a Feelerberichter** — maacht en Issue op [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-Mail** — de Maintainer liest [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) a begréisst Zesummenaarbecht, Orientéierung a Feedback.
-- **Spigelen** — Lily gëtt och op [Codeberg](https://codeberg.org/LilyDesignSystem) an [GitLab](https://gitlab.com/LilyDesignSystem)gepusht, sou dass Dir vum Forge aus matmaache kënnt, dee Dir léiwer hutt.
+- **Spigelen** — Lily gëtt och op [CodeFloe](https://codefloe.com/LilyDesignSystem) an [GitLab](https://gitlab.com/LilyDesignSystem)gepusht, sou dass Dir vum Forge aus matmaache kënnt, dee Dir léiwer hutt.
 - **Verhalen** — de Projet follegt engem Standard-Verhaltenskodex; sidd frëndlech, gitt vu gudde Wëlle aus.
 
 ## FAQ

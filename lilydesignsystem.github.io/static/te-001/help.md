@@ -271,7 +271,7 @@ Lily యువ ప్రాజెక్ట్ మరియు సహకారా
 
 - **ప్రశ్నలు మరియు బగ్ నివేదికలు** — ఇక్కడ issue తెరవండి [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **ఇమెయిల్** — నిర్వాహకుడు చదువుతారు [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) మరియు సహకారం, మార్గదర్శకత్వం, అభిప్రాయాన్ని స్వాగతిస్తారు.
-- **మిర్రర్లు** — Lily ఇక్కడకు కూడా పుష్ చేయబడుతుంది [Codeberg](https://codeberg.org/LilyDesignSystem) మరియు [GitLab](https://gitlab.com/LilyDesignSystem), తద్వారా మీరు మీకు ఇష్టమైన ఫోర్జ్ నుండి పాల్గొనవచ్చు.
+- **మిర్రర్లు** — Lily ఇక్కడకు కూడా పుష్ చేయబడుతుంది [CodeFloe](https://codefloe.com/LilyDesignSystem) మరియు [GitLab](https://gitlab.com/LilyDesignSystem), తద్వారా మీరు మీకు ఇష్టమైన ఫోర్జ్ నుండి పాల్గొనవచ్చు.
 - **ప్రవర్తన** — ప్రాజెక్ట్ ప్రామాణిక ప్రవర్తనా నియమావళిని అనుసరిస్తుంది; దయగా ఉండండి, మంచి విశ్వాసాన్ని ఊహించండి.
 
 ## FAQ

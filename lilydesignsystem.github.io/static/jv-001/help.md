@@ -271,7 +271,7 @@ Bukak issue lan PR ing [github.com/LilyDesignSystem/lily-design-system](https://
 
 - **Pitakon lan laporan bug** — bukak issue ing [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — pangreksa maca [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) lan nampa kolaborasi, tuntunan, lan umpan balik.
-- **Pangilon** — Lily uga di-push menyang [Codeberg](https://codeberg.org/LilyDesignSystem) lan [GitLab](https://gitlab.com/LilyDesignSystem), supaya sampéyan bisa melu saka forge kesenengan sampéyan.
+- **Pangilon** — Lily uga di-push menyang [CodeFloe](https://codefloe.com/LilyDesignSystem) lan [GitLab](https://gitlab.com/LilyDesignSystem), supaya sampéyan bisa melu saka forge kesenengan sampéyan.
 - **Prilaku** — proyèk iki nututi kode etik standar; dadi ramah, anggepen niat apik.
 
 ## FAQ

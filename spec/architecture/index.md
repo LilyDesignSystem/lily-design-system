@@ -98,13 +98,13 @@ The root `themes/` directory ships 74 reference theme stylesheets (NHS England/S
 
 ## Source hosting
 
-The monorepo is the only source repository. Until 2026-10-10 each subproject was also its own public `git subtree` repository; those mirrors were deleted, and only the docs site (`lilydesignsystem.github.io`, GitHub Pages) is still pushed to a repository of its own, by `make publish-github-pages`. The monorepo's `origin` fans out to **three forges** — GitHub, Codeberg, and GitLab — under the `LilyDesignSystem` organisation:
+The monorepo is the only source repository. Until 2026-10-10 each subproject was also its own public `git subtree` repository; those mirrors were deleted, and only the docs site (`lilydesignsystem.github.io`, GitHub Pages) is still pushed to a repository of its own, by `make publish-github-pages`. The monorepo's `origin` fans out to **three forges** — GitHub, GitLab, and CodeFloe (<https://codefloe.com/LilyDesignSystem>, which replaced Codeberg on 2026-12-23) — under the `LilyDesignSystem` organisation:
 
 ```
 origin  fetch: git@github.com:LilyDesignSystem/lily-design-system.git
 origin  push : git@github.com:LilyDesignSystem/lily-design-system.git
-origin  push : git@codeberg.org:LilyDesignSystem/lily-design-system.git
 origin  push : git@gitlab.com:LilyDesignSystem/lily-design-system.git
+origin  push : git@codefloe.com:LilyDesignSystem/lily-design-system.git
 ```
 
 Packages are published from this repository to npm and NuGet; see [trusted-publishing](../trusted-publishing/index.md) § Monorepo publishing.
@@ -138,7 +138,7 @@ Every `components/{slug}/` directory (661 of them) carries:
 - [x] Every subproject carries `index.md`, `README.md` symlink, `AGENTS.md`, and spec/plan/tasks.
 - [x] `AGENTS.md` / `AGENTS/*.md` are canonical at the root and rsynced (not symlinked) into subprojects.
 - [x] Retired 2026-10-10: subprojects are no longer pushed to standalone repositories; the mirrors were deleted and `bin/git-subtree-push` removed. Only the docs site is still a subtree, pushed by `make publish-github-pages`.
-- [x] The monorepo's `origin` fans out to GitHub, Codeberg, and GitLab on push. (Per-subproject remotes and their partial fan-out were retired with the subtree mirrors, 2026-10-10.)
+- [x] The monorepo's `origin` fans out to GitHub, GitLab, and CodeFloe on push. (Per-subproject remotes and their partial fan-out were retired with the subtree mirrors, 2026-10-10.)
 - [x] `bin/test` passes against the repository, all components, and all subprojects.
 
 ## Related topics

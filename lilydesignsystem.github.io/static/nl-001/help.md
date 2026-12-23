@@ -271,7 +271,7 @@ Open issues en PR's op [github.com/LilyDesignSystem/lily-design-system](https://
 
 - **Vragen en bugmeldingen** – open een issue op [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** – de beheerder leest [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) en verwelkomt samenwerking, begeleiding en feedback.
-- **Spiegels** – Lily wordt ook gepusht naar [Codeberg](https://codeberg.org/LilyDesignSystem) en [GitLab](https://gitlab.com/LilyDesignSystem), zodat je kunt meedoen vanaf de forge die je prefereert.
+- **Spiegels** – Lily wordt ook gepusht naar [CodeFloe](https://codefloe.com/LilyDesignSystem) en [GitLab](https://gitlab.com/LilyDesignSystem), zodat je kunt meedoen vanaf de forge die je prefereert.
 - **Gedrag** – het project volgt een standaard gedragscode; wees vriendelijk en ga uit van goede trouw.
 
 ## FAQ

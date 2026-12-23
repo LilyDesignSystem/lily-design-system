@@ -271,7 +271,7 @@ Lily ಯುವ ಮತ್ತು ಸಹಯೋಗವನ್ನು ಸ್ವಾಗತ
 
 - **ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಬಗ್ ವರದಿಗಳು** — ಇಲ್ಲಿ ಇಷ್ಯೂ ತೆರೆಯಿರಿ [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **ಇಮೇಲ್** — ನಿರ್ವಾಹಕರು ಓದುತ್ತಾರೆ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ಮತ್ತು ಸಹಯೋಗ, ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ವಾಗತಿಸುತ್ತಾರೆ.
-- **ಕನ್ನಡಿಗಳು** — Lily ಯನ್ನು ಇಲ್ಲಿಗೂ ತಳ್ಳಲಾಗುತ್ತದೆ [Codeberg](https://codeberg.org/LilyDesignSystem) ಮತ್ತು [GitLab](https://gitlab.com/LilyDesignSystem), ಹೀಗಾಗಿ ನೀವು ಇಷ್ಟಪಡುವ ಫೋರ್ಜ್‌ನಿಂದ ಭಾಗವಹಿಸಬಹುದು.
+- **ಕನ್ನಡಿಗಳು** — Lily ಯನ್ನು ಇಲ್ಲಿಗೂ ತಳ್ಳಲಾಗುತ್ತದೆ [CodeFloe](https://codefloe.com/LilyDesignSystem) ಮತ್ತು [GitLab](https://gitlab.com/LilyDesignSystem), ಹೀಗಾಗಿ ನೀವು ಇಷ್ಟಪಡುವ ಫೋರ್ಜ್‌ನಿಂದ ಭಾಗವಹಿಸಬಹುದು.
 - **ನಡವಳಿಕೆ** — ಯೋಜನೆಯು ಪ್ರಮಾಣಿತ ನೀತಿಸಂಹಿತೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ; ದಯೆಯಿಂದಿರಿ, ಒಳ್ಳೆಯ ಉದ್ದೇಶವನ್ನು ಊಹಿಸಿ.
 
 ## FAQ

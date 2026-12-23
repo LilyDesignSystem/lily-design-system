@@ -271,7 +271,7 @@ Fosgail cùisean is iarrtasan tarraing aig [github.com/LilyDesignSystem/lily-des
 
 - **Ceistean is aithisgean bhugaichean** — fosgail cùis aig [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Post-d** — leughaidh an neach-glèidhidh [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) agus tha e fàilteachail do cho-obrachadh, stiùireadh agus fios air ais.
-- **Sgàthain** — Tha Lily cuideachd air a phutadh gu [Codeberg](https://codeberg.org/LilyDesignSystem) agus [GitLab](https://gitlab.com/LilyDesignSystem), gus an urrainn dhut com-pàirt a ghabhail bhon fhoirge as fheàrr leat.
+- **Sgàthain** — Tha Lily cuideachd air a phutadh gu [CodeFloe](https://codefloe.com/LilyDesignSystem) agus [GitLab](https://gitlab.com/LilyDesignSystem), gus an urrainn dhut com-pàirt a ghabhail bhon fhoirge as fheàrr leat.
 - **Giùlan** — tha am pròiseact a’ leantainn còd giùlain àbhaisteach; bi coibhneil, gabh ris gu bheil math-rùn ann.
 
 ## Ceistean cumanta

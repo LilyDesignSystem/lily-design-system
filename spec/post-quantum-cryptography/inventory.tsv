@@ -1,7 +1,7 @@
 id	use	algorithm	at_risk	provider_or_owner	paths	dependencies	action
 tls-fetch-publish	Install, build and publish over HTTPS: npm, NuGet, Maven Central, Gradle, GitHub, CDN downloads	TLS 1.2 or 1.3; ECDHE or X25519MLKEM768	now	The registry or host (their servers); Node, .NET, the JDK, git (our clients)	-	-	Measure with bin/check-pqc-hops; no group list is pinned
 publish-credentials	Credentials sent while publishing: npm and NuGet OIDC tokens, the Maven Central user token	Bearer tokens inside TLS	now	npm, nuget.org, Sonatype	-	-	OIDC tokens live minutes; rotate the long-lived Central token
-ssh-git	git push and fetch over SSH to four forges	mlkem768x25519-sha256 or sntrup761x25519-sha512	no	GitHub, GitLab, Codeberg, CodeFloe; OpenSSH on the maintainer machine	-	-	Keep the OpenSSH default KexAlgorithms; remeasure yearly
+ssh-git	git push and fetch over SSH to three forges	mlkem768x25519-sha256 or sntrup761x25519-sha512	no	GitHub, GitLab, CodeFloe; OpenSSH on the maintainer machine	-	-	Keep the OpenSSH default KexAlgorithms; remeasure yearly
 tls-docs-site	A browser reading lilydesignsystem.com	TLS 1.3, X25519MLKEM768	theirs	GitHub Pages	-	-	None: static public pages
 signing-git	Commit and tag signatures	Ed25519 (SSH signing)	later	Maintainer	-	-	Replaceable key; move when git, OpenSSH and the forges verify a post-quantum signature
 signing-maven	Maven Central artifact signatures	OpenPGP; key type held by the maintainer	later	Maintainer; Sonatype verifies	bin/publish-kotlin lily-design-system-kotlin/build.gradle.kts	-	Move when Central accepts a post-quantum OpenPGP key

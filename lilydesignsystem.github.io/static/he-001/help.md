@@ -271,7 +271,7 @@ Lily צעירה ומקבלת בברכה שיתוף פעולה. התרומות ה
 
 - **שאלות ודיווחי באגים** — פתחו issue ב- [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **דוא״ל** — המתחזק קורא את [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ומקבל בברכה שיתוף פעולה, הכוונה ומשוב.
-- **מראות** — Lily נדחפת גם אל [Codeberg](https://codeberg.org/LilyDesignSystem) ו- [GitLab](https://gitlab.com/LilyDesignSystem), כך שתוכלו להשתתף מהפורג׳ שאתם מעדיפים.
+- **מראות** — Lily נדחפת גם אל [CodeFloe](https://codefloe.com/LilyDesignSystem) ו- [GitLab](https://gitlab.com/LilyDesignSystem), כך שתוכלו להשתתף מהפורג׳ שאתם מעדיפים.
 - **התנהגות** — הפרויקט עוקב אחר קוד התנהגות סטנדרטי; היו אדיבים, הניחו תום לב.
 
 ## שאלות נפוצות

@@ -15,11 +15,11 @@ The inventory is [inventory.tsv](inventory.tsv), one row per use. `bin/check-cry
 | Hop                                                                                                               | Result                                                      |
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | registry.npmjs.org, api.nuget.org, central.sonatype.com, repo.maven.apache.org, dl.google.com, cdn.playwright.dev | TLS 1.3, `X25519MLKEM768`                                   |
-| gitlab.com, codeberg.org, codefloe.com, lilydesignsystem.com (HTTPS)                                              | TLS 1.3, `X25519MLKEM768`                                   |
+| gitlab.com, codefloe.com, lilydesignsystem.com (HTTPS)                                                            | TLS 1.3, `X25519MLKEM768`                                   |
 | github.com, api.github.com (HTTPS)                                                                                | TLS 1.3, `X25519`: **no hybrid**; a hybrid-only offer fails |
 | www.nuget.org                                                                                                     | TLS 1.3, `secp384r1`: **no hybrid**                         |
 | services.gradle.org                                                                                               | **TLS 1.2**, `X25519`: a TLS 1.3 offer is refused           |
-| SSH to github.com, gitlab.com, codeberg.org, codefloe.com                                                         | `mlkem768x25519-sha256`                                     |
+| SSH to github.com, gitlab.com, codefloe.com                                                                       | `mlkem768x25519-sha256`                                     |
 
 Since the 2026-12-04 measurement, `registry.npmjs.org` upgraded from TLS 1.2 `X25519` to TLS 1.3 `X25519MLKEM768`,
 and SSH to `codefloe.com` upgraded from `sntrup761x25519-sha512@openssh.com` to `mlkem768x25519-sha256`.

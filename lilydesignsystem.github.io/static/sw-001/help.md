@@ -271,7 +271,7 @@ Fungua masuala na maombi ya kuvuta kwenye [github.com/LilyDesignSystem/lily-desi
 
 - **Maswali na ripoti za hitilafu** — fungua suala kwenye [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Barua pepe** — mtunzaji husoma [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) na hukaribisha ushirikiano, mwongozo, na maoni.
-- **Vioo** — Lily pia husukumwa kwenye [Codeberg](https://codeberg.org/LilyDesignSystem) na [GitLab](https://gitlab.com/LilyDesignSystem), ili uweze kushiriki kutoka kwenye jukwaa unalopendelea.
+- **Vioo** — Lily pia husukumwa kwenye [CodeFloe](https://codefloe.com/LilyDesignSystem) na [GitLab](https://gitlab.com/LilyDesignSystem), ili uweze kushiriki kutoka kwenye jukwaa unalopendelea.
 - **Maadili** — mradi unafuata kanuni za kawaida za maadili; kuwa mwema, chukulia nia njema.
 
 ## Maswali yanayoulizwa mara kwa mara

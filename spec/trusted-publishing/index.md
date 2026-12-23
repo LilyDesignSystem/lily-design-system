@@ -9,7 +9,7 @@ publishing — instead of a long-lived API token stored as a secret that can
 leak, be exfiltrated, or outlive its purpose. **Adopted for both NuGet
 (2026-09) and npm (2026-11-30)**: on 2026-11-30 the project revised its earlier
 "whole fan-out" hold on npm because GitHub Actions (`publish.yml`) is the sole
-publishing pipeline for npm as well as NuGet (GitLab and Codeberg never ran a
+publishing pipeline for npm as well as NuGet (GitLab and CodeFloe never ran a
 publish workflow). Both registries now authenticate via OIDC inside the
 human-approved `production` GitHub Environment, and `NPM_TOKEN` is removed from
 `publish.yml`.
@@ -27,11 +27,11 @@ the credential inventory and its single-holder honesty is
 ## Principles and rules
 
 - **Zero long-lived registry tokens in CI (revised 2026-11-30).** Lily still
-  pushes source to three forges (GitHub, GitLab, Codeberg) for source
+  pushes source to three forges (GitHub, GitLab, CodeFloe) for source
   continuity, while real npm and NuGet publishing runs exclusively from
   GitHub Actions (`.github/workflows/publish.yml`) inside the protected
   `production` environment. Eliminating `NPM_TOKEN` and unattested local
-  publishes outweighs waiting for Forgejo Actions OIDC support on Codeberg,
+  publishes outweighs waiting for Forgejo Actions OIDC support on the Forgejo mirror,
   which never ran a publish workflow.
 - **OIDC Trusted Publishing plus provenance.** `publish.yml` grants
   `id-token: write` only in the `publish` job (`environment: production`),
@@ -100,7 +100,7 @@ One-time maintainer setup outside this repository:
 
 ## Acceptance criteria
 
-- [x] Peer-forge position revised (2026-11-30): GitHub Actions `publish.yml` (`environment: production`) is the sole real publishing pipeline for npm and NuGet; GitLab and Codeberg remain peer source mirrors.
+- [x] Peer-forge position revised (2026-11-30): GitHub Actions `publish.yml` (`environment: production`) is the sole real publishing pipeline for npm and NuGet; GitLab and CodeFloe remain peer source mirrors.
 - [x] NuGet Trusted Publishing adopted for GitHub; `NUGET_API_KEY` retired from `publish.yml` in favour of `NuGet/login@v1` + `NUGET_USER`.
 - [x] npm Trusted Publishing wired in `publish.yml` (`NPM_TOKEN` removed from workflow, `NPM_CONFIG_PROVENANCE=true`, `environment: production`), and docs updated in the same commit.
 - [ ] One-time external setup complete: `production` GitHub Environment configured, npmjs.com & nuget.org Trusted Publisher policies bound to `production`, and retired `NPM_TOKEN` deleted/revoked.

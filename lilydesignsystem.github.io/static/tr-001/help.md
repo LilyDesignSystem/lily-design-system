@@ -271,7 +271,7 @@ Issue ve PR'ları şurada açın: [github.com/LilyDesignSystem/lily-design-syste
 
 - **Sorular ve hata raporları** — şurada bir issue açın: [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-posta** — bakımcı [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) adresini okur ve iş birliğini, yönlendirmeyi ve geri bildirimi memnuniyetle karşılar.
-- **Aynalar** — Lily ayrıca şuralara da gönderilir: [Codeberg](https://codeberg.org/LilyDesignSystem) ve [GitLab](https://gitlab.com/LilyDesignSystem), böylece tercih ettiğiniz forge'dan katılabilirsiniz.
+- **Aynalar** — Lily ayrıca şuralara da gönderilir: [CodeFloe](https://codefloe.com/LilyDesignSystem) ve [GitLab](https://gitlab.com/LilyDesignSystem), böylece tercih ettiğiniz forge'dan katılabilirsiniz.
 - **Davranış** — proje standart bir davranış kurallarını izler; nazik olun, iyi niyet varsayın.
 
 ## SSS

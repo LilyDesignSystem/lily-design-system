@@ -436,7 +436,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker`}</code></pre>
     </li>
     <li>
       <strong>Mirrors</strong> — Lily is also pushed to
-      <a href="https://codeberg.org/LilyDesignSystem">Codeberg</a> and
+      <a href="https://codefloe.com/LilyDesignSystem">CodeFloe</a> and
       <a href="https://gitlab.com/LilyDesignSystem">GitLab</a>, so you can
       participate from the forge you prefer.
     </li>

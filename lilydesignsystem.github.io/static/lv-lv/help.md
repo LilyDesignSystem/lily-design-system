@@ -271,7 +271,7 @@ Atveriet issue un PR vietnē [github.com/LilyDesignSystem/lily-design-system](ht
 
 - **Jautājumi un kļūdu ziņojumi** — atveriet issue vietnē [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-pasts** — uzturētājs lasa [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) un sveic sadarbību, norādījumus un atsauksmes.
-- **Spoguļi** — Lily tiek arī nosūtīts uz [Codeberg](https://codeberg.org/LilyDesignSystem) un [GitLab](https://gitlab.com/LilyDesignSystem), lai varētu piedalīties no jums vēlamā forge.
+- **Spoguļi** — Lily tiek arī nosūtīts uz [CodeFloe](https://codefloe.com/LilyDesignSystem) un [GitLab](https://gitlab.com/LilyDesignSystem), lai varētu piedalīties no jums vēlamā forge.
 - **Uzvedība** — projekts seko standarta uzvedības kodeksam; esiet laipni, pieņemiet labticību.
 
 ## BUJ

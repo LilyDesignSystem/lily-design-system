@@ -271,7 +271,7 @@ Magbukas ng mga issue at PR sa [github.com/LilyDesignSystem/lily-design-system](
 
 - **Mga tanong at ulat ng bug** — magbukas ng issue sa [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — binabasa ng maintainer ang [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) at malugod na tinatanggap ang pakikipagtulungan, gabay, at puna.
-- **Mga mirror** — Itinutulak din ang Lily sa [Codeberg](https://codeberg.org/LilyDesignSystem) at [GitLab](https://gitlab.com/LilyDesignSystem), para makalahok ka mula sa forge na gusto mo.
+- **Mga mirror** — Itinutulak din ang Lily sa [CodeFloe](https://codefloe.com/LilyDesignSystem) at [GitLab](https://gitlab.com/LilyDesignSystem), para makalahok ka mula sa forge na gusto mo.
 - **Asal** — sinusunod ng proyekto ang karaniwang code of conduct; maging mabait, ipalagay ang mabuting layunin.
 
 ## FAQ

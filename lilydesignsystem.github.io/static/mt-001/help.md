@@ -271,7 +271,7 @@ Iftaħ issues u PRs fuq [github.com/LilyDesignSystem/lily-design-system](https:/
 
 - **Mistoqsijiet u rapporti tal-bugs** — iftaħ issue fuq [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — il-manutentur jaqra [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) u jilqa’ l-kollaborazzjoni, il-gwida u l-feedback.
-- **Mirrors** — Lily tiġi wkoll imbuttata lejn [Codeberg](https://codeberg.org/LilyDesignSystem) u [GitLab](https://gitlab.com/LilyDesignSystem), biex tkun tista’ tipparteċipa mill-forge li tippreferi.
+- **Mirrors** — Lily tiġi wkoll imbuttata lejn [CodeFloe](https://codefloe.com/LilyDesignSystem) u [GitLab](https://gitlab.com/LilyDesignSystem), biex tkun tista’ tipparteċipa mill-forge li tippreferi.
 - **Kondotta** — il-proġett isegwi kodiċi ta’ kondotta standard; kun ġentili, assumi bona fede.
 
 ## FAQ

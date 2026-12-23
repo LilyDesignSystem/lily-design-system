@@ -271,7 +271,7 @@ Lily는 젊은 프로젝트이며 협업을 환영합니다. 지금 가장 유�
 
 - **질문과 버그 보고** — [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system)에서 이슈를 열어 주세요.
 - **이메일** — 유지관리자가 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) 을 읽고 있으며 협업, 조언, 피드백을 환영합니다.
-- **미러** — Lily는 [Codeberg](https://codeberg.org/LilyDesignSystem)와 [GitLab](https://gitlab.com/LilyDesignSystem)에도 푸시되므로, 선호하는 포지에서 참여할 수 있습니다.
+- **미러** — Lily는 [CodeFloe](https://codefloe.com/LilyDesignSystem)와 [GitLab](https://gitlab.com/LilyDesignSystem)에도 푸시되므로, 선호하는 포지에서 참여할 수 있습니다.
 - **행동 강령** — 이 프로젝트는 표준 행동 강령을 따릅니다. 친절하게, 선의를 전제로 해 주세요.
 
 ## FAQ

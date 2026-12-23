@@ -271,7 +271,7 @@ Lily នៅវ័យក្មេង ហើយស្វាគមន៍ការ�
 
 - **សំណួរ និងរបាយការណ៍កំហុស** — បើក issue នៅ [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **អ៊ីមែល** — អ្នកថែទាំអាន [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ហើយស្វាគមន៍ការសហការ ការណែនាំ និងមតិកែលម្អ។
-- **កញ្ចក់** — Lily ក៏ត្រូវបានរុញទៅ [Codeberg](https://codeberg.org/LilyDesignSystem) និង [GitLab](https://gitlab.com/LilyDesignSystem)ដូច្នេះអ្នកអាចចូលរួមពី forge ដែលអ្នកចូលចិត្ត។
+- **កញ្ចក់** — Lily ក៏ត្រូវបានរុញទៅ [CodeFloe](https://codefloe.com/LilyDesignSystem) និង [GitLab](https://gitlab.com/LilyDesignSystem)ដូច្នេះអ្នកអាចចូលរួមពី forge ដែលអ្នកចូលចិត្ត។
 - **អាកប្បកិរិយា** — គម្រោងធ្វើតាមក្រមប្រតិបត្តិស្តង់ដារ; សូមមានចិត្តល្អ សន្មត់ថាមានចេតនាល្អ។
 
 ## សំណួរញឹកញាប់

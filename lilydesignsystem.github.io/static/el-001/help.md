@@ -271,7 +271,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 - **Ερωτήσεις και αναφορές σφαλμάτων** — άνοιξε ένα issue στο [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — ο συντηρητής διαβάζει το [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) και καλωσορίζει τη συνεργασία, την καθοδήγηση και τα σχόλια.
-- **Καθρέφτες** — Το Lily προωθείται επίσης στα [Codeberg](https://codeberg.org/LilyDesignSystem) και [GitLab](https://gitlab.com/LilyDesignSystem), ώστε να συμμετέχεις από το forge που προτιμάς.
+- **Καθρέφτες** — Το Lily προωθείται επίσης στα [CodeFloe](https://codefloe.com/LilyDesignSystem) και [GitLab](https://gitlab.com/LilyDesignSystem), ώστε να συμμετέχεις από το forge που προτιμάς.
 - **Συμπεριφορά** — το έργο ακολουθεί έναν τυπικό κώδικα δεοντολογίας· να είσαι ευγενικός, υπόθετε καλή πίστη.
 
 ## Συχνές ερωτήσεις

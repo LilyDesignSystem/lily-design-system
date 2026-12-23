@@ -271,7 +271,7 @@ Lily जवान ह आ सहयोग के स्वागत करेल
 
 - **सवाल आ बग रिपोर्ट** — इहाँ issue खोलीं [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **ईमेल** — अनुरक्षक पढ़ेला [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) आ सहयोग, मार्गदर्शन आ प्रतिक्रिया के स्वागत करेला।
-- **मिरर** — Lily इहाँ भी पुश कइल जाला [Codeberg](https://codeberg.org/LilyDesignSystem) आ [GitLab](https://gitlab.com/LilyDesignSystem), ताकि रउआ आपन पसंदीदा फोर्ज से हिस्सा ले सकीं।
+- **मिरर** — Lily इहाँ भी पुश कइल जाला [CodeFloe](https://codefloe.com/LilyDesignSystem) आ [GitLab](https://gitlab.com/LilyDesignSystem), ताकि रउआ आपन पसंदीदा फोर्ज से हिस्सा ले सकीं।
 - **आचरण** — परियोजना एगो मानक आचार संहिता के पालन करेला; दयालु रहीं, नेक नीयत मानीं।
 
 ## FAQ

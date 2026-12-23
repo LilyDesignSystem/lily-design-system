@@ -271,7 +271,7 @@ Lily ยังใหม่และยินดีรับความร่ว
 
 - **คำถามและรายงานข้อบกพร่อง** — เปิด issue ที่ [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **อีเมล** — ผู้ดูแลอ่าน [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) และยินดีรับความร่วมมือ คำแนะนำ และข้อเสนอแนะ
-- **มิเรอร์** — Lily ยังถูกพุชไปยัง [Codeberg](https://codeberg.org/LilyDesignSystem) และ [GitLab](https://gitlab.com/LilyDesignSystem) เพื่อให้คุณมีส่วนร่วมจากฟอร์จที่คุณชอบ
+- **มิเรอร์** — Lily ยังถูกพุชไปยัง [CodeFloe](https://codefloe.com/LilyDesignSystem) และ [GitLab](https://gitlab.com/LilyDesignSystem) เพื่อให้คุณมีส่วนร่วมจากฟอร์จที่คุณชอบ
 - **ความประพฤติ** — โครงการนี้ใช้หลักปฏิบัติมาตรฐาน โปรดมีน้ำใจและเชื่อในเจตนาดี
 
 ## คำถามที่พบบ่อย

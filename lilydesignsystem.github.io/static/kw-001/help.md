@@ -271,7 +271,7 @@ Igorewgh materow ha PRs orth [github.com/LilyDesignSystem/lily-design-system](ht
 
 - **Govynnow ha derivasow gwall** — igorewgh mater orth [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Ebost** — an gwithyer a red [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ha a dhynnergh kesoberi, hembronk, ha bolla.
-- **Gwydrow** — Lily yw ynwedh gwrys push dhe [Codeberg](https://codeberg.org/LilyDesignSystem) ha [GitLab](https://gitlab.com/LilyDesignSystem), may hyllowgh kemeres rann dhiworth an forge a garewgh.
+- **Gwydrow** — Lily yw ynwedh gwrys push dhe [CodeFloe](https://codefloe.com/LilyDesignSystem) ha [GitLab](https://gitlab.com/LilyDesignSystem), may hyllowgh kemeres rann dhiworth an forge a garewgh.
 - **Kerdhes** — an raglen a sew kodh kerdhes ynbann; bedhewgh hegar, gesewgh fydh da.
 
 ## FAQ

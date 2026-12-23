@@ -271,7 +271,7 @@ issue و PR باز کنید در [github.com/LilyDesignSystem/lily-design-system
 
 - **پرسش‌ها و گزارش‌های اشکال** — یک issue باز کنید در [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **ایمیل** — نگهدار می‌خواند [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) و از همکاری، راهنمایی و بازخورد استقبال می‌کند.
-- **آینه‌ها** — Lily همچنین به [Codeberg](https://codeberg.org/LilyDesignSystem) و [GitLab](https://gitlab.com/LilyDesignSystem) فرستاده می‌شود، تا بتوانید از فورجی که ترجیح می‌دهید مشارکت کنید.
+- **آینه‌ها** — Lily همچنین به [CodeFloe](https://codefloe.com/LilyDesignSystem) و [GitLab](https://gitlab.com/LilyDesignSystem) فرستاده می‌شود، تا بتوانید از فورجی که ترجیح می‌دهید مشارکت کنید.
 - **رفتار** — پروژه از یک آیین‌نامهٔ رفتاری استاندارد پیروی می‌کند؛ مهربان باشید، حسن نیت را فرض کنید.
 
 ## پرسش‌های متداول

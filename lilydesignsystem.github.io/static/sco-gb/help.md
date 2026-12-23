@@ -271,7 +271,7 @@ Open issues an PRs at [github.com/LilyDesignSystem/lily-design-system](https://g
 
 - **Questions an bug reports** — open an issue at [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — the maintainer reads [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) an walcomes collaboration, guidance, an feedback.
-- **Mirrors** — Lily is an aa pushed tae [Codeberg](https://codeberg.org/LilyDesignSystem) an [GitLab](https://gitlab.com/LilyDesignSystem), sae ye can participate frae the forge ye prefer.
+- **Mirrors** — Lily is an aa pushed tae [CodeFloe](https://codefloe.com/LilyDesignSystem) an [GitLab](https://gitlab.com/LilyDesignSystem), sae ye can participate frae the forge ye prefer.
 - **Conduct** — the project follaes a standard code o conduct; be kind, assume guid faith.
 
 ## FAQ

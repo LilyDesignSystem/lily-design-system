@@ -54,8 +54,8 @@ and `bin/git-subtree-push` removed.
   the monorepo working tree, and its own README/AGENTS files (inherited
   from the subtree export) still describe it as a subproject of the
   canonical monorepo, pointing back there for all real work.
-- **Publishing is `make publish-github-pages`**, fanned out to three forges
-  (GitHub, Codeberg, GitLab). `make publish-github-pages` is a thin
+- **Publishing is `make publish-github-pages`**, fanned out to two forges
+  (GitHub and GitLab; the CodeFloe repository that replaces Codeberg's is not created yet, 2026-12-23). `make publish-github-pages` is a thin
   `Makefile` target delegating to the POSIX shell script
   `bin/publish-github-pages`, which runs
   `git subtree push --prefix=lilydesignsystem.github.io github-pages main`
@@ -79,14 +79,14 @@ and `bin/git-subtree-push` removed.
 
 ### Path map
 
-| What                                   | Where                                                                                                                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Monorepo (source of truth)             | `~/git/lilydesignsystem/lily-design-system/`                                                                                                                                   |
-| Docs site subproject (edit here)       | `~/git/lilydesignsystem/lily-design-system/lilydesignsystem.github.io/`                                                                                                        |
-| Standalone export (read-only, derived) | `~/git/lilydesignsystem/lilydesignsystem.github.io/` — a **sibling** of the monorepo, not nested inside it                                                                     |
-| Standalone remote(s)                   | `git@{github,codeberg,gitlab}.com:LilyDesignSystem/lilydesignsystem.github.io.git`, reachable from the monorepo as the `github-pages` git remote (`make publish-github-pages`) |
-| Live site                              | <https://lilydesignsystem.com/>                                                                                                                                                |
-| Publish shortcut                       | `make publish-github-pages` (root `Makefile`) → `bin/publish-github-pages`                                                                                                     |
+| What                                   | Where                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo (source of truth)             | `~/git/lilydesignsystem/lily-design-system/`                                                                                                                          |
+| Docs site subproject (edit here)       | `~/git/lilydesignsystem/lily-design-system/lilydesignsystem.github.io/`                                                                                               |
+| Standalone export (read-only, derived) | `~/git/lilydesignsystem/lilydesignsystem.github.io/` — a **sibling** of the monorepo, not nested inside it                                                            |
+| Standalone remote(s)                   | `git@{github,gitlab}.com:LilyDesignSystem/lilydesignsystem.github.io.git`, reachable from the monorepo as the `github-pages` git remote (`make publish-github-pages`) |
+| Live site                              | <https://lilydesignsystem.com/>                                                                                                                                       |
+| Publish shortcut                       | `make publish-github-pages` (root `Makefile`) → `bin/publish-github-pages`                                                                                            |
 
 ### Publish flow
 
@@ -112,8 +112,7 @@ rediscovering by surprise.
 
 ## Acceptance criteria
 
-- [x] The standalone remote exists on all three forges (GitHub, Codeberg,
-      GitLab) and reflects the monorepo's current subtree content —
+- [x] The standalone remote exists on GitHub and GitLab (Codeberg dropped 2026-12-23) and reflects the monorepo's current subtree content —
       verified 2026-08-31 (pushed cleanly to all three).
 - [x] A local sibling clone exists at
       `~/git/lilydesignsystem/lilydesignsystem.github.io`, verified to

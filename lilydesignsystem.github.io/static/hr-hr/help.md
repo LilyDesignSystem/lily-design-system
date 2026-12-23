@@ -271,7 +271,7 @@ Otvarajte issue-e i PR-ove na [github.com/LilyDesignSystem/lily-design-system](h
 
 - **Pitanja i prijave grešaka** — otvorite issue na [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-pošta** — održavatelj čita [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) i pozdravlja suradnju, smjernice i povratne informacije.
-- **Zrcala** — Lily se također šalje na [Codeberg](https://codeberg.org/LilyDesignSystem) i [GitLab](https://gitlab.com/LilyDesignSystem), kako biste mogli sudjelovati s forgea koji preferirate.
+- **Zrcala** — Lily se također šalje na [CodeFloe](https://codefloe.com/LilyDesignSystem) i [GitLab](https://gitlab.com/LilyDesignSystem), kako biste mogli sudjelovati s forgea koji preferirate.
 - **Ponašanje** — projekt slijedi standardni kodeks ponašanja; budite ljubazni, pretpostavite dobru vjeru.
 
 ## Česta pitanja

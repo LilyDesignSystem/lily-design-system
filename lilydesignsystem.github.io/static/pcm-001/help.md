@@ -271,7 +271,7 @@ Open issues and PRs for [github.com/LilyDesignSystem/lily-design-system](https:/
 
 - **Questions and bug reports** — open issue for [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — di maintainer dey read [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) and e welcome collaboration, guidance, and feedback.
-- **Mirrors** — Lily also dey push to [Codeberg](https://codeberg.org/LilyDesignSystem) and [GitLab](https://gitlab.com/LilyDesignSystem), so you fit participate from di forge wey you prefer.
+- **Mirrors** — Lily also dey push to [CodeFloe](https://codefloe.com/LilyDesignSystem) and [GitLab](https://gitlab.com/LilyDesignSystem), so you fit participate from di forge wey you prefer.
 - **Conduct** — di project dey follow standard code of conduct; be kind, assume good faith.
 
 ## FAQ

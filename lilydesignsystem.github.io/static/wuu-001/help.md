@@ -271,7 +271,7 @@ Lily 还老年轻，欢迎协作。目前最有用个贡献是：
 
 - **问题与缺陷报告** — 请在 [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system) 提交议题。
 - **电子邮件** — 维护者会阅读 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com)，欢迎协作、指导搭反馈。
-- **镜像** — Lily 还会推送到 [Codeberg](https://codeberg.org/LilyDesignSystem) 搭 [GitLab](https://gitlab.com/LilyDesignSystem)，这样侬可以在自己喜欢个平台上参与。
+- **镜像** — Lily 还会推送到 [CodeFloe](https://codefloe.com/LilyDesignSystem) 搭 [GitLab](https://gitlab.com/LilyDesignSystem)，这样侬可以在自己喜欢个平台上参与。
 - **行为准则** — 项目遵循标准个行为准则；请友善待人，以善意揣度伊人。
 
 ## 常见问题

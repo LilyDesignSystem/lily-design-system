@@ -271,7 +271,7 @@ Lily இளையது, ஒத்துழைப்பை வரவேற்க
 
 - **கேள்விகளும் பிழை அறிக்கைகளும்** — இங்கே issue திறக்கவும் [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **மின்னஞ்சல்** — பராமரிப்பாளர் படிக்கிறார் [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) மேலும் ஒத்துழைப்பு, வழிகாட்டுதல் மற்றும் கருத்துகளை வரவேற்கிறார்.
-- **கண்ணாடிகள்** — Lily இங்கேயும் தள்ளப்படுகிறது [Codeberg](https://codeberg.org/LilyDesignSystem) மற்றும் [GitLab](https://gitlab.com/LilyDesignSystem), அதனால் நீங்கள் விரும்பும் ஃபோர்ஜிலிருந்து பங்கேற்கலாம்.
+- **கண்ணாடிகள்** — Lily இங்கேயும் தள்ளப்படுகிறது [CodeFloe](https://codefloe.com/LilyDesignSystem) மற்றும் [GitLab](https://gitlab.com/LilyDesignSystem), அதனால் நீங்கள் விரும்பும் ஃபோர்ஜிலிருந்து பங்கேற்கலாம்.
 - **நடத்தை** — திட்டம் ஒரு நிலையான நடத்தை விதிமுறையைப் பின்பற்றுகிறது; அன்பாக இருங்கள், நல்லெண்ணத்தை ஊகியுங்கள்.
 
 ## FAQ

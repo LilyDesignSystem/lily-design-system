@@ -271,7 +271,7 @@ Ouvrez des tickets et des demandes de fusion sur [github.com/LilyDesignSystem/li
 
 - **Questions et rapports de bogues** — ouvrez un ticket sur [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** — le responsable lit [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) et accueille la collaboration, les conseils et les retours.
-- **Miroirs** — Lily est aussi poussée vers [Codeberg](https://codeberg.org/LilyDesignSystem) et [GitLab](https://gitlab.com/LilyDesignSystem), afin que vous puissiez participer depuis la forge de votre choix.
+- **Miroirs** — Lily est aussi poussée vers [CodeFloe](https://codefloe.com/LilyDesignSystem) et [GitLab](https://gitlab.com/LilyDesignSystem), afin que vous puissiez participer depuis la forge de votre choix.
 - **Conduite** — le projet suit un code de conduite standard ; soyez bienveillant, présumez la bonne foi.
 
 ## FAQ

@@ -271,7 +271,7 @@ Lily молода й вітає співпрацю. Найкорисніші в�
 
 - **Питання та звіти про помилки** — відкрийте issue на [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Ел. пошта** — супровідник читає [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) і вітає співпрацю, поради та відгуки.
-- **Дзеркала** — Lily також публікується на [Codeberg](https://codeberg.org/LilyDesignSystem) і [GitLab](https://gitlab.com/LilyDesignSystem), тож ви можете долучатися з улюбленої платформи.
+- **Дзеркала** — Lily також публікується на [CodeFloe](https://codefloe.com/LilyDesignSystem) і [GitLab](https://gitlab.com/LilyDesignSystem), тож ви можете долучатися з улюбленої платформи.
 - **Поведінка** — проєкт дотримується стандартного кодексу поведінки; будьте доброзичливими, припускайте добрі наміри.
 
 ## Поширені запитання

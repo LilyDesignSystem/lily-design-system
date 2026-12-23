@@ -271,7 +271,7 @@ Avaa issuet ja PR:t osoitteessa [github.com/LilyDesignSystem/lily-design-system]
 
 - **Kysymykset ja virheraportit** – avaa issue osoitteessa [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Sähköposti** – ylläpitäjä lukee osoitetta [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) ja toivottaa tervetulleeksi yhteistyön, ohjauksen ja palautteen.
-- **Peilit** – Lily työnnetään myös palveluihin [Codeberg](https://codeberg.org/LilyDesignSystem) ja [GitLab](https://gitlab.com/LilyDesignSystem), jotta voit osallistua haluamastasi forgesta.
+- **Peilit** – Lily työnnetään myös palveluihin [CodeFloe](https://codefloe.com/LilyDesignSystem) ja [GitLab](https://gitlab.com/LilyDesignSystem), jotta voit osallistua haluamastasi forgesta.
 - **Käytös** – projekti noudattaa tavallista käytännesääntöä; ole ystävällinen, oleta hyvää tahtoa.
 
 ## UKK

@@ -271,7 +271,7 @@ Abra issues e pull requests em [github.com/LilyDesignSystem/lily-design-system](
 
 - **Perguntas e relatos de bugs** — abra uma issue em [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** — o responsável lê [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) e recebe bem colaboração, orientação e comentários.
-- **Espelhos** — a Lily também é enviada para o [Codeberg](https://codeberg.org/LilyDesignSystem) e o [GitLab](https://gitlab.com/LilyDesignSystem), para que você participe pela plataforma de sua preferência.
+- **Espelhos** — a Lily também é enviada para o [CodeFloe](https://codefloe.com/LilyDesignSystem) e o [GitLab](https://gitlab.com/LilyDesignSystem), para que você participe pela plataforma de sua preferência.
 - **Conduta** — o projeto segue um código de conduta padrão; seja gentil e presuma boa-fé.
 
 ## Perguntas frequentes

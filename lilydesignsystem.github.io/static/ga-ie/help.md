@@ -271,7 +271,7 @@ Oscail issues agus PRs ar [github.com/LilyDesignSystem/lily-design-system](https
 
 - **Ceisteanna agus tuairiscí fabhtanna** — oscail issue ar [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **R-phost** — léann an cothabhálaí [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) agus fáiltíonn sé roimh chomhoibriú, treoir agus aiseolas.
-- **Scáthanna** — brúitear Lily chuig [Codeberg](https://codeberg.org/LilyDesignSystem) agus [GitLab](https://gitlab.com/LilyDesignSystem) freisin, ionas gur féidir leat páirt a ghlacadh ón bhforge is fearr leat.
+- **Scáthanna** — brúitear Lily chuig [CodeFloe](https://codefloe.com/LilyDesignSystem) agus [GitLab](https://gitlab.com/LilyDesignSystem) freisin, ionas gur féidir leat páirt a ghlacadh ón bhforge is fearr leat.
 - **Iompar** — leanann an tionscadal cód iompair caighdeánach; bí cineálta, glac go bhfuil dea-chreideamh ann.
 
 ## CC

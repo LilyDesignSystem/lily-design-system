@@ -271,7 +271,7 @@ Buɗe issues da PRs a [github.com/LilyDesignSystem/lily-design-system](https://g
 
 - **Tambayoyi da rahotannin kurakurai** — buɗe issue a [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Imel** — mai kulawa yana karantawa [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) kuma yana maraba da haɗin kai, jagora da ra’ayi.
-- **Madubai** — ana kuma tura Lily zuwa [Codeberg](https://codeberg.org/LilyDesignSystem) da [GitLab](https://gitlab.com/LilyDesignSystem), don ka iya shiga daga forge ɗin da ka fi so.
+- **Madubai** — ana kuma tura Lily zuwa [CodeFloe](https://codefloe.com/LilyDesignSystem) da [GitLab](https://gitlab.com/LilyDesignSystem), don ka iya shiga daga forge ɗin da ka fi so.
 - **Hali** — aikin yana bin ƙa’idar hali ta yau da kullum; ka kasance mai alheri, ka ɗauka da kyakkyawar niyya.
 
 ## FAQ

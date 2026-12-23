@@ -271,7 +271,7 @@ Ireki issue-ak eta PR-ak hemen: [github.com/LilyDesignSystem/lily-design-system]
 
 - **Galderak eta akats-txostenak** — ireki issue bat hemen: [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Posta elektronikoa** — arduradunak irakurtzen du [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) eta lankidetza, orientazioa eta iritziak ongi hartzen ditu.
-- **Ispiluak** — Lily hona ere bultzatzen da: [Codeberg](https://codeberg.org/LilyDesignSystem) eta [GitLab](https://gitlab.com/LilyDesignSystem), nahiago duzun forgetik parte hartu ahal izateko.
+- **Ispiluak** — Lily hona ere bultzatzen da: [CodeFloe](https://codefloe.com/LilyDesignSystem) eta [GitLab](https://gitlab.com/LilyDesignSystem), nahiago duzun forgetik parte hartu ahal izateko.
 - **Jokabidea** — proiektuak jokabide-kode estandar bat jarraitzen du; izan atsegina, suposatu fede ona.
 
 ## Ohiko galderak

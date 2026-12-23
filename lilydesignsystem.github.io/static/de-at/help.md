@@ -271,7 +271,7 @@ Eröffnen Sie Issues und PRs auf [github.com/LilyDesignSystem/lily-design-system
 
 - **Fragen und Fehlerberichte** – eröffnen Sie ein Issue auf [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-Mail** – der Maintainer liest [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) und freut sich über Zusammenarbeit, Anleitung und Rückmeldungen.
-- **Spiegel** – Lily wird auch gepusht nach [Codeberg](https://codeberg.org/LilyDesignSystem) und [GitLab](https://gitlab.com/LilyDesignSystem), sodass Sie von der Forge aus mitmachen können, die Sie bevorzugen.
+- **Spiegel** – Lily wird auch gepusht nach [CodeFloe](https://codefloe.com/LilyDesignSystem) und [GitLab](https://gitlab.com/LilyDesignSystem), sodass Sie von der Forge aus mitmachen können, die Sie bevorzugen.
 - **Verhalten** – das Projekt folgt einem üblichen Verhaltenskodex; seien Sie freundlich und gehen Sie von guten Absichten aus.
 
 ## FAQ

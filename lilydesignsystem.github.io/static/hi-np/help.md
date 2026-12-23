@@ -271,7 +271,7 @@ Lily नया है और सहयोग का स्वागत करत
 
 - **प्रश्न और बग रिपोर्ट** — [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system) में इश्यू खोलें।
 - **ईमेल** — अनुरक्षक [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) पढ़ता है और सहयोग, मार्गदर्शन और प्रतिक्रिया का स्वागत करता है।
-- **प्रतिबिंब** — Lily को [Codeberg](https://codeberg.org/LilyDesignSystem) और [GitLab](https://gitlab.com/LilyDesignSystem) पर भी भेजा जाता है, ताकि आप अपनी पसंद के प्लेटफ़ॉर्म से भाग ले सकें।
+- **प्रतिबिंब** — Lily को [CodeFloe](https://codefloe.com/LilyDesignSystem) और [GitLab](https://gitlab.com/LilyDesignSystem) पर भी भेजा जाता है, ताकि आप अपनी पसंद के प्लेटफ़ॉर्म से भाग ले सकें।
 - **आचरण** — प्रोजेक्ट एक मानक आचार संहिता का पालन करता है; दयालु रहें, सद्भावना मानें।
 
 ## अक्सर पूछे जाने वाले प्रश्न

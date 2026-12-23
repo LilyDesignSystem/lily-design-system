@@ -271,7 +271,7 @@ Mở issue và PR tại [github.com/LilyDesignSystem/lily-design-system](https:/
 
 - **Câu hỏi và báo cáo lỗi** — mở một issue tại [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Email** — người bảo trì đọc [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) và hoan nghênh sự hợp tác, hướng dẫn và phản hồi.
-- **Bản sao** — Lily cũng được đẩy lên [Codeberg](https://codeberg.org/LilyDesignSystem) và [GitLab](https://gitlab.com/LilyDesignSystem), để bạn có thể tham gia từ nền tảng mã nguồn bạn ưa thích.
+- **Bản sao** — Lily cũng được đẩy lên [CodeFloe](https://codefloe.com/LilyDesignSystem) và [GitLab](https://gitlab.com/LilyDesignSystem), để bạn có thể tham gia từ nền tảng mã nguồn bạn ưa thích.
 - **Quy tắc ứng xử** — dự án theo một bộ quy tắc ứng xử chuẩn; hãy tử tế, hãy giả định thiện chí.
 
 ## Hỏi đáp

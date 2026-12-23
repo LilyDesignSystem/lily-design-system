@@ -271,7 +271,7 @@ Buka isu dan pull request di [github.com/LilyDesignSystem/lily-design-system](ht
 
 - **Pertanyaan dan laporan bug** — buka isu di [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Surel** — pemelihara membaca [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) dan menyambut kolaborasi, bimbingan, dan masukan.
-- **Cermin** — Lily juga didorong ke [Codeberg](https://codeberg.org/LilyDesignSystem) dan [GitLab](https://gitlab.com/LilyDesignSystem), sehingga Anda dapat berpartisipasi dari platform pilihan Anda.
+- **Cermin** — Lily juga didorong ke [CodeFloe](https://codefloe.com/LilyDesignSystem) dan [GitLab](https://gitlab.com/LilyDesignSystem), sehingga Anda dapat berpartisipasi dari platform pilihan Anda.
 - **Perilaku** — proyek ini mengikuti kode etik standar; bersikaplah baik, berprasangka baiklah.
 
 ## FAQ

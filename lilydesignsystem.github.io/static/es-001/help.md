@@ -271,7 +271,7 @@ Abre incidencias y solicitudes de cambios en [github.com/LilyDesignSystem/lily-d
 
 - **Preguntas e informes de errores** — abre una incidencia en [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Correo electrónico** — el responsable lee [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) y agradece la colaboración, la orientación y los comentarios.
-- **Réplicas** — Lily también se publica en [Codeberg](https://codeberg.org/LilyDesignSystem) y [GitLab](https://gitlab.com/LilyDesignSystem), para que puedas participar desde la plataforma que prefieras.
+- **Réplicas** — Lily también se publica en [CodeFloe](https://codefloe.com/LilyDesignSystem) y [GitLab](https://gitlab.com/LilyDesignSystem), para que puedas participar desde la plataforma que prefieras.
 - **Conducta** — el proyecto sigue un código de conducta estándar; sé amable y presupón buena fe.
 
 ## Preguntas frecuentes

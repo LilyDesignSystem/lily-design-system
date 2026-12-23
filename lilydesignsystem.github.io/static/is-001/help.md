@@ -271,7 +271,7 @@ Opnaðu vandamál og sameiningarbeiðnir á [github.com/LilyDesignSystem/lily-de
 
 - **Spurningar og villuskýrslur** — opnaðu vandamál á [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **Tölvupóstur** — umsjónarmaðurinn les [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) og tekur fagnandi samstarfi, leiðsögn og endurgjöf.
-- **Speglar** — Lily er einnig send á [Codeberg](https://codeberg.org/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), svo þú getir tekið þátt frá þeirri forge-þjónustu sem þú kýst.
+- **Speglar** — Lily er einnig send á [CodeFloe](https://codefloe.com/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), svo þú getir tekið þátt frá þeirri forge-þjónustu sem þú kýst.
 - **Hegðun** — verkefnið fylgir hefðbundnum siðareglum; vertu vingjarnleg(ur), gerðu ráð fyrir góðum ásetningi.
 
 ## Algengar spurningar

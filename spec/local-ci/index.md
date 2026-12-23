@@ -18,7 +18,7 @@ What runs where today, what it costs, what is red and why, the realistic options
 
 ### Explicitly out of scope
 
-- Moving the repository off GitHub. Source hosting stays on Codeberg, GitHub and GitLab ([architecture](../architecture/index.md)).
+- Moving the repository off GitHub. Source hosting stays on GitHub, GitLab and CodeFloe ([architecture](../architecture/index.md)).
 - Replacing OIDC trusted publishing ([trusted-publishing](../trusted-publishing/index.md)); that needs a CI identity.
 - Any paid service. Every option below is free or self-hosted.
 
@@ -27,7 +27,7 @@ What runs where today, what it costs, what is red and why, the realistic options
 | Fact                                                                                                                                                                                                                                     | Source                               |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | The repository is public.                                                                                                                                                                                                                | `gh repo view`                       |
-| One workflow file, `.github/workflows/ci.yml` (589 lines, 13 jobs, four of them matrices), and a tag-gated `publish.yml`. No GitLab or Codeberg pipeline exists.                                                                         | the files                            |
+| One workflow file, `.github/workflows/ci.yml` (589 lines, 13 jobs, four of them matrices), and a tag-gated `publish.yml`. No GitLab or CodeFloe pipeline exists.                                                                         | the files                            |
 | The 13 jobs: `verify`, `lint`, `helper-packages`, `headless`, `html-headless`, `dotnet-tests`, `dotnet-helper-packages`, `example-smoke`, `eleventy-example`, `alpine-examples`, `consumer-smoke`, `shadcn-registry`, `spell-check`.     | `ci.yml`                             |
 | Triggers: every push to `main` and every pull request to `main`. A `concurrency` group cancels a superseded run, every job has a `timeout-minutes`, and a Markdown-only push skips the test matrices (P24-T4, 2026-11-09).               | `ci.yml`                             |
 | Wall time of a run: 14 to 23 minutes (the 13 job definitions expand through four matrices).                                                                                                                                              | `gh run list`, last 7 runs           |
@@ -160,6 +160,10 @@ Still open: the Linux jobs in a container (`--platform linux/amd64`), and a deli
 check bites.
 
 ### 7. A decision on a second forge's CI
+
+**The mirror moved (2026-12-23).** Lily's Forgejo mirror is now on CodeFloe, not Codeberg. Proposals E and F above, and
+their sources, describe Codeberg's own service; what CI CodeFloe offers has not been checked. Read the step below with that
+in mind.
 
 Ask Codeberg for Woodpecker access (proposal E) and try a Forgejo runner on the Mac (F) with `ci.yml` unchanged. If the
 workflow runs unmodified, the repository has two independent pipelines from one file. Maintainer decision: whether any

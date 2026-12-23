@@ -271,7 +271,7 @@ Deschide issue-uri și PR-uri la [github.com/LilyDesignSystem/lily-design-system
 
 - **Întrebări și rapoarte de erori** — deschide un issue la [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** — responsabilul citește [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) și primește cu drag colaborare, îndrumare și feedback.
-- **Oglinzi** — Lily este trimis și către [Codeberg](https://codeberg.org/LilyDesignSystem) și [GitLab](https://gitlab.com/LilyDesignSystem), ca să poți participa din forja preferată.
+- **Oglinzi** — Lily este trimis și către [CodeFloe](https://codefloe.com/LilyDesignSystem) și [GitLab](https://gitlab.com/LilyDesignSystem), ca să poți participa din forja preferată.
 - **Conduită** — proiectul urmează un cod de conduită standard; fii amabil, presupune bună-credință.
 
 ## FAQ

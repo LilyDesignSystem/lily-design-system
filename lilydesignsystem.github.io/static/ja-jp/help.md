@@ -271,7 +271,7 @@ issue とプルリクエストは [github.com/LilyDesignSystem/lily-design-syste
 
 - **質問とバグ報告** — [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system) で issue を開いてください。
 - **メール** — メンテナーは [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) を読んでおり、協力、助言、フィードバックを歓迎します。
-- **ミラー** — Lily は [Codeberg](https://codeberg.org/LilyDesignSystem) と [GitLab](https://gitlab.com/LilyDesignSystem) にも公開されているので、お好みのフォージから参加できます。
+- **ミラー** — Lily は [CodeFloe](https://codefloe.com/LilyDesignSystem) と [GitLab](https://gitlab.com/LilyDesignSystem) にも公開されているので、お好みのフォージから参加できます。
 - **行動規範** — このプロジェクトは標準的な行動規範に従います。親切に、善意を前提にしてください。
 
 ## FAQ

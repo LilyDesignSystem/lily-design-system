@@ -271,7 +271,7 @@ Lily är ungt och välkomnar samarbete. De mest användbara bidragen just nu är
 
 - **Frågor och buggrapporter** – öppna ett ärende på [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-post** – underhållaren läser [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) och välkomnar samarbete, vägledning och återkoppling.
-- **Speglar** – Lily skickas också till [Codeberg](https://codeberg.org/LilyDesignSystem) och [GitLab](https://gitlab.com/LilyDesignSystem), så att du kan delta från den forge du föredrar.
+- **Speglar** – Lily skickas också till [CodeFloe](https://codefloe.com/LilyDesignSystem) och [GitLab](https://gitlab.com/LilyDesignSystem), så att du kan delta från den forge du föredrar.
 - **Uppförande** – projektet följer en standardiserad uppförandekod; var vänlig och utgå från god tro.
 
 ## Vanliga frågor

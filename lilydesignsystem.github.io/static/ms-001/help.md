@@ -271,7 +271,7 @@ Buka isu dan PR di [github.com/LilyDesignSystem/lily-design-system](https://gith
 
 - **Soalan dan laporan pepijat** — buka isu di [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mel** — penyelenggara membaca [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) dan mengalu-alukan kerjasama, bimbingan dan maklum balas.
-- **Cermin** — Lily turut ditolak ke [Codeberg](https://codeberg.org/LilyDesignSystem) dan [GitLab](https://gitlab.com/LilyDesignSystem), supaya anda boleh mengambil bahagian dari forge pilihan anda.
+- **Cermin** — Lily turut ditolak ke [CodeFloe](https://codefloe.com/LilyDesignSystem) dan [GitLab](https://gitlab.com/LilyDesignSystem), supaya anda boleh mengambil bahagian dari forge pilihan anda.
 - **Tatakelakuan** — projek ini mengikuti kod tatakelakuan standard; berbaik-baiklah, anggap niat baik.
 
 ## Soalan lazim

@@ -271,7 +271,7 @@ Lily er ung og ønsker samarbeid velkommen. De mest nyttige bidragene akkurat n�
 
 - **Spørsmål og feilrapporter** — åpne en sak på [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-post** — vedlikeholderen leser [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) og ønsker samarbeid, veiledning og tilbakemeldinger velkommen.
-- **Speil** — Lily pushes også til [Codeberg](https://codeberg.org/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), slik at du kan delta fra den forgen du foretrekker.
+- **Speil** — Lily pushes også til [CodeFloe](https://codefloe.com/LilyDesignSystem) og [GitLab](https://gitlab.com/LilyDesignSystem), slik at du kan delta fra den forgen du foretrekker.
 - **Oppførsel** — prosjektet følger en standard atferdskodeks; vær snill, anta god tro.
 
 ## Vanlige spørsmål

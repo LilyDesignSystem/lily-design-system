@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Changed:** the Forgejo mirror is now [CodeFloe](https://codefloe.com/LilyDesignSystem) instead of Codeberg, in the docs, the site's help pages (every language), `bin/check-pqc-hops` and the deleted-mirror check in `bin/test`. Older entries below still name Codeberg, as it was then.
 - **Fixed:** in the data grid, calendar, Gantt chart and kanban board of every TypeScript catalog, a copy inside a modal dialog, on a page with no async Clipboard API (plain HTTP, for example), put nothing on the clipboard and was announced as done. It now copies, and never moves keyboard focus (`shared/export-data.ts`, tasks.md P99-T2).
 
 ## 0.9.1 — 2026-12-20

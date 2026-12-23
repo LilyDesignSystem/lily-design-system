@@ -271,7 +271,7 @@ Otwieraj zgłoszenia i PR-y na [github.com/LilyDesignSystem/lily-design-system](
 
 - **Pytania i zgłoszenia błędów** — otwórz zgłoszenie na [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system).
 - **E-mail** — opiekun czyta [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) i wita współpracę, wskazówki i opinie.
-- **Kopie lustrzane** — Lily jest również wysyłany do [Codeberg](https://codeberg.org/LilyDesignSystem) i [GitLab](https://gitlab.com/LilyDesignSystem), abyś mógł uczestniczyć z forge, który wolisz.
+- **Kopie lustrzane** — Lily jest również wysyłany do [CodeFloe](https://codefloe.com/LilyDesignSystem) i [GitLab](https://gitlab.com/LilyDesignSystem), abyś mógł uczestniczyć z forge, który wolisz.
 - **Zasady postępowania** — projekt stosuje standardowy kodeks postępowania; bądź uprzejmy, zakładaj dobrą wiarę.
 
 ## FAQ

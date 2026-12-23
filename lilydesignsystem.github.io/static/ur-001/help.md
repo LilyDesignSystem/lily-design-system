@@ -271,7 +271,7 @@ Lily نوجوان ہے اور تعاون کا خیر مقدم کرتا ہے۔ ا
 
 - **سوالات اور خرابی کی رپورٹس** — [github.com/LilyDesignSystem/lily-design-system](https://github.com/LilyDesignSystem/lily-design-system) میں ایشو کھولیں۔
 - **ای میل** — نگہبان [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) پڑھتا ہے اور تعاون، رہنمائی، اور آراء کا خیر مقدم کرتا ہے۔
-- **آئینے** — Lily کو [Codeberg](https://codeberg.org/LilyDesignSystem) اور [GitLab](https://gitlab.com/LilyDesignSystem) پر بھی بھیجا جاتا ہے، تاکہ آپ اپنی پسند کے پلیٹ فارم سے شریک ہو سکیں۔
+- **آئینے** — Lily کو [CodeFloe](https://codefloe.com/LilyDesignSystem) اور [GitLab](https://gitlab.com/LilyDesignSystem) پر بھی بھیجا جاتا ہے، تاکہ آپ اپنی پسند کے پلیٹ فارم سے شریک ہو سکیں۔
 - **طرزِ عمل** — منصوبہ ایک معیاری ضابطۂ اخلاق کی پیروی کرتا ہے؛ مہربان رہیں، نیک نیتی فرض کریں۔
 
 ## عمومی سوالات
