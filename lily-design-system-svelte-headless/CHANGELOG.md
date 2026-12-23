@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing `RepeatableFieldset` alone costs 177 bytes more gzipped (2,109 to 2,286). The code added moves focus to the first usable field after a row is added or removed (`repeatable-focus.ts`).
 - **Fixed:** `DateField`, `PinInputDiv`, `QuantityInputDiv` and `RangeFieldset` follow a form reset even when the page's own `reset` listener stops the event. The browser reset the inputs, and the bound value kept the old one.
 - **Changed:** importing one component alone now costs more in 204 of the 486 components: a median of 20 bytes gzipped over all of them, and at most 1.4 KB (`MentionsInput`). The code added is shared: an accessible name that prefers a passed `aria-label` and leaves out a blank one (89 components), a form reset followed in a form inside a shadow tree or another document (58), and a disclosure marked `aria-disabled` that does not open or close (12). Each figure is for one component alone, so an application that uses several pays for the shared part once. `import-sizes.tsv` has the new figures.
 - **Fixed:** a `Tooltip` showing when its `trigger` is taken away hides, instead of staying on the page (tasks.md P85-T10).
