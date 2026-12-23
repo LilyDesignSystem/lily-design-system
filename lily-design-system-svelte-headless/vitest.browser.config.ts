@@ -90,7 +90,7 @@ export default defineConfig({
                 "../recipes",
                 "../themes",
                 "../lily-design-system-svelte-calendar",
-                "../lily-design-system-svelte-data-grid",
+                "../shared",
                 "../lily-design-system-svelte-date-time-picker",
             ],
         },
