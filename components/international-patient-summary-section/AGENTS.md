@@ -51,7 +51,7 @@
 - `code`: string (optional) -- the LOINC code; default the IPS code for the key
 - `required`: boolean (optional) -- default whether the IPS requires the section
 - `id`: string (optional) -- default `international-patient-summary-{section}`
-- `idPrefix`: string (default: "international-patient-summary") -- the same as its summary's; the default `id` is `{idPrefix}-{section}`. An empty `idPrefix`, `id` or `section` throws an `IpsSectionsError` (a `RangeError`), never the default
+- `idPrefix`: string (default: "international-patient-summary") -- the same as its summary's; the default `id` is `{idPrefix}-{section}`. The TypeScript catalogs throw an `IpsSectionsError` (a `RangeError`) for an empty or whitespace-only `idPrefix`, `id` or `section`. Changing the prefix or section key updates a generated ID. An explicit ID stays fixed.
 - `narrative`: slot (optional) -- the author's narrative
 - `narrativeLabel`: string -- the narrative's summary; required with `narrative`
 - `narrativeOpen`: boolean (default: false) -- open the narrative, as when the section has no structured entries

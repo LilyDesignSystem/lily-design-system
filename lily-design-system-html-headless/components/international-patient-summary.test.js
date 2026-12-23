@@ -10,6 +10,20 @@ describe("InternationalPatientSummary", function () {
         );
     });
 
+    it("each contents link reaches its own named section and agrees with its status", async function () {
+        const links = await $$("nav.international-patient-summary-contents a");
+        expect(links.length).toBe(3);
+        for (const link of links) {
+            await link.click();
+            const section = await $("section:target");
+            expect(await section.getComputedLabel()).toBe(await link.getComputedLabel());
+            const item = await link.parentElement();
+            for (const attr of ["data-section", "data-status"]) {
+                expect(await section.getAttribute(attr)).toBe(await item.getAttribute(attr));
+            }
+        }
+    });
+
     it("renders an article named by its label, banner first and details last", async function () {
         const article = await $("article.international-patient-summary");
         await expect(article).toExist();
@@ -21,6 +35,7 @@ describe("InternationalPatientSummary", function () {
         expect(classes[classes.length - 1]).toBe("international-patient-summary-details");
     });
 
+    // HC-C10: a missing medication summary has both a contents link and a status in words.
     it("shows a missing required section in words, with a contents link to it", async function () {
         const missing = await $('section[data-section="medications"]');
         expect(await missing.getAttribute("data-status")).toBe("omitted");

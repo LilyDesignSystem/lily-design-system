@@ -12,6 +12,8 @@ describe("InternationalPatientSummarySection", function () {
 
     it("renders a section named by its heading, with its key, code, status and words", async function () {
         const section = await $("section.international-patient-summary-section");
+        expect(await section.getComputedRole()).toBe("region");
+        expect(await section.getComputedLabel()).toBe("Problem list");
         expect(await section.getAttribute("aria-labelledby")).toBe(
             "international-patient-summary-problems-heading",
         );

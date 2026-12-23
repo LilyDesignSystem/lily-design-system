@@ -172,6 +172,13 @@ class IpsSectionsTest {
 }
 
 class IpsRulesTest {
+    @Test fun warningsRequireWordsForHeadingsAndLabels() {
+        val blank = "\t\u3000"
+        val headings = mapOf("medications" to "薬", "allergies" to blank, "problems" to "0")
+        assertEquals(3, IpsRules.summaryWarnings(blank, blank, headings).size)
+        assertEquals(3, IpsRules.sectionWarnings(blank, IpsSectionStatus.Omitted, blank, IpsStatusPlacement.Heading, true, blank).size)
+    }
+
     @Test fun sectionsSayTheirStatusOnceAndWarnForMissingWords() {
         assertTrue(IpsRules.showsStatusLine(IpsSectionStatus.Omitted, IpsStatusPlacement.Heading))
         assertTrue(!IpsRules.showsStatusLine(IpsSectionStatus.Omitted, IpsStatusPlacement.List))

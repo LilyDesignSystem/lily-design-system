@@ -17,6 +17,7 @@ export const snippet = createRawSnippet(() => ({ render: () => "<span>content</s
 // A component renders with no props at all unless it is listed here: these have props they cannot render without
 // (a required snippet, a list, a theme), and get the least that satisfies them.
 export const REQUIRED: Record<string, Record<string, unknown>> = {
+    InternationalPatientSummarySection: { section: "problems", heading: "Problems" },
     InternationalPatientSummary: {
         label: "Summary",
         requiredHeadings: {

@@ -14,6 +14,7 @@ export const nameOf = (path: string) => path.split("/").at(-1)!.replace(".tsx", 
 // and get the least that satisfies them.
 export const REQUIRED: Record<string, Record<string, unknown>> = {
     BodyMap: { label: "Body", regions: [] },
+    InternationalPatientSummarySection: { section: "problems", heading: "Problems" },
     InternationalPatientSummary: {
         label: "Summary",
         requiredHeadings: {

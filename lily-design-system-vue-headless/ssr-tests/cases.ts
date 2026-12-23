@@ -10,6 +10,7 @@ export const nameOf = (path: string) => path.split("/").at(-1)!.replace(".vue", 
 // A component renders with no props at all unless it is listed here: these have props they cannot render without,
 // and get the least that satisfies them.
 export const REQUIRED: Record<string, Record<string, unknown>> = {
+    InternationalPatientSummarySection: { section: "problems", heading: "Problems" },
     InternationalPatientSummary: {
         label: "Summary",
         requiredHeadings: {

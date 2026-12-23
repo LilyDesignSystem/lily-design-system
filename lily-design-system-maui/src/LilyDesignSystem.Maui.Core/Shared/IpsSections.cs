@@ -62,9 +62,9 @@ public static class IpsSections
     /// key, id or idPrefix throws an <see cref="IpsSectionsException"/>.</summary>
     public static string Id(string key, string? id = null, string? idPrefix = null)
     {
-        if (key == "") throw new IpsSectionsException("key", nameof(key), key, "the section key is empty");
-        if (id == "") throw new IpsSectionsException("id", nameof(id), id, $"the id of section {key} is empty");
-        if (idPrefix == "") throw new IpsSectionsException("idPrefix", nameof(idPrefix), idPrefix, "the id prefix is empty");
+        if (string.IsNullOrWhiteSpace(key)) throw new IpsSectionsException("key", nameof(key), key, "the section key is empty");
+        if (id is not null && string.IsNullOrWhiteSpace(id)) throw new IpsSectionsException("id", nameof(id), id, $"the id of section {key} is empty");
+        if (idPrefix is not null && string.IsNullOrWhiteSpace(idPrefix)) throw new IpsSectionsException("idPrefix", nameof(idPrefix), idPrefix, "the id prefix is empty");
         return id ?? $"{idPrefix ?? IdPrefix}-{key}";
     }
 
@@ -91,7 +91,7 @@ public static class IpsSections
 
     private static string RequiredHeading(IReadOnlyDictionary<string, string> requiredHeadings, string key)
     {
-        if (requiredHeadings.TryGetValue(key, out var heading) && heading != "") return heading;
+        if (requiredHeadings.TryGetValue(key, out var heading) && !string.IsNullOrWhiteSpace(heading)) return heading;
         throw new IpsSectionsException("heading", nameof(requiredHeadings), key, $"the required section {key} is missing and has no heading");
     }
 }

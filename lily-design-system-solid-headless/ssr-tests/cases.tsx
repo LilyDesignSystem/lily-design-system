@@ -19,6 +19,7 @@ export const componentOf = (module: Record<string, unknown>, name: string) =>
 // and get the least that satisfies them.
 export const REQUIRED: Record<string, Record<string, unknown>> = {
     BodyMap: { label: "Body", regions: [] },
+    InternationalPatientSummarySection: { section: "problems", heading: "Problems" },
     InternationalPatientSummary: {
         label: "Summary",
         requiredHeadings: {

@@ -72,6 +72,16 @@ describe("InternationalPatientSummarySection server render", () => {
             ...props,
         });
 
+    test("the section and its accessible heading use the same server id", () => {
+        for (const id of [undefined, "custom"]) {
+            const html = section({ idPrefix: "second", id });
+            const target = id ?? "second-problems";
+            expect(html).toContain('id="' + target + '"');
+            expect(html).toContain('aria-labelledby="' + target + '-heading"');
+            expect(html).toContain('id="' + target + '-heading"');
+        }
+    });
+
     test("HC-C17: with an entry counted, it does not say none are known", () => {
         const html = section({ status: "none-known", entryCount: 1 });
         expect(html).toContain("Problems");

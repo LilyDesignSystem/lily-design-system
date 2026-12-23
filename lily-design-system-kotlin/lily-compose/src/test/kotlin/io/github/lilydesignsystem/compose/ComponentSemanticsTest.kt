@@ -633,6 +633,33 @@ class ComponentSemanticsTest {
         rule.onNodeWithText("No immunisations recorded").assertExists()
     }
 
+    // HC-C10: moving a section out of the document restores its omitted entry and contents action.
+    @Test fun summaryContentsFollowTheCurrentSectionAndItsAction() {
+        val results = androidx.compose.runtime.mutableStateOf(false)
+        val chosen = mutableListOf<String>()
+        rule.setContent {
+            val entry = if (results.value) {
+                io.github.lilydesignsystem.core.IpsSectionEntry("results", "検査")
+            } else {
+                io.github.lilydesignsystem.core.IpsSectionEntry("allergies", "Allergy list")
+            }
+            InternationalPatientSummary(
+                "Summary", listOf(entry), mapOf("medications" to "薬", "allergies" to "過敏症", "problems" to "問題"),
+                "Missing", contentsLabel = "Contents", onSelectSection = { chosen += it },
+            ) {
+                InternationalPatientSummarySection(entry.key, entry.heading)
+            }
+        }
+        rule.onAllNodesWithText("Allergy list")[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        rule.onAllNodesWithText("Missing").assertCountEquals(2)
+        results.value = true
+        rule.onAllNodesWithText("Allergy list").assertCountEquals(0)
+        rule.onAllNodesWithText("Missing").assertCountEquals(3)
+        rule.onAllNodesWithText("検査")[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        rule.onAllNodesWithText("過敏症")[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        assertEquals(listOf("allergies", "results", "allergies"), chosen)
+    }
+
     @Test fun internationalPatientSummaryAddsMissingRequiredSections() {
         val chosen = mutableListOf<String>()
         val headings = mapOf("medications" to "Medicines", "allergies" to "Allergies", "problems" to "Problems")

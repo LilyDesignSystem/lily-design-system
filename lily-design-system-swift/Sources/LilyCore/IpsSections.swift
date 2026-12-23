@@ -79,15 +79,12 @@ public enum IpsSectionsError: String, LilyRangeError, Equatable {
     case key, id, idPrefix, heading
 }
 
-/// `id` when given, else `{idPrefix}-{key}`. An empty key, id or idPrefix throws.
+/// `id` when given, else `{idPrefix}-{key}`. A blank key, id or idPrefix throws.
 public func ipsSectionId(_ key: String, id: String? = nil, idPrefix: String = ipsIdPrefix) throws(IpsSectionsError) -> String {
-    if key.isEmpty { throw .key }
-    if let id {
-        if id.isEmpty { throw .id }
-        return id
-    }
-    if idPrefix.isEmpty { throw .idPrefix }
-    return "\(idPrefix)-\(key)"
+    if key.allSatisfy(\.isWhitespace) { throw .key }
+    if let id, id.allSatisfy(\.isWhitespace) { throw .id }
+    if idPrefix.allSatisfy(\.isWhitespace) { throw .idPrefix }
+    return id ?? "\(idPrefix)-\(key)"
 }
 
 /// The required section keys the app's list lacks, in registry order.
@@ -110,7 +107,7 @@ public func ipsContents(
                 required: ipsSectionIsRequired(section.key), added: false))
     }
     for key in ipsMissingRequired(sections.map(\.key)) {
-        guard let heading = requiredHeadings[key], !heading.isEmpty else { throw .heading }
+        guard let heading = requiredHeadings[key], !heading.allSatisfy(\.isWhitespace) else { throw .heading }
         entries.append(
             IpsContentsEntry(
                 key: key, heading: heading, status: .omitted, id: try ipsSectionId(key, idPrefix: idPrefix),
@@ -136,11 +133,11 @@ public enum IpsRules {
         hasNarrative: Bool, narrativeLabel: String?
     ) -> [String] {
         var out: [String] = []
-        if heading.isEmpty { out.append("InternationalPatientSummarySection: a heading is required") }
-        if showsStatusLine(status, placement: placement), statusLabel?.isEmpty ?? true {
+        if heading.allSatisfy(\.isWhitespace) { out.append("InternationalPatientSummarySection: a heading is required") }
+        if showsStatusLine(status, placement: placement), statusLabel?.allSatisfy(\.isWhitespace) ?? true {
             out.append("InternationalPatientSummarySection: status \(status.rawValue) needs a statusLabel")
         }
-        if hasNarrative, narrativeLabel?.isEmpty ?? true {
+        if hasNarrative, narrativeLabel?.allSatisfy(\.isWhitespace) ?? true {
             out.append("InternationalPatientSummarySection: a narrative needs a narrativeLabel")
         }
         return out
@@ -148,9 +145,9 @@ public enum IpsRules {
 
     public static func summaryWarnings(label: String, omittedLabel: String, requiredHeadings: [String: String]) -> [String] {
         var out: [String] = []
-        if label.isEmpty { out.append("InternationalPatientSummary: a label is required") }
-        if omittedLabel.isEmpty { out.append("InternationalPatientSummary: an omittedLabel is required") }
-        for key in ipsRequiredSections where requiredHeadings[key]?.isEmpty ?? true {
+        if label.allSatisfy(\.isWhitespace) { out.append("InternationalPatientSummary: a label is required") }
+        if omittedLabel.allSatisfy(\.isWhitespace) { out.append("InternationalPatientSummary: an omittedLabel is required") }
+        for key in ipsRequiredSections where requiredHeadings[key]?.allSatisfy(\.isWhitespace) ?? true {
             out.append("InternationalPatientSummary: requiredHeadings needs \(key)")
         }
         return out

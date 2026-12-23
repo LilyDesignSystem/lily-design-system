@@ -30,7 +30,7 @@ record list; the status is never blank; the document author's narrative can foll
 - `code`: string (optional) -- the LOINC code
 - `required`: boolean (optional) -- override whether the IPS requires the section
 - `id`: string (optional) -- the element id
-- `idPrefix`: string (default: "international-patient-summary") -- the same as its summary's; the default `id` is `{idPrefix}-{section}`. An empty `idPrefix`, `id` or `section` throws an `IpsSectionsError` (a `RangeError`), never the default
+- `idPrefix`: string (default: "international-patient-summary") -- the same as its summary's; the default `id` is `{idPrefix}-{section}`. The TypeScript catalogs throw an `IpsSectionsError` (a `RangeError`) for an empty or whitespace-only `idPrefix`, `id` or `section`. Changing the prefix or section key updates a generated ID. An explicit ID stays fixed.
 - `narrative`: slot (optional), `narrativeLabel`: string, `narrativeOpen`: boolean (default: false) -- the author's narrative
 - `children`: slot (optional) -- the entries
 - `...restProps`: any additional HTML attributes spread onto the section

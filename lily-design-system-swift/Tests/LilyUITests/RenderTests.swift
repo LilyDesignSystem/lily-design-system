@@ -421,6 +421,23 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
                 narrative: { Text(verbatim: "Narrative") })))
 }
 
+// HC-C10: omitted sections use the app's headings and need words of their own.
+@MainActor @Test func summaryUsesTheSuppliedHeadingAndOnlyChecksFallbacksForOmissions() throws {
+    let headings = ["medications": "  薬  ", "allergies": "\u{3000}", "problems": "問題"]
+    let summary = try InternationalPatientSummary(
+        label: "Summary", sections: [IpsSectionEntry(key: "allergies", heading: "Allergies", id: "custom")],
+        requiredHeadings: headings, omittedLabel: "Missing", contentsLabel: "Contents"
+    ) { Text(verbatim: "Entry") }
+    #expect(render(summary))
+    #expect(summary.contents.map(\.heading) == ["Allergies", "  薬  ", "問題"])
+    #expect(summary.contents.first?.id == "custom")
+    #expect(throws: IpsSectionsError.heading) {
+        try InternationalPatientSummary(
+            label: "Summary", sections: [], requiredHeadings: headings, omittedLabel: "Missing"
+        ) { EmptyView() }
+    }
+}
+
 @MainActor @Test func internationalPatientSummaryThrowsForAMissingRequiredHeading() {
     // Checked arithmetic: an added section with no heading is invalid data, never an empty heading.
     #expect(throws: IpsSectionsError.heading) {

@@ -28,11 +28,11 @@ public static class IpsRules
         string heading, string status, string? statusLabel, IpsStatusPlacement placement, bool hasNarrative, string? narrativeLabel)
     {
         var warnings = new List<string>();
-        if (string.IsNullOrEmpty(heading)) warnings.Add("InternationalPatientSummarySection: a Heading is required");
+        if (string.IsNullOrWhiteSpace(heading)) warnings.Add("InternationalPatientSummarySection: a Heading is required");
         if (!IpsSections.Statuses.Contains(status)) warnings.Add($"InternationalPatientSummarySection: there is no status {status}");
-        if (ShowsStatusLine(status, placement) && string.IsNullOrEmpty(statusLabel))
+        if (ShowsStatusLine(status, placement) && string.IsNullOrWhiteSpace(statusLabel))
             warnings.Add($"InternationalPatientSummarySection: status {status} needs a StatusLabel");
-        if (hasNarrative && string.IsNullOrEmpty(narrativeLabel))
+        if (hasNarrative && string.IsNullOrWhiteSpace(narrativeLabel))
             warnings.Add("InternationalPatientSummarySection: a Narrative needs a NarrativeLabel");
         return warnings;
     }
@@ -41,9 +41,9 @@ public static class IpsRules
     public static IReadOnlyList<string> SummaryWarnings(string label, string omittedLabel, IReadOnlyDictionary<string, string> requiredHeadings)
     {
         var warnings = new List<string>();
-        if (string.IsNullOrEmpty(label)) warnings.Add("InternationalPatientSummary: a Label is required");
-        if (string.IsNullOrEmpty(omittedLabel)) warnings.Add("InternationalPatientSummary: an OmittedLabel is required");
-        foreach (var key in IpsSections.Required.Where(k => !requiredHeadings.TryGetValue(k, out var h) || string.IsNullOrEmpty(h)))
+        if (string.IsNullOrWhiteSpace(label)) warnings.Add("InternationalPatientSummary: a Label is required");
+        if (string.IsNullOrWhiteSpace(omittedLabel)) warnings.Add("InternationalPatientSummary: an OmittedLabel is required");
+        foreach (var key in IpsSections.Required.Where(k => !requiredHeadings.TryGetValue(k, out var h) || string.IsNullOrWhiteSpace(h)))
             warnings.Add($"InternationalPatientSummary: RequiredHeadings needs {key}");
         return warnings;
     }

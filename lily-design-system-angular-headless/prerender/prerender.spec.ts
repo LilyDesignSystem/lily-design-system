@@ -252,6 +252,24 @@ describe("prerendering", () => {
         expect(checkbox).toContain("checked");
     });
 
+    it("HC-C10: links to each omitted section in the initial HTML", async () => {
+        const { errors, html } = await render(typeOf("InternationalPatientSummary"), {
+            label: "Patient summary",
+            contentsLabel: "Contents",
+            idPrefix: "second",
+            requiredHeadings: { medications: "M", allergies: "A", problems: "P" },
+            omittedLabel: "Missing",
+        });
+        expect(errors).toEqual([]);
+        for (const key of ["medications", "allergies", "problems"]) {
+            const id = "second-" + key;
+            expect(html).toContain('href="#' + id + '"');
+            expect(html).toContain('id="' + id + '"');
+            expect(html).toContain('aria-labelledby="' + id + '-heading"');
+            expect(html).toContain('id="' + id + '-heading"');
+        }
+    });
+
     // HC-C17, tasks.md P86-T8: "none known" is not said above an entry before the script runs, when the app gives entryCount.
     for (const name of [
         "AllergyRecordList",

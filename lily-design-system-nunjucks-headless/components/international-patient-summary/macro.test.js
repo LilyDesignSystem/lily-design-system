@@ -12,6 +12,29 @@ const base = {
 };
 
 describe("international-patient-summary", () => {
+    it("HC-C10: a custom key containing commas cannot suppress required sections", () => {
+        const { document } = render("international-patient-summary", {
+            ...base,
+            contentsLabel: "目次",
+            idPrefix: "second",
+            sections: [
+                { key: "local,medications,allergies,problems", heading: "詳細", id: "custom" },
+            ],
+            html: '<section id="custom"><h2>詳細</h2></section>',
+        });
+        const links = [...document.querySelectorAll("nav a")];
+        expect(links.map((link) => link.getAttribute("href"))).toEqual([
+            "#custom",
+            "#second-medications",
+            "#second-allergies",
+            "#second-problems",
+        ]);
+        for (const link of links) {
+            const section = document.getElementById(link.hash.slice(1));
+            expect(section.querySelector("h2").textContent).toBe(link.textContent);
+        }
+    });
+
     it("renders an article named by its label, banner first and details last", () => {
         const { document } = render("international-patient-summary", {
             ...base,

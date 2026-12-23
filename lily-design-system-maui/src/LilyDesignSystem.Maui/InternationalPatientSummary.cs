@@ -144,8 +144,16 @@ public class InternationalPatientSummary : VerticalStackLayout
     {
         StyleClass = ["international-patient-summary"];
         foreach (var v in new View[] { banner, contents, sections, added, details }) Children.Add(v);
-        sections.ChildAdded += (_, _) => Update();
-        sections.ChildRemoved += (_, _) => Update();
+        sections.ChildAdded += (_, e) =>
+        {
+            if (e.Element is InternationalPatientSummarySection section) section.PropertyChanged += OnSectionChanged;
+            Update();
+        };
+        sections.ChildRemoved += (_, e) =>
+        {
+            if (e.Element is InternationalPatientSummarySection section) section.PropertyChanged -= OnSectionChanged;
+            Update();
+        };
         Update();
         Loaded += (_, _) => LilyWarnings.Warn(IpsRules.SummaryWarnings(Label, OmittedLabel, RequiredHeadings ?? new Dictionary<string, string>()));
     }
@@ -180,6 +188,13 @@ public class InternationalPatientSummary : VerticalStackLayout
     private static BindableProperty Create(string property, Type type, object? initial) =>
         BindableProperty.Create(property, type, typeof(InternationalPatientSummary), initial, propertyChanged: (b, _, _) => ((InternationalPatientSummary)b).Update());
 
+    private void OnSectionChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(InternationalPatientSummarySection.Section)
+            or nameof(InternationalPatientSummarySection.Heading)
+            or nameof(InternationalPatientSummarySection.Status)) Update();
+    }
+
     private void Update()
     {
         SemanticProperties.SetDescription(this, Label);
@@ -189,20 +204,23 @@ public class InternationalPatientSummary : VerticalStackLayout
             .Select(s => new IpsSectionEntry(s.Section, s.Heading, s.Status))
             .ToList();
         var headings = RequiredHeadings ?? new Dictionary<string, string>();
-        // Contents throws for a missing required section with no heading; until the app supplies them, list only its own.
-        Contents = IpsSections.Required.All(k => headings.TryGetValue(k, out var h) && h != "")
+        // During binding, only the missing sections need fallback headings.
+        Contents = IpsSections.MissingRequired(given).All(k => headings.TryGetValue(k, out var h) && !string.IsNullOrWhiteSpace(h))
             ? IpsSections.Contents(given, headings)
             : given.Select(s => new IpsContentsEntry(s.Key, s.Heading, s.Status, IpsSections.Id(s.Key), IpsSections.Code(s.Key), IpsSections.IsRequired(s.Key), false)).ToList();
 
         actions.Clear();
         contents.Children.Clear();
-        contents.IsVisible = !string.IsNullOrEmpty(ContentsLabel);
+        contents.IsVisible = !string.IsNullOrWhiteSpace(ContentsLabel);
         SemanticProperties.SetDescription(contents, ContentsLabel);
-        foreach (var entry in Contents)
+        if (contents.IsVisible)
         {
-            var button = new Button { Text = entry.Heading, StyleClass = ["international-patient-summary-contents-entry"], LineBreakMode = LineBreakMode.WordWrap };
-            actions.Add(button, () => SectionSelected?.Invoke(this, entry.Key));
-            contents.Children.Add(button);
+            foreach (var entry in Contents)
+            {
+                var button = new Button { Text = entry.Heading, StyleClass = ["international-patient-summary-contents-entry"], LineBreakMode = LineBreakMode.WordWrap };
+                actions.Add(button, () => SectionSelected?.Invoke(this, entry.Key));
+                contents.Children.Add(button);
+            }
         }
 
         added.Children.Clear();

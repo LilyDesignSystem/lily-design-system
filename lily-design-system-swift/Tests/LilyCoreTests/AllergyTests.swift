@@ -135,6 +135,17 @@ import Testing
             == ["RecordListItem: entryState entered-in-error needs an entryStateLabel"])
 }
 
+@Test func ipsWarningsRequireWordsForHeadingsAndLabels() {
+    let blank = "\t\u{3000}"
+    let headings = ["medications": "薬", "allergies": blank, "problems": "0"]
+    #expect(IpsRules.summaryWarnings(label: blank, omittedLabel: blank, requiredHeadings: headings).count == 3)
+    #expect(
+        IpsRules.sectionWarnings(
+            heading: blank, status: .omitted, statusLabel: blank, placement: .heading,
+            hasNarrative: true, narrativeLabel: blank
+        ).count == 3)
+}
+
 @Test func ipsSectionsSayTheirStatusOnceAndWarnForMissingWords() {
     #expect(IpsRules.showsStatusLine(.omitted, placement: .heading))
     #expect(!IpsRules.showsStatusLine(.omitted, placement: .list))

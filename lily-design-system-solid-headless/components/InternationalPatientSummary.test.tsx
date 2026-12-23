@@ -1,4 +1,5 @@
 import { render, screen, within } from "@solidjs/testing-library";
+import { createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { resetDevWarnings } from "./dev-warning";
@@ -21,6 +22,36 @@ afterEach(() => {
 });
 
 describe("InternationalPatientSummary", () => {
+    test("HC-C10: contents reach the right headings after the summary prefix changes", () => {
+        const [prefix, setPrefix] = createSignal("first");
+        const { container } = render(() => (
+            <Subject
+                {...base}
+                contentsLabel="目次"
+                idPrefix={prefix()}
+            />
+        ));
+        const check = (prefix: string) => {
+            const links = [...container.querySelectorAll('nav[aria-label="目次"] a')];
+            expect(links).toHaveLength(3);
+            for (const link of links) {
+                const id = prefix + "-" + link.closest("li")!.getAttribute("data-section");
+                expect(link.getAttribute("href")).toBe("#" + id);
+                const section = container.querySelector("section#" + id)!;
+                expect(section.getAttribute("data-status")).toBe("omitted");
+                const heading = section.querySelector(
+                    "#" + section.getAttribute("aria-labelledby"),
+                );
+                expect(heading?.textContent).toBe(link.textContent);
+            }
+        };
+        check("first");
+        setPrefix("second");
+        flush();
+        check("second");
+        expect(container.querySelector('[id^="first-"]')).toBeNull();
+    });
+
     test("is an article named by its label, with the consumer's sections inside", () => {
         render(() => (
             <Subject

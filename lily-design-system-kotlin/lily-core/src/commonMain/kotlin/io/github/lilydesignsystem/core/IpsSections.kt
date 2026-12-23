@@ -63,15 +63,12 @@ public fun ipsSectionCode(key: String): String? = IPS_SECTIONS.firstOrNull { it.
 
 public fun ipsSectionIsRequired(key: String): Boolean = key in IPS_REQUIRED_SECTIONS
 
-/** [id] when given, else `{idPrefix}-{key}`. An empty key, id or idPrefix throws an [IpsSectionsException]. */
+/** [id] when given, else `{idPrefix}-{key}`. A blank key, id or idPrefix throws an [IpsSectionsException]. */
 public fun ipsSectionId(key: String, id: String? = null, idPrefix: String = IPS_ID_PREFIX): String {
-    if (key.isEmpty()) throw IpsSectionsException("key", "the section key is empty")
-    if (id != null) {
-        if (id.isEmpty()) throw IpsSectionsException("id", "the id of section $key is empty")
-        return id
-    }
-    if (idPrefix.isEmpty()) throw IpsSectionsException("idPrefix", "the id prefix is empty")
-    return "$idPrefix-$key"
+    if (key.isBlank()) throw IpsSectionsException("key", "the section key is empty")
+    if (id != null && id.isBlank()) throw IpsSectionsException("id", "the id of section $key is empty")
+    if (idPrefix.isBlank()) throw IpsSectionsException("idPrefix", "the id prefix is empty")
+    return id ?: "$idPrefix-$key"
 }
 
 /** The required section keys the app's list lacks, in registry order. */
@@ -92,7 +89,7 @@ public fun ipsContents(
     }
     val added = ipsMissingRequired(sections.map { it.key }).map {
         val heading = requiredHeadings[it]
-        if (heading.isNullOrEmpty()) throw IpsSectionsException("heading", "the required section $it is missing and has no heading")
+        if (heading.isNullOrBlank()) throw IpsSectionsException("heading", "the required section $it is missing and has no heading")
         IpsContentsEntry(it, heading, IpsSectionStatus.Omitted, ipsSectionId(it, idPrefix = idPrefix),
             ipsSectionCode(it), required = true, added = true)
     }
@@ -115,17 +112,17 @@ public object IpsRules {
         hasNarrative: Boolean,
         narrativeLabel: String?,
     ): List<String> = buildList {
-        if (heading.isEmpty()) add("InternationalPatientSummarySection: a heading is required")
-        if (showsStatusLine(status, placement) && statusLabel.isNullOrEmpty()) {
+        if (heading.isBlank()) add("InternationalPatientSummarySection: a heading is required")
+        if (showsStatusLine(status, placement) && statusLabel.isNullOrBlank()) {
             add("InternationalPatientSummarySection: status ${status.key} needs a statusLabel")
         }
-        if (hasNarrative && narrativeLabel.isNullOrEmpty()) add("InternationalPatientSummarySection: a narrative needs a narrativeLabel")
+        if (hasNarrative && narrativeLabel.isNullOrBlank()) add("InternationalPatientSummarySection: a narrative needs a narrativeLabel")
     }
 
     public fun summaryWarnings(label: String, omittedLabel: String, requiredHeadings: Map<String, String>): List<String> = buildList {
-        if (label.isEmpty()) add("InternationalPatientSummary: a label is required")
-        if (omittedLabel.isEmpty()) add("InternationalPatientSummary: an omittedLabel is required")
-        IPS_REQUIRED_SECTIONS.filter { requiredHeadings[it].isNullOrEmpty() }
+        if (label.isBlank()) add("InternationalPatientSummary: a label is required")
+        if (omittedLabel.isBlank()) add("InternationalPatientSummary: an omittedLabel is required")
+        IPS_REQUIRED_SECTIONS.filter { requiredHeadings[it].isNullOrBlank() }
             .forEach { add("InternationalPatientSummary: requiredHeadings needs $it") }
     }
 }

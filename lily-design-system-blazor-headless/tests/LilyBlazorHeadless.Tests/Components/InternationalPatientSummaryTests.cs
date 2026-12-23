@@ -25,6 +25,33 @@ public class InternationalPatientSummaryTests : TestContext
             .AddChildContent("<section class=\"given\">Entries</section>"));
 
     [Fact]
+    public void Only_missing_sections_need_fallback_headings_with_words()
+    {
+        var headings = new Dictionary<string, string>(Headings) { ["allergies"] = "\u3000", ["problems"] = "  問題  " };
+        Assert.Equal("heading", Assert.Throws<IpsSectionsException>(() => IpsSections.Contents([], headings)).Reason);
+        var contents = IpsSections.Contents([new("allergies", "0", Id: "mine")], headings, "second");
+        Assert.Equal(["mine", "second-medications", "second-problems"], contents.Select(e => e.Id));
+        Assert.Equal("  問題  ", contents.Last().Heading);
+    }
+
+    [Fact]
+    public void Contents_and_heading_targets_follow_a_changed_prefix()
+    {
+        var cut = Render([], "Contents");
+        cut.SetParametersAndRender(p => p.Add(x => x.IdPrefix, "new"));
+        var links = cut.FindAll("nav a");
+        Assert.Equal(3, links.Count);
+        foreach (var link in links)
+        {
+            var section = cut.Find(link.GetAttribute("href")!);
+            Assert.StartsWith("new-", section.Id);
+            var heading = cut.Find("#" + section.GetAttribute("aria-labelledby"));
+            Assert.Equal(link.TextContent, heading.TextContent);
+        }
+        Assert.Empty(cut.FindAll("[id^=international-patient-summary-]"));
+    }
+
+    [Fact]
     public void Is_an_article_named_by_its_label_with_banner_first_and_details_last()
     {
         var cut = Render([new("medications", "Medication summary"), new("allergies", "Allergies"), new("problems", "Problem list")]);
@@ -75,6 +102,9 @@ public class InternationalPatientSummaryTests : TestContext
     }
 
     [Theory]
+    [InlineData("\t\u3000", "custom", "summary", "key")]
+    [InlineData("allergies", "\u00a0", "summary", "id")]
+    [InlineData("allergies", "custom", "\u3000", "idPrefix")]
     [InlineData("", null, "summary", "key")]
     [InlineData("allergies", "", "summary", "id")]
     [InlineData("allergies", null, "", "idPrefix")]

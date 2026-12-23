@@ -39,6 +39,36 @@
     },
     {
       "fn": "ipsSectionId",
+      "args": ["\t\u3000", "explicit", "summary"],
+      "throws": "key"
+    },
+    {
+      "fn": "ipsSectionId",
+      "args": ["results", "\u00a0", "summary"],
+      "throws": "id"
+    },
+    {
+      "fn": "ipsSectionId",
+      "args": ["results", "explicit", "\u3000"],
+      "throws": "idPrefix"
+    },
+    {
+      "fn": "ipsSectionId",
+      "args": ["results", "explicit", ""],
+      "throws": "idPrefix"
+    },
+    {
+      "fn": "ipsSectionId",
+      "args": ["results", "結果-0", "summary"],
+      "expected": "結果-0"
+    },
+    {
+      "fn": "ipsContents",
+      "args": [[], { "medications": "M", "allergies": "\u3000", "problems": "P" }],
+      "throws": "heading"
+    },
+    {
+      "fn": "ipsSectionId",
       "args": ["allergies"],
       "expected": "international-patient-summary-allergies"
     },

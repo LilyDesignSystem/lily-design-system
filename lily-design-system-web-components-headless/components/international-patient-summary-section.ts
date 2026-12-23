@@ -138,7 +138,8 @@ export class InternationalPatientSummarySection extends LiveElement {
             code: this.getAttribute("code") ?? undefined,
             required: required === null ? undefined : required !== "false",
             level: this.getAttribute("level") ?? undefined,
-            id: this.#id ?? existing?.id ?? undefined,
+            // Only an explicit id survives a change of section key or summary prefix.
+            id: this.#id ?? undefined,
             idPrefix: this.getAttribute("id-prefix") ?? undefined,
             className: rootClassName(this, "international-patient-summary-section"),
         });

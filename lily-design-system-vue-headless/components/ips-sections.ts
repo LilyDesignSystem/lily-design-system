@@ -97,12 +97,13 @@ export const IPS_ID_PREFIX = "international-patient-summary";
 
 /**
  * The element id a section uses, so a contents link and its section agree without the consumer wiring them: `id` when given,
- * else `{idPrefix}-{key}`. An empty key, id or idPrefix throws an IpsSectionsError.
+ * else `{idPrefix}-{key}`. An empty or whitespace-only key, id or idPrefix throws an IpsSectionsError.
  */
 export function ipsSectionId(key: string, id?: string, idPrefix: string = IPS_ID_PREFIX): string {
-    if (key === "") throw new IpsSectionsError("key", "the section key is empty");
-    if (id === "") throw new IpsSectionsError("id", `the id of section ${key} is empty`);
-    if (idPrefix === "") throw new IpsSectionsError("idPrefix", "the id prefix is empty");
+    if (!key?.trim()) throw new IpsSectionsError("key", "the section key is empty");
+    if (id != null && !id.trim())
+        throw new IpsSectionsError("id", `the id of section ${key} is empty`);
+    if (!idPrefix?.trim()) throw new IpsSectionsError("idPrefix", "the id prefix is empty");
     return id ?? `${idPrefix}-${key}`;
 }
 
@@ -145,7 +146,7 @@ export function ipsContents(
 
 function requiredHeading(requiredHeadings: Readonly<Record<string, string>>, key: string): string {
     const heading = requiredHeadings[key];
-    if (!heading)
+    if (!heading?.trim())
         throw new IpsSectionsError(
             "heading",
             `the required section ${key} is missing and has no heading`,

@@ -34,10 +34,12 @@
 {%- set sections = p.sections or [] -%}
 {%- set headings = p.requiredHeadings or {} -%}
 {%- set prefix = p.idPrefix or "international-patient-summary" -%}
-{%- set keys = "," + (sections | join(",", "key")) + "," -%}
+{#- Compare whole keys so punctuation in a local section name cannot hide a required section. -#}
+{%- set keys = [] -%}
+{%- for s in sections %}{% set _ = keys.push(s.key) %}{% endfor -%}
 {%- set missing = [] -%}
 {%- for k in ["medications", "allergies", "problems"] -%}
-  {%- if not (("," + k + ",") in keys) %}{% set _ = missing.push(k) %}{% endif -%}
+  {%- if k not in keys %}{% set _ = missing.push(k) %}{% endif -%}
 {%- endfor -%}
 <article
   class="international-patient-summary{% if p.classes %} {{ p.classes }}{% endif %}"

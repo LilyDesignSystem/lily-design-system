@@ -16,4 +16,11 @@ describe("InternationalPatientSummarySection", () => {
         await mount("international-patient-summary-section");
         expect(el().tagName.toLowerCase()).toBe("section");
     });
+    it("gets its accessible name from the section heading", async () => {
+        await mount("international-patient-summary-section");
+        const heading = document.getElementById(el().getAttribute("aria-labelledby"));
+        expect(heading).toBe(el().querySelector("h2"));
+        expect(heading.textContent.trim()).toBe("Problem list");
+        expect(el().dataset.status).toBe("not-recorded");
+    });
 });

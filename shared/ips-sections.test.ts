@@ -81,6 +81,37 @@ describe("ips-sections", () => {
         }
     });
 
+    test.each(["\t", " \u00a0", "\u3000"])("blank values (%j) keep their error reason", (blank) => {
+        const headings = { medications: "M", allergies: blank, problems: "P" };
+        expect(() => ipsSectionId(blank, "mine")).toThrow(
+            expect.objectContaining({ reason: "key" }),
+        );
+        expect(() => ipsSectionId("results", blank)).toThrow(
+            expect.objectContaining({ reason: "id" }),
+        );
+        expect(() => ipsSectionId("results", "mine", blank)).toThrow(
+            expect.objectContaining({ reason: "idPrefix" }),
+        );
+        expect(() => ipsContents([], headings)).toThrow(
+            expect.objectContaining({ reason: "heading" }),
+        );
+    });
+
+    test("HC-C10: only exact keys count, and only omitted sections need fallback headings", () => {
+        const sections = [
+            { key: "local,allergies,problems", heading: "0", id: "local-0" },
+            { key: "medications", heading: "薬" },
+        ];
+        const headings = { medications: " ", allergies: "  過敏症  ", problems: "問題" };
+        const contents = ipsContents(sections, headings, "second");
+        expect(contents.map(({ id, heading, added }) => [id, heading, added])).toEqual([
+            ["local-0", "0", false],
+            ["second-medications", "薬", false],
+            ["second-allergies", "  過敏症  ", true],
+            ["second-problems", "問題", true],
+        ]);
+    });
+
     test("a missing required section with no consumer heading is an error, never an empty heading", () => {
         expect(() => ipsContents([], {})).toThrow(IpsSectionsError);
     });
