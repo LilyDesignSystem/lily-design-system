@@ -5440,13 +5440,17 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       hidden text area, the text now goes on the browser's own `copy` event, which works behind a modal and moves no focus. The
       listener says whether it worked, because WebKit's `execCommand` returns `false` for a copy it made. Verify:
       `browser-tests/copy-without-clipboard-api.browser.ts` in Svelte headless pastes the text back in Chromium, Firefox and WebKit.
-- [ ] **P99-T3 (P1) Fix the stale weekly browser tests.**
-      Angular and Blazor `composed-inputs.spec.ts` expect the `role="alert"` removed in P86-T3; Blazor `menu-popover.spec.ts` expects
-      the focus from before P85-T8; SvelteKit `search-clear.spec.ts` takes its picture during the focus ring's transition. Verify:
-      the four specs pass in `example-browser-suites.yml`.
-- [ ] **P99-T4 (P1) Tutorials: `pnpm exec vitest run` in place of `npx vitest run`.**
-      A new SvelteKit app requires pnpm, so `npx` stops with `EBADDEVENGINES`. Change `bin/check-tutorials` and the four project
-      tutorial pages that show the command. Verify: `bin/ci --job tutorials`.
+- [x] **P99-T3 (P1) Fix the stale weekly browser tests.** (done 2026-12-23)
+      Angular and Blazor `composed-inputs.spec.ts` now expect Field's error to describe its control, after the hint, and to be no
+      alert (P86-T3); Blazor `menu-popover.spec.ts` expects a click to focus the menu and a key to focus an item (P85-T8); SvelteKit
+      `search-clear.spec.ts` takes its pictures with transitions finished. The Blazor spec also failed about once in 30 in
+      WebKit, a real fault: a popup opened while its script was attaching said it was open and showed nothing. Fixed in the
+      eight Blazor components that attach `Popover.razor.js` (`PopoverAttachRaceTests`, bite-checked). Verify: the four specs
+      pass in `example-browser-suites.yml`.
+- [x] **P99-T4 (P1) Tutorials: `pnpm exec vitest run` in place of `npx vitest run`.** (done 2026-12-23)
+      A new SvelteKit app requires pnpm, so `npx` stopped with `EBADDEVENGINES`. Changed in `bin/check-tutorials` and the four
+      project tutorial pages; `--syntax`, in `bin/test`, now fails a page that uses `npx` for anything but `sv`. Verify:
+      `bin/ci --job tutorials` (all five pass, 2026-12-23).
 - [ ] **P99-T5 (P1) Find the cause of the other weekly failures.**
       Blazor `popups-in-a-modal.spec.ts:124` (contrast, first) and `timeout-dialog.spec.ts:91`; SvelteKit `task-board-drag.spec.ts:10` and
       `overlay-focus.spec.ts` in WebKit; Angular `focus-obscured.spec.ts` in Firefox and `angular-forms.spec.ts:24`. Verify: each has a

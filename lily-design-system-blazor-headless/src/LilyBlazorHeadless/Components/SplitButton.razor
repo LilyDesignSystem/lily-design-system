@@ -78,10 +78,11 @@
         {
             _self = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, MenuOpen, _trigger, new { menu = true });
+            // What is sent is what is remembered: a change while the call is under way is sent below (tasks.md P99-T3).
             _synced = MenuOpen;
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, MenuOpen, _trigger, new { menu = true });
         }
-        else if (_handle is not null && _synced != MenuOpen)
+        if (_handle is not null && _synced != MenuOpen)
         {
             _synced = MenuOpen;
             await _handle.InvokeVoidAsync("set", MenuOpen);

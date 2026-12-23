@@ -76,10 +76,16 @@ test("date field: a group named by its legend, and the error goes when all three
     await expect(day).not.toHaveAttribute("aria-invalid");
 });
 
-test("field: the label names the control inside", async ({ page }) => {
+// The error describes the control and is not an alert: several at once would each interrupt a screen reader (P86-T3).
+test("field: the label names the control, and the hint, then the error, describe it", async ({
+    page,
+}) => {
     const root = page.getByTestId("field");
-    await expect(root.getByLabel("Town")).toBeVisible();
-    await expect(root.getByRole("alert")).toHaveText("Enter a town");
+    const town = root.getByLabel("Town");
+    await expect(town).toBeVisible();
+    await expect(town).toHaveAccessibleDescription("Where you live Enter a town");
+    await expect(town).toHaveAttribute("aria-invalid", "true");
+    await expect(root.getByRole("alert")).toHaveCount(0);
 });
 
 test("file upload: the button opens the chooser, and the count is the consumer's words", async ({

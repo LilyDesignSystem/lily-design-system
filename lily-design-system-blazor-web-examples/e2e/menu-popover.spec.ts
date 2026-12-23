@@ -6,8 +6,9 @@ import { test, expect } from "@playwright/test";
 // runs in a browser (bUnit mocks it).
 //
 // What IS asserted, in Chromium, Firefox and WebKit:
-//   - the dropdown trigger opens its menu (:popover-open), aria-expanded and the bound Open follow, and the first
-//     item takes focus; ArrowDown wraps, Home and End jump; Escape closes it and the bound Open follows;
+//   - the dropdown trigger opens its menu (:popover-open), aria-expanded and the bound Open follow; a click focuses the
+//     menu itself, Enter and ArrowDown on the trigger its first item and ArrowUp its last (tasks.md P85-T8); ArrowDown
+//     wraps, Home and End jump; Escape closes it and the bound Open follows;
 //   - a click outside light-dismisses it;
 //   - the context menu opens from Open (a right-click), focuses its first item, and Escape writes Open back.
 //   - Enter and Space on a focused item activate it and close the menu, focus going back to the dropdown's trigger, and a
@@ -36,6 +37,9 @@ test.describe("menu popovers (Blazor)", () => {
         }).toPass({ timeout: 20_000 });
         expect(await menu.evaluate((m) => m.matches(":popover-open"))).toBe(true);
         await expect(trigger).toHaveAttribute("aria-expanded", "true");
+        // A pointer opening focuses the menu itself, so no item shows a focus ring; the arrows then move to an item.
+        await expect(menu).toBeFocused();
+        await page.keyboard.press("ArrowDown");
         await expect.poll(() => focusedText(page)).toBe("Edit");
         await page.keyboard.press("ArrowDown");
         await expect.poll(() => focusedText(page)).toBe("Duplicate");
@@ -49,6 +53,19 @@ test.describe("menu popovers (Blazor)", () => {
         await expect(state).toHaveText("Dropdown open: no");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
         expect(await menu.evaluate((m) => m.matches(":popover-open"))).toBe(false);
+
+        // A key opening focuses an item: the first, or the last for ArrowUp.
+        for (const [key, item] of [
+            ["Enter", "Edit"],
+            ["ArrowDown", "Edit"],
+            ["ArrowUp", "Delete"],
+        ]) {
+            await trigger.press(key);
+            await expect(state).toHaveText("Dropdown open: yes");
+            await expect.poll(() => focusedText(page)).toBe(item);
+            await page.keyboard.press("Escape");
+            await expect(state).toHaveText("Dropdown open: no");
+        }
 
         await trigger.click();
         await expect(state).toHaveText("Dropdown open: yes");
@@ -79,14 +96,17 @@ test.describe("menu popovers (Blazor)", () => {
     }) => {
         await page.goto(route);
         const trigger = page.getByTestId("dropdown").locator("button");
+        const menu = page.getByTestId("dropdown").locator("[role=menu]");
         const state = page.getByTestId("dropdown-state");
         const chosen = page.getByTestId("chosen");
         await expect(async () => {
             await trigger.click();
             await expect(state).toHaveText("Dropdown open: yes", { timeout: 1000 });
         }).toPass({ timeout: 20_000 });
-        await expect.poll(() => focusedText(page)).toBe("Edit");
+        await expect(menu).toBeFocused();
         await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("ArrowDown");
+        await expect.poll(() => focusedText(page)).toBe("Duplicate");
         await page.keyboard.press("Enter");
         await expect(chosen).toHaveText("Chosen: Duplicate");
         await expect(state).toHaveText("Dropdown open: no");

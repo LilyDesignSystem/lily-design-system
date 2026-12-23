@@ -40,13 +40,15 @@ test("there is one clear button: the browser's own icon is hidden", async ({
     const field = dialog.getByRole("searchbox", { name: "Search medicines" });
     await field.fill("ib");
     // getComputedStyle cannot read ::-webkit-search-cancel-button in WebKit, so compare pictures: without the
-    // attribute the browser draws its icon, so the field looks different.
-    const own = await field.screenshot();
+    // attribute the browser draws its icon, so the field looks different. Each picture is taken with transitions finished:
+    // the focus ring's was still running in the first one, so the last never matched it (tasks.md P99-T3).
+    const picture = () => field.screenshot({ animations: "disabled" });
+    const own = await picture();
     await field.evaluate((input) => input.removeAttribute("data-lily-own-clear"));
-    const native = await field.screenshot();
+    const native = await picture();
     expect(own.equals(native)).toBe(false);
     await field.evaluate((input) => input.setAttribute("data-lily-own-clear", ""));
-    expect((await field.screenshot()).equals(own)).toBe(true);
+    expect((await picture()).equals(own)).toBe(true);
 });
 
 test("a medicine ticked before a search stays ticked while the search hides it", async ({

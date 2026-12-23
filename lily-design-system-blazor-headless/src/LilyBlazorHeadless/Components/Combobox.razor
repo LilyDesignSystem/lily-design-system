@@ -213,8 +213,9 @@
         {
             _self = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _listbox, _self, Open, null);
+            // What is sent is what is remembered: a change while these calls are under way is sent below (tasks.md P99-T3).
             _synced = Open;
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _listbox, _self, Open, null);
             _keysModule = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
             _keys = await _keysModule.InvokeAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self);
             if (!string.IsNullOrEmpty(Name))
@@ -223,12 +224,13 @@
                 _reset = await _resetModule.InvokeAsync<IJSObjectReference>("attachFormReset", _hidden, _self, nameof(OnFormReset));
             }
         }
-        else if (_handle is not null && _synced != Open)
+        // _keys is attached last, so by then both can be told.
+        if (_handle is not null && _keys is not null && _synced != Open)
         {
             _synced = Open;
             await _handle.InvokeVoidAsync("set", Open);
             // Changed by the page: mirror it on the input, and drop the highlight on close.
-            if (_keys is not null) await _keys.InvokeVoidAsync("sync", Open);
+            await _keys.InvokeVoidAsync("sync", Open);
         }
     }
 
