@@ -68,12 +68,11 @@
     const initialValue = untrack(() => [...value]);
 
     $effect(() => {
-        if (element)
-            return syncIsolatedReset(
-                element,
-                (field) => (value = Array.from(field.selectedOptions, (option) => option.value)),
-                restProps.form,
-            )?.destroy;
+        return syncIsolatedReset(
+            element!,
+            (field) => (value = Array.from(field.selectedOptions, (option) => option.value)),
+            restProps.form,
+        )?.destroy;
     });
 
     $effect(() =>

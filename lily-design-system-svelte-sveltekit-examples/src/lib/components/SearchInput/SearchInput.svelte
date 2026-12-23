@@ -99,9 +99,8 @@
     let element: HTMLInputElement | undefined = $state();
 
     $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
     });
 
     $effect(() =>

@@ -123,10 +123,9 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() => {
-        const root = rootEl;
+        const root = rootEl!;
         // A surrounding toolbar already includes this group's visible buttons.
         // Keep the overflow menu's own keyboard handling independent.
-        if (!root) return;
         const owner = root.parentElement?.closest(
             '.tool-bar, .task-bar, .action-bar, .action-group, [popover], [role="menu"], [role="tablist"], [role="radiogroup"]',
         );

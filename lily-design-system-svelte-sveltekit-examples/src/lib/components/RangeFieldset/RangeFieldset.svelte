@@ -130,10 +130,9 @@
 
     // Programmatic changes and new limits can move the thumbs without input events.
     $effect(() => {
-        if (!lower || !upper) return;
         void step;
-        const high = nativeRangeValue(upper, maximum, limits.min, limits.max);
-        const low = nativeRangeValue(lower, minimum, limits.min, high);
+        const high = nativeRangeValue(upper!, maximum, limits.min, limits.max);
+        const low = nativeRangeValue(lower!, minimum, limits.min, high);
         if (minimum !== low) minimum = low;
         if (maximum !== high) maximum = high;
     });
@@ -143,9 +142,8 @@
     // Native reset updates both inputs before our deferred callback. Read
     // both values together so a move in that interval uses the restored pair.
     function readThumbs() {
-        if (!lower || !upper) return;
-        const low = lower.valueAsNumber;
-        const high = upper.valueAsNumber;
+        const low = lower!.valueAsNumber;
+        const high = upper!.valueAsNumber;
         if (minimum === low && maximum === high) return;
         minimum = low;
         maximum = high;
@@ -154,7 +152,7 @@
 
     function moveLower(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
-        const value = Math.min(input.valueAsNumber, upper?.valueAsNumber ?? maximum);
+        const value = Math.min(input.valueAsNumber, upper!.valueAsNumber);
         input.value = String(value);
         edits.record("lower");
         readThumbs();
@@ -162,7 +160,7 @@
 
     function moveUpper(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
-        const value = Math.max(input.valueAsNumber, lower?.valueAsNumber ?? minimum);
+        const value = Math.max(input.valueAsNumber, lower!.valueAsNumber);
         input.value = String(value);
         edits.record("upper");
         readThumbs();

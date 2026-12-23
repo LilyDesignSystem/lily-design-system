@@ -83,7 +83,7 @@
     let menuRef: HTMLElement | undefined = $state(undefined);
 
     $effect(() => {
-        if (menuRef) return attachMenuNavigation(menuRef, "vertical");
+        return attachMenuNavigation(menuRef!, "vertical");
     });
 </script>
 

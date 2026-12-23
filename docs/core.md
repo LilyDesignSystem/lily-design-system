@@ -77,7 +77,7 @@ Browsers any e2e app is configured to run: Chromium, Firefox, WebKit. Screen-rea
 Catalog component; keyboard contract: none declared in AGENTS.md.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/Form/Form.test.ts](../lily-design-system-svelte-headless/components/Form/Form.test.ts), [lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts](../lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/Form/Form.test.ts](../lily-design-system-svelte-headless/components/Form/Form.test.ts), [lily-design-system-svelte-headless/components/Form/isolated-inputs.test.ts](../lily-design-system-svelte-headless/components/Form/isolated-inputs.test.ts), [lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts](../lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts), [lily-design-system-svelte-headless/components/Form/newer-edit.test.ts](../lily-design-system-svelte-headless/components/Form/newer-edit.test.ts), [lily-design-system-svelte-headless/components/Form/value-before-mount.test.ts](../lily-design-system-svelte-headless/components/Form/value-before-mount.test.ts)
   - React: met. [lily-design-system-react-headless/components/Form.test.tsx](../lily-design-system-react-headless/components/Form.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/Form.test.ts](../lily-design-system-vue-headless/components/Form.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/Form.spec.ts](../lily-design-system-angular-headless/components/Form.spec.ts)
@@ -101,7 +101,7 @@ Catalog component; keyboard contract: none declared in AGENTS.md.
 Catalog component; keyboard contract: none declared in AGENTS.md.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/Field/Field.test.ts](../lily-design-system-svelte-headless/components/Field/Field.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/Field/Field.test.ts](../lily-design-system-svelte-headless/components/Field/Field.test.ts), [lily-design-system-svelte-headless/components/Field/wrapper-description.test.ts](../lily-design-system-svelte-headless/components/Field/wrapper-description.test.ts)
   - React: met. [lily-design-system-react-headless/components/Field.test.tsx](../lily-design-system-react-headless/components/Field.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/Field.test.ts](../lily-design-system-vue-headless/components/Field.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/Field.spec.ts](../lily-design-system-angular-headless/components/Field.spec.ts)
@@ -125,7 +125,7 @@ Catalog component; keyboard contract: none declared in AGENTS.md.
 Catalog component; keyboard contract: none declared in AGENTS.md.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/Label/Label.test.ts](../lily-design-system-svelte-headless/components/Label/Label.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/Label/Label.test.ts](../lily-design-system-svelte-headless/components/Label/Label.test.ts), [lily-design-system-svelte-headless/components/Label/blank-label.test.ts](../lily-design-system-svelte-headless/components/Label/blank-label.test.ts)
   - React: met. [lily-design-system-react-headless/components/Label.test.tsx](../lily-design-system-react-headless/components/Label.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/Label.test.ts](../lily-design-system-vue-headless/components/Label.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/Label.spec.ts](../lily-design-system-angular-headless/components/Label.spec.ts)
@@ -223,7 +223,7 @@ Catalog component; keyboard contract: keys named.
 Catalog component; keyboard contract: none declared in AGENTS.md.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts](../lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts](../lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts), [lily-design-system-svelte-headless/components/Fieldset/disabled-fieldset.test.ts](../lily-design-system-svelte-headless/components/Fieldset/disabled-fieldset.test.ts)
   - React: met. [lily-design-system-react-headless/components/Fieldset.test.tsx](../lily-design-system-react-headless/components/Fieldset.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/Fieldset.test.ts](../lily-design-system-vue-headless/components/Fieldset.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/Fieldset.spec.ts](../lily-design-system-angular-headless/components/Fieldset.spec.ts)
@@ -691,7 +691,7 @@ Helper package; keyboard contract: keys named.
 Catalog component; keyboard contract: keys named.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/Dialog/Dialog.pattern.test.ts](../lily-design-system-svelte-headless/components/Dialog/Dialog.pattern.test.ts), [lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts](../lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts), [lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts](../lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts), [lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts](../lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts), [lily-design-system-svelte-headless/components/Dialog/modal.test.ts](../lily-design-system-svelte-headless/components/Dialog/modal.test.ts), [lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts](../lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/Dialog/Dialog.pattern.test.ts](../lily-design-system-svelte-headless/components/Dialog/Dialog.pattern.test.ts), [lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts](../lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts), [lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts](../lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts), [lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts](../lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts), [lily-design-system-svelte-headless/components/Dialog/modal-stack.test.ts](../lily-design-system-svelte-headless/components/Dialog/modal-stack.test.ts), [lily-design-system-svelte-headless/components/Dialog/modal.test.ts](../lily-design-system-svelte-headless/components/Dialog/modal.test.ts), [lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts](../lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts)
   - React: met. [lily-design-system-react-headless/components/Dialog.pattern.test.tsx](../lily-design-system-react-headless/components/Dialog.pattern.test.tsx), [lily-design-system-react-headless/components/Dialog.test.tsx](../lily-design-system-react-headless/components/Dialog.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/Dialog.pattern.test.ts](../lily-design-system-vue-headless/components/Dialog.pattern.test.ts), [lily-design-system-vue-headless/components/Dialog.test.ts](../lily-design-system-vue-headless/components/Dialog.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/Dialog.pattern.spec.ts](../lily-design-system-angular-headless/components/Dialog.pattern.spec.ts), [lily-design-system-angular-headless/components/Dialog.spec.ts](../lily-design-system-angular-headless/components/Dialog.spec.ts)

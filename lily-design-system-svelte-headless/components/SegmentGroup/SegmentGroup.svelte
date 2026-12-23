@@ -77,9 +77,8 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() => {
-        const root = rootEl;
-        if (root)
-            return watchTabStops(root, () => syncTabStops(root, "radio"), attachRadioGroup(root));
+        const root = rootEl!;
+        return watchTabStops(root, () => syncTabStops(root, "radio"), attachRadioGroup(root));
     });
 </script>
 

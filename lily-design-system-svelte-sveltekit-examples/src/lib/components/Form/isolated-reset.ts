@@ -39,18 +39,20 @@ export function resetEdits<Key extends string | number>() {
                     if (event.defaultPrevented) pending.delete(event);
                 });
             };
-            form.addEventListener("reset", start);
+            // Capture, like afterFormReset, so a consumer's reset listener that
+            // stops the event cannot hide it from one of the two.
+            form.addEventListener("reset", start, true);
             const detach = afterFormReset(form, () => {
                 const latest = [...pending.keys()]
                     .reverse()
-                    .find((event) => !event.defaultPrevented);
-                const changed = latest && pending.get(latest);
+                    .find((event) => !event.defaultPrevented)!;
+                const changed = pending.get(latest)!;
                 pending.clear();
-                if (changed) restore(changed);
+                restore(changed);
             });
             return () => {
                 pending.clear();
-                form.removeEventListener("reset", start);
+                form.removeEventListener("reset", start, true);
                 detach();
             };
         },

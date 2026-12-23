@@ -74,9 +74,8 @@
     const defaults = untrack(() => (value === undefined ? {} : { defaultValue: value }));
 
     $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
     });
 </script>
 

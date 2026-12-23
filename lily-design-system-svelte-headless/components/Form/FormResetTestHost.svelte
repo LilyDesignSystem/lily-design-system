@@ -9,6 +9,7 @@
     let checked = $state(true);
     let paper = $state("a4");
     let colours = $state(["blue", "gold"]);
+    const summary = $derived([title, checked, paper, colours.join(",")].join(" / "));
 </script>
 
 <TextInput
@@ -37,4 +38,4 @@
     <option value="blue">Blue</option>
     <option value="gold">Gold</option>
 </MultiSelect>
-<output>{title} / {checked} / {paper} / {colours.join(",")}</output>
+<output>{summary}</output>

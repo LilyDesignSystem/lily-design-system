@@ -144,7 +144,10 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-headless/components/Form/Form.test.ts",
-              "lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts"
+              "lily-design-system-svelte-headless/components/Form/isolated-inputs.test.ts",
+              "lily-design-system-svelte-headless/components/Form/isolated-reset.test.ts",
+              "lily-design-system-svelte-headless/components/Form/newer-edit.test.ts",
+              "lily-design-system-svelte-headless/components/Form/value-before-mount.test.ts"
             ],
             "keyEvent": "not required (AGENTS.md: no keyboard interactions)",
             "ariaAssertion": "lily-design-system-svelte-headless/components/Form/Form.test.ts"
@@ -279,7 +282,8 @@
             "status": "met",
             "met": true,
             "testFiles": [
-              "lily-design-system-svelte-headless/components/Field/Field.test.ts"
+              "lily-design-system-svelte-headless/components/Field/Field.test.ts",
+              "lily-design-system-svelte-headless/components/Field/wrapper-description.test.ts"
             ],
             "keyEvent": "not required (AGENTS.md: no keyboard interactions)",
             "ariaAssertion": "lily-design-system-svelte-headless/components/Field/Field.test.ts"
@@ -415,10 +419,11 @@
             "status": "met",
             "met": true,
             "testFiles": [
-              "lily-design-system-svelte-headless/components/Label/Label.test.ts"
+              "lily-design-system-svelte-headless/components/Label/Label.test.ts",
+              "lily-design-system-svelte-headless/components/Label/blank-label.test.ts"
             ],
             "keyEvent": "not required (AGENTS.md: no keyboard interactions)",
-            "ariaAssertion": "not required (AGENTS.md: native semantics, no ARIA)"
+            "ariaAssertion": "lily-design-system-svelte-headless/components/Label/blank-label.test.ts"
           },
           "react": {
             "status": "met",
@@ -977,7 +982,8 @@
             "status": "met",
             "met": true,
             "testFiles": [
-              "lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts"
+              "lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts",
+              "lily-design-system-svelte-headless/components/Fieldset/disabled-fieldset.test.ts"
             ],
             "keyEvent": "not required (AGENTS.md: no keyboard interactions)",
             "ariaAssertion": "lily-design-system-svelte-headless/components/Fieldset/Fieldset.test.ts"
@@ -3728,6 +3734,7 @@
               "lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts",
+              "lily-design-system-svelte-headless/components/Dialog/modal-stack.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/modal.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts"
             ],

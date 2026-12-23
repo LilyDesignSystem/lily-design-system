@@ -75,9 +75,8 @@
 
     // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
     $effect(() => {
-        const root = toolbarRef;
-        if (root)
-            return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
+        const root = toolbarRef!;
+        return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
     });
 </script>
 

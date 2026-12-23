@@ -9,13 +9,13 @@ namespace LilyDesignSystem.Maui.Core;
 internal readonly record struct RecordListState(string? Status, string? Name, bool ShowItem, string? Words)
 {
     // Compare words independently of spacing without changing the strings used for display and speech.
-    private static bool RepeatsStatus(string? text, string? statusLabel) =>
-        text is not null && statusLabel is not null &&
+    private static bool RepeatsStatus(string text, string? statusLabel) =>
+        statusLabel is not null &&
         text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
             .SequenceEqual(statusLabel.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     internal static bool HasConflictWords(string? conflictLabel, string? statusLabel) =>
-        ClinicalFormat.HasWords(conflictLabel) && !RepeatsStatus(conflictLabel, statusLabel);
+        ClinicalFormat.HasWords(conflictLabel) && !RepeatsStatus(conflictLabel!, statusLabel);
 
     public static RecordListState Of(string? status, string? statusLabel, string? conflictLabel, string? label, bool entries)
     {

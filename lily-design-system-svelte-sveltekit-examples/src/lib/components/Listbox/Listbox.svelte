@@ -299,11 +299,11 @@
         );
         typeaheadState = t.state.typeahead;
         if (t.preventDefault) event.preventDefault();
-        if (t.focus !== undefined) items[t.focus]?.focus();
+        if (t.focus !== undefined) items[t.focus].focus();
         if (t.setActiveIndex !== undefined) activeIndex = indexes[t.setActiveIndex] ?? -1;
         if (t.activate !== undefined) {
             const item = items[t.activate];
-            if (item && !item.matches(':disabled,[aria-disabled="true"]'))
+            if (!item.matches(':disabled,[aria-disabled="true"]'))
                 onActivate?.(indexes[t.activate]);
         }
         if (t.escape) onEscape?.();
