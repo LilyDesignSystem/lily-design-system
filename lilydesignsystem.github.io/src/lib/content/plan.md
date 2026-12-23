@@ -970,6 +970,24 @@ Findings: [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/in
 
 Status (2026-12-18): the first five built in Svelte; the other catalogs, and the rest, open.
 
+## Phase 99 — Audit of 22 December 2026 (2026-12-22)
+
+An audit of `main` at `7d0437b440`. CI is green and the core packages are fully covered, but most of release 0.9.1 is not on npm, the
+weekly browser suites have been red for four weeks, and a copy inside a modal can report success and copy nothing. The work, in
+order:
+
+- **Finish the release:** trusted publishers and first publishes on npmjs.com, which only the maintainer can do.
+- **Fix the copy fallback**, then finish the open P0 and P1 items of Phase 98 (date picker, data grid, overflow navigation).
+- **Make the weekly suites green**, and open an issue when a scheduled workflow fails.
+- **Settle how an age is counted from the end of a month**, with a clinical safety reviewer.
+- **Measure coverage everywhere**, with floors that only rise.
+- Later: lag checks, export edge cases, Blazor warnings, two development dependencies.
+
+Findings: [docs/audits/2026-12-22.md](docs/audits/2026-12-22.md). Tasks:
+[tasks.md](tasks.md#phase-99--audit-of-22-december-2026-2026-12-22).
+
+Status (2026-12-22): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
