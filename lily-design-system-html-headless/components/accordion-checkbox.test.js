@@ -8,6 +8,35 @@ describe("AccordionCheckbox", function () {
         await browser.url("file://" + path.resolve(__dirname, "accordion-checkbox.html"));
     });
 
+    it("keeps the open panel and its keyboard focus after a cancelled form reset", async function () {
+        await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "owner";
+            const box = document.querySelector(".accordion-checkbox-input");
+            box.setAttribute("form", form.id);
+            const panel = document.querySelector(".accordion-checkbox-panel");
+            const field = panel.appendChild(document.createElement("input"));
+            field.setAttribute("aria-label", "Comments");
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        });
+        await browser.keys("Tab");
+        await browser.keys(" ");
+        await browser.keys("Tab");
+        const state = await browser.execute(async () => {
+            document.querySelector("#owner").reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            const box = document.querySelector(".accordion-checkbox-input");
+            const panel = document.querySelector(".accordion-checkbox-panel");
+            return [
+                box.checked,
+                box.getAttribute("aria-expanded"),
+                panel.hidden,
+                panel.contains(document.activeElement),
+            ];
+        });
+        expect(state).toEqual([true, "true", false, true]);
+    });
+
     it("returns focus from a panel closed by the live form and keeps a newer toggle", async function () {
         const states = await browser.execute(async () => {
             const form = document.body.appendChild(document.createElement("form"));

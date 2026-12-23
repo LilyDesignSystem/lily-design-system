@@ -1,7 +1,69 @@
-import { describe, it, expect } from "vitest";
+import { autoInit } from "../widget-init.js";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "../../test/render.js";
 
 describe("clipboard-copy-button", () => {
+    function setup(params) {
+        const { document } = render("clipboard-copy-button", { text: "Copy", ...params });
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.defineProperty(document.defaultView.navigator, "clipboard", {
+            value: { writeText },
+            configurable: true,
+        });
+        const stops = autoInit(document);
+        const button = document.querySelector("button");
+        const success = vi.fn(),
+            failure = vi.fn();
+        document.addEventListener("lily-success", success);
+        document.addEventListener("lily-error", failure);
+        return {
+            document,
+            button,
+            writeText,
+            success,
+            failure,
+            dispose: () => stops.forEach((stop) => stop()),
+        };
+    }
+
+    it("reads the current value at click time and cancels feedback on cleanup", async () => {
+        const { document, button, writeText, success, failure, dispose } = setup({
+            target: "#code",
+        });
+        const field = document.createElement("input");
+        field.id = "code";
+        document.body.append(field);
+        field.value = "edited";
+        button.click();
+        await Promise.resolve();
+        expect(writeText).toHaveBeenCalledWith("edited");
+        expect(success).toHaveBeenCalledOnce();
+        expect(button.dataset.copied).toBe("true");
+        field.remove();
+        button.click();
+        expect(failure).toHaveBeenCalledOnce();
+        expect(button.dataset.copied).toBe("false");
+        dispose();
+        button.click();
+        expect(failure).toHaveBeenCalledOnce();
+    });
+
+    it("honours disabled buttons and explicit empty text even with a target", async () => {
+        const { button, writeText, success, dispose } = setup({
+            clipboardText: "",
+            target: "#missing",
+            disabled: true,
+        });
+        button.click();
+        expect(writeText).not.toHaveBeenCalled();
+        button.disabled = false;
+        button.click();
+        dispose();
+        await Promise.resolve();
+        expect(writeText).toHaveBeenCalledWith("");
+        expect(success).not.toHaveBeenCalled();
+    });
+
     it("renders a <button> with the base class and data-module", () => {
         const { document } = render("clipboard-copy-button", {
             clipboardText: "hello",

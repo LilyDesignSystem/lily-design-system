@@ -22,6 +22,7 @@
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
+import { createClipboardCopy, checkClipboardDuration } from "../lib/clipboard-copy.js";
 import { selectText } from "../lib/select-text.js";
 
 const RESET_MS = 2000;
@@ -29,7 +30,9 @@ const HANDLED = new Set(["text", "label", "duration"]);
 
 export class ClipboardCopyButton extends HTMLElement {
     #button: HTMLButtonElement | null = null;
-    #resetTimer: ReturnType<typeof setTimeout> | undefined;
+    #clipboard = createClipboardCopy((value) =>
+        this.#button?.setAttribute("data-copied", String(value)),
+    );
 
     /** Returns the text to copy at click time, after any work it needs (wins over `text`; tasks.md P85-T9) */
     copy: (() => string | Promise<string>) | undefined;
@@ -38,18 +41,23 @@ export class ClipboardCopyButton extends HTMLElement {
 
     // A change to label or class is shown (tasks.md P50-T28); text is read when the button is pressed, so it always follows.
     static get observedAttributes(): string[] {
-        return ["label", "class"];
+        return ["label", "class", "disabled", "aria-disabled"];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string): void {
         if (!this.#button) return;
+        if (name === "disabled" || name === "aria-disabled") {
+            if (name === "disabled") this.#button.disabled = this.hasAttribute(name);
+            else setOrRemove(this.#button, name, this.getAttribute(name));
+            return;
+        }
         this.#button.className = rootClassName(this, "clipboard-copy-button");
         setOrRemove(this.#button, "aria-label", this.getAttribute("label"));
     }
 
     connectedCallback(): void {
         if (this.#button) return;
-        this.#duration();
+        checkClipboardDuration(this.#duration());
 
         const button = document.createElement("button");
         button.type = "button";
@@ -66,35 +74,39 @@ export class ClipboardCopyButton extends HTMLElement {
     }
 
     disconnectedCallback(): void {
-        clearTimeout(this.#resetTimer);
+        this.#clipboard.cancel();
+        this.#button?.setAttribute("data-copied", "false");
     }
 
     #duration(): number {
-        const raw = this.getAttribute("duration");
-        const duration = raw === null ? RESET_MS : Number(raw);
-        if (!(duration >= 0))
-            throw new RangeError(
-                "lily-clipboard-copy-button: duration must be a number of milliseconds",
-            );
-        return duration;
+        return Number(this.getAttribute("duration") ?? RESET_MS);
     }
 
-    #onClick = async (): Promise<void> => {
-        clearTimeout(this.#resetTimer);
-        this.#button?.setAttribute("data-copied", "false");
-        try {
-            const text = this.copy ? await this.copy() : (this.getAttribute("text") ?? "");
-            await navigator.clipboard.writeText(text);
-            this.#button?.setAttribute("data-copied", "true");
-            this.#resetTimer = setTimeout(() => {
-                this.#button?.setAttribute("data-copied", "false");
-            }, this.#duration());
-            this.dispatchEvent(new CustomEvent("lily-success", { bubbles: true, composed: true }));
-        } catch (error) {
-            if (this.fallback) selectText(this.fallback);
-            this.dispatchEvent(
-                new CustomEvent("lily-error", { detail: { error }, bubbles: true, composed: true }),
-            );
-        }
+    #onClick = (event: MouseEvent): void => {
+        if (
+            !this.isConnected ||
+            event.defaultPrevented ||
+            this.#button?.matches(':disabled, [aria-disabled="true"]')
+        )
+            return;
+        void this.#clipboard.copy({
+            source: () => (this.copy ? this.copy() : (this.getAttribute("text") ?? undefined)),
+            duration: this.#duration(),
+            fallback: () => {
+                if (this.fallback) selectText(this.fallback);
+            },
+            success: () =>
+                this.dispatchEvent(
+                    new CustomEvent("lily-success", { bubbles: true, composed: true }),
+                ),
+            failure: (error) =>
+                this.dispatchEvent(
+                    new CustomEvent("lily-error", {
+                        detail: { error },
+                        bubbles: true,
+                        composed: true,
+                    }),
+                ),
+        });
     };
 }

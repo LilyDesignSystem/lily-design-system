@@ -49,8 +49,9 @@
 // References:
 //   - Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { warnMissingName } from "./dev-warning";
+import { createClipboardCopy } from "./clipboard-copy";
 import { selectText } from "./select-text";
 
 export interface ClipboardCopyButtonProps {
@@ -96,14 +97,8 @@ export default function ClipboardCopyButton({
         restProps["aria-labelledby"],
     );
     const [copied, setCopied] = useState(false);
-    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-    const request = useRef(0);
-    useLayoutEffect(() => {
-        return () => {
-            request.current++;
-            clearTimeout(timer.current);
-        };
-    }, []);
+    const [clipboard] = useState(() => createClipboardCopy(setCopied));
+    useLayoutEffect(() => clipboard.cancel, [clipboard]);
 
     async function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
         if (event.currentTarget.matches(':disabled, [aria-disabled="true"]')) {
@@ -114,33 +109,15 @@ export default function ClipboardCopyButton({
         onClick?.(event);
         if (event.defaultPrevented) return;
 
-        const current = ++request.current;
-        clearTimeout(timer.current);
-        setCopied(false);
-        try {
-            // Keep synchronous values in the click handler. A slow provider must never
-            // overwrite a newer copy or start a write after the button is gone.
-            const source = copy ? copy() : text;
-            const content = typeof source === "string" ? source : await source;
-            if (current !== request.current) return;
-            if (typeof content !== "string") {
-                throw new TypeError(
-                    "ClipboardCopyButton requires text or a copy function returning text",
-                );
-            }
-            await navigator.clipboard.writeText(content);
-        } catch (error) {
-            if (current !== request.current) return;
-            if (fallback) selectText(fallback);
-            onError?.(error);
-            return;
-        }
-        // An in-flight clipboard write cannot be cancelled. Only the latest click
-        // owns the feedback, including its reset timer.
-        if (current !== request.current) return;
-        setCopied(true);
-        timer.current = setTimeout(() => setCopied(false), duration);
-        onSuccess?.();
+        return clipboard.copy({
+            source: () => (copy ? copy() : text),
+            duration,
+            success: onSuccess,
+            failure: onError,
+            fallback: () => {
+                if (fallback) selectText(fallback);
+            },
+        });
     }
 
     return (

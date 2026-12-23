@@ -1,6 +1,6 @@
 # Clipboard Copy Button
 
-A clipboard component provides a button that copies specified text to the system clipboard when activated. It uses the ClipboardCopyButton API (`navigator.clipboard.writeText`) and exposes success and error callbacks for consumer-defined feedback.
+A clipboard component provides a button that copies specified text to the system clipboard when activated. It uses the Clipboard API (`navigator.clipboard.writeText`) and exposes success and error callbacks for consumer-defined feedback.
 
 **Status:** stable — exercised in composed page flows under e2e and axe, beyond the per-component checks.
 
@@ -13,6 +13,8 @@ The component tracks a `copied` state that resets after `duration` milliseconds 
 - reactive state tracks `copied` status, which resets to `false` after `duration` milliseconds (2 seconds by default)
 - The `data-copied` attribute reflects the copied state for CSS-based feedback
 - Optional `children` slot allows custom button content
+- Starting a new copy clears previous feedback. Only the latest request can start a write, select fallback text, or report a result. The browser may still complete a write it already received.
+- Removing the component cancels pending feedback. A duration outside the browser timer range of 0 through 2147483647 milliseconds reports an error before requesting text.
 - Callbacks `onsuccess` and `onerror` let consumers respond to copy results
 
 ## Props

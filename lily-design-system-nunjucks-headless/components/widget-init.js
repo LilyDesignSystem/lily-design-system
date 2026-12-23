@@ -7,6 +7,7 @@
 // widget-keys.js is generated from shared/widget-keys.ts, and macro-keys.js holds the rest. A root inside
 // [data-consumer-keys] is left alone by attachGrid, for a consumer running its own keys.
 
+import { attachClipboardButton } from "./clipboard-button.js";
 import {
     attachCropper,
     attachGrid,
@@ -88,6 +89,7 @@ function refuseWhileDisabled(button) {
 export function autoInit(doc = document) {
     const all = (selector, wire) => [...doc.querySelectorAll(selector)].map(wire);
     return [
+        ...all("button.clipboard-copy-button", attachClipboardButton),
         ...all(".accordion-checkbox", attachAccordionCheckbox),
         ...all(".action-bar", (el) => attachToolbar(el, { dismiss: ".action-bar-clear" })),
         ...all(".action-group", (el) => attachToolbar(el)),

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clipboard-copy-utils",
+  "type": "registry:lib",
+  "title": "clipboard-copy.ts",
+  "description": "Shared helper module clipboard-copy.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/clipboard-copy.ts",
+      "content": "/** One controller per button. A write already dispatched to the browser cannot\n * be revoked, but only the latest activation can start a write or report it. */\nexport function createClipboardCopy(setCopied: (copied: boolean) => void) {\n    let request = 0;\n    let timer: ReturnType<typeof setTimeout> | undefined;\n    function cancel() {\n        request++;\n        clearTimeout(timer);\n        timer = undefined;\n    }\n\n    async function copy(options: {\n        source: () => string | Promise<string> | undefined;\n        duration?: number;\n        write?: (text: string) => Promise<void>;\n        success?: () => void;\n        failure?: (error: unknown) => void;\n        fallback?: () => void;\n        active?: () => boolean;\n    }): Promise<void> {\n        cancel();\n        const current = request;\n        const live = () => current === request && (options.active?.() ?? true);\n        setCopied(false);\n        const duration = options.duration ?? 2000;\n        try {\n            checkClipboardDuration(duration);\n            // Keep a synchronous provider and write in the same user activation.\n            const value = options.source();\n            const text = typeof value === \"string\" ? value : await value;\n            if (!live()) return;\n            if (typeof text !== \"string\")\n                throw new TypeError(\n                    \"ClipboardCopyButton requires text or a copy function returning text\",\n                );\n            if (options.write) await options.write(text);\n            else await navigator.clipboard.writeText(text);\n        } catch (error) {\n            if (!live()) return;\n            try {\n                options.fallback?.();\n            } catch {\n                // Selection is best effort. Keep the original copy error.\n            }\n            if (live()) options.failure?.(error);\n            return;\n        }\n        if (!live()) return;\n        setCopied(true);\n        // Arm the timer before calling consumer code that may unmount or copy again.\n        timer = setTimeout(() => setCopied(false), duration);\n        options.success?.();\n    }\n\n    return { copy, cancel };\n}\n\n/** Browser timeouts use a signed 32-bit delay. Reject values that would wrap. */\nexport function checkClipboardDuration(duration: number): void {\n    if (!Number.isFinite(duration) || duration < 0 || duration > 2147483647)\n        throw new RangeError(\n            \"ClipboardCopyButton duration must be a number of milliseconds between 0 and 2147483647\",\n        );\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/clipboard-copy.ts"
+    }
+  ]
+}

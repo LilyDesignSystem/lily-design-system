@@ -1,4 +1,5 @@
 import {
+    booleanAttribute,
     ChangeDetectionStrategy,
     Component,
     DestroyRef,
@@ -9,6 +10,7 @@ import {
     signal,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { createClipboardCopy } from "./clipboard-copy";
 import { selectText } from "./select-text";
 
 /**
@@ -23,15 +25,24 @@ import { selectText } from "./select-text";
     template: `<button
         class="clipboard-copy-button {{ className() }}"
         type="button"
+        [disabled]="disabled()"
+        [attr.aria-disabled]="ariaDisabled() ? 'true' : null"
         [attr.aria-label]="label() || ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
         [attr.data-copied]="copied()"
-        (click)="press()"
+        (click)="press($event)"
     ><ng-content /></button>`,
-    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
+    host: {
+        "[attr.aria-disabled]": "null",
+        "[attr.aria-label]": "null",
+        "[attr.aria-labelledby]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClipboardCopyButton implements OnInit {
+    /** Disable the native button or keep it focusable with aria-disabled. */
+    readonly disabled = input(false, { transform: booleanAttribute });
+    readonly ariaDisabled = input(false, { alias: "aria-disabled", transform: booleanAttribute });
     /** The text to copy to the clipboard; required unless `copy` is given */
     readonly text = input<string | undefined>(undefined);
     /** Returns the text to copy at click time, after any work it needs (wins over `text`; tasks.md P85-T9) */
@@ -52,28 +63,31 @@ export class ClipboardCopyButton implements OnInit {
     readonly copyError = output<unknown>();
 
     protected readonly copied = signal(false);
-    private resetTimer: ReturnType<typeof setTimeout> | undefined;
+    private readonly clipboard = createClipboardCopy((value) => this.copied.set(value));
 
     constructor() {
-        inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer));
+        inject(DestroyRef).onDestroy(this.clipboard.cancel);
     }
 
-    protected async press(): Promise<void> {
-        clearTimeout(this.resetTimer);
-        this.copied.set(false);
-        try {
-            const copy = this.copy();
-            // `text` is required unless `copy` is given; no default text is invented for neither.
-            await navigator.clipboard.writeText(copy ? await copy() : this.text()!);
-        } catch (error) {
-            const fallback = this.fallback();
-            if (fallback) selectText(fallback);
-            this.copyError.emit(error);
+    protected async press(event: MouseEvent): Promise<void> {
+        if (
+            event.defaultPrevented ||
+            (event.currentTarget as HTMLButtonElement).matches(':disabled, [aria-disabled="true"]')
+        )
             return;
-        }
-        this.copied.set(true);
-        this.copySuccess.emit();
-        this.resetTimer = setTimeout(() => this.copied.set(false), this.duration());
+        return this.clipboard.copy({
+            source: () => {
+                const copy = this.copy();
+                return copy ? copy() : this.text();
+            },
+            duration: this.duration(),
+            success: () => this.copySuccess.emit(),
+            failure: (error) => this.copyError.emit(error),
+            fallback: () => {
+                const fallback = this.fallback();
+                if (fallback) selectText(fallback);
+            },
+        });
     }
 
     ngOnInit(): void {

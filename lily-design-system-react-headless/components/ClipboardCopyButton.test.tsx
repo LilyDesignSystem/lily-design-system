@@ -16,6 +16,45 @@ function mockClipboard(impl?: (text: string) => Promise<void>) {
 }
 
 describe("ClipboardCopyButton", () => {
+    test("Enter and Space each copy once without moving focus or changing the name", async () => {
+        render(
+            <Subject
+                label="Copy"
+                text="sample"
+            />,
+        );
+        const button = screen.getByRole("button");
+        const user = userEvent.setup();
+        const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+        await user.tab();
+        expect(document.activeElement).toBe(button);
+        await user.keyboard("{Enter}");
+        expect(write).toHaveBeenCalledOnce();
+        await user.keyboard(" ");
+        expect(write.mock.calls).toEqual([["sample"], ["sample"]]);
+        expect(document.activeElement).toBe(button);
+        expect(button.getAttribute("aria-label")).toBe("Copy");
+        write.mockRestore();
+    });
+
+    test("invalid feedback duration fails before requesting or writing text", async () => {
+        const write = mockClipboard();
+        const copy = vi.fn(() => "sample");
+        const failed = vi.fn();
+        render(
+            <Subject
+                label="Copy"
+                copy={copy}
+                duration={Infinity}
+                onError={failed}
+            />,
+        );
+        await fireEvent.click(screen.getByRole("button"));
+        expect(copy).not.toHaveBeenCalled();
+        expect(write).not.toHaveBeenCalled();
+        expect(failed).toHaveBeenCalledOnce();
+    });
+
     test("renders as a button", () => {
         mockClipboard();
         render(

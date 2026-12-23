@@ -38,6 +38,7 @@ public class ClipboardCopyButtonTests : TestContext
         Assert.Equal("false", cut.Find("button").GetAttribute("data-copied"));
         cut.Find("button").Click();
         cut.WaitForAssertion(() => Assert.Equal("true", cut.Find("button").GetAttribute("data-copied")));
+        Assert.Equal("Copy", cut.Find("button").GetAttribute("aria-label"));
         Assert.Equal(1, success);
         cut.WaitForAssertion(() => Assert.Equal("false", cut.Find("button").GetAttribute("data-copied")));
     }
@@ -78,5 +79,87 @@ public class ClipboardCopyButtonTests : TestContext
         cut.WaitForAssertion(() => Assert.Equal("offline", error));
         Assert.Equal(field, Assert.Single(select.Invocations).Arguments[0]);
         Assert.DoesNotContain(JSInterop.Invocations, i => i.Identifier == "navigator.clipboard.writeText");
+    }
+
+    [Fact]
+    public async Task Only_the_latest_provider_can_write_or_report_success()
+    {
+        var first = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var calls = 0;
+        var success = 0;
+        var cut = Make(p => p.Add(x => x.Copy, () => ++calls == 1 ? first.Task : Task.FromResult("latest"))
+            .Add(x => x.OnSuccess, () => success++));
+        var pending = cut.Find("button").ClickAsync(new());
+        await cut.Find("button").ClickAsync(new());
+        first.SetResult("stale");
+        await pending;
+        Assert.Equal("latest", Assert.Single(JSInterop.Invocations).Arguments[0]);
+        Assert.Equal(1, success);
+    }
+
+    [Fact]
+    public async Task Disposal_invalidates_pending_text()
+    {
+        var text = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var cut = Make(p => p.Add(x => x.Copy, () => text.Task));
+        var pending = cut.Find("button").ClickAsync(new());
+        DisposeComponents();
+        text.SetResult("stale");
+        await pending;
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public async Task Late_write_failure_cannot_select_a_fallback_or_report_an_error()
+    {
+        var plan = JSInterop.SetupVoid("navigator.clipboard.writeText", "first");
+        var calls = 0;
+        var errors = 0;
+        var selections = 0;
+        var cut = Make(p => p.Add(x => x.Copy, () => Task.FromResult(++calls == 1 ? "first" : "latest"))
+            .Add(x => x.Fallback, () => { selections++; return null; })
+            .Add(x => x.OnError, (string _) => errors++));
+        var pending = cut.Find("button").ClickAsync(new());
+        await cut.Find("button").ClickAsync(new());
+        plan.SetException(new JSException("denied"));
+        await pending;
+        Assert.Equal(0, errors);
+        Assert.Equal(0, selections);
+        Assert.Equal("true", cut.Find("button").GetAttribute("data-copied"));
+    }
+
+    [Fact]
+    public async Task Selection_failure_preserves_the_original_error()
+    {
+        JSInterop.SetupModule(ClipboardCopyButton.ModulePath).SetupVoid("selectText", _ => true)
+            .SetException(new JSException("selection failed"));
+        JSInterop.SetupVoid("navigator.clipboard.writeText", "copy me").SetException(new JSException("denied"));
+        string? error = null;
+        var cut = Make(p => p.Add(x => x.Fallback, () => new Microsoft.AspNetCore.Components.ElementReference("field"))
+            .Add(x => x.OnError, (string message) => error = message));
+        await cut.Find("button").ClickAsync(new());
+        Assert.Equal("denied", error);
+    }
+
+    [Fact]
+    public async Task Invalid_duration_fails_before_requesting_text()
+    {
+        var calls = 0;
+        var errors = 0;
+        var cut = Make(p => p.Add(x => x.Duration, -1)
+            .Add(x => x.Copy, () => { calls++; return Task.FromResult("unused"); })
+            .Add(x => x.OnError, (string _) => errors++));
+        await cut.Find("button").ClickAsync(new());
+        Assert.Equal(0, calls);
+        Assert.Equal(1, errors);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public async Task Aria_disabled_prevents_a_write()
+    {
+        var cut = Make(p => p.AddUnmatched("aria-disabled", "true"));
+        await cut.Find("button").ClickAsync(new());
+        Assert.Empty(JSInterop.Invocations);
     }
 }

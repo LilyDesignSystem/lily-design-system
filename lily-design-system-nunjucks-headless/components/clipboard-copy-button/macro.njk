@@ -38,7 +38,7 @@
   data-copied="false"
   type="{{ params.type | default('button') }}"
   data-module="clipboard-copy-button"
-  {%- if params.clipboardText %} data-clipboard-text="{{ params.clipboardText }}"{% endif %}
+  {%- if params.clipboardText is defined and params.clipboardText is not none %} data-clipboard-text="{{ params.clipboardText }}"{% endif %}
   {%- if params.target %} data-clipboard-target="{{ params.target }}"{% endif %}
   {%- if params.id %} id="{{ params.id }}"{% endif %}
   {%- if params.disabled %} disabled{% endif %}

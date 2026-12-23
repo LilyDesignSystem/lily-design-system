@@ -2204,6 +2204,7 @@
       "description": "A button that copies text to the clipboard.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/clipboard-copy-utils",
         "@lily/dev-warning-utils",
         "@lily/select-text-utils"
       ],
@@ -2215,6 +2216,20 @@
           "path": "lily-design-system-react-headless/components/ClipboardCopyButton.tsx",
           "type": "registry:component",
           "target": "@components/lily/ClipboardCopyButton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clipboard-copy-utils",
+      "type": "registry:lib",
+      "title": "clipboard-copy.ts",
+      "description": "Shared helper module clipboard-copy.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/clipboard-copy.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/clipboard-copy.ts"
         }
       ]
     },

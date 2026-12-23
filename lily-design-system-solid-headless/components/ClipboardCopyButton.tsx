@@ -53,6 +53,7 @@ import { omit, createSignal, onCleanup } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
+import { createClipboardCopy } from "./clipboard-copy";
 import { selectText } from "./select-text";
 
 export interface ClipboardCopyButtonProps {
@@ -67,6 +68,8 @@ export interface ClipboardCopyButtonProps {
     duration?: number;
     /** Accessible label for the copy button */
     label: string;
+    /** Prevent the click to cancel the copy. */
+    onClick?: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>;
     /** Callback on successful copy */
     onSuccess?: () => void;
     /** Callback on failed copy */
@@ -86,6 +89,7 @@ export default function ClipboardCopyButton(props: ClipboardCopyButtonProps) {
         "fallback",
         "duration",
         "label",
+        "onClick",
         "onSuccess",
         "onError",
         "children",
@@ -93,23 +97,29 @@ export default function ClipboardCopyButton(props: ClipboardCopyButtonProps) {
     warnMissingName("ClipboardCopyButton", p.label, p["aria-label"], p["aria-labelledby"]);
     const [copied, setCopied] = createSignal(false);
 
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    onCleanup(() => clearTimeout(timer));
+    const clipboard = createClipboardCopy(setCopied);
+    onCleanup(clipboard.cancel);
 
-    async function handleClick() {
-        clearTimeout(timer);
-        setCopied(false);
-        try {
-            // `text` is required unless `copy` is given; no default text is invented for neither.
-            await navigator.clipboard.writeText(p.copy ? await p.copy() : p.text!);
-            setCopied(true);
-            p.onSuccess?.();
-            timer = setTimeout(() => setCopied(false), p.duration);
-        } catch (error) {
-            if (p.fallback) selectText(p.fallback);
-            p.onError?.(error);
+    const handleClick: JSX.EventHandler<HTMLButtonElement, MouseEvent> = (event) => {
+        if (event.currentTarget.matches(':disabled, [aria-disabled="true"]')) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
         }
-    }
+        const click = p.onClick;
+        if (typeof click === "function") click(event);
+        else if (click) click[0](click[1], event);
+        if (event.defaultPrevented) return;
+        return clipboard.copy({
+            source: () => (p.copy ? p.copy() : p.text),
+            duration: p.duration,
+            success: p.onSuccess,
+            failure: p.onError,
+            fallback: () => {
+                if (p.fallback) selectText(p.fallback);
+            },
+        });
+    };
 
     return (
         <button

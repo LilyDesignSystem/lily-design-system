@@ -11,6 +11,7 @@
 //   Alpine.plugin(lily);
 //   Alpine.start();
 
+import { createClipboardCopy } from "./clipboard-copy.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
 import { slidePosition } from "./slide-keys.js";
@@ -794,19 +795,35 @@ export default function lily(Alpine) {
     }));
 
     // ClipboardCopyButton: the text to copy is the consumer's.
-    Alpine.data("lilyClipboardCopy", (text = "") => ({
+    Alpine.data("lilyClipboardCopy", (text = "", duration = 2000) => ({
         copied: false,
-        async copy() {
-            if (!globalThis.navigator?.clipboard) return;
-            await navigator.clipboard.writeText(text);
-            this.copied = true;
+        init() {
+            this._clipboard = createClipboardCopy((value) => {
+                this.copied = value;
+            });
+        },
+        destroy() {
+            this._clipboard.cancel();
+        },
+        copy() {
+            return this._clipboard.copy({
+                source: () => (typeof text === "function" ? text() : text),
+                duration,
+                success: () => this.$dispatch("lily-success"),
+                failure: (error) => this.$dispatch("lily-error", { error }),
+            });
         },
         button: {
             type: "button",
             ":data-copied"() {
                 return String(this.copied);
             },
-            "@click"() {
+            "@click"(event) {
+                if (
+                    event.defaultPrevented ||
+                    event.currentTarget.matches(':disabled, [aria-disabled="true"]')
+                )
+                    return;
                 return this.copy();
             },
         },

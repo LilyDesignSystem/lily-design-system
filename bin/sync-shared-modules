@@ -323,6 +323,25 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/part-attributes.ts",
     ],
     # The text a refused copy selects (tasks.md P85-T9).
+    "clipboard-copy.ts": [
+        "lily-design-system-svelte-headless/components/clipboard-copy.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/clipboard-copy.ts",
+        "lily-design-system-react-headless/components/clipboard-copy.ts",
+        "lily-design-system-react-next-examples/components/clipboard-copy.ts",
+        "lily-design-system-vue-headless/components/clipboard-copy.ts",
+        "lily-design-system-vue-nuxt-examples/components/clipboard-copy.ts",
+        "lily-design-system-solid-headless/components/clipboard-copy.ts",
+        "lily-design-system-angular-headless/components/clipboard-copy.ts",
+        "lily-design-system-angular-examples/src/app/components/clipboard-copy.ts",
+        "lily-design-system-web-components-headless/lib/clipboard-copy.ts",
+        "lily-design-system-alpine-headless/clipboard-copy.js",
+        "lily-design-system-nunjucks-headless/components/clipboard-copy.js",
+        "lily-design-system-html-headless/components/clipboard-copy-button.html",
+    ],
+    "clipboard-button.ts": [
+        "lily-design-system-nunjucks-headless/components/clipboard-button.js",
+        "lily-design-system-html-headless/components/clipboard-copy-button.html",
+    ],
     "select-text.ts": [
         "lily-design-system-svelte-headless/components/select-text.ts",
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/select-text.ts",

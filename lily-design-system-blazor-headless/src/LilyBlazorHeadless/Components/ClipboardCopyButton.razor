@@ -44,41 +44,74 @@
     private bool _copied;
     private CancellationTokenSource? _reset;
 
+    private long _request;
+    private bool _disposed;
+
     private async Task CopyAsync()
     {
+        if (_disposed || (AdditionalAttributes?.TryGetValue("aria-disabled", out var disabled) == true
+            && string.Equals(disabled?.ToString(), "true", StringComparison.OrdinalIgnoreCase))) return;
+
+        var current = ++_request;
+        var duration = Duration;
         _reset?.Cancel();
         _copied = false;
         try
         {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Copy is null ? Text : await Copy());
+            ArgumentOutOfRangeException.ThrowIfNegative(duration);
+            var text = Copy is null ? Text : await Copy();
+            if (current != _request) return;
+            ArgumentNullException.ThrowIfNull(text);
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
         }
-        // Any error: Copy is the consumer's, and its failure copies nothing and is reported, as a refused copy is.
         catch (Exception error)
         {
-            if (Fallback is not null)
+            if (current != _request) return;
+            if (Fallback is { } fallback)
             {
-                await using var module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-                await module.InvokeVoidAsync("selectText", Fallback());
+                try
+                {
+                    await using var module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+                    if (current != _request) return;
+                    var field = fallback();
+                    if (current == _request) await module.InvokeVoidAsync("selectText", field);
+                }
+                catch (Exception)
+                {
+                    // Manual selection is best effort. Report the original copy failure.
+                }
             }
-            await OnError.InvokeAsync(error.Message);
+            if (current == _request) await OnError.InvokeAsync(error.Message);
             return;
         }
+        if (current != _request) return;
         _copied = true;
+        _ = ResetAsync(current, duration);
         await OnSuccess.InvokeAsync();
-        _ = ResetAsync();
     }
 
-    private async Task ResetAsync()
+    private async Task ResetAsync(long current, int duration)
     {
-        _reset = new CancellationTokenSource();
+        using var reset = new CancellationTokenSource();
+        _reset = reset;
         try
         {
-            await Task.Delay(Duration, _reset.Token);
+            await Task.Delay(duration, reset.Token);
+            if (current != _request) return;
             _copied = false;
             await InvokeAsync(StateHasChanged);
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) when (reset.IsCancellationRequested) { }
+        finally
+        {
+            if (_reset == reset) _reset = null;
+        }
     }
 
-    public void Dispose() => _reset?.Cancel();
+    public void Dispose()
+    {
+        _disposed = true;
+        _request++;
+        _reset?.Cancel();
+    }
 }

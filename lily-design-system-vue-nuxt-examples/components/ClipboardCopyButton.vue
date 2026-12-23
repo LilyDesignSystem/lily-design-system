@@ -51,6 +51,7 @@
 
 import { onBeforeUnmount, ref, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
+import { createClipboardCopy } from "./clipboard-copy";
 import { selectText } from "./select-text";
 
 const props = withDefaults(
@@ -88,24 +89,29 @@ warnMissingName(
 );
 
 const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-onBeforeUnmount(() => clearTimeout(timer));
+const clipboard = createClipboardCopy((value) => {
+    copied.value = value;
+});
+const emit = defineEmits<{ click: [event: MouseEvent] }>();
+onBeforeUnmount(clipboard.cancel);
 
-async function handleClick() {
-    clearTimeout(timer);
-    copied.value = false;
-    try {
-        // `text` is required unless `copy` is given; no default text is invented for neither.
-        await navigator.clipboard.writeText(props.copy ? await props.copy() : props.text!);
-        copied.value = true;
-        props.onSuccess?.();
-        timer = setTimeout(() => {
-            copied.value = false;
-        }, props.duration);
-    } catch (err) {
-        if (props.fallback) selectText(props.fallback);
-        props.onError?.(err);
+function handleClick(event: MouseEvent) {
+    if ((event.currentTarget as HTMLButtonElement).matches(':disabled, [aria-disabled="true"]')) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
     }
+    emit("click", event);
+    if (event.defaultPrevented) return;
+    return clipboard.copy({
+        source: () => (props.copy ? props.copy() : props.text),
+        duration: props.duration,
+        success: props.onSuccess,
+        failure: props.onError,
+        fallback: () => {
+            if (props.fallback) selectText(props.fallback);
+        },
+    });
 }
 </script>
 
