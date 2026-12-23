@@ -99,31 +99,34 @@ export const WHEEL_SCROLL_SETTLE_MS = 150;
  * (WHEEL_SCROLL_SETTLE_MS after its last wheel, `scroll` or `scrollend` event), choose the enabled option
  * nearest the middle, or re-centre the chosen one if the wheel came to rest elsewhere, such as on a disabled option. A scroll
  * with no gesture before it, such as the component's own centring, chooses nothing, so a list whose ends cannot reach the middle
- * never overrides a key or a click. Returns a function that removes the listeners.
+ * never overrides a key or a click. Call cancel() on a completed form reset to discard pending motion.
+ * Calling the returned function also removes the listeners.
  */
-export function watchWheelScroll(list             , watch                  )             {
+export function watchWheelScroll(list             , watch                  ) {
     let turned = false;
     let timer                                           ;
     // Settle a quiet spell after the last wheel, scroll or scrollend event, never at once: Firefox fires scrollend after each
     // notch of a wheel and each step of a trackpad, so settling there reported every option the wheel passed.
     const rest = ()       => {
+        if (!turned) return;
         clearTimeout(timer);
         timer = setTimeout(settle, WHEEL_SCROLL_SETTLE_MS);
     };
+    const cancel = ()       => {
+        turned = false;
+        clearTimeout(timer);
+    };
     const gesture = ()       => {
-        turned = true;
+        cancel();
+        turned = !watch.disabled();
     };
     const wheeled = ()       => {
-        turned = true;
+        gesture();
         rest();
     };
-    const clicked = ()       => {
-        turned = false;
-    };
     const settle = ()       => {
-        clearTimeout(timer);
-        if (!turned || watch.disabled()) return;
-        turned = false;
+        cancel();
+        if (watch.disabled()) return;
         const horizontal = watch.orientation() === "horizontal";
         const box = list.getBoundingClientRect();
         const centre = horizontal ? box.left + box.width / 2 : box.top + box.height / 2;
@@ -140,15 +143,17 @@ export function watchWheelScroll(list             , watch                  )    
         ["wheel", wheeled],
         ["touchstart", gesture],
         ["pointerdown", gesture],
-        ["click", clicked],
+        ["click", cancel],
+        ["keydown", cancel],
         ["scroll", rest],
         ["scrollend", rest],
     ];
     for (const [type, handler] of events) list.addEventListener(type, handler, { passive: true });
-    return () => {
-        clearTimeout(timer);
+    const dispose = () => {
+        cancel();
         for (const [type, handler] of events) list.removeEventListener(type, handler);
     };
+    return Object.assign(dispose, { cancel });
 }
 
 /** Whether an element is in right-to-left text: the nearest `dir` attribute says "rtl". */
@@ -225,22 +230,66 @@ export function nextWheelPrefix(
     now        ,
     resetMs         = WHEEL_TYPEAHEAD_RESET_MS,
 )                 {
-    const continuing = previous.prefix !== "" && now - previous.at <= resetMs;
+    const continuing = previous.prefix !== "" && now >= previous.at && now - previous.at <= resetMs;
     return { prefix: (continuing ? previous.prefix : "") + key, at: now };
 }
 
-/** Whether a key press is a type-ahead character: one printable character other than space, no Ctrl, Alt or Meta. */
-export function isWheelTypeaheadKey(event
-
- )          {
-    return (
-        /^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(event.key.normalize("NFC")) &&
-        !event.isComposing &&
-        !event.nativeEvent?.isComposing &&
-        !event.ctrlKey &&
-        !event.altKey &&
-        !event.metaKey
+/** Let the browser and input method finish handling their own keys. */
+export function ignoreWheelKey(event               )          {
+    return Boolean(
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.nativeEvent?.isComposing ||
+        event.keyCode === 229 ||
+        event.nativeEvent?.keyCode === 229 ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey,
     );
+}
+
+/** Whether a key press is a type-ahead character: one printable character other than space, no Ctrl, Alt or Meta. */
+export function isWheelTypeaheadKey(event               )          {
+    return !ignoreWheelKey(event) && /^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(event.key.normalize("NFC"));
+}
+
+/** A completed reset can still be waiting for its deferred callback. Start
+ * the next move from the original selection and discard the old prefix.
+ * An unmatched prefix leaves a pending reset in effect, including when
+ * the original value no longer appears among the options. */
+export function wheelKeyStep(
+    event                                            ,
+    options                        ,
+    current        ,
+    previous                ,
+    config
+
+     ,
+) {
+    if (ignoreWheelKey(event)) return;
+    const move = wheelMoveKey(event.key, config.orientation, isWheelRtl(config.list));
+    if (!move && !isWheelTypeaheadKey(event)) return;
+    const reset = config.takeReset();
+    const start = reset ? config.initialIndex() : current;
+    const empty = { prefix: "", at: 0 };
+    if (move) {
+        event.preventDefault();
+        return { index: nextWheelIndex(options, start, move, config), typeahead: empty, reset };
+    }
+    const typeahead = nextWheelPrefix(reset ? empty : previous, event.key, Date.now());
+    return { index: wheelTypeaheadIndex(options, start, typeahead.prefix), typeahead, reset };
+}
+
+/** Resolve clicks against this list's own options, including clicks on a nested label. */
+export function wheelClickIndex(
+    event                                                           ,
+    list         ,
+)         {
+    if (event.defaultPrevented) return -1;
+    const option = (event.target                  )?.closest?.('[role="option"]');
+    if (!option || option.parentElement !== list || option.getAttribute("aria-disabled") === "true")
+        return -1;
+    return Array.from(list.querySelectorAll(':scope > [role="option"]')).indexOf(option);
 }
 
 /**

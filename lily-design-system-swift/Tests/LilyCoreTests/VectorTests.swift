@@ -158,9 +158,11 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
             loop: move["loop"] as? Bool ?? false, pageSize: (move["pageSize"] as? NSNumber)?.doubleValue ?? 5)
     case "nextWheelPrefix":
         let p = args[0] as! [String: Any]
-        let next = nextWheelPrefix(
-            WheelTypeahead(prefix: p["prefix"] as! String, at: (p["at"] as! NSNumber).intValue), key: string(1),
-            now: (args[2] as! NSNumber).intValue, resetMilliseconds: (args[3] as! NSNumber).intValue)
+        let previous = WheelTypeahead(prefix: p["prefix"] as! String, at: (p["at"] as! NSNumber).intValue)
+        let now = (args[2] as! NSNumber).intValue
+        let next = args.count == 3
+            ? nextWheelPrefix(previous, key: string(1), now: now)
+            : nextWheelPrefix(previous, key: string(1), now: now, resetMilliseconds: (args[3] as! NSNumber).intValue)
         return ["prefix": next.prefix, "at": next.at] as [String: Any]
     case "wheelTypeaheadIndex":
         return try wheelTypeaheadIndex(

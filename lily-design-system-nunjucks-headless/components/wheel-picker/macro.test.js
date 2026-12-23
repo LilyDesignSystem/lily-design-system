@@ -148,6 +148,22 @@ describe("wheel-picker keys", () => {
         expect(input.getAttribute("form")).toBe("elsewhere");
     });
 
+    it("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const { document } = render("wheel-picker", { ...base, name: "month" });
+        const form = document.createElement("form");
+        form.append(document.querySelector(".wheel-picker"));
+        document.body.append(form);
+        autoInit(document);
+        const list = document.querySelector(".wheel-picker-list");
+        const changes = [];
+        form.addEventListener("change", (event) => changes.push(event.detail?.value));
+        on(list).press("Home");
+        form.reset();
+        on(list).press("ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(changes.at(-1)).toBe("3");
+    });
+
     it("form reset puts back the first selection and reports it", async () => {
         const { document } = render("wheel-picker", { ...base, name: "month" });
         const form = document.createElement("form");

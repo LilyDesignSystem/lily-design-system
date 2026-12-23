@@ -88,7 +88,7 @@ public data class WheelTypeahead(val prefix: String = "", val at: Long = 0)
 
 /** The prefix after [key] at [now]: it grows while presses are within the reset time, else starts over. */
 public fun nextWheelPrefix(previous: WheelTypeahead, key: String, now: Long, resetMs: Long = 700): WheelTypeahead {
-    val continuing = previous.prefix.isNotEmpty() && now - previous.at <= resetMs
+    val continuing = previous.prefix.isNotEmpty() && now >= previous.at && now - previous.at in 0L..resetMs
     return WheelTypeahead((if (continuing) previous.prefix else "") + key, now)
 }
 

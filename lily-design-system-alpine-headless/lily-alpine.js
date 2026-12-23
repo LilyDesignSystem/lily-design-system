@@ -39,17 +39,9 @@ import { attachFieldAutoResize } from "./auto-resize.js";
 import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
-import { afterFieldReset } from "./after-form-reset.js";
+import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
-import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
-    watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
-} from "./wheel-picker.js";
+import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
 
 /** What focus may land on when an overlay opens. */
 const FOCUSABLE =
@@ -3298,23 +3290,19 @@ export default function lily(Alpine) {
         uid: `wheel-picker-${++wheelPickerCount}`,
         _typeahead: { prefix: "", at: 0 },
         _initial: config.value ?? "",
-        _form: null,
-        _resetTimer: undefined,
+        _stopReset: undefined,
         init() {
             this.$nextTick(() => this.centre());
             this.$watch("value", () => this.$nextTick(() => this.centre()));
-            // Form reset: a hidden input keeps its value through a reset, so put the picker back to its first value, one tick
-            // after `reset` and not when it was cancelled. The input's own `form` follows a `form` attribute.
-            this._form = this.$refs.input?.form ?? this.$el.closest("form");
-            this._onReset = (event) => {
-                clearTimeout(this._resetTimer);
-                this._resetTimer = setTimeout(() => {
-                    if (event.defaultPrevented || this.value === this._initial) return;
-                    this.value = this._initial;
-                    this.$dispatch("change", { value: this._initial });
-                }, 0);
+            const restore = () => {
+                this._typeahead = { prefix: "", at: 0 };
+                this._stopScroll?.cancel();
+                this.commit(this._initial);
             };
-            this._form?.addEventListener("reset", this._onReset);
+            const field = this.$refs.input;
+            const form = this.$el.closest("form");
+            if (field) this._stopReset = afterFieldReset(field, restore);
+            else if (form) this._stopReset = afterFormReset(form, restore);
             // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value.
             this._stopScroll = watchWheelScroll(this.$refs.list, {
                 options: () => this.options,
@@ -3327,15 +3315,19 @@ export default function lily(Alpine) {
         },
         destroy() {
             this._stopScroll?.();
-            clearTimeout(this._resetTimer);
-            this._form?.removeEventListener("reset", this._onReset);
+            this._stopReset?.();
         },
         get selectedIndex() {
             return this.options.findIndex((o) => o.value === this.value);
         },
         select(index) {
-            if (index < 0) return;
-            const next = this.options[index].value;
+            const option = this.options[index];
+            if (!option || option.disabled) return;
+            this._stopReset?.takeReset();
+            this._typeahead = { prefix: "", at: 0 };
+            this.commit(option.value);
+        },
+        commit(next) {
             if (next === this.value) return; // applying the selection already held is a no-op
             this.value = next;
             this.$dispatch("change", { value: next });
@@ -3376,33 +3368,31 @@ export default function lily(Alpine) {
             },
             "@keydown"(event) {
                 if (this.disabled) return;
-                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
-                const move = wheelMoveKey(event.key, this.orientation, isWheelRtl(this.$refs.list));
-                if (move) {
-                    event.preventDefault();
-                    this.select(
-                        nextWheelIndex(this.options, this.selectedIndex, move, {
-                            loop: this.loop,
-                            pageSize: this.pageSize,
-                        }),
-                    );
-                } else if (isWheelTypeaheadKey(event)) {
-                    this._typeahead = nextWheelPrefix(this._typeahead, event.key, Date.now());
-                    this.select(
-                        wheelTypeaheadIndex(
-                            this.options,
-                            this.selectedIndex,
-                            this._typeahead.prefix,
-                        ),
-                    );
-                }
+                const step = wheelKeyStep(
+                    event,
+                    this.options,
+                    this.selectedIndex,
+                    this._typeahead,
+                    {
+                        list: this.$refs.list,
+                        orientation: this.orientation,
+                        loop: this.loop,
+                        pageSize: this.pageSize,
+                        takeReset: () => this._stopReset?.takeReset() ?? false,
+                        initialIndex: () =>
+                            this.options.findIndex((o) => o.value === this._initial),
+                    },
+                );
+                if (!step) return;
+                this._typeahead = step.typeahead;
+                if (step.index >= 0) this.commit(this.options[step.index].value);
+                else if (step.reset) this.commit(this._initial);
             },
             "@click"(event) {
                 if (this.disabled) return;
-                const target = event.target.closest('[role="option"]');
-                if (!target || target.getAttribute("aria-disabled") === "true") return;
-                this.select(Number(target.getAttribute("data-index")));
+                const index = wheelClickIndex(event, this.$refs.list);
+                if (index < 0) return;
+                this.select(index);
                 this.$refs.list.focus();
             },
         },

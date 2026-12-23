@@ -3,7 +3,14 @@
 // runs (so ArrowLeft and ArrowRight swap right-to-left), choose what the user scrolls to, and hear a form reset.
 // Under static rendering nothing runs this; the component still renders and its keys still work.
 
-import { isWheelRtl, watchWheelScroll, wheelMoveKey } from "../wheel-picker.js";
+import { afterFieldReset, afterFormReset, formOwner } from "../form-reset.js";
+import {
+    isWheelRtl,
+    isWheelTypeaheadKey,
+    watchWheelScroll,
+    wheelMoveKey,
+    wheelClickIndex,
+} from "../wheel-picker.js";
 
 export function attach(list, dotnet, state) {
     let current = state;
@@ -28,13 +35,44 @@ export function attach(list, dotnet, state) {
             list.scrollLeft += row.left + row.width / 2 - (box.left + box.width / 2);
         else list.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
     };
+    const restore = () => {
+        stopScroll.cancel();
+        return dotnet.invokeMethodAsync("OnWheelReset");
+    };
+    let owner;
+    let stopReset;
+    function followForm() {
+        const hidden = list.parentElement?.querySelector('input[type="hidden"]');
+        const next = hidden ?? formOwner(list, current.form);
+        if (owner === next) return;
+        stopReset?.();
+        owner = next;
+        stopReset = hidden
+            ? afterFieldReset(hidden, restore)
+            : next
+              ? afterFormReset(next, restore)
+              : undefined;
+    }
+    followForm();
     const onKeydown = (event) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!current.disabled && wheelMoveKey(event.key, current.orientation, isWheelRtl(list)))
-            event.preventDefault();
+        // Blazor delegates keydown to the document. Keep IME and already-handled keys out of that handler.
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
+            event.stopPropagation();
+            return;
+        }
+        if (current.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
+        const move = wheelMoveKey(event.key, current.orientation, isWheelRtl(list));
+        if (!move && !isWheelTypeaheadKey(event)) return;
+        // Queue the reset before the delegated key reaches .NET, so the move starts at the initial value.
+        if (stopReset?.takeReset()) restore();
+        if (move) event.preventDefault();
+    };
+    const onClick = (event) => {
+        if (event.defaultPrevented) event.stopPropagation();
+        else if (!current.disabled && wheelClickIndex(event, list) >= 0) stopReset?.takeReset();
     };
     list.addEventListener("keydown", onKeydown);
+    list.addEventListener("click", onClick);
     const stopScroll = watchWheelScroll(list, {
         options,
         selected,
@@ -43,29 +81,19 @@ export function attach(list, dotnet, state) {
         choose: (index) => dotnet.invokeMethodAsync("OnWheelChoose", index),
         recentre: centre,
     });
-    // Form reset: one tick after `reset`, and not when it was cancelled. The hidden input's `form` follows a Form id.
-    const hidden = list.parentElement?.querySelector('input[type="hidden"]');
-    const form = hidden?.form ?? list.closest("form");
-    let timer;
-    const onReset = (event) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            if (!event.defaultPrevented) dotnet.invokeMethodAsync("OnWheelReset");
-        }, 0);
-    };
-    form?.addEventListener("reset", onReset);
     dotnet.invokeMethodAsync("OnWheelDirection", isWheelRtl(list));
     centre();
     return {
         set(next) {
             current = next;
+            followForm();
             centre();
         },
         dispose() {
-            clearTimeout(timer);
+            stopReset?.();
             stopScroll();
             list.removeEventListener("keydown", onKeydown);
-            form?.removeEventListener("reset", onReset);
+            list.removeEventListener("click", onClick);
         },
     };
 }

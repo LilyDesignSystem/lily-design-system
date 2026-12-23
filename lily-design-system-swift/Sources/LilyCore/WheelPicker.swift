@@ -97,7 +97,8 @@ public struct WheelTypeahead: Sendable, Equatable {
 
 /// The prefix after `key` at `now`: it grows while presses are within the reset time, else starts over.
 public func nextWheelPrefix(_ previous: WheelTypeahead, key: String, now: Int, resetMilliseconds: Int = 700) -> WheelTypeahead {
-    let continuing = !previous.prefix.isEmpty && now - previous.at <= resetMilliseconds
+    let (elapsed, overflow) = now.subtractingReportingOverflow(previous.at)
+    let continuing = !previous.prefix.isEmpty && !overflow && elapsed >= 0 && elapsed <= resetMilliseconds
     return WheelTypeahead(prefix: (continuing ? previous.prefix : "") + key, at: now)
 }
 

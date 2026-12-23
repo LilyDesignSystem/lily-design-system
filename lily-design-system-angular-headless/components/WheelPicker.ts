@@ -15,13 +15,9 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
     watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
+    wheelKeyStep,
+    wheelClickIndex,
     type WheelOption,
     type WheelOrientation,
     type WheelTypeahead,
@@ -92,10 +88,13 @@ export class WheelPicker implements OnInit {
         return this.options().findIndex((o) => o.value === value);
     });
 
+    private initialValue = "";
+    private scroll?: ReturnType<typeof watchWheelScroll>;
+    private readonly takeReset = restoreOnFormReset(this.value, 0, this.form, () => {
+        this.scroll?.cancel();
+        this.typeahead = { prefix: "", at: 0 };
+    });
     constructor() {
-        restoreOnFormReset(this.value, 0, this.form, () => {
-            this.typeahead = { prefix: "", at: 0 };
-        });
         // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
         effect(() => {
             void [this.list(), this.value(), this.options(), this.orientation()];
@@ -106,7 +105,7 @@ export class WheelPicker implements OnInit {
         afterNextRender(() => {
             const el = this.list()?.nativeElement;
             if (!el) return;
-            const stop = watchWheelScroll(el, {
+            this.scroll = watchWheelScroll(el, {
                 options: () => this.options(),
                 selected: () => this.selectedIndex(),
                 orientation: () => this.orientation(),
@@ -114,7 +113,7 @@ export class WheelPicker implements OnInit {
                 choose: (index) => this.select(index),
                 recentre: () => this.centre(),
             });
-            destroyRef.onDestroy(stop);
+            destroyRef.onDestroy(this.scroll);
         });
     }
 
@@ -133,44 +132,46 @@ export class WheelPicker implements OnInit {
     }
 
     private select(index: number): void {
-        if (index < 0) return;
-        const next = this.options()[index].value;
+        const option = this.options()[index];
+        if (!option || option.disabled) return;
+        this.takeReset();
+        this.typeahead = { prefix: "", at: 0 };
+        this.commit(option.value);
+    }
+
+    private commit(next: string): void {
         if (next === this.value()) return; // applying the selection already held is a no-op
         this.value.set(next);
     }
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (this.disabled()) return;
         const el = this.list()?.nativeElement;
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.defaultPrevented || event.isComposing) return;
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const move = wheelMoveKey(event.key, this.orientation(), el ? isWheelRtl(el) : false);
-        if (move) {
-            event.preventDefault();
-            this.select(
-                nextWheelIndex(this.options(), this.selectedIndex(), move, {
-                    loop: this.loop(),
-                    pageSize: this.pageSize(),
-                }),
-            );
-        } else if (isWheelTypeaheadKey(event)) {
-            this.typeahead = nextWheelPrefix(this.typeahead, event.key, Date.now());
-            this.select(
-                wheelTypeaheadIndex(this.options(), this.selectedIndex(), this.typeahead.prefix),
-            );
-        }
+        if (this.disabled() || !el) return;
+        const step = wheelKeyStep(event, this.options(), this.selectedIndex(), this.typeahead, {
+            list: el,
+            orientation: this.orientation(),
+            loop: this.loop(),
+            pageSize: this.pageSize(),
+            takeReset: this.takeReset,
+            initialIndex: () => this.options().findIndex((o) => o.value === this.initialValue),
+        });
+        if (!step) return;
+        this.typeahead = step.typeahead;
+        if (step.index >= 0) this.commit(this.options()[step.index].value);
+        else if (step.reset) this.commit(this.initialValue);
     }
 
     protected onClick(event: MouseEvent): void {
-        if (this.disabled()) return;
-        const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
-        if (!target || target.getAttribute("aria-disabled") === "true") return;
-        this.select(Number(target.getAttribute("data-index")));
-        this.list()?.nativeElement.focus();
+        const el = this.list()?.nativeElement;
+        if (this.disabled() || !el) return;
+        const index = wheelClickIndex(event, el);
+        if (index < 0) return;
+        this.select(index);
+        el.focus();
     }
 
     ngOnInit(): void {
+        this.initialValue = this.value();
         warnMissingName(
             "WheelPicker",
             this.label(),

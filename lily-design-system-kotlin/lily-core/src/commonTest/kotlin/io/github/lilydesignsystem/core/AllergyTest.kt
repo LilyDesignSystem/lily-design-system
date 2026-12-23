@@ -192,6 +192,13 @@ class IpsRulesTest {
 }
 
 class WheelPickerDefaultsTest {
+    @Test
+    fun typeaheadDiscardsUnrepresentableIntervals() {
+        for ((start, end) in listOf(Long.MIN_VALUE to Long.MAX_VALUE, Long.MAX_VALUE to Long.MIN_VALUE)) {
+            assertEquals(WheelTypeahead("j", end), nextWheelPrefix(WheelTypeahead("m", start), "j", end))
+        }
+    }
+
     @Test fun defaults() {
         val options = listOf(WheelOption("a", "Ålesund"), WheelOption("b", "Bergen"))
         assertEquals(WheelMoveKey.ArrowDown, wheelMoveKey("ArrowDown"))

@@ -37,13 +37,9 @@
 
 import React, { useEffect, useId, useRef } from "react";
 import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
     watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
+    wheelKeyStep,
+    wheelClickIndex,
     type WheelOption,
     type WheelOrientation,
     type WheelTypeahead,
@@ -107,43 +103,57 @@ export default function WheelPicker({
     const typeahead = useRef<WheelTypeahead>({ prefix: "", at: 0 });
     const selectedIndex = options.findIndex((o) => o.value === value);
 
-    const select = (index: number): void => {
-        if (index < 0) return;
-        const next = options[index].value;
+    const commit = (next: string): void => {
         if (next === value) return; // applying the selection already held is a no-op
         onChange?.(next);
     };
 
+    const scroll = useRef<ReturnType<typeof watchWheelScroll> | null>(null);
+    // Form reset: a hidden input keeps its value through a reset, so put the picker back to the value it was given first,
+    // through onChange (the consumer holds the value): one tick after `reset`, and not when the reset was cancelled.
+    const initialValue = useRef(value);
+    const takeReset = useFormReset(
+        list,
+        () => {
+            scroll.current?.cancel();
+            typeahead.current = { prefix: "", at: 0 };
+            commit(initialValue.current);
+        },
+        form,
+    );
+
+    const select = (index: number): void => {
+        const option = options[index];
+        if (!option || option.disabled) return;
+        takeReset();
+        typeahead.current = { prefix: "", at: 0 };
+        commit(option.value);
+    };
+
     const onKeyDown = (event: React.KeyboardEvent): void => {
-        if (disabled) return;
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (
-            event.defaultPrevented ||
-            event.nativeEvent.isComposing ||
-            event.nativeEvent.keyCode === 229
-        )
-            return;
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const move = wheelMoveKey(
-            event.key,
+        const el = list.current;
+        if (disabled || !el) return;
+        const step = wheelKeyStep(event, options, selectedIndex, typeahead.current, {
+            list: el,
             orientation,
-            list.current ? isWheelRtl(list.current) : false,
-        );
-        if (move) {
-            event.preventDefault();
-            select(nextWheelIndex(options, selectedIndex, move, { loop, pageSize }));
-        } else if (isWheelTypeaheadKey(event)) {
-            typeahead.current = nextWheelPrefix(typeahead.current, event.key, Date.now());
-            select(wheelTypeaheadIndex(options, selectedIndex, typeahead.current.prefix));
-        }
+            loop,
+            pageSize,
+            takeReset,
+            initialIndex: () => options.findIndex((o) => o.value === initialValue.current),
+        });
+        if (!step) return;
+        typeahead.current = step.typeahead;
+        if (step.index >= 0) commit(options[step.index].value);
+        else if (step.reset) commit(initialValue.current);
     };
 
     const onClick = (event: React.MouseEvent): void => {
-        if (disabled) return;
-        const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
-        if (!target || target.getAttribute("aria-disabled") === "true") return;
-        select(Number(target.getAttribute("data-index")));
-        list.current?.focus();
+        const el = list.current;
+        if (disabled || !el) return;
+        const index = wheelClickIndex(event, el);
+        if (index < 0) return;
+        select(index);
+        el.focus();
     };
 
     // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
@@ -164,10 +174,14 @@ export default function WheelPicker({
     // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value. The watch
     // reads the latest render through a ref, so it is set up once.
     const current = useRef({ options, selectedIndex, orientation, disabled, select, centre });
-    current.current = { options, selectedIndex, orientation, disabled, select, centre };
+    // A concurrent render may suspend. Until it commits, the visible
+    // list must keep using the options and handlers from its last commit.
+    React.useLayoutEffect(() => {
+        current.current = { options, selectedIndex, orientation, disabled, select, centre };
+    });
     useEffect(() => {
         if (!list.current) return;
-        return watchWheelScroll(list.current, {
+        scroll.current = watchWheelScroll(list.current, {
             options: () => current.current.options,
             selected: () => current.current.selectedIndex,
             orientation: () => current.current.orientation,
@@ -175,19 +189,8 @@ export default function WheelPicker({
             choose: (index) => current.current.select(index),
             recentre: () => current.current.centre(),
         });
+        return scroll.current;
     }, []);
-
-    // Form reset: a hidden input keeps its value through a reset, so put the picker back to the value it was given first,
-    // through onChange (the consumer holds the value): one tick after `reset`, and not when the reset was cancelled.
-    const initialValue = useRef(value);
-    useFormReset(
-        list,
-        () => {
-            typeahead.current = { prefix: "", at: 0 };
-            if (value !== initialValue.current) onChange?.(initialValue.current);
-        },
-        form,
-    );
 
     return (
         <div

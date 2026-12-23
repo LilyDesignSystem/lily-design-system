@@ -169,6 +169,28 @@ describe("WheelPicker", () => {
         );
     });
 
+    test("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const emitted: string[] = [];
+        const { rerender } = render(Subject, {
+            container: form,
+            props: {
+                label: "Month",
+                options: months,
+                modelValue: "2",
+                name: "month",
+                "onUpdate:modelValue": (v: string) => emitted.push(v),
+            },
+        });
+        await fireEvent.keyDown(list(), { key: "Home" });
+        await rerender({ modelValue: emitted.at(-1) });
+        form.reset();
+        await fireEvent.keyDown(list(), { key: "ArrowDown" });
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(emitted.at(-1)).toBe("3");
+        form.remove();
+    });
+
     test("form reset puts the picker back to its first value", async () => {
         const form = document.body.appendChild(document.createElement("form"));
         const emitted: string[] = [];

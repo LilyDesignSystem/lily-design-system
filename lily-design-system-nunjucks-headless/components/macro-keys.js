@@ -2,17 +2,10 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { slidePosition } from "./slide-keys.js";
 import { textLength } from "./text-length.js";
-import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
-    watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
-} from "./wheel-picker.js";
+import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
 
 export { attachTransferFocus as attachTransferList } from "./transfer-list/transfer-focus.js";
 
@@ -249,62 +242,65 @@ export function attachWheelPicker(root) {
         else list.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
     }
 
-    function select(index) {
-        if (index < 0 || index === selected) return;
+    function commit(index) {
+        if (index === selected) return;
         selected = index;
         show();
-        emit(root, "change", { value: options[index].value });
+        emit(root, "change", { value: options[index]?.value ?? "" });
     }
 
-    // Form reset: a hidden input keeps its value through a reset, so put back the first selection one tick later, and not
-    // when the reset was cancelled. The input's own `form` follows a `form` attribute.
-    const form = hidden?.form ?? root.closest("form");
-    let resetTimer;
-    const onReset = (event) => {
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-            if (event.defaultPrevented || selected === initial) return;
-            selected = initial;
-            show();
-            emit(root, "change", { value: selected >= 0 ? options[selected].value : "" });
-        }, 0);
-    };
+    function select(index) {
+        if (!options[index] || options[index].disabled) return;
+        stopReset?.takeReset();
+        typeahead = { prefix: "", at: 0 };
+        commit(index);
+    }
 
+    const restore = () => {
+        stopScroll.cancel();
+        typeahead = { prefix: "", at: 0 };
+        commit(initial);
+    };
+    const form = root.closest("form");
+    const stopReset = hidden
+        ? afterFieldReset(hidden, restore)
+        : form
+          ? afterFormReset(form, restore)
+          : undefined;
     const stops = [
         listen(list, "keydown", (event) => {
             if (list.getAttribute("aria-disabled") === "true") return;
-            // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            const key = wheelMoveKey(event.key, orientation, isWheelRtl(list));
-            if (key) {
-                event.preventDefault();
-                select(nextWheelIndex(options, selected, key, move));
-            } else if (isWheelTypeaheadKey(event)) {
-                typeahead = nextWheelPrefix(typeahead, event.key, Date.now());
-                select(wheelTypeaheadIndex(options, selected, typeahead.prefix));
-            }
+            const step = wheelKeyStep(event, options, selected, typeahead, {
+                list,
+                orientation,
+                ...move,
+                takeReset: () => stopReset?.takeReset() ?? false,
+                initialIndex: () => initial,
+            });
+            if (!step) return;
+            typeahead = step.typeahead;
+            if (step.index >= 0) commit(step.index);
+            else if (step.reset) commit(initial);
         }),
         listen(list, "click", (event) => {
             if (list.getAttribute("aria-disabled") === "true") return;
-            const option = event.target.closest('[role="option"]');
-            if (!option || option.getAttribute("aria-disabled") === "true") return;
-            select(optionEls.indexOf(option));
+            const index = wheelClickIndex(event, list);
+            if (index < 0) return;
+            select(index);
             list.focus();
         }),
     ];
-    if (form) stops.push(listen(form, "reset", onReset));
-    stops.push(
-        watchWheelScroll(list, {
-            options: () => options,
-            selected: () => selected,
-            orientation: () => orientation,
-            disabled: () => list.getAttribute("aria-disabled") === "true",
-            choose: select,
-            recentre: show,
-        }),
-    );
+    if (stopReset) stops.push(stopReset);
+    const stopScroll = watchWheelScroll(list, {
+        options: () => options,
+        selected: () => selected,
+        orientation: () => orientation,
+        disabled: () => list.getAttribute("aria-disabled") === "true",
+        choose: select,
+        recentre: show,
+    });
+    stops.push(stopScroll);
     return () => {
-        clearTimeout(resetTimer);
         stops.forEach((stop) => stop());
     };
 }

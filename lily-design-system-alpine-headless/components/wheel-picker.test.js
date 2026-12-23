@@ -161,6 +161,43 @@ describe("WheelPicker", () => {
         expect(new FormData(document.querySelector("form")).has("month")).toBe(false);
     });
 
+    it("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        await mount(
+            "w",
+            `<form>${html().replace("</div></div>", '</div><input type="hidden" name="month" x-ref="input" x-bind="input"></div>')}</form>`,
+        );
+        await key("Home");
+        document.querySelector("form").reset();
+        await key("ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        await tick();
+        expect(selected()).toBe("March");
+    });
+
+    it("keeps a successful reset through cancellation and respects newer clicks", async () => {
+        await mount(
+            "w",
+            `<form>${html().replace("</div></div>", '</div><input type="hidden" name="month" x-ref="input" x-bind="input"></div>')}</form>`,
+        );
+
+        const form = document.querySelector("form");
+        await key("Home");
+        form.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("February");
+        await key("End");
+        form.reset();
+        await click("May");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("May");
+        form.reset();
+        await click("April");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("February");
+    });
+
     it("form reset puts the picker back to its first value and fires change", async () => {
         await mount(
             "w",

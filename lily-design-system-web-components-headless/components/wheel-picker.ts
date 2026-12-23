@@ -38,15 +38,12 @@
 // References:
 //   - components/wheel-picker/index.md (canonical contract)
 
+import { followReset, formOwner } from "../lib/after-form-reset.js";
 import { nameControl, nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
     watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
+    wheelKeyStep,
+    wheelClickIndex,
     type WheelOption,
     type WheelOrientation,
     type WheelTypeahead,
@@ -86,9 +83,12 @@ export class WheelPicker extends HTMLElement {
     #uid = nextId("wheel-picker");
     #typeahead: WheelTypeahead = { prefix: "", at: 0 };
     #initialValue: string | null = null;
-    #form: HTMLElement | null = null;
-    #resetTimer: ReturnType<typeof setTimeout> | undefined;
-    #stopScroll: (() => void) | null = null;
+    readonly #follow = followReset(() => {
+        this.#stopScroll?.cancel();
+        this.#typeahead = { prefix: "", at: 0 };
+        this.#commit(this.#initialValue ?? "");
+    });
+    #stopScroll: ReturnType<typeof watchWheelScroll> | null = null;
 
     get options(): WheelOption[] {
         return this.#options;
@@ -129,10 +129,6 @@ export class WheelPicker extends HTMLElement {
             this.#list = list;
             this.#initialValue = this.value;
         }
-        // Form reset: a hidden input keeps its value through a reset, so put the element back to its first value.
-        const formId = this.getAttribute("form");
-        this.#form = formId ? document.getElementById(formId) : this.closest("form");
-        this.#form?.addEventListener("reset", this.#onReset);
         // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value.
         if (this.#list && !this.#stopScroll)
             this.#stopScroll = watchWheelScroll(this.#list, {
@@ -147,23 +143,10 @@ export class WheelPicker extends HTMLElement {
     }
 
     disconnectedCallback(): void {
-        clearTimeout(this.#resetTimer);
-        this.#form?.removeEventListener("reset", this.#onReset);
-        this.#form = null;
+        this.#follow(null);
         this.#stopScroll?.();
         this.#stopScroll = null;
     }
-
-    // One tick after `reset`, once the browser has reset the DOM, and not when the reset was cancelled.
-    #onReset = (event: Event): void => {
-        clearTimeout(this.#resetTimer);
-        this.#resetTimer = setTimeout(() => {
-            const initial = this.#initialValue ?? "";
-            if (event.defaultPrevented || initial === this.value) return;
-            this.setAttribute("value", initial);
-            this.dispatchEvent(new Event("change", { bubbles: true }));
-        }, 0);
-    };
 
     get #orientation(): WheelOrientation {
         return this.getAttribute("orientation") === "horizontal" ? "horizontal" : "vertical";
@@ -230,6 +213,8 @@ export class WheelPicker extends HTMLElement {
             this.#input = null;
         }
 
+        if (this.isConnected)
+            this.#follow(formOwner(this.#input ?? this, this.getAttribute("form") ?? undefined));
         this.#centre();
     }
 
@@ -251,40 +236,43 @@ export class WheelPicker extends HTMLElement {
     }
 
     #select(index: number): void {
-        if (index < 0) return;
-        const next = this.#options[index].value;
+        const option = this.#options[index];
+        if (!option || option.disabled) return;
+        this.#follow.takeReset();
+        this.#typeahead = { prefix: "", at: 0 };
+        this.#commit(option.value);
+    }
+
+    #commit(next: string): void {
         if (next === this.value) return; // applying the selection already held is a no-op
         this.setAttribute("value", next);
         this.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (this.#isDisabled) return;
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const move = wheelMoveKey(event.key, this.#orientation, isWheelRtl(this));
-        if (move) {
-            event.preventDefault();
-            const pageSize = Number(this.getAttribute("page-size") ?? 5);
-            this.#select(
-                nextWheelIndex(this.#options, this.#selectedIndex, move, {
-                    loop: this.hasAttribute("loop"),
-                    pageSize,
-                }),
-            );
-        } else if (isWheelTypeaheadKey(event)) {
-            this.#typeahead = nextWheelPrefix(this.#typeahead, event.key, Date.now());
-            this.#select(
-                wheelTypeaheadIndex(this.#options, this.#selectedIndex, this.#typeahead.prefix),
-            );
-        }
+        const el = this.#list;
+        if (!this.isConnected || this.#isDisabled || !el) return;
+        const step = wheelKeyStep(event, this.#options, this.#selectedIndex, this.#typeahead, {
+            list: el,
+            orientation: this.#orientation,
+            loop: this.hasAttribute("loop"),
+            pageSize: Number(this.getAttribute("page-size") ?? 5),
+            takeReset: this.#follow.takeReset,
+            initialIndex: () =>
+                this.#options.findIndex((o) => o.value === (this.#initialValue ?? "")),
+        });
+        if (!step) return;
+        this.#typeahead = step.typeahead;
+        if (step.index >= 0) this.#commit(this.#options[step.index].value);
+        else if (step.reset) this.#commit(this.#initialValue ?? "");
     };
 
     #onClick = (event: MouseEvent): void => {
-        if (this.#isDisabled) return;
-        const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
-        if (!target || target.getAttribute("aria-disabled") === "true") return;
-        this.#select(Number(target.getAttribute("data-index")));
-        this.#list?.focus();
+        const el = this.#list;
+        if (!this.isConnected || this.#isDisabled || !el) return;
+        const index = wheelClickIndex(event, el);
+        if (index < 0) return;
+        this.#select(index);
+        el.focus();
     };
 }

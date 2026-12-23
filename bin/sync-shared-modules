@@ -916,6 +916,8 @@ for module in ("option-highlight.ts", "combobox-keys.ts", "after-form-reset.ts")
 EXTRA_TARGETS["after-form-reset.ts"].extend([
     "shared/switch-button-client.js",
     "lily-design-system-alpine-headless/after-form-reset.js",
+    "lily-design-system-nunjucks-headless/components/after-form-reset.js",
+    "lily-design-system-html-headless/components/wheel-picker.html",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/form-reset.js",
 ])
 REGION_TARGETS = {

@@ -123,31 +123,34 @@ export interface WheelScrollWatch {
  * (WHEEL_SCROLL_SETTLE_MS after its last wheel, `scroll` or `scrollend` event), choose the enabled option
  * nearest the middle, or re-centre the chosen one if the wheel came to rest elsewhere, such as on a disabled option. A scroll
  * with no gesture before it, such as the component's own centring, chooses nothing, so a list whose ends cannot reach the middle
- * never overrides a key or a click. Returns a function that removes the listeners.
+ * never overrides a key or a click. Call cancel() on a completed form reset to discard pending motion.
+ * Calling the returned function also removes the listeners.
  */
-export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch): () => void {
+export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch) {
     let turned = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     // Settle a quiet spell after the last wheel, scroll or scrollend event, never at once: Firefox fires scrollend after each
     // notch of a wheel and each step of a trackpad, so settling there reported every option the wheel passed.
     const rest = (): void => {
+        if (!turned) return;
         clearTimeout(timer);
         timer = setTimeout(settle, WHEEL_SCROLL_SETTLE_MS);
     };
+    const cancel = (): void => {
+        turned = false;
+        clearTimeout(timer);
+    };
     const gesture = (): void => {
-        turned = true;
+        cancel();
+        turned = !watch.disabled();
     };
     const wheeled = (): void => {
-        turned = true;
+        gesture();
         rest();
     };
-    const clicked = (): void => {
-        turned = false;
-    };
     const settle = (): void => {
-        clearTimeout(timer);
-        if (!turned || watch.disabled()) return;
-        turned = false;
+        cancel();
+        if (watch.disabled()) return;
         const horizontal = watch.orientation() === "horizontal";
         const box = list.getBoundingClientRect();
         const centre = horizontal ? box.left + box.width / 2 : box.top + box.height / 2;
@@ -164,15 +167,17 @@ export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch): ()
         ["wheel", wheeled],
         ["touchstart", gesture],
         ["pointerdown", gesture],
-        ["click", clicked],
+        ["click", cancel],
+        ["keydown", cancel],
         ["scroll", rest],
         ["scrollend", rest],
     ];
     for (const [type, handler] of events) list.addEventListener(type, handler, { passive: true });
-    return () => {
-        clearTimeout(timer);
+    const dispose = () => {
+        cancel();
         for (const [type, handler] of events) list.removeEventListener(type, handler);
     };
+    return Object.assign(dispose, { cancel });
 }
 
 /** Whether an element is in right-to-left text: the nearest `dir` attribute says "rtl". */
@@ -261,27 +266,80 @@ export function nextWheelPrefix(
     now: number,
     resetMs: number = WHEEL_TYPEAHEAD_RESET_MS,
 ): WheelTypeahead {
-    const continuing = previous.prefix !== "" && now - previous.at <= resetMs;
+    const continuing = previous.prefix !== "" && now >= previous.at && now - previous.at <= resetMs;
     return { prefix: (continuing ? previous.prefix : "") + key, at: now };
 }
 
-/** Whether a key press is a type-ahead character: one printable character other than space, no Ctrl, Alt or Meta. */
-export function isWheelTypeaheadKey(event: {
+interface WheelKeyEvent {
     key: string;
     ctrlKey?: boolean;
     altKey?: boolean;
     metaKey?: boolean;
+    defaultPrevented?: boolean;
     isComposing?: boolean;
-    nativeEvent?: { isComposing?: boolean };
-}): boolean {
-    return (
-        /^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(event.key.normalize("NFC")) &&
-        !event.isComposing &&
-        !event.nativeEvent?.isComposing &&
-        !event.ctrlKey &&
-        !event.altKey &&
-        !event.metaKey
+    keyCode?: number;
+    nativeEvent?: { isComposing?: boolean; keyCode?: number };
+}
+
+/** Let the browser and input method finish handling their own keys. */
+export function ignoreWheelKey(event: WheelKeyEvent): boolean {
+    return Boolean(
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.nativeEvent?.isComposing ||
+        event.keyCode === 229 ||
+        event.nativeEvent?.keyCode === 229 ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey,
     );
+}
+
+/** Whether a key press is a type-ahead character: one printable character other than space, no Ctrl, Alt or Meta. */
+export function isWheelTypeaheadKey(event: WheelKeyEvent): boolean {
+    return !ignoreWheelKey(event) && /^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(event.key.normalize("NFC"));
+}
+
+/** A completed reset can still be waiting for its deferred callback. Start
+ * the next move from the original selection and discard the old prefix.
+ * An unmatched prefix leaves a pending reset in effect, including when
+ * the original value no longer appears among the options. */
+export function wheelKeyStep(
+    event: WheelKeyEvent & { preventDefault(): void },
+    options: readonly WheelOption[],
+    current: number,
+    previous: WheelTypeahead,
+    config: WheelMoveOptions & {
+        orientation: WheelOrientation;
+        list: Element;
+        takeReset: () => boolean;
+        initialIndex: () => number;
+    },
+) {
+    if (ignoreWheelKey(event)) return;
+    const move = wheelMoveKey(event.key, config.orientation, isWheelRtl(config.list));
+    if (!move && !isWheelTypeaheadKey(event)) return;
+    const reset = config.takeReset();
+    const start = reset ? config.initialIndex() : current;
+    const empty = { prefix: "", at: 0 };
+    if (move) {
+        event.preventDefault();
+        return { index: nextWheelIndex(options, start, move, config), typeahead: empty, reset };
+    }
+    const typeahead = nextWheelPrefix(reset ? empty : previous, event.key, Date.now());
+    return { index: wheelTypeaheadIndex(options, start, typeahead.prefix), typeahead, reset };
+}
+
+/** Resolve clicks against this list's own options, including clicks on a nested label. */
+export function wheelClickIndex(
+    event: { target: EventTarget | null; defaultPrevented: boolean },
+    list: Element,
+): number {
+    if (event.defaultPrevented) return -1;
+    const option = (event.target as Element | null)?.closest?.('[role="option"]');
+    if (!option || option.parentElement !== list || option.getAttribute("aria-disabled") === "true")
+        return -1;
+    return Array.from(list.querySelectorAll(':scope > [role="option"]')).indexOf(option);
 }
 
 /**

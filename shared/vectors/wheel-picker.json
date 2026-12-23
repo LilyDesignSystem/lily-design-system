@@ -3,6 +3,21 @@
   "description": "wheelMoveKey, wheelIndexNearest, nextWheelIndex, nextWheelPrefix and wheelTypeaheadIndex from shared/wheel-picker.ts. Labels avoid characters whose lower case depends on the locale (the module uses toLocaleLowerCase).",
   "cases": [
     {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "m", "at": 500 }, "j", 499],
+      "expected": { "prefix": "j", "at": 499 }
+    },
+    {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "m", "at": 500 }, "j", 1200],
+      "expected": { "prefix": "mj", "at": 1200 }
+    },
+    {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "m", "at": 500 }, "j", 1201],
+      "expected": { "prefix": "j", "at": 1201 }
+    },
+    {
       "fn": "wheelMoveKey",
       "args": ["ArrowDown"],
       "expected": "ArrowDown"

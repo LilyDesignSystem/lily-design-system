@@ -184,6 +184,37 @@ describe("WheelPicker", () => {
         expect(h.querySelector(".wheel-picker")!.hasAttribute("form")).toBe(false);
     });
 
+    test("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        document.body.innerHTML = `<form><lily-wheel-picker label="Month" value="2" name="month">${OPTIONS}</lily-wheel-picker></form>`;
+        const h = document.querySelector("lily-wheel-picker") as WheelPicker;
+        key(h, "Home");
+        document.querySelector("form")!.reset();
+        key(h, "ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected(h)).toBe("March");
+    });
+
+    test("tracks a new owner, keeps a completed reset through cancellation and detaches", async () => {
+        document.body.innerHTML = `<form id="first"></form><form id="second"></form><lily-wheel-picker form="first" label="Month" name="month" value="2">${OPTIONS}</lily-wheel-picker>`;
+        const h = document.querySelector("lily-wheel-picker") as WheelPicker;
+        const [first, second] = document.forms;
+        key(h, "Home");
+        h.setAttribute("form", "second");
+        first.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(h.value).toBe("1");
+        second.reset();
+        second.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        second.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(h.value).toBe("2");
+        key(h, "Home");
+        second.reset();
+        h.remove();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(h.value).toBe("1");
+    });
+
     test("form reset puts the element back to its first value and fires change", async () => {
         document.body.innerHTML = `<form><lily-wheel-picker label="Month" value="2" name="month">${OPTIONS}</lily-wheel-picker></form>`;
         const h = document.querySelector("lily-wheel-picker") as WheelPicker;
@@ -228,6 +259,44 @@ describe("WheelPicker", () => {
                 ({ top: index * 40 - scrolledBy, height: 40, left: 0, width: 100 }) as DOMRect;
         });
     }
+
+    test("a successful reset cancels pending motion even at the default, a cancelled reset lets it settle", () => {
+        vi.useFakeTimers();
+        try {
+            document.body.innerHTML = `<form><lily-wheel-picker label="Month" name="month" value="2">${OPTIONS}</lily-wheel-picker></form>`;
+            const h = document.querySelector("lily-wheel-picker") as WheelPicker;
+            const form = document.forms[0];
+            layOut(h, 0);
+            list(h).dispatchEvent(new Event("wheel"));
+            form.reset();
+            vi.advanceTimersByTime(200);
+            expect(h.value).toBe("2");
+            list(h).dispatchEvent(new Event("wheel"));
+            form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            form.reset();
+            vi.advanceTimersByTime(200);
+            expect(h.value).toBe("3");
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    test("unmatched typing after reset restores an absent original and retains the new prefix", async () => {
+        document.body.innerHTML = `<form><lily-wheel-picker label="Month" name="month" value="unknown">${OPTIONS}</lily-wheel-picker></form>`;
+        const h = document.querySelector("lily-wheel-picker") as WheelPicker;
+        key(h, "Home");
+        key(h, "z");
+        document.forms[0].reset();
+        key(h, "x");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(h.value).toBe("unknown");
+        expect(list(h).hasAttribute("aria-activedescendant")).toBe(false);
+        key(h, "m");
+        expect(h.value).toBe("unknown");
+        key(h, "Home");
+        key(h, "m");
+        expect(h.value).toBe("3");
+    });
 
     test("scrolling chooses the option the wheel settles on, and fires change once", async () => {
         const h = render();

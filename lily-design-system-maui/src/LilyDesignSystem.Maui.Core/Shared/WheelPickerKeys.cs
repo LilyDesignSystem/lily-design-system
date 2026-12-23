@@ -71,7 +71,8 @@ public static class WheelPickerKeys
 
     /// <summary>The prefix after <paramref name="key"/> at <paramref name="nowMs"/>: it grows within the reset time, else starts over.</summary>
     public static (string Prefix, long At) NextPrefix((string Prefix, long At) previous, string key, long nowMs) =>
-        ((previous.Prefix != "" && nowMs - previous.At <= TypeaheadResetMs ? previous.Prefix : "") + key, nowMs);
+        ((previous.Prefix != "" && nowMs >= previous.At &&
+          unchecked(nowMs - previous.At) is >= 0 and <= TypeaheadResetMs ? previous.Prefix : "") + key, nowMs);
 
     /// <summary>The enabled option to move to for <paramref name="prefix"/>, or -1. A prefix of one repeated letter counts as that letter.</summary>
     public static int TypeaheadIndex(IReadOnlyList<WheelPickerOption> options, int current, string prefix)

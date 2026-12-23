@@ -65,7 +65,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        var state = new { orientation = Orientation == "horizontal" ? "horizontal" : "vertical", disabled = Disabled };
+        var state = new { orientation = Orientation == "horizontal" ? "horizontal" : "vertical", disabled = Disabled, form = Form };
         if (firstRender)
         {
             _self = DotNetObjectReference.Create(this);
@@ -91,6 +91,7 @@
     [JSInvokable]
     public async Task OnWheelReset()
     {
+        _typeahead = ("", 0);
         if (Value == _initialValue) return;
         Value = _initialValue;
         await ValueChanged.InvokeAsync(_initialValue);
@@ -137,9 +138,10 @@
         }
     }
 
-    private async Task Select(int index)
+    private async Task Select(int index, bool typed = false)
     {
-        if (index < 0) return;
+        if (!typed) _typeahead = ("", 0);
+        if (index < 0 || index >= Options.Count || Options[index].Disabled) return;
         var next = Options[index].Value;
         if (next == Value) return; // applying the selection already held is a no-op
         Value = next;
@@ -158,13 +160,13 @@
         else if (WheelPickerKeys.IsTypeaheadKey(e.Key, e.CtrlKey, e.AltKey, e.MetaKey))
         {
             _typeahead = WheelPickerKeys.NextPrefix(_typeahead, e.Key, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-            await Select(WheelPickerKeys.TypeaheadIndex(Options, SelectedIndex, _typeahead.Prefix));
+            await Select(WheelPickerKeys.TypeaheadIndex(Options, SelectedIndex, _typeahead.Prefix), typed: true);
         }
     }
 
     private async Task OnOptionClick(int index)
     {
-        if (Disabled || Options[index].Disabled) return;
+        if (Disabled || index < 0 || index >= Options.Count || Options[index].Disabled) return;
         await Select(index);
         await _list.FocusAsync();
     }

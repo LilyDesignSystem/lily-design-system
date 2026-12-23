@@ -8,6 +8,8 @@ import {
     nextWheelPrefix,
     wheelIndexNearest,
     wheelMoveKey,
+    wheelKeyStep,
+    wheelClickIndex,
     wheelTypeaheadIndex,
     watchWheelScroll,
     WheelPickerError,
@@ -17,6 +19,74 @@ import {
 const opts = (labels: string[], disabled: number[] = []): WheelOption[] =>
     labels.map((label, i) => ({ value: String(i), label, disabled: disabled.includes(i) }));
 const months = opts(["January", "February", "March", "April", "May", "June"]);
+
+describe("wheel input after reset", () => {
+    const list = document.createElement("div");
+    const previous = { prefix: "m", at: Date.now() };
+    const config = {
+        list,
+        orientation: "vertical" as const,
+        takeReset: () => true,
+        initialIndex: () => 1,
+    };
+
+    test("IME, cancelled and unrelated keys leave the pending restore alone", () => {
+        const takeReset = vi.fn(() => true);
+        const preventDefault = vi.fn();
+        for (const detail of [
+            { isComposing: true },
+            { nativeEvent: { isComposing: true } },
+            { keyCode: 229 },
+            { nativeEvent: { keyCode: 229 } },
+            { defaultPrevented: true },
+            { ctrlKey: true },
+            { key: "Tab" },
+        ]) {
+            expect(
+                wheelKeyStep({ key: "ArrowDown", preventDefault, ...detail }, months, 4, previous, {
+                    ...config,
+                    takeReset,
+                }),
+            ).toBeUndefined();
+        }
+        expect(takeReset).not.toHaveBeenCalled();
+        expect(preventDefault).not.toHaveBeenCalled();
+    });
+
+    test("a reset changes the starting index and discards previous typeahead", () => {
+        const preventDefault = vi.fn();
+        const step = (key: string, reset = true) =>
+            wheelKeyStep({ key, preventDefault }, months, 4, previous, {
+                ...config,
+                takeReset: () => reset,
+            });
+        expect(step("ArrowDown")).toEqual({
+            index: 2,
+            reset: true,
+            typeahead: { prefix: "", at: 0 },
+        });
+        expect(step("ArrowUp", false)?.index).toBe(3);
+        expect(step("j")).toMatchObject({ index: 5, typeahead: { prefix: "j" } });
+        expect(step("x")).toMatchObject({ index: -1, reset: true });
+        expect(step("a", false)?.reset).toBe(false);
+        expect(preventDefault).toHaveBeenCalledTimes(2);
+    });
+
+    test("only a live enabled option in this list receives a click", () => {
+        list.innerHTML =
+            '<div role="option" aria-disabled="true"></div><div role="option"><span>May</span></div>';
+        const click = (target: EventTarget | null, defaultPrevented = false) =>
+            wheelClickIndex({ target, defaultPrevented }, list);
+        const label = list.querySelector("span")!;
+        expect(click(label)).toBe(1);
+        expect(click(label, true)).toBe(-1);
+        expect(click(list.firstChild)).toBe(-1);
+        expect(click(label.firstChild)).toBe(-1);
+        expect(click(null)).toBe(-1);
+        list.replaceChildren();
+        expect(click(label)).toBe(-1);
+    });
+});
 
 describe("nextWheelIndex", () => {
     test("arrows move one enabled option", () => {
@@ -235,6 +305,42 @@ describe("watchWheelScroll", () => {
         list.dispatchEvent(new Event("scrollend"));
         vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS + 1);
         expect(choose).not.toHaveBeenCalled();
+    });
+
+    test("keyboard, disabled gestures and later programmatic scrolling cannot commit stale motion", () => {
+        const list = document.createElement("div");
+        list.innerHTML = '<div role="option">A</div>';
+        const choose = vi.fn();
+        let disabled = false;
+        const stop = watchWheelScroll(list, {
+            options: () => opts(["A"]),
+            selected: () => -1,
+            orientation: () => "vertical",
+            disabled: () => disabled,
+            choose,
+            recentre: vi.fn(),
+        });
+        const send = (name: string) => list.dispatchEvent(new Event(name));
+        send("wheel");
+        stop.cancel();
+        send("scrollend");
+        expect(vi.getTimerCount()).toBe(0);
+        send("wheel");
+        send("keydown");
+        send("scroll");
+        expect(vi.getTimerCount()).toBe(0);
+        send("wheel");
+        disabled = true;
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        send("wheel");
+        disabled = false;
+        send("scrollend");
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        expect(choose).not.toHaveBeenCalled();
+        send("wheel");
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        expect(choose).toHaveBeenCalledWith(0);
+        stop();
     });
 
     test("a click after the gesture cancels it, and a scroll with no scrollend settles by timer", () => {

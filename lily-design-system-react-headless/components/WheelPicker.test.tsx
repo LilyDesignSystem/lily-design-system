@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { startTransition, Suspense, useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./WheelPicker";
@@ -212,6 +212,50 @@ describe("WheelPicker", () => {
         );
     });
 
+    test("a repeated click wins over reset while a disabled click leaves the reset intact", async () => {
+        const { container } = render(
+            <form>
+                <Host name="month" />
+            </form>,
+        );
+        const form = container.querySelector("form")!;
+        fireEvent.keyDown(list(), { key: "End" });
+        for (const [label, expected] of [
+            ["May", "May"],
+            ["April", "February"],
+        ]) {
+            await act(async () => {
+                form.reset();
+                fireEvent.click(
+                    Array.from(list().querySelectorAll('[role="option"]')).find(
+                        (o) => o.textContent === label,
+                    )!,
+                );
+                await new Promise((resolve) => setTimeout(resolve, 5));
+            });
+            expect(selected()).toBe(expected);
+        }
+    });
+
+    test("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const onChange = vi.fn();
+        const { container } = render(
+            <form>
+                <Host
+                    name="month"
+                    onChange={onChange}
+                />
+            </form>,
+        );
+        fireEvent.keyDown(list(), { key: "Home" });
+        await act(async () => {
+            container.querySelector("form")!.reset();
+            fireEvent.keyDown(list(), { key: "ArrowDown" });
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        });
+        expect(selected()).toBe("March");
+    });
+
     test("form reset puts the picker back to its first value and reports it", async () => {
         const onChange = vi.fn();
         const { container } = render(
@@ -265,6 +309,37 @@ describe("WheelPicker", () => {
                 ({ top: index * 40 - scrolledBy, height: 40, left: 0, width: 100 }) as DOMRect;
         });
     }
+
+    test("a suspended render cannot disable scrolling on the still-visible picker", async () => {
+        const pending = new Promise<void>(() => {});
+        const suspend = vi.fn();
+        function Pending(): never {
+            suspend();
+            throw pending;
+        }
+        const changed = vi.fn();
+        const view = (disabled: boolean) => (
+            <Suspense fallback={null}>
+                <Host
+                    disabled={disabled}
+                    onChange={changed}
+                />
+                {disabled && <Pending />}
+            </Suspense>
+        );
+        const { rerender } = render(view(false));
+        await act(async () => {
+            startTransition(() => rerender(view(true)));
+        });
+        expect(suspend).toHaveBeenCalled();
+        expect(list().hasAttribute("aria-disabled")).toBe(false);
+        layOut(0);
+        fireEvent.wheel(list());
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 200));
+        });
+        expect(changed).toHaveBeenCalledWith("3");
+    });
 
     test("scrolling chooses the option the wheel settles on, once", async () => {
         const onChange = vi.fn();

@@ -36,13 +36,9 @@ import { computed, onBeforeUnmount, onMounted, ref, useId, watch, nextTick, useA
 import { useFormResetOf } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
     watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
+    wheelKeyStep,
+    wheelClickIndex,
     type WheelOption,
     type WheelOrientation,
     type WheelTypeahead,
@@ -96,42 +92,42 @@ let typeahead: WheelTypeahead = { prefix: "", at: 0 };
 const selectedIndex = computed(() => props.options.findIndex((o) => o.value === modelValue.value));
 
 function select(index: number): void {
-    if (index < 0) return;
-    const next = props.options[index].value;
+    const option = props.options[index];
+    if (!option || option.disabled) return;
+    takeReset();
+    typeahead = { prefix: "", at: 0 };
+    commit(option.value);
+}
+
+function commit(next: string): void {
     if (next === modelValue.value) return; // applying the selection already held is a no-op
     modelValue.value = next;
 }
 
 function onKeydown(event: KeyboardEvent): void {
-    if (props.disabled) return;
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.defaultPrevented || event.isComposing) return;
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const move = wheelMoveKey(
-        event.key,
-        props.orientation,
-        list.value ? isWheelRtl(list.value) : false,
-    );
-    if (move) {
-        event.preventDefault();
-        select(
-            nextWheelIndex(props.options, selectedIndex.value, move, {
-                loop: props.loop,
-                pageSize: props.pageSize,
-            }),
-        );
-    } else if (isWheelTypeaheadKey(event)) {
-        typeahead = nextWheelPrefix(typeahead, event.key, Date.now());
-        select(wheelTypeaheadIndex(props.options, selectedIndex.value, typeahead.prefix));
-    }
+    const el = list.value;
+    if (props.disabled || !el) return;
+    const step = wheelKeyStep(event, props.options, selectedIndex.value, typeahead, {
+        list: el,
+        orientation: props.orientation,
+        loop: props.loop,
+        pageSize: props.pageSize,
+        takeReset,
+        initialIndex: () => props.options.findIndex((o) => o.value === initialValue),
+    });
+    if (!step) return;
+    typeahead = step.typeahead;
+    if (step.index >= 0) commit(props.options[step.index].value);
+    else if (step.reset) commit(initialValue);
 }
 
 function onClick(event: MouseEvent): void {
-    if (props.disabled) return;
-    const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
-    if (!target || target.getAttribute("aria-disabled") === "true") return;
-    select(Number(target.getAttribute("data-index")));
-    list.value?.focus();
+    const el = list.value;
+    if (props.disabled || !el) return;
+    const index = wheelClickIndex(event, el);
+    if (index < 0) return;
+    select(index);
+    el.focus();
 }
 
 // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
@@ -153,17 +149,18 @@ watch(selectedIndex, () => nextTick(centre));
 // Form reset: a hidden input keeps its value through a reset, so put the picker back to the value it was given first, one
 // tick after `reset`, and not when the reset was cancelled.
 const initialValue = modelValue.value;
-useFormResetOf(
+const takeReset = useFormResetOf(
     list,
     () => {
         typeahead = { prefix: "", at: 0 };
+        stopWatch?.cancel();
         modelValue.value = initialValue;
     },
     () => props.form,
 );
 
 // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value.
-let stopWatch: (() => void) | undefined;
+let stopWatch: ReturnType<typeof watchWheelScroll> | undefined;
 onMounted(() => {
     if (list.value)
         stopWatch = watchWheelScroll(list.value, {

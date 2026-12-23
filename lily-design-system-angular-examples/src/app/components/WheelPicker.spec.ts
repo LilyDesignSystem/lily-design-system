@@ -246,6 +246,21 @@ describe("WheelPicker scrolling", () => {
 });
 
 describe("WheelPicker in a form", () => {
+    test("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const fixture = TestBed.createComponent(Host);
+        document.body.appendChild(fixture.nativeElement);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = fixture.nativeElement as HTMLElement;
+        key(fixture, "Home");
+        el.querySelector("form")!.reset();
+        key(fixture, "ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(selected(fixture)).toBe("March");
+        fixture.nativeElement.remove();
+    });
+
     test("form reset puts the picker back to its first value", async () => {
         const fixture = TestBed.createComponent(Host);
         document.body.appendChild(fixture.nativeElement);

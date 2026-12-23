@@ -39,13 +39,9 @@ import { omit, createMemo, createEffect, createUniqueId, onSettled, untrack } fr
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import {
-    isWheelRtl,
-    isWheelTypeaheadKey,
-    nextWheelIndex,
-    nextWheelPrefix,
     watchWheelScroll,
-    wheelMoveKey,
-    wheelTypeaheadIndex,
+    wheelKeyStep,
+    wheelClickIndex,
     type WheelOption,
     type WheelOrientation,
     type WheelTypeahead,
@@ -119,42 +115,42 @@ export default function WheelPicker(props: WheelPickerProps) {
     });
 
     const select = (index: number): void => {
-        if (index < 0) return;
-        const next = p.options[index].value;
+        const option = p.options[index];
+        if (!option || option.disabled) return;
+        takeReset();
+        typeahead.current = { prefix: "", at: 0 };
+        commit(option.value);
+    };
+
+    const commit = (next: string): void => {
         if (next === p.value) return; // applying the selection already held is a no-op
         p.onChange?.(next);
     };
 
     const onKeyDown = (event: KeyboardEvent): void => {
-        if (p.disabled) return;
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.defaultPrevented || event.isComposing) return;
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const move = wheelMoveKey(
-            event.key,
-            p.orientation,
-            list.current ? isWheelRtl(list.current) : false,
-        );
-        if (move) {
-            event.preventDefault();
-            select(
-                nextWheelIndex(p.options, selectedIndex(), move, {
-                    loop: p.loop,
-                    pageSize: p.pageSize,
-                }),
-            );
-        } else if (isWheelTypeaheadKey(event)) {
-            typeahead.current = nextWheelPrefix(typeahead.current, event.key, Date.now());
-            select(wheelTypeaheadIndex(p.options, selectedIndex(), typeahead.current.prefix));
-        }
+        const el = list.current;
+        if (p.disabled || !el) return;
+        const step = wheelKeyStep(event, p.options, selectedIndex(), typeahead.current, {
+            list: el,
+            orientation: p.orientation,
+            loop: p.loop,
+            pageSize: p.pageSize,
+            takeReset,
+            initialIndex: () => p.options.findIndex((o) => o.value === initialValue),
+        });
+        if (!step) return;
+        typeahead.current = step.typeahead;
+        if (step.index >= 0) commit(p.options[step.index].value);
+        else if (step.reset) commit(initialValue);
     };
 
     const onClick = (event: MouseEvent): void => {
-        if (p.disabled) return;
-        const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
-        if (!target || target.getAttribute("aria-disabled") === "true") return;
-        select(Number(target.getAttribute("data-index")));
-        list.current?.focus();
+        const el = list.current;
+        if (p.disabled || !el) return;
+        const index = wheelClickIndex(event, el);
+        if (index < 0) return;
+        select(index);
+        el.focus();
     };
 
     // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
@@ -175,6 +171,7 @@ export default function WheelPicker(props: WheelPickerProps) {
         () => untrack(centre),
     );
 
+    let scroll: ReturnType<typeof watchWheelScroll> | undefined;
     // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the p.value. The watch
     // reads the latest render through a ref, so it is set up once.
     // The latest props and state, read live (a Solid component body runs once).
@@ -193,7 +190,7 @@ export default function WheelPicker(props: WheelPickerProps) {
     onSettled(() =>
         untrack(() => {
             if (!list.current) return;
-            return watchWheelScroll(list.current, {
+            scroll = watchWheelScroll(list.current, {
                 options: () => current.current.options,
                 selected: () => current.current.selectedIndex,
                 orientation: () => current.current.orientation,
@@ -201,13 +198,15 @@ export default function WheelPicker(props: WheelPickerProps) {
                 choose: (index) => current.current.select(index),
                 recentre: () => current.current.centre(),
             });
+            return scroll;
         }),
     );
 
     const initialValue = untrack(() => p.value);
-    useFormReset(
+    const takeReset = useFormReset(
         () => list.current,
         () => {
+            scroll?.cancel();
             typeahead.current = { prefix: "", at: 0 };
             if (p.value !== initialValue) p.onChange?.(initialValue);
         },

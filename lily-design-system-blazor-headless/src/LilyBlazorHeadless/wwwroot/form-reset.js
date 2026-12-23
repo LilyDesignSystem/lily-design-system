@@ -100,6 +100,8 @@ function formOwner(
 }
 /* END shared/after-form-reset.ts */
 
+export { afterFieldReset, afterFormReset, formOwner };
+
 export function attachFormReset(field, dotnet, method) {
     const button = field.closest('button[role="switch"]');
     const input = field.parentElement?.querySelector('input[role="combobox"]');

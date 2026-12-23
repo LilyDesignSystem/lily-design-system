@@ -213,6 +213,25 @@ describe("WheelPicker", () => {
         );
     });
 
+    test("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const onChange = vi.fn();
+        const { container } = render(() => (
+            <form>
+                <Host
+                    name="month"
+                    onChange={onChange}
+                />
+            </form>
+        ));
+        fireEvent.keyDown(list(), { key: "Home" });
+        await act(async () => {
+            container.querySelector("form")!.reset();
+            fireEvent.keyDown(list(), { key: "ArrowDown" });
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        });
+        expect(selected()).toBe("March");
+    });
+
     test("form reset puts the picker back to its first value and reports it", async () => {
         const onChange = vi.fn();
         const { container } = render(() => (

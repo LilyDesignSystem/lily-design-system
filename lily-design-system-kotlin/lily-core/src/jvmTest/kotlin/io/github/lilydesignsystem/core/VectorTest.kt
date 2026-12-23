@@ -156,9 +156,11 @@ class VectorTest {
         }
         "nextWheelPrefix" -> {
             val p = args[0].jsonObject
-            nextWheelPrefix(WheelTypeahead(str(p["prefix"]!!), p["at"]!!.jsonPrimitive.content.toLong()), str(args[1]),
-                args[2].jsonPrimitive.content.toLong(), args[3].jsonPrimitive.content.toLong())
-                .let { json("prefix" to it.prefix, "at" to it.at) }
+            val previous = WheelTypeahead(str(p["prefix"]!!), p["at"]!!.jsonPrimitive.content.toLong())
+            val now = args[2].jsonPrimitive.content.toLong()
+            val next = if (args.size == 3) nextWheelPrefix(previous, str(args[1]), now)
+                else nextWheelPrefix(previous, str(args[1]), now, args[3].jsonPrimitive.content.toLong())
+            json("prefix" to next.prefix, "at" to next.at)
         }
         "wheelTypeaheadIndex" -> wheelTypeaheadIndex(
             wheelOptions(args[0]), whole(args[1]) { WheelPickerException("current", "not whole") }, str(args[2]))

@@ -8,6 +8,30 @@ describe("WheelPicker", function () {
         await browser.url("file://" + path.resolve(__dirname, "wheel-picker.html"));
     });
 
+    it("uses the live owner and lets a new selection win after reset", async function () {
+        const values = await browser.execute(async () => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "owner";
+            const input = document.querySelector("input");
+            input.setAttribute("form", form.id);
+            const list = document.querySelector(".wheel-picker-list");
+            const key = (key, init = {}) =>
+                list.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
+            key("Home");
+            form.reset();
+            key("ArrowDown");
+            const moved = input.value;
+            key("End", { isComposing: true });
+            const composed = input.value;
+            form.reset();
+            form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 10));
+            return [moved, composed, input.value];
+        });
+        expect(values).toEqual(["3", "3", "2"]);
+    });
+
     it("should render a div with the base class as its first class and a vertical listbox inside", async function () {
         const root = await $("div.wheel-picker");
         await expect(root).toExist();

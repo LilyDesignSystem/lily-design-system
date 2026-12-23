@@ -26,6 +26,27 @@ public class WheelPickerTests : TestContext
     private static string? Selected(IRenderedComponent<WheelPicker> c) =>
         c.FindAll("[role=option]").FirstOrDefault(o => o.GetAttribute("aria-selected") == "true")?.TextContent;
 
+    [Theory]
+    [InlineData("reset")]
+    [InlineData("move")]
+    [InlineData("click")]
+    [InlineData("scroll")]
+    public async Task TypeaheadRestartsAfterSelectionOrResetEvenWhenTheValueIsUnchanged(string action)
+    {
+        var c = Render();
+        void Key(string key) => c.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = key });
+        Key("z");
+        switch (action)
+        {
+            case "reset": await c.InvokeAsync(() => c.Instance.OnWheelReset()); break;
+            case "move": Key("ArrowUp"); break;
+            case "click": c.Find("[data-value='2']").Click(); break;
+            case "scroll": await c.InvokeAsync(() => c.Instance.OnWheelChoose(1)); break;
+        }
+        Key("m");
+        Assert.Equal("March", Selected(c));
+    }
+
     [Fact]
     public void Renders_div_with_base_class_first_then_consumer_class_and_a_vertical_listbox()
     {
@@ -363,6 +384,17 @@ public class WheelPickerTests : TestContext
 
         // Dispose before render covers _self?.Dispose() null branch
         await new WheelPicker().DisposeAsync();
+    }
+
+    [Theory]
+    [InlineData(500, 499, "j")]
+    [InlineData(500, 1200, "mj")]
+    [InlineData(500, 1201, "j")]
+    [InlineData(long.MinValue, long.MaxValue, "j")]
+    [InlineData(long.MaxValue, long.MinValue, "j")]
+    public void TypeaheadContinuesOnlyWithinTheForwardWindow(long start, long end, string expected)
+    {
+        Assert.Equal((expected, end), WheelPickerKeys.NextPrefix(("m", start), "j", end));
     }
 
     [Fact]
