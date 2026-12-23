@@ -22,8 +22,10 @@ public class RecordListTests
     {
         var list = new AllergyRecordList
         {
-            Status = RecordListStatus.NoneKnown, StatusLabel = "No known allergies",
-            Label = " No\u3000known allergies ", ConflictLabel = "確認",
+            Status = RecordListStatus.NoneKnown,
+            StatusLabel = "No known allergies",
+            Label = " No\u3000known allergies ",
+            ConflictLabel = "確認",
         };
         list.Items.Add(Allergy("Egg"));
         Assert.Equal("確認", Spoken(list));

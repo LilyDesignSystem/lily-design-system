@@ -11,7 +11,10 @@ public class InternationalPatientSummaryTests
         var text = new Label { Text = "Details", StyleClass = ["custom"] };
         var section = new InternationalPatientSummarySection
         {
-            Section = "allergies", Heading = "Allergies", NarrativeLabel = "More", Narrative = text
+            Section = "allergies",
+            Heading = "Allergies",
+            NarrativeLabel = "More",
+            Narrative = text
         };
         var disclosure = section.Children.OfType<Disclosure>().Single();
         disclosure.IsOpen = true;
@@ -84,7 +87,8 @@ public class InternationalPatientSummaryTests
     {
         var summary = new InternationalPatientSummary
         {
-            Label = "Summary", OmittedLabel = "Missing",
+            Label = "Summary",
+            OmittedLabel = "Missing",
             RequiredHeadings = new Dictionary<string, string>(Required) { ["allergies"] = "\u3000" },
         };
         summary.Sections.Add(new InternationalPatientSummarySection { Section = "allergies", Heading = "Allergies" });
