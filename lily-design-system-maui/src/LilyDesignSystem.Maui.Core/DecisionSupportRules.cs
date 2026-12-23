@@ -24,12 +24,13 @@ public static class DecisionSupportRules
 
     /// <summary>Which card this is: the app's id (the CDS Hooks uuid with the patient's id), else what it says.</summary>
     public static string Identity(string? cardId, string summary, DecisionSupportIndicator indicator, string sourceLabel) =>
-        cardId ?? string.Join("|", summary, indicator, sourceLabel);
+        !string.IsNullOrWhiteSpace(cardId) ? $"id:{cardId}"
+        : $"text:{summary.Length}:{summary}:{indicator}:{sourceLabel}";
 
     /// <summary>Whether a dismissal goes ahead: the chosen reason must be one this card offers.</summary>
     public static DismissOutcome Dismiss(IReadOnlyCollection<string> offered, string? chosen) =>
         offered.Count == 0 ? new(true, null)
-        : chosen is null || !offered.Contains(chosen) ? new(false, null)
+        : string.IsNullOrWhiteSpace(chosen) || !offered.Contains(chosen) ? new(false, null)
         : new(true, chosen);
 
     /// <summary>The card's development warnings, in English for the developer.</summary>

@@ -7,6 +7,15 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class AllergyTest {
+    @Test fun dismissRequiresAnExactNonblankCodeAndBlankIdsFallBackToTheCard() {
+        for (blank in listOf("", "\t", "\u3000")) {
+            assertEquals(DismissOutcome.Refused, DecisionSupportRules.dismiss(listOf(blank), blank))
+            assertEquals(listOf("S", "info", "R"), DecisionSupportRules.identity(blank, "S", DecisionSupportIndicator.Info, "R"))
+        }
+        assertEquals(DismissOutcome.Refused, DecisionSupportRules.dismiss(listOf(" 0 "), "0"))
+        assertEquals(DismissOutcome.Dismissed(" 0 "), DecisionSupportRules.dismiss(listOf(" 0 "), " 0 "))
+    }
+
     @Test fun blankAllergyLabelsLeaveTheStatusAndSpokenOrderIntact() {
         assertEquals("不明", AllergyRules.listName("\t\u3000", "不明"))
         assertEquals("  記録  ", AllergyRules.listName("  記録  ", "不明"))

@@ -229,3 +229,109 @@ describe("DecisionSupportCard", () => {
         expect(dismissed).toEqual(["error"]);
     });
 });
+
+const cardReasons = [
+    { code: "error", display: "Recorded in error" },
+    { code: "0", display: "Other" },
+];
+async function renderCard(reasons = cardReasons) {
+    const dismissed: (string | undefined)[] = [];
+    const onDismiss = (reason?: string) => {
+        dismissed.push(reason);
+    };
+    const props = {
+        ...base,
+        label: "　",
+        cardId: "　",
+        dismissLabel: "Dismiss",
+        overrideReasons: reasons,
+        overrideReasonLabel: "Reason",
+    };
+    const fixture = mount(props);
+    const root = fixture.nativeElement as HTMLElement;
+    fixture.componentInstance.dismissed.subscribe(onDismiss);
+    const update = async (patch: Partial<typeof props>) => {
+        for (const [key, value] of Object.entries(patch)) fixture.componentRef.setInput(key, value);
+        fixture.detectChanges();
+    };
+    const select = () => root.querySelector("select")!;
+    const form = () => root.querySelector("form")!;
+    const submit = () =>
+        root.querySelector<HTMLButtonElement>(".decision-support-card-dismiss")!.click();
+    const settle = async (action: () => void) => {
+        action();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+    };
+    return { root, select, form, submit, dismissed, settle, update };
+}
+
+test("a reset invalidates the old reason before an immediate submit, but a cancelled reset keeps it", async () => {
+    const { select, form, submit, dismissed, settle } = await renderCard();
+    await userEvent.selectOptions(select(), "error");
+    form().addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    await settle(() => {
+        form().reset();
+        submit();
+    });
+    expect(dismissed).toEqual(["error"]);
+    await settle(() => {
+        form().reset();
+        submit();
+    });
+    expect(dismissed).toEqual(["error"]);
+    expect(select().value).toBe("");
+    expect(select().getAttribute("aria-invalid")).toBe("true");
+    expect(document.activeElement).toBe(select());
+    await settle(() => form().reset());
+    expect(select().hasAttribute("aria-invalid")).toBe(false);
+    await settle(() => {
+        form().reset();
+        select().value = "0";
+        select().dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await settle(submit);
+    expect(dismissed).toEqual(["error", "0"]);
+});
+
+test("blank codes cannot stand in for a choice and a blank label falls back to the summary", async () => {
+    const { root, select, submit, dismissed, settle } = await renderCard([
+        { code: "", display: "Empty" },
+        { code: "　", display: "Blank" },
+    ]);
+    await settle(submit);
+    expect(dismissed).toEqual([]);
+    expect(select().getAttribute("aria-invalid")).toBe("true");
+    expect([...select().options].map((option) => option.value)).toEqual([""]);
+    expect(root.querySelector('[role="group"]')?.getAttribute("aria-label")).toBe(base.summary);
+});
+
+test("a removed choice, hidden form or changed summary with a blank id cannot revive a reason", async () => {
+    const { select, update, submit, dismissed, settle } = await renderCard();
+    await userEvent.selectOptions(select(), "error");
+    await update({ overrideReasons: [cardReasons[1]] });
+    await update({ overrideReasons: cardReasons });
+    expect(select().value).toBe("");
+    await userEvent.selectOptions(select(), "error");
+    await update({ dismissLabel: "" });
+    await update({ dismissLabel: "Dismiss" });
+    expect(select().value).toBe("");
+    await userEvent.selectOptions(select(), "0");
+    await update({ summary: "Different card" });
+    expect(select().value).toBe("");
+    await settle(submit);
+    expect(dismissed).toEqual([]);
+});
+
+test("removing all reasons drops the validation error and allows dismissal without a code", async () => {
+    const { root, select, update, submit, dismissed, settle } = await renderCard();
+    await settle(submit);
+    expect(select().getAttribute("aria-invalid")).toBe("true");
+    await update({ overrideReasons: [] });
+    expect(root.querySelector("select")).toBeNull();
+    await settle(submit);
+    expect(dismissed).toEqual([undefined]);
+    await update({ overrideReasons: cardReasons });
+    expect(select().hasAttribute("aria-invalid")).toBe(false);
+    expect(select().value).toBe("");
+});

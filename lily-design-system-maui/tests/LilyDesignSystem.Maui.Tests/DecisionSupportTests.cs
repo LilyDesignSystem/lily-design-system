@@ -12,6 +12,42 @@ public class DecisionSupportTests
         where T : View => All(layout).OfType<T>().Single(v => v.StyleClass?.Contains(styleClass) == true);
 
     [Fact]
+    public void DismissRequiresAnExactNonblankCode()
+    {
+        foreach (var blank in new[] { "", "\t", "\u3000" })
+            Assert.False(DecisionSupportRules.Dismiss([blank], blank).Dismissed);
+        Assert.False(DecisionSupportRules.Dismiss([" 0 "], "0").Dismissed);
+        Assert.Equal(new DismissOutcome(true, " 0 "), DecisionSupportRules.Dismiss([" 0 "], " 0 "));
+    }
+
+    [Fact]
+    public void BlankCardIdsAndReopenedControlsNeverRestoreAStaleChoice()
+    {
+        var card = Card();
+        card.CardId = "\u3000";
+        card.Choose("aware");
+        card.Summary = "Other card";
+        Assert.Null(card.ChosenReason);
+        card.Choose("na");
+        card.DismissLabel = null;
+        card.DismissLabel = "Dismiss";
+        Assert.False(card.Dismiss().Dismissed);
+        card.OverrideReasons = [];
+        card.OverrideReasons = [new DecisionSupportOverrideReason("na", "Other")];
+        Assert.False(Part<Label>(card, "decision-support-card-reason-error").IsVisible);
+    }
+
+    [Fact]
+    public void CardIdentitySeparatesIdsAndDelimitedFields()
+    {
+        var level = DecisionSupportIndicator.Critical;
+        var first = DecisionSupportRules.Identity(null, "A|Critical|B", level, "C");
+        var second = DecisionSupportRules.Identity(null, "A", level, "B|Critical|C");
+        Assert.NotEqual(first, second);
+        Assert.NotEqual(first, DecisionSupportRules.Identity(first, "A", level, "C"));
+    }
+
+    [Fact]
     public void ReplacedButtonsCannotActOnANewCard()
     {
         var card = Card();

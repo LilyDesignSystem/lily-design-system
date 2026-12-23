@@ -45,6 +45,7 @@ function isComponentSource(name) {
             "dial-keys.ts",
             "file-tree-keys.ts",
             "body-map-selection.ts",
+            "decision-card.ts",
             "rating-scale.ts",
             "transfer-focus.ts",
             "option-highlight.ts",

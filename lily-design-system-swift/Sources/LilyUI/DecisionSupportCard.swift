@@ -145,6 +145,13 @@ public struct DecisionSupportCard<Detail: View>: View {
         }
         .onChange(of: overrideReasons.map(\.code)) { _, offered in
             if !offered.contains(chosen) { chosen = "" }
+            if offered.isEmpty { refused = false }
+        }
+        .onChange(of: dismissLabel == nil) { _, hidden in
+            if hidden {
+                chosen = ""
+                refused = false
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: DecisionSupportRules.name(label: label, summary: summary)))

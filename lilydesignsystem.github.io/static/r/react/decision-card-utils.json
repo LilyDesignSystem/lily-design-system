@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-card-utils",
+  "type": "registry:lib",
+  "title": "decision-card.ts",
+  "description": "Shared helper module decision-card.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/decision-card.ts",
+      "content": "/** A missing card ID falls back to the card's words. Keep the two kinds of\n * identity distinct even if an ID looks like a serialized list. */\nexport function cardIdentity(\n    id: string | null | undefined,\n    summary: string,\n    indicator: string,\n    source: string,\n) {\n    return JSON.stringify(id?.trim() ? [id] : [summary, indicator, source]);\n}\n\nexport function cardName(label: string | null | undefined, summary: string) {\n    return label?.trim() ? label : summary;\n}\n\n/** The empty value is the placeholder. Keep the original reason list to\n * decide whether a choice is required, even if every code is blank. */\nexport function reasonChoices<T extends { code: string }>(reasons: readonly T[]) {\n    return reasons.filter((reason) => typeof reason?.code === \"string\" && reason.code.trim());\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/decision-card.ts"
+    }
+  ]
+}

@@ -638,7 +638,7 @@ observation-view	automated evidence complete	no	no	no	yes	1	8	yes	-
 allergy-record-list	ARIA evidence incomplete	no	no	no	yes	1	5	yes	-
 allergy-record-list-item	automated evidence complete	no	no	no	no	1	0	yes	-
 medication-view	ARIA evidence incomplete	no	no	no	yes	1	0	yes	-
-decision-support-card	key evidence incomplete	no	yes	no	yes	7	8	no	-
+decision-support-card	automated evidence complete	no	yes	no	yes	8	8	no	-
 early-warning-score-view	ARIA evidence incomplete	no	no	no	yes	1	0	yes	-
 age-view	automated evidence complete	no	no	no	yes	1	8	yes	-
 numeric-rating-scale-picker	automated evidence complete	no	yes	yes	no	8	8	no	-

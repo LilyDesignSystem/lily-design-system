@@ -6,6 +6,12 @@ A Blazor component that renders `<div>`.
 
 See `components/decision-support-card/index.md` for the canonical documentation, and [spec/healthcare-ui](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/healthcare-ui/index.md) for the rules.
 
+## Override reasons
+
+Give each card a stable, nonblank `CardId` when two cards can share the same wording. Without an ID, changing the summary, indicator or source label clears the choice.
+
+Use unique, nonblank codes. An empty list allows dismissal without a reason. A list containing only blank codes still requires a choice, so dismissal stays blocked. Resetting the form or hiding its dismiss control clears the choice and error. Cancelling a reset preserves the choice.
+
 ## Props
 
 - `Summary`: string (required) — the one-sentence summary (CDS Hooks: under 140 characters); names the card

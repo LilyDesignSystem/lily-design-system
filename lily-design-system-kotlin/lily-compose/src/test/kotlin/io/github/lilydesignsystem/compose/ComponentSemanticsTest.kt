@@ -510,6 +510,29 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("  理由  ").assert(hasError("  理由  "))
     }
 
+    @Test fun reopeningTheReasonPickerRequiresANewChoice() {
+        var show by mutableStateOf(true)
+        val dismissed = mutableListOf<String?>()
+        rule.setContent {
+            DecisionSupportCard(
+                summary = "Summary", indicator = io.github.lilydesignsystem.core.DecisionSupportIndicator.Info,
+                indicatorLabel = "Info", sourceLabel = "Source", dismissLabel = if (show) "Close" else null,
+                overrideReasons = listOf(OverrideReason("0", "Other")), overrideReasonLabel = "Reason",
+                overrideReasonError = "Choose", onDismiss = { dismissed += it },
+            )
+        }
+        rule.onNodeWithText("Other").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        rule.runOnIdle { show = false }
+        rule.onNodeWithText("Close").assertDoesNotExist()
+        rule.runOnIdle { show = true }
+        rule.onNodeWithText("Close").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        assertTrue(dismissed.isEmpty())
+        rule.onNodeWithContentDescription("Reason").assert(hasError("Choose"))
+        rule.onNodeWithText("Other").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        rule.onNodeWithText("Close").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        assertEquals(listOf<String?>("0"), dismissed)
+    }
+
     @Test fun decisionSupportCardRefusesADismissalWithoutAReason() {
         val dismissed = mutableListOf<String?>()
         val suggested = mutableListOf<String>()

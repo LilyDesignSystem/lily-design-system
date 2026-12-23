@@ -1,5 +1,7 @@
 // DecisionSupportCard: a clinical decision support card in the CDS Hooks shape (spec/healthcare-ui item 4). Not a live
 // region: whether a critical card interrupts is the consumer's choice. Props and rules: DecisionSupportCard.md.
+import { cardName, cardIdentity, reasonChoices } from "./decision-card";
+import { useFormReset } from "./form-reset";
 import React, { useRef, useState } from "react";
 
 export interface DecisionSupportSuggestion {
@@ -62,10 +64,15 @@ export default function DecisionSupportCard({
 
     // A chosen reason belongs to one card, and to the reasons it offers: both are checked while rendering, so a stale one is
     // never shown, and again when submitted.
-    const identity = cardId ?? JSON.stringify([summary, indicator, sourceLabel]);
+    const identity = cardIdentity(cardId, summary, indicator, sourceLabel);
     const [shown, setShown] = useState(identity);
-    const offered = overrideReasons.some((option) => option.code === reason);
-    if (shown !== identity) {
+    const takeReset = useFormReset(select, () => {
+        setReason("");
+        setInvalid(false);
+    });
+    const choices = reasonChoices(overrideReasons);
+    const offered = choices.some((option) => option.code === reason);
+    if (shown !== identity || ((!dismissLabel || !overrideReasons.length) && (reason || invalid))) {
         setShown(identity);
         setReason("");
         setInvalid(false);
@@ -73,7 +80,9 @@ export default function DecisionSupportCard({
 
     function dismiss(event: React.FormEvent) {
         event.preventDefault();
-        if (overrideReasons.length > 0 && !offered) {
+        const reset = takeReset();
+        if (reset) setReason("");
+        if (overrideReasons.length > 0 && (reset || !offered || select.current?.value !== reason)) {
             setInvalid(true);
             select.current?.focus();
             return;
@@ -86,7 +95,7 @@ export default function DecisionSupportCard({
         <div
             className={`decision-support-card ${className}`}
             role="group"
-            aria-label={label ?? summary}
+            aria-label={cardName(label, summary)}
             data-indicator={indicator}
             {...restProps}
         >
@@ -138,12 +147,13 @@ export default function DecisionSupportCard({
                                 aria-invalid={invalid ? "true" : undefined}
                                 value={reason}
                                 onChange={(event) => {
+                                    takeReset();
                                     setReason(event.target.value);
                                     setInvalid(false);
                                 }}
                             >
                                 <option value="">{overrideReasonPlaceholder}</option>
-                                {overrideReasons.map((option) => (
+                                {choices.map((option) => (
                                     <option
                                         key={option.code}
                                         value={option.code}

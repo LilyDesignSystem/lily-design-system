@@ -3350,11 +3350,29 @@
       ]
     },
     {
+      "name": "decision-card-utils",
+      "type": "registry:lib",
+      "title": "decision-card.ts",
+      "description": "Shared helper module decision-card.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/decision-card.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/decision-card.ts"
+        }
+      ]
+    },
+    {
       "name": "decision-support-card",
       "type": "registry:component",
       "title": "DecisionSupportCard",
       "description": "A clinical decision support card with a summary, urgency indicator, source, suggestions and override reasons.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/decision-card-utils",
+        "@lily/form-reset-utils"
+      ],
       "categories": [
         "content"
       ],

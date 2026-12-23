@@ -4,6 +4,12 @@
 
 - Element: `<lily-decision-support-card>`
 
+## Override reasons
+
+Give each card a stable, nonblank `card-id` when two cards can share the same wording. Without an ID, changing the summary, indicator or source label clears the choice.
+
+Use unique, nonblank codes. An empty list allows dismissal without a reason. A list containing only blank codes still requires a choice, so dismissal stays blocked. Resetting the form or hiding its dismiss control clears the choice and error. Cancelling a reset preserves the choice.
+
 ## Usage
 
 From the Storybook story, `components/decision-support-card.stories.ts`.

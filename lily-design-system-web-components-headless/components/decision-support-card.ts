@@ -10,6 +10,8 @@
 // Events: "suggestion" (detail { id }) and "dismiss" (detail { reason }), both bubbling. When reasons are offered, a
 //   dismissal without one is refused: the select is marked aria-invalid and focused, and no event fires.
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { cardName, cardIdentity, reasonChoices } from "../lib/decision-card.js";
+import { afterFormReset } from "../lib/after-form-reset.js";
 import { LiveElement } from "../lib/live-element.js";
 
 const HANDLED = new Set([
@@ -51,6 +53,18 @@ function el<K extends keyof HTMLElementTagNameMap>(
 
 export class DecisionSupportCard extends LiveElement {
     #identity = "";
+    #stopReset?: () => void;
+    #currentIdentity() {
+        return cardIdentity(
+            this.getAttribute("card-id"),
+            this.text("summary"),
+            this.text("indicator") || "info",
+            this.text("source-label"),
+        );
+    }
+    #reasons() {
+        return parseList<{ code: string; display: string }>(this.getAttribute("override-reasons"));
+    }
 
     static get observedAttributes(): string[] {
         return [...HANDLED, "class"];
@@ -59,9 +73,8 @@ export class DecisionSupportCard extends LiveElement {
     protected update(): void {
         const attr = (name: string) => this.text(name);
         const existing = this.querySelector<HTMLDivElement>(":scope > div.decision-support-card");
-        const identity =
-            this.getAttribute("card-id") ??
-            JSON.stringify([attr("summary"), attr("indicator"), attr("source-label")]);
+        this.#stopReset?.();
+        const identity = this.#currentIdentity();
         const chosen =
             identity === this.#identity
                 ? (existing?.querySelector<HTMLSelectElement>(
@@ -84,7 +97,7 @@ export class DecisionSupportCard extends LiveElement {
         div.replaceChildren();
         div.className = rootClassName(this, "decision-support-card");
         div.setAttribute("role", "group");
-        div.setAttribute("aria-label", this.getAttribute("label") ?? attr("summary"));
+        div.setAttribute("aria-label", cardName(this.getAttribute("label"), attr("summary")));
         div.setAttribute("data-indicator", attr("indicator") || "info");
         if (!existing) passThroughAttributes(this, div, HANDLED);
 
@@ -120,14 +133,15 @@ export class DecisionSupportCard extends LiveElement {
                 const button = el("button", "decision-support-card-suggestion", suggestion.label);
                 button.type = "button";
                 if (suggestion.isRecommended) button.setAttribute("data-recommended", "true");
-                button.addEventListener("click", () =>
+                button.addEventListener("click", () => {
+                    if (!this.contains(button) || this.#currentIdentity() !== identity) return;
                     this.dispatchEvent(
                         new CustomEvent("suggestion", {
                             bubbles: true,
                             detail: { id: suggestion.id },
                         }),
-                    ),
-                );
+                    );
+                });
                 box.append(button);
             }
             div.append(box);
@@ -149,9 +163,8 @@ export class DecisionSupportCard extends LiveElement {
         if (attr("dismiss-label")) {
             const form = el("form", "decision-support-card-override");
             form.noValidate = true;
-            const reasons = parseList<{ code: string; display: string }>(
-                this.getAttribute("override-reasons"),
-            );
+            const reasons = this.#reasons();
+            const choices = reasonChoices(reasons);
             let select: HTMLSelectElement | null = null;
             if (reasons.length > 0) {
                 const label = el(
@@ -162,19 +175,38 @@ export class DecisionSupportCard extends LiveElement {
                 select = el("select", "decision-support-card-override-reason");
                 select.required = true;
                 select.append(new Option(attr("override-reason-placeholder"), ""));
-                for (const reason of reasons)
+                for (const reason of choices)
                     select.append(new Option(reason.display, reason.code));
-                if (reasons.some((reason) => reason.code === chosen)) select.value = chosen;
-                select.addEventListener("change", () => select?.removeAttribute("aria-invalid"));
+                if (choices.some((reason) => reason.code === chosen)) select.value = chosen;
+                select.addEventListener("change", () => {
+                    stop.takeReset();
+                    select?.removeAttribute("aria-invalid");
+                });
                 label.append(" ", select);
                 form.append(label);
             }
             const button = el("button", "decision-support-card-dismiss", attr("dismiss-label"));
             button.type = "submit";
             form.append(button);
+            const stop = afterFormReset(form, () => select?.removeAttribute("aria-invalid"));
+            this.#stopReset = stop;
             form.addEventListener("submit", (event) => {
                 event.preventDefault();
-                if (select && !select.value) {
+                // Attributes can change before LiveElement's next microtask.
+                if (
+                    !this.contains(form) ||
+                    this.#currentIdentity() !== identity ||
+                    !attr("dismiss-label")
+                )
+                    return;
+                stop.takeReset();
+                const current = this.#reasons();
+                if (current.length && !select) return;
+                if (
+                    select &&
+                    (!choices.some((r) => r.code === select.value) ||
+                        !reasonChoices(current).some((r) => r.code === select.value))
+                ) {
                     select.setAttribute("aria-invalid", "true");
                     select.focus();
                     return;

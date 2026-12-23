@@ -6,6 +6,8 @@ A Nunjucks macro, `decisionSupportCard`, that renders `<div>`: `{% from "compone
 
 See `components/decision-support-card/index.md` for the canonical documentation, and [spec/healthcare-ui](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/healthcare-ui/index.md) for the rules.
 
+Provide a nonblank code for each reason. If you supply only blank codes, the required select prevents submission. Omit the reasons to allow dismissal without a choice.
+
 ## Props
 
 - `summary`: string (required) — the one-sentence summary (CDS Hooks: under 140 characters); names the card

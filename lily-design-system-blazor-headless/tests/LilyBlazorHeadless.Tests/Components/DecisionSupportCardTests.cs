@@ -17,6 +17,52 @@ public class DecisionSupportCardTests : TestContext
         });
     }
 
+    [Fact]
+    public void BlankCodesDoNotPermitDismissalOrReplaceTheSummary()
+    {
+        var sent = new List<string?>();
+        var cut = Render(p => p.Add(x => x.Label, "　").Add(x => x.DismissLabel, "Dismiss")
+            .Add(x => x.OverrideReasons, new[] { new DecisionSupportOverrideReason("", "Empty"), new DecisionSupportOverrideReason("　", "Blank") })
+            .Add(x => x.OnDismiss, (string? reason) => sent.Add(reason)));
+        cut.Find("form").Submit();
+        Assert.Empty(sent);
+        Assert.Single(cut.FindAll("option"));
+        Assert.Equal("Penicillin allergy recorded", cut.Find("[role=group]").GetAttribute("aria-label"));
+        Assert.Equal("true", cut.Find("select").GetAttribute("aria-invalid"));
+    }
+
+    [Fact]
+    public void BlankIdsAndReopeningTheFormDoNotRestoreAChoice()
+    {
+        var (cut, sent) = Chosen("　");
+        cut.SetParametersAndRender(p => p.Add(x => x.Summary, "New card"));
+        cut.Find("form").Submit();
+        Assert.Empty(sent);
+        cut.Find("select").Change("error");
+        cut.SetParametersAndRender(p => p.Add(x => x.DismissLabel, ""));
+        cut.SetParametersAndRender(p => p.Add(x => x.DismissLabel, "Dismiss"));
+        cut.Find("form").Submit();
+        Assert.Empty(sent);
+    }
+
+    [Fact]
+    public async Task AcceptedResetClearsTheChoiceAndAnyEarlierError()
+    {
+        var module = JSInterop.SetupModule(DecisionSupportCard.FormResetModulePath);
+        var handle = module.SetupModule("attachDecisionReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+        var (cut, sent) = Chosen("card");
+        await cut.InvokeAsync(cut.Instance.OnFormReset);
+        cut.Find("form").Submit();
+        Assert.Empty(sent);
+        Assert.Equal("true", cut.Find("select").GetAttribute("aria-invalid"));
+        await cut.InvokeAsync(cut.Instance.OnFormReset);
+        Assert.False(cut.Find("select").HasAttribute("aria-invalid"));
+        cut.Find("select").Change("aware");
+        cut.Find("form").Submit();
+        Assert.Equal(["aware"], sent);
+    }
+
     // HC-C7
     [Fact]
     public void Is_a_group_named_by_its_summary_not_a_live_region()

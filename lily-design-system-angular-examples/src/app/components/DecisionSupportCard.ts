@@ -1,7 +1,10 @@
+import { cardName, cardIdentity, reasonChoices } from "./decision-card";
+import { restoreOnOwnFormReset } from "./form-reset";
 import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    effect,
     ElementRef,
     input,
     linkedSignal,
@@ -23,7 +26,7 @@ export interface DecisionSupportSuggestion {
 @Component({
     selector: "lily-decision-support-card",
     standalone: true,
-    template: `<div class="decision-support-card {{ className() }}" role="group" [attr.aria-label]="label() || summary() || null" [attr.data-indicator]="indicator()"><p class="decision-support-card-header"><span class="decision-support-card-indicator">{{ indicatorLabel() }}</span> <span class="decision-support-card-summary">{{ summary() }}</span></p><div class="decision-support-card-detail"><ng-content /></div><p class="decision-support-card-source">@if (sourceHref()) {<a [attr.href]="sourceHref()">{{ sourceLabel() }}</a>} @else {{{ sourceLabel() }}}</p>@if (suggestions().length) {<div class="decision-support-card-suggestions">@for (s of suggestions(); track s.id) {<button type="button" class="decision-support-card-suggestion" [attr.data-recommended]="s.isRecommended ? 'true' : null" (click)="suggestion.emit(s.id)">{{ s.label }}</button>}</div>}@if (links().length) {<ul class="decision-support-card-links">@for (link of links(); track link.href) {<li><a [attr.href]="link.href">{{ link.label }}</a></li>}</ul>}@if (dismissLabel()) {<form class="decision-support-card-override" novalidate (submit)="dismiss($event)">@if (overrideReasons().length) {<label class="decision-support-card-override-label">{{ overrideReasonLabel() }} <select #reasonSelect class="decision-support-card-override-reason" required [attr.aria-invalid]="invalid() ? 'true' : null" (change)="choose($any($event.target).value)"><option value="" [selected]="!chosen()">{{ overrideReasonPlaceholder() }}</option>@for (r of overrideReasons(); track r.code) {<option [value]="r.code" [selected]="r.code === chosen()">{{ r.display }}</option>}</select></label>}<button type="submit" class="decision-support-card-dismiss">{{ dismissLabel() }}</button></form>}</div>`,
+    template: `<div class="decision-support-card {{ className() }}" role="group" [attr.aria-label]="name() || null" [attr.data-indicator]="indicator()"><p class="decision-support-card-header"><span class="decision-support-card-indicator">{{ indicatorLabel() }}</span> <span class="decision-support-card-summary">{{ summary() }}</span></p><div class="decision-support-card-detail"><ng-content /></div><p class="decision-support-card-source">@if (sourceHref()) {<a [attr.href]="sourceHref()">{{ sourceLabel() }}</a>} @else {{{ sourceLabel() }}}</p>@if (suggestions().length) {<div class="decision-support-card-suggestions">@for (s of suggestions(); track s.id) {<button type="button" class="decision-support-card-suggestion" [attr.data-recommended]="s.isRecommended ? 'true' : null" (click)="suggestion.emit(s.id)">{{ s.label }}</button>}</div>}@if (links().length) {<ul class="decision-support-card-links">@for (link of links(); track link.href) {<li><a [attr.href]="link.href">{{ link.label }}</a></li>}</ul>}@if (dismissLabel()) {<form class="decision-support-card-override" novalidate (submit)="dismiss($event)">@if (overrideReasons().length) {<label class="decision-support-card-override-label">{{ overrideReasonLabel() }} <select #reasonSelect class="decision-support-card-override-reason" required [attr.aria-invalid]="invalid() ? 'true' : null" (change)="choose($any($event.target).value)"><option value="" [selected]="!chosen()">{{ overrideReasonPlaceholder() }}</option>@for (r of choices(); track r.code) {<option [value]="r.code" [selected]="r.code === chosen()">{{ r.display }}</option>}</select></label>}<button type="submit" class="decision-support-card-dismiss">{{ dismissLabel() }}</button></form>}</div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DecisionSupportCard {
@@ -51,32 +54,58 @@ export class DecisionSupportCard {
     /** Emitted with the chosen reason's code (or undefined when no reasons are offered). */
     readonly dismissed = output<string | undefined>();
 
-    protected readonly invalid = linkedSignal<string, boolean>({
-        source: () => this.identity(),
-        computation: () => false,
-    });
-    // A chosen reason belongs to one card, and to the reasons it offers.
-    private readonly identity = computed(
-        () =>
-            this.cardId() || JSON.stringify([this.summary(), this.indicator(), this.sourceLabel()]),
+    protected readonly name = computed(() => cardName(this.label(), this.summary()));
+    protected readonly choices = computed(() => reasonChoices(this.overrideReasons()));
+    private readonly identity = computed(() =>
+        this.dismissLabel() && this.overrideReasons().length
+            ? cardIdentity(this.cardId(), this.summary(), this.indicator(), this.sourceLabel())
+            : null,
     );
-    private readonly reason = linkedSignal<string, string>({
-        source: this.identity,
-        computation: () => "",
+    protected readonly invalid = linkedSignal({ source: this.identity, computation: () => false });
+    // Once a choice is removed, adding the same code later cannot revive it.
+    protected readonly chosen = linkedSignal<{ identity: string | null; codes: string[] }, string>({
+        source: () => ({
+            identity: this.identity(),
+            codes: this.choices().map((option) => option.code),
+        }),
+        computation: ({ identity, codes }, previous) =>
+            identity && previous?.source.identity === identity && codes.includes(previous.value)
+                ? previous.value
+                : "",
     });
-    protected readonly chosen = computed(() =>
-        this.overrideReasons().some((option) => option.code === this.reason()) ? this.reason() : "",
-    );
     private readonly reasonSelect = viewChild<ElementRef<HTMLSelectElement>>("reasonSelect");
+    private readonly takeReset = restoreOnOwnFormReset(
+        () => this.reasonSelect()?.nativeElement.form ?? null,
+        () => {
+            this.chosen.set("");
+            this.invalid.set(false);
+        },
+    );
+
+    constructor() {
+        // Linked signals are lazy. When the picker is absent its bindings
+        // cannot observe that the previous selection has expired.
+        effect(() => {
+            if (!this.dismissLabel() || !this.overrideReasons().length) {
+                this.chosen.set("");
+                this.invalid.set(false);
+            }
+        });
+    }
 
     protected choose(value: string): void {
-        this.reason.set(value);
+        this.takeReset();
+        this.chosen.set(this.choices().some((r) => r.code === value) ? value : "");
         this.invalid.set(false);
     }
 
     protected dismiss(event: Event): void {
         event.preventDefault();
-        if (this.overrideReasons().length > 0 && !this.chosen()) {
+        if (this.takeReset()) this.chosen.set("");
+        if (
+            this.overrideReasons().length > 0 &&
+            (!this.chosen() || this.reasonSelect()?.nativeElement.value !== this.chosen())
+        ) {
             this.invalid.set(true);
             this.reasonSelect()?.nativeElement.focus();
             return;

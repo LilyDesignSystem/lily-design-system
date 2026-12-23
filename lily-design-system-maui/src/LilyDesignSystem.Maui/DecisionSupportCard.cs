@@ -185,14 +185,14 @@ public class DecisionSupportCard : VerticalStackLayout
     {
         // A chosen reason belongs to one card, and to the reasons it offers.
         var now = DecisionSupportRules.Identity(CardId, Summary, Indicator, SourceLabel);
-        if (now != identity)
+        if (now != identity || string.IsNullOrEmpty(DismissLabel) || OverrideReasons is not { Count: > 0 })
         {
             identity = now;
             ChosenReason = null;
             refused = false;
         }
         var reasons = OverrideReasons ?? [];
-        if (ChosenReason is not null && reasons.All(r => r.Code != ChosenReason)) ChosenReason = null;
+        if (string.IsNullOrWhiteSpace(ChosenReason) || reasons.All(r => r.Code != ChosenReason)) ChosenReason = null;
 
         indicator.Text = IndicatorLabel;
         summary.Text = Summary;

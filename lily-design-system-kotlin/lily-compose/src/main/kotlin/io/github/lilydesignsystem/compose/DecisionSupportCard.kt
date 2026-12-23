@@ -89,8 +89,9 @@ public fun DecisionSupportCard(
     val styles = LocalLilyTextStyles.current
     // A chosen reason belongs to one card, and to the reasons it offers.
     val identity = DecisionSupportRules.identity(cardId, summary, indicator, sourceLabel)
-    var chosen by remember(identity) { mutableStateOf<String?>(null) }
-    var refused by remember(identity) { mutableStateOf(false) }
+    val hasPicker = dismissLabel != null && overrideReasons.isNotEmpty()
+    var chosen by remember(identity, hasPicker) { mutableStateOf<String?>(null) }
+    var refused by remember(identity, hasPicker) { mutableStateOf(false) }
     if (chosen != null && overrideReasons.none { it.code == chosen }) chosen = null
     val reasonsFocus = remember { FocusRequester() }
     Column(

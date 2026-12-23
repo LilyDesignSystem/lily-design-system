@@ -17,7 +17,7 @@ for (const k of ["window", "document", "HTMLElement", "Node", "MutationObserver"
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
 const { attach } = await import("../../src/LilyBlazorHeadless/Components/Field.razor.js");
-const { attachFormReset, attachRatingReset, attachRegionReset } =
+const { attachFormReset, attachRatingReset, attachRegionReset, attachDecisionReset } =
     await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
 
 test("Field puts its ids first on the control, keeps the consumer's, and takes back only its own", () => {
@@ -203,6 +203,58 @@ test("a map resets all other regions before the newer change reaches Blazor", as
         assert.deepEqual(calls, ["reset", "change", "reset", "change", "reset"]);
     } finally {
         document.removeEventListener("change", onChange);
+        handle.dispose();
+    }
+});
+
+test("only the current override form can reset a decision, before delegated submit", async () => {
+    document.body.innerHTML =
+        '<div><form></form><form class="decision-support-card-override"><select class="decision-support-card-override-reason"><option></option><option value="0">Other</option></select></form></div>';
+    const root = document.querySelector("div");
+    const [other, form] = document.forms;
+    const select = form.querySelector("select");
+    const calls = [];
+    const handle = attachDecisionReset(
+        root,
+        {
+            invokeMethodAsync(method) {
+                calls.push(method);
+            },
+        },
+        "reset",
+    );
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const submit = () => calls.push("submit");
+    document.addEventListener("submit", submit);
+    try {
+        other.reset();
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await wait();
+        assert.deepEqual(calls, []);
+        form.reset();
+        select.value = "0";
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        await wait();
+        assert.deepEqual(calls, []);
+        form.reset();
+        form.dispatchEvent(new Event("submit", { bubbles: true }));
+        await wait();
+        assert.deepEqual(calls, ["reset", "submit"]);
+        form.reset();
+        const fresh = form.cloneNode(true);
+        form.replaceWith(fresh);
+        await wait();
+        assert.deepEqual(calls, ["reset", "submit"]);
+        fresh.reset();
+        await wait();
+        assert.deepEqual(calls, ["reset", "submit", "reset"]);
+        fresh.reset();
+        handle.dispose();
+        await wait();
+        assert.deepEqual(calls, ["reset", "submit", "reset"]);
+    } finally {
+        document.removeEventListener("submit", submit);
         handle.dispose();
     }
 });

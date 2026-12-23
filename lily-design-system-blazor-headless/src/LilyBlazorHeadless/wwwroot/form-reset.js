@@ -155,3 +155,28 @@ export function attachRegionReset(group, dotnet, method, initial) {
         },
     };
 }
+
+// The override form is replaced on a card change. Resolve it at both ends
+// of a reset so a pending callback cannot clear another card's choice.
+export function attachDecisionReset(root, dotnet, method) {
+    const owner = () => root.querySelector(":scope > form.decision-support-card-override");
+    const restore = () => dotnet.invokeMethodAsync(method);
+    const stop = listenForReset(root, owner, restore);
+    const choose = (event) => {
+        if (event.target.form === owner() && event.target.matches("select.decision-support-card-override-reason"))
+            stop.takeReset();
+    };
+    // Blazor delegates submit to the document. Send the reset first.
+    const submit = (event) => {
+        if (event.target === owner() && stop.takeReset()) restore();
+    };
+    root.addEventListener("change", choose);
+    root.addEventListener("submit", submit);
+    return {
+        dispose() {
+            stop();
+            root.removeEventListener("change", choose);
+            root.removeEventListener("submit", submit);
+        },
+    };
+}

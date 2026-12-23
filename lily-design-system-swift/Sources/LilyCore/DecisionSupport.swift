@@ -22,14 +22,15 @@ public enum DecisionSupportRules {
 
     /// Which card this is: the app's id (the CDS Hooks uuid with the patient's id), else what it says.
     public static func identity(cardId: String?, summary: String, indicator: DecisionSupportIndicator, sourceLabel: String) -> [String] {
-        cardId.map { [$0] } ?? [summary, indicator.rawValue, sourceLabel]
+        if let cardId, !cardId.allSatisfy(\.isWhitespace) { return [cardId] }
+        return [summary, indicator.rawValue, sourceLabel]
     }
 
     /// Whether a dismissal goes ahead: the chosen reason must be one this card offers.
     public static func dismiss(offered: [String], chosen: String?) -> DismissOutcome {
         if offered.isEmpty { return .dismissed(reason: nil) }
         // A reason chosen on another card, or no longer offered, is no reason for this one.
-        guard let chosen, offered.contains(chosen) else { return .refused }
+        guard let chosen, !chosen.allSatisfy(\.isWhitespace), offered.contains(chosen) else { return .refused }
         return .dismissed(reason: chosen)
     }
 

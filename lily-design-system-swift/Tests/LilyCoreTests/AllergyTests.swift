@@ -199,3 +199,13 @@ import Testing
     #expect(AllergyRules.itemWarnings(codes: codes, words: words).count == 4)
     #expect(AllergyRules.spoken(words) == "母\n  卵  \n昨日")
 }
+
+@Test func dismissRequiresAnExactNonblankCodeAndBlankIdsFallBackToTheCard() {
+    for blank in ["", "\t", "\u{3000}"] {
+        #expect(DecisionSupportRules.dismiss(offered: [blank], chosen: blank) == .refused)
+        #expect(DecisionSupportRules.identity(cardId: blank, summary: "A", indicator: .info, sourceLabel: "S")
+            != DecisionSupportRules.identity(cardId: blank, summary: "B", indicator: .info, sourceLabel: "S"))
+    }
+    #expect(DecisionSupportRules.dismiss(offered: [" 0 "], chosen: "0") == .refused)
+    #expect(DecisionSupportRules.dismiss(offered: [" 0 "], chosen: " 0 ") == .dismissed(reason: " 0 "))
+}

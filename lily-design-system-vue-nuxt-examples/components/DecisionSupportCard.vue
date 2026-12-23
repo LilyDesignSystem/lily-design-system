@@ -2,6 +2,8 @@
 // DecisionSupportCard: a clinical decision support card in the CDS Hooks shape (spec/healthcare-ui item 4). Not a live
 // region: whether a critical card interrupts is the consumer's choice. Emits "suggestion" (id) and "dismiss" (reason).
 // Props and rules: DecisionSupportCard.md.
+import { cardName, cardIdentity, reasonChoices } from "./decision-card";
+import { useFormResetOf } from "./form-reset";
 import { computed, ref, watch } from "vue";
 
 const props = withDefaults(
@@ -36,12 +38,17 @@ const invalid = ref(false);
 const select = ref<HTMLSelectElement | null>(null);
 
 // A chosen reason belongs to one card, and to the reasons it offers.
-const identity = computed(
-    () => props.cardId ?? JSON.stringify([props.summary, props.indicator, props.sourceLabel]),
+const identity = computed(() =>
+    props.dismissLabel && props.overrideReasons.length
+        ? cardIdentity(props.cardId, props.summary, props.indicator, props.sourceLabel)
+        : null,
 );
-const offered = computed(() =>
-    props.overrideReasons.some((option) => option.code === reason.value),
-);
+const choices = computed(() => reasonChoices(props.overrideReasons));
+const takeReset = useFormResetOf(select, () => {
+    reason.value = "";
+    invalid.value = false;
+});
+const offered = computed(() => choices.value.some((option) => option.code === reason.value));
 watch(
     identity,
     () => {
@@ -59,7 +66,11 @@ watch(
 );
 
 function dismiss() {
-    if (props.overrideReasons.length > 0 && !offered.value) {
+    if (takeReset()) reason.value = "";
+    if (
+        props.overrideReasons.length > 0 &&
+        (!offered.value || select.value?.value !== reason.value)
+    ) {
         invalid.value = true;
         select.value?.focus();
         return;
@@ -74,7 +85,7 @@ function dismiss() {
     <div
         class="decision-support-card"
         role="group"
-        :aria-label="label ?? summary"
+        :aria-label="cardName(label, summary)"
         :data-indicator="indicator"
     >
         <p class="decision-support-card-header">
@@ -136,11 +147,14 @@ function dismiss() {
                     class="decision-support-card-override-reason"
                     required
                     :aria-invalid="invalid ? 'true' : undefined"
-                    @change="invalid = false"
+                    @change="
+                        takeReset();
+                        invalid = false;
+                    "
                 >
                     <option value="">{{ overrideReasonPlaceholder }}</option>
                     <option
-                        v-for="option in overrideReasons"
+                        v-for="option in choices"
                         :key="option.code"
                         :value="option.code"
                     >

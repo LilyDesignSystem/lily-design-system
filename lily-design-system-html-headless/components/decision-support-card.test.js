@@ -35,11 +35,43 @@ describe("DecisionSupportCard", function () {
                 .querySelector(".decision-support-card-suggestion")
                 .addEventListener("click", (e) => (e.target.dataset.clicked = "true")),
         );
-        await $(".decision-support-card-suggestion").click();
+        await browser.execute(() =>
+            document.querySelector(".decision-support-card-suggestion").focus(),
+        );
         await browser.keys(["Enter"]);
         expect(await $(".decision-support-card-suggestion").getAttribute("data-clicked")).toBe(
             "true",
         );
         await expect(form).toExist();
+    });
+
+    it("reset removes the reason and native validation blocks a later keyboard submit", async function () {
+        await browser.execute(() => {
+            const form = document.querySelector("form");
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                form.dataset.sent = new FormData(form).get("overrideReason");
+            });
+        });
+        const select = await $("select");
+        await select.selectByAttribute("value", "error");
+        await browser.execute(() => {
+            const form = document.querySelector("form");
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            form.querySelector("button").focus();
+        });
+        await browser.keys([" "]);
+        expect(await $("form").getAttribute("data-sent")).toBe("error");
+        await browser.execute(() => {
+            const form = document.querySelector("form");
+            delete form.dataset.sent;
+            form.reset();
+            form.querySelector("button").focus();
+        });
+        await browser.keys(["Enter"]);
+        expect(await $("form").getAttribute("data-sent")).toBeNull();
+        expect(await select.getValue()).toBe("");
+        expect(await select.isFocused()).toBe(true);
     });
 });

@@ -1,6 +1,8 @@
 // DecisionSupportCard: a clinical decision support card in the CDS Hooks shape (spec/healthcare-ui item 4). Not a live
 // region: whether a critical card interrupts is the consumer's choice. Props and rules: DecisionSupportCard.md.
 
+import { cardName, cardIdentity, reasonChoices } from "./decision-card";
+import { afterFormReset } from "./after-form-reset";
 import type { JSX } from "@solidjs/web";
 import { omit, createSignal, createEffect, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
@@ -72,32 +74,44 @@ export default function DecisionSupportCard(props: DecisionSupportCardProps) {
     );
     const [reason, setReason] = createSignal("");
     const [invalid, setInvalid] = createSignal(false);
-    const select: { current: HTMLSelectElement | null } = { current: null };
-
-    // A chosen reason belongs to one card, and to the reasons it offers.
-    const identity = createMemo(
-        () => p.cardId ?? JSON.stringify([p.summary, p.indicator, p.sourceLabel]),
-    );
-    const offered = () => p.overrideReasons.some((option) => option.code === reason());
-    createEffect(identity, () => {
+    const [select, setSelect] = createSignal<HTMLSelectElement>();
+    const choices = createMemo(() => reasonChoices(p.overrideReasons));
+    const offered = () => choices().some((option) => option.code === reason());
+    const clear = () => {
         setReason("");
         setInvalid(false);
-    });
-    // New options reset the browser's select, so it is set again whenever they or the choice change.
+    };
+    let stop: ReturnType<typeof afterFormReset> | undefined;
     createEffect(
-        () => [p.overrideReasons, reason()] as const,
-        ([reasons, code]) => {
+        () => (p.dismissLabel && p.overrideReasons.length ? select()?.form : null),
+        (form) => {
+            stop = form ? afterFormReset(form, clear) : undefined;
+            return stop;
+        },
+    );
+    const identity = createMemo(() =>
+        p.dismissLabel && p.overrideReasons.length
+            ? cardIdentity(p.cardId, p.summary, p.indicator, p.sourceLabel)
+            : null,
+    );
+    createEffect(identity, clear);
+    // Keep a current choice through a rerender but forget removed codes.
+    createEffect(
+        () => [choices(), reason(), select()] as const,
+        ([reasons, code, field]) => {
             const kept = reasons.some((option) => option.code === code) ? code : "";
             if (kept !== code) setReason("");
-            if (select.current) select.current.value = kept;
+            if (field) field.value = kept;
         },
     );
 
     function dismiss(event: Event) {
         event.preventDefault();
-        if (p.overrideReasons.length > 0 && !offered()) {
+        const reset = stop?.takeReset();
+        if (reset) setReason("");
+        if (p.overrideReasons.length > 0 && (reset || !offered() || select()?.value !== reason())) {
             setInvalid(true);
-            select.current?.focus();
+            select()?.focus();
             return;
         }
         setInvalid(false);
@@ -108,7 +122,7 @@ export default function DecisionSupportCard(props: DecisionSupportCardProps) {
         <div
             class={`decision-support-card ${p.class}`}
             role="group"
-            aria-label={p.label ?? p.summary}
+            aria-label={cardName(p.label, p.summary)}
             data-indicator={attr(p.indicator)}
             {...restProps}
         >
@@ -153,18 +167,21 @@ export default function DecisionSupportCard(props: DecisionSupportCardProps) {
                         <label class="decision-support-card-override-label">
                             {p.overrideReasonLabel}{" "}
                             <select
-                                ref={(el) => (select.current = el)}
+                                ref={(el) => {
+                                    setSelect(el);
+                                }}
                                 class="decision-support-card-override-reason"
                                 required
                                 aria-invalid={attr(invalid() ? "true" : undefined)}
                                 value={reason()}
                                 onChange={(event) => {
+                                    stop?.takeReset();
                                     setReason(event.target.value);
                                     setInvalid(false);
                                 }}
                             >
                                 <option value="">{p.overrideReasonPlaceholder}</option>
-                                {p.overrideReasons.map((option) => (
+                                {choices().map((option) => (
                                     <option value={option.code}>{option.display}</option>
                                 ))}
                             </select>

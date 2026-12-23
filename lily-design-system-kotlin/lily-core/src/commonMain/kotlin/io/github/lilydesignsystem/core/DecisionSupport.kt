@@ -18,12 +18,12 @@ public object DecisionSupportRules {
 
     /** Which card this is: the app's id (the CDS Hooks uuid with the patient's id), else what it says. */
     public fun identity(cardId: String?, summary: String, indicator: DecisionSupportIndicator, sourceLabel: String): List<String> =
-        if (cardId != null) listOf(cardId) else listOf(summary, indicator.key, sourceLabel)
+        if (!cardId.isNullOrBlank()) listOf(cardId) else listOf(summary, indicator.key, sourceLabel)
 
     /** Whether a dismissal goes ahead: the chosen reason must be one this card offers. */
     public fun dismiss(offered: List<String>, chosen: String?): DismissOutcome = when {
         offered.isEmpty() -> DismissOutcome.Dismissed(null)
-        chosen == null || chosen !in offered -> DismissOutcome.Refused
+        chosen.isNullOrBlank() || chosen !in offered -> DismissOutcome.Refused
         else -> DismissOutcome.Dismissed(chosen)
     }
 
