@@ -7,6 +7,7 @@ allergy-record-list-item	data-criticality	how dangerous an allergy is
 allergy-record-list-item	data-severity	the severity of a reaction
 allergy-record-list-item	data-verification-status	whether a problem or allergy is confirmed
 allergy-record-list-item	datetime	the date, time or duration shown (a date of birth, an onset)
+body-map	aria-label	the app's own label, which may name the patient or the record
 body-map	checked	the answer chosen
 body-map	data-selected	whether an anatomical drawing shape is chosen
 body-map	form	the form ID supplied by the app, which may identify a record
@@ -48,6 +49,7 @@ medication-record-list	aria-label	the app's own label, which may name the patien
 medication-record-list	data-status	the state of a record, an entry or a list (not recorded, none known, final)
 medication-record-list-item	data-status	the state of a record, an entry or a list (not recorded, none known, final)
 medication-record-list-item	datetime	the date, time or duration shown (a date of birth, an onset)
+numeric-rating-scale-picker	aria-label	the app's own label, which may name the patient or the record
 numeric-rating-scale-picker	checked	the answer chosen
 numeric-rating-scale-picker	form	the form ID supplied by the app, which may identify a record
 numeric-rating-scale-picker	value	the result, the option chosen or the region selected

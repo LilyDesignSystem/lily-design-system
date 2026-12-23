@@ -2,9 +2,9 @@
 """bin/check-phi-attributes — phi-attributes.tsv names every attribute of a healthcare component that a prop fills (P48-T1).
 
 PHI.md tells a privacy reviewer which attributes may hold patient data, because a session-replay or analytics tool may record
-attributes it would mask as text. This checks the Svelte components (canonical, including script setAttribute calls) for exact
-bidirectional parity with phi-attributes.tsv, and additionally scans the React, Solid, Vue, Angular, Blazor, and Web Components
-ports to ensure no port binds an undocumented PHI-bearing attribute missing from phi-attributes.tsv. Attributes that cannot
+attributes it would mask as text. This checks Svelte bindings (including script setAttribute calls in
+directly imported helpers) and PHI-like bindings in React, Solid, Vue, Angular, Blazor and Web Components. A listed
+attribute must be used by at least one of these catalogs. Attributes that cannot
 hold a record's value (class, handlers, relations between elements) are skipped. It reads source, not a rendered page: a value
 reaching an attribute through a spread (consumer-given attributes) or a child component is not seen.
 """
@@ -38,17 +38,22 @@ for slug in sorted(slugs):
     src = read(path)
     markup = re.sub(r"<!--.*?-->|<script.*?</script>", "", src, flags=re.S)
     attributes = set(re.findall(r'(?<![\w-])([a-z][a-z-]*)=(?:\{|"[^"]*\{)', markup))
+    # Hooks shared across catalogs can write the attribute for the component.
+    for helper in re.findall(r"""from\s+["']\.\./([\w-]+)(?:\.js)?["']""", src):
+        module = f"lily-design-system-svelte-headless/components/{helper}.ts"
+        if os.path.isfile(os.path.join(TOP, module)):
+            src += "\n" + read(module)
     attributes |= set(re.findall(r'setAttribute\(\s*["\']([a-z][a-z-]*)["\']', src))
     bound |= {(slug, a) for a in attributes if not SKIP.match(a)}
 errors += [f"{s}: {a} is filled from a prop but not in phi-attributes.tsv" for s, a in sorted(bound - listed)]
-errors += [f"{s}: {a} is in phi-attributes.tsv but the component does not bind it" for s, a in sorted(listed - bound)]
+
 
 # Cross-catalog port guard: no React, Solid, Vue, Angular, Blazor, or Web Components port may bind an undocumented PHI-like attribute.
 PORTS = [
-    ("react", "lily-design-system-react-headless/components/{name}/{name}.tsx", "jsx"),
-    ("solid", "lily-design-system-solid-headless/components/{name}/{name}.tsx", "jsx"),
-    ("vue", "lily-design-system-vue-headless/components/{name}/{name}.vue", "vue"),
-    ("angular", "lily-design-system-angular-headless/components/{name}/{name}.ts", "ng"),
+    ("react", "lily-design-system-react-headless/components/{name}.tsx", "jsx"),
+    ("solid", "lily-design-system-solid-headless/components/{name}.tsx", "jsx"),
+    ("vue", "lily-design-system-vue-headless/components/{name}.vue", "vue"),
+    ("angular", "lily-design-system-angular-headless/components/{name}.ts", "ng"),
     ("blazor", "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/{name}.razor", "blazor"),
     ("web-components", "lily-design-system-web-components-headless/components/{slug}.ts", "wc"),
 ]
@@ -77,9 +82,13 @@ for fw, tmpl, mode in PORTS:
         else:
             attrs = set()
         for a in sorted(attrs):
-            if not SKIP.match(a) and (slug, a) not in listed:
+            if SKIP.match(a):
+                continue
+            bound.add((slug, a))
+            if (slug, a) not in listed:
                 errors.append(f"{fw}/{slug}: {a} is filled from a prop but not in phi-attributes.tsv")
 
+errors += [f"{s}: {a} is in phi-attributes.tsv but the component does not bind it" for s, a in sorted(listed - bound)]
 for e in errors:
     print(f"check-phi-attributes: {e}", file=sys.stderr)
 if not errors:

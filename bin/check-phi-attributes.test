@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Exercise the real source scanner in an isolated, miniature catalog."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+with tempfile.TemporaryDirectory() as scratch:
+    root = Path(scratch)
+
+    def write(path, contents):
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(contents, encoding="utf-8")
+
+    def check(*errors):
+        result = subprocess.run([sys.executable, root / "bin/check-phi-attributes"],
+                                capture_output=True, text=True)
+        if result.returncode != int(bool(errors)) or any(e not in result.stderr for e in errors):
+            sys.exit(f"Expected {errors}, got {result.returncode}: {result.stdout}{result.stderr}")
+
+    write("components.tsv", "map\tMap\tTest fixture\n")
+    write("components/map/index.md", "patterns/healthcare\n")
+    write("lily-design-system-svelte-headless/components/Map/Map.svelte",
+          '<script>import { mark } from "../map-selection";</script><input value={id}>')
+    write("lily-design-system-svelte-headless/components/map-selection.ts",
+          'export function mark(el) { el.setAttribute("data-selected", "true"); }')
+    ports = {
+        "react": ("components/Map.tsx", "<div title={title}/>"),
+        "solid": ("components/Map.tsx", "<div title={title}/>"),
+        "vue": ("components/Map.vue", '<template><div :title="title"/></template>'),
+        "angular": ("components/Map.ts", 'template: `<div [attr.title]="title"></div>`'),
+        "blazor": ("src/LilyBlazorHeadless/Components/Map.razor", '<div title="@Title" />'),
+        "web-components": ("components/map.ts", 'this.setAttribute("title", title);'),
+    }
+    for framework, (path, markup) in ports.items():
+        write(f"lily-design-system-{framework}-headless/{path}", markup)
+    (root / "bin").mkdir()
+    shutil.copyfile(Path(__file__).with_name("check-phi-attributes"), root / "bin/check-phi-attributes")
+    write("phi-attributes.tsv", "")
+    check("map: value is filled", "map: data-selected is filled",
+          *(f"{framework}/map: title is filled" for framework in ports))
+    listed = "map\tvalue\tregion\nmap\tdata-selected\tselection\nmap\ttitle\tname\n"
+    write("phi-attributes.tsv", listed)
+    check()
+    write("phi-attributes.tsv", listed + "map\thref\told link\n")
+    check("map: href is in phi-attributes.tsv but the component does not bind it")
+print("check-phi-attributes.test: OK")
