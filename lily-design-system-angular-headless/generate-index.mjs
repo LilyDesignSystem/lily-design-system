@@ -61,6 +61,7 @@ function isComponentSource(name) {
             "print-open.ts",
             "record-list-entries.ts",
             "record-list-state.ts",
+            "repeatable-focus.ts",
             "select-text.ts",
             "slide-keys.ts",
             "sortable-focus.ts",
@@ -130,5 +131,15 @@ const barrel =
     MODULE_EXPORTS.join("\n") +
     "\n";
 
-fs.writeFileSync(path.join(root, "index.ts"), barrel);
-console.log(`generated index.ts (${files.length} components, ${seen.size} exports)`);
+const index = path.join(root, "index.ts");
+if (process.argv.includes("--check")) {
+    if (fs.readFileSync(index, "utf8") !== barrel) {
+        console.error(
+            "Angular index.ts is stale. Check the public exports and run node generate-index.mjs.",
+        );
+        process.exitCode = 1;
+    }
+} else {
+    fs.writeFileSync(index, barrel);
+    console.log(`generated index.ts (${files.length} components, ${seen.size} exports)`);
+}
