@@ -72,6 +72,62 @@ public class RepeatableFieldsetTests : TestContext
     }
 
     [Fact]
+    public void The_last_available_row_can_be_added_only_once()
+    {
+        var calls = 0;
+        var cut = Make([new()], max: 2, changed: _ => calls++);
+        var add = cut.Find(".repeatable-fieldset-add");
+        add.Click();
+        Assert.True(add.HasAttribute("disabled"));
+        add.TriggerEvent("onclick", new Microsoft.AspNetCore.Components.Web.MouseEventArgs());
+        Assert.Equal(1, calls);
+        Assert.Equal(2, Legends(cut).Length);
+        Assert.Single(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void An_add_from_an_older_render_cannot_overwrite_a_parent_edit()
+    {
+        var rows = new List<Medicine> { new() };
+        var calls = 0;
+        var cut = Make(rows, max: 3, changed: _ => calls++);
+        rows.Add(new Medicine { Name = "Parent" });
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Equal(0, calls);
+        Assert.Equal(2, Legends(cut).Length);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void An_item_factory_that_updates_the_source_cancels_the_add()
+    {
+        var rows = new List<Medicine> { new() };
+        var calls = 0;
+        var cut = Make(rows, changed: _ => calls++);
+        cut.SetParametersAndRender(p => p.Add(x => x.NewItem, () =>
+        {
+            rows.Clear();
+            return new Medicine();
+        }));
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Equal(0, calls);
+        Assert.Empty(Legends(cut));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void A_row_discarded_by_the_add_callback_is_neither_announced_nor_focused()
+    {
+        var cut = Make([new()]);
+        cut.SetParametersAndRender(p => p.Add(x => x.OnAdd, (int index) =>
+            ((List<Medicine>)cut.Instance.Items).RemoveAt(index)));
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Single(Legends(cut));
+        Assert.Empty(cut.Find("[role=status]").TextContent);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
     public void A_parent_that_changes_the_emitted_list_cannot_invalidate_the_reported_index()
     {
         int? added = null;

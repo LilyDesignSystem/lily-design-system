@@ -13,6 +13,8 @@
         // its value so equal rows have distinct keys without losing unique rows.
         var occurrences = new Dictionary<ValueTuple<TItem>, int>();
         var renderedCount = Items.Count;
+        // ItemsChanged and the action callback can both edit the list before this render.
+        if (_pending is { } change && change.Count != renderedCount) _status = "";
     }
     @for (var i = 0; i < Items.Count; i++)
     {
@@ -85,18 +87,12 @@
         await OnRemove.InvokeAsync(index);
     }
 
-    private async Task ApplyAsync(IReadOnlyList<TItem> next, int? addedIndex, string? status)
+    private Task ApplyAsync(IReadOnlyList<TItem> next, int? addedIndex, string? status)
     {
-        var change = (next.Count, addedIndex);
-        _pending = change;
+        _pending = (next.Count, addedIndex);
         _status = status ?? "";
         Items = next;
-        await ItemsChanged.InvokeAsync(next);
-        if (_pending == change && Items.Count != change.Count)
-        {
-            _pending = null;
-            _status = "";
-        }
+        return ItemsChanged.InvokeAsync(next);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

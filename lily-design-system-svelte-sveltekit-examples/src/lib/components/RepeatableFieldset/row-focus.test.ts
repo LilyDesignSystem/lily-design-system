@@ -8,6 +8,26 @@ import Host from "./RepeatableFieldsetTestHost.svelte";
 
 const add = (root: Element) => root.querySelector<HTMLElement>(".repeatable-fieldset-add")!;
 
+test("without an items binding each fieldset owns its first row and its focus", async () => {
+    const renderNotes = () =>
+        render(RepeatableFieldset as unknown as Component, {
+            props: {
+                legend: "Notes",
+                newItem: () => "",
+                itemLegend: (n: number) => `Note ${n}`,
+                addLabel: "Add",
+                removeLabel: (n: number) => `Remove ${n}`,
+                item: createRawSnippet(() => ({ render: () => '<input aria-label="Note" />' })),
+            } as Record<string, unknown>,
+        }).container;
+    const first = renderNotes();
+    const second = renderNotes();
+    await fireEvent.click(add(second));
+    expect(first.querySelector("input")).toBeNull();
+    expect(second.querySelectorAll("input")).toHaveLength(1);
+    expect(document.activeElement).toBe(second.querySelector("input"));
+});
+
 test("of two rows added at once, the last takes focus", async () => {
     const { container } = render(Host);
     const first = fireEvent.click(add(container));
