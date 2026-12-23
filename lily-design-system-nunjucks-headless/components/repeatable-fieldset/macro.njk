@@ -40,6 +40,6 @@
     {%- endif %}
   </fieldset>
   {%- endfor %}
-  <button type="submit" class="repeatable-fieldset-add" name="{{ p.name }}-add" value="1" formnovalidate{% if p.max is defined and items | length >= p.max %} disabled{% endif %}>{{ p.addLabel }}</button>
+  <button type="submit" class="repeatable-fieldset-add" name="{{ p.name }}-add" value="1" formnovalidate{% if p.max is defined and p.max is not none and items | length >= p.max %} disabled{% endif %}>{{ p.addLabel }}</button>
 </fieldset>
 {%- endmacro -%}

@@ -9940,7 +9940,8 @@
       "description": "A group of identical fieldsets that a person adds to and removes from (\"add another\").",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/repeatable-focus-utils"
       ],
       "categories": [
         "forms"
@@ -9950,6 +9951,20 @@
           "path": "lily-design-system-react-headless/components/RepeatableFieldset.tsx",
           "type": "registry:component",
           "target": "@components/lily/RepeatableFieldset.tsx"
+        }
+      ]
+    },
+    {
+      "name": "repeatable-focus-utils",
+      "type": "registry:lib",
+      "title": "repeatable-focus.ts",
+      "description": "Shared helper module repeatable-focus.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/repeatable-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/repeatable-focus.ts"
         }
       ]
     },

@@ -2,6 +2,7 @@
 // legend and a remove button, and an add button. The items are the consumer's; legends and labels come from functions of the
 // item's number. Focus moves to the new item's first field on add, to the add button on remove. Props: RepeatableFieldset.md.
 import React, { useEffect, useRef, useState } from "react";
+import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 export interface RepeatableFieldsetProps<T> {
@@ -43,43 +44,39 @@ export default function RepeatableFieldset<T>({
 }: RepeatableFieldsetProps<T>) {
     warnMissingProp("RepeatableFieldset", "legend", legend, "the group needs a name.");
     warnMissingProp("RepeatableFieldset", "addLabel", addLabel, "the add button needs words.");
-    const root = useRef<HTMLFieldSetElement>(null);
-    const addButton = useRef<HTMLButtonElement>(null);
+    const pending = useRef<{ change: RowChange; label?: (number: number) => string } | undefined>(
+        undefined,
+    );
     const [status, setStatus] = useState("");
-    const [focus, setFocus] = useState<{ to: "item"; index: number } | { to: "add" } | null>(null);
     const canAdd = max === undefined || items.length < max;
     const canRemove = items.length > min;
 
     useEffect(() => {
-        if (!focus) return;
-        if (focus.to === "add") addButton.current?.focus();
-        else
-            root.current
-                ?.querySelectorAll<HTMLFieldSetElement>(":scope > .repeatable-fieldset-item")
-                [focus.index]?.querySelector<HTMLElement>(
-                    "input, select, textarea, button, [tabindex]:not([tabindex='-1'])",
-                )
-                ?.focus();
-        setFocus(null);
-    }, [focus, items.length]);
+        const action = pending.current;
+        pending.current = undefined;
+        if (!action || !finishRowChange(action.change)) return;
+        setStatus(action.label?.(action.change.index + 1) ?? "");
+    }, [items.length]);
 
-    function add() {
+    function add(event: React.MouseEvent<HTMLButtonElement>) {
         if (!canAdd) return;
-        onItemsChange([...items, newItem()]);
-        setStatus(addedLabel?.(items.length + 1) ?? "");
-        setFocus({ to: "item", index: items.length });
+        const change = rowChange(event, items.length);
+        if (!change) return;
+        const entry = newItem();
+        pending.current = { change, label: addedLabel };
+        onItemsChange([...items, entry]);
     }
 
-    function remove(index: number) {
+    function remove(event: React.MouseEvent<HTMLButtonElement>, index: number) {
         if (!canRemove) return;
+        const change = rowChange(event, items.length, index);
+        if (!change) return;
+        pending.current = { change, label: removedLabel };
         onItemsChange(items.filter((_, i) => i !== index));
-        setStatus(removedLabel?.(index + 1) ?? "");
-        setFocus({ to: "add" });
     }
 
     return (
         <fieldset
-            ref={root}
             className={`repeatable-fieldset ${className}`}
             data-count={items.length}
             {...restProps}
@@ -89,6 +86,7 @@ export default function RepeatableFieldset<T>({
                 <fieldset
                     key={itemKey(entry, index)}
                     className="repeatable-fieldset-item"
+                    tabIndex={-1}
                     data-index={index}
                 >
                     <legend className="repeatable-fieldset-item-legend">
@@ -99,7 +97,7 @@ export default function RepeatableFieldset<T>({
                         <button
                             type="button"
                             className="repeatable-fieldset-remove"
-                            onClick={() => remove(index)}
+                            onClick={(event) => remove(event, index)}
                         >
                             {removeLabel(index + 1)}
                         </button>
@@ -107,7 +105,6 @@ export default function RepeatableFieldset<T>({
                 </fieldset>
             ))}
             <button
-                ref={addButton}
                 type="button"
                 className="repeatable-fieldset-add"
                 disabled={!canAdd}

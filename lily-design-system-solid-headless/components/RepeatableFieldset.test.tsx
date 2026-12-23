@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { fireEvent, render, screen } from "./test-utils";
 import { createSignal } from "solid-js";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -27,6 +28,12 @@ function Host({ initial, min, max }: { initial: Medicine[]; min?: number; max?: 
                 max={max}
                 renderItem={(item, index) => (
                     <>
+                        <span
+                            hidden
+                            tabindex={0}
+                        >
+                            Hidden
+                        </span>
                         <label for={`medicine-${item.id}`}>Name</label>
                         <input
                             id={`medicine-${item.id}`}
@@ -61,6 +68,43 @@ afterEach(() => {
 });
 
 describe("RepeatableFieldset", () => {
+    test("Enter adds the first row, then Tab and Space remove it and return to Add", async () => {
+        render(() => <Host initial={[]} />);
+        const user = userEvent.setup();
+        const root = document.querySelector(".repeatable-fieldset")!;
+        const addButton = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-add")!;
+        addButton.focus();
+        await user.keyboard("{Enter}");
+
+        expect(root.getAttribute("data-count")).toBe("1");
+        expect(document.activeElement).toBe(root.querySelector("input"));
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("Medicine 1 added");
+        await user.tab();
+        expect(document.activeElement).toBe(root.querySelector(".repeatable-fieldset-remove"));
+        await user.keyboard(" ");
+
+        expect(root.getAttribute("data-count")).toBe("0");
+        expect(document.activeElement).toBe(addButton);
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe(
+            "Medicine 1 removed",
+        );
+    });
+
+    test("prevented add and remove actions leave the count and status untouched", async () => {
+        render(() => <Host initial={[{ id: 1, name: "Aspirin" }]} />);
+        const root = document.querySelector(".repeatable-fieldset")!;
+        for (const kind of ["add", "remove"]) {
+            const control = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-" + kind)!;
+            control.addEventListener("click", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            await fireEvent.click(control);
+            expect(root.getAttribute("data-count")).toBe("1");
+            expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("");
+        }
+    });
+
     test("add appends an item, renumbers, announces, and moves focus to its first field", () => {
         render(() => <Host initial={[{ id: 1, name: "Aspirin" }]} />);
         fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));

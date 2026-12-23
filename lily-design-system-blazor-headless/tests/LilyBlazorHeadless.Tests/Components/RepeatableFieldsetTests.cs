@@ -35,6 +35,55 @@ public class RepeatableFieldsetTests : TestContext
         cut.FindAll(".repeatable-fieldset-item > legend").Select(l => l.TextContent).ToArray();
 
     [Fact]
+    public void Repeated_blank_values_have_distinct_rows_and_focus_targets()
+    {
+        var cut = RenderComponent<RepeatableFieldset<string>>(p => p
+            .Add(x => x.Legend, "Rows")
+            .Add(x => x.Items, new[] { "", "" })
+            .Add(x => x.NewItem, () => "")
+            .Add(x => x.ItemLegend, n => $"Row {n}")
+            .Add(x => x.AddLabel, "Add")
+            .Add(x => x.RemoveLabel, n => $"Remove {n}")
+            .Add(x => x.ItemTemplate, ctx => builder => builder.AddContent(0, ctx.Item)));
+        // bUnit only populates the reference on the render that first captures it.
+        var addId = cut.Find(".repeatable-fieldset-add").GetAttribute("blazor:elementReference");
+        cut.Find(".repeatable-fieldset-add").Click();
+        var rows = cut.FindAll(".repeatable-fieldset-item");
+        Assert.Equal(3, rows.Count);
+        JSInterop.Invocations.Last(i => i.Identifier == "Blazor._internal.domWrapper.focus").Arguments[0]
+            .ShouldBeElementReferenceTo(rows[2]);
+        cut.FindAll(".repeatable-fieldset-remove")[1].Click();
+        Assert.Equal(2, cut.FindAll(".repeatable-fieldset-item").Count);
+        var focus = JSInterop.Invocations.Last(i => i.Identifier == "Blazor._internal.domWrapper.focus");
+        Assert.Equal(addId, Assert.IsType<ElementReference>(focus.Arguments[0]).Id);
+    }
+
+    [Fact]
+    public void A_stale_remove_does_not_delete_a_replacement_or_emit_a_change()
+    {
+        var rows = new List<Medicine> { new(), new() };
+        var calls = 0;
+        var cut = Make(rows, changed: _ => calls++);
+        rows[0] = new Medicine { Name = "Replacement" };
+        cut.Find(".repeatable-fieldset-remove").Click();
+        Assert.Equal(0, calls);
+        Assert.Equal(2, Legends(cut).Length);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void A_parent_that_changes_the_emitted_list_cannot_invalidate_the_reported_index()
+    {
+        int? added = null;
+        var cut = Make([new()], changed: next => ((List<Medicine>)next).Clear());
+        cut.SetParametersAndRender(p => p.Add(x => x.OnAdd, (int index) => added = index));
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Equal(1, added);
+        Assert.Empty(JSInterop.Invocations);
+        Assert.Empty(cut.Find("[role=status]").TextContent);
+    }
+
+    [Fact]
     public void Add_appends_an_item_renumbers_and_announces()
     {
         IReadOnlyList<Medicine>? changed = null;

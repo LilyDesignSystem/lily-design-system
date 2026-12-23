@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test } from "vitest";
 
 import { RepeatableFieldset } from "./repeatable-fieldset.js";
@@ -19,6 +20,79 @@ const legends = () => items().map((el) => el.querySelector("legend")?.textConten
 const add = () => document.querySelector(".repeatable-fieldset-add") as HTMLButtonElement;
 
 describe("RepeatableFieldset", () => {
+    test("Enter adds the first row, then Tab and Space remove it and return to Add", async () => {
+        make('count="0"');
+        const user = userEvent.setup();
+        const root = document.querySelector(".repeatable-fieldset")!;
+        const addButton = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-add")!;
+        addButton.focus();
+        await user.keyboard("{Enter}");
+
+        expect(root.getAttribute("data-count")).toBe("1");
+        expect(document.activeElement).toBe(root.querySelector("input"));
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("Medicine 1 added");
+        await user.tab();
+        expect(document.activeElement).toBe(root.querySelector(".repeatable-fieldset-remove"));
+        await user.keyboard(" ");
+
+        expect(root.getAttribute("data-count")).toBe("0");
+        expect(document.activeElement).toBe(addButton);
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe(
+            "Medicine 1 removed",
+        );
+    });
+
+    test("prevented add and remove actions leave the count and status untouched", async () => {
+        make('count="1"');
+        const root = document.querySelector(".repeatable-fieldset")!;
+        for (const kind of ["add", "remove"]) {
+            const control = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-" + kind)!;
+            control.addEventListener("click", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            control.click();
+            expect(root.getAttribute("data-count")).toBe("1");
+            expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("");
+        }
+    });
+
+    test("invalid counts cannot create fractional or unbounded rows", () => {
+        const host = make('count="2.5" min="1.5"');
+        expect(host.count).toBe(1);
+        host.setAttribute("min", "3.1");
+        expect(host.count).toBe(1);
+        host.setAttribute("max", "Infinity");
+        expect(add().disabled).toBe(true);
+        host.setAttribute("max", "2");
+        expect(add().disabled).toBe(false);
+    });
+
+    test("a detached remove control cannot report a negative index or steal focus", () => {
+        const host = make('count="3"');
+        const moves: number[] = [];
+        host.addEventListener("remove", (event) => moves.push((event as CustomEvent).detail.index));
+        const remove = items()[0].querySelector("button")!;
+        remove.click();
+        const field = items()[0].querySelector("input")!;
+        field.focus();
+        remove.click();
+        expect(moves).toEqual([0]);
+        expect(document.activeElement).toBe(field);
+        expect(host.count).toBe(2);
+    });
+    test("the first usable field gets focus, falling back to its row when none is available", () => {
+        const host = make('count="0"');
+        const template = host.querySelector("template")!;
+        template.innerHTML =
+            '<input type="hidden"><input disabled><span hidden><input></span><div inert><input></div><textarea></textarea>';
+        add().click();
+        expect(document.activeElement).toBe(items()[0].querySelector("textarea"));
+        template.innerHTML = '<input type="hidden">';
+        add().click();
+        expect(document.activeElement).toBe(items()[1]);
+    });
+
     test("add appends a clone of the template, renumbers, announces, and moves focus to its first field", () => {
         make('count="1"');
         add().click();

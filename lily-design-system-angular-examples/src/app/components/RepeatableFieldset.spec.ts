@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -20,7 +21,7 @@ import { RepeatableFieldset } from "./RepeatableFieldset";
         [min]="min()"
         [max]="max()"
         ><ng-template let-item let-index="index"
-            ><label [attr.for]="'medicine-' + index">Name</label><input [id]="'medicine-' + index" [value]="item.name"
+            ><span hidden tabindex="0">Hidden</span><label [attr.for]="'medicine-' + index">Name</label><input [id]="'medicine-' + index" [value]="item.name"
         /></ng-template>
     </lily-repeatable-fieldset>`,
 })
@@ -60,6 +61,49 @@ const button = (root: HTMLElement, text: string) =>
     ) as HTMLButtonElement;
 
 describe("RepeatableFieldset", () => {
+    test("Enter adds the first row, then Tab and Space remove it and return to Add", async () => {
+        const fixture = make([]);
+        const user = userEvent.setup();
+        const root = document.querySelector(".repeatable-fieldset")!;
+        const addButton = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-add")!;
+        addButton.focus();
+        await user.keyboard("{Enter}");
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(root.getAttribute("data-count")).toBe("1");
+        expect(document.activeElement).toBe(root.querySelector("input"));
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("Medicine 1 added");
+        await user.tab();
+        expect(document.activeElement).toBe(root.querySelector(".repeatable-fieldset-remove"));
+        await user.keyboard(" ");
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(root.getAttribute("data-count")).toBe("0");
+        expect(document.activeElement).toBe(addButton);
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe(
+            "Medicine 1 removed",
+        );
+        fixture.nativeElement.remove();
+    });
+
+    test("prevented add and remove actions leave the count and status untouched", async () => {
+        const fixture = make([{ name: "Aspirin" }]);
+        const root = document.querySelector(".repeatable-fieldset")!;
+        for (const kind of ["add", "remove"]) {
+            const control = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-" + kind)!;
+            control.addEventListener("click", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            control.click();
+            fixture.detectChanges();
+            await fixture.whenStable();
+            expect(root.getAttribute("data-count")).toBe("1");
+            expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("");
+        }
+        fixture.nativeElement.remove();
+    });
+
     test("add appends an item, renumbers, announces, and moves focus to its first field", async () => {
         const fixture = make([{ name: "Aspirin" }]);
         const root: HTMLElement = fixture.nativeElement;

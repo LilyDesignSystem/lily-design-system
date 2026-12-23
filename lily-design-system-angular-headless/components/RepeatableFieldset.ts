@@ -4,16 +4,15 @@ import {
     Component,
     computed,
     contentChild,
-    ElementRef,
     input,
     model,
     output,
     OnInit,
     signal,
     TemplateRef,
-    viewChild,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
+import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 /**
@@ -26,20 +25,20 @@ import { warnMissingProp } from "./dev-warning";
     selector: "lily-repeatable-fieldset",
     standalone: true,
     imports: [NgTemplateOutlet],
-    template: `<fieldset #root class="repeatable-fieldset {{ className() }}" [attr.data-count]="items().length">
+    template: `<fieldset class="repeatable-fieldset {{ className() }}" [attr.data-count]="items().length">
         <legend>{{ legend() }}</legend>
         @for (entry of items(); track $index; let index = $index) {
-            <fieldset class="repeatable-fieldset-item" [attr.data-index]="index">
+            <fieldset class="repeatable-fieldset-item" tabindex="-1" [attr.data-index]="index">
                 <legend class="repeatable-fieldset-item-legend">{{ itemLegend()(index + 1) }}</legend>
                 @if (itemTemplate(); as template) {
                     <ng-container *ngTemplateOutlet="template; context: { $implicit: entry, index: index }" />
                 }
                 @if (canRemove()) {
-                    <button type="button" class="repeatable-fieldset-remove" (click)="remove(index)">{{ removeLabel()(index + 1) }}</button>
+                    <button type="button" class="repeatable-fieldset-remove" (click)="remove($event,index)">{{ removeLabel()(index + 1) }}</button>
                 }
             </fieldset>
         }
-        <button #add type="button" class="repeatable-fieldset-add" [disabled]="!canAdd()" (click)="addItem()">{{ addLabel() }}</button>
+        <button type="button" class="repeatable-fieldset-add" [disabled]="!canAdd()" (click)="addItem($event)">{{ addLabel() }}</button>
         @if (addedLabel() || removedLabel()) {
             <p class="repeatable-fieldset-status" role="status">{{ status() }}</p>
         }
@@ -70,12 +69,8 @@ export class RepeatableFieldset<T = unknown> implements OnInit {
     readonly itemRemoved = output<number>();
 
     protected readonly itemTemplate = contentChild(TemplateRef);
-    private readonly root = viewChild<ElementRef<HTMLFieldSetElement>>("root");
-    private readonly addButton = viewChild<ElementRef<HTMLButtonElement>>("add");
     protected readonly status = signal("");
-    private readonly pendingFocus = signal<{ to: "item"; index: number } | { to: "add" } | null>(
-        null,
-    );
+    private readonly pendingFocus = signal<RowChange | undefined>(undefined);
 
     protected readonly canAdd = computed(() => {
         const max = this.max();
@@ -85,19 +80,13 @@ export class RepeatableFieldset<T = unknown> implements OnInit {
 
     constructor() {
         afterRenderEffect(() => {
-            const focus = this.pendingFocus();
-            if (!focus) return;
-            if (focus.to === "add") this.addButton()?.nativeElement.focus();
-            else
-                this.root()
-                    ?.nativeElement.querySelectorAll<HTMLFieldSetElement>(
-                        ":scope > .repeatable-fieldset-item",
-                    )
-                    [focus.index]?.querySelector<HTMLElement>(
-                        "input, select, textarea, button, [tabindex]:not([tabindex='-1'])",
-                    )
-                    ?.focus();
-            this.pendingFocus.set(null);
+            const change = this.pendingFocus();
+            if (!change) return;
+            this.pendingFocus.set(undefined);
+            if (finishRowChange(change)) {
+                const label = change.added ? this.addedLabel() : this.removedLabel();
+                this.status.set(label?.(change.index + 1) ?? "");
+            }
         });
     }
 
@@ -111,20 +100,22 @@ export class RepeatableFieldset<T = unknown> implements OnInit {
         );
     }
 
-    protected addItem(): void {
+    protected addItem(event: MouseEvent): void {
         if (!this.canAdd()) return;
-        const index = this.items().length;
-        this.items.set([...this.items(), this.newItem()()]);
-        this.status.set(this.addedLabel()?.(index + 1) ?? "");
-        this.pendingFocus.set({ to: "item", index });
-        this.itemAdded.emit(index);
+        const change = rowChange(event, this.items().length);
+        if (!change) return;
+        const entry = this.newItem()();
+        this.pendingFocus.set(change);
+        this.items.set([...this.items(), entry]);
+        this.itemAdded.emit(change.index);
     }
 
-    protected remove(index: number): void {
+    protected remove(event: MouseEvent, index: number): void {
         if (!this.canRemove()) return;
+        const change = rowChange(event, this.items().length, index);
+        if (!change) return;
+        this.pendingFocus.set(change);
         this.items.set(this.items().filter((_, i) => i !== index));
-        this.status.set(this.removedLabel()?.(index + 1) ?? "");
-        this.pendingFocus.set({ to: "add" });
         this.itemRemoved.emit(index);
     }
 }

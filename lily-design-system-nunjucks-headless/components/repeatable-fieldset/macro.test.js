@@ -23,6 +23,9 @@ describe("repeatable-fieldset", () => {
             items,
         });
         const root = document.querySelector("fieldset.repeatable-fieldset");
+        expect(root.hasAttribute("role")).toBe(false);
+        expect(root.hasAttribute("aria-label")).toBe(false);
+        expect(root.firstElementChild.tagName).toBe("LEGEND");
         expect(root.querySelector(":scope > legend").textContent).toBe("Medicines");
         const fieldsets = root.querySelectorAll(".repeatable-fieldset-item");
         expect([...fieldsets].map((f) => f.querySelector("legend").textContent)).toEqual([
@@ -36,6 +39,42 @@ describe("repeatable-fieldset", () => {
         expect(root.querySelector(".repeatable-fieldset-add").getAttribute("name")).toBe(
             "medicines-add",
         );
+    });
+
+    it("a null upper limit lets an empty list submit its first add", () => {
+        const { document } = render("repeatable-fieldset", {
+            legend: "Rows",
+            name: "rows",
+            items: [],
+            max: null,
+            addLabel: "Add",
+        });
+        const add = document.querySelector(".repeatable-fieldset-add");
+        expect(add.disabled).toBe(false);
+        expect(add.name).toBe("rows-add");
+        expect(add.hasAttribute("formnovalidate")).toBe(true);
+    });
+    it("keeps the submitted row index and edited values even if an unfinished field is invalid", () => {
+        const { document } = render("repeatable-fieldset", {
+            legend: "Rows",
+            name: "rows",
+            items,
+            addLabel: "Add",
+        });
+        const form = document.createElement("form");
+        form.append(document.querySelector("fieldset"));
+        document.body.append(form);
+        const [first, second] = form.querySelectorAll("input");
+        first.value = "edited";
+        second.required = true;
+        const remove = form.querySelectorAll("button")[1];
+        expect(remove.hasAttribute("formnovalidate")).toBe(true);
+        const values = new document.defaultView.FormData(form, remove);
+        expect([...values]).toEqual([
+            ["medicine-0", "edited"],
+            ["medicine-1", ""],
+            ["rows-remove", "1"],
+        ]);
     });
 
     it("min leaves out the remove buttons; max disables the add button", () => {

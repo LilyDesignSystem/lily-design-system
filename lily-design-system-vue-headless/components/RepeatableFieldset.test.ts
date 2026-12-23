@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { defineComponent, h, ref } from "vue";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -27,6 +28,7 @@ const Host = defineComponent({
                 },
                 {
                     item: ({ item, index }: { item: { name: string }; index: number }) => [
+                        h("span", { hidden: true, tabindex: 0 }, "Hidden"),
                         h("label", { for: `medicine-${index}` }, "Name"),
                         h("input", { id: `medicine-${index}`, value: item.name }),
                     ],
@@ -47,6 +49,43 @@ afterEach(() => {
 });
 
 describe("RepeatableFieldset", () => {
+    test("Enter adds the first row, then Tab and Space remove it and return to Add", async () => {
+        render(Host, { props: { initial: [] } });
+        const user = userEvent.setup();
+        const root = document.querySelector(".repeatable-fieldset")!;
+        const addButton = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-add")!;
+        addButton.focus();
+        await user.keyboard("{Enter}");
+
+        expect(root.getAttribute("data-count")).toBe("1");
+        expect(document.activeElement).toBe(root.querySelector("input"));
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("Medicine 1 added");
+        await user.tab();
+        expect(document.activeElement).toBe(root.querySelector(".repeatable-fieldset-remove"));
+        await user.keyboard(" ");
+
+        expect(root.getAttribute("data-count")).toBe("0");
+        expect(document.activeElement).toBe(addButton);
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe(
+            "Medicine 1 removed",
+        );
+    });
+
+    test("prevented add and remove actions leave the count and status untouched", async () => {
+        render(Host, { props: { initial: [{ name: "Aspirin" }] } });
+        const root = document.querySelector(".repeatable-fieldset")!;
+        for (const kind of ["add", "remove"]) {
+            const control = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-" + kind)!;
+            control.addEventListener("click", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            await fireEvent.click(control);
+            expect(root.getAttribute("data-count")).toBe("1");
+            expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("");
+        }
+    });
+
     test("add appends an item, renumbers, announces, and moves focus to its first field", async () => {
         render(Host, { props: { initial: [{ name: "Aspirin" }] } });
         await fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));

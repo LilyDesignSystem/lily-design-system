@@ -38,7 +38,7 @@
     //   - GOV.UK Design System, add another (MOJ pattern): https://design-patterns.service.justice.gov.uk/components/add-another/
     import type { SvelteHTMLElements } from "svelte/elements";
     import { tick, type Snippet } from "svelte";
-    import { firstFocusable } from "../Dialog/focus";
+    import { rowChange, finishRowChange } from "../repeatable-focus";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -93,8 +93,6 @@
         warnMissingProp("RepeatableFieldset", "addLabel", addLabel, "the add button needs words.");
     });
 
-    let root: HTMLFieldSetElement | undefined = $state();
-    let addButton: HTMLButtonElement | undefined = $state();
     let status = $state("");
 
     const canAdd = $derived(max === undefined || items.length < max);
@@ -108,40 +106,32 @@
 
     let revision = 0;
     async function add(event: MouseEvent) {
-        if (event.defaultPrevented || !canAdd || addButton?.matches(":disabled")) return;
+        if (!canAdd) return;
+        const change = rowChange(event, items.length);
+        if (!change) return;
         const action = ++revision;
         items = [...items, newItem()];
-        const index = items.length - 1;
-        status = addedLabel?.(index + 1) ?? "";
-        onAdd?.(index);
+        status = addedLabel?.(change.index + 1) ?? "";
+        onAdd?.(change.index);
         await tick();
-        if (action !== revision) return;
-        const row = root?.querySelectorAll<HTMLFieldSetElement>(
-            ":scope > .repeatable-fieldset-item",
-        )[index];
-        if (row) (firstFocusable(row, false) ?? row).focus();
+        if (action === revision) finishRowChange(change);
     }
 
     async function remove(event: MouseEvent, entry: T, index: number) {
-        if (
-            event.defaultPrevented ||
-            !canRemove ||
-            !Object.is(items[index], entry) ||
-            (event.currentTarget as HTMLButtonElement).matches(":disabled")
-        )
-            return;
+        if (!canRemove || !Object.is(items[index], entry)) return;
+        const change = rowChange(event, items.length, index);
+        if (!change) return;
         const action = ++revision;
         items = items.filter((_, i) => i !== index);
         status = removedLabel?.(index + 1) ?? "";
         onRemove?.(index);
         await tick();
-        if (action === revision) addButton?.focus();
+        if (action === revision) finishRowChange(change);
     }
 </script>
 
 <!-- RepeatableFieldset.svelte -->
 <fieldset
-    bind:this={root}
     class={["repeatable-fieldset", className]}
     data-count={items.length}
     {...restProps}
@@ -166,7 +156,6 @@
         </fieldset>
     {/each}
     <button
-        bind:this={addButton}
         type="button"
         class="repeatable-fieldset-add"
         disabled={!canAdd}

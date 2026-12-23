@@ -2,7 +2,8 @@
 // RepeatableFieldset: the "add another" pattern (tasks.md P29-T10): a <fieldset> holding one <fieldset> per item, each with a
 // legend and a remove button, and an add button. The items are the consumer's; legends and labels come from functions of the
 // item's number. Focus moves to the new item's first field on add, to the add button on remove. Props: RepeatableFieldset.md.
-import { nextTick, ref, watch } from "vue";
+import { ref, watch } from "vue";
+import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 const props = withDefaults(
@@ -25,51 +26,45 @@ defineSlots<{ item(props: { item: T; index: number }): unknown }>();
 warnMissingProp("RepeatableFieldset", "legend", props.legend, "the group needs a name.");
 warnMissingProp("RepeatableFieldset", "addLabel", props.addLabel, "the add button needs words.");
 
-const root = ref<HTMLFieldSetElement | null>(null);
-const addButton = ref<HTMLButtonElement | null>(null);
 const status = ref("");
 const canAdd = () => props.max === undefined || items.value.length < props.max;
 const canRemove = () => items.value.length > props.min;
 
 // Focus waits for the parent to pass the new items back, so it runs after they render.
-let pendingFocus: number | null = null;
+let pending: RowChange | undefined;
 watch(
     () => items.value.length,
     () => {
-        if (pendingFocus === null) return;
-        const index = pendingFocus;
-        pendingFocus = null;
-        root.value
-            ?.querySelectorAll<HTMLFieldSetElement>(":scope > .repeatable-fieldset-item")
-            [index]?.querySelector<HTMLElement>(
-                "input, select, textarea, button, [tabindex]:not([tabindex='-1'])",
-            )
-            ?.focus();
+        const change = pending;
+        pending = undefined;
+        if (!change || !finishRowChange(change)) return;
+        const label = change.added ? props.addedLabel : props.removedLabel;
+        status.value = label?.(change.index + 1) ?? "";
     },
     { flush: "post" },
 );
 
-function add() {
+function add(event: MouseEvent) {
     if (!canAdd()) return;
-    const index = items.value.length;
-    pendingFocus = index;
-    items.value = [...items.value, props.newItem()];
-    status.value = props.addedLabel?.(index + 1) ?? "";
+    const change = rowChange(event, items.value.length);
+    if (!change) return;
+    const entry = props.newItem();
+    pending = change;
+    items.value = [...items.value, entry];
 }
 
-async function remove(index: number) {
+function remove(event: MouseEvent, index: number) {
     if (!canRemove()) return;
+    const change = rowChange(event, items.value.length, index);
+    if (!change) return;
+    pending = change;
     items.value = items.value.filter((_, i) => i !== index);
-    status.value = props.removedLabel?.(index + 1) ?? "";
-    await nextTick();
-    addButton.value?.focus();
 }
 </script>
 
 <template>
     <!-- RepeatableFieldset.vue -->
     <fieldset
-        ref="root"
         class="repeatable-fieldset"
         :data-count="items.length"
     >
@@ -78,6 +73,7 @@ async function remove(index: number) {
             v-for="(entry, index) in items"
             :key="index"
             class="repeatable-fieldset-item"
+            tabindex="-1"
             :data-index="index"
         >
             <legend class="repeatable-fieldset-item-legend">{{ itemLegend(index + 1) }}</legend>
@@ -90,13 +86,12 @@ async function remove(index: number) {
                 v-if="canRemove()"
                 type="button"
                 class="repeatable-fieldset-remove"
-                @click="remove(index)"
+                @click="remove($event, index)"
             >
                 {{ removeLabel(index + 1) }}
             </button>
         </fieldset>
         <button
-            ref="addButton"
             type="button"
             class="repeatable-fieldset-add"
             :disabled="!canAdd()"

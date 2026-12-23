@@ -658,7 +658,7 @@ device-record-list-item	automated evidence complete	no	no	no	no	1	0	no	-
 duration-view	ARIA evidence incomplete	no	no	no	yes	1	1	no	-
 quantity-input-div	automated evidence complete	no	no	no	yes	1	8	no	-
 record-provenance-view	ARIA evidence incomplete	no	no	no	yes	1	0	yes	-
-repeatable-fieldset	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
+repeatable-fieldset	automated evidence complete	no	no	no	yes	7	8	no	-
 range-fieldset	key evidence incomplete	no	yes	yes	yes	2	5	no	-
 nest-nav	key evidence incomplete	no	yes	no	yes	0	7	no	-
 nest-list	ARIA evidence incomplete	no	no	no	yes	1	4	no	-

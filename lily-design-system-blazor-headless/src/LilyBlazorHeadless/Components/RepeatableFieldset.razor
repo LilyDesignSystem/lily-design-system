@@ -8,19 +8,29 @@
 *@
 <fieldset class="@($"repeatable-fieldset {CssClass}".Trim())" data-count="@Items.Count" @attributes="AdditionalAttributes">
     <legend>@Legend</legend>
+    @{
+        // Blank values and repeated entries are valid. Keep the occurrence with
+        // its value so equal rows have distinct keys without losing unique rows.
+        var occurrences = new Dictionary<ValueTuple<TItem>, int>();
+        var renderedCount = Items.Count;
+    }
     @for (var i = 0; i < Items.Count; i++)
     {
         var index = i;
-        <fieldset class="repeatable-fieldset-item" data-index="@index" @key="Items[index]" tabindex="-1" @ref="_items[index]">
+        var entry = Items[index];
+        var key = ValueTuple.Create(entry);
+        var occurrence = occurrences.GetValueOrDefault(key);
+        occurrences[key] = occurrence + 1;
+        <fieldset class="repeatable-fieldset-item" data-index="@index" @key="(entry, occurrence)" tabindex="-1" @ref="_items[index]">
             <legend class="repeatable-fieldset-item-legend">@ItemLegend(index + 1)</legend>
-            @ItemTemplate((Items[index], index))
+            @ItemTemplate((entry, index))
             @if (Items.Count > Min)
             {
-                <button type="button" class="repeatable-fieldset-remove" @onclick="@(() => RemoveAsync(index))">@RemoveLabel(index + 1)</button>
+                <button type="button" class="repeatable-fieldset-remove" @onclick="@(() => RemoveAsync(index, entry, renderedCount))">@RemoveLabel(index + 1)</button>
             }
         </fieldset>
     }
-    <button @ref="_add" type="button" class="repeatable-fieldset-add" disabled="@(Max is int max && Items.Count >= max)" @onclick="AddAsync">@AddLabel</button>
+    <button @ref="_add" type="button" class="repeatable-fieldset-add" disabled="@(Max is int max && Items.Count >= max)" @onclick="@(() => AddAsync(renderedCount))">@AddLabel</button>
     @if (AddedLabel is not null || RemovedLabel is not null)
     {
         <p class="repeatable-fieldset-status" role="status">@_status</p>
@@ -54,42 +64,48 @@
     private readonly Dictionary<int, ElementReference> _items = new();
     private ElementReference _add;
     private string _status = "";
-    private int? _focusItem;
-    private bool _focusAdd;
+    private (int Count, int? AddedIndex)? _pending;
 
-    private async Task AddAsync()
+    private async Task AddAsync(int renderedCount)
     {
-        if (Max is int max && Items.Count >= max) return;
-        var next = Items.Append(NewItem()).ToList();
-        _focusItem = next.Count - 1;
-        _status = AddedLabel?.Invoke(next.Count) ?? "";
-        Items = next;
-        await ItemsChanged.InvokeAsync(next);
-        await OnAdd.InvokeAsync(next.Count - 1);
+        if (Items.Count != renderedCount || (Max is int max && renderedCount >= max)) return;
+        var entry = NewItem();
+        if (Items.Count != renderedCount) return;
+        var next = Items.Append(entry).ToList();
+        await ApplyAsync(next, renderedCount, AddedLabel?.Invoke(next.Count));
+        await OnAdd.InvokeAsync(renderedCount);
     }
 
-    private async Task RemoveAsync(int index)
+    private async Task RemoveAsync(int index, TItem entry, int renderedCount)
     {
-        if (Items.Count <= Min) return;
+        if (Items.Count != renderedCount || Items.Count <= Min ||
+            !EqualityComparer<TItem>.Default.Equals(Items[index], entry)) return;
         var next = Items.Where((_, i) => i != index).ToList();
-        _status = RemovedLabel?.Invoke(index + 1) ?? "";
-        _focusAdd = true;
+        await ApplyAsync(next, null, RemovedLabel?.Invoke(index + 1));
+        await OnRemove.InvokeAsync(index);
+    }
+
+    private async Task ApplyAsync(IReadOnlyList<TItem> next, int? addedIndex, string? status)
+    {
+        var change = (next.Count, addedIndex);
+        _pending = change;
+        _status = status ?? "";
         Items = next;
         await ItemsChanged.InvokeAsync(next);
-        await OnRemove.InvokeAsync(index);
+        if (_pending == change && Items.Count != change.Count)
+        {
+            _pending = null;
+            _status = "";
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_focusAdd)
-        {
-            _focusAdd = false;
-            await _add.FocusAsync();
-        }
-        if (_focusItem is int item)
-        {
-            _focusItem = null;
-            if (_items.TryGetValue(item, out var reference)) await reference.FocusAsync();
-        }
+        for (var i = _items.Count - 1; i >= Items.Count; i--) _items.Remove(i);
+        if (_pending is not { } change) return;
+        _pending = null;
+        if (Items.Count != change.Count) return;
+        if (change.AddedIndex is not int index) await _add.FocusAsync();
+        else if (_items.TryGetValue(index, out var reference)) await reference.FocusAsync();
     }
 }

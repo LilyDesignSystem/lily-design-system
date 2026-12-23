@@ -5,6 +5,7 @@
 // Attributes: legend, item-legend ("Medicine {n}"), add-label, remove-label ("Remove medicine {n}"), added-label and
 //   removed-label (optional, announced politely), count (the starting number of items, default 1), min (default 0), max.
 // Events: "add" and "remove", with detail { index }. Property: count.
+import { rowChange, finishRowChange } from "../lib/repeatable-focus.js";
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
@@ -18,7 +19,10 @@ const HANDLED = new Set([
     "min",
     "max",
 ]);
-const FOCUSABLE = "input, select, textarea, button, [tabindex]:not([tabindex='-1'])";
+function wholeCount(value: string | null, defaultValue: number): number {
+    const count = Number(value ?? defaultValue);
+    return Number.isSafeInteger(count) && count >= 0 ? count : defaultValue;
+}
 
 export class RepeatableFieldset extends HTMLElement {
     #root: HTMLFieldSetElement | null = null;
@@ -55,7 +59,7 @@ export class RepeatableFieldset extends HTMLElement {
             this.#status.remove();
             this.#status = null;
         }
-        while (this.count < this.#min()) this.#append();
+        for (let i = this.count, min = this.#min(); i < min; i++) this.#append();
         this.#renumber();
     }
 
@@ -72,7 +76,7 @@ export class RepeatableFieldset extends HTMLElement {
         add.type = "button";
         add.className = "repeatable-fieldset-add";
         add.textContent = this.getAttribute("add-label") ?? "";
-        add.addEventListener("click", () => this.#addItem());
+        add.addEventListener("click", (event) => this.#addItem(event));
         root.append(add);
         if (this.hasAttribute("added-label") || this.hasAttribute("removed-label")) {
             const status = document.createElement("p");
@@ -84,18 +88,18 @@ export class RepeatableFieldset extends HTMLElement {
         this.#root = root;
         this.#add = add;
         this.appendChild(root);
-        const count = Math.max(Number(this.getAttribute("count") ?? "1") || 0, this.#min());
+        const count = Math.max(wholeCount(this.getAttribute("count"), 1), this.#min());
         for (let i = 0; i < count; i++) this.#append();
         this.#renumber();
     }
 
     #min(): number {
-        return Number(this.getAttribute("min") ?? "0") || 0;
+        return wholeCount(this.getAttribute("min"), 0);
     }
 
     #max(): number | undefined {
         const max = this.getAttribute("max");
-        return max === null ? undefined : Number(max);
+        return max === null ? undefined : wholeCount(max, 0);
     }
 
     #items(): HTMLFieldSetElement[] {
@@ -114,6 +118,7 @@ export class RepeatableFieldset extends HTMLElement {
 
     #append(): HTMLFieldSetElement {
         const item = document.createElement("fieldset");
+        item.tabIndex = -1;
         item.className = "repeatable-fieldset-item";
         const legend = document.createElement("legend");
         legend.className = "repeatable-fieldset-item-legend";
@@ -122,7 +127,7 @@ export class RepeatableFieldset extends HTMLElement {
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "repeatable-fieldset-remove";
-        remove.addEventListener("click", () => this.#removeItem(item));
+        remove.addEventListener("click", (event) => this.#removeItem(event, item));
         item.append(remove);
         this.#root!.insertBefore(item, this.#add);
         return item;
@@ -149,24 +154,28 @@ export class RepeatableFieldset extends HTMLElement {
         this.#root!.dataset.count = String(items.length);
     }
 
-    #addItem(): void {
+    #addItem(event: MouseEvent): void {
         const max = this.#max();
         if (max !== undefined && this.count >= max) return;
-        const item = this.#append();
+        const change = rowChange(event, this.count);
+        if (!change) return;
+        this.#append();
         this.#renumber();
         const index = this.count - 1;
         if (this.#status) this.#status.textContent = this.#words("added-label", index + 1);
-        item.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        finishRowChange(change);
         this.dispatchEvent(new CustomEvent("add", { bubbles: true, detail: { index } }));
     }
 
-    #removeItem(item: HTMLFieldSetElement): void {
+    #removeItem(event: MouseEvent, item: HTMLFieldSetElement): void {
         if (this.count <= this.#min()) return;
         const index = this.#items().indexOf(item);
+        const change = rowChange(event, this.count, index);
+        if (!change) return;
         item.remove();
         this.#renumber();
         if (this.#status) this.#status.textContent = this.#words("removed-label", index + 1);
-        this.#add!.focus();
+        finishRowChange(change);
         this.dispatchEvent(new CustomEvent("remove", { bubbles: true, detail: { index } }));
     }
 }

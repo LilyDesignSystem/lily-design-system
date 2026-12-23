@@ -8,11 +8,46 @@ describe("RepeatableFieldset", function () {
         await browser.url("file://" + path.resolve(__dirname, "repeatable-fieldset.html"));
     });
 
+    it("keyboard submission carries only the activated action and preserves unfinished rows", async function () {
+        await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.append(document.querySelector("fieldset"));
+            const [first, second] = form.querySelectorAll("input");
+            first.value = "Edited";
+            second.required = true;
+            window.submissions = [];
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                window.submissions.push([...new FormData(form, event.submitter)]);
+            });
+            form.querySelectorAll(".repeatable-fieldset-remove")[1].focus();
+        });
+        await browser.keys("Enter");
+        await browser.keys("Tab");
+        await browser.keys(" ");
+        expect(await browser.execute(() => window.submissions)).toEqual([
+            [
+                ["medicine-0", "Edited"],
+                ["medicine-1", ""],
+                ["medicines-remove", "1"],
+            ],
+            [
+                ["medicine-0", "Edited"],
+                ["medicine-1", ""],
+                ["medicines-add", "1"],
+            ],
+        ]);
+    });
+
     it("is a named fieldset with one named fieldset per item", async function () {
         const root = await $("fieldset.repeatable-fieldset");
+        expect(await root.getComputedRole()).toBe("group");
+        expect(await root.getComputedLabel()).toBe("Medicines");
+        expect(await root.getAttribute("role")).toBeNull();
         await expect(root).toExist();
         const items = await $$(".repeatable-fieldset-item");
         expect(items.length).toBe(2);
+        expect(await items[1].getComputedLabel()).toBe("Medicine 2");
         expect(await items[1].$("legend").getText()).toBe("Medicine 2");
     });
 
