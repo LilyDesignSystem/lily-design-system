@@ -384,6 +384,34 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(render(RecordList(status: .noneKnown, statusLabel: "No immunisations recorded")))
 }
 
+@MainActor @Test func narrativeExpansionBelongsToTheSectionKey() throws {
+    var binding: Binding<Bool>?
+    func view(_ key: String, _ title: String, open: Bool = false) -> some View {
+        let section = InternationalPatientSummarySection(
+            section: key, heading: title, narrativeLabel: "More", narrativeOpen: open,
+            content: { EmptyView() }, narrative: { Text(verbatim: key) }
+        )
+        return section.narrativeDisclosure { expanded in
+            let _ = binding = expanded
+            Text(verbatim: title)
+        }
+    }
+    let host = ImageRenderer(content: view("allergies", "Allergies"))
+    #expect(host.cgImage != nil)
+    let original = try #require(binding)
+    #expect(!original.wrappedValue)
+    original.wrappedValue = true
+    host.content = view("allergies", "Allergies and intolerances")
+    #expect(host.cgImage != nil)
+    #expect(binding?.wrappedValue == true)
+    host.content = view("medications", "Medicines")
+    #expect(host.cgImage != nil)
+    #expect(binding?.wrappedValue == false)
+    host.content = view("problems", "Problems", open: true)
+    #expect(host.cgImage != nil)
+    #expect(binding?.wrappedValue == true)
+}
+
 @MainActor @Test func internationalPatientSummaryAddsMissingRequiredSections() throws {
     var chosen: [String] = []
     let headings = ["medications": "Medicines", "allergies": "Allergies", "problems": "Problems"]

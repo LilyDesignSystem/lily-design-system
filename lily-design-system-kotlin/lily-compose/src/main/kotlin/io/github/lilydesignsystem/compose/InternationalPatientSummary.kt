@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -59,7 +60,10 @@ public fun InternationalPatientSummarySection(
         BasicText(heading, style = styles.heading, modifier = Modifier.semantics { heading() })
         if (IpsRules.showsStatusLine(status, statusPlacement)) statusLabel?.let { BasicText(it, style = styles.body) }
         content()
-        if (narrative != null) Disclosure(narrativeLabel ?: "", initiallyOpen = narrativeOpen, content = narrative)
+        // A reused section may now describe a different record group.
+        if (narrative != null) key(section) {
+            Disclosure(narrativeLabel ?: "", initiallyOpen = narrativeOpen, content = narrative)
+        }
     }
 }
 

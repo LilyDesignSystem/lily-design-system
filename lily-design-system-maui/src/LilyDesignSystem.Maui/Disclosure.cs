@@ -56,14 +56,15 @@ public class Disclosure : VerticalStackLayout
     {
         if (old is not null) Children.Remove(old);
         if (body is null) return;
-        body.StyleClass = [.. body.StyleClass ?? [], "details-content"];
+        if (body.StyleClass?.Contains("details-content") != true)
+            body.StyleClass = [.. body.StyleClass ?? [], "details-content"];
         Children.Add(body);
         Update();
     }
 
     private void Update()
     {
-        toggle.Text = IsOpen && !string.IsNullOrEmpty(OpenLabel) ? OpenLabel : Label;
+        toggle.Text = IsOpen && !string.IsNullOrWhiteSpace(OpenLabel) ? OpenLabel : Label;
         if (Body is not null) Body.IsVisible = IsOpen;
     }
 }

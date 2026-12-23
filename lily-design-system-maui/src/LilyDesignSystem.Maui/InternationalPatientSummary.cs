@@ -82,8 +82,13 @@ public class InternationalPatientSummarySection : VerticalStackLayout
     private static BindableProperty Create(string property, Type type, object? initial) =>
         BindableProperty.Create(property, type, typeof(InternationalPatientSummarySection), initial, propertyChanged: (b, _, _) => ((InternationalPatientSummarySection)b).Update());
 
+    private string? narrativeSection;
+
     private void Update()
     {
+        if (Section != narrativeSection || Narrative is null) narrative.IsOpen = false;
+        narrativeSection = Section;
+
         // Follow the record list inside, so the status line can step aside when the list holds an entry.
         if (!ReferenceEquals(watched, Body))
         {

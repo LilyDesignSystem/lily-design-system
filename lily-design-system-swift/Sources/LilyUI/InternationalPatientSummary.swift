@@ -18,7 +18,7 @@ public struct InternationalPatientSummarySection<Content: View, Narrative: View>
     let hasNarrative: Bool
     let content: Content
     let narrative: Narrative
-    @State private var narrativeOpen: Bool
+    private let narrativeOpen: Bool
 
     /// - Parameters:
     ///   - section: the IPS section key ("allergies").
@@ -43,7 +43,7 @@ public struct InternationalPatientSummarySection<Content: View, Narrative: View>
         self.content = content()
         self.narrative = narrative()
         self.hasNarrative = Narrative.self != EmptyView.self
-        _narrativeOpen = State(initialValue: narrativeOpen)
+        self.narrativeOpen = narrativeOpen
         LilySemantics.warn(
             IpsRules.sectionWarnings(
                 heading: heading, status: status, statusLabel: statusLabel, placement: statusPlacement,
@@ -52,6 +52,14 @@ public struct InternationalPatientSummarySection<Content: View, Narrative: View>
 
     /// The LOINC code of the section, for the app's use.
     public var code: String? { ipsSectionCode(section) }
+
+    // Only the disclosure state belongs to the section key. Editing a heading
+    // keeps the user's choice and replacing the section starts a new one.
+    func narrativeDisclosure<Disclosure: View>(
+        @ViewBuilder _ disclosure: @escaping (Binding<Bool>) -> Disclosure
+    ) -> some View {
+        SectionNarrative(initiallyOpen: narrativeOpen, disclosure: disclosure).id(section)
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -64,14 +72,28 @@ public struct InternationalPatientSummarySection<Content: View, Narrative: View>
             }
             content
             if hasNarrative {
-                DisclosureGroup(isExpanded: $narrativeOpen) { narrative } label: {
-                    Text(verbatim: narrativeLabel ?? "")
+                narrativeDisclosure { expanded in
+                    DisclosureGroup(isExpanded: expanded) { narrative } label: {
+                        Text(verbatim: narrativeLabel ?? "")
+                    }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
     }
+}
+
+private struct SectionNarrative<Content: View>: View {
+    @State private var open: Bool
+    let disclosure: (Binding<Bool>) -> Content
+
+    init(initiallyOpen: Bool, disclosure: @escaping (Binding<Bool>) -> Content) {
+        _open = State(initialValue: initiallyOpen)
+        self.disclosure = disclosure
+    }
+
+    var body: some View { disclosure($open) }
 }
 
 extension InternationalPatientSummarySection where Narrative == EmptyView {

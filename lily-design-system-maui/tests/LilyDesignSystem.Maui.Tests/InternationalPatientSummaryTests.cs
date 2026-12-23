@@ -5,6 +5,32 @@ namespace LilyDesignSystem.Maui.Tests;
 
 public class InternationalPatientSummaryTests
 {
+    [Fact]
+    public void NarrativeFollowsItsSectionAndReattachesWithoutRepeatingStyleClasses()
+    {
+        var text = new Label { Text = "Details", StyleClass = ["custom"] };
+        var section = new InternationalPatientSummarySection
+        {
+            Section = "allergies", Heading = "Allergies", NarrativeLabel = "More", Narrative = text
+        };
+        var disclosure = section.Children.OfType<Disclosure>().Single();
+        disclosure.IsOpen = true;
+        section.Heading = "Allergies and intolerances";
+        Assert.True(text.IsVisible);
+        section.Section = "medications";
+        Assert.False(disclosure.IsOpen);
+        Assert.False(text.IsVisible);
+        disclosure.IsOpen = true;
+        section.Narrative = null;
+        Assert.False(disclosure.IsVisible);
+        section.Narrative = text;
+        Assert.False(text.IsVisible);
+        Assert.Equal(new[] { "custom", "details-content" }, text.StyleClass);
+        disclosure.OpenLabel = "   ";
+        disclosure.IsOpen = true;
+        Assert.Equal("More", disclosure.Toggle.Text);
+    }
+
     private static readonly Dictionary<string, string> Required = new()
     {
         ["medications"] = "Medication summary",

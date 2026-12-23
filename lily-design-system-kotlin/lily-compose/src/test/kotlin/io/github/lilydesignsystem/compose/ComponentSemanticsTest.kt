@@ -660,6 +660,24 @@ class ComponentSemanticsTest {
         assertEquals(listOf("allergies", "results", "allergies"), chosen)
     }
 
+    @Test fun narrativeExpansionBelongsToTheSectionKey() {
+        var section by mutableStateOf("allergies")
+        var heading by mutableStateOf("Allergies")
+        rule.setContent {
+            InternationalPatientSummarySection(
+                section, heading, narrativeLabel = "More", narrativeOpen = section == "problems",
+                narrative = { BasicText("Narrative for $section") },
+            )
+        }
+        rule.onNodeWithText("More").performClick()
+        rule.runOnIdle { heading = "Allergies and intolerances" }
+        rule.onNodeWithText("Narrative for allergies").assertExists()
+        rule.runOnIdle { section = "medications" }
+        rule.onNodeWithText("Narrative for medications").assertDoesNotExist()
+        rule.runOnIdle { section = "problems" }
+        rule.onNodeWithText("Narrative for problems").assertExists()
+    }
+
     @Test fun internationalPatientSummaryAddsMissingRequiredSections() {
         val chosen = mutableListOf<String>()
         val headings = mapOf("medications" to "Medicines", "allergies" to "Allergies", "problems" to "Problems")
