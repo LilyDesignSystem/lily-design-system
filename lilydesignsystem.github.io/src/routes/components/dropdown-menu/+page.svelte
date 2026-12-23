@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"dropdown-menu\" role=\"menu\" aria-label=\"Options\"><div role=\"menuitem\">Option 1</div><div role=\"menuitem\">Option 2</div></div>";
   const svelteSource: string = "// In your Svelte component:\nimport DropdownMenu from \"lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.svelte\";\n\n<DropdownMenu>\n  <!-- list children -->\n</DropdownMenu>\n";
-  const usageCode: string = "<DropdownMenu\n  label=\"Options\"\n  bind:open\n>\n  <li\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Edit\n  </li>\n  <li\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Duplicate\n  </li>\n  <li\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Delete\n  </li>\n</DropdownMenu>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DropdownMenu from \"./DropdownMenu.svelte\";\n  let open = $state(false);\n<\/script>\n\n<DropdownMenu\n  label=\"Options\"\n  bind:open\n>\n  <button\n    type=\"button\"\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Edit\n  </button>\n  <button\n    type=\"button\"\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Duplicate\n  </button>\n  <button\n    type=\"button\"\n    role=\"menuitem\"\n    tabindex=\"-1\"\n  >\n    Delete\n  </button>\n</DropdownMenu>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

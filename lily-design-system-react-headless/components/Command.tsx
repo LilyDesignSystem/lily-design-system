@@ -50,8 +50,9 @@
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import React, { useEffect, useId, useRef } from "react";
-import { attachCommand } from "./command-keys";
+import React, { useLayoutEffect, useId, useRef } from "react";
+import { setActiveOption } from "./option-highlight";
+import { attachCommand, syncCommand } from "./command-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface CommandProps {
@@ -69,7 +70,7 @@ export default function Command({
     className = "",
     label,
     placeholder = undefined,
-    value = "",
+    value,
     onChange,
     children,
     ...restProps
@@ -78,7 +79,14 @@ export default function Command({
     const listId = `command-list-${useId()}`;
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
-    useEffect(() => attachCommand(inputRef.current!, listRef.current!), []);
+    useLayoutEffect(() => attachCommand(inputRef.current!, listRef.current!), []);
+    // Filtering supplied by the parent can change the query without an input event.
+    useLayoutEffect(() => {
+        const field = inputRef.current!;
+        if (field.hasAttribute("aria-activedescendant"))
+            setActiveOption(field, listRef.current!, null);
+    }, [value]);
+    useLayoutEffect(() => syncCommand(inputRef.current!, listRef.current!));
 
     return (
         <div

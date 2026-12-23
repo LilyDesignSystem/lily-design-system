@@ -16,7 +16,7 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- Supply `label` unless a wrapping label, an associated label or `aria-labelledby` already names the control. A blank `aria-label` leaves the accessible name intact.
 - `name`: string (default: `undefined`) -- radio group name for mutual exclusion
 - `value`: string (default: `undefined`) -- the value representing this radio option
 - `checked`: boolean (default: `false`) -- whether this radio button is currently selected

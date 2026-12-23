@@ -5,6 +5,8 @@ an input for entering a password <input type="password"> or text <input type="te
 This is the Angular headless implementation. See `components/password-input-or-text-input-div/index.md`
 in the canonical repo root for the cross-framework documentation.
 
+The password is hidden again when you remove the toggle, set `disabled`, or reset the native form. Cancelling the reset leaves visibility unchanged. Keep the toggle label stable so that `aria-pressed` communicates whether the password is visible.
+
 ## Selector
 
 ```html
@@ -26,8 +28,10 @@ imports: [ReactiveFormsModule, PasswordInputOrTextInputDiv, LilyFormControl];
 
 ```html
 <lily-password-input-or-text-input-div
+  label="Password"
+  toggleLabel="Show password"
   formControlName="answer"
-></lily-password-input-or-text-input-div>
+/>
 ```
 
 The form value is the component's `value` model: `writeValue` sets it, and each change the person makes reaches the form. The control is touched when focus leaves it as a whole. Disable it through the form control (`disable()`), not the

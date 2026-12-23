@@ -27,27 +27,20 @@ Use SegmentGroupItem inside a SegmentGroup to build custom segmented controls su
 ```tsx
 <SegmentGroup label="View">
   <SegmentGroupItem
-    checked={mode === "grid"}
+    checked
     value="grid"
-    onClick={() => (mode = "grid")}
   >
     Grid
   </SegmentGroupItem>
-  <SegmentGroupItem
-    checked={mode === "list"}
-    value="list"
-    onClick={() => (mode = "list")}
-  >
-    List
-  </SegmentGroupItem>
+  <SegmentGroupItem value="list">List</SegmentGroupItem>
 </SegmentGroup>
 ```
 
 ## Keyboard Interactions
 
-- Tab: Focus moves to the checked segment (or first segment if none checked)
-- Arrow Left / Arrow Right: Consumer should implement arrow key navigation on the parent SegmentGroup
-- Space / Enter: Activates the focused segment (native button behavior)
+Tab enters at the checked segment or the first available one. Arrow keys select the next or previous enabled segment, wrapping at either end. Left and Right follow the writing direction. Space and Enter activate the focused segment.
+
+Each activation clicks the segment. Use `onClick` to update your view and pass the corresponding `checked` values back to the group. The buttons default to `type="button"` so selecting a view leaves a surrounding form unsubmitted.
 
 ## ARIA
 

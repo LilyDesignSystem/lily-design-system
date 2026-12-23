@@ -50,6 +50,7 @@
 //   - MDN input type="date": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 //   - MDN fieldset element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { warnMissingName } from "./dev-warning";
 
@@ -77,20 +78,22 @@ export default function DateRange({
     label,
     startLabel,
     endLabel,
-    start = "",
-    end = "",
+    start,
+    end,
     onStartChange,
     onEndChange,
     ...restProps
 }: DateRangeProps) {
+    const form = typeof restProps.form === "string" ? restProps.form : undefined;
     warnMissingName("DateRange", label, restProps["aria-label"], restProps["aria-labelledby"]);
     return (
         <fieldset
             className={`date-range ${className}`}
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             <input
+                form={form}
                 className="date-input"
                 type="date"
                 aria-label={startLabel}
@@ -98,6 +101,7 @@ export default function DateRange({
                 onChange={(e) => onStartChange?.(e.target.value)}
             />
             <input
+                form={form}
                 className="date-input"
                 type="date"
                 aria-label={endLabel}

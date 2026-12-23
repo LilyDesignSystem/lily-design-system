@@ -49,6 +49,7 @@
 //   - WAI-ARIA progressbar role: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface ProgressProps {
     className?: string;
@@ -71,10 +72,10 @@ export default function Progress({
     return (
         <progress
             className={`progress ${className}`}
-            aria-label={label}
             value={value}
             max={max}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         ></progress>
     );
 }

@@ -61,6 +61,7 @@
 //   - HTML <select> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
+import { compositeAria } from "./composite-aria";
 import React from "react";
 import { warnMissingName } from "./dev-warning";
 
@@ -74,6 +75,12 @@ export interface SelectWithExtrasProps {
     labelledBy?: string;
     /** Selected value. Bindable. */
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
+    /** Submission name of the inner select. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** Whether required. */
     required?: boolean;
     /** Whether disabled. */
@@ -93,8 +100,11 @@ export default function SelectWithExtras({
     className = "",
     label,
     inputId,
+    name,
+    form,
     labelledBy,
-    value = "",
+    value,
+    defaultValue,
     required = false,
     disabled = false,
     before,
@@ -103,6 +113,7 @@ export default function SelectWithExtras({
     children,
     ...restProps
 }: SelectWithExtrasProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
     warnMissingName(
         "SelectWithExtras",
         label,
@@ -115,13 +126,16 @@ export default function SelectWithExtras({
         <div
             className={`select-with-extras ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             {before && before}
             <select
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                name={name}
+                form={form}
+                {...aria.control}
                 value={value}
+                defaultValue={value === undefined ? defaultValue : undefined}
                 onChange={(e) => onChange?.(e.target.value)}
                 required={required}
                 disabled={disabled}

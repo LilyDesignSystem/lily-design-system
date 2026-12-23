@@ -51,3 +51,25 @@ describe("Badge", () => {
         expect(el.getAttribute("data-type")).toBe("error");
     });
 });
+
+test("a blank name leaves static text available and a live badge unnamed", () => {
+    const fixture = TestBed.createComponent(Badge);
+    fixture.componentRef.setInput("label", " \u00a0");
+    fixture.detectChanges();
+    const badge = fixture.nativeElement.querySelector(".badge");
+    expect(badge.hasAttribute("role")).toBe(false);
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+    fixture.componentRef.setInput("live", true);
+    fixture.detectChanges();
+    expect(badge.getAttribute("role")).toBe("status");
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+    fixture.componentRef.setInput("label", "  未読  ");
+    fixture.componentRef.setInput("live", false);
+    fixture.detectChanges();
+    expect(badge.getAttribute("role")).toBe("img");
+    expect(badge.getAttribute("aria-label")).toBe("  未読  ");
+    fixture.componentRef.setInput("label", "\u3000");
+    fixture.detectChanges();
+    expect(badge.hasAttribute("role")).toBe(false);
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+});

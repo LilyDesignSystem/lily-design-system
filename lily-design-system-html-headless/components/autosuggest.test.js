@@ -73,6 +73,27 @@ describe("Autosuggest keyboard", function () {
         });
     }
 
+    it("leaves IME candidate selection to the input method", async function () {
+        await setup();
+        await browser.keys(["a", "ArrowDown"]);
+        expect((await state()).active).toBe(0);
+        const handled = await browser.execute(() => {
+            const input = document.querySelector(".autosuggest-input");
+            return ["ArrowDown", "Enter", "Escape"].map((key) => {
+                const event = new KeyboardEvent("keydown", {
+                    key,
+                    keyCode: 229,
+                    cancelable: true,
+                    bubbles: true,
+                });
+                input.dispatchEvent(event);
+                return event.defaultPrevented;
+            });
+        });
+        expect(handled).toEqual([false, false, false]);
+        expect(await state()).toMatchObject({ expanded: "true", active: 0, chosen: [] });
+    });
+
     it("typing opens the list once the consumer renders suggestions; none keeps it closed", async function () {
         await setup();
         await browser.keys(["a"]);

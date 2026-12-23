@@ -2,7 +2,6 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
-    DestroyRef,
     ElementRef,
     afterNextRender,
     inject,
@@ -10,6 +9,7 @@ import {
     model,
     OnInit,
 } from "@angular/core";
+import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 let nextId = 0;
@@ -35,7 +35,7 @@ export interface QuantityUnit {
         <input
             class="quantity-input-div-magnitude"
             [id]="baseId() + '-magnitude'"
-            [attr.name]="name() ? name() + '-magnitude' : null"
+            [attr.form]="form() ?? null" [attr.name]="name() ? name() + '-magnitude' : null"
             type="number"
             inputmode="decimal"
             [attr.min]="chosen()?.min ?? null"
@@ -52,19 +52,19 @@ export interface QuantityUnit {
             <select
                 class="quantity-input-div-unit"
                 [id]="baseId() + '-unit'"
-                [attr.name]="name() ? name() + '-unit' : null"
+                [attr.form]="form() ?? null" [attr.name]="name() ? name() + '-unit' : null"
                 (change)="unit.set($any($event.target).value)"
                 [required]="required()"
                 [disabled]="disabled()"
             >
                 @for (option of units(); track option.value) {
-                    <option [value]="option.value" [selected]="option.value === currentUnit()">{{ option.label }}</option>
+                    <option [value]="option.value" [selected]="option.value === chosen()?.value">{{ option.label }}</option>
                 }
             </select>
         } @else if (units().length === 1) {
             <span class="quantity-input-div-unit" [id]="baseId() + '-unit'">{{ units()[0].label }}</span>
             @if (name()) {
-                <input type="hidden" [attr.name]="name() + '-unit'" [value]="units()[0].value" [disabled]="disabled()" />
+                <input type="hidden" [attr.form]="form() ?? null" [attr.name]="name() + '-unit'" [value]="units()[0].value" [disabled]="disabled()" />
             }
         }
     </div>`,
@@ -92,6 +92,7 @@ export class QuantityInputDiv implements OnInit {
     /** The unit chosen. Two-way; "" means the first unit. */
     readonly unit = model<string>("");
     readonly name = input<string>("");
+    readonly form = input<string>();
     readonly required = input<boolean>(false);
     readonly disabled = input<boolean>(false);
     readonly id = input<string>("");
@@ -105,18 +106,16 @@ export class QuantityInputDiv implements OnInit {
 
     constructor() {
         // A form reset puts the native controls back; put the models back with them.
-        const destroyRef = inject(DestroyRef);
+        let initialUnit: string;
         afterNextRender(() => {
-            const form = this.lilyHost.nativeElement.closest("form");
-            if (!form) return;
-            const initial = { magnitude: this.magnitude(), unit: this.unit() };
-            const onReset = () =>
-                setTimeout(() => {
-                    this.magnitude.set(initial.magnitude);
-                    this.unit.set(initial.unit);
-                }, 0);
-            form.addEventListener("reset", onReset);
-            destroyRef.onDestroy(() => form.removeEventListener("reset", onReset));
+            initialUnit = this.chosen()?.value ?? "";
+        });
+        restoreOnFormReset(this.magnitude, 0, this.form, () => {
+            const restored =
+                this.units().find((option) => option.value === initialUnit) ?? this.units()[0];
+            this.unit.set(restored?.value ?? "");
+            const select = this.lilyHost.nativeElement.querySelector("select");
+            if (select) select.value = restored?.value ?? "";
         });
     }
 

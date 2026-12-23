@@ -2,7 +2,7 @@
 
 A headless command palette: a search region containing a text input and a listbox of results. The custom element stands in for the wrapper div directly (see lib/dom-utils.applySelfClassName), and builds a real `<input type="search">` and a `<div role="listbox">` as its own children.
 
-The canonical contract (components/command/AGENTS.md) documents only Tab-focus and leaves arrow-key navigation to the consumer; this implementation additionally provides real keyboard navigation among the listbox's role="option" children (arrow keys, Home/End, aria-activedescendant, Enter to select) per the WAI-ARIA Combobox/Listbox patterns it already cites — filtering the result set itself remains the consumer's responsibility (the consumer supplies and updates the option children based on `value`).
+Use the arrow keys to move through available options and Enter to choose one. Disabled options cannot be chosen by clicking them. Filter the results in response to the input event.
 
 - Element: `<lily-command>`
 
@@ -14,9 +14,25 @@ From the Storybook story, `components/command.stories.ts`.
 <lily-command
   label="Command palette"
   placeholder="Search commands..."
-  ><div role="option">Open file</div>
-  <div role="option">Save file</div>
-  <div role="option">Close window</div></lily-command
+  ><div
+    role="option"
+    aria-selected="false"
+  >
+    Open file
+  </div>
+  <div
+    role="option"
+    aria-selected="false"
+    aria-disabled="true"
+  >
+    Save file
+  </div>
+  <div
+    role="option"
+    aria-selected="false"
+  >
+    Close window
+  </div></lily-command
 >
 ```
 

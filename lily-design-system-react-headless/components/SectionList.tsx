@@ -4,7 +4,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, optional. Accepted for API symmetry but not rendered by this component.
+//   label — string, optional. Accessible name of the list.
 //   children — React.ReactNode, required. The SectionListItem children.
 //   ...restProps — additional HTML attributes spread onto the root <ul>.
 //
@@ -18,18 +18,18 @@
 //   - None -- not interactive; any interactive children handle their own keys
 //
 // Accessibility:
-//   - aria-label comes from `label` when given (the Svelte port accepts but does not render it)
+//   - aria-label comes from `label` when given
 //
 // Internationalization:
 //   - No hardcoded user-facing strings
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders no aria-label; this React component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <ul>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul
 
+import { resolveLabel } from "./resolve-label";
 export interface SectionListProps {
     className?: string;
     label?: string;
@@ -46,8 +46,8 @@ export default function SectionList({
     return (
         <ul
             className={`section-list ${className}`}
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </ul>

@@ -9,6 +9,10 @@ See [components/picture/index.md](../../../../../components/picture/index.md) fo
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import Picture from "./Picture.svelte";
+</script>
+
 <Picture>
   <source
     srcset="wide.webp"

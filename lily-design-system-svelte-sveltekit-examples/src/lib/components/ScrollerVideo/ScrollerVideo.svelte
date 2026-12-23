@@ -81,16 +81,24 @@
 
     let videoEl: HTMLVideoElement | undefined = $state(undefined);
 
-    function handleProgress(progress: number) {
+    // Scroll progress often arrives before the browser knows the duration.
+    let latestProgress = 0;
+    function seek() {
         if (videoEl && Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
-            videoEl.currentTime = videoEl.duration * progress;
+            videoEl.currentTime = videoEl.duration * latestProgress;
         }
+    }
+
+    function handleProgress(progress: number) {
+        latestProgress = progress;
+        seek();
         onProgressChange?.(progress);
     }
 
     $effect(() => {
-        videoEl!.muted = true;
-        (videoEl as any).playsInline = true;
+        if (!videoEl) return;
+        videoEl.muted = true;
+        videoEl.playsInline = true;
     });
 </script>
 
@@ -114,6 +122,8 @@
             muted
             playsinline
             preload="auto"
+            onloadedmetadata={seek}
+            ondurationchange={seek}
         ></video>
     </div>
     <ScrollerBase

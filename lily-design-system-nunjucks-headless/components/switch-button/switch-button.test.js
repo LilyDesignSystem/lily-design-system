@@ -49,3 +49,47 @@ test("form names the form the hidden input belongs to; no name renders no input"
     expect(outside.querySelector("input").getAttribute("form")).toBe("settings");
     expect(render("switch-button", { label: "R" }).document.querySelector("input")).toBeNull();
 });
+
+test("a cancelled reset does not hide an earlier successful reset", async () => {
+    const { button, form, handle } = mount({ name: "r" });
+    button.click();
+    form.reset();
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await tick();
+    expect(new FormData(form).get("r")).toBeNull();
+    handle.dispose();
+});
+
+test("a post-reset toggle or explicit set wins, and disposal cancels a pending reset", async () => {
+    const { button, form, handle } = mount({ name: "r" });
+    button.click();
+    form.reset();
+    button.click();
+    await tick();
+    expect(new FormData(form).get("r")).toBe("on");
+    form.reset();
+    handle.set(true);
+    await tick();
+    expect(new FormData(form).get("r")).toBe("on");
+    form.reset();
+    handle.dispose();
+    await tick();
+    expect(new FormData(form).get("r")).toBe("on");
+});
+
+test("the current external form owns resets and detaching the old owner drops pending work", async () => {
+    const { button, form, handle } = mount({ name: "r" });
+    const next = document.createElement("form");
+    next.id = "new-owner";
+    document.body.append(next);
+    button.click();
+    form.reset();
+    button.querySelector("input").setAttribute("form", next.id);
+    await tick();
+    expect(new FormData(next).get("r")).toBe("on");
+    next.reset();
+    await tick();
+    expect(new FormData(next).get("r")).toBeNull();
+    handle.dispose();
+});

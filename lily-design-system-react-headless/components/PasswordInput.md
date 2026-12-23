@@ -4,6 +4,8 @@ A password input is a UI/UX component that provides a text field for entering pa
 
 Unlike PasswordInputOrTextInputDiv, which includes a show/hide toggle button in a wrapper div, PasswordInput is a single `<input>` element — simpler and suitable when visibility toggling is not needed or is handled externally.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="password"` when other attributes are forwarded.
+
 ## Implementation Notes
 
 - Renders a single `<input type="password">` element for password entry
@@ -15,8 +17,8 @@ Unlike PasswordInputOrTextInputDiv, which includes a show/hide toggle button in 
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- current password text, controlled with `value + onChange`
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. For controlled use, update `value` with the string received by `onChange`. Avoid embedding passwords in page markup.
 - `autocomplete`: string (default: "current-password") -- autocomplete hint for password managers
 - `required`: boolean (default: false) -- whether the field must be filled before form submission
 - `disabled`: boolean (default: false) -- whether the input is disabled
@@ -24,6 +26,14 @@ Unlike PasswordInputOrTextInputDiv, which includes a show/hide toggle button in 
 - `...restProps`: spread onto the `<input>` element
 
 ## Usage
+
+```tsx
+<PasswordInput
+  label="Password"
+  name="password"
+  required
+/>
+```
 
 ```tsx
 <PasswordInput

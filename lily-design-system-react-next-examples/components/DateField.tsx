@@ -43,41 +43,19 @@
 // References:
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
-import React, { useId, useState } from "react";
+import React, { useId, useRef, useState } from "react";
+import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
-type Part = "day" | "month" | "year";
-type Parts = Record<Part, string>;
-
-const SEQUENCES: Record<"ymd" | "dmy" | "mdy", Part[]> = {
-    ymd: ["year", "month", "day"],
-    dmy: ["day", "month", "year"],
-    mdy: ["month", "day", "year"],
-};
-
-type Precision = "day" | "month" | "year";
-
-/** The parts shown at each precision, in ISO order. */
-const PARTS: Record<Precision, Part[]> = {
-    day: ["year", "month", "day"],
-    month: ["year", "month"],
-    year: ["year"],
-};
-
-/** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
-function split(v: string | null | undefined, shown: Part[]): Parts {
-    const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(v ?? "");
-    const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
-    if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
-    return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
-}
-
-/** The value when every shown part is a number, else "". The calendar check is the consumer's. */
-function join(p: Parts, shown: Part[]): string {
-    if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
-    const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
-    return iso.slice(0, shown.length).join("-");
-}
+import {
+    dateParts,
+    dateSequence,
+    join,
+    split,
+    type Part,
+    type Parts,
+    type Precision,
+} from "./date-parts";
 
 export interface DateFieldProps {
     className?: string;
@@ -93,6 +71,7 @@ export interface DateFieldProps {
     value?: string;
     onChange?: (value: string) => void;
     name?: string;
+    form?: string;
     autocomplete?: "bday";
     description?: string;
     error?: string;
@@ -113,6 +92,7 @@ export default function DateField({
     value = "",
     onChange,
     name = undefined,
+    form,
     autocomplete = undefined,
     description = undefined,
     error = undefined,
@@ -122,7 +102,7 @@ export default function DateField({
     ...restProps
 }: DateFieldProps) {
     warnMissingName("DateField", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const shown = PARTS[precision] ?? PARTS.day;
+    const shown = dateParts(precision);
     if (shown.includes("day"))
         warnMissingProp("DateField", "dayLabel", dayLabel, "the day part needs a label.");
     if (shown.includes("month"))
@@ -140,8 +120,13 @@ export default function DateField({
     const [seen, setSeen] = useState({ value, precision });
     if (seen.value !== value || seen.precision !== precision) {
         setSeen({ value, precision });
-        if (join(parts, shown) !== value) setParts(split(value, shown));
+        if (seen.precision !== precision || join(parts, shown) !== value)
+            setParts(split(value, shown));
     }
+
+    const year = useRef<HTMLInputElement>(null);
+    const initial = useRef(value);
+    useFormReset(year, () => setParts(split(initial.current, shown)));
 
     const labels: Parts = { day: dayLabel ?? "", month: monthLabel ?? "", year: yearLabel };
 
@@ -153,6 +138,7 @@ export default function DateField({
 
     return (
         <fieldset
+            form={form}
             className={`date-field ${className}`}
             data-precision={precision === "day" ? undefined : precision}
             aria-describedby={describedBy}
@@ -160,26 +146,26 @@ export default function DateField({
             {...restProps}
         >
             <legend>{label}</legend>
-            {(SEQUENCES[order] ?? SEQUENCES.ymd)
-                .filter((part) => shown.includes(part))
-                .map((part) => (
-                    <React.Fragment key={part}>
-                        <label htmlFor={`${baseId}-${part}`}>{labels[part]}</label>
-                        <input
-                            className={`date-field-${part}`}
-                            id={`${baseId}-${part}`}
-                            name={name ? `${name}-${part}` : undefined}
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete={autocomplete === "bday" ? `bday-${part}` : undefined}
-                            maxLength={part === "year" ? 4 : 2}
-                            value={parts[part]}
-                            onChange={(event) => update(part, event.target.value)}
-                            required={required}
-                            aria-invalid={error ? true : undefined}
-                        />
-                    </React.Fragment>
-                ))}
+            {dateSequence(order, shown).map((part) => (
+                <React.Fragment key={part}>
+                    <label htmlFor={`${baseId}-${part}`}>{labels[part]}</label>
+                    <input
+                        ref={part === "year" ? year : undefined}
+                        form={form}
+                        className={`date-field-${part}`}
+                        id={`${baseId}-${part}`}
+                        name={name ? `${name}-${part}` : undefined}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete={autocomplete === "bday" ? `bday-${part}` : undefined}
+                        maxLength={part === "year" ? 4 : 2}
+                        value={parts[part]}
+                        onChange={(event) => update(part, event.target.value)}
+                        required={required}
+                        aria-invalid={error ? true : undefined}
+                    />
+                </React.Fragment>
+            ))}
             {description && <p id={descriptionId}>{description}</p>}
             {error && (
                 <p

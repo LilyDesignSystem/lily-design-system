@@ -41,6 +41,7 @@ describe("SliderButton keyboard", () => {
             button,
             press,
             confirms: () => confirms,
+            fixture,
             now: () => button.getAttribute("aria-valuenow"),
         };
     }
@@ -80,6 +81,39 @@ describe("SliderButton keyboard", () => {
         const { press, confirms } = setup();
         expect(["End", "Enter", " ", "Tab"].map(press)).toEqual([true, true, true, false]);
         expect(confirms()).toBe(3);
+    });
+
+    test("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", () => {
+        const { button, press, now, confirms } = setup({ step: -1 });
+        for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            if (!Object.keys(init).length) event.preventDefault();
+            button.dispatchEvent(event);
+        }
+        expect(confirms()).toBe(0);
+        press("ArrowUp");
+        expect(now()).toBe("10");
+        press("Escape");
+        expect(now()).toBe("0");
+        press("End");
+        expect(confirms()).toBe(1);
+    });
+    test("disabling and re-enabling clears a partial keyboard confirmation", () => {
+        const { press, now, confirms, fixture } = setup({ step: 50 });
+        press("ArrowUp");
+        expect(now()).toBe("50");
+        fixture.componentRef.setInput("disabled", true);
+        fixture.detectChanges();
+        fixture.componentRef.setInput("disabled", false);
+        fixture.detectChanges();
+        press("ArrowUp");
+        expect(now()).toBe("50");
+        expect(confirms()).toBe(0);
     });
 
     test("disabled ignores the keys", () => {

@@ -6,6 +6,7 @@ See `components/select-with-extras/index.md` for canonical documentation.
 
 ## Parameters
 
+- `Name` and `Form` set the submission name and external form ID on the native select.
 - `Label`: string (required)
 - `Value`, `ValueChanged`: two-way with `@bind-Value`
 - `Required`, `Disabled`: bool

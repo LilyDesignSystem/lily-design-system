@@ -1,3 +1,4 @@
+import { treeBranchKey } from "./tree-list-keys";
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 
 /**
@@ -36,35 +37,8 @@ export class TreeListItem {
     // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
     // nested one the event bubbled up from. Swapped in right-to-left layouts.
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const item = event.currentTarget as HTMLElement;
-        if (event.target !== item) return;
-        const rtl = getComputedStyle(item).direction === "rtl";
-        const open = rtl ? "ArrowLeft" : "ArrowRight";
-        const close = rtl ? "ArrowRight" : "ArrowLeft";
-        if (event.key === open) {
-            if (this.expanded() === false) {
-                event.preventDefault();
-                this.expanded.set(true);
-            } else if (this.expanded() === true) {
-                const child = item.querySelector<HTMLElement>("[role='treeitem']");
-                if (child) {
-                    event.preventDefault();
-                    child.focus();
-                }
-            }
-        } else if (event.key === close) {
-            if (this.expanded() === true) {
-                event.preventDefault();
-                this.expanded.set(false);
-            } else {
-                const parent = item.parentElement?.closest<HTMLElement>("[role='treeitem']");
-                if (parent) {
-                    event.preventDefault();
-                    parent.focus();
-                }
-            }
-        }
+        treeBranchKey(event, event.currentTarget as HTMLElement, this.expanded(), (next) =>
+            this.expanded.set(next),
+        );
     }
 }

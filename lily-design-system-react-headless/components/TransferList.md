@@ -31,14 +31,18 @@ A dual list box for moving items between two lists. The component is a `role="gr
   actions={
     <>
       <button
+        type="button"
+        data-transfer-to="target"
         onClick={moveRight}
-        aria-label="Move right"
+        aria-label="Add to selected"
       >
         →
       </button>
       <button
+        type="button"
+        data-transfer-to="source"
         onClick={moveLeft}
-        aria-label="Move left"
+        aria-label="Return to available"
       >
         ←
       </button>
@@ -46,6 +50,12 @@ A dual list box for moving items between two lists. The component is a `role="gr
   }
 />
 ```
+
+## Focus after a move
+
+Mark the button that adds items with `data-transfer-to="target"` and the button that returns them with `data-transfer-to="source"`. The application moves the items. Keep the button enabled while another move is possible. Disable or remove it when the action is complete.
+
+When the button becomes unavailable, focus follows the moved items to the destination listbox or the first available control there. Make each listbox focusable and give it an accessible name. If the application already moved focus, that choice takes priority.
 
 ## Keyboard Interactions
 

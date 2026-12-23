@@ -41,6 +41,7 @@
 // References:
 //   - USWDS Input mask: https://designsystem.digital.gov/components/input-mask/
 
+import { compositeAria } from "./composite-aria";
 import React from "react";
 
 export interface InputWithMaskProps {
@@ -70,17 +71,19 @@ export default function InputWithMask({
     inputId,
     labelledBy,
     mask,
-    value = "",
+    value,
     placeholder,
     disabled = false,
     onInput,
     ...restProps
 }: InputWithMaskProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
     return (
         <div
             className={`input-with-mask ${className}`}
             data-mask={mask}
             {...restProps}
+            {...aria.wrapper}
         >
             <span
                 className="input-with-mask-display"
@@ -92,15 +95,12 @@ export default function InputWithMask({
                 className="input-with-mask-control"
                 type="text"
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.control}
                 value={value}
                 placeholder={placeholder}
                 disabled={disabled}
                 onInput={onInput}
-                onChange={() => {
-                    /* React requires onChange when value is provided */
-                }}
+                onChange={value === undefined ? undefined : () => {}}
             />
         </div>
     );

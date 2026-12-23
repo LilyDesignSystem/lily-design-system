@@ -1,47 +1,11 @@
-// TreeSelect component
-//
-// A select dropdown showing a tree of hierarchical options. The component
-// is a `role="combobox"` container with a trigger button and a panel that
-// holds the tree (typically supplied as TreeNav/TreeList).
-//
-// Props:
-//   className    — string, optional. CSS class name.
-//   label        — string, REQUIRED. aria-label.
-//   expanded     — boolean, default false. Whether the tree panel is open.
-//   disabled     — boolean, default false.
-//   multiple     — boolean, default false. Sets data-multiple on container.
-//   placeholder  — string, optional.
-//   value        — string, optional. Display value on the trigger.
-//   onClick      — (event: React.MouseEvent) => void, optional. Trigger click handler.
-//   children     — ReactNode, required. Tree content.
-//   ...restProps — additional HTML attributes spread onto the root <div>.
-//
-// Syntax:
-//   <TreeSelect label="Category" expanded={open} value={selected} onClick={toggle}>
-//     <TreeNav>…</TreeNav>
-//   </TreeSelect>
-//
-// Accessibility:
-//   - role="combobox", aria-haspopup="tree", aria-expanded, aria-label
-//   - data-multiple when `multiple` (aria-multiselectable is invalid on a combobox)
-//
-// Internationalization:
-//   - All user-facing strings (label, placeholder, value) are consumer-supplied.
-//
-// Claude rules:
-//   - Headless: no CSS, no styles
-//   - label is non-optional in the interface
-//
-// References:
-//   - Ant Design TreeSelect: https://ant.design/components/tree-select
-
 import React from "react";
+import { compositeAria } from "./composite-aria";
 import { attachTreePopup, type TreeSelection } from "./widget-keys";
 import { usePopoverState } from "./Popover";
 
 export interface TreeSelectProps {
     className?: string;
-    /** aria-label for the combobox (required) */
+    /** Name the trigger here or associate a visible label with inputId or labelledBy. */
     label?: string;
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     inputId?: string;
@@ -84,18 +48,21 @@ export default function TreeSelect({
     children,
     ...restProps
 }: TreeSelectProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
+    const panelId = React.useId();
     const panelRef = React.useRef<HTMLDivElement>(null);
-    usePopoverState(panelRef, expanded);
+    const open = expanded && !disabled;
+    usePopoverState(panelRef, open);
     const rootRef = React.useRef<HTMLDivElement>(null);
     const latest = React.useRef({ onExpandedChange, onSelect });
     latest.current = { onExpandedChange, onSelect };
-    React.useEffect(
+    React.useLayoutEffect(
         () =>
             attachTreePopup(rootRef.current!, {
                 onOpen: (open) => latest.current.onExpandedChange?.(open),
                 onSelect: (selection) => latest.current.onSelect?.(selection),
             }),
-        [],
+        [open, multiple],
     );
 
     return (
@@ -104,24 +71,32 @@ export default function TreeSelect({
             className={`tree-select ${className}`}
             data-multiple={multiple ? true : undefined}
             {...restProps}
+            {...aria.wrapper}
         >
             <button
                 className="tree-select-trigger"
                 type="button"
                 role="combobox"
                 aria-haspopup="tree"
-                aria-expanded={expanded}
+                aria-controls={panelId}
+                aria-expanded={open}
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.control}
                 disabled={disabled}
-                onClick={onClick}
+                // The tree listens directly on the button. Let the caller veto the click first.
+                onClickCapture={
+                    onClick &&
+                    ((event) => {
+                        if (!event.currentTarget.matches(":disabled")) onClick(event);
+                    })
+                }
             >
                 {value || placeholder}
             </button>
             <div
                 className="tree-select-panel"
                 ref={panelRef}
+                id={panelId}
                 popover="manual"
             >
                 {children}

@@ -2,7 +2,7 @@
 
 A theme select option is a single `<option>` element for use inside a ThemeSelect dropdown. It represents one available theme choice such as light, dark, high-contrast, or system default. The component wraps the native HTML `<option>` element and accepts a value prop for the theme identifier and children for the visible label text.
 
-Supports `selected` for pre-selecting a theme and `disabled` for preventing selection, both using native HTML attributes. All accessibility behavior is provided automatically by the browser's native `<option>` element within the parent `<select>`.
+Set `defaultValue` on the parent `ThemeSelect` for an initial theme, or use `value` and `onChange` there to control selection. Set `disabled` on an unavailable option. All accessibility behavior is provided automatically by the browser's native `<option>` element within the parent `<select>`.
 
 ## Implementation Notes
 
@@ -16,7 +16,7 @@ Supports `selected` for pre-selecting a theme and `disabled` for preventing sele
 ## Props
 
 - `value`: string (required) -- the theme identifier submitted when selected
-- `selected`: boolean (default: false) -- whether this theme option is pre-selected
+- `selected` — optional legacy attribute. React recommends setting the selection on the parent select.
 - `disabled`: boolean (default: false) -- whether this theme option is disabled
 - `children`: ReactNode (required) -- option label text
 - `...restProps`: Any additional HTML attributes passed to the `<option>` element

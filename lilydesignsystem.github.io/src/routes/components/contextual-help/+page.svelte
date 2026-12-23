@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"contextual-help\" aria-label=\"a help button that opens a popover with explanatory content\">ContextualHelp</div>";
   const svelteSource: string = "// In your Svelte component:\nimport ContextualHelp from \"lily-design-system-svelte-headless/components/ContextualHelp/ContextualHelp.svelte\";\n\n<ContextualHelp>\n  <!-- content -->\n</ContextualHelp>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import ContextualHelp from \"./ContextualHelp.svelte\";\n\n  let open = $state(false);\n<\/script>\n\n<ContextualHelp\n  label=\"Help with this field\"\n  expanded={open}\n  onclick={() => (open = !open)}\n>\n  <p>Why we ask: this helps verify your account.</p>\n</ContextualHelp>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ContextualHelp from \"./ContextualHelp.svelte\";\n\n  let open = $state(false);\n<\/script>\n\n<ContextualHelp\n  label=\"Help with this field\"\n  triggerLabel=\"?\"\n  bind:expanded={open}\n>\n  <p>Why we ask: this helps verify your account.</p>\n</ContextualHelp>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -3,6 +3,7 @@ import {
     ChangeDetectionStrategy,
     DestroyRef,
     Component,
+    computed,
     ElementRef,
     effect,
     input,
@@ -51,7 +52,7 @@ let nextUid = 0;
     selector: "lily-wheel-picker",
     providers: [provideFormValue(() => WheelPicker, "value")],
     standalone: true,
-    template: `<div class="wheel-picker {{ className() }}"><div #list class="wheel-picker-list" role="listbox" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-orientation]="orientation()" [attr.aria-disabled]="disabled() ? 'true' : null" [attr.aria-activedescendant]="selectedIndex() >= 0 ? uid + '-option-' + selectedIndex() : null" [attr.tabindex]="disabled() ? -1 : 0" (keydown)="onKeydown($event)" (click)="onClick($event)">@for (option of options(); track option.value; let i = $index) {<div class="wheel-picker-option" role="option" [attr.id]="uid + '-option-' + i" [attr.aria-selected]="i === selectedIndex()" [attr.aria-disabled]="option.disabled ? 'true' : null" [attr.data-value]="option.value" [attr.data-index]="i">{{ option.label }}</div>}</div>@if (name()) {<input type="hidden" [attr.name]="name()" [value]="value()" [attr.form]="form() ?? null" [disabled]="disabled()" />}</div>`,
+    template: `<div class="wheel-picker {{ className() }}"><div #list class="wheel-picker-list" role="listbox" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-orientation]="orientation()" [attr.aria-disabled]="disabled() ? 'true' : null" [attr.aria-activedescendant]="selectedIndex() >= 0 ? uid + '-option-' + selectedIndex() : null" [attr.tabindex]="disabled() ? -1 : 0" (keydown)="onKeydown($event)" (click)="onClick($event)">@for (option of options(); track option.value; let i = $index) {<div class="wheel-picker-option" role="option" [attr.id]="uid + '-option-' + i" [attr.aria-selected]="i === selectedIndex()" [attr.aria-disabled]="option.disabled ? 'true' : null" [attr.data-value]="option.value" [attr.data-index]="i">{{ option.label }}</div>}</div>@if (name()) {<input type="hidden" [attr.name]="name()" [value]="value()" [attr.form]="form() || null" [disabled]="disabled()" />}</div>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -86,13 +87,15 @@ export class WheelPicker implements OnInit {
     private readonly list = viewChild<ElementRef<HTMLElement>>("list");
     private typeahead: WheelTypeahead = { prefix: "", at: 0 };
 
-    protected selectedIndex(): number {
+    protected readonly selectedIndex = computed(() => {
         const value = this.value();
         return this.options().findIndex((o) => o.value === value);
-    }
+    });
 
     constructor() {
-        restoreOnFormReset(this.value, 0, () => this.form());
+        restoreOnFormReset(this.value, 0, this.form, () => {
+            this.typeahead = { prefix: "", at: 0 };
+        });
         // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
         effect(() => {
             void [this.list(), this.value(), this.options(), this.orientation()];
@@ -140,6 +143,7 @@ export class WheelPicker implements OnInit {
         if (this.disabled()) return;
         const el = this.list()?.nativeElement;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.defaultPrevented || event.isComposing) return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, this.orientation(), el ? isWheelRtl(el) : false);
         if (move) {

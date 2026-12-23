@@ -2,7 +2,7 @@
 
 An option component wraps the native HTML `<option>` element for use inside `<select>` elements. It accepts a value prop for the form submission value and renders children as the visible option label text.
 
-The component supports `selected` for pre-selecting an option and `disabled` for preventing selection, both using native HTML attributes. All accessibility behavior is provided automatically by the browser's native `<option>` element within the parent `<select>`.
+Use the parent select's `defaultValue` to set an initial choice, or `value` and `onChange` to manage selection in React. The option can be disabled independently.
 
 ## Implementation Notes
 
@@ -23,7 +23,10 @@ The component supports `selected` for pre-selecting an option and `disabled` for
 ## Usage
 
 ```tsx
-<select>
+<select
+  aria-label="Country"
+  defaultValue="uk"
+>
   <Option value="us">United States</Option>
   <Option value="uk">United Kingdom</Option>
 </select>

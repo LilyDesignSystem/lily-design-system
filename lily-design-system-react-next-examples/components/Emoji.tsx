@@ -39,6 +39,7 @@
 // References:
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface EmojiProps {
@@ -55,8 +56,8 @@ export default function Emoji({ className = "", emoji, label, ...restProps }: Em
         <span
             className={`emoji ${className}`}
             role="img"
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {emoji}
         </span>

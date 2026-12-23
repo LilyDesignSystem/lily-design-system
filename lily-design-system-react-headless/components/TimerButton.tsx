@@ -1,34 +1,10 @@
-// TimerButton component
-//
-// A button that auto-activates after a configurable countdown. Useful for
-// "auto-confirm in 5 seconds" or "session continuing in 30 seconds"
-// flows where the user can click to act immediately or let the timer
-// expire to act for them. The component announces the countdown via an
-// aria-live={live} region and exposes the remaining seconds via the
-// `remainingSeconds` value passed back to the consumer's render callback.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   label    — string, required. Accessible label describing the action.
-//   duration — number, required. Countdown duration in seconds.
-//   onClick  — callback, optional. Called when the button activates,
-//              either manually or when the countdown reaches zero.
-//   disabled — boolean, default false.
-//   children — ReactNode, required. Button content; receives a render
-//              prop or static content.
-//   ...restProps — additional HTML attributes spread onto the <button>.
-//
-// Accessibility:
-//   - Native <button> semantics
-//   - aria-label describes the action
-//   - aria-live={live} announces countdown updates without interruption
-//
-// Claude rules:
-//   - Headless: no CSS, no styles — consumer provides all styling
-//   - The component owns the timer; clears it on unmount and on activation
+// TimerButton activates once, on a manual press or at the countdown deadline.
 
-import React, { useEffect, useRef, useState } from "react";
-import { warnMissingName } from "./dev-warning";
+import { buttonCountdown, countdownSeconds } from "./button-countdown";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import { useNameWarning } from "./name-warning";
+import { startButtonTimer } from "./timer-fieldset";
+import { blockButtonClick } from "./button-activation";
 
 export interface TimerButtonProps {
     className?: string;
@@ -60,43 +36,47 @@ export default function TimerButton({
     children,
     ...restProps
 }: TimerButtonProps) {
-    warnMissingName("TimerButton", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [remainingSeconds, setRemainingSeconds] = useState(duration);
-    const firedRef = useRef(false);
-
-    useEffect(() => {
-        if (disabled) return;
-        const start = Date.now();
-        const interval = setInterval(() => {
-            const elapsed = (Date.now() - start) / 1000;
-            const remaining = Math.max(0, duration - Math.floor(elapsed));
-            setRemainingSeconds(remaining);
-            if (remaining === 0 && !firedRef.current) {
-                firedRef.current = true;
-                clearInterval(interval);
-                onClick?.();
-            }
-        }, 250);
-        return () => clearInterval(interval);
-    }, [duration, disabled, onClick]);
-
-    const handleClick = () => {
-        if (firedRef.current || disabled) return;
-        firedRef.current = true;
-        onClick?.();
-    };
+    const button = useRef<HTMLButtonElement>(null);
+    const setButton = useNameWarning<HTMLButtonElement>("TimerButton", label, restProps, button);
+    const [remainingSeconds, setRemainingSeconds] = useState(() => countdownSeconds(duration));
+    const callback = useRef(onClick);
+    useLayoutEffect(() => {
+        callback.current = onClick;
+    }, [onClick]);
+    // A new callback should take effect without moving the deadline.
+    const [countdown] = useState(() =>
+        buttonCountdown(setRemainingSeconds, () => callback.current?.()),
+    );
+    const unavailable =
+        disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
+    useLayoutEffect(
+        () =>
+            button.current
+                ? startButtonTimer(button.current, duration, unavailable, countdown.start)
+                : undefined,
+        [countdown, duration, unavailable],
+    );
 
     return (
         <button
+            aria-label={label}
+            {...restProps}
+            ref={setButton}
             type="button"
             className={`timer-button ${className}`}
-            aria-label={label}
             aria-live={live}
             aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
             data-remaining-seconds={remainingSeconds}
             disabled={disabled}
-            onClick={handleClick}
-            {...restProps}
+            onClick={(event) => {
+                if (
+                    !event.defaultPrevented &&
+                    !unavailable &&
+                    !event.currentTarget.matches(":disabled")
+                )
+                    countdown.fire();
+            }}
+            {...blockButtonClick(unavailable)}
         >
             {children}
         </button>

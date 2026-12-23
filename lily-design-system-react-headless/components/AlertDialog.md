@@ -14,7 +14,7 @@ critical error messages that require acknowledgment.
 
 ## Implementation Notes
 
-- Uses native HTML `<dialog>` element with the `open` attribute for visibility
+- Opens the native `<dialog>` as a modal. Use `onChange` to update the parent’s `open` state.
 - `role="alertdialog"` distinguishes from regular dialogs -- indicates critical content requiring acknowledgment
 - Controlled `open` prop for managing dialog visibility
 - Conditionally rendered to remove from DOM when closed
@@ -22,7 +22,7 @@ critical error messages that require acknowledgment.
 - Title rendered in a `<p><strong>` element, or a heading with `headingLevel`, referenced by `aria-labelledby`
 - Class hooks: `alert-dialog-content`, `alert-dialog-title` and `alert-dialog-description`
 - Description rendered in a `<p>` element, referenced by `aria-describedby` when present
-- The dialog opens with `showModal()`: the browser traps focus and fires `cancel` on Escape, which closes it
+- Focus stays inside the modal. When a confirmation opens over another dialog, cancelling it leaves the underlying dialog open.
 
 ## Props
 

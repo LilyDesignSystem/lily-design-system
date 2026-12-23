@@ -12,6 +12,8 @@ The `open` prop is two-way controlled, allowing parent components to programmati
 | children     | ReactNode       | required | A `<summary>` and content elements        |
 | ...restProps | HTML attributes | —        | Spread onto the `<details>`               |
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state. Changing `open` updates the disclosure without calling `onChange`. The `onToggle` handler receives the native disclosure event independently.
+
 ## Usage
 
 ```tsx

@@ -1,8 +1,9 @@
 // QuantityInputDiv: a quantity entered as a number and a unit, each unit with its own min, max and step (tasks.md P29-T8). A
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
-import { omit, createEffect, createSignal, createUniqueId, onSettled, untrack } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
+import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 export interface QuantityUnit {
@@ -30,6 +31,7 @@ export interface QuantityInputDivProps {
     onMagnitudeChange?: (magnitude: string) => void;
     onUnitChange?: (unit: string) => void;
     name?: string;
+    form?: string;
     required?: boolean;
     disabled?: boolean;
     id?: string;
@@ -58,6 +60,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
         "onMagnitudeChange",
         "onUnitChange",
         "name",
+        "form",
         "required",
         "disabled",
         "id",
@@ -97,25 +100,23 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
     const chosen = () => p.units.find((u) => u.value === unit()) ?? p.units[0];
 
     // A form reset puts the native controls back; put the state back with them.
-    const root: { current: HTMLDivElement | null } = { current: null };
-    const initial = { current: { magnitude: magnitude(), unit: unit() } };
-    onSettled(() =>
-        untrack(() => {
-            const form = root.current?.closest("form");
-            if (!form) return;
-            const onReset = () =>
-                setTimeout(() => {
-                    setMagnitude(initial.current.magnitude);
-                    setUnit(initial.current.unit);
-                }, 0);
-            form.addEventListener("reset", onReset);
-            return () => form.removeEventListener("reset", onReset);
-        }),
+    let number: HTMLInputElement | undefined;
+    const initial = untrack(() => ({ magnitude: magnitude(), unit: unit() }));
+    useFormReset(
+        () => number,
+        () => {
+            setMagnitude(initial.magnitude);
+            setUnit(
+                p.units.find((option) => option.value === initial.unit)?.value ??
+                    p.units[0]?.value ??
+                    "",
+            );
+            if (number) number.value = initial.magnitude;
+        },
+        () => p.form,
     );
-
     return (
         <div
-            ref={(el) => (root.current = el)}
             class={`quantity-input-div ${p.class}`}
             role="group"
             aria-label={p.label || undefined}
@@ -123,6 +124,10 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
         >
             <label for={`${baseId()}-magnitude`}>{p.magnitudeLabel}</label>
             <input
+                ref={(el) => {
+                    number = el;
+                }}
+                form={p.form}
                 class="quantity-input-div-magnitude"
                 id={`${baseId()}-magnitude`}
                 name={p.name ? `${p.name}-magnitude` : undefined}
@@ -145,10 +150,11 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                 <>
                     <label for={`${baseId()}-unit`}>{p.unitLabel}</label>
                     <select
+                        form={p.form}
                         class="quantity-input-div-unit"
                         id={`${baseId()}-unit`}
                         name={p.name ? `${p.name}-unit` : undefined}
-                        value={unit()}
+                        value={chosen()?.value}
                         onChange={(event) => {
                             setUnit(event.target.value);
                             p.onUnitChange?.(event.target.value);
@@ -159,7 +165,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                         {p.units.map((option) => (
                             <option
                                 value={option.value}
-                                defaultSelected={option.value === unit()}
+                                defaultSelected={option.value === chosen()?.value}
                             >
                                 {option.label}
                             </option>
@@ -177,6 +183,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                     {p.name ? (
                         <input
                             type="hidden"
+                            form={p.form}
                             name={`${p.name}-unit`}
                             value={p.units[0].value}
                             disabled={p.disabled}

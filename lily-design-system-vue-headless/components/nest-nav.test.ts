@@ -223,3 +223,56 @@ describe("nestController", () => {
         expect(seen()).toEqual(["Gifts", "Electronics", "Books"]);
     });
 });
+
+test("a reused level updates its opener and the current path when the row changes identity", async () => {
+    const root = setup();
+    controller!.update(["books"]);
+    const books = button("Books");
+    const level = root.querySelector<HTMLElement>("#books")!;
+    const item = books.closest<HTMLElement>(".nest-list-item")!;
+    level.id = "fiction";
+    item.dataset["value"] = "fiction";
+    await Promise.resolve();
+    expect(books.getAttribute("aria-controls")).toBe("fiction");
+    expect(books.getAttribute("aria-expanded")).toBe("false");
+    expect(root.dataset["depth"]).toBe("0");
+    expect(level.hidden).toBe(true);
+    item.dataset["value"] = "books";
+    await Promise.resolve();
+    expect(level.hidden).toBe(false);
+    expect(root.dataset["depth"]).toBe("1");
+});
+
+test("removing just the list releases the opener and a new list can take its place", async () => {
+    const root = setup();
+    const books = button("Books");
+    books.click();
+    root.querySelector("#books")!.remove();
+    await Promise.resolve();
+    expect(books.hidden).toBe(false);
+    expect(books.hasAttribute("aria-controls")).toBe(false);
+    expect(books.getAttribute("aria-expanded")).toBe("false");
+    books.insertAdjacentHTML("afterend", list(back("All books"), ' id="library"'));
+    await Promise.resolve();
+    expect(books.getAttribute("aria-controls")).toBe("library");
+    expect(books.getAttribute("aria-expanded")).toBe("true");
+});
+
+test("a removed list does not take a consumer replacement aria-controls with it", async () => {
+    const root = setup();
+    const books = button("Books");
+    root.querySelector("#books")!.remove();
+    books.setAttribute("aria-controls", "another-panel");
+    await Promise.resolve();
+    expect(books.getAttribute("aria-controls")).toBe("another-panel");
+});
+
+test("a disabled opener never hides its neighbours or requests a path change", () => {
+    const onChange = vi.fn();
+    const root = setup(MENU, { onChange });
+    const books = button("Books");
+    books.setAttribute("aria-disabled", "true");
+    books.click();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(root.dataset["depth"]).toBe("0");
+});

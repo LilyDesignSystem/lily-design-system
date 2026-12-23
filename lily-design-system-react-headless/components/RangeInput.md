@@ -14,8 +14,9 @@ Range inputs are commonly used for volume controls, brightness settings, price f
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: number (default: 50) -- current numeric value, controlled with `value + onChange`
+- `label` — accessible name when the control has no visible label.
+- `value` — optional controlled number. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to 50. The browser keeps edits and handles form reset.
 - `min`: number (default: 0) -- minimum allowed value
 - `max`: number (default: 100) -- maximum allowed value
 - `step`: number (default: 1) -- increment between selectable values

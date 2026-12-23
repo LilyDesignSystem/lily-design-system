@@ -1,41 +1,34 @@
 # SplitView
 
-A two-panel resizable layout container with a draggable divider between them. Inspired by Adobe Spectrum's SplitView.
-
-## Implementation Notes
-
-- The two panels are passed via `primary` and `secondary` props (not `children`)
-- The optional `divider` prop replaces the default separator
-- The default separator has `role="separator"`, `aria-orientation`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `tabIndex={0}` for keyboard resize
-- `data-orientation` and `data-split-percent` are exposed for consumer styling
-- All user-facing strings are consumer-supplied (i18n-ready)
-
-## Props
-
-- `label`: string (**required**) — aria-label for the container
-- `orientation`: `"horizontal" | "vertical"` (default: `"horizontal"`)
-- `primary`: ReactNode (**required**) — first panel content
-- `secondary`: ReactNode (**required**) — second panel content
-- `divider`: ReactNode (optional) — custom divider content
-- `splitPercent`: number 0-100 (default: `50`) — initial split position as percentage
-- `...restProps`: any additional HTML attributes passed to the root `<div>`
+SplitView groups two panels with a draggable, keyboard-accessible divider. Each panel can contain an independent split view.
 
 ## Usage
 
 ```tsx
 <SplitView
-  label="File browser"
-  orientation="horizontal"
-  splitPercent={30}
-  primary={<FileTree label="Files">{files}</FileTree>}
-  secondary={<FilePreview />}
+  label="Editor and preview"
+  orientation="vertical"
+  splitPercent={60}
+  primary={<p>Editor</p>}
+  secondary={<p>Preview</p>}
 />
 ```
 
-## ARIA
+## Props
 
-- The default divider has `role="separator"`, `aria-orientation`, `aria-valuenow`/`min`/`max`, and `tabIndex={0}`
+- `label` (required string) names the group and the default separator. Use distinct labels for nested views.
+- `primary` and `secondary` (required React nodes) supply the two sections.
+- `orientation` describes the divider. A horizontal divider moves up and down. A vertical divider moves left and right. The default is `"horizontal"`.
+- `splitPercent` sets the primary panel's share, clamped to 0–100. The default is 50.
+- `onSplitChange(value)` reports each new percentage. Use this value to size the panels in your layout.
+- `divider` replaces the default separator. A custom Splitter supplies its own label, orientation, value and step.
+- Additional HTML attributes go on the root div, which exposes `data-orientation` and `data-split-percent`.
+
+## Accessibility and interaction
+
+The default divider is a focusable separator. Its `aria-controls` identifies the primary section and `aria-valuenow` reports the percentage. Drag it or use the arrow keys along its axis. Hold Shift for ten steps. Home and End move to the bounds. Enter collapses or restores the primary panel.
 
 ## References
 
+- [WAI-ARIA Window Splitter Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)
 - [Adobe Spectrum SplitView](https://spectrum.adobe.com/page/split-view/)

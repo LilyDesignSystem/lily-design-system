@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"tab-panel\" aria-label=\"a content panel associated with a tab in a tab bar\">TabPanel</div>";
   const svelteSource: string = "// In your Svelte component:\nimport TabPanel from \"lily-design-system-svelte-headless/components/TabPanel/TabPanel.svelte\";\n\n<TabPanel>\n  <!-- content -->\n</TabPanel>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import TabPanel from \"./TabPanel.svelte\";\n\n  let current = $state(\"details\");\n<\/script>\n\n<TabPanel\n  label=\"Details\"\n  labelledBy=\"tab-details\"\n  selected={current === \"details\"}\n>\n  <p>Details content…</p>\n</TabPanel>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import TabPanel from \"./TabPanel.svelte\";\n  import TabBar from \"../TabBar/TabBar.svelte\";\n  import TabBarButton from \"../TabBarButton/TabBarButton.svelte\";\n  const id = $props.id();\n  let details = $state(true);\n<\/script>\n\n<TabBar label=\"Product\">\n  <TabBarButton\n    id={id + \"-tab\"}\n    controls={id + \"-panel\"}\n    selected={details}\n    onclick={() => (details = true)}>Details</TabBarButton\n  >\n  <TabBarButton\n    id={id + \"-reviews\"}\n    controls={id + \"-ratings\"}\n    selected={!details}\n    onclick={() => (details = false)}>Reviews</TabBarButton\n  ></TabBar\n>\n<TabPanel\n  id={id + \"-panel\"}\n  label=\"Details\"\n  labelledBy={id + \"-tab\"}\n  selected={details}>Product information</TabPanel\n>\n<TabPanel\n  id={id + \"-ratings\"}\n  label=\"Reviews\"\n  labelledBy={id + \"-reviews\"}\n  selected={!details}>Customer reviews</TabPanel\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -13,8 +13,24 @@ A quantity entered as a number and a unit, each unit with its own min, max and s
 - `@bind-Magnitude`, `@bind-Unit`: string -- the number as typed and the unit chosen; two-way
 - `Name`: string (optional) -- base name for `-magnitude` and `-unit`
 
+Set `Form` to the id of a separate form to associate all the fields with it. Use `Name` as the base for field names. If the selected unit is no longer offered, the number takes the limits of the first available unit and the select shows that same unit. A single unit is submitted in a hidden input.
+
 ## Usage
 
 ```razor
-<QuantityInputDiv Label="Weight" MagnitudeLabel="Amount" UnitLabel="Unit" Units="units" @bind-Magnitude="magnitude" @bind-Unit="unit" />
+<QuantityInputDiv Label="Weight" MagnitudeLabel="Amount" UnitLabel="Unit" Units="units" Name="weight" @bind-Magnitude="magnitude" @bind-Unit="unit" />
+```
+
+With the quantity outside the form, both `weight-magnitude` and `weight-unit` still belong to `measurements`.
+
+```razor
+<form id="measurements">
+    <button type="submit">Save</button>
+</form>
+<QuantityInputDiv Label="Weight" MagnitudeLabel="Amount" UnitLabel="Unit"
+    Units="units" Name="weight" Form="measurements" Unit="kg" />
+
+@code {
+    private readonly QuantityUnit[] units = [new("kg", "kilograms"), new("g", "grams")];
+}
 ```

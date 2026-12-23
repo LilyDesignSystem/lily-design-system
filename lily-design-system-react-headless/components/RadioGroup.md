@@ -15,7 +15,7 @@ Use RadioGroup when you need a set of mutually exclusive options, such as select
 
 ## Props
 
-- `label`: string (required) -- accessible label for the radio group, applied via `aria-label`
+- Supply `label` unless a visible legend or `aria-labelledby` already names the control. A blank `aria-label` leaves the accessible name intact.
 - `children`: ReactNode (required) -- radio button elements to render inside the fieldset
 - `...restProps`: unknown -- additional attributes spread onto the `<fieldset>` element
 

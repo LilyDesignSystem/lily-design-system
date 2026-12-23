@@ -102,6 +102,34 @@ public class SliderButtonTests : TestContext
     }
 
     [Fact]
+    public void Repeats_and_composition_do_not_confirm_and_Escape_cancels_progress()
+    {
+        var cut = Make(step: -1);
+        var button = cut.Find("button.slider-button");
+        button.KeyDown(new KeyboardEventArgs { Key = "Enter", IsComposing = true });
+        button.KeyDown(new KeyboardEventArgs { Key = "End", Repeat = true });
+        Assert.Equal(0, _confirms);
+        Press(cut, "ArrowUp");
+        Assert.Equal("10", Now(cut));
+        Press(cut, "Escape");
+        Assert.Equal("0", Now(cut));
+        Press(cut, "ArrowDown");
+        Assert.Equal("0", Now(cut));
+    }
+
+    [Fact]
+    public void Disabling_discards_partial_progress_even_after_enabling_again()
+    {
+        var cut = Make(step: 50);
+        Press(cut, "ArrowUp");
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        Press(cut, "ArrowUp");
+        Assert.Equal(0, _confirms);
+        Assert.Equal("50", Now(cut));
+    }
+
+    [Fact]
     public void Disabled_ignores_the_keys()
     {
         var cut = Make(disabled: true);

@@ -57,6 +57,10 @@ Scrollspy (spy): the links are the consumer's own `<a href="#id">` elements insi
 - The label prop provides the accessible name; no hardcoded strings
 - All link text is provided by consumers through children
 
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.
+
 ## References
 
 - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/

@@ -359,7 +359,7 @@
    "story": "lily-design-system-alpine-headless/components/badge.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/badge.html",
    "docPath": "lily-design-system-alpine-headless/components/badge.md",
-   "doc": "# Badge\n\nA small label for counts, statuses, or categories.\n\n- HTML tag: `<span>`\n- CSS class: `badge`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span\n  class=\"badge\"\n  data-type=\"default\"\n>\n  <!-- Consumer provides text content -->\n</span>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"status\", aria-label for accessible name\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# Badge\n\nA small label for counts, statuses, or categories.\n\n- HTML tag: `<span>`\n- CSS class: `badge`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span\n  class=\"badge\"\n  data-type=\"default\"\n>\n  <!-- Consumer provides text content -->\n</span>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nUse plain text for a static label. A static count needs context, such as `role=\"img\" aria-label=\"3 unread messages\"`. Add `role=\"status\"` for live updates.\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "banner": {
    "name": "Banner",
@@ -4539,7 +4539,7 @@
    "story": "lily-design-system-alpine-headless/components/splitter.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/splitter.html",
    "docPath": "lily-design-system-alpine-headless/components/splitter.md",
-   "doc": "# Splitter\n\nA draggable divider for resizing adjacent panels.\n\n- HTML tag: `<div>`\n- CSS class: `splitter`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div x-data=\"lilySplitter(50, 'vertical')\">\n  <!-- Consumer provides the first pane -->\n  <div\n    class=\"splitter\"\n    aria-label=\"\"\n    x-bind=\"separator\"\n  ></div>\n  <!-- Consumer provides the second pane -->\n</div>\n```\n\n## Keyboard\n\nLeft/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump; drag with a pointer\n\n## Accessibility\n\nrole=\"separator\" with aria-label, aria-orientation and aria-valuenow/min/max as a percentage; tabindex 0\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# Splitter\n\nA draggable divider for resizing adjacent panels.\n\n- HTML tag: `<div>`\n- CSS class: `splitter`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div x-data=\"lilySplitter(50, 'vertical')\">\n  <!-- Consumer provides the first pane -->\n  <div\n    class=\"splitter\"\n    aria-label=\"\"\n    x-bind=\"separator\"\n  ></div>\n  <!-- Consumer provides the second pane -->\n</div>\n```\n\n## Keyboard\n\nLeft/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump, Enter collapses or restores. Drag with a pointer.\n\nA held Enter key changes the position once per press. Set `aria-disabled=\"true\"` on the separator to block keyboard and pointer resizing. Listen for `lily:change` while moving and `lily:commit` for the settled position.\n\n## Accessibility\n\nrole=\"separator\" with aria-label, aria-orientation and aria-valuenow/min/max as a percentage; tabindex 0\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "statistic": {
    "name": "Statistic",

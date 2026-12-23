@@ -58,3 +58,41 @@ test("right-to-left swaps ArrowRight and ArrowLeft", () => {
     expect(item.getAttribute("aria-expanded")).toBe("true");
     handle.dispose();
 });
+
+test("roving and type-ahead stay in the visible tree inside a shadow root", () => {
+    const tree = mount(`
+        <li role="treeitem" tabindex="0" hidden>Hidden</li>
+        <li role="treeitem" aria-expanded="true">Branch
+            <ol role="tree"><li role="treeitem" tabindex="0">Inner</li></ol>
+            <ol role="group"><li role="treeitem" aria-disabled="true">Disabled</li>
+                <li role="treeitem">Child</li></ol>
+        </li>
+        <li role="treeitem">𠮷野</li>`);
+    const [hidden, branch, inner, disabled, child, last] =
+        tree.querySelectorAll('[role="treeitem"]');
+    const host = document.createElement("div");
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.append(tree);
+    const handle = initTreeList(tree);
+    const send = (key) =>
+        shadow.activeElement.dispatchEvent(
+            new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+        );
+    expect([hidden, branch, inner, disabled, child, last].map((el) => el.tabIndex)).toEqual([
+        -1, 0, 0, -1, -1, -1,
+    ]);
+    inner.focus();
+    expect(send("ArrowDown")).toBe(true);
+    expect(shadow.activeElement).toBe(inner);
+    expect(branch.tabIndex).toBe(0);
+    branch.focus();
+    expect(send("ArrowRight")).toBe(false);
+    expect(shadow.activeElement).toBe(child);
+    expect(send("𠮷")).toBe(false);
+    expect(shadow.activeElement).toBe(last);
+    expect([branch.tabIndex, child.tabIndex, last.tabIndex, inner.tabIndex]).toEqual([
+        -1, -1, 0, 0,
+    ]);
+    handle.dispose();
+});

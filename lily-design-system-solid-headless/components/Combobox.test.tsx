@@ -166,6 +166,30 @@ describe("Combobox", () => {
             flush();
         };
 
+        test("typing immediately after reset wins over pending restoration", async () => {
+            const { container } = render(() => <Host name="medicine" />);
+            const form = container.querySelector("form")!;
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            fireEvent.input(input, { target: { value: "fresh" } });
+            flush();
+            await settle();
+            expect(input.value).toBe("fresh");
+            expect(new FormData(form).get("medicine")).toBe("");
+        });
+
+        test("choosing an option immediately after reset wins over pending restoration", async () => {
+            const { container } = render(() => <Host name="medicine" />);
+            const form = container.querySelector("form")!;
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await choose(input);
+            await settle();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+        });
+
         test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
             const { container } = render(() => <Host name="medicine" />);
             const form = container.querySelector("form")!;

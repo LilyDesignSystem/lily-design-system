@@ -69,6 +69,7 @@ import { useFollowedProp } from "./followed-prop";
 
 import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
+import { choseItem, returnFocus, watchOutside } from "./menu-popup";
 import { ownItems, popupMenuKeydown } from "./menu-keys";
 
 /** showPopover's `source` option, newer than TypeScript's own DOM types. */
@@ -148,7 +149,12 @@ export default function DropdownMenu({
     // shows or hides the menu.
     usePopoverState(menuRef, open, change);
 
-    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+    useEffect(() => {
+        const menu = menuRef.current;
+        if (open && menu && !popoverSupported(menu))
+            return watchOutside(menu, () => change(false), triggerRef.current ?? undefined);
+    }, [open, onChange]);
+
     // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
     const openFocus = useRef<"first" | "last" | "menu">("first");
     function focusOnOpen() {
@@ -176,12 +182,21 @@ export default function DropdownMenu({
     }, [open]);
 
     function onTriggerKeydown(event: React.KeyboardEvent) {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.currentTarget.matches(':disabled, [aria-disabled="true"]')
+        )
+            return;
         if (event.key === "Enter" || event.key === " ") openFocus.current = "first";
         else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             openFocus.current = event.key === "ArrowDown" ? "first" : "last";
-            if (open) return;
+            if (open) return focusOnOpen();
             // `source` makes the trigger the popup's implicit anchor, as a click through commandfor does, so CSS anchor
             // positioning puts an ArrowDown opening under the button too. A browser without the option ignores it.
             if (menuRef.current && popoverSupported(menuRef.current))
@@ -192,7 +207,13 @@ export default function DropdownMenu({
 
     function toggleMenu(event: React.MouseEvent) {
         // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
-        if (event.detail > 0) openFocus.current = "menu";
+        if (event.defaultPrevented) return;
+        if (event.currentTarget.matches(':disabled, [aria-disabled="true"]')) {
+            // The native command also needs to be cancelled.
+            event.preventDefault();
+            return;
+        }
+        openFocus.current = event.detail > 0 ? "menu" : "first";
         if (menuRef.current && !popoverSupported(menuRef.current)) change(!open);
     }
 
@@ -200,14 +221,16 @@ export default function DropdownMenu({
     // goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is
     // nothing: focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Focus an item's action moved elsewhere stays.
     function close() {
-        if (menuRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+        if (menuRef.current) returnFocus(menuRef.current, triggerRef.current);
         change(false);
     }
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
-    function onMenuClick(event: React.MouseEvent) {
-        const item = (event.target as Element | null)?.closest?.(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") close();
+    function onMenuClick(event: React.MouseEvent<HTMLDivElement>) {
+        popupAttributes?.onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (!event.currentTarget.hidden && choseItem(event.nativeEvent, event.currentTarget))
+            close();
     }
 
     // Tab closes the menu and goes on from the button (APG menu button): focus returns to the trigger first, then the
@@ -218,8 +241,11 @@ export default function DropdownMenu({
         else change(false);
     }
 
-    function onMenuKeydown(event: React.KeyboardEvent) {
-        if (menuRef.current) popupMenuKeydown(event.nativeEvent, menuRef.current, close, leave);
+    function onMenuKeydown(event: React.KeyboardEvent<HTMLDivElement>) {
+        popupAttributes?.onKeyDown?.(event);
+        if (event.defaultPrevented) return;
+        if (!event.currentTarget.hidden)
+            popupMenuKeydown(event.nativeEvent, event.currentTarget, close, leave);
     }
 
     return (
@@ -241,12 +267,12 @@ export default function DropdownMenu({
                 popoverTarget={menuId}
                 {...{ command: "toggle-popover", commandfor: menuId }}
                 onClick={(event) => {
-                    toggleMenu(event);
                     triggerAttributes?.onClick?.(event);
+                    toggleMenu(event);
                 }}
                 onKeyDown={(event) => {
-                    onTriggerKeydown(event);
                     triggerAttributes?.onKeyDown?.(event);
+                    onTriggerKeydown(event);
                 }}
             >
                 {trigger ?? label}

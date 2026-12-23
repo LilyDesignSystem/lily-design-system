@@ -53,6 +53,7 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+import { blockButtonClick } from "./button-activation";
 import React from "react";
 
 export interface ButtonProps {
@@ -90,26 +91,17 @@ export default function Button({
     children,
     ...restProps
 }: ButtonProps) {
-    // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
-    // default button when Enter is pressed in one of its fields.
-    function click(event: React.MouseEvent) {
-        if (disabled && disabledFocusable) {
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-        }
-        onClick?.(event);
-    }
     return (
         <button
             className={`button ${className}`}
             type={type}
             disabled={disabled && !disabledFocusable}
-            aria-disabled={disabled && disabledFocusable ? "true" : undefined}
             aria-pressed={pressed}
             aria-label={label}
-            onClick={click}
+            onClick={onClick}
             {...restProps}
+            {...(disabled && disabledFocusable ? { "aria-disabled": "true" as const } : {})}
+            {...blockButtonClick(disabled)}
         >
             {children}
         </button>

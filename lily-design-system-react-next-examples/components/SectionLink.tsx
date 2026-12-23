@@ -29,11 +29,11 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog defaults href to "#top" and does not render `label`; this React component does the opposite (the Svelte one is canonical)
 //
 // References:
 //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
+import { resolveLabel } from "./resolve-label";
 export interface SectionLinkProps {
     className?: string;
     label?: string;
@@ -50,8 +50,8 @@ export default function SectionLink({
     return (
         <a
             className={`section-link ${className}`}
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </a>

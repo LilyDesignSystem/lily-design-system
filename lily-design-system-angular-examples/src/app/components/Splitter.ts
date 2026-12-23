@@ -1,8 +1,8 @@
 import {
     afterRenderEffect,
+    computed,
     ChangeDetectionStrategy,
     Component,
-    DestroyRef,
     ElementRef,
     OnInit,
     inject,
@@ -10,7 +10,7 @@ import {
     model,
     output,
 } from "@angular/core";
-import { attachSplitter, splitterPosition } from "./widget-keys";
+import { attachSplitter, splitterPosition, splitterValue } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -30,7 +30,7 @@ import { warnMissingName } from "./dev-warning";
     [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-orientation]="orientation()"
-    [attr.aria-valuenow]="value()"
+    [attr.aria-valuenow]="position()"
     [attr.aria-valuemin]="min()"
     [attr.aria-valuemax]="max()"
   ></div>`,
@@ -39,7 +39,6 @@ import { warnMissingName } from "./dev-warning";
 })
 export class Splitter implements OnInit {
     private readonly keysHost = inject(ElementRef);
-    private readonly keysDestroy = inject(DestroyRef);
 
     readonly orientation = input<"horizontal" | "vertical">("vertical");
     /** Position. Two-way bindable. */
@@ -59,17 +58,21 @@ export class Splitter implements OnInit {
      */
     readonly commit = output<number>();
 
+    protected readonly position = computed(() =>
+        splitterValue(this.value(), this.min(), this.max()),
+    );
+
     // A value set from outside moves the position too.
     private readonly syncPosition = afterRenderEffect(() => {
-        const position = splitterPosition(this.value(), this.unitSize());
+        const position = splitterPosition(this.position(), this.unitSize());
         this.keysHost.nativeElement
             .querySelector(".splitter")
             .style.setProperty("--splitter-position", position);
     });
 
-    ngAfterViewInit(): void {
+    private readonly bindInput = afterRenderEffect((onCleanup) => {
         const separator = this.keysHost.nativeElement.querySelector(".splitter");
-        this.keysDestroy.onDestroy(
+        onCleanup(
             attachSplitter(separator, {
                 step: this.step(),
                 unitSize: this.unitSize(),
@@ -77,7 +80,7 @@ export class Splitter implements OnInit {
                 onCommit: (next) => this.commit.emit(next),
             }),
         );
-    }
+    });
 
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */

@@ -1,6 +1,6 @@
 # Badge
 
-a small label for counts, statuses, or categories
+A static badge uses plain text. A nonblank label gives a static count `role="img"` and an accessible name, such as “3 unread messages”. Set `live` to announce changes through `role="status"`. A blank label leaves the visible text available.
 
 This is the Angular headless implementation. See `components/badge/index.md`
 in the canonical repo root for the cross-framework documentation.
@@ -8,7 +8,7 @@ in the canonical repo root for the cross-framework documentation.
 ## Selector
 
 ```html
-<lily-badge></lily-badge>
+<lily-badge label="3 unread messages">3</lily-badge>
 ```
 
 ## Files

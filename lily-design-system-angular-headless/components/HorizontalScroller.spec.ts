@@ -89,3 +89,51 @@ describe("HorizontalScroller — region and scrolling keys", () => {
         expect(scrollBy).not.toHaveBeenCalled();
     });
 });
+
+test("child controls, cancelled keys and composition keep their own arrow keys", () => {
+    const fixture = TestBed.createComponent(HorizontalScroller);
+    fixture.componentRef.setInput("label", "Gallery");
+    fixture.detectChanges();
+    const region = fixture.nativeElement.querySelector(".horizontal-scroller") as HTMLElement;
+    const field = region.appendChild(document.createElement("input"));
+    const scrollBy = vi.fn();
+    Object.defineProperty(region, "scrollBy", { value: scrollBy, configurable: true });
+    const press = (target: Element, init: KeyboardEventInit = {}) =>
+        target.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "ArrowRight",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    expect(press(field)).toBe(true);
+    expect(press(region, { isComposing: true })).toBe(true);
+    expect(press(region, { keyCode: 229 })).toBe(true);
+    region.addEventListener("keydown", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    expect(press(region)).toBe(false);
+    expect(scrollBy).not.toHaveBeenCalled();
+});
+test("the motion preference is read at key time", () => {
+    const fixture = TestBed.createComponent(HorizontalScroller);
+    fixture.componentRef.setInput("label", "Gallery");
+    fixture.detectChanges();
+    const region = fixture.nativeElement.querySelector(".horizontal-scroller") as HTMLElement;
+    const scrollBy = vi.fn();
+    Object.defineProperty(region, "scrollBy", { value: scrollBy, configurable: true });
+    const root = document.documentElement;
+    const original = root.getAttribute("data-motion");
+    try {
+        root.setAttribute("data-motion", "reduce");
+        region.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+        );
+        expect(scrollBy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
+    } finally {
+        if (original === null) root.removeAttribute("data-motion");
+        else root.setAttribute("data-motion", original);
+    }
+});

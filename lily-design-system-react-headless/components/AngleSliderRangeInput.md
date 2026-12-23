@@ -21,11 +21,13 @@ like 15 or 45 degrees.
 
 ## Props
 
-- `value`: number (default: 0, controlled) -- current angle in degrees
+- `value` — optional controlled number. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to 0. The browser keeps edits and handles form reset.
+- Changes to the angle, bounds and form reset keep `aria-valuenow` and `aria-valuetext` in sync with the thumb.
 - `min`: number (default: 0) -- minimum angle
 - `max`: number (default: 360) -- maximum angle
 - `step`: number (default: 1) -- step increment
-- `label`: string (required) -- accessible label
+- `label` — accessible name when the control has no visible label.
 - `disabled`: boolean (default: false)
 - `name`: string (optional) -- form field name
 - `id`: string (optional) -- element ID

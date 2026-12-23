@@ -7,6 +7,19 @@ const press = `const press = async (target, key, init = {}) => {
   await tick();
 };`;
 
+const compositionTest = (slug) => `
+  it("keeps the highlighted option during IME candidate selection", async () => {
+    await mount("${slug}");
+    ${slug === "autosuggest" ? "await suggest(fruit);" : "await label();"}
+    await press(input(), "ArrowDown");
+    const activeId = input().getAttribute("aria-activedescendant");
+    expect(activeId).toBeTruthy();
+    for (const key of ["ArrowDown", "Enter", "Escape"]) {
+      await press(input(), key, { keyCode: 229 });
+      expect(input().getAttribute("aria-activedescendant")).toBe(activeId);
+    }
+  });`;
+
 const options = (slug, n, attrs) =>
     Array.from(
         { length: n },
@@ -149,7 +162,7 @@ const suggest = async (values) => {
 const type = async (text) => { input().value = text; input().dispatchEvent(new Event("input", { bubbles: true })); await tick(); };
 const fruit = ["apple", "apricot", "avocado"];
 ${press}`,
-        test: `
+        test: `${compositionTest("autosuggest")}
   it("starts closed with the combobox contract on the input", async () => {
     await mount("autosuggest");
     expect(input().getAttribute("role")).toBe("combobox");
@@ -255,7 +268,7 @@ const opts = () => [...document.querySelectorAll(".combobox-option")];
 const label = async () => { ["Apple", "Banana", "Cherry"].forEach((t, i) => (opts()[i].textContent = t)); await tick(); };
 const type = async (text) => { input().value = text; input().dispatchEvent(new Event("input", { bubbles: true })); await tick(); };
 ${press}`,
-        test: `
+        test: `${compositionTest("combobox")}
   it("starts closed with the combobox contract on the input", async () => {
     await mount("combobox");
     expect(input().getAttribute("role")).toBe("combobox");
@@ -331,6 +344,18 @@ ${press}`,
     expect(new FormData(form).get("fruit")).toBe("");
     await press(input(), "ArrowDown");
     await press(input(), "Enter");
+    form.reset();
+    form.addEventListener("reset", event => event.preventDefault(), {once:true});
+    form.reset(); await tick(); await tick();
+    expect(new FormData(form).get("fruit")).toBe("");
+    expect(input().value).toBe("");
+    form.reset();
+    await type("later"); await tick();
+    expect(input().value).toBe("later");
+    form.reset();
+    document.querySelector(".combobox-option").click();
+    await tick(); await tick();
+    expect(new FormData(form).get("fruit")).toBe("apple");
     form.reset(); await tick(); await tick();
     expect(new FormData(form).get("fruit")).toBe("");
     expect(input().value).toBe("");
@@ -354,7 +379,7 @@ const opts = () => [...document.querySelectorAll(".command-option")];
 const label = async () => { ["Open file", "Open folder", "Save all"].forEach((t, i) => (opts()[i].textContent = t)); await tick(); };
 const type = async (text) => { input().value = text; input().dispatchEvent(new Event("input", { bubbles: true })); await tick(); };
 ${press}`,
-        test: `
+        test: `${compositionTest("command")}
   it("is a search landmark holding a search input and a listbox", async () => {
     await mount("command");
     expect(el().getAttribute("role")).toBe("search");
@@ -421,6 +446,35 @@ const later = () => new Promise((r) => setTimeout(r, 5));`,
     expect(el().getAttribute("role")).toBe("group");
     expect(el().querySelector("section.transfer-list-source")).not.toBeNull();
     expect(el().querySelector("section.transfer-list-target")).not.toBeNull();
+  });
+  it("a move button removed during its click still sends focus to the destination", async () => {
+      await mount("transfer-list");
+      const button = fill();
+      const target = el().querySelector('.transfer-list-target [role="listbox"]');
+      const icon = button.appendChild(document.createElement("span"));
+      button.addEventListener("click", () => button.remove());
+      button.focus();
+      icon.click();
+      await later();
+      expect(document.activeElement).toBe(target);
+  });
+
+  it("a move leaves focus on an outside control chosen by the app", async () => {
+      await mount("transfer-list");
+      const button = fill();
+      const outside = document.body.appendChild(document.createElement("button"));
+      try {
+          button.focus();
+          button.addEventListener("click", () => {
+              button.disabled = true;
+              outside.focus();
+          });
+          button.click();
+          await later();
+          expect(document.activeElement).toBe(outside);
+      } finally {
+          outside.remove();
+      }
   });
   it("P75-T6 focus stays on the move button while it still has work", async () => {
     await mount("transfer-list");

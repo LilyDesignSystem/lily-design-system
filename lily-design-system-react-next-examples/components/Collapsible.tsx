@@ -42,7 +42,9 @@
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useState } from "react";
+import { disclosureActivation } from "./button-activation";
+import { useDisclosure } from "./use-disclosure";
+import React from "react";
 
 export interface CollapsibleProps {
     className?: string;
@@ -55,6 +57,7 @@ export interface CollapsibleProps {
     children: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
     [key: string]: unknown;
 }
 
@@ -63,25 +66,19 @@ export default function Collapsible({
     summary,
     open: openProp = false,
     onChange,
+    onToggle,
     children,
     ...restProps
 }: CollapsibleProps) {
-    const [open, setOpen] = useState(openProp);
-
-    const handleToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
-        const newOpen = (e.currentTarget as HTMLDetailsElement).open;
-        setOpen(newOpen);
-        onChange?.(newOpen);
-    };
+    const disclosure = useDisclosure(openProp, onChange, onToggle);
 
     return (
         <details
             className={`collapsible ${className}`}
-            open={open}
-            onToggle={handleToggle}
+            {...disclosure}
             {...restProps}
         >
-            <summary>{summary}</summary>
+            <summary {...disclosureActivation(restProps["aria-disabled"])}>{summary}</summary>
             {children}
         </details>
     );

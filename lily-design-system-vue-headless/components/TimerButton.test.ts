@@ -71,4 +71,40 @@ describe("TimerButton", () => {
         await vi.advanceTimersByTimeAsync(2000);
         expect(emitted().click).toBeUndefined();
     });
+    test("fractional seconds are rounded only for display and a new label preserves the deadline", async () => {
+        const { rerender, emitted } = render(Subject, { props: { label: "Go", duration: 1.25 } });
+        const button = screen.getByRole("button");
+        expect(button.getAttribute("data-remaining-seconds")).toBe("2");
+        await vi.advanceTimersByTimeAsync(250);
+        expect(button.getAttribute("data-remaining-seconds")).toBe("1");
+        await rerender({ label: "Continue" });
+        await vi.advanceTimersByTimeAsync(999);
+        expect(emitted().click).toBeUndefined();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(emitted().click).toHaveLength(1);
+        expect(button.getAttribute("data-remaining-seconds")).toBe("0");
+    });
+    test("a disabled fieldset cancels the timer and re-enabling starts a full countdown", async () => {
+        const fired = vi.fn();
+        const fieldset = document.createElement("fieldset");
+        document.body.appendChild(fieldset);
+        render(Subject, {
+            container: fieldset,
+            props: { label: "Continue", duration: 1, onClick: fired },
+        });
+        const button = screen.getByRole("button");
+        await vi.advanceTimersByTimeAsync(500);
+        fieldset.disabled = true;
+        await Promise.resolve();
+        button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        await vi.advanceTimersByTimeAsync(1500);
+        expect(fired).not.toHaveBeenCalled();
+        fieldset.disabled = false;
+        await Promise.resolve();
+        await vi.advanceTimersByTimeAsync(999);
+        expect(fired).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(fired).toHaveBeenCalledOnce();
+        fieldset.remove();
+    });
 });

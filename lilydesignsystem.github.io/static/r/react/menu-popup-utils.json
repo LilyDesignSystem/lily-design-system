@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-popup-utils",
+  "type": "registry:lib",
+  "title": "menu-popup.ts",
+  "description": "Shared helper module menu-popup.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/menu-popup.ts",
+      "content": "const option = '[role=\"menuitem\"], [role=\"menuitemcheckbox\"], [role=\"menuitemradio\"]';\n\n/** A submenu trigger or a cancelled choice leaves the popup open. */\nexport function choseItem(event: MouseEvent, menu: HTMLElement): boolean {\n    if (event.defaultPrevented) return false;\n    const item = (event.target as Element).closest(option);\n    return (\n        !!item &&\n        menu.contains(item) &&\n        !item.matches(':disabled, [aria-disabled=\"true\"], [aria-controls]') &&\n        !item.closest('[hidden], [inert], [aria-hidden=\"true\"]')\n    );\n}\n\nexport function currentFocus(menu: HTMLElement): HTMLElement | null {\n    const root = menu.getRootNode() as Document | ShadowRoot;\n    return root.activeElement as HTMLElement | null;\n}\n\n/** A choice can move focus into another control, such as a dialog. */\nexport function returnFocus(menu: HTMLElement, trigger?: HTMLElement | null) {\n    if (menu.contains(currentFocus(menu))) trigger?.focus();\n}\n\n/** Watch outside presses while a fallback popup is open. Its trigger handles its own click. */\nexport function watchOutside(menu: HTMLElement, dismiss: () => void, trigger?: HTMLElement) {\n    const root = menu.getRootNode() as Document | ShadowRoot;\n    const doc = menu.ownerDocument;\n    const press = (event: Event) => {\n        const path = event.composedPath();\n        // A closed shadow tree hides its contents from the document listener.\n        if (event.currentTarget === doc && \"host\" in root && path.includes(root.host)) return;\n        if (!path.includes(menu) && !(trigger && path.includes(trigger))) dismiss();\n    };\n    root.addEventListener(\"pointerdown\", press, true);\n    if (root !== doc) doc.addEventListener(\"pointerdown\", press, true);\n    return () => {\n        root.removeEventListener(\"pointerdown\", press, true);\n        if (root !== doc) doc.removeEventListener(\"pointerdown\", press, true);\n    };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/menu-popup.ts"
+    }
+  ]
+}

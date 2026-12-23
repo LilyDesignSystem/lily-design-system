@@ -46,6 +46,7 @@
 //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radiobutton/
 //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useNameWarning } from "./name-warning";
 
@@ -69,8 +70,8 @@ export default function RadioGroup({
         <fieldset
             className={`radio-group ${className}`}
             role="radiogroup"
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         >
             {children}

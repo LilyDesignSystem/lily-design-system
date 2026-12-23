@@ -58,6 +58,7 @@ export default function TimeoutDialog({
 
     // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
     function handleCancel(event: React.SyntheticEvent<HTMLDialogElement>) {
+        if (event.target !== event.currentTarget) return;
         onCancel?.(event);
         if (!dismissible || popupTakesEscape(event.currentTarget)) event.preventDefault();
     }
@@ -65,6 +66,7 @@ export default function TimeoutDialog({
     // Before, Escape closed the dialog and the app was not told, so a later warning, which set open true again, never
     // showed (tasks.md P86-T3). The close event comes late: a warning shown again meanwhile stays shown.
     function handleClose(event: React.SyntheticEvent<HTMLDialogElement>) {
+        if (event.target !== event.currentTarget) return;
         onClose?.(event);
         if (!open || event.currentTarget.open) return;
         setOpen(false);
@@ -76,6 +78,7 @@ export default function TimeoutDialog({
             ref={ref}
             className={`timeout-dialog ${className}`}
             role="alertdialog"
+            tabIndex={-1}
             aria-modal="true"
             aria-label={label || undefined}
             onCancel={handleCancel}

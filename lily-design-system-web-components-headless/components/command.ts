@@ -6,14 +6,8 @@
 // builds a real <input type="search"> and a <div role="listbox"> as its
 // own children.
 //
-// The canonical contract (components/command/AGENTS.md) documents only
-// Tab-focus and leaves arrow-key navigation to the consumer; this
-// implementation additionally provides real keyboard navigation among
-// the listbox's role="option" children (arrow keys, Home/End,
-// aria-activedescendant, Enter to select) per the WAI-ARIA
-// Combobox/Listbox patterns it already cites — filtering the result set
-// itself remains the consumer's responsibility (the consumer supplies
-// and updates the option children based on `value`).
+// Arrow keys move the highlight. Enter clicks the highlighted option.
+// Filtering is the consumer's responsibility.
 //
 // Attributes:
 //   label — REQUIRED. Accessible name for the search region, the input,
@@ -30,6 +24,7 @@
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+import { availableOption } from "../lib/option-highlight.js";
 import { attachCommand } from "../lib/command-keys.js";
 import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
 
@@ -39,12 +34,21 @@ export class Command extends HTMLElement {
     }
 
     #built = false;
+    #detach?: () => void;
     #input: HTMLInputElement | null = null;
     #listbox: HTMLDivElement | null = null;
     #listboxId = nextId("lily-command-listbox");
 
+    disconnectedCallback(): void {
+        this.#detach?.();
+        this.#detach = undefined;
+    }
+
     connectedCallback(): void {
-        if (this.#built) return;
+        if (this.#built) {
+            this.#detach = attachCommand(this.#input!, this.#listbox!);
+            return;
+        }
         this.#built = true;
 
         applySelfClassName(this, "command");
@@ -67,8 +71,7 @@ export class Command extends HTMLElement {
         this.appendChild(input);
         this.appendChild(listbox);
 
-        // Built once and never torn down: the input and list live and die with this element.
-        attachCommand(input, listbox);
+        this.#detach = attachCommand(input, listbox);
 
         this.#sync();
     }
@@ -92,14 +95,13 @@ export class Command extends HTMLElement {
         const listbox = this.#listbox!;
 
         const label = this.getAttribute("label");
-        if (label !== null) {
-            this.setAttribute("aria-label", label);
-            input.setAttribute("aria-label", label);
-            listbox.setAttribute("aria-label", label);
+        for (const el of [this, input, listbox]) {
+            if (label !== null) el.setAttribute("aria-label", label);
+            else el.removeAttribute("aria-label");
         }
-
         const placeholder = this.getAttribute("placeholder");
         if (placeholder !== null) input.placeholder = placeholder;
+        else input.removeAttribute("placeholder");
 
         const value = this.getAttribute("value");
         // defaultValue too: a form reset restores an input to its default, so the initial value must be it.
@@ -122,6 +124,11 @@ export class Command extends HTMLElement {
 
     #onOptionClick = (event: MouseEvent): void => {
         const option = (event.target as HTMLElement).closest('[role="option"]');
-        if (option instanceof HTMLElement) this.#select(option);
+        if (
+            !event.defaultPrevented &&
+            option instanceof HTMLElement &&
+            availableOption(this.#listbox!, option)
+        )
+            this.#select(option);
     };
 }

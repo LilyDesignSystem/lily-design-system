@@ -112,3 +112,49 @@ describe("DateField", () => {
         expect(host.value).toBe("2019");
     });
 });
+
+test.each(["day", "month"] as const)(
+    "an external form submits only the displayed %s date parts and restores the original values",
+    async (precision) => {
+        const form = document.createElement("form");
+        form.id = "booking";
+        document.body.append(form);
+        try {
+            const initial = precision === "day" ? "2024-02-29" : "2024-02";
+            const container = document.createElement("lily-date-field");
+            for (const [key, value] of Object.entries({
+                "day-label": "Day",
+                "month-label": "Month",
+                "year-label": "Year",
+                label: "Date",
+                precision,
+                value: initial,
+                order: "dmy",
+                name: "start",
+                form: form.id,
+            }))
+                container.setAttribute(key, value);
+            document.body.append(container);
+            const read = () => Object.fromEntries(new FormData(form));
+            const original =
+                precision === "day"
+                    ? { "start-day": "29", "start-month": "02", "start-year": "2024" }
+                    : { "start-month": "02", "start-year": "2024" };
+            expect(read()).toEqual(original);
+            const year = container.querySelector<HTMLInputElement>(".date-field-year")!;
+            type(year, "");
+
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+
+            expect(read()).toEqual({ ...original, "start-year": "" });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+
+            expect(read()).toEqual(original);
+        } finally {
+            form.remove();
+        }
+    },
+);

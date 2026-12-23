@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-announced-text-utils",
+  "type": "registry:lib",
+  "title": "use-announced-text.ts",
+  "description": "Shared helper module use-announced-text.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/use-announced-text.ts",
+      "content": "import { useEffect, useState } from \"react\";\n\n/** Announce a burst of edits once. Clear obsolete messages immediately. */\nexport function useAnnouncedText(text: string, delay: number) {\n    const [announced, setAnnounced] = useState(text);\n    useEffect(() => {\n        if (text === announced) return;\n        if (!text || delay <= 0) {\n            setAnnounced(text);\n            return;\n        }\n        const timer = setTimeout(() => setAnnounced(text), delay);\n        return () => clearTimeout(timer);\n    }, [text, announced, delay]);\n    return announced;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/use-announced-text.ts"
+    }
+  ]
+}

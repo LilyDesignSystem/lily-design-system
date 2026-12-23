@@ -2,6 +2,8 @@
 
 A text input that proposes matching options as users type: the WAI-ARIA combobox pattern with list autocomplete. The input is the combobox; the suggestions are a listbox of options. The consumer computes the suggestions in onInput (filtering, fetching) and passes them back in `suggestions`; the component owns the open state, the highlight, the keys and the selection.
 
+Give each suggestion a unique, stable `value`. If results arrive in a different order, the highlight follows that value. Removing the highlighted suggestion clears the highlight. Press Escape while waiting for results to keep the list closed when they arrive.
+
 ## Props
 
 - `class` — string, optional. Appended to the root's class list.

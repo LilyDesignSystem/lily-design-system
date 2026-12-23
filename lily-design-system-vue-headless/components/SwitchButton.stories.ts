@@ -1,3 +1,4 @@
+import { expect, waitFor } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import SwitchButton from "./SwitchButton.vue";
 
@@ -10,4 +11,25 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+    args: { label: "Email updates", name: "updates" },
+    render: (args) => ({
+        components: { SwitchButton },
+        setup: () => ({ args }),
+        template: `<form aria-label="Preferences">
+            <label>Email updates <SwitchButton v-bind="args" /></label>
+            <button type="reset">Reset</button>
+        </form>`,
+    }),
+    play: async ({ canvas, userEvent }) => {
+        const form = canvas.getByRole("form", { name: "Preferences" });
+        if (!(form instanceof HTMLFormElement)) throw new Error("Missing preferences form");
+        const button = canvas.getByRole("switch", { name: "Email updates" });
+        await userEvent.click(button);
+        await expect(button).toHaveAttribute("aria-checked", "true");
+        await expect(new FormData(form).get("updates")).toBe("on");
+        await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+        await waitFor(() => expect(button).toHaveAttribute("aria-checked", "false"));
+        await expect(new FormData(form).has("updates")).toBe(false);
+    },
+};

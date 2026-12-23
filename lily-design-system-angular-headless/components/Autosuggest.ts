@@ -2,12 +2,16 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    afterRenderEffect,
+    ElementRef,
+    viewChild,
     input,
     model,
     output,
     signal,
     OnInit,
 } from "@angular/core";
+import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -58,7 +62,7 @@ export interface AutosuggestSuggestion {
       (keydown)="onKeydown($event)"
       (blur)="close()"
     />
-    <ul
+    <ul #list
       class="autosuggest-list"
       role="listbox"
       [id]="listId"
@@ -108,11 +112,20 @@ export class Autosuggest implements OnInit {
 
     protected readonly listId = `autosuggest-list-${nextId++}`;
     private readonly wanted = signal(false);
-    protected readonly active = signal(-1);
+    private readonly list = viewChild<ElementRef<HTMLUListElement>>("list");
+    private readonly activeValue = signal<string | undefined>(undefined);
+    protected readonly active = computed(() =>
+        suggestionIndex(this.suggestions(), this.activeValue()),
+    );
     protected readonly open = computed(() => this.wanted() && this.suggestions().length > 0);
 
     constructor() {
-        restoreOnFormReset(this.value);
+        restoreOnFormReset(this.value, 0, undefined, () => this.close());
+        afterRenderEffect(() => {
+            const index = this.active();
+            if (index < 0) this.activeValue.set(undefined);
+            else this.list()?.nativeElement.children[index]?.scrollIntoView?.({ block: "nearest" });
+        });
     }
 
     protected optionId(index: number): string {
@@ -129,65 +142,29 @@ export class Autosuggest implements OnInit {
 
     protected close(): void {
         this.wanted.set(false);
-        this.active.set(-1);
+        this.activeValue.set(undefined);
     }
 
     protected onInput(event: Event): void {
         this.value.set((event.target as HTMLInputElement).value);
         this.wanted.set(true);
-        this.active.set(-1);
+        this.activeValue.set(undefined);
         this.query.emit(this.value());
     }
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
-        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-        const count = this.suggestions().length;
-        const open = this.open();
-        const active = this.active();
-        switch (event.key) {
-            case "ArrowDown":
-                if (count === 0) return;
-                if (event.altKey) {
-                    if (open) return;
-                    this.wanted.set(true);
-                    break;
-                }
-                this.active.set(open ? (active + 1) % count : 0);
-                this.wanted.set(true);
-                break;
-            case "ArrowUp":
-                if (event.altKey) {
-                    if (!open) return;
-                    this.wanted.set(false);
-                    this.active.set(-1);
-                    break;
-                }
-                if (count === 0) return;
-                this.active.set(open && active > 0 ? active - 1 : count - 1);
-                this.wanted.set(true);
-                break;
-            case "Home":
-                if (!open) return;
-                this.active.set(0);
-                break;
-            case "End":
-                if (!open) return;
-                this.active.set(count - 1);
-                break;
-            case "Enter":
-                if (!open || active < 0) return;
-                this.choose(active);
-                break;
-            case "Escape":
-                if (!open) return;
-                this.close();
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        const action = autosuggestKey(
+            event,
+            this.suggestions().length,
+            this.wanted(),
+            this.active(),
+        );
+        if (!action) return;
+        if (action.kind !== "close" || this.open()) event.preventDefault();
+        if (action.kind === "close") return this.close();
+        if (action.kind === "choose") return this.choose(this.active());
+        this.wanted.set(true);
+        this.activeValue.set(this.suggestions()[action.index]?.value);
     }
 
     ngOnInit(): void {

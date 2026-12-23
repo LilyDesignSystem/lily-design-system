@@ -180,7 +180,14 @@ export class Autosuggest extends HTMLElement {
     };
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return; // The key is the IME's or the browser's.
         // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
         if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const options = this.#options();

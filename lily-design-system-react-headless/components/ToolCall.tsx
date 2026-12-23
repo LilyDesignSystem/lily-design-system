@@ -6,8 +6,9 @@
 // children (ReactNode, the body), ...restProps spread onto the root <details>.
 // Keyboard: Enter / Space on the native <summary> toggles.
 
+import { disclosureActivation } from "./button-activation";
+import { useDisclosure } from "./use-disclosure";
 import React from "react";
-import { useFollowedProp } from "./followed-prop";
 
 export interface ToolCallProps {
     className?: string;
@@ -21,6 +22,7 @@ export interface ToolCallProps {
     children?: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
     [key: string]: unknown;
 }
 
@@ -30,26 +32,26 @@ export default function ToolCall({
     open: openProp = false,
     summary,
     onChange,
+    onToggle,
     children,
     ...restProps
 }: ToolCallProps) {
-    const [open, setOpen] = useFollowedProp(openProp, openProp);
+    const disclosure = useDisclosure(openProp, onChange, onToggle);
 
     return (
         <details
             className={`tool-call ${className}`}
-            open={open}
-            onToggle={(e) => {
-                const next = (e.currentTarget as HTMLDetailsElement).open;
-                if (next === open) return;
-                setOpen(next);
-                onChange?.(next);
-            }}
+            {...disclosure}
             data-status={status}
             aria-busy={status === "running" ? "true" : undefined}
             {...restProps}
         >
-            <summary className="tool-call-summary">{summary}</summary>
+            <summary
+                {...disclosureActivation(restProps["aria-disabled"])}
+                className="tool-call-summary"
+            >
+                {summary}
+            </summary>
             <div className="tool-call-content">{children}</div>
         </details>
     );

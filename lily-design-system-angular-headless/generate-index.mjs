@@ -37,7 +37,15 @@ function isComponentSource(name) {
     // Internal copies from shared/. widget-keys.ts stays: its TreeSelection and CropRect are public types.
     if (
         [
+            "after-form-reset.ts",
             "attr-when-set.ts",
+            "autosuggest-keys.ts",
+            "button-countdown.ts",
+            "date-parts.ts",
+            "dial-keys.ts",
+            "file-tree-keys.ts",
+            "transfer-focus.ts",
+            "option-highlight.ts",
             "combobox-keys.ts",
             "command-keys.ts",
             "context-menu-release.ts",

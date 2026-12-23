@@ -45,9 +45,11 @@
 // References:
 //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+import { compositeAria } from "./composite-aria";
 import React, { useId, useRef, useState } from "react";
 
 import { useFormReset } from "./form-reset";
+import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface AutosuggestSuggestion {
@@ -94,6 +96,7 @@ export default function Autosuggest({
     name,
     ...restProps
 }: AutosuggestProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
     warnMissingName(
         "Autosuggest",
         label,
@@ -109,15 +112,24 @@ export default function Autosuggest({
     const isControlled = valueProp !== undefined;
     const value = isControlled ? valueProp : internalValue;
     const [wanted, setWanted] = useState(false);
-    const [active, setActive] = useState(-1);
+    // Results can arrive out of order. Keep the highlight on the same option
+    // after a reorder, and forget it as soon as that option disappears.
+    const [activeValue, setActiveValue] = useState<string>();
+    const active = suggestionIndex(suggestions, activeValue);
+    if (activeValue !== undefined && active < 0) setActiveValue(undefined);
+
     const open = wanted && suggestions.length > 0;
     const inputRef = useRef<HTMLInputElement>(null);
+    const highlighted = useRef<HTMLLIElement>(null);
+    React.useLayoutEffect(() => {
+        highlighted.current?.scrollIntoView?.({ block: "nearest" });
+    }, [active, activeValue]);
     // React keeps a controlled field's default in step with its value, so the
     // browser's reset is a no-op: restore the starting text ourselves.
     useFormReset(inputRef, () => {
         if (!isControlled) setInternalValue(defaultValue);
         setWanted(false);
-        setActive(-1);
+        setActiveValue(undefined);
     });
 
     function choose(index: number) {
@@ -125,7 +137,7 @@ export default function Autosuggest({
         if (!suggestion) return;
         if (!isControlled) setInternalValue(suggestion.value);
         setWanted(false);
-        setActive(-1);
+        setActiveValue(undefined);
         onSelect?.(suggestion.value);
     }
 
@@ -133,69 +145,30 @@ export default function Autosuggest({
         const next = event.currentTarget.value;
         if (!isControlled) setInternalValue(next);
         setWanted(true);
-        setActive(-1);
+        setActiveValue(undefined);
         onInput?.(next);
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-        if (event.nativeEvent.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
-        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-        const count = suggestions.length;
-        switch (event.key) {
-            case "ArrowDown":
-                if (count === 0) return;
-                if (event.altKey) {
-                    if (open) return;
-                    setWanted(true);
-                    break;
-                }
-                setActive(open ? (active + 1) % count : 0);
-                setWanted(true);
-                break;
-            case "ArrowUp":
-                if (event.altKey) {
-                    if (!open) return;
-                    setWanted(false);
-                    setActive(-1);
-                    break;
-                }
-                if (count === 0) return;
-                setActive(open && active > 0 ? active - 1 : count - 1);
-                setWanted(true);
-                break;
-            case "Home":
-                if (!open) return;
-                setActive(0);
-                break;
-            case "End":
-                if (!open) return;
-                setActive(count - 1);
-                break;
-            case "Enter":
-                if (!open || active < 0) return;
-                choose(active);
-                break;
-            case "Escape":
-                if (!open) return;
-                setWanted(false);
-                setActive(-1);
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        const action = autosuggestKey(event.nativeEvent, suggestions.length, wanted, active);
+        if (!action) return;
+        if (action.kind !== "close" || open) event.preventDefault();
+        if (action.kind === "close") return handleBlur();
+        if (action.kind === "choose") return choose(active);
+        setWanted(true);
+        setActiveValue(suggestions[action.index]?.value);
     }
 
     function handleBlur() {
         setWanted(false);
-        setActive(-1);
+        setActiveValue(undefined);
     }
 
     return (
         <div
             className={`autosuggest ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             <input
                 ref={inputRef}
@@ -204,8 +177,7 @@ export default function Autosuggest({
                 role="combobox"
                 autoComplete="off"
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.control}
                 aria-autocomplete="list"
                 aria-expanded={open}
                 aria-controls={listId}
@@ -221,14 +193,14 @@ export default function Autosuggest({
                 className="autosuggest-list"
                 role="listbox"
                 id={listId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.name}
                 hidden={!open}
                 onMouseDown={(event) => event.preventDefault()}
             >
                 {suggestions.map((suggestion, index) => (
                     <li
                         key={suggestion.value}
+                        ref={index === active ? highlighted : undefined}
                         className="autosuggest-option"
                         role="option"
                         id={optionId(index)}

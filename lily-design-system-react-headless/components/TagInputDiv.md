@@ -1,46 +1,62 @@
 # TagInputDiv
 
-TagInputDiv is a headless text input for adding tags to a collection. When the user types a value and presses Enter, the component calls the `onadd` callback with the trimmed text and automatically clears the input, providing a streamlined tag entry experience.
-
-This component is commonly used alongside TagGroup to build tag management interfaces, such as adding skills to a profile, keywords to an article, or labels to an issue tracker. The input value is controlled, allowing the consumer to read or control the current text.
-
-## Implementation Notes
-
-- Renders a native `<input type="text">` element for tag entry
-- Uses `aria-label` for accessible identification
-- Handles Enter key via an `onKeyDown` handler that calls `onAdd` with the trimmed value and resets the input
-- The `value` prop supports controlled component usage
-- Supports `disabled` state to prevent interaction
-- Spreads `restProps` onto the input for consumer customization
-
-## Props
-
-- `label`: string (required) -- accessible name for the input via `aria-label`
-- `value`: string (default: `""`) -- current input text; controlled with `value + onChange`
-- `onAdd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value. Return `false` to reject the tag: `onChange("")` is not called, so the field keeps the text (tasks.md P96-T16)
-- `disabled`: boolean (default: `false`) -- whether the input is disabled
-- `inputAttributes`: `React.InputHTMLAttributes<HTMLInputElement>` (optional) -- more attributes for the inner `<input>` (`id`, `autoComplete`, `maxLength`, `aria-describedby`, `inputMode`); its `value`, `onChange` and `onKeyDown` stay the component's (tasks.md P96-T53)
-- `parse`: `(text: string) => string[]` (optional) -- splits text into tags, such as on commas; Enter then adds every tag, and a paste of two or more adds them instead of inserting the text. Only rejected tags stay in the field (tasks.md P85-T9, P96-T64)
-- `...restProps`: unknown -- additional attributes spread onto the root `<div>`
+A named group holds your tags and a text field. Keep the draft in `value` and update it with `onChange`. Render the accepted tags and any remove buttons as children.
 
 ## Usage
 
 ```tsx
 <TagInputDiv
-  label="Add tag"
-  value={value}
-  onChange={setValue}
-  onAdd={(tag) => tags.push(tag)}
+  label="Add a topic"
+  value={draft}
+  onChange={setDraft}
+  onAdd={addTopic}
+  parse={(text) => text.split(",")}
 />
 ```
 
-## Keyboard Interactions
+Use a functional state update because several tags can arrive in one paste or keypress.
 
-- Enter: When the input has a non-empty trimmed value, prevents default form submission, calls `onAdd` with the trimmed value, and clears the input
+```tsx
+import { useState } from "react";
+import TagInputDiv from "./TagInputDiv";
 
-## ARIA
+export function Topics() {
+  const [topics, setTopics] = useState<string[]>([]);
+  const [draft, setDraft] = useState("");
 
-- `aria-label={label}` -- provides an accessible name for the text input
+  return (
+    <TagInputDiv
+      label="Add a topic"
+      value={draft}
+      onChange={setDraft}
+      parse={(text) => text.split(",")}
+      onAdd={(topic) => {
+        setTopics((current) => (current.includes(topic) ? current : [...current, topic]));
+      }}
+    >
+      {topics.map((topic) => (
+        <span key={topic}>{topic} </span>
+      ))}
+    </TagInputDiv>
+  );
+}
+```
+
+## Props
+
+- `label` names the group and field. You can also supply `aria-labelledby` or `aria-label` on the group.
+- `value` is the current draft. It defaults to an empty string. `onChange` receives the next draft as a string.
+- `onAdd` receives each trimmed tag. Return `false` to keep that tag in the draft for correction. Accepted tags are left out of the next draft.
+- `parse` splits text into tags. The component trims the results and drops blank entries. Without this prop, Enter offers the draft as one tag.
+- `disabled`, `placeholder`, `name` and `required` apply to the text field.
+- `inputAttributes` adds field attributes such as `id`, `autoComplete`, `maxLength`, `readOnly` and `aria-describedby`. The component keeps its text input type, base class, value and event handlers. A disabled fieldset blocks both keyboard and paste actions. Enter during text composition keeps the draft intact.
+- Other attributes apply to the outer `<div role="group">`.
+
+## Keyboard and paste
+
+Enter adds nonblank tags and prevents form submission. A blank draft leaves Enter to the form. During input method composition, Enter confirms the composition.
+
+A paste that parses into two or more tags offers them immediately. Rejected text replaces the current selection, with the caret just after it. A single tag uses normal paste behavior. Read-only and disabled fields never submit tags.
 
 ## References
 

@@ -4,24 +4,27 @@
 // the signal keeps the edited value and writes it straight back. useFormReset listens for "reset" on the element's
 // <form> (its own form, a form attribute counting, for a form control) and, on the next task (after the browser has restored the native controls), calls onReset unless the reset
 // event was cancelled. Call it during the component's setup with an accessor for the element.
-import { onSettled, untrack } from "solid-js";
+import { afterFormReset, formOwner } from "./after-form-reset";
+import { createEffect, onSettled, untrack } from "solid-js";
 
-export function useFormReset(element: () => Element | null | undefined, onReset: () => void): void {
-    onSettled(() => {
-        const el = element();
-        const form = el instanceof HTMLInputElement && el.form ? el.form : el?.closest("form");
-        if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const listener = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (!event.defaultPrevented) untrack(onReset);
-            }, 0);
-        };
-        form.addEventListener("reset", listener);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", listener);
-        };
-    });
+export function useFormReset(
+    element: () => Element | null | undefined,
+    onReset: () => void,
+    formId?: () => string | undefined,
+): () => boolean {
+    let stop: ReturnType<typeof afterFormReset> | undefined;
+    const listen = () => {
+        const owner = formOwner(element(), formId?.());
+        stop = owner ? afterFormReset(owner, () => untrack(onReset)) : undefined;
+        return stop;
+    };
+    // A form prop or a conditional field can change after mount. Resolve the
+    // native owner after Solid has applied those changes to the DOM.
+    if (formId)
+        createEffect(
+            () => [formId(), element()],
+            () => untrack(listen),
+        );
+    else onSettled(listen);
+    return () => stop?.takeReset() ?? false;
 }

@@ -62,7 +62,7 @@ export interface OptionProps {
 export default function Option({
     className = "",
     value,
-    selected = false,
+    selected,
     disabled = false,
     children,
     ...restProps

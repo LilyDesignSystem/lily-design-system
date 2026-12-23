@@ -53,6 +53,38 @@ const rovingMenu = (slug, role, horizontal, itemClass) => {
     items()[0].focus();
     await press(items()[0], "${horizontal ? "ArrowDown" : "ArrowRight"}");
     expect(document.activeElement).toBe(items()[0]);
+  });
+  it("keeps the tab stop on the current item for cancelled and composing arrows", async () => {
+    await mount("${slug}");
+    const first = items()[0];
+    first.focus();
+    await press(first, "${next}", { keyCode: 229 });
+    first.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+    await press(first, "${next}");
+    expect(document.activeElement).toBe(first);
+    expect(items().map((i) => i.tabIndex)).toEqual([0, -1, -1]);
+  });
+  it("ignores a disabled opener and closes a submenu on leaf click or outside focus", async () => {
+    await mount("${slug}");
+    const first = items()[0];
+    first.setAttribute("aria-controls", "more");
+    first.setAttribute("aria-expanded", "false");
+    first.setAttribute("aria-disabled", "true");
+    el().insertAdjacentHTML("beforeend", '<div role="menu" id="more" hidden><button role="menuitem">Print</button></div>');
+    const submenu = document.getElementById("more");
+    first.click();
+    expect(submenu.hidden).toBe(true);
+    first.removeAttribute("aria-disabled");
+    first.click();
+    expect(submenu.hidden).toBe(false);
+    submenu.firstElementChild.focus();
+    submenu.firstElementChild.click();
+    expect(submenu.hidden).toBe(true);
+    expect(document.activeElement).toBe(first);
+    first.click();
+    document.body.appendChild(document.createElement("button")).focus();
+    expect(submenu.hidden).toBe(true);
+    expect(first.getAttribute("aria-expanded")).toBe("false");
   });`,
     };
 };
@@ -80,6 +112,21 @@ const dropdownTests = (slug, trigger, menu, item) => `
   it("opens with ArrowDown on the trigger", async () => {
     await mount("${slug}");
     await press(trigger(), "ArrowDown"); await tick();
+    expect(menu().hidden).toBe(false);
+  });
+  it("ignores composing and cancelled arrows and keeps a cancelled choice or submenu open", async () => {
+    await mount("${slug}");
+    await press(trigger(), "ArrowUp", { keyCode: 229 });
+    expect(menu().hidden).toBe(true);
+    trigger().addEventListener("keydown", (event) => event.preventDefault(), { capture: true, once: true });
+    await press(trigger(), "ArrowDown");
+    expect(menu().hidden).toBe(true);
+    trigger().click(); await tick(); await tick();
+    items()[0].addEventListener("click", (event) => event.preventDefault(), { once: true });
+    items()[0].click(); await tick();
+    expect(menu().hidden).toBe(false);
+    items()[1].setAttribute("aria-controls", "more");
+    items()[1].click(); await tick();
     expect(menu().hidden).toBe(false);
   });
   it("arrows wrap, Home/End jump", async () => {
@@ -323,6 +370,20 @@ ${press}`,
     expect(el().hidden).toBe(true);
     await press(target(), "F10", { shiftKey: true }); await tick();
     expect(el().hidden).toBe(false);
+  });
+  it("respects composition and cancelled choices, and preserves focus moved by an action", async () => {
+    await mount("context-menu");
+    await press(target(), "F10", { shiftKey: true, isComposing: true });
+    expect(el().hidden).toBe(true);
+    await press(target(), "ContextMenu"); await tick();
+    items()[0].addEventListener("click", (event) => event.preventDefault(), { once: true });
+    items()[0].click(); await tick();
+    expect(el().hidden).toBe(false);
+    const outside = document.body.appendChild(document.createElement("button"));
+    items()[0].addEventListener("click", () => outside.focus());
+    items()[0].click(); await tick();
+    expect(el().hidden).toBe(true);
+    expect(document.activeElement).toBe(outside);
   });
   it("Escape closes and returns focus to the target", async () => {
     await mount("context-menu");

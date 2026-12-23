@@ -2,6 +2,8 @@
 
 A native `<select multiple>` for choosing several options. Native keyboard and pointer behaviour only.
 
+A nonblank `aria-label` overrides `label`. Omit both to use a visible HTML label. A blank override leaves the supplied label intact.
+
 ## Props
 
 - `className`: string (optional)

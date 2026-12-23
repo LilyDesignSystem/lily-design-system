@@ -2,14 +2,16 @@
 
 A headless combobox combining a text input with a dropdown listbox of suggestions for autocomplete or type-ahead search experiences. Users type into the input to filter suggestions, then select from matching options in the dropdown. Commonly used for search fields, address inputs, tag selectors, and choosing from large option sets.
 
+Use `name` to submit the selected option’s value. Typing clears that selection. When you pass `form`, both the text input and the hidden field belong to that form. Resetting it restores the initial text and selection and closes the list.
+
 ## Props
 
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible name via aria-label on both input and listbox.
 - `describedBy` — string, optional. ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17).
 - `invalid` — boolean, default false. `aria-invalid="true"` on the inner `<input>` while an error is shown.
-- `value` — string, default "". Bindable current text input value.
-- `open` — boolean, default false. Bindable dropdown visibility state: pass onOpenChange too, the keys ask through it.
+- `value` — string, default "". Omit this prop for local editing or update it from `onChange`.
+- `open` — boolean, default false. Omit this prop to let the component handle opening and closing. To control it, update it from `onOpenChange`.
 - `onSelect` — function, optional. Called with the chosen option's data-value, else its text.
 - `children` — JSX.Element, required. Option elements rendered inside the listbox dropdown.
 - `...restProps` — additional HTML attributes spread onto the wrapper `<div>`.

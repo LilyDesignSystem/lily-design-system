@@ -2,6 +2,8 @@
 
 A circular dial or knob control for adjusting a numeric value within a defined range. Renders as a div with role="slider" and full keyboard navigation. Common use cases include volume controls, thermostats, and audio equipment settings in control panels and configuration interfaces.
 
+With a step of `0.1`, three ArrowUp presses take `1.1` to `1.4`. Shift applies ten steps. At a limit, another press in the same direction leaves the value unchanged and sends no update.
+
 ## Props
 
 - `class` — string, optional. CSS class name.

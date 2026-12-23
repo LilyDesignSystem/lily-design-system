@@ -134,3 +134,24 @@ describe("Dial in right-to-left", () => {
         expect(slider.getAttribute("aria-valuenow")).toBe("51");
     });
 });
+
+test.each([0.2, 2])(
+    "the keyboard starts from the displayed bounded value for %s and preserves fractional precision",
+    async (initial) => {
+        render(Subject, {
+            props: { label: "Gain", modelValue: initial, step: 0.1, min: 0, max: 1 },
+        });
+        const el = screen.getByRole("slider");
+        const press = (key: string, init: KeyboardEventInit = {}) =>
+            !el.dispatchEvent(
+                new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key, ...init }),
+            );
+        const start = initial === 2 ? "1" : "0.2";
+        expect(el.getAttribute("aria-valuenow")).toBe(start);
+        expect(press("ArrowDown", { isComposing: true })).toBe(false);
+        expect(el.getAttribute("aria-valuenow")).toBe(start);
+        expect(press(initial === 2 ? "ArrowDown" : "ArrowUp")).toBe(true);
+        await Promise.resolve();
+        expect(el.getAttribute("aria-valuenow")).toBe(initial === 2 ? "0.9" : "0.3");
+    },
+);

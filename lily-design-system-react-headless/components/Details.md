@@ -19,6 +19,8 @@ The native `<details>` element provides built-in accessibility support without r
 - `open`: boolean (default: false) -- whether the details section is expanded; controlled
 - `children`: ReactNode (required) -- content revealed when expanded
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state. Changing `open` updates the disclosure without calling `onChange`. The `onToggle` handler receives the native disclosure event independently. Use `ref` to access the details element. Printing uses its own window, including inside an iframe.
+
 ## Usage
 
 ```tsx

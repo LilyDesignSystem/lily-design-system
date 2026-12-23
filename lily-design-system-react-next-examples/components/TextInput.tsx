@@ -8,7 +8,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label.
-//   value — string, default "". Bindable text value; supports value + onChange.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   required — boolean, default false. Whether the field is required.
 //   disabled — boolean, default false. Whether the field is disabled.
 //   ...restProps — additional HTML attributes spread onto the <input>.
@@ -42,13 +42,14 @@
 // References:
 //   - MDN input type="text": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface TextInputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
     label?: string;
-    /** Current value. Bindable. */
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     /** Whether required. */
     required?: boolean;
@@ -62,7 +63,7 @@ export interface TextInputProps {
 export default function TextInput({
     className = "",
     label,
-    value = "",
+    value,
     required = false,
     disabled = false,
     onChange,
@@ -71,13 +72,13 @@ export default function TextInput({
     return (
         <input
             className={`text-input ${className}`}
-            type="text"
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="text"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

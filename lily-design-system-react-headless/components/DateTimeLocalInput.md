@@ -14,8 +14,8 @@ This component is useful for scheduling interfaces, event creation forms, appoin
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- controlled datetime string (format: YYYY-MM-DDThh:mm)
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`. Use `YYYY-MM-DDThh:mm` strings.
 - `min`: string (default: undefined) -- minimum allowed datetime
 - `max`: string (default: undefined) -- maximum allowed datetime
 - `required`: boolean (default: false) -- whether the input is required for form submission

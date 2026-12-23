@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"date-time-now-input\" role=\"group\" aria-label=\"Appointment date and time\"><label for=\"demo-dtn-date\">Date</label><input id=\"demo-dtn-date\" type=\"date\" /><label for=\"demo-dtn-time\">Time</label><input id=\"demo-dtn-time\" type=\"time\" /><button type=\"button\">Now</button></div>";
   const svelteSource: string = "// In your Svelte component:\nimport DateTimeNowInput from \"lily-design-system-svelte-headless/components/DateTimeNowInput/DateTimeNowInput.svelte\";\n\n<DateTimeNowInput label=\"Label\" />\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import DateTimeNowInput from \"./DateTimeNowInput.svelte\";\n  let dateValue = $state(\"\");\n  let timeValue = $state(\"\");\n<\/script>\n\n<DateTimeNowInput\n  label=\"Event time\"\n  {...labels}\n  bind:dateValue\n  bind:timeValue\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DateTimeNowInput from \"./DateTimeNowInput.svelte\";\n  const labels = { dateLabel: \"Date\", timeLabel: \"Time\", nowLabel: \"Now\" };\n  let dateValue = $state(\"\");\n  let timeValue = $state(\"\");\n<\/script>\n\n<DateTimeNowInput\n  label=\"Event time\"\n  {...labels}\n  bind:dateValue\n  bind:timeValue\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

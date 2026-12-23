@@ -98,12 +98,15 @@ export default function Editable(props: EditableProps) {
         p["aria-label"],
         p["aria-labelledby"],
     );
-    const [internalEditing, setInternalEditing] = createSignal(untrack(() => p.editing));
-    const [internalValue, setInternalValue] = createSignal(untrack(() => p.value));
-    const [draft, setDraft] = createSignal(untrack(() => p.value));
+    const [internalEditing, setInternalEditing] = createSignal(() => p.editing);
+    const [internalValue, setInternalValue] = createSignal(() => p.value);
 
-    const editing = () => (p.onEditingChange ? p.editing : internalEditing());
-    const currentValue = () => (p.onValueChange ? p.value : internalValue());
+    const editing = () =>
+        props.editing !== undefined && p.onEditingChange ? p.editing : internalEditing();
+    const currentValue = () =>
+        props.value !== undefined && p.onValueChange ? p.value : internalValue();
+
+    const [draft, setDraft] = createSignal(() => (editing() ? currentValue() : ""));
 
     function setEditing(val: boolean) {
         setInternalEditing(val);
@@ -118,7 +121,7 @@ export default function Editable(props: EditableProps) {
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
     const inputRef: { current: HTMLInputElement | null } = { current: null };
     const buttonRef: { current: HTMLButtonElement | null } = { current: null };
-    const focusNext: { current: "input" | "button" | null | null } = { current: null };
+    const focusNext: { current: "input" | "button" | null } = { current: null };
     createEffect(
         () => [editing()],
         () =>
@@ -149,6 +152,7 @@ export default function Editable(props: EditableProps) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+        if (p.disabled || event.defaultPrevented || event.isComposing) return;
         if (event.key === "Enter") {
             event.preventDefault();
             confirm();
@@ -172,6 +176,7 @@ export default function Editable(props: EditableProps) {
                     aria-labelledby={p.labelledBy}
                     aria-label={p.label || undefined}
                     value={draft()}
+                    disabled={p.disabled}
                     defaultValue={draft()}
                     onInput={(e) => setDraft(e.currentTarget.value)}
                     onKeyDown={handleKeyDown}

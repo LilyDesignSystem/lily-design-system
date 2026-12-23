@@ -1,3 +1,4 @@
+import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import Expander from "./Expander";
 
@@ -10,7 +11,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof Expander>;
 
-export const Default: Story = {};
+export const Default: Story = {
+    args: {
+        label: "Contact details",
+        focusOnOpen: true,
+        children: (
+            <>
+                <input
+                    type="hidden"
+                    name="record"
+                />
+                <input aria-label="Email" />
+            </>
+        ),
+    },
+    play: async ({ canvas, userEvent }) => {
+        const button = canvas.getByRole("button", { name: "Contact details" });
+        await userEvent.click(button);
+        await expect(canvas.getByRole("textbox", { name: "Email" })).toHaveFocus();
+        await userEvent.click(button);
+        await expect(button).not.toHaveAttribute("aria-controls");
+    },
+};
 
 // A rich trigger and an action beside it, and content that names itself, so no second region (tasks.md P96-T53).
 export const TriggerActionsAndNoRegion: Story = {

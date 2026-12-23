@@ -22,10 +22,30 @@ interface Step {
     expect: { expanded?: boolean; active?: Index; selected?: Index; focus?: Part };
 }
 
-interface RovingStep {
+interface KeyStep {
+    press?: string;
+    isComposing?: boolean;
+    altKey?: boolean;
+    keyCode?: number;
+    handled?: boolean;
+}
+
+function patternKey(step: KeyStep): KeyboardEvent {
+    const event = new KeyboardEvent("keydown", {
+        key: step.press!,
+        isComposing: step.isComposing,
+        altKey: step.altKey,
+        keyCode: step.keyCode,
+        bubbles: true,
+        cancelable: true,
+    });
+    if (step.handled) event.preventDefault();
+    return event;
+}
+
+interface RovingStep extends KeyStep {
     name: string;
     focus?: number;
-    press?: string;
     expect: { focusItem: Index; clicked?: Index; checked?: Index };
 }
 
@@ -33,12 +53,7 @@ interface SubmenuContract {
     root: string;
     item: string;
     fixture: string;
-    steps: {
-        name: string;
-        focus?: string;
-        press?: string;
-        expect: { focus: string; expanded: boolean };
-    }[];
+    steps: TreeStep[];
 }
 
 interface RovingContract {
@@ -164,10 +179,9 @@ interface AutosuggestStep {
     expect: { expanded: boolean; active?: Index; value?: number; prevented?: boolean };
 }
 
-interface TreeStep {
+interface TreeStep extends KeyStep {
     name: string;
     focus?: string;
-    press?: string;
     expect: { expanded: boolean; focus: string };
 }
 
@@ -195,8 +209,8 @@ const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0
  */
 async function runRoving(pattern: RovingPatternName, options: PatternOptions): Promise<void> {
     const { root, hook } = options;
+    const tree = root.getRootNode() as Document | ShadowRoot;
     const contract = contracts[pattern] as RovingContract;
-    const settle = options.settle ?? tick;
     const selector = `[role="${contract.root}"]`;
     const host = root.matches(selector) ? root : root.querySelector<HTMLElement>(selector);
     const fail = (name: string, message: string): never => {
@@ -221,21 +235,19 @@ async function runRoving(pattern: RovingPatternName, options: PatternOptions): P
         if (all.length < 3) fail(step.name, `needs three items, found ${all.length}`);
         if (step.focus !== undefined) all[step.focus].focus();
         else {
-            const target = root.ownerDocument.activeElement;
+            const target = tree.activeElement;
             if (!target || !host.contains(target)) return fail(step.name, "focus left the widget");
-            if (options.press) await options.press(target, step.press!);
-            else {
-                target.dispatchEvent(
-                    new KeyboardEvent("keydown", {
-                        key: step.press!,
-                        bubbles: true,
-                        cancelable: true,
-                    }),
-                );
-                await settle();
-            }
+            if (
+                options.press &&
+                !step.handled &&
+                !step.keyCode &&
+                !step.isComposing &&
+                !step.altKey
+            )
+                await options.press(target, step.press!);
+            else await fire(target, patternKey(step), options);
         }
-        const focused = root.ownerDocument.activeElement as HTMLElement | null;
+        const focused = tree.activeElement as HTMLElement | null;
         const want = all[at(step.expect.focusItem)];
         if (focused !== want)
             fail(
@@ -277,22 +289,19 @@ async function runSubmenu(pattern: SubmenuPatternName, options: PatternOptions):
             (el) => el.textContent?.trim() === text,
         ) ?? fail("setup", `no item "${text}"`);
     const opener = host.querySelector<HTMLElement>("[aria-haspopup]")!;
-    const submenu = root.ownerDocument.getElementById(opener.getAttribute("aria-controls") ?? "");
+    const tree = host.getRootNode() as Document | ShadowRoot;
+    const submenu = tree.getElementById(opener.getAttribute("aria-controls") ?? "");
     if (!submenu) return fail("setup", "aria-controls names nothing");
 
     for (const step of contract.steps) {
         if (step.focus !== undefined) item(step.focus).focus();
         else {
-            const target = root.ownerDocument.activeElement;
+            const target = tree.activeElement;
             if (!target || !host.contains(target)) return fail(step.name, "focus left the widget");
-            await fire(
-                target,
-                new KeyboardEvent("keydown", { key: step.press!, bubbles: true, cancelable: true }),
-                options,
-            );
+            await fire(target, patternKey(step), options);
         }
         await settle();
-        const focused = root.ownerDocument.activeElement as HTMLElement | null;
+        const focused = tree.activeElement as HTMLElement | null;
         if (focused !== item(step.expect.focus))
             fail(
                 step.name,
@@ -864,7 +873,7 @@ async function runAutosuggest(options: PatternOptions): Promise<void> {
  */
 async function runTreeExpand(options: PatternOptions): Promise<void> {
     const { root, hook } = options;
-    const doc = root.ownerDocument;
+    const doc = root.getRootNode() as Document | ShadowRoot;
     const contract = contracts["tree-expand"];
     const fail = (name: string, message: string): never => {
         throw new Error(`tree-expand, ${hook}, "${name}": ${message}`);
@@ -890,7 +899,7 @@ async function runTreeExpand(options: PatternOptions): Promise<void> {
         else {
             const target = doc.activeElement;
             if (!target) return fail(step.name, "nothing has focus");
-            await fire(target, escape(step.press!), options);
+            await fire(target, patternKey(step), options);
         }
         const value = item().getAttribute("aria-expanded");
         if (value !== String(step.expect.expanded)) fail(step.name, `aria-expanded is ${value}`);

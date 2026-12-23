@@ -13,7 +13,9 @@ See [components/related-content/index.md](../../../../../components/related-cont
   import RelatedContent from "./RelatedContent.svelte";
 </script>
 
-<RelatedContent />
+<RelatedContent label="Further reading"
+  ><a href="/renewals">Renew your membership</a></RelatedContent
+>
 ```
 
 ## Files

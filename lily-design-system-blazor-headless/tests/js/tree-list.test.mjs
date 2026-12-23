@@ -86,3 +86,60 @@ test("dispose removes the listener", () => {
     assert.equal(press("ArrowDown"), false);
     assert.equal(focused(), "Fruit");
 });
+
+test("a shadow tree uses its own focus and sends one toggle only for the focused branch", () => {
+    const { root, handle } = mount();
+    const fruit = item("Fruit");
+    const tea = item("Tea");
+    const green = item("Green");
+    const host = document.createElement("div");
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.append(root);
+    let toggles = 0;
+    fruit.addEventListener("toggle", () => toggles++);
+    const send = (target, key, init = {}) => {
+        const event = new KeyboardEvent("keydown", {
+            key,
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        target.dispatchEvent(event);
+        return event.defaultPrevented;
+    };
+    fruit.focus();
+    assert.equal(send(fruit, "ArrowRight", { isComposing: true }), false);
+    assert.equal(send(fruit, "ArrowRight"), true);
+    assert.equal(send(root, "ArrowDown"), true);
+    assert.equal(shadow.activeElement, tea);
+    assert.equal(send(fruit, "ArrowRight"), false);
+    assert.equal(toggles, 1);
+    assert.equal(send(tea, "ArrowRight"), true);
+    assert.equal(shadow.activeElement, green);
+    handle.dispose();
+});
+
+test("an editor and a nested tree keep their keys and disabled subtrees are skipped", () => {
+    const { handle } = mount();
+    const fruit = item("Fruit");
+    fruit.insertAdjacentHTML(
+        "beforeend",
+        '<input><ol role="tree"><li role="treeitem" tabindex="0">Inner</li></ol>',
+    );
+    fruit.setAttribute("aria-expanded", "true");
+    item("Apple").hidden = true;
+    item("Tea").setAttribute("aria-disabled", "true");
+    for (const el of [fruit.querySelector("input"), item("Inner")]) {
+        el.focus();
+        for (const key of ["ArrowDown", "ArrowLeft", "Home", "End", "v", "Enter", " "]) {
+            assert.equal(press(key), false);
+            assert.equal(document.activeElement, el);
+        }
+    }
+    fruit.focus();
+    assert.equal(press("ArrowRight"), false);
+    press("ArrowDown");
+    assert.equal(focused(), "Veg");
+    handle.dispose();
+});

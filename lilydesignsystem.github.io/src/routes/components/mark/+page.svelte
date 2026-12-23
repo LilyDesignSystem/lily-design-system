@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<p>Found 3 results for <mark class=\"mark\">accessible</mark> components.</p>";
   const svelteSource: string = "// In your Svelte component:\nimport Mark from \"lily-design-system-svelte-headless/components/Mark/Mark.svelte\";\n\n<Mark>\n  <!-- content -->\n</Mark>\n";
-  const usageCode: string = "<p>Found 3 results for <Mark>accessible</Mark> components.</p>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Mark from \"./Mark.svelte\";\n<\/script>\n\n<p>Found 3 results for <Mark>accessible</Mark> components.</p>\n";
   const variants: { title: string; html: string }[] = [{"title":"Several matches in one result","html":"<p>An <mark class=\"mark\">accessible</mark> design system makes <mark class=\"mark\">accessible</mark> components the default.</p>"}];
   // END auto-generated component example consts
 </script>

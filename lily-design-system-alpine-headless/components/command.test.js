@@ -29,6 +29,17 @@ describe("Command", () => {
         expect(el().classList.contains("command")).toBe(true);
     });
 
+    it("keeps the highlighted option during IME candidate selection", async () => {
+        await mount("command");
+        await label();
+        await press(input(), "ArrowDown");
+        const activeId = input().getAttribute("aria-activedescendant");
+        expect(activeId).toBeTruthy();
+        for (const key of ["ArrowDown", "Enter", "Escape"]) {
+            await press(input(), key, { keyCode: 229 });
+            expect(input().getAttribute("aria-activedescendant")).toBe(activeId);
+        }
+    });
     it("is a search landmark holding a search input and a listbox", async () => {
         await mount("command");
         expect(el().getAttribute("role")).toBe("search");

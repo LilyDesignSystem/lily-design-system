@@ -43,6 +43,8 @@ a modal dialog that shows one picture at full size, with a close button and opti
 
 ## Keyboard
 
+The arrow keys remain available to text fields and editable captions. During text composition the gallery leaves navigation and Escape to the input method.
+
 - Tab and Shift+Tab: move between the close, previous and next buttons; focus stays in the dialog
 - Escape: close; focus returns to the element that opened it
 - ArrowLeft and ArrowRight: the previous and next picture, swapped in right-to-left; Alt, Ctrl and Meta arrows are left to the browser

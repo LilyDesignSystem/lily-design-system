@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timer-fieldset-utils",
+  "type": "registry:lib",
+  "title": "timer-fieldset.ts",
+  "description": "Shared helper module timer-fieldset.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/timer-fieldset.ts",
+      "content": "/** A timer must follow inherited native disabled state as well as its own props.\n * Reading :disabled accounts for the first legend in a disabled fieldset. */\nexport function startButtonTimer(\n    button: HTMLButtonElement,\n    duration: number,\n    unavailable: boolean,\n    start: (duration: number, disabled: boolean) => () => void,\n): () => void {\n    if (unavailable) return start(duration, true);\n    let disabled = button.matches(\":disabled\");\n    let stop = start(duration, disabled);\n    let parent = button.closest(\"fieldset\");\n    if (!parent) return stop;\n    const observer = new MutationObserver(() => {\n        const next = button.matches(\":disabled\");\n        if (next === disabled) return;\n        disabled = next;\n        stop();\n        stop = start(duration, disabled);\n    });\n    while (parent) {\n        // A new first legend can change which buttons inherit disabled.\n        observer.observe(parent, { attributeFilter: [\"disabled\"], childList: true });\n        parent = parent.parentElement?.closest(\"fieldset\") ?? null;\n    }\n    return () => {\n        observer.disconnect();\n        stop();\n    };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/timer-fieldset.ts"
+    }
+  ]
+}

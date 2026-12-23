@@ -80,6 +80,7 @@ export interface InlineEditFormProps {
     children?: React.ReactNode;
     /** Callback when editing changes. */
     onChange?: (value: boolean) => void;
+    onKeyDown?: React.KeyboardEventHandler<HTMLFormElement>;
     [key: string]: unknown;
 }
 
@@ -96,12 +97,15 @@ export default function InlineEditForm({
 }: InlineEditFormProps) {
     warnMissingName("InlineEditForm", label, restProps["aria-label"], restProps["aria-labelledby"]);
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+        if (event.defaultPrevented) return;
         event.preventDefault();
         if (closeOnSubmit) onChange?.(false);
         onSubmit?.(event);
     }
 
-    function handleKeydown(event: React.KeyboardEvent) {
+    function handleKeydown(event: React.KeyboardEvent<HTMLFormElement>) {
+        restProps.onKeyDown?.(event);
+        if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
         if (event.key === "Escape" && !event.defaultPrevented) {
             event.preventDefault();
             onChange?.(false);
@@ -117,8 +121,8 @@ export default function InlineEditForm({
                     aria-label={label}
                     tabIndex={-1}
                     onSubmit={handleSubmit}
-                    onKeyDown={handleKeydown}
                     {...restProps}
+                    onKeyDown={handleKeydown}
                 >
                     {children}
                 </form>

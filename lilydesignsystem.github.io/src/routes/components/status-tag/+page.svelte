@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"status-tag\" aria-label=\"a tag showing the current status of a task\">StatusTag</div>";
   const svelteSource: string = "// In your Svelte component:\nimport StatusTag from \"lily-design-system-svelte-headless/components/StatusTag/StatusTag.svelte\";\n\n<StatusTag>\n  <!-- content -->\n</StatusTag>\n";
-  const usageCode: string = "<StatusTag type=\"success\">Completed</StatusTag>\n<StatusTag\n  type=\"warning\"\n  label=\"Status:\"\n  >Awaiting review</StatusTag\n>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import StatusTag from \"./StatusTag.svelte\";\n<\/script>\n\n<StatusTag\n  type=\"success\"\n  label=\"Order status\">Dispatched</StatusTag\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

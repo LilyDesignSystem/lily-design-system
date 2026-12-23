@@ -43,6 +43,7 @@
 // References:
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface FileInputProps {
@@ -72,13 +73,13 @@ export default function FileInput({
     return (
         <input
             className={`file-input ${className}`}
-            type="file"
-            aria-label={label || undefined}
             accept={accept}
             multiple={multiple}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="file"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

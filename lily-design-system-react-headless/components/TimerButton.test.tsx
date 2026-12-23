@@ -1,4 +1,4 @@
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 
@@ -133,5 +133,75 @@ describe("TimerButton", () => {
             vi.advanceTimersByTime(2000);
         });
         expect(onClick).not.toHaveBeenCalled();
+    });
+
+    test("a disabled fieldset stops a running deadline and enabling starts a full interval", async () => {
+        const onClick = vi.fn();
+        const { container } = render(
+            <fieldset disabled>
+                <Subject
+                    label="Continue"
+                    duration={2}
+                    onClick={onClick}
+                >
+                    Continue
+                </Subject>
+            </fieldset>,
+        );
+        const group = container.querySelector("fieldset")!;
+        const setDisabled = async (disabled: boolean) => {
+            await act(async () => {
+                group.disabled = disabled;
+                await Promise.resolve();
+            });
+        };
+        act(() => vi.advanceTimersByTime(2500));
+        expect(onClick).not.toHaveBeenCalled();
+        await setDisabled(false);
+        act(() => vi.advanceTimersByTime(1000));
+        expect(screen.getByRole("button").dataset.remainingSeconds).toBe("1");
+        await setDisabled(true);
+        act(() => vi.advanceTimersByTime(2000));
+        expect(onClick).not.toHaveBeenCalled();
+        await setDisabled(false);
+        act(() => vi.advanceTimersByTime(1999));
+        expect(onClick).not.toHaveBeenCalled();
+        act(() => vi.advanceTimersByTime(1));
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+    test("a cancelled press leaves the deadline intact and cannot turn the timer into a submit button", () => {
+        const onClick = vi.fn();
+        render(
+            <form onClickCapture={(event) => event.preventDefault()}>
+                <Subject
+                    label="Continue"
+                    duration={2}
+                    type="submit"
+                    onClick={onClick}
+                >
+                    Continue
+                </Subject>
+            </form>,
+        );
+        const button = screen.getByRole("button");
+        fireEvent.click(button);
+        expect(onClick).not.toHaveBeenCalled();
+        expect(button.getAttribute("type")).toBe("button");
+        act(() => vi.advanceTimersByTime(2000));
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+    test("an aria-disabled timer blocks clicks on nested icons", () => {
+        const inner = vi.fn();
+        render(
+            <Subject
+                label="Continue"
+                aria-disabled="true"
+                duration={2}
+            >
+                <span onClick={inner}>Next</span>
+            </Subject>,
+        );
+        fireEvent.click(screen.getByText("Next"));
+        expect(inner).not.toHaveBeenCalled();
     });
 });

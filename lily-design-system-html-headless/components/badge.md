@@ -10,11 +10,20 @@ A small label for counts, statuses, or categories.
 ```html
 <span
   class="badge"
-  role="status"
-  aria-label="Example"
+  data-type="default"
+  >New</span
 >
-  ...
-</span>
+<span
+  class="badge"
+  role="img"
+  aria-label="3 unread messages"
+  >3</span
+>
+<span
+  class="badge"
+  role="status"
+  >Saved</span
+>
 ```
 
 ## Markup
@@ -36,4 +45,4 @@ None (passive element)
 
 ## Accessibility
 
-role="status", aria-label for accessible name
+Use plain text for a static label. A static count needs context, such as `role="img" aria-label="3 unread messages"`. Add `role="status"` for live updates.

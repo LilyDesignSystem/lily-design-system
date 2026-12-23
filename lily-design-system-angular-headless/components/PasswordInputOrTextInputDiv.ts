@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, model, OnInit, signal } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    input,
+    model,
+    OnInit,
+    linkedSignal,
+} from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
@@ -29,6 +36,7 @@ import { provideFormValue } from "./form-value";
                 type="button"
                 [attr.aria-label]="toggleLabel()"
                 [attr.aria-pressed]="visible()"
+                [disabled]="disabled()"
                 (click)="visible.set(!visible())"
             >
                 {{ toggleLabel() }}
@@ -55,10 +63,13 @@ export class PasswordInputOrTextInputDiv implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
-    protected readonly visible = signal(false);
+    protected readonly visible = linkedSignal({
+        source: () => this.showToggle() && !this.disabled(),
+        computation: () => false,
+    });
 
     constructor() {
-        restoreOnFormReset(this.value);
+        restoreOnFormReset(this.value, 0, undefined, () => this.visible.set(false));
     }
 
     ngOnInit(): void {

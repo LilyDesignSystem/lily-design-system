@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"signature-pad\" role=\"group\" aria-label=\"Consent signature\" aria-describedby=\"signature-pad-demo-attestation\"><p class=\"signature-pad-attestation\" id=\"signature-pad-demo-attestation\">I confirm I have read and understood the information.</p><canvas class=\"signature-pad-canvas\" width=\"300\" height=\"100\" aria-hidden=\"true\"></canvas><p class=\"signature-pad-typed\"><label for=\"signature-pad-demo-typed\">Or type your full name</label> <input id=\"signature-pad-demo-typed\" type=\"text\" autocomplete=\"name\" name=\"signature\"></p></div>";
   const svelteSource: string = "// In your Svelte component:\nimport SignaturePad from \"lily-design-system-svelte-headless/components/SignaturePad/SignaturePad.svelte\";\n\n<SignaturePad>\n  <!-- content -->\n</SignaturePad>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import SignaturePad from \"./SignaturePad.svelte\";\n<\/script>\n\n<SignaturePad label=\"Sign here\">\n  <canvas\n    width=\"400\"\n    height=\"200\"\n  ></canvas>\n</SignaturePad>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import SignaturePad from \"./SignaturePad.svelte\";\n  let typedName = $state(\"\");\n<\/script>\n\n<form>\n  <SignaturePad\n    label=\"Receipt\"\n    attestation=\"I received the parcel.\"\n    typedNameLabel=\"Your full name\"\n    name=\"signer\"\n    bind:typedName\n  />\n  <button\n    type=\"reset\"\n    disabled={!typedName}>Clear</button\n  >\n</form>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

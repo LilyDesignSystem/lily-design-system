@@ -109,6 +109,24 @@ describe("SwitchButton form value", function () {
         expect(await sent()).toBeNull();
     });
 
+    it("keeps a successful reset when the next is cancelled, then accepts a new click", async function () {
+        await browser.execute(() => {
+            const form = document.getElementById("f");
+            form.querySelector("button").click();
+            form.reset();
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+        });
+        await browser.waitUntil(async () => (await sent()) === null);
+        await browser.execute(() => {
+            const form = document.getElementById("f");
+            form.reset();
+            form.querySelector("button").click();
+            return new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(await sent()).toBe("yes");
+    });
+
     it("a form reset puts the switch back to the state it had when the page loaded", async function () {
         await $("button.switch-button").click();
         expect(await $("button.switch-button").getAttribute("aria-checked")).toBe("true");

@@ -48,6 +48,7 @@
 //   - MDN figure element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface FigureProps {
     className?: string;
@@ -63,8 +64,8 @@ export default function Figure({ className = "", label, children, ...restProps }
         <figure
             className={`figure ${className}`}
             role="img"
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </figure>

@@ -48,10 +48,11 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import React, { useEffect, useRef } from "react";
+import { resolveLabel } from "./resolve-label";
+import React, { useRef } from "react";
 import { useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
-import { warnMissingName } from "./dev-warning";
+import { useNameWarning } from "./name-warning";
 
 export interface CheckboxInputProps {
     className?: string;
@@ -82,17 +83,7 @@ export default function CheckboxInput({
 }: CheckboxInputProps) {
     const [internalChecked, setInternalChecked] = useFollowedProp(checked, checked);
     const inputRef = useRef<HTMLInputElement>(null);
-    // After mount, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T6).
-    useEffect(() => {
-        warnMissingName(
-            "CheckboxInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-            inputRef.current?.labels?.length,
-        );
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    const setField = useNameWarning<HTMLInputElement>("CheckboxInput", label, restProps, inputRef);
     const initialChecked = useRef(checked);
 
     // Form reset: restore the initial state and tell the consumer.
@@ -111,18 +102,18 @@ export default function CheckboxInput({
 
     return (
         <input
-            ref={inputRef}
             className={`checkbox-input ${className}`}
-            type="checkbox"
             checked={internalChecked}
             onChange={handleChange}
-            aria-label={label || undefined}
             disabled={disabled}
             required={required}
             name={name}
             id={id}
             value={value}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            type="checkbox"
+            ref={setField}
         />
     );
 }

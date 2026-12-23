@@ -50,11 +50,13 @@
     {%- if p.describedBy %} aria-describedby="{{ p.describedBy }}"{% endif %}
     {%- if p.invalid %} aria-invalid="true"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
+    {%- if p.form %} form="{{ p.form }}"{% endif %}
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >
   {%- if p.name %}
   <input type="hidden" name="{{ p.name }}" value="{{ p.selected | default('') }}"
+    {%- if p.disabled %} disabled{% endif %}
     {%- if p.form %} form="{{ p.form }}"{% endif %}>
   {%- endif %}
   <ul class="combobox-listbox" role="listbox" id="{{ listboxId }}"{% if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}{% if p.label %} aria-label="{{ p.label }}"{% endif %}{% if not p.expanded %} hidden{% endif %}>

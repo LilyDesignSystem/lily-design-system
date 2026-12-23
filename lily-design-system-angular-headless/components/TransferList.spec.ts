@@ -91,4 +91,29 @@ describe("TransferList — focus after a move (P75-T6)", () => {
         await later();
         expect(document.activeElement).toBe(target);
     });
+
+    test("a move button removed during its click still sends focus to the destination", async () => {
+        const { button, target } = setup();
+        const icon = button.appendChild(document.createElement("span"));
+        button.addEventListener("click", () => button.remove());
+        button.focus();
+        icon.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+
+    test("a listbox can forward focus to its active option without the fallback taking over", async () => {
+        const { button, target } = setup();
+        const option = target.appendChild(document.createElement("li"));
+        option.setAttribute("role", "option");
+        option.tabIndex = -1;
+        const filter = document.createElement("input");
+        target.before(filter);
+        target.addEventListener("focus", () => option.focus());
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(option);
+    });
 });

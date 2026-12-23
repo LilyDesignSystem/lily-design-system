@@ -1,6 +1,6 @@
 # VideoPlayer
 
-A `<video>` player rendered inside a `<figure>`. Supports auto-play-on-scroll via `IntersectionObserver`: when `autoplay` is true, the video plays when scrolled into the viewport and pauses when scrolled out. Native browser controls show by default; consumers can pass custom controls overlay content via children.
+A `<video>` player rendered inside a `<figure>`. Supports auto-play-on-scroll via `IntersectionObserver`: when `autoplay` is true, playback starts when at least half of the video is visible and pauses below that threshold. A new source gets a fresh visibility check. Native browser controls show by default; consumers can pass custom controls overlay content via children.
 
 ## Props
 
@@ -8,7 +8,7 @@ A `<video>` player rendered inside a `<figure>`. Supports auto-play-on-scroll vi
 - `src`: string (required) — video source URL
 - `label`: string (required) — accessible label for the video (`aria-label` on the figure)
 - `poster`: string (optional) — poster image URL
-- `autoplay`: boolean (default `false`) — auto-play when scrolled into view
+- `autoplay`: boolean (default `false`) — request playback when at least half visible
 - `muted`: boolean (default `false`)
 - `loop`: boolean (default `false`)
 - `controls`: boolean (default `true`) — show native browser controls

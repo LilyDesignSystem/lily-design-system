@@ -1,5 +1,7 @@
 # TreeListItem
 
+Use `expanded` and `onExpandedChange` for branches. Omit them for leaves. The enclosing `TreeList` manages the tab stop. An item with `aria-disabled="true"` skips activation and expansion, and navigation skips that branch.
+
 One item in a tree navigation list.
 
 ## Props

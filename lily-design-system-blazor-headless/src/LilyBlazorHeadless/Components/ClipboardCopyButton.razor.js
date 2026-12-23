@@ -9,9 +9,11 @@ export function selectText(element             )       {
         (element                    ).select();
         return;
     }
-    const range = document.createRange();
+    // A fallback can live in a different document, for example inside a preview frame.
+    const doc = element.ownerDocument;
+    const range = doc.createRange();
     range.selectNodeContents(element);
-    const selection = window.getSelection();
+    const selection = doc.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
 }

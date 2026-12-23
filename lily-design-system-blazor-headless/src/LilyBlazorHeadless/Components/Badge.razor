@@ -5,7 +5,8 @@
     a small label for counts, statuses, or categories
 *@
 
-<span class="@($"badge {CssClass}".Trim())" data-type="@Type" role="@(Live ? "status" : string.IsNullOrEmpty(Label) ? null : "img")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</span>
+<span class="@($"badge {CssClass}".Trim())" data-type="@Type" role="@(Live ? "status" : name is not null || reference is not null ? "img" : null)"
+      aria-label="@name" aria-labelledby="@reference" @attributes="attributes">@ChildContent</span>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
@@ -16,4 +17,28 @@
     [Parameter] public string Type { get; set; } = "default";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string? name;
+    private string? reference;
+    private Dictionary<string, object>? attributes;
+
+    protected override void OnParametersSet()
+    {
+        name = string.IsNullOrWhiteSpace(Label) ? null : Label;
+        reference = null;
+        attributes = null;
+        if (AdditionalAttributes is null) return;
+        foreach (var (key, value) in AdditionalAttributes)
+        {
+            if (key.Equals("aria-label", StringComparison.OrdinalIgnoreCase))
+            {
+                if (value is string label && !string.IsNullOrWhiteSpace(label)) name = label;
+            }
+            else if (key.Equals("aria-labelledby", StringComparison.OrdinalIgnoreCase))
+            {
+                if (value is string ids && !string.IsNullOrWhiteSpace(ids)) reference = ids;
+            }
+            else (attributes ??= [])[key] = value;
+        }
+    }
 }

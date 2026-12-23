@@ -1,3 +1,4 @@
+import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
 
 import "./badge.js";
@@ -16,4 +17,19 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Default: Story = {};
+export const Default: Story = {
+    args: { label: "Active account", live: false },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole("img", { name: "Active account" })).toHaveTextContent(
+            "Active",
+        );
+    },
+};
+
+export const Live: Story = {
+    args: { label: " ", live: true },
+    play: async ({ canvas }) => {
+        const status = canvas.getByRole("status");
+        await expect(status).not.toHaveAttribute("aria-label");
+    },
+};

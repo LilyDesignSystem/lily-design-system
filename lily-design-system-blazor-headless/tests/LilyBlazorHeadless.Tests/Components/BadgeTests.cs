@@ -26,6 +26,49 @@ public class BadgeTests : TestContext
     }
 
     // A live region only when asked (tasks.md P85-T5).
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Blank_labels_leave_the_visible_badge_available(bool live)
+    {
+        var root = RenderComponent<Badge>(p => p
+            .Add(x => x.Label, " \u00A0")
+            .Add(x => x.Live, live)
+            .AddChildContent("3")).Find(".badge");
+        Assert.Equal(live ? "status" : null, root.GetAttribute("role"));
+        Assert.False(root.HasAttribute("aria-label"));
+        Assert.Equal("3", root.TextContent);
+    }
+
+    [Fact]
+    public void A_reference_alone_names_a_static_badge()
+    {
+        var root = RenderComponent<Badge>(p => p
+            .AddUnmatched("aria-labelledby", "count context")
+            .AddChildContent("3")).Find(".badge");
+        Assert.Equal("img", root.GetAttribute("role"));
+        Assert.Equal("count context", root.GetAttribute("aria-labelledby"));
+        Assert.False(root.HasAttribute("aria-label"));
+    }
+
+    [Theory]
+    [InlineData("  未読  ", "  未読  ")]
+    [InlineData("\t\u00A0", "Unread")]
+    public void Forwarded_labels_override_only_with_nonblank_text(string forwarded, string expected)
+    {
+        var root = RenderComponent<Badge>(p => p
+            .Add(x => x.Live, true)
+            .Add(x => x.Label, "Unread")
+            .AddUnmatched("aria-label", forwarded)
+            .AddUnmatched("aria-labelledby", "\u3000")
+            .AddUnmatched("data-count", "3")
+            .AddChildContent("3")).Find(".badge");
+        Assert.Equal("status", root.GetAttribute("role"));
+        Assert.Equal(expected, root.GetAttribute("aria-label"));
+        Assert.False(root.HasAttribute("aria-labelledby"));
+        Assert.Equal("3", root.GetAttribute("data-count"));
+    }
+
     [Fact]
     public void Plain_span_by_default()
     {

@@ -60,10 +60,10 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import React, { useRef } from "react";
-import { popupTakesEscape, useModalDialog, useOpenProp } from "./Dialog";
+import { type DialogEvents, dialogDismissHandlers, useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
-export interface SlideOutDrawerProps {
+export interface SlideOutDrawerProps extends DialogEvents {
     className?: string;
     /** Accessible label for the dialog. */
     label: string;
@@ -98,22 +98,6 @@ export default function SlideOutDrawer({
         onOpenChange?.(false);
     }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            dismiss();
-        }
-    }
-
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        dismiss();
-    }
-
     return (
         <>
             {open && (
@@ -123,10 +107,8 @@ export default function SlideOutDrawer({
                     aria-label={label}
                     aria-modal="true"
                     tabIndex={-1}
-                    onKeyDown={handleKeyDown}
-                    onCancel={handleCancel}
-                    onClose={dismiss}
                     {...restProps}
+                    {...dialogDismissHandlers(restProps, dismiss)}
                 >
                     {children}
                 </dialog>

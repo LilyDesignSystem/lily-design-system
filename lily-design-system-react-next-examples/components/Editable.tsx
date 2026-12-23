@@ -1,52 +1,9 @@
-// Editable component
-//
-// An inline-editable text component that toggles between a read-only display
-// and an input field for editing. The root is a <div class="editable">; in
-// display mode it holds a native <button type="button"> showing the value, in edit
-// mode an <input type="text">. Enter confirms the edit and Escape cancels it;
-// focus moves to the input on edit and back to the button on confirm or cancel.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   value — string, default "". Current text value; bindable.
-//   label — string, required. Accessible name for the editable control.
-//   editing — boolean, default false. Whether the component is in edit mode; bindable.
-//   disabled — boolean, default false. Whether editing is disabled.
-//   ...restProps — additional HTML attributes spread onto the root <div>.
-//
-// Syntax:
-//   <Editable label="Name" value={value} onValueChange={setValue} />
-//
-// Examples:
-//
-//   <Editable label="Name" value={value} onValueChange={setValue} />
-//
-//
-//   <Editable label="Title" value={value} onValueChange={setValue} editing={editing} onEditingChange={setEditing} />
-//
-// Keyboard:
-//   - Enter or Space (display mode): activate edit mode (the native button's own keys)
-//   - Enter (edit mode): confirm the edit and return to display mode
-//   - Escape (edit mode): cancel the edit and return to display mode
-//
-// Accessibility:
-//   - a native <button> in display mode: focusable, with Enter and Space, no role to add
-//   - aria-label provides the accessible name in both modes; in view mode it is "value, label" so the visible
-//     text is part of the name (WCAG 2.5.3 label in name)
-//   - the button is disabled when `disabled` is true
-//
-// Internationalization:
-//   - The label prop accepts any string; consumers provide localized text
-//
-// Claude rules:
-//   - Headless: no CSS, no styles — consumer provides all styling
-//   - Uses internal draft state to allow cancel without losing original value
-//   - Both value and editing support controlled two-way binding
-//
-// References:
-//   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+// Edit in a separate draft. The button and input trade focus when the user
+// starts an edit, confirms it with Enter or cancels it with Escape.
 
-import React, { useId, useEffect, useRef, useState } from "react";
+import React, { useId, useLayoutEffect, useRef } from "react";
+import { useFormReset } from "./form-reset";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
 export interface EditableProps {
@@ -72,11 +29,11 @@ export interface EditableProps {
 
 export default function Editable({
     className = "",
-    value = "",
+    value,
     label,
     inputId,
     labelledBy,
-    editing: editingProp = false,
+    editing: editingProp,
     disabled = false,
     onValueChange,
     onEditingChange,
@@ -92,12 +49,16 @@ export default function Editable({
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
-    const [internalEditing, setInternalEditing] = useState(editingProp);
-    const [internalValue, setInternalValue] = useState(value);
-    const [draft, setDraft] = useState(value);
-
-    const editing = onEditingChange ? editingProp : internalEditing;
-    const currentValue = onValueChange ? value : internalValue;
+    const [internalEditing, setInternalEditing] = useFollowedProp(
+        editingProp,
+        editingProp ?? false,
+    );
+    const [internalValue, setInternalValue] = useFollowedProp(value, value ?? "");
+    const editing = editingProp !== undefined && onEditingChange ? editingProp : internalEditing;
+    const currentValue = value !== undefined && onValueChange ? value : internalValue;
+    // Entering edit mode or receiving a new value starts a fresh draft. A
+    // callback on its own can observe edits without controlling the field.
+    const [draft, setDraft] = useFollowedProp(editing ? currentValue : undefined, currentValue);
 
     function setEditing(val: boolean) {
         setInternalEditing(val);
@@ -111,17 +72,17 @@ export default function Editable({
 
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
     const inputRef = useRef<HTMLInputElement>(null);
+    useFormReset(inputRef, () => setDraft(currentValue));
     const buttonRef = useRef<HTMLButtonElement>(null);
     const focusNext = useRef<"input" | "button" | null>(null);
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (focusNext.current === "input") inputRef.current?.focus();
         else if (focusNext.current === "button") buttonRef.current?.focus();
         focusNext.current = null;
     }, [editing]);
 
-    function startEditing() {
-        if (disabled) return;
-        setDraft(currentValue);
+    function startEditing(event: React.MouseEvent<HTMLButtonElement>) {
+        if (event.defaultPrevented || disabled || event.currentTarget.matches(":disabled")) return;
         focusNext.current = "input";
         setEditing(true);
     }
@@ -139,6 +100,14 @@ export default function Editable({
     }
 
     function handleKeyDown(event: React.KeyboardEvent) {
+        if (
+            disabled ||
+            event.currentTarget.matches(":disabled") ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229
+        )
+            return;
         if (event.key === "Enter") {
             event.preventDefault();
             confirm();
@@ -162,6 +131,7 @@ export default function Editable({
                     aria-labelledby={labelledBy}
                     aria-label={label || undefined}
                     value={draft}
+                    disabled={disabled}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={handleKeyDown}
                 />

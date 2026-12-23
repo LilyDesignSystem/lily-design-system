@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composite-aria-utils",
+  "type": "registry:lib",
+  "title": "composite-aria.ts",
+  "description": "Shared helper module composite-aria.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/composite-aria.ts",
+      "content": "interface FieldAttributes {\n    role?: string | null;\n    \"aria-label\"?: string | null;\n    \"aria-labelledby\"?: string | null;\n    \"aria-describedby\"?: string | null;\n    \"aria-invalid\"?: boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | null;\n    \"aria-errormessage\"?: string | null;\n}\n\nfunction nonBlank(value?: string | null) {\n    return value?.trim() ? value : undefined;\n}\n\ninterface FieldLabels {\n    label?: string;\n    inputId?: string;\n    labelledBy?: string;\n    describedBy?: string;\n    invalid?: boolean;\n}\n\n/** Preserve reading order when a component and its caller both supply descriptions. */\nexport function descriptionIds(...values: (string | null | undefined)[]) {\n    const ids = values.join(\" \").split(/\\s+/).filter(Boolean);\n    return [...new Set(ids)].join(\" \") || undefined;\n}\n\n/** Send field attributes to the focusable control. An explicitly named\n * group can keep its own attributes. A plain div needs no duplicate name. */\nexport function compositeAria(\n    props: FieldAttributes,\n    { label, inputId, labelledBy, describedBy, invalid }: FieldLabels,\n) {\n    // An explicit field name or an external label takes priority over a\n    // forwarded wrapper name. Whitespace alone supplies neither.\n    const fallback = !label?.trim() && !inputId?.trim() && !labelledBy?.trim();\n    const name = {\n        \"aria-label\": nonBlank(fallback ? props[\"aria-label\"] : label),\n        \"aria-labelledby\": nonBlank(fallback ? props[\"aria-labelledby\"] : labelledBy),\n    };\n    const control = {\n        ...name,\n        \"aria-describedby\": descriptionIds(describedBy, props[\"aria-describedby\"]),\n        \"aria-invalid\": invalid || (props[\"aria-invalid\"] ?? undefined),\n        \"aria-errormessage\": props[\"aria-errormessage\"] ?? undefined,\n    };\n    const wrapper = props.role\n        ? {}\n        : {\n              \"aria-label\": undefined,\n              \"aria-labelledby\": undefined,\n              \"aria-describedby\": undefined,\n              \"aria-invalid\": undefined,\n              \"aria-errormessage\": undefined,\n          };\n    return { name, control, wrapper };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/composite-aria.ts"
+    }
+  ]
+}

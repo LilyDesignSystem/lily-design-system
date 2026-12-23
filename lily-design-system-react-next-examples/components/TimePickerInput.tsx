@@ -41,6 +41,7 @@
 //   - MDN input type="time": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 import { useNameWarning } from "./name-warning";
 
 export interface TimePickerInputProps {
@@ -48,6 +49,8 @@ export interface TimePickerInputProps {
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     required?: boolean;
     disabled?: boolean;
     /** Callback when value changes. */
@@ -58,7 +61,8 @@ export interface TimePickerInputProps {
 export default function TimePickerInput({
     className = "",
     label,
-    value = "",
+    value,
+    defaultValue,
     required = false,
     disabled = false,
     onChange,
@@ -68,13 +72,14 @@ export default function TimePickerInput({
     return (
         <input
             className={`time-picker-input ${className}`}
-            type="time"
-            aria-label={label || undefined}
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="time"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

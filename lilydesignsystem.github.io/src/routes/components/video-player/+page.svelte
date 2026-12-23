@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<figure class=\"video-player\" aria-label=\"Product tour\"><video class=\"video-player-element\" controls playsinline><track kind=\"captions\" srclang=\"en\" label=\"English\" /></video><figcaption class=\"video-player-caption\">A two-minute tour of the product.</figcaption></figure>";
   const svelteSource: string = "// In your Svelte component:\nimport VideoPlayer from \"lily-design-system-svelte-headless/components/VideoPlayer/VideoPlayer.svelte\";\n\n<VideoPlayer>\n  <!-- content -->\n</VideoPlayer>\n";
-  const usageCode: string = "<VideoPlayer\n  src=\"/videos/report.mp4\"\n  label=\"Interview with climate scientist\"\n  poster=\"/images/interview-poster.jpg\"\n  autoplay\n  muted\n>\n  <span slot=\"caption\">Dr. Smith discusses recent findings</span>\n</VideoPlayer>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import VideoPlayer from \"./VideoPlayer.svelte\";\n  let autoplay = $state(false);\n<\/script>\n\n<label\n  ><input\n    type=\"checkbox\"\n    bind:checked={autoplay}\n  /> Play when half visible</label\n>\n<VideoPlayer\n  src=\"/media/animation-preview.webm\"\n  label=\"Animation preview\"\n  {autoplay}\n  muted\n>\n  {#snippet caption()}Big Buck Bunny preview{/snippet}\n</VideoPlayer>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -32,3 +32,7 @@ ArrowLeft / ArrowRight scroll the container horizontally when it (or a descendan
 
 - `components/horizontal-scroller/index.md` (canonical contract)
 - WAI-ARIA carousel pattern: https://www.w3.org/WAI/ARIA/apg/patterns/carousel/
+
+## Keyboard use inside the region
+
+The region handles Left, Right, Home and End when the region itself has focus. A text input inside it keeps those keys for editing. The region also leaves canceled events, composition and browser shortcuts alone.

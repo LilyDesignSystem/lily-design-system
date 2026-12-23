@@ -30,7 +30,7 @@ import { restoreOnOwnFormReset } from "./form-reset";
     [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [disabled]="disabled()"
-    (click)="toggle()"
+    (click)="toggle($event)"
   >@if (name()) {<input
       #field
       type="hidden"
@@ -64,10 +64,14 @@ export class SwitchButton implements OnInit {
 
     private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
     private initialChecked = false;
+    private readonly takeReset: () => boolean;
 
     constructor() {
-        restoreOnOwnFormReset(
-            () => this.field()?.nativeElement,
+        this.takeReset = restoreOnOwnFormReset(
+            () => {
+                this.form();
+                return this.field()?.nativeElement.form ?? null;
+            },
             () => this.checked.set(this.initialChecked),
         );
     }
@@ -76,8 +80,14 @@ export class SwitchButton implements OnInit {
      * Space and Enter activate a native <button> through `click`, so no key handler is
      * needed (and none can double-toggle).
      */
-    protected toggle(): void {
-        if (!this.disabled()) this.checked.set(!this.checked());
+    protected toggle(event: MouseEvent): void {
+        if (
+            this.disabled() ||
+            event.defaultPrevented ||
+            (event.currentTarget as HTMLButtonElement).matches(":disabled")
+        )
+            return;
+        this.checked.set(!(this.takeReset() ? this.initialChecked : this.checked()));
     }
 
     ngOnInit(): void {

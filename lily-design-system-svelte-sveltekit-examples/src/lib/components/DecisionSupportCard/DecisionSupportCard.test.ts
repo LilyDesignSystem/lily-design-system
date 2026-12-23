@@ -258,4 +258,59 @@ describe("DecisionSupportCard", () => {
         await user.keyboard("{Enter}");
         expect(dismissed).toEqual(["error"]);
     });
+
+    test("blank codes cannot bypass a required override reason", async () => {
+        const user = userEvent.setup();
+        const onDismiss = vi.fn();
+        render(Subject, {
+            props: {
+                ...base,
+                dismissLabel: "Dismiss",
+                overrideReasonLabel: "Reason",
+                overrideReasons: [{ code: "  ", display: "Blank" }],
+                onDismiss,
+            },
+        });
+        expect(select().options.length).toBe(1);
+        await user.click(dismissButton());
+        expect(onDismiss).not.toHaveBeenCalled();
+        expect(select().getAttribute("aria-invalid")).toBe("true");
+    });
+    test("reset clears the selection and blocks submitting the old reason", async () => {
+        const user = userEvent.setup();
+        const onDismiss = vi.fn();
+        render(Subject, {
+            props: {
+                ...base,
+                dismissLabel: "Dismiss",
+                overrideReasonLabel: "Reason",
+                overrideReasons: A,
+                onDismiss,
+            },
+        });
+        await user.selectOptions(select(), "aware");
+        select().form!.reset();
+        await user.click(dismissButton());
+        expect(onDismiss).not.toHaveBeenCalled();
+        expect(select().getAttribute("aria-invalid")).toBe("true");
+    });
+    test("removing the dismissal control discards its reason", async () => {
+        const user = userEvent.setup();
+        const onDismiss = vi.fn();
+        const { rerender } = render(Subject, {
+            props: {
+                ...base,
+                dismissLabel: "Dismiss",
+                overrideReasonLabel: "Reason",
+                overrideReasons: A,
+                onDismiss,
+            },
+        });
+        await user.selectOptions(select(), "error");
+        await rerender({ dismissLabel: undefined });
+        await rerender({ dismissLabel: "Dismiss" });
+        expect(select().value).toBe("");
+        await user.click(dismissButton());
+        expect(onDismiss).not.toHaveBeenCalled();
+    });
 });

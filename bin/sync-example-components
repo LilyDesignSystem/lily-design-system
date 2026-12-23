@@ -59,6 +59,19 @@ def moved(path):
 
 def pairs():
     """Yield (source, destination, transform) for every file that should be mirrored."""
+    # The React dialog stories share one opener and focus-return example.
+    yield (
+        os.path.join(TOP, "lily-design-system-react-headless/.storybook/ModalExample.tsx"),
+        os.path.join(TOP, "lily-design-system-react-next-examples/.storybook/ModalExample.tsx"),
+        None,
+    )
+    # React buttons, disclosures and dialogs share these helpers across several components.
+    for companion in ("button-activation.ts", "disclosure-focus.ts", "focus-availability.ts", "use-announced-text.ts", "use-disclosure.ts"):
+        yield (
+            os.path.join(TOP, "lily-design-system-react-headless/components", companion),
+            os.path.join(TOP, "lily-design-system-react-next-examples/components", companion),
+            None,
+        )
     for name in names():
         src = moved(os.path.join(TOP, "lily-design-system-svelte-headless/components", name))
         dst = os.path.join(TOP, "lily-design-system-svelte-sveltekit-examples/src/lib/components", name)
@@ -99,7 +112,7 @@ def pairs():
             ("lily-design-system-vue-headless/components", "lily-design-system-vue-nuxt-examples/components"),
             ("lily-design-system-angular-headless/components", "lily-design-system-angular-examples/src/app/components"),
         ):
-            for companion in (slug, "form-reset", "followed-prop", "name-warning", "attr-when-set", "use-record-list", "record-list-entries", "modal-stack", "field-control", "form-control", "form-value", "overflow-navigation" if slug == "navigation-menu" else None):
+            for companion in (slug, "form-reset", "followed-prop", "name-warning", "resolve-label", "attr-when-set", "use-record-list", "record-list-entries", "modal-stack", "field-control", "form-control", "form-value", "overflow-navigation" if slug == "navigation-menu" else None):
                 if companion is None:
                     continue
                 src = os.path.join(TOP, lib, companion + ".ts")

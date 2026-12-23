@@ -48,6 +48,7 @@
 //   - WAI-ARIA meter role: https://www.w3.org/TR/wai-aria-1.2/#meter
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface MeterProps {
     className?: string;
@@ -81,8 +82,8 @@ export default function Meter({
             low={low}
             high={high}
             optimum={optimum}
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {value}
         </meter>

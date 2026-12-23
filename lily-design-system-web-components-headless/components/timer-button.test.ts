@@ -117,4 +117,24 @@ describe("TimerButton follows its attributes (P50-T28)", () => {
         vi.advanceTimersByTime(9000);
         expect(fired).toHaveBeenCalledTimes(1);
     });
+    test("moving a timer preserves its fractional time remaining and never duplicates the button", () => {
+        vi.useFakeTimers();
+        const host = render(
+            '<lily-timer-button label="Continue" duration="2">Continue</lily-timer-button>',
+        );
+        const fired = vi.fn();
+        host.addEventListener("lily-activate", fired);
+        const button = host.querySelector("button");
+        vi.advanceTimersByTime(750);
+        host.remove();
+        vi.advanceTimersByTime(5000);
+        expect(fired).not.toHaveBeenCalled();
+        document.body.append(host);
+        expect(host.querySelectorAll("button")).toHaveLength(1);
+        expect(host.querySelector("button")).toBe(button);
+        vi.advanceTimersByTime(1249);
+        expect(fired).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(1);
+        expect(fired).toHaveBeenCalledOnce();
+    });
 });

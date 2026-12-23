@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 
 /**
  * Badge — a small label for counts, statuses, or categories
@@ -10,11 +10,14 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-badge",
     standalone: true,
-    template: `<span class="badge {{ className() }}" [attr.role]="live() ? 'status' : label() ? 'img' : null" [attr.aria-label]="label() || null" [attr.data-type]="type()"><ng-content /></span>`,
+    template: `<span class="badge {{ className() }}" [attr.role]="live() ? 'status' : accessibleLabel() ? 'img' : null" [attr.aria-label]="accessibleLabel()" [attr.data-type]="type()"><ng-content /></span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Badge {
     readonly label = input<string>("");
+    protected readonly accessibleLabel = computed(() =>
+        this.label()?.trim() ? this.label() : null,
+    );
     /** A polite live region (role="status") that announces a change of its content (tasks.md P85-T5). */
     readonly live = input<boolean>(false);
     readonly className = input<string>("");

@@ -4,6 +4,8 @@ A file input wraps a native `<input type="file">` element with accessible labell
 
 This component is useful in upload forms, profile editors, document management interfaces, and anywhere users need to attach files. It provides a headless wrapper around the native file picker, leaving all visual presentation to the consumer.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="file"` when other attributes are forwarded.
+
 ## Implementation Notes
 
 - Renders a native `<input type="file">` element

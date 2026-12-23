@@ -2,7 +2,7 @@
 
 An interactive data table that displays structured information in rows and columns as a grid widget. Renders a `<table>` element with `role="grid"` and an accessible label. Supports an optional visible caption. Commonly used for sortable tables, editable spreadsheets, and interactive data grids.
 
-Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTableRow, DataTableTD, and DataTableTD.
+Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTableRow, DataTableTH, and DataTableTD.
 
 ## Props
 
@@ -17,8 +17,8 @@ Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTa
 <DataTable label="User accounts">
   <DataTableHead>
     <DataTableRow>
-      <th scope="col">Name</th>
-      <th scope="col">Email</th>
+      <DataTableTH>Name</DataTableTH>
+      <DataTableTH>Email</DataTableTH>
     </DataTableRow>
   </DataTableHead>
   <DataTableBody>
@@ -29,6 +29,17 @@ Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTa
   </DataTableBody>
 </DataTable>
 ```
+
+## Keyboard navigation
+
+Tab enters the grid at one cell. Mark an initial cell with `active` on DataTableTD. Moving focus changes the tab stop and leaves selection to your application.
+
+- Arrow keys move between cells. Left and Right follow the writing direction. Hidden and inert rows are skipped.
+- Home and End go to the edges of a row. Hold Ctrl or Command to reach the first or last cell in the grid.
+- Page Up and Page Down move ten rows at a time.
+- Enter or F2 focuses the first available control in a cell. Escape returns to the cell. A nested table keeps its own navigation.
+
+Add `data-consumer-keys` to the grid or its container when your application supplies keyboard navigation.
 
 ## Accessibility
 

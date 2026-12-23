@@ -47,6 +47,21 @@ public class AutosuggestTests : TestContext
     private static string? Expanded(IRenderedComponent<Autosuggest> cut) => cut.Find("input").GetAttribute("aria-expanded");
 
     [Fact]
+    public void Composing_keys_leave_the_highlight_and_input_alone()
+    {
+        var cut = Render();
+        Press(cut, "ArrowDown");
+        Assert.Equal(0, Active(cut));
+        foreach (var key in new[] { "ArrowDown", "Enter", "Escape" })
+        {
+            cut.Find("input").KeyDown(new KeyboardEventArgs { Key = key, IsComposing = true });
+            Assert.Equal(0, Active(cut));
+            Assert.Equal("true", Expanded(cut));
+            Assert.Empty(_selected);
+        }
+    }
+
+    [Fact]
     public void Renders_a_div_root_with_an_input_combobox_and_a_hidden_listbox()
     {
         var cut = RenderComponent<Autosuggest>(p => p

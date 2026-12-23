@@ -48,9 +48,9 @@
 // References:
 //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { warnMissingName } from "./dev-warning";
-import { attachToolbar } from "./widget-keys";
+import { attachToolbar, syncTabStops } from "./widget-keys";
 
 export interface ToolBarProps {
     className?: string;
@@ -66,7 +66,10 @@ export default function ToolBar({ className = "", label, children, ...restProps 
     const toolbarRef = useRef<HTMLDivElement>(null);
 
     // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
-    useEffect(() => attachToolbar(toolbarRef.current!), []);
+    useLayoutEffect(() => attachToolbar(toolbarRef.current!), []);
+    useLayoutEffect(() => {
+        syncTabStops(toolbarRef.current!, "toolbar");
+    });
 
     return (
         <div

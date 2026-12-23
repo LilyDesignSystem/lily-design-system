@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
@@ -169,4 +169,56 @@ describe("InlineEditForm", () => {
         await user.keyboard("{Escape}");
         expect(handleChange).toHaveBeenCalledWith(false);
     });
+});
+
+test("a canceled submit leaves the draft open without calling save", () => {
+    const onChange = vi.fn(),
+        onSubmit = vi.fn();
+    const { getByRole } = render(
+        <Subject
+            editing
+            label="Edit"
+            onChange={onChange}
+            onSubmit={onSubmit}
+            onSubmitCapture={(event: React.FormEvent) => event.preventDefault()}
+        />,
+    );
+    expect(fireEvent.submit(getByRole("form"))).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+});
+test("Escape cannot cancel while composing text", () => {
+    const onCancel = vi.fn();
+    const { getByRole } = render(
+        <Subject
+            editing
+            label="Edit"
+            onCancel={onCancel}
+        >
+            <input />
+        </Subject>,
+    );
+    for (const options of [{ isComposing: true }, { keyCode: 229 }])
+        expect(fireEvent.keyDown(getByRole("textbox"), { key: "Escape", ...options })).toBe(true);
+    expect(onCancel).not.toHaveBeenCalled();
+});
+test("a caller can veto one Escape and allow the next", () => {
+    const onCancel = vi.fn();
+    const onKeyDown = vi
+        .fn()
+        .mockImplementationOnce((event: React.KeyboardEvent) => event.preventDefault());
+    const { getByRole } = render(
+        <Subject
+            editing
+            label="Edit"
+            onCancel={onCancel}
+            onKeyDown={onKeyDown}
+        />,
+    );
+    const form = getByRole("form");
+    fireEvent.keyDown(form, { key: "Escape" });
+    expect(onCancel).not.toHaveBeenCalled();
+    fireEvent.keyDown(form, { key: "Escape" });
+    expect(onCancel).toHaveBeenCalledOnce();
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
 });

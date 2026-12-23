@@ -65,6 +65,34 @@ describe("DropdownMenu keyboard", function () {
 
     const ITEMS =
         '<div id="a" role="menuitem" tabindex="-1">a</div><div id="b" role="menuitem" tabindex="-1">b</div><div id="c" role="menuitem" tabindex="-1">c</div>';
+    it("respects composing trigger arrows, cancelled selections and submenu openers", async function () {
+        await load(ITEMS);
+        expect(
+            await browser.execute(() => {
+                const button = document.querySelector(".dropdown-menu button");
+                return button.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "ArrowDown",
+                        cancelable: true,
+                        isComposing: true,
+                    }),
+                );
+            }),
+        ).toBe(true);
+        await openMenu();
+        await browser.execute(() => {
+            const item = document.getElementById("a");
+            item.addEventListener("click", (event) => event.preventDefault(), { once: true });
+            item.click();
+            const opener = document.getElementById("b");
+            opener.setAttribute("aria-controls", "more");
+            opener.click();
+        });
+        expect(await active()).toBe("a");
+        expect(await attr(".dropdown-menu button", "aria-expanded")).toBe("true");
+        await browser.keys("Enter");
+        await expanded("false");
+    });
     it("the button opens the menu, sets aria-expanded and focuses the first item", async function () {
         await load(ITEMS);
         expect(await attr(".dropdown-menu button", "aria-expanded")).toBe("false");

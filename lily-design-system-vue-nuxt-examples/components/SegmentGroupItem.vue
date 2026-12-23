@@ -1,47 +1,8 @@
 <script setup lang="ts">
 // SegmentGroupItem component
 //
-// A single segment option within a SegmentGroup (role="radiogroup"). Renders
-// as a <button> with role="radio" and aria-checked to indicate selection state.
-// Uses roving tabindex so only the checked item receives tab focus. Used inside
-// SegmentGroup to build custom segmented controls like view mode toggles.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   checked — boolean, default false. Whether this segment is currently selected.
-//   value — string, default "". Value associated with this segment, exposed as data-value.
-//   disabled — boolean, default false. Whether the segment is disabled.
-//   default slot. Label content to render inside the button.
-//   ...restProps — additional HTML attributes spread onto the <button>.
-//
-// Syntax:
-//   <SegmentGroupItem :checked="true" value="grid">Grid</SegmentGroupItem>
-//
-// Examples:
-//   <!-- Inside a SegmentGroup with click handlers -->
-//   <SegmentGroup label="View">
-//     <SegmentGroupItem :checked="mode === 'grid'" value="grid" @click="() => mode = 'grid'">Grid</SegmentGroupItem>
-//     <SegmentGroupItem :checked="mode === 'list'" value="list" @click="() => mode = 'list'">List</SegmentGroupItem>
-//   </SegmentGroup>
-//
-// Keyboard:
-//   - Tab: focus moves to the checked segment (roving tabindex)
-//   - Space/Enter: activates the focused segment (native button behavior)
-//   - Arrow Left/Right: consumer should implement on the parent SegmentGroup
-//
-// Accessibility:
-//   - role="radio" identifies this button as a radio-like option within a radiogroup
-//   - aria-checked indicates whether this segment is selected (true/false)
-//   - Roving tabindex: checked item has tabindex="0", others have tabindex="-1"
-//   - data-value exposes the segment value for CSS or JS queries
-//
-// Internationalization:
-//   - Label content comes through the default slot for localization
-//
-// Claude rules:
-//   - Headless: no CSS, no styles — consumer provides all styling
-//   - Compound component: must be used inside a SegmentGroup
-//   - Consumer manages selection state and click/keyboard handlers
+// SegmentGroup manages the tab stop and checks an enabled item on arrow navigation.
+// Follow clicks to update application state for keyboard and pointer activation.
 //
 // References:
 //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
@@ -67,6 +28,7 @@ withDefaults(
     <!-- SegmentGroupItem.vue -->
     <button
         class="segment-group-item"
+        type="button"
         role="radio"
         :aria-checked="checked"
         :data-value="value"

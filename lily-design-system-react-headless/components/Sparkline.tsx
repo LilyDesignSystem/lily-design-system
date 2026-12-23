@@ -46,6 +46,7 @@
 // References:
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 import { warnMissingProp } from "./dev-warning";
@@ -62,6 +63,9 @@ export interface SparklineProps {
     insufficientLabel?: string;
     /** The component content */
     children?: React.ReactNode;
+    role?: React.AriaRole;
+    "aria-labelledby"?: string;
+    "aria-hidden"?: React.AriaAttributes["aria-hidden"];
     [key: string]: unknown;
 }
 
@@ -78,7 +82,7 @@ export default function Sparkline({
         warnMissingProp(
             "Sparkline",
             "insufficientLabel",
-            insufficientLabel,
+            insufficientLabel?.trim(),
             "a sparkline that draws no line must say why in words.",
         );
     const insufficient =
@@ -86,10 +90,11 @@ export default function Sparkline({
     return (
         <span
             className={`sparkline ${className}`}
-            role={insufficient ? undefined : "img"}
-            aria-label={insufficient ? undefined : label}
-            data-insufficient={insufficient ? "" : undefined}
             {...restProps}
+            role={insufficient ? undefined : (restProps.role ?? "img")}
+            aria-label={insufficient ? undefined : resolveLabel(label, restProps["aria-label"])}
+            aria-labelledby={insufficient ? undefined : restProps["aria-labelledby"]}
+            data-insufficient={insufficient ? "" : undefined}
         >
             {insufficient ? (
                 <span className="sparkline-insufficient">{insufficientLabel}</span>

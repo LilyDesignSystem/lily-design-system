@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./SwitchButton";
 
@@ -121,4 +121,65 @@ describe("SwitchButton as a form field (P96-T45)", () => {
         render(<Subject label="Reminders" />);
         expect(screen.getByRole("switch").querySelector("input")).toBeNull();
     });
+});
+
+test("a forwarded type, role or checked state cannot override the switch or submit the form", async () => {
+    const user = userEvent.setup();
+    const submit = vi.fn((event: React.FormEvent<HTMLFormElement>) => event.preventDefault());
+    const { getByRole } = render(
+        <form
+            aria-label="Preferences"
+            onSubmit={submit}
+        >
+            <Subject
+                label="Notify"
+                name="notify"
+                type="submit"
+                role="button"
+                aria-checked={true}
+            />
+        </form>,
+    );
+    const form = getByRole("form") as HTMLFormElement;
+    const control = getByRole("switch");
+    expect(control.getAttribute("aria-checked")).toBe("false");
+    expect(new FormData(form).has("notify")).toBe(false);
+    await user.click(control);
+    expect(submit).not.toHaveBeenCalled();
+    expect(control.getAttribute("aria-checked")).toBe("true");
+    expect(new FormData(form).get("notify")).toBe("on");
+});
+
+test("a toggle in the reset task starts from the restored state and survives the timer", async () => {
+    const { container, unmount } = render(
+        <form>
+            <Subject
+                label="Reminders"
+                name="r"
+            />
+        </form>,
+    );
+    const form = container.querySelector("form")!;
+    const sw = form.querySelector("button")!;
+    const settle = async () =>
+        act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+    try {
+        fireEvent.click(sw);
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        fireEvent.click(sw);
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        expect(new FormData(form).get("r")).toBe("on");
+        form.reset();
+        await settle();
+        expect(new FormData(form).get("r")).toBeNull();
+    } finally {
+        unmount();
+    }
 });

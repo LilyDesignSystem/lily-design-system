@@ -139,6 +139,30 @@ describe("Combobox as a form field (P96-T45)", () => {
         return { fixture, form, input, key, type };
     }
 
+    test("typing immediately after reset wins over pending restoration", async () => {
+        const { fixture, form, input, type } = await setup();
+        expect(input.id).toBe("medicine");
+
+        form.reset();
+        type("fresh");
+        await settle();
+        fixture.detectChanges();
+        expect(input.value).toBe("fresh");
+        expect(new FormData(form).get("medicine")).toBe("");
+    });
+
+    test("choosing an option immediately after reset wins over pending restoration", async () => {
+        const { fixture, form, input, key } = await setup();
+        expect(input.id).toBe("medicine");
+
+        form.reset();
+        key("ArrowDown");
+        key("Enter");
+        await settle();
+        fixture.detectChanges();
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+    });
+
     test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
         const { fixture, form, input, key, type } = await setup();
         expect(input.id).toBe("medicine");

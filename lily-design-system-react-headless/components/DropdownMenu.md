@@ -19,6 +19,8 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 - The trigger button displays the `label` text and uses it as `aria-label`
 - Spreads `restProps` onto the outer wrapper `<div>`
 
+A submenu trigger or a cancelled choice keeps the menu open. An outside press closes it even without native popovers. Escape returns focus to the trigger if focus is still inside the popup.
+
 ## Props
 
 - `label`: string (required) -- accessible name for the menu button, also displayed as button text
@@ -26,8 +28,8 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 - `subjectLabel`: string (optional) -- what the menu acts on, shown first in the menu and naming it
 - `trigger`: ReactNode (optional) -- the button's content in place of `label`, which still names it
 - `initialFocus`: "checked" | "first" (default: "checked") -- where a key opening puts focus; "first" for actions followed by a group of choices
-- `triggerAttributes`: object (optional) -- more attributes for the button, such as `disabled`, a class or a style with `anchorName`; its ARIA stays the component's
-- `popupAttributes`: object (optional) -- more attributes for the popup, such as a class or a style with `positionAnchor`
+- `triggerAttributes`: object (optional) -- more attributes for the button, such as `disabled`, a class or a style with `anchorName`; a disabled or `aria-disabled="true"` button cannot open the menu
+- `popupAttributes`: object (optional) -- more attributes for the popup, such as a class or a style with `positionAnchor`. Trigger and popup handlers run first and can cancel the default action with `preventDefault()`
 - `open`: boolean (default: false) -- whether the menu is visible; controlled
 - `children`: ReactNode (required) -- menu items, each should have `role="menuitem"` and `tabindex="-1"`
 

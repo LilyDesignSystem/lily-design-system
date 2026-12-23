@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"area-chart\" aria-label=\"an area chart visualization showing sized components in continuous data\">AreaChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport AreaChart from \"lily-design-system-svelte-headless/components/AreaChart/AreaChart.svelte\";\n\n<AreaChart>\n  <!-- content -->\n</AreaChart>\n";
-  const usageCode: string = "<AreaChart label=\"Daily visits, last 30 days\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</AreaChart>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import AreaChart from \"./AreaChart.svelte\";\n<\/script>\n\n<AreaChart label=\"Library visits rose from 12 to 20\">\n  <svg\n    width=\"220\"\n    height=\"68\"\n    viewBox=\"0 0 220 68\"\n    aria-hidden=\"true\"\n    ><path\n      d=\"M10 64V34L110 44L210 14V64Z\"\n      fill=\"currentColor\"\n    /></svg\n  >\n  {#snippet dataTable()}\n    <table>\n      <caption>Library visits</caption>\n      <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Visits</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Monday</th><td>12</td></tr>\n        <tr><th scope=\"row\">Wednesday</th><td>8</td></tr>\n        <tr><th scope=\"row\">Friday</th><td>20</td></tr>\n      </tbody>\n    </table>\n  {/snippet}\n</AreaChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

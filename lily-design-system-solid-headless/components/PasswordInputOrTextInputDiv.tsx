@@ -51,7 +51,8 @@
 //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { omit, createSignal } from "solid-js";
+import { useFormReset } from "./form-reset";
+import { omit, createEffect, createSignal } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -77,7 +78,6 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
     const p = withDefaults(
         {
             class: "" as const,
-            value: "" as const,
             showToggle: true,
             required: false,
             disabled: false,
@@ -105,7 +105,18 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         p["aria-label"],
         p["aria-labelledby"],
     );
+    let field: HTMLInputElement | undefined;
     const [visible, setVisible] = createSignal(false);
+    createEffect(
+        () => p.showToggle && !p.disabled,
+        (canReveal) => {
+            if (!canReveal) setVisible(false);
+        },
+    );
+    useFormReset(
+        () => field,
+        () => setVisible(false),
+    );
 
     return (
         <div
@@ -113,6 +124,9 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
             {...restProps}
         >
             <input
+                ref={(el) => {
+                    field = el;
+                }}
                 type={visible() ? "text" : "password"}
                 id={p.inputId}
                 aria-labelledby={p.labelledBy}
@@ -130,6 +144,7 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
                     type="button"
                     aria-label={p.toggleLabel}
                     aria-pressed={attr(visible())}
+                    disabled={p.disabled}
                     onClick={() => setVisible(!visible())}
                 >
                     {p.toggleLabel}

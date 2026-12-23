@@ -82,3 +82,31 @@ describe("slider-button and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+it("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", () => {
+    const { document } = render("slider-button", {
+        label: "Confirm",
+        attributes: { "data-step": "-1" },
+    });
+    autoInit(document);
+    const button = document.querySelector(".slider-button");
+    let count = 0;
+    button.addEventListener("confirm", () => count++);
+    for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+        const event = new document.defaultView.KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        if (!Object.keys(init).length) event.preventDefault();
+        button.dispatchEvent(event);
+    }
+    expect(count).toBe(0);
+    on(button).press("ArrowUp");
+    expect(button.getAttribute("aria-valuenow")).toBe("10");
+    on(button).press("Escape");
+    expect(button.getAttribute("aria-valuenow")).toBe("0");
+    on(button).press("End");
+    expect(count).toBe(1);
+});

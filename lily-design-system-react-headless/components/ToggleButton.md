@@ -7,9 +7,10 @@ Use it for an action that stays on, such as Bold, Italic, Mute or Favourite, oft
 ## Implementation Notes
 
 - Renders a `<button type="button">` element with `aria-pressed` for toggle button semantics (no `role`)
-- Supports controlled component usage for the `pressed` prop
+- Follows changes to `pressed` and calls `onChange` with the next value after activation
 - Click handler toggles `pressed` when not disabled
-- Custom `onKeyDown` handler processes the Space key to toggle state, with `preventDefault()` to avoid scrolling
+- Enter and Space use the native button click. Call `preventDefault()` in `onClick` to cancel the change. Held keys do not toggle repeatedly.
+- `aria-disabled="true"` keeps the button focusable while blocking activation, including clicks on its children.
 - The `type="button"` prevents accidental form submission
 - Supports rest props via `...restProps` for extensibility (e.g., `id`, `class`)
 - Distinct from SwitchButton: this is a toggle button (`aria-pressed`), that is a switch (`role="switch"`)

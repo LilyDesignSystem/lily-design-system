@@ -26,10 +26,10 @@
 //   - Adobe Spectrum SplitView: https://spectrum.adobe.com/page/split-view/
 
 import type { JSX } from "@solidjs/web";
-import { omit, onSettled, untrack } from "solid-js";
+import { createUniqueId, createMemo, createEffect, omit, onSettled, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { attachSplitView } from "./widget-keys";
+import { attachSplitView, splitterValue } from "./widget-keys";
 
 export interface SplitViewProps {
     class?: string;
@@ -67,16 +67,21 @@ export default function SplitView(props: SplitViewProps) {
         "onSplitChange",
     );
     const root: { current: HTMLDivElement | null } = { current: null };
-    // The latest props, read live: a Solid component body runs once.
-    const latest = {
-        get current() {
-            return p.onSplitChange;
-        },
-    };
+    const primaryId = `split-view-primary-${createUniqueId()}`;
+    const percent = createMemo(() => splitterValue(p.splitPercent));
+    const divider = createMemo(() => p.divider);
+    let binding: ReturnType<typeof attachSplitView> | undefined;
     onSettled(() =>
-        untrack(() =>
-            attachSplitView(root.current!, { onChange: (next) => latest.current?.(next) }),
-        ),
+        untrack(() => {
+            binding = attachSplitView(root.current!, {
+                onChange: (next) => p.onSplitChange?.(next),
+            });
+            return binding;
+        }),
+    );
+    createEffect(
+        () => [percent(), divider()],
+        () => binding?.refresh(),
     );
 
     return (
@@ -86,18 +91,25 @@ export default function SplitView(props: SplitViewProps) {
             role={p.label ? "group" : undefined}
             aria-label={p.label}
             data-orientation={attr(p.orientation)}
-            data-split-percent={attr(p.splitPercent)}
+            data-split-percent={attr(percent())}
             {...restProps}
         >
-            <section class="split-view-primary">{p.primary}</section>
-            {p.divider !== undefined ? (
-                p.divider
+            <section
+                class="split-view-primary"
+                id={primaryId}
+            >
+                {p.primary}
+            </section>
+            {divider() !== undefined ? (
+                divider()
             ) : (
                 <div
                     class="split-view-divider"
                     role="separator"
+                    aria-controls={primaryId}
+                    aria-label={p.label}
                     aria-orientation={attr(p.orientation)}
-                    aria-valuenow={attr(p.splitPercent)}
+                    aria-valuenow={attr(percent())}
                     aria-valuemin={attr(0)}
                     aria-valuemax={attr(100)}
                     tabindex={0}

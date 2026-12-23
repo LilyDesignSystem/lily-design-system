@@ -52,6 +52,7 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 import { warnMissingName } from "./dev-warning";
 
 /** Whether this element has the Popover API (`showPopover` and `hidePopover`). */
@@ -96,8 +97,10 @@ export function usePopoverState(
     React.useEffect(() => {
         const node = ref.current;
         if (!node) return;
-        const listener = (event: Event) =>
+        const listener = (event: Event) => {
+            if (event.target !== node) return;
             onChangeRef.current?.((event as ToggleEvent).newState === "open");
+        };
         node.addEventListener("toggle", listener);
         return () => node.removeEventListener("toggle", listener);
     }, [ref]);
@@ -123,15 +126,17 @@ export default function Popover({
 }: PopoverProps) {
     warnMissingName("Popover", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const ref = React.useRef<HTMLDivElement>(null);
+    // Consumer refs must not replace the node observed by usePopoverState.
+    React.useImperativeHandle(restProps.ref as React.Ref<HTMLDivElement>, () => ref.current!, []);
     usePopoverState(ref, open, onChange);
     return (
         <div
-            ref={ref}
             className={`popover ${className}`}
             role="dialog"
-            aria-label={label}
-            popover="auto"
             {...restProps}
+            ref={ref}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            popover="auto"
         >
             {children}
         </div>

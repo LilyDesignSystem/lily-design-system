@@ -164,3 +164,59 @@ describe("CharacterCounter", () => {
         expect(status.textContent).toBe("80 / 100");
     });
 });
+
+test("switching to zero delay cancels the pending count and announces immediately", () => {
+    vi.useFakeTimers();
+    try {
+        const { rerender, getByRole } = render(
+            <Subject
+                count={1}
+                announceDelay={200}
+            />,
+        );
+        rerender(
+            <Subject
+                count={2}
+                announceDelay={200}
+            />,
+        );
+        rerender(
+            <Subject
+                count={3}
+                announceDelay={0}
+            />,
+        );
+        expect(getByRole("status").textContent).toBe("3");
+        expect(vi.getTimerCount()).toBe(0);
+    } finally {
+        vi.useRealTimers();
+    }
+});
+test("returning to a threshold starts a new pause even for the same count", () => {
+    vi.useFakeTimers();
+    try {
+        const counter = (count: number) => (
+            <Subject
+                count={count}
+                threshold={8}
+                announceDelay={150}
+            />
+        );
+        const { rerender, getByRole } = render(counter(8));
+        const status = getByRole("status");
+        rerender(counter(9));
+        rerender(counter(7));
+        expect(status.textContent).toBe("");
+        rerender(counter(8));
+        act(() => {
+            vi.advanceTimersByTime(149);
+        });
+        expect(status.textContent).toBe("");
+        act(() => {
+            vi.advanceTimersByTime(1);
+        });
+        expect(status.textContent).toBe("8");
+    } finally {
+        vi.useRealTimers();
+    }
+});

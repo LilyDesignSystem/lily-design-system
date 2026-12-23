@@ -67,3 +67,24 @@ describe("Slider", () => {
         expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("20 percent");
     });
 });
+
+test("an uncontrolled slider keeps edits after a cancelled reset and honors its external form", () => {
+    render(
+        <>
+            <form id="sound" />
+            <Subject
+                label="Volume"
+                form="sound"
+                defaultValue={30}
+            />
+        </>,
+    );
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    const form = field.form!;
+    field.value = "85";
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    expect(field.value).toBe("85");
+    form.reset();
+    expect(field.value).toBe("30");
+});

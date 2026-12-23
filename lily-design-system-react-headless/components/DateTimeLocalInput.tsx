@@ -9,7 +9,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
-//   value — string, default "". Bindable datetime string (format: YYYY-MM-DDThh:mm).
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   min — string, default undefined. Minimum allowed datetime.
 //   max — string, default undefined. Maximum allowed datetime.
 //   required — boolean, default false. Whether the input is required for form submission.
@@ -45,13 +45,14 @@
 //   - MDN datetime-local input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/datetime-local
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 import { useNameWarning } from "./name-warning";
 
 export interface DateTimeLocalInputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
-    /** Current datetime value. Bindable. */
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     /** Minimum datetime. */
     min?: string;
@@ -69,7 +70,7 @@ export interface DateTimeLocalInputProps {
 export default function DateTimeLocalInput({
     className = "",
     label,
-    value = "",
+    value,
     min = undefined,
     max = undefined,
     required = false,
@@ -81,8 +82,6 @@ export default function DateTimeLocalInput({
     return (
         <input
             className={`date-time-local-input ${className}`}
-            type="datetime-local"
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             min={min}
@@ -90,6 +89,8 @@ export default function DateTimeLocalInput({
             required={required}
             disabled={disabled}
             {...restProps}
+            type="datetime-local"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

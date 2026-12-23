@@ -20,6 +20,8 @@ The consumer can override the accepted file types, control required/disabled sta
 - `disabled`: boolean (default: `false`) -- whether the input is disabled.
 - `...restProps`: unknown -- additional attributes spread onto the `<input>` element.
 
+The input always uses `type="file"`. A nonblank `aria-label` takes precedence over `label`. If both are blank, supply an associated visible label.
+
 ## Usage
 
 ```tsx

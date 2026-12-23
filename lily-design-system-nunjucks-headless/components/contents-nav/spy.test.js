@@ -231,4 +231,26 @@ describe("contents-nav spy", () => {
         expect(activeLink().textContent).toBe("intro");
         stop();
     });
+    test("a local scroller follows shadow-tree links and stopping restores the original current link", () => {
+        const host = document.body.appendChild(document.createElement("div"));
+        const tree = host.attachShadow({ mode: "open" });
+        tree.innerHTML =
+            '<nav data-spy-root="#guide"><a href="#intro" aria-current="page">Intro</a><a href="#next">Next</a></nav><main id="guide"><h2 id="intro">Intro</h2><h2 id="next">Next</h2></main>';
+        const nav = tree.querySelector("nav");
+        const root = tree.querySelector("main");
+        const [first, last] = nav.querySelectorAll("a");
+        Object.defineProperty(root, "scrollHeight", { value: 500 });
+        tree.querySelector("#next").getBoundingClientRect = () => ({ top: 300 });
+        const stop = initContentsNavSpy(nav);
+        try {
+            expect(first.getAttribute("aria-current")).toBe("true");
+            root.scrollTop = 500;
+            root.dispatchEvent(new Event("scrollend"));
+            expect(last.hasAttribute("data-active")).toBe(true);
+        } finally {
+            stop();
+        }
+        expect(first.getAttribute("aria-current")).toBe("page");
+        expect(last.hasAttribute("data-active")).toBe(false);
+    });
 });

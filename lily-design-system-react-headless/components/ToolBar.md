@@ -24,12 +24,14 @@ The component queries focusable children via `button`, `[role='button']`, and `[
 
 ```tsx
 <ToolBar label="Editor tools">
-  <button>Bold</button>
-  <button>Italic</button>
+  <ToolBarButton>Bold</ToolBarButton>
+  <ToolBarButton>Italic</ToolBarButton>
 </ToolBar>
 ```
 
 ## Keyboard Interactions
+
+The toolbar remembers the last focused control. If it becomes unavailable, the first available control becomes the tab stop. Nested menus, popovers and editable fields keep their own keyboard behavior. Use `aria-orientation="vertical"` for Up and Down instead of Left and Right.
 
 - ArrowRight: Move focus to next item (wraps to first)
 - ArrowLeft: Move focus to previous item (wraps to last)

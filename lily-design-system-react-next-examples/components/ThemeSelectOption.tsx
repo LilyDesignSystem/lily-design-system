@@ -9,7 +9,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   value — string, required. The theme identifier submitted when selected.
-//   selected — boolean, default false. Whether this option is pre-selected.
+//   selected — optional. Prefer value or defaultValue on ThemeSelect.
 //   disabled — boolean, default false. Whether this option is disabled.
 //   children — ReactNode, required. The visible label text for the theme option.
 //   ...restProps — additional HTML attributes spread onto the <option>.
@@ -64,7 +64,7 @@ export interface ThemeSelectOptionProps {
 export default function ThemeSelectOption({
     className = "",
     value,
-    selected = false,
+    selected,
     disabled = false,
     children,
     ...restProps

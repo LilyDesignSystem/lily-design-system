@@ -22,7 +22,8 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //     (overflow-x: auto + a flex/inline-flex track inside)
 
-import React, { useRef } from "react";
+import { scrollHorizontal } from "./horizontal-scroll";
+import React from "react";
 import { warnMissingName } from "./dev-warning";
 
 export interface HorizontalScrollerProps {
@@ -31,6 +32,7 @@ export interface HorizontalScrollerProps {
     label: string;
     /** Pixels to scroll per Arrow key press. */
     step?: number;
+    onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
     /** Horizontally arranged content. */
     children: React.ReactNode;
     [key: string]: unknown;
@@ -41,6 +43,7 @@ export default function HorizontalScroller({
     label,
     step = 100,
     children,
+    onKeyDown,
     ...restProps
 }: HorizontalScrollerProps) {
     warnMissingName(
@@ -49,41 +52,17 @@ export default function HorizontalScroller({
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
-    const ref = useRef<HTMLDivElement>(null);
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.key === "ArrowRight") {
-            event.preventDefault();
-            ref.current?.scrollBy({ left: step, behavior: "smooth" });
-        } else if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            ref.current?.scrollBy({ left: -step, behavior: "smooth" });
-        } else if (event.key === "Home") {
-            event.preventDefault();
-            ref.current?.scrollTo({ left: 0, behavior: "smooth" });
-        } else if (event.key === "End") {
-            event.preventDefault();
-            const el = ref.current;
-            if (el)
-                el.scrollTo({
-                    left:
-                        getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
-                    behavior: "smooth",
-                });
-        }
-    };
-
     return (
         <div
-            ref={ref}
             className={`horizontal-scroller ${className}`}
             role="region"
             aria-label={label}
             tabIndex={0}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            onKeyDown={(event) => {
+                onKeyDown?.(event);
+                scrollHorizontal(event.currentTarget, event.nativeEvent, step);
+            }}
         >
             {children}
         </div>

@@ -18,6 +18,7 @@
 // References:
 //   - components/timer-button/index.md (canonical contract)
 
+import { buttonCountdown } from "../lib/button-countdown.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
@@ -26,84 +27,65 @@ const HANDLED = new Set(["atomic", "live", "label", "disabled", "duration"]);
 export class TimerButton extends HTMLElement {
     #button: HTMLButtonElement | null = null;
     #remaining = 0;
-    #interval: ReturnType<typeof setInterval> | null = null;
-    #activated = false;
+    #paused?: number;
+    readonly #countdown = buttonCountdown(
+        (seconds) => {
+            this.#remaining = seconds;
+            this.#button?.setAttribute("data-remaining-seconds", String(seconds));
+        },
+        () =>
+            this.dispatchEvent(new CustomEvent("lily-activate", { bubbles: true, composed: true })),
+    );
 
-    // A change to label, disabled or class is shown (tasks.md P50-T28). A new duration starts the count again from it, unless the
-    // button has already fired: it fires once.
     static get observedAttributes(): string[] {
-        return ["atomic", "live", ...HANDLED, "class"];
+        return [...HANDLED, "class"];
     }
 
-    attributeChangedCallback(name: string): void {
-        const liveRegion = this.#button;
-        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
-        const button = this.#button;
-        if (!button) return;
-        button.className = rootClassName(this, "timer-button");
-        setOrRemove(button, "aria-label", this.getAttribute("label"));
-        button.disabled = this.hasAttribute("disabled");
-        if (name !== "duration" || this.#activated) return;
-        if (this.#interval !== null) clearInterval(this.#interval);
-        this.#interval = null;
-        this.#remaining = Number(this.getAttribute("duration") ?? "0");
-        button.setAttribute("data-remaining-seconds", String(this.#remaining));
-        this.#startTimer();
+    attributeChangedCallback(name: string, previous: string | null, value: string | null): void {
+        if (!this.#button || previous === value) return;
+        if (name === "duration") {
+            this.#paused = undefined;
+            this.#start();
+        } else this.#syncButton();
     }
 
     connectedCallback(): void {
-        if (this.#button) return;
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = rootClassName(this, "timer-button");
-        applyLiveRegion(this, button, "polite");
-        const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
-        if (this.hasAttribute("disabled")) button.disabled = true;
-        this.#remaining = Number(this.getAttribute("duration") ?? "0");
-        button.setAttribute("data-remaining-seconds", String(this.#remaining));
-        passThroughAttributes(this, button, HANDLED);
-        button.addEventListener("click", this.#onClick);
-
-        moveChildrenInto(this, button);
-        this.appendChild(button);
-        this.#button = button;
-        this.#startTimer();
+        if (!this.#button) {
+            const button = this.ownerDocument.createElement("button");
+            button.type = "button";
+            passThroughAttributes(this, button, HANDLED);
+            button.addEventListener("click", () => {
+                if (!button.disabled && this.isConnected) this.#countdown.fire();
+            });
+            moveChildrenInto(this, button);
+            this.appendChild(button);
+            this.#button = button;
+            this.#syncButton();
+        }
+        this.#start();
     }
 
     disconnectedCallback(): void {
-        if (this.#interval !== null) clearInterval(this.#interval);
+        this.#paused = this.#countdown.pause();
     }
 
     get remainingSeconds(): number {
         return this.#remaining;
     }
 
-    #startTimer(): void {
-        if (this.#remaining <= 0) return;
-        this.#interval = setInterval(() => {
-            this.#remaining = Math.max(0, this.#remaining - 1);
-            this.#button?.setAttribute("data-remaining-seconds", String(this.#remaining));
-            if (this.#remaining <= 0) {
-                if (this.#interval !== null) clearInterval(this.#interval);
-                this.#interval = null;
-                this.#activate();
-            }
-        }, 1000);
+    #syncButton(): void {
+        const button = this.#button!;
+        applyLiveRegion(this, button, "polite");
+        button.className = rootClassName(this, "timer-button");
+        setOrRemove(button, "aria-label", this.getAttribute("label"));
+        button.disabled = this.hasAttribute("disabled");
     }
 
-    #onClick = (): void => {
-        this.#activate();
-    };
-
-    #activate(): void {
-        if (this.#activated) return;
-        this.#activated = true;
-        if (this.#interval !== null) {
-            clearInterval(this.#interval);
-            this.#interval = null;
-        }
-        this.dispatchEvent(new CustomEvent("lily-activate", { bubbles: true, composed: true }));
+    #start(): void {
+        const duration = Number(this.getAttribute("duration"));
+        // This element's disabled attribute blocks manual clicks only.
+        // A missing or nonpositive duration leaves activation manual.
+        this.#countdown.start(this.#paused ?? duration, !this.isConnected || duration <= 0);
+        this.#paused = undefined;
     }
 }

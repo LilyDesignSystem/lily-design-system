@@ -9,10 +9,12 @@ When activated, the button toggles the visibility of a navigation region contain
 - Renders a `<div>` wrapper containing a `<button>` toggle and a conditional navigation region
 - The button uses `aria-expanded` and `aria-controls` to communicate state to assistive technologies
 - The navigation region uses `role="navigation"` with `aria-label` for landmark identification
-- A unique `menuId` is generated using `Math.random()` for the `aria-controls`/`id` link
+- A unique `menuId` is generated using React’s `useId()` for the `aria-controls`/`id` link
 - Supports controlled component usage for the `open` prop
 - Navigation content is conditionally rendered, removing it from the DOM when closed
 - Uses `ReactNode` for the `children` prop
+
+The trigger references the mounted panel only while open. Set `aria-disabled="true"` to keep the trigger focusable while blocking activation. A cancelled click leaves the panel unchanged. Closing a panel with focus inside returns focus to the trigger.
 
 ## Props
 
@@ -63,6 +65,7 @@ When activated, the button toggles the visibility of a navigation region contain
 
 - Enter: Toggles the menu open/closed when the button has focus (native button behavior)
 - Space: Toggles the menu open/closed when the button has focus (native button behavior)
+- Escape closes an open panel unless a nested control handles it.
 - Tab: Moves focus to/from the toggle button and into the navigation content when open
 
 ## ARIA

@@ -44,3 +44,36 @@ describe("Splitter", () => {
         expect(screen.getByTestId("sp")).toBeTruthy();
     });
 });
+
+test("clamps the initial position and reports one commit per effective key press", () => {
+    render(() => (
+        <Subject
+            label="Resize"
+            value={120}
+            min={10}
+            max={80}
+            unitSize={2}
+            step={5}
+        />
+    ));
+    const bar = screen.getByRole("separator");
+    const commits: number[] = [];
+    bar.addEventListener("splitter-commit", (event) =>
+        commits.push((event as CustomEvent).detail.value),
+    );
+    const key = (key: string, repeat = false) =>
+        bar.dispatchEvent(
+            new KeyboardEvent("keydown", { key, repeat, bubbles: true, cancelable: true }),
+        );
+    expect(bar.getAttribute("aria-valuenow")).toBe("80");
+    expect(bar.style.getPropertyValue("--splitter-position")).toBe("160px");
+    key("ArrowRight");
+    key("ArrowLeft");
+    expect(bar.style.getPropertyValue("--splitter-position")).toBe("150px");
+    key("Enter");
+    key("Enter", true);
+    expect(bar.getAttribute("aria-valuenow")).toBe("10");
+    key("Enter");
+    expect(bar.getAttribute("aria-valuenow")).toBe("75");
+    expect(commits).toEqual([75, 10, 75]);
+});

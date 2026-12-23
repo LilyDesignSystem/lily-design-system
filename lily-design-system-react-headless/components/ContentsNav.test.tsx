@@ -344,4 +344,61 @@ describe("ContentsNav — scrollspy", () => {
         await settle();
         expect(activeLink()!.textContent).toBe("intro");
     });
+    test("tracking a literal percent in a fragment never breaks the other links", () => {
+        sections(["100%"]);
+        render(
+            <Subject
+                label="Contents"
+                spy
+            >
+                <a href="#100%">Complete</a>
+            </Subject>,
+        );
+        expect(activeLink()?.textContent).toBe("Complete");
+    });
+    test("turning tracking off restores the original current token and removes the generated mark", () => {
+        sections(["intro"]);
+        const links = (
+            <a
+                href="#intro"
+                aria-current="page"
+            >
+                Start
+            </a>
+        );
+        const { rerender } = render(
+            <Subject
+                label="Contents"
+                current="location"
+                spy
+            >
+                {links}
+            </Subject>,
+        );
+        const link = screen.getByRole("link");
+        expect(link.getAttribute("aria-current")).toBe("location");
+        rerender(<Subject label="Contents">{links}</Subject>);
+        expect(link.getAttribute("aria-current")).toBe("page");
+        expect(link.hasAttribute("data-active")).toBe(false);
+    });
+    test("a modified click leaves the section chosen by scroll position current", () => {
+        const tops = sections(IDS);
+        tops.usage = 200;
+        tops.api = 400;
+        render(
+            <Subject
+                label="Contents"
+                spy
+            >
+                <Links ids={IDS} />
+            </Subject>,
+        );
+        document.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        screen
+            .getByRole("link", { name: "api" })
+            .dispatchEvent(
+                new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true }),
+            );
+        expect(activeLink()?.textContent).toBe("intro");
+    });
 });

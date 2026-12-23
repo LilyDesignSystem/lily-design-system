@@ -89,15 +89,26 @@ const checked = defineModel<boolean>("checked", { default: false });
 // Form reset: back to the state it was given first, one tick after `reset`, unless the reset was cancelled.
 const field = ref<HTMLInputElement | null>(null);
 const initialChecked = checked.value;
-useFormResetOf(field, () => {
+const takeReset = useFormResetOf(field, () => {
     checked.value = initialChecked;
 });
 
+function toggle(event: MouseEvent) {
+    if (
+        props.disabled ||
+        event.defaultPrevented ||
+        (event.currentTarget as HTMLButtonElement).matches(":disabled")
+    )
+        return;
+    checked.value = !(takeReset() ? initialChecked : checked.value);
+}
+
 function handleKeydown(event: KeyboardEvent) {
-    if (event.key === " " && !props.disabled) {
-        event.preventDefault();
-        checked.value = !checked.value;
-    }
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    if (event.key !== " " && event.key !== "Enter") return;
+    if (event.key === "Enter" && !event.repeat) return;
+    event.preventDefault();
+    if (!event.repeat) (event.currentTarget as HTMLButtonElement).click();
 }
 </script>
 
@@ -110,13 +121,7 @@ function handleKeydown(event: KeyboardEvent) {
         :aria-checked="checked"
         :aria-label="label"
         :disabled="disabled"
-        @click="
-            () => {
-                {
-                    if (!disabled) checked = !checked;
-                }
-            }
-        "
+        @click="toggle"
         @keydown="handleKeydown"
     >
         <input

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-activation-utils",
+  "type": "registry:lib",
+  "title": "button-activation.ts",
+  "description": "Shared helper module button-activation.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/button-activation.ts",
+      "content": "import type { KeyboardEvent, KeyboardEventHandler, SyntheticEvent } from \"react\";\n\n/** Intercept activation before a child or delegated handler can act. */\nfunction blockActivation(event: SyntheticEvent) {\n    event.preventDefault();\n    event.stopPropagation();\n}\n\nexport function blockButtonClick(disabled: boolean, ariaDisabled?: unknown) {\n    return disabled || ariaDisabled === true || ariaDisabled === \"true\"\n        ? { onClickCapture: blockActivation }\n        : {};\n}\n\n/** Prevent native activation and user callbacks while keeping the input focusable.\n * Navigation and composition still belong to the caller. */\nexport function inputActivation<T extends HTMLElement>(\n    disabled: boolean,\n    props: {\n        \"aria-disabled\"?: unknown;\n        onKeyDownCapture?: KeyboardEventHandler<T>;\n        onKeyUpCapture?: KeyboardEventHandler<T>;\n    },\n) {\n    const guard = blockButtonClick(disabled, props[\"aria-disabled\"]);\n    if (!guard.onClickCapture) return {};\n    const guardKey = (handler?: KeyboardEventHandler<T>) => (event: KeyboardEvent<T>) => {\n        if (\n            (event.key === \" \" || event.key === \"Enter\") &&\n            !event.nativeEvent.isComposing &&\n            event.nativeEvent.keyCode !== 229\n        ) {\n            blockActivation(event);\n            return;\n        }\n        handler?.(event);\n    };\n    return {\n        ...guard,\n        onKeyDownCapture: guardKey(props.onKeyDownCapture),\n        onKeyUpCapture: guardKey(props.onKeyUpCapture),\n    };\n}\n\nexport function disclosureActivation(disabled: unknown) {\n    if (disabled !== true && disabled !== \"true\") return {};\n    return { \"aria-disabled\": true, ...inputActivation<HTMLElement>(true, {}) };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/button-activation.ts"
+    }
+  ]
+}

@@ -48,7 +48,9 @@
 //   - MDN summary element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useEffect, useRef, useState } from "react";
+import { disclosureActivation } from "./button-activation";
+import { useDisclosure } from "./use-disclosure";
+import React, { useEffect, useRef, useImperativeHandle } from "react";
 
 import { keepOpenForPrint } from "./print-open";
 
@@ -64,6 +66,8 @@ export interface DetailsProps {
     children: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    ref?: React.Ref<HTMLDetailsElement>;
+    onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
     [key: string]: unknown;
 }
 
@@ -72,35 +76,32 @@ export default function Details({
     summary,
     open: openProp = false,
     printOpen = true,
+    ref,
     onChange,
+    onToggle,
     children,
     ...restProps
 }: DetailsProps) {
-    const [open, setOpen] = useState(openProp);
+    const disclosure = useDisclosure(openProp, onChange, onToggle);
     const element = useRef<HTMLDetailsElement>(null);
+
+    useImperativeHandle(ref, () => element.current!, []);
 
     // A printed page cannot open a closed disclosure: open it for print and close it again (P42-T9).
     useEffect(() => {
         const target = element.current;
         if (!printOpen || !target) return;
-        return keepOpenForPrint(() => [target]);
+        return keepOpenForPrint(() => [target], target.ownerDocument.defaultView ?? window);
     }, [printOpen]);
-
-    const handleToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
-        const newOpen = (e.currentTarget as HTMLDetailsElement).open;
-        setOpen(newOpen);
-        onChange?.(newOpen);
-    };
 
     return (
         <details
             ref={element}
             className={`details ${className}`}
-            open={open}
-            onToggle={handleToggle}
+            {...disclosure}
             {...restProps}
         >
-            <summary>{summary}</summary>
+            <summary {...disclosureActivation(restProps["aria-disabled"])}>{summary}</summary>
             {children}
         </details>
     );

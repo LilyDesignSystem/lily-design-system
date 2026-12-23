@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<a class=\"tree-link\" href=\"#\">Tree link</a>";
   const svelteSource: string = "// In your Svelte component:\nimport TreeLink from \"lily-design-system-svelte-headless/components/TreeLink/TreeLink.svelte\";\n\n<TreeLink>TreeLink</TreeLink>\n";
-  const usageCode: string = "<TreeNav label=\"Documentation sidebar\">\n  <TreeList label=\"Pages\">\n    <TreeListItem\n      tabindex=\"0\"\n      aria-expanded=\"true\"\n    >\n      <TreeLink href=\"/docs/components\">Components</TreeLink>\n      <ul role=\"group\">\n        <TreeListItem tabindex=\"-1\">\n          <TreeLink href=\"/docs/components/button\">Button</TreeLink>\n        </TreeListItem>\n        <TreeListItem tabindex=\"-1\">\n          <TreeLink href=\"/docs/components/dialog\">Dialog</TreeLink>\n        </TreeListItem>\n      </ul>\n    </TreeListItem>\n    <TreeListItem tabindex=\"-1\">\n      <TreeLink\n        href=\"/docs/api\"\n        label=\"API reference documentation\"\n        >API Reference</TreeLink\n      >\n    </TreeListItem>\n  </TreeList>\n</TreeNav>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import TreeLink from \"./TreeLink.svelte\";\n<\/script>\n\n<TreeLink\n  href=\"#installation\"\n  label=\"Installation guide\">Installation</TreeLink\n>\n<TreeLink href=\"#configuration\">Configuration</TreeLink>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

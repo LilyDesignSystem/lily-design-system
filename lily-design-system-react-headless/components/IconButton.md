@@ -9,6 +9,8 @@ A button containing only an icon. Because there is no visible text, the `label` 
 - Defaults to `type="button"` to avoid accidental form submissions
 - `aria-pressed` rendered only when `pressed` is provided
 
+Use `disabled` to remove the button from the tab order or `aria-disabled="true"` to keep it focusable. Both block activation, including clicks on nested content.
+
 ## Props
 
 - `label`: string (**required**) -- accessible name

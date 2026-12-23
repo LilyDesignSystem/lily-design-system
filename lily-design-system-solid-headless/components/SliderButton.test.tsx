@@ -1,3 +1,4 @@
+import { createSignal, flush } from "solid-js";
 import { fireEvent } from "./test-utils";
 import { render, screen } from "@solidjs/testing-library";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
@@ -157,4 +158,60 @@ describe("SliderButton and modifier keys", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
+});
+
+test("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", async () => {
+    const confirm = vi.fn();
+    render(() => (
+        <Subject
+            label="Confirm"
+            step={-1}
+            onConfirm={confirm}
+        />
+    ));
+    const button = screen.getByRole("slider");
+    for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+        const event = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        if (!Object.keys(init).length) event.preventDefault();
+        button.dispatchEvent(event);
+    }
+    expect(confirm.mock.calls.length).toBe(0);
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("10");
+    await fireEvent.keyDown(button, { key: "Escape" });
+    expect(button.getAttribute("aria-valuenow")).toBe("0");
+    await fireEvent.keyDown(button, { key: "End" });
+    expect(confirm.mock.calls.length).toBe(1);
+});
+
+test("consumer cancellation and disabling safely interrupt a keyboard confirmation", async () => {
+    const [disabled, setDisabled] = createSignal(false);
+    const confirm = vi.fn();
+    render(() => (
+        <Subject
+            label="Confirm"
+            step={50}
+            disabled={disabled()}
+            onConfirm={confirm}
+            onKeyDown={(event: KeyboardEvent) => {
+                if (event.key === "End") event.preventDefault();
+            }}
+        />
+    ));
+    const button = screen.getByRole("slider");
+    await fireEvent.keyDown(button, { key: "End" });
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("50");
+    setDisabled(true);
+    flush();
+    setDisabled(false);
+    flush();
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("50");
+    expect(confirm).not.toHaveBeenCalled();
 });

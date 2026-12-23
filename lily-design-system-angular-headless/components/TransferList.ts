@@ -1,30 +1,14 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
-
-// Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
-// while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
-// follows the items into that list: its listbox, else its first focusable element.
-function followMove(root: HTMLElement, event: Event): void {
-    const button = (event.target as Element | null)?.closest?.(
-        "[data-transfer-to]",
-    ) as HTMLElement | null;
-    if (!button || !root.contains(button)) return;
-    const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
-    setTimeout(() => {
-        const done =
-            !button.isConnected ||
-            (button as HTMLButtonElement).disabled ||
-            button.getAttribute("aria-disabled") === "true";
-        if (!done) return;
-        const active = document.activeElement;
-        if (active && active !== document.body && active !== button && root.contains(active))
-            return;
-        const list = root.querySelector(`.transfer-list-${side}`);
-        const next = list?.querySelector<HTMLElement>(
-            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
-        );
-        next?.focus();
-    }, 0);
-}
+import { attachTransferFocus } from "./transfer-focus";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    ElementRef,
+    afterNextRender,
+    inject,
+    input,
+    viewChild,
+} from "@angular/core";
 
 /**
  * TransferList — a dual-list control for moving items between an available and a selected list
@@ -39,7 +23,7 @@ function followMove(root: HTMLElement, event: Event): void {
 @Component({
     selector: "lily-transfer-list",
     standalone: true,
-    template: `<div class="transfer-list {{ className() }}" role="group" [attr.aria-label]="label()" (click)="onClick($event)">
+    template: `<div class="transfer-list {{ className() }}" role="group" [attr.aria-label]="label()" #root>
         <section class="transfer-list-source" [attr.aria-label]="sourceLabel()"><ng-content select="[source]" /></section>
         <div class="transfer-list-actions"><ng-content select="[actions]" /></div>
         <section class="transfer-list-target" [attr.aria-label]="targetLabel()"><ng-content select="[target]" /></section>
@@ -56,7 +40,9 @@ export class TransferList {
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
 
-    protected onClick(event: Event): void {
-        followMove(event.currentTarget as HTMLElement, event);
+    private readonly root = viewChild.required<ElementRef<HTMLElement>>("root");
+    constructor() {
+        const destroy = inject(DestroyRef);
+        afterNextRender(() => destroy.onDestroy(attachTransferFocus(this.root().nativeElement)));
     }
 }

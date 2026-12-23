@@ -1,6 +1,6 @@
 # Splitter
 
-A draggable divider for resizing adjacent panels. Renders a `<div role="separator">`; the custom element stands in for that div directly (see lib/dom-utils.applySelfClassName) since `<div>` has no native behaviour worth preserving as a separate element. Dragging and arrow-key resizing are the consumer's responsibility (per the canonical contract); this component only owns the static ARIA separator shape and keyboard focusability. The consumer updates aria-valuenow directly on this element (it IS the ARIA-carrying node) as the user drags.
+A keyboard and pointer-operated separator for resizing adjacent panels. The element keeps `aria-valuenow` and `--splitter-position` in sync.
 
 - Element: `<lily-splitter>`
 
@@ -19,8 +19,15 @@ From the Storybook story, `components/splitter.stories.ts`.
 
 - `label` — REQUIRED. Accessible name, via aria-label.
 - `orientation` — "horizontal" | "vertical", default "vertical".
+- `value`, `min`, `max` — position and bounds, defaulting to 50, 0 and 100.
 - `step` — how far one arrow press moves it, default 1; Shift moves ten.
 - `unit-size` — pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels.
+
+## Interaction
+
+Use the arrow keys along the resize axis. Hold Shift to move ten steps. Home and End move to the bounds. Enter collapses to the minimum and restores the previous position. A vertical separator reverses its left and right keys in a right-to-left layout.
+
+Read `event.detail.value` on `splitter-change` for live changes. Use `splitter-commit` to save a layout once after a moving key press or a drag that changed the position. Changes to the attributes update the handle without emitting user events.
 
 ## References
 

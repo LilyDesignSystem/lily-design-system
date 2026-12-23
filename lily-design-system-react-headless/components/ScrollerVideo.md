@@ -1,6 +1,6 @@
 # ScrollerVideo
 
-A scrollytelling component where the user's scroll position drives the playback time of a muted `<video>`. As the user scrolls down through the scroller, `currentTime` advances proportionally; scrolling back up reverses it. Foreground children scroll over the sticky video the same way `Scroller` works.
+A scrollytelling component where the user's scroll position drives the playback time of a muted `<video>`. As the user scrolls down through the scroller, `currentTime` advances proportionally; scrolling back up reverses it. When metadata arrives or the duration changes, the video seeks to the latest scroll position. Foreground children scroll over the sticky video the same way `Scroller` works.
 
 The video is muted because scroll-driven scrubbing produces erratic timing that conflicts with audio.
 

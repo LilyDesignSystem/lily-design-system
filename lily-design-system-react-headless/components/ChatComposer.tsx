@@ -8,6 +8,7 @@
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
 import React from "react";
+import { useFormReset } from "./form-reset";
 
 export interface ChatComposerProps {
     className?: string;
@@ -17,7 +18,7 @@ export interface ChatComposerProps {
     sendLabel: string;
     /** Word for the stop button. */
     stopLabel: string;
-    /** The text (controlled). */
+    /** Omit for a local draft, or control it with value and onChange. */
     value?: string;
     onChange?: (value: string) => void;
     placeholder?: string;
@@ -27,6 +28,8 @@ export interface ChatComposerProps {
     /** A reply is in progress. */
     busy?: boolean;
     disabled?: boolean;
+    /** Cancel the submit event to keep the draft without sending. */
+    onSubmit?: React.FormEventHandler<HTMLFormElement>;
     onSend?: (value: string) => void;
     onStop?: () => void;
     children?: React.ReactNode;
@@ -38,7 +41,7 @@ export default function ChatComposer({
     label,
     sendLabel,
     stopLabel,
-    value = "",
+    value: valueProp,
     onChange,
     placeholder = undefined,
     name = undefined,
@@ -46,48 +49,61 @@ export default function ChatComposer({
     maxRows = 8,
     busy = false,
     disabled = false,
+    onSubmit,
     onSend,
     onStop,
     children,
     ...restProps
 }: ChatComposerProps) {
+    const field = React.useRef<HTMLTextAreaElement>(null);
+    const submitButton = React.useRef<HTMLButtonElement>(null);
+    const [draft, setDraft] = React.useState("");
+    const value = valueProp ?? draft;
+    useFormReset(field, () => setDraft(""));
     const empty = value.trim() === "";
-    const rows = Math.min(maxRows, Math.max(minRows, value.split("\n").length));
+    const rows = Math.max(1, Math.min(maxRows, Math.max(minRows, value.split(/\r\n?|\n/).length)));
 
-    const trySend = () => {
-        if (disabled || busy || empty) return;
-        onSend?.(value);
-    };
+    const canSend = () => !disabled && !busy && !empty && !field.current?.matches(":disabled");
 
     return (
         <form
             className={`chat-composer ${className}`}
             onSubmit={(e) => {
+                onSubmit?.(e);
+                if (e.defaultPrevented) return;
                 e.preventDefault();
-                trySend();
+                if (canSend()) onSend?.(value);
             }}
             {...restProps}
         >
             {children}
             <textarea
+                ref={field}
                 className="chat-composer-input"
                 aria-label={label}
                 value={value}
-                onChange={(e) => onChange?.(e.target.value)}
+                onChange={(event) => {
+                    const next = event.currentTarget.value;
+                    if (valueProp === undefined) setDraft(next);
+                    onChange?.(next);
+                }}
                 rows={rows}
                 placeholder={placeholder}
                 name={name}
                 disabled={disabled}
                 onKeyDown={(e) => {
-                    if (e.key !== "Enter") return;
+                    if (e.defaultPrevented || e.key !== "Enter") return;
                     if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
                     // IME: Enter that confirms a composition must not send.
                     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
                     e.preventDefault();
-                    trySend();
+                    // Use the native submit path for validation and the caller's submit handler.
+                    if (!e.repeat && canSend() && submitButton.current)
+                        e.currentTarget.form?.requestSubmit(submitButton.current);
                 }}
             ></textarea>
             <button
+                ref={submitButton}
                 className="chat-composer-button"
                 type={busy ? "button" : "submit"}
                 data-state={busy ? "stop" : "send"}

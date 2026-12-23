@@ -32,6 +32,7 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
+import { dialKey, dialValue } from "../lib/dial-keys.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 
 export class Dial extends HTMLElement {
@@ -57,23 +58,32 @@ export class Dial extends HTMLElement {
     }
 
     connectedCallback(): void {
+        this.addEventListener("keydown", this.#onKeydown);
         if (this.#built) return;
         this.#built = true;
 
         applySelfClassName(this, "dial");
         this.setAttribute("role", "slider");
-        this.addEventListener("keydown", this.#onKeydown);
         this.#read(Number(this.getAttribute("value") ?? "0") || 0);
+    }
+
+    disconnectedCallback(): void {
+        this.removeEventListener("keydown", this.#onKeydown);
     }
 
     #read(value: number): void {
         const label = this.getAttribute("label");
         if (label !== null) this.setAttribute("aria-label", label);
         else this.removeAttribute("aria-label");
-        this.#min = Number(this.getAttribute("min") ?? "0") || 0;
-        this.#max = Number(this.getAttribute("max") ?? "100") || 100;
-        this.#step = Number(this.getAttribute("step") ?? "1") || 1;
-        this.#value = this.#clamp(value);
+        const read = (name: string, fallback: number) => {
+            const raw = this.getAttribute(name);
+            const number = Number(raw);
+            return raw?.trim() && Number.isFinite(number) ? number : fallback;
+        };
+        this.#min = read("min", 0);
+        this.#max = read("max", 100);
+        this.#step = read("step", 1);
+        this.#value = dialValue(value, this.#min, this.#max);
         this.#sync();
     }
 
@@ -82,7 +92,7 @@ export class Dial extends HTMLElement {
     }
 
     set value(v: number) {
-        this.#value = this.#clamp(v);
+        this.#value = dialValue(v, this.#min, this.#max);
         this.#sync();
     }
 
@@ -93,10 +103,6 @@ export class Dial extends HTMLElement {
     set disabled(v: boolean) {
         this.toggleAttribute("disabled", v);
         this.#sync();
-    }
-
-    #clamp(v: number): number {
-        return Math.min(this.#max, Math.max(this.#min, v));
     }
 
     #sync(): void {
@@ -111,39 +117,10 @@ export class Dial extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (this.hasAttribute("disabled")) return;
-        const amount = this.#step * (event.shiftKey ? 10 : 1);
-        let changed = true;
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(this).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                this.#value = this.#clamp(this.#value + amount);
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                this.#value = this.#clamp(this.#value - amount);
-                break;
-            case "Home":
-                this.#value = this.#min;
-                break;
-            case "End":
-                this.#value = this.#max;
-                break;
-            default:
-                changed = false;
-        }
-        if (!changed) return;
-        event.preventDefault();
-        this.#sync();
+        if (this.disabled) return;
+        const next = dialKey(event, this, this.#value, this.#min, this.#max, this.#step);
+        if (next === undefined) return;
+        this.value = next;
         this.dispatchEvent(
             new CustomEvent("lily-change", {
                 detail: { value: this.#value },

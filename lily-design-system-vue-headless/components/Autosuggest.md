@@ -7,6 +7,8 @@ See `components/autosuggest/index.md` for the canonical documentation (ARIA, key
 The keys: ArrowDown / ArrowUp open the list and move the highlight (wrapping), Home / End jump while it is open, Enter
 chooses, Escape closes; blur closes too. Choosing writes the suggestion's `value` into the input.
 
+Give each suggestion a unique, stable `value`. If results arrive in a different order, the highlight follows that value. Removing the highlighted suggestion clears the highlight. Press Escape while waiting for results to keep the list closed when they arrive.
+
 ## Props and events
 
 - `label`: string (required) — accessible name of the input and the listbox

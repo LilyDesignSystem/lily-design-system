@@ -13,7 +13,7 @@ See [components/answer/index.md](../../../../../components/answer/index.md) for 
   import Answer from "./Answer.svelte";
 </script>
 
-<Answer />
+<Answer label="Collection time">Your order will be ready after noon.</Answer>
 ```
 
 ## Files

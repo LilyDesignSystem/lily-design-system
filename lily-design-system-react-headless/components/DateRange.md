@@ -4,6 +4,8 @@ A date range is a component that provides paired start and end date inputs, allo
 
 This headless component renders a `<fieldset>` containing two native `<input type="date">` elements, each with its own accessible label. Both the start and end values support two-way binding for reactive state management.
 
+Omit either value to let the browser manage that field. Pass `form` to associate the fieldset and both inputs with a form elsewhere on the page.
+
 ## Implementation Notes
 
 - Renders a `<fieldset>` to semantically group the paired date inputs

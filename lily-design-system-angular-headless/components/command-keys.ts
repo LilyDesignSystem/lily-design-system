@@ -9,35 +9,40 @@
 // bin/sync-shared-modules strips the types for Nunjucks and Blazor and inlines the result in the HTML snippet. Edit it
 // here. The `command` contract holds every port to it.
 
-const allOptions = (list: HTMLElement): HTMLElement[] => [
-    ...list.querySelectorAll<HTMLElement>('[role="option"]'),
-];
+import {
+    allOptions,
+    clearActiveOption,
+    availableOption,
+    setActiveOption,
+    syncActiveOption,
+} from "./option-highlight";
 
-const usable = (list: HTMLElement): HTMLElement[] =>
-    allOptions(list).filter((o) => !o.hidden && o.getAttribute("aria-disabled") !== "true");
-
-function highlight(input: HTMLElement, list: HTMLElement, option: HTMLElement | null): void {
-    allOptions(list).forEach((el, index) => {
-        if (el === option && !el.id) el.id = `${list.id}-option-${index}`;
-        el.setAttribute("aria-selected", String(el === option));
-        el.toggleAttribute("data-active", el === option);
-    });
-    if (option) {
-        input.setAttribute("aria-activedescendant", option.id);
-        option.scrollIntoView?.({ block: "nearest" });
-    } else input.removeAttribute("aria-activedescendant");
+export function syncCommand(input: HTMLInputElement, list: HTMLElement): void {
+    syncActiveOption(input, list);
 }
 
 /** Wire the keys and typing. Returns the cleanup. */
 export function attachCommand(input: HTMLInputElement, list: HTMLElement): () => void {
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        const options = usable(list);
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"].includes(event.key)) return;
+        syncActiveOption(input, list);
         const id = input.getAttribute("aria-activedescendant");
+        if (!id && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        const all = allOptions(list);
+        const options = all.filter((el) => availableOption(list, el));
         const index = id ? options.findIndex((o) => o.id === id) : -1;
         const move = (option: HTMLElement): void => {
             event.preventDefault();
-            highlight(input, list, option);
+            setActiveOption(input, list, option, all);
         };
         if (options.length === 0) return;
         if (event.key === "ArrowDown") move(options[(index + 1) % options.length]);
@@ -48,13 +53,14 @@ export function attachCommand(input: HTMLInputElement, list: HTMLElement): () =>
         else if (event.key === "Enter") {
             event.preventDefault();
             options[index].click();
-        } else if (event.key === "Escape") {
+        } else {
+            // Escape is the only remaining handled key.
             event.preventDefault();
-            highlight(input, list, null);
+            setActiveOption(input, list, null, all);
         }
     }
     function onInput(): void {
-        highlight(input, list, null);
+        clearActiveOption(input, list);
     }
     // Pressing an option must not take focus from the input.
     function onMousedown(event: Event): void {
@@ -63,10 +69,13 @@ export function attachCommand(input: HTMLInputElement, list: HTMLElement): () =>
 
     input.addEventListener("keydown", onKeydown);
     input.addEventListener("input", onInput);
+    input.addEventListener("blur", onInput);
     list.addEventListener("mousedown", onMousedown);
     return () => {
+        onInput();
         input.removeEventListener("keydown", onKeydown);
         input.removeEventListener("input", onInput);
+        input.removeEventListener("blur", onInput);
         list.removeEventListener("mousedown", onMousedown);
     };
 }

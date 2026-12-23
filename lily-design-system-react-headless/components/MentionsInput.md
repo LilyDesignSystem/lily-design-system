@@ -1,45 +1,48 @@
 # MentionsInput
 
-A text input with at-mention autocomplete suggestions. The component is a `<div>` wrapping an `<input role="combobox">` and a suggestions panel that the consumer fills (typically with a Listbox of matching mentions).
+Type `@` to open a list of suggestions. The text field keeps focus while the user moves through the available options.
 
-## Implementation Notes
+While disabled, the control reports a collapsed panel even when `expanded` is set.
 
-- `label` is non-optional -- the input MUST have an accessible name
-- The trigger character is exposed as `data-trigger-char` on the root
-- Suggestions panel uses the `hidden` attribute, controlled by `expanded`
-- The component is fully controlled: consumer manages `value` and `expanded`
+## Field accessibility
 
-## Props
-
-- `label`: string (**required**) -- aria-label
-- `value`: string (default: `""`)
-- `triggerChar`: string (default: `"@"`)
-- `expanded`: boolean (default: `false`)
-- `placeholder`: string (optional)
-- `disabled`: boolean (default: `false`)
-- `onInput`: (event: React.FormEvent<HTMLInputElement>) => void (optional)
-- `children`: ReactNode (required) -- suggestions panel content
-- `...restProps`: Any additional HTML attributes passed to the root `<div>`
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes.
 
 ## Usage
 
 ```tsx
-<MentionsInput
-  label="Comment"
-  value={text}
-  expanded={showSuggestions}
-  onInput={(e) => setText(e.currentTarget.value)}
->
-  <Listbox label="People">…</Listbox>
+<MentionsInput label="Comment">
+  <ul
+    role="listbox"
+    aria-label="Contributors"
+  >
+    <li
+      role="option"
+      aria-selected="false"
+      data-value="ada"
+    >
+      Ada Lovelace
+    </li>
+    <li
+      role="option"
+      aria-selected="false"
+      data-value="grace"
+    >
+      Grace Hopper
+    </li>
+  </ul>
 </MentionsInput>
 ```
 
-## Keyboard Interactions
+## Props
 
-- Type the trigger character (default `@`) to open the suggestions panel (consumer detects and toggles `expanded`)
-- Arrow keys / Enter on suggestion items: handled by the consumer's listbox
+- Name the field with `label`, an external label targeting `inputId`, or `labelledBy`.
+- Omit `value` to let the input manage its text. For controlled editing update `value` from `event.currentTarget.value` in `onInput`, including after a selection.
+- `triggerChar` defaults to `@`. Use `onQuery` to filter the supplied options by the text between the trigger and the caret.
+- `onSelect` receives the option's `data-value`, falling back to its text. The field inserts the trigger, that value and a space, keeping the text after the caret.
+- `expanded` starts the list open or closed. `onExpandedChange` reports opening and closing.
+- `placeholder` and `disabled` apply to the input. Additional HTML attributes go on the wrapping div.
 
-## ARIA
+## Keyboard and accessibility
 
-- The `<input>` has `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-autocomplete="list"`
-- `aria-label` from the `label` prop
+Arrow Down and Arrow Up wrap between available options. Enter inserts the highlighted mention. Escape or leaving the field dismisses suggestions. The combobox uses `aria-controls` for the panel and `aria-activedescendant` for the highlight.

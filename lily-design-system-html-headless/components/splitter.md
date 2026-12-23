@@ -1,6 +1,6 @@
 # Splitter
 
-A draggable divider for resizing adjacent panels.
+A draggable divider for resizing adjacent panels. Use the arrow keys to resize. Enter collapses the panel to its minimum and a second press restores its position. Mark the separator `aria-disabled="true"` to prevent keyboard and pointer resizing.
 
 - HTML tag: `<div>`
 - CSS class: `splitter`
@@ -11,10 +11,14 @@ A draggable divider for resizing adjacent panels.
 <div
   class="splitter"
   role="separator"
-  aria-label="Example"
->
-  ...
-</div>
+  aria-label="Resize panels"
+  aria-orientation="vertical"
+  aria-valuenow="50"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  tabindex="0"
+  data-step="5"
+></div>
 ```
 
 ## Markup

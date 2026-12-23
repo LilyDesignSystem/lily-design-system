@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"streaming-text\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" aria-label=\"Assistant answer\" aria-busy=\"true\" data-streaming=\"true\">The answer is arriv</div>";
   const svelteSource: string = "// In your Svelte component:\nimport StreamingText from \"lily-design-system-svelte-headless/components/StreamingText/StreamingText.svelte\";\n\n<StreamingText>\n  <!-- content -->\n</StreamingText>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import StreamingText from \"./StreamingText.svelte\";\n<\/script>\n\n<StreamingText\n  label=\"Assistant answer\"\n  streaming={isStreaming}\n>\n  {answerSoFar}\n</StreamingText>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import StreamingText from \"./StreamingText.svelte\";\n  const isStreaming = true;\n  const answerSoFar = \"The library opens\";\n<\/script>\n\n<StreamingText\n  label=\"Assistant answer\"\n  streaming={isStreaming}\n>\n  {answerSoFar}\n</StreamingText>\n";
   const variants: { title: string; html: string }[] = [{"title":"Streaming (busy: assistive technology waits)","html":"<div class=\"streaming-text\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" aria-label=\"Assistant answer\" aria-busy=\"true\" data-streaming=\"true\">Headless components decide meaning, not look and fe</div>"},{"title":"Complete (the finished text is announced once)","html":"<div class=\"streaming-text\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" aria-label=\"Assistant answer\">Headless components decide meaning, not look and feel.</div>"}];
   // END auto-generated component example consts
 </script>

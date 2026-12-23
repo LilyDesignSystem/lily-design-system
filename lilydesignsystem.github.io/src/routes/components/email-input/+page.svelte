@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<label class=\"label\" for=\"demo-input\">Label</label><input class=\"email-input\" type=\"email\" id=\"demo-input\" aria-label=\"EmailInput\" />";
   const svelteSource: string = "// In your Svelte component:\nimport EmailInput from \"lily-design-system-svelte-headless/components/EmailInput/EmailInput.svelte\";\n\n<EmailInput label=\"Label\" />\n";
-  const usageCode: string = "<label class=\"label\" for=\"demo-input\">Label</label><input class=\"email-input\" type=\"email\" id=\"demo-input\" aria-label=\"EmailInput\" />\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import EmailInput from \"./EmailInput.svelte\";\n  let email = $state(\"\");\n<\/script>\n\n<EmailInput\n  label=\"Your email\"\n  bind:value={email}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

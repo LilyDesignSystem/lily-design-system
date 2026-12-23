@@ -56,10 +56,10 @@ export default function HiddenInput({
     return (
         <input
             className={`hidden-input ${className}`}
-            type="hidden"
             name={name}
             value={value}
             {...restProps}
+            type="hidden"
         />
     );
 }

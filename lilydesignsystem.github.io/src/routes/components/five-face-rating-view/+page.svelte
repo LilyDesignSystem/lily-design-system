@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"five-face-rating-view\" role=\"img\" aria-label=\"Satisfied\">😊</span>";
   const svelteSource: string = "// In your Svelte component:\nimport FiveFaceRatingView from \"lily-design-system-svelte-headless/components/FiveFaceRatingView/FiveFaceRatingView.svelte\";\n\n<FiveFaceRatingView label=\"Label\" value=\"Sample value\" />\n";
-  const usageCode: string = "<FiveFaceRatingView\n  value=\"{4}\"\n  label=\"Patient satisfaction: Good\"\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import FiveFaceRatingView from \"./FiveFaceRatingView.svelte\";\n  import FiveFaceRatingRadioGroup from \"../FiveFaceRatingRadioGroup/FiveFaceRatingRadioGroup.svelte\";\n  import FiveFaceRatingRadioInput from \"../FiveFaceRatingRadioInput/FiveFaceRatingRadioInput.svelte\";\n  const labels = [\"Very poor\", \"Poor\", \"Fair\", \"Good\", \"Excellent\"];\n  let rating = $state(3);\n<\/script>\n\n<FiveFaceRatingRadioGroup>\n  <legend>Rate the service</legend>\n  {#each labels as text, index}\n    <label>\n      <FiveFaceRatingRadioInput\n        name=\"service\"\n        value={String(index + 1)}\n        checked={rating === index + 1}\n        onchange={() => (rating = index + 1)}\n      />\n      {text}\n    </label>\n  {/each}\n</FiveFaceRatingRadioGroup>\n<FiveFaceRatingView\n  value={rating}\n  {labels}\n  label={`Service rating: ${labels[rating - 1]}`}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

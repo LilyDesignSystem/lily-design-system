@@ -49,6 +49,28 @@ describe("SplitButton", () => {
         await tick();
         expect(menu().hidden).toBe(false);
     });
+    it("ignores composing and cancelled arrows and keeps a cancelled choice or submenu open", async () => {
+        await mount("split-button");
+        await press(trigger(), "ArrowUp", { keyCode: 229 });
+        expect(menu().hidden).toBe(true);
+        trigger().addEventListener("keydown", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        await press(trigger(), "ArrowDown");
+        expect(menu().hidden).toBe(true);
+        trigger().click();
+        await tick();
+        await tick();
+        items()[0].addEventListener("click", (event) => event.preventDefault(), { once: true });
+        items()[0].click();
+        await tick();
+        expect(menu().hidden).toBe(false);
+        items()[1].setAttribute("aria-controls", "more");
+        items()[1].click();
+        await tick();
+        expect(menu().hidden).toBe(false);
+    });
     it("arrows wrap, Home/End jump", async () => {
         await mount("split-button");
         trigger().click();

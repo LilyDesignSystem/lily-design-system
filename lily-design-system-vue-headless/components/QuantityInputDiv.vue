@@ -2,7 +2,8 @@
 // QuantityInputDiv: a quantity entered as a number and a unit, each unit with its own min, max and step (tasks.md P29-T8). A
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
-import { computed, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch } from "vue";
+import { computed, ref, useAttrs, useId, watch } from "vue";
+import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 type Unit = { value: string; label: string; min?: number; max?: number; step?: number | "any" };
@@ -18,6 +19,7 @@ const props = withDefaults(
         /** The units offered, each with its own limits; the first is the default. */
         units: Unit[];
         name?: string;
+        form?: string;
         required?: boolean;
         disabled?: boolean;
         id?: string;
@@ -60,26 +62,19 @@ watch(
 );
 
 // A form reset puts the native controls back; put the models back with them.
-const root = ref<HTMLDivElement | null>(null);
-const initial = { magnitude: magnitude.value, unit: unit.value };
-let form: HTMLFormElement | null = null;
-function onReset() {
-    setTimeout(() => {
-        magnitude.value = initial.magnitude;
-        unit.value = initial.unit;
-    }, 0);
-}
-onMounted(() => {
-    form = root.value?.closest("form") ?? null;
-    form?.addEventListener("reset", onReset);
+const number = ref<HTMLInputElement | null>(null);
+const select = ref<HTMLSelectElement | null>(null);
+const initialUnit = unit.value;
+useFormReset(magnitude, number, () => {
+    const restored = props.units.find((option) => option.value === initialUnit) ?? props.units[0];
+    unit.value = restored?.value ?? "";
+    if (select.value) select.value.value = restored?.value ?? "";
 });
-onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
 </script>
 
 <template>
     <!-- QuantityInputDiv.vue -->
     <div
-        ref="root"
         class="quantity-input-div"
         role="group"
         :aria-label="label || undefined"
@@ -87,7 +82,10 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
         <label :for="`${baseId}-magnitude`">{{ magnitudeLabel }}</label>
         <input
             :id="`${baseId}-magnitude`"
-            v-model="magnitude"
+            ref="number"
+            :form="form"
+            :value="magnitude"
+            @input="magnitude = ($event.target as HTMLInputElement).value"
             class="quantity-input-div-magnitude"
             :name="name ? `${name}-magnitude` : undefined"
             type="number"
@@ -103,7 +101,10 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
             <label :for="`${baseId}-unit`">{{ unitLabel }}</label>
             <select
                 :id="`${baseId}-unit`"
-                v-model="unit"
+                ref="select"
+                :form="form"
+                :value="chosen?.value"
+                @change="unit = ($event.target as HTMLSelectElement).value"
                 class="quantity-input-div-unit"
                 :name="name ? `${name}-unit` : undefined"
                 :required="required"
@@ -127,6 +128,7 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
             <input
                 v-if="name"
                 type="hidden"
+                :form="form"
                 :name="`${name}-unit`"
                 :value="units[0].value"
                 :disabled="disabled"

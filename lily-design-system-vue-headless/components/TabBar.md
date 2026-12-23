@@ -29,10 +29,9 @@ Compound component: use with TabBarButton.
 
 ## Keyboard Interactions
 
-- ArrowRight: Move focus to next tab (wraps to first)
-- ArrowLeft: Move focus to previous tab (wraps to last)
-- Home: Move focus to first tab
-- End: Move focus to last tab
+Tab enters at the selected tab, falling back to the first available tab. Left and Right move focus in the writing direction and wrap at the ends. A vertical tab list uses Up and Down. Home and End jump to the first and last available tabs.
+
+Moving focus leaves the current panel open. Enter or Space activates the focused tab. Use `@click` to switch panels. Tab buttons default to `type="button"` so they can be used inside a form.
 
 ## ARIA
 

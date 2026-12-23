@@ -14,8 +14,8 @@ This component is useful in forms where users need to enter a calendar date. The
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- controlled date string in YYYY-MM-DD format
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`. Use `YYYY-MM-DD` strings.
 - `min`: string (default: undefined) -- minimum allowed date in YYYY-MM-DD format
 - `max`: string (default: undefined) -- maximum allowed date in YYYY-MM-DD format
 - `required`: boolean (default: false) -- whether the input is required for form submission

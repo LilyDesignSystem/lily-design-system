@@ -4,6 +4,8 @@ An input provides a headless text input field with accessible labeling and two-w
 
 The component supports controlled value state, required and disabled attributes, and spreads additional props for full consumer control over the native `<input>` element.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place.
+
 ## Implementation Notes
 
 - Renders a single `<input>` element with the specified `type` attribute.
@@ -15,14 +17,22 @@ The component supports controlled value state, required and disabled attributes,
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`.
-- `value`: string (default: `""`) -- controlled current input value.
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `type`: string (default: `"text"`) -- HTML input type attribute (e.g., `"text"`, `"email"`, `"password"`, `"number"`).
 - `required`: boolean (default: `false`) -- whether the input is required for form submission.
 - `disabled`: boolean (default: `false`) -- whether the input is disabled.
 - `...restProps`: unknown -- additional attributes spread onto the `<input>` element.
 
 ## Usage
+
+```tsx
+<Input
+  label="Project name"
+  name="project"
+  required
+/>
+```
 
 ```tsx
 <Input

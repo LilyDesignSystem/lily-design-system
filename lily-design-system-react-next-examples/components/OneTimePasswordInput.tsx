@@ -6,9 +6,9 @@
 //
 // Props:
 //   className -- string, optional. CSS class name.
-//   label -- string, required. Accessible name via aria-label.
+//   label -- accessible name when there is no associated label.
 //   length -- number, required. Characters in the code. No default.
-//   value -- string, default "". Controlled; supports value + onChange.
+//   value -- optional controlled string. Omit to let the browser manage edits.
 //   inputMode -- string, default "numeric". Virtual keyboard hint.
 //   pattern -- string, default "[0-9]*". Allowed characters.
 //   name, required, disabled -- standard form props.
@@ -48,7 +48,7 @@ export default function OneTimePasswordInput({
     className = "",
     label,
     length,
-    value = "",
+    value,
     inputMode = "numeric",
     pattern = "[0-9]*",
     name = undefined,
@@ -61,7 +61,6 @@ export default function OneTimePasswordInput({
     return (
         <input
             className={`one-time-password-input ${className}`}
-            type="text"
             inputMode={inputMode as React.HTMLAttributes<HTMLInputElement>["inputMode"]}
             autoComplete="one-time-code"
             maxLength={length}
@@ -76,6 +75,7 @@ export default function OneTimePasswordInput({
             required={required}
             disabled={disabled}
             {...restProps}
+            type="text"
             ref={setField}
         />
     );

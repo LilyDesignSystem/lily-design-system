@@ -50,6 +50,28 @@ describe("SliderButton keyboard", function () {
         );
     const confirms = () => browser.execute(() => window.confirms);
 
+    it("ignores composing, repeated and cancelled keys and lets Escape reset progress", async function () {
+        await setup({ "data-step": "-1" });
+        await browser.execute(() => {
+            const button = document.querySelector(".slider-button");
+            for (const init of [{ isComposing: true }, { keyCode: 229 }, { repeat: true }, {}]) {
+                const event = new KeyboardEvent("keydown", {
+                    key: "Enter",
+                    bubbles: true,
+                    cancelable: true,
+                    ...init,
+                });
+                if (!Object.keys(init).length) event.preventDefault();
+                button.dispatchEvent(event);
+            }
+        });
+        expect(await confirms()).toBe(0);
+        await browser.keys("ArrowUp");
+        expect(await now()).toBe("10");
+        await browser.keys("Escape");
+        expect(await now()).toBe("0");
+    });
+
     it("ArrowRight and ArrowLeft move by data-step; Home returns to 0", async function () {
         await setup();
         await browser.keys(["ArrowRight", "ArrowRight"]);

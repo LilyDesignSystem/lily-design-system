@@ -51,9 +51,9 @@
 // References:
 //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { warnMissingName } from "./dev-warning";
-import { attachTabs } from "./widget-keys";
+import { attachTabs, syncTabStops } from "./widget-keys";
 
 export interface TabBarProps {
     className?: string;
@@ -69,7 +69,10 @@ export default function TabBar({ className = "", label, children, ...restProps }
     const barRef = useRef<HTMLDivElement>(null);
 
     // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is vertical, a disabled tab passed over.
-    useEffect(() => attachTabs(barRef.current!), []);
+    useLayoutEffect(() => attachTabs(barRef.current!), []);
+    useLayoutEffect(() => {
+        syncTabStops(barRef.current!, "tabs");
+    });
 
     return (
         <div

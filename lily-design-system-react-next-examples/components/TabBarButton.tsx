@@ -74,6 +74,7 @@ export default function TabBarButton({
     return (
         <button
             className={`tab-bar-button ${className}`}
+            type="button"
             role="tab"
             aria-selected={selected}
             aria-controls={controls}

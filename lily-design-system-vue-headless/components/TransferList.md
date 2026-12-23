@@ -24,22 +24,28 @@ A dual list box for moving items between two lists. Renders a `role="group"` con
 ```vue
 <TransferList label="Move items" source-label="Available" target-label="Selected">
     <template #source>
-        <ul role="listbox">
+        <ul role="listbox" aria-label="Available fruit" tabindex="0">
             <li role="option">Apples</li>
             <li role="option">Bananas</li>
         </ul>
     </template>
     <template #actions>
-        <button type="button">→</button>
-        <button type="button">←</button>
+        <button type="button" data-transfer-to="target">Add to selected</button>
+        <button type="button" data-transfer-to="source">Return to available</button>
     </template>
     <template #target>
-        <ul role="listbox">
+        <ul role="listbox" aria-label="Selected fruit" tabindex="0">
             <li role="option">Cherries</li>
         </ul>
     </template>
 </TransferList>
 ```
+
+## Focus after a move
+
+Mark the button that adds items with `data-transfer-to="target"` and the button that returns them with `data-transfer-to="source"`. The application moves the items. Keep the button enabled while another move is possible. Disable or remove it when the action is complete.
+
+When the button becomes unavailable, focus follows the moved items to the destination listbox or the first available control there. Make each listbox focusable and give it an accessible name. If the application already moved focus, that choice takes priority.
 
 ## ARIA
 

@@ -49,6 +49,7 @@
 //   - MDN input type="image": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/image
 
 import React from "react";
+import { inputActivation } from "./button-activation";
 
 export interface ImageInputProps {
     className?: string;
@@ -62,6 +63,8 @@ export interface ImageInputProps {
     height?: number;
     /** Whether disabled. */
     disabled?: boolean;
+    onKeyDownCapture?: React.KeyboardEventHandler<HTMLInputElement>;
+    onKeyUpCapture?: React.KeyboardEventHandler<HTMLInputElement>;
     [key: string]: unknown;
 }
 
@@ -84,6 +87,7 @@ export default function ImageInput({
             height={height}
             disabled={disabled}
             {...restProps}
+            {...inputActivation(disabled, restProps)}
         />
     );
 }

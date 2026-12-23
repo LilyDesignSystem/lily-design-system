@@ -1,3 +1,4 @@
+import { resolveLabel } from "./resolve-label";
 import { warnMissingName } from "./dev-warning";
 // AddressInput component
 //
@@ -51,8 +52,8 @@ export default function AddressInput({
         <div
             className={`address-input ${className}`}
             role="group"
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </div>

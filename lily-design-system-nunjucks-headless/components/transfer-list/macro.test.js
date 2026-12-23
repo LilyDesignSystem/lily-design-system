@@ -143,4 +143,31 @@ describe("transfer-list focus after a move (P75-T6)", () => {
         await later(document);
         expect(document.activeElement).toBe(target);
     });
+
+    it("a move button removed during its click still sends focus to the destination", async () => {
+        const { document, button, target } = setup();
+        const icon = button.appendChild(document.createElement("span"));
+        button.addEventListener("click", () => button.remove());
+        button.focus();
+        icon.click();
+        await later(document);
+        expect(document.activeElement).toBe(target);
+    });
+
+    it("a move leaves focus on an outside control chosen by the app", async () => {
+        const { document, button } = setup();
+        const outside = document.body.appendChild(document.createElement("button"));
+        try {
+            button.focus();
+            button.addEventListener("click", () => {
+                button.disabled = true;
+                outside.focus();
+            });
+            button.click();
+            await later(document);
+            expect(document.activeElement).toBe(outside);
+        } finally {
+            outside.remove();
+        }
+    });
 });

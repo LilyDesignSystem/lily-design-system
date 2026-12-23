@@ -15,7 +15,7 @@
 
 <div class="@($"select-with-extras {CssClass}".Trim())" @attributes="AdditionalAttributes">
     @Before
-    <select id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
+    <select id="@InputId" name="@Name" form="@Form" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
     @After
 </div>
 
@@ -23,6 +23,8 @@
     [Parameter] public string Label { get; set; } = "";
     /// <summary>The id of the inner control, for a &lt;label for&gt; such as Field's; a visible label then names it (tasks.md P85-T24).</summary>
     [Parameter] public string? InputId { get; set; }
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string? Form { get; set; }
     /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
     [Parameter] public string? LabelledBy { get; set; }
     [Parameter] public bool Required { get; set; }

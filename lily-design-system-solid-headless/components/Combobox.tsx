@@ -160,21 +160,21 @@ export default function Combobox(props: ComboboxProps) {
     );
     const listboxId = `combobox-listbox-${createUniqueId()}`;
     const listboxRef: { current: HTMLDivElement | null } = { current: null };
-    usePopoverState(listboxRef, () => p.open);
-
     const inputRef: { current: HTMLInputElement | null } = { current: null };
-    // The module's listeners stay for the component's life, so they read the latest props from here.
-    // The latest props, read live: a Solid component body runs once.
-    const latest = {
-        get current() {
-            return {
-                open: p.open,
-                onChange: p.onChange,
-                onOpenChange: p.onOpenChange,
-                onSelect: p.onSelect,
-            };
-        },
-    };
+    const [localValue, setLocalValue] = createSignal("");
+    const [localOpen, setLocalOpen] = createSignal(false);
+    const value = () => props.value ?? localValue();
+    const open = () => props.open ?? localOpen();
+    usePopoverState(listboxRef, open);
+
+    function change(next: string) {
+        if (props.value === undefined) setLocalValue(next);
+        p.onChange?.(next);
+    }
+    function setOpen(next: boolean) {
+        if (props.open === undefined) setLocalOpen(next);
+        p.onOpenChange?.(next);
+    }
 
     // The chosen option's value, cleared when the person types; a hidden input sends it with a form (P96-T45).
     const [selected, setSelectedState] = createSignal(() => p.selected);
@@ -182,27 +182,29 @@ export default function Combobox(props: ComboboxProps) {
         setSelectedState(next);
         p.onSelectedChange?.(next);
     };
-    let field: HTMLInputElement | undefined;
     const initial = untrack(() => ({ value: p.value, selected: p.selected }));
-    useFormReset(
-        () => field,
+    const takeReset = useFormReset(
+        () => inputRef.current,
         () => {
             setSelected(initial.selected);
-            p.onChange?.(initial.value);
+            change(initial.value);
+            if (open()) setOpen(false);
             if (inputRef.current && inputRef.current.value !== initial.value)
                 inputRef.current.value = initial.value;
         },
+        () => p.form,
     );
 
     onSettled(() =>
         untrack(() =>
             attachCombobox(inputRef.current!, listboxRef.current!, {
-                open: () => latest.current.open,
-                setOpen: (next) => latest.current.onOpenChange?.(next),
+                open,
+                setOpen,
                 choose: (chosen) => {
+                    takeReset();
                     setSelected(chosen);
-                    latest.current.onChange?.(chosen);
-                    latest.current.onSelect?.(chosen);
+                    change(chosen);
+                    p.onSelect?.(chosen);
                 },
             }),
         ),
@@ -217,11 +219,11 @@ export default function Combobox(props: ComboboxProps) {
               ? (p.noResultsLabel ?? "")
               : (p.resultsLabel?.(p.resultCount) ?? "");
     createEffect(
-        () => [words(), p.open, p.value, p.statusDelay],
+        () => [words(), open(), value(), p.statusDelay],
         () =>
             untrack(() => {
                 // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
-                if (!p.open) {
+                if (!open() || !words()) {
                     setStatus("");
                     return;
                 }
@@ -231,12 +233,10 @@ export default function Combobox(props: ComboboxProps) {
     );
 
     // Closed from outside: no highlight survives into the next opening.
-    createEffect(
-        () => [p.open],
-        () =>
-            untrack(() => {
-                if (!p.open) setActiveOption(inputRef.current!, listboxRef.current!, null);
-            }),
+    createEffect(open, () =>
+        untrack(() => {
+            if (!open()) setActiveOption(inputRef.current!, listboxRef.current!, null);
+        }),
     );
 
     return (
@@ -248,24 +248,25 @@ export default function Combobox(props: ComboboxProps) {
                 ref={(el) => (inputRef.current = el)}
                 type="text"
                 role="combobox"
+                form={p.form}
                 id={p.inputId}
                 aria-labelledby={p.labelledBy}
                 aria-label={p.label || undefined}
                 aria-describedby={p.describedBy || undefined}
                 aria-invalid={attr(p.invalid || undefined)}
-                aria-expanded={attr(p.open)}
+                aria-expanded={attr(open())}
                 aria-controls={listboxId}
                 aria-autocomplete="list"
-                value={p.value}
-                defaultValue={p.value}
+                value={value()}
+                defaultValue={value()}
                 onInput={(e) => {
+                    takeReset();
                     if (selected() !== "") setSelected("");
-                    p.onChange?.(e.currentTarget.value);
+                    change(e.currentTarget.value);
                 }}
             />
             {p.name ? (
                 <input
-                    ref={(el) => (field = el)}
                     type="hidden"
                     name={p.name}
                     value={selected()}

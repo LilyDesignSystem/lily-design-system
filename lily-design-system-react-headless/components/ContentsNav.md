@@ -1,23 +1,15 @@
 # ContentsNav
 
-A contents list provides a table-of-contents-list navigation with ordered links to page sections. It helps users quickly scan and jump to different parts of a long page, improving navigation and content discoverability.
-
-This component is commonly used at the top of documentation pages, articles, or forms with multiple sections. It renders a semantic `<nav>` landmark with an ordered list, making the hierarchical structure clear to both visual users and assistive technology. Use ContentsNavItem components or `<li>` elements as children.
-
-## Implementation Notes
-
-- Renders a `<nav>` element with `aria-label` for accessible landmark identification
-- Contains an `<ol>` (ordered list) to convey the sequential nature of page sections
-- Children snippet is rendered inside the ordered list
-- Label prop is required for accessibility, distinguishing this navigation from others on the page
-- Spreads `restProps` on the outer `<nav>` element
-- This is a compound component; use with ContentsNavItem for individual entries
+Use `ContentsNav` to give readers a named navigation landmark. Provide the ordered list and its links as children. Use `ContentsList` and `ContentsListItem`, or native `ol` and `li` elements.
 
 ## Props
 
-- `label`: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")
-- `children`: ReactNode (required) -- list items, typically ContentsNavItem components or `<li>` elements with links
-- `...restProps`: any additional HTML attributes spread onto the `<nav>` element
+- `label` gives the landmark its accessible name.
+- `spy` enables tracking. It starts off.
+- `offset` accounts for a fixed header in pixels. It defaults to zero.
+- `root` selects a scrolling element. By default the viewport is used.
+- `current` sets the active link’s `aria-current` token. It defaults to `"true"`.
+- `onActiveChange` receives each new section ID.
 
 ## Scrollspy
 
@@ -41,29 +33,20 @@ Set `spy` to mark the table-of-contents link for the section in view. The links 
 </ContentsNav>
 ```
 
-Props: `spy`, `offset` (px, default 0), `root` (element, default the viewport), `current` (default `"true"`), `onActiveChange(id)`.
-
-- **Which section is current:** the last one whose top has passed the activation line (`offset` px below the top of the
-  scroller). At the bottom of the page the last section is current; above the first section, the first is.
-- **What is set:** `aria-current` (default `"true"`) and `data-active` on that link, and `data-descendant-active` on each
-  enclosing `<li>`. Style the highlight with more than colour (WCAG 1.4.1). There is no live region: scrolling announces nothing.
-- **Clicks:** the clicked link becomes current at once and stays so until the scroll settles (`scrollend`, or 1 s).
-- **Not done for you:** smooth scrolling (CSS `scroll-behavior` inside `prefers-reduced-motion: no-preference`), a fixed
-  header's offset (`scroll-margin-top` on the targets plus the same `offset`), moving focus, and updating the URL.
+The last section to pass the activation line becomes current. At the bottom of the scroll range, the last section wins. The current link receives `aria-current` and `data-active`. Ancestor list items receive `data-descendant-active`. Give the current link a visible cue beyond colour.
 
 ## Usage
 
 ```tsx
 <ContentsNav label="Contents">
-  <li>
-    <a href="#introduction">Introduction</a>
-  </li>
-  <li>
-    <a href="#usage">Usage</a>
-  </li>
-  <li>
-    <a href="#examples">Examples</a>
-  </li>
+  <ol>
+    <li>
+      <a href="#introduction">Introduction</a>
+    </li>
+    <li>
+      <a href="#usage">Usage</a>
+    </li>
+  </ol>
 </ContentsNav>
 ```
 
@@ -75,7 +58,11 @@ None -- this component is a passive navigation container. Keyboard navigation is
 
 - `aria-label={label}` -- provides an accessible name for the `<nav>` landmark, distinguishing it from other navigation regions on the page
 
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.
+
 ## References
 
-- WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
+- WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
 - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav

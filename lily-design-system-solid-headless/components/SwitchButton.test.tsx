@@ -123,3 +123,61 @@ describe("SwitchButton", () => {
         expect(screen.getByRole("switch").querySelector("input")).toBeNull();
     });
 });
+
+test("a toggle in the reset task starts from the restored state and survives the timer", async () => {
+    const { container, unmount } = render(() => (
+        <form>
+            <Subject
+                label="Reminders"
+                name="r"
+            />
+        </form>
+    ));
+    const form = container.querySelector("form")!;
+    const sw = form.querySelector("button")!;
+    const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        flush();
+    };
+    try {
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        expect(new FormData(form).get("r")).toBe("on");
+        form.reset();
+        await settle();
+        expect(new FormData(form).get("r")).toBeNull();
+    } finally {
+        unmount();
+    }
+});
+
+test("Space respects composition, repeat and a cancelled click", () => {
+    render(() => <Subject label="Reminders" />);
+    const sw = screen.getByRole("switch");
+    const space = (options: KeyboardEventInit = {}) =>
+        sw.dispatchEvent(
+            new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true, ...options }),
+        );
+    let clicks = 0;
+    sw.addEventListener("click", () => clicks++);
+    space({ isComposing: true });
+    space({ keyCode: 229 });
+    space({ repeat: true });
+    expect(clicks).toBe(0);
+    sw.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
+    space();
+    flush();
+    expect(clicks).toBe(1);
+    expect(sw.getAttribute("aria-checked")).toBe("false");
+    space();
+    flush();
+    expect(clicks).toBe(2);
+    expect(sw.getAttribute("aria-checked")).toBe("true");
+});

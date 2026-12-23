@@ -34,8 +34,9 @@ Compound component: must be placed inside a TabBar container with `role="tablist
 
 ## Keyboard Interactions
 
-- ArrowLeft/ArrowRight: Focus movement managed by parent TabBar
-- Enter/Space: Activate the tab (native button behavior)
+Tab enters at the selected tab, falling back to the first available tab. Left and Right move focus in the writing direction and wrap at the ends. A vertical tab list uses Up and Down. Home and End jump to the first and last available tabs.
+
+Moving focus leaves the current panel open. Enter or Space activates the focused tab. Use `onClick` to switch panels. Tab buttons default to `type="button"` so they can be used inside a form.
 
 ## ARIA
 

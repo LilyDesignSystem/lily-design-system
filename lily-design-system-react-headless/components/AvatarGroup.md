@@ -6,6 +6,7 @@ A group of avatar components.
 
 - `className`: string (optional) -- CSS class appended to `avatar-group`
 - `label`: string (optional) -- accessible label via `aria-label`
+- `overflowLabel` adds a final text badge for people omitted from the group. Blank values leave out the badge.
 - `children`: ReactNode (required) -- component content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 

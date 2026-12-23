@@ -6,7 +6,8 @@ An email subscription form composition with idle, submitting, success, and error
 
 - `label`, `emailLabel`, and `submitLabel` are **required**
 - `state` is exposed as `data-state` on the `<form>` for consumer styling
-- While `state === "submitting"`, the email input and submit button are disabled
+- With `method="post"`, the address is included in the form data as `email`. It is omitted from GET requests to keep it out of the URL.
+- While `state === "submitting"`, the form reports `aria-busy="true"`, disables both controls and blocks repeat submissions. An event cancelled in capture also skips `onSubmit`.
 - Success message uses `role="status"` + `aria-live="polite"` and is hidden when `state !== "success"`
 - Error message uses `role="alert"` and is hidden when `state !== "error"`
 - Both status messages are always rendered so screen readers can announce state changes; visibility is toggled via the native `hidden` attribute

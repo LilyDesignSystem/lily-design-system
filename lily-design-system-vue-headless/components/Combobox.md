@@ -4,13 +4,15 @@ A combobox combines a text input with a dropdown listbox of suggestions, providi
 
 The component manages the input value and dropdown open state as bindable props, so consumers can reactively filter options and control visibility. It supports full ARIA combobox semantics including `aria-expanded`, `aria-controls`, and `aria-autocomplete` for screen reader accessibility.
 
+Use `name` to submit the selected option’s value. Typing clears that selection. When you pass `form`, both the text input and the hidden field belong to that form. Resetting it restores the initial text and selection and closes the list.
+
 ## Implementation Notes
 
-- Renders a wrapper `<div>` containing an `<input>` with `role="combobox"` and a conditionally rendered `<div>` with `role="listbox"`.
-- Generates a unique `listboxId` using random string for the `aria-controls` relationship between input and listbox.
+- Renders a wrapper `<div>` containing an `<input>` with `role="combobox"` and a persistent `<div>` with `role="listbox"`.
+- Generates a unique `listboxId` with Vue’s `useId()` for the `aria-controls` relationship between input and listbox.
 - Two-way binding of `value` with `v-model`
 - Two-way binding of `open` with `v-model:open`
-- The listbox is conditionally rendered with `v-if="open"` to hide it from the DOM when closed.
+- The listbox stays mounted while closed so `aria-controls` always points to an element.
 - `combobox-keys.ts` owns the keys, typing, blur and pointer.
 - Spreads `restProps` onto the outer wrapper `<div>`.
 

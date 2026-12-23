@@ -127,3 +127,25 @@ describe("SwitchButton as a form field (P96-T45)", () => {
         expect(sent.get(host)).toBe("on");
     });
 });
+
+test("a cancelled click or a disabled fieldset cannot toggle the switch", () => {
+    const host = render(
+        '<lily-switch-button label="Reminders" name="r"></lily-switch-button>',
+    ) as SwitchButton;
+    const button = host.querySelector("button")!;
+    let changes = 0;
+    host.addEventListener("lily-change", () => changes++);
+    button.addEventListener("click", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    button.click();
+    host.formDisabledCallback(true);
+    button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    expect(changes).toBe(0);
+    host.formDisabledCallback(false);
+    host.formResetCallback();
+    button.click();
+    expect(changes).toBe(1);
+    expect(button.getAttribute("aria-checked")).toBe("true");
+});

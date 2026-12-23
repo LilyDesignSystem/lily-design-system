@@ -49,6 +49,7 @@
 // References:
 //   - HTML Specification fieldset: https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface FieldsetProps {
@@ -74,6 +75,7 @@ export default function Fieldset({
             className={`fieldset ${className}`}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(undefined, restProps["aria-label"])}
         >
             <legend>{legend}</legend>
             {children}

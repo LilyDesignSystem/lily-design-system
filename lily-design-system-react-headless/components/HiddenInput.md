@@ -6,7 +6,7 @@ This component is useful whenever a form needs to carry data that the user shoul
 
 ## Implementation Notes
 
-- Renders a native `<input type="hidden">` element
+- Keeps `type="hidden"` even when forwarded attributes include another type
 - Requires a `name` prop for the form field name
 - The `value` prop defaults to an empty string
 - Spreads `restProps` onto the input for consumer customization (e.g., `id`, `data-*` attributes)

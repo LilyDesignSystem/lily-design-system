@@ -8,7 +8,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-//   value — string, default "". Currently selected value; bindable with value + onChange.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   required — boolean, default false. Whether the select is required for form submission.
 //   disabled — boolean, default false. Whether the select is disabled.
 //   children — ReactNode, required. <option> elements to render inside the select.
@@ -57,6 +57,7 @@
 // References:
 //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useNameWarning } from "./name-warning";
 
@@ -64,7 +65,7 @@ export interface SelectProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
-    /** Current selected value. Bindable. */
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     /** Whether required. */
     required?: boolean;
@@ -80,7 +81,7 @@ export interface SelectProps {
 export default function Select({
     className = "",
     label,
-    value = "",
+    value,
     required = false,
     disabled = false,
     onChange,
@@ -91,12 +92,13 @@ export default function Select({
     return (
         <select
             className={`select ${className}`}
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            multiple={false}
             ref={setField}
         >
             {children}

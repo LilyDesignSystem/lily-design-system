@@ -72,3 +72,39 @@ describe("Badge", () => {
         expect(span.hasAttribute("aria-label")).toBe(false);
     });
 });
+
+test("a label cleared to whitespace restores the static text", async () => {
+    const host = render('<lily-badge label="Unread">3</lily-badge>');
+    const badge = host.querySelector(".badge")!;
+    host.setAttribute("label", " \u00a0");
+    await Promise.resolve();
+    expect(badge.hasAttribute("role")).toBe(false);
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+    expect(badge.textContent).toBe("3");
+});
+test("a label reference and live label follow changes on the host", async () => {
+    const host = render('<lily-badge aria-labelledby="count">3</lily-badge>');
+    const badge = host.querySelector(".badge")!;
+    expect(badge.getAttribute("role")).toBe("img");
+    host.removeAttribute("aria-labelledby");
+    await Promise.resolve();
+    expect(badge.hasAttribute("aria-labelledby")).toBe(false);
+    host.setAttribute("live", "");
+    host.setAttribute("aria-label", "New messages");
+    await Promise.resolve();
+    expect(badge.getAttribute("role")).toBe("status");
+    expect(badge.getAttribute("aria-label")).toBe("New messages");
+    host.setAttribute("label", "  未読  ");
+    host.setAttribute("aria-label", "\t");
+    host.setAttribute("aria-labelledby", "\u3000");
+    host.setAttribute("live", "false");
+    await Promise.resolve();
+    expect(badge.getAttribute("role")).toBe("img");
+    expect(badge.getAttribute("aria-label")).toBe("  未読  ");
+    expect(badge.hasAttribute("aria-labelledby")).toBe(false);
+    host.removeAttribute("label");
+    await Promise.resolve();
+    expect(badge.hasAttribute("role")).toBe(false);
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+    expect(badge.textContent).toBe("3");
+});

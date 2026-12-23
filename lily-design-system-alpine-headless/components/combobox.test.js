@@ -30,6 +30,17 @@ describe("Combobox", () => {
         expect(el().classList.contains("combobox")).toBe(true);
     });
 
+    it("keeps the highlighted option during IME candidate selection", async () => {
+        await mount("combobox");
+        await label();
+        await press(input(), "ArrowDown");
+        const activeId = input().getAttribute("aria-activedescendant");
+        expect(activeId).toBeTruthy();
+        for (const key of ["ArrowDown", "Enter", "Escape"]) {
+            await press(input(), key, { keyCode: 229 });
+            expect(input().getAttribute("aria-activedescendant")).toBe(activeId);
+        }
+    });
     it("starts closed with the combobox contract on the input", async () => {
         await mount("combobox");
         expect(input().getAttribute("role")).toBe("combobox");
@@ -110,6 +121,22 @@ describe("Combobox", () => {
         expect(new FormData(form).get("fruit")).toBe("");
         await press(input(), "ArrowDown");
         await press(input(), "Enter");
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        await tick();
+        await tick();
+        expect(new FormData(form).get("fruit")).toBe("");
+        expect(input().value).toBe("");
+        form.reset();
+        await type("later");
+        await tick();
+        expect(input().value).toBe("later");
+        form.reset();
+        document.querySelector(".combobox-option").click();
+        await tick();
+        await tick();
+        expect(new FormData(form).get("fruit")).toBe("apple");
         form.reset();
         await tick();
         await tick();

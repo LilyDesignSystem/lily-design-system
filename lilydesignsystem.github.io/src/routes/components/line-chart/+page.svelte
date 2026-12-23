@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"line-chart\" aria-label=\"a line chart visualization connecting data points to display data\">LineChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport LineChart from \"lily-design-system-svelte-headless/components/LineChart/LineChart.svelte\";\n\n<LineChart>\n  <!-- content -->\n</LineChart>\n";
-  const usageCode: string = "<LineChart label=\"CPU usage over time\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</LineChart>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import LineChart from \"./LineChart.svelte\";\n<\/script>\n\n<LineChart label=\"Library visits fell on Wednesday and rose on Friday\">\n  <svg\n    width=\"220\"\n    height=\"68\"\n    viewBox=\"0 0 220 68\"\n    aria-hidden=\"true\"\n    ><polyline\n      points=\"10,34 110,44 210,14\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"3\"\n    /></svg\n  >\n  {#snippet dataTable()}\n    <table>\n      <caption>Library visits</caption>\n      <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Visits</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Monday</th><td>12</td></tr>\n        <tr><th scope=\"row\">Wednesday</th><td>8</td></tr>\n        <tr><th scope=\"row\">Friday</th><td>20</td></tr>\n      </tbody>\n    </table>\n  {/snippet}\n</LineChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

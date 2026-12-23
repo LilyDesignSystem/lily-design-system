@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"file-manager\"><ul><li>📁 Documents</li><li>📁 Images</li><li>📄 readme.txt</li></ul></div>";
   const svelteSource: string = "// In your Svelte component:\nimport FileManager from \"lily-design-system-svelte-headless/components/FileManager/FileManager.svelte\";\n\n<FileManager>\n  <!-- content -->\n</FileManager>\n";
-  const usageCode: string = "<FileManager label=\"Project files\">\n  <ul>\n    <li>document.pdf</li>\n    <li>image.png</li>\n    <li>data.csv</li>\n  </ul>\n</FileManager>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import FileManager from \"./FileManager.svelte\";\n  import FileDialog from \"../FileDialog/FileDialog.svelte\";\n  let open = $state(false);\n  let selected = $state(\"\");\n<\/script>\n\n<FileManager label=\"Project files\">\n  <button\n    type=\"button\"\n    onclick={() => (open = true)}>Choose a file</button\n  >\n  <p role=\"status\">{selected}</p>\n  <FileDialog\n    label=\"Recent files\"\n    bind:open\n  >\n    {#each [\"Proposal.pdf\", \"Budget.csv\"] as file}\n      <button\n        type=\"button\"\n        onclick={() => {\n          selected = file;\n          open = false;\n        }}>{file}</button\n      >\n    {/each}\n    <button\n      type=\"button\"\n      onclick={() => (open = false)}>Cancel</button\n    >\n  </FileDialog>\n</FileManager>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

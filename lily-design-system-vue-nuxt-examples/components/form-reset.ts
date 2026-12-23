@@ -9,7 +9,9 @@
 // (the consumer hears it through update:modelValue) and the control is rewritten
 // to match, so the field is right even when the model did not change.
 
-import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
+import { onBeforeUnmount, onMounted, onUpdated, type Ref } from "vue";
+
+import { followReset, formOwner } from "./after-form-reset";
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -25,71 +27,42 @@ function write(el: Field, value: unknown): void {
     }
 }
 
-export function useFormReset<T>(model: Ref<T>, field: Ref<Field | null>): void {
+export function useFormReset<T>(
+    model: Ref<T>,
+    field: Ref<Field | null>,
+    afterReset?: () => void,
+): () => boolean {
     const initial = Array.isArray(model.value) ? ([...model.value] as T) : model.value;
-    let form: HTMLFormElement | null = null;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    function onReset(event: Event): void {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            if (event.defaultPrevented) return;
-            model.value = Array.isArray(initial) ? ([...initial] as T) : initial;
-            if (field.value) write(field.value, initial);
-        }, 0);
-    }
-    onMounted(() => {
-        form = field.value?.closest("form") ?? null;
-        form?.addEventListener("reset", onReset);
-    });
-    onBeforeUnmount(() => {
-        clearTimeout(timer);
-        form?.removeEventListener("reset", onReset);
+    return useFormResetOf(field, () => {
+        model.value = Array.isArray(initial) ? ([...initial] as T) : initial;
+        if (field.value) write(field.value, initial);
+        afterReset?.();
     });
 }
 
-// For a control whose checked state is a plain prop (no model to restore): after
-// a reset, write the prop's current value back to the control.
+/** For a control whose checked state is a prop, restore the current prop. */
 export function useFormResetToProp(field: Ref<Field | null>, current: () => unknown): void {
-    let form: HTMLFormElement | null = null;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    function onReset(event: Event): void {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            if (!event.defaultPrevented && field.value) write(field.value, current());
-        }, 0);
-    }
-    onMounted(() => {
-        form = field.value?.closest("form") ?? null;
-        form?.addEventListener("reset", onReset);
-    });
-    onBeforeUnmount(() => {
-        clearTimeout(timer);
-        form?.removeEventListener("reset", onReset);
+    useFormResetOf(field, () => {
+        if (field.value) write(field.value, current());
     });
 }
 
-// For a hidden form field the component renders itself (SwitchButton's and Combobox's, tasks.md P96-T45): one tick
-// after its form resets, and not when a listener cancelled the reset, call restore to put the component's state back.
-// The form is the field's own (a form attribute counts), found again whenever the field comes or goes.
-export function useFormResetOf(field: Ref<HTMLInputElement | null>, restore: () => void): void {
-    watch(
-        field,
-        (el, _previous, onCleanup) => {
-            const owner = el?.form;
-            if (!owner) return;
-            let timer: ReturnType<typeof setTimeout> | undefined;
-            const onReset = (event: Event): void => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    if (!event.defaultPrevented) restore();
-                }, 0);
-            };
-            owner.addEventListener("reset", onReset);
-            onCleanup(() => {
-                clearTimeout(timer);
-                owner.removeEventListener("reset", onReset);
-            });
-        },
-        { immediate: true, flush: "post" },
-    );
+/** Follow the control's native owner, including a form attribute or a
+ * conditional hidden input that appears after the component mounts. */
+export function useFormResetOf(
+    field: Ref<Element | null>,
+    restore: () => void,
+    formId?: () => string | undefined,
+): () => boolean {
+    const follow = followReset(restore);
+    const sync = () => {
+        const el = field.value;
+        // A composite control manages its own parts. Only a native control's
+        // own input event can supersede its pending reset.
+        follow(formOwner(el, formId?.()), el?.matches("input,textarea,select") ? el : undefined);
+    };
+    onMounted(sync);
+    onUpdated(sync);
+    onBeforeUnmount(() => follow(null));
+    return follow.takeReset;
 }

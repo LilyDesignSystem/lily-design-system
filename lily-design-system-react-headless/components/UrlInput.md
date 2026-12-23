@@ -4,6 +4,8 @@ A URL input is a UI/UX component that provides a text field specifically for ent
 
 URL inputs are commonly used in profile forms, link submission pages, and any context where users need to enter a valid web address. The browser's built-in validation ensures the entered value matches URL format before form submission.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="url"` when other attributes are forwarded.
+
 ## Implementation Notes
 
 - Renders a single `<input type="url">` element for semantic URL input with built-in validation
@@ -14,8 +16,8 @@ URL inputs are commonly used in profile forms, link submission pages, and any co
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- current URL value, controlled with `value + onChange`
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `required`: boolean (default: false) -- whether the field must be filled before form submission
 - `disabled`: boolean (default: false) -- whether the input is disabled
 - `...restProps`: spread onto the `<input>` element

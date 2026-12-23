@@ -31,8 +31,8 @@
 //   - Headless: no CSS, no styles
 //   - label, primary, secondary are required
 
-import { onBeforeUnmount, onMounted, ref, useSlots } from "vue";
-import { attachSplitView } from "./widget-keys";
+import { computed, onBeforeUnmount, onMounted, onUpdated, ref, useId, useSlots } from "vue";
+import { attachSplitView, splitterValue } from "./widget-keys";
 
 withDefaults(
     defineProps<{
@@ -49,7 +49,9 @@ withDefaults(
 /** Split position (0-100), v-model:split-percent. */
 const splitPercent = defineModel<number>("splitPercent", { default: 50 });
 const rootEl = ref<HTMLElement | null>(null);
-let detach: (() => void) | undefined;
+const primaryId = useId();
+const percent = computed(() => splitterValue(splitPercent.value));
+let detach: ReturnType<typeof attachSplitView> | undefined;
 onMounted(() => {
     detach = attachSplitView(rootEl.value!, {
         onChange(next) {
@@ -57,6 +59,7 @@ onMounted(() => {
         },
     });
 });
+onUpdated(() => detach?.refresh());
 onBeforeUnmount(() => detach?.());
 
 const slots = useSlots();
@@ -66,14 +69,17 @@ const hasDivider = (): boolean => Boolean(slots.divider);
 <template>
     <!-- SplitView.vue -->
     <div
-        ref="rootEl"
         class="split-view"
+        ref="rootEl"
         :role="label ? 'group' : undefined"
         :aria-label="label"
         :data-orientation="orientation"
-        :data-split-percent="splitPercent"
+        :data-split-percent="percent"
     >
-        <section class="split-view-primary">
+        <section
+            class="split-view-primary"
+            :id="primaryId"
+        >
             <slot name="primary" />
         </section>
         <slot
@@ -85,7 +91,9 @@ const hasDivider = (): boolean => Boolean(slots.divider);
             class="split-view-divider"
             role="separator"
             :aria-orientation="orientation"
-            :aria-valuenow="splitPercent"
+            :aria-label="label"
+            :aria-controls="primaryId"
+            :aria-valuenow="percent"
             :aria-valuemin="0"
             :aria-valuemax="100"
             tabindex="0"

@@ -45,14 +45,15 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Internal clamp() ensures value stays within min/max bounds
+//   - The displayed value stays within the current bounds
 //   - No native dial element exists; uses div with role="slider"
 //
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
-import { omit, createSignal, untrack } from "solid-js";
+import { dialKey, dialValue } from "./dial-keys";
+import { omit, createMemo, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -93,51 +94,19 @@ export default function Dial(props: DialProps) {
         "onChange",
     );
     warnMissingName("Dial", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [value, setValue] = createSignal(untrack(() => p.value));
-
-    function clamp(v: number) {
-        return Math.min(p.max, Math.max(p.min, v));
-    }
+    const supplied = createMemo(() => p.value);
+    const [current, setValue] = createSignal(untrack(supplied));
+    createEffect(supplied, (next) => {
+        setValue(next);
+    });
+    const value = createMemo(() => dialValue(current(), p.min, p.max));
 
     function handleKeyDown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (p.disabled) return;
-        const multiplier = event.shiftKey ? 10 : 1;
-        let newValue = value();
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                newValue = clamp(value() + p.step * multiplier);
-                setValue(newValue);
-                p.onChange?.(newValue);
-                event.preventDefault();
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                newValue = clamp(value() - p.step * multiplier);
-                setValue(newValue);
-                p.onChange?.(newValue);
-                event.preventDefault();
-                break;
-            case "Home":
-                setValue(p.min);
-                p.onChange?.(p.min);
-                event.preventDefault();
-                break;
-            case "End":
-                setValue(p.max);
-                p.onChange?.(p.max);
-                event.preventDefault();
-                break;
-        }
+        const next = dialKey(event, event.currentTarget as Element, value(), p.min, p.max, p.step);
+        if (next === undefined) return;
+        setValue(next);
+        p.onChange?.(next);
     }
 
     return (

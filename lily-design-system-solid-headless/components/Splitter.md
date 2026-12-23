@@ -7,6 +7,9 @@ A headless draggable separator between resizable panels that uses the ARIA separ
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible label for the splitter via aria-label.
 - `orientation` — "horizontal" | "vertical", default "vertical". The split direction.
+- `value`, `min`, `max` — position and bounds, defaulting to 50, 0 and 100.
+- `onChange` — receives each new position.
+- `onCommit` — receives the settled position after a moving key press or drag.
 - `step` — number, default 1. How far one arrow press moves it; Shift moves ten.
 - `unitSize` — number, default undefined. Pixels per unit: a drag is then relative to where it was pressed, and with 1 the value is in CSS pixels.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
@@ -31,16 +34,18 @@ A headless draggable separator between resizable panels that uses the ARIA separ
 <Splitter
   label="Resize sidebar"
   orientation="vertical"
-  aria-valuenow={splitPos}
+  value={256}
+  min={208}
+  max={480}
+  unitSize={1}
 />
 ```
 
 ## Keyboard
 
 - Tab: moves focus to the splitter
-- Arrow keys: consumer should implement to adjust split position
-- Home: consumer should implement to set minimum position
-- End: consumer should implement to set maximum position
+
+Use the arrow keys along the resize axis. Hold Shift to move ten steps. Home and End move to the bounds. Enter collapses to the minimum and restores the previous position. A vertical separator reverses its left and right keys in a right-to-left layout.
 
 ## Accessibility
 

@@ -56,6 +56,26 @@ describe("TreeList keyboard", function () {
         '<li id="a" role="treeitem" tabindex="-1" aria-expanded="true">a<ol role="group"><li id="a1" role="treeitem" tabindex="-1">a1</li></ol></li>' +
         '<li id="b" role="treeitem" tabindex="-1" aria-expanded="false">b<ol role="group"><li id="b1" role="treeitem" tabindex="-1">b1</li></ol></li>' +
         '<li id="c" role="treeitem" tabindex="-1">c</li>';
+    it("leaves editing and independent trees alone and skips disabled groups", async function () {
+        await load(
+            '<li id="branch" role="treeitem" tabindex="0" aria-expanded="true">' +
+                '<input id="edit"><ol role="tree"><li id="inner" role="treeitem" tabindex="0">Inner</li></ol>' +
+                '<ol role="group" aria-disabled="true"><li role="treeitem" tabindex="-1">Disabled</li></ol>' +
+                '<ol role="group"><li id="child" role="treeitem" tabindex="-1">Child</li></ol></li>' +
+                '<li id="last" role="treeitem" tabindex="-1">Last</li>',
+        );
+        for (const id of ["edit", "inner"]) {
+            await focus(id);
+            await browser.keys("End");
+            expect(await active()).toBe(id);
+        }
+        await focus("branch");
+        await browser.keys("ArrowRight");
+        expect(await active()).toBe("child");
+        await browser.keys("ArrowUp");
+        expect(await active()).toBe("branch");
+    });
+
     it("ArrowDown/ArrowUp skip the children of a collapsed branch and wrap", async function () {
         await load(TREE);
         await focus("a");

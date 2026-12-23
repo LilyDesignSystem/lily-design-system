@@ -19,11 +19,11 @@ export type MenuOrientation = "vertical" | "horizontal";
 const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
 const MENU = '[role="menu"],[role="menubar"]';
 
+const isDisabled = (el: Element): boolean => el.matches(':disabled,[aria-disabled="true"]');
+
 // A hidden or inert item cannot take focus, so an arrow that went to it would stall (the Roadmaps audit, 2026-12-16).
 const usable = (el: HTMLElement): boolean =>
-    !(el as HTMLButtonElement).disabled &&
-    el.getAttribute("aria-disabled") !== "true" &&
-    !el.closest("[hidden],[inert]");
+    !isDisabled(el) && !el.closest('[hidden],[inert],[aria-hidden="true"]');
 
 /** The menu a container is, or the first one in it: a popup's wrapper holds the consumer's menu, or bare items. */
 const menuOf = (container: Element): Element | null =>
@@ -39,6 +39,17 @@ export const ownItems = (container: Element): HTMLElement[] => {
 
 const isNative = (el: Element): boolean => el.matches("a[href],button,input,summary");
 
+/** A nested control or an input method may already be using this key. */
+export const handledOrComposing = (event: KeyboardEvent): boolean =>
+    event.defaultPrevented || event.isComposing || event.keyCode === 229;
+
+// The document only sees the shadow host. A container may receive a key
+// while focus is elsewhere, so never borrow an item from another widget.
+function focusedWithin(container: Element): HTMLElement | null {
+    const active = (container.getRootNode() as Document | ShadowRoot).activeElement;
+    return active && container.contains(active) ? (active as HTMLElement) : null;
+}
+
 /** The next item after `current` whose name starts with the typed letter; a repeat cycles. Undefined for any other key. */
 export function typeaheadTarget(
     items: HTMLElement[],
@@ -46,8 +57,14 @@ export function typeaheadTarget(
     event: KeyboardEvent,
 ): HTMLElement | undefined {
     const key = event.key.normalize("NFC");
-    if (!/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key) || event.isComposing) return undefined;
-    if (event.ctrlKey || event.metaKey || event.altKey) return undefined;
+    if (
+        !/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key) ||
+        handledOrComposing(event) ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+    )
+        return undefined;
     const letter = key.toLocaleLowerCase();
     const from = items.indexOf(current as HTMLElement);
     return [...items.slice(from + 1), ...items.slice(0, from + 1)].find((el) =>
@@ -59,14 +76,20 @@ export function typeaheadTarget(
     );
 }
 
-const isDisabled = (el: Element): boolean => el.getAttribute("aria-disabled") === "true";
-
 /**
  * Enter and Space on an item that is not natively a button or link. True when it handled the key. A disabled item, which a
  * click can still focus, is never activated: aria-disabled does not stop its own click handler.
  */
 export function activateItem(event: KeyboardEvent, item: HTMLElement | null): boolean {
-    if (!item || (event.key !== "Enter" && event.key !== " ")) return false;
+    if (
+        !item ||
+        (event.key !== "Enter" && event.key !== " ") ||
+        handledOrComposing(event) ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+    )
+        return false;
     if (!isDisabled(item) && isNative(item)) return false;
     event.preventDefault();
     if (!isDisabled(item)) item.click();
@@ -84,11 +107,9 @@ export function popupMenuKeydown(
     close: () => void,
     leave: () => void,
 ): void {
-    // Handled already by a submenu, or the browser's own: Alt, Ctrl and Meta arrows (tasks.md P69-T2).
-    if (event.defaultPrevented || event.isComposing) return;
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey) return;
     const items = ownItems(menu);
-    const current = menu.ownerDocument.activeElement as HTMLElement | null;
+    const current = focusedWithin(menu);
     const index = items.indexOf(current as HTMLElement);
     const go = (item: HTMLElement | undefined): void => {
         event.preventDefault();
@@ -118,13 +139,18 @@ export function popupMenuKeydown(
 
 function submenuOf(item: Element): HTMLElement | null {
     const id = item.getAttribute("aria-controls");
-    const el = id ? item.ownerDocument.getElementById(id) : null;
+    if (!id) return null;
+    const root = item.getRootNode() as Document | ShadowRoot | Element;
+    const el =
+        "getElementById" in root
+            ? root.getElementById(id)
+            : [...root.querySelectorAll<HTMLElement>("[id]")].find((el) => el.id === id);
     return el?.getAttribute("role") === "menu" ? el : null;
 }
 
-function parentItemOf(menu: HTMLElement): HTMLElement | undefined {
-    return [...menu.ownerDocument.querySelectorAll<HTMLElement>("[aria-controls]")].find(
-        (el) => el.getAttribute("aria-controls") === menu.id,
+function parentItemOf(menu: HTMLElement, parent: HTMLElement): HTMLElement | undefined {
+    return [...parent.querySelectorAll<HTMLElement>(ITEM)].find(
+        (el) => el.closest(MENU) === parent && el.getAttribute("aria-controls") === menu.id,
     );
 }
 
@@ -144,13 +170,13 @@ function setSubmenu(item: HTMLElement, open: boolean): void {
 
 /** One key press on a menu or menubar, or anywhere in its submenus. */
 export function menuKeydown(event: KeyboardEvent, orientation: MenuOrientation): void {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
-    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target as Element;
     // The key may be sent to the container while an item has focus.
-    const focused = target.ownerDocument.activeElement;
     const current =
-        target.closest<HTMLElement>(ITEM) ?? focused?.closest<HTMLElement>(ITEM) ?? null;
+        target.closest<HTMLElement>(ITEM) ??
+        focusedWithin(target)?.closest<HTMLElement>(ITEM) ??
+        null;
     const container = (current ?? target).closest<HTMLElement>(MENU);
     if (!container) return;
     const parent = container.parentElement?.closest<HTMLElement>(MENU) ?? null;
@@ -177,12 +203,12 @@ export function menuKeydown(event: KeyboardEvent, orientation: MenuOrientation):
         go(inside[last ? inside.length - 1 : 0]);
     };
     /** Close this submenu and return to its parent item, or move along the menubar from it. */
-    const closeTo = (step: number): void => {
-        const opener = parentItemOf(container);
+    const closeTo = (parent: HTMLElement, step: number): void => {
+        const opener = parentItemOf(container, parent);
         if (!opener) return;
         setSubmenu(opener, false);
         if (step === 0) return go(opener);
-        const siblings = ownItems(parent as HTMLElement);
+        const siblings = ownItems(parent);
         const to = (siblings.indexOf(opener) + step + siblings.length) % siblings.length;
         go(siblings[to]);
     };
@@ -198,9 +224,9 @@ export function menuKeydown(event: KeyboardEvent, orientation: MenuOrientation):
     }
     if (parent) {
         const inBar = parent.getAttribute("role") === "menubar";
-        if (key === "Escape") return closeTo(0);
-        if (key === back) return closeTo(inBar ? -1 : 0);
-        if (key === forward && inBar) return closeTo(1);
+        if (key === "Escape") return closeTo(parent, 0);
+        if (key === back) return closeTo(parent, inBar ? -1 : 0);
+        if (key === forward && inBar) return closeTo(parent, 1);
     }
     if (activateItem(event, current)) return;
     go(typeaheadTarget(items, current, event));
@@ -225,14 +251,15 @@ export function attachMenu(root: HTMLElement, orientation: MenuOrientation): () 
     }
     function onFocusin(event: FocusEvent): void {
         const item = (event.target as Element).closest<HTMLElement>(ITEM);
-        if (item?.closest(MENU) === root) tabStop(item);
+        if (item?.closest(MENU) === root && usable(item)) tabStop(item);
     }
     function onFocusout(event: FocusEvent): void {
         if (!root.contains(event.relatedTarget as Node | null)) closeAll();
     }
     function onClick(event: Event): void {
+        if (event.defaultPrevented) return;
         const item = (event.target as Element).closest<HTMLElement>(ITEM);
-        if (!item || !root.contains(item) || isDisabled(item)) return;
+        if (!item || !root.contains(item) || !usable(item)) return;
         if (submenuOf(item)) setSubmenu(item, item.getAttribute("aria-expanded") !== "true");
         else if (item.closest(MENU) !== root) closeAll()?.focus();
     }
@@ -255,13 +282,13 @@ export function attachMenu(root: HTMLElement, orientation: MenuOrientation): () 
 
 /** A tree view's Enter, Space and type-ahead. Its arrows are its own, since expanding is state a framework holds. */
 export function treeItemKey(event: KeyboardEvent, items: HTMLElement[]): void {
-    if (event.defaultPrevented) return; // A tree nested in a tree sees the same key twice.
+    if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target as Element;
-    const focused = target.ownerDocument.activeElement;
-    const current =
-        (target.closest('[role="treeitem"]') ? target : focused)?.closest<HTMLElement>(
-            '[role="treeitem"]',
-        ) ?? null;
+    const selector = '[role="treeitem"]';
+    const candidate =
+        target.closest<HTMLElement>(selector) ??
+        focusedWithin(target)?.closest<HTMLElement>(selector);
+    const current = candidate && items.includes(candidate) ? candidate : null;
     if (activateItem(event, current)) return;
     const match = typeaheadTarget(items, current, event);
     if (match) {

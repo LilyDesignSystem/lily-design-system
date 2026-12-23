@@ -83,3 +83,20 @@ test("without a name there is no hidden input, and the keys still work", () => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     handle.dispose();
 });
+
+test("typing or choosing after reset takes priority over the deferred restore", async () => {
+    const { form, input, key, type, handle } = mount();
+    form.reset();
+    type("new text");
+    await tick();
+    expect(input.value).toBe("new text");
+    form.reset();
+    key("ArrowDown");
+    key("Enter");
+    await tick();
+    expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+    form.reset();
+    await tick();
+    expect(new FormData(form).get("medicine")).toBe("");
+    handle.dispose();
+});

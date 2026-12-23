@@ -23,40 +23,10 @@
 //   - components/date-field/index.md (canonical contract)
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
+import { followReset } from "../lib/after-form-reset.js";
 import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
-type Part = "day" | "month" | "year";
-type Parts = Record<Part, string>;
-
-const SEQUENCES: Record<string, Part[]> = {
-    ymd: ["year", "month", "day"],
-    dmy: ["day", "month", "year"],
-    mdy: ["month", "day", "year"],
-};
-
-type Precision = "day" | "month" | "year";
-
-/** The parts shown at each precision, in ISO order. */
-const PARTS: Record<Precision, Part[]> = {
-    day: ["year", "month", "day"],
-    month: ["year", "month"],
-    year: ["year"],
-};
-
-/** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
-function split(v: string | null | undefined, shown: Part[]): Parts {
-    const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(v ?? "");
-    const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
-    if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
-    return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
-}
-
-/** The value when every shown part is a number, else "". The calendar check is the consumer's. */
-function join(p: Parts, shown: Part[]): string {
-    if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
-    const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
-    return iso.slice(0, shown.length).join("-");
-}
+import { dateParts, dateSequence, join, split, type Part, type Parts } from "../lib/date-parts.js";
 
 const HANDLED = new Set([
     "label",
@@ -67,6 +37,7 @@ const HANDLED = new Set([
     "precision",
     "value",
     "name",
+    "form",
     "autocomplete",
     "description",
     "error",
@@ -88,9 +59,14 @@ export class DateField extends HTMLElement {
     #descriptionEl: HTMLParagraphElement | null = null;
     #errorEl: HTMLParagraphElement | null = null;
     #baseId = "";
+    #initial: string | null = null;
+    #follow = followReset(() => this.#reflectValue());
 
     connectedCallback(): void {
-        if (this.#built) return;
+        if (this.#built) {
+            this.#follow(this.#fieldset?.form ?? null);
+            return;
+        }
         this.#built = true;
 
         const explicitId = this.getAttribute("id");
@@ -114,7 +90,7 @@ export class DateField extends HTMLElement {
             input.type = "text";
             input.inputMode = "numeric";
             input.maxLength = part === "year" ? 4 : 2;
-            input.addEventListener("input", this.#onInput);
+            input.addEventListener("input", this.#reflectValue);
             labels[part] = label;
             inputs[part] = input;
         }
@@ -124,17 +100,16 @@ export class DateField extends HTMLElement {
         this.#inputs = inputs;
         this.appendChild(fieldset);
 
-        const parts = split(this.getAttribute("value"), this.#shown());
-        for (const part of ["year", "month", "day"] as Part[]) {
-            // defaultValue too: a form reset restores an input to its default.
-            inputs[part].defaultValue = parts[part];
-            inputs[part].value = parts[part];
-        }
-        this.#sync();
+        this.#initial = this.getAttribute("value");
+        this.#sync("precision");
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    disconnectedCallback(): void {
+        this.#follow(null);
+    }
+
+    attributeChangedCallback(name: string): void {
+        this.#sync(name);
     }
 
     get value(): string {
@@ -148,7 +123,7 @@ export class DateField extends HTMLElement {
     }
 
     #shown(): Part[] {
-        return PARTS[(this.getAttribute("precision") ?? "day") as Precision] ?? PARTS.day;
+        return dateParts(this.getAttribute("precision"));
     }
 
     #parts(): Parts {
@@ -156,7 +131,7 @@ export class DateField extends HTMLElement {
         return { year: i.year.value, month: i.month.value, day: i.day.value };
     }
 
-    #sync(): void {
+    #sync(changed: string): void {
         if (!this.#built) return;
         const fieldset = this.#fieldset!;
         const inputs = this.#inputs!;
@@ -168,9 +143,7 @@ export class DateField extends HTMLElement {
         labels.year.textContent = this.getAttribute("year-label") ?? "";
 
         const shown = this.#shown();
-        const sequence = (SEQUENCES[this.getAttribute("order") ?? "ymd"] ?? SEQUENCES.ymd).filter(
-            (part) => shown.includes(part),
-        );
+        const sequence = dateSequence(this.getAttribute("order"), shown);
         for (const part of ["year", "month", "day"] as Part[]) {
             if (shown.includes(part)) continue;
             // A part this precision does not ask for leaves the fieldset, and the form, entirely.
@@ -182,17 +155,35 @@ export class DateField extends HTMLElement {
         const precision = this.getAttribute("precision");
         if (precision === "month" || precision === "year") fieldset.dataset.precision = precision;
         else delete fieldset.dataset.precision;
-        for (const part of sequence)
-            fieldset.insertBefore(labels[part], this.#descriptionEl ?? this.#errorEl);
-        for (const part of sequence) fieldset.insertBefore(inputs[part], labels[part].nextSibling);
-
-        // A value set from outside fills the parts; one the parts produced leaves them as typed.
-        const value = this.getAttribute("value");
-        if (value !== null && value !== join(this.#parts(), shown)) {
-            const parts = split(value, shown);
-            for (const part of sequence) inputs[part].value = parts[part];
+        // Leave focused inputs in place when typing, validating or relabelling.
+        if (changed === "order" || changed === "precision") {
+            let cursor = this.#legend!.nextSibling;
+            for (const part of sequence) {
+                for (const node of [labels[part], inputs[part]]) {
+                    if (node !== cursor) fieldset.insertBefore(node, cursor);
+                    cursor = node.nextSibling;
+                }
+            }
         }
 
+        if (changed === "precision") {
+            const defaults = split(this.#initial, shown);
+            for (const part of sequence) inputs[part].defaultValue = defaults[part];
+        }
+        if (changed === "value" || changed === "precision") {
+            const value = this.getAttribute("value");
+            if (changed === "precision" || value !== join(this.#parts(), shown)) {
+                const parts = split(value, shown);
+                for (const part of sequence) inputs[part].value = parts[part];
+            }
+        }
+
+        const form = this.getAttribute("form");
+        for (const element of [fieldset, ...sequence.map((part) => inputs[part])]) {
+            if (form === null) element.removeAttribute("form");
+            else element.setAttribute("form", form);
+        }
+        if (this.isConnected) this.#follow(fieldset.form);
         const name = this.getAttribute("name");
         const autocomplete = this.getAttribute("autocomplete");
         const required = this.hasAttribute("required");
@@ -242,7 +233,7 @@ export class DateField extends HTMLElement {
         }
     }
 
-    #onInput = (): void => {
+    #reflectValue = (): void => {
         const value = join(this.#parts(), this.#shown());
         if (this.getAttribute("value") !== value) this.setAttribute("value", value);
     };

@@ -399,4 +399,20 @@ describe("WheelPicker names (tasks.md P85-T24)", () => {
         expect(warn.mock.calls.flat().join(" ")).toContain("has no accessible name");
         warn.mockRestore();
     });
+
+    it("a selection made after external form reset wins over the deferred restore", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "month-form";
+        try {
+            make({ form: form.id, name: "month" });
+            await fireEvent.click(screen.getByRole("option", { name: "March" }));
+            form.reset();
+            await fireEvent.click(screen.getByRole("option", { name: "May" }));
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(new FormData(form).get("month")).toBe("5");
+            expect(selected()).toBe("May");
+        } finally {
+            form.remove();
+        }
+    });
 });

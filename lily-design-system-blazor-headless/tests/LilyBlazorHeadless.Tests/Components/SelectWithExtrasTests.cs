@@ -16,6 +16,14 @@ public class SelectWithExtrasTests : TestContext
         });
 
     [Fact]
+    public void Native_select_receives_the_submission_name_and_form()
+    {
+        var field = Make(p => p.Add(x => x.Name, "day").Add(x => x.Form, "schedule")).Find("select");
+        Assert.Equal("day", field.GetAttribute("name"));
+        Assert.Equal("schedule", field.GetAttribute("form"));
+    }
+
+    [Fact]
     public void Renders_with_kebab_base_class() => Assert.NotNull(Make().Find("div.select-with-extras"));
 
     [Fact]

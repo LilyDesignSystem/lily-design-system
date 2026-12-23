@@ -49,8 +49,8 @@
 // References:
 //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
-import { onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
-import { attachToolbar } from "./widget-keys";
+import { onBeforeUnmount, onMounted, onUpdated, ref, useAttrs } from "vue";
+import { attachToolbar, syncTabStops } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 const props = defineProps<{
@@ -67,6 +67,7 @@ let detach: (() => void) | undefined;
 onMounted(() => {
     detach = attachToolbar(toolbarRef.value!);
 });
+onUpdated(() => syncTabStops(toolbarRef.value!, "toolbar"));
 onBeforeUnmount(() => detach?.());
 </script>
 

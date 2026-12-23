@@ -26,10 +26,9 @@ From the Storybook story, `components/split-view.stories.ts`.
 
 ## Usage notes
 
-- `<lily-split-view label="Files and editor" split-percent="30">` `<div slot="primary">`…file browser…`</div>` `<div slot="secondary">`…editor…`</div>`
-- `</lily-split-view>`
+Changing the label or reconnecting the element preserves the resized position. Set `split-percent` to move the default divider from code.
 
-When no `slot="divider"` child is supplied, a default `<div class="split-view-divider" role="separator" …>` is rendered between the two panels. Drag handling and keyboard resize logic are entirely the consumer's responsibility.
+When no `slot="divider"` child is supplied, a default `<div class="split-view-divider" role="separator" …>` is rendered between the two panels. The default separator uses the group label and points to the primary panel with `aria-controls`. Keyboard and pointer changes update `data-split-percent` on the group and `--splitter-position` on the separator. The application styles the panels. Supply an accessible name on a custom divider.
 
 ## References
 

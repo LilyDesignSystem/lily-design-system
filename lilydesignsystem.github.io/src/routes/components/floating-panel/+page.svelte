@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"floating-panel\"><p>Floating panel content</p></div>";
   const svelteSource: string = "// In your Svelte component:\nimport FloatingPanel from \"lily-design-system-svelte-headless/components/FloatingPanel/FloatingPanel.svelte\";\n\n<FloatingPanel>\n  <!-- content -->\n</FloatingPanel>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import FloatingPanel from \"./FloatingPanel.svelte\";\n  let open = $state(false);\n<\/script>\n\n<button onclick={() => (open = !open)}>Toggle</button>\n<FloatingPanel\n  {open}\n  label=\"Options\"\n>\n  <p>Some contextual options.</p>\n</FloatingPanel>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import FloatingPanel from \"./FloatingPanel.svelte\";\n  const id = $props.id();\n  let open = $state(false);\n  let trigger: HTMLButtonElement;\n  function close() {\n    open = false;\n    trigger.focus();\n  }\n<\/script>\n\n<button\n  type=\"button\"\n  bind:this={trigger}\n  aria-controls={id}\n  aria-expanded={open}\n  onclick={() => (open = !open)}>Filters</button\n>\n<FloatingPanel\n  {id}\n  bind:open\n  label=\"Filters\"\n>\n  <label><input type=\"checkbox\" /> Available now</label>\n  <button\n    type=\"button\"\n    onclick={close}>Done</button\n  >\n</FloatingPanel>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

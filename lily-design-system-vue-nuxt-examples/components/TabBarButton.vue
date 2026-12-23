@@ -68,6 +68,7 @@ withDefaults(
     <!-- TabBarButton.vue -->
     <button
         class="tab-bar-button"
+        type="button"
         role="tab"
         :aria-selected="selected"
         :aria-controls="controls"

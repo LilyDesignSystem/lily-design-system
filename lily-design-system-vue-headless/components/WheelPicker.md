@@ -4,6 +4,8 @@ A single-select listbox, vertical by default, where the selection follows the cu
 
 Full documentation: [components/wheel-picker/index.md](../../components/wheel-picker/index.md).
 
+For a picker outside its form, pass the form’s ID in `form`. Reset restores the initial value and clears the type-ahead prefix. Changing `form` transfers reset handling to the new owner.
+
 ## Props
 
 - `label`: string (required) -- accessible name of the listbox

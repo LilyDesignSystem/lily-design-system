@@ -1,19 +1,25 @@
 # TimerButton
 
-A button that auto-activates after a configurable countdown. Useful for "auto-confirm in 5 seconds" or "session continuing in 30 seconds" flows where the user can click to act immediately or let the timer expire to act for them. The component announces the countdown via an aria-live="polite" region and exposes the remaining seconds via the `remainingSeconds` value passed back to the consumer's render callback.
+A button with a countdown. Supply the action in `onClick` and the countdown length in seconds in `duration`.
 
-## Props
+## Usage
 
-- `class` — string, optional. CSS class name.
-- `label` — string, required. Accessible label describing the action.
-- `duration` — number, required. Countdown duration in seconds.
-- `onClick` — callback, optional. Called when the button activates, either manually or when the countdown reaches zero.
-- `disabled` — boolean, default false.
-- `children` — JSX.Element, required. Button content; receives a render prop or static content.
-- `...restProps` — additional HTML attributes spread onto the `<button>`.
+```tsx
+<TimerButton
+  label="Continue"
+  duration={10}
+  onClick={handleContinue}
+>
+  Continue
+</TimerButton>
+```
 
-## Accessibility
+## Countdown behavior
 
-- Native `<button>` semantics
-- aria-label describes the action
-- aria-live="polite" announces countdown updates without interruption
+A disabled fieldset stops the countdown and blocks manual activation. Enabling the fieldset starts a full countdown if the button has yet to fire. A button in the first legend follows the native fieldset exception.
+
+Each mounted button activates once. A click, Enter or Space completes the action immediately and cancels the countdown. An update to the action callback keeps the original deadline.
+
+Disabling the button stops the timer. Enabling it again or changing the duration starts the full duration, unless the action already ran. Mount a new button for another action. A zero duration activates on the next timer task. A negative or non-finite duration leaves manual activation available without scheduling an action.
+
+The button exposes whole seconds left in `data-remaining-seconds`, rounded up. The attribute reaches zero on activation. Supply the visible content and a matching accessible label. The `live` and `atomic` props control announcements of changes to the content. Give people a way to cancel or extend timed actions.

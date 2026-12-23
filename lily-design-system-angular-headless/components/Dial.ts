@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
+import { dialKey, dialValue } from "./dial-keys";
+import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -17,7 +18,7 @@ import { warnMissingName } from "./dev-warning";
     [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
-    [attr.aria-valuenow]="value()"
+    [attr.aria-valuenow]="position()"
     [attr.aria-valuemin]="min()"
     [attr.aria-valuemax]="max()"
     [attr.aria-disabled]="disabled() ? 'true' : null"
@@ -40,41 +41,19 @@ export class Dial implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
-    private clamp(v: number): number {
-        return Math.min(this.max(), Math.max(this.min(), v));
-    }
+    protected readonly position = computed(() => dialValue(this.value(), this.min(), this.max()));
 
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (this.disabled()) return;
-        const delta = this.step() * (event.shiftKey ? 10 : 1);
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                this.value.set(this.clamp(this.value() + delta));
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                this.value.set(this.clamp(this.value() - delta));
-                break;
-            case "Home":
-                this.value.set(this.min());
-                break;
-            case "End":
-                this.value.set(this.max());
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        const next = dialKey(
+            event,
+            event.currentTarget as Element,
+            this.position(),
+            this.min(),
+            this.max(),
+            this.step(),
+        );
+        if (next !== undefined) this.value.set(next);
     }
 
     ngOnInit(): void {

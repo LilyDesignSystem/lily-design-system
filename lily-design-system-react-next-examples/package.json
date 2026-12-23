@@ -11,7 +11,7 @@
     "start": "next start",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "storybook": "^10.6.7",
+    "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
   "dependencies": {
@@ -27,6 +27,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@storybook/nextjs-vite": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
     "@types/node": "^26.6.11",

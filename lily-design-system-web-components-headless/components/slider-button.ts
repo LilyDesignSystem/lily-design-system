@@ -19,6 +19,7 @@
 //   - components/slider-button/index.md (canonical contract)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { slideBlocked, slidePosition } from "../lib/slide-keys.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "disabled"]);
@@ -29,7 +30,7 @@ export class SliderButton extends HTMLElement {
 
     // A change to label, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return [...HANDLED, "class"];
+        return [...HANDLED, "class", "aria-disabled"];
     }
 
     attributeChangedCallback(): void {
@@ -37,6 +38,9 @@ export class SliderButton extends HTMLElement {
         this.#button.className = rootClassName(this, "slider-button");
         setOrRemove(this.#button, "aria-label", this.getAttribute("label"));
         this.#button.disabled = this.hasAttribute("disabled");
+        const ariaDisabled = this.getAttribute("aria-disabled");
+        setOrRemove(this.#button, "aria-disabled", ariaDisabled);
+        if (this.#button.disabled || ariaDisabled === "true") this.#setValue(0);
     }
 
     connectedCallback(): void {
@@ -66,33 +70,17 @@ export class SliderButton extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.target as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        if (key === "ArrowRight") {
-            event.preventDefault();
-            this.#setValue(Math.min(100, this.#value + 10));
-        } else if (key === "ArrowLeft") {
-            event.preventDefault();
-            this.#setValue(Math.max(0, this.#value - 10));
-        } else if (event.key === "Enter") {
-            event.preventDefault();
-            this.#confirm();
-            return;
-        } else {
-            return;
-        }
-        if (this.#value >= 100) this.#confirm();
+        const button = event.currentTarget as HTMLButtonElement;
+        // Completion remains visible until the next gesture.
+        const next = slidePosition(event, button, this.#value === 100 ? 0 : this.#value, 10);
+        if (next === undefined) return;
+        if (next === 100) this.#confirm();
+        else this.#setValue(next);
     };
 
-    #onClick = (): void => {
-        this.#confirm();
+    #onClick = (event: MouseEvent): void => {
+        if (!event.defaultPrevented && !slideBlocked(event.currentTarget as HTMLButtonElement))
+            this.#confirm();
     };
 
     #setValue(v: number): void {

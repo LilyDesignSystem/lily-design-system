@@ -150,3 +150,16 @@ describe("Autosuggest", () => {
         expect(input.value).toBe("chg");
     });
 });
+
+test("IME confirmation keeps the highlighted suggestion and the typed text", () => {
+    const { input, options } = setup();
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.getAttribute("aria-activedescendant")).toBe(options()[0].id);
+    for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+        for (const key of ["ArrowDown", "Enter", "Escape"])
+            fireEvent.keyDown(input, { key, ...init });
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+        expect(input.getAttribute("aria-activedescendant")).toBe(options()[0].id);
+        expect(input.value).toBe("");
+    }
+});

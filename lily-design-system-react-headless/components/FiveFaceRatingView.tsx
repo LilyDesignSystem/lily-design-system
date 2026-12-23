@@ -42,6 +42,7 @@
 //   - WAI-ARIA img role: https://www.w3.org/WAI/ARIA/apd/roles/img/
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface FiveFaceRatingViewProps {
     className?: string;
@@ -68,9 +69,9 @@ export default function FiveFaceRatingView({
         <span
             className={`five-face-rating-view ${className}`}
             role="img"
-            aria-label={label}
             data-value={value}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"], faceLabel)}
         >
             {faceLabel}
         </span>

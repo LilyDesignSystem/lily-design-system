@@ -65,7 +65,7 @@ export default function RedAmberGreenView({
             data-value={value || undefined}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
+            {label?.trim() ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

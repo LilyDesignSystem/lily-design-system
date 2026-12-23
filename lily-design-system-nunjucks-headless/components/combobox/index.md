@@ -11,15 +11,20 @@ See [components/combobox/index.md](../../../components/combobox/index.md) for th
 ```njk
 {% from "components/combobox/macro.njk" import combobox %}
 
-{{ combobox({ id: "fruit", label: "Fruit" }) }}
+{% call combobox({ id: "fruit", label: "Fruit", name: "fruit" }) %}
+  <li role="option" data-value="apple">Apple</li>
+  <li role="option" data-value="pear">Pear</li>
+{% endcall %}
 ```
 
 The macro is markup only. Load the behaviour once, as an ES module:
 
 ```js
 import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js";
-autoInit();
+const handles = autoInit();
 ```
+
+Repeated calls reuse existing bindings. When removing the controls, call `dispose()` on each handle. Give each control a unique `id`. The highlight clears when a result disappears or becomes disabled.
 
 The keys, typing, blur and pointer are then the same as every other catalog. Choosing writes the value into the input and
 dispatches a bubbling `combobox-select` event with `detail.value`; closing dispatches `combobox-close`. Filtering is yours.

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "disclosure-focus-utils",
+  "type": "registry:lib",
+  "title": "disclosure-focus.ts",
+  "description": "Shared helper module disclosure-focus.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/focus-availability-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/disclosure-focus.ts",
+      "content": "import { useCallback, useEffect, useLayoutEffect, useRef } from \"react\";\nimport { available } from \"./focus-availability\";\n\nconst useBeforePaint = typeof window === \"undefined\" ? useEffect : useLayoutEffect;\nconst FOCUSABLE =\n    'a[href], button, input, select, textarea, summary, [contenteditable=\"true\"], [tabindex]:not([tabindex=\"-1\"])';\n\n/** Remember focus before React removes a panel. Only move it on a transition,\n * leaving both initial rendering and focus outside the panel alone. */\nexport function useDisclosureFocus<T extends HTMLElement>(expanded: boolean, focusOnOpen = false) {\n    const triggerButton = useRef<HTMLButtonElement>(null);\n    const content = useRef<T | null>(null);\n    const restore = useRef(false);\n    const contentRef = useCallback((panel: T | null) => {\n        const previous = content.current;\n        if (!panel && previous) {\n            const scope = previous.getRootNode() as Document | ShadowRoot;\n            restore.current = previous.contains(scope.activeElement);\n        }\n        content.current = panel;\n    }, []);\n    const wasExpanded = useRef(expanded);\n    useBeforePaint(() => {\n        const opened = expanded && !wasExpanded.current;\n        wasExpanded.current = expanded;\n        if (!expanded && restore.current) triggerButton.current?.focus();\n        restore.current = false;\n        if (!opened || !focusOnOpen || !content.current) return;\n        for (const target of content.current.querySelectorAll<HTMLElement>(FOCUSABLE)) {\n            if (!available(target)) continue;\n            target.focus();\n            break;\n        }\n    }, [expanded, focusOnOpen]);\n    return { triggerButton, contentRef };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/disclosure-focus.ts"
+    }
+  ]
+}

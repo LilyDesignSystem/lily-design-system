@@ -50,6 +50,7 @@
 // References:
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface AvatarProps {
@@ -66,8 +67,8 @@ export default function Avatar({ className = "", alt, children, ...restProps }: 
         <span
             className={`avatar ${className}`}
             role="img"
-            aria-label={alt}
             {...restProps}
+            aria-label={resolveLabel(alt, restProps["aria-label"])}
         >
             {children}
         </span>

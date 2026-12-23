@@ -54,3 +54,38 @@ test("typing is never cancelled, and dispose detaches", () => {
     handle.dispose();
     assert.equal(press(input, "ArrowDown"), false);
 });
+
+test("IME candidate keys keep their default action when the list is open", () => {
+    const { input, handle } = mount("true");
+    for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+        for (const key of ["ArrowDown", "Enter", "Escape"]) {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            assert.equal(input.dispatchEvent(event), true);
+        }
+    }
+    handle.dispose();
+});
+
+test("legacy IME list keys bypass Blazor's delegated handler only while attached", () => {
+    const { input, handle } = mount("true");
+    const received = [];
+    const onKey = (event) => received.push(event.key);
+    document.addEventListener("keydown", onKey);
+    const send = (key) =>
+        input.dispatchEvent(new KeyboardEvent("keydown", { key, keyCode: 229, bubbles: true }));
+    try {
+        send("Enter");
+        send("a");
+        assert.deepEqual(received, ["a"]);
+        handle.dispose();
+        send("Enter");
+        assert.deepEqual(received, ["a", "Enter"]);
+    } finally {
+        document.removeEventListener("keydown", onKey);
+    }
+});

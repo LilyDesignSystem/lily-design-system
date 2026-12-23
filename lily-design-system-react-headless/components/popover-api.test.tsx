@@ -57,6 +57,67 @@ for (const [name, Subject, cls] of [
     ["Popup", Popup, "popup"],
 ] as const) {
     describe(`${name} with the Popover API`, () => {
+        test("a nested toggle does not change the enclosing panel", () => {
+            const onChange = vi.fn();
+            const { container } = render(
+                <Subject
+                    label="Info"
+                    open
+                    onChange={onChange}
+                >
+                    <p>Body</p>
+                </Subject>,
+            );
+            const panel = container.querySelector("div." + cls)!;
+            fireEvent(
+                panel.querySelector("p")!,
+                Object.assign(new Event("toggle", { bubbles: true }), { newState: "closed" }),
+            );
+            expect(onChange).not.toHaveBeenCalled();
+            fireToggle(panel, "closed");
+            expect(onChange.mock.calls).toEqual([[false]]);
+        });
+
+        test("forwarded attributes preserve automatic dismissal and a nonblank name", () => {
+            const { container } = render(
+                <Subject
+                    label="Info"
+                    open
+                    aria-label=" "
+                    popover="manual"
+                >
+                    Body
+                </Subject>,
+            );
+            const panel = container.querySelector("div." + cls)!;
+            expect(panel.getAttribute("popover")).toBe("auto");
+            expect(panel.getAttribute("aria-label")).toBe("Info");
+        });
+
+        test("a forwarded ref sees the panel without disconnecting its native toggle listener", () => {
+            const ref = { current: null as HTMLDivElement | null };
+            const onChange = vi.fn();
+            const { unmount } = render(
+                <Subject
+                    label="Info"
+                    open
+                    ref={ref}
+                    onChange={onChange}
+                >
+                    Body
+                </Subject>,
+            );
+            expect(ref.current?.classList.contains(cls)).toBe(true);
+            expect(showPopover).toHaveBeenCalledOnce();
+            const node = ref.current!;
+            fireToggle(node, "closed");
+            expect(onChange).toHaveBeenCalledOnce();
+            unmount();
+            expect(ref.current).toBeNull();
+            fireToggle(node, "open");
+            expect(onChange).toHaveBeenCalledOnce();
+        });
+
         test("renders popover=auto and opens with showPopover", () => {
             const { container } = render(
                 <Subject

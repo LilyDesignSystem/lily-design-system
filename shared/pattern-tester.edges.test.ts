@@ -517,7 +517,14 @@ describe("pattern-tester edge branches", () => {
             </li>
         </ul>`);
         const branch2 = tree2.querySelector<HTMLElement>("#branch2")!;
-        branch2.addEventListener("keydown", () => {
+        branch2.addEventListener("keydown", (event) => {
+            if (
+                event.defaultPrevented ||
+                event.keyCode === 229 ||
+                event.isComposing ||
+                event.altKey
+            )
+                return;
             const replacement = branch2.cloneNode(true) as HTMLElement;
             replacement.setAttribute("aria-expanded", "false");
             branch2.replaceWith(replacement);

@@ -45,10 +45,11 @@
 // References:
 //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createMemo, createSignal, createUniqueId, createEffect, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
+import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface AutosuggestSuggestion {
@@ -119,7 +120,13 @@ export default function Autosuggest(props: AutosuggestProps) {
     const isControlled = () => p.value !== undefined;
     const value = () => (isControlled() ? p.value : internalValue());
     const [wanted, setWanted] = createSignal(false);
-    const [active, setActive] = createSignal(-1);
+    let list: HTMLUListElement | undefined;
+    const [activeValue, setActiveValue] = createSignal<string | undefined>(undefined);
+    const active = createMemo(() => suggestionIndex(p.suggestions, activeValue()));
+    createEffect(active, (index) => {
+        if (index < 0) setActiveValue(undefined);
+        else list?.children[index]?.scrollIntoView?.({ block: "nearest" });
+    });
     const open = () => wanted() && p.suggestions.length > 0;
     const inputRef: { current: HTMLInputElement | null } = { current: null };
     // React keeps a controlled field's default in step with its value(), so the
@@ -129,7 +136,7 @@ export default function Autosuggest(props: AutosuggestProps) {
         () => {
             if (!isControlled()) setInternalValue(p.defaultValue);
             setWanted(false);
-            setActive(-1);
+            setActiveValue(undefined);
         },
     );
 
@@ -138,7 +145,7 @@ export default function Autosuggest(props: AutosuggestProps) {
         if (!suggestion) return;
         if (!isControlled()) setInternalValue(suggestion.value);
         setWanted(false);
-        setActive(-1);
+        setActiveValue(undefined);
         p.onSelect?.(suggestion.value);
     }
 
@@ -146,63 +153,23 @@ export default function Autosuggest(props: AutosuggestProps) {
         const next = event.currentTarget.value;
         if (!isControlled()) setInternalValue(next);
         setWanted(true);
-        setActive(-1);
+        setActiveValue(undefined);
         p.onInput?.(next);
     }
 
-    function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLInputElement }) {
-        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
-        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-        const count = p.suggestions.length;
-        switch (event.key) {
-            case "ArrowDown":
-                if (count === 0) return;
-                if (event.altKey) {
-                    if (open()) return;
-                    setWanted(true);
-                    break;
-                }
-                setActive(open() ? (active() + 1) % count : 0);
-                setWanted(true);
-                break;
-            case "ArrowUp":
-                if (event.altKey) {
-                    if (!open()) return;
-                    setWanted(false);
-                    setActive(-1);
-                    break;
-                }
-                if (count === 0) return;
-                setActive(open() && active() > 0 ? active() - 1 : count - 1);
-                setWanted(true);
-                break;
-            case "Home":
-                if (!open()) return;
-                setActive(0);
-                break;
-            case "End":
-                if (!open()) return;
-                setActive(count - 1);
-                break;
-            case "Enter":
-                if (!open() || active() < 0) return;
-                choose(active());
-                break;
-            case "Escape":
-                if (!open()) return;
-                setWanted(false);
-                setActive(-1);
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+    function handleKeyDown(event: KeyboardEvent) {
+        const action = autosuggestKey(event, p.suggestions.length, wanted(), active());
+        if (!action) return;
+        if (action.kind !== "close" || open()) event.preventDefault();
+        if (action.kind === "close") return handleBlur();
+        if (action.kind === "choose") return choose(active());
+        setWanted(true);
+        setActiveValue(p.suggestions[action.index]?.value);
     }
 
     function handleBlur() {
         setWanted(false);
-        setActive(-1);
+        setActiveValue(undefined);
     }
 
     return (
@@ -232,6 +199,9 @@ export default function Autosuggest(props: AutosuggestProps) {
                 onBlur={handleBlur}
             />
             <ul
+                ref={(el) => {
+                    list = el;
+                }}
                 class="autosuggest-list"
                 role="listbox"
                 id={listId()}

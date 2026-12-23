@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<a class=\"digital-object-identifier-link\" href=\"https://doi.org/10.1234/example\">10.1234/example</a>";
   const svelteSource: string = "// In your Svelte component:\nimport DigitalObjectIdentifierLink from \"lily-design-system-svelte-headless/components/DigitalObjectIdentifierLink/DigitalObjectIdentifierLink.svelte\";\n\n<DigitalObjectIdentifierLink>DigitalObjectIdentifierLink</DigitalObjectIdentifierLink>\n";
-  const usageCode: string = "<a class=\"digital-object-identifier-link\" href=\"https://doi.org/10.1234/example\">10.1234/example</a>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DigitalObjectIdentifierLink from \"./DigitalObjectIdentifierLink.svelte\";\n<\/script>\n\n<p>\n  Read the <DigitalObjectIdentifierLink doi=\"10.1000/182\">DOI Handbook</DigitalObjectIdentifierLink\n  >.\n</p>\n<p>Identifier <DigitalObjectIdentifierLink doi=\"10.1000/182\" /></p>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

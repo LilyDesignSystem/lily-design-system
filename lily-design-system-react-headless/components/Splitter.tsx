@@ -1,54 +1,15 @@
 // Splitter component
 //
-// A headless draggable separator between resizable panels that uses the ARIA
-// separator role with keyboard focus and value tracking. Renders a <div> with
-// orientation, value range, and accessible labeling. Used between adjacent panels
-// to provide a visual and interactive handle for resizing.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   label — string, required. Accessible label for the splitter via aria-label.
-//   orientation — "horizontal" | "vertical", default "vertical". The split direction.
-//   ...restProps — additional HTML attributes spread onto the <div>.
-//
-// Syntax:
-//   <Splitter label="Resize panels" orientation="vertical" />
-//
-// Examples:
-//
-//   <Splitter label="Resize editor and preview" orientation="horizontal" />
-//
-//
-//   <Splitter label="Resize sidebar" orientation="vertical" aria-valuenow={splitPos} />
-//
-// Keyboard:
-//   - Tab: moves focus to the splitter
-//   - Arrow keys: consumer should implement to adjust split position
-//   - Home: consumer should implement to set minimum position
-//   - End: consumer should implement to set maximum position
-//
-// Accessibility:
-//   - role="separator" identifies the element as a separator between regions
-//   - aria-label provides an accessible name describing the splitter's purpose
-//   - aria-orientation indicates horizontal or vertical direction
-//   - aria-valuenow/aria-valuemin/aria-valuemax report the split position
-//   - tabindex="0" makes the splitter keyboard-focusable
-//
-// Internationalization:
-//   - The label prop externalizes the accessible label string
-//
-// Claude rules:
-//   - Headless: no CSS, no styles — consumer provides all styling
-//   - Default value attributes (50/0/100); consumer updates dynamically
-//   - Consumer implements drag handlers and keyboard event handlers
-//   - No children — renders as an empty focusable div
+// A focusable separator with built-in keyboard and pointer resizing. The shared
+// controller updates aria-valuenow and --splitter-position together. The caller
+// applies the position to the panes and can save the settled value with onCommit.
 //
 // References:
 //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
-import React, { useEffect, useRef } from "react";
-import { attachSplitter, splitterPosition } from "./widget-keys";
+import React, { useLayoutEffect, useRef } from "react";
+import { attachSplitter, splitterPosition, splitterValue } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface SplitterProps {
@@ -63,7 +24,7 @@ export interface SplitterProps {
     min?: number;
     /** Largest position. */
     max?: number;
-    /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
+    /** Positive arrow step. Hold Shift for ten steps. */
     step?: number;
     /**
      * Pixels per unit. With it a drag is relative to where it was pressed, so pressing does not jump; with 1 the value is in
@@ -95,42 +56,49 @@ export default function Splitter({
 }: SplitterProps) {
     warnMissingName("Splitter", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const separator = useRef<HTMLDivElement>(null);
-    const latest = useRef(onChange);
-    latest.current = onChange;
-    const latestCommit = useRef(onCommit);
-    latestCommit.current = onCommit;
-    useEffect(
+    const latest = useRef({ onChange, onCommit });
+    useLayoutEffect(() => {
+        latest.current = { onChange, onCommit };
+    }, [onChange, onCommit]);
+
+    useLayoutEffect(
         () =>
             attachSplitter(separator.current!, {
                 step,
                 unitSize,
-                onChange: (next) => latest.current?.(next),
-                onCommit: (next) => latestCommit.current?.(next),
+                onChange: (next) => latest.current.onChange?.(next),
+                onCommit: (next) => latest.current.onCommit?.(next),
             }),
         [step, unitSize],
     );
-    // A value set from outside moves the position too.
-    useEffect(
-        () =>
-            separator.current!.style.setProperty(
-                "--splitter-position",
-                splitterPosition(value, unitSize),
-            ),
-        [value, unitSize],
-    );
+
+    const position = splitterValue(value, min, max);
+    // The controller may have moved the separator since the last prop update.
+    // Reconcile the live value when the bounds or units change.
+    useLayoutEffect(() => {
+        const node = separator.current!;
+        const current = Number(node.getAttribute("aria-valuenow"));
+        const next = Math.min(max, Math.max(min, Number.isFinite(current) ? current : position));
+        if (next !== current) node.setAttribute("aria-valuenow", String(next));
+        node.style.setProperty("--splitter-position", splitterPosition(next, unitSize));
+    }, [position, min, max, unitSize]);
+
+    if (!Number.isFinite(step) || step <= 0) {
+        throw new RangeError("Splitter step must be a positive finite number.");
+    }
 
     return (
         <div
-            ref={separator}
             className={`splitter ${className}`}
+            ref={separator}
             role="separator"
             aria-label={label}
             aria-orientation={orientation}
             tabIndex={0}
-            aria-valuenow={value}
+            aria-valuenow={position}
             aria-valuemin={min}
             aria-valuemax={max}
             {...restProps}
-        ></div>
+        />
     );
 }

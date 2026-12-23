@@ -68,11 +68,17 @@ export default function ScrollerVideo({
     warnMissingName("ScrollerVideo", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const videoRef = useRef<HTMLVideoElement>(null);
 
-    const handleProgress = (progress: number) => {
+    // The first scroll sample can arrive before the browser knows the duration.
+    const latestProgress = useRef(0);
+    function seek() {
         const video = videoRef.current;
         if (video && Number.isFinite(video.duration) && video.duration > 0) {
-            video.currentTime = video.duration * progress;
+            video.currentTime = video.duration * latestProgress.current;
         }
+    }
+    const handleProgress = (progress: number) => {
+        latestProgress.current = progress;
+        seek();
         onProgressChange?.(progress);
     };
 
@@ -104,6 +110,8 @@ export default function ScrollerVideo({
                     muted
                     playsInline
                     preload="auto"
+                    onLoadedMetadata={seek}
+                    onDurationChange={seek}
                 />
             </div>
             <ScrollerBase

@@ -4,6 +4,8 @@ NumberInput is a headless component that wraps a native `<input type="number">` 
 
 This component is useful for quantity selectors, age inputs, price fields, configuration values, or any form field that accepts numeric input. The native number input provides browser-built-in validation, increment/decrement controls, and appropriate virtual keyboard on mobile devices.
 
+Clearing the field calls `onChange` with `undefined`. Entering zero reports the number `0`.
+
 ## Implementation Notes
 
 - Renders a native `<input type="number">` element

@@ -1,8 +1,9 @@
 // QuantityInputDiv: a quantity entered as a number and a unit, each unit with its own min, max and step (tasks.md P29-T8). A
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
-import React, { useEffect, useId, useRef } from "react";
+import React, { useId, useRef } from "react";
 import { useFollowedProp } from "./followed-prop";
+import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 export interface QuantityUnit {
@@ -30,6 +31,7 @@ export interface QuantityInputDivProps {
     onMagnitudeChange?: (magnitude: string) => void;
     onUnitChange?: (unit: string) => void;
     name?: string;
+    form?: string;
     required?: boolean;
     disabled?: boolean;
     id?: string;
@@ -47,6 +49,7 @@ export default function QuantityInputDiv({
     onMagnitudeChange,
     onUnitChange,
     name,
+    form,
     required = false,
     disabled = false,
     id,
@@ -77,24 +80,21 @@ export default function QuantityInputDiv({
     const [unit, setUnit] = useFollowedProp(unitProp, unitProp ?? units[0]?.value ?? "");
     const chosen = units.find((u) => u.value === unit) ?? units[0];
 
-    // A form reset puts the native controls back; put the state back with them.
-    const root = useRef<HTMLDivElement>(null);
+    const number = useRef<HTMLInputElement>(null);
+    const select = useRef<HTMLSelectElement>(null);
     const initial = useRef({ magnitude, unit });
-    useEffect(() => {
-        const form = root.current?.closest("form");
-        if (!form) return;
-        const onReset = () =>
-            setTimeout(() => {
-                setMagnitude(initial.current.magnitude);
-                setUnit(initial.current.unit);
-            }, 0);
-        form.addEventListener("reset", onReset);
-        return () => form.removeEventListener("reset", onReset);
-    }, []);
+    useFormReset(number, () => {
+        const start = initial.current;
+        const restored = units.find((option) => option.value === start.unit) ?? units[0];
+        setMagnitude(start.magnitude);
+        setUnit(restored?.value ?? "");
+        // Native reset can move the select to the first option even when state is unchanged.
+        if (select.current) select.current.value = restored?.value ?? "";
+        if (number.current) number.current.value = start.magnitude;
+    });
 
     return (
         <div
-            ref={root}
             className={`quantity-input-div ${className}`}
             role="group"
             aria-label={label || undefined}
@@ -102,6 +102,8 @@ export default function QuantityInputDiv({
         >
             <label htmlFor={`${baseId}-magnitude`}>{magnitudeLabel}</label>
             <input
+                ref={number}
+                form={form}
                 className="quantity-input-div-magnitude"
                 id={`${baseId}-magnitude`}
                 name={name ? `${name}-magnitude` : undefined}
@@ -123,10 +125,12 @@ export default function QuantityInputDiv({
                 <>
                     <label htmlFor={`${baseId}-unit`}>{unitLabel}</label>
                     <select
+                        ref={select}
+                        form={form}
                         className="quantity-input-div-unit"
                         id={`${baseId}-unit`}
                         name={name ? `${name}-unit` : undefined}
-                        value={unit}
+                        value={chosen?.value}
                         onChange={(event) => {
                             setUnit(event.target.value);
                             onUnitChange?.(event.target.value);
@@ -155,6 +159,7 @@ export default function QuantityInputDiv({
                     {name ? (
                         <input
                             type="hidden"
+                            form={form}
                             name={`${name}-unit`}
                             value={units[0].value}
                             disabled={disabled}

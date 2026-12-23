@@ -28,6 +28,35 @@ describe("TransferList", () => {
         expect(el().querySelector("section.transfer-list-source")).not.toBeNull();
         expect(el().querySelector("section.transfer-list-target")).not.toBeNull();
     });
+    it("a move button removed during its click still sends focus to the destination", async () => {
+        await mount("transfer-list");
+        const button = fill();
+        const target = el().querySelector('.transfer-list-target [role="listbox"]');
+        const icon = button.appendChild(document.createElement("span"));
+        button.addEventListener("click", () => button.remove());
+        button.focus();
+        icon.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+
+    it("a move leaves focus on an outside control chosen by the app", async () => {
+        await mount("transfer-list");
+        const button = fill();
+        const outside = document.body.appendChild(document.createElement("button"));
+        try {
+            button.focus();
+            button.addEventListener("click", () => {
+                button.disabled = true;
+                outside.focus();
+            });
+            button.click();
+            await later();
+            expect(document.activeElement).toBe(outside);
+        } finally {
+            outside.remove();
+        }
+    });
     it("P75-T6 focus stays on the move button while it still has work", async () => {
         await mount("transfer-list");
         const button = fill();

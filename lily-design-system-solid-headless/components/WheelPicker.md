@@ -4,6 +4,8 @@ A single-select listbox, vertical by default, where the selection follows the cu
 
 Controlled: the consumer holds `value` and updates it in `onChange`.
 
+For a picker outside its form, pass the form’s ID in `form`. Reset restores the initial value and clears the type-ahead prefix. Changing `form` transfers reset handling to the new owner.
+
 ## Props
 
 - `class` — string, optional. Consumer class appended after the base class.

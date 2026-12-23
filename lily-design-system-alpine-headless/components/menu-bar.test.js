@@ -52,4 +52,39 @@ describe("MenuBar", () => {
         await press(items()[0], "ArrowDown");
         expect(document.activeElement).toBe(items()[0]);
     });
+    it("keeps the tab stop on the current item for cancelled and composing arrows", async () => {
+        await mount("menu-bar");
+        const first = items()[0];
+        first.focus();
+        await press(first, "ArrowRight", { keyCode: 229 });
+        first.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+        await press(first, "ArrowRight");
+        expect(document.activeElement).toBe(first);
+        expect(items().map((i) => i.tabIndex)).toEqual([0, -1, -1]);
+    });
+    it("ignores a disabled opener and closes a submenu on leaf click or outside focus", async () => {
+        await mount("menu-bar");
+        const first = items()[0];
+        first.setAttribute("aria-controls", "more");
+        first.setAttribute("aria-expanded", "false");
+        first.setAttribute("aria-disabled", "true");
+        el().insertAdjacentHTML(
+            "beforeend",
+            '<div role="menu" id="more" hidden><button role="menuitem">Print</button></div>',
+        );
+        const submenu = document.getElementById("more");
+        first.click();
+        expect(submenu.hidden).toBe(true);
+        first.removeAttribute("aria-disabled");
+        first.click();
+        expect(submenu.hidden).toBe(false);
+        submenu.firstElementChild.focus();
+        submenu.firstElementChild.click();
+        expect(submenu.hidden).toBe(true);
+        expect(document.activeElement).toBe(first);
+        first.click();
+        document.body.appendChild(document.createElement("button")).focus();
+        expect(submenu.hidden).toBe(true);
+        expect(first.getAttribute("aria-expanded")).toBe("false");
+    });
 });

@@ -177,6 +177,29 @@ describe("FileTree", () => {
         expect(document.activeElement).toBe(item("lib"));
     });
 
+    test("ArrowDown immediately skips a newly disabled folder and its descendants", () => {
+        const { item } = setup();
+        item("src").focus();
+        item("lib").setAttribute("aria-disabled", "true");
+        fireEvent.keyDown(item("src"), { key: "ArrowDown" });
+        expect(document.activeElement).toBe(item("app"));
+        expect(item("src").tabIndex).toBe(-1);
+        expect(item("app").tabIndex).toBe(0);
+    });
+
+    test("an embedded editor and IME composition keep their arrow keys", () => {
+        const { item } = setup();
+        const first = item("src");
+        const editor = first.appendChild(document.createElement("input"));
+        editor.focus();
+        expect(fireEvent.keyDown(editor, { key: "ArrowDown" })).toBe(true);
+        expect(document.activeElement).toBe(editor);
+        first.focus();
+        expect(fireEvent.keyDown(first, { key: "ArrowDown", isComposing: true })).toBe(true);
+        expect(fireEvent.keyDown(first, { key: "ArrowDown", keyCode: 229 })).toBe(true);
+        expect(document.activeElement).toBe(first);
+    });
+
     test("ArrowUp at the first item and ArrowDown at the last do not wrap", async () => {
         const { user, item } = setup();
         item("src").focus();
@@ -282,6 +305,21 @@ describe("FileTree", () => {
         expect(document.activeElement).toBe(item("app"));
     });
 
+    test("typeahead cycles through matching labels and clears on leaving the tree", () => {
+        const { item } = setup();
+        item("app").setAttribute("aria-label", "📎 Attachments");
+        item("readme").setAttribute("aria-label", "📎 References");
+        item("src").focus();
+        fireEvent.keyDown(item("src"), { key: "📎" });
+        expect(document.activeElement).toBe(item("app"));
+        fireEvent.keyDown(item("app"), { key: "📎" });
+        expect(document.activeElement).toBe(item("readme"));
+        item("readme").blur();
+        item("src").focus();
+        fireEvent.keyDown(item("src"), { key: "d" });
+        expect(document.activeElement).toBe(item("docs"));
+    });
+
     test("typeahead matches a folder's own text, not its nested children", async () => {
         const { user, item } = setup();
         item("readme").focus();
@@ -299,14 +337,15 @@ describe("FileTree", () => {
         expect(clicks).toEqual(["readme", "readme"]);
     });
 
-    test("if the tab stop gets hidden the tab stop moves to a visible item", async () => {
+    test("collapsing a folder returns focus and the only tab stop to that folder", async () => {
         const { item, container } = setup();
         item("index").focus();
-        item("src").setAttribute("aria-expanded", "false");
-        await new Promise((r) => setTimeout(r, 0));
+        item("lib").setAttribute("aria-expanded", "false");
+        await Promise.resolve();
         const stops = container.querySelectorAll("[role=treeitem][tabindex='0']");
         expect(stops).toHaveLength(1);
-        expect(stops[0]).not.toBe(item("index"));
+        expect(stops[0]).toBe(item("lib"));
+        expect(document.activeElement).toBe(item("lib"));
     });
 });
 

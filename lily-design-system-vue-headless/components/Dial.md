@@ -4,11 +4,13 @@ A circular dial or knob control that allows users to adjust a numeric value with
 
 The component renders as a `div` with `role="slider"` and full keyboard navigation support. It exposes a bindable `value` prop for two-way data flow with configurable `min`, `max`, and `step` constraints. The Shift key modifier enables coarse adjustment at 10x the normal step size.
 
+With a step of `0.1`, three ArrowUp presses take `1.1` to `1.4`. Shift applies ten steps. At a limit, another press in the same direction leaves the value unchanged and sends no update.
+
 ## Implementation Notes
 
 - Renders a `<div>` with `role="slider"` since there is no native dial HTML element
 - Two-way binding of `value` with `v-model`
-- Internal `clamp()` function ensures the value always stays within the `min`/`max` range
+- The displayed value stays within the current `min` and `max` bounds
 - Keyboard handler supports both fine (arrow keys) and coarse (Shift+arrow) adjustment
 - Home and End keys jump directly to `min` and `max` bounds
 - The `tabindex` is set to `0` when enabled (focusable) or `-1` when disabled (not focusable)

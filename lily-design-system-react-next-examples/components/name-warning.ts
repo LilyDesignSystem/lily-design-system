@@ -5,7 +5,12 @@ import { useCallback, useEffect, useRef } from "react";
 import type { MutableRefObject } from "react";
 import { warnMissingName } from "./dev-warning";
 
-type Named = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLFieldSetElement;
+type Named =
+    | HTMLButtonElement
+    | HTMLInputElement
+    | HTMLSelectElement
+    | HTMLTextAreaElement
+    | HTMLFieldSetElement;
 
 /** The visible name an element already has: a field's <label>s, or a fieldset's own <legend>. */
 const visibleName = (element: Named | null | undefined): unknown =>

@@ -59,6 +59,7 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+import { blockButtonClick } from "./button-activation";
 import React from "react";
 
 import { warnMissingName } from "./dev-warning";
@@ -107,6 +108,7 @@ const IconButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, IconButto
                 onClick={onClick}
                 ref={ref}
                 {...restProps}
+                {...blockButtonClick(disabled, restProps["aria-disabled"])}
             >
                 {children}
             </button>

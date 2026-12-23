@@ -13,7 +13,7 @@ See [components/announcement-banner/index.md](../../../../../components/announce
   import AnnouncementBanner from "./AnnouncementBanner.svelte";
 </script>
 
-<AnnouncementBanner />
+<AnnouncementBanner label="Opening hours">The library opens at noon on Friday.</AnnouncementBanner>
 ```
 
 ## Files

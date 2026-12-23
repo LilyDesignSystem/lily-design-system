@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-countdown-utils",
+  "type": "registry:lib",
+  "title": "button-countdown.ts",
+  "description": "Shared helper module button-countdown.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/button-countdown.ts",
+      "content": "// One countdown per mounted TimerButton. The manual and timed paths share the\n// same latch, including when the parent updates the component after activation.\nexport function countdownSeconds(duration: number): number {\n    return Number.isFinite(duration) && duration > 0 ? Math.ceil(duration) : 0;\n}\n\nexport function buttonCountdown(update: (seconds: number) => void, activate: () => void) {\n    let timer: ReturnType<typeof setTimeout> | undefined;\n    let fired = false;\n    let deadline = 0;\n\n    function stop(): void {\n        clearTimeout(timer);\n        timer = undefined;\n    }\n\n    /** Preserve fractional seconds when a custom element is moved. */\n    function pause(): number | undefined {\n        if (timer === undefined) return undefined;\n        stop();\n        return Math.max(0, deadline - Date.now()) / 1000;\n    }\n\n    function fire(): void {\n        if (fired) return;\n        fired = true;\n        stop();\n        update(0);\n        activate();\n    }\n\n    function start(duration: number, disabled: boolean): () => void {\n        stop();\n        if (fired) return stop;\n        update(countdownSeconds(duration));\n        const milliseconds = duration * 1000;\n        if (disabled || duration < 0 || !Number.isFinite(milliseconds)) return stop;\n\n        // Schedule only the next change to the displayed seconds. Recompute\n        // from the deadline so a delayed task catches up in a single tick.\n        deadline = Date.now() + milliseconds;\n        function schedule(left: number): void {\n            timer = setTimeout(\n                () => {\n                    const remaining = deadline - Date.now();\n                    if (remaining <= 0) return fire();\n                    update(Math.ceil(remaining / 1000));\n                    schedule(remaining);\n                },\n                left === 0 ? 0 : left % 1000 || 1000,\n            );\n        }\n        schedule(milliseconds);\n        return stop;\n    }\n\n    return { start, fire, pause };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/button-countdown.ts"
+    }
+  ]
+}

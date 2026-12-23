@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
-const html =
-    '<span\n  class="badge"\n  data-type="default"\n>\n  <!-- Consumer provides text content -->\n</span>';
+const html = '<span\n  class="badge"\n  data-type="default"\n>\n  New\n</span>';
 
 const meta = {
     title: "Headless/Badge",

@@ -95,27 +95,31 @@ export default function SwitchButton(props: SwitchButtonProps) {
     // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled (P96-T45).
     let field: HTMLInputElement | undefined;
     const initial = untrack(() => p.checked);
-    useFormReset(
-        () => field,
+    const takeReset = useFormReset(
+        () => (p.name ? field : undefined),
         () => {
             setChecked(initial);
             p.onChange?.(initial);
         },
+        () => p.form,
     );
 
-    function toggle() {
-        if (!p.disabled) {
-            const next = !checked();
-            setChecked(next);
-            p.onChange?.(next);
-        }
+    function toggle(event: MouseEvent) {
+        if (p.disabled || (event.currentTarget as HTMLButtonElement).matches(":disabled")) return;
+        (restProps.onClick as ((e: MouseEvent) => void) | undefined)?.(event);
+        if (event.defaultPrevented) return;
+        const next = !(takeReset() ? initial : checked());
+        setChecked(next);
+        p.onChange?.(next);
     }
 
     function handleKeydown(event: KeyboardEvent) {
-        if (event.key === " " && !p.disabled) {
-            event.preventDefault();
-            toggle();
-        }
+        (restProps.onKeyDown as ((e: KeyboardEvent) => void) | undefined)?.(event);
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+        if (event.key !== " " && event.key !== "Enter") return;
+        if (event.key === "Enter" && !event.repeat) return;
+        event.preventDefault();
+        if (!event.repeat) (event.currentTarget as HTMLButtonElement).click();
     }
 
     return (
@@ -126,9 +130,9 @@ export default function SwitchButton(props: SwitchButtonProps) {
             aria-checked={attr(checked())}
             aria-label={p.label}
             disabled={p.disabled}
+            {...restProps}
             onClick={toggle}
             onKeyDown={handleKeydown}
-            {...restProps}
         >
             {p.name ? (
                 <input

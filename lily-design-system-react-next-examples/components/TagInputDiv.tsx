@@ -8,7 +8,7 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name for the group and the field, via aria-label.
+//   label — accessible name for the group and field. Alternatively use aria-labelledby or aria-label.
 //   value — string, default "". Current input text; bindable with value + onChange.
 //   onAdd — (value: string) => void | boolean, optional. Callback fired when Enter is pressed with non-empty trimmed value.
 //     Return false to reject it: the field keeps the text, so the person can correct it.
@@ -20,11 +20,11 @@
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:
-//   <TagInputDiv label="Add tag" value={value} onChange={setValue} onAdd={(tag) => setTags([...tags, tag])} />
+//   <TagInputDiv label="Add tag" value={value} onChange={setValue} onAdd={(tag) => setTags((prev) => [...prev, tag])} />
 //
 // Examples:
 //
-//   <TagInputDiv label="Add skill" value={value} onChange={setValue} onAdd={(skill) => setSkills([...skills, skill])} />
+//   <TagInputDiv label="Add skill" value={value} onChange={setValue} onAdd={(skill) => setSkills((prev) => [...prev, skill])} />
 //
 // Keyboard:
 //   - Enter: when the field has a non-empty trimmed value, calls onAdd and clears the field (unless onAdd returns false).
@@ -106,10 +106,17 @@ export default function TagInputDiv({
 }: TagInputDivProps) {
     warnMissingName("TagInputDiv", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const field = useRef<HTMLInputElement>(null);
-    const caret = useRef<number | null>(null);
+    const caret = useRef<{ value: string; position: number } | null>(null);
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+        if (
+            event.key !== "Enter" ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.defaultPrevented
+        )
+            return;
+        if (event.currentTarget.readOnly || event.currentTarget.matches(":disabled")) return;
         const tags = tagsIn(value, parse);
         if (tags.length === 0) return;
         event.preventDefault();
@@ -118,26 +125,36 @@ export default function TagInputDiv({
     }
 
     function handlePaste(event: React.ClipboardEvent<HTMLInputElement>) {
-        if (!parse) return;
-        const text = event.clipboardData.getData("text/plain");
+        const input = event.currentTarget;
+        if (!parse || event.defaultPrevented || input.readOnly || input.matches(":disabled"))
+            return;
+        const text = event.clipboardData?.getData("text/plain");
+        if (!text) return;
         const tags = tagsIn(text, parse);
         if (tags.length < 2) return;
         event.preventDefault();
+        const start = input.selectionStart!;
+        const end = input.selectionEnd!;
         const rest = offerTags(text, tags, onAdd);
-        if (!rest) return;
-        // The refused text goes where the paste would have, with the caret after it.
-        // a text input always has a selection (null is only for types without one)
-        const start = event.currentTarget.selectionStart!;
-        const end = event.currentTarget.selectionEnd!;
-        caret.current = start + rest.length;
-        onChange?.(value.slice(0, start) + rest + value.slice(end));
+        if (!rest || !onChange) return;
+        const next = value.slice(0, start) + rest + value.slice(end);
+        const position = start + rest.length;
+        // Replacing a selection with identical text won't trigger a React update.
+        if (next === value) {
+            input.setSelectionRange(position, position);
+            return;
+        }
+        caret.current = { value: next, position };
+        onChange(next);
     }
 
     // React puts the caret at the end of a value set from outside; put it after the refused text once that is in the field.
     useLayoutEffect(() => {
-        if (caret.current === null) return;
-        field.current!.setSelectionRange(caret.current, caret.current);
+        const pending = caret.current;
         caret.current = null;
+        if (pending?.value === value) {
+            field.current?.setSelectionRange(pending.position, pending.position);
+        }
     }, [value]);
 
     return (
@@ -150,17 +167,19 @@ export default function TagInputDiv({
             {children}
             <input
                 ref={field}
-                className="tag-input-div-field"
-                type="text"
                 aria-labelledby={
                     label ? undefined : (restProps["aria-labelledby"] as string | undefined)
                 }
-                aria-label={label || undefined}
-                disabled={disabled}
+                aria-label={label || (restProps["aria-label"] as string | undefined)}
                 placeholder={placeholder}
                 name={name}
                 required={required}
                 {...inputAttributes}
+                className={["tag-input-div-field", inputAttributes?.className]
+                    .filter(Boolean)
+                    .join(" ")}
+                type="text"
+                disabled={disabled || inputAttributes?.disabled}
                 value={value}
                 onChange={(e) => onChange?.(e.target.value)}
                 onKeyDown={handleKeyDown}

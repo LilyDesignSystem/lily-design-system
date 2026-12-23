@@ -28,6 +28,7 @@
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 //   - Ant Design Transfer: https://ant.design/components/transfer
 
+import { attachTransferFocus } from "../lib/transfer-focus.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -36,34 +37,9 @@ function distribute(host: Element, slotName: string, target: Element): void {
     for (const node of nodes) target.appendChild(node);
 }
 
-// Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
-// while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
-// follows the items into that list: its listbox, else its first focusable element.
-function followMove(root: HTMLElement, event: Event): void {
-    const button = (event.target as Element | null)?.closest?.(
-        "[data-transfer-to]",
-    ) as HTMLElement | null;
-    if (!button || !root.contains(button)) return;
-    const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
-    setTimeout(() => {
-        const done =
-            !button.isConnected ||
-            (button as HTMLButtonElement).disabled ||
-            button.getAttribute("aria-disabled") === "true";
-        if (!done) return;
-        const active = document.activeElement;
-        if (active && active !== document.body && active !== button && root.contains(active))
-            return;
-        const list = root.querySelector(`.transfer-list-${side}`);
-        const next = list?.querySelector<HTMLElement>(
-            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
-        );
-        next?.focus();
-    }, 0);
-}
-
 export class TransferList extends HTMLElement {
     #built = false;
+    #detach?: () => void;
 
     // A change to label, source-label, target-label or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -80,13 +56,18 @@ export class TransferList extends HTMLElement {
         if (target) setOrRemove(target, "aria-label", this.getAttribute("target-label"));
     }
 
+    disconnectedCallback(): void {
+        this.#detach?.();
+        this.#detach = undefined;
+    }
+
     connectedCallback(): void {
+        this.#detach ??= attachTransferFocus(this);
         if (this.#built) return;
         this.#built = true;
 
         applySelfClassName(this, "transfer-list");
         this.setAttribute("role", "group");
-        this.addEventListener("click", (event) => followMove(this, event));
         const label = this.getAttribute("label");
         if (label !== null) this.setAttribute("aria-label", label);
 

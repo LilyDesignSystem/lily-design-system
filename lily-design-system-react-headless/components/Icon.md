@@ -9,7 +9,7 @@ This component is useful in buttons, menus, toolbars, and navigation where visua
 - Renders a `<span>` element as the icon wrapper
 - Uses `role="img"` for meaningful icons that convey information
 - Uses `aria-hidden="true"` for decorative icons that should be ignored by screen readers
-- When `decorative` is true, the `role` attribute is omitted entirely
+- Decorative icons ignore forwarded names, roles and `aria-hidden={false}`. Turning off `decorative` restores the supplied image semantics.
 - Supports rest props spread for consumer customization
 - Consumer provides icon content via the `children` snippet
 

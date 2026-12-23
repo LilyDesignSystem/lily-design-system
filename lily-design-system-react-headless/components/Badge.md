@@ -1,18 +1,10 @@
 # Badge
 
-A badge is a small inline component for displaying dynamic status information, counts, or short labels in a compact, prominent format. Badges are commonly used to show unread message counts, notification indicators, or activity statuses attached to icons, buttons, or list items.
-
-The component renders as a `<span>` with `role="status"`, creating an ARIA live region that announces content changes to screen readers. The `data-type` attribute exposes the semantic variant for consumer CSS styling, and an optional `aria-label` provides expanded context when the visible badge text alone is insufficient (e.g., "3" displayed visually but "3 unread messages" announced to screen readers).
-
-## Implementation Notes
-
-- Renders as `<span role="status">` for screen reader announcements of dynamic content
-- `data-type` attribute exposes variant for consumer CSS styling
-- `aria-label` provides expanded context when badge text alone is insufficient
-- Five semantic variants: default, info, success, warning, error
-- Content is provided through the `children` ReactNode
+A static badge uses plain text. A nonblank label gives a static count `role="img"` and an accessible name, such as “3 unread messages”. Set `live` to announce changes through `role="status"`. A blank label leaves the visible text available.
 
 ## Props
+
+- `live` (boolean, default `false`) enables polite announcements.
 
 - `type`: "default" | "info" | "success" | "warning" | "error" (default: "default") -- badge variant for semantic meaning
 - `label`: string (optional) -- accessible label for screen readers
@@ -33,5 +25,5 @@ The component renders as a `<span>` with `role="status"`, creating an ARIA live 
 
 ## ARIA
 
-- `role="status"` -- creates an ARIA live region for dynamic content announcements
+- `role="status"` applies only when `live` is true.
 - `aria-label` -- optional expanded context for screen readers beyond the visible text

@@ -13,7 +13,7 @@ See [components/chat-message/index.md](../../../../../components/chat-message/in
   import ChatMessage from "./ChatMessage.svelte";
 </script>
 
-<ChatMessage />
+<ChatMessage label="Message from Jo"><p>Can we meet at the library?</p></ChatMessage>
 ```
 
 ## Files

@@ -46,6 +46,7 @@
 //   - WAI-ARIA Navigation role: https://www.w3.org/TR/wai-aria-1.2/#navigation
 //   - HTML nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { warnMissingName } from "./dev-warning";
 
@@ -63,8 +64,8 @@ export default function TreeNav({ className = "", label, children, ...restProps 
     return (
         <nav
             className={`tree-nav ${className}`}
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </nav>

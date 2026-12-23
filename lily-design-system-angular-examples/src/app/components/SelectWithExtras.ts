@@ -17,6 +17,7 @@ import { provideFormValue } from "./form-value";
         <ng-content select="[before]" />
         <select
             [attr.aria-label]="label() || ariaLabel() || null"
+            [attr.name]="name()" [attr.form]="form()"
             [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
             [required]="required()"
             [disabled]="disabled()"
@@ -38,6 +39,8 @@ export class SelectWithExtras implements OnInit {
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
+    readonly name = input<string | undefined>();
+    readonly form = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
     readonly value = model<string>("");
@@ -46,7 +49,7 @@ export class SelectWithExtras implements OnInit {
     readonly className = input<string>("");
 
     constructor() {
-        restoreOnFormReset(this.value);
+        restoreOnFormReset(this.value, 0, this.form);
     }
 
     ngOnInit(): void {

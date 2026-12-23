@@ -45,14 +45,18 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Internal clamp() ensures value stays within min/max bounds
+//   - The displayed value stays within the current bounds
 //   - No native dial element exists; uses div with role="slider"
 //
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
-import React, { useState } from "react";
+import { rangeLimits } from "./range-value";
+import { resolveLabel } from "./resolve-label";
+import React from "react";
+import { useFollowedProp } from "./followed-prop";
+import { dialKey, dialValue } from "./dial-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface DialProps {
@@ -69,6 +73,9 @@ export interface DialProps {
     label: string;
     /** Whether the dial is disabled. */
     disabled?: boolean;
+    tabIndex?: number;
+    "aria-disabled"?: React.AriaAttributes["aria-disabled"];
+    onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
     /** Callback when value changes. */
     onChange?: (value: number) => void;
     [key: string]: unknown;
@@ -77,74 +84,43 @@ export interface DialProps {
 export default function Dial({
     className = "",
     value: valueProp = 0,
-    min = 0,
-    max = 100,
+    min: minimum = 0,
+    max: maximum = 100,
     step = 1,
     label,
     disabled = false,
     onChange,
+    onKeyDown,
     ...restProps
 }: DialProps) {
+    const { min, max } = rangeLimits(minimum, maximum);
     warnMissingName("Dial", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [value, setValue] = useState(valueProp);
+    const [current, setValue] = useFollowedProp(valueProp, valueProp);
+    const value = dialValue(current, min, max);
 
-    function clamp(v: number) {
-        return Math.min(max, Math.max(min, v));
-    }
-
-    function handleKeyDown(event: React.KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (disabled) return;
-        const multiplier = event.shiftKey ? 10 : 1;
-        let newValue = value;
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                newValue = clamp(value + step * multiplier);
-                setValue(newValue);
-                onChange?.(newValue);
-                event.preventDefault();
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                newValue = clamp(value - step * multiplier);
-                setValue(newValue);
-                onChange?.(newValue);
-                event.preventDefault();
-                break;
-            case "Home":
-                setValue(min);
-                onChange?.(min);
-                event.preventDefault();
-                break;
-            case "End":
-                setValue(max);
-                onChange?.(max);
-                event.preventDefault();
-                break;
-        }
+    const unavailable =
+        disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        onKeyDown?.(event);
+        if (unavailable || event.defaultPrevented || event.nativeEvent.keyCode === 229) return;
+        const next = dialKey(event.nativeEvent, event.currentTarget, value, min, max, step);
+        if (next === undefined) return;
+        setValue(next);
+        onChange?.(next);
     }
 
     return (
         <div
             className={`dial ${className}`}
             role="slider"
-            tabIndex={disabled ? -1 : 0}
-            aria-label={label}
             aria-valuenow={value}
             aria-valuemin={min}
             aria-valuemax={max}
-            aria-disabled={disabled || undefined}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            tabIndex={unavailable ? -1 : (restProps.tabIndex ?? 0)}
+            aria-disabled={disabled || restProps["aria-disabled"]}
+            onKeyDown={handleKeyDown}
         ></div>
     );
 }

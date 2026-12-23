@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"sparkline\" role=\"img\" aria-label=\"Trend: increasing\">▁▂▃▅▇</span>";
   const svelteSource: string = "// In your Svelte component:\nimport Sparkline from \"lily-design-system-svelte-headless/components/Sparkline/Sparkline.svelte\";\n\n<Sparkline>\n  <!-- content -->\n</Sparkline>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import Sparkline from \"./Sparkline.svelte\";\n<\/script>\n\n<Sparkline label=\"Revenue trend over past 7 days\">\n  <svg viewBox=\"0 0 100 20\"\n    ><polyline\n      points=\"0,20 20,10 40,15 60,5 80,12 100,2\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n    /></svg\n  >\n</Sparkline>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Sparkline from \"./Sparkline.svelte\";\n  let includeFriday = $state(true);\n<\/script>\n\n<label\n  ><input\n    type=\"checkbox\"\n    bind:checked={includeFriday}\n  /> Include Friday</label\n>\n<Sparkline\n  label=\"Visits rose from 12 to 20\"\n  pointCount={includeFriday ? 2 : 1}\n  minimumPoints={2}\n  insufficientLabel=\"Two readings are needed to show a trend.\"\n>\n  <svg\n    width=\"80\"\n    height=\"20\"\n    viewBox=\"0 0 80 20\"\n    aria-hidden=\"true\"\n    ><path\n      d=\"M2 16L78 4\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n    /></svg\n  >\n</Sparkline>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

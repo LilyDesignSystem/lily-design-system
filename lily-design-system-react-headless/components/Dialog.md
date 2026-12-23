@@ -8,9 +8,9 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 
 - Renders a native `<dialog>` element conditionally when `open` is true
 - Supports controlled component usage for the `open` prop
-- The `open` HTML attribute is set directly on the dialog element (not using `.showModal()`)
+- Modal dialogs use `showModal()`. Non-modal dialogs use the `open` attribute. Where `showModal()` is unavailable, the fallback makes background elements inert, including siblings along the path through shadow hosts.
 - `tabindex="-1"` is set on the dialog to ensure it can receive focus and keyboard events
-- Escape key handler sets `open` to false and prevents default browser behavior
+- Escape dismisses the innermost dismissible dialog unless a popup or text composition is using that key. Set `dismissible={false}` to require an explicit action.
 - A changed `open` prop is applied in the same render and the dialog is shown before paint (`useLayoutEffect`), so a key press straight after opening, such as Escape, is the dialog's, never the page's behind it (tasks.md P96-T53)
 - The `modal` prop controls whether `aria-modal` is set (defaults to true)
 - When `modal` is false, `aria-modal` is omitted entirely (set to `undefined`)
@@ -75,7 +75,11 @@ export function ConfirmAction({ onConfirm }: { onConfirm: () => void }) {
 
 ## Keyboard Interactions
 
-- Escape: closes the dialog by setting `open` to false
+The browser moves focus inside the modal. Use `initialFocus` to choose a control or a heading with `tabIndex={-1}`. If the target is unavailable, the fallback skips disabled controls, hidden content and closed details. Closing returns focus to the opener or the supplied `returnFocus` target. When replacing a list row, keep its button ID stable so the dialog can find the new button in the same document or shadow root.
+
+The dialog calls your `onKeyDown` and `onCancel` handlers before dismissing. Call `event.preventDefault()` in either handler to keep it open. An `onClose` listener can observe a native close without preventing the `onChange(false)` notification.
+
+A nested dialog handles its own cancel and close events. A popup inside a dialog takes the first Escape. A further Escape dismisses the dialog if `dismissible` is enabled.
 
 ## ARIA
 

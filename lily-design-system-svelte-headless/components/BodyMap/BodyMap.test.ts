@@ -89,4 +89,50 @@ describe("BodyMap", () => {
         for (const box of screen.getAllByRole("checkbox"))
             expect((box as HTMLInputElement).checked).toBe(false);
     });
+
+    test("new and renamed regions reflect an unchanged selection", async () => {
+        const { container } = render(Subject, {
+            props: { label: "Pain", regions, selected: ["head"], children: drawing },
+        });
+        const shape = container.querySelector("circle")!.cloneNode() as Element;
+        shape.removeAttribute("data-selected");
+        container.querySelector("svg")!.append(shape);
+        await Promise.resolve();
+        expect(shape.hasAttribute("data-selected")).toBe(true);
+        shape.setAttribute("data-region", "left-arm");
+        await Promise.resolve();
+        expect(shape.hasAttribute("data-selected")).toBe(false);
+    });
+    test("a disabled fieldset blocks clicks on the drawing", async () => {
+        const { container } = render(Subject, {
+            props: { label: "Pain", regions, disabled: true, children: drawing },
+        });
+        await userEvent.click(container.querySelector("circle")!);
+        expect(container.querySelector("input")!.checked).toBe(false);
+    });
+    test("external form reset restores both region marks and submitted values", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "regions-owner";
+        try {
+            const { container } = render(Subject, {
+                props: {
+                    label: "Pain",
+                    regions,
+                    name: "pain",
+                    form: form.id,
+                    selected: ["head"],
+                    children: drawing,
+                },
+            });
+            await userEvent.click(container.querySelector("rect")!);
+            expect(new FormData(form).getAll("pain")).toEqual(["head", "left-arm"]);
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(new FormData(form).getAll("pain")).toEqual(["head"]);
+            expect(container.querySelector("rect")!.hasAttribute("data-selected")).toBe(false);
+            expect(container.querySelector("circle")!.hasAttribute("data-selected")).toBe(true);
+        } finally {
+            form.remove();
+        }
+    });
 });

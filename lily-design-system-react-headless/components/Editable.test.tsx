@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -150,4 +150,68 @@ describe("Editable", () => {
         );
         expect(screen.getByTestId("ed").tagName).toBe("DIV");
     });
+});
+
+test("a form reset discards only the draft and a cancelled reset preserves it", async () => {
+    render(
+        <form>
+            <Subject
+                label="Title"
+                value="Budget"
+            />
+        </form>,
+    );
+    fireEvent.click(screen.getByRole("button"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Forecast" } });
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    fireEvent.click(screen.getByRole("button"));
+    const field = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "Draft" } });
+    const reset = () =>
+        act(async () => {
+            field.form!.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+    field.form!.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    await reset();
+    expect(field.value).toBe("Draft");
+    await reset();
+    expect(field.value).toBe("Forecast");
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(screen.getByRole("button").textContent).toBe("Forecast");
+});
+
+test("an enclosing disabled fieldset prevents confirmation or cancellation", () => {
+    const { container } = render(
+        <fieldset>
+            <Subject
+                label="Title"
+                value="Budget"
+                editing
+            />
+        </fieldset>,
+    );
+    const field = screen.getByRole("textbox");
+    const group = container.querySelector("fieldset")!;
+    group.disabled = true;
+    for (const key of ["Enter", "Escape"]) {
+        fireEvent.keyDown(field, { key });
+        expect(screen.queryByRole("textbox")).toBe(field);
+    }
+    group.disabled = false;
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(screen.queryByRole("textbox")).toBeNull();
+});
+
+test("a cancelled button click does not enter edit mode", () => {
+    render(
+        <div onClickCapture={(event) => event.preventDefault()}>
+            <Subject
+                label="Title"
+                value="Budget"
+            />
+        </div>,
+    );
+    fireEvent.click(screen.getByRole("button"));
+    expect(screen.queryByRole("textbox")).toBeNull();
 });

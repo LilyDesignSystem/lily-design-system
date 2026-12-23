@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<a class=\"quick-exit-link\" href=\"https://www.example.org/\" rel=\"nofollow noreferrer\">Exit this page</a>";
   const svelteSource: string = "// In your Svelte component:\nimport QuickExitLink from \"lily-design-system-svelte-headless/components/QuickExitLink/QuickExitLink.svelte\";\n\n<QuickExitLink>\n  <!-- content -->\n</QuickExitLink>\n";
-  const usageCode: string = "<QuickExitLink\n  href=\"https://www.example.org/weather\"\n  onExit={clearDraft}\n>\n  Exit this page\n</QuickExitLink>\n<p>To leave quickly, press Shift three times.</p>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import QuickExitLink from \"./QuickExitLink.svelte\";\n  let draft = $state(\"\");\n  function clearDraft() {\n    draft = \"\";\n  }\n<\/script>\n\n<QuickExitLink\n  href=\"https://www.example.org/weather\"\n  onExit={clearDraft}\n>\n  Exit this page\n</QuickExitLink>\n<p>To leave quickly, press Shift three times.</p>\n\n<label>Draft<textarea bind:value={draft}></textarea></label>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

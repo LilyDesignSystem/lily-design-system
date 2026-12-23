@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<tbody class=\"table-body\"><tr class=\"table-row\"><td class=\"table-td\">Data</td></tr></tbody>";
   const svelteSource: string = "// In your Svelte component:\nimport TableBody from \"lily-design-system-svelte-headless/components/TableBody/TableBody.svelte\";\n\n<TableBody>\n  <!-- TableBody content -->\n</TableBody>\n";
-  const usageCode: string = "<table label=\"Users\">\n  <TableBody>\n    <TableRow>\n      <TableTD>Alice</TableTD>\n      <TableTD>alice@example.com</TableTD>\n    </TableRow>\n  </TableBody>\n</table>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Table from \"../Table/Table.svelte\";\n  import TableBody from \"./TableBody.svelte\";\n  import TableRow from \"../TableRow/TableRow.svelte\";\n  import TableTD from \"../TableTD/TableTD.svelte\";\n<\/script>\n\n<Table label=\"Reservation fees\"\n  ><TableBody><TableRow><TableTD>Printing</TableTD><TableTD>£3</TableTD></TableRow></TableBody\n  ></Table\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

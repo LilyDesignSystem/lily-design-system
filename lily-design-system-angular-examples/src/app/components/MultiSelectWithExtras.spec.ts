@@ -9,7 +9,7 @@ import { Option } from "./Option";
     standalone: true,
     imports: [MultiSelectWithExtras, Option],
     template: `<lily-multi-select-with-extras
-    label="Pick"
+    label="Pick" name="day" form="schedule"
     className="extra"
     [size]="size()"
     [required]="required()"
@@ -45,6 +45,12 @@ function make(
 }
 
 describe("MultiSelectWithExtras", () => {
+    test("the native select receives the submission name and external form", () => {
+        const field = make().select;
+        expect(field.name).toBe("day");
+        expect(field.getAttribute("form")).toBe("schedule");
+    });
+
     test("wrapper div carries the base class; select is multiple", () => {
         const { root, select } = make();
         expect(root.tagName).toBe("DIV");

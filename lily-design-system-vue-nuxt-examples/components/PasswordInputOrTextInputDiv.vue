@@ -52,7 +52,7 @@
 //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { ref, useAttrs } from "vue";
+import { ref, useAttrs, watch } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -86,9 +86,16 @@ warnMissingName(
 
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
-useFormReset(modelValue, field);
-
 const visible = ref(false);
+useFormReset(modelValue, field, () => {
+    visible.value = false;
+});
+watch(
+    () => props.showToggle && !props.disabled,
+    (canReveal) => {
+        if (!canReveal) visible.value = false;
+    },
+);
 </script>
 
 <template>
@@ -111,6 +118,7 @@ const visible = ref(false);
             type="button"
             :aria-label="toggleLabel"
             :aria-pressed="visible"
+            :disabled="disabled"
             @click="visible = !visible"
         >
             {{ toggleLabel }}

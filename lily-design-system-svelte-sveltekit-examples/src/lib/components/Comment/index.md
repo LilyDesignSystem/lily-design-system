@@ -13,7 +13,7 @@ See [components/comment/index.md](../../../../../components/comment/index.md) fo
   import Comment from "./Comment.svelte";
 </script>
 
-<Comment />
+<Comment label="Comment from Jo"><p>Could we add an example here?</p></Comment>
 ```
 
 ## Files

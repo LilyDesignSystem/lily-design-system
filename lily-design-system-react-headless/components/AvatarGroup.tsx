@@ -18,6 +18,7 @@
 // References:
 //   - HTML div element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface AvatarGroupProps {
@@ -42,11 +43,13 @@ export default function AvatarGroup({
         <div
             className={`avatar-group ${className}`}
             role="group"
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
-            {overflowLabel ? <span className="avatar-group-overflow">{overflowLabel}</span> : null}
+            {overflowLabel?.trim() ? (
+                <span className="avatar-group-overflow">{overflowLabel}</span>
+            ) : null}
         </div>
     );
 }

@@ -10,13 +10,13 @@ afterEach(() => document.body.replaceChildren());
 const items =
     '<div role="menuitem" tabindex="-1">Print</div><div role="menuitem" tabindex="-1">Export</div>';
 
-function setup(slug) {
+function setup(slug, scope = document.body) {
     const id = `${slug}-1`;
-    document.body.innerHTML =
+    scope.innerHTML =
         `<button type="button" commandfor="${id}" popovertarget="${id}">Actions</button>` +
         render(slug, { label: "Actions", id, html: items }).html;
-    const cleanups = autoInit();
-    const root = document.getElementById(id);
+    const cleanups = autoInit(scope);
+    const root = scope.querySelector("#" + id);
     // jsdom has no Popover API and will not focus inside a [popover] it takes as closed; the menu was wired as a
     // popover above, so drop the attribute to let the item take focus.
     root.removeAttribute("popover");
@@ -27,11 +27,86 @@ function setup(slug) {
     const spies = { Print: vi.fn(), Export: vi.fn() };
     item("Print").addEventListener("click", spies.Print);
     item("Export").addEventListener("click", spies.Export);
-    return { root, item, spies, hide, cleanups, trigger: document.querySelector("button") };
+    return { root, item, spies, hide, cleanups, trigger: scope.querySelector("button") };
 }
+
+test("a dropdown opens from its own trigger and restores focus within the same shadow root", () => {
+    document.body.innerHTML = '<button commandfor="dropdown-menu-1">Other</button>';
+    const shadow = document.body
+        .appendChild(document.createElement("div"))
+        .attachShadow({ mode: "open" });
+    const { root, trigger, item, hide } = setup("dropdown-menu", shadow);
+    root.showPopover = vi.fn();
+    const arrow = () =>
+        new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true });
+    document.querySelector("button").dispatchEvent(arrow());
+    expect(root.showPopover).not.toHaveBeenCalled();
+    trigger.dispatchEvent(arrow());
+    expect(root.showPopover).toHaveBeenCalledWith({ source: trigger });
+    root.dispatchEvent(Object.assign(new Event("toggle"), { newState: "open" }));
+    expect(shadow.activeElement).toBe(item("Export"));
+    item("Export").click();
+    expect(hide).toHaveBeenCalledTimes(1);
+    expect(shadow.activeElement).toBe(trigger);
+});
+
+test("cancelled or composing keys neither open nor dismiss a dropdown", () => {
+    const { root, trigger, item, hide } = setup("dropdown-menu");
+    root.showPopover = vi.fn();
+    root.matches = () => true;
+    for (const init of [{ isComposing: true }, { keyCode: 229 }, { altKey: true }, {}]) {
+        for (const key of ["ArrowUp", "Escape", "Tab"]) {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            const cancelled = !Object.keys(init).length;
+            if (cancelled) event.preventDefault();
+            (key === "ArrowUp" ? trigger : item("Print")).dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(cancelled);
+        }
+    }
+    expect(root.showPopover).not.toHaveBeenCalled();
+    expect(hide).not.toHaveBeenCalled();
+});
 
 for (const slug of ["dropdown-menu", "context-menu"]) {
     describe(`${slug}: choosing an item`, () => {
+        test("Escape closes only the submenu, a cancelled leaf stays open and a choice dismisses both", () => {
+            const { root, item, hide, trigger } = setup(slug);
+            const opener = item("Export");
+            opener.setAttribute("aria-controls", "formats");
+            opener.setAttribute("aria-expanded", "false");
+            root.insertAdjacentHTML(
+                "beforeend",
+                '<div role="menu" id="formats" hidden><button role="menuitem">CSV</button></div>',
+            );
+            const leaf = item("CSV");
+            const matches = root.matches.bind(root);
+            root.matches = (selector) => selector === ":popover-open" || matches(selector);
+            opener.focus();
+            opener.click();
+            leaf.focus();
+            leaf.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+            );
+            expect(hide).not.toHaveBeenCalled();
+            expect(document.activeElement).toBe(opener);
+            opener.click();
+            leaf.focus();
+            leaf.addEventListener("click", (event) => event.preventDefault(), { once: true });
+            leaf.click();
+            expect(hide).not.toHaveBeenCalled();
+            expect(opener.getAttribute("aria-expanded")).toBe("true");
+            expect(document.activeElement).toBe(leaf);
+            leaf.click();
+            expect(hide).toHaveBeenCalledTimes(1);
+            expect(opener.getAttribute("aria-expanded")).toBe("false");
+            expect(document.activeElement).toBe(trigger);
+        });
+
         for (const key of ["Enter", " "]) {
             test(`${key === " " ? "Space" : "Enter"} activates the focused item, closes the menu and returns focus`, () => {
                 const { item, spies, hide, trigger } = setup(slug);
@@ -51,6 +126,15 @@ for (const slug of ["dropdown-menu", "context-menu"]) {
             item("Print").setAttribute("aria-disabled", "true");
             item("Print").click();
             expect(hide).not.toHaveBeenCalled();
+        });
+
+        test("a cancelled selection keeps the popup open and focus on the item", () => {
+            const { item, hide } = setup(slug);
+            item("Print").focus();
+            item("Print").addEventListener("click", (event) => event.preventDefault());
+            item("Print").click();
+            expect(hide).not.toHaveBeenCalled();
+            expect(document.activeElement).toBe(item("Print"));
         });
 
         test("a disabled item's action never runs from the keyboard (tasks.md P87-T16)", () => {

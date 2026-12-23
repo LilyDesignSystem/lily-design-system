@@ -1,113 +1,46 @@
 # Combobox
 
-A combobox combines a text input with a dropdown listbox of suggestions, providing an autocomplete or type-ahead search experience. Users type into the input to filter suggestions, then select from matching options in the dropdown. This pattern is commonly used for search fields, address inputs, tag selectors, and any scenario where users choose from a large set of options.
+An editable text field with a list of suggested choices. The field keeps focus while the user highlights options. The list remains mounted so `aria-controls` always names a panel.
 
-The component manages the input value and dropdown open state as controlled props, so consumers can reactively filter options and control visibility. It supports full ARIA combobox semantics including `aria-expanded`, `aria-controls`, and `aria-autocomplete` for screen reader accessibility.
+## Field accessibility
 
-## Implementation Notes
-
-- Renders a wrapper `<div>` containing an `<input>` with `role="combobox"` and a conditionally rendered `<div>` with `role="listbox"`.
-- Generates a unique `listboxId` using random string for the `aria-controls` relationship between input and listbox.
-- The `value` prop supports controlled component usage for the input text.
-- The `open` prop supports controlled component usage for dropdown visibility.
-- The listbox is conditionally rendered to hide it from the DOM when closed.
-- `combobox-keys.ts` owns the keys, typing, blur and pointer. Pass `onOpenChange` and `onChange`: the keys ask through them.
-- The opening that typing asks for is applied with React's `onChange`, in the same render as the new text, so a controlled field keeps the keystroke that opens the list (tasks.md P96-T53).
-- Spreads `restProps` onto the outer wrapper `<div>`.
-
-## Props
-
-- `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
-- `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17).
-- `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown.
-- `value`: string (default: `""`) -- controlled current text input value.
-- `inputId`: string (optional) -- the id of the inner input, for a `<label for>` such as `Field`'s.
-- `selected`: string (default: `""`) -- the chosen option's value (`data-value`, else its text); typing clears it. `onSelectedChange` reports each change (tasks.md P96-T45).
-- `name`: string (optional) -- form field name: a hidden input sends the chosen option's value, not the words in the field; a form reset restores the first text and selection through `onChange` and `onSelectedChange`.
-- `form`: string (optional) -- the id of the form the hidden input belongs to, when the combobox sits outside it.
-- `open`: boolean (default: `false`) -- controlled dropdown visibility state.
-- `children`: ReactNode (required) -- option elements rendered inside the listbox dropdown.
-- `onSelect`: function, optional -- called with the chosen option's value.
-- `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`.
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes. The control lists `describedBy` IDs first and removes duplicate IDs. A true `invalid` prop takes precedence over `aria-invalid`.
 
 ## Usage
 
 ```tsx
 <Combobox
-  label="Search"
-  value={value}
-  onChange={setValue}
-  open={open}
-  onOpenChange={setOpen}
+  label="City"
+  name="city"
 >
   <div
     role="option"
-    tabIndex={-1}
+    aria-selected="false"
+    data-value="LIS"
   >
-    Option 1
+    Lisbon
+  </div>
+  <div
+    role="option"
+    aria-selected="false"
+    data-value="LYS"
+  >
+    Lyon
   </div>
 </Combobox>
 ```
 
-```tsx
-import { useMemo, useState } from "react";
-import Combobox from "./Combobox";
+## Managing text, selection and visibility
 
-const options = ["Apple", "Banana", "Cherry"];
+- Omit `value` for local editing or pass `value` with `onChange` to control the text. Filter the option children in response to the query.
+- Omit `open` for automatic opening and closing. To manage visibility, update `open` from `onOpenChange`.
+- Choosing an option writes its `data-value` or trimmed text and calls `onSelect`. `selected` tracks this choice. Typing clears it. `onSelectedChange` reports both changes.
+- With `name`, a hidden input submits the selected value. Free text leaves that field empty. Set `form` to associate both controls with a form by id. Reset restores the original text and selection unless cancelled.
 
-export function FruitPicker() {
-  const [value, setValue] = useState("");
-  const [open, setOpen] = useState(false);
-  const filtered = useMemo(
-    () => options.filter((o) => o.toLowerCase().includes(value.toLowerCase())),
-    [value],
-  );
+## Keyboard and accessibility
 
-  return (
-    <Combobox
-      label="Select a fruit"
-      value={value}
-      onChange={setValue}
-      open={open}
-      onOpenChange={setOpen}
-    >
-      {filtered.map((option) => (
-        <div
-          role="option"
-          tabIndex={-1}
-          onClick={() => {
-            setValue(option);
-            setOpen(false);
-          }}
-          key={option}
-        >
-          {option}
-        </div>
-      ))}
-    </Combobox>
-  );
-}
-```
+Arrow Down and Arrow Up open the list and wrap through available results. Home and End move to the ends of an open list. Enter chooses the highlighted option. Alt with Arrow Down opens without highlighting. Alt with Arrow Up, Escape and blur close the list. Escape while closed stays available to a surrounding dialog.
 
-## Keyboard Interactions
+Name the input and listbox with `label` or `labelledBy`. An external label can target the text field through `inputId`. Use `describedBy` for hint or error ids and `invalid` for an invalid field. Additional HTML attributes go on the root div.
 
-- ArrowDown, ArrowUp: open on the first or last option; while open, move and wrap
-- Home, End: jump to the first or last option while open; while closed they stay the caret's
-- Enter: choose the highlighted option; with none highlighted it is left alone, so a form still submits
-- Escape: close while open; while closed it is left alone, so an enclosing dialog still gets it
-- Alt+ArrowDown: open without moving the highlight
-- Alt+ArrowUp: close
-- A key during IME composition belongs to the IME
-
-## ARIA
-
-- `role="combobox"` -- on the `<input>`, identifies it as a combobox widget.
-- `aria-label` -- provides an accessible name for both the input and the listbox.
-- `aria-expanded` -- reflects the `open` state, telling screen readers whether the dropdown is visible.
-- `aria-controls` -- links the input to its associated listbox by ID.
-- `aria-autocomplete="list"` -- indicates the input provides autocomplete suggestions via a list.
-- `role="listbox"` -- on the dropdown container, identifies it as a list of selectable options.
-
-## References
-
-- WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+Pass `resultCount`, `resultsLabel` and `noResultsLabel` to announce matches after typing pauses. The default `statusDelay` is 500 milliseconds. Closing the list clears the status.

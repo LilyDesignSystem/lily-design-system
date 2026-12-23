@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<form class=\"inline-edit-form\" aria-label=\"Edit\"><label for=\"demo-editable\">Content</label><input id=\"demo-editable\" type=\"text\" value=\"Editable content\" /><button type=\"submit\">Save</button></form>";
   const svelteSource: string = "// In your Svelte component:\nimport InlineEditForm from \"lily-design-system-svelte-headless/components/InlineEditForm/InlineEditForm.svelte\";\n\n<InlineEditForm label=\"Form\" onSubmit={handle}>\n  <!-- form fields -->\n</InlineEditForm>\n";
-  const usageCode: string = "<InlineEditForm\n  label=\"Edit profile\"\n  bind:editing\n  onsubmit={save}\n>\n  <input\n    name=\"name\"\n    value={name}\n  />\n  <button type=\"submit\">Save</button>\n</InlineEditForm>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import InlineEditForm from \"./InlineEditForm.svelte\";\n  let editing = $state(true);\n  let result = $state(\"\");\n  let name = $state(\"Alice\");\n  function save(event: SubmitEvent & { currentTarget: HTMLFormElement }) {\n    name = String(new FormData(event.currentTarget).get(\"name\"));\n    result = name;\n  }\n<\/script>\n\n<InlineEditForm\n  label=\"Edit profile\"\n  bind:editing\n  onsubmit={save}\n>\n  <input\n    name=\"name\"\n    value={name}\n  />\n  <button type=\"submit\">Save</button>\n</InlineEditForm>\n\n<p role=\"status\">{result}</p>\n{#if !editing}<button\n    type=\"button\"\n    onclick={() => (editing = true)}>Edit</button\n  >{/if}\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

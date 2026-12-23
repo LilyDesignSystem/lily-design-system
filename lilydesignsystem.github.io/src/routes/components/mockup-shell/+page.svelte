@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"mockup-shell\" role=\"img\" aria-label=\"A terminal shell window\">$ lily --version</div>";
   const svelteSource: string = "// In your Svelte component:\nimport MockupShell from \"lily-design-system-svelte-headless/components/MockupShell/MockupShell.svelte\";\n\n<MockupShell>\n  <!-- content -->\n</MockupShell>\n";
-  const usageCode: string = "<MockupShell label=\"Terminal showing installation command\">\n  <code>npm install lily-design-system</code>\n</MockupShell>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import MockupShell from \"./MockupShell.svelte\";\n<\/script>\n\n<MockupShell label=\"Build completed successfully\"\n  ><span>Build completed successfully</span></MockupShell\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

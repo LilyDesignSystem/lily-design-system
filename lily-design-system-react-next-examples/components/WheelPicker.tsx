@@ -48,6 +48,7 @@ import {
     type WheelOrientation,
     type WheelTypeahead,
 } from "./wheel-picker";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export type { WheelOption, WheelOrientation };
@@ -116,6 +117,12 @@ export default function WheelPicker({
     const onKeyDown = (event: React.KeyboardEvent): void => {
         if (disabled) return;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229
+        )
+            return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(
             event.key,
@@ -173,26 +180,14 @@ export default function WheelPicker({
     // Form reset: a hidden input keeps its value through a reset, so put the picker back to the value it was given first,
     // through onChange (the consumer holds the value): one tick after `reset`, and not when the reset was cancelled.
     const initialValue = useRef(value);
-    const latest = useRef({ value, onChange });
-    latest.current = { value, onChange };
-    useEffect(() => {
-        const owner = form ? document.getElementById(form) : list.current?.closest("form");
-        if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                const { value: now, onChange: report } = latest.current;
-                if (!event.defaultPrevented && now !== initialValue.current)
-                    report?.(initialValue.current);
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
-    }, [form]);
+    useFormReset(
+        list,
+        () => {
+            typeahead.current = { prefix: "", at: 0 };
+            if (value !== initialValue.current) onChange?.(initialValue.current);
+        },
+        form,
+    );
 
     return (
         <div

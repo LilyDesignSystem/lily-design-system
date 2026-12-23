@@ -51,3 +51,16 @@ or use the script's `onChange`, and re-run `autoInit()` after enhanced navigatio
     Content
 </ContentsNav>
 ```
+
+## Example
+
+```razor
+<ContentsNav Label="On this page" Spy="true" SpyCurrent="location">
+    <ol><li><a href="#overview">Overview</a></li></ol>
+</ContentsNav>
+<h2 id="overview">Overview</h2>
+```
+
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.

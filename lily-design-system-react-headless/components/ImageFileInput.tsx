@@ -43,6 +43,7 @@
 //   - MDN Input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface ImageFileInputProps {
     className?: string;
@@ -65,12 +66,12 @@ export default function ImageFileInput({
     return (
         <input
             className={`image-file-input ${className}`}
-            type="file"
-            aria-label={label || undefined}
             accept={accept}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="file"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

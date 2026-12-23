@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-value-utils",
+  "type": "registry:lib",
+  "title": "progress-value.ts",
+  "description": "Shared helper module progress-value.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/progress-value.ts",
+      "content": "// JavaScript consumers can also supply a numeric attribute as a string.\n// Preserve the caller's range without exposing non-numeric ARIA values.\nexport function rangeValue(value: number | string): number | undefined {\n    if (typeof value === \"string\" && value.trim()) value = Number(value);\n    return typeof value === \"number\" && Number.isFinite(value) ? value : undefined;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/progress-value.ts"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-availability-utils",
+  "type": "registry:lib",
+  "title": "focus-availability.ts",
+  "description": "Shared helper module focus-availability.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/focus-availability.ts",
+      "content": "/** A hidden or disabled control cannot receive focus when a panel opens. */\nexport function available(element: HTMLElement): boolean {\n    if (\n        element.matches(':disabled, input[type=\"hidden\"]') ||\n        element.closest('[hidden], [inert], [aria-hidden=\"true\"]')\n    )\n        return false;\n    for (let parent = element.parentElement; parent; parent = parent.parentElement) {\n        if (\n            parent.matches(\"details:not([open])\") &&\n            !parent.querySelector(\":scope > summary\")?.contains(element)\n        ) {\n            return false;\n        }\n    }\n    if (typeof element.checkVisibility === \"function\") {\n        return element.checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions);\n    }\n    const view = element.ownerDocument.defaultView;\n    if (view?.getComputedStyle(element).visibility === \"hidden\") return false;\n    for (let node: Element | null = element; node; node = node.parentElement) {\n        if (view?.getComputedStyle(node).display === \"none\") return false;\n    }\n    return true;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/focus-availability.ts"
+    }
+  ]
+}

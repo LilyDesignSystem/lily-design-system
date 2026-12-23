@@ -49,6 +49,38 @@ describe("TreeList", () => {
         expect(item("two").hasAttribute("aria-expanded")).toBe(false);
         expect(item("one").querySelector("[role=group]").hidden).toBe(true);
     });
+    it("leaves composing keys, nested trees and text editors alone", async () => {
+        await mountTree();
+        item("one").focus();
+        await press(item("one"), "ArrowRight", { isComposing: true });
+        await press(item("one"), "ArrowDown", { keyCode: 229 });
+        expect(item("one").getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(item("one"));
+        item("one").insertAdjacentHTML(
+            "beforeend",
+            '<input><ol role="tree"><li role="treeitem" tabindex="0">Inner</li></ol>',
+        );
+        for (const target of item("one").querySelectorAll('input, :scope > [role="tree"] li')) {
+            target.focus();
+            await press(target, "End");
+            await press(target, "ArrowDown");
+            expect(document.activeElement).toBe(target);
+        }
+    });
+    it("enters the first available child and cycles supplementary initials", async () => {
+        await mountTree();
+        item("one").focus();
+        await press(item("one"), "ArrowRight");
+        item("one-a").setAttribute("aria-disabled", "true");
+        await press(item("one"), "ArrowRight");
+        expect(document.activeElement).toBe(item("one-b"));
+        name("two", "𠮷野");
+        name("three", "𠮷田");
+        await press(item("one-b"), "𠮷");
+        expect(document.activeElement).toBe(item("two"));
+        await press(item("two"), "𠮷");
+        expect(document.activeElement).toBe(item("three"));
+    });
     it("ArrowRight opens a branch then enters it; ArrowLeft closes or goes to the parent", async () => {
         await mountTree();
         item("one").focus();

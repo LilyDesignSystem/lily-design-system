@@ -39,6 +39,8 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
+import { useFormReset } from "./form-reset";
+import { resolveLabel } from "./resolve-label";
 import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 
@@ -99,9 +101,20 @@ export default function CurrencyInput({
     const [text, setText] = useState(formatAmountText(value, locale));
     const [read, setRead] = useState<number | undefined>(value);
     const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
+    const initial = useRef(value);
+    useFormReset(field, () => {
+        setText(formatAmountText(initial.current, locale));
+        setRead(initial.current);
+        setInvalid(undefined);
+    });
+    const [lastLocale, setLastLocale] = useState(locale);
     // The prop as last seen. Only a change of it is followed (an app that does not pass `value` back keeps the typed text),
     // and a change back to an earlier value, such as an undo, is one (tasks.md P65-T5).
     const [seen, setSeen] = useState<number | undefined>(value);
+    if (locale !== lastLocale) {
+        setLastLocale(locale);
+        if (!invalid && read !== undefined) setText(formatAmountText(read, locale));
+    }
     if (!Object.is(value, seen)) {
         setSeen(value);
         if (!Object.is(value, read)) {
@@ -129,7 +142,6 @@ export default function CurrencyInput({
             type="text"
             inputMode="decimal"
             className={`currency-input ${className}`}
-            aria-label={label || undefined}
             data-currency-code={currencyCode}
             data-amount-invalid={invalid}
             value={text}
@@ -139,6 +151,7 @@ export default function CurrencyInput({
             required={required}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={field}
         />
     );

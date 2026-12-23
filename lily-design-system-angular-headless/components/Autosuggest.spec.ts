@@ -130,3 +130,18 @@ describe("Autosuggest", () => {
         expect(input.getAttribute("aria-expanded")).toBe("false");
     });
 });
+
+test("IME confirmation keeps the highlighted suggestion and the typed text", () => {
+    const { input, options, press, fixture, selected } = create();
+    press("ArrowDown");
+    expect(input.getAttribute("aria-activedescendant")).toBe(options()[0].id);
+    for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+        for (const key of ["ArrowDown", "Enter", "Escape"])
+            input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
+        fixture.detectChanges();
+        expect(selected).not.toHaveBeenCalled();
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+        expect(input.getAttribute("aria-activedescendant")).toBe(options()[0].id);
+        expect(input.value).toBe("");
+    }
+});

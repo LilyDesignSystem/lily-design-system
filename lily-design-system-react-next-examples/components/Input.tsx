@@ -8,7 +8,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
-//   value — string, default "". Bindable current input value via value + onChange.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   type — string, default "text". HTML input type attribute (e.g., "text", "email", "password", "number").
 //   required — boolean, default false. Whether the input is required for form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
@@ -47,12 +47,14 @@
 //   - MDN Input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface InputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     type?: string;
     required?: boolean;
@@ -65,7 +67,7 @@ export interface InputProps {
 export default function Input({
     className = "",
     label,
-    value = "",
+    value,
     type = "text",
     required = false,
     disabled = false,
@@ -76,12 +78,12 @@ export default function Input({
         <input
             className={`input ${className}`}
             type={type}
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

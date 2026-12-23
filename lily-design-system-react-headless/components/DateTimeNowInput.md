@@ -2,6 +2,8 @@
 
 A headless component that wraps a native `<input type="date">`, `<input type="time">`, and `<button type="button">` inside a `<div>`. The "Now" button sets both inputs to the current local date and time when clicked. Useful for event logging, timestamping, incident reporting, and any scenario where users need to quickly capture the current date and time or manually enter a specific date and time.
 
+The Now button fills both fields with local time. For each field, omit the value for native editing or pass a value and update it in the corresponding change callback. Cancelling the click preserves both fields.
+
 ## Props
 
 - `className` — string, optional. CSS class name.

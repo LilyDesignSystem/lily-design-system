@@ -33,6 +33,7 @@
 // the middle is chosen; the component's own centring chooses nothing.
 
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch, nextTick, useAttrs } from "vue";
+import { useFormResetOf } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import {
     isWheelRtl,
@@ -104,6 +105,7 @@ function select(index: number): void {
 function onKeydown(event: KeyboardEvent): void {
     if (props.disabled) return;
     // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+    if (event.defaultPrevented || event.isComposing) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const move = wheelMoveKey(
         event.key,
@@ -151,14 +153,15 @@ watch(selectedIndex, () => nextTick(centre));
 // Form reset: a hidden input keeps its value through a reset, so put the picker back to the value it was given first, one
 // tick after `reset`, and not when the reset was cancelled.
 const initialValue = modelValue.value;
-let owner: HTMLElement | null | undefined;
-let resetTimer: ReturnType<typeof setTimeout> | undefined;
-function onReset(event: Event): void {
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-        if (!event.defaultPrevented) modelValue.value = initialValue;
-    }, 0);
-}
+useFormResetOf(
+    list,
+    () => {
+        typeahead = { prefix: "", at: 0 };
+        modelValue.value = initialValue;
+    },
+    () => props.form,
+);
+
 // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value.
 let stopWatch: (() => void) | undefined;
 onMounted(() => {
@@ -172,15 +175,7 @@ onMounted(() => {
             recentre: centre,
         });
 });
-onMounted(() => {
-    owner = props.form ? document.getElementById(props.form) : list.value?.closest("form");
-    owner?.addEventListener("reset", onReset);
-});
-onBeforeUnmount(() => {
-    stopWatch?.();
-    clearTimeout(resetTimer);
-    owner?.removeEventListener("reset", onReset);
-});
+onBeforeUnmount(() => stopWatch?.());
 </script>
 
 <template>

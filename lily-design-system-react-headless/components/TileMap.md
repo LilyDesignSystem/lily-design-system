@@ -11,29 +11,57 @@ A tile cartogram map: a grid of equal-sized tiles where each tile represents a g
 
 ## Keyboard
 
-Each tile must be a focusable element with a `data-tile` attribute (typically `<button data-tile>`). The component handles arrow-key navigation between them.
+Each tile must be a focusable element with a `data-tile` attribute (typically `<button data-tile>`). Navigation skips disabled, hidden and inert tiles, leaving filters and nested maps to handle their own keys. The optional `onKeyDown` handler runs first and can call `preventDefault()` to cancel a key.
 
 - `ArrowRight` / `ArrowLeft` — move focus through the tile order
-- `ArrowUp` / `ArrowDown` — move focus to the geometrically nearest tile in that direction
+- `ArrowUp` / `ArrowDown` — move focus to the nearest horizontal centre in the adjacent row
 - `Enter` / `Space` — dispatch a `tile-activate` `CustomEvent` on the focused tile (consumer listens with `addEventListener("tile-activate", ...)`)
 - `Escape` — blur the focused tile
 
 ## Usage
 
 ```tsx
-<TileMap label="US states by population">
-  {states.map((s) => (
-    <button
-      key={s.abbr}
-      data-tile
-      tabIndex={s.abbr === "CA" ? 0 : -1}
-      style={{ gridArea: s.gridArea, background: scale(s.population) }}
-      onClick={() => select(s)}
-    >
-      {s.abbr}
-    </button>
-  ))}
-</TileMap>
+import { useRef, useState, useEffect } from "react";
+import TileMap from "./TileMap";
+
+export function Libraries() {
+  const root = useRef(null as HTMLDivElement | null);
+  const [selected, setSelected] = useState("");
+  useEffect(() => {
+    const node = root.current!;
+    const choose = (event: Event) => setSelected((event.target as HTMLElement).textContent ?? "");
+    node.addEventListener("tile-activate", choose);
+    return () => node.removeEventListener("tile-activate", choose);
+  }, []);
+  return (
+    <div ref={root}>
+      <TileMap label="Libraries by region">
+        <button
+          type="button"
+          data-tile
+          onClick={(event) => setSelected(event.currentTarget.textContent ?? "")}
+        >
+          North, 12
+        </button>
+        <button
+          type="button"
+          data-tile
+          disabled
+        >
+          Central, unavailable
+        </button>
+        <button
+          type="button"
+          data-tile
+          onClick={(event) => setSelected(event.currentTarget.textContent ?? "")}
+        >
+          South, 7
+        </button>
+      </TileMap>
+      <p role="status">{selected}</p>
+    </div>
+  );
+}
 ```
 
 ## References

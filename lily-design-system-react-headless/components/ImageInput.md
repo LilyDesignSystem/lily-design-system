@@ -50,6 +50,8 @@ Image inputs are commonly used when a visual submit button is preferred over a t
 
 ## Keyboard Interactions
 
+Set `aria-disabled="true"` to keep the control focusable while blocking clicks, Enter and Space. Use `disabled` to remove it from the tab order. Other keys remain available to the caller.
+
 - Enter: activates the image button
 - Space: activates the image button
 

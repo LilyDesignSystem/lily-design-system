@@ -24,3 +24,24 @@ test("a data-step that is not a positive number is an error", () => {
         '<div class="splitter" role="separator" aria-valuenow="50" data-step="no"></div>';
     expect(() => autoInit()).toThrow(RangeError);
 });
+
+test("a held Enter collapses only once and a disabled separator stays put", () => {
+    const host = document.createElement("div");
+    host.innerHTML =
+        '<div class="splitter" role="separator" aria-valuenow="50" tabindex="0"></div>';
+    const cleanups = autoInit(host);
+    const bar = host.querySelector(".splitter");
+    const key = (key, repeat = false) =>
+        bar.dispatchEvent(new KeyboardEvent("keydown", { key, repeat, cancelable: true }));
+    try {
+        key("Enter");
+        key("Enter", true);
+        expect(bar.getAttribute("aria-valuenow")).toBe("0");
+        key("Enter");
+        bar.setAttribute("aria-disabled", "true");
+        key("ArrowRight");
+        expect(bar.getAttribute("aria-valuenow")).toBe("50");
+    } finally {
+        cleanups.forEach((cleanup) => cleanup());
+    }
+});

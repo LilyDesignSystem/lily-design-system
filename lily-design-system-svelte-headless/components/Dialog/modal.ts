@@ -9,8 +9,9 @@
 // keeps it visible and testable, and focus is moved in by script. Used as `use:modalDialog={modal}` or
 // `use:modalDialog={{ modal, initialFocus, returnFocus }}`.
 
-const FOCUSABLE =
-    'button, [href], input, select, textarea, summary, [contenteditable], [tabindex]:not([tabindex="-1"])';
+import type { SvelteHTMLElements } from "svelte/elements";
+import { FOCUSABLE, canFocus, firstFocusable } from "./focus.js";
+export { firstFocusable } from "./focus.js";
 
 /** An element to focus, or a function that finds one when it is needed. */
 export type FocusTarget = HTMLElement | null | undefined | (() => HTMLElement | null | undefined);
@@ -30,33 +31,6 @@ export interface ModalOptions {
 const resolve = (target: FocusTarget): HTMLElement | null | undefined =>
     typeof target === "function" ? target() : target;
 
-/**
- * Whether an element inside the dialog can take focus: not disabled, and not in a hidden or inert part, nor in a
- * closed <details> other than as its summary (the Roadmaps audit, 2026-12-16).
- */
-function canFocus(el: HTMLElement): boolean {
-    if ((el as HTMLButtonElement).disabled || el.closest("[hidden],[inert]")) return false;
-    const closed = el.closest("details:not([open])");
-    if (closed && el.closest("summary")?.parentElement !== closed) return false;
-    return rendered(el);
-}
-
-/**
- * Whether CSS shows it: not under `display: none`, not `visibility: hidden` (tasks.md P87-T14). `checkVisibility` where the
- * browser has it (Baseline 2024); otherwise its own and its ancestors' computed styles, as in jsdom.
- */
-function rendered(el: HTMLElement): boolean {
-    if (typeof el.checkVisibility === "function")
-        return el.checkVisibility({
-            visibilityProperty: true,
-            checkVisibilityCSS: true,
-        } as CheckVisibilityOptions);
-    if (getComputedStyle(el).visibility === "hidden") return false;
-    for (let node: Element | null = el; node; node = node.parentElement)
-        if (getComputedStyle(node).display === "none") return false;
-    return true;
-}
-
 // The modal dialogs open now, oldest first: the last is the one on top. Kept on a global, so two copies of this module
 // (two bundles, or the record editor's dialog, which has no dependency on this package) share one stack.
 const openModals = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals")] ??=
@@ -68,12 +42,15 @@ const openModals = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.ope
  * meantime (a session warning).
  */
 export function isTopModal(dialog: HTMLDialogElement): boolean {
-    const open = openModals.filter((node) => node.isConnected);
-    return open.length === 0 || open[open.length - 1] === dialog;
+    const top = openModals.findLast(
+        (node) => node.isConnected && node.ownerDocument === dialog.ownerDocument,
+    );
+    return !top || top === dialog;
 }
 
 // Each lower modal's own inert value, from before this module set it.
-const ownInert = new WeakMap<HTMLDialogElement, boolean>();
+const ownInert = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals.inert")] ??=
+    new WeakMap()) as WeakMap<HTMLDialogElement, boolean>;
 
 /**
  * Every open modal below the top one is inert; the top one, and a modal that leaves the stack, gets its own value back
@@ -83,9 +60,11 @@ const ownInert = new WeakMap<HTMLDialogElement, boolean>();
  */
 function syncInert(): void {
     const open = openModals.filter((node) => node.isConnected);
-    const top = open[open.length - 1];
+    const tops = new Map<Document, HTMLDialogElement>();
+    for (const node of open) tops.set(node.ownerDocument, node);
     for (const node of open) {
-        const below = node !== top && !(top && node.contains(top));
+        const top = tops.get(node.ownerDocument)!;
+        const below = !containsAcrossRoots(node, top);
         if (below && !ownInert.has(node)) {
             ownInert.set(node, node.hasAttribute("inert"));
             node.setAttribute("inert", "");
@@ -118,32 +97,55 @@ const UNRENDERED = new Set(["script", "style", "template", "link", "meta", "nosc
 // page around the component (tasks.md P96-T54).
 function up(el: Element): Element | null {
     const parent = el.parentNode;
-    return parent instanceof ShadowRoot ? parent.host : el.parentElement;
+    return parent?.nodeType === 11 ? ((parent as ShadowRoot).host ?? null) : el.parentElement;
 }
 
-// The children beside an element: its parent's, or its shadow root's when it sits at the top of one.
-// Every element on a path is connected and below <body>, so it always has one or the other.
-function besides(el: Element): Iterable<Element> {
-    return (el.parentNode as Element | ShadowRoot).children;
+function containsAcrossRoots(container: Element, child: Element | null): boolean {
+    for (let el = child; el; el = up(el)) if (el === container) return true;
+    return false;
 }
 
-/**
- * The elements beside the paths from `<body>` to the open modals: the page behind them. A path crosses shadow roots, so
- * the page around a component that holds the modal, and the component's other shadow content, are behind it too.
- */
+// The document reports the host when focus is in a shadow tree. Read the
+// dialog's own tree first, then descend through any open shadow roots.
+function focused(root: Document | ShadowRoot): Element | null {
+    let active = root.activeElement ?? root.ownerDocument?.activeElement ?? null;
+    while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+    return active;
+}
+
+const localFallbacks = new WeakSet<HTMLDialogElement>();
+let background: MutationObserver | undefined;
+
+/** Observe only the parents along fallback dialogs' paths. A new sibling
+ * must become inert too, including when it replaces the original opener. */
 function pageBehind(): Set<Element> {
     const outside = new Set<Element>();
-    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
-    // Every open modal's path is kept, a native one's too, so neither a lower modal nor its container is hidden: the
-    // stack's own inert (syncInert) guards a lower modal.
+    background?.disconnect();
+    background = undefined;
+    const documents = new Set<Document>();
+    for (const node of fallbackModals) {
+        if (!node.isConnected) continue;
+        documents.add(node.ownerDocument);
+        if (localFallbacks.has(node) && typeof MutationObserver !== "undefined")
+            background ??= new MutationObserver(syncPage);
+    }
+    if (!documents.size) return outside;
+
     const kept = new Set<Element>();
     for (const node of openModals) {
-        if (!node.isConnected) continue;
-        for (let el: Element | null = node; el && el !== document.body; el = up(el)) kept.add(el);
+        if (!node.isConnected || !documents.has(node.ownerDocument)) continue;
+        const body = node.ownerDocument.body;
+        for (let el: Element | null = node; el && el !== body; el = up(el)) kept.add(el);
     }
-    for (const el of kept)
-        for (const sibling of besides(el))
+    const visited = new Set<ParentNode>();
+    for (const el of kept) {
+        const parent = el.parentNode;
+        if (!parent || visited.has(parent)) continue;
+        visited.add(parent);
+        background?.observe(parent, { childList: true });
+        for (const sibling of parent.children)
             if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
+    }
     return outside;
 }
 
@@ -179,28 +181,22 @@ function forget(node: HTMLDialogElement): void {
     const at = openModals.indexOf(node);
     if (at >= 0) openModals.splice(at, 1);
     fallbackModals.delete(node);
+    localFallbacks.delete(node);
     restoreInert(node);
     sync();
-}
-
-/** The element marked autofocus, else the first that can take focus. */
-export function firstFocusable(node: Element): HTMLElement | undefined {
-    const auto = node.querySelector?.<HTMLElement>("[autofocus]");
-    if (auto && canFocus(auto)) return auto;
-    return [...(node.querySelectorAll?.<HTMLElement>(FOCUSABLE) ?? [])].find(canFocus);
 }
 
 // The element that opened the dialog. Safari does not focus a button on click, so there the active element is the body
 // when the dialog opens. Svelte opens it in a microtask that runs while the click is still being dispatched, so the
 // event is still `window.event`: its target's nearest focusable ancestor is the opener. No listener is kept for this
 // (tasks.md P87-T14).
-function openerOf(active: Element | null): HTMLElement | null {
+function openerOf(active: Element | null, document: Document): HTMLElement | null {
     if (active && active !== document.body && active !== document.documentElement)
         return active as HTMLElement;
-    const current = (globalThis as { event?: Event }).event;
+    const current = document.defaultView?.event;
     const from = current?.target;
     return (
-        (from instanceof Element && (from.closest(FOCUSABLE) as HTMLElement | null)) ||
+        ((from as Element | null)?.closest?.(FOCUSABLE) as HTMLElement | null) ||
         (active as HTMLElement | null)
     );
 }
@@ -219,7 +215,10 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     let modal = options.modal ?? true;
     // Where focus was when the dialog opened. A native close() would hand focus back there, but Svelte takes the element
     // out of the page before this action's cleanup runs, so by then the browser can no longer do it: we do.
-    const opener = typeof document === "undefined" ? null : openerOf(document.activeElement);
+    const doc = node.ownerDocument;
+    const root = node.getRootNode?.() as Document | ShadowRoot;
+    const opener = doc ? openerOf(focused(root), doc) : null;
+    const openerRoot = opener?.getRootNode() as Document | ShadowRoot | undefined;
     const openerId = opener?.id;
 
     // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row replaced) is
@@ -229,7 +228,7 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     function returnTarget(seen = new Set<Element>()): HTMLElement | null | undefined {
         const target = resolve(options.returnFocus) ?? opener;
         if (!target || target.isConnected) return target;
-        const again = target === opener && openerId ? document.getElementById(openerId) : null;
+        const again = target === opener && openerId ? openerRoot?.getElementById?.(openerId) : null;
         if (again) return again;
         const beneath = target.closest("dialog");
         if (!beneath || seen.has(beneath)) return null;
@@ -245,21 +244,25 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
             else node.setAttribute("open", "");
         }
         if (modal) {
-            forget(node);
-            openModals.push(node);
-            if (!native) fallbackModals.add(node);
+            if (openModals.includes(node)) forget(node);
+            // Nested dialogs can mount together. The inner dialog stays on top.
+            const child = openModals.findIndex((other) => containsAcrossRoots(node, other));
+            if (child < 0) openModals.push(node);
+            else openModals.splice(child, 0, node);
+            if (!native) {
+                fallbackModals.add(node);
+                localFallbacks.add(node);
+            }
             sync();
         }
+        if (modal && !isTopModal(node)) return;
         const chosen = resolve(options.initialFocus);
-        if (chosen && node.contains?.(chosen)) {
-            chosen.focus?.();
-            return;
-        }
+        if (chosen && containsAcrossRoots(node, chosen) && canFocus(chosen)) chosen.focus();
         // Without showModal the browser moves no focus: a non-modal dialog (Dialog renders it already `open`), or a
         // modal one where showModal is missing. Move it in, as React, Vue, Angular, Solid, Web Components and Blazor do,
         // so Escape and Tab work from the first key press (tasks.md P50-T30; the Roadmaps audit, 2026-12-16): the
         // element marked autofocus, else the first that can take focus, else the dialog itself.
-        if (!native && !node.contains?.(document.activeElement)) {
+        if (doc && !containsAcrossRoots(node, focused(root))) {
             (firstFocusable(node) ?? node).focus?.();
         }
     }
@@ -285,11 +288,11 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
         destroy() {
             hide();
             const target = returnTarget();
-            if (!target || target === document.body || !target.isConnected) return;
+            if (!target || target === doc.body || !target.isConnected) return;
             // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
             // above a form), closing the one beneath must leave focus where it is.
-            const active = document.activeElement;
-            if (!active || active === document.body || node.contains(active)) target.focus();
+            const active = focused(root);
+            if (!active || active === doc.body || containsAcrossRoots(node, active)) target.focus();
         },
     };
 }
@@ -309,6 +312,42 @@ export function popupTakesEscape(dialog: Element): boolean {
         }
     }
     return false;
+}
+
+/** Only the dialog receiving the key or native event can dismiss itself.
+ * A close delivered after Svelte removed the dialog belongs to the old instance. */
+export function dialogDismissHandlers(
+    attributes: () => Pick<SvelteHTMLElements["dialog"], "onkeydown" | "oncancel" | "onclose">,
+    close: () => void,
+    dismissible: () => boolean = () => true,
+    otherKey?: (event: KeyboardEvent) => void,
+) {
+    return {
+        onkeydown(event: KeyboardEvent & { currentTarget: HTMLDialogElement }) {
+            attributes().onkeydown?.(event);
+            if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+            const dialog = event.currentTarget as HTMLDialogElement;
+            const nearest = event
+                .composedPath()
+                .find((node) => (node as Element).localName === "dialog");
+            if (nearest !== dialog) return;
+            if (event.key !== "Escape") return otherKey?.(event);
+            if (popupTakesEscape(dialog)) return;
+            event.preventDefault();
+            if (dismissible()) close();
+        },
+        oncancel(event: Event & { currentTarget: HTMLDialogElement }) {
+            attributes().oncancel?.(event);
+            if (event.target !== event.currentTarget || event.defaultPrevented) return;
+            event.preventDefault();
+            if (dismissible() && !popupTakesEscape(event.currentTarget as Element)) close();
+        },
+        onclose(event: Event & { currentTarget: HTMLDialogElement }) {
+            if (event.target !== event.currentTarget || !event.currentTarget.isConnected) return;
+            close();
+            attributes().onclose?.(event);
+        },
+    };
 }
 
 /** The options of {@link backdropDismiss}. */
@@ -339,12 +378,17 @@ export function backdropDismiss(node: HTMLDialogElement, options: BackdropOption
         );
     };
     const onpointerdown = (event: PointerEvent) => {
-        pressedOutside = current.enabled && outside(event);
+        pressedOutside = current.enabled && !event.defaultPrevented && outside(event);
     };
     const onclick = (event: MouseEvent) => {
-        if (current.enabled && pressedOutside && outside(event)) current.close();
+        if (current.enabled && pressedOutside && !event.defaultPrevented && outside(event))
+            current.close();
         pressedOutside = false;
     };
+    const cancel = () => {
+        pressedOutside = false;
+    };
+    node.addEventListener("pointercancel", cancel);
     node.addEventListener("pointerdown", onpointerdown);
     node.addEventListener("click", onclick);
     return {
@@ -352,6 +396,7 @@ export function backdropDismiss(node: HTMLDialogElement, options: BackdropOption
             current = next;
         },
         destroy() {
+            node.removeEventListener("pointercancel", cancel);
             node.removeEventListener("pointerdown", onpointerdown);
             node.removeEventListener("click", onclick);
         },

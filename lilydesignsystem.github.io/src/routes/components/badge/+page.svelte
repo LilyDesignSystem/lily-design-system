@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"badge\" role=\"status\">New</span>";
   const svelteSource: string = "// In your Svelte component:\nimport Badge from \"lily-design-system-svelte-headless/components/Badge/Badge.svelte\";\n\n<Badge>\n  <!-- content -->\n</Badge>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import Badge from \"./Badge.svelte\";\n<\/script>\n\n<Badge>New</Badge>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Badge from \"./Badge.svelte\";\n  let unread = $state(3);\n<\/script>\n\n<Badge live>{unread} unread messages</Badge>\n<button\n  type=\"button\"\n  onclick={() => (unread = 0)}>Mark all as read</button\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

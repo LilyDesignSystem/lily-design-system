@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"progress-bar\" role=\"progressbar\" aria-valuenow=\"42\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Upload progress\" style=\"background:#e5e7eb;height:1rem;border-radius:0.25rem;\"><div style=\"width:42%;background:#2563eb;height:100%;border-radius:0.25rem;\"></div></div>";
   const svelteSource: string = "// In your Svelte component:\nimport ProgressBar from \"lily-design-system-svelte-headless/components/ProgressBar/ProgressBar.svelte\";\n\n<ProgressBar>\n  <!-- list children -->\n</ProgressBar>\n";
-  const usageCode: string = "<ProgressBar\n  label=\"Upload progress\"\n  value=\"{42}\"\n  max=\"{100}\"\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ProgressBar from \"./ProgressBar.svelte\";\n  let completed = $state(2);\n  const total = 5;\n<\/script>\n\n<ProgressBar\n  label=\"Files uploaded\"\n  value={completed}\n  max={total}\n  aria-valuetext={`${completed} of ${total} files`}\n/>\n<button\n  type=\"button\"\n  onclick={() => (completed += 1)}\n  disabled={completed >= total}>Finish file</button\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

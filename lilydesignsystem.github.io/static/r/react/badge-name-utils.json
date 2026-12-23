@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-name-utils",
+  "type": "registry:lib",
+  "title": "badge-name.ts",
+  "description": "Shared helper module badge-name.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/badge-name.ts",
+      "content": "/** An unnamed badge keeps its visible text. Only give a static badge an\n * image role if it has a nonblank label or label reference. */\nfunction nonBlank(text: unknown): string | undefined {\n    return typeof text === \"string\" && text.trim() ? text : undefined;\n}\nexport function badgeName(label: unknown, ariaLabel?: unknown, labelledBy?: unknown) {\n    const name = nonBlank(ariaLabel) ?? nonBlank(label);\n    const reference = nonBlank(labelledBy);\n    return { name, reference, named: Boolean(name || reference) };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/badge-name.ts"
+    }
+  ]
+}

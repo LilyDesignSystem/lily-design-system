@@ -16,6 +16,14 @@ public class MultiSelectWithExtrasTests : TestContext
         });
 
     [Fact]
+    public void Native_select_receives_the_submission_name_and_form()
+    {
+        var field = Render(p => p.Add(x => x.Name, "day").Add(x => x.Form, "schedule")).Find("select");
+        Assert.Equal("day", field.GetAttribute("name"));
+        Assert.Equal("schedule", field.GetAttribute("form"));
+    }
+
+    [Fact]
     public void Wrapper_div_carries_base_class_and_select_is_multiple()
     {
         var cut = Render();

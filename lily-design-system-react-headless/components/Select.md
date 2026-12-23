@@ -12,16 +12,29 @@ The consumer provides `<option>` elements as children, giving full control over 
 - Uses `ReactNode` for the `children` prop to render `<option>` elements
 - Spreads `restProps` onto the select element for consumer extensibility
 
+A nonblank `aria-label` overrides `label`. Omit both to use a visible HTML label. A blank override leaves the supplied label intact.
+
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- controlled string representing the currently selected value
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Use `defaultValue` to set the initial option and form reset value. Without it the browser selects the first available option. To control selection, update `value` with the string received by `onChange`.
 - `required`: boolean (default: false) -- whether the select is required for form submission
 - `disabled`: boolean (default: false) -- whether the select is disabled
 - `children`: ReactNode (required) -- `<option>` elements to render inside the select
 - `...restProps`: unknown -- additional attributes spread onto the select element
 
 ## Usage
+
+```tsx
+<Select
+  label="Language"
+  name="language"
+  defaultValue="es"
+>
+  <option value="en">English</option>
+  <option value="es">Spanish</option>
+</Select>
+```
 
 ```tsx
 <Select

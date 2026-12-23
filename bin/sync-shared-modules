@@ -43,7 +43,117 @@ for source in sorted((top / "shared").glob("*.ts")):
 
 # A shared module that a component (not a package root) imports is written to an explicit path. A ".js" target is the
 # module with its TypeScript types stripped (Node's own stripTypeScriptTypes), for packages that ship plain JavaScript.
+FRAMEWORK_COMPONENT_DIRS = (
+    "lily-design-system-react-headless/components",
+    "lily-design-system-react-next-examples/components",
+    "lily-design-system-svelte-headless/components",
+    "lily-design-system-svelte-sveltekit-examples/src/lib/components",
+    "lily-design-system-vue-headless/components",
+    "lily-design-system-vue-nuxt-examples/components",
+    "lily-design-system-angular-headless/components",
+    "lily-design-system-angular-examples/src/app/components",
+    "lily-design-system-solid-headless/components",
+)
+# ContentsNav ships a standalone ES module in each no-build catalog.
+# Keep its exports and the port-specific initialization outside the generated region.
+SPY_MODULES = (
+    "lily-design-system-nunjucks-headless/components/contents-nav/spy.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/contents-nav-spy.js",
+    "lily-design-system-html-headless/components/contents-nav-spy.js",
+)
 EXTRA_TARGETS = {
+    "horizontal-scroll.ts": [
+        *(f"{directory}/horizontal-scroll.ts" for directory in FRAMEWORK_COMPONENT_DIRS),
+        "lily-design-system-web-components-headless/lib/horizontal-scroll.ts",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/HorizontalScroller.razor.js",
+        "lily-design-system-html-headless/components/horizontal-scroller.html",
+    ],
+    "contents-nav-spy.ts": [
+        *(f"{directory}/contents-nav-spy.ts" for directory in FRAMEWORK_COMPONENT_DIRS),
+        "lily-design-system-web-components-headless/lib/contents-nav-spy.ts",
+        *SPY_MODULES,
+    ],
+    "badge-name.ts": [
+        "lily-design-system-svelte-headless/components/Badge/badge-name.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/Badge/badge-name.ts",
+        "lily-design-system-react-headless/components/badge-name.ts",
+        "lily-design-system-react-next-examples/components/badge-name.ts",
+        "lily-design-system-solid-headless/components/badge-name.ts",
+        "lily-design-system-vue-headless/components/badge-name.ts",
+        "lily-design-system-vue-nuxt-examples/components/badge-name.ts",
+        "lily-design-system-web-components-headless/lib/badge-name.ts",
+    ],
+    "composite-aria.ts": [
+        "lily-design-system-svelte-headless/components/Field/composite-aria.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/Field/composite-aria.ts",
+        "lily-design-system-react-headless/components/composite-aria.ts",
+        "lily-design-system-react-next-examples/components/composite-aria.ts",
+    ],
+    "slide-keys.ts": [
+        "lily-design-system-svelte-headless/components/SliderButton/slide-keys.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/SliderButton/slide-keys.ts",
+        "lily-design-system-react-headless/components/slide-keys.ts",
+        "lily-design-system-react-next-examples/components/slide-keys.ts",
+        "lily-design-system-angular-headless/components/slide-keys.ts",
+        "lily-design-system-angular-examples/src/app/components/slide-keys.ts",
+        "lily-design-system-solid-headless/components/slide-keys.ts",
+        "lily-design-system-vue-headless/components/slide-keys.ts",
+        "lily-design-system-vue-nuxt-examples/components/slide-keys.ts",
+        "lily-design-system-web-components-headless/lib/slide-keys.ts",
+        "lily-design-system-alpine-headless/slide-keys.js",
+        "lily-design-system-nunjucks-headless/components/slide-keys.js",
+        "lily-design-system-html-headless/components/slider-button.html",
+    ],
+    "slide-confirmation.ts": [
+        "lily-design-system-svelte-headless/components/SliderButton/slide-confirmation.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/SliderButton/slide-confirmation.ts",
+        "lily-design-system-react-headless/components/slide-confirmation.ts",
+        "lily-design-system-react-next-examples/components/slide-confirmation.ts",
+    ],
+    "timer-fieldset.ts": [
+        "lily-design-system-svelte-headless/components/TimerButton/timer-fieldset.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/TimerButton/timer-fieldset.ts",
+        "lily-design-system-react-headless/components/timer-fieldset.ts",
+        "lily-design-system-react-next-examples/components/timer-fieldset.ts",
+        "lily-design-system-vue-headless/components/timer-fieldset.ts",
+        "lily-design-system-vue-nuxt-examples/components/timer-fieldset.ts",
+        "lily-design-system-angular-headless/components/timer-fieldset.ts",
+        "lily-design-system-angular-examples/src/app/components/timer-fieldset.ts",
+        "lily-design-system-solid-headless/components/timer-fieldset.ts",
+    ],
+    "menu-popup.ts": [
+        "lily-design-system-nunjucks-headless/components/menu/menu-popup.js",
+        "lily-design-system-alpine-headless/menu-popup.js",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
+        "lily-design-system-html-headless/components/dropdown-menu.html",
+        "lily-design-system-html-headless/components/context-menu.html",
+        "lily-design-system-svelte-headless/components/Menu/menu-popup.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/Menu/menu-popup.ts",
+        "lily-design-system-react-headless/components/menu-popup.ts",
+        "lily-design-system-react-next-examples/components/menu-popup.ts",
+    ],
+    "tile-map-keys.ts": [
+        "lily-design-system-svelte-headless/components/TileMap/tile-map-keys.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/TileMap/tile-map-keys.ts",
+        "lily-design-system-react-headless/components/tile-map-keys.ts",
+        "lily-design-system-react-next-examples/components/tile-map-keys.ts",
+    ],
+    "progress-value.ts": [
+        "lily-design-system-svelte-headless/components/ProgressBar/range-value.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/ProgressBar/range-value.ts",
+        "lily-design-system-react-headless/components/progress-value.ts",
+        "lily-design-system-react-next-examples/components/progress-value.ts",
+    ],
+    "range-value.ts": [
+        "lily-design-system-svelte-headless/components/RangeInput/range-value.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/RangeInput/range-value.ts",
+        "lily-design-system-react-headless/components/range-value.ts",
+        "lily-design-system-react-next-examples/components/range-value.ts",
+    ],
+    **{
+        name: [f"{directory}/{name}" for directory in FRAMEWORK_COMPONENT_DIRS]
+        for name in ("after-form-reset.ts", "autosuggest-keys.ts", "button-countdown.ts", "date-parts.ts", "dial-keys.ts", "file-tree-keys.ts", "transfer-focus.ts")
+    },
     # A right-click's own release does not close the context menu it opened (tasks.md P75-T1).
     "context-menu-release.ts": [
         "lily-design-system-svelte-headless/components/ContextMenu/context-menu-release.ts",
@@ -60,6 +170,18 @@ EXTRA_TARGETS = {
         "lily-design-system-react-next-examples/components/context-menu-release.ts",
         "lily-design-system-vue-nuxt-examples/components/context-menu-release.ts",
         "lily-design-system-angular-examples/src/app/components/context-menu-release.ts",
+    ],
+    "tree-list-keys.ts": [
+        "lily-design-system-angular-headless/components/tree-list-keys.ts",
+        "lily-design-system-solid-headless/components/tree-list-keys.ts",
+        "lily-design-system-vue-headless/components/tree-list-keys.ts",
+        "lily-design-system-angular-examples/src/app/components/tree-list-keys.ts",
+        "lily-design-system-vue-nuxt-examples/components/tree-list-keys.ts",
+        "lily-design-system-web-components-headless/lib/tree-list-keys.ts",
+        "lily-design-system-alpine-headless/tree-list-keys.js",
+        "lily-design-system-html-headless/components/tree-list.html",
+        "lily-design-system-nunjucks-headless/components/tree-list/tree.js",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TreeList.razor.js",
     ],
     "menu-keys.ts": [
         "lily-design-system-svelte-headless/components/Menu/menu-keys.ts",
@@ -139,6 +261,14 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-data-grid/direction.spec.ts",
         "lily-design-system-angular-gantt-chart/direction.spec.ts",
         "lily-design-system-angular-kanban-board/direction.spec.ts",
+    ],
+    "option-highlight.ts": [
+        f"{directory}/option-highlight.ts"
+        for directory in (*FRAMEWORK_COMPONENT_DIRS, "lily-design-system-web-components-headless/lib")
+        if "-svelte-" not in directory
+    ] + [
+        f"lily-design-system-svelte-headless/components/{component}/option-highlight.ts"
+        for component in ("Combobox", "Command")
     ],
     "command-keys.ts": [
         "lily-design-system-svelte-headless/components/Command/command-keys.ts",
@@ -672,6 +802,7 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/combobox-keys.test.ts",
     ],
     "combobox-client.js": [
+        "lily-design-system-html-headless/components/combobox.html",
         "lily-design-system-nunjucks-headless/components/combobox/combobox.js",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Combobox.razor.js",
         # The HTML example's popups-in-a-modal page (tasks.md P76-T4).
@@ -771,7 +902,31 @@ EXTRA_TARGETS["tooltip-trigger.ts"] += [
 # .js targets that inline modules as marked regions rather than being whole-file copies: the HTML ListboxController
 # stays one classic-script-safe file (its wdio test injects it, bin/sync vendors it into the HTML example). A region target without its
 # markers is an error, never overwritten.
+# Build the shared ES module before distributing it and inlining it into HTML.
+for module in ("after-form-reset.ts", "button-countdown.ts", "date-parts.ts", "dial-keys.ts", "file-tree-keys.ts", "transfer-focus.ts"):
+    EXTRA_TARGETS[module].append(f"lily-design-system-web-components-headless/lib/{module}")
+EXTRA_TARGETS["transfer-focus.ts"].extend([
+    "lily-design-system-alpine-headless/transfer-focus.js",
+    "lily-design-system-nunjucks-headless/components/transfer-list/transfer-focus.js",
+    "lily-design-system-html-headless/components/transfer-list.html",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TransferList.razor.js",
+])
+for module in ("option-highlight.ts", "combobox-keys.ts", "after-form-reset.ts"):
+    EXTRA_TARGETS[module].append("shared/combobox-client.js")
+EXTRA_TARGETS["after-form-reset.ts"].extend([
+    "shared/switch-button-client.js",
+    "lily-design-system-alpine-headless/after-form-reset.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/form-reset.js",
+])
 REGION_TARGETS = {
+    "shared/switch-button-client.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/form-reset.js",
+    "lily-design-system-nunjucks-headless/components/tree-list/tree.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TreeList.razor.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TransferList.razor.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/HorizontalScroller.razor.js",
+    *SPY_MODULES,
+    "shared/combobox-client.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Field.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
     "lily-design-system-html-headless/components/listbox-controller.js",
@@ -779,6 +934,12 @@ REGION_TARGETS = {
 }
 REGION_BEGIN = "/* BEGIN shared/%s (generated by bin/sync-shared-modules; do not edit) */"
 REGION_END = "/* END shared/%s */"
+
+
+def script_body(text):
+    text = re.sub(r"^import\b[^;]*;\n?", "", text, flags=re.M)
+    text = re.sub(r"^export \{[^;]*;\n?", "", text, flags=re.M)
+    return re.sub(r"^export ", "", text, flags=re.M)
 
 
 def stripped(source):
@@ -792,6 +953,10 @@ def stripped(source):
         blank = not line
         lines.append(line)
     out = "\n".join(lines).strip() + "\n"
+    # Command ships as a single file in the catalogs without a bundler.
+    if source.name == "command-keys.ts":
+        helper = script_body(stripped(source.with_name("option-highlight.ts")))
+        out = helper + "\n" + re.sub(r"^import\b[^;]*;\n?", "", out, flags=re.M)
     return f"// Generated from shared/{source.name} by bin/sync-shared-modules; edit the shared module, never this copy.\n{out}"
 
 
@@ -804,8 +969,8 @@ def region(text, name, source):
         sys.exit(f"bin/sync-shared-modules: {source.name}'s region markers are missing from a target")
     i, j = text.index(begin) + len(begin), text.index(end)
     body = "\n".join(l for l in stripped(source).splitlines()[1:])
-    body = re.sub(r"^import\b[^;]*;\n?", "", body, flags=re.M)  # the imported module has its own region
-    body = re.sub(r"^export ", "", body, flags=re.M)  # a classic <script> has no modules
+    if source.name != "contents-nav-spy.ts":
+        body = script_body(body)
     return text[:i] + "\n" + body.rstrip() + "\n" + text[j:]
 
 

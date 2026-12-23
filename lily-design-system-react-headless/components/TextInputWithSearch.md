@@ -5,10 +5,10 @@ A headless component that wraps a native `<input type="text">` and `<button type
 ## Props
 
 - `className` — string, optional. CSS class name.
-- `label` — string, required. Accessible name for the search region via aria-label.
+- `label` — names the search region. Use `aria-labelledby` instead if a visible heading names it.
 - `inputLabel` — string, required. No default: the words are yours. Accessible name for the text input.
 - `searchLabel` — string, required. No default: the words are yours. Accessible label and text for the search button.
-- `value` — string, default "". Current text input value.
+- `value` — optional controlled query. Pair with `onChange` or omit both to let the browser handle editing.
 - `placeholder` — string, optional. Placeholder text for the input.
 - `onChange` — (value: string) => void, optional. Callback when input value changes.
 - `onSearch` — (value: string) => void, optional. Callback when search is triggered.
@@ -28,6 +28,8 @@ A headless component that wraps a native `<input type="text">` and `<button type
 ```
 
 ## Keyboard
+
+Enter leaves text composition alone while an input method is confirming a candidate. Both the search button and Enter use the text currently shown. An empty required field uses native validation before any search runs.
 
 - Tab: Moves focus between input and search button
 - Enter in input: Triggers search

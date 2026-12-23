@@ -49,7 +49,7 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
-import { treeItemKey } from "./menu-keys";
+import { treeListKey } from "./tree-list-keys";
 
 export interface TreeListProps {
     class?: string;
@@ -66,40 +66,8 @@ export default function TreeList(props: TreeListProps) {
     const treeRef: { current: HTMLOListElement | null } = { current: null };
 
     function handleKeyDown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!treeRef.current) return;
-        const items = Array.from(
-            treeRef.current.querySelectorAll<HTMLElement>("[role='treeitem']"),
-        ).filter((el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"));
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
-        switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-            default:
-                treeItemKey(event, items);
-        }
+        (restProps.onKeyDown as ((event: KeyboardEvent) => void) | undefined)?.(event);
+        if (treeRef.current) treeListKey(event, treeRef.current);
     }
 
     return (
@@ -108,8 +76,8 @@ export default function TreeList(props: TreeListProps) {
             role="tree"
             aria-label={p.label}
             ref={(el) => (treeRef.current = el)}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            onKeyDown={handleKeyDown}
         >
             {p.children}
         </ol>

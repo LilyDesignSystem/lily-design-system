@@ -25,7 +25,7 @@
 //   <SwitchButton label="Dark mode" checked={darkMode} onChange={setDarkMode} disabled={locked} />
 //
 // Keyboard:
-//   - Space: toggles the switch between on and off states (custom handler with preventDefault)
+//   - Space: toggles the switch between on and off states (native button behavior)
 //   - Enter: activates the button (native button behavior)
 //
 // Accessibility:
@@ -46,7 +46,8 @@
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
+import { useFormReset } from "./form-reset";
 import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
@@ -58,6 +59,8 @@ export interface SwitchButtonProps {
     checked?: boolean;
     /** Whether disabled. */
     disabled?: boolean;
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+    onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>;
     /** Callback when checked changes. */
     onChange?: (value: boolean) => void;
     /** Form field name: with it, the form sends name=value while the switch is on (tasks.md P96-T45). */
@@ -75,6 +78,8 @@ export default function SwitchButton({
     checked: checkedProp = false,
     disabled = false,
     onChange,
+    onClick,
+    onKeyDown,
     name,
     value = "on",
     form,
@@ -86,53 +91,44 @@ export default function SwitchButton({
     // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled.
     const field = useRef<HTMLInputElement>(null);
     const initial = useRef(checkedProp);
-    const latestOnChange = useRef(onChange);
-    latestOnChange.current = onChange;
-    useEffect(() => {
-        const owner = field.current?.form;
-        if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
-                setChecked(initial.current);
-                latestOnChange.current?.(initial.current);
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
-    }, [name, form]);
+    const takeReset = useFormReset(field, () => {
+        setChecked(initial.current);
+        onChange?.(initial.current);
+    });
 
-    function toggle() {
-        if (!disabled) {
-            const next = !checked;
-            setChecked(next);
-            onChange?.(next);
-        }
-    }
-
-    function handleKeydown(event: React.KeyboardEvent) {
-        if (event.key === " " && !disabled) {
+    const unavailable =
+        disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
+    function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+        if (unavailable || event.currentTarget.matches(":disabled")) {
             event.preventDefault();
-            toggle();
+            event.stopPropagation();
+            return;
         }
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        const next = !(takeReset() ? initial.current : checked);
+        setChecked(next);
+        onChange?.(next);
+    }
+    function handleKeydown(event: React.KeyboardEvent<HTMLButtonElement>) {
+        onKeyDown?.(event);
+        if (event.defaultPrevented || (event.key !== " " && event.key !== "Enter")) return;
+        if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+        if (event.repeat || unavailable) event.preventDefault();
+        // The native button dispatches the same cancellable click for Space and Enter.
     }
 
     return (
         <button
             className={`switch-button ${className}`}
-            type="button"
-            role="switch"
-            aria-checked={checked}
             aria-label={label}
             disabled={disabled}
             onClick={toggle}
             onKeyDown={handleKeydown}
             {...restProps}
+            type="button"
+            role="switch"
+            aria-checked={checked}
         >
             {name ? (
                 <input
@@ -141,7 +137,7 @@ export default function SwitchButton({
                     name={name}
                     value={value}
                     form={form}
-                    disabled={!checked || disabled}
+                    disabled={!checked || unavailable}
                 />
             ) : null}
         </button>

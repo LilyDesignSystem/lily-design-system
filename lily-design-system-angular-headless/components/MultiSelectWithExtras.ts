@@ -35,6 +35,7 @@ import { provideFormValue } from "./form-value";
       #select
       multiple
       [attr.aria-label]="label() || ariaLabel() || null"
+      [attr.name]="name()" [attr.form]="form()"
       [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
       [attr.size]="size() ?? null"
       [required]="required()"
@@ -55,6 +56,8 @@ export class MultiSelectWithExtras implements OnInit {
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
+    readonly name = input<string | undefined>();
+    readonly form = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
     readonly className = input<string>("");
@@ -67,7 +70,7 @@ export class MultiSelectWithExtras implements OnInit {
     private readonly select = viewChild.required<ElementRef<HTMLSelectElement>>("select");
 
     constructor() {
-        restoreOnFormReset(this.value);
+        restoreOnFormReset(this.value, 0, this.form);
         effect(() => {
             const selected = this.value();
             for (const option of Array.from(this.select().nativeElement.options)) {

@@ -4,6 +4,8 @@ PasswordInputOrTextInputDiv is a headless component that wraps a native `<input 
 
 This component is useful for login forms, registration forms, account settings, or any interface requiring secure password entry. The show/hide toggle improves usability by letting users verify their input, while the `aria-pressed` attribute on the toggle button communicates the visibility state to assistive technologies.
 
+The password is hidden again when you remove the toggle, set `disabled`, or reset the native form. Cancelling the reset leaves visibility unchanged. Keep the toggle label stable so that `aria-pressed` communicates whether the password is visible.
+
 ## Implementation Notes
 
 - Renders a wrapper `<div>` containing the password input and an optional toggle button

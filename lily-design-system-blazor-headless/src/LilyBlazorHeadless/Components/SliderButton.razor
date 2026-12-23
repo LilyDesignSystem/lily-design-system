@@ -46,16 +46,31 @@
 
     private int _position;
 
+    private bool Unavailable => Disabled ||
+        (AdditionalAttributes?.TryGetValue("aria-disabled", out var value) == true &&
+         string.Equals(value?.ToString(), "true", StringComparison.OrdinalIgnoreCase));
+
+    protected override void OnParametersSet()
+    {
+        if (Unavailable) _position = 0;
+    }
+
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (e.AltKey || e.CtrlKey || e.MetaKey) return;
-        if (Disabled) return;
+        if (e.IsComposing || e.Repeat || Unavailable) return;
+        var key = await _direction.KeyAsync(JS, _root, e.Key);
+        if (Unavailable) return;
+        var step = Step > 0 ? Math.Min(Step, 100) : 10;
         int next;
-        switch (await _direction.KeyAsync(JS, _root, e.Key))
+        switch (key)
         {
-            case "ArrowRight": next = _position + Step; break;
-            case "ArrowLeft": next = _position - Step; break;
+            case "ArrowUp":
+            case "ArrowRight": next = _position + step; break;
+            case "ArrowDown":
+            case "ArrowLeft": next = _position - step; break;
+            case "Escape":
             case "Home": next = 0; break;
             case "End":
             case "Enter":

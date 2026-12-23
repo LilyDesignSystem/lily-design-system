@@ -437,6 +437,38 @@
         }
       },
       {
+        "name": "a handled ArrowDown does nothing",
+        "press": "ArrowDown",
+        "handled": true,
+        "expect": {
+          "focusItem": 0
+        }
+      },
+      {
+        "name": "IME key code 229 leaves ArrowDown alone",
+        "press": "ArrowDown",
+        "keyCode": 229,
+        "expect": {
+          "focusItem": 0
+        }
+      },
+      {
+        "name": "composition leaves ArrowDown alone",
+        "press": "ArrowDown",
+        "isComposing": true,
+        "expect": {
+          "focusItem": 0
+        }
+      },
+      {
+        "name": "Alt+ArrowDown stays with the browser",
+        "press": "ArrowDown",
+        "altKey": true,
+        "expect": {
+          "focusItem": 0
+        }
+      },
+      {
         "name": "ArrowDown moves to the next item",
         "press": "ArrowDown",
         "expect": {
@@ -882,6 +914,42 @@
         }
       },
       {
+        "name": "a handled ArrowRight does nothing",
+        "press": "ArrowRight",
+        "handled": true,
+        "expect": {
+          "expanded": false,
+          "focus": "item"
+        }
+      },
+      {
+        "name": "IME key code 229 leaves ArrowRight alone",
+        "press": "ArrowRight",
+        "keyCode": 229,
+        "expect": {
+          "expanded": false,
+          "focus": "item"
+        }
+      },
+      {
+        "name": "composition leaves ArrowRight alone",
+        "press": "ArrowRight",
+        "isComposing": true,
+        "expect": {
+          "expanded": false,
+          "focus": "item"
+        }
+      },
+      {
+        "name": "Alt+ArrowRight stays with the browser",
+        "press": "ArrowRight",
+        "altKey": true,
+        "expect": {
+          "expanded": false,
+          "focus": "item"
+        }
+      },
+      {
         "name": "ArrowRight expands it",
         "press": "ArrowRight",
         "expect": {
@@ -1074,8 +1142,26 @@
         }
       },
       {
+        "name": "an arrow used for input method composition leaves the submenu closed",
+        "press": "ArrowRight",
+        "keyCode": 229,
+        "expect": {
+          "focus": "Two",
+          "expanded": false
+        }
+      },
+      {
         "name": "ArrowRight opens on the first item",
         "press": "ArrowRight",
+        "expect": {
+          "focus": "Alpha",
+          "expanded": true
+        }
+      },
+      {
+        "name": "Escape handled by the focused item leaves the submenu open",
+        "press": "Escape",
+        "handled": true,
         "expect": {
           "focus": "Alpha",
           "expanded": true
@@ -1162,8 +1248,26 @@
         }
       },
       {
+        "name": "an arrow used for input method composition leaves the submenu closed",
+        "press": "ArrowDown",
+        "keyCode": 229,
+        "expect": {
+          "focus": "Two",
+          "expanded": false
+        }
+      },
+      {
         "name": "ArrowDown opens on the first item",
         "press": "ArrowDown",
+        "expect": {
+          "focus": "Alpha",
+          "expanded": true
+        }
+      },
+      {
+        "name": "Escape handled by the focused item leaves the submenu open",
+        "press": "Escape",
+        "handled": true,
         "expect": {
           "focus": "Alpha",
           "expanded": true

@@ -44,12 +44,13 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Only accepts numeric characters (0-9); non-numeric input is rejected
-//   - The length prop is captured at initialization; do not change dynamically
+//   - Pasting a numeric string fills successive boxes from the focused position.
 //
 // References:
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export interface PinInputDivProps {
@@ -72,137 +73,140 @@ export interface PinInputDivProps {
     [key: string]: unknown;
 }
 
+function slots(source: string | string[], length: number): string[] {
+    return Array.from({ length }, (_, index) => {
+        const digit = source[index] ?? "";
+        return /^[0-9]$/.test(digit) ? digit : "";
+    });
+}
+
 export default function PinInputDiv({
     className = "",
     label,
     length = 4,
     digitLabel,
-    value = "",
+    value,
     disabled = false,
     onChange,
     ...restProps
 }: PinInputDivProps) {
     warnMissingName("PinInputDiv", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    // Seeded from the initial `value`, which used to be ignored.
-    const initialDigits = useRef(
-        Array.from({ length }, (_, i) => (/^[0-9]$/.test(value[i] ?? "") ? value[i] : "")),
-    );
-    const [digits, setDigits] = useState<string[]>(() => [...initialDigits.current]);
-    const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+    const count = Number.isFinite(length) ? Math.max(0, Math.trunc(length)) : 4;
+    const initial = useRef(value ?? "");
+    const root = useRef<HTMLDivElement>(null);
+    const inputs = useRef<(HTMLInputElement | null)[]>([]);
+    const [edit, setEdit] = useState(() => ({
+        source: value,
+        digits: slots(initial.current, count),
+    }));
+    const { digits } = edit;
+    // A parent echoing onChange cannot represent empty slots in the middle.
+    // Preserve those positions, but apply an external replacement before paint.
+    if (edit.source !== value || digits.length !== count) {
+        const replace = value !== undefined && value !== edit.source && value !== digits.join("");
+        setEdit({ source: value, digits: slots(replace ? value : digits, count) });
+    }
 
-    // Form reset: the inputs are controlled, so a reset changes the DOM without
-    // telling React, and the component would keep a value the form no longer
-    // submits. Restore the initial value instead — one tick later, after the
-    // browser has reset the DOM, and not when the reset was cancelled.
-    const rootRef = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        const root = rootRef.current;
-        const form = root?.closest("form");
-        if (!root || !form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
-                setDigits([...initialDigits.current]);
-                inputRefs.current.forEach((input, i) => {
-                    if (input) input.value = initialDigits.current[i];
-                });
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    function update(next: string[]): void {
+        setEdit({ source: value, digits: next });
+        const combined = next.join("");
+        if (combined !== digits.join("")) onChange?.(combined);
+    }
 
-    // Sync combined value to parent
-    useEffect(() => {
-        const combined = digits.join("");
-        if (combined !== value) {
-            onChange?.(combined);
+    useFormReset(root, () => update(slots(initial.current, count)));
+
+    function focus(index: number): void {
+        const input = inputs.current[index];
+        input?.focus();
+        input?.select();
+    }
+
+    function enter(index: number, text: string): void {
+        if (disabled || !/^[0-9]*$/.test(text)) return;
+        const next = digits.slice();
+        const inserted = text.slice(0, count - index);
+        if (inserted) {
+            for (let i = 0; i < inserted.length; i++) next[index + i] = inserted[i];
+        } else {
+            next[index] = "";
         }
-    }, [digits]);
-
-    function handleInput(index: number, event: React.FormEvent<HTMLInputElement>): void {
-        const target = event.currentTarget;
-        const inputValue = target.value;
-
-        if (inputValue && !/^[0-9]$/.test(inputValue)) {
-            target.value = digits[index];
-            return;
-        }
-
-        const newDigits = [...digits];
-        newDigits[index] = inputValue;
-        setDigits(newDigits);
-
-        if (inputValue && index < length - 1) {
-            inputRefs.current[index + 1]?.focus();
-        }
+        update(next);
+        if (inserted) focus(Math.min(index + inserted.length, count - 1));
     }
 
     function handleKeyDown(index: number, event: React.KeyboardEvent<HTMLInputElement>): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const target = event.currentTarget;
-
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
         if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.target as Element).direction === "rtl"
+            disabled ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.currentTarget.matches(":disabled") ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
         )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+            return;
         if (event.key === "Backspace") {
-            if (!target.value && index > 0) {
-                inputRefs.current[index - 1]?.focus();
-                const newDigits = [...digits];
-                newDigits[index - 1] = "";
-                setDigits(newDigits);
-            } else {
-                const newDigits = [...digits];
-                newDigits[index] = "";
-                setDigits(newDigits);
-            }
-        } else if (key === "ArrowLeft" && index > 0) {
-            inputRefs.current[index - 1]?.focus();
-        } else if (key === "ArrowRight" && index < length - 1) {
-            inputRefs.current[index + 1]?.focus();
+            event.preventDefault();
+            const target = !digits[index] && index > 0 ? index - 1 : index;
+            enter(target, "");
+            if (target !== index) focus(target);
+            return;
+        }
+        if (event.shiftKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+        const input = event.currentTarget;
+        const rtl = input.ownerDocument.defaultView?.getComputedStyle(input).direction === "rtl";
+        const next = index + ((event.key === "ArrowLeft") === rtl ? 1 : -1);
+        if (next >= 0 && next < count) {
+            event.preventDefault();
+            focus(next);
         }
     }
 
+    const forwarded = restProps["aria-label"];
+    const groupLabel =
+        typeof forwarded === "string" && forwarded.trim() ? forwarded : label?.trim() || undefined;
     return (
         <div
-            ref={rootRef}
             className={`pin-input-div ${className}`}
+            ref={root}
             role="group"
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={groupLabel}
         >
-            {Array.from({ length }, (_, index) => (
-                <input
-                    key={index}
-                    ref={(el) => {
-                        inputRefs.current[index] = el;
-                    }}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={1}
-                    aria-labelledby={
-                        digitLabel || label
-                            ? undefined
-                            : (restProps["aria-labelledby"] as string | undefined)
-                    }
-                    aria-label={digitLabel ? digitLabel(index + 1, length) : label || undefined}
-                    value={digits[index]}
-                    disabled={disabled}
-                    onInput={(e) => handleInput(index, e)}
-                    onKeyDown={(e) => handleKeyDown(index, e)}
-                />
-            ))}
+            {digits.map((digit, index) => {
+                const name = digitLabel?.(index + 1, count)?.trim() || groupLabel;
+                return (
+                    <input
+                        key={index}
+                        ref={(input) => {
+                            inputs.current[index] = input;
+                        }}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={1}
+                        aria-labelledby={
+                            name ? undefined : (restProps["aria-labelledby"] as string | undefined)
+                        }
+                        aria-label={name}
+                        value={digit}
+                        disabled={disabled}
+                        onFocus={(event) => event.currentTarget.select()}
+                        onChange={(event) => {
+                            if (!event.currentTarget.matches(":disabled"))
+                                enter(index, event.currentTarget.value);
+                        }}
+                        onPaste={(event) => {
+                            if (event.defaultPrevented || event.currentTarget.matches(":disabled"))
+                                return;
+                            const text = event.clipboardData.getData("text/plain").trim();
+                            event.preventDefault();
+                            if (text) enter(index, text);
+                        }}
+                        onKeyDown={(event) => handleKeyDown(index, event)}
+                    />
+                );
+            })}
         </div>
     );
 }

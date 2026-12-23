@@ -23,9 +23,9 @@
 //
 // Keyboard:
 //   - Tab: moves focus to the splitter
-//   - Arrow keys: consumer should implement to adjust split position
-//   - Home: consumer should implement to set minimum position
-//   - End: consumer should implement to set maximum position
+//   - Arrow keys along the resize axis move one step, or ten with Shift
+//   - Home and End move to the bounds
+//   - Enter collapses and restores the panel
 //
 // Accessibility:
 //   - role="separator" identifies the element as a separator between regions
@@ -39,18 +39,18 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Default value attributes (50/0/100); consumer updates dynamically
-//   - Consumer implements drag handlers and keyboard event handlers
+//   - The controller updates aria-valuenow and --splitter-position together
+//   - Use onCommit to save the position after a drag or key press
 //   - No children — renders as an empty focusable div
 //
 // References:
 //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
-import { createEffect, omit, onSettled, untrack } from "solid-js";
+import { createEffect, createMemo, omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { attachSplitter, splitterPosition } from "./widget-keys";
+import { attachSplitter, splitterPosition, splitterValue } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface SplitterProps {
@@ -109,26 +109,23 @@ export default function Splitter(props: SplitterProps) {
     );
     warnMissingName("Splitter", p.label, p["aria-label"], p["aria-labelledby"]);
     const separator: { current: HTMLDivElement | null } = { current: null };
-    // The latest props, read live: a Solid component body runs once.
-    const latest = {
-        get current() {
-            return p.onChange;
-        },
-    };
-    onSettled(() =>
-        untrack(() =>
+    const position = createMemo(() => splitterValue(p.value, p.min, p.max));
+    const step = createMemo(() => p.step);
+    const unitSize = createMemo(() => p.unitSize);
+    createEffect(
+        () => [step(), unitSize()] as const,
+        ([step, unitSize]) =>
             attachSplitter(separator.current!, {
-                step: p.step,
-                unitSize: p.unitSize,
-                onChange: (next) => latest.current?.(next),
+                step,
+                unitSize,
+                onChange: (next) => p.onChange?.(next),
                 onCommit: (next) => p.onCommit?.(next),
             }),
-        ),
     );
 
     // A value set from outside moves the position too.
     createEffect(
-        () => splitterPosition(p.value, p.unitSize),
+        () => splitterPosition(position(), unitSize()),
         (position) => separator.current!.style.setProperty("--splitter-position", position),
     );
 
@@ -140,7 +137,7 @@ export default function Splitter(props: SplitterProps) {
             aria-label={p.label}
             aria-orientation={attr(p.orientation)}
             tabindex={0}
-            aria-valuenow={attr(p.value)}
+            aria-valuenow={attr(position())}
             aria-valuemin={attr(p.min)}
             aria-valuemax={attr(p.max)}
             {...restProps}

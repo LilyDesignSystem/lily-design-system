@@ -323,3 +323,53 @@ describe("FileTree in right-to-left", () => {
         expect(docs.getAttribute("aria-expanded")).toBe("false");
     });
 });
+
+test("a newly unavailable folder and its children drop out of navigation before the next key", () => {
+    const { item } = setup();
+    const first = item("src");
+    first.focus();
+    item("lib").setAttribute("aria-disabled", "true");
+    first.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+    );
+    expect(document.activeElement).toBe(item("app"));
+    expect(first.tabIndex).toBe(-1);
+    expect(item("app").tabIndex).toBe(0);
+});
+test("typeahead cycles by accessible name and resets when focus leaves", () => {
+    const { item } = setup();
+    item("app").setAttribute("aria-label", "📎 Attachments");
+    item("readme").setAttribute("aria-label", "📎 References");
+    const send = (el: HTMLElement, key: string) =>
+        el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    item("src").focus();
+    send(item("src"), "📎");
+    expect(document.activeElement).toBe(item("app"));
+    send(item("app"), "📎");
+    expect(document.activeElement).toBe(item("readme"));
+    item("readme").blur();
+    item("src").focus();
+    send(item("src"), "d");
+    expect(document.activeElement).toBe(item("docs"));
+});
+test("an embedded editor keeps arrows and an IME composition leaves the focused row alone", () => {
+    const { item } = setup();
+    const first = item("src");
+    const editor = first.appendChild(document.createElement("input"));
+    editor.focus();
+    const send = (el: HTMLElement, init: KeyboardEventInit = {}) =>
+        el.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "ArrowDown",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    expect(send(editor)).toBe(true);
+    expect(document.activeElement).toBe(editor);
+    first.focus();
+    expect(send(first, { isComposing: true })).toBe(true);
+    expect(send(first, { keyCode: 229 })).toBe(true);
+    expect(document.activeElement).toBe(first);
+});

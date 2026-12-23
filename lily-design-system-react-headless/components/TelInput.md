@@ -4,6 +4,8 @@ A telephone input component that provides a telephone number input field using t
 
 The component supports two-way data binding through a controlled `value` prop, allowing parent components to read and write the telephone number. It also supports `required` and `disabled` states for form validation and conditional interactivity.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="tel"` when other attributes are forwarded.
+
 ## Implementation Notes
 
 - Renders as a single `<input type="tel">` element
@@ -15,8 +17,8 @@ The component supports two-way data binding through a controlled `value` prop, a
 
 ## Props
 
-- `label`: string (required) -- accessible name for the input via `aria-label`
-- `value`: string (default: `""`) -- controlled telephone number value
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `required`: boolean (default: `false`) -- whether the field is required for form submission
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `...restProps`: any -- additional HTML attributes spread onto the `<input>` element

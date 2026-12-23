@@ -17,6 +17,8 @@ The summary text is always visible and acts as the toggle trigger. The content b
 - `open`: boolean (default: false) -- whether the content is expanded; controlled
 - `children`: ReactNode (required) -- the collapsible content revealed when expanded
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state. Changing `open` updates the disclosure without calling `onChange`. The `onToggle` handler receives the native disclosure event independently.
+
 ## Usage
 
 ```tsx

@@ -36,6 +36,8 @@
 //   - WAI-ARIA progressbar role: https://www.w3.org/TR/wai-aria-1.2/#progressbar
 
 import React from "react";
+import { rangeValue } from "./progress-value";
+import { resolveLabel } from "./resolve-label";
 
 export interface ProgressBarProps {
     className?: string;
@@ -58,11 +60,11 @@ export default function ProgressBar({
         <div
             className={`progress-bar ${className}`}
             role="progressbar"
-            aria-valuenow={value}
-            aria-valuemin={min}
-            aria-valuemax={max}
-            aria-label={label}
+            aria-valuenow={rangeValue(value)}
+            aria-valuemin={rangeValue(min)}
+            aria-valuemax={rangeValue(max)}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

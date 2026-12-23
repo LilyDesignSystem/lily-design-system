@@ -16,8 +16,8 @@ This component is useful for scheduling interfaces, appointment forms, event pla
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
-- `value`: string (default: `""`, controlled) -- current time value in HH:MM format, supports two-way binding
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`. Use `HH:mm` strings.
 - `required`: boolean (default: `false`) -- whether the field is required
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `...restProps`: any additional HTML attributes spread onto the input

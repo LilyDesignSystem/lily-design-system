@@ -112,6 +112,44 @@ describe("Combobox", () => {
     describe("as a form field (P96-T45)", () => {
         const option = "<div role='option' data-value='amoxicillin'>Amoxicillin</div>";
 
+        test("typing immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                container: form,
+                props: { label: "Medicine", name: "medicine" },
+                slots: { default: option },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await fireEvent.input(input, { target: { value: "fresh" } });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await nextTick();
+            expect(input.value).toBe("fresh");
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.remove();
+        });
+
+        test("choosing an option immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                container: form,
+                props: { label: "Medicine", name: "medicine" },
+                slots: { default: option },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await nextTick();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.remove();
+        });
+
         test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
             const form = document.createElement("form");
             document.body.append(form);

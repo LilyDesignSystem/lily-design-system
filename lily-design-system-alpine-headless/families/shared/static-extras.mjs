@@ -2,7 +2,7 @@
 // the HTML source lacks, notes, and tests beyond the generated ones. generate-components.mjs reads this file; it is
 // in families/shared/ so the family loader does not treat it as a behaviour family.
 //
-// slug -> { keyboard?, aria?, notes?: string[], test?: string }
+// slug -> { keyboard?, aria?, notes?: string[], storyText?: string, test?: string }
 
 // The convert family: one named group holding six parts with no role of their own.
 const convertPart = (slug) => ({
@@ -25,6 +25,16 @@ const withoutStyleAttribute = (example, ...rest) => [
 ];
 
 export default {
+    badge: {
+        aria: 'Plain text by default. Add role="status" for live updates or role="img" with a nonblank aria-label for a static count.',
+        storyText: "New",
+        test: `
+  it("keeps a static badge as plain text", async () => {
+    await mount("badge");
+    expect(el().hasAttribute("role")).toBe(false);
+    expect(el().hasAttribute("aria-label")).toBe(false);
+  });`,
+    },
     // The HTML catalog's markup; x-model on the native checkbox is the binding (tasks.md P96-T43, the Svelte
     // bind:checked of P96-T30).
     "check-list-item": {

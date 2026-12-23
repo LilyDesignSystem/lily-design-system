@@ -197,6 +197,20 @@ let callbacks = [];
     el().click(); await tick();
     expect(el().getAttribute("aria-checked")).toBe("true");
   });
+  it("a later cancellation preserves a reset and a fresh click supersedes it", async () => {
+    await mount("switch-button", '<form id="f"><button class="switch-button" x-data="lilySwitchButton(false)" x-bind="button" aria-label="Reminders"><input type="hidden" name="r" value="yes" x-bind="field"></button></form>');
+    const form = document.getElementById("f");
+    el().click(); await tick();
+    form.reset();
+    form.addEventListener("reset", event=>event.preventDefault(), {once:true});
+    form.reset();
+    await tick(); await tick();
+    expect(new FormData(form).get("r")).toBeNull();
+    form.reset();
+    el().click();
+    await tick(); await tick();
+    expect(new FormData(form).get("r")).toBe("yes");
+  });
   it("with a hidden field, the form sends its value only while on, and a reset restores the first state", async () => {
     await mount(
       "switch-button",
@@ -735,7 +749,10 @@ for (const slug of STATIC) {
             markup +
             "\n",
     );
-    out(slug, "stories.ts", story(slug, markup));
+    const example = x.storyText
+        ? markup.replace("<!-- Consumer provides text content -->", x.storyText)
+        : markup;
+    out(slug, "stories.ts", story(slug, example));
     out(
         slug,
         "test.js",
@@ -758,7 +775,7 @@ for (const slug of Object.keys(STATIC_EXTRAS)) {
 
 for (const [slug, c] of Object.entries(BEHAVIOURAL)) {
     out(slug, "html", header(slug, c.tag, c.keyboard, c.aria, c.notes) + "\n" + c.markup + "\n");
-    out(slug, "stories.ts", story(slug, c.markup));
+    out(slug, "stories.ts", story(slug, c.storyMarkup ?? c.markup));
     // `after`: test code after the component's describe, such as a describe of its own.
     out(slug, "test.js", testFile(slug, c.sel, c.test, c.extra, c.after));
 }

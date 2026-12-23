@@ -17,11 +17,11 @@
 //   ...restProps — additional HTML attributes spread onto the <input>.
 //
 // Syntax:
-//   <RangeInput label="Volume" value={value} onChange={setValue} />
+//   <RangeInput label="Volume" value={value===undefined?undefined:rangeValue(value,min,max)} onChange={setValue} />
 //
 // Examples:
 //
-//   <RangeInput label="Volume" value={value} onChange={setValue} min={0} max={100} />
+//   <RangeInput label="Volume" value={value===undefined?undefined:rangeValue(value,min,max)} onChange={setValue} min={0} max={100} />
 //
 //
 //   <RangeInput label="Price range" value={price} onChange={setPrice} min={10} max={500} step={10} />
@@ -51,6 +51,8 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
+import { rangeLimits, rangeValue } from "./range-value";
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useNameWarning } from "./name-warning";
 
@@ -60,6 +62,8 @@ export interface RangeInputProps {
     label?: string;
     /** Current value. Bindable. */
     value?: number;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: number;
     /** Minimum value. */
     min?: number;
     /** Maximum value. */
@@ -76,27 +80,30 @@ export interface RangeInputProps {
 export default function RangeInput({
     className = "",
     label,
-    value = 50,
-    min = 0,
-    max = 100,
+    value,
+    defaultValue = 50,
+    min: minimum = 0,
+    max: maximum = 100,
     step = 1,
     disabled = false,
     onChange,
     ...restProps
 }: RangeInputProps) {
+    const { min, max } = rangeLimits(minimum, maximum);
     const setField = useNameWarning<HTMLInputElement>("RangeInput", label, restProps);
     return (
         <input
             className={`range-input ${className}`}
-            type="range"
-            aria-label={label || undefined}
-            value={value}
+            value={value === undefined ? undefined : rangeValue(value, min, max)}
+            defaultValue={value === undefined ? rangeValue(defaultValue, min, max) : undefined}
             onChange={(e) => onChange?.(Number(e.target.value))}
             min={min}
             max={max}
             step={step}
             disabled={disabled}
             {...restProps}
+            type="range"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

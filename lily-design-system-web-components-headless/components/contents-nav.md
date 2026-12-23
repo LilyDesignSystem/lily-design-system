@@ -29,6 +29,10 @@ From the Storybook story, `components/contents-nav.stories.ts`.
 
 **Scrollspy (spy):** the links are the consumer's own `<a href="#id">` elements inside the nav. The active section is the last one whose top has passed the activation line; at the bottom of the scroll range the last section is active; before the first section, the first. The active link gets aria-current and data-active; its ancestor `<li>`s get data-descendant-active. A click makes its link active at once and holds it until the scroll settles. Lily never animates or moves focus. Each change fires a bubbling, composed "lily-active-change" CustomEvent<{ id: string }>; `active` holds the id.
 
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.
+
 ## References
 
 - `components/contents-nav/index.md` (canonical contract)

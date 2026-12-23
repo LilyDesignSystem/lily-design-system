@@ -69,7 +69,7 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import React, { useEffect, useId, useImperativeHandle, useRef } from "react";
+import React, { useLayoutEffect, useId, useImperativeHandle, useRef } from "react";
 import { attachFieldLink, newFieldLinkMemory, type FieldLinkMemory } from "./field-control";
 
 /** What Field hands a function child: the id the label points at, the description and error ids, and the error state. */
@@ -144,7 +144,9 @@ export default function Field({
     const memory = useRef<FieldLinkMemory>(newFieldLinkMemory());
     // The consumer's ref gets the wrapper too; spread with restProps it would replace Field's own and leave it null.
     useImperativeHandle(ref, () => root.current!, [Root]);
-    useEffect(() => {
+    // A parent may focus the control in its own layout effect. Its hint
+    // and validation state need to be in place before that happens.
+    useLayoutEffect(() => {
         if (grouped) return;
         return attachFieldLink(
             root.current!,

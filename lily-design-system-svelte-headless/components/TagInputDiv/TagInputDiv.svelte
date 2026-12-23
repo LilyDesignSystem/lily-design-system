@@ -54,7 +54,8 @@
     import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { offerTags, pasteTags, tagsIn } from "./tag-entry";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
 
     let {
         class: className = "",
@@ -70,7 +71,6 @@
         children = undefined,
         ...restProps
     }: {
-        /** Accessible label. */
         /** Names the group and its text field; optional when aria-labelledby names the group and inputAttributes (an id for a <label for>, or aria-labelledby) names the field. An empty label renders no aria-label (tasks.md P85-T24). */
         label?: string;
         /** Current input value. Bindable. */
@@ -116,6 +116,8 @@
         | "children"
     > = $props();
 
+    const initialValue = untrack(() => value);
+
     $effect(() =>
         warnMissingName(
             "TagInputDiv",
@@ -126,7 +128,15 @@
     );
 
     function onkeydown(event: KeyboardEvent) {
-        if (event.key !== "Enter" || event.isComposing) return;
+        if (
+            event.key !== "Enter" ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.defaultPrevented
+        )
+            return;
+        const field = event.currentTarget as HTMLInputElement;
+        if (field.readOnly || field.matches(":disabled")) return;
         const tags = tagsIn(value, parse);
         if (tags.length === 0) return;
         event.preventDefault();
@@ -135,6 +145,7 @@
 
     function onpaste(event: ClipboardEvent) {
         const field = event.currentTarget as HTMLInputElement;
+        if (field.matches(":disabled")) return;
         if (pasteTags(event, field, parse, onadd)) value = field.value;
     }
 </script>
@@ -148,16 +159,18 @@
 >
     {@render children?.()}
     <input
-        class="tag-input-div-field"
-        type="text"
         aria-labelledby={label ? undefined : restProps["aria-labelledby"]}
-        aria-label={label || undefined}
+        aria-label={label || restProps["aria-label"] || undefined}
         bind:value
-        {disabled}
+        defaultValue={initialValue}
+        {@attach inputReset(inputAttributes?.form, (field) => (value = field.value))}
         {placeholder}
         {name}
         {required}
         {...inputAttributes}
+        class={["tag-input-div-field", inputAttributes?.class]}
+        type="text"
+        disabled={disabled || inputAttributes?.disabled}
         {onkeydown}
         {onpaste}
     />

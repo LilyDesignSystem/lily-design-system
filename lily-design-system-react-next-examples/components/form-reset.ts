@@ -1,4 +1,4 @@
-// useFormReset — run a callback after the enclosing <form> resets.
+// useFormReset — run a callback after the control's form resets.
 //
 // React keeps a controlled field's default value in step with its value, so the
 // browser's own reset is a no-op for a field whose value lives in component
@@ -7,25 +7,20 @@
 // it started with. The callback runs one tick after `reset`, once the browser
 // has reset the DOM, and not at all when a listener cancelled the reset.
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { followReset, formOwner } from "./after-form-reset";
 
-export function useFormReset(ref: RefObject<Element | null>, onReset: () => void): void {
+export function useFormReset(
+    ref: RefObject<Element | null>,
+    onReset: () => void,
+    formId?: string,
+): () => boolean {
     const latest = useRef(onReset);
-    latest.current = onReset;
-    useEffect(() => {
-        const form = ref.current?.closest("form");
-        if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const listener = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (!event.defaultPrevented) latest.current();
-            }, 0);
-        };
-        form.addEventListener("reset", listener);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", listener);
-        };
-    }, [ref]);
+    const [follow] = useState(() => followReset(() => latest.current()));
+    useLayoutEffect(() => {
+        latest.current = onReset;
+        follow(formOwner(ref.current, formId));
+    });
+    useLayoutEffect(() => () => follow(null), [follow]);
+    return follow.takeReset;
 }

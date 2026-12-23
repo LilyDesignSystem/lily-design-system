@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<ul class=\"dont-list\"><li class=\"dont-list-item\">Don't use div for buttons</li><li class=\"dont-list-item\">Don't skip heading levels</li></ul>";
   const svelteSource: string = "// In your Svelte component:\nimport DontList from \"lily-design-system-svelte-headless/components/DontList/DontList.svelte\";\n\n<DontList>\n  <!-- list children -->\n</DontList>\n";
-  const usageCode: string = "<DontList>\n  <DontListItem>Skip alt text</DontListItem>\n  <DontListItem>Use only color for meaning</DontListItem>\n</DontList>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DontList from \"./DontList.svelte\";\n  import DontListItem from \"../DontListItem/DontListItem.svelte\";\n<\/script>\n\n<DontList label=\"Avoid\">\n  <DontListItem>Skip alt text</DontListItem>\n  <DontListItem>Use only color for meaning</DontListItem>\n</DontList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -4,6 +4,8 @@ An editable component allows inline text editing. It displays a value as plain t
 
 This headless component is a `<div class="editable">` that holds a native `<button type="button" class="editable-button">` in display mode and an `<input type="text" class="editable-input">` in edit mode. It maintains a draft value during editing so that cancellation restores the original text. Both the `value` and `editing` state support two-way binding.
 
+Press Enter to save the draft or Escape to discard it. Both actions return focus to the display button. While composing text with an input method, these keys remain available to the input method. Disabling the component also disables an open editor.
+
 ## Implementation Notes
 
 - The root is a `<div class="editable">`; display mode renders a native `<button type="button" class="editable-button">`, which is focusable and has Enter and Space of its own

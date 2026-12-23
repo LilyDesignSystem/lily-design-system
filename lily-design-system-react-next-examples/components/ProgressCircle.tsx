@@ -51,6 +51,8 @@
 //   - MDN role="progressbar": https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role
 
 import React from "react";
+import { rangeValue } from "./progress-value";
+import { resolveLabel } from "./resolve-label";
 
 export interface ProgressCircleProps {
     className?: string;
@@ -80,11 +82,11 @@ export default function ProgressCircle({
         <div
             className={`progress-circle ${className}`}
             role="progressbar"
-            aria-label={label}
-            aria-valuenow={value}
-            aria-valuemin={min}
-            aria-valuemax={max}
+            aria-valuenow={rangeValue(value)}
+            aria-valuemin={rangeValue(min)}
+            aria-valuemax={rangeValue(max)}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children && <>{children}</>}
         </div>

@@ -12,10 +12,21 @@
 //   Alpine.start();
 
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
+import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
+import { slidePosition } from "./slide-keys.js";
+import { attachTransferFocus } from "./transfer-focus.js";
 import { nestController } from "./nest-nav.js";
-import { menuKeydown, ownItems, popupMenuKeydown } from "./menu-keys.js";
+import { attachMenu, handledOrComposing, ownItems, popupMenuKeydown } from "./menu-keys.js";
+import { choseItem, currentFocus } from "./menu-popup.js";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release.js";
-import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
+import {
+    attachCropper,
+    attachGrid,
+    attachSplitter,
+    attachSplitView,
+    attachToolbar,
+    splitterValue,
+} from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { attach as attachCookieBanner } from "./cookie-banner.js";
@@ -28,25 +39,7 @@ import { attachFieldAutoResize } from "./auto-resize.js";
 import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
-// A form reset for a hidden form field the component renders (SwitchButton's and Combobox's, tasks.md P96-T45): a hidden
-// input keeps its value through a reset, so one tick after it, unless it was cancelled, put the component's state back.
-// Returns the cleanup. The form is the field's own, so a form attribute counts.
-function onOwnFormReset(field, restore) {
-    const form = field?.form;
-    if (!form) return () => {};
-    let timer;
-    const onReset = (event) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            if (!event.defaultPrevented) restore();
-        }, 0);
-    };
-    form.addEventListener("reset", onReset);
-    return () => {
-        clearTimeout(timer);
-        form.removeEventListener("reset", onReset);
-    };
-}
+import { afterFieldReset } from "./after-form-reset.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
     isWheelRtl,
@@ -102,31 +95,33 @@ const MENU_ITEMS = ["menuitem", "menuitemcheckbox", "menuitemradio"]
 function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
     let buffer = "";
     let timer;
-    const parentOf = (item) => item.parentElement?.closest('[role="treeitem"]') ?? null;
     const ownText = (item) =>
         Array.from(item.childNodes)
             .filter(
                 (n) =>
-                    n.nodeType !== 8 && !(n.nodeType === 1 && n.getAttribute("role") === "group"),
+                    n.nodeType !== 8 &&
+                    !(
+                        n.nodeType === 1 &&
+                        n.matches('[role="group"],[role="tree"],[hidden],[aria-hidden="true"]')
+                    ),
             )
             .map((n) => n.textContent || "")
             .join("")
             .trim()
-            .toLowerCase();
+            .normalize("NFC")
+            .toLocaleLowerCase();
     return {
         expanded: [...expanded],
         selected: [],
         current: "",
-        allItems() {
-            return Array.from(this.$root.querySelectorAll('[role="treeitem"]'));
+        allItems(all = true) {
+            const tree = this.$root.matches('[role="tree"]')
+                ? this.$root
+                : this.$root.querySelector('[role="tree"]');
+            return tree ? treeListItems(tree, all) : [];
         },
         visibleItems() {
-            return this.allItems().filter((item) => {
-                for (let p = parentOf(item); p; p = parentOf(p)) {
-                    if (p.getAttribute("aria-expanded") === "false") return false;
-                }
-                return true;
-            });
+            return this.allItems(false);
         },
         itemFor(id) {
             return this.allItems().find((i) => i.dataset.item === id);
@@ -166,25 +161,18 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
             else this.choose(id);
         },
         treeKey(event) {
-            const target = event.target;
-            const item = target.closest('[role="treeitem"]');
-            if (!item || !this.$root.contains(item)) return;
-            if (event.ctrlKey || event.metaKey || event.altKey) return;
-            if (event.key.length !== 1) buffer = "";
+            if (handledOrComposing(event) || event.ctrlKey || event.metaKey || event.altKey) return;
+            const item = event.target;
             const visible = this.visibleItems();
             const index = visible.indexOf(item);
-            const expandedState = item.getAttribute("aria-expanded");
+            if (index < 0) return;
+            const key = event.key.normalize("NFC");
+            const printable = /^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key);
+            if (!printable) buffer = "";
             const go = (to) => {
                 event.preventDefault();
                 this.focusItem(to);
             };
-            // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-            let key = event.key;
-            if (
-                (key === "ArrowLeft" || key === "ArrowRight") &&
-                getComputedStyle(item).direction === "rtl"
-            )
-                key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
             switch (key) {
                 case "ArrowDown":
                     return go(
@@ -207,27 +195,23 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
                 case "End":
                     return go(visible[visible.length - 1]);
                 case "ArrowRight":
-                    if (target !== item) return;
-                    event.preventDefault();
-                    if (expandedState === "false") this.toggle(item.dataset.item);
-                    else if (expandedState === "true")
-                        this.focusItem(item.querySelector('[role="group"] [role="treeitem"]'));
-                    return;
-                case "ArrowLeft":
-                    if (target !== item) return;
-                    event.preventDefault();
-                    if (expandedState === "true") this.toggle(item.dataset.item);
-                    else this.focusItem(parentOf(item));
-                    return;
+                case "ArrowLeft": {
+                    const state = item.getAttribute("aria-expanded");
+                    return treeBranchKey(
+                        event,
+                        item,
+                        state === null ? undefined : state === "true",
+                        () => this.toggle(item.dataset.item),
+                    );
+                }
                 case "Enter":
                 case " ":
-                    if (target !== item) return;
                     event.preventDefault();
                     item.click(); // Its @click activates, so a key and a pointer tell the page the same thing.
                     return;
                 case "*":
                     event.preventDefault();
-                    this.allItems()
+                    visible
                         .filter(
                             (i) =>
                                 parentOf(i) === parentOf(item) &&
@@ -236,15 +220,16 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
                         .forEach((i) => this.toggle(i.dataset.item));
                     return;
             }
-            if (event.key.length !== 1) return;
+            if (!printable) return;
             event.preventDefault();
-            buffer += event.key.toLowerCase();
+            buffer += key.toLocaleLowerCase();
             clearTimeout(timer);
             timer = setTimeout(() => {
                 buffer = "";
             }, 500);
-            const cycle = buffer.length === 1 || [...buffer].every((c) => c === buffer[0]);
-            const needle = cycle ? buffer[0] : buffer;
+            const [first] = buffer;
+            const cycle = [...buffer].every((c) => c === first);
+            const needle = cycle ? first : buffer;
             const cut = index + (cycle ? 1 : 0);
             const ordered = visible.slice(cut).concat(visible.slice(0, cut));
             this.focusItem(ordered.find((i) => ownText(i).startsWith(needle)));
@@ -450,12 +435,11 @@ export default function lily(Alpine) {
         checked,
         init() {
             const initial = this.checked;
-            this.stopReset = onOwnFormReset(
-                this.$root.querySelector('input[type="hidden"]'),
-                () => {
+            const field = this.$root.querySelector('input[type="hidden"]');
+            if (field)
+                this.stopReset = afterFieldReset(field, () => {
                     this.checked = initial;
-                },
-            );
+                });
         },
         destroy() {
             this.stopReset?.();
@@ -471,8 +455,13 @@ export default function lily(Alpine) {
             ":aria-checked"() {
                 return String(this.checked);
             },
-            "@click"() {
-                this.checked = !this.checked;
+            "@click"(event) {
+                if (
+                    event.defaultPrevented ||
+                    this.$root.matches(':disabled,[aria-disabled="true"]')
+                )
+                    return;
+                this.checked = !(this.stopReset?.takeReset() ? checked : this.checked);
             },
         },
     }));
@@ -1315,19 +1304,12 @@ export default function lily(Alpine) {
             return Array.from(this.$root.querySelectorAll(MENU_ITEMS)).map((i) => i.dataset.item);
         },
         menu: {
-            "@keydown"(event) {
-                menuKeydown(event, orientation);
+            "x-init"() {
+                this._detachMenu = attachMenu(this.$el, orientation);
             },
-            // A parent item toggles its submenu; the keys and the rest are menu-keys.js.
-            "@click"(event) {
-                const item = event.target.closest("[aria-controls]");
-                if (!item || !this.$el.contains(item)) return;
-                const menu = document.getElementById(item.getAttribute("aria-controls"));
-                if (menu?.getAttribute("role") !== "menu") return;
-                const open = item.getAttribute("aria-expanded") !== "true";
-                item.setAttribute("aria-expanded", String(open));
-                menu.hidden = !open;
-            },
+        },
+        destroy() {
+            this._detachMenu?.();
         },
         item(id) {
             return {
@@ -1337,7 +1319,7 @@ export default function lily(Alpine) {
                     return (this.current || this.ids()[0]) === id ? "0" : "-1";
                 },
                 "@focus"() {
-                    this.current = id;
+                    if (this.$el.getAttribute("aria-disabled") !== "true") this.current = id;
                 },
             };
         },
@@ -1400,7 +1382,8 @@ export default function lily(Alpine) {
         // Focus goes back to the trigger only while it is in the menu (APG menu button): focus an item's action moved
         // elsewhere, such as a dialog it opened, stays there (tasks.md P96-T26, P96-T35).
         close(returnFocus = true) {
-            const inside = this.$refs.menu?.contains(document.activeElement);
+            const menu = this.$refs.menu;
+            const inside = menu?.contains(currentFocus(menu));
             this.open = false;
             if (returnFocus && inside) this.$refs.trigger?.focus();
         },
@@ -1423,7 +1406,8 @@ export default function lily(Alpine) {
                 if (!event.defaultPrevented && !this.native()) this.open = !this.open;
             },
             "@keydown"(event) {
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey)
+                    return;
                 if (event.key === "Enter" || event.key === " ") this.openFocus = "first";
                 else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                     event.preventDefault();
@@ -1455,13 +1439,13 @@ export default function lily(Alpine) {
                 const close = () => this.close();
                 popupMenuKeydown(event, this.$refs.menu, close, close);
             },
+            "@click"(event) {
+                if (choseItem(event, this.$refs.menu)) this.close();
+            },
         },
         item: {
             role: "menuitem",
             tabindex: "-1",
-            "@click"() {
-                if (this.$el.getAttribute("aria-disabled") !== "true") this.close();
-            },
         },
     }));
 
@@ -1509,8 +1493,10 @@ export default function lily(Alpine) {
             return this.$refs.menu ? ownItems(this.$refs.menu) : [];
         },
         close(returnFocus = true) {
+            const menu = this.$refs.menu;
+            const inside = menu?.contains(currentFocus(menu));
             this.open = false;
-            if (returnFocus) this.$refs.target?.focus();
+            if (returnFocus && inside) this.$refs.target?.focus();
         },
         target: {
             "x-ref": "target",
@@ -1520,6 +1506,8 @@ export default function lily(Alpine) {
                 this.open = true;
             },
             "@keydown"(event) {
+                if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey)
+                    return;
                 if (event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
                     event.preventDefault();
                     const box = this.$el.getBoundingClientRect();
@@ -1550,13 +1538,13 @@ export default function lily(Alpine) {
                 const close = () => this.close();
                 popupMenuKeydown(event, this.$refs.menu, close, close);
             },
+            "@click"(event) {
+                if (choseItem(event, this.$refs.menu)) this.close();
+            },
         },
         item: {
             role: "menuitem",
             tabindex: "-1",
-            "@click"() {
-                if (this.$el.getAttribute("aria-disabled") !== "true") this.close();
-            },
         },
     }));
 
@@ -1750,7 +1738,14 @@ export default function lily(Alpine) {
                 this.$dispatch("lily:input", { value: this.value });
             },
             "@keydown"(event) {
-                if (event.isComposing || event.ctrlKey || event.metaKey) return;
+                if (
+                    event.defaultPrevented ||
+                    event.isComposing ||
+                    event.keyCode === 229 ||
+                    event.ctrlKey ||
+                    event.metaKey
+                )
+                    return;
                 // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
                 if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                 const count = this.count;
@@ -1827,13 +1822,16 @@ export default function lily(Alpine) {
         init() {
             this.outside = closeOnOutsideClick(this, () => this.$root);
             const initial = { value: this.value, selected: this.selected };
-            this.stopReset = onOwnFormReset(
-                this.$root.querySelector('input[type="hidden"]'),
-                () => {
-                    this.value = initial.value;
-                    this.selected = initial.selected;
-                },
-            );
+            const field = this.$root.querySelector('input[type="hidden"]');
+            if (field)
+                this.stopReset = afterFieldReset(
+                    field,
+                    () => {
+                        this.value = initial.value;
+                        this.selected = initial.selected;
+                    },
+                    this.$root.querySelector('input[type="text"]'),
+                );
         },
         destroy() {
             this.outside?.();
@@ -1853,6 +1851,7 @@ export default function lily(Alpine) {
             return !this.value || el.textContent.toLowerCase().includes(this.value.toLowerCase());
         },
         choose(el) {
+            this.stopReset?.takeReset();
             this.value = el.textContent.trim();
             this.selected = el.dataset.value ?? this.value;
             this.open = false;
@@ -1884,7 +1883,14 @@ export default function lily(Alpine) {
                 this.active = "";
             },
             "@keydown"(event) {
-                if (event.isComposing || event.ctrlKey || event.metaKey) return;
+                if (
+                    event.defaultPrevented ||
+                    event.isComposing ||
+                    event.keyCode === 229 ||
+                    event.ctrlKey ||
+                    event.metaKey
+                )
+                    return;
                 // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
                 if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                 const close = () => {
@@ -1991,7 +1997,7 @@ export default function lily(Alpine) {
             "@keydown"(event) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                 if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (event.isComposing) return;
+                if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
                 const options = this.visible().filter(
                     (o) => o.getAttribute("aria-disabled") !== "true",
                 );
@@ -2050,11 +2056,13 @@ export default function lily(Alpine) {
             init() {
                 this.$watch("open", (value) => {
                     if (value)
-                        this.$nextTick(() =>
-                            this.focusItem(
-                                this.itemFor(this.selected[0]) ?? this.visibleItems()[0],
-                            ),
-                        );
+                        this.$nextTick(() => {
+                            if (!this.open) return;
+                            const visible = this.visibleItems();
+                            let target = this.itemFor(this.selected[0]);
+                            while (target && !visible.includes(target)) target = parentOf(target);
+                            this.focusItem(target ?? visible[0]);
+                        });
                 });
                 this.outside = closeOnOutsideClick(this, () => this.$root);
             },
@@ -2080,8 +2088,16 @@ export default function lily(Alpine) {
                 ":data-multiple"() {
                     return this.multiple ? "true" : null;
                 },
-                "@keydown.escape"() {
-                    if (!this.open) return;
+                "@keydown.escape"(event) {
+                    if (
+                        !this.open ||
+                        handledOrComposing(event) ||
+                        event.altKey ||
+                        event.ctrlKey ||
+                        event.metaKey
+                    )
+                        return;
+                    event.preventDefault();
                     this.open = false;
                     this.$refs.trigger?.focus();
                 },
@@ -2100,7 +2116,10 @@ export default function lily(Alpine) {
                 "@click"() {
                     this.open = !this.open;
                 },
-                "@keydown.arrow-down.prevent"() {
+                "@keydown.arrow-down"(event) {
+                    if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey)
+                        return;
+                    event.preventDefault();
                     this.open = true;
                 },
             },
@@ -2861,33 +2880,10 @@ export default function lily(Alpine) {
                 return String(this.position);
             },
             "@keydown"(event) {
-                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (this.$el.disabled) return;
-                // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-                let key = event.key;
-                if (
-                    (key === "ArrowLeft" || key === "ArrowRight") &&
-                    getComputedStyle(this.$el).direction === "rtl"
-                )
-                    key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-                const targets = {
-                    ArrowRight: this.position + this.step,
-                    ArrowLeft: this.position - this.step,
-                    Home: 0,
-                    End: 100,
-                    Enter: 100,
-                    " ": 100,
-                };
-                if (!(key in targets)) return;
-                event.preventDefault();
-                const next = targets[key];
-                if (next >= 100) {
-                    this.position = 0;
-                    this.$dispatch("lily:confirm");
-                } else {
-                    this.position = Math.max(0, next);
-                }
+                const next = slidePosition(event, event.currentTarget, this.position, this.step);
+                if (next === undefined) return;
+                this.position = next === 100 ? 0 : next;
+                if (next === 100) this.$dispatch("lily:confirm");
             },
         },
     }));
@@ -2934,34 +2930,12 @@ export default function lily(Alpine) {
     // that list: its listbox, else its first focusable element.
     Alpine.data("lilyTransferList", () => ({
         group: {
-            "@click"(event) {
-                const root = this.$el;
-                const button = event.target?.closest?.("[data-transfer-to]");
-                if (!button || !root.contains(button)) return;
-                const side =
-                    button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
-                setTimeout(() => {
-                    const done =
-                        !button.isConnected ||
-                        button.disabled ||
-                        button.getAttribute("aria-disabled") === "true";
-                    if (!done) return;
-                    const active = document.activeElement;
-                    if (
-                        active &&
-                        active !== document.body &&
-                        active !== button &&
-                        root.contains(active)
-                    )
-                        return;
-                    const next = root
-                        .querySelector(`.transfer-list-${side}`)
-                        ?.querySelector(
-                            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
-                        );
-                    next?.focus();
-                }, 0);
+            "x-init"() {
+                this.stopTransfer = attachTransferFocus(this.$el);
             },
+        },
+        destroy() {
+            this.stopTransfer?.();
         },
     }));
 
@@ -3013,7 +2987,10 @@ export default function lily(Alpine) {
     Alpine.data(
         "lilySplitter",
         (value = 50, orientation = "vertical", min = 0, max = 100, step = 1) => ({
-            value,
+            value: splitterValue(value, min, max),
+            destroy() {
+                this.detach?.();
+            },
             orientation,
             min,
             max,
@@ -3050,74 +3027,14 @@ export default function lily(Alpine) {
                 ":style"() {
                     return { "--splitter-position": `${this.value}%` };
                 },
-                "@keydown"(event) {
-                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                    if (event.altKey || event.ctrlKey || event.metaKey) return;
-                    const sideBySide = this.orientation === "vertical";
-                    const keys = sideBySide
-                        ? ["ArrowLeft", "ArrowRight"]
-                        : ["ArrowUp", "ArrowDown"];
-                    if (sideBySide && getComputedStyle(this.$el).direction === "rtl")
-                        keys.reverse();
-                    const big = event.shiftKey ? 10 : 1;
-                    let moved;
-                    if (event.key === keys[0]) moved = this.set(this.value - this.step * big);
-                    else if (event.key === keys[1]) moved = this.set(this.value + this.step * big);
-                    else if (event.key === "Home") moved = this.set(this.min);
-                    else if (event.key === "End") moved = this.set(this.max);
-                    else if (event.key === "Enter") {
-                        // Collapse to the minimum, and restore.
-                        if (this.value > this.min) {
-                            this.restore = this.value;
-                            moved = this.set(this.min);
-                        } else moved = this.set(this.restore ?? this.max);
-                    } else return;
-                    event.preventDefault();
-                    if (moved) this.commit();
-                },
-                // Dragging (tasks.md P85-T9, as shared/widget-keys.ts): the pointer's place across the parent, as a
-                // percentage, from the inline start (right in right-to-left) or the top. The move, up, cancel and
-                // lost-capture listeners are on the separator, and only while the drag lasts; lily:commit fires once
-                // at its end when it moved.
-                "@pointerdown"(event) {
-                    if (event.button !== 0) return;
-                    const separator = this.$el;
-                    const parent = separator.parentElement;
-                    const sideBySide = this.orientation === "vertical";
-                    const rtl = sideBySide && getComputedStyle(separator).direction === "rtl";
-                    const id = event.pointerId;
-                    let moved = false;
-                    const move = (e) => {
-                        if (e.pointerId !== id || !parent) return;
-                        const box = parent.getBoundingClientRect();
-                        const size = sideBySide ? box.width : box.height;
-                        if (!size) return;
-                        const at = sideBySide
-                            ? rtl
-                                ? box.right - e.clientX
-                                : e.clientX - box.left
-                            : e.clientY - box.top;
-                        if (this.set(Math.round((at / size) * 100))) moved = true;
-                    };
-                    const stop = (e) => {
-                        if (e.pointerId !== id) return;
-                        for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
-                            separator.removeEventListener(type, stop);
-                        separator.removeEventListener("pointermove", move);
-                        if (separator.hasPointerCapture?.(id)) separator.releasePointerCapture(id);
-                        if (moved) this.commit();
-                    };
-                    event.preventDefault();
-                    separator.focus();
-                    // The pointer may already be gone: abandon the drag rather than throw.
-                    try {
-                        separator.setPointerCapture?.(id);
-                    } catch {
-                        return;
-                    }
-                    separator.addEventListener("pointermove", move);
-                    for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
-                        separator.addEventListener(type, stop);
+                // Use one set of keys and drag listeners even inside a split view.
+                "x-init"() {
+                    this.detach?.();
+                    this.detach = attachSplitter(this.$el, {
+                        step: this.step,
+                        onChange: (next) => this.set(next),
+                        onCommit: () => this.commit(),
+                    });
                 },
             },
         }),

@@ -12,7 +12,7 @@ export declare function activeSectionIndex(
 /** The in-page `<a href="#id">` links inside `nav`. */
 export declare function contentsLinks(nav: Element): HTMLAnchorElement[];
 export declare function contentsLinkId(link: Element): string;
-export declare function contentsTarget(link: Element, doc: Document): HTMLElement | null;
+export declare function contentsTarget(link: Element, doc: Document | ShadowRoot): HTMLElement | null;
 export type ScrollspyOptions = {
     /** Activation line, px below the top of `root`. */
     offset?: number;
@@ -22,6 +22,7 @@ export type ScrollspyOptions = {
     current?: string;
     /** Called once per change, with the section id. */
     onChange?: (id: string) => void;
+    onClear?: () => void;
 };
 /**
  * Mark the link of the section in view with `aria-current` and `data-active`

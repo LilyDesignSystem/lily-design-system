@@ -42,6 +42,7 @@
 //   - MDN input type="submit": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/submit
 
 import React from "react";
+import { inputActivation } from "./button-activation";
 
 export interface SubmitInputProps {
     className?: string;
@@ -49,6 +50,8 @@ export interface SubmitInputProps {
     value?: string;
     /** Whether disabled. */
     disabled?: boolean;
+    onKeyDownCapture?: React.KeyboardEventHandler<HTMLInputElement>;
+    onKeyUpCapture?: React.KeyboardEventHandler<HTMLInputElement>;
     [key: string]: unknown;
 }
 
@@ -65,6 +68,7 @@ export default function SubmitInput({
             value={value}
             disabled={disabled}
             {...restProps}
+            {...inputActivation(disabled, restProps)}
         />
     );
 }

@@ -15,6 +15,8 @@ A collapsible block for a model's reasoning, on native `<details>`/`<summary>`. 
 
 Deviation from the brief's naming: the open-state callback is `onChange` (as `Collapsible`/`Expander` do), not `onOpenChange`.
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state. Changing `open` updates the disclosure without calling `onChange`. The `onToggle` handler receives the native disclosure event independently.
+
 ## Usage
 
 ```tsx

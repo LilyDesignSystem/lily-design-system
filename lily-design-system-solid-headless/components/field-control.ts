@@ -23,6 +23,8 @@ export interface FieldLink {
 export interface FieldLinkMemory {
     ids: string[];
     invalid: boolean;
+    control?: Element;
+    previousInvalid?: string | null;
 }
 
 export const newFieldLinkMemory = (): FieldLinkMemory => ({ ids: [], invalid: false });
@@ -32,13 +34,23 @@ const split = (value: string | null | undefined): string[] =>
 
 /** The control inside the root with the field's id, or null. */
 export function findFieldControl(root: Element, id: string): Element | null {
-    const control = root.ownerDocument.getElementById(id);
-    return control && control !== root && root.contains(control) ? control : null;
+    if (!id) return null;
+    // Label ids are local to their tree. A detached field can also be its
+    // own root, with no getElementById until it is mounted.
+    const tree = (root.getRootNode?.() ?? root.ownerDocument) as Document | ShadowRoot | Element;
+    if ("getElementById" in tree) {
+        const control = tree.getElementById(id);
+        return control && control !== root && root.contains(control) ? control : null;
+    }
+    return Array.from(root.querySelectorAll("[id]")).find((child) => child.id === id) ?? null;
 }
 
-/** Put the field's ids and invalid state on the control, keeping the consumer's own ids after the field's. */
-export function applyFieldLink(control: Element, link: FieldLink, memory: FieldLinkMemory): void {
-    const wanted = split(link.describedBy);
+function writeLink(
+    control: Element,
+    wanted: string[],
+    invalid: boolean,
+    memory: FieldLinkMemory,
+): void {
     const own = split(control.getAttribute("aria-describedby")).filter(
         (id) => !wanted.includes(id) && !memory.ids.includes(id),
     );
@@ -48,17 +60,35 @@ export function applyFieldLink(control: Element, link: FieldLink, memory: FieldL
     else if (control.getAttribute("aria-describedby") !== next)
         control.setAttribute("aria-describedby", next);
 
-    if (link.invalid) {
-        if (control.getAttribute("aria-invalid") !== "true") {
+    const current = control.getAttribute("aria-invalid");
+    if (invalid) {
+        if (current !== "true") {
+            memory.previousInvalid = current;
             control.setAttribute("aria-invalid", "true");
             memory.invalid = true;
         }
     } else if (memory.invalid) {
         // Only the field's own aria-invalid is taken back; one the consumer set stays.
-        if (control.getAttribute("aria-invalid") === "true")
-            control.removeAttribute("aria-invalid");
+        if (current === "true") {
+            if (memory.previousInvalid == null) control.removeAttribute("aria-invalid");
+            else control.setAttribute("aria-invalid", memory.previousInvalid);
+        }
         memory.invalid = false;
+        memory.previousInvalid = undefined;
     }
+}
+
+/** A replacement control owns its own attributes, even when it reuses the old id. */
+function releaseControl(memory: FieldLinkMemory): void {
+    if (memory.control) writeLink(memory.control, [], false, memory);
+    memory.control = undefined;
+}
+
+/** Put the field's ids first, retaining the control's other descriptions. */
+export function applyFieldLink(control: Element, link: FieldLink, memory: FieldLinkMemory): void {
+    if (memory.control !== control) releaseControl(memory);
+    memory.control = control;
+    writeLink(control, split(link.describedBy), link.invalid, memory);
 }
 
 /**
@@ -70,9 +100,14 @@ export function attachFieldLink(
     link: FieldLink,
     memory: FieldLinkMemory,
 ): () => void {
+    if (!link.describedBy && !link.invalid) {
+        releaseControl(memory);
+        return () => {};
+    }
     const apply = (): void => {
         const control = findFieldControl(root, link.id);
         if (control) applyFieldLink(control, link, memory);
+        else releaseControl(memory);
     };
     apply();
     const observer = new MutationObserver(apply);
@@ -116,6 +151,7 @@ export function linkFieldMarkup(root: Element): () => void {
         const link = readFieldMarkup(root);
         const control = link ? findFieldControl(root, link.id) : null;
         if (link && control) applyFieldLink(control, link, memory);
+        else releaseControl(memory);
     };
     apply();
     const observer = new MutationObserver(apply);

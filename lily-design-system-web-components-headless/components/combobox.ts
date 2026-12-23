@@ -69,12 +69,14 @@ export class Combobox extends HTMLElement {
             "value",
             "open",
             "result-count",
+            "status-delay",
             "results-label",
             "no-results-label",
         ];
     }
 
     #built = false;
+    #detach?: () => void;
     #input: HTMLInputElement | null = null;
     #listbox: HTMLDivElement | null = null;
     #listboxId = nextId("lily-combobox-listbox");
@@ -86,13 +88,18 @@ export class Combobox extends HTMLElement {
     #initial = { value: "", selected: "" };
 
     disconnectedCallback(): void {
+        this.#detach?.();
+        this.#detach = undefined;
         // Removed is free: no status timer outlives the element (spec/headless, unused means free).
         clearTimeout(this.#statusTimer);
         this.#statusTimer = undefined;
     }
 
     connectedCallback(): void {
-        if (this.#built) return;
+        if (this.#built) {
+            this.#connect();
+            return;
+        }
         this.#built = true;
         this.#initial = {
             value: this.getAttribute("value") ?? "",
@@ -122,18 +129,11 @@ export class Combobox extends HTMLElement {
         this.appendChild(input);
         this.appendChild(listbox);
 
-        // result-count, results-label ("{n} matches") and no-results-label: the count, or "no matches", in the consumer's
-        // words, announced politely after typing pauses (status-delay, default 500 ms; P34-T2).
-        if (this.hasAttribute("results-label") || this.hasAttribute("no-results-label")) {
-            const status = document.createElement("p");
-            status.className = "combobox-status";
-            status.setAttribute("role", "status");
-            this.appendChild(status);
-            this.#status = status;
-        }
+        this.#connect();
+    }
 
-        // Built once and never torn down: the input and list live and die with this element.
-        attachCombobox(input, listbox, {
+    #connect(): void {
+        this.#detach = attachCombobox(this.#input!, this.#listbox!, {
             open: () => this.hasAttribute("open"),
             setOpen: (next) => this.toggleAttribute("open", next),
             choose: (value) => this.#select(value),
@@ -165,6 +165,7 @@ export class Combobox extends HTMLElement {
 
     /** The form was reset: the text and the selection go back to what they were when the element first connected. */
     formResetCallback(): void {
+        this.open = false;
         this.value = this.#initial.value;
         this.selected = this.#initial.selected;
     }
@@ -182,28 +183,7 @@ export class Combobox extends HTMLElement {
         const input = this.#input!;
         const listbox = this.#listbox!;
 
-        const status = this.#status;
-        if (status) {
-            const raw = this.getAttribute("result-count");
-            const count = raw === null ? undefined : Number(raw);
-            if (count !== undefined) status.dataset.results = String(count);
-            const words =
-                count === undefined
-                    ? ""
-                    : count === 0
-                      ? (this.getAttribute("no-results-label") ?? "")
-                      : (this.getAttribute("results-label") ?? "").replaceAll("{n}", String(count));
-            const open = this.hasAttribute("open");
-            clearTimeout(this.#statusTimer);
-            this.#statusTimer = undefined;
-            // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
-            if (!open) status.textContent = "";
-            else
-                this.#statusTimer = setTimeout(
-                    () => (status.textContent = words),
-                    Number(this.getAttribute("status-delay") ?? "500"),
-                );
-        }
+        this.#syncStatus();
 
         nameControl(this, input, listbox);
         // A combobox with no name is no form field.
@@ -225,6 +205,44 @@ export class Combobox extends HTMLElement {
         input.setAttribute("aria-expanded", String(open));
         syncManualPopover(listbox, open);
         if (!open) setActiveOption(input, listbox, null);
+    }
+
+    // Result labels can be added or removed while a request is in flight.
+    #syncStatus(): void {
+        clearTimeout(this.#statusTimer);
+        this.#statusTimer = undefined;
+        if (!this.hasAttribute("results-label") && !this.hasAttribute("no-results-label")) {
+            this.#status?.remove();
+            this.#status = null;
+            return;
+        }
+        if (!this.#status) {
+            this.#status = this.ownerDocument.createElement("p");
+            this.#status.className = "combobox-status";
+            this.#status.setAttribute("role", "status");
+            this.appendChild(this.#status);
+        }
+        const status = this.#status;
+        const raw = this.getAttribute("result-count");
+        if (raw === null) status.removeAttribute("data-results");
+        else status.dataset.results = raw;
+        const words =
+            raw === null
+                ? ""
+                : Number(raw) === 0
+                  ? this.getAttribute("no-results-label")
+                  : this.getAttribute("results-label")?.replaceAll("{n}", raw);
+        if (!this.isConnected || !this.open || !words) {
+            status.textContent = "";
+            return;
+        }
+        this.#statusTimer = setTimeout(
+            () => {
+                this.#statusTimer = undefined;
+                status.textContent = words;
+            },
+            Number(this.getAttribute("status-delay") ?? "500"),
+        );
     }
 
     #select(value: string): void {

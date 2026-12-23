@@ -2,7 +2,7 @@
 
 A low-level scroll-position tracking primitive for scrollytelling. Renders a `<div>` whose direct children are treated as steps; reports the index of the currently active step (via `IntersectionObserver`) and the overall scroll progress (0 at the top, 1 at the bottom) through optional callbacks.
 
-The trigger line for "active step" sits at `offset` × viewport height from the top of the viewport.
+The trigger line for "active step" sits at `offset` × viewport height from the top of the viewport. Step indexes follow the current order of direct children, including inserted or moved steps. Progress updates on scroll and resize even without `IntersectionObserver`.
 
 ## Props
 

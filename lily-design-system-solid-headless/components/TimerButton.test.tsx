@@ -135,4 +135,59 @@ describe("TimerButton", () => {
         });
         expect(onClick).not.toHaveBeenCalled();
     });
+    test("a fractional duration fires on its deadline without rounding the delay up", () => {
+        const fired = vi.fn();
+        render(() => (
+            <Subject
+                label="Confirm"
+                duration={1.25}
+                onClick={fired}
+            >
+                Confirm
+            </Subject>
+        ));
+        const button = screen.getByRole("button");
+        expect(button.getAttribute("data-remaining-seconds")).toBe("2");
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+        expect(button.getAttribute("data-remaining-seconds")).toBe("1");
+        act(() => {
+            vi.advanceTimersByTime(999);
+        });
+        expect(fired).not.toHaveBeenCalled();
+        act(() => {
+            vi.advanceTimersByTime(1);
+        });
+        expect(fired).toHaveBeenCalledOnce();
+        expect(button.getAttribute("data-remaining-seconds")).toBe("0");
+    });
+    test("a disabled fieldset cancels the timer and re-enabling starts a full countdown", async () => {
+        const fired = vi.fn();
+        const { container } = render(() => (
+            <fieldset>
+                <Subject
+                    label="Continue"
+                    duration={1}
+                    onClick={fired}
+                >
+                    Continue
+                </Subject>
+            </fieldset>
+        ));
+        const fieldset = container.querySelector("fieldset")!;
+        const button = screen.getByRole("button");
+        await vi.advanceTimersByTimeAsync(500);
+        fieldset.disabled = true;
+        await Promise.resolve();
+        button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        await vi.advanceTimersByTimeAsync(1500);
+        expect(fired).not.toHaveBeenCalled();
+        fieldset.disabled = false;
+        await Promise.resolve();
+        await vi.advanceTimersByTimeAsync(999);
+        expect(fired).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(fired).toHaveBeenCalledOnce();
+    });
 });

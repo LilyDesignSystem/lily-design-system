@@ -1,26 +1,24 @@
 # DateField
 
-A date field provides a fully labeled date input with built-in support for descriptions and error messages. It wraps a native `<input type="date">` with a visible `<label>`, optional helper text, and validation error display, all properly linked via generated IDs for accessibility.
-
-This component is ideal for forms that require date input with validation feedback. The `value` prop is controlled, allowing two-way data flow with the parent component. Error messages are announced to screen readers via `role="alert"`, and the input's invalid state is communicated through `aria-invalid` and `aria-errormessage`.
-
-## Implementation Notes
-
-- Renders a `<div>` wrapper containing a `<label>`, `<input type="date">`, optional description `<p>`, and optional error `<p>`
-- Auto-generates a unique ID for the input if none is provided, using `useMemo()` for computation
-- Derives `descriptionId` and `errorId` from the input ID for ARIA linking
-- The `value` prop supports controlled component usage
-- Error paragraph uses `role="alert"` for live announcement to screen readers
+Ask for a familiar date, such as a birthday, using separate text fields for its parts. Tab moves between the fields in their displayed order. Each requests a numeric keyboard.
 
 ## Props
 
-- `label`: string (required) -- visible label text for the date field
-- `value`: string (default: "") -- current date value in YYYY-MM-DD format, controlled via `value + onChange`
-- `description`: string (default: undefined) -- helper text displayed below the input
-- `error`: string (default: undefined) -- error message displayed when validation fails
-- `required`: boolean (default: false) -- whether the field is required
-- `disabled`: boolean (default: false) -- whether the field is disabled
-- `id`: string (default: undefined) -- custom ID for the input element; auto-generated if omitted
+- `label` names the fieldset through its legend. Supply `yearLabel`, `monthLabel` and `dayLabel` for the parts you show.
+- `precision` selects the parts and value format. Use `day` (default) for `YYYY-MM-DD`, `month` for `YYYY-MM`, or `year` for `YYYY`.
+- `order` controls the displayed order. Choose `ymd` (default), `dmy` or `mdy`. The value always starts with the year.
+- `autocomplete="bday"` gives each part its corresponding birthday autofill hint.
+- `required` applies to every displayed part. `disabled` disables the fieldset.
+- `id` overrides the generated base for the input, description and error ids.
+- `description` and `error` supply text below the fields.
+
+Pass `value` and `onChange` to track edits. The value is an empty string while a displayed part is missing or contains non-digits. Completed parts are padded in the value, so typing `3` for March can produce `2019-03` while the field still shows `3`. Validate calendar dates in your application.
+
+## Form submission
+
+With `name="start"` and `precision="month"`, the form sends `start-year` and `start-month`. Set `form` to the id of a separate form to associate every part with it. A reset restores the initial date when it matches the current precision. Cancelling the reset preserves partial edits.
+
+If the parent stores the date too, reset its state in the form reset handler. A native reset does not call `onChange`.
 
 ## Usage
 
@@ -56,21 +54,13 @@ This component is ideal for forms that require date input with validation feedba
   yearLabel="Year"
   value={value}
   onChange={setValue}
-  description="Format: YYYY-MM-DD"
+  autocomplete="bday"
 />
 ```
 
-## Keyboard Interactions
+## Accessibility
 
-None beyond native `<input type="date">` keyboard behavior, which varies by browser.
-
-## ARIA
-
-- `<label for={inputId}>` -- links the visible label to the input
-- `aria-describedby={descriptionId}` -- links the input to its description text when present
-- `aria-invalid="true"` -- indicates the input contains an invalid value when an error is present
-- `aria-errormessage={errorId}` -- links the input to its error message when present
-- `role="alert"` -- on the error paragraph, announces the error message to screen readers
+Each input has its own visible label. The fieldset references the description and error through `aria-describedby`. An error marks each displayed input with `aria-invalid="true"` and appears in a paragraph with `role="alert"`.
 
 ## References
 

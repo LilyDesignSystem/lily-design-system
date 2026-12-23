@@ -70,3 +70,31 @@ describe("Badge", () => {
         expect(badge.getAttribute("aria-label")).toBe("4 unread messages");
     });
 });
+
+test("a blank name preserves the content and a later label names the count", async () => {
+    const { container, rerender } = render(Subject, {
+        props: { label: " \u00a0" },
+        slots: { default: "3" },
+    });
+    const badge = container.querySelector(".badge")!;
+    expect(badge.getAttribute("aria-label")).toBeNull();
+    expect(badge.getAttribute("role")).toBeNull();
+    await rerender({ label: "Unread" });
+    expect(screen.getByRole("img", { name: "Unread" })).toBe(badge);
+});
+test("a forwarded name sets the role and stays current", async () => {
+    const { rerender } = render(Subject, {
+        props: { "aria-label": "Unread" },
+        slots: { default: "3" },
+    });
+    const badge = screen.getByRole("img", { name: "Unread" });
+    await rerender({ live: true, label: "Count", "aria-label": " " });
+    expect(screen.getByRole("status", { name: "Count" })).toBe(badge);
+    await rerender({ live: false, label: " ", "aria-labelledby": "count context" });
+    expect(badge.getAttribute("role")).toBe("img");
+    expect(badge.getAttribute("aria-labelledby")).toBe("count context");
+    await rerender({ "aria-labelledby": "\u3000" });
+    expect(badge.hasAttribute("aria-labelledby")).toBe(false);
+    expect(badge.hasAttribute("role")).toBe(false);
+    expect(badge.textContent).toBe("3");
+});

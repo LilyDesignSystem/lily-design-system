@@ -5,10 +5,30 @@ a text input combined with a dropdown list for filtering options
 This is the Angular headless implementation. See `components/combobox/index.md`
 in the canonical repo root for the cross-framework documentation.
 
+Use `[form]="formId"` to associate the named control with an external form. When that ID changes, only the new form resets the control to its initial state. A reset also closes the list and restores both the text and the submitted selection.
+
 ## Selector
 
 ```html
-<lily-combobox></lily-combobox>
+<lily-combobox
+  label="Fruit"
+  name="fruit"
+  [(value)]="text"
+  [(selectedValue)]="fruit"
+>
+  <div
+    role="option"
+    data-value="apple"
+  >
+    Apple
+  </div>
+  <div
+    role="option"
+    data-value="pear"
+  >
+    Pear
+  </div>
+</lily-combobox>
 ```
 
 ## Field wiring
@@ -26,7 +46,23 @@ imports: [ReactiveFormsModule, Combobox, LilyFormControl];
 ```
 
 ```html
-<lily-combobox formControlName="answer"></lily-combobox>
+<lily-combobox
+  label="Fruit"
+  formControlName="answer"
+>
+  <div
+    role="option"
+    data-value="apple"
+  >
+    Apple
+  </div>
+  <div
+    role="option"
+    data-value="pear"
+  >
+    Pear
+  </div>
+</lily-combobox>
 ```
 
 The form value is the component's `value` model: `writeValue` sets it, and each change the person makes reaches the form. The control is touched when focus leaves it as a whole. Disable it through the form control (`disable()`), not the

@@ -6,19 +6,22 @@ A text input that displays a format mask placeholder (such as `(___) ___-____` f
 
 - Root element is `<div>` exposing `data-mask` for consumer CSS/JS
 - Mask is rendered in a decorative `<span aria-hidden="true">` so consumers can position it as an overlay
-- The accessible name comes from the input's required `aria-label`
-- `label` and `mask` are non-optional
+- The mask is a visual hint. The component leaves formatting and validation to the caller. Include the expected format in the accessible name or visible instructions.
 
 ## Props
 
-- `label`: string (**required**) — `aria-label` for the input
+- Name the field with `label`, an external label targeting `inputId`, or `labelledBy`.
 - `mask`: string (**required**) — format mask (e.g., `(___) ___-____`)
-- `value`: string (default `""`) — input value
+- Omit `value` to let the browser manage edits, or update `value` from `event.currentTarget.value` in `onInput`.
 - `placeholder`: string (optional) — HTML placeholder
 - `disabled`: boolean (default `false`)
 - `onInput`: `(event: React.FormEvent<HTMLInputElement>) => void` (optional)
 - `className`: string (optional) — appended after the root `input-with-mask` class
 - `...restProps`: any additional HTML attributes passed to the root `<div>`
+
+## Field accessibility
+
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes.
 
 ## Usage
 

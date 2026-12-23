@@ -46,6 +46,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
+    import { resetEdits } from "../Form/isolated-reset";
+    import { formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
     import {
         isWheelRtl,
@@ -125,10 +127,18 @@
     // -1 when `value` matches no option; every move then starts from "nothing selected".
     const selectedIndex = $derived(options.findIndex((o) => o.value === value));
 
+    const edits = resetEdits<"selection">();
+
+    function clearTypeahead() {
+        typeahead = { prefix: "", at: 0 };
+    }
+
     function select(index: number): void {
         // -1 means no option can be selected (no enabled option, or a typeahead with no match): nothing changes.
-        if (index < 0) return;
-        const next = options[index].value;
+        const option = options[index];
+        if (!option || option.disabled) return;
+        edits.record("selection");
+        const next = option.value;
         if (next === value) return; // applying the selection already held is a no-op
         value = next;
         onChange?.(next);
@@ -137,9 +147,11 @@
     function onkeydown(event: KeyboardEvent): void {
         if (disabled) return;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, orientation, isWheelRtl(list!));
         if (move) {
+            clearTypeahead();
             event.preventDefault();
             select(nextWheelIndex(options, selectedIndex, move, { loop, pageSize }));
         } else if (isWheelTypeaheadKey(event)) {
@@ -154,6 +166,7 @@
         // The click may land on something inside an option, so find the option; its `data-index` is its place in `options`.
         const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
         if (!target || target.getAttribute("aria-disabled") === "true") return;
+        clearTypeahead();
         select(Number(target.getAttribute("data-index")));
         // Focus stays on the list, which owns the keys, not on the option clicked.
         list?.focus();
@@ -195,23 +208,15 @@
     // reset was cancelled. A change is reported as any other.
     const initialValue = untrack(() => value);
     $effect(() => {
-        // The form the hidden input belongs to: the one `form` names, else the one around the picker.
-        const owner = form ? document.getElementById(form) : list?.closest("form");
+        const owner = formOwner(list, form);
         if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented || value === initialValue) return;
-                value = initialValue;
-                onChange?.(initialValue);
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
+        return edits.listen(owner, (changed) => {
+            if (changed.has("selection")) return;
+            clearTypeahead();
+            if (value === initialValue) return;
+            value = initialValue;
+            onChange?.(initialValue);
+        });
     });
 </script>
 
@@ -230,6 +235,7 @@
         aria-disabled={disabled ? "true" : undefined}
         aria-activedescendant={selectedIndex >= 0 ? `${uid}-option-${selectedIndex}` : undefined}
         tabindex={disabled ? -1 : 0}
+        onblur={clearTypeahead}
         {onkeydown}
         {onclick}
     >

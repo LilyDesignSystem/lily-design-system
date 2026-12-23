@@ -21,10 +21,10 @@ See [components/chat-composer/index.md](../../components/chat-composer/index.md)
 />
 ```
 
-## Contract
+## Managing the draft
 
-A `<form class="chat-composer">` with a named `<textarea>` and one send/stop button; Enter sends, Shift+Enter inserts a line break, IME Enter is ignored; the button is disabled, never hidden, when empty; no string, animation or clearing of the text.
+Omit `value` to keep the draft in the component. `onChange` reports edits. Resetting the form clears a local draft. When supplying `value`, update it from `onChange` and clear it yourself after a successful send if desired.
 
----
+Enter submits through the Send button and checks required fields. Holding Enter does not repeat the send. Call `preventDefault()` in `onSubmit` to cancel it. Shift with Enter inserts a newline. Enter during text composition stays with the input method. Sending preserves the text. While `busy` is true, the button calls `onStop` and Enter cannot send again.
 
-Lily™ and Lily Design System™ are trademarks.
+The textarea uses `name` for form data and grows between `minRows` and `maxRows`. The `disabled` prop disables both controls.

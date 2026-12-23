@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"bar-chart\" aria-label=\"a horizontal bar chart visualization for displaying data\">BarChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport BarChart from \"lily-design-system-svelte-headless/components/BarChart/BarChart.svelte\";\n\n<BarChart>\n  <!-- content -->\n</BarChart>\n";
-  const usageCode: string = "<BarChart label=\"Top services by usage\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</BarChart>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import BarChart from \"./BarChart.svelte\";\n<\/script>\n\n<BarChart label=\"Friday had the most library visits\">\n  <svg\n    width=\"220\"\n    height=\"68\"\n    viewBox=\"0 0 220 68\"\n    aria-hidden=\"true\"\n    ><g fill=\"currentColor\"\n      ><rect\n        x=\"0\"\n        y=\"4\"\n        width=\"120\"\n        height=\"14\"\n      /><rect\n        x=\"0\"\n        y=\"26\"\n        width=\"80\"\n        height=\"14\"\n      /><rect\n        x=\"0\"\n        y=\"48\"\n        width=\"200\"\n        height=\"14\"\n      /></g\n    ></svg\n  >\n  {#snippet dataTable()}\n    <table>\n      <caption>Library visits</caption>\n      <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Visits</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Monday</th><td>12</td></tr>\n        <tr><th scope=\"row\">Wednesday</th><td>8</td></tr>\n        <tr><th scope=\"row\">Friday</th><td>20</td></tr>\n      </tbody>\n    </table>\n  {/snippet}\n</BarChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

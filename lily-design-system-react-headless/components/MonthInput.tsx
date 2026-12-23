@@ -9,7 +9,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name for the input via aria-label.
-//   value — string, default "". Current month value in YYYY-MM format; bindable via controlled.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   required — boolean, default false. Whether the input is required.
 //   disabled — boolean, default false. Whether the input is disabled.
 //   ...restProps — additional HTML attributes spread onto the <input>.
@@ -43,11 +43,13 @@
 //   - HTML month input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/month
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface MonthInputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     required?: boolean;
     disabled?: boolean;
@@ -59,7 +61,7 @@ export interface MonthInputProps {
 export default function MonthInput({
     className = "",
     label,
-    value = "",
+    value,
     required = false,
     disabled = false,
     onChange,
@@ -68,13 +70,13 @@ export default function MonthInput({
     return (
         <input
             className={`month-input ${className}`}
-            type="month"
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="month"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

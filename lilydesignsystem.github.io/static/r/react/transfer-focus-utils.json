@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "transfer-focus-utils",
+  "type": "registry:lib",
+  "title": "transfer-focus.ts",
+  "description": "Shared helper module transfer-focus.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/transfer-focus.ts",
+      "content": "// Keep keyboard focus on the move button while it has work. If that\n// action disappears or becomes unavailable, follow the items (P75-T6).\nconst BLOCKED = ':disabled, [aria-disabled=\"true\"], [inert], [hidden], [aria-hidden=\"true\"]';\nconst FOCUSABLE = '[tabindex=\"0\"], button, input:not([type=\"hidden\"]), select, textarea, a[href]';\n\nfunction follow(root: HTMLElement, button: HTMLElement, side: string): void {\n    if (!root.isConnected || (root.contains(button) && !button.closest(BLOCKED))) return;\n    const scope = root.getRootNode() as Document | ShadowRoot;\n    const focusMoved = () => {\n        const active = scope.activeElement ?? root.ownerDocument.activeElement;\n        return active && active !== root.ownerDocument.body && active !== button;\n    };\n    if (focusMoved()) return;\n    const list = root.querySelector(`:scope > .transfer-list-${side}`);\n    if (!list) return;\n    for (const selector of ['[role=\"listbox\"]', FOCUSABLE]) {\n        for (const item of list.querySelectorAll<HTMLElement>(selector)) {\n            if (item.closest(BLOCKED) || item.closest(\".transfer-list\") !== root) continue;\n            item.focus();\n            // A listbox may forward focus to its active option synchronously.\n            if (focusMoved()) return;\n        }\n    }\n}\n\nexport function attachTransferFocus(root: HTMLElement): () => void {\n    let pending: ReturnType<typeof setTimeout> | undefined;\n    // Listen after the action has queued its render. Use the original\n    // event path because the button may already have removed itself.\n    function onClick(event: MouseEvent): void {\n        let button: HTMLElement | undefined;\n        for (const node of event.composedPath()) {\n            if (node === root) break;\n            if ((node as Node).nodeType !== 1) continue;\n            const element = node as HTMLElement;\n            if (element.classList.contains(\"transfer-list\")) return;\n            if (!button && element.hasAttribute(\"data-transfer-to\")) button = element;\n        }\n        if (!button) return;\n        const side = button.getAttribute(\"data-transfer-to\");\n        if (side !== \"source\" && side !== \"target\") return;\n        clearTimeout(pending);\n        pending = setTimeout(() => follow(root, button, side), 0);\n    }\n    root.addEventListener(\"click\", onClick);\n    return () => {\n        root.removeEventListener(\"click\", onClick);\n        clearTimeout(pending);\n    };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/transfer-focus.ts"
+    }
+  ]
+}

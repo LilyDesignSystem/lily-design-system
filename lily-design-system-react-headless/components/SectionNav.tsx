@@ -31,6 +31,7 @@
 // References:
 //   - MDN <nav>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+import { resolveLabel } from "./resolve-label";
 export interface SectionNavProps {
     className?: string;
     label?: string;
@@ -47,8 +48,8 @@ export default function SectionNav({
     return (
         <nav
             className={`section-nav ${className}`}
-            aria-label={label}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </nav>

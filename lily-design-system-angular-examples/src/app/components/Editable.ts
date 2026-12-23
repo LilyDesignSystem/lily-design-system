@@ -5,7 +5,7 @@ import {
     Component,
     input,
     model,
-    signal,
+    linkedSignal,
     ElementRef,
     OnInit,
     untracked,
@@ -34,6 +34,7 @@ let nextId = 0;
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.id]="inputId() || null" [attr.aria-labelledby]="namedBy() || null"
       [value]="draft()"
+      [disabled]="disabled()"
       (input)="draft.set($any($event.target).value)"
       (keydown)="onInputKeydown($event)"
     />
@@ -73,7 +74,7 @@ export class Editable implements OnInit {
     protected readonly namedBy = computed(() => this.labelledBy() || this.ariaLabelledby());
     /** With aria-labelledby, the button's name is its own value, then the visible text. */
     protected readonly viewId = `editable-${++nextId}`;
-    protected readonly draft = signal("");
+    protected readonly draft = linkedSignal(() => (this.editing() ? this.value() : ""));
     private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
     private readonly view = viewChild<ElementRef<HTMLButtonElement>>("view");
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
@@ -96,6 +97,7 @@ export class Editable implements OnInit {
     }
 
     protected onInputKeydown(event: KeyboardEvent): void {
+        if (this.disabled() || event.defaultPrevented || event.isComposing) return;
         if (event.key === "Enter") {
             event.preventDefault();
             this.value.set(this.draft());

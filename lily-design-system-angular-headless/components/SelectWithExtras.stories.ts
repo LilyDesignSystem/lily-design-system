@@ -10,4 +10,11 @@ const meta: Meta<SelectWithExtras> = {
 export default meta;
 type Story = StoryObj<SelectWithExtras>;
 
-export const Default: Story = {};
+export const Default: Story = {
+    args: { label: "Working days", name: "day" },
+    render: (args) => ({
+        props: args,
+        template:
+            '<form><lily-select-with-extras [label]="label" [name]="name"><option value="mon">Monday</option><option value="tue">Tuesday</option></lily-select-with-extras></form>',
+    }),
+};

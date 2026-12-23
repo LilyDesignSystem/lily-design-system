@@ -18,10 +18,13 @@
 // References:
 //   - HTML li element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface TreeListItemProps {
     className?: string;
+    onKeyDown?: React.KeyboardEventHandler<HTMLLIElement>;
+    onClickCapture?: React.MouseEventHandler<HTMLLIElement>;
     /** Optional accessible label set on aria-label. */
     label?: string;
     /** Expanded state (controlled). Leave undefined for a leaf (no aria-expanded). */
@@ -39,19 +42,29 @@ export default function TreeListItem({
     expanded = undefined,
     onExpandedChange = undefined,
     children,
+    onKeyDown,
+    onClickCapture,
     ...restProps
 }: TreeListItemProps) {
+    const disabled = restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
     // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
     // nested one the event bubbled up from. Swapped in right-to-left layouts.
     function handleKeyDown(event: React.KeyboardEvent<HTMLLIElement>) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        (restProps.onKeyDown as ((e: React.KeyboardEvent<HTMLLIElement>) => void) | undefined)?.(
-            event,
-        );
+        onKeyDown?.(event);
         const item = event.currentTarget;
-        if (event.defaultPrevented || event.target !== item) return;
-        const rtl = getComputedStyle(item).direction === "rtl";
+        if (
+            disabled ||
+            event.defaultPrevented ||
+            event.target !== item ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const rtl = item.ownerDocument.defaultView?.getComputedStyle(item).direction === "rtl";
         const open = rtl ? "ArrowLeft" : "ArrowRight";
         const close = rtl ? "ArrowRight" : "ArrowLeft";
         if (event.key === open) {
@@ -59,7 +72,16 @@ export default function TreeListItem({
                 event.preventDefault();
                 onExpandedChange?.(true);
             } else if (expanded === true) {
-                const child = item.querySelector<HTMLElement>("[role='treeitem']");
+                const child = Array.from(
+                    item.querySelectorAll<HTMLElement>('[role="treeitem"]'),
+                ).find(
+                    (candidate) =>
+                        candidate.parentElement?.closest('[role="treeitem"],[role="tree"]') ===
+                            item &&
+                        !candidate.closest(
+                            '[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"],[disabled]',
+                        ),
+                );
                 if (child) {
                     event.preventDefault();
                     child.focus();
@@ -70,8 +92,10 @@ export default function TreeListItem({
                 event.preventDefault();
                 onExpandedChange?.(false);
             } else {
-                const parent = item.parentElement?.closest<HTMLElement>("[role='treeitem']");
-                if (parent) {
+                const parent = item.parentElement?.closest<HTMLElement>(
+                    '[role="treeitem"],[role="tree"]',
+                );
+                if (parent?.matches('[role="treeitem"]')) {
                     event.preventDefault();
                     parent.focus();
                 }
@@ -84,9 +108,17 @@ export default function TreeListItem({
             className={`tree-list-item ${className}`}
             role="treeitem"
             tabIndex={-1}
-            aria-label={label}
             aria-expanded={expanded}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            onClickCapture={
+                disabled
+                    ? (event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                      }
+                    : onClickCapture
+            }
             onKeyDown={handleKeyDown}
         >
             {children}

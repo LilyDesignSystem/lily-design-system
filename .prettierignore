@@ -47,6 +47,7 @@ lily-design-system-alpine-headless/auto-resize.js
 lily-design-system-alpine-headless/overflow-navigation.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NavigationMenu.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Field.razor.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TransferList.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextAreaInput.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ClipboardCopyButton.razor.js
 lily-design-system-alpine-headless/field-control.js
@@ -73,9 +74,29 @@ compare/index.md
 # Regions written by bin/generate-registries and bin/generate-examples, which find them by exact indentation
 lily-design-system-html-css-js-examples/assets/js/pages/components-index.js
 lily-design-system-html-css-js-examples/assets/js/pages/component.js
-# Written from shared/*.ts by bin/sync-shared-modules
+# Files and inline regions written by bin/sync-shared-modules
+lily-design-system-alpine-headless/after-form-reset.js
+lily-design-system-alpine-headless/menu-popup.js
+lily-design-system-alpine-headless/slide-keys.js
+lily-design-system-alpine-headless/tree-list-keys.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Combobox.razor.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/HorizontalScroller.razor.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TreeList.razor.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/contents-nav-spy.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/form-reset.js
+lily-design-system-html-headless/components/contents-nav-spy.js
+lily-design-system-nunjucks-headless/components/combobox/combobox.js
+lily-design-system-nunjucks-headless/components/contents-nav/spy.js
+lily-design-system-nunjucks-headless/components/menu/menu-popup.js
+lily-design-system-nunjucks-headless/components/slide-keys.js
+lily-design-system-nunjucks-headless/components/switch-button/switch-button.js
+lily-design-system-nunjucks-headless/components/tree-list/tree.js
+shared/combobox-client.js
+shared/switch-button-client.js
 lily-design-system-alpine-headless/menu-keys.js
 lily-design-system-alpine-headless/context-menu-release.js
+lily-design-system-alpine-headless/transfer-focus.js
+lily-design-system-nunjucks-headless/components/transfer-list/transfer-focus.js
 lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js
 lily-design-system-alpine-headless/nest-nav.js

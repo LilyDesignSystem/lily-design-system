@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"emoji\" role=\"img\" aria-label=\"thumbs up\">👍</span>";
   const svelteSource: string = "// In your Svelte component:\nimport Emoji from \"lily-design-system-svelte-headless/components/Emoji/Emoji.svelte\";\n\n<Emoji>\n  <!-- content -->\n</Emoji>\n";
-  const usageCode: string = "<span class=\"emoji\" role=\"img\" aria-label=\"thumbs up\">👍</span>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Emoji from \"./Emoji.svelte\";\n<\/script>\n\n<Emoji\n  emoji=\"👍\"\n  label=\"Thumbs up\"\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

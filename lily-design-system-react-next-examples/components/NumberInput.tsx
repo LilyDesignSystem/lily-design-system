@@ -48,6 +48,7 @@
 //   - HTML number input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number
 //   - WAI-ARIA spinbutton role: https://www.w3.org/TR/wai-aria-1.2/#spinbutton
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface NumberInputProps {
@@ -80,16 +81,18 @@ export default function NumberInput({
     return (
         <input
             className={`number-input ${className}`}
-            type="number"
-            aria-label={label || undefined}
             value={value}
-            onChange={(e) => onChange?.(Number(e.target.value))}
+            onChange={(e) =>
+                onChange?.(e.currentTarget.value === "" ? undefined : e.currentTarget.valueAsNumber)
+            }
             min={min}
             max={max}
             step={step}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="number"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

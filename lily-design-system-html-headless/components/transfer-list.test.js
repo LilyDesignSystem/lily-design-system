@@ -85,4 +85,37 @@ describe("TransferList", function () {
         });
         expect(onTarget).toBe(true);
     });
+
+    it("follows a button removed in the click handler", async function () {
+        await fill();
+        const moved = await browser.execute(async () => {
+            const button = document.querySelector("[data-transfer-to]");
+            button.focus();
+            button.addEventListener("click", () => button.remove());
+            button.click();
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            return (
+                document.activeElement ===
+                document.querySelector('.transfer-list-target [role="listbox"]')
+            );
+        });
+        expect(moved).toBe(true);
+    });
+
+    it("preserves focus moved outside the group by the app", async function () {
+        await fill();
+        const preserved = await browser.execute(async () => {
+            const button = document.querySelector("[data-transfer-to]");
+            const outside = document.body.appendChild(document.createElement("input"));
+            button.focus();
+            button.addEventListener("click", () => {
+                button.disabled = true;
+                outside.focus();
+            });
+            button.click();
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            return document.activeElement === outside;
+        });
+        expect(preserved).toBe(true);
+    });
 });

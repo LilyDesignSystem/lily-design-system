@@ -165,6 +165,8 @@ const region = () => {
     node.scrollBy = (o) => node.scrolls.push(["by", o.left]);
     node.scrollTo = (o) => node.scrolls.push(["to", o.left]);
     Object.defineProperty(node, "scrollWidth", { value: 900 });
+    // Computed direction requires a mounted element.
+    document.body.replaceChildren(node);
     return node;
 };
 
@@ -426,4 +428,31 @@ test("Visible: reports on and off, and Once stops at the first sighting", () => 
     visible.attach(node, recorder(), true, 0, "0px");
     say(observers.at(-1), node, true);
     assert.equal(observers.at(-1).disconnected, true);
+});
+
+test("HorizontalScroller leaves keys in child inputs and composition alone", () => {
+    const node = region();
+    const field = node.appendChild(document.createElement("input"));
+    const handle = scroller.attach(node);
+    assert.equal(press(field, "ArrowLeft").defaultPrevented, false);
+    assert.equal(press(node, "End", { isComposing: true }).defaultPrevented, false);
+    assert.deepEqual(node.scrolls, []);
+    handle.dispose();
+});
+test("HorizontalScroller honours reduced motion", () => {
+    const node = region();
+    const handle = scroller.attach(node);
+    const root = document.documentElement;
+    root.dataset.motion = "reduce";
+    try {
+        let behavior;
+        node.scrollTo = (options) => {
+            behavior = options.behavior;
+        };
+        press(node, "Home");
+        assert.equal(behavior, "instant");
+    } finally {
+        delete root.dataset.motion;
+        handle.dispose();
+    }
 });

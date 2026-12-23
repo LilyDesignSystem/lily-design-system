@@ -8,10 +8,10 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   label — string, required. Accessible name for the search region via aria-label.
+//   label — accessible name for the search region when no visible heading labels it.
 //   inputLabel — string, required. No default: the words are yours. Accessible name for the text input.
 //   searchLabel — string, required. No default: the words are yours. Accessible label and text for the search button.
-//   value — string, default "". Current text input value.
+//   value — optional controlled query. Omit for native editing.
 //   placeholder — string, optional. Placeholder text for the input.
 //   onChange — (value: string) => void, optional. Callback when input value changes.
 //   onSearch — (value: string) => void, optional. Callback when search is triggered.
@@ -53,7 +53,7 @@ export interface TextInputWithSearchProps {
     inputLabel: string;
     /** Accessible label and text for the search button */
     searchLabel: string;
-    /** Current text input value */
+    /** Optional controlled value. Omit for native text editing. */
     value?: string;
     /** Placeholder text for the input */
     placeholder?: string;
@@ -73,7 +73,7 @@ export default function TextInputWithSearch({
     label,
     inputLabel,
     searchLabel,
-    value = "",
+    value,
     placeholder = undefined,
     onChange,
     onSearch,
@@ -87,15 +87,26 @@ export default function TextInputWithSearch({
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
+    const field = React.useRef<HTMLInputElement>(null);
+
     function handleSearch() {
-        onSearch?.(value);
+        const input = field.current;
+        if (!input || input.disabled || !input.reportValidity()) return;
+        onSearch?.(input.value);
     }
 
-    function handleKeydown(e: React.KeyboardEvent) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            handleSearch();
-        }
+    function handleKeydown(event: React.KeyboardEvent<HTMLInputElement>) {
+        // Enter can confirm an IME candidate. Some browsers end composition
+        // just before this keydown and still report the composition key code.
+        if (
+            event.key !== "Enter" ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229
+        )
+            return;
+        event.preventDefault();
+        handleSearch();
     }
 
     return (
@@ -106,6 +117,7 @@ export default function TextInputWithSearch({
             {...restProps}
         >
             <input
+                ref={field}
                 type="text"
                 aria-label={inputLabel}
                 value={value}

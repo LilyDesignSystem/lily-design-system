@@ -38,6 +38,17 @@ describe("Autosuggest", () => {
         expect(el().classList.contains("autosuggest")).toBe(true);
     });
 
+    it("keeps the highlighted option during IME candidate selection", async () => {
+        await mount("autosuggest");
+        await suggest(fruit);
+        await press(input(), "ArrowDown");
+        const activeId = input().getAttribute("aria-activedescendant");
+        expect(activeId).toBeTruthy();
+        for (const key of ["ArrowDown", "Enter", "Escape"]) {
+            await press(input(), key, { keyCode: 229 });
+            expect(input().getAttribute("aria-activedescendant")).toBe(activeId);
+        }
+    });
     it("starts closed with the combobox contract on the input", async () => {
         await mount("autosuggest");
         expect(input().getAttribute("role")).toBe("combobox");

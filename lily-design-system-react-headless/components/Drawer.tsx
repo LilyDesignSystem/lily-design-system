@@ -53,10 +53,16 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import React, { useRef } from "react";
-import { popupTakesEscape, useBackdropDismiss, useModalDialog, useOpenProp } from "./Dialog";
+import {
+    type DialogEvents,
+    dialogDismissHandlers,
+    useBackdropDismiss,
+    useModalDialog,
+    useOpenProp,
+} from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
-export interface DrawerProps {
+export interface DrawerProps extends DialogEvents {
     className?: string;
     /** Accessible label for the dialog. */
     label: string;
@@ -98,22 +104,6 @@ export default function Drawer({
     }
     useBackdropDismiss(ref, open && closeOnBackdrop, dismiss);
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            dismiss();
-        }
-    }
-
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        dismiss();
-    }
-
     return (
         <>
             {open && (
@@ -124,10 +114,8 @@ export default function Drawer({
                     aria-modal="true"
                     tabIndex={-1}
                     data-side={side}
-                    onKeyDown={handleKeyDown}
-                    onCancel={handleCancel}
-                    onClose={dismiss}
                     {...restProps}
+                    {...dialogDismissHandlers(restProps, dismiss)}
                 >
                     {children}
                 </dialog>

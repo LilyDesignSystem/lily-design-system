@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { slidePosition } from "./slide-keys.js";
 import { textLength } from "./text-length.js";
 import {
     isWheelRtl,
@@ -12,6 +13,8 @@ import {
     wheelMoveKey,
     wheelTypeaheadIndex,
 } from "./wheel-picker.js";
+
+export { attachTransferFocus as attachTransferList } from "./transfer-list/transfer-focus.js";
 
 const number = (el, name, fallback) => {
     const value = parseFloat(el.getAttribute(name));
@@ -76,24 +79,15 @@ export function attachExpander(root) {
 /** The arrows slide the thumb, Home goes back, and End, Enter or Space confirms at once: a bubbling "confirm". */
 export function attachSliderButton(button) {
     return listen(button, "keydown", (event) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(button))
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        if (button.disabled) return;
-        const position = number(button, "aria-valuenow", 0);
-        const step = number(button, "data-step", 10);
-        let next;
-        if (key === "ArrowRight") next = position + step;
-        else if (key === "ArrowLeft") next = position - step;
-        else if (event.key === "Home") next = 0;
-        else if (event.key === "End" || event.key === "Enter" || event.key === " ") next = 100;
-        else return;
-        event.preventDefault();
-        button.setAttribute("aria-valuenow", String(next >= 100 ? 0 : Math.max(0, next)));
-        if (next >= 100) emit(button, "confirm");
+        const next = slidePosition(
+            event,
+            button,
+            number(button, "aria-valuenow", 0),
+            number(button, "data-step", 10),
+        );
+        if (next === undefined) return;
+        button.setAttribute("aria-valuenow", String(next === 100 ? 0 : next));
+        if (next === 100) emit(button, "confirm");
     });
 }
 
@@ -175,33 +169,6 @@ export function attachScrollBar(root) {
 }
 
 /** Tiles are the consumer's [data-tile] elements. Left and right go in source order, up and down by position on screen. */
-// Focus after a transfer-list move (tasks.md P75-T6). A move button marked data-transfer-to="target" or "source" keeps focus
-// while it still has work; when the move leaves it disabled, aria-disabled or gone, focus follows the items into that list.
-export function attachTransferList(root) {
-    return listen(root, "click", (event) => {
-        const button = event.target?.closest?.("[data-transfer-to]");
-        if (!button || !root.contains(button)) return;
-        const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
-        const { setTimeout } = root.ownerDocument.defaultView;
-        setTimeout(() => {
-            const done =
-                !button.isConnected ||
-                button.disabled ||
-                button.getAttribute("aria-disabled") === "true";
-            if (!done) return;
-            const doc = root.ownerDocument;
-            const active = doc.activeElement;
-            if (active && active !== doc.body && active !== button && root.contains(active)) return;
-            const next = root
-                .querySelector(`.transfer-list-${side}`)
-                ?.querySelector(
-                    '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
-                );
-            next?.focus();
-        }, 0);
-    });
-}
-
 export function attachTileMap(root) {
     return listen(root, "keydown", (event) => {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).

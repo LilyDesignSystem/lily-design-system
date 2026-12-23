@@ -14,8 +14,9 @@
 //
 // Keyboard: native summary (Enter / Space).
 
+import { disclosureActivation } from "./button-activation";
+import { useDisclosure } from "./use-disclosure";
 import React from "react";
-import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
 export interface ThinkingProps {
@@ -30,6 +31,7 @@ export interface ThinkingProps {
     children?: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
     [key: string]: unknown;
 }
 
@@ -39,27 +41,27 @@ export default function Thinking({
     open: openProp = false,
     streaming = false,
     onChange,
+    onToggle,
     children,
     ...restProps
 }: ThinkingProps) {
     warnMissingName("Thinking", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const [open, setOpen] = useFollowedProp(openProp, openProp);
+    const disclosure = useDisclosure(openProp, onChange, onToggle);
 
     return (
         <details
             className={`thinking ${className}`}
-            open={open}
-            onToggle={(e) => {
-                const next = (e.currentTarget as HTMLDetailsElement).open;
-                if (next === open) return;
-                setOpen(next);
-                onChange?.(next);
-            }}
+            {...disclosure}
             data-streaming={streaming ? "true" : undefined}
             aria-busy={streaming ? "true" : undefined}
             {...restProps}
         >
-            <summary className="thinking-summary">{label}</summary>
+            <summary
+                {...disclosureActivation(restProps["aria-disabled"])}
+                className="thinking-summary"
+            >
+                {label}
+            </summary>
             <div className="thinking-content">{children}</div>
         </details>
     );

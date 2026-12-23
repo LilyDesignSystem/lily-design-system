@@ -17,7 +17,7 @@ export function pasteTags(
     parse: ((text: string) => string[]) | undefined,
     add: ((tag: string) => void | boolean) | undefined,
 ): boolean {
-    if (!parse) return false;
+    if (!parse || event.defaultPrevented || field.readOnly || field.disabled) return false;
     const text = event.clipboardData?.getData("text/plain") ?? "";
     const tags = tagsIn(text, parse);
     if (tags.length < 2) return false;
@@ -52,11 +52,14 @@ export function offerTags(
         spans.push([start, start + tag.length]);
         at = start + tag.length;
     }
-    const kept = spans.filter((_, i) => refused[i]);
-    return kept
-        .map(([start, end], n) =>
-            // a rejected tag before the last keeps the separator up to the tag after it in the text
-            text.slice(start, n < kept.length - 1 ? spans[spans.indexOf(kept[n]) + 1][0] : end),
-        )
-        .join("");
+    // Keep the original indexes so each separator is a direct lookup, even
+    // when a large paste contains many repeated or rejected tags.
+    const last = refused.lastIndexOf(true);
+    const kept: string[] = [];
+    for (let i = 0; i <= last; i++) {
+        if (!refused[i]) continue;
+        const [start, end] = spans[i];
+        kept.push(text.slice(start, i === last ? end : spans[i + 1][0]));
+    }
+    return kept.join("");
 }

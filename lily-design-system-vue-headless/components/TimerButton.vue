@@ -24,7 +24,9 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - The component owns the timer; clears it on unmount and on activation
 
-import { ref, onMounted, onBeforeUnmount, useAttrs } from "vue";
+import { startButtonTimer } from "./timer-fieldset";
+import { buttonCountdown, countdownSeconds } from "./button-countdown";
+import { ref, onMounted, watch, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -58,47 +60,36 @@ const emit = defineEmits<{
     (e: "click"): void;
 }>();
 
-const remainingSeconds = ref(props.duration);
-const fired = ref(false);
-let intervalId: ReturnType<typeof setInterval> | null = null;
-
-function clearTimer() {
-    if (intervalId !== null) {
-        clearInterval(intervalId);
-        intervalId = null;
-    }
-}
+const button = ref<HTMLButtonElement>();
+const remainingSeconds = ref(countdownSeconds(props.duration));
+const countdown = buttonCountdown(
+    (seconds) => {
+        remainingSeconds.value = seconds;
+    },
+    () => emit("click"),
+);
 
 onMounted(() => {
-    if (props.disabled) return;
-    const start = Date.now();
-    intervalId = setInterval(() => {
-        const elapsed = (Date.now() - start) / 1000;
-        const remaining = Math.max(0, props.duration - Math.floor(elapsed));
-        remainingSeconds.value = remaining;
-        if (remaining === 0 && !fired.value) {
-            fired.value = true;
-            clearTimer();
-            emit("click");
-        }
-    }, 250);
+    watch(
+        [() => props.duration, () => props.disabled],
+        ([duration, disabled], _, onCleanup) => {
+            if (button.value)
+                onCleanup(startButtonTimer(button.value, duration, disabled, countdown.start));
+        },
+        { immediate: true, flush: "post" },
+    );
 });
 
-onBeforeUnmount(() => {
-    clearTimer();
-});
-
-function onClick() {
-    if (fired.value || props.disabled) return;
-    fired.value = true;
-    clearTimer();
-    emit("click");
+function onClick(event: MouseEvent) {
+    if (!event.defaultPrevented && !props.disabled && !button.value?.matches(":disabled"))
+        countdown.fire();
 }
 </script>
 
 <template>
     <!-- TimerButton.vue -->
     <button
+        ref="button"
         type="button"
         class="timer-button"
         :aria-label="label"

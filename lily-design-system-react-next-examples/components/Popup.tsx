@@ -54,6 +54,7 @@
 import React from "react";
 
 import { usePopoverState } from "./Popover";
+import { resolveLabel } from "./resolve-label";
 import { warnMissingName } from "./dev-warning";
 
 export interface PopupProps {
@@ -79,15 +80,17 @@ export default function Popup({
 }: PopupProps) {
     warnMissingName("Popup", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const ref = React.useRef<HTMLDivElement>(null);
+    // Consumer refs must not replace the node observed by usePopoverState.
+    React.useImperativeHandle(restProps.ref as React.Ref<HTMLDivElement>, () => ref.current!, []);
     usePopoverState(ref, open, onChange);
     return (
         <div
-            ref={ref}
             className={`popup ${className}`}
             role="dialog"
-            aria-label={label}
-            popover="auto"
             {...restProps}
+            ref={ref}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            popover="auto"
         >
             {children}
         </div>

@@ -47,6 +47,7 @@
 //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 //   - WCAG 1.4.12 Text Spacing: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface ThemeSelectProps {
@@ -55,6 +56,8 @@ export interface ThemeSelectProps {
     label?: string;
     /** Selected theme. Bindable. */
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     /** ThemeSelectOption elements. */
     children: React.ReactNode;
     /** Callback when value changes. */
@@ -65,7 +68,8 @@ export interface ThemeSelectProps {
 export default function ThemeSelect({
     className = "",
     label,
-    value = "",
+    value,
+    defaultValue,
     onChange,
     children,
     ...restProps
@@ -73,10 +77,12 @@ export default function ThemeSelect({
     return (
         <select
             className={`theme-select ${className}`}
-            aria-label={label || undefined}
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            multiple={false}
         >
             {children}
         </select>

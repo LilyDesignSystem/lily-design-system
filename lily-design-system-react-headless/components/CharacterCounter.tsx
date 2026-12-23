@@ -48,7 +48,8 @@
 // References:
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
-import React, { useEffect, useState } from "react";
+import { useAnnouncedText } from "./use-announced-text";
+import React from "react";
 import type { TextLength } from "./text-length";
 
 export interface CharacterCounterProps {
@@ -95,14 +96,7 @@ export default function CharacterCounter({
     // What the status should say: nothing below the threshold.
     const statusText = belowThreshold ? "" : displayText;
 
-    // The status takes the text only once the count has stopped changing for announceDelay ms, so a run of keystrokes is
-    // announced once, as GOV.UK's character count does; nothing new to say starts no timer. The visible count is hidden from assistive technology.
-    const [announced, setAnnounced] = useState(statusText);
-    useEffect(() => {
-        if (statusText === announced) return;
-        const timer = setTimeout(() => setAnnounced(statusText), announceDelay);
-        return () => clearTimeout(timer);
-    }, [statusText, announced, announceDelay]);
+    const announced = useAnnouncedText(statusText, announceDelay);
 
     return (
         <span

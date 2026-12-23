@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<p class=\"error-message\" role=\"alert\">Enter your full name</p>";
   const svelteSource: string = "// In your Svelte component:\nimport ErrorMessage from \"lily-design-system-svelte-headless/components/ErrorMessage/ErrorMessage.svelte\";\n\n<ErrorMessage>\n  <!-- content -->\n</ErrorMessage>\n";
-  const usageCode: string = "<ErrorMessage>Password is required</ErrorMessage>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ErrorMessage from \"./ErrorMessage.svelte\";\n  import TextInput from \"../TextInput/TextInput.svelte\";\n  const errorId = $props.id();\n  let title = $state(\"\");\n  let checked = $state(false);\n  const invalid = $derived(checked && !title.trim());\n<\/script>\n\n<label\n  >Title <TextInput\n    bind:value={title}\n    required\n    aria-invalid={invalid}\n    aria-errormessage={invalid ? errorId : undefined}\n  /></label\n>\n<button\n  type=\"button\"\n  onclick={() => (checked = true)}>Check title</button\n>\n<ErrorMessage id={errorId}>{invalid ? \"Enter a title\" : \"\"}</ErrorMessage>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -54,6 +54,23 @@ describe("ContextMenu", () => {
         await tick();
         expect(el().hidden).toBe(false);
     });
+    it("respects composition and cancelled choices, and preserves focus moved by an action", async () => {
+        await mount("context-menu");
+        await press(target(), "F10", { shiftKey: true, isComposing: true });
+        expect(el().hidden).toBe(true);
+        await press(target(), "ContextMenu");
+        await tick();
+        items()[0].addEventListener("click", (event) => event.preventDefault(), { once: true });
+        items()[0].click();
+        await tick();
+        expect(el().hidden).toBe(false);
+        const outside = document.body.appendChild(document.createElement("button"));
+        items()[0].addEventListener("click", () => outside.focus());
+        items()[0].click();
+        await tick();
+        expect(el().hidden).toBe(true);
+        expect(document.activeElement).toBe(outside);
+    });
     it("Escape closes and returns focus to the target", async () => {
         await mount("context-menu");
         target().focus();

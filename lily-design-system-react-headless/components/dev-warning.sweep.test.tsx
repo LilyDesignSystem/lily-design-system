@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import Combobox from "./Combobox";
 import Dialog from "./Dialog";
+import TimerButton from "./TimerButton";
 import { resetDevWarnings } from "./dev-warning";
 
 const cases = [
@@ -25,4 +26,31 @@ test.each(cases)("%s warns with no name, and not with one", (name, Subject) => {
     expect(warn).not.toHaveBeenCalled();
     render(<Any>{null}</Any>);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining(`${name} has no accessible name`));
+});
+
+test("a timer checks for a visible label after mount before warning", () => {
+    render(
+        <>
+            <label htmlFor="resume">Resume</label>
+            <TimerButton
+                id="resume"
+                duration={60}
+                label=""
+            >
+                {null}
+            </TimerButton>
+        </>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+    render(
+        <TimerButton
+            duration={60}
+            label=""
+        >
+            {null}
+        </TimerButton>,
+    );
+    expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("TimerButton has no accessible name"),
+    );
 });

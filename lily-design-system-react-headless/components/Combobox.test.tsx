@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./Combobox";
@@ -168,6 +168,34 @@ describe("Combobox as a form field (P96-T45)", () => {
             </form>
         );
     }
+
+    test("typing immediately after reset wins over pending restoration", async () => {
+        const { container } = render(<Host />);
+        const form = container.querySelector("form")!;
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+
+        form.reset();
+        fireEvent.input(input, { target: { value: "fresh" } });
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(input.value).toBe("fresh");
+        expect(new FormData(form).get("medicine")).toBe("");
+    });
+
+    test("choosing an option immediately after reset wins over pending restoration", async () => {
+        const { container } = render(<Host />);
+        const form = container.querySelector("form")!;
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+
+        form.reset();
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: "Enter" });
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+    });
 
     test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
         const { container } = render(<Host />);

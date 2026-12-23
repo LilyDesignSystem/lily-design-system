@@ -7,7 +7,7 @@ The component auto-generates IDs for linking the label to its input and for asso
 ## Implementation Notes
 
 - Renders a `<div>` wrapper containing a `<label>`, consumer-provided children, optional description `<p>`, and optional error `<p>`
-- Auto-generates a unique ID using `useMemo()` if `inputId` is not provided
+- Auto-generates a unique ID using `useId()` if `inputId` is not provided
 - Derives `descId` and `errorId` from the field ID for ARIA linking
 - The `<label>` uses `for={fieldId}` to link to the consumer's input element
 - Renders no required marker of its own; `requiredText` (or `optionalText`) follows the label and is read with it
@@ -27,30 +27,41 @@ The component auto-generates IDs for linking the label to its input and for asso
 - `optionalText`: string (default: undefined) -- your words after the label of a field that is not required, such as "(optional)"
 - `as`: "div" | "fieldset" (default: "div") -- `"fieldset"` for a group of controls: the label is its `<legend>`, and the description and error describe the fieldset (not in Web Components: use `lily-fieldset`)
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
-- `errorPrefix`: string (optional) -- words read before the error ("Error:", "Gwall:"), in a `field-error-prefix` span inside the `field-error` paragraph, for the consumer's CSS to hide visually (tasks.md P96-T53)
 - `children`: ReactNode or `(f: { id, describedBy, invalid }) => ReactNode` (required) -- as a function it receives the id the label points at, the description and error ids shown (or undefined) and whether there is an error, as Svelte's children snippet does (tasks.md P96-T53); the form control (input, select, text-area-input, etc.). Give it the field's id (`inputId`); Field puts the description and error ids in its `aria-describedby`, before any of yours, and `aria-invalid="true"` while an error is shown, in the browser (tasks.md P96-T46)
 
 ## Usage
 
+Pass the same ID to the field and its control. The field links the hint and error before paint. It keeps the control's other descriptions when the error clears or the control changes. The label and control must belong to the same document or shadow root.
+
 ```tsx
 <Field
   label="Name"
+  inputId="name-input"
   description="Enter full name"
 >
   <input id="name-input" />
 </Field>
 ```
 
+For server-rendered forms, use the function child to include the links in the first HTML response. The field supplies the generated ID, the description IDs in reading order and the current error state.
+
 ```tsx
 <Field
   label="Email"
   required
-  error="Email is required"
+  description="We will send your receipt here."
+  error="Enter an email address"
+  errorPrefix="Error:"
 >
-  <input
-    id="email-input"
-    type="email"
-  />
+  {({ id, describedBy, invalid }) => (
+    <input
+      id={id}
+      type="email"
+      required
+      aria-describedby={describedBy}
+      aria-invalid={invalid || undefined}
+    />
+  )}
 </Field>
 ```
 

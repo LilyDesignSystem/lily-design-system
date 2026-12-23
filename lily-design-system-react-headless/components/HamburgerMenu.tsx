@@ -60,7 +60,9 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
-import React, { useState, useId } from "react";
+import React, { useId } from "react";
+import { useDisclosureFocus } from "./disclosure-focus";
+import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
 
 export interface HamburgerMenuProps {
@@ -70,6 +72,7 @@ export interface HamburgerMenuProps {
     children: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
     [key: string]: unknown;
 }
 
@@ -78,14 +81,35 @@ export default function HamburgerMenu({
     label,
     open: openProp = false,
     onChange,
+    onKeyDown,
     children,
     ...restProps
 }: HamburgerMenuProps) {
-    const [open, setOpen] = useState(openProp);
+    const [open, setOpen] = useFollowedProp(openProp, openProp);
+    const { triggerButton, contentRef } = useDisclosureFocus<HTMLElement>(open);
     warnMissingName("HamburgerMenu", label, restProps["aria-labelledby"]);
     const menuId = useId();
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        onKeyDown?.(event);
+        if (
+            !open ||
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.repeat
+        )
+            return;
+        event.preventDefault();
+        setOpen(false);
+        onChange?.(false);
+    }
 
-    const handleClick = () => {
+    const unavailable =
+        restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        if (event.defaultPrevented || unavailable || event.currentTarget.matches(":disabled"))
+            return;
         const newOpen = !open;
         setOpen(newOpen);
         onChange?.(newOpen);
@@ -95,18 +119,22 @@ export default function HamburgerMenu({
         <div
             className={`hamburger-menu ${className}`}
             {...restProps}
+            onKeyDown={handleKeyDown}
         >
             <button
                 type="button"
                 aria-label={label}
                 aria-expanded={open}
-                aria-controls={menuId}
+                aria-controls={open ? menuId : undefined}
+                ref={triggerButton}
+                aria-disabled={unavailable || undefined}
                 onClick={handleClick}
             >
                 {label}
             </button>
             {open && (
                 <nav
+                    ref={contentRef}
                     id={menuId}
                     aria-label={label}
                 >

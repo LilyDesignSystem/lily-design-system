@@ -880,9 +880,18 @@ describe("sabotaged widgets", () => {
         branch.tabIndex = 0;
         parent.append(branch);
         branch.addEventListener("keydown", (event) => {
+            if (
+                event.defaultPrevented ||
+                event.keyCode === 229 ||
+                event.isComposing ||
+                event.altKey
+            )
+                return;
             if (event.key === "ArrowRight") branch.setAttribute("aria-expanded", "true");
             parent.focus();
         });
-        await expect(runPattern("tree-expand", { root: branch, hook: "x" })).rejects.toThrow(/./);
+        await expect(runPattern("tree-expand", { root: branch, hook: "x" })).rejects.toThrow(
+            "focus is not on the item",
+        );
     });
 });

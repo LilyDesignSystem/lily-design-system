@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<ol class=\"accordion-list\"><li class=\"accordion-list-item\"><details><summary>Section</summary><p>Content</p></details></li></ol>";
   const svelteSource: string = "// In your Svelte component:\nimport AccordionListItem from \"lily-design-system-svelte-headless/components/AccordionListItem/AccordionListItem.svelte\";\n\n<AccordionListItem>\n  <!-- content -->\n</AccordionListItem>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import AccordionListItem from \"./AccordionListItem.svelte\";\n<\/script>\n\n<AccordionListItem>\n  <summary>What is Svelte?</summary>\n  <p>A compiler-based UI framework.</p>\n</AccordionListItem>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import AccordionListItem from \"./AccordionListItem.svelte\";\n  import AccordionList from \"../AccordionList/AccordionList.svelte\";\n  let open = $state(false);\n<\/script>\n\n<AccordionList label=\"Delivery\">\n  <AccordionListItem bind:open>\n    <summary>Tracking</summary>\n    <p>Check the dispatch email.</p>\n  </AccordionListItem>\n  <AccordionListItem aria-disabled=\"true\">\n    <summary>Change address</summary>\n    <p>Address options</p>\n  </AccordionListItem>\n</AccordionList>\n<button\n  type=\"button\"\n  onclick={() => (open = !open)}>{open ? \"Hide tracking\" : \"Show tracking\"}</button\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-disclosure-utils",
+  "type": "registry:lib",
+  "title": "use-disclosure.ts",
+  "description": "Shared helper module use-disclosure.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/followed-prop-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/use-disclosure.ts",
+      "content": "import type { ToggleEventHandler } from \"react\";\nimport { useFollowedProp } from \"./followed-prop\";\n\n/** Native toggle events are queued, including those caused by rendering an open prop.\n * Only report a change when this disclosure's own state differs. */\nexport function useDisclosure(\n    openProp: boolean,\n    onChange?: (open: boolean) => void,\n    onToggle?: ToggleEventHandler<HTMLDetailsElement>,\n) {\n    const [open, setOpen] = useFollowedProp(openProp, openProp);\n    const handleToggle: ToggleEventHandler<HTMLDetailsElement> = (event) => {\n        if (event.target !== event.currentTarget) return;\n        const next = event.currentTarget.open;\n        if (next !== open) {\n            setOpen(next);\n            onChange?.(next);\n        }\n        onToggle?.(event);\n    };\n    return { open, onToggle: handleToggle };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/use-disclosure.ts"
+    }
+  ]
+}

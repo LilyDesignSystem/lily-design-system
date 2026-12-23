@@ -16,6 +16,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     node.remove();
 });
@@ -98,4 +99,57 @@ test("a field outside a form refits on typing", () => {
     expect(node.style.height).toBe("60px");
     stop();
     expect(node.style.height).toBe("");
+});
+
+test("late observer notifications and repeated cleanup preserve the author's height", () => {
+    let notify = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+        "ResizeObserver",
+        class {
+            constructor(callback: () => void) {
+                notify = callback;
+            }
+            observe() {}
+            disconnect = disconnect;
+        },
+    );
+    node.style.setProperty("height", "8rem", "important");
+    const { refit, stop } = attachAutoResize(node);
+    expect(node.style.height).toBe("40px");
+    stop();
+    width = 120;
+    text = 100;
+    notify();
+    refit();
+    expect(node.style.height).toBe("8rem");
+    expect(node.style.getPropertyPriority("height")).toBe("important");
+    node.style.height = "5rem";
+    stop();
+    expect(node.style.height).toBe("5rem");
+    expect(disconnect).toHaveBeenCalledOnce();
+});
+
+test("a burst of form resets measures the final height once", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("ResizeObserver", undefined);
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "settings";
+    node.setAttribute("form", form.id);
+    const measure = vi.spyOn(node, "scrollHeight", "get");
+    const { stop } = attachFieldAutoResize(node);
+    try {
+        measure.mockClear();
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        text = 88;
+        expect(measure).not.toHaveBeenCalled();
+        vi.runAllTimers();
+        expect(measure).toHaveBeenCalledOnce();
+        expect(node.style.height).toBe("88px");
+    } finally {
+        stop();
+        form.remove();
+    }
 });

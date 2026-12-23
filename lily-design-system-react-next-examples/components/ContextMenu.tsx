@@ -59,7 +59,7 @@ import { popoverSupported, usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
-const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+import { choseItem, currentFocus, returnFocus, watchOutside } from "./menu-popup";
 
 export interface ContextMenuProps {
     className?: string;
@@ -73,6 +73,8 @@ export interface ContextMenuProps {
     children: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
+    onClick?: React.MouseEventHandler<HTMLDivElement>;
     [key: string]: unknown;
 }
 
@@ -82,6 +84,8 @@ export default function ContextMenu({
     subjectLabel,
     open = false,
     onChange,
+    onKeyDown,
+    onClick,
     children,
     ...restProps
 }: ContextMenuProps) {
@@ -104,32 +108,53 @@ export default function ContextMenu({
         if (open && menuRef.current) return keepOpenThroughOpeningRelease(menuRef.current);
     }, [open]);
 
-    // When the menu opens, focus moves to its first usable item (WAI-ARIA menu pattern), so the arrow keys work at once.
+    const opener = useRef<HTMLElement | null>(null);
     useEffect(() => {
-        if (open && menuRef.current) ownItems(menuRef.current)[0]?.focus();
+        const menu = menuRef.current;
+        if (!menu || !open) {
+            opener.current = null;
+            return;
+        }
+        const focused = currentFocus(menu);
+        if (!menu.contains(focused)) opener.current = focused;
+        (ownItems(menu)[0] ?? menu).focus();
     }, [open]);
 
-    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
-    function onMenuClick(event: React.MouseEvent) {
-        const item = (event.target as Element | null)?.closest?.(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") onChange?.(false);
+    useEffect(() => {
+        const menu = menuRef.current;
+        if (open && menu && !popoverSupported(menu))
+            return watchOutside(menu, () => onChange?.(false));
+    }, [open, onChange]);
+
+    function close() {
+        const menu = menuRef.current;
+        if (menu && !popoverSupported(menu)) returnFocus(menu, opener.current);
+        onChange?.(false);
     }
 
-    // Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+    function onMenuClick(event: React.MouseEvent<HTMLDivElement>) {
+        onClick?.(event);
+        if (open && !event.defaultPrevented && choseItem(event.nativeEvent, event.currentTarget))
+            close();
+    }
+
+    // Tab continues from the opener after the popup closes.
     function leave() {
         if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.hidePopover();
-        else onChange?.(false);
+        else close();
     }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (menuRef.current)
-            popupMenuKeydown(event.nativeEvent, menuRef.current, () => onChange?.(false), leave);
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        onKeyDown?.(event);
+        if (open && !event.defaultPrevented)
+            popupMenuKeydown(event.nativeEvent, event.currentTarget, close, leave);
     }
 
     return (
         <div
             className={`context-menu ${className}`}
             role="menu"
+            tabIndex={-1}
             aria-label={subjectLabel ? undefined : label}
             aria-labelledby={subjectLabel ? subjectId : undefined}
             popover="auto"

@@ -30,6 +30,16 @@ describe("FileTree", () => {
         expect(el().classList.contains("file-tree")).toBe(true);
     });
 
+    it("leaves composing and disabled branches alone", async () => {
+        await mount("file-tree");
+        item("src").focus();
+        await press(item("src"), "ArrowLeft", { keyCode: 229 });
+        expect(item("src").getAttribute("aria-expanded")).toBe("true");
+        item("docs").setAttribute("aria-disabled", "true");
+        await press(item("src"), "*");
+        expect(item("docs").getAttribute("aria-expanded")).toBe("false");
+        expect(item("etc").getAttribute("aria-expanded")).toBe("true");
+    });
     // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
     it("swaps the left and right arrows in right-to-left", async () => {
         await mount("file-tree");

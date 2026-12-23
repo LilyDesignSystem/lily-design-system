@@ -3,7 +3,6 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
-    DestroyRef,
     effect,
     ElementRef,
     inject,
@@ -14,42 +13,21 @@ import {
     untracked,
 } from "@angular/core";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { restoreOnOwnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
-type Part = "day" | "month" | "year";
-type Parts = Record<Part, string>;
-
-const SEQUENCES: Record<"ymd" | "dmy" | "mdy", Part[]> = {
-    ymd: ["year", "month", "day"],
-    dmy: ["day", "month", "year"],
-    mdy: ["month", "day", "year"],
-};
-
-type Precision = "day" | "month" | "year";
-
-/** The parts shown at each precision, in ISO order. */
-const PARTS: Record<Precision, Part[]> = {
-    day: ["year", "month", "day"],
-    month: ["year", "month"],
-    year: ["year"],
-};
-
-/** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
-function split(v: string | null | undefined, shown: Part[]): Parts {
-    const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(v ?? "");
-    const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
-    if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
-    return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
-}
-
-/** The value when every shown part is a number, else "". The calendar check is the consumer's. */
-function join(p: Parts, shown: Part[]): string {
-    if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
-    const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
-    return iso.slice(0, shown.length).join("-");
-}
+import {
+    dateParts,
+    dateSequence,
+    join,
+    split,
+    type Part,
+    type Parts,
+    type Precision,
+    restoreDateFields,
+} from "./date-parts";
 
 /**
  * DateField — a structured field for entering date components
@@ -67,6 +45,7 @@ function join(p: Parts, shown: Part[]): string {
     providers: [provideFormValue(() => DateField, "value")],
     standalone: true,
     template: `<fieldset
+        [attr.form]="form() ?? null"
         [attr.aria-label]="ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null"
         class="date-field {{ className() }}"
         [attr.data-precision]="precision() === 'day' ? null : precision()"
@@ -79,6 +58,7 @@ function join(p: Parts, shown: Part[]): string {
             <input
                 [class]="'date-field-' + part"
                 [id]="baseId() + '-' + part"
+                [attr.form]="form() ?? null"
                 [attr.name]="name() ? name() + '-' + part : null"
                 type="text"
                 inputmode="numeric"
@@ -123,6 +103,7 @@ export class DateField implements OnInit {
     readonly value = model<string>("");
     /** Base name: the parts are {name}-day, {name}-month, {name}-year. */
     readonly name = input<string>("");
+    readonly form = input<string>();
     /** "bday" for a date of birth. */
     readonly autocomplete = input<"bday" | undefined>(undefined);
     readonly description = input<string>("");
@@ -144,10 +125,8 @@ export class DateField implements OnInit {
                 .filter(Boolean)
                 .join(" ") || null,
     );
-    protected readonly shown = computed(() => PARTS[this.precision()] ?? PARTS.day);
-    protected readonly sequence = computed(() =>
-        (SEQUENCES[this.order()] ?? SEQUENCES.ymd).filter((part) => this.shown().includes(part)),
-    );
+    protected readonly shown = computed(() => dateParts(this.precision()));
+    protected readonly sequence = computed(() => dateSequence(this.order(), this.shown()));
     protected readonly labels = computed<Parts>(() => ({
         day: this.dayLabel(),
         month: this.monthLabel(),
@@ -156,35 +135,32 @@ export class DateField implements OnInit {
     protected readonly parts = signal<Parts>({ year: "", month: "", day: "" });
 
     constructor() {
+        let previous: Part[] | undefined;
         effect(() => {
-            // A value set from outside fills the parts; one the parts produced leaves them as typed.
             const value = this.value();
-            untracked(() => {
-                if (value !== join(this.parts(), this.shown()))
-                    this.parts.set(split(value, this.shown()));
-            });
+            const shown = this.shown();
+            if (previous !== shown || value !== join(untracked(this.parts), shown))
+                this.parts.set(split(value, shown));
+            previous = shown;
         });
-        // A form reset blanks the parts in the DOM; put the model and the parts back to the first value.
-        const destroyRef = inject(DestroyRef);
+        let initial: string;
         afterNextRender(() => {
-            const form = this.lilyHost.nativeElement.closest("form");
-            if (!form) return;
-            const initial = this.value();
-            let timer: ReturnType<typeof setTimeout> | undefined;
-            const onReset = (event: Event) => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    if (event.defaultPrevented) return;
-                    this.value.set(initial);
-                    this.parts.set(split(initial, this.shown()));
-                }, 0);
-            };
-            form.addEventListener("reset", onReset);
-            destroyRef.onDestroy(() => {
-                clearTimeout(timer);
-                form.removeEventListener("reset", onReset);
-            });
+            initial = this.value();
         });
+        const root = () => this.lilyHost.nativeElement.querySelector("fieldset");
+        restoreOnOwnFormReset(
+            () => {
+                this.form(); // Recheck the native owner after Angular changes the form attribute.
+                return root()?.form ?? null;
+            },
+            () => {
+                const shown = this.shown();
+                const restored = split(initial, shown);
+                this.value.set(restored.year ? initial : "");
+                this.parts.set(restored);
+                restoreDateFields(root(), restored, shown);
+            },
+        );
     }
 
     ngOnInit(): void {

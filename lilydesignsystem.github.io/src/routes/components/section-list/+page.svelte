@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<ul class=\"section-list\" aria-label=\"Sections\"><li class=\"section-list-item\"><a href=\"#\">Overview</a></li><li class=\"section-list-item\" data-current=\"true\"><a href=\"#\" aria-current=\"page\">Symptoms</a></li><li class=\"section-list-item\"><a href=\"#\">Treatment</a></li></ul>";
   const svelteSource: string = "// In your Svelte component:\nimport SectionList from \"lily-design-system-svelte-headless/components/SectionList/SectionList.svelte\";\n\n<SectionList>\n  <!-- content -->\n</SectionList>\n";
-  const usageCode: string = "<SectionList>\n  <SectionListItem><SectionLink href=\"/a\">A</SectionLink></SectionListItem>\n  <SectionListItem\n    ><SectionLink\n      href=\"/b\"\n      current\n      >B</SectionLink\n    ></SectionListItem\n  >\n</SectionList>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import SectionList from \"./SectionList.svelte\";\n  import SectionListItem from \"../SectionListItem/SectionListItem.svelte\";\n  import SectionLink from \"../SectionLink/SectionLink.svelte\";\n<\/script>\n\n<SectionList label=\"Library services\">\n  <SectionListItem><SectionLink href=\"/accounts\">Accounts</SectionLink></SectionListItem>\n  <SectionListItem><SectionLink href=\"/loans\">Loans</SectionLink></SectionListItem>\n</SectionList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

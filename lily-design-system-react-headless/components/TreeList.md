@@ -2,23 +2,19 @@
 
 TreeList is a headless hierarchical list component that uses the ARIA `tree` role with full keyboard navigation. It provides an accessible container for displaying nested or flat tree structures such as file browsers, organizational charts, or navigation menus.
 
-This component manages keyboard navigation between tree items using ArrowDown, ArrowUp, Home, and End keys with wrapping behavior. Consumers provide the tree items as children with `role="treeitem"` and `tabindex` attributes, and bring their own styling for indentation, expansion indicators, and visual hierarchy.
+The outer ordered list has `role="tree"`. A nested `TreeList` uses `role="group"` and participates in the same keyboard navigation. Give a separate widget `role="tree"` explicitly when it needs its own tab stop.
 
 ## Implementation Notes
 
-- Renders a `<ul>` element with `role="tree"` for semantic tree structure
-- Uses `aria-label` for an accessible name describing the tree
-- Maintains a `treeRef` via `useRef` to query tree items for keyboard navigation
-- Handles keyboard navigation via an `onKeyDown` handler that queries all `[role='treeitem']` elements
-- ArrowDown/ArrowUp navigate between items with wrapping; Home/End jump to first/last item
-- Spreads `restProps` onto the `<ul>` for consumer customization
-- Uses `useRef` for the element reference
+- Only one available tree item is in the tab order. Arrow keys skip hidden, disabled and collapsed content.
+- Collapsing a branch while its child has focus moves focus back to the visible parent. Hide the branch content in your application when you collapse it.
+- Nested controls keep their own keys. To cancel a navigation key, call `event.preventDefault()` in `onKeyDown`.
 
 ## Props
 
 - `label`: string (required) -- accessible name for the tree via `aria-label`
 - `children`: ReactNode (required) -- tree item elements with `role="treeitem"` to render inside the list
-- `...restProps`: unknown -- additional attributes spread onto the `<ul>` element
+- `...restProps`: unknown -- additional attributes spread onto the `<ol>` element
 
 ## Usage
 

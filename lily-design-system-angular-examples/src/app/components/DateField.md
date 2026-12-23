@@ -5,11 +5,18 @@ a structured field for entering date components
 This is the Angular headless implementation. See `components/date-field/index.md`
 in the canonical repo root for the cross-framework documentation.
 
+## Form submission
+
+With `name="start"` and `precision="month"`, the form sends `start-year` and `start-month`. Set `form` to the id of a separate form to associate every part with it. A reset restores the initial date when it matches the current precision. Cancelling the reset preserves partial edits.
+
 ## Selector
 
 ```html
 <lily-date-field
   label="Birthday"
+  dayLabel="Day"
+  monthLabel="Month"
+  yearLabel="Year"
   [error]="error()"
   [(value)]="birthday"
 />

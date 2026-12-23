@@ -13,7 +13,13 @@ A WAI-ARIA tree for file/folder hierarchies. Root `<ul role="tree">`; the consum
 
 Opening/closing is by toggling `aria-expanded` on the item; consumer CSS hides a closed folder's group. No custom event is dispatched.
 
-Deviation (React): like the Svelte canonical, expanded state and the roving tabindex are written directly onto the rendered DOM (`setAttribute`) and kept consistent with a `MutationObserver`. React does not reconcile attributes it does not render, so this is stable; but if a consumer re-renders `aria-expanded` with a changed value, its value wins on that render. The behaviour is otherwise identical.
+React can supply the initial `aria-expanded` state or change it later. Keep the same item keys across renders so the focused item retains its place.
+
+## Changing the tree
+
+The tree keeps one tab stop among the available items as folders expand, collapse or receive new children. It skips items marked hidden, inert or disabled, including those inside a closed folder. A nested tree or an editor inside an item handles its own keys.
+
+Type part of a name to move focus. A half-second pause starts a new search. A repeated initial cycles between matches. For an icon-only item, supply an accessible name with `aria-label`.
 
 ## Keyboard Interactions
 

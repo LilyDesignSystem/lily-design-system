@@ -9,7 +9,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-//   value — string, default "". Bindable text content; supports value + onChange.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   rows — number, default undefined. Number of visible text rows.
 //   required — boolean, default false. Whether the text-area-input is required.
 //   disabled — boolean, default false. Whether the text-area-input is disabled.
@@ -48,14 +48,14 @@
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
-import { attachAutoResize, type AutoResize } from "./auto-resize";
+import { attachAutoResize, attachFieldAutoResize, type AutoResize } from "./auto-resize";
 import { useNameWarning } from "./name-warning";
 
 export interface TextAreaInputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
-    /** Current value. Bindable. */
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     /** Number of visible rows. */
     rows?: number;
@@ -76,7 +76,7 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 export default function TextAreaInput({
     className = "",
     label,
-    value = "",
+    value,
     rows = undefined,
     required = false,
     disabled = false,
@@ -94,16 +94,20 @@ export default function TextAreaInput({
     );
 
     // Auto-resize: fitted while it is on, and nothing at all while it is off.
+    const controlled = value !== undefined;
     const resizer = useRef<AutoResize | null>(null);
     useBeforePaint(() => {
         if (!element.current || !autoResize) return;
-        const attached = attachAutoResize(element.current);
+        // Native editing and resetting a form can both change the text without a React render.
+        const attached = controlled
+            ? attachAutoResize(element.current)
+            : attachFieldAutoResize(element.current);
         resizer.current = attached;
         return () => {
             attached.stop();
             resizer.current = null;
         };
-    }, [autoResize]);
+    }, [autoResize, controlled]);
     useBeforePaint(() => resizer.current?.refit(), [value]);
 
     return (

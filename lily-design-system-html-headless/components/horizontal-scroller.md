@@ -69,3 +69,7 @@ ArrowRight/ArrowLeft scroll by data-step pixels (default 100), Home scrolls to t
 ## Accessibility
 
 role="region", aria-label for accessible name, tabindex="0" (a scrollable region must be focusable)
+
+## Keyboard use inside the region
+
+The region handles Left, Right, Home and End when the region itself has focus. A text input inside it keeps those keys for editing. The region also leaves canceled events, composition and browser shortcuts alone. Scrolling is immediate when the operating system requests reduced motion or the document root has `data-motion="reduce"`.

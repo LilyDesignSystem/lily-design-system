@@ -38,10 +38,13 @@
 //   - MDN <input type="color">: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/color
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface ColorInputProps {
     className?: string;
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
     disabled?: boolean;
@@ -54,7 +57,8 @@ export interface ColorInputProps {
 
 export default function ColorInput({
     className = "",
-    value = "#000000",
+    value,
+    defaultValue = "#000000",
     label,
     disabled = false,
     name = undefined,
@@ -65,14 +69,15 @@ export default function ColorInput({
     return (
         <input
             className={`color-input ${className}`}
-            type="color"
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
-            aria-label={label || undefined}
             disabled={disabled}
             name={name}
             id={id}
             {...restProps}
+            type="color"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

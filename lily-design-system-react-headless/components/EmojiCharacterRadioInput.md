@@ -11,42 +11,31 @@ This component is useful in custom-designed radio groups, card selection interfa
 - Supports `name` attribute for grouping radio buttons into a mutually exclusive set
 - Supports `value` attribute for identifying which option is selected
 - Supports `checked` and `disabled` states
-- Does not use `controlled` for checked state; consumers can use event handlers or bind directly
+- The browser manages selection. Listen for changes with `onChange`.
 - Spreads `restProps` for consumer customization (e.g., `onChange`, `id`)
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- Use `label` when the input has no visible label or `aria-labelledby`. Blank names are omitted.
 - `name`: string (default: `undefined`) -- radio group name for mutual exclusion
 - `value`: string (default: `undefined`) -- the value representing this radio option
-- `checked`: boolean (default: `false`) -- whether this radio button is currently selected
+- `checked`: boolean (default: `false`) -- whether this radio button is initially selected
 - `disabled`: boolean (default: `false`) -- whether the radio button is disabled
 - `...restProps`: any additional HTML attributes spread onto the input
 
 ## Usage
 
 ```tsx
-<EmojiCharacterRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+<label>
+  <EmojiCharacterRadioInput
+    name="reaction"
+    value="❤️"
+  />
+  Heart
+</label>
 ```
 
-```tsx
-<EmojiCharacterRadioInput label="Small" name="size" value="small" checked={true} />
-<EmojiCharacterRadioInput label="Medium" name="size" value="medium" />
-<EmojiCharacterRadioInput label="Large" name="size" value="large" />
-```
-
-```tsx
-<EmojiCharacterRadioInput
-  label="Unavailable option"
-  name="plan"
-  value="enterprise"
-  disabled={true}
-/>
-```
+Give the other options in `EmojiCharacterRadioGroup` the same `name`. The browser submits just the selected option and restores the initial selection on form reset.
 
 ## Keyboard Interactions
 

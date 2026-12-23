@@ -25,8 +25,8 @@
 // References:
 //   - Adobe Spectrum SplitView: https://spectrum.adobe.com/page/split-view/
 
-import React, { useEffect, useRef } from "react";
-import { attachSplitView } from "./widget-keys";
+import React, { useId, useLayoutEffect, useRef } from "react";
+import { attachSplitView, splitterValue } from "./widget-keys";
 
 export interface SplitViewProps {
     className?: string;
@@ -59,32 +59,51 @@ export default function SplitView({
     ...restProps
 }: SplitViewProps) {
     const root = useRef<HTMLDivElement>(null);
+    const primaryId = useId();
+    const percent = splitterValue(splitPercent);
     const latest = useRef(onSplitChange);
-    latest.current = onSplitChange;
-    useEffect(
-        () => attachSplitView(root.current!, { onChange: (next) => latest.current?.(next) }),
-        [],
-    );
+    const binding = useRef<ReturnType<typeof attachSplitView> | null>(null);
+    useLayoutEffect(() => {
+        const detach = attachSplitView(root.current!, {
+            onChange: (value) => latest.current?.(value),
+        });
+        binding.current = detach;
+        return () => {
+            detach();
+            binding.current = null;
+        };
+    }, []);
+    useLayoutEffect(() => {
+        latest.current = onSplitChange;
+        binding.current?.refresh();
+    });
 
     return (
         <div
-            ref={root}
             className={`split-view ${className}`}
+            ref={root}
             role={label ? "group" : undefined}
             aria-label={label}
             data-orientation={orientation}
-            data-split-percent={splitPercent}
+            data-split-percent={percent}
             {...restProps}
         >
-            <section className="split-view-primary">{primary}</section>
+            <section
+                className="split-view-primary"
+                id={primaryId}
+            >
+                {primary}
+            </section>
             {divider !== undefined ? (
                 divider
             ) : (
                 <div
                     className="split-view-divider"
+                    aria-label={label}
+                    aria-controls={primaryId}
                     role="separator"
                     aria-orientation={orientation}
-                    aria-valuenow={splitPercent}
+                    aria-valuenow={percent}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     tabIndex={0}

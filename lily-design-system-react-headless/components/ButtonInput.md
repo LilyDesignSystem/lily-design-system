@@ -49,6 +49,8 @@ This component is useful in form contexts where the native input semantics are p
 
 ## Keyboard Interactions
 
+Set `aria-disabled="true"` to keep the control focusable while blocking clicks, Enter and Space. Use `disabled` to remove it from the tab order. Other keys remain available to the caller.
+
 - Tab: Focus the button input
 - Enter: Activate the button (native behavior)
 - Space: Activate the button (native behavior)

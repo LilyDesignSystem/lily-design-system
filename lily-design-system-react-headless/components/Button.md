@@ -22,7 +22,7 @@ accessibility and keyboard support. It supports toggle button semantics via the
 
 - `type`: "button" | "submit" | "reset" (default: "button")
 - `disabled`: boolean (default: false)
-- `disabledFocusable`: boolean (default: false) -- with `disabled`, the button stays focusable: `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing
+- `disabledFocusable`: boolean (default: false) -- with `disabled`, the button stays focusable: `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing. The button blocks clicks before they reach nested content
 - `pressed`: boolean | undefined (default: undefined) -- toggle button state
 - `label`: string (optional) -- accessible label override
 - `onClick`: callback (optional) -- click handler

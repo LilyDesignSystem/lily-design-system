@@ -15,6 +15,8 @@ A two-panel resizable layout container with a draggable divider between them. In
 
 ## Behavior
 
+The default separator uses the group label and points to the primary panel with `aria-controls`. Keyboard and pointer changes update `data-split-percent` on the group and `--splitter-position` on the separator. The application styles the panels. Supply an accessible name on a custom divider. Use `onSplitChange` to store the position.
+
 - Renders sections for primary and secondary content
 - When `divider` is not provided, renders a default `<div role="separator" aria-orientation aria-valuenow aria-valuemin aria-valuemax tabIndex={0}>`
 

@@ -4,12 +4,17 @@ A switch input is a UI/UX component that provides a binary toggle control, simil
 
 Switch inputs are commonly used for settings, preferences, and feature toggles where users need to enable or disable a single option without submitting a form. Unlike checkboxes, switches provide immediate effect and convey an on/off semantic rather than checked/unchecked.
 
+Give the switch a `name` to include it in a form. The form sends its value only while the switch is on and enabled. Reset restores the initial checked state. Cancelling the reset leaves the switch unchanged.
+
+The switch always uses `type="button"` and `role="switch"`. Its `aria-checked` state follows `checked`. Forwarded attributes cannot turn a toggle into a form submission or override its announced state.
+
 ## Implementation Notes
 
 - Renders a `<button type="button">` element with `role="switch"` for switch semantics
 - Supports controlled component usage for the `checked` prop
 - Click handler toggles `checked` when not disabled
-- Custom `onKeyDown` handler processes the Space key to toggle state, with `preventDefault()` to avoid scrolling
+- Pointer clicks, Space and Enter share the native button click. Call `event.preventDefault()` in `onClick` to cancel a toggle.
+- With `aria-disabled="true"`, the switch stays focusable, keeps its state and contributes no form value.
 - The `type="button"` prevents accidental form submission
 - Supports rest props via `...restProps` for extensibility (e.g., `id`, `class`)
 
@@ -44,7 +49,7 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 
 ## Keyboard Interactions
 
-- Space: toggles the switch between on and off states (custom handler with `preventDefault`)
+- Press and release Space to toggle the switch.
 - Enter: activates the button (native button behavior)
 
 ## ARIA

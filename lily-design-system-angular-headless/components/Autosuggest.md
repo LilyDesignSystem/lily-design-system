@@ -5,6 +5,8 @@ a text input that proposes matching options as users type
 This is the Angular headless implementation. See `components/autosuggest/index.md`
 in the canonical repo root for the cross-framework documentation.
 
+Give each suggestion a unique, stable `value`. If results arrive in a different order, the highlight follows that value. Removing the highlighted suggestion clears the highlight. Press Escape while waiting for results to keep the list closed when they arrive.
+
 ## Selector
 
 ```html
@@ -40,7 +42,11 @@ imports: [ReactiveFormsModule, Autosuggest, LilyFormControl];
 ```
 
 ```html
-<lily-autosuggest formControlName="answer"></lily-autosuggest>
+<lily-autosuggest
+  label="Fruit"
+  formControlName="answer"
+  [suggestions]="suggestions"
+/>
 ```
 
 The form value is the component's `value` model: `writeValue` sets it, and each change the person makes reaches the form. The control is touched when focus leaves it as a whole. Disable it through the form control (`disable()`), not the

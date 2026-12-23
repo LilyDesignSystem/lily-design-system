@@ -17,7 +17,8 @@
 //   - Headless: no CSS, no styles — consumer provides
 //     overflow-x: auto + a flex/inline-flex track inside
 
-import { ref, useAttrs } from "vue";
+import { scrollHorizontal } from "./horizontal-scroll";
+import { useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -39,36 +40,14 @@ warnMissingName(
     useAttrs()["aria-labelledby"],
 );
 
-const scrollerEl = ref<HTMLDivElement | null>(null);
-
 function onKeyDown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const el = scrollerEl.value;
-    if (!el) return;
-    if (event.key === "ArrowRight") {
-        event.preventDefault();
-        el.scrollBy({ left: props.step, behavior: "smooth" });
-    } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        el.scrollBy({ left: -props.step, behavior: "smooth" });
-    } else if (event.key === "Home") {
-        event.preventDefault();
-        el.scrollTo({ left: 0, behavior: "smooth" });
-    } else if (event.key === "End") {
-        event.preventDefault();
-        el.scrollTo({
-            left: getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
-            behavior: "smooth",
-        });
-    }
+    scrollHorizontal(event.currentTarget as HTMLElement, event, props.step);
 }
 </script>
 
 <template>
     <!-- HorizontalScroller.vue -->
     <div
-        ref="scrollerEl"
         class="horizontal-scroller"
         role="region"
         :aria-label="label"

@@ -16,7 +16,7 @@ Use CheckboxGroup when you need multiple checkboxes that share a logical relatio
 
 ## Props
 
-- `label`: string (required) -- accessible label for the checkbox group, applied via `aria-label`
+- Supply `label` unless a visible legend or `aria-labelledby` already names the control. A blank `aria-label` leaves the accessible name intact.
 - `disabled`: boolean (default: false) -- disables all child inputs via native fieldset disabled
 - `children`: ReactNode (required) -- checkbox elements to render inside the fieldset
 - `...restProps`: unknown -- additional attributes spread onto the `<fieldset>` element

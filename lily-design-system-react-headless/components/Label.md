@@ -10,7 +10,7 @@ Properly associated labels are essential for form usability. When a user clicks 
 - Uses the `for` prop (mapped from the reserved keyword via `for: forProp`) to associate with a form control by ID
 - Content is provided via the `children` snippet
 - Rest props are spread onto the `<label>` element for consumer customization
-- The `for` prop is optional, allowing labels to wrap their associated control directly
+- Use `htmlFor` or `for` to reference an input by id. A nonblank `htmlFor` takes precedence. Omit both or pass blank values to wrap the control directly.
 
 ## Props
 

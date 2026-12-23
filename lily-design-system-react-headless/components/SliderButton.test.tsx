@@ -158,3 +158,161 @@ describe("SliderButton and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+describe("Slide confirmation", () => {
+    function setup(props: Partial<React.ComponentProps<typeof Subject>> = {}) {
+        const onConfirm = vi.fn();
+        const view = render(
+            <Subject
+                label="Confirm"
+                onConfirm={onConfirm}
+                {...props}
+            />,
+        );
+        const control = view.getByRole("slider");
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const position = () => control.getAttribute("aria-valuenow");
+        return { ...view, control, position, onConfirm };
+    }
+    const point = (clientX: number, pointerId = 1) => ({
+        pointerId,
+        button: 0,
+        clientX,
+        clientY: 10,
+        isPrimary: true,
+    });
+    test("a reused pointer id cannot complete an abandoned drag", () => {
+        const { control, position, onConfirm } = setup();
+        fireEvent.pointerDown(control, point(5));
+        fireEvent.pointerMove(control, point(65));
+        fireEvent.pointerDown(control, point(70));
+        fireEvent.pointerUp(control, point(95));
+        expect(onConfirm).not.toHaveBeenCalled();
+        expect(position()).toBe("0");
+        fireEvent.pointerDown(control, point(5));
+        fireEvent.pointerUp(control, { ...point(95), button: 2 });
+        expect(onConfirm).not.toHaveBeenCalled();
+        fireEvent.pointerDown(control, point(5));
+        fireEvent.pointerUp(control, point(95));
+        expect(onConfirm).toHaveBeenCalledOnce();
+    });
+    test("only the dragging pointer can confirm by releasing on the last tenth", () => {
+        const { control, position, onConfirm } = setup();
+        fireEvent.pointerDown(control, point(40));
+        fireEvent.pointerUp(control, point(99));
+        fireEvent.pointerDown(control, point(5));
+        fireEvent.pointerMove(control, point(50));
+        expect(position()).toBe("50");
+        fireEvent.pointerMove(control, point(99));
+        expect(position()).toBe("100");
+        fireEvent.pointerUp(control, point(95, 2));
+        expect(onConfirm).not.toHaveBeenCalled();
+        fireEvent.pointerUp(control, point(95));
+        expect(onConfirm).toHaveBeenCalledOnce();
+        expect(position()).toBe("0");
+    });
+    test("right-to-left gestures mirror both boundaries and can back out before release", () => {
+        const { control, position, onConfirm } = setup({ dir: "rtl" });
+        fireEvent.pointerDown(control, point(90));
+        fireEvent.pointerMove(control, point(10));
+        expect(position()).toBe("100");
+        fireEvent.pointerUp(control, point(35));
+        expect(onConfirm).not.toHaveBeenCalled();
+        fireEvent.pointerDown(control, point(90));
+        fireEvent.pointerUp(control, point(10));
+        expect(onConfirm).toHaveBeenCalledOnce();
+    });
+    test("blur, pointer cancellation, an outside release and lost capture discard the gesture", () => {
+        const { control, position, onConfirm } = setup();
+        for (const cancel of [
+            () => fireEvent.blur(control),
+            () => fireEvent.pointerCancel(control, point(95)),
+            () => fireEvent.pointerUp(control, point(101)),
+            () => fireEvent.lostPointerCapture(control, point(95)),
+        ]) {
+            fireEvent.pointerDown(control, point(10));
+            fireEvent.pointerMove(control, point(50));
+            expect(position()).toBe("50");
+            cancel();
+            expect(position()).toBe("0");
+            fireEvent.pointerUp(control, point(95));
+        }
+        expect(onConfirm).not.toHaveBeenCalled();
+    });
+    test("consumer handlers can cancel either input method without replacing built-in behavior", () => {
+        const { control, onConfirm, position } = setup({
+            onPointerUp: (e) => e.preventDefault(),
+            onKeyDown: (e) => {
+                if (e.key === "End") e.preventDefault();
+            },
+        });
+        fireEvent.pointerDown(control, point(5));
+        fireEvent.pointerUp(control, point(95));
+        fireEvent.keyDown(control, { key: "End" });
+        expect(onConfirm).not.toHaveBeenCalled();
+        fireEvent.keyDown(control, { key: "ArrowUp" });
+        expect(position()).toBe("10");
+        fireEvent.keyDown(control, { key: "Enter" });
+        expect(onConfirm).toHaveBeenCalledOnce();
+    });
+    test("composing and repeated keys cannot confirm, Escape cancels a partial step", () => {
+        const { control, position, onConfirm } = setup({ step: 50 });
+        fireEvent.keyDown(control, { key: "ArrowRight" });
+        for (const key of ["ArrowRight", "End", "Enter", " "])
+            expect(fireEvent.keyDown(control, { key, repeat: true })).toBe(false);
+        fireEvent.keyDown(control, { key: "Enter", isComposing: true });
+        fireEvent.keyDown(control, { key: "Enter", keyCode: 229 });
+        expect(onConfirm).not.toHaveBeenCalled();
+        expect(position()).toBe("50");
+        expect(fireEvent.keyDown(control, { key: "Escape" })).toBe(false);
+        expect(position()).toBe("0");
+        expect(fireEvent.keyDown(control, { key: "Escape" })).toBe(true);
+    });
+    test("a disabled fieldset or aria-disabled blocks both methods and resets progress", () => {
+        const { control, onConfirm, rerender, position } = setup();
+        fireEvent.keyDown(control, { key: "ArrowRight" });
+        rerender(
+            <Subject
+                label="Confirm"
+                aria-disabled="true"
+                onConfirm={onConfirm}
+            />,
+        );
+        expect(position()).toBe("0");
+        fireEvent.keyDown(control, { key: "Enter" });
+        rerender(
+            <fieldset disabled>
+                <Subject
+                    label="Confirm"
+                    onConfirm={onConfirm}
+                />
+            </fieldset>,
+        );
+        const field = screen.getByRole("slider");
+        fireEvent.keyDown(field, { key: "Enter" });
+        fireEvent.pointerDown(field, point(5));
+        fireEvent.pointerUp(field, point(95));
+        expect(onConfirm).not.toHaveBeenCalled();
+    });
+    test("invalid steps use the default and conflicting props cannot override semantics", () => {
+        const { control, position } = setup({ type: "submit", "aria-valuenow": 100, step: NaN });
+        expect(control.getAttribute("type")).toBe("button");
+        fireEvent.keyDown(control, { key: "ArrowUp" });
+        expect(position()).toBe("10");
+        fireEvent.keyDown(control, { key: "ArrowDown" });
+        expect(position()).toBe("0");
+    });
+    test("unmount releases the active pointer without confirming", () => {
+        const { control, onConfirm, unmount } = setup();
+        const releasePointerCapture = vi.fn();
+        Object.assign(control, {
+            setPointerCapture: vi.fn(),
+            hasPointerCapture: () => true,
+            releasePointerCapture,
+        });
+        fireEvent.pointerDown(control, point(10));
+        unmount();
+        expect(releasePointerCapture).toHaveBeenCalledWith(1);
+        expect(onConfirm).not.toHaveBeenCalled();
+    });
+});

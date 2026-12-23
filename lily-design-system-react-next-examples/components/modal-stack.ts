@@ -35,11 +35,27 @@ function restoreInert(node: HTMLDialogElement): void {
     ownInert.delete(node);
 }
 
+// Cross shadow boundaries without relying on the current window's ShadowRoot
+// constructor. A portal may be rendered in another document.
+function parentOf(node: Element): Element | null {
+    const parent = node.parentNode;
+    return parent?.nodeType === 11 ? ((parent as ShadowRoot).host ?? null) : node.parentElement;
+}
+
+function includesModal(outer: HTMLDialogElement, inner: HTMLDialogElement): boolean {
+    for (let node: Element | null = inner; node; node = parentOf(node)) {
+        if (node === outer) return true;
+    }
+    return false;
+}
+
 function syncInert(): void {
     const open = openModals.filter((node) => node.isConnected);
-    const top = open[open.length - 1];
+    const tops = new Map<Document, HTMLDialogElement>();
+    for (const node of open) tops.set(node.ownerDocument, node);
     for (const node of open) {
-        const below = node !== top && !(top && node.contains(top));
+        const top = tops.get(node.ownerDocument)!;
+        const below = node !== top && !includesModal(node, top);
         if (below && !ownInert.has(node)) {
             ownInert.set(node, node.hasAttribute("inert"));
             node.setAttribute("inert", "");
@@ -47,19 +63,39 @@ function syncInert(): void {
     }
 }
 
+// Only watch the ancestors of a fallback modal, and only for direct child
+// changes. Replacing an opener or mounting a new panel must not leave a
+// focusable sibling behind the modal. Native dialogs need no observer.
+const localFallbacks = new WeakSet<HTMLDialogElement>();
+let background: MutationObserver | undefined;
+
 /** The elements beside the paths from `<body>` to the open modals: the page behind them. */
 function pageBehind(): Set<Element> {
     const outside = new Set<Element>();
-    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
+    background?.disconnect();
+    background = undefined;
+    const documents = new Set<Document>();
+    for (const node of fallbackModals) {
+        if (!node.isConnected) continue;
+        documents.add(node.ownerDocument);
+        if (localFallbacks.has(node) && typeof MutationObserver !== "undefined") {
+            background ??= new MutationObserver(syncPage);
+        }
+    }
+    if (!documents.size) return outside;
     const kept = new Set<Element>();
     for (const node of openModals) {
-        if (!node.isConnected) continue;
-        for (let el: Element | null = node; el && el !== document.body; el = el.parentElement)
-            kept.add(el);
+        if (!node.isConnected || !documents.has(node.ownerDocument)) continue;
+        const body = node.ownerDocument.body;
+        for (let el: Element | null = node; el && el !== body; el = parentOf(el)) kept.add(el);
     }
+    const visited = new Set<ParentNode>();
     for (const el of kept) {
-        const parent = el.parentElement;
-        if (!parent) continue;
+        // A direct child of a shadow root has siblings but no parentElement.
+        const parent = el.parentNode;
+        if (!parent || visited.has(parent)) continue;
+        visited.add(parent);
+        background?.observe(parent, { childList: true });
         for (const sibling of Array.from(parent.children))
             if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
     }
@@ -96,9 +132,16 @@ function sync(): void {
  * the `open` attribute. Call {@link popModal} when it closes.
  */
 export function pushModal(node: HTMLDialogElement, native: boolean): void {
-    popModal(node);
-    openModals.push(node);
-    if (!native) fallbackModals.add(node);
+    if (openModals.includes(node)) popModal(node);
+    // React commits child layout effects first when nested dialogs mount
+    // together. Keep the innermost dialog on top in either mounting order.
+    const child = openModals.findIndex((other) => includesModal(node, other));
+    if (child === -1) openModals.push(node);
+    else openModals.splice(child, 0, node);
+    if (!native) {
+        fallbackModals.add(node);
+        localFallbacks.add(node);
+    }
     sync();
 }
 
@@ -107,6 +150,7 @@ export function popModal(node: HTMLDialogElement): void {
     const at = openModals.indexOf(node);
     if (at >= 0) openModals.splice(at, 1);
     fallbackModals.delete(node);
+    localFallbacks.delete(node);
     restoreInert(node);
     sync();
 }

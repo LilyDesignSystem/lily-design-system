@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autosuggest-keys-utils",
+  "type": "registry:lib",
+  "title": "autosuggest-keys.ts",
+  "description": "Shared helper module autosuggest-keys.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/autosuggest-keys.ts",
+      "content": "// Result order can change between keystrokes. Only the value identifies the\n// choice, including an option whose value is the empty string.\nexport function suggestionIndex(\n    suggestions: readonly { value: string }[],\n    value: string | undefined,\n): number {\n    return value === undefined ? -1 : suggestions.findIndex((item) => item.value === value);\n}\n\ntype Action = { kind: \"move\"; index: number } | { kind: \"close\" } | { kind: \"choose\" };\n\n/** Decide what to do with the key. A move to -1 opens without highlighting.\n * When results are pending, Escape withdraws the request and remains available\n * to an enclosing dialog. Other unhandled keys keep native editing behavior. */\nexport function autosuggestKey(\n    event: KeyboardEvent,\n    count: number,\n    wanted: boolean,\n    active: number,\n): Action | undefined {\n    if (\n        event.defaultPrevented ||\n        event.isComposing ||\n        event.keyCode === 229 ||\n        event.ctrlKey ||\n        event.metaKey\n    )\n        return;\n    const open = wanted && count > 0;\n    if (event.altKey) {\n        if (event.key === \"ArrowDown\" && !open && count > 0) return { kind: \"move\", index: -1 };\n        if (event.key === \"ArrowUp\" && open) return { kind: \"close\" };\n        return;\n    }\n    if (event.key === \"Escape\" && wanted) return { kind: \"close\" };\n    if (count === 0) return;\n    switch (event.key) {\n        case \"ArrowDown\":\n            return { kind: \"move\", index: open ? (active + 1) % count : 0 };\n        case \"ArrowUp\":\n            return { kind: \"move\", index: open && active > 0 ? active - 1 : count - 1 };\n        case \"Home\":\n            if (open) return { kind: \"move\", index: 0 };\n            break;\n        case \"End\":\n            if (open) return { kind: \"move\", index: count - 1 };\n            break;\n        case \"Enter\":\n            if (open && active >= 0 && active < count) return { kind: \"choose\" };\n            break;\n    }\n    return undefined;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/autosuggest-keys.ts"
+    }
+  ]
+}

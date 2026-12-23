@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"tool-call-input\" role=\"group\" aria-label=\"Input\"><pre tabindex=\"0\">{\"query\": \"weather in London\"}</pre></div>";
   const svelteSource: string = "// In your Svelte component:\nimport ToolCallInput from \"lily-design-system-svelte-headless/components/ToolCallInput/ToolCallInput.svelte\";\n\n<ToolCallInput>\n  <!-- content -->\n</ToolCallInput>\n";
-  const usageCode: string = "<div class=\"tool-call-input\" role=\"group\" aria-label=\"Input\"><pre tabindex=\"0\">{\"query\": \"weather in London\"}</pre></div>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ToolCallInput from \"./ToolCallInput.svelte\";\n<\/script>\n\n<ToolCallInput>Search for library opening hours</ToolCallInput>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

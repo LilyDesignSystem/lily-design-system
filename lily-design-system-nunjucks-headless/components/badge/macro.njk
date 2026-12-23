@@ -24,13 +24,21 @@
     {{ badge({ text: "New", label: "New item" }) }}
 #}
 {%- macro badge(params) -%}
+{%- set name = params.label if params.label and (params.label | trim) else "" -%}
+{%- set reference = "" -%}
+{%- for k, v in params.attributes -%}
+  {%- if (k | lower) == "aria-label" and v and (v | trim) -%}{%- set name = v -%}
+  {%- elif (k | lower) == "aria-labelledby" and v and (v | trim) -%}{%- set reference = v -%}
+  {%- endif -%}
+{%- endfor -%}
 <span
   class="badge{% if params.classes %} {{ params.classes }}{% endif %}"
   data-type="{{ params.type | default('default') }}"
   {%- if params.id %} id="{{ params.id }}"{% endif %}
-  {%- if params.live %} role="status"{% elif params.label %} role="img"{% endif %}
-  {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
-  {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+  {%- if params.live %} role="status"{% elif name or reference %} role="img"{% endif %}
+  {%- if name %} aria-label="{{ name }}"{% endif %}
+  {%- if reference %} aria-labelledby="{{ reference }}"{% endif %}
+  {%- for k, v in params.attributes %}{% if (k | lower) not in ["aria-label", "aria-labelledby"] %} {{ k }}="{{ v }}"{% endif %}{% endfor %}
 >
   {%- if params.html -%}{{ params.html | safe }}
   {%- elif params.text -%}{{ params.text }}

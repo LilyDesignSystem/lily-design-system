@@ -43,6 +43,7 @@
 //   - HTML input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface MeasurementSystemInputProps {
     className?: string;
@@ -50,6 +51,8 @@ export interface MeasurementSystemInputProps {
     label?: string;
     /** Bindable measurement system name */
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     /** Whether the input is required */
     required?: boolean;
     /** Whether the input is disabled */
@@ -62,7 +65,8 @@ export interface MeasurementSystemInputProps {
 export default function MeasurementSystemInput({
     className = "",
     label,
-    value = "",
+    value,
+    defaultValue,
     required = false,
     disabled = false,
     onChange,
@@ -71,13 +75,14 @@ export default function MeasurementSystemInput({
     return (
         <input
             className={`measurement-system-input ${className}`}
-            type="text"
-            aria-label={label || undefined}
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="text"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

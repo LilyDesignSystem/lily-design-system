@@ -116,3 +116,37 @@ describe("SliderButton and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+test("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", async () => {
+    const { emitted } = render(Subject, { props: { label: "Confirm", step: -1 } });
+    const button = screen.getByRole("slider");
+    for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+        const event = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        if (!Object.keys(init).length) event.preventDefault();
+        button.dispatchEvent(event);
+    }
+    expect(emitted().confirm?.length ?? 0).toBe(0);
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("10");
+    await fireEvent.keyDown(button, { key: "Escape" });
+    expect(button.getAttribute("aria-valuenow")).toBe("0");
+    await fireEvent.keyDown(button, { key: "End" });
+    expect(emitted().confirm?.length ?? 0).toBe(1);
+});
+
+test("disabling and re-enabling clears a partial keyboard confirmation", async () => {
+    const { rerender, emitted } = render(Subject, { props: { label: "Confirm", step: 50 } });
+    const button = screen.getByRole("slider");
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("50");
+    await rerender({ disabled: true });
+    await rerender({ disabled: false });
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(button.getAttribute("aria-valuenow")).toBe("50");
+    expect(emitted().confirm).toBeUndefined();
+});

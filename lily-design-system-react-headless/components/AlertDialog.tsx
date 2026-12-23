@@ -64,9 +64,14 @@
 
 import React, { useId, useRef } from "react";
 
-import { popupTakesEscape, useModalDialog, type FocusTarget } from "./Dialog";
+import {
+    type DialogEvents,
+    dialogDismissHandlers,
+    useModalDialog,
+    type FocusTarget,
+} from "./Dialog";
 
-export interface AlertDialogProps {
+export interface AlertDialogProps extends DialogEvents {
     className?: string;
     /** Whether the dialog is visible */
     open?: boolean;
@@ -113,23 +118,6 @@ export default function AlertDialog({
     // A real modal (tasks.md P14-T4): showModal() makes the page behind inert and traps Tab; Escape fires `cancel`.
     useModalDialog(ref, open, true, { initialFocus, returnFocus });
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        // An open popup inside takes the first Escape (tasks.md P76-T4).
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            if (dismissible) onChange?.(false);
-        }
-    }
-
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        if (dismissible) onChange?.(false);
-    }
-
     const Title = headingLevel ? (`h${headingLevel}` as const) : "p";
 
     return (
@@ -140,13 +128,12 @@ export default function AlertDialog({
                         ref={ref}
                         className={`alert-dialog ${className}`}
                         role="alertdialog"
+                        tabIndex={-1}
                         aria-labelledby={titleId}
                         aria-describedby={description ? descriptionId : undefined}
                         aria-modal="true"
-                        onKeyDown={handleKeyDown}
-                        onCancel={handleCancel}
-                        onClose={() => onChange?.(false)}
                         {...restProps}
+                        {...dialogDismissHandlers(restProps, () => onChange?.(false), dismissible)}
                     >
                         <div className="alert-dialog-content">
                             <Title

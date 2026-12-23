@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // Exercise the pattern tester through the same framework-neutral handlers that the catalogs ship. The package suites
 // run these contracts through rendered components; these direct cases keep coverage of the harness visible in shared/.
-import { afterEach, describe, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 
 import { attachCommand } from "./command-keys";
 import { attachMenu } from "./menu-keys";
+import { treeBranchKey } from "./tree-list-keys";
 import { runPattern } from "./pattern-tester";
 import {
     attachCropper,
@@ -32,6 +33,21 @@ describe("pattern tester through shared handlers", () => {
         await runPattern("menu", { root, hook: "menu" });
         root.innerHTML = "";
         await runPattern("menu-submenu", { root, hook: "menu" });
+        detach();
+    });
+
+    test("a submenu contract uses its shadow tree and sends composing and handled keys", async () => {
+        const host = mount("<div></div>");
+        const shadow = host.attachShadow({ mode: "closed" });
+        const root = shadow.appendChild(document.createElement("div"));
+        root.setAttribute("role", "menubar");
+        const observed: string[] = [];
+        root.addEventListener("keydown", (event) => {
+            if (event.defaultPrevented || event.keyCode === 229) observed.push(event.key);
+        });
+        const detach = attachMenu(root, "horizontal");
+        await runPattern("menubar-submenu", { root, hook: "menu-bar" });
+        expect(observed).toEqual(["ArrowDown", "Escape"]);
         detach();
     });
 
@@ -171,18 +187,9 @@ describe("pattern tester through shared handlers", () => {
         branch.tabIndex = 0;
         parent.append(branch);
         branch.addEventListener("keydown", (event) => {
-            const child = branch.querySelector<HTMLElement>('[role="treeitem"]');
-            if (event.key === "ArrowRight") {
-                if (branch.getAttribute("aria-expanded") === "false")
-                    branch.setAttribute("aria-expanded", "true");
-                else child?.focus();
-                event.preventDefault();
-            } else if (event.key === "ArrowLeft") {
-                if (branch.getAttribute("aria-expanded") === "true")
-                    branch.setAttribute("aria-expanded", "false");
-                else parent.focus();
-                event.preventDefault();
-            }
+            treeBranchKey(event, branch, branch.getAttribute("aria-expanded") === "true", (next) =>
+                branch.setAttribute("aria-expanded", String(next)),
+            );
         });
         await runPattern("tree-expand", { root: branch, hook: "tree-list-item" });
     });

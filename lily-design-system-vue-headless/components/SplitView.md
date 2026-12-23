@@ -13,7 +13,7 @@ A two-panel resizable layout container with a draggable divider between them.
 
 - `label`: string (**required**) — aria-label for the container
 - `orientation`: `"horizontal" | "vertical"` (default `"horizontal"`)
-- `splitPercent`: number 0–100 (default `50`)
+- `splitPercent`: number 0–100 (default `50`). Use `v-model:split-percent` to follow the position.
 
 ## Slots
 
@@ -26,13 +26,19 @@ A two-panel resizable layout container with a draggable divider between them.
 ```vue
 <SplitView label="Editor" orientation="horizontal" :split-percent="60">
     <template #primary>
-        <FileTree label="Files" />
+        <p>Document</p>
     </template>
     <template #secondary>
-        <Editor />
+        <p>Preview</p>
     </template>
 </SplitView>
 ```
+
+## Keyboard and pointer behavior
+
+Drag the divider or move it with the arrow keys along its axis. Home and End move to the bounds. Enter collapses or restores the primary panel. The default divider uses the group label and points to the primary section with `aria-controls`.
+
+A nested split view has independent controls. A Splitter in the divider slot supplies its own step and orientation.
 
 ## ARIA
 
@@ -50,7 +56,7 @@ A two-panel resizable layout container with a draggable divider between them.
 
 ## Headless
 
-Renders semantic HTML and ARIA only. Consumers supply CSS to lay out the panels (e.g. flex / grid) and wire up resize handlers.
+Renders semantic HTML and ARIA only. Use the reported percentage to size the panels in your layout.
 
 ## Testing
 

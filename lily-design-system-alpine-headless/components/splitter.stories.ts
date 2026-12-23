@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<div x-data="lilySplitter(50, \'vertical\')">\n  <!-- Consumer provides the first pane -->\n  <div class="splitter" aria-label="" x-bind="separator"></div>\n  <!-- Consumer provides the second pane -->\n</div>';
+    '<div x-data="lilySplitter(50, \'vertical\')">\n  <div class="splitter" aria-label="Resize panels" x-bind="separator"></div>\n</div>';
 
 const meta = {
     title: "Headless/Splitter",

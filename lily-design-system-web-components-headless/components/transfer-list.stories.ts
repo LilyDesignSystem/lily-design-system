@@ -1,16 +1,30 @@
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
 
-import "./transfer-list.js";
+import { TransferList } from "./transfer-list.js";
+import { expect, waitFor } from "storybook/test";
 import { h } from "../stories/render.js";
 
-const SLOT =
-    '<ul role="listbox" slot="source"><li role="option">Admin</li><li role="option">Editor</li></ul>' +
-    '<div slot="actions"><button type="button" aria-label="Move to selected">→</button><button type="button" aria-label="Move to available">←</button></div>' +
-    '<ul role="listbox" slot="target"><li role="option">Viewer</li></ul>';
+if (!customElements.get("lily-transfer-list"))
+    customElements.define("lily-transfer-list", TransferList);
+
+const SLOT = `<select slot="source" aria-label="Available roles" size="3"><option>Editor</option></select><div slot="actions"><button type="button" data-transfer-to="target" >Add editor</button><button type="button" data-transfer-to="source" disabled>Remove editor</button></div><select slot="target" aria-label="Selected roles" size="3"></select>`;
 
 const meta: Meta = {
     title: "Content/TransferList",
-    render: (args) => h("lily-transfer-list", args as Record<string, string | boolean>, SLOT),
+    render: (args) => {
+        const group = h("lily-transfer-list", args as Record<string, string | boolean>, SLOT);
+        const [available, selected] = group.querySelectorAll("select");
+        const [add, remove] = group.querySelectorAll("button");
+        const option = available.querySelector("option")!;
+        function assign(active: boolean) {
+            (active ? selected : available).append(option);
+            add.disabled = active;
+            remove.disabled = !active;
+        }
+        add.addEventListener("click", () => assign(true));
+        remove.addEventListener("click", () => assign(false));
+        return group;
+    },
     args: {
         label: "Assign roles",
         "source-label": "Available roles",
@@ -21,4 +35,21 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Default: Story = {};
+export const Default: Story = {
+    play: async ({ canvas, userEvent }) => {
+        const add = canvas.getByRole("button", { name: "Add editor" });
+        const remove = canvas.getByRole("button", { name: "Remove editor" });
+        const selected = canvas.getByRole("listbox", { name: "Selected roles" });
+        const available = canvas.getByRole("listbox", { name: "Available roles" });
+        add.focus();
+        await userEvent.keyboard("{Enter}");
+        await waitFor(() => expect(selected).toHaveFocus());
+        await expect(selected).toHaveTextContent("Editor");
+        await expect(add).toBeDisabled();
+        remove.focus();
+        await userEvent.keyboard("{Enter}");
+        await waitFor(() => expect(available).toHaveFocus());
+        await expect(available).toHaveTextContent("Editor");
+        await expect(remove).toBeDisabled();
+    },
+};

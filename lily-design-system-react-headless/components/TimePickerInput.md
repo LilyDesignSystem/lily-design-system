@@ -13,8 +13,9 @@ This headless component wraps a native `<input type="time">` element with an acc
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- current time value in HH:MM format; controlled
+- `label` — accessible name when the control has no visible label.
+- `value` — optional controlled string. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to an empty string. The browser keeps edits and handles form reset.
 - `required`: boolean (default: false) -- whether a value is required for form submission
 - `disabled`: boolean (default: false) -- whether the input is disabled
 

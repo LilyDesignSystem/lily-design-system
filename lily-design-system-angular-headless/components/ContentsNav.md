@@ -8,7 +8,15 @@ in the canonical repo root for the cross-framework documentation.
 ## Selector
 
 ```html
-<lily-contents-nav></lily-contents-nav>
+<lily-contents-nav
+  label="On this page"
+  [spy]="true"
+>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+  </ol>
+</lily-contents-nav>
+<h2 id="overview">Overview</h2>
 ```
 
 ## Files
@@ -43,3 +51,7 @@ Inputs: `spy`, `offset` (px, default 0), `root` (element, default the viewport),
 - **Clicks:** the clicked link becomes current at once and stays so until the scroll settles (`scrollend`, or 1 s).
 - **Not done for you:** smooth scrolling (CSS `scroll-behavior` inside `prefers-reduced-motion: no-preference`), a fixed
   header's offset (`scroll-margin-top` on the targets plus the same `offset`), moving focus, and updating the URL.
+
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.

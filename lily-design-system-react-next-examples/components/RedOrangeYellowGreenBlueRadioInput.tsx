@@ -50,6 +50,7 @@
 //   - MDN input type="radio": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface RedOrangeYellowGreenBlueRadioInputProps {
     className?: string;
@@ -88,8 +89,6 @@ export default function RedOrangeYellowGreenBlueRadioInput({
     return (
         <input
             className={`red-orange-yellow-green-blue-radio-input ${className}`}
-            type="radio"
-            aria-label={label || undefined}
             name={name}
             value={value}
             data-value={value}
@@ -97,6 +96,8 @@ export default function RedOrangeYellowGreenBlueRadioInput({
             disabled={disabled}
             onChange={handleChange}
             {...restProps}
+            type="radio"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

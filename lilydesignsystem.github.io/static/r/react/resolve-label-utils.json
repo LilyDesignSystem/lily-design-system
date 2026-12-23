@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resolve-label-utils",
+  "type": "registry:lib",
+  "title": "resolve-label.ts",
+  "description": "Shared helper module resolve-label.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/resolve-label.ts",
+      "content": "/** A blank forwarded name must leave a visible label or heading available. */\nexport function resolveLabel(\n    label: string | undefined,\n    ariaLabel: unknown,\n    fallback?: string,\n): string | undefined {\n    if (typeof ariaLabel === \"string\" && ariaLabel.trim()) return ariaLabel;\n    if (label?.trim()) return label;\n    return fallback?.trim() ? fallback : undefined;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/resolve-label.ts"
+    }
+  ]
+}

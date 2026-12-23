@@ -48,6 +48,34 @@ describe("badge", () => {
         expect(document.querySelector("span em").textContent).toBe("Call");
     });
 
+    it("a reference alone names a static badge and a blank reference leaves plain text", () => {
+        for (const reference of ["count context", " \u3000"]) {
+            const { document } = render("badge", {
+                text: "3",
+                attributes: { "aria-labelledby": reference, "data-count": "3" },
+            });
+            const badge = document.querySelector(".badge");
+            expect(badge.getAttribute("role")).toBe(reference.trim() ? "img" : null);
+            expect(badge.getAttribute("aria-labelledby")).toBe(reference.trim() ? reference : null);
+            expect(badge.getAttribute("data-count")).toBe("3");
+        }
+    });
+
+    it("emits one escaped label with forwarded names taking precedence over the fallback", () => {
+        for (const label of ['  未読 "3" & <4  ', "\t\u00a0"]) {
+            const { document, html } = render("badge", {
+                text: "3",
+                label: "Unread",
+                live: true,
+                attributes: { "aria-label": label },
+            });
+            const badge = document.querySelector(".badge");
+            expect(html.match(/aria-label=/g)).toHaveLength(1);
+            expect(badge.getAttribute("aria-label")).toBe(label.trim() ? label : "Unread");
+            expect(badge.getAttribute("role")).toBe("status");
+        }
+    });
+
     it("contains no <style> or <script> tags", () => {
         const { html } = render("badge", { text: "x" });
         expect(html).not.toContain("<style");
@@ -64,4 +92,12 @@ describe("badge", () => {
         expect(role({ live: true })).toBe("status");
         expect(role({ live: true, label: "Story" })).toBe("status");
     });
+});
+
+it.each([false, true])("a blank label does not mask a badge with live %s", (live) => {
+    const { document } = render("badge", { text: "3", label: " \u00a0", live });
+    const badge = document.querySelector(".badge");
+    expect(badge.getAttribute("role")).toBe(live ? "status" : null);
+    expect(badge.hasAttribute("aria-label")).toBe(false);
+    expect(badge.textContent.trim()).toBe("3");
 });

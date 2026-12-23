@@ -46,6 +46,7 @@
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 //   - WAI-ARIA Images Tutorial: https://www.w3.org/WAI/tutorials/images/decorative/
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface IconProps {
@@ -53,6 +54,9 @@ export interface IconProps {
     label?: string;
     decorative?: boolean;
     children: React.ReactNode;
+    role?: React.AriaRole;
+    "aria-labelledby"?: string;
+    "aria-hidden"?: React.AriaAttributes["aria-hidden"];
     [key: string]: unknown;
 }
 
@@ -66,10 +70,11 @@ export default function Icon({
     return (
         <span
             className={`icon ${className}`}
-            role={decorative ? undefined : "img"}
-            aria-label={label}
-            aria-hidden={decorative || undefined}
             {...restProps}
+            role={decorative ? undefined : (restProps.role ?? "img")}
+            aria-label={decorative ? undefined : resolveLabel(label, restProps["aria-label"])}
+            aria-labelledby={decorative ? undefined : restProps["aria-labelledby"]}
+            aria-hidden={decorative || restProps["aria-hidden"]}
         >
             {children}
         </span>

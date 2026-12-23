@@ -74,21 +74,31 @@ export default function VideoPlayer({
         if (!autoplay) return;
         const video = videoRef.current;
         if (!video || typeof IntersectionObserver === "undefined") return;
+        let active = true;
+        const threshold = 0.5;
         const observer = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
+                if (!active) return;
+                // A batch can cross the threshold more than once. Act on the final sample only.
+                for (let i = entries.length - 1; i >= 0; i--) {
+                    const entry = entries[i];
+                    if (entry.target !== video) continue;
+                    if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
                         void video.play().catch(() => {});
                     } else {
                         video.pause();
                     }
+                    break;
                 }
             },
-            { threshold: 0.5 },
+            { threshold },
         );
         observer.observe(video);
-        return () => observer.disconnect();
-    }, [autoplay]);
+        return () => {
+            active = false;
+            observer.disconnect();
+        };
+    }, [autoplay, src]);
 
     return (
         <figure

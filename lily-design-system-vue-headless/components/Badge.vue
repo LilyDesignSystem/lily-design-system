@@ -52,7 +52,10 @@
 // References:
 //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
-withDefaults(
+import { useAttrs } from "vue";
+import { badgeName } from "./badge-name";
+defineOptions({ inheritAttrs: false });
+const props = withDefaults(
     defineProps<{
         /** Badge variant for semantic meaning */
         type?: "default" | "info" | "success" | "warning" | "error";
@@ -67,14 +70,20 @@ withDefaults(
         live: false,
     },
 );
+const attrs = useAttrs();
+function accessible() {
+    return badgeName(props.label, attrs["aria-label"], attrs["aria-labelledby"]);
+}
 </script>
 
 <template>
     <!-- Badge.vue -->
     <span
         class="badge"
-        :role="live ? 'status' : label ? 'img' : undefined"
-        :aria-label="label || undefined"
+        :role="live ? 'status' : accessible().named ? 'img' : undefined"
+        v-bind="$attrs"
+        :aria-label="accessible().name"
+        :aria-labelledby="accessible().reference"
         :data-type="type"
     >
         <slot />

@@ -1,57 +1,50 @@
 # EmojiCharacterRadioGroup
 
-EmojiCharacterRadioGroup is a headless fieldset container that groups related radio buttons under the ARIA `radiogroup` role. It provides an accessible label for the entire group, enabling screen readers and assistive technologies to communicate the relationship between individual radio buttons.
-
-Use EmojiCharacterRadioGroup when you need a set of mutually exclusive options, such as selecting a size, choosing a shipping method, or picking a preference. The component wraps native radio inputs in a `<fieldset>` element, ensuring proper semantic grouping and accessibility without imposing any visual styling.
-
-## Implementation Notes
-
-- Renders a `<fieldset>` element with `role="radiogroup"` for explicit ARIA semantics
-- The `aria-label` attribute on the fieldset provides an accessible name for the group
-- Consumer provides radio button children (typically `<label>` elements wrapping `<input type="radio">`)
-- Spreads `restProps` onto the fieldset for consumer customization
-- Uses TypeScript typed props
-- No internal state management; radio selection is handled by native radio input behavior
+Group related choices under one question. Put the question in a visible `<legend>` and give each `EmojiCharacterRadioInput` the same `name`. Only the selected value is submitted.
 
 ## Props
 
-- `label`: string (required) -- accessible label for the radio group, applied via `aria-label`
-- `children`: ReactNode (required) -- radio button elements to render inside the fieldset
-- `...restProps`: unknown -- additional attributes spread onto the `<fieldset>` element
+- `children` contains the question and labelled choices.
+- `label` names the group when there is no visible legend. You can also reference a heading with `aria-labelledby`. A nonblank `aria-label` overrides `label`.
+- Other fieldset attributes, including `disabled`, pass through to the group.
 
 ## Usage
 
 ```tsx
-<EmojiCharacterRadioGroup label="Size">
-  <label>
-    <input
-      type="radio"
-      name="size"
-      value="s"
-    />{" "}
-    Small
-  </label>
-  <label>
-    <input
-      type="radio"
-      name="size"
-      value="m"
-    />{" "}
-    Medium
-  </label>
-</EmojiCharacterRadioGroup>
+import EmojiCharacterRadioGroup from "./EmojiCharacterRadioGroup";
+import EmojiCharacterRadioInput from "./EmojiCharacterRadioInput";
+
+const options = [
+  { value: "👍", label: "Thumbs up" },
+  { value: "❤️", label: "Heart" },
+  { value: "🎉", label: "Celebration" },
+];
+
+export default function EmojiCharacterRadioGroupExample() {
+  return (
+    <EmojiCharacterRadioGroup>
+      <legend>Reaction</legend>
+      {options.map((option) => (
+        <label key={option.value}>
+          <EmojiCharacterRadioInput
+            name="reaction"
+            value={option.value}
+          />
+          {option.label}
+        </label>
+      ))}
+    </EmojiCharacterRadioGroup>
+  );
+}
 ```
 
 ## Keyboard Interactions
 
-- Tab: Moves focus into the radio group; within the group, arrow keys move between radio buttons (native browser behavior)
-- Arrow Up / Arrow Down: Moves selection between radio buttons within the group (native radio behavior)
-- Space: Selects the focused radio button (native radio behavior)
+Tab moves into or out of the group. Arrow keys move the selection between enabled options. Space selects the focused option.
 
 ## ARIA
 
-- `role="radiogroup"` -- identifies the fieldset as a group of radio buttons
-- `aria-label={label}` -- provides an accessible name for the group so screen readers announce the purpose
+The fieldset has `role="radiogroup"`. A legend names the group, and each label names one radio button.
 
 ## References
 

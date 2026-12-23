@@ -20,6 +20,8 @@ Unlike tooltips, popovers can contain rich interactive content such as text, for
 - `children`: ReactNode (required) -- the popover content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
+The panel keeps automatic dismissal enabled when attributes are forwarded. Pass `onChange` to follow the panel’s own toggle events. A forwarded React 19 ref points to the same element.
+
 ## Usage
 
 ```tsx
@@ -46,8 +48,8 @@ export function MoreInformation() {
 
 ## Keyboard Interactions
 
-- Escape: Consumer should implement closing the popover by setting `open` to false
-- Tab: Should trap focus within the popover when open (consumer responsibility)
+- Escape and outside presses close the native popover. In the hidden fallback, the consumer manages dismissal with `open`.
+- Tab follows the page’s normal order. For a modal focus trap, use `Dialog`.
 
 ## ARIA
 

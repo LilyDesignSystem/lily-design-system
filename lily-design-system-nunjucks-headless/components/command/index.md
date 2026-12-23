@@ -11,15 +11,20 @@ See [components/command/index.md](../../../components/command/index.md) for the 
 ```njk
 {% from "components/command/macro.njk" import command %}
 
-{{ command({ }) }}
+{% call command({ id: "files", label: "Files" }) %}
+  <div role="option">Open</div>
+  <div role="option">Save</div>
+{% endcall %}
 ```
 
 The macro is markup only. Load the keys once, as an ES module:
 
 ```js
 import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/command/command.js";
-autoInit();
+const handles = autoInit();
 ```
+
+Repeated calls reuse existing bindings. When removing the controls, call each returned cleanup function. Give each control a unique `id`. The highlight clears when a result disappears or becomes disabled.
 
 ## Files
 

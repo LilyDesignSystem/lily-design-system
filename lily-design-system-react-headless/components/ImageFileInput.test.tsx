@@ -20,3 +20,29 @@ describe("ImageFileInput", () => {
         expect(screen.getByTestId("ii")).toBeTruthy();
     });
 });
+
+test("an image picker cannot become a text input through forwarded props", () => {
+    const { getByLabelText } = render(
+        <Subject
+            label="Photo"
+            type="text"
+        />,
+    );
+    expect(getByLabelText("Photo").getAttribute("type")).toBe("file");
+});
+test("blank forwarded names leave the field label or associated label available", () => {
+    const { getByLabelText, rerender } = render(
+        <Subject
+            label="Photo"
+            aria-label="   "
+        />,
+    );
+    expect(getByLabelText("Photo").getAttribute("aria-label")).toBe("Photo");
+    rerender(
+        <label>
+            Picture
+            <Subject label="   " />
+        </label>,
+    );
+    expect(getByLabelText("Picture").hasAttribute("aria-label")).toBe(false);
+});

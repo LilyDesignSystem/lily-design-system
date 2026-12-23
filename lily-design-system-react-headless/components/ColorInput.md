@@ -12,8 +12,9 @@ A color input wraps the native HTML `<input type="color">` element, providing a 
 
 ## Props
 
-- `value`: string (default: `"#000000"`) -- current hex color string, controlled via `value + onChange`
-- `label`: string (required) -- accessible name via `aria-label`
+- `value` — optional controlled string. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to `#000000`. The browser keeps edits and handles form reset.
+- `label` — accessible name when the control has no visible label.
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
 - `name`: string (default: `undefined`) -- form field name
 - `id`: string (default: `undefined`) -- element ID

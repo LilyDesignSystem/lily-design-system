@@ -41,11 +41,19 @@
 // References:
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
-import { computed, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch } from "vue";
+import { computed, ref, useAttrs, useId, watch } from "vue";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
-type Part = "day" | "month" | "year";
-type Parts = Record<Part, string>;
+import {
+    dateParts,
+    dateSequence,
+    join,
+    split,
+    type Part,
+    type Parts,
+    restoreDateFields,
+} from "./date-parts";
+import { useFormResetOf } from "./form-reset";
 
 const props = withDefaults(
     defineProps<{
@@ -63,6 +71,7 @@ const props = withDefaults(
         precision?: "day" | "month" | "year";
         /** Base name: the parts are {name}-day, {name}-month, {name}-year. */
         name?: string;
+        form?: string;
         /** "bday" for a date of birth. */
         autocomplete?: "bday";
         /** Helper text, linked from the fieldset. */
@@ -94,37 +103,7 @@ const props = withDefaults(
 const modelValue = defineModel<string>({ default: "" });
 warnMissingName("DateField", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
 
-const SEQUENCES: Record<"ymd" | "dmy" | "mdy", Part[]> = {
-    ymd: ["year", "month", "day"],
-    dmy: ["day", "month", "year"],
-    mdy: ["month", "day", "year"],
-};
-
-type Precision = "day" | "month" | "year";
-
-/** The parts shown at each precision, in ISO order. */
-const PARTS: Record<Precision, Part[]> = {
-    day: ["year", "month", "day"],
-    month: ["year", "month"],
-    year: ["year"],
-};
-
-/** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
-function split(v: string | null | undefined, shown: Part[]): Parts {
-    const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(v ?? "");
-    const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
-    if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
-    return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
-}
-
-/** The value when every shown part is a number, else "". The calendar check is the consumer's. */
-function join(p: Parts, shown: Part[]): string {
-    if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
-    const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
-    return iso.slice(0, shown.length).join("-");
-}
-
-const shownParts = computed(() => PARTS[props.precision] ?? PARTS.day);
+const shownParts = computed(() => dateParts(props.precision));
 if (shownParts.value.includes("day"))
     warnMissingProp("DateField", "dayLabel", props.dayLabel, "the day part needs a label.");
 if (shownParts.value.includes("month"))
@@ -145,14 +124,12 @@ const labels = computed<Parts>(() => ({
     month: props.monthLabel ?? "",
     year: props.yearLabel,
 }));
-const sequence = computed(() =>
-    (SEQUENCES[props.order] ?? SEQUENCES.ymd).filter((part) => shownParts.value.includes(part)),
-);
+const sequence = computed(() => dateSequence(props.order, shownParts.value));
 
 const parts = ref<Parts>(split(modelValue.value, shownParts.value));
-watch(modelValue, (value) => {
+watch([modelValue, shownParts], ([value, shown], [, previous]) => {
     // A value set from outside fills the parts; one the parts produced leaves them as typed.
-    if (value !== join(parts.value, shownParts.value)) parts.value = split(value, shownParts.value);
+    if (previous !== shown || value !== join(parts.value, shown)) parts.value = split(value, shown);
 });
 
 function update(part: Part, text: string) {
@@ -163,29 +140,19 @@ function update(part: Part, text: string) {
 // A form reset blanks the parts in the DOM; put the model and the parts back to the first value.
 const root = ref<HTMLFieldSetElement | null>(null);
 const initial = modelValue.value;
-let form: HTMLFormElement | null = null;
-let timer: ReturnType<typeof setTimeout> | undefined;
-function onReset(event: Event) {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-        if (event.defaultPrevented) return;
-        modelValue.value = initial;
-        parts.value = split(initial, shownParts.value);
-    }, 0);
-}
-onMounted(() => {
-    form = root.value?.closest("form") ?? null;
-    form?.addEventListener("reset", onReset);
-});
-onBeforeUnmount(() => {
-    clearTimeout(timer);
-    form?.removeEventListener("reset", onReset);
+useFormResetOf(root, () => {
+    const shown = shownParts.value;
+    const restored = split(initial, shown);
+    modelValue.value = restored.year ? initial : "";
+    parts.value = restored;
+    restoreDateFields(root.value, restored, shown);
 });
 </script>
 
 <template>
     <!-- DateField.vue -->
     <fieldset
+        :form="form"
         ref="root"
         class="date-field"
         :data-precision="precision === 'day' ? undefined : precision"
@@ -199,6 +166,7 @@ onBeforeUnmount(() => {
         >
             <label :for="`${baseId}-${part}`">{{ labels[part] }}</label>
             <input
+                :form="form"
                 :class="`date-field-${part}`"
                 :id="`${baseId}-${part}`"
                 :name="name ? `${name}-${part}` : undefined"

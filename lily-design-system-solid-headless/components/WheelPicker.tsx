@@ -35,7 +35,7 @@
 // labels. Disabled options are skipped. Scrolling: when the user turns the wheel and it settles, the enabled option nearest the
 // middle is chosen; the component's own centring chooses nothing.
 
-import { omit, createEffect, createUniqueId, onSettled, untrack } from "solid-js";
+import { omit, createMemo, createEffect, createUniqueId, onSettled, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import {
@@ -50,6 +50,7 @@ import {
     type WheelOrientation,
     type WheelTypeahead,
 } from "./wheel-picker";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export type { WheelOption, WheelOrientation };
@@ -112,7 +113,10 @@ export default function WheelPicker(props: WheelPickerProps) {
     const uid = createUniqueId();
     const list: { current: HTMLDivElement | null } = { current: null };
     const typeahead: { current: WheelTypeahead } = { current: { prefix: "", at: 0 } };
-    const selectedIndex = () => p.options.findIndex((o) => o.value === p.value);
+    const selectedIndex = createMemo(() => {
+        const value = p.value;
+        return p.options.findIndex((o) => o.value === value);
+    });
 
     const select = (index: number): void => {
         if (index < 0) return;
@@ -124,6 +128,7 @@ export default function WheelPicker(props: WheelPickerProps) {
     const onKeyDown = (event: KeyboardEvent): void => {
         if (p.disabled) return;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.defaultPrevented || event.isComposing) return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(
             event.key,
@@ -199,37 +204,14 @@ export default function WheelPicker(props: WheelPickerProps) {
         }),
     );
 
-    // Form reset: a hidden input keeps its p.value through a reset, so put the picker back to the p.value it was given first,
-    // through p.onChange (the consumer holds the p.value): one tick after `reset`, and not when the reset was cancelled.
-    const initialValue = { current: p.value };
-    const latest = {
-        get current() {
-            return { value: p.value, onChange: p.onChange };
+    const initialValue = untrack(() => p.value);
+    useFormReset(
+        () => list.current,
+        () => {
+            typeahead.current = { prefix: "", at: 0 };
+            if (p.value !== initialValue) p.onChange?.(initialValue);
         },
-    };
-    createEffect(
-        () => [p.form],
-        () =>
-            untrack(() => {
-                const owner = p.form
-                    ? document.getElementById(p.form)
-                    : list.current?.closest("form");
-                if (!owner) return;
-                let timer: ReturnType<typeof setTimeout> | undefined;
-                const onReset = (event: Event) => {
-                    clearTimeout(timer);
-                    timer = setTimeout(() => {
-                        const { value: now, onChange: report } = latest.current;
-                        if (!event.defaultPrevented && now !== initialValue.current)
-                            report?.(initialValue.current);
-                    }, 0);
-                };
-                owner.addEventListener("reset", onReset);
-                return () => {
-                    clearTimeout(timer);
-                    owner.removeEventListener("reset", onReset);
-                };
-            }),
+        () => p.form,
     );
 
     return (

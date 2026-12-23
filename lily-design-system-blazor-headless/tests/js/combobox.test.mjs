@@ -75,3 +75,44 @@ test("sync carries a change the page made, and a close drops the highlight", () 
     assert.equal(input.getAttribute("aria-expanded"), "true");
     handle.dispose();
 });
+
+test("new text or a keyboard selection supersedes a pending Blazor reset", async () => {
+    const { attachFormReset } = await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
+    const { input, list, calls, handle, key } = mount();
+    const form = document.createElement("form");
+    const field = document.createElement("input");
+    field.type = "hidden";
+    document.body.append(form);
+    form.append(input, field, list);
+    const reset = attachFormReset(
+        field,
+        {
+            invokeMethodAsync(name) {
+                calls.push([name]);
+            },
+        },
+        "reset",
+    );
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    form.reset();
+    input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await tick();
+    assert.equal(
+        calls.some(([name]) => name === "reset"),
+        false,
+    );
+    form.reset();
+    key("ArrowDown");
+    key("Enter");
+    await tick();
+    assert.ok(calls.some(([name]) => name === "OnComboboxChoose"));
+    assert.equal(
+        calls.some(([name]) => name === "reset"),
+        false,
+    );
+    form.reset();
+    await tick();
+    assert.deepEqual(calls.at(-1), ["reset"]);
+    reset.dispose();
+    handle.dispose();
+});

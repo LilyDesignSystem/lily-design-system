@@ -15,33 +15,33 @@ From the Storybook story, `components/transfer-list.stories.ts`.
   label="Assign roles"
   source-label="Available roles"
   target-label="Selected roles"
-  ><ul
-    role="listbox"
+  ><select
     slot="source"
+    aria-label="Available roles"
+    size="3"
   >
-    <li role="option">Admin</li>
-    <li role="option">Editor</li>
-  </ul>
+    <option>Editor</option>
+  </select>
   <div slot="actions">
     <button
       type="button"
-      aria-label="Move to selected"
+      data-transfer-to="target"
     >
-      →</button
+      Add editor</button
     ><button
       type="button"
-      aria-label="Move to available"
+      data-transfer-to="source"
+      disabled
     >
-      ←
+      Remove editor
     </button>
   </div>
-  <ul
-    role="listbox"
+  <select
     slot="target"
-  >
-    <li role="option">Viewer</li>
-  </ul></lily-transfer-list
->
+    aria-label="Selected roles"
+    size="3"
+  ></select
+></lily-transfer-list>
 ```
 
 ## Attributes
@@ -50,10 +50,11 @@ From the Storybook story, `components/transfer-list.stories.ts`.
 - `source-label` — REQUIRED. aria-label for the source `<section>`.
 - `target-label` — REQUIRED. aria-label for the target `<section>`.
 
-## Usage notes
+## Focus after a move
 
-- `<lily-transfer-list label="Assign roles" source-label="Available roles" target-label="Selected roles">` `<ul role="listbox" slot="source">`…`</ul>` `<div slot="actions">``<button type="button">`→`</button>``<button type="button">`←`</button>``</div>` `<ul role="listbox" slot="target">`…`</ul>`
-- `</lily-transfer-list>`
+Mark the button that adds items with `data-transfer-to="target"` and the button that returns them with `data-transfer-to="source"`. The application moves the items. Keep the button enabled while another move is possible. Disable or remove it when the action is complete.
+
+When the button becomes unavailable, focus follows the moved items to the destination listbox or the first available control there. Make each listbox focusable and give it an accessible name. If the application already moved focus, that choice takes priority.
 
 ## References
 

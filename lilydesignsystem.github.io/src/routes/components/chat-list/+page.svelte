@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<ol class=\"chat-list\"><li class=\"chat-list-item\"><article class=\"chat-message\" aria-label=\"Message from Alice\"><p>Hello, how can I help?</p></article></li></ol>";
   const svelteSource: string = "// In your Svelte component:\nimport ChatList from \"lily-design-system-svelte-headless/components/ChatList/ChatList.svelte\";\n\n<ChatList>\n  <!-- list children -->\n</ChatList>\n";
-  const usageCode: string = "<ChatNav label=\"Chat conversations\">\n  <ChatList>\n    <ChatListItem>\n      <ChatMessage>...</ChatMessage>\n    </ChatListItem>\n    <ChatListItem>\n      <ChatMessage>...</ChatMessage>\n    </ChatListItem>\n  </ChatList>\n</ChatNav>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ChatList from \"./ChatList.svelte\";\n  import ChatListItem from \"../ChatListItem/ChatListItem.svelte\";\n<\/script>\n\n<ChatList label=\"Delivery conversation\"\n  ><ChatListItem>Sam asked when the parcel will arrive.</ChatListItem><ChatListItem current\n    >Jo confirmed delivery on Friday.</ChatListItem\n  ></ChatList\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -52,7 +52,9 @@
 // References:
 //   - HTML details element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
 
-import React, { useState } from "react";
+import { disclosureActivation } from "./button-activation";
+import { useDisclosure } from "./use-disclosure";
+import React from "react";
 
 export interface AccordionListItemProps {
     className?: string;
@@ -62,6 +64,7 @@ export interface AccordionListItemProps {
     children: React.ReactNode;
     /** Callback when open changes. */
     onChange?: (value: boolean) => void;
+    onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
     [key: string]: unknown;
 }
 
@@ -69,16 +72,11 @@ export default function AccordionListItem({
     className = "",
     open: openProp = false,
     onChange,
+    onToggle,
     children,
     ...restProps
 }: AccordionListItemProps) {
-    const [open, setOpen] = useState(openProp);
-
-    const handleToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
-        const newOpen = (e.currentTarget as HTMLDetailsElement).open;
-        setOpen(newOpen);
-        onChange?.(newOpen);
-    };
+    const disclosure = useDisclosure(openProp, onChange, onToggle);
 
     return (
         <li
@@ -86,8 +84,8 @@ export default function AccordionListItem({
             {...restProps}
         >
             <details
-                open={open}
-                onToggle={handleToggle}
+                {...disclosure}
+                {...disclosureActivation(restProps["aria-disabled"])}
             >
                 {children}
             </details>

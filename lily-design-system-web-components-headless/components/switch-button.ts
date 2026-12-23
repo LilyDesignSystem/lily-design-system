@@ -89,8 +89,9 @@ export class SwitchButton extends HTMLElement {
         this.#sync();
     }
 
-    #onClick = (): void => {
-        if (this.hasAttribute("disabled")) return;
+    #onClick = (event: MouseEvent): void => {
+        if (event.defaultPrevented || this.#formDisabled || this.#button?.matches(":disabled"))
+            return;
         const next = !this.hasAttribute("checked");
         this.toggleAttribute("checked", next);
         this.dispatchEvent(

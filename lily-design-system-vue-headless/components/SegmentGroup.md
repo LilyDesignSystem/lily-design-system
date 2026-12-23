@@ -9,7 +9,7 @@ Use SegmentGroup when you need a set of visually distinct toggle buttons where o
 - Renders a `<div>` element with `role="radiogroup"` for ARIA semantics
 - The `aria-label` attribute provides an accessible name for the group
 - Consumer provides segment button children, each with `role="radio"` and `aria-checked`
-- Consumer is responsible for managing selection state (toggling `aria-checked` on children)
+- The group updates `aria-checked` and the tab stop on activation
 - Spreads `restProps` onto the div for consumer customization
 
 ## Props
@@ -22,22 +22,16 @@ Use SegmentGroup when you need a set of visually distinct toggle buttons where o
 
 ```vue
 <SegmentGroup label="View">
-  <button
-    role="radio"
-    aria-checked="true">Grid</button
-  >
-  <button
-    role="radio"
-    aria-checked="false">List</button
-  >
+  <SegmentGroupItem checked value="grid">Grid</SegmentGroupItem>
+  <SegmentGroupItem value="list">List</SegmentGroupItem>
 </SegmentGroup>
 ```
 
 ## Keyboard Interactions
 
-- Tab: Moves focus into the segment group
-- Arrow Left / Arrow Right: Consumer should implement arrow key navigation between segments (following the radiogroup pattern)
-- Space / Enter: Consumer should implement activation of the focused segment
+Tab enters at the checked segment or the first available one. Arrow keys select the next or previous enabled segment, wrapping at either end. Left and Right follow the writing direction. Space and Enter activate the focused segment.
+
+Each activation clicks the segment. Use `@click` to update your view and pass the corresponding `checked` values back to the group. The buttons default to `type="button"` so selecting a view leaves a surrounding form unsubmitted.
 
 ## ARIA
 

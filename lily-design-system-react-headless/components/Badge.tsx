@@ -51,6 +51,7 @@
 // References:
 //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+import { badgeName } from "./badge-name";
 import React from "react";
 
 export interface BadgeProps {
@@ -74,13 +75,15 @@ export default function Badge({
     children,
     ...restProps
 }: BadgeProps) {
+    const accessible = badgeName(label, restProps["aria-label"], restProps["aria-labelledby"]);
     return (
         <span
             className={`badge ${className}`}
-            role={live ? "status" : label ? "img" : undefined}
-            aria-label={label || undefined}
+            role={live ? "status" : accessible.named ? "img" : undefined}
             data-type={type}
             {...restProps}
+            aria-label={accessible.name}
+            aria-labelledby={accessible.reference}
         >
             {children}
         </span>

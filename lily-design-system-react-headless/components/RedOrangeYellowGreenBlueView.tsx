@@ -64,7 +64,7 @@ export default function RedOrangeYellowGreenBlueView({
             className={`red-orange-yellow-green-blue-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
+            {label?.trim() ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

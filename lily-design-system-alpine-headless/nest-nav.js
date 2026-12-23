@@ -84,6 +84,7 @@ export function attach(
 
 export function nestController(root             , options              = {})                 {
     let path           = [];
+    const linked = new WeakMap                     ();
     let asked                                                                                  =
         null;
 
@@ -118,6 +119,13 @@ export function nestController(root             , options              = {})    
                     if (sub) {
                         sub.id ||= `nest-list-${++names}`;
                         button.setAttribute("aria-controls", sub.id);
+                        linked.set(button, sub.id);
+                    } else {
+                        // The level can disappear while its row remains. Only
+                        // release a reference that this controller supplied.
+                        if (button.getAttribute("aria-controls") === linked.get(button))
+                            button.removeAttribute("aria-controls");
+                        linked.delete(button);
                     }
                 }
                 for (const back of owned(row, BACK, ITEM)) hide(back, list === top);
@@ -153,6 +161,7 @@ export function nestController(root             , options              = {})    
         const button = (event.target           ).closest             (`${BUTTON},${BACK}`);
         const item = button?.closest             (ITEM);
         if (!button || !item || !root.contains(item)) return;
+        if (button.matches(':disabled,[aria-disabled="true"]')) return;
         if (button.matches(BUTTON)) {
             if (listOf(item)) press(pathTo(root, item), "forward", null);
             return;
@@ -165,9 +174,15 @@ export function nestController(root             , options              = {})    
     }
 
     root.addEventListener("click", click);
-    // Rows that arrive or leave later; apply() changes attributes only, so it never wakes itself.
+    // Frameworks may reuse the same row or list for a different path.
+    // A generated list id settles after one pass. Changes to hidden,
+    // aria-expanded and aria-controls never trigger another pass.
     const observer = new MutationObserver(() => apply());
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, {
+        childList: true,
+        subtree: true,
+        attributeFilter: ["id", "data-value"],
+    });
     apply();
 
     return {

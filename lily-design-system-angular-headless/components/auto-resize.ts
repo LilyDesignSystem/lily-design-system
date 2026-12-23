@@ -27,7 +27,13 @@ function fit(node: HTMLTextAreaElement): void {
 }
 
 export function attachAutoResize(node: HTMLTextAreaElement): AutoResize {
-    fit(node);
+    const height = node.style.height;
+    const priority = node.style.getPropertyPriority("height");
+    let stopped = false;
+    function refit(): void {
+        if (!stopped) fit(node);
+    }
+    refit();
     // A narrower field wraps more lines: refit when the width changes (not the height, which fit() itself changes).
     let observer: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
@@ -35,15 +41,18 @@ export function attachAutoResize(node: HTMLTextAreaElement): AutoResize {
         observer = new ResizeObserver(() => {
             if (node.clientWidth === width) return;
             width = node.clientWidth;
-            fit(node);
+            refit();
         });
         observer.observe(node);
     }
     return {
-        refit: () => fit(node),
+        refit,
         stop: () => {
+            if (stopped) return;
+            stopped = true;
             observer?.disconnect();
-            node.style.removeProperty("height");
+            if (height) node.style.setProperty("height", height, priority);
+            else node.style.removeProperty("height");
         },
     };
 }
@@ -56,8 +65,10 @@ export function attachFieldAutoResize(node: HTMLTextAreaElement): AutoResize {
     const { refit, stop } = attachAutoResize(node);
     const form = node.form;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    // The browser writes the fields back after the reset event.
+    // Measure the final DOM value once, even if several resets (including
+    // cancelled ones) happened together before the browser painted.
     const onReset = (): void => {
+        clearTimeout(timer);
         timer = setTimeout(refit, 0);
     };
     node.addEventListener("input", refit);

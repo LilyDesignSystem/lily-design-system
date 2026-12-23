@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"tag-input-div\" role=\"group\" aria-label=\"Add a tag\"><span class=\"tag\">React <button aria-label=\"Remove React\">×</button></span><input class=\"tag-input-div-field\" type=\"text\" aria-label=\"Add a tag\" placeholder=\"Add tag...\" /></div>";
   const svelteSource: string = "// In your Svelte component:\nimport TagInputDiv from \"lily-design-system-svelte-headless/components/TagInputDiv/TagInputDiv.svelte\";\n\n<TagInputDiv label=\"Label\" />\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import TagInputDiv from \"./TagInputDiv.svelte\";\n  let tags = $state<string[]>([]);\n  let value = $state(\"\");\n<\/script>\n\n<TagInputDiv\n  label=\"Add tag\"\n  bind:value\n  onadd={(t) => (tags = [...tags, t])}\n/>\n<ul>\n  {#each tags as t}<li>{t}</li>{/each}\n</ul>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import TagInputDiv from \"./TagInputDiv.svelte\";\n  let tags = $state<string[]>([]);\n  let value = $state(\"\");\n<\/script>\n\n<TagInputDiv\n  label=\"Add tag\"\n  bind:value\n  onadd={(t) => {\n    tags = [...tags, t];\n  }}\n/>\n<ul>\n  {#each tags as t}<li>{t}</li>{/each}\n</ul>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

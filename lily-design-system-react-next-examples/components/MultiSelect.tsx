@@ -16,6 +16,7 @@
 // Accessibility: native listbox role; aria-label={label}.
 // Internationalization: label is consumer-supplied.
 
+import { resolveLabel } from "./resolve-label";
 import React, { useRef } from "react";
 import { sameValues, useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
@@ -65,8 +66,6 @@ export default function MultiSelect({
     return (
         <select
             className={`multi-select ${className}`}
-            multiple
-            aria-label={label || undefined}
             size={size}
             value={value}
             onChange={(e) => {
@@ -77,6 +76,8 @@ export default function MultiSelect({
             required={required}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            multiple
             ref={setField}
         >
             {children}

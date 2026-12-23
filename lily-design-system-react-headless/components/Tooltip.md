@@ -1,59 +1,41 @@
 # Tooltip
 
-A tooltip is a headless component that displays brief, contextual information when made visible. It uses `role="tooltip"` for semantic identification and is designed to be linked to a trigger element via `aria-describedby`, providing supplementary text that screen readers can announce.
-
-Tooltips are used to clarify the function or meaning of an element without cluttering the interface, offering helpful hints, labels, or explanations on demand. The consumer controls visibility through the controlled `visible` prop and is responsible for toggling it on hover, focus, or other interaction events.
-
-## Implementation Notes
-
-- Renders a `<div role="tooltip" popover="manual">`, always in the DOM and hidden when not shown
-- Supports controlled component usage for the `visible` prop
-- With `triggerId` or `trigger` the component manages visibility; without them the consumer does (e.g., on hover/focus of a trigger element)
-- The `id` prop enables linking the tooltip to its trigger element via `aria-describedby`
-- Spreads `restProps` onto the div element for consumer extensibility
-
-## Props
-
-- `label`: string (required) -- the tooltip text content
-- `visible`: boolean (default: false) -- controlled boolean indicating whether the tooltip is shown
-- `triggerId`: string (default: undefined) -- id of the trigger: the tooltip then shows on its hover and keyboard focus, and Escape dismisses it
-- `trigger`: HTMLElement (default: undefined) -- the trigger element itself, for one with no id, in a portal or a shadow root; it wins over `triggerId`
-- `id`: string (default: undefined) -- optional id for linking to a trigger element via `aria-describedby`
-- `...restProps`: unknown -- additional attributes spread onto the tooltip div
+A tooltip gives a short description of a control. Give the control its own accessible name and point its `aria-describedby` at the tooltip's `id`.
 
 ## Usage
 
 ```tsx
-<button aria-describedby="tip"
-  onMouseEnter={() => setShowTip(true)}
-  onMouseLeave={() => setShowTip(false)}
-  onFocus={() => setShowTip(true)}
-  onBlur={() => setShowTip(false)}
->
-  Hover me
-</button>
-<Tooltip id="tip" label="Additional info" visible={showTip} onChange={setShowTip} />
+<>
+  <Button
+    id="save-draft"
+    aria-describedby="draft-help"
+  >
+    Save draft
+  </Button>
+  <Tooltip
+    id="draft-help"
+    triggerId="save-draft"
+    label="Only you can see this draft."
+  />
+</>
 ```
 
-```tsx
-<Tooltip
-  id="help-tip"
-  label="Click to submit your form"
-  visible={true}
-/>
-```
+## Props
 
-## Keyboard Interactions
+- `label` (required string) supplies the description.
+- `id` identifies the tooltip for `aria-describedby`. Use a unique ID for each instance.
+- `triggerId` identifies the control in the tooltip's document or shadow root. The tooltip resolves it again after each render, including when React replaces the control.
+- `trigger` accepts an element and takes precedence over `triggerId`. Use a callback ref held in state for a control that mounts independently.
+- `visible` defaults to false and controls visibility when neither trigger is supplied. In this mode the caller handles dismissal.
+- Additional HTML attributes go on the tooltip div.
 
-- Escape: The consumer should hide the tooltip when Escape is pressed (not built into the component; must be handled by the consumer)
-- The tooltip itself does not receive focus; it is a supplementary description for another element
+## Keyboard and pointer behavior
 
-## ARIA
+With a trigger, keyboard focus or pointer hover opens the tooltip. Escape dismisses it and leaves focus on the control. The pointer can move onto the tooltip to read it. A touch tap activates the control.
 
-- `role="tooltip"` -- identifies the element as a tooltip, a popup that displays a description for an element
-- `id={id}` -- used with `aria-describedby` on the trigger element to create an accessible association between the trigger and the tooltip
+The panel stays mounted with `role="tooltip"` so the description remains available by ID. Keep interactive content outside the tooltip.
 
 ## References
 
-- WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
-- MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
+- [WAI-ARIA Tooltip Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
+- [MDN aria-describedby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby)

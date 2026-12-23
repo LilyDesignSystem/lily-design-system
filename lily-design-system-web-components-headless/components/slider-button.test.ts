@@ -153,3 +153,59 @@ describe("SliderButton and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+test("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", () => {
+    const host = render('<lily-slider-button label="Confirm"></lily-slider-button>');
+    const button = host.querySelector("button")!;
+    let count = 0;
+    host.addEventListener("lily-confirm", () => count++);
+    for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+        const event = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        if (!Object.keys(init).length) event.preventDefault();
+        button.dispatchEvent(event);
+    }
+    expect(count).toBe(0);
+    button.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }),
+    );
+    expect(button.getAttribute("aria-valuenow")).toBe("10");
+    button.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+    expect(button.getAttribute("aria-valuenow")).toBe("0");
+    button.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }),
+    );
+    expect(count).toBe(1);
+});
+
+test("the completed thumb starts a fresh gesture and a disabled host blocks clicks and keys", () => {
+    const host = render(
+        '<lily-slider-button label="Confirm" aria-disabled="true"></lily-slider-button>',
+    );
+    const button = host.querySelector("button")!;
+    const confirm = vi.fn();
+    const press = (key: string) =>
+        button.dispatchEvent(
+            new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+        );
+    host.addEventListener("lily-confirm", confirm);
+    button.click();
+    press("Enter");
+    expect(confirm).not.toHaveBeenCalled();
+    host.removeAttribute("aria-disabled");
+    press("Enter");
+    expect(button.getAttribute("aria-valuenow")).toBe("100");
+    press("ArrowRight");
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(button.getAttribute("aria-valuenow")).toBe("10");
+    host.setAttribute("disabled", "");
+    press("End");
+    expect(button.getAttribute("aria-valuenow")).toBe("0");
+    expect(confirm).toHaveBeenCalledOnce();
+});

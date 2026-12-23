@@ -7,14 +7,15 @@ This component is ideal when you need a bare checkbox that you will wrap in your
 ## Implementation Notes
 
 - Renders a single `<input type="checkbox">` element with no wrapper
-- Uses `aria-label` for accessible naming instead of a wrapping `<label>` element
+- Supports visible labels as well as an explicit accessible name
+- A forwarded ref receives the input. Resetting the associated form restores the initial checked state and calls `onChange` unless the reset was cancelled.
 - Supports controlled component usage for the `checked` prop
 - Spreads `restProps` onto the input element for consumer extensibility
 
 ## Props
 
 - `checked`: boolean (default: false) -- controlled boolean indicating whether the checkbox is checked
-- `label`: string (required) -- accessible name applied via `aria-label`
+- Supply `label` unless a wrapping label, an associated label or `aria-labelledby` already names the control. A blank `aria-label` leaves the accessible name intact.
 - `disabled`: boolean (default: false) -- whether the checkbox is disabled
 - `required`: boolean (default: false) -- whether the checkbox is required for form submission
 - `name`: string (default: undefined) -- form field name attribute

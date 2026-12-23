@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<tfoot class=\"table-foot\"><tr class=\"table-row\"><td class=\"table-td\">Footer</td></tr></tfoot>";
   const svelteSource: string = "// In your Svelte component:\nimport TableFoot from \"lily-design-system-svelte-headless/components/TableFoot/TableFoot.svelte\";\n\n<TableFoot>\n  <!-- TableFoot content -->\n</TableFoot>\n";
-  const usageCode: string = "<table label=\"Budget\">\n  <TableFoot>\n    <TableRow>\n      <TableTD>Total</TableTD>\n      <TableTD>$1,000</TableTD>\n    </TableRow>\n  </TableFoot>\n</table>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Table from \"../Table/Table.svelte\";\n  import TableBody from \"../TableBody/TableBody.svelte\";\n  import TableRow from \"../TableRow/TableRow.svelte\";\n  import TableTD from \"../TableTD/TableTD.svelte\";\n  import TableHead from \"../TableHead/TableHead.svelte\";\n  import TableFoot from \"./TableFoot.svelte\";\n<\/script>\n\n<Table label=\"Reservation fees\"\n  ><TableHead><TableRow><th scope=\"col\">Item</th><th scope=\"col\">Cost</th></TableRow></TableHead\n  ><TableBody><TableRow><TableTD>Printing</TableTD><TableTD>£3</TableTD></TableRow></TableBody\n  ><TableFoot><TableRow><td colspan=\"2\">Total £3</td></TableRow></TableFoot></Table\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

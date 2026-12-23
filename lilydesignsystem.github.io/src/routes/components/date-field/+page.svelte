@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<fieldset class=\"date-field\" aria-describedby=\"demo-dob-desc\"><legend>Date of birth</legend><label for=\"demo-dob-day\">Day</label><input class=\"date-field-day\" id=\"demo-dob-day\" name=\"dob-day\" type=\"text\" inputmode=\"numeric\" autocomplete=\"bday-day\" maxlength=\"2\" value=\"27\" /><label for=\"demo-dob-month\">Month</label><input class=\"date-field-month\" id=\"demo-dob-month\" name=\"dob-month\" type=\"text\" inputmode=\"numeric\" autocomplete=\"bday-month\" maxlength=\"2\" value=\"03\" /><label for=\"demo-dob-year\">Year</label><input class=\"date-field-year\" id=\"demo-dob-year\" name=\"dob-year\" type=\"text\" inputmode=\"numeric\" autocomplete=\"bday-year\" maxlength=\"4\" value=\"2007\" /><p id=\"demo-dob-desc\">For example, 27 3 2007</p></fieldset>";
   const svelteSource: string = "// In your Svelte component:\nimport DateField from \"lily-design-system-svelte-headless/components/DateField/DateField.svelte\";\n\n<DateField>\n  <!-- content -->\n</DateField>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import DateField from \"./DateField.svelte\";\n\n  let start = $state(\"\");\n<\/script>\n\n<DateField\n  label=\"Start date\"\n  bind:value={start}\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DateField from \"./DateField.svelte\";\n\n  let start = $state(\"\");\n<\/script>\n\n<DateField\n  dayLabel=\"Day\"\n  monthLabel=\"Month\"\n  yearLabel=\"Year\"\n  label=\"Start date\"\n  bind:value={start}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

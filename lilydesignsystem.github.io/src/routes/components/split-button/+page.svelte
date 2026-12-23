@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"split-button\" aria-label=\"a button with a primary action and a dropdown for related actions\">SplitButton</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SplitButton from \"lily-design-system-svelte-headless/components/SplitButton/SplitButton.svelte\";\n\n<SplitButton>SplitButton</SplitButton>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import SplitButton from \"./SplitButton.svelte\";\n\n  let menuOpen = $state(false);\n\n  function save() {\n    /* … */\n  }\n  function toggleMenu() {\n    menuOpen = !menuOpen;\n  }\n<\/script>\n\n<SplitButton\n  label=\"Save options\"\n  primaryLabel=\"Save\"\n  menuLabel=\"More save options\"\n  {menuOpen}\n  onprimaryclick={save}\n  onmenutoggle={toggleMenu}\n>\n  <ul role=\"menu\">\n    <li role=\"menuitem\">Save as draft</li>\n    <li role=\"menuitem\">Save and close</li>\n  </ul>\n</SplitButton>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import SplitButton from \"./SplitButton.svelte\";\n\n  import Menu from \"../Menu/Menu.svelte\";\n  import MenuItem from \"../MenuItem/MenuItem.svelte\";\n\n  let menuOpen = $state(false);\n\n  function save() {\n    /* … */\n  }\n<\/script>\n\n<SplitButton\n  label=\"Save options\"\n  primaryLabel=\"Save\"\n  menuLabel=\"More save options\"\n  bind:menuOpen\n  onprimaryclick={save}\n>\n  <Menu label=\"Save options\">\n    <MenuItem>Save as draft</MenuItem>\n    <MenuItem>Save and close</MenuItem>\n  </Menu>\n</SplitButton>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

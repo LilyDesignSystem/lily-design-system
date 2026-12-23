@@ -17,6 +17,7 @@
 // References:
 //   - HTML li element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
 
+import { treeBranchKey } from "./tree-list-keys";
 const props = withDefaults(
     defineProps<{
         /** Optional accessible label set on aria-label. */
@@ -35,36 +36,9 @@ const emit = defineEmits<{ "update:expanded": [expanded: boolean] }>();
 // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
 // nested one the event bubbled up from. Swapped in right-to-left layouts.
 function onKeydown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const item = event.currentTarget as HTMLElement;
-    if (event.target !== item) return;
-    const rtl = getComputedStyle(item).direction === "rtl";
-    const open = rtl ? "ArrowLeft" : "ArrowRight";
-    const close = rtl ? "ArrowRight" : "ArrowLeft";
-    if (event.key === open) {
-        if (props.expanded === false) {
-            event.preventDefault();
-            emit("update:expanded", true);
-        } else if (props.expanded === true) {
-            const child = item.querySelector<HTMLElement>("[role='treeitem']");
-            if (child) {
-                event.preventDefault();
-                child.focus();
-            }
-        }
-    } else if (event.key === close) {
-        if (props.expanded === true) {
-            event.preventDefault();
-            emit("update:expanded", false);
-        } else {
-            const parent = item.parentElement?.closest<HTMLElement>("[role='treeitem']");
-            if (parent) {
-                event.preventDefault();
-                parent.focus();
-            }
-        }
-    }
+    treeBranchKey(event, event.currentTarget as HTMLElement, props.expanded, (next) =>
+        emit("update:expanded", next),
+    );
 }
 </script>
 

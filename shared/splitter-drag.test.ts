@@ -260,3 +260,29 @@ test("when pointer capture throws, the drag is abandoned and the next drag still
     expect(onChange.mock.calls.map((c) => c[0])).toEqual([30]);
     expect(onCommit).toHaveBeenCalledTimes(1);
 });
+
+test("a disabled splitter does not capture a pointer or start a drag", () => {
+    const { separator, onChange, onCommit } = setup('aria-disabled="true"');
+    separator.setPointerCapture = vi.fn();
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 125 });
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 180 });
+    pointer(separator, "pointerup", { pointerId: 1 });
+    expect(separator.setPointerCapture).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCommit).not.toHaveBeenCalled();
+});
+test("locking during a drag stops movement until a fresh press", () => {
+    const { separator, onChange, onCommit } = setup();
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 125 });
+    separator.setAttribute("aria-disabled", "true");
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 180 });
+    separator.removeAttribute("aria-disabled");
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 240 });
+    pointer(separator, "pointerup", { pointerId: 1 });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCommit).not.toHaveBeenCalled();
+    pointer(separator, "pointerdown", { pointerId: 2, clientX: 120 });
+    pointer(separator, "pointermove", { pointerId: 2, clientX: 160 });
+    pointer(separator, "pointerup", { pointerId: 2 });
+    expect(onCommit).toHaveBeenCalledExactlyOnceWith(30);
+});

@@ -1,6 +1,6 @@
 # OneTimePasswordInput
 
-A single native one-time-password (verification code) input: numeric keypad, SMS autofill (`autocomplete="one-time-code"`), paste support, and a fixed length. Deliberately ONE real `<input>`, not segmented boxes like `PinInputDiv`.
+A single text field for a verification code. Native editing preserves leading zeros and supports paste and one-time-code autofill.
 
 ## Implementation Notes
 
@@ -11,9 +11,9 @@ A single native one-time-password (verification code) input: numeric keypad, SMS
 ## Props
 
 - `className`: string (optional)
-- `label`: string (required) -- `aria-label`
+- `label` supplies the accessible name when a visible label or `aria-labelledby` is unavailable.
 - `length`: number (required) -- code length
-- `value`: string (default `""`) -- controlled; with `onChange(value)`
+- Supply `value` with `onChange(value)` to control the field, or omit `value` for native editing.
 - `inputMode`: string (default `"numeric"`), `pattern`: string (default `"[0-9]*"`)
 - `name`, `required`, `disabled`
 - `...restProps` -- spread onto the `<input>`
@@ -24,8 +24,8 @@ A single native one-time-password (verification code) input: numeric keypad, SMS
 <OneTimePasswordInput
   label="Verification code"
   length={6}
-  value={code}
-  onChange={setCode}
+  name="verificationCode"
+  required
 />
 ```
 

@@ -22,6 +22,7 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //     (overflow-x: auto + a flex/inline-flex track inside)
 
+import { scrollHorizontal } from "./horizontal-scroll";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
@@ -33,6 +34,7 @@ export interface HorizontalScrollerProps {
     label: string;
     /** Pixels to scroll per Arrow key press. */
     step?: number;
+    onKeyDown?: (event: KeyboardEvent & { currentTarget: HTMLDivElement }) => void;
     /** Horizontally arranged content. */
     children: JSX.Element;
     [key: string]: unknown;
@@ -40,43 +42,19 @@ export interface HorizontalScrollerProps {
 
 export default function HorizontalScroller(props: HorizontalScrollerProps) {
     const p = withDefaults({ class: "" as const, step: 100 }, props);
-    const restProps = omit(p, "class", "label", "step", "children");
+    const restProps = omit(p, "class", "label", "step", "children", "onKeyDown");
     warnMissingName("HorizontalScroller", p.label, p["aria-label"], p["aria-labelledby"]);
-    const ref: { current: HTMLDivElement | null } = { current: null };
-
-    const handleKeyDown = (event: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.key === "ArrowRight") {
-            event.preventDefault();
-            ref.current?.scrollBy({ left: p.step, behavior: "smooth" });
-        } else if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            ref.current?.scrollBy({ left: -p.step, behavior: "smooth" });
-        } else if (event.key === "Home") {
-            event.preventDefault();
-            ref.current?.scrollTo({ left: 0, behavior: "smooth" });
-        } else if (event.key === "End") {
-            event.preventDefault();
-            const el = ref.current;
-            if (el)
-                el.scrollTo({
-                    left:
-                        getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
-                    behavior: "smooth",
-                });
-        }
-    };
-
     return (
         <div
-            ref={(el) => (ref.current = el)}
             class={`horizontal-scroller ${p.class}`}
             role="region"
             aria-label={p.label}
             tabindex={0}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            onKeyDown={(event: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
+                p.onKeyDown?.(event);
+                scrollHorizontal(event.currentTarget, event, p.step);
+            }}
         >
             {p.children}
         </div>

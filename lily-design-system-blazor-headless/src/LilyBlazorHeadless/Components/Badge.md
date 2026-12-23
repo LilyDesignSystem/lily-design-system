@@ -1,6 +1,6 @@
 # Badge
 
-A small label for counts, statuses, or categories.
+A static badge uses plain text. A nonblank label gives a static count `role="img"` and an accessible name, such as “3 unread messages”. Set `Live` to announce changes through `role="status"`. A blank label leaves the visible text available.
 
 See `components/badge/index.md` for canonical documentation.
 

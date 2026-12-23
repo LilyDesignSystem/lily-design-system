@@ -11,6 +11,14 @@ const WHILE_OPEN = ["Home", "End", "Enter", "Escape"];
 
 export function attach(input) {
     function onkeydown(event) {
+        if (event.isComposing) return;
+        // Blazor delegates keydown to the document. KeyboardEventArgs has no
+        // keyCode, so keep legacy IME list keys out of that handler here.
+        if (event.keyCode === 229) {
+            if (ALWAYS.includes(event.key) || WHILE_OPEN.includes(event.key))
+                event.stopPropagation();
+            return;
+        }
         // Modified keys are the browser's (tasks.md P69-T2).
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const open = input.getAttribute("aria-expanded") === "true";

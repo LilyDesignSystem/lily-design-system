@@ -1,48 +1,10 @@
-// TextAreaInputWithCharacterCounter component
-//
-// A headless component that wraps a native <textarea> and a character counter
-// caption inside a <div>. The counter displays "[number] of [maximum] characters"
-// below the text-area-input and updates reactively as the user types.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   label — string, required. Accessible name for the text-area-input via aria-label.
-//   value — string, default "". Current text-area-input value.
-//   maxLength — number, required. Maximum number of characters allowed.
-//   counterTemplate — string, default "{count} / {max}": the numbers alone, no English. Counter text template.
-//   announceDelay — number, default 1000. Milliseconds of quiet before the counter's status takes the new count.
-//   rows — number, optional. Number of visible text rows.
-//   placeholder — string, optional. Placeholder text for the text-area-input.
-//   onChange — (value: string) => void, optional. Callback when value changes.
-//   required — boolean, default false. Whether the text-area-input is required.
-//   disabled — boolean, default false. Whether the text-area-input is disabled.
-//   ...restProps — additional HTML attributes spread onto the wrapper <div>.
-//
-// Syntax:
-//   <TextAreaInputWithCharacterCounter label="Feedback" maxLength={500} value={value} onChange={setValue} />
-//
-// Keyboard:
-//   - Tab: Focus the text-area-input (native browser behavior)
-//   - Standard text-area-input keyboard interactions
-//
-// Accessibility:
-//   - aria-label on the text-area-input provides accessible name
-//   - aria-describedby links text-area-input to the counter
-//   - the visible counter is aria-hidden; a visually hidden role="status" takes the same text announceDelay ms after
-//     typing pauses, so a run of keystrokes is announced once
-//
-// Internationalization:
-//   - counterTemplate prop allows full customization of counter text
-//   - {count} and {max} placeholders are replaced with actual values
-//
-// Claude rules:
-//   - Headless: no CSS, no styles — consumer provides all styling
-//   - restProps spread onto the wrapper <div>, not the text-area-input
-//
-// References:
-//   - MDN text-area-input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
+// Match the native textarea maxlength units. Show the count immediately and
+// update the status only after typing pauses.
 
-import React, { useEffect, useId, useState } from "react";
+import { useAnnouncedText } from "./use-announced-text";
+import React, { useId, useState } from "react";
+import { compositeAria } from "./composite-aria";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 export interface TextAreaInputWithCharacterCounterProps {
@@ -79,7 +41,7 @@ export default function TextAreaInputWithCharacterCounter({
     label,
     inputId,
     labelledBy,
-    value = "",
+    value: valueProp,
     maxLength,
     counterTemplate = "{count} / {max}",
     announceDelay = 1000,
@@ -98,30 +60,34 @@ export default function TextAreaInputWithCharacterCounter({
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
+    const field = React.useRef<HTMLTextAreaElement>(null);
+    const [text, setText] = useState("");
+    const value = valueProp ?? text;
+    useFormReset(field, () => setText(""));
     const counterId = useId();
+    const aria = compositeAria(restProps, { label, inputId, labelledBy, describedBy: counterId });
     const counterText = counterTemplate
-        .replace("{count}", String(value.length))
-        .replace("{max}", String(maxLength));
+        .replace(/\{count\}/g, String(value.length))
+        .replace(/\{max\}/g, String(maxLength));
 
-    // The status takes the text only once typing has paused for announceDelay ms; the visible counter is aria-hidden.
-    const [announced, setAnnounced] = useState(counterText);
-    useEffect(() => {
-        const timer = setTimeout(() => setAnnounced(counterText), announceDelay);
-        return () => clearTimeout(timer);
-    }, [counterText, announceDelay]);
+    const announced = useAnnouncedText(counterText, announceDelay);
 
     return (
         <div
             className={`text-area-input-with-character-counter ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             <textarea
+                ref={field}
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
-                aria-describedby={counterId}
+                {...aria.control}
                 value={value}
-                onChange={(e) => onChange?.(e.target.value)}
+                onChange={(event) => {
+                    const next = event.currentTarget.value;
+                    if (valueProp === undefined) setText(next);
+                    onChange?.(next);
+                }}
                 maxLength={maxLength}
                 rows={rows}
                 placeholder={placeholder}

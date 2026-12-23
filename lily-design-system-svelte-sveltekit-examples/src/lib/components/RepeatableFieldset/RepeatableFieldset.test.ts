@@ -83,4 +83,24 @@ describe("RepeatableFieldset", () => {
         await fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));
         expect(container.querySelectorAll(".repeatable-fieldset-item")).toHaveLength(1);
     });
+
+    test("removing the first item preserves the remaining row and its uncontrolled state", async () => {
+        render(Host, { props: { initial: [{ name: "First" }, { name: "Second" }] } });
+        const second = items()[1].querySelector("input")!;
+        second.setCustomValidity("Review this item");
+        await fireEvent.click(screen.getByRole("button", { name: "Remove medicine 1" }));
+        const remaining = items()[0].querySelector("input")!;
+        expect(remaining).toBe(second);
+        expect(remaining.validationMessage).toBe("Review this item");
+    });
+    test("a double activation in one turn cannot remove the next item too", async () => {
+        render(Host, {
+            props: { initial: [{ name: "First" }, { name: "Second" }, { name: "Third" }] },
+        });
+        const remove = screen.getByRole("button", { name: "Remove medicine 1" });
+        remove.click();
+        remove.click();
+        await Promise.resolve();
+        expect(screen.getByTestId("names").textContent).toBe("Second|Third");
+    });
 });

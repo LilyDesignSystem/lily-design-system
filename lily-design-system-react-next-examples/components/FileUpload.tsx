@@ -48,7 +48,7 @@
 // References:
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useFormReset } from "./form-reset";
 
 export interface FileUploadProps {
@@ -71,12 +71,19 @@ export interface FileUploadProps {
     selectedLabel?: (count: number) => string;
     /** The root also accepts dropped files, into the same callback and count; the button stays the keyboard path. */
     dropZone?: boolean;
+    onDragOver?: React.DragEventHandler<HTMLDivElement>;
+    onDragLeave?: React.DragEventHandler<HTMLDivElement>;
+    onDrop?: React.DragEventHandler<HTMLDivElement>;
     [key: string]: unknown;
 }
 
 /** The files a drop carries: all of them with `multiple`, else the first. */
 function droppedFiles(files: FileList, multiple: boolean): FileList {
-    if (multiple || files.length <= 1 || typeof DataTransfer === "undefined") return files;
+    if (multiple || files.length <= 1) return files;
+    if (typeof DataTransfer === "undefined") {
+        const first = files[0];
+        return Object.assign([first], { item: (index: number) => (index === 0 ? first : null) });
+    }
     const one = new DataTransfer();
     one.items.add(files[0]);
     return one.files;
@@ -93,24 +100,33 @@ export default function FileUpload({
     onInputChange = undefined,
     selectedLabel = undefined,
     dropZone = false,
+    onDragOver,
+    onDragLeave,
+    onDrop,
     ...restProps
 }: FileUploadProps) {
     const [dragOver, setDragOver] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const [fileCount, setFileCount] = useState(0);
 
+    useEffect(() => {
+        if (!dropZone || disabled) setDragOver(false);
+    }, [dropZone, disabled]);
+
     // Form reset: the browser clears the file input; the count must follow.
     useFormReset(inputRef, () => {
+        setDragOver(false);
         setFileCount(inputRef.current?.files?.length ?? 0);
         onInputChange?.(inputRef.current?.files ?? null);
     });
 
-    function handleClick() {
-        inputRef.current?.click();
+    function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+        if (!event.defaultPrevented) inputRef.current?.click();
     }
 
     function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-        const input = event.target;
+        const input = event.currentTarget;
+        if (input.matches(":disabled")) return;
         setFileCount(input.files?.length ?? 0);
         onInputChange?.(input.files);
     }
@@ -120,23 +136,33 @@ export default function FileUpload({
             className={`file-upload ${className}`}
             data-drop-zone={dropZone ? "" : undefined}
             data-drag-over={dragOver ? "" : undefined}
+            {...restProps}
             onDragOver={(event) => {
-                if (!dropZone || disabled || !event.dataTransfer?.types.includes("Files")) return;
-                event.preventDefault();
-                setDragOver(true);
+                onDragOver?.(event);
+                const accepts =
+                    dropZone &&
+                    !inputRef.current?.matches(":disabled") &&
+                    !!event.dataTransfer?.types.includes("Files");
+                setDragOver(accepts);
+                if (accepts) event.preventDefault();
             }}
-            onDragLeave={() => setDragOver(false)}
+            onDragLeave={(event) => {
+                onDragLeave?.(event);
+                const next = event.relatedTarget as Node | null;
+                if (!next?.nodeType || !event.currentTarget.contains(next)) setDragOver(false);
+            }}
             onDrop={(event) => {
-                if (!dropZone || disabled) return;
-                event.preventDefault();
                 setDragOver(false);
+                onDrop?.(event);
+                if (event.defaultPrevented || !dropZone || inputRef.current?.matches(":disabled"))
+                    return;
                 const files = event.dataTransfer?.files;
-                if (!files || files.length === 0) return;
+                if (!files?.length) return;
+                event.preventDefault();
                 const chosen = droppedFiles(files, multiple);
                 setFileCount(chosen.length);
                 onInputChange?.(chosen);
             }}
-            {...restProps}
         >
             <button
                 type="button"
@@ -151,6 +177,7 @@ export default function FileUpload({
                 type="file"
                 accept={accept}
                 multiple={multiple}
+                disabled={disabled}
                 hidden
                 onChange={handleChange}
             />

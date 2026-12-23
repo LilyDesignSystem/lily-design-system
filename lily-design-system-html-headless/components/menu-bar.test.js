@@ -54,6 +54,34 @@ describe("MenuBar keyboard", function () {
 
     const ITEMS =
         '<button id="a" role="menuitem" tabindex="-1">a</button><button id="b" role="menuitem" tabindex="-1">b</button><button id="c" role="menuitem" tabindex="-1">c</button>';
+    it("opens and closes only the submenu in the menubar's shadow root", async function () {
+        await load(
+            '<button role="menuitem" aria-controls="more" aria-expanded="false">More</button><div role="menu" id="more" hidden><button role="menuitem">Print</button></div>',
+        );
+        await browser.execute(() => {
+            const bar = document.querySelector(".menu-bar");
+            const host = document.body.appendChild(document.createElement("div"));
+            host.id = "host";
+            const shadow = host.attachShadow({ mode: "open" });
+            document.body.append(bar.cloneNode(true));
+            shadow.append(bar);
+            bar.firstElementChild.focus();
+        });
+        const state = () =>
+            browser.execute(() => {
+                const shadow = document.getElementById("host").shadowRoot;
+                return [
+                    shadow.activeElement?.textContent,
+                    shadow.getElementById("more").hidden,
+                    document.getElementById("more").hidden,
+                ];
+            });
+        await browser.keys("ArrowDown");
+        expect(await state()).toEqual(["Print", false, true]);
+        expect(await attr('.menu-bar [aria-controls="more"]', "aria-expanded")).toBe("false");
+        await browser.keys("Escape");
+        expect(await state()).toEqual(["More", true, true]);
+    });
     it("ArrowRight moves to the next item and wraps", async function () {
         await load(ITEMS);
         await focus("a");

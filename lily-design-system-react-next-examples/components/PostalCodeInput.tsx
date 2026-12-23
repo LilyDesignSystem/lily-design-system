@@ -51,6 +51,7 @@
 //   - MDN input type="text": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface PostalCodeInputProps {
     className?: string;
@@ -58,6 +59,8 @@ export interface PostalCodeInputProps {
     label?: string;
     /** Current value. Bindable. */
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     /** Whether required. */
     required?: boolean;
     /** Whether disabled. */
@@ -70,7 +73,8 @@ export interface PostalCodeInputProps {
 export default function PostalCodeInput({
     className = "",
     label,
-    value = "",
+    value,
+    defaultValue,
     required = false,
     disabled = false,
     onChange,
@@ -79,14 +83,15 @@ export default function PostalCodeInput({
     return (
         <input
             className={`postal-code-input ${className}`}
-            type="text"
-            aria-label={label || undefined}
             autoComplete="postal-code"
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="text"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

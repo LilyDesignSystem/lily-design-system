@@ -1,14 +1,18 @@
 # SliderButton
 
-A "slide to confirm" button. Keyboard users adjust the slider with Arrow Right / Arrow Left, jump to ends with Home / End, or activate immediately with Enter or Space (accessibility fallback). Pointer-drag styling and gesture handling are left to the consumer; this component models the keyboard fallback and the slider state.
+Drag from the first tenth of the button and release in the last tenth to confirm. The direction follows the track, including right-to-left layouts. Leaving the track at release, losing capture or moving focus away cancels the gesture. Style the track and thumb using `aria-valuenow`.
+
+Each arrow press moves one step. Up and the forward arrow advance. Home or Escape cancels partial progress. End, Enter or Space confirms immediately. Holding a key cannot repeat a confirmation. Provide a separate way to confirm without dragging or using a keyboard.
+
+Use `onConfirm` for the action. A click may follow an incomplete drag. Calling `preventDefault()` from `onPointerUp` or `onKeyDown` cancels the confirmation.
 
 ## Props
 
 - `className`: string (optional) -- CSS class appended to `slider-button`
 - `label`: string (required) -- accessible label describing the confirmation action
 - `step`: number (default `10`) -- percent step per Arrow Right / Arrow Left press
-- `disabled`: boolean (default false) -- when true, the button does not respond to keyboard input
-- `onConfirm`: () => void (optional) -- called when the slider reaches 100% (or End / Enter / Space)
+- `disabled`: boolean (default false) -- cancels an active gesture and blocks confirmation, as does `aria-disabled="true"`
+- `onConfirm`: () => void (optional) -- called after a completed drag or keyboard confirmation
 - `children`: ReactNode (optional) -- visible label content
 - `...restProps`: unknown -- additional attributes spread onto the `<button>`
 

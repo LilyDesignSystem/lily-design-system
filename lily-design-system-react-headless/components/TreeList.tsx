@@ -40,16 +40,30 @@
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
 //   - Queries [role='treeitem'] descendants for keyboard navigation, skipping items inside a collapsed (aria-expanded=false) item
-//   - Uses useState() for internal DOM reference
+//   - Shares one tab stop across the visible tree items
 //
 // References:
 //   - WAI-ARIA Tree View Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/TreeList/
 //   - WAI-ARIA tree role: https://www.w3.org/TR/wai-aria-1.2/#tree
 
-import React, { useRef } from "react";
+import { resolveLabel } from "./resolve-label";
+import React, {
+    createContext,
+    useContext,
+    useRef,
+    useLayoutEffect,
+    useImperativeHandle,
+} from "react";
+import { trackTreeItems } from "./file-tree-keys";
+
 import { treeItemKey } from "./menu-keys";
 
+const InsideTree = createContext(false);
+
 export interface TreeListProps {
+    ref?: React.Ref<HTMLOListElement>;
+    role?: React.AriaRole;
+    onKeyDown?: React.KeyboardEventHandler<HTMLOListElement>;
     className?: string;
     /** Accessible label. */
     label: string;
@@ -58,56 +72,86 @@ export interface TreeListProps {
     [key: string]: unknown;
 }
 
-export default function TreeList({ className = "", label, children, ...restProps }: TreeListProps) {
+export default function TreeList({
+    className = "",
+    label,
+    children,
+    ref,
+    role,
+    onKeyDown,
+    ...restProps
+}: TreeListProps) {
+    const nested = useContext(InsideTree);
+    const listRole = role ?? (nested ? "group" : "tree");
     const treeRef = useRef<HTMLOListElement>(null);
+    const tracking = useRef<ReturnType<typeof trackTreeItems> | null>(null);
+    useImperativeHandle(ref, () => treeRef.current!, []);
+    useLayoutEffect(() => {
+        if (listRole !== "tree") return;
+        const tracker = trackTreeItems(treeRef.current!);
+        tracking.current = tracker;
+        return () => {
+            tracker.destroy();
+            tracking.current = null;
+        };
+    }, [listRole]);
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!treeRef.current) return;
-        const items = Array.from(
-            treeRef.current.querySelectorAll<HTMLElement>("[role='treeitem']"),
-        ).filter((el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"));
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
+    function handleKeyDown(event: React.KeyboardEvent<HTMLOListElement>) {
+        onKeyDown?.(event);
+        const tracker = tracking.current;
+        if (
+            !tracker ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        const tree = event.currentTarget;
+        const target = event.target as HTMLElement;
+        if (
+            target !== tree &&
+            (!target.matches('[role="treeitem"]') || target.closest('[role="tree"]') !== tree)
+        )
+            return;
+        const items = tracker.items();
+        if (!items.length) return;
+        const current =
+            target === tree ? (tree.getRootNode() as Document | ShadowRoot).activeElement : target;
+        const index = items.indexOf(current as HTMLElement);
+        let next: number;
         switch (event.key) {
-            case "ArrowDown": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
+            case "ArrowDown":
+                next = (index + 1) % items.length;
                 break;
-            }
-            case "ArrowUp": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
+            case "ArrowUp":
+                next = index <= 0 ? items.length - 1 : index - 1;
                 break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
+            case "Home":
+                next = 0;
                 break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
+            case "End":
+                next = items.length - 1;
                 break;
-            }
             default:
-                treeItemKey(event.nativeEvent, items);
+                if (index >= 0 && target !== tree) treeItemKey(event.nativeEvent, items);
+                return;
         }
+        event.preventDefault();
+        tracker.focus(items[next]);
     }
-
     return (
         <ol
             className={`tree-list ${className}`}
-            role="tree"
-            aria-label={label}
+            role={listRole}
             ref={treeRef}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            onKeyDown={handleKeyDown}
         >
-            {children}
+            <InsideTree.Provider value={true}>{children}</InsideTree.Provider>
         </ol>
     );
 }

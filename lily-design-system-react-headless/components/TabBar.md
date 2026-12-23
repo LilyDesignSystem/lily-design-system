@@ -16,6 +16,7 @@ Compound component: use with TabBarButton.
 import { useState } from "react";
 import TabBar from "./TabBar";
 import TabBarButton from "./TabBarButton";
+import TabPanel from "./TabPanel";
 
 export function Settings() {
   const [activeTab, setActiveTab] = useState("general");
@@ -23,6 +24,7 @@ export function Settings() {
     <>
       <TabBar label="Settings">
         <TabBarButton
+          id="tab-general"
           selected={activeTab === "general"}
           controls="panel-general"
           onClick={() => setActiveTab("general")}
@@ -30,6 +32,7 @@ export function Settings() {
           General
         </TabBarButton>
         <TabBarButton
+          id="tab-advanced"
           selected={activeTab === "advanced"}
           controls="panel-advanced"
           onClick={() => setActiveTab("advanced")}
@@ -37,8 +40,22 @@ export function Settings() {
           Advanced
         </TabBarButton>
       </TabBar>
-      {activeTab === "general" && <div id="panel-general">General settings</div>}
-      {activeTab === "advanced" && <div id="panel-advanced">Advanced settings</div>}
+      <TabPanel
+        id="panel-general"
+        label="General"
+        labelledBy="tab-general"
+        selected={activeTab === "general"}
+      >
+        General settings
+      </TabPanel>
+      <TabPanel
+        id="panel-advanced"
+        label="Advanced"
+        labelledBy="tab-advanced"
+        selected={activeTab === "advanced"}
+      >
+        Advanced settings
+      </TabPanel>
     </>
   );
 }
@@ -46,10 +63,9 @@ export function Settings() {
 
 ## Keyboard Interactions
 
-- ArrowRight: Move focus to next tab (wraps to first)
-- ArrowLeft: Move focus to previous tab (wraps to last)
-- Home: Move focus to first tab
-- End: Move focus to last tab
+Tab enters at the selected tab, falling back to the first available tab. Left and Right move focus in the writing direction and wrap at the ends. A vertical tab list uses Up and Down. Home and End jump to the first and last available tabs.
+
+Moving focus leaves the current panel open. Enter or Space activates the focused tab. Use `onClick` to switch panels. Tab buttons default to `type="button"` so they can be used inside a form.
 
 ## ARIA
 

@@ -45,8 +45,9 @@
 // References:
 //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import { computed, ref, useId, useAttrs } from "vue";
+import { computed, ref, useId, useAttrs, watch } from "vue";
 import { useFormReset } from "./form-reset";
+import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -85,14 +86,24 @@ const emit = defineEmits<{ input: [query: string]; select: [value: string] }>();
 /** The input's text. */
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | null>(null);
-useFormReset(modelValue, field);
+useFormReset(modelValue, field, onblur);
 
 const uid = useId();
 const listId = `autosuggest-list-${uid}`;
 const optionId = (index: number) => `autosuggest-option-${uid}-${index}`;
 
 const wanted = ref(false);
-const active = ref(-1);
+const list = ref<HTMLUListElement | null>(null);
+const activeValue = ref<string>();
+const active = computed(() => suggestionIndex(props.suggestions, activeValue.value));
+watch(
+    active,
+    (index) => {
+        if (index < 0) activeValue.value = undefined;
+        else list.value?.children[index]?.scrollIntoView?.({ block: "nearest" });
+    },
+    { flush: "post" },
+);
 const open = computed(() => wanted.value && props.suggestions.length > 0);
 
 function choose(index: number) {
@@ -100,70 +111,30 @@ function choose(index: number) {
     if (!suggestion) return;
     modelValue.value = suggestion.value;
     wanted.value = false;
-    active.value = -1;
+    activeValue.value = undefined;
     emit("select", suggestion.value);
 }
 
 function oninput(event: Event) {
     modelValue.value = (event.target as HTMLInputElement).value;
     wanted.value = true;
-    active.value = -1;
+    activeValue.value = undefined;
     emit("input", modelValue.value);
 }
 
 function onkeydown(event: KeyboardEvent) {
-    if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
-    // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-    if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const count = props.suggestions.length;
-    switch (event.key) {
-        case "ArrowDown":
-            if (count === 0) return;
-            if (event.altKey) {
-                if (open.value) return;
-                wanted.value = true;
-                break;
-            }
-            active.value = open.value ? (active.value + 1) % count : 0;
-            wanted.value = true;
-            break;
-        case "ArrowUp":
-            if (event.altKey) {
-                if (!open.value) return;
-                wanted.value = false;
-                active.value = -1;
-                break;
-            }
-            if (count === 0) return;
-            active.value = open.value && active.value > 0 ? active.value - 1 : count - 1;
-            wanted.value = true;
-            break;
-        case "Home":
-            if (!open.value) return;
-            active.value = 0;
-            break;
-        case "End":
-            if (!open.value) return;
-            active.value = count - 1;
-            break;
-        case "Enter":
-            if (!open.value || active.value < 0) return;
-            choose(active.value);
-            break;
-        case "Escape":
-            if (!open.value) return;
-            wanted.value = false;
-            active.value = -1;
-            break;
-        default:
-            return;
-    }
-    event.preventDefault();
+    const action = autosuggestKey(event, props.suggestions.length, wanted.value, active.value);
+    if (!action) return;
+    if (action.kind !== "close" || open.value) event.preventDefault();
+    if (action.kind === "close") return onblur();
+    if (action.kind === "choose") return choose(active.value);
+    wanted.value = true;
+    activeValue.value = props.suggestions[action.index]?.value;
 }
 
 function onblur() {
     wanted.value = false;
-    active.value = -1;
+    activeValue.value = undefined;
 }
 </script>
 
@@ -191,6 +162,7 @@ function onblur() {
             @blur="onblur"
         />
         <ul
+            ref="list"
             :id="listId"
             class="autosuggest-list"
             role="listbox"

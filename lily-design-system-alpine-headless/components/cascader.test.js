@@ -58,6 +58,56 @@ describe("Cascader", () => {
         expect(panel().hidden).toBe(true);
         expect(document.activeElement).toBe(trigger());
     });
+    it("respects cancellation and composition on the trigger and Escape", async () => {
+        await mount("cascader");
+        trigger().focus();
+        for (const init of [
+            { isComposing: true },
+            { keyCode: 229 },
+            { altKey: true },
+            { ctrlKey: true },
+            { metaKey: true },
+        ]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "ArrowDown",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            expect(trigger().dispatchEvent(event)).toBe(true);
+            await tick();
+            expect(panel().hidden).toBe(true);
+        }
+        trigger().addEventListener("keydown", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        await press(trigger(), "ArrowDown");
+        expect(panel().hidden).toBe(true);
+        await open();
+        await press(item("one"), "Escape", { keyCode: 229 });
+        await press(item("one"), "Escape", { isComposing: true });
+        item("one").addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+        await press(item("one"), "Escape");
+        expect(panel().hidden).toBe(false);
+        expect(document.activeElement).toBe(item("one"));
+    });
+    it("reopening with a collapsed selection focuses an available item", async () => {
+        await mount("cascader");
+        await open();
+        item("one").click();
+        await tick();
+        item("one-a").click();
+        await tick();
+        await open();
+        expect(document.activeElement).toBe(item("one-a"));
+        await press(item("one-a"), "ArrowLeft");
+        await press(item("one"), "ArrowLeft");
+        await press(item("one"), "Escape");
+        await open();
+        expect(document.activeElement).toBe(item("one"));
+        expect(item("one").tabIndex).toBe(0);
+    });
     it("ArrowDown on the trigger opens it; an outside click closes it", async () => {
         await mount("cascader");
         await press(trigger(), "ArrowDown");

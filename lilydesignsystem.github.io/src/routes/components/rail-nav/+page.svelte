@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"rail-nav\" aria-label=\"a named navigation rail that folds to icons and expands again\">RailNav</div>";
   const svelteSource: string = "// In your Svelte component:\nimport RailNav from \"lily-design-system-svelte-headless/components/RailNav/RailNav.svelte\";\n\n<RailNav>\n  <!-- content -->\n</RailNav>\n";
-  const usageCode: string = "<RailNav\n  label=\"Main\"\n  expandLabel=\"Expand navigation\"\n  collapseLabel=\"Collapse navigation\"\n  bind:expanded\n>\n  <ul>\n    {#each destinations as destination}\n      <li><RailLink {...destination} /></li>\n    {/each}\n  </ul>\n</RailNav>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import RailNav from \"./RailNav.svelte\";\n  import RailLink from \"../RailLink/RailLink.svelte\";\n  let expanded = $state(true);\n<\/script>\n\n<RailNav\n  label=\"Workspace\"\n  bind:expanded\n  expandLabel=\"Expand navigation\"\n  collapseLabel=\"Collapse navigation\"\n>\n  <ul>\n    <li>\n      <RailLink\n        href=\"#reports\"\n        label=\"Reports\"\n        initials=\"Re\"\n        current\n      />\n    </li>\n    <li>\n      <RailLink\n        href=\"#projects\"\n        label=\"Projects\"\n        initials=\"Pr\"\n      />\n    </li>\n  </ul>\n</RailNav>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

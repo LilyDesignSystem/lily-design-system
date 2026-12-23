@@ -13,7 +13,15 @@
 // `formId`, when it returns an id, names the form to follow instead of the one around the host (a control whose
 // `form` attribute puts it in a form elsewhere).
 
-import { DestroyRef, ElementRef, afterNextRender, inject, type ModelSignal } from "@angular/core";
+import { afterFormReset, followReset, formOwner } from "./after-form-reset";
+import {
+    DestroyRef,
+    ElementRef,
+    afterNextRender,
+    afterRenderEffect,
+    inject,
+    type ModelSignal,
+} from "@angular/core";
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -33,32 +41,36 @@ export function restoreOnFormReset<T>(
     model: ModelSignal<T>,
     index = 0,
     formId?: () => string | undefined,
-): void {
+    afterReset?: () => void,
+): () => boolean {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
-    const destroyRef = inject(DestroyRef);
+    const field = () =>
+        host.nativeElement.querySelectorAll<Field>("input, select, textarea")[index];
+    // Read the model once, even if an external form changes later.
+    let initial: T;
+    const restore = () => {
+        model.set(Array.isArray(initial) ? ([...initial] as T) : initial);
+        const control = field();
+        if (control) write(control, initial);
+        afterReset?.();
+    };
+    const follow = followReset(restore);
+    inject(DestroyRef).onDestroy(() => follow(null));
     afterNextRender(() => {
-        const id = formId?.();
-        const form = id ? document.getElementById(id) : host.nativeElement.closest("form");
-        if (!form) return;
-        const initial = model();
-        const snapshot = (): T => (Array.isArray(initial) ? ([...initial] as T) : initial);
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
-                model.set(snapshot());
-                const field =
-                    host.nativeElement.querySelectorAll<Field>("input, select, textarea")[index];
-                if (field) write(field, initial);
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        destroyRef.onDestroy(() => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        });
+        const value = model();
+        initial = Array.isArray(value) ? ([...value] as T) : value;
+        if (!formId) follow(host.nativeElement.closest("form"), field());
     });
+    if (formId) {
+        // Read the signal after Angular has written the new form attribute.
+        // A picker without a name has no hidden input to ask for its owner.
+        afterRenderEffect(() => {
+            const id = formId();
+            const control = field();
+            follow(formOwner(control ?? host.nativeElement, id), control);
+        });
+    }
+    return follow.takeReset;
 }
 
 // restoreRadiosOnFormReset — the same for a radio group whose model holds the checked radio's value.
@@ -73,49 +85,26 @@ export function restoreRadiosOnFormReset<T>(model: ModelSignal<T>): void {
         const form = host.nativeElement.closest("form");
         if (!form) return;
         const initial = model();
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
+        destroyRef.onDestroy(
+            afterFormReset(form, () => {
                 model.set(initial);
                 for (const radio of host.nativeElement.querySelectorAll<HTMLInputElement>(
                     'input[type="radio"]',
                 ))
                     radio.checked = radio.value === String(initial);
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        destroyRef.onDestroy(() => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        });
+            }),
+        );
     });
 }
 
-// restoreOnOwnFormReset — for a hidden form field the component renders itself (SwitchButton's and Combobox's, tasks.md
-// P96-T45): one tick after its form resets, and not when a listener cancelled the reset, call restore to put the
-// component's state back. The form is the field's own, so a `form` attribute counts. A component with no field (no
-// `name`) after the first render listens to nothing.
+/** Read the form after the view query and native form attribute have settled.
+ * Keep a pending reset when a rerender leaves the owner unchanged. */
 export function restoreOnOwnFormReset(
-    field: () => HTMLInputElement | undefined,
+    owner: () => HTMLFormElement | null,
     restore: () => void,
-): void {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-        const form = field()?.form;
-        if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (!event.defaultPrevented) restore();
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        destroyRef.onDestroy(() => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        });
-    });
+): () => boolean {
+    const follow = followReset(restore);
+    afterRenderEffect(() => follow(owner()));
+    inject(DestroyRef).onDestroy(() => follow(null));
+    return follow.takeReset;
 }

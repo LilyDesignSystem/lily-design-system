@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<dialog class=\"alert-dialog\" open role=\"alertdialog\" aria-label=\"Confirmation\"><p>Are you sure?</p><button class=\"button\">OK</button></dialog>";
   const svelteSource: string = "// In your Svelte component:\nimport AlertDialog from \"lily-design-system-svelte-headless/components/AlertDialog/AlertDialog.svelte\";\n\n<AlertDialog label=\"Dialog\" open>\n  <!-- dialog content -->\n</AlertDialog>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import AlertDialog from \"./AlertDialog.svelte\";\n  import Button from \"../Button/Button.svelte\";\n\n  let showDialog = $state(false);\n  function confirm() {\n    showDialog = false;\n  }\n<\/script>\n\n<Button onclick={() => (showDialog = true)}>Delete</Button>\n\n<AlertDialog\n  bind:open={showDialog}\n  title=\"Confirm Deletion\"\n  description=\"This action cannot be undone.\"\n>\n  <Button onclick={confirm}>Yes, delete</Button>\n  <Button onclick={() => (showDialog = false)}>Cancel</Button>\n</AlertDialog>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import AlertDialog from \"./AlertDialog.svelte\";\n  import Button from \"../Button/Button.svelte\";\n\n  let showDialog = $state(false);\n  function confirm() {\n    showDialog = false;\n  }\n<\/script>\n\n<Button onclick={() => (showDialog = true)}>Delete</Button>\n\n<AlertDialog\n  bind:open={showDialog}\n  title=\"Confirm Deletion\"\n  description=\"This action cannot be undone.\"\n>\n  <Button onclick={() => (showDialog = false)}>Cancel</Button>\n  <Button onclick={confirm}>Yes, delete</Button>\n</AlertDialog>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

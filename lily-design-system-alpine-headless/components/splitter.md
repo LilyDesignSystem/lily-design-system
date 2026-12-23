@@ -23,7 +23,9 @@ The markup to copy, as the package ships it.
 
 ## Keyboard
 
-Left/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump; drag with a pointer
+Left/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump, Enter collapses or restores. Drag with a pointer.
+
+A held Enter key changes the position once per press. Set `aria-disabled="true"` on the separator to block keyboard and pointer resizing. Listen for `lily:change` while moving and `lily:commit` for the settled position.
 
 ## Accessibility
 

@@ -1,3 +1,4 @@
+import { scrollHorizontal } from "./horizontal-scroll";
 import { ChangeDetectionStrategy, Component, input, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
@@ -69,30 +70,7 @@ export class HorizontalScroller implements OnInit {
     readonly className = input<string>("");
 
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const el = event.currentTarget as HTMLElement;
-        switch (event.key) {
-            case "ArrowRight":
-                el.scrollBy({ left: this.step(), behavior: "smooth" });
-                break;
-            case "ArrowLeft":
-                el.scrollBy({ left: -this.step(), behavior: "smooth" });
-                break;
-            case "Home":
-                el.scrollTo({ left: 0, behavior: "smooth" });
-                break;
-            case "End":
-                el.scrollTo({
-                    left:
-                        getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
-                    behavior: "smooth",
-                });
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        scrollHorizontal(event.currentTarget as HTMLElement, event, this.step());
     }
 
     ngOnInit(): void {

@@ -52,9 +52,9 @@
 // References:
 //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
-import { onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
+import { onBeforeUnmount, onMounted, onUpdated, ref, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
-import { attachTabs } from "./widget-keys";
+import { attachTabs, syncTabStops } from "./widget-keys";
 
 const props = defineProps<{
     /** Accessible label. */
@@ -68,8 +68,10 @@ const barRef = ref<HTMLElement | undefined>(undefined);
 // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is vertical, a disabled tab passed over.
 let detach: (() => void) | undefined;
 onMounted(() => {
+    syncTabStops(barRef.value!, "tabs");
     detach = attachTabs(barRef.value!);
 });
+onUpdated(() => syncTabStops(barRef.value!, "tabs"));
 onBeforeUnmount(() => detach?.());
 </script>
 

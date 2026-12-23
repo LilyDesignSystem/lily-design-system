@@ -57,19 +57,24 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Use native <input type="range">, not custom slider markup
-//   - The value prop must use controlled for two-way binding
+//   - Pass value and onChange together to control the angle
 //   - aria-valuetext is derived from value + valueTextSuffix
 //
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import React from "react";
+import { rangeLimits, rangeValue } from "./range-value";
+import { resolveLabel } from "./resolve-label";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import { useFormReset } from "./form-reset";
 import { useNameWarning } from "./name-warning";
 
 export interface AngleSliderRangeInputProps {
     className?: string;
     /** Current angle in degrees */
     value?: number;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: number;
     /** Minimum angle */
     min?: number;
     /** Maximum angle */
@@ -93,9 +98,10 @@ export interface AngleSliderRangeInputProps {
 
 export default function AngleSliderRangeInput({
     className = "",
-    value = 0,
-    min = 0,
-    max = 360,
+    value,
+    defaultValue = 0,
+    min: minimum = 0,
+    max: maximum = 360,
     step = 1,
     label,
     disabled = false,
@@ -105,27 +111,52 @@ export default function AngleSliderRangeInput({
     onChange,
     ...restProps
 }: AngleSliderRangeInputProps) {
-    const setField = useNameWarning<HTMLInputElement>("AngleSliderRangeInput", label, restProps);
-    const valueText = `${value}${valueTextSuffix}`;
+    const { min, max } = rangeLimits(minimum, maximum, 360);
+    const input = useRef<HTMLInputElement>(null);
+    const setField = useNameWarning<HTMLInputElement>(
+        "AngleSliderRangeInput",
+        label,
+        restProps,
+        input,
+    );
+    // Leave the native range in charge of its value. Mirror its position
+    // for the spoken angle, including after an uncancelled form reset.
+    const [angle, setAngle] = useState(defaultValue);
+    function readAngle() {
+        const node = input.current;
+        if (!node || value !== undefined) return;
+        const bounded = rangeValue(node.valueAsNumber, min, max);
+        if (bounded !== node.valueAsNumber) node.valueAsNumber = bounded;
+        setAngle(node.valueAsNumber);
+    }
+    useFormReset(input, readAngle);
+    useLayoutEffect(readAngle, [value, defaultValue, min, max, step]);
+    const position = rangeValue(value ?? angle, min, max);
+    const valueText = `${position}${valueTextSuffix}`;
 
     return (
         <input
             className={`angle-slider-range-input ${className}`}
-            type="range"
-            value={value}
-            onChange={(e) => onChange?.(Number(e.target.value))}
             min={min}
             max={max}
             step={step}
+            value={value === undefined ? undefined : position}
+            defaultValue={value === undefined ? rangeValue(defaultValue, min, max) : undefined}
+            onChange={(event) => {
+                const next = event.currentTarget.valueAsNumber;
+                if (value === undefined) setAngle(next);
+                onChange?.(next);
+            }}
             disabled={disabled}
             name={name}
             id={id}
-            aria-label={label || undefined}
             aria-valuemin={min}
             aria-valuemax={max}
-            aria-valuenow={value}
+            aria-valuenow={position}
             aria-valuetext={valueText}
             {...restProps}
+            type="range"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

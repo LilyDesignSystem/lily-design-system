@@ -110,3 +110,27 @@ describe("HorizontalScroller", () => {
         expect(host.scrollLeft).toBe(-900);
     });
 });
+
+test("child controls, cancelled keys and composition keep their own arrow keys", () => {
+    const region = render('<lily-horizontal-scroller label="Gallery"></lily-horizontal-scroller>');
+    const field = region.appendChild(document.createElement("input"));
+    region.scrollLeft = 30;
+    const press = (target: Element, init: KeyboardEventInit = {}) =>
+        target.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "ArrowRight",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    expect(press(field)).toBe(true);
+    expect(press(region, { isComposing: true })).toBe(true);
+    expect(press(region, { keyCode: 229 })).toBe(true);
+    region.addEventListener("keydown", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    expect(press(region)).toBe(false);
+    expect(region.scrollLeft).toBe(30);
+});

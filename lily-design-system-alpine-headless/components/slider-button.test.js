@@ -19,6 +19,29 @@ describe("SliderButton", () => {
         expect(el().classList.contains("slider-button")).toBe(true);
     });
 
+    it("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", async () => {
+        await mount("slider-button");
+        const button = el();
+        let count = 0;
+        button.addEventListener("lily:confirm", () => count++);
+        for (const init of [{ repeat: true }, { isComposing: true }, { keyCode: 229 }, {}]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            if (!Object.keys(init).length) event.preventDefault();
+            button.dispatchEvent(event);
+        }
+        expect(count).toBe(0);
+        await press(button, "ArrowUp");
+        expect(now()).toBe("10");
+        await press(button, "Escape");
+        expect(now()).toBe("0");
+        await press(button, "End");
+        expect(count).toBe(1);
+    });
     // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
     it("swaps the left and right arrows in right-to-left", async () => {
         await mount("slider-button");

@@ -30,7 +30,8 @@
 //     component models the keyboard fallback only
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { slidePosition } from "./slide-keys";
+import { omit, createSignal, createEffect } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -56,49 +57,19 @@ export default function SliderButton(props: SliderButtonProps) {
     warnMissingName("SliderButton", p.label, p["aria-label"], p["aria-labelledby"]);
     const [position, setPosition] = createSignal(0);
 
-    const fireIfComplete = (next: number) => {
-        if (next >= 100) {
-            setPosition(0);
-            p.onConfirm?.();
-        } else {
-            setPosition(next);
-        }
-    };
+    createEffect(
+        () => p.disabled,
+        (disabled) => {
+            if (disabled) setPosition(0);
+        },
+    );
 
     const handleKeyDown = (event: KeyboardEvent & { currentTarget: HTMLButtonElement }) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (p.disabled) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-                event.preventDefault();
-                fireIfComplete(Math.min(100, position() + p.step));
-                break;
-            case "ArrowLeft":
-                event.preventDefault();
-                setPosition(Math.max(0, position() - p.step));
-                break;
-            case "Home":
-                event.preventDefault();
-                setPosition(0);
-                break;
-            case "End":
-                event.preventDefault();
-                fireIfComplete(100);
-                break;
-            case "Enter":
-            case " ":
-                event.preventDefault();
-                fireIfComplete(100);
-                break;
-        }
+        (restProps.onKeyDown as ((event: KeyboardEvent) => void) | undefined)?.(event);
+        const next = slidePosition(event, event.currentTarget, position(), p.step);
+        if (next === undefined) return;
+        setPosition(next === 100 ? 0 : next);
+        if (next === 100) p.onConfirm?.();
     };
 
     return (
@@ -111,8 +82,8 @@ export default function SliderButton(props: SliderButtonProps) {
             aria-valuemin={attr(0)}
             aria-valuemax={attr(100)}
             disabled={p.disabled}
-            onKeyDown={handleKeyDown}
             {...restProps}
+            onKeyDown={handleKeyDown}
         >
             {p.children}
         </button>

@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"warning-text\"><span class=\"warning-text-icon\" aria-hidden=\"true\">!</span><strong class=\"warning-text-text\"><span class=\"screen-reader-span\">Warning&nbsp;</span>You can be fined up to £5,000 if you do not register.</strong></div>";
   const svelteSource: string = "// In your Svelte component:\nimport WarningText from \"lily-design-system-svelte-headless/components/WarningText/WarningText.svelte\";\n\n<WarningText>\n  <!-- content -->\n</WarningText>\n";
-  const usageCode: string = "<WarningText>\n  {#snippet icon()}!{/snippet}\n  <span class=\"screen-reader-span\">Warning{\"\\u00a0\"}</span>\n  You can be fined up to £5,000 if you do not register.\n</WarningText>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import WarningText from \"./WarningText.svelte\";\n<\/script>\n\n<WarningText>\n  {#snippet icon()}!{/snippet}\n  <span class=\"screen-reader-span\">Warning{\"\\u00a0\"}</span>\n  You can be fined up to £5,000 if you do not register.\n</WarningText>\n";
   const variants: { title: string; html: string }[] = [{"title":"Inline SVG icon","html":"<div class=\"warning-text\"><span class=\"warning-text-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"currentColor\"/><rect x=\"11\" y=\"6\" width=\"2\" height=\"8\" fill=\"Canvas\"/><rect x=\"11\" y=\"16\" width=\"2\" height=\"2\" fill=\"Canvas\"/></svg></span><strong class=\"warning-text-text\"><span class=\"screen-reader-span\">Warning&nbsp;</span>You must appeal within 1 year of getting your decision letter.</strong></div>"}];
   // END auto-generated component example consts
 </script>

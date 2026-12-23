@@ -8,6 +8,26 @@ describe("HorizontalScroller", function () {
         await browser.url("file://" + path.resolve(__dirname, "horizontal-scroller.html"));
     });
 
+    it("leaves nested text editing alone and honours reduced motion", async function () {
+        const result = await browser.execute(() => {
+            const region = document.querySelector(".horizontal-scroller");
+            const input = region.appendChild(document.createElement("input"));
+            const calls = [];
+            region.scrollBy = (options) => calls.push(options);
+            document.documentElement.dataset.motion = "reduce";
+            const press = (node) =>
+                node.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "ArrowRight",
+                        bubbles: true,
+                        cancelable: true,
+                    }),
+                );
+            return [press(input), press(region), calls];
+        });
+        expect(result).toEqual([true, false, [{ left: 100, behavior: "instant" }]]);
+    });
+
     it("should render the div element with correct class", async function () {
         const el = await $("div.horizontal-scroller");
         await expect(el).toExist();

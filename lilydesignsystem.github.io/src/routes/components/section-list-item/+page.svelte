@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"section-list-item\" aria-label=\"one section navigation item\">SectionListItem</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SectionListItem from \"lily-design-system-svelte-headless/components/SectionListItem/SectionListItem.svelte\";\n\n<SectionListItem>\n  <!-- SectionListItem content -->\n</SectionListItem>\n";
-  const usageCode: string = "<SectionListItem><SectionLink href=\"/a\">A</SectionLink></SectionListItem>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import SectionListItem from \"./SectionListItem.svelte\";\n  import SectionList from \"../SectionList/SectionList.svelte\";\n  import SectionLink from \"../SectionLink/SectionLink.svelte\";\n<\/script>\n\n<SectionList>\n  <SectionListItem current\n    ><SectionLink\n      href=\"/loans\"\n      aria-current=\"page\">Loans</SectionLink\n    ></SectionListItem\n  >\n  <SectionListItem><SectionLink href=\"/returns\">Returns</SectionLink></SectionListItem>\n</SectionList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

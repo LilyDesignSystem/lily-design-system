@@ -46,6 +46,7 @@
 //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface CalendarRangePickerProps {
     className?: string;
@@ -64,8 +65,8 @@ export default function CalendarRangePicker({
         <div
             className={`calendar-range-picker ${className}`}
             role="group"
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children}
         </div>

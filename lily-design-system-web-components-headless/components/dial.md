@@ -4,6 +4,8 @@ A rotary dial control for selecting a numeric value within a range. No native di
 
 - Element: `<lily-dial>`
 
+With a step of `0.1`, three ArrowUp presses take `1.1` to `1.4`. Shift applies ten steps. At a limit, another press in the same direction leaves the value unchanged and sends no update.
+
 ## Usage
 
 From the Storybook story, `components/dial.stories.ts`.

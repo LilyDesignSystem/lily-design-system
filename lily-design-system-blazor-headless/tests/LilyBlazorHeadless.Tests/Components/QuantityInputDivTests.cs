@@ -19,6 +19,30 @@ public class QuantityInputDivTests : TestContext
             more?.Invoke(p);
         });
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void An_external_form_owns_the_magnitude_and_the_unit(int count)
+    {
+        var cut = Make(TwoUnits[..count], p => p
+            .Add(x => x.Name, "weight")
+            .Add(x => x.Form, "measurements"));
+        Assert.Equal("measurements", cut.Find("[name=weight-magnitude]").GetAttribute("form"));
+        Assert.Equal("measurements", cut.Find("[name=weight-unit]").GetAttribute("form"));
+    }
+
+    [Fact]
+    public void Removing_the_selected_unit_keeps_the_selection_and_limits_in_sync()
+    {
+        var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "[lb_av]").Add(x => x.Magnitude, "70"));
+        Assert.Equal("[lb_av]", cut.Find("option[selected]").GetAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
+        Assert.Equal("kg", cut.Find("select").GetAttribute("value"));
+        Assert.Equal("kg", cut.Find("option[selected]").GetAttribute("value"));
+        Assert.Equal("300", cut.Find("input").GetAttribute("max"));
+        Assert.Equal("70", cut.Find("input").GetAttribute("value"));
+    }
+
     [Fact]
     public void Renders_a_named_group_with_a_labelled_number_and_unit_select()
     {

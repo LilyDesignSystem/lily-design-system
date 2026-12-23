@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"float-button\" aria-label=\"a floating action button anchored to a viewport corner\">FloatButton</div>";
   const svelteSource: string = "// In your Svelte component:\nimport FloatButton from \"lily-design-system-svelte-headless/components/FloatButton/FloatButton.svelte\";\n\n<FloatButton>FloatButton</FloatButton>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import FloatButton from \"./FloatButton.svelte\";\n<\/script>\n\n<FloatButton\n  label=\"Open help\"\n  onclick={openHelp}\n>\n  <span aria-hidden=\"true\">?</span>\n</FloatButton>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import FloatButton from \"./FloatButton.svelte\";\n  const hintId = $props.id();\n  let open = $state(false);\n<\/script>\n\n<FloatButton\n  label=\"Help\"\n  aria-controls={hintId}\n  aria-expanded={open}\n  onclick={() => (open = !open)}\n>\n  <span aria-hidden=\"true\">?</span>\n</FloatButton>\n<p\n  id={hintId}\n  hidden={!open}\n>\n  Use Tab to reach the next field.\n</p>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

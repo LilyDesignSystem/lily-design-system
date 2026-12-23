@@ -112,6 +112,94 @@ test("a key sent to the container acts on the focused item", () => {
     expect(focused().id).toBe("more");
 });
 
+test("a menubar resolves focus and submenu ids inside its own shadow root", () => {
+    const { root, $ } = bar();
+    const [file, edit, view, submenu, first] = ["file", "edit", "view", "file-menu", "new"].map($);
+    const twin = root.cloneNode(true) as HTMLElement;
+    const shadow = document.body
+        .appendChild(document.createElement("div"))
+        .attachShadow({ mode: "open" });
+    shadow.append(root);
+    document.body.append(twin);
+
+    edit.focus();
+    press(root, "ArrowRight");
+    expect(shadow.activeElement).toBe(view);
+    file.focus();
+    press(file, "ArrowDown");
+    expect(submenu.hidden).toBe(false);
+    expect($("file-menu").hidden).toBe(true);
+    expect(shadow.activeElement).toBe(first);
+    press(first, "Escape");
+    expect(submenu.hidden).toBe(true);
+    expect(shadow.activeElement).toBe(file);
+    file.click();
+    expect(submenu.hidden).toBe(false);
+    expect($("file-menu").hidden).toBe(true);
+});
+
+test("Escape returns to the parent menu item even if an outside button controls the same id", () => {
+    const { root, $ } = menu();
+    root.insertAdjacentHTML(
+        "beforebegin",
+        '<button aria-controls="more-menu" aria-expanded="true">Outside</button>',
+    );
+    $("more").focus();
+    press($("more"), "ArrowRight");
+    press($("paste"), "Escape");
+    expect(focused()).toBe($("more"));
+    expect($("more").getAttribute("aria-expanded")).toBe("false");
+    expect(document.querySelector("button")!.getAttribute("aria-expanded")).toBe("true");
+});
+
+test("a menu container cannot activate an item focused in another menu", () => {
+    const { root, $ } = menu();
+    root.insertAdjacentHTML(
+        "afterend",
+        '<div role="menu"><div role="menuitem" tabindex="0" id="other">Other</div></div>',
+    );
+    const click = vi.fn();
+    $("other").addEventListener("click", click);
+    $("other").focus();
+    expect(press(root, "Enter").defaultPrevented).toBe(false);
+    expect(click).not.toHaveBeenCalled();
+    press(root, "ArrowDown");
+    expect(focused()).toBe($("cut"));
+});
+
+test("a detached menu cannot open a matching submenu in the document", () => {
+    const { root, $ } = menu();
+    const detached = root.cloneNode(true) as HTMLElement;
+    attachMenu(detached, "vertical");
+    detached.querySelector<HTMLElement>("#more")!.click();
+    expect(detached.querySelector<HTMLElement>("#more-menu")!.hidden).toBe(false);
+    expect($("more-menu").hidden).toBe(true);
+});
+
+test("unrelated keys leave a menubar opener and submenu focus alone", () => {
+    const { $ } = bar();
+    $("file").focus();
+    expect(press($("file"), "Escape").defaultPrevented).toBe(false);
+    expect($("file-menu").hidden).toBe(true);
+    press($("file"), "ArrowDown");
+    expect(press($("new"), "Tab").defaultPrevented).toBe(false);
+    expect(focused()).toBe($("new"));
+    expect($("file-menu").hidden).toBe(false);
+});
+
+test("leaving the menu tolerates a removed submenu and still closes the remaining ones", () => {
+    const { root, $ } = bar();
+    root.insertAdjacentHTML(
+        "afterbegin",
+        '<button role="menuitem" aria-controls="removed" aria-expanded="true">Other</button>',
+    );
+    $("file").focus();
+    press($("file"), "ArrowDown");
+    $("new").blur();
+    expect($("file-menu").hidden).toBe(true);
+    expect($("file").getAttribute("aria-expanded")).toBe("false");
+});
+
 test("a key outside any menu is ignored", () => {
     document.body.innerHTML = `<p id="p">x</p>`;
     const event = key("ArrowDown");
@@ -125,6 +213,33 @@ test("a key during composition is ignored", () => {
     $("cut").focus();
     press($("cut"), "ArrowDown", { isComposing: true });
     expect(focused().id).toBe("cut");
+});
+
+test("cancelled keys and legacy IME keys leave menu navigation, submenus and activation alone", () => {
+    const { root, $ } = menu();
+    const click = vi.fn();
+    $("cut").addEventListener("click", click);
+    for (const cancelled of [false, true]) {
+        if (cancelled) root.addEventListener("keydown", (e) => e.preventDefault(), true);
+        const init = cancelled ? {} : { keyCode: 229 };
+        $("cut").focus();
+        for (const k of ["ArrowDown", "c", "Enter", " "]) {
+            expect(press($("cut"), k, init).defaultPrevented).toBe(cancelled);
+            expect(focused()).toBe($("cut"));
+        }
+        expect(click).not.toHaveBeenCalled();
+        $("more").focus();
+        press($("more"), "ArrowRight", init);
+        expect($("more-menu").hidden).toBe(true);
+    }
+});
+
+test("focusing an aria-disabled item preserves the previous tab stop", () => {
+    const { $ } = menu();
+    $("copy").focus();
+    $("delete").focus();
+    expect($("copy").tabIndex).toBe(0);
+    expect($("delete").tabIndex).toBe(-1);
 });
 
 test("in a vertical menu ArrowRight opens a submenu on its first item and ArrowLeft returns", () => {
@@ -240,6 +355,8 @@ test("type-ahead ignores modifiers, non-printing keys and composition, and reads
     document.body.innerHTML = `<div id="a" aria-label="Zebra">x</div><div id="b">  Ápple </div><div id="c"></div>`;
     const items = [...document.querySelectorAll<HTMLElement>("div")];
     expect(typeaheadTarget(items, null, key("z"))?.id).toBe("a");
+    expect(typeaheadTarget(items, items[1], key("z"))?.id).toBe("a");
+    expect(typeaheadTarget(items, null, key("z", { keyCode: 229 }))).toBeUndefined();
     expect(typeaheadTarget(items, items[0], key("á"))?.id).toBe("b");
     expect(typeaheadTarget(items, null, key("z", { ctrlKey: true }))).toBeUndefined();
     expect(typeaheadTarget(items, null, key("z", { metaKey: true }))).toBeUndefined();
@@ -254,6 +371,7 @@ test("activateItem acts only on Enter or Space on a non-native item", () => {
     expect(activateItem(key("Enter"), null)).toBe(false);
     expect(activateItem(key("x"), document.getElementById("d"))).toBe(false);
     expect(activateItem(key("Enter"), document.getElementById("a"))).toBe(false);
+    expect(activateItem(key("Enter", { keyCode: 229 }), document.getElementById("d"))).toBe(false);
     expect(activateItem(key(" "), document.getElementById("d"))).toBe(true);
 });
 
@@ -268,6 +386,35 @@ test("a click on a parent toggles its submenu; a click on a leaf in a submenu cl
     expect($("file-menu").hidden).toBe(true);
     expect($("file").getAttribute("aria-expanded")).toBe("false");
     expect(focused().id).toBe("file");
+});
+
+test("a cancelled click leaves both an opener and its submenu unchanged", () => {
+    const { $ } = bar();
+    const cancel = (event: Event) => event.preventDefault();
+    $("file").addEventListener("click", cancel, { once: true });
+    $("file").click();
+    expect($("file-menu").hidden).toBe(true);
+    $("file").click();
+    $("new").focus();
+    $("new").addEventListener("click", cancel, { once: true });
+    $("new").click();
+    expect($("file-menu").hidden).toBe(false);
+    expect(focused()).toBe($("new"));
+});
+
+test("disabled fieldset buttons cannot open a submenu through delegated events", () => {
+    const { root, $ } = bar();
+    const group = document.createElement("fieldset");
+    group.disabled = true;
+    root.prepend(group);
+    group.append($("file"));
+    press($("file"), "ArrowDown");
+    expect($("file-menu").hidden).toBe(true);
+    $("file").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect($("file-menu").hidden).toBe(true);
+    group.disabled = false;
+    $("file").click();
+    expect($("file-menu").hidden).toBe(false);
 });
 
 test("a click on a top-level leaf or outside an item leaves submenus alone", () => {
@@ -399,6 +546,33 @@ test("treeItemKey activates and type-aheads, and skips a key already handled", (
     expect(focused().id).toBe("apple");
 });
 
+test("tree keys respect composition, shortcuts and the focused item in the tree's own root", () => {
+    const shadow = document.body
+        .appendChild(document.createElement("div"))
+        .attachShadow({ mode: "open" });
+    shadow.innerHTML = `<div role="tree"><div role="treeitem" tabindex="0">Apple</div><div role="treeitem" tabindex="-1">Apricot</div></div>
+        <div role="tree"><div role="treeitem" tabindex="0">Other</div></div>`;
+    const tree = shadow.firstElementChild as HTMLElement;
+    const items = [...tree.querySelectorAll<HTMLElement>('[role="treeitem"]')];
+    tree.addEventListener("keydown", (e) => treeItemKey(e, items));
+    const click = vi.fn();
+    shadow.addEventListener("click", click);
+    items[0].focus();
+    for (const init of [{ isComposing: true }, { keyCode: 229 }, { ctrlKey: true }]) {
+        for (const k of ["a", "Enter", " "]) {
+            expect(press(items[0], k, init).defaultPrevented).toBe(false);
+        }
+    }
+    expect(shadow.activeElement).toBe(items[0]);
+    press(tree, "a");
+    expect(shadow.activeElement).toBe(items[1]);
+    press(tree, "Enter");
+    expect(click).toHaveBeenCalledTimes(1);
+    (tree.nextElementSibling!.firstElementChild as HTMLElement).focus();
+    expect(press(tree, "Enter").defaultPrevented).toBe(false);
+    expect(click).toHaveBeenCalledTimes(1);
+});
+
 test("with Alt, Ctrl or Meta held the arrows are the browser's, not the menubar's (P69-T1)", () => {
     bar();
     const detach = attachMenu(document.getElementById("bar")!, "horizontal");
@@ -470,6 +644,47 @@ function popup() {
     const $ = (id: string) => document.getElementById(id)!;
     return { root, close, leave, clicked, $ };
 }
+
+test("a popup inside a shadow root navigates and activates the actual focused item", () => {
+    const { root, clicked, $ } = popup();
+    const edit = $("edit");
+    const share = $("share");
+    const host = document.body.appendChild(document.createElement("div"));
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.appendChild(root);
+    edit.focus();
+    expect(document.activeElement).toBe(host);
+    press(edit, "ArrowDown");
+    expect(shadow.activeElement).toBe(share);
+    press(share, "Enter");
+    expect(clicked).toHaveBeenCalledWith("share");
+});
+
+test("legacy IME keys do not move, activate or dismiss popup items", () => {
+    const { close, clicked, $ } = popup();
+    const edit = $("edit");
+    edit.focus();
+    for (const name of ["ArrowDown", "Enter", "Escape"])
+        expect(press(edit, name, { keyCode: 229 }).defaultPrevented).toBe(false);
+    expect(focused()).toBe(edit);
+    expect(clicked).not.toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
+});
+
+test("a popup skips controls disabled by their fieldset and respects the first legend", () => {
+    const { root, $ } = popup();
+    const group = document.createElement("fieldset");
+    group.disabled = true;
+    group.innerHTML = `
+        <legend><button role="menuitem" id="allowed">Allowed</button></legend>
+        <button role="menuitem" id="blocked">Blocked</button>`;
+    $("edit").after(group);
+    expect(ownItems(root).map((item) => item.id)).toEqual(["edit", "allowed", "share", "save"]);
+    group.disabled = false;
+    $("allowed").focus();
+    press($("allowed"), "ArrowDown");
+    expect(focused()).toBe($("blocked"));
+});
 
 test("a popup menu's arrows, Home, End and type-ahead move over its usable items and wrap", () => {
     const { root, $ } = popup();

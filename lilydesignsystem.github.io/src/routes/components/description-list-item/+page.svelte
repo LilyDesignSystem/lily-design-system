@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"description-list-item\">DescriptionListItem</div>";
   const svelteSource: string = "// In your Svelte component:\nimport DescriptionListItem from \"lily-design-system-svelte-headless/components/DescriptionListItem/DescriptionListItem.svelte\";\n\n<DescriptionListItem>\n  <!-- DescriptionListItem content -->\n</DescriptionListItem>\n";
-  const usageCode: string = "<DescriptionListItem>\n  <dt>Email</dt>\n  <dd>user@example.com</dd>\n</DescriptionListItem>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import DescriptionList from \"../DescriptionList/DescriptionList.svelte\";\n  import DescriptionListItem from \"./DescriptionListItem.svelte\";\n<\/script>\n\n<DescriptionList aria-label=\"Delivery details\"\n  ><DescriptionListItem\n    ><dt>Arrival</dt>\n    <dd>Friday</dd></DescriptionListItem\n  ><DescriptionListItem\n    ><dt>Collection point</dt>\n    <dd>Station entrance</dd></DescriptionListItem\n  ></DescriptionList\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

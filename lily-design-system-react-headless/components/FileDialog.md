@@ -8,15 +8,16 @@ This component is useful in applications that need custom file operation interfa
 
 - Conditionally renders a `<dialog open>` element only when `open` is true
 - Supports controlled component usage for the `open` prop
-- Uses the native `<dialog>` HTML element with the `open` attribute
+- Opens the native dialog with `showModal()` and returns focus to the opener when closed
 - Sets `tabindex="-1"` to allow the dialog to receive focus programmatically
-- Escape key handler sets `open` to `false`
+- Escape requests dismissal with `onChange(false)`. Update `open` in that callback.
 - Spreads `restProps` onto the `<dialog>` for consumer customization
 
 ## Props
 
 - `label`: string (required) -- accessible name for the dialog, applied as `aria-label`
 - `open`: boolean (default: false) -- whether the dialog is visible; controlled
+- `onChange` — receives `false` when the user requests dismissal.
 - `children`: ReactNode (required) -- dialog content
 
 ## Usage
@@ -37,7 +38,7 @@ This component is useful in applications that need custom file operation interfa
 
 ## Keyboard Interactions
 
-- Escape: closes the dialog by setting `open` to `false`
+Escape dismisses the current dialog. A nested popup gets the first Escape.
 
 ## ARIA
 

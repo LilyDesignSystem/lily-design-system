@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useAttrs } from "vue";
+import { dialKey, dialValue } from "./dial-keys";
+import { computed, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
 // Dial component
 //
@@ -48,7 +49,7 @@ import { warnMissingName } from "./dev-warning";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Internal clamp() ensures value stays within min/max bounds
+//   - The displayed value stays within the current bounds
 //   - No native dial element exists; uses div with role="slider"
 //
 // References:
@@ -80,42 +81,19 @@ warnMissingName("Dial", props.label, useAttrs()["aria-label"], useAttrs()["aria-
 
 const modelValue = defineModel<number>({ default: 0 });
 
-function clamp(v: number): number {
-    return Math.min(props.max, Math.max(props.min, v));
-}
+const position = computed(() => dialValue(modelValue.value, props.min, props.max));
 
 function onkeydown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (props.disabled) return;
-    const multiplier = event.shiftKey ? 10 : 1;
-    // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-    let key = event.key;
-    if (
-        (key === "ArrowLeft" || key === "ArrowRight") &&
-        getComputedStyle(event.currentTarget as Element).direction === "rtl"
-    )
-        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-    switch (key) {
-        case "ArrowRight":
-        case "ArrowUp":
-            modelValue.value = clamp(modelValue.value + props.step * multiplier);
-            event.preventDefault();
-            break;
-        case "ArrowLeft":
-        case "ArrowDown":
-            modelValue.value = clamp(modelValue.value - props.step * multiplier);
-            event.preventDefault();
-            break;
-        case "Home":
-            modelValue.value = props.min;
-            event.preventDefault();
-            break;
-        case "End":
-            modelValue.value = props.max;
-            event.preventDefault();
-            break;
-    }
+    const next = dialKey(
+        event,
+        event.currentTarget as Element,
+        position.value,
+        props.min,
+        props.max,
+        props.step,
+    );
+    if (next !== undefined) modelValue.value = next;
 }
 </script>
 
@@ -126,7 +104,7 @@ function onkeydown(event: KeyboardEvent) {
         role="slider"
         :tabindex="disabled ? -1 : 0"
         :aria-label="label"
-        :aria-valuenow="modelValue"
+        :aria-valuenow="position"
         :aria-valuemin="min"
         :aria-valuemax="max"
         :aria-disabled="disabled || undefined"

@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"loading\" aria-label=\"Loading\" role=\"status\">Loading...</div>";
   const svelteSource: string = "// In your Svelte component:\nimport Loading from \"lily-design-system-svelte-headless/components/Loading/Loading.svelte\";\n\n<Loading>\n  <!-- content -->\n</Loading>\n";
-  const usageCode: string = "<Loading label=\"Loading dashboard\">\n  <span>Loading dashboard...</span>\n</Loading>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Loading from \"./Loading.svelte\";\n  let pending = $state(true);\n<\/script>\n\n<Loading atomic>{pending ? \"Loading projects\" : \"Projects loaded\"}</Loading><button\n  type=\"button\"\n  onclick={() => (pending = false)}\n  disabled={!pending}>Finish loading</button\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

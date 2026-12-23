@@ -107,3 +107,111 @@ describe("FileUpload", () => {
         expect(root.querySelector("[data-file-count]")?.textContent).toBe("1 files");
     });
 });
+
+describe("file drop zone", () => {
+    const dataTransfer = {
+        types: ["Files"],
+        files: [new File(["a"], "a.pdf"), new File(["b"], "b.pdf")],
+    };
+    test("disabling the zone clears its highlight and disables both controls", () => {
+        const view = (disabled: boolean) => (
+            <Subject
+                label="Attach"
+                dropZone
+                disabled={disabled}
+            />
+        );
+        const { container, rerender } = render(view(false));
+        const zone = container.firstElementChild!;
+        fireEvent.dragOver(zone, { dataTransfer });
+        expect(zone.hasAttribute("data-drag-over")).toBe(true);
+        rerender(view(true));
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+        expect(container.querySelector("input")!.disabled).toBe(true);
+        rerender(view(false));
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+    });
+    test("a disabled fieldset also blocks drops and synthetic file changes", () => {
+        const change = vi.fn();
+        const { container } = render(
+            <fieldset disabled>
+                <Subject
+                    label="Attach"
+                    dropZone
+                    onInputChange={change}
+                />
+            </fieldset>,
+        );
+        const zone = container.querySelector(".file-upload")!;
+        fireEvent.dragOver(zone, { dataTransfer });
+        fireEvent.drop(zone, { dataTransfer });
+        choose(container.querySelector("input")!, 1);
+        expect(change).not.toHaveBeenCalled();
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+    });
+    test("consumer handlers run once and can cancel the drop while clearing its highlight", () => {
+        const change = vi.fn();
+        const drop = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+        const over = vi.fn();
+        const { container } = render(
+            <Subject
+                label="Attach"
+                dropZone
+                onDrop={drop}
+                onDragOver={over}
+                onInputChange={change}
+            />,
+        );
+        const zone = container.firstElementChild!;
+        fireEvent.dragOver(zone, { dataTransfer });
+        expect(over).toHaveBeenCalledOnce();
+        expect(zone.hasAttribute("data-drag-over")).toBe(true);
+        fireEvent.drop(zone, { dataTransfer });
+        expect(drop).toHaveBeenCalledOnce();
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+        expect(change).not.toHaveBeenCalled();
+    });
+    test("the highlight survives movement to a child but clears on a non-file drag", () => {
+        const { container } = render(
+            <Subject
+                label="Attach"
+                dropZone
+            />,
+        );
+        const zone = container.firstElementChild!;
+        fireEvent.dragOver(zone, { dataTransfer });
+        fireEvent(
+            zone,
+            new MouseEvent("dragleave", {
+                bubbles: true,
+                relatedTarget: screen.getByRole("button"),
+            }),
+        );
+        expect(zone.hasAttribute("data-drag-over")).toBe(true);
+        fireEvent.dragOver(zone, { dataTransfer: { types: ["text/plain"] } });
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+    });
+    test("single-file mode keeps only the first file without a DataTransfer constructor", () => {
+        vi.stubGlobal("DataTransfer", undefined);
+        try {
+            const change = vi.fn();
+            const { container } = render(
+                <Subject
+                    label="Attach"
+                    dropZone
+                    onInputChange={change}
+                />,
+            );
+            fireEvent.drop(container.firstElementChild!, { dataTransfer });
+            const files: FileList = change.mock.calls[0][0];
+            expect(files).toHaveLength(1);
+            expect(files.item(0)).toBe(dataTransfer.files[0]);
+            expect(files.item(1)).toBeNull();
+            expect(
+                container.querySelector("[data-file-count]")?.getAttribute("data-file-count"),
+            ).toBe("1");
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+});

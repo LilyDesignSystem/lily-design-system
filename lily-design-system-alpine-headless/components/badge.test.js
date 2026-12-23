@@ -16,4 +16,9 @@ describe("Badge", () => {
         await mount("badge");
         expect(el().tagName.toLowerCase()).toBe("span");
     });
+    it("keeps a static badge as plain text", async () => {
+        await mount("badge");
+        expect(el().hasAttribute("role")).toBe(false);
+        expect(el().hasAttribute("aria-label")).toBe(false);
+    });
 });

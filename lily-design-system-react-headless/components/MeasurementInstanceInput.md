@@ -15,8 +15,9 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
-- `value`: string (default: "", controlled) -- controlled measurement instance value
+- `label` — accessible name when the control has no visible label.
+- `value` — optional controlled string. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to an empty string. The browser keeps edits and handles form reset.
 - `required`: boolean (default: false) -- whether the field is required
 - `disabled`: boolean (default: false) -- whether the field is disabled
 - `...restProps`: Any additional HTML attributes passed to the `<input>` element

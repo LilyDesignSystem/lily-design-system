@@ -48,9 +48,9 @@
 //   - WAI-ARIA tree role: https://www.w3.org/TR/wai-aria-1.2/#tree
 
 import { ref } from "vue";
-import { treeItemKey } from "./menu-keys";
+import { treeListKey } from "./tree-list-keys";
 
-const props = defineProps<{
+defineProps<{
     /** Accessible label. */
     label: string;
 }>();
@@ -58,40 +58,7 @@ const props = defineProps<{
 const treeRef = ref<HTMLElement | undefined>(undefined);
 
 function onkeydown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (!treeRef.value) return;
-    const items = Array.from(
-        treeRef.value.querySelectorAll<HTMLElement>("[role='treeitem']"),
-    ).filter((el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"));
-    const current = document.activeElement as HTMLElement;
-    const index = items.indexOf(current);
-    switch (event.key) {
-        case "ArrowDown": {
-            event.preventDefault();
-            const next = index < items.length - 1 ? index + 1 : 0;
-            items[next]?.focus();
-            break;
-        }
-        case "ArrowUp": {
-            event.preventDefault();
-            const prev = index > 0 ? index - 1 : items.length - 1;
-            items[prev]?.focus();
-            break;
-        }
-        case "Home": {
-            event.preventDefault();
-            items[0]?.focus();
-            break;
-        }
-        case "End": {
-            event.preventDefault();
-            items[items.length - 1]?.focus();
-            break;
-        }
-        default:
-            treeItemKey(event, items);
-    }
+    if (treeRef.value) treeListKey(event, treeRef.value);
 }
 </script>
 

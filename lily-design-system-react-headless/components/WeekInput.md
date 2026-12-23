@@ -15,8 +15,8 @@ Week inputs are useful for scheduling applications, time tracking systems, repor
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- current week value in YYYY-Www format, controlled with `value + onChange`
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`. Use `YYYY-Www` strings.
 - `required`: boolean (default: false) -- whether the field must be filled before form submission
 - `disabled`: boolean (default: false) -- whether the input is disabled
 - `...restProps`: spread onto the `<input>` element

@@ -2,6 +2,8 @@
 
 A headless toggle switch that provides a binary on/off control using role="switch" with aria-checked. It renders as a `<button>` element and supports both click and keyboard (Space key) activation. Commonly used for settings, preferences, and feature toggles where users need to enable or disable a single option without submitting a form.
 
+Give the switch a `name` to include it in a form. The form sends its value only while the switch is on and enabled. Reset restores the initial checked state. Cancelling the reset leaves the switch unchanged.
+
 ## Props
 
 - `class` — string, optional. CSS class name.

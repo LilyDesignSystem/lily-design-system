@@ -7,7 +7,8 @@ NestNav is a navigation area that shows one level of a hierarchy at a time, with
 ## Implementation Notes
 
 - Renders a `<nav>` named by `label`; the levels are `nest-list`s, nested inside the `nest-list-item` that opens them
-- `path` holds the `value` of each open row, from the top level down; it is two-way bindable and starts empty
+- Pass `path` and `onChange` to control the open rows, or use `defaultPath` for the initial path. Each entry is a row value, starting at the top level.
+- If a list changes its ID or disappears, the opener updates its `aria-controls` reference. A disabled opener leaves the current level in place.
 - Only the deepest open level can be seen and reached: the other rows of each level on the way are `hidden`
 - Moves focus only after a press: into the opened level (its back button, or its first focusable element), or back to the button that opened it. A change of `path` from outside moves no focus
 - Sets `data-depth` (how many levels are open) and, once a button has been pressed, `data-direction` (`forward` or `back`) for the consumer's animation
@@ -16,8 +17,10 @@ NestNav is a navigation area that shows one level of a hierarchy at a time, with
 ## Props
 
 - `label`: string (required) -- accessible name of the navigation
-- `path`: string[] (default: `[]`) -- the open rows, top level first; bindable
-- `children`: slot (required) -- the top-level `nest-list`
+- `path` — the open row values in controlled mode
+- `defaultPath` — the initial row values in uncontrolled mode, empty by default
+- `onChange` — receives the path requested by an opener or back button
+- `children` — the top-level `NestList`
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>`
 
 ## Usage

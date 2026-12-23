@@ -1,8 +1,10 @@
 # Badge
 
-A headless inline badge for displaying status indicators, counts, or short labels. Renders as a `<span role="status">` with aria-label and data-type for consumer styling. Commonly used for notification counts, "New" labels, status pills, and category tags.
+A static badge uses plain text. A nonblank label gives a static count `role="img"` and an accessible name, such as “3 unread messages”. Set `live` to announce changes through `role="status"`. A blank label leaves the visible text available.
 
 ## Props
+
+- `live` (boolean, default `false`) enables polite announcements.
 
 - `class` — string, optional. CSS class name.
 - `type` — "default" | "info" | "success" | "warning" | "error", default "default". Semantic variant exposed as data-type.
@@ -44,7 +46,7 @@ A headless inline badge for displaying status indicators, counts, or short label
 
 ## Accessibility
 
-- role="status" for live region semantics (screen readers announce changes)
+- `role="status"` when `live` is true
 - aria-label provides additional context beyond the visible text
 - data-type exposes variant for consumer styling (not for assistive tech)
 

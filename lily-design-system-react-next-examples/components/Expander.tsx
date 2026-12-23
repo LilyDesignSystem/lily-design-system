@@ -56,16 +56,10 @@
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
+import React, { useId } from "react";
+import { useDisclosureFocus } from "./disclosure-focus";
 import { useFollowedProp } from "./followed-prop";
-
-// The controls focusOnOpen looks for, in order (tasks.md P85-T7).
-const FOCUSABLE =
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 import { warnMissingName } from "./dev-warning";
-
-// Focus goes back to the trigger before paint; useEffect on the server, where neither runs.
-const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface ExpanderProps {
     className?: string;
@@ -103,29 +97,13 @@ export default function Expander({
     warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const [expanded, setExpanded] = useFollowedProp(expandedProp, expandedProp);
     const contentId = `expander-${useId()}`;
-    const triggerButton = useRef<HTMLButtonElement>(null);
-    const content = useRef<HTMLDivElement | null>(null);
-    const returnFocus = useRef(false);
-    // Collapsing unmounts the content, so focus inside it would fall to the body: React detaches this ref before it
-    // takes the element out, so note it then and give focus back to the trigger (tasks.md P96-T53, as in Svelte).
-    const contentRef = useCallback((node: HTMLDivElement | null) => {
-        if (!node && content.current?.contains(document.activeElement)) returnFocus.current = true;
-        content.current = node;
-    }, []);
-    const wasExpanded = useRef(expanded);
-    // Opening moves focus into the region with focusOnOpen; the first render never moves focus.
-    useEffect(() => {
-        const opened = expanded && !wasExpanded.current;
-        wasExpanded.current = expanded;
-        if (opened && focusOnOpen) content.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
-    }, [expanded, focusOnOpen]);
-    useBeforePaint(() => {
-        if (expanded || !returnFocus.current) return;
-        returnFocus.current = false;
-        triggerButton.current?.focus();
-    }, [expanded]);
+    const { triggerButton, contentRef } = useDisclosureFocus<HTMLDivElement>(expanded, focusOnOpen);
 
-    const handleClick = () => {
+    const unavailable =
+        restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        if (event.defaultPrevented || unavailable || event.currentTarget.matches(":disabled"))
+            return;
         const newExpanded = !expanded;
         setExpanded(newExpanded);
         onChange?.(newExpanded);
@@ -142,6 +120,7 @@ export default function Expander({
                 className="expander-trigger"
                 aria-expanded={expanded}
                 aria-controls={expanded ? contentId : undefined}
+                aria-disabled={unavailable || undefined}
                 onClick={handleClick}
             >
                 {trigger ?? label}

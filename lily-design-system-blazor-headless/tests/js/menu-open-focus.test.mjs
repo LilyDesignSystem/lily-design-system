@@ -57,6 +57,46 @@ test("ArrowUp opens on the last item", () => {
     handle.dispose();
 });
 
+test("a consumed or composing trigger arrow does not open or notify Blazor", () => {
+    const { trigger, menu, handle } = setup(plain);
+    const before = dotnet.calls.length;
+    for (const init of [{ keyCode: 229 }, { isComposing: true }, {}]) {
+        const event = new KeyboardEvent("keydown", {
+            key: "ArrowUp",
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        if (!Object.keys(init).length) event.preventDefault();
+        trigger.dispatchEvent(event);
+        assert.equal(menu.hidden, true);
+    }
+    assert.equal(dotnet.calls.length, before);
+    handle.dispose();
+});
+
+test("cancelled choices and submenu triggers stay open, a choice returns shadow focus to the trigger", () => {
+    const { trigger, menu, handle } = setup(plain);
+    const shadow = document.body
+        .appendChild(document.createElement("div"))
+        .attachShadow({ mode: "open" });
+    shadow.append(trigger, menu);
+    key(trigger, "ArrowDown");
+    const item = menu.firstElementChild;
+    assert.equal(shadow.activeElement, item);
+    item.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    item.click();
+    assert.equal(menu.hidden, false);
+    item.setAttribute("aria-controls", "more");
+    item.click();
+    assert.equal(menu.hidden, false);
+    item.removeAttribute("aria-controls");
+    item.click();
+    assert.equal(menu.hidden, true);
+    assert.equal(shadow.activeElement, trigger);
+    handle.dispose();
+});
+
 test("Enter opens on the first item when none is checked", () => {
     const { trigger, handle } = setup(plain);
     key(trigger, "Enter");

@@ -14,6 +14,7 @@
 // Keyboard: native <button> (Enter / Space).
 // Accessibility: aria-expanded + aria-controls on the button.
 
+import { disclosureActivation } from "./button-activation";
 import React, { useId } from "react";
 import { useFollowedProp } from "./followed-prop";
 
@@ -61,7 +62,9 @@ export default function ShowMore({
                 className="show-more-button"
                 aria-expanded={expanded}
                 aria-controls={contentId}
-                onClick={() => {
+                {...disclosureActivation(restProps["aria-disabled"])}
+                onClick={(event) => {
+                    if (event.defaultPrevented) return;
                     const next = !expanded;
                     setExpanded(next);
                     onChange?.(next);

@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<p class=\"hint\">Enter your full name as shown on your ID</p>";
   const svelteSource: string = "// In your Svelte component:\nimport Hint from \"lily-design-system-svelte-headless/components/Hint/Hint.svelte\";\n\n<Hint>\n  <!-- content -->\n</Hint>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import Hint from \"./Hint.svelte\";\n<\/script>\n\n<Hint id=\"email-hint\">Enter your work email</Hint>\n<input\n  type=\"email\"\n  aria-describedby=\"email-hint\"\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Hint from \"./Hint.svelte\";\n  import TextInput from \"../TextInput/TextInput.svelte\";\n  const hintId = $props.id();\n<\/script>\n\n<label>Reference <TextInput aria-describedby={hintId} /></label>\n<Hint id={hintId}>Use the number on your receipt</Hint>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

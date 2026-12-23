@@ -4,12 +4,13 @@ A text input that proposes matching options as users type: the WAI-ARIA combobox
 
 See `components/autosuggest/index.md` for the canonical documentation (ARIA, keyboard, behaviour).
 
-The keys: ArrowDown / ArrowUp open the list and move the highlight (wrapping), Home / End jump while it is open, Enter
-chooses, Escape closes; blur closes too. Choosing writes the suggestion's `value` into the input.
+Arrow Down and Arrow Up open the list and wrap through the results. Home and End jump to the first and last results. Enter selects the highlight. Escape and blur dismiss suggestions, including results that arrive later.
+
+Give each suggestion a unique, stable `value`. The highlight follows that value when results reorder. If the option disappears, Enter leaves the field unchanged until the user highlights another result.
 
 ## Props
 
-- `label`: string (required) — accessible name of the input and the listbox
+- Name the input and listbox with `label` or `labelledBy`. An external label can target the input through `inputId`.
 - `value`: string (optional) — the input's text, controlled when given; update it from `onInput` and `onSelect`
 - `defaultValue`: string (default `""`) — the starting text when uncontrolled
 - `suggestions`: `{ value: string; label: string }[]` (default `[]`) — the options to show
@@ -17,6 +18,10 @@ chooses, Escape closes; blur closes too. Choosing writes the suggestion's `value
 - `onSelect`: `(value: string) => void` — called with the chosen suggestion's value
 - `placeholder`, `name`: string — on the input
 - `className` and rest props — on the root `<div>`
+
+## Field accessibility
+
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes.
 
 ## Usage
 

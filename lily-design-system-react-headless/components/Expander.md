@@ -9,11 +9,13 @@ This component is useful for progressive disclosure patterns such as FAQ section
 - Renders a `<div>` wrapper containing a `<button>` toggle and a conditional content region
 - The button uses `aria-expanded` and `aria-controls` to communicate state to assistive technologies
 - The content region uses `role="region"` with `aria-label` matching the button label
-- A unique `contentId` is generated using `Math.random()` for the `aria-controls`/`id` link
+- A unique `contentId` is generated using React’s `useId()` for the `aria-controls`/`id` link
 - Supports controlled component usage for the `expanded` prop
 - Content is conditionally rendered, removing it from the DOM when collapsed
 - Uses `ReactNode` for the `children` prop
 - Sub-classes: `expander-trigger` (the button), `expander-actions`, `expander-content`; focus inside the content returns to the trigger when it collapses (tasks.md P96-T53)
+
+The trigger references the mounted panel only while open. Set `aria-disabled="true"` to keep the trigger focusable while blocking activation. A cancelled click leaves the panel unchanged. Closing a panel with focus inside returns focus to the trigger.
 
 ## Props
 

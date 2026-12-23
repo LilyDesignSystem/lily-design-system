@@ -4,6 +4,8 @@ A search input is a UI/UX component that provides a text field specifically for 
 
 Search inputs are commonly used for site-wide search bars, filtering lists, and any scenario where users need to enter a search query. Mobile browsers may display a search-optimized keyboard layout when this input type is focused.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="search"` when other attributes are forwarded. Escape leaves the value unchanged during composition, on auto-repeat and inside a disabled fieldset.
+
 ## Implementation Notes
 
 - Renders a single `<input type="search">` element for semantic search behavior
@@ -14,11 +16,13 @@ Search inputs are commonly used for site-wide search bars, filtering lists, and 
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- current search text, controlled with `value + onChange`
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `required`: boolean (default: false) -- whether the field must be filled before form submission
 - `disabled`: boolean (default: false) -- whether the input is disabled
 - `...restProps`: spread onto the `<input>` element
+
+Escape clears an editable search field. A parent can keep the text by preventing the default in `onKeyDown`. Escape during text composition stays with the input method.
 
 ## Usage
 

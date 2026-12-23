@@ -5,10 +5,17 @@ a toggle switch for turning a setting on or off
 This is the Angular headless implementation. See `components/switch-button/index.md`
 in the canonical repo root for the cross-framework documentation.
 
+Use `[form]="formId"` to associate the named control with an external form. When that ID changes, only the new form resets the control to its initial state.
+
 ## Selector
 
 ```html
-<lily-switch-button></lily-switch-button>
+<lily-switch-button
+  label="Email updates"
+  name="updates"
+  [(checked)]="updates"
+  >Email updates</lily-switch-button
+>
 ```
 
 ## Angular forms
@@ -21,7 +28,11 @@ imports: [ReactiveFormsModule, SwitchButton, LilyFormControl];
 ```
 
 ```html
-<lily-switch-button formControlName="enabled"></lily-switch-button>
+<lily-switch-button
+  label="Email updates"
+  formControlName="enabled"
+  >Email updates</lily-switch-button
+>
 ```
 
 The form value is the component's `checked` model: `writeValue` sets it, and each change the person makes reaches the form. The control is touched when focus leaves it as a whole. Disable it through the form control (`disable()`), not the

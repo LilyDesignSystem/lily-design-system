@@ -112,4 +112,32 @@ describe("NumericRatingScalePicker", () => {
         expect(container.querySelector<HTMLInputElement>('input[value="2"]')!.checked).toBe(true);
         form.remove();
     });
+
+    test("a one-point scale links both endpoint descriptions", () => {
+        const { getByRole } = render(Subject, { props: { ...props, min: 3, max: 3 } });
+        const description = getByRole("radio").getAttribute("aria-describedby")!.split(" ");
+        expect(description.map((id) => document.getElementById(id)?.textContent?.trim())).toEqual([
+            props.minLabel,
+            props.maxLabel,
+        ]);
+    });
+    test("a separate form submits and resets the selected rating", async () => {
+        const form = document.createElement("form");
+        form.id = "survey";
+        document.body.append(form);
+        try {
+            const { container } = render(Subject, {
+                props: { ...props, form: "survey", value: "2", name: "score" },
+            });
+            container.querySelector<HTMLInputElement>('input[value="6"]')!.click();
+            await tick();
+            expect(new FormData(form).get("score")).toBe("6");
+            form.reset();
+            expect(new FormData(form).get("score")).toBe("2");
+            await tick();
+            expect(new FormData(form).get("score")).toBe("2");
+        } finally {
+            form.remove();
+        }
+    });
 });

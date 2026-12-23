@@ -47,3 +47,29 @@ describe("Slider", () => {
         ).toBe(true);
     });
 });
+
+test("a slider edit after reset supersedes the pending model restore", async () => {
+    const form = document.createElement("form");
+    document.body.append(form);
+    const fixture = TestBed.createComponent(Slider);
+    fixture.componentRef.setInput("label", "Volume");
+    fixture.componentRef.setInput("value", 20);
+    form.append(fixture.nativeElement);
+    fixture.detectChanges();
+    const field = form.querySelector("input")!;
+    try {
+        form.reset();
+        field.value = "75";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+        expect([field.value, fixture.componentInstance.value()]).toEqual(["75", 75]);
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+        expect([field.value, fixture.componentInstance.value()]).toEqual(["20", 20]);
+    } finally {
+        fixture.destroy();
+        form.remove();
+    }
+});

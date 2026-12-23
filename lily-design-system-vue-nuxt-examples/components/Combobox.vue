@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, useAttrs, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, shallowRef, useAttrs, watch } from "vue";
 import { attachCombobox, setActiveOption } from "./combobox-keys";
 import { usePopoverState } from "./popover";
 // Combobox component
@@ -72,7 +72,7 @@ import { usePopoverState } from "./popover";
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { useId, ref } from "vue";
-import { useFormReset, useFormResetOf } from "./form-reset";
+import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -126,15 +126,14 @@ const emit = defineEmits<{ select: [value: string] }>();
 
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
-useFormReset(modelValue, field);
 
 const open = defineModel<boolean>("open", { default: false });
 
 // The chosen option's value, cleared when the person types; a hidden input sends it with a form (P96-T45).
 const selected = defineModel<string>("selected", { default: "" });
-const hidden = ref<HTMLInputElement | null>(null);
 const initialSelected = selected.value;
-useFormResetOf(hidden, () => {
+const takeReset = useFormReset(modelValue, field, () => {
+    open.value = false;
     selected.value = initialSelected;
 });
 
@@ -151,6 +150,7 @@ onMounted(() => {
             open.value = next;
         },
         choose: (chosen) => {
+            takeReset();
             modelValue.value = chosen;
             selected.value = chosen;
             emit("select", chosen);
@@ -161,29 +161,23 @@ onBeforeUnmount(() => detach?.());
 
 // The count, or "no matches", in the consumer's words, after typing pauses (P34-T2).
 const status = ref("");
-let statusTimer: ReturnType<typeof setTimeout> | undefined;
+const announcement = computed(() => {
+    const count = props.resultCount;
+    if (!open.value || count === undefined) return "";
+    return count === 0 ? (props.noResultsLabel ?? "") : (props.resultsLabel?.(count) ?? "");
+});
 watch(
-    () => [props.resultCount, open.value, modelValue.value] as const,
-    () => {
-        clearTimeout(statusTimer);
-        const count = props.resultCount;
-        const words =
-            count === undefined
-                ? ""
-                : count === 0
-                  ? (props.noResultsLabel ?? "")
-                  : (props.resultsLabel?.(count) ?? "");
-        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
-        if (!open.value) {
-            statusTimer = undefined;
+    [announcement, modelValue, () => props.statusDelay],
+    ([words, , delay], _, onCleanup) => {
+        if (!words) {
             status.value = "";
             return;
         }
-        statusTimer = setTimeout(() => (status.value = words), props.statusDelay);
+        const timer = setTimeout(() => (status.value = words), delay);
+        onCleanup(() => clearTimeout(timer));
     },
     { immediate: true },
 );
-onBeforeUnmount(() => clearTimeout(statusTimer));
 
 // Closed from outside: no highlight survives into the next opening.
 watch(open, (isOpen) => {
@@ -197,6 +191,7 @@ watch(open, (isOpen) => {
         <input
             type="text"
             role="combobox"
+            :form="form"
             :id="inputId"
             :aria-labelledby="labelledBy"
             :aria-label="label || undefined"
@@ -211,7 +206,6 @@ watch(open, (isOpen) => {
         />
         <input
             v-if="name"
-            ref="hidden"
             type="hidden"
             :name="name"
             :value="selected"

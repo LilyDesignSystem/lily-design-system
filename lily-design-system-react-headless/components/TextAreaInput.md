@@ -14,13 +14,19 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- controlled text content of the text-area-input
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `rows`: number (default: undefined) -- number of visible text rows (browser default if unset)
 - `required`: boolean (default: false) -- whether the text-area-input is required for form submission
 - `disabled`: boolean (default: false) -- whether the text-area-input is disabled
 - `autoResize`: boolean (default: false) -- grow and shrink with the text: the height is fitted to the text on each change and when the width changes (`rows` stays the smallest height). Sets `data-auto-resize`. Nothing runs while it is off (tasks.md P96-T53)
 - `...restProps`: unknown -- additional attributes spread onto the text-area-input element
+
+With `autoResize`, native typing and form resets refit an uncontrolled field. For a controlled field the height follows `value`.
+
+## Server rendering
+
+React 19.3.1 can restore a nonempty `defaultValue` during hydration, overwriting text entered before the form becomes interactive. This also happens with a native React textarea. If early edits must survive, start with an empty textarea or delay editing until the form hydrates.
 
 ## Usage
 

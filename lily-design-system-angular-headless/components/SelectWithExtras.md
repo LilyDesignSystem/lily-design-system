@@ -7,6 +7,8 @@ in the canonical repo root for the cross-framework documentation.
 
 Mark the extras with the `before` or `after` attribute; the rest is the options.
 
+Use `name` for the submission name and `form` for the ID of an external form. Both attributes apply to the native select.
+
 ## Selector
 
 ```html

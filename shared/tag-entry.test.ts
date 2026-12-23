@@ -33,6 +33,16 @@ describe("offerTags", () => {
     it("finds a repeated tag at its own place", () => {
         expect(offerTags("a;a,b", ["a", "a", "b"], refuse("b"))).toBe("b");
     });
+    it("keeps the original separator after each refused occurrence of a repeated tag", () => {
+        const add = vi
+            .fn()
+            .mockReturnValueOnce(true)
+            .mockReturnValueOnce(false)
+            .mockReturnValueOnce(true)
+            .mockReturnValueOnce(false);
+        expect(offerTags("甲;甲,  乙 / 甲", ["甲", "甲", "乙", "甲"], add)).toBe("甲,  甲");
+        expect(add).toHaveBeenCalledTimes(4);
+    });
     it("joins with a space when parse changed the tags", () => {
         expect(offerTags("a,b,c", ["A", "B", "C"], refuse("B", "C"))).toBe("B C");
     });
@@ -57,6 +67,26 @@ describe("pasteTags", () => {
         );
         return { taken, put: field.setRangeText.mock.calls };
     };
+    it.each(["defaultPrevented", "disabled", "readOnly"])(
+        "ignores a paste when %s is set",
+        (flag) => {
+            const event = { ...paste("a,b"), defaultPrevented: flag === "defaultPrevented" };
+            const field = { disabled: flag === "disabled", readOnly: flag === "readOnly" };
+            const parse = vi.fn(commas);
+            const add = vi.fn();
+            expect(
+                pasteTags(
+                    event as unknown as ClipboardEvent,
+                    field as HTMLInputElement,
+                    parse,
+                    add,
+                ),
+            ).toBe(false);
+            expect(parse).not.toHaveBeenCalled();
+            expect(add).not.toHaveBeenCalled();
+            expect(event.preventDefault).not.toHaveBeenCalled();
+        },
+    );
     it("adds two tags or more in place of the text", () => {
         const event = paste("a,b");
         expect(run(event, commas)).toEqual({ taken: true, put: [] });

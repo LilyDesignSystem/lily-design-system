@@ -30,6 +30,23 @@ describe("Autosuggest", () => {
         input(host).dispatchEvent(event);
         return event;
     }
+    test("IME candidate keys neither select nor dismiss a highlighted option", () => {
+        const host = render(`<lily-autosuggest label="Country">${OPTIONS}</lily-autosuggest>`);
+        press(host, "ArrowDown");
+        expect(active(host)).toBe(0);
+        for (const key of ["ArrowDown", "Enter", "Escape"]) {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                keyCode: 229,
+                bubbles: true,
+                cancelable: true,
+            });
+            expect(input(host).dispatchEvent(event)).toBe(true);
+            expect(active(host)).toBe(0);
+        }
+        expect(input(host).value).toBe("");
+    });
+
     function type(host: HTMLElement, text: string) {
         input(host).value = text;
         input(host).dispatchEvent(new Event("input", { bubbles: true }));

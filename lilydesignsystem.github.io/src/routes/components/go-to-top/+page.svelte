@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"go-to-top\" aria-label=\"a link that returns users to the top of a long page\">GoToTop</div>";
   const svelteSource: string = "// In your Svelte component:\nimport GoToTop from \"lily-design-system-svelte-headless/components/GoToTop/GoToTop.svelte\";\n\n<GoToTop>\n  <!-- content -->\n</GoToTop>\n";
-  const usageCode: string = "<div class=\"go-to-top\" aria-label=\"a link that returns users to the top of a long page\">GoToTop</div>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import GoToTop from \"./GoToTop.svelte\";\n<\/script>\n\n<h2\n  id=\"top\"\n  tabindex=\"-1\"\n>\n  Library guide\n</h2>\n<p>End of the guide</p>\n<GoToTop label=\"Back to top\">Back to top</GoToTop>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

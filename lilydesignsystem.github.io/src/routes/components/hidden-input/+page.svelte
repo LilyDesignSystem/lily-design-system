@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<input class=\"hidden-input\" type=\"hidden\" value=\"secret\" />";
   const svelteSource: string = "// In your Svelte component:\nimport HiddenInput from \"lily-design-system-svelte-headless/components/HiddenInput/HiddenInput.svelte\";\n\n<HiddenInput label=\"Label\" />\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import HiddenInput from \"./HiddenInput.svelte\";\n  const csrfToken = \"abc123\";\n<\/script>\n\n<form method=\"post\">\n  <HiddenInput\n    name=\"csrf\"\n    value={csrfToken}\n  />\n  <button type=\"submit\">Submit</button>\n</form>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import HiddenInput from \"./HiddenInput.svelte\";\n  import Form from \"../Form/Form.svelte\";\n  let revision = $state(\"1\");\n  let submitted = $state(\"\");\n<\/script>\n\n<Form\n  label=\"Update draft\"\n  onsubmit={(event) => {\n    submitted = String(new FormData(event.currentTarget).get(\"revision\"));\n  }}\n>\n  <HiddenInput\n    name=\"revision\"\n    value={revision}\n  />\n  <button\n    type=\"button\"\n    onclick={() => (revision = \"2\")}>Use latest revision</button\n  >\n  <button type=\"reset\">Reset</button>\n  <button type=\"submit\">Save</button>\n</Form>\n<p role=\"status\">{submitted}</p>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

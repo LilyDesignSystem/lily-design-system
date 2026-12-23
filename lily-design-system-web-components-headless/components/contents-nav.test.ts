@@ -283,3 +283,23 @@ describe("ContentsNav — scrollspy", () => {
         expect(activeLink()!.textContent).toBe("intro");
     });
 });
+
+test("a scroll root and fragment can belong to a shadow tree, and disabling tracking restores the link", () => {
+    const tree = document.createElement("div");
+    document.body.append(tree);
+    const shadow = tree.attachShadow({ mode: "open" });
+    shadow.innerHTML = '<section id="reader"><h2 id="title">Overview</h2></section>';
+    const nav = document.createElement("lily-contents-nav") as ContentsNav;
+    nav.setAttribute("label", "On this page");
+    nav.setAttribute("root", "#reader");
+    nav.setAttribute("spy", "");
+    nav.innerHTML = '<a href="#title" aria-current="page">Overview</a>';
+    shadow.append(nav);
+    const link = nav.querySelector("a")!;
+    expect(nav.active).toBe("title");
+    expect(link.getAttribute("aria-current")).toBe("true");
+    nav.removeAttribute("spy");
+    expect(nav.active).toBe("");
+    expect(link.getAttribute("aria-current")).toBe("page");
+    expect(link.hasAttribute("data-active")).toBe(false);
+});

@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<label class=\"label\" for=\"demo-color-i-0\"><input class=\"color-radio-input\" type=\"radio\" id=\"demo-color-i-0\" name=\"demo-colour\" aria-label=\"Blue\" value=\"#005eb8\" data-color=\"#005eb8\" style=\"--color-radio-input-color: #005eb8\" checked /> Blue</label>";
   const svelteSource: string = "// In your Svelte component:\nimport ColorRadioInput from \"lily-design-system-svelte-headless/components/ColorRadioInput/ColorRadioInput.svelte\";\n\n<ColorRadioInput>\n  <!-- content -->\n</ColorRadioInput>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import ColorRadioInput from \"./ColorRadioInput.svelte\";\n<\/script>\n\n<ColorRadioInput\n  label=\"Blue\"\n  color=\"#005eb8\"\n  name=\"colour\"\n  value=\"blue\"\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ColorRadioGroup from \"../ColorRadioGroup/ColorRadioGroup.svelte\";\n  import ColorRadioInput from \"./ColorRadioInput.svelte\";\n  const options = [\n    { value: \"#005eb8\", label: \"Blue\" },\n    { value: \"#007f3b\", label: \"Green\" },\n    { value: \"#702082\", label: \"Purple\" },\n  ];\n<\/script>\n\n<form>\n  <ColorRadioGroup>\n    <legend>Cover colour</legend>\n    {#each options as option (option.value)}\n      <label>\n        <ColorRadioInput\n          name=\"cover\"\n          color={option.value}\n          checked={option.value === \"#007f3b\"}\n        />\n        {option.label}\n      </label>\n    {/each}\n  </ColorRadioGroup>\n  <button type=\"reset\">Reset</button>\n</form>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -146,6 +146,30 @@ describe("ContextMenu keyboard", function () {
         );
         expect(await active()).toBe("after");
     });
+    it("a cancelled selection stays open and an action can move focus outside", async function () {
+        await load(ITEMS);
+        await browser.execute(() => {
+            document.body.insertAdjacentHTML(
+                "beforeend",
+                '<button id="opener">Open</button><button id="next">Next</button>',
+            );
+            document.getElementById("opener").focus();
+            const item = document.getElementById("a");
+            item.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        });
+        await openMenu();
+        await browser.waitUntil(async () => (await active()) === "a");
+        await browser.keys("Enter");
+        expect(await shown()).toBe(true);
+        await browser.execute(() => {
+            document
+                .getElementById("a")
+                .addEventListener("click", () => document.getElementById("next").focus());
+        });
+        await browser.keys("Enter");
+        await browser.waitUntil(async () => !(await shown()));
+        expect(await active()).toBe("next");
+    });
     it("Escape closes it and returns focus to the opener", async function () {
         await load(ITEMS);
         await browser.execute(() => {

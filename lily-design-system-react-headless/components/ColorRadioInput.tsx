@@ -51,11 +51,13 @@
 //   - MDN input type="radio": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 
 export interface ColorRadioInputProps {
     className?: string;
-    /** Accessible label. */
+    /** Swatch colour and default submitted value. */
     color: string;
+    style?: React.CSSProperties;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
     /** Radio group name. */
@@ -74,6 +76,7 @@ export interface ColorRadioInputProps {
 export default function ColorRadioInput({
     className = "",
     color,
+    style,
     label,
     name = undefined,
     value = undefined,
@@ -92,16 +95,16 @@ export default function ColorRadioInput({
     return (
         <input
             className={`color-radio-input ${className}`}
-            type="radio"
-            aria-label={label || undefined}
             name={name}
             value={value ?? color}
             data-color={color}
-            style={{ "--color-radio-input-color": color } as React.CSSProperties}
+            style={{ ...style, "--color-radio-input-color": color } as React.CSSProperties}
             defaultChecked={checkedProp}
             disabled={disabled}
             onChange={handleChange}
             {...restProps}
+            type="radio"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         />
     );
 }

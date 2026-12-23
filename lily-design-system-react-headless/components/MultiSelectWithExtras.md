@@ -5,12 +5,17 @@ A wrapper `<div>` with `before` / `after` content around a native `<select multi
 ## Props
 
 - `className`: string (optional) -- on the wrapper
-- `label`: string (required) -- `aria-label` on the `<select>`, not the wrapper
+- Use `label`, `labelledBy` or a visible label linked to `inputId` to name the select.
+- Set `name` to submit one entry per selected option. Set `form` to the ID of an external form if needed.
 - `value`: string[] (default `[]`); `onChange(values: string[])`
 - `size`, `required`, `disabled` -- on the select
 - `before`, `after`: ReactNode (optional)
 - `children`: `Option` elements
 - `...restProps` -- spread onto the wrapper
+
+## Field accessibility
+
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes.
 
 ## Usage
 

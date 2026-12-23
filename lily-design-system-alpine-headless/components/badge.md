@@ -24,7 +24,7 @@ None (passive element)
 
 ## Accessibility
 
-role="status", aria-label for accessible name
+Use plain text for a static label. A static count needs context, such as `role="img" aria-label="3 unread messages"`. Add `role="status"` for live updates.
 
 ## Requires
 

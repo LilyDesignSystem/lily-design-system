@@ -15,6 +15,7 @@
 //
 // Keyboard: native <select multiple>.
 
+import { compositeAria } from "./composite-aria";
 import React, { useRef } from "react";
 import { sameValues, useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
@@ -26,6 +27,10 @@ export interface MultiSelectWithExtrasProps {
     label?: string;
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     inputId?: string;
+    /** Submission name for each selected value. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
     /** Selected values. Bindable. */
@@ -51,6 +56,8 @@ export default function MultiSelectWithExtras({
     className = "",
     label,
     inputId,
+    name,
+    form,
     labelledBy,
     value: valueProp = [],
     size = undefined,
@@ -62,6 +69,7 @@ export default function MultiSelectWithExtras({
     children,
     ...restProps
 }: MultiSelectWithExtrasProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
     warnMissingName(
         "MultiSelectWithExtras",
         label,
@@ -84,14 +92,16 @@ export default function MultiSelectWithExtras({
         <div
             className={`multi-select-with-extras ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             {before && before}
             <select
                 ref={selectRef}
                 multiple
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                name={name}
+                form={form}
+                {...aria.control}
                 size={size}
                 value={value}
                 onChange={(e) => {

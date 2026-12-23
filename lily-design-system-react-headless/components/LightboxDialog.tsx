@@ -7,10 +7,10 @@
 // right-to-left. See components/lightbox-dialog/AGENTS.md.
 
 import React, { useRef } from "react";
-import { useModalDialog, useOpenProp } from "./Dialog";
+import { type DialogEvents, dialogDismissHandlers, useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
-export interface LightboxDialogProps {
+export interface LightboxDialogProps extends DialogEvents {
     className?: string;
     /** The dialog's name. */
     label: string;
@@ -61,13 +61,8 @@ export default function LightboxDialog({
         onChange?.(false);
     }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.defaultPrevented) return;
-        if (event.key === "Escape") {
-            event.preventDefault();
-            dismiss();
-            return;
-        }
+    function move(event: React.KeyboardEvent<HTMLDialogElement>) {
+        if ((event.target as Element).closest("input, textarea, select, [contenteditable]")) return;
         // Alt, Ctrl and Meta arrows are the browser's (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -83,11 +78,6 @@ export default function LightboxDialog({
         }
     }
 
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        dismiss();
-    }
-
     return (
         <>
             {open && (
@@ -97,10 +87,8 @@ export default function LightboxDialog({
                     aria-label={label}
                     aria-modal="true"
                     tabIndex={-1}
-                    onKeyDown={handleKeyDown}
-                    onCancel={handleCancel}
-                    onClose={dismiss}
                     {...restProps}
+                    {...dialogDismissHandlers(restProps, dismiss, true, move)}
                 >
                     <button
                         type="button"

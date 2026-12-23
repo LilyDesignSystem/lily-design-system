@@ -49,6 +49,7 @@
 //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useNameWarning } from "./name-warning";
 
@@ -75,9 +76,9 @@ export default function CheckboxGroup({
         <fieldset
             className={`checkbox-group ${className}`}
             role="group"
-            aria-label={label || undefined}
             disabled={disabled}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         >
             {children}

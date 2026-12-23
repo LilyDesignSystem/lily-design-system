@@ -124,3 +124,32 @@ describe("SwitchButton as a form field (P96-T45)", () => {
         expect(fixture.nativeElement.querySelector("button input")).toBeNull();
     });
 });
+
+test("a toggle in the reset task starts from the restored state and survives the timer", async () => {
+    const fixture = TestBed.createComponent(SwitchInForm);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const form = fixture.nativeElement.querySelector("form") as HTMLFormElement;
+    const sw = form.querySelector("button")!;
+    const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+    };
+    try {
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        expect(new FormData(form).get("reminders")).toBe("yes");
+        form.reset();
+        await settle();
+        expect(new FormData(form).get("reminders")).toBeNull();
+    } finally {
+        fixture.destroy();
+    }
+});

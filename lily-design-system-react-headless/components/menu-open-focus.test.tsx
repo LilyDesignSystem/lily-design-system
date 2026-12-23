@@ -2,7 +2,7 @@
 // and 32), after the APG menu button: Enter, Space and ArrowDown open on the checked item or the first, ArrowUp on the
 // last, and a pointer opening focuses the menu itself.
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import DropdownMenu from "./DropdownMenu";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -101,4 +101,72 @@ test("the trigger replaces the button's text, and label still names it", () => {
     expect(
         screen.getByRole("menu", { hidden: true }).classList.contains("dropdown-menu-popup"),
     ).toBe(true);
+});
+
+test("trigger handlers can veto both pointer and keyboard opening", async () => {
+    const cancel = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+    render(
+        <DropdownMenu
+            label="Language"
+            triggerAttributes={{ onClick: cancel, onKeyDown: cancel }}
+        >
+            {radios()}
+        </DropdownMenu>,
+    );
+    const button = screen.getByRole("button");
+    fireEvent.click(button);
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.keyDown(button, { key: "ArrowDown" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(cancel).toHaveBeenCalledTimes(2);
+});
+
+test("an aria-disabled trigger prevents the native command and fallback opening", async () => {
+    render(
+        <DropdownMenu
+            label="Language"
+            triggerAttributes={{ "aria-disabled": "true" }}
+        >
+            {radios()}
+        </DropdownMenu>,
+    );
+    const button = screen.getByRole("button");
+    expect(fireEvent.click(button)).toBe(false);
+    fireEvent.keyDown(button, { key: "ArrowDown" });
+    expect(screen.queryByRole("menu")).toBeNull();
+});
+
+test.each([{ isComposing: true }, { keyCode: 229 }])(
+    "does not take arrow keys from an input method (%o)",
+    async (init) => {
+        const button = setup();
+        expect(fireEvent.keyDown(button, { key: "ArrowDown", ...init })).toBe(true);
+        expect(screen.queryByRole("menu")).toBeNull();
+    },
+);
+
+test("ArrowUp from the trigger returns to the last action in an open menu", async () => {
+    const button = setup();
+    fireEvent.keyDown(button, { key: "ArrowDown" });
+    button.focus();
+    fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(document.activeElement?.textContent).toBe("Français");
+});
+test("the popup's own handlers can veto navigation and selection", () => {
+    const cancel = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+    render(
+        <DropdownMenu
+            open
+            label="Language"
+            popupAttributes={{ onClick: cancel, onKeyDown: cancel }}
+        >
+            {radios()}
+        </DropdownMenu>,
+    );
+    const current = screen.getByText("Cymraeg");
+    fireEvent.keyDown(current, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(current);
+    fireEvent.click(current);
+    expect(screen.getByRole("menu")).toBeTruthy();
+    expect(cancel).toHaveBeenCalledTimes(2);
 });

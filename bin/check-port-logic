@@ -68,6 +68,8 @@ const BLAZOR = [
 const REACT = [
   /\bon[A-Z]\w+=/,
   /\buse(?:State|Effect|Ref|Callback|Memo|Reducer|Context|Id|ModalDialog|PopoverState|RecordList|FormReset)\b/,
+  /\buseAnnouncedText\(/, // delays live status updates until typing pauses
+  /\buseDisclosure\(/, // synchronizes the open prop and native toggle events
   /\baddEventListener\(/,
   /\battach\w+\(/,
   /\brecordListShown\(/,

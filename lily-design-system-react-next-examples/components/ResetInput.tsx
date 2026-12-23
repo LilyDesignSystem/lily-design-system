@@ -43,6 +43,7 @@
 //   - MDN input type="reset": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/reset
 
 import React from "react";
+import { inputActivation } from "./button-activation";
 
 export interface ResetInputProps {
     className?: string;
@@ -50,6 +51,8 @@ export interface ResetInputProps {
     value?: string;
     /** Whether disabled. */
     disabled?: boolean;
+    onKeyDownCapture?: React.KeyboardEventHandler<HTMLInputElement>;
+    onKeyUpCapture?: React.KeyboardEventHandler<HTMLInputElement>;
     [key: string]: unknown;
 }
 
@@ -66,6 +69,7 @@ export default function ResetInput({
             value={value}
             disabled={disabled}
             {...restProps}
+            {...inputActivation(disabled, restProps)}
         />
     );
 }

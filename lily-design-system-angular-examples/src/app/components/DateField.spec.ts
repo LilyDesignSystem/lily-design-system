@@ -133,3 +133,43 @@ describe("DateField", () => {
         expect(fixture.componentInstance.value()).toBe("2019");
     });
 });
+
+test.each(["day", "month"] as const)(
+    "an external form submits only the displayed %s date parts and restores the original values",
+    async (precision) => {
+        const form = document.createElement("form");
+        form.id = "booking";
+        document.body.append(form);
+        try {
+            const initial = precision === "day" ? "2024-02-29" : "2024-02";
+            const fixture = make({
+                precision,
+                value: initial,
+                order: "dmy",
+                name: "start",
+                form: form.id,
+            });
+            const container = fixture.nativeElement as HTMLElement;
+            const read = () => Object.fromEntries(new FormData(form));
+            const original =
+                precision === "day"
+                    ? { "start-day": "29", "start-month": "02", "start-year": "2024" }
+                    : { "start-month": "02", "start-year": "2024" };
+            expect(read()).toEqual(original);
+            const year = container.querySelector<HTMLInputElement>(".date-field-year")!;
+            type(year, "");
+            fixture.detectChanges();
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            fixture.detectChanges();
+            expect(read()).toEqual({ ...original, "start-year": "" });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            fixture.detectChanges();
+            expect(read()).toEqual(original);
+        } finally {
+            form.remove();
+        }
+    },
+);

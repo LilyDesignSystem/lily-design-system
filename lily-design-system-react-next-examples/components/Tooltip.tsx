@@ -1,45 +1,8 @@
 // Tooltip component
 //
-// A headless tooltip that displays brief, contextual information when made
-// visible. Uses role="tooltip" for semantic identification and is designed
-// to be linked to a trigger element via aria-describedby, providing
-// supplementary text that screen readers can announce. Tooltips are used to
-// clarify the function or meaning of elements without cluttering the interface.
-//
-// Props:
-//   className — string, optional. CSS class name.
-//   label — string, required. The tooltip text content.
-//   visible — boolean, default false. Controls visibility; consumer manages via trigger events.
-//   id — string, default undefined. Optional id for aria-describedby linking to trigger element.
-//   ...restProps — additional HTML attributes spread onto the tooltip <div>.
-//
-// Syntax:
-//   <Tooltip id="tip" label="Additional info" visible={showTip} />
-//
-// Examples:
-//
-//   <button aria-describedby="tip"
-//     onMouseEnter={() => setShowTip(true)}
-//     onMouseLeave={() => setShowTip(false)}>Hover me</button>
-//   <Tooltip id="tip" label="Additional info" visible={showTip} />
-//
-// Keyboard:
-//   - Escape: consumer should hide the tooltip (not built into the component)
-//   - Tooltip itself does not receive focus; it describes another element
-//
-// Accessibility:
-//   - role="tooltip" identifies the element as a tooltip popup
-//   - id enables aria-describedby linking to the trigger element
-//   - Conditionally rendered: fully removed from DOM when not visible
-//
-// Internationalization:
-//   - The label prop accepts any translated string
-//   - No hardcoded user-facing strings
-//
-// Claude rules:
-//   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Uses {visible && ...} for conditional rendering
-//   - Consumer manages visibility (hover, focus, etc.)
+// With a trigger, hover or keyboard focus opens the tooltip and Escape dismisses it.
+// Otherwise the caller controls visibility. Keep the panel mounted so the trigger's
+// aria-describedby always has a target.
 //
 // References:
 //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
@@ -54,7 +17,7 @@ export interface TooltipProps {
     className?: string;
     /** Tooltip text content. */
     label: string;
-    /** Whether the tooltip is visible. Consumer controls via trigger events. */
+    /** Controls visibility when no trigger is supplied. */
     visible?: boolean;
     /** Optional id for aria-describedby linking. */
     id?: string;
@@ -80,25 +43,41 @@ export default function Tooltip({
     warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const panelRef = React.useRef<HTMLDivElement>(null);
     const [triggered, setTriggered] = React.useState(false);
-    React.useEffect(() => {
-        const panel = panelRef.current;
-        if ((!trigger && !triggerId) || !panel) return;
-        const target = trigger ?? document.getElementById(triggerId!);
-        if (!target) {
+    const binding = React.useRef<{ target: HTMLElement; destroy: () => void } | null>(null);
+
+    // React can replace the trigger without changing its id. Preserve hover and
+    // dismissal across unrelated renders by comparing the actual elements.
+    React.useLayoutEffect(() => {
+        const panel = panelRef.current!;
+        const root = panel.getRootNode();
+        const scope =
+            "getElementById" in root ? (root as Document | ShadowRoot) : panel.ownerDocument;
+        const target = trigger ?? (triggerId ? scope.getElementById(triggerId) : null);
+        if (binding.current?.target === target) return;
+        if (binding.current) {
+            binding.current.destroy();
+            binding.current = null;
+            setTriggered(false);
+        }
+        if (target) {
+            const controller = tooltipTrigger(target, panel, { onChange: setTriggered });
+            binding.current = { target, destroy: controller.destroy };
+        } else if (triggerId) {
             warnMissingProp(
                 "Tooltip",
                 "trigger element",
                 undefined,
                 `Nothing has the id "${triggerId}", so it never shows.`,
             );
-            return;
         }
-        const controller = tooltipTrigger(target, panel, { onChange: setTriggered });
-        return () => {
-            controller.destroy();
-            setTriggered(false);
-        };
-    }, [trigger, triggerId]);
+    });
+    React.useLayoutEffect(
+        () => () => {
+            binding.current?.destroy();
+            binding.current = null;
+        },
+        [],
+    );
     usePopoverState(panelRef, trigger || triggerId ? triggered : visible);
     return (
         <div

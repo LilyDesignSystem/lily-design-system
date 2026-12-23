@@ -22,18 +22,20 @@
 //
 // When no `slot="divider"` child is supplied, a default
 // `<div class="split-view-divider" role="separator" …>` is rendered
-// between the two panels. Drag handling and keyboard resize logic are
-// entirely the consumer's responsibility.
+// between the two panels. The shared controller handles keyboard and
+// pointer resizing and publishes the current position on the group.
 //
 // References:
 //   - components/split-view/index.md (canonical contract)
 //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 
-import { attachSplitView } from "../lib/widget-keys.js";
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { attachSplitView, splitterValue } from "../lib/widget-keys.js";
+import { applySelfClassName, nextId } from "../lib/dom-utils.js";
 
 export class SplitView extends HTMLElement {
     #built = false;
+    #divider?: HTMLElement;
+    #binding?: ReturnType<typeof attachSplitView>;
 
     // A change to label, orientation or split-percent is shown (tasks.md P50-T28); the panels are the consumer's.
     static get observedAttributes(): string[] {
@@ -46,43 +48,51 @@ export class SplitView extends HTMLElement {
             if (!this.classList.contains("split-view")) applySelfClassName(this, "split-view");
             return;
         }
-        this.#show();
+        this.#show(name === "split-percent");
     }
 
-    #show(): void {
+    #show(resetPosition: boolean): void {
         const orientation = this.getAttribute("orientation") ?? "horizontal";
-        const splitPercent = this.getAttribute("split-percent") ?? "50";
         const label = this.getAttribute("label");
         if (label !== null) {
             this.setAttribute("aria-label", label);
             if (!this.hasAttribute("role")) this.setAttribute("role", "group");
         } else this.removeAttribute("aria-label");
         this.setAttribute("data-orientation", orientation);
-        this.setAttribute("data-split-percent", splitPercent);
-        const divider = this.querySelector<HTMLElement>(
-            ":scope > .split-view-divider[role='separator']",
-        );
-        if (divider) {
-            divider.setAttribute("aria-orientation", orientation);
-            divider.setAttribute("aria-valuenow", splitPercent);
+        if (resetPosition) {
+            const value = splitterValue(Number(this.getAttribute("split-percent") ?? 50));
+            this.setAttribute("data-split-percent", String(value));
+            this.#divider?.setAttribute("aria-valuenow", String(value));
         }
+        if (this.#divider) {
+            this.#divider.setAttribute("aria-orientation", orientation);
+            if (label === null) this.#divider.removeAttribute("aria-label");
+            else this.#divider.setAttribute("aria-label", label);
+        }
+        this.#binding?.refresh();
     }
 
     connectedCallback(): void {
-        if (this.#built) return;
-        this.#built = true;
+        if (!this.#built) this.#build();
+        this.#binding ??= attachSplitView(this);
+    }
 
+    disconnectedCallback(): void {
+        this.#binding?.();
+        this.#binding = undefined;
+    }
+
+    #build(): void {
+        this.#built = true;
         const primaryContent = this.querySelector(':scope > [slot="primary"]');
         const secondaryContent = this.querySelector(':scope > [slot="secondary"]');
         const customDivider = this.querySelector(':scope > [slot="divider"]');
-
-        const orientation = this.getAttribute("orientation") ?? "horizontal";
-        const splitPercent = this.getAttribute("split-percent") ?? "50";
 
         applySelfClassName(this, "split-view");
 
         const primary = document.createElement("section");
         primary.className = "split-view-primary";
+        primary.id = nextId("split-view-primary");
         if (primaryContent) primary.appendChild(primaryContent);
 
         const secondary = document.createElement("section");
@@ -96,8 +106,8 @@ export class SplitView extends HTMLElement {
             const defaultDivider = document.createElement("div");
             defaultDivider.className = "split-view-divider";
             defaultDivider.setAttribute("role", "separator");
-            defaultDivider.setAttribute("aria-orientation", orientation);
-            defaultDivider.setAttribute("aria-valuenow", splitPercent);
+            defaultDivider.setAttribute("aria-controls", primary.id);
+            this.#divider = defaultDivider;
             defaultDivider.setAttribute("aria-valuemin", "0");
             defaultDivider.setAttribute("aria-valuemax", "100");
             defaultDivider.setAttribute("tabindex", "0");
@@ -105,7 +115,6 @@ export class SplitView extends HTMLElement {
         }
 
         this.replaceChildren(primary, divider, secondary);
-        this.#show();
-        attachSplitView(this);
+        this.#show(true);
     }
 }

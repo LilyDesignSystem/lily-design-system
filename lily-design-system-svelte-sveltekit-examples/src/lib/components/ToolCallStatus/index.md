@@ -9,7 +9,11 @@ See [components/tool-call-status/index.md](../../../../../components/tool-call-s
 ## Usage
 
 ```svelte
-<ToolCallStatus>…</ToolCallStatus>
+<script lang="ts">
+  import ToolCallStatus from "./ToolCallStatus.svelte";
+</script>
+
+<ToolCallStatus status="running">Searching</ToolCallStatus>
 ```
 
 ## Contract

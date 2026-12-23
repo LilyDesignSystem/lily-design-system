@@ -20,4 +20,20 @@ describe("Splitter", function () {
         const label = await el.getAttribute("aria-label");
         expect(label).not.toBeNull();
     });
+    it("collapses once per Enter press and leaves disabled positions alone", async function () {
+        const positions = await browser.execute(() => {
+            const bar = document.querySelector(".splitter");
+            const press = (key, repeat = false) => {
+                bar.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, repeat, bubbles: true, cancelable: true }),
+                );
+                return bar.getAttribute("aria-valuenow");
+            };
+            const values = [press("Enter"), press("Enter", true), press("Enter")];
+            bar.setAttribute("aria-disabled", "true");
+            values.push(press("ArrowRight"));
+            return values;
+        });
+        expect(positions).toEqual(["0", "0", "50", "50"]);
+    });
 });

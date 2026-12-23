@@ -10,6 +10,8 @@ A "show more / show less" toggle for long content. The content stays in the DOM 
 - `children`: ReactNode
 - `...restProps` -- spread onto the root
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state.
+
 ## Usage
 
 ```tsx

@@ -56,10 +56,10 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import React, { useRef } from "react";
-import { popupTakesEscape, useModalDialog, useOpenProp } from "./Dialog";
+import { type DialogEvents, dialogDismissHandlers, useModalDialog, useOpenProp } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
-export interface SheetProps {
+export interface SheetProps extends DialogEvents {
     className?: string;
     /** Accessible label for the dialog. */
     label: string;
@@ -97,22 +97,6 @@ export default function Sheet({
         onChange?.(false);
     }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            dismiss();
-        }
-    }
-
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        dismiss();
-    }
-
     return (
         <>
             {open && (
@@ -123,10 +107,8 @@ export default function Sheet({
                     aria-modal="true"
                     tabIndex={-1}
                     data-side={side}
-                    onKeyDown={handleKeyDown}
-                    onCancel={handleCancel}
-                    onClose={dismiss}
                     {...restProps}
+                    {...dialogDismissHandlers(restProps, dismiss)}
                 >
                     {children}
                 </dialog>

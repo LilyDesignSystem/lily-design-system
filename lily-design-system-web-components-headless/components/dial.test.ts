@@ -160,3 +160,23 @@ describe("Dial in right-to-left", () => {
         expect(host.value).toBe(51);
     });
 });
+
+test.each([0.2, 2])(
+    "the keyboard starts from the displayed bounded value for %s and preserves fractional precision",
+    async (initial) => {
+        const el = render(
+            `<lily-dial label="Gain" value="${initial}" min="0" max="1" step="0.1"></lily-dial>`,
+        );
+        const press = (key: string, init: KeyboardEventInit = {}) =>
+            !el.dispatchEvent(
+                new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key, ...init }),
+            );
+        const start = initial === 2 ? "1" : "0.2";
+        expect(el.getAttribute("aria-valuenow")).toBe(start);
+        expect(press("ArrowDown", { isComposing: true })).toBe(false);
+        expect(el.getAttribute("aria-valuenow")).toBe(start);
+        expect(press(initial === 2 ? "ArrowDown" : "ArrowUp")).toBe(true);
+        await Promise.resolve();
+        expect(el.getAttribute("aria-valuenow")).toBe(initial === 2 ? "0.9" : "0.3");
+    },
+);

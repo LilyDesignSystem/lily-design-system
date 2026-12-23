@@ -65,6 +65,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
+import { available } from "./focus-availability";
 import { popModal, pushModal } from "./modal-stack";
 
 // Before paint, so a dialog opened by a render is modal and holds focus when that render's commit ends: the next key
@@ -84,19 +85,24 @@ export interface ModalFocusOptions {
 const resolve = (target: FocusTarget): HTMLElement | null | undefined =>
     typeof target === "function" ? target() : target;
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+    'button, [href], input, select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [tabindex]';
 
-// The element that opened the dialog. Safari does not focus a button on click, so there the active element is the body
-// when the dialog opens; React opens it while the click is still being dispatched, so the event is still `window.event`:
-// its target's nearest focusable ancestor is the opener (as the Svelte catalog's modal.ts).
-function openerOf(active: Element | null): HTMLElement | null {
-    if (active && active !== document.body && active !== document.documentElement)
+function activeElement(scope: Document | ShadowRoot): Element | null {
+    let active = scope.activeElement;
+    while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+    return active;
+}
+
+// Safari may leave focus on the body when a button is clicked. In that case
+// recover the opener from the click still being dispatched.
+function openerOf(node: HTMLDialogElement): HTMLElement | null {
+    const doc = node.ownerDocument;
+    const active = activeElement(node.getRootNode() as Document | ShadowRoot) ?? activeElement(doc);
+    if (active && active !== doc.body && active !== doc.documentElement)
         return active as HTMLElement;
-    const from = (globalThis as { event?: Event }).event?.target;
-    return (
-        (from instanceof Element && (from.closest(FOCUSABLE) as HTMLElement | null)) ||
-        (active as HTMLElement | null)
-    );
+    const from = doc.defaultView?.event?.target;
+    return from && "closest" in from ? (from as Element).closest<HTMLElement>(FOCUSABLE) : null;
 }
 
 /**
@@ -119,10 +125,11 @@ export function useModalDialog(
     const latest = useRef({ active, modal });
     latest.current = { active, modal };
     // The element that had focus when the dialog opened, noted before showModal() moves it.
-    const opened = useRef<{ opener: HTMLElement | null; openerId: string | undefined }>({
-        opener: null,
-        openerId: undefined,
-    });
+    const opened = useRef<{
+        opener: HTMLElement;
+        id: string;
+        scope: Document | ShadowRoot;
+    } | null>(null);
 
     function show(node: HTMLDialogElement, asModal: boolean): void {
         const native = asModal && typeof node.showModal === "function";
@@ -134,20 +141,28 @@ export function useModalDialog(
         // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
         if (asModal) pushModal(node, native);
         const chosen = resolve(targets.current.initialFocus);
-        if (chosen && node.contains(chosen)) chosen.focus();
-        // showModal() focuses the first focusable descendant itself; where it is missing do the same, else the dialog.
-        else if (!node.contains(document.activeElement)) {
-            const first = node.querySelector<HTMLElement>(FOCUSABLE);
-            (first ?? node).focus();
+        if (chosen && node.contains(chosen) && available(chosen)) chosen.focus();
+        // Keep the browser's focus choice. In the fallback, a hidden input,
+        // a disabled button or a failed initialFocus must not strand focus.
+        const scope = node.getRootNode() as Document | ShadowRoot;
+        if (node.contains(scope.activeElement)) return;
+        for (const candidate of node.querySelectorAll<HTMLElement>(FOCUSABLE)) {
+            if (candidate.tabIndex < 0 && !candidate.isContentEditable) continue;
+            if (!available(candidate)) continue;
+            candidate.focus();
+            if (node.contains(scope.activeElement)) return;
         }
+        node.focus();
     }
 
     // Opening, before paint, so the key press after the render that opened it is the dialog's (tasks.md P96-T53).
     useBeforePaint(() => {
         const node = ref.current;
         if (!active || !node || node.open) return;
-        const opener = openerOf(document.activeElement);
-        opened.current = { opener, openerId: opener?.id || undefined };
+        const opener = openerOf(node);
+        opened.current = opener
+            ? { opener, id: opener.id, scope: opener.getRootNode() as Document | ShadowRoot }
+            : null;
         show(node, modal);
     }, [ref, active, modal]);
 
@@ -168,17 +183,26 @@ export function useModalDialog(
                 show(node, latest.current.modal);
                 return;
             }
-            const { opener, openerId } = opened.current;
+            const saved = opened.current;
             // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row
             // replaced) is found again by its id.
-            let target = resolve(targets.current.returnFocus) ?? opener;
-            if (target && !target.isConnected && target === opener && openerId)
-                target = document.getElementById(openerId);
-            if (!target || target === document.body || !target.isConnected) return;
+            let target = resolve(targets.current.returnFocus);
+            if (!target?.isConnected) target = saved?.opener;
+            if (saved && !target?.isConnected && saved.id)
+                target = saved.scope.getElementById(saved.id);
+            if (!target?.isConnected || target === node.ownerDocument.body || !available(target))
+                return;
             // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
             // above a form), closing the one beneath must leave focus where it is (tasks.md P85-T20).
-            const active = document.activeElement;
-            if (!active || active === document.body || node.contains(active)) target.focus();
+            const active = activeElement(node.ownerDocument);
+            if (
+                !active ||
+                active === node.ownerDocument.body ||
+                active === saved?.opener ||
+                node.contains(active)
+            ) {
+                target.focus();
+            }
         };
     }, [ref, active, modal]);
 }
@@ -219,22 +243,74 @@ export function useBackdropDismiss(
             );
         };
         const onPress = (event: PointerEvent) => {
-            pressedOutside = outside(event);
+            pressedOutside = !event.defaultPrevented && event.button === 0 && outside(event);
+        };
+        const onCancel = () => {
+            pressedOutside = false;
         };
         const onClick = (event: MouseEvent) => {
-            if (pressedOutside && outside(event)) latest.current();
+            if (pressedOutside && !event.defaultPrevented && outside(event)) latest.current();
             pressedOutside = false;
         };
         node.addEventListener("pointerdown", onPress);
+        node.addEventListener("pointercancel", onCancel);
         node.addEventListener("click", onClick);
         return () => {
             node.removeEventListener("pointerdown", onPress);
+            node.removeEventListener("pointercancel", onCancel);
             node.removeEventListener("click", onClick);
         };
     }, [ref, enabled]);
 }
 
-export interface DialogProps {
+export type DialogEvents = Pick<
+    React.DialogHTMLAttributes<HTMLDialogElement>,
+    "onKeyDown" | "onCancel" | "onClose"
+>;
+
+// React forwards cancel and close through the component tree, including
+// across portals. Only the dialog that received the event should dismiss.
+export function dialogDismissHandlers(
+    listeners: DialogEvents,
+    dismiss: () => void,
+    dismissible = true,
+    otherKey?: React.KeyboardEventHandler<HTMLDialogElement>,
+) {
+    return {
+        onKeyDown(event: React.KeyboardEvent<HTMLDialogElement>) {
+            listeners.onKeyDown?.(event);
+            if (
+                event.defaultPrevented ||
+                event.nativeEvent.isComposing ||
+                event.nativeEvent.keyCode === 229
+            )
+                return;
+            const target = event.target as Element;
+            if (target.closest("dialog") !== event.currentTarget) return;
+            if (event.key !== "Escape") {
+                otherKey?.(event);
+                return;
+            }
+            if (popupTakesEscape(event.currentTarget)) return;
+            event.preventDefault();
+            if (dismissible) dismiss();
+        },
+        onCancel(event: React.SyntheticEvent<HTMLDialogElement>) {
+            if (event.target !== event.currentTarget) return;
+            listeners.onCancel?.(event);
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            if (dismissible && !popupTakesEscape(event.currentTarget)) dismiss();
+        },
+        onClose(event: React.SyntheticEvent<HTMLDialogElement>) {
+            if (event.target !== event.currentTarget) return;
+            listeners.onClose?.(event);
+            dismiss();
+        },
+    };
+}
+
+export interface DialogProps extends DialogEvents {
     className?: string;
     /** Whether the dialog is visible. Bindable. */
     open?: boolean;
@@ -285,22 +361,6 @@ export default function Dialog({
     }
     useBackdropDismiss(ref, open && closeOnBackdrop && dismissible, dismiss);
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            if (dismissible) dismiss();
-        }
-    }
-
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        if (dismissible) dismiss();
-    }
-
     return (
         <>
             {open && (
@@ -310,10 +370,8 @@ export default function Dialog({
                     tabIndex={-1}
                     aria-label={label || undefined}
                     aria-modal={modal || undefined}
-                    onKeyDown={handleKeyDown}
-                    onCancel={handleCancel}
-                    onClose={dismiss}
                     {...restProps}
+                    {...dialogDismissHandlers(restProps, dismiss, dismissible)}
                 >
                     {children}
                 </dialog>

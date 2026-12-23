@@ -20,17 +20,17 @@
         CssClass, AdditionalAttributes (spread onto the fieldset).
 *@
 
-<fieldset class="@($"date-field {CssClass}".Trim())" data-precision="@(Precision is "month" or "year" ? Precision : null)" aria-describedby="@DescribedBy" disabled="@Disabled" @attributes="AdditionalAttributes">
+<fieldset form="@Form" class="@($"date-field {CssClass}".Trim())" data-precision="@(Precision is "month" or "year" ? Precision : null)" aria-describedby="@DescribedBy" disabled="@Disabled" @attributes="AdditionalAttributes">
     <legend>@Label</legend>
     @foreach (var part in Sequence)
     {
         var p = part;
         <label for="@($"{BaseId}-{p}")">@LabelFor(p)</label>
-        <input class="@($"date-field-{p}")" id="@($"{BaseId}-{p}")" name="@(string.IsNullOrEmpty(Name) ? null : $"{Name}-{p}")"
+        <input class="@($"date-field-{p}")" id="@($"{BaseId}-{p}")" form="@Form" name="@(string.IsNullOrEmpty(Name) ? null : $"{Name}-{p}")"
                type="text" inputmode="numeric" autocomplete="@(Autocomplete == "bday" ? $"bday-{p}" : null)"
                maxlength="@(p == "year" ? 4 : 2)" required="@Required"
                aria-invalid="@(string.IsNullOrEmpty(Error) ? null : "true")"
-               value="@_parts[p]" @oninput="@(e => UpdateAsync(p, e.Value?.ToString() ?? ""))" />
+               @bind:get="_parts[p]" @bind:set="@(text => UpdateAsync(p, text ?? string.Empty))" @bind:event="oninput" />
     }
     @if (!string.IsNullOrEmpty(Description))
     {
@@ -50,6 +50,8 @@
     [Parameter] public string Order { get; set; } = "ymd";
     [Parameter] public string Precision { get; set; } = "day";
     [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form that owns all the fields in this group.</summary>
+    [Parameter] public string? Form { get; set; }
     [Parameter] public string? Autocomplete { get; set; }
     [Parameter] public string? Description { get; set; }
     [Parameter] public string? Error { get; set; }
@@ -62,6 +64,7 @@
     private readonly string _generatedId = $"date-field-{Guid.NewGuid():N}";
     private Dictionary<string, string> _parts = Split("", ["year", "month", "day"]);
 
+    private string? _previousPrecision;
     private string BaseId => Id ?? _generatedId;
 
     private string? DescribedBy
@@ -94,7 +97,8 @@
     protected override void OnParametersSet()
     {
         // A Value set from outside fills the parts; one the parts produced leaves them as typed.
-        if (Value != Join(_parts, Shown)) _parts = Split(Value, Shown);
+        if (_previousPrecision != Precision || Value != Join(_parts, Shown)) _parts = Split(Value, Shown);
+        _previousPrecision = Precision;
     }
 
     private async Task UpdateAsync(string part, string text)

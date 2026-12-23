@@ -53,3 +53,42 @@ test("focus follows the items when the move leaves the button disabled", async (
     assert.equal(document.activeElement, target);
     handle.dispose();
 });
+
+test("a move button removed during its click still sends focus to the destination", async () => {
+    const { handle, button, target } = mount();
+    const icon = button.appendChild(document.createElement("span"));
+    button.addEventListener("click", () => button.remove());
+    button.focus();
+    icon.click();
+    await later();
+    assert.equal(document.activeElement, target);
+    handle.dispose();
+});
+
+test("a move leaves focus on an outside control chosen by the app", async () => {
+    const { handle, button } = mount();
+    const outside = document.body.appendChild(document.createElement("button"));
+    try {
+        button.focus();
+        button.addEventListener("click", () => {
+            button.disabled = true;
+            outside.focus();
+        });
+        button.click();
+        await later();
+        assert.equal(document.activeElement, outside);
+    } finally {
+        outside.remove();
+    }
+    handle.dispose();
+});
+
+test("disposing a transfer list cancels its pending focus change", async () => {
+    const { handle, button, target } = mount();
+    button.focus();
+    button.click();
+    button.disabled = true;
+    handle.dispose();
+    await later();
+    assert.notEqual(document.activeElement, target);
+});

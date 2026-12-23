@@ -44,12 +44,12 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Compound component: use with DataTableHead, DataTableBody, DataTableFoot,
-//     DataTableRow, DataTableTD, and DataTableTD
+//     DataTableRow, DataTableTH, and DataTableTD
 //
 // References:
 //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { warnMissingName } from "./dev-warning";
 import { attachGrid } from "./widget-keys";
 
@@ -73,20 +73,19 @@ export default function DataTable({
 }: DataTableProps) {
     warnMissingName("DataTable", label, restProps["aria-labelledby"]);
     const rootRef = useRef<HTMLTableElement>(null);
-    useEffect(() => attachGrid(rootRef.current!), []);
+    const consumerKeys = restProps["data-consumer-keys"] != null;
+    useLayoutEffect(() => {
+        if (!consumerKeys) return attachGrid(rootRef.current!);
+    }, [consumerKeys]);
     return (
         <table
-            ref={rootRef}
             className={`data-table ${className}`}
+            ref={rootRef}
             role="grid"
             aria-label={label}
             {...restProps}
         >
-            {caption && (
-                <>
-                    <caption>{caption}</caption>
-                </>
-            )}
+            {caption && <caption>{caption}</caption>}
             {children}
         </table>
     );

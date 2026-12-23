@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"empty-state\" role=\"group\" aria-label=\"No results\"><h3>No results found</h3><p>Try a different search or clear your filters.</p><button type=\"button\">Clear filters</button></div>";
   const svelteSource: string = "// In your Svelte component:\nimport EmptyState from \"lily-design-system-svelte-headless/components/EmptyState/EmptyState.svelte\";\n\n<EmptyState>\n  <!-- content -->\n</EmptyState>\n";
-  const usageCode: string = "<EmptyState label=\"No messages\">\n  <h2>No messages yet</h2>\n  <p>Messages you receive will appear here.</p>\n  <button type=\"button\">Write a message</button>\n</EmptyState>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import EmptyState from \"./EmptyState.svelte\";\n  let filtered = $state(true);\n<\/script>\n\n{#if filtered}<EmptyState label=\"Search results\"\n    ><p>No items match these filters.</p>\n    <button\n      type=\"button\"\n      onclick={() => (filtered = false)}>Clear filters</button\n    ></EmptyState\n  >{:else}<p>All items</p>{/if}\n";
   const variants: { title: string; html: string }[] = [{"title":"Without an action","html":"<div class=\"empty-state\" role=\"group\" aria-label=\"No messages\"><h3>No messages yet</h3><p>New messages will appear here.</p></div>"}];
   // END auto-generated component example consts
 </script>

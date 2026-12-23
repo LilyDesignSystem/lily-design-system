@@ -1,6 +1,6 @@
 # Badge
 
-A small label for counts, statuses, or categories.
+A static badge uses plain text. A nonblank label gives a static count `role="img"` and an accessible name, such as “3 unread messages”. Set `live` to announce changes through `role="status"`. A blank label leaves the visible text available.
 
 ## Canonical documentation
 
@@ -11,7 +11,7 @@ See [components/badge/index.md](../../../components/badge/index.md) for the full
 ```njk
 {% from "components/badge/macro.njk" import badge %}
 
-{{ badge({ }) }}
+{{ badge({ text: "3", label: "3 unread messages" }) }}
 ```
 
 ## Files

@@ -5,7 +5,8 @@
 //
 // APG menu: menu-keys.js, generated from shared/menu-keys.ts, which says what a submenu's markup needs.
 
-import { attachMenu, ownItems } from "./menu-keys.js";
+import { attachMenu, handledOrComposing, ownItems } from "./menu-keys.js";
+import { choseItem, currentFocus } from "./menu-popup.js";
 
 /**
  * A popover menu (dropdown-menu, context-menu) closes when an item is chosen, by a click or by Enter or Space, which
@@ -15,9 +16,11 @@ import { attachMenu, ownItems } from "./menu-keys.js";
 function triggerOf(root) {
     const id = root.id;
     return id
-        ? root.ownerDocument.querySelector(
-              `[commandfor="${CSS.escape(id)}"], [popovertarget="${CSS.escape(id)}"]`,
-          )
+        ? root
+              .getRootNode()
+              .querySelector(
+                  `[commandfor="${CSS.escape(id)}"], [popovertarget="${CSS.escape(id)}"]`,
+              )
         : null;
 }
 
@@ -29,20 +32,27 @@ function popoverOpen(root) {
     }
 }
 
-function closeOnChoose(root) {
-    if (!root.hasAttribute("popover")) return () => {};
+function wireMenu(root, withKeys) {
+    const popup = root.hasAttribute("popover");
     // Escape closes the menu and, with focus in it, focuses the trigger: the browser's own close hands focus back to
     // whatever had it before the menu opened, and in WebKit, which never focuses a clicked button, that is nothing, so
     // focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Prevented, the Escape leaves a dialog around the
     // menu open. A menu with no trigger naming it (a context menu) is left to the browser.
     const onKeydown = (event) => {
         // Tab closes it too, unprevented, so it goes on from the trigger (APG menu button, tasks.md P87-T16).
-        if ((event.key !== "Escape" && event.key !== "Tab") || event.defaultPrevented) return;
+        if (
+            (event.key !== "Escape" && event.key !== "Tab") ||
+            handledOrComposing(event) ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
         if (typeof root.hidePopover !== "function" || !popoverOpen(root)) return;
         const trigger = triggerOf(root);
         if (!trigger) return;
         if (event.key === "Escape") event.preventDefault();
-        const hadFocus = root.contains(document.activeElement);
+        const hadFocus = root.contains(currentFocus(root));
         try {
             root.hidePopover();
         } catch {
@@ -52,14 +62,8 @@ function closeOnChoose(root) {
     };
     const onClick = (event) => {
         if (typeof root.hidePopover !== "function") return;
-        const item = event.target.closest(ITEMS);
-        if (
-            !item ||
-            item.getAttribute("aria-disabled") === "true" ||
-            item.hasAttribute("aria-controls")
-        )
-            return;
-        const hadFocus = root.contains(document.activeElement);
+        if (!choseItem(event, root)) return;
+        const hadFocus = root.contains(currentFocus(root));
         try {
             root.hidePopover();
         } catch {
@@ -67,15 +71,17 @@ function closeOnChoose(root) {
         }
         if (hadFocus) triggerOf(root)?.focus();
     };
-    root.addEventListener("click", onClick);
-    root.addEventListener("keydown", onKeydown);
+    // Check a choice while its submenu is still visible. Give the submenu
+    // first chance to consume Escape before dismissing the entire popup.
+    if (popup) root.addEventListener("click", onClick);
+    const detachKeys = withKeys ? attachMenu(root, "vertical") : null;
+    if (popup) root.addEventListener("keydown", onKeydown);
     return () => {
+        detachKeys?.();
         root.removeEventListener("click", onClick);
         root.removeEventListener("keydown", onKeydown);
     };
 }
-
-const ITEMS = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
 
 /**
  * A dropdown-menu's opening focus (tasks.md P85-T8, the APG menu button): Enter, Space and ArrowDown on its trigger open
@@ -86,9 +92,7 @@ const ITEMS = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"
 function focusOnOpen(root) {
     if (!root.classList.contains("dropdown-menu") || !root.hasAttribute("popover") || !root.id)
         return () => {};
-    const trigger = root.ownerDocument.querySelector(
-        `[commandfor="${CSS.escape(root.id)}"], [popovertarget="${CSS.escape(root.id)}"]`,
-    );
+    const trigger = triggerOf(root);
     if (!trigger) return () => {};
     let where = "first";
     let open = false;
@@ -112,7 +116,7 @@ function focusOnOpen(root) {
         if (event.detail > 0) where = "menu";
     };
     const onKeydown = (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (handledOrComposing(event) || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === "Enter" || event.key === " ") where = "first";
         else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
@@ -134,12 +138,10 @@ function focusOnOpen(root) {
 
 /** Wire one menu. Returns the cleanup. */
 export function initMenu(root) {
-    const detachKeys = attachMenu(root, "vertical");
-    const detachChoose = closeOnChoose(root);
+    const detach = wireMenu(root, true);
     const detachOpen = focusOnOpen(root);
     return () => {
-        detachKeys();
-        detachChoose();
+        detach();
         detachOpen();
     };
 }
@@ -151,6 +153,6 @@ export function initMenu(root) {
 export function autoInit(doc = document) {
     return [
         ...[...doc.querySelectorAll(".menu, .dropdown-menu, .context-menu")].map(initMenu),
-        ...[...doc.querySelectorAll(".split-button-menu")].map(closeOnChoose),
+        ...[...doc.querySelectorAll(".split-button-menu")].map((root) => wireMenu(root, false)),
     ];
 }

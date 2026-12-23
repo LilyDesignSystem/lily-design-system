@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
@@ -185,4 +185,65 @@ describe("NewsletterSignup", () => {
         await user.click(screen.getByRole("button", { name: "Subscribe" }));
         expect(handleSubmit).toHaveBeenCalledOnce();
     });
+});
+
+const signup = { label: "News", emailLabel: "Email", submitLabel: "Sign up" };
+test("native POST data includes the address and a GET query does not", () => {
+    const { getByRole, rerender } = render(<Subject {...signup} />);
+    const form = getByRole("form") as HTMLFormElement;
+    fireEvent.change(getByRole("textbox"), { target: { value: "reader@example.org" } });
+    expect(new FormData(form).has("email")).toBe(false);
+    rerender(
+        <Subject
+            {...signup}
+            method="POST"
+        />,
+    );
+    expect(new FormData(form).getAll("email")).toEqual(["reader@example.org"]);
+    rerender(
+        <Subject
+            {...signup}
+            method="get"
+        />,
+    );
+    expect(new FormData(form).has("email")).toBe(false);
+});
+test("busy state blocks duplicate submissions and clears when ready", () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const { getByRole, rerender } = render(
+        <Subject
+            {...signup}
+            state="submitting"
+            aria-busy={false}
+            data-state="idle"
+            onSubmit={onSubmit}
+        />,
+    );
+    const form = getByRole("form");
+    expect(fireEvent.submit(form)).toBe(false);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(form.getAttribute("aria-busy")).toBe("true");
+    expect(form.dataset.state).toBe("submitting");
+    rerender(
+        <Subject
+            {...signup}
+            state="idle"
+            onSubmit={onSubmit}
+        />,
+    );
+    expect(form.hasAttribute("aria-busy")).toBe(false);
+    expect(fireEvent.submit(form)).toBe(false);
+    expect(onSubmit).toHaveBeenCalledOnce();
+});
+test("capture cancellation prevents a second submission path", () => {
+    const onSubmit = vi.fn();
+    const { getByRole } = render(
+        <Subject
+            {...signup}
+            onSubmitCapture={(event: React.FormEvent) => event.preventDefault()}
+            onSubmit={onSubmit}
+        />,
+    );
+    expect(fireEvent.submit(getByRole("form"))).toBe(false);
+    expect(onSubmit).not.toHaveBeenCalled();
 });

@@ -4,6 +4,8 @@ A character counter displays the number of characters a user has typed into an i
 
 The component renders a visible count that is `aria-hidden` and a visually hidden `role="status"` that takes the same text once typing pauses (`announceDelay`, default 1000 ms), so a run of keystrokes is announced once. It exposes data attributes for consumer CSS styling based on count state.
 
+Set `announceDelay` to zero for immediate updates. When the count drops below `threshold`, the status clears immediately. Returning to the threshold starts a fresh announcement delay, even when the count matches the last announcement.
+
 ## Implementation Notes
 
 - Renders as a `<span>` holding `.character-counter-text` (`aria-hidden`) and `.character-counter-status` (a hidden `role="status"`, named by `label`, updated after `announceDelay` ms of quiet)

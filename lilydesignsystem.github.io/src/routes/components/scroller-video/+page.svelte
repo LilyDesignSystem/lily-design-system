@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"scroller-video\" role=\"group\" aria-label=\"a video-driven scrollytelling component with frame-by-frame scrubbing\">ScrollerVideo</div>";
   const svelteSource: string = "// In your Svelte component:\nimport ScrollerVideo from \"lily-design-system-svelte-headless/components/ScrollerVideo/ScrollerVideo.svelte\";\n\n<ScrollerVideo>\n  <!-- content -->\n</ScrollerVideo>\n";
-  const usageCode: string = "<ScrollerVideo\n  src=\"/videos/climate-story.mp4\"\n  label=\"Rising sea levels\"\n  alt=\"Animation showing coastal flooding progression from 2020 to 2050\"\n  bind:progress\n>\n  <div class=\"step\"><p>Current sea levels</p></div>\n  <div class=\"step\"><p>Projected 2030 levels</p></div>\n  <div class=\"step\"><p>Projected 2050 levels</p></div>\n</ScrollerVideo>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ScrollerVideo from \"./ScrollerVideo.svelte\";\n  let progress = $state(0);\n<\/script>\n\n<ScrollerVideo\n  label=\"Animation timeline\"\n  src=\"/media/animation-preview.webm\"\n  alt=\"A rabbit wakes up and steps out into a meadow.\"\n  onProgressChange={(value) => (progress = value)}\n>\n  <section>The rabbit wakes up.</section>\n  <section>The rabbit explores the meadow.</section>\n</ScrollerVideo>\n<progress\n  max=\"1\"\n  value={progress}\n  aria-label=\"Scene progress\"\n></progress>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

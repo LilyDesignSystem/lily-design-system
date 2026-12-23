@@ -2,14 +2,15 @@
 
 An inline edit form wraps inline editing functionality in a `<form>` element, providing submit and cancel semantics with keyboard support. It is useful for editing records in place, such as updating a user profile, renaming an item, or modifying settings without navigating to a separate page.
 
-The form is only rendered when the `editing` prop is true. Submitting the form automatically exits edit mode and calls the `onSubmit` callback. Pressing Escape cancels editing and calls the `onCancel` callback. This pattern gives consumers full control over the edit lifecycle.
+The caller controls `editing`. Submitting calls `onChange(false)` and then `onSubmit`. Set `closeOnSubmit={false}` to keep the draft open during validation. Cancelling the submit event in capture skips both callbacks.
+
+Escape requests cancellation through `onChange(false)` and `onCancel`. The editor stays open while an input method is composing text or a key handler calls `preventDefault()`.
 
 ## Implementation Notes
 
 - Conditionally renders a `<form>` only when `editing` is true
 - Supports controlled component usage for the `editing` prop
 - Calls `event.preventDefault()` on submit to allow consumer-controlled save logic
-- Sets `editing` to `false` on both submit and Escape key press
 - Sets `tabindex="-1"` on the form to allow programmatic focus management
 - Escape key handler calls the `onCancel` callback
 
@@ -63,8 +64,8 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 
 ## Keyboard Interactions
 
-- Enter: submits the form (native form behavior), exits edit mode, calls `onSubmit`
-- Escape: cancels editing, exits edit mode, calls `onCancel`
+- Enter submits the form using native form behavior. By default, the form requests an exit before calling `onSubmit`.
+- Escape requests an exit and calls `onCancel` unless a handler cancels the key or text composition is active.
 
 ## ARIA
 

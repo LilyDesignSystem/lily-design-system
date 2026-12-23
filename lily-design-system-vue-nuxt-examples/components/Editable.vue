@@ -47,7 +47,7 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nextTick, ref, useAttrs, useId } from "vue";
+import { nextTick, ref, useAttrs, useId, watch } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -82,6 +82,9 @@ const modelValue = defineModel<string>({ default: "" });
 const editing = defineModel<boolean>("editing", { default: false });
 
 const draft = ref(modelValue.value);
+watch([modelValue, editing], ([saved]) => {
+    draft.value = saved;
+});
 const input = ref<HTMLInputElement | null>(null);
 const button = ref<HTMLButtonElement | null>(null);
 
@@ -111,6 +114,7 @@ function cancel() {
 }
 
 function onkeydown(event: KeyboardEvent) {
+    if (props.disabled || event.defaultPrevented || event.isComposing) return;
     if (event.key === "Enter") {
         event.preventDefault();
         confirm();
@@ -133,6 +137,7 @@ function onkeydown(event: KeyboardEvent) {
             :aria-labelledby="labelledBy"
             :aria-label="label || undefined"
             v-model="draft"
+            :disabled="disabled"
             @keydown="onkeydown"
         />
         <button

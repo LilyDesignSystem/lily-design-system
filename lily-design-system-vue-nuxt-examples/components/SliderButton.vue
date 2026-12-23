@@ -25,7 +25,8 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 
-import { ref, useAttrs } from "vue";
+import { slidePosition } from "./slide-keys";
+import { ref, useAttrs, watch } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -56,49 +57,23 @@ const emit = defineEmits<{
 
 const position = ref(0);
 
-function fireIfComplete(next: number) {
-    if (next >= 100) {
-        position.value = 0;
-        emit("confirm");
-    } else {
-        position.value = next;
-    }
-}
+watch(
+    () => props.disabled,
+    (disabled) => {
+        if (disabled) position.value = 0;
+    },
+);
 
 function onKeyDown(event: KeyboardEvent) {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (props.disabled) return;
-    // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-    let key = event.key;
-    if (
-        (key === "ArrowLeft" || key === "ArrowRight") &&
-        getComputedStyle(event.currentTarget as Element).direction === "rtl"
-    )
-        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-    switch (key) {
-        case "ArrowRight":
-            event.preventDefault();
-            fireIfComplete(Math.min(100, position.value + props.step));
-            break;
-        case "ArrowLeft":
-            event.preventDefault();
-            position.value = Math.max(0, position.value - props.step);
-            break;
-        case "Home":
-            event.preventDefault();
-            position.value = 0;
-            break;
-        case "End":
-            event.preventDefault();
-            fireIfComplete(100);
-            break;
-        case "Enter":
-        case " ":
-            event.preventDefault();
-            fireIfComplete(100);
-            break;
-    }
+    const next = slidePosition(
+        event,
+        event.currentTarget as HTMLButtonElement,
+        position.value,
+        props.step,
+    );
+    if (next === undefined) return;
+    position.value = next === 100 ? 0 : next;
+    if (next === 100) emit("confirm");
 }
 </script>
 

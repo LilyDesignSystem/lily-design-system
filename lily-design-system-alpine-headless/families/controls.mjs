@@ -160,7 +160,7 @@ export default {
     splitter: {
         tag: "div",
         keyboard:
-            "Left/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump; drag with a pointer",
+            "Left/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump, Enter collapses or restores. Drag with a pointer.",
         aria: 'role="separator" with aria-label, aria-orientation and aria-valuenow/min/max as a percentage; tabindex 0',
         markup: `<div x-data="lilySplitter(50, 'vertical')">
   <!-- Consumer provides the first pane -->
@@ -169,6 +169,9 @@ export default {
 </div>`,
         sel: "div.splitter",
         extra: `import { snippet } from "../test/mount.js";\n${press}`,
+        storyMarkup: `<div x-data="lilySplitter(50, 'vertical')">
+  <div class="splitter" aria-label="Resize panels" x-bind="separator"></div>
+</div>`,
         test: splitterTests,
     },
 
@@ -219,6 +222,25 @@ export default {
         extra: `${press}
 const now = () => el().getAttribute("aria-valuenow");`,
         test: `
+
+    it("repeated, composing and handled keys cannot confirm and Escape cancels partial progress", async () => {
+        await mount("slider-button");
+    const button = el();
+    let count = 0;
+    button.addEventListener("lily:confirm", () => count++);
+        for (const init of [{ repeat:true }, { isComposing:true }, { keyCode:229 }, {}]) {
+            const event = new KeyboardEvent("keydown", { key:"Enter", bubbles:true, cancelable:true, ...init });
+            if (!Object.keys(init).length) event.preventDefault();
+            button.dispatchEvent(event);
+        }
+        expect(count).toBe(0);
+        await press(button,"ArrowUp");
+        expect(now()).toBe("10");
+        await press(button,"Escape");
+        expect(now()).toBe("0");
+        await press(button,"End");
+        expect(count).toBe(1);
+    });
   // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
   it("swaps the left and right arrows in right-to-left", async () => {
     await mount("slider-button");

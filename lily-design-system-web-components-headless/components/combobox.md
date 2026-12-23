@@ -6,6 +6,8 @@ lib/combobox-keys.ts owns the keys, typing, blur and pointer, the module the cat
 
 - Element: `<lily-combobox>`
 
+A native form reset closes the list and restores the initial text and selection. Supply `results-label` with a `{n}` placeholder and `no-results-label` to announce a changing `result-count`. The delay defaults to 500 milliseconds and can be changed with `status-delay`.
+
 ## Usage
 
 From the Storybook story, `components/combobox.stories.ts`.
@@ -14,9 +16,25 @@ From the Storybook story, `components/combobox.stories.ts`.
 <lily-combobox
   label="Choose a fruit"
   open
-  ><div role="option">Apple</div>
-  <div role="option">Apricot</div>
-  <div role="option">Banana</div></lily-combobox
+  ><div
+    role="option"
+    aria-selected="false"
+  >
+    Apple
+  </div>
+  <div
+    role="option"
+    aria-selected="false"
+    aria-disabled="true"
+  >
+    Apricot
+  </div>
+  <div
+    role="option"
+    aria-selected="false"
+  >
+    Banana
+  </div></lily-combobox
 >
 ```
 

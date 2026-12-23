@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"rail-link\" aria-label=\"a link in a navigation rail: an icon or initials with its label, one native link in both states\">RailLink</div>";
   const svelteSource: string = "// In your Svelte component:\nimport RailLink from \"lily-design-system-svelte-headless/components/RailLink/RailLink.svelte\";\n\n<RailLink>\n  <!-- content -->\n</RailLink>\n";
-  const usageCode: string = "<li>\n  <RailLink\n    href=\"/roadmaps\"\n    label=\"Roadmaps\"\n    initials=\"Ro\"\n    current\n  />\n</li>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import RailLink from \"./RailLink.svelte\";\n  import RailNav from \"../RailNav/RailNav.svelte\";\n<\/script>\n\n<RailNav\n  label=\"Workspace\"\n  expanded={false}\n  collapsible={false}\n>\n  <ul>\n    <li>\n      <RailLink\n        href=\"#reports\"\n        label=\"Reports\"\n        initials=\"Re\"\n        current\n      />\n    </li>\n    <li>\n      <RailLink\n        href=\"#projects\"\n        label=\"Projects\"\n        initials=\"Pr\"\n      />\n    </li>\n  </ul>\n</RailNav>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

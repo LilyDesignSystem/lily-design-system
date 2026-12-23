@@ -144,3 +144,126 @@ describe("TileMap", () => {
         ).not.toThrow();
     });
 });
+
+test("map navigation skips hidden, disabled, inert and nested places", () => {
+    render(
+        <Subject label="Map">
+            <button data-tile>A</button>
+            <button
+                data-tile
+                aria-disabled="true"
+            >
+                B
+            </button>
+            <div hidden>
+                <button data-tile>C</button>
+            </div>
+            <div inert>
+                <button data-tile>D</button>
+            </div>
+            <Subject label="Inset">
+                <button data-tile>E</button>
+            </Subject>
+            <button data-tile>F</button>
+        </Subject>,
+    );
+    const first = screen.getByText("A");
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(screen.getByText("F"));
+});
+
+test("ArrowDown chooses the nearest centre in the next row before considering further rows", () => {
+    render(
+        <Subject label="Map">
+            {["A", "B", "C", "D"].map((name) => (
+                <button
+                    key={name}
+                    data-tile
+                >
+                    {name}
+                </button>
+            ))}
+        </Subject>,
+    );
+    const tiles = screen.getAllByRole("button");
+    const bounds = [
+        [0, 0],
+        [100, 20],
+        [50, 20],
+        [0, 40],
+    ];
+    tiles.forEach(
+        (tile, i) =>
+            (tile.getBoundingClientRect = () => new DOMRect(bounds[i][0], bounds[i][1], 20, 20)),
+    );
+    tiles[0].focus();
+    fireEvent.keyDown(tiles[0], { key: "ArrowDown" });
+    expect(document.activeElement).toBe(tiles[2]);
+});
+
+test("filters and input method composition retain their own keys", () => {
+    render(
+        <Subject label="Map">
+            <input aria-label="Filter" />
+            <button data-tile>A</button>
+            <button data-tile>B</button>
+        </Subject>,
+    );
+    const input = screen.getByRole("textbox");
+    input.focus();
+    expect(fireEvent.keyDown(input, { key: "ArrowRight" })).toBe(true);
+    expect(document.activeElement).toBe(input);
+    const first = screen.getByText("A");
+    first.focus();
+    expect(fireEvent.keyDown(first, { key: "ArrowRight", isComposing: true })).toBe(true);
+    expect(fireEvent.keyDown(first, { key: "ArrowRight", keyCode: 229 })).toBe(true);
+    expect(document.activeElement).toBe(first);
+});
+
+test("custom key handlers can cancel one direction and leave other keys to the map", () => {
+    const onKeyDown = vi.fn((event: { key: string; preventDefault(): void }) => {
+        if (event.key === "ArrowLeft") event.preventDefault();
+    });
+    render(
+        <Subject
+            label="Map"
+            onKeyDown={onKeyDown}
+        >
+            <button data-tile>A</button>
+            <button data-tile>B</button>
+        </Subject>,
+    );
+    const first = screen.getByText("A");
+    const second = screen.getByText("B");
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(second);
+    fireEvent.keyDown(second, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(second);
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+});
+
+test("unavailable tiles block native keyboard activation and held keys do not activate twice", () => {
+    render(
+        <Subject label="Map">
+            <button
+                data-tile
+                aria-disabled="true"
+            >
+                A
+            </button>
+            <button data-tile>B</button>
+        </Subject>,
+    );
+    const activate = vi.fn();
+    screen.getByRole("group").addEventListener("tile-activate", activate);
+    const [first, second] = screen.getAllByRole("button");
+    first.focus();
+    expect(fireEvent.keyDown(first, { key: "Enter" })).toBe(false);
+    expect(activate).not.toHaveBeenCalled();
+    second.focus();
+    fireEvent.keyDown(second, { key: "Enter" });
+    fireEvent.keyDown(second, { key: "Enter", repeat: true });
+    expect(activate).toHaveBeenCalledOnce();
+});

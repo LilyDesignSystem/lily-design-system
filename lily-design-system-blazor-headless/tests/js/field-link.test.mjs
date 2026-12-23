@@ -55,3 +55,63 @@ test("a form reset calls the component back one tick later, and not when cancell
     await new Promise((resolve) => setTimeout(resolve, 0));
     assert.deepEqual(calls, ["OnFormReset"]);
 });
+
+test("a cancelled reset cannot replace an accepted reset and the current form owns the callback", async () => {
+    document.body.innerHTML =
+        '<form id="a"></form><form id="b"></form><input type="hidden" form="a">';
+    const [a, b] = document.forms;
+    const field = document.querySelector("input");
+    const calls = [];
+    const handle = attachFormReset(
+        field,
+        {
+            invokeMethodAsync(name) {
+                calls.push(name);
+            },
+        },
+        "reset",
+    );
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    a.reset();
+    a.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    a.reset();
+    await tick();
+    assert.deepEqual(calls, ["reset"]);
+    a.reset();
+    field.setAttribute("form", "b");
+    await tick();
+    assert.deepEqual(calls, ["reset"]);
+    b.reset();
+    await tick();
+    assert.deepEqual(calls, ["reset", "reset"]);
+    b.reset();
+    handle.dispose();
+    await tick();
+    assert.equal(calls.length, 2);
+});
+
+test("a switch sends its pending reset before the delegated click and stops on disposal", async () => {
+    document.body.innerHTML =
+        '<form><button type="button" role="switch"><input type="hidden" name="r"></button></form>';
+    const form = document.querySelector("form");
+    const button = form.querySelector("button");
+    const calls = [];
+    const handle = attachFormReset(
+        form.querySelector("input"),
+        {
+            invokeMethodAsync(name) {
+                calls.push(name);
+            },
+        },
+        "reset",
+    );
+    form.addEventListener("click", () => calls.push("toggle"));
+    form.reset();
+    button.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.deepEqual(calls, ["reset", "toggle"]);
+    form.reset();
+    handle.dispose();
+    button.click();
+    assert.deepEqual(calls, ["reset", "toggle", "toggle"]);
+});

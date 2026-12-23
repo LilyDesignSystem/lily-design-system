@@ -1,53 +1,17 @@
-// MentionsInput component
-//
-// A text input with at-mention autocomplete suggestions. The component is a
-// `<div>` wrapping an `<input role="combobox">` and a suggestions panel that
-// the consumer fills (typically with a Listbox of matching mentions).
-//
-// Props:
-//   className    — string, optional. CSS class name.
-//   label        — string, REQUIRED. aria-label for the input.
-//   value        — string, default "". Input value.
-//   triggerChar  — string, default "@". Character that opens the suggestions panel.
-//   expanded     — boolean, default false. Whether the suggestions panel is open.
-//   placeholder  — string, optional.
-//   disabled     — boolean, default false.
-//   onInput      — (event: React.FormEvent<HTMLInputElement>) => void, optional.
-//   children     — ReactNode, required. Suggestions panel content.
-//   ...restProps — additional HTML attributes spread onto the root <div>.
-//
-// Syntax:
-//   <MentionsInput label="Comment" value={text} expanded={open} onInput={handle}>
-//     <Listbox>…</Listbox>
-//   </MentionsInput>
-//
-// Accessibility:
-//   - The inner input has role="combobox", aria-haspopup="listbox",
-//     aria-expanded, aria-autocomplete="list", aria-controls (the panel's id).
-//
-// Internationalization:
-//   - All user-facing strings (label, placeholder) are consumer-supplied.
-//
-// Claude rules:
-//   - Headless: no CSS, no styles
-//   - label is non-optional
-//
-// References:
-//   - Ant Design Mentions: https://ant.design/components/mentions
-
 import React, { useId } from "react";
+import { compositeAria } from "./composite-aria";
 import { attachMentions } from "./widget-keys";
 import { usePopoverState } from "./Popover";
 
 export interface MentionsInputProps {
     className?: string;
-    /** aria-label for the input (required) */
+    /** Name the input here or associate a visible label with inputId or labelledBy. */
     label?: string;
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
-    /** Input value */
+    /** Omit for native editing, or update this value in onInput. */
     value?: string;
     /** Character that opens the suggestions panel */
     triggerChar?: string;
@@ -75,7 +39,7 @@ export default function MentionsInput({
     label,
     inputId,
     labelledBy,
-    value = "",
+    value,
     triggerChar = "@",
     expanded = false,
     onExpandedChange = undefined,
@@ -87,13 +51,15 @@ export default function MentionsInput({
     children,
     ...restProps
 }: MentionsInputProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
     const panelRef = React.useRef<HTMLDivElement>(null);
-    usePopoverState(panelRef, expanded);
+    const open = expanded && !disabled;
+    usePopoverState(panelRef, open);
     const suggestionsId = `${useId()}-suggestions`;
     const rootRef = React.useRef<HTMLDivElement>(null);
     const latest = React.useRef({ onExpandedChange, onQuery, onSelect });
     latest.current = { onExpandedChange, onQuery, onSelect };
-    React.useEffect(
+    React.useLayoutEffect(
         () =>
             attachMentions(rootRef.current!, {
                 onOpen: (open) => latest.current.onExpandedChange?.(open),
@@ -109,23 +75,23 @@ export default function MentionsInput({
             className={`mentions-input ${className}`}
             data-trigger-char={triggerChar}
             {...restProps}
+            {...aria.wrapper}
         >
             <input
                 className="mentions-input-control"
                 type="text"
                 role="combobox"
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.control}
                 aria-haspopup="listbox"
                 aria-controls={suggestionsId}
-                aria-expanded={expanded}
+                aria-expanded={open}
                 aria-autocomplete="list"
                 value={value}
                 placeholder={placeholder}
                 disabled={disabled}
                 onInput={onInput}
-                onChange={() => {}}
+                onChange={value === undefined ? undefined : () => {}}
             />
             <div
                 className="mentions-input-suggestions"

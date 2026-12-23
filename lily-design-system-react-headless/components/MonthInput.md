@@ -15,8 +15,8 @@ This component is useful for date-related forms where the user needs to select a
 
 ## Props
 
-- `label`: string (required) -- accessible name for the input via `aria-label`
-- `value`: string (default: `""`) -- current month value in `YYYY-MM` format; controlled with `value + onChange`
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`. Use `YYYY-MM` strings.
 - `required`: boolean (default: `false`) -- whether the input is required
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
 - `...restProps`: unknown -- additional attributes spread onto the `<input>` element

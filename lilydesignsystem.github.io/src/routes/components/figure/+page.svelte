@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<figure class=\"figure\"><div style=\"background:#e5e7eb;height:150px;display:flex;align-items:center;justify-content:center;\">Image placeholder</div><figcaption>Figure caption</figcaption></figure>";
   const svelteSource: string = "// In your Svelte component:\nimport Figure from \"lily-design-system-svelte-headless/components/Figure/Figure.svelte\";\n\n<Figure>\n  <!-- content -->\n</Figure>\n";
-  const usageCode: string = "<Figure label=\"Monthly revenue for 2026\">\n  <svg><!-- bar chart SVG here --></svg>\n</Figure>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Figure from \"./Figure.svelte\";\n  import Caption from \"../Caption/Caption.svelte\";\n<\/script>\n\n<Figure\n  label=\"Orders rose from 12 to 18\"\n  aria-describedby=\"orders-caption\"\n>\n  <svg\n    viewBox=\"0 0 100 50\"\n    aria-hidden=\"true\"\n  >\n    <rect\n      x=\"10\"\n      y=\"20\"\n      width=\"30\"\n      height=\"30\"\n    />\n    <rect\n      x=\"60\"\n      y=\"5\"\n      width=\"30\"\n      height=\"45\"\n    />\n  </svg>\n  <Caption id=\"orders-caption\">January and February totals</Caption>\n</Figure>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

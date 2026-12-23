@@ -22,4 +22,17 @@ describe("selectText (tasks.md P85-T9)", () => {
         selectText(document.querySelector("code")!);
         expect(getSelection()!.toString()).toBe("abc");
     });
+
+    test("selecting inside a frame leaves the parent selection intact", () => {
+        const parent = document.body.appendChild(document.createElement("p"));
+        parent.textContent = "parent";
+        const frame = document.body.appendChild(document.createElement("iframe"));
+        const doc = frame.contentDocument!;
+        const code = doc.body.appendChild(doc.createElement("code"));
+        code.textContent = "子";
+        document.getSelection()!.selectAllChildren(parent);
+        selectText(code);
+        expect(doc.getSelection()!.toString()).toBe("子");
+        expect(document.getSelection()!.toString()).toBe("parent");
+    });
 });

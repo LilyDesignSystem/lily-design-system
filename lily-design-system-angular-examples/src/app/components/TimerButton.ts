@@ -1,8 +1,11 @@
 import {
-    afterNextRender,
+    afterRenderEffect,
+    ElementRef,
+    viewChild,
     ChangeDetectionStrategy,
     Component,
-    DestroyRef,
+    OnChanges,
+    SimpleChanges,
     inject,
     input,
     OnInit,
@@ -11,6 +14,8 @@ import {
     signal,
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
+import { startButtonTimer } from "./timer-fieldset";
+import { buttonCountdown, countdownSeconds } from "./button-countdown";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -22,7 +27,7 @@ import { warnMissingName } from "./dev-warning";
 @Component({
     selector: "lily-timer-button",
     standalone: true,
-    template: `<button
+    template: `<button #timer
         class="timer-button {{ className() }}"
         type="button"
         [attr.aria-label]="label() || ariaLabel() || null"
@@ -30,12 +35,12 @@ import { warnMissingName } from "./dev-warning";
         [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
         [attr.data-remaining-seconds]="remaining()"
         [disabled]="disabled()"
-        (click)="press()"
+        (click)="press($event)"
     ><ng-content /></button>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TimerButton implements OnInit {
+export class TimerButton implements OnInit, OnChanges {
     /** aria-live politeness: "polite" (default), or "assertive" or "off". */
     readonly live = input<"assertive" | "polite" | "off">("polite");
     /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
@@ -55,37 +60,41 @@ export class TimerButton implements OnInit {
     /** Once: when the countdown ends, or when the button is pressed first. */
     readonly fired = output<void>();
 
+    private readonly timer = viewChild.required<ElementRef<HTMLButtonElement>>("timer");
     protected readonly remaining = signal(0);
-    private done = false;
-    private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-    private timer: ReturnType<typeof setInterval> | undefined;
+    private readonly countdown = buttonCountdown(
+        (seconds) => this.remaining.set(seconds),
+        () => this.fired.emit(),
+    );
 
     constructor() {
-        afterNextRender(() => this.start());
-        inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+        if (isPlatformBrowser(inject(PLATFORM_ID))) {
+            afterRenderEffect((onCleanup) => {
+                onCleanup(
+                    startButtonTimer(
+                        this.timer().nativeElement,
+                        this.duration(),
+                        this.disabled(),
+                        this.countdown.start,
+                    ),
+                );
+            });
+        }
     }
 
-    private start(): void {
-        const duration = this.duration();
-        this.remaining.set(duration);
-        // afterNextRender also runs while prerendering: a server must not count down.
-        if (this.disabled() || !this.browser) return;
-        const started = Date.now();
-        this.timer = setInterval(() => {
-            this.remaining.set(Math.max(0, duration - Math.floor((Date.now() - started) / 1000)));
-            if (this.remaining() === 0) this.fire();
-        }, 250);
+    protected press(event: MouseEvent): void {
+        if (
+            !event.defaultPrevented &&
+            !this.disabled() &&
+            !this.timer().nativeElement.matches(":disabled")
+        )
+            this.countdown.fire();
     }
 
-    private fire(): void {
-        if (this.done) return;
-        this.done = true;
-        clearInterval(this.timer);
-        this.fired.emit();
-    }
-
-    protected press(): void {
-        if (!this.disabled()) this.fire();
+    ngOnChanges(changes: SimpleChanges): void {
+        // Seed the server and first browser render when the required input
+        // arrives. Dynamic hosts may create the component before binding it.
+        if (changes["duration"]?.firstChange) this.remaining.set(countdownSeconds(this.duration()));
     }
 
     ngOnInit(): void {

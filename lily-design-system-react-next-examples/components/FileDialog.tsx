@@ -48,10 +48,10 @@
 
 import React, { useRef } from "react";
 
-import { popupTakesEscape, useModalDialog } from "./Dialog";
+import { type DialogEvents, dialogDismissHandlers, useModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
-export interface FileDialogProps {
+export interface FileDialogProps extends DialogEvents {
     className?: string;
     label: string;
     open?: boolean;
@@ -75,22 +75,6 @@ export default function FileDialog({
     // A real modal (tasks.md P14-T4): showModal() makes the page behind inert and traps Tab; Escape fires `cancel`.
     useModalDialog(ref, open);
 
-    function handleCancel(event: React.SyntheticEvent) {
-        event.preventDefault();
-        onChange?.(false);
-    }
-
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget)
-        ) {
-            event.preventDefault();
-            onChange?.(false);
-        }
-    }
-
     return (
         <>
             {open && (
@@ -101,10 +85,8 @@ export default function FileDialog({
                         tabIndex={-1}
                         aria-label={label}
                         aria-modal="true"
-                        onKeyDown={handleKeyDown}
-                        onCancel={handleCancel}
-                        onClose={() => onChange?.(false)}
                         {...restProps}
+                        {...dialogDismissHandlers(restProps, () => onChange?.(false))}
                     >
                         {children}
                     </dialog>

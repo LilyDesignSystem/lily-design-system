@@ -102,9 +102,16 @@ export default function NewsletterSignup({
         <form
             className={`newsletter-signup ${className}`}
             aria-label={label}
-            data-state={state}
-            onSubmit={onSubmit}
             {...restProps}
+            data-state={state}
+            aria-busy={submitting || undefined}
+            onSubmit={(event) => {
+                if (submitting) {
+                    event.preventDefault();
+                    return;
+                }
+                if (!event.defaultPrevented) onSubmit?.(event);
+            }}
         >
             {(heading || description) && (
                 <header className="newsletter-signup-header">
@@ -117,6 +124,12 @@ export default function NewsletterSignup({
                 <input
                     className="newsletter-signup-input"
                     type="email"
+                    name={
+                        typeof restProps.method === "string" &&
+                        restProps.method.toLowerCase() === "post"
+                            ? "email"
+                            : undefined
+                    }
                     disabled={submitting}
                     placeholder={emailPlaceholder}
                 />

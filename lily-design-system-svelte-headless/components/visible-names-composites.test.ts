@@ -1,7 +1,7 @@
 // Visible names for the composite inputs (tasks.md P85-T24): `inputId` puts an id on the inner control, so a
 // `<label for>` (Field's `inputId`) names it; `label` is then optional, and an empty label renders no aria-label that would
 // override the visible text. `labelledBy` puts aria-labelledby on the inner control for a label that is not a <label>
-// (a heading, a legend); one passed through the rest props lands on the wrapper. Without any of them, the component still
+// (a heading, a legend); forwarded names can supply a fallback. Without any of them, the component still
 // warns where it warned before.
 import { render } from "@testing-library/svelte";
 import type { Component } from "svelte";
@@ -78,5 +78,46 @@ describe.each(CASES)("%s", (name, control, props) => {
     test("a label is still its name", async () => {
         const { container } = render(await load(name), { props: { ...props, label: "Ward" } });
         expect(container.querySelector(control)!.getAttribute("aria-label")).toBe("Ward");
+    });
+
+    test("field descriptions and errors reach the focusable control exactly once", async () => {
+        const { container, rerender } = render(await load(name), {
+            props: {
+                ...props,
+                label: "Ward",
+                "aria-describedby": "hint   hint warning",
+                "aria-invalid": "true",
+                "aria-errormessage": "error",
+            },
+        });
+        const field = container.querySelector(control)!;
+        const wrapper = container.firstElementChild!;
+        const ids = field.getAttribute("aria-describedby")?.split(/\s+/);
+        expect(ids?.slice(-2)).toEqual(["hint", "warning"]);
+        expect(ids?.filter((id) => id === "hint")).toHaveLength(1);
+        expect(field.getAttribute("aria-invalid")).toBe("true");
+        expect(field.getAttribute("aria-errormessage")).toBe("error");
+        for (const attr of ["aria-describedby", "aria-invalid", "aria-errormessage"])
+            expect(wrapper.hasAttribute(attr)).toBe(false);
+        await rerender({
+            "aria-describedby": "hint",
+            "aria-invalid": undefined,
+            "aria-errormessage": undefined,
+        });
+        expect(field.hasAttribute("aria-invalid")).toBe(false);
+        expect(field.hasAttribute("aria-errormessage")).toBe(false);
+        expect(field.getAttribute("aria-describedby")?.split(/\s+/)).not.toContain("warning");
+    });
+
+    test("a forwarded name reaches the inner field when component naming props are blank", async () => {
+        const { container, rerender } = render(await load(name), {
+            props: { ...props, label: "   ", labelledBy: " ", "aria-label": "Ward" },
+        });
+        const field = container.querySelector(control)!;
+        expect(field.getAttribute("aria-label")).toBe("Ward");
+        expect(field.hasAttribute("aria-labelledby")).toBe(false);
+        await rerender({ labelledBy: "ward-heading" });
+        expect(field.hasAttribute("aria-label")).toBe(false);
+        expect(field.getAttribute("aria-labelledby")).toBe("ward-heading");
     });
 });

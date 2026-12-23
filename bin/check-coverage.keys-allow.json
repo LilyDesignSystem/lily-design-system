@@ -398,7 +398,6 @@
   "svelte:select": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "svelte:select-with-extras": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "svelte:slider": "native: a native range input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
-  "svelte:split-button": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "svelte:sticky-promo-banner": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "svelte:tab-bar-button": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "svelte:theme-select": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",

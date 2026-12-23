@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"share-page\" role=\"group\" aria-label=\"a component for sharing the page on social media\">SharePage</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SharePage from \"lily-design-system-svelte-headless/components/SharePage/SharePage.svelte\";\n\n<SharePage>\n  <!-- content -->\n</SharePage>\n";
-  const usageCode: string = "<SharePage label=\"Share this page\">\n  <a href={`mailto:?subject=${encodeURIComponent(pageTitle)}&body=${encodeURIComponent(pageUrl)}`}\n    >Email</a\n  >\n  <button\n    type=\"button\"\n    onclick={() => navigator.clipboard.writeText(pageUrl)}>Copy link</button\n  >\n</SharePage>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import SharePage from \"./SharePage.svelte\";\n<\/script>\n\n<SharePage label=\"Share the library guide\">\n  <a href=\"mailto:?body=https%3A%2F%2Fexample.org%2Fguide\">Share by email</a>\n  <a href=\"sms:?body=https%3A%2F%2Fexample.org%2Fguide\">Share by text message</a>\n</SharePage>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

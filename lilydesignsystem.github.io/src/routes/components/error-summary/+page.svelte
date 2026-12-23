@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"error-summary\" role=\"alert\"><h3>There are errors</h3><ul><li>Name is required</li><li>Email is invalid</li></ul></div>";
   const svelteSource: string = "// In your Svelte component:\nimport ErrorSummary from \"lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.svelte\";\n\n<ErrorSummary>\n  <!-- content -->\n</ErrorSummary>\n";
-  const usageCode: string = "<ErrorSummary title=\"There is a problem\">\n  <ul>\n    <li><a href=\"#name\">Enter your name</a></li>\n    <li><a href=\"#email\">Enter a valid email address</a></li>\n  </ul>\n</ErrorSummary>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ErrorSummary from \"./ErrorSummary.svelte\";\n  import { tick } from \"svelte\";\n  let name = $state(\"\");\n  let invalid = $state(false);\n  let summary: { focus(): void } | undefined = $state();\n  async function submit(event: SubmitEvent) {\n    event.preventDefault();\n    invalid = !name.trim();\n    if (invalid) {\n      await tick();\n      summary?.focus();\n    }\n  }\n<\/script>\n\n<form onsubmit={submit}>\n  {#if invalid}\n    <ErrorSummary\n      title=\"There is a problem\"\n      bind:this={summary}\n    >\n      <ul>\n        <li><a href=\"#full-name\">Enter your name</a></li>\n      </ul>\n    </ErrorSummary>\n  {/if}\n  <label for=\"full-name\">Full name</label>\n  <input\n    id=\"full-name\"\n    aria-invalid={invalid || undefined}\n    bind:value={name}\n  />\n  <button type=\"submit\">Continue</button>\n</form>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

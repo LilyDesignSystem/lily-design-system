@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"scroller-base\" role=\"group\" aria-label=\"a low-level scroll position tracking primitive for scrollytelling\">ScrollerBase</div>";
   const svelteSource: string = "// In your Svelte component:\nimport ScrollerBase from \"lily-design-system-svelte-headless/components/ScrollerBase/ScrollerBase.svelte\";\n\n<ScrollerBase>\n  <!-- content -->\n</ScrollerBase>\n";
-  const usageCode: string = "<ScrollerBase\n  offset=\"{0.5}\"\n  bind:index\n  bind:progress\n>\n  <div class=\"step\">Step 1 content</div>\n  <div class=\"step\">Step 2 content</div>\n  <div class=\"step\">Step 3 content</div>\n</ScrollerBase>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ScrollerBase from \"./ScrollerBase.svelte\";\n  let intro = $state(true);\n  let active = $state(0);\n  let progress = $state(0);\n<\/script>\n\n<label\n  ><input\n    type=\"checkbox\"\n    bind:checked={intro}\n  /> Include introduction</label\n>\n<ScrollerBase\n  label=\"Walking route\"\n  onIndexChange={(index) => (active = index)}\n  onProgressChange={(value) => (progress = value)}\n>\n  {#if intro}<section>Start at the station</section>{/if}\n  <section>Cross the footbridge</section>\n  <section>Follow the canal</section>\n</ScrollerBase>\n<p>Step {active + 1}</p>\n<progress\n  max=\"1\"\n  value={progress}\n  aria-label=\"Route progress\"\n></progress>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

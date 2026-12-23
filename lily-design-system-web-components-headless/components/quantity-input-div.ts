@@ -3,6 +3,7 @@
 // one unit, a labelled unit <select>; one unit is text linked by aria-describedby. Nothing is converted.
 // Attributes: label, magnitude-label, unit-label, units (a JSON array of { value, label, min?, max?, step? }), magnitude,
 //   unit, name, required, disabled, id (read once). Properties: magnitude, unit.
+import { followReset } from "../lib/after-form-reset.js";
 import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -16,6 +17,7 @@ const HANDLED = new Set([
     "magnitude",
     "unit",
     "name",
+    "form",
     "required",
     "disabled",
     "id",
@@ -26,6 +28,7 @@ export class QuantityInputDiv extends HTMLElement {
     #number: HTMLInputElement | null = null;
     #select: HTMLSelectElement | null = null;
     #baseId = "";
+    #follow = followReset(() => this.#limit());
 
     #units(): Unit[] {
         try {
@@ -42,7 +45,9 @@ export class QuantityInputDiv extends HTMLElement {
 
     get unit(): string {
         if (this.#select) return this.#select.value;
-        return this.getAttribute("unit") || this.#units()[0]?.value || "";
+        return this.#root
+            ? (this.#units()[0]?.value ?? "")
+            : (this.getAttribute("unit") ?? this.#units()[0]?.value ?? "");
     }
 
     // A change to any attribute is shown (tasks.md P50-T28): the parts are built again. magnitude and unit are the defaults: an
@@ -70,11 +75,20 @@ export class QuantityInputDiv extends HTMLElement {
             );
             if (option) option.selected = true;
         }
+        if (this.isConnected) this.#follow(this.#number?.form ?? null);
         this.#limit();
     }
 
+    disconnectedCallback(): void {
+        this.#follow(null);
+    }
+
     connectedCallback(): void {
-        if (this.#root) return;
+        if (this.#root) {
+            this.#follow(this.#number?.form ?? null);
+            this.#limit();
+            return;
+        }
         this.#baseId = this.getAttribute("id") || nextId("lily-quantity-input-div");
         if (this.hasAttribute("id")) this.removeAttribute("id");
 
@@ -86,7 +100,7 @@ export class QuantityInputDiv extends HTMLElement {
         this.#fill(root);
         this.#root = root;
         this.appendChild(root);
-        this.closest("form")?.addEventListener("reset", () => setTimeout(() => this.#limit(), 0));
+        this.#follow(this.#number?.form ?? null);
         this.#limit();
     }
 
@@ -94,6 +108,7 @@ export class QuantityInputDiv extends HTMLElement {
         const baseId = this.#baseId;
         const units = this.#units();
         const name = this.getAttribute("name");
+        const form = this.getAttribute("form");
         const required = this.hasAttribute("required");
         const disabled = this.hasAttribute("disabled");
 
@@ -101,6 +116,7 @@ export class QuantityInputDiv extends HTMLElement {
         label.htmlFor = `${baseId}-magnitude`;
         label.textContent = this.getAttribute("magnitude-label") ?? "";
         const number = document.createElement("input");
+        if (form !== null) number.setAttribute("form", form);
         number.className = "quantity-input-div-magnitude";
         number.id = `${baseId}-magnitude`;
         number.type = "number";
@@ -116,10 +132,12 @@ export class QuantityInputDiv extends HTMLElement {
             unitLabel.htmlFor = `${baseId}-unit`;
             unitLabel.textContent = this.getAttribute("unit-label") ?? "";
             const select = document.createElement("select");
+            if (form !== null) select.setAttribute("form", form);
             select.className = "quantity-input-div-unit";
             select.id = `${baseId}-unit`;
             if (name) select.name = `${name}-unit`;
-            const initial = this.getAttribute("unit") || units[0].value;
+            const initial =
+                units.find((u) => u.value === this.getAttribute("unit"))?.value ?? units[0].value;
             for (const u of units) {
                 const option = document.createElement("option");
                 option.value = u.value;
@@ -141,6 +159,7 @@ export class QuantityInputDiv extends HTMLElement {
             root.append(unit);
             if (name) {
                 const hidden = document.createElement("input");
+                if (form !== null) hidden.setAttribute("form", form);
                 hidden.type = "hidden";
                 hidden.name = `${name}-unit`;
                 hidden.value = units[0].value;

@@ -7,17 +7,20 @@ The consumer provides ThemeSelectOption elements as children to define the avail
 ## Implementation Notes
 
 - Renders a single `<select>` element containing ThemeSelectOption children
-- Uses `aria-label` for accessible naming instead of a visible `<label>` element
+- Keeps a single selected theme even if a form builder forwards `multiple`
 - Supports controlled component usage for the `value` prop
 - Uses `ReactNode` for the `children` prop to render ThemeSelectOption elements
 - The consumer is responsible for applying the selected theme value to the page (e.g., setting a CSS class or data attribute on the document)
 - Spreads `restProps` onto the select element for consumer extensibility
 - Compound component: pair with ThemeSelectOption for each theme choice
 
+A nonblank `aria-label` overrides `label`. Omit both to use a visible HTML label. A blank override leaves the supplied label intact.
+
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
-- `value`: string (default: "") -- controlled string representing the currently selected theme
+- `label` — accessible name when the control has no visible label.
+- `value` — optional controlled string. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to the first available option. The browser keeps edits and handles form reset.
 - `children`: ReactNode (required) -- ThemeSelectOption elements representing available themes
 - `...restProps`: unknown -- additional attributes spread onto the select element
 

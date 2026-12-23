@@ -47,6 +47,7 @@
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
 import React from "react";
+import { inputActivation } from "./button-activation";
 
 export interface ButtonInputProps {
     className?: string;
@@ -60,6 +61,8 @@ export interface ButtonInputProps {
     label?: string;
     /** Click event handler */
     onClick?: (event: React.MouseEvent) => void;
+    onKeyDownCapture?: React.KeyboardEventHandler<HTMLInputElement>;
+    onKeyUpCapture?: React.KeyboardEventHandler<HTMLInputElement>;
     [key: string]: unknown;
 }
 
@@ -82,6 +85,7 @@ export default function ButtonInput({
             aria-label={label}
             onClick={onClick}
             {...restProps}
+            {...inputActivation(disabled, restProps)}
         />
     );
 }

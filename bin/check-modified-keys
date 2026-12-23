@@ -18,10 +18,7 @@ const DIRS = [
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components",
 ];
 // Handlers that need no check of their own, by file name and the text of the signature's line.
-const ALLOW = {
-    // Called only by #onKeydown, which has already returned for a modified key.
-    "tree-list.ts": "#expandKey",
-};
+const ALLOW = {};
 
 const SIGNATURE =
     /\([^()]*\bKeyboardEventArgs\s+\w+[^()]*\)|\([^()]*\b(?:event|e|ev)\b\s*:?[^()]*(?:KeyboardEvent|KeyboardEventArgs)[^()]*\)|["']keydown["'],\s*(?:function\s*)?\(?\s*(?:event|e|ev)\s*\)?\s*(?:=>\s*)?(?=\{)|"@keydown[.\w]*"\((?:event|e)\)|\b(?:function\s+\w*[Kk]ey\w*|const\s+\w*[Kk]ey\w*\s*=)\s*\(\s*(?:event|e|ev)\s*\)/g;

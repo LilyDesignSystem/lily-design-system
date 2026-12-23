@@ -8,7 +8,7 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-//   value — string, default "". Current search text; bindable with value + onChange.
+//   value — optional. Omit for native editing and form reset, or update it from onChange.
 //   required — boolean, default false. Whether the field must be filled before form submission.
 //   disabled — boolean, default false. Whether the input is disabled.
 //   ...restProps — additional HTML attributes spread onto the <input>.
@@ -47,6 +47,7 @@
 //   - MDN input type="search": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search
 //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useNameWarning } from "./name-warning";
 
@@ -54,7 +55,7 @@ export interface SearchInputProps {
     className?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
     label?: string;
-    /** Current value. Bindable. */
+    /** Controlled value. For native editing omit value and optionally pass defaultValue. */
     value?: string;
     /** Whether required. */
     required?: boolean;
@@ -70,7 +71,7 @@ export interface SearchInputProps {
 export default function SearchInput({
     className = "",
     label,
-    value = "",
+    value,
     required = false,
     disabled = false,
     onChange,
@@ -82,28 +83,34 @@ export default function SearchInput({
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
         onKeyDown?.(event);
         const input = event.currentTarget;
-        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing)
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.nativeEvent.isComposing ||
+            event.nativeEvent.keyCode === 229 ||
+            event.repeat
+        )
             return;
-        if (input.value === "" || input.disabled || input.readOnly) return;
+        if (input.value === "" || input.matches(":disabled") || input.readOnly) return;
         event.preventDefault();
         event.stopPropagation();
         // The prototype's setter, not `input.value = ""`: React tracks the value through the element's own setter, and
         // would see no change and call no onChange.
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
-        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     }
 
     return (
         <input
             className={`search-input ${className}`}
-            type="search"
-            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             onKeyDown={handleKeyDown}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="search"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

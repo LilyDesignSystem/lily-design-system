@@ -19,6 +19,36 @@ public class DateFieldTests : TestContext
         cut.FindAll("input").Select(i => i.GetAttribute("class") ?? "").ToArray();
 
     [Fact]
+    public void Parent_updates_keep_partial_edits_until_a_new_date_is_supplied()
+    {
+        var cut = Make();
+        cut.Find(".date-field-day").Input("5");
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, "").Add(x => x.Error, "Complete the date"));
+        Assert.Equal("5", cut.Find(".date-field-day").GetAttribute("value"));
+
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, "2000-02-29"));
+        Assert.Equal("29", cut.Find(".date-field-day").GetAttribute("value"));
+        Assert.Equal("02", cut.Find(".date-field-month").GetAttribute("value"));
+        Assert.Equal("2000", cut.Find(".date-field-year").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Changing_precision_clears_incompatible_parts_and_keeps_the_external_form()
+    {
+        var cut = Make(p => p.Add(x => x.Form, "profile").Add(x => x.Name, "dob"));
+        cut.Find(".date-field-year").Input("2000");
+        cut.SetParametersAndRender(p => p.Add(x => x.Precision, "month"));
+        Assert.Empty(cut.FindAll(".date-field-day"));
+        Assert.Equal("", cut.Find(".date-field-year").GetAttribute("value"));
+        Assert.All(cut.FindAll("input"), input => Assert.Equal("profile", input.GetAttribute("form")));
+        cut.SetParametersAndRender(p => p.Add(x => x.Precision, "year").Add(x => x.Value, "1999"));
+        var year = Assert.Single(cut.FindAll("input"));
+        Assert.Equal("dob-year", year.GetAttribute("name"));
+        Assert.Equal("1999", year.GetAttribute("value"));
+        Assert.Equal("profile", year.GetAttribute("form"));
+    }
+
+    [Fact]
     public void Renders_with_kebab_base_class() => Assert.NotNull(Make().Find("fieldset.date-field"));
 
     [Fact]

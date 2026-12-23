@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+import { expect, test } from "vitest";
+import { dialKey, dialValue } from "./dial-keys";
+
+function press(
+    key: string,
+    value: number,
+    step: number,
+    options: KeyboardEventInit = {},
+    rtl = false,
+) {
+    const dial = document.createElement("div");
+    if (rtl) dial.style.direction = "rtl";
+    const event = new KeyboardEvent("keydown", {
+        key,
+        bubbles: true,
+        cancelable: true,
+        ...options,
+    });
+    document.body.append(dial);
+    try {
+        dial.dispatchEvent(event);
+        return { next: dialKey(event, dial, value, 0, 10, step), consumed: event.defaultPrevented };
+    } finally {
+        dial.remove();
+    }
+}
+
+test("fractional steps preserve extra starting precision and scientific notation", () => {
+    expect(press("ArrowUp", 0.15, 0.1).next).toBe(0.25);
+    expect(press("ArrowUp", 2e-7, 1e-7, { shiftKey: true }).next).toBe(1.2e-6);
+    expect(press("ArrowDown", 2, NaN).next).toBe(1);
+});
+
+test("a handled arrow at the limit consumes the key without emitting a change", () => {
+    expect(press("ArrowUp", 10, 1)).toEqual({ next: undefined, consumed: true });
+    expect(press("ArrowUp", 9.5, 1).next).toBe(10);
+    expect(dialValue(NaN, 1, 10)).toBe(1);
+});
+
+test("only horizontal direction changes in right-to-left text", () => {
+    expect(press("ArrowRight", 5, 1, {}, true).next).toBe(4);
+    expect(press("ArrowUp", 5, 1, {}, true).next).toBe(6);
+});
+
+test("composition and modified shortcuts stay available to the browser", () => {
+    for (const options of [
+        { isComposing: true },
+        { altKey: true },
+        { ctrlKey: true },
+        { metaKey: true },
+    ]) {
+        expect(press("ArrowLeft", 4, 1, options)).toEqual({ next: undefined, consumed: false });
+    }
+});
+
+test("Home and End use the bounds and unrelated keys stay available", () => {
+    expect(press("Home", 4, 3)).toEqual({ next: 0, consumed: true });
+    expect(press("End", 4, 3)).toEqual({ next: 10, consumed: true });
+    expect(press("PageUp", 4, 3)).toEqual({ next: undefined, consumed: false });
+    expect(dialValue(2.5, 1, 5)).toBe(2.5);
+});
+
+test("left steps below the precision supported by toFixed", () => {
+    expect(press("ArrowLeft", 2e-110, 1e-110)).toEqual({ next: 1e-110, consumed: true });
+});

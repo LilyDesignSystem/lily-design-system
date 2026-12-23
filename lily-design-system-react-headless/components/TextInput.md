@@ -4,6 +4,8 @@ A text input provides a single-line text field for entering short text values su
 
 This component is suitable for any form field requiring free-text entry. It supports required and disabled states and uses `aria-label` to ensure screen readers announce the field purpose. The controlled `value` prop enables reactive two-way data flow with the parent component.
 
+A blank `aria-label` leaves the supplied label or visible HTML label in place. The input keeps `type="text"` when other attributes are forwarded.
+
 ## Implementation Notes
 
 - Renders a native `<input type="text">` element
@@ -15,13 +17,21 @@ This component is suitable for any form field requiring free-text entry. It supp
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
-- `value`: string (default: `""`, controlled) -- current text value, supports two-way binding
+- A visible label or `aria-labelledby` can name the control. If neither is available, supply `label`.
+- Omit `value` for native editing. Use `defaultValue` for the initial value and form reset. For controlled use, update `value` with the string received by `onChange`.
 - `required`: boolean (default: `false`) -- whether the field is required
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `...restProps`: any additional HTML attributes spread onto the input
 
 ## Usage
+
+```tsx
+<TextInput
+  label="Display name"
+  name="displayName"
+  defaultValue="Alex"
+/>
+```
 
 ```tsx
 <TextInput

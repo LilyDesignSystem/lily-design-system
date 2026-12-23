@@ -33,6 +33,7 @@ def read(path):
 
 def main():
     allow = json.loads(read("bin/check-dev-warnings.allow.json"))
+    react_hook_warns = "warnMissingName(" in read("lily-design-system-react-headless/components/name-warning.ts")
     errors = []
     total = 0
     for row in read("components.tsv").splitlines():
@@ -44,7 +45,11 @@ def main():
             continue
         total += 1
         for catalog, pattern in PATHS.items():
-            calls = "warnMissingName(" in read(moved(pattern.format(name=name)))
+            source = read(moved(pattern.format(name=name)))
+            calls = "warnMissingName(" in source
+            if catalog == "react" and react_hook_warns:
+                # A form control can check its associated labels only after mount.
+                calls = calls or bool(re.search(r'\buseNameWarning(?:<\w+>)?\(\s*"' + re.escape(name) + '"', source))
             listed = slug in allow.get(catalog, {})
             if not calls and not listed:
                 errors.append(f"{catalog}: {name} never calls warnMissingName")

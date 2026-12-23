@@ -24,7 +24,8 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Tile geometry / colour / data binding is the consumer's concern
 
-import React, { useRef } from "react";
+import React from "react";
+import { tileMapKeydown } from "./tile-map-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface TileMapProps {
@@ -33,71 +34,25 @@ export interface TileMapProps {
     label: string;
     /** Tile layer content. */
     children: React.ReactNode;
+    onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
     [key: string]: unknown;
 }
 
-export default function TileMap({ className = "", label, children, ...restProps }: TileMapProps) {
+export default function TileMap({
+    className = "",
+    label,
+    children,
+    onKeyDown,
+    ...restProps
+}: TileMapProps) {
     warnMissingName("TileMap", label, restProps["aria-label"], restProps["aria-labelledby"]);
-    const ref = useRef<HTMLDivElement>(null);
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const root = ref.current;
-        if (!root) return;
-        const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
-        if (tiles.length === 0) return;
-        const focused = document.activeElement as HTMLElement | null;
-        const idx = focused ? tiles.indexOf(focused) : -1;
-
-        switch (event.key) {
-            case "ArrowRight":
-                event.preventDefault();
-                tiles[Math.min(tiles.length - 1, idx + 1)]?.focus();
-                break;
-            case "ArrowLeft":
-                event.preventDefault();
-                tiles[Math.max(0, idx - 1)]?.focus();
-                break;
-            case "ArrowDown":
-            case "ArrowUp": {
-                event.preventDefault();
-                if (idx === -1) return;
-                const current = tiles[idx];
-                const currentRect = current.getBoundingClientRect();
-                const targetX = currentRect.left + currentRect.width / 2;
-                const candidates = tiles.map((t, i) => ({ t, i })).filter(({ i }) => i !== idx);
-                const wantBelow = event.key === "ArrowDown";
-                const next = candidates
-                    .filter(({ t }) => {
-                        const r = t.getBoundingClientRect();
-                        return wantBelow ? r.top > currentRect.top : r.top < currentRect.top;
-                    })
-                    .map(({ t }) => {
-                        const r = t.getBoundingClientRect();
-                        const dx = Math.abs(r.left + r.width / 2 - targetX);
-                        const dy = Math.abs(r.top - currentRect.top);
-                        return { t, score: dx + dy };
-                    })
-                    .sort((a, b) => a.score - b.score)[0]?.t;
-                next?.focus();
-                break;
-            }
-            case "Enter":
-            case " ":
-                event.preventDefault();
-                focused?.dispatchEvent(new CustomEvent("tile-activate", { bubbles: true }));
-                break;
-            case "Escape":
-                event.preventDefault();
-                focused?.blur();
-                break;
-        }
-    };
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        onKeyDown?.(event);
+        if (!event.defaultPrevented) tileMapKeydown(event.currentTarget, event.nativeEvent);
+    }
 
     return (
         <div
-            ref={ref}
             className={`tile-map ${className}`}
             role="group"
             aria-label={label}

@@ -23,6 +23,7 @@
 //   - https://en.wikipedia.org/wiki/International_Bank_Account_Number
 
 import React from "react";
+import { resolveLabel } from "./resolve-label";
 import { useNameWarning } from "./name-warning";
 
 export interface IbanInputProps {
@@ -31,6 +32,8 @@ export interface IbanInputProps {
     label?: string;
     /** The current value of the input, bindable */
     value?: string;
+    /** Initial value for a native control when value is omitted. */
+    defaultValue?: string;
     /** Whether the input is required for form submission */
     required?: boolean;
     /** Whether the input is disabled */
@@ -43,7 +46,8 @@ export interface IbanInputProps {
 export default function IbanInput({
     className = "",
     label,
-    value = "",
+    value,
+    defaultValue,
     required = false,
     disabled = false,
     onChange,
@@ -53,14 +57,15 @@ export default function IbanInput({
     return (
         <input
             className={`iban-input ${className}`}
-            type="text"
-            aria-label={label || undefined}
             autoComplete="off"
             value={value}
+            defaultValue={value === undefined ? defaultValue : undefined}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}
             disabled={disabled}
             {...restProps}
+            type="text"
+            aria-label={resolveLabel(label, restProps["aria-label"])}
             ref={setField}
         />
     );

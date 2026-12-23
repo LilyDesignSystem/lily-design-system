@@ -15,14 +15,22 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 
 ## Props
 
-- `label`: string (required) -- accessible label for the select element, applied via `aria-label`
-- `value`: string (default: `""`) -- the currently selected value; controlled via `value + onChange`
+- `label` — accessible name when the control has no visible label.
+- `value` — optional controlled string. Update it from `onChange`.
+- `defaultValue` — initial value when `value` is omitted. Defaults to the first available option. The browser keeps edits and handles form reset.
+- `name` — submission name on the native select.
+- `form` — ID of an external form that owns the select.
+- `inputId` and `labelledBy` — link a visible label to the inner select.
 - `required`: boolean (default: `false`) -- whether the select is required for form validation
 - `disabled`: boolean (default: `false`) -- whether the select is disabled
 - `children`: ReactNode (required) -- `<option>` elements for the select
 - `before`: ReactNode (optional) -- content rendered before the select element
 - `after`: ReactNode (optional) -- content rendered after the select element
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>` element
+
+## Field accessibility
+
+The control receives `aria-describedby`, `aria-invalid` and `aria-errormessage`. Without `label`, `labelledBy` or `inputId`, use `aria-label` or `aria-labelledby` to name it. A wrapper with an explicit role keeps its own ARIA attributes.
 
 ## Usage
 

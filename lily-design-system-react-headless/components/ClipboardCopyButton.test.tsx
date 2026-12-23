@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
@@ -116,5 +116,110 @@ describe("ClipboardCopyButton", () => {
             />,
         );
         expect(screen.getByTestId("clip")).toBeTruthy();
+    });
+
+    test("an older provider cannot overwrite a newer copy", async () => {
+        const write = mockClipboard();
+        let finish!: (text: string) => void;
+        const slow = new Promise<string>((resolve) => {
+            finish = resolve;
+        });
+        const copy = vi.fn<() => Promise<string> | string>(() => "new").mockReturnValueOnce(slow);
+        const done = vi.fn();
+        render(
+            <Subject
+                label="Copy"
+                copy={copy}
+                onSuccess={done}
+            />,
+        );
+        const button = screen.getByRole("button");
+        fireEvent.click(button);
+        fireEvent.click(button);
+        await waitFor(() => expect(done).toHaveBeenCalledOnce());
+        finish("old");
+        await slow;
+        expect(write).toHaveBeenCalledExactlyOnceWith("new");
+        expect(button.getAttribute("data-copied")).toBe("true");
+    });
+    test("removing the button discards a pending copy before writing", async () => {
+        const write = mockClipboard();
+        let finish!: (text: string) => void;
+        const slow = new Promise<string>((resolve) => {
+            finish = resolve;
+        });
+        const { unmount } = render(
+            <Subject
+                label="Copy"
+                copy={() => slow}
+            />,
+        );
+        fireEvent.click(screen.getByRole("button"));
+        unmount();
+        finish("old");
+        await slow;
+        expect(write).not.toHaveBeenCalled();
+    });
+    test("a stale write failure does not select the fallback or clear the latest success", async () => {
+        let fail!: (error: Error) => void;
+        const pending = new Promise<void>((_, reject) => {
+            fail = reject;
+        });
+        mockClipboard().mockReturnValueOnce(pending);
+        const fallback = document.createElement("input");
+        const select = vi.spyOn(fallback, "select");
+        const failed = vi.fn();
+        const done = vi.fn();
+        render(
+            <Subject
+                label="Copy"
+                text="report"
+                fallback={fallback}
+                onError={failed}
+                onSuccess={done}
+            />,
+        );
+        const button = screen.getByRole("button");
+        fireEvent.click(button);
+        fireEvent.click(button);
+        await waitFor(() => expect(done).toHaveBeenCalledOnce());
+        fail(new Error("denied"));
+        await pending.catch(() => {});
+        expect(failed).not.toHaveBeenCalled();
+        expect(select).not.toHaveBeenCalled();
+        expect(button.getAttribute("data-copied")).toBe("true");
+    });
+    test("the caller can veto one click without replacing the copy action", async () => {
+        const write = mockClipboard();
+        const click = vi.fn().mockImplementationOnce((event) => event.preventDefault());
+        render(
+            <Subject
+                label="Copy"
+                text="report"
+                onClick={click}
+            />,
+        );
+        const button = screen.getByRole("button");
+        fireEvent.click(button);
+        expect(write).not.toHaveBeenCalled();
+        fireEvent.click(button);
+        expect(write).toHaveBeenCalledExactlyOnceWith("report");
+        await waitFor(() => expect(button.getAttribute("data-copied")).toBe("true"));
+    });
+    test("an aria-disabled button cannot request clipboard access", () => {
+        const copy = vi.fn(() => "private");
+        mockClipboard();
+        render(
+            <Subject
+                label="Copy"
+                aria-disabled="true"
+                copy={copy}
+            />,
+        );
+        const button = screen.getByRole("button");
+        button.focus();
+        expect(document.activeElement).toBe(button);
+        fireEvent.click(button);
+        expect(copy).not.toHaveBeenCalled();
     });
 });

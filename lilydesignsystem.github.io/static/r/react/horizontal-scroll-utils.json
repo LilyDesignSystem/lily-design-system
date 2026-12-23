@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "horizontal-scroll-utils",
+  "type": "registry:lib",
+  "title": "horizontal-scroll.ts",
+  "description": "Shared helper module horizontal-scroll.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/horizontal-scroll.ts",
+      "content": "/** Handle a key on the focusable region. Descendant controls own their keys.\n * Read the document direction and motion preference at the time of the press. */\nexport function scrollHorizontal(\n    region: HTMLElement,\n    event: KeyboardEvent,\n    step: number,\n    animated = true,\n): void {\n    if (\n        event.target !== region ||\n        event.defaultPrevented ||\n        event.isComposing ||\n        event.keyCode === 229 ||\n        event.altKey ||\n        event.ctrlKey ||\n        event.metaKey\n    )\n        return;\n    const { key } = event;\n    if (![\"ArrowLeft\", \"ArrowRight\", \"Home\", \"End\"].includes(key)) return;\n    const doc = region.ownerDocument;\n    const view = doc.defaultView;\n    const relative = key === \"ArrowLeft\" || key === \"ArrowRight\";\n    let left = 0;\n    if (relative) left = key === \"ArrowRight\" ? step : -step;\n    else if (key === \"End\")\n        left =\n            view?.getComputedStyle(region).direction === \"rtl\"\n                ? -region.scrollWidth\n                : region.scrollWidth;\n    event.preventDefault();\n    if (!animated) {\n        region.scrollLeft = relative ? region.scrollLeft + left : left;\n        return;\n    }\n    const reduced =\n        doc.documentElement.getAttribute(\"data-motion\") === \"reduce\" ||\n        view?.matchMedia?.(\"(prefers-reduced-motion: reduce)\").matches;\n    const behavior = reduced ? \"instant\" : \"smooth\";\n    if (relative) region.scrollBy({ left, behavior });\n    else region.scrollTo({ left, behavior });\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/horizontal-scroll.ts"
+    }
+  ]
+}

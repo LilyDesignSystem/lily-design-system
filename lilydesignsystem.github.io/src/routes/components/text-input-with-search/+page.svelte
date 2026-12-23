@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"text-input-with-search\" aria-label=\"a single-line text input field <input type=\"text\"> with search capability\">TextInputWithSearch</div>";
   const svelteSource: string = "// In your Svelte component:\nimport TextInputWithSearch from \"lily-design-system-svelte-headless/components/TextInputWithSearch/TextInputWithSearch.svelte\";\n\n<TextInputWithSearch>\n  <!-- content -->\n</TextInputWithSearch>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import TextInputWithSearch from \"./TextInputWithSearch.svelte\";\n\n  let q = $state(\"\");\n  function handleSearch(value: string) {\n    console.log(\"searching\", value);\n  }\n<\/script>\n\n<TextInputWithSearch\n  label=\"Site search\"\n  onsearch={handleSearch}\n  bind:value={q}\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import TextInputWithSearch from \"./TextInputWithSearch.svelte\";\n\n  let q = $state(\"\");\n  function handleSearch(value: string) {\n    console.log(\"searching\", value);\n  }\n<\/script>\n\n<TextInputWithSearch\n  label=\"Site search\"\n  inputLabel=\"Query\"\n  searchLabel=\"Search\"\n  onsearch={handleSearch}\n  bind:value={q}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

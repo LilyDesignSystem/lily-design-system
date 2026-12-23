@@ -16,7 +16,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { syncPopover } from "./Popover";
-import { restoreOnFormReset, restoreOnOwnFormReset } from "./form-reset";
+import { restoreOnFormReset } from "./form-reset";
 import { attachCombobox, setActiveOption } from "./combobox-keys";
 import { provideFormValue } from "./form-value";
 
@@ -42,6 +42,7 @@ let nextId = 0;
     template: `<div class="combobox {{ className() }}">
     <input
       #field
+      [attr.form]="form() || null"
       type="text"
       role="combobox"
       [attr.id]="inputId() || null"
@@ -56,7 +57,7 @@ let nextId = 0;
       (input)="value.set($any($event.target).value); selectedValue.set('')"
     />
     @if (name()) {
-      <input #hidden type="hidden" [attr.name]="name()" [value]="selectedValue()" [attr.form]="form() || null" />
+      <input type="hidden" [attr.name]="name()" [value]="selectedValue()" [attr.form]="form() || null" />
     }
     <div #panel popover="manual" role="listbox" [id]="listboxId" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"><ng-content /></div>
     @if (resultsLabel() || noResultsLabel()) {
@@ -108,11 +109,10 @@ export class Combobox implements OnInit, AfterViewInit {
     readonly selectedValue = model<string>("");
     /** Form field name: a hidden input sends `selectedValue`, the option's value, never the words in the field. */
     readonly name = input<string>("");
-    /** The id of the form the hidden input belongs to, when the combobox sits outside it. */
+    /** The id of the form the text and hidden inputs belong to, when the combobox sits outside it. */
     readonly form = input<string>("");
     /** The id of the inner input, for a <label for> such as Field's (its inputId). */
     readonly inputId = input<string>("");
-    private readonly hidden = viewChild<ElementRef<HTMLInputElement>>("hidden");
     private initialSelected = "";
     readonly className = input<string>("");
     /** How many options match the text, as the consumer counts them. */
@@ -137,7 +137,7 @@ export class Combobox implements OnInit, AfterViewInit {
         const open = this.open();
         this.value();
         // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
-        if (!open) {
+        if (!open || !words) {
             this.status.set("");
             return;
         }
@@ -147,12 +147,13 @@ export class Combobox implements OnInit, AfterViewInit {
 
     protected readonly listboxId = `combobox-listbox-${nextId++}`;
 
+    private readonly takeReset: () => boolean;
+
     constructor() {
-        restoreOnFormReset(this.value);
-        restoreOnOwnFormReset(
-            () => this.hidden()?.nativeElement,
-            () => this.selectedValue.set(this.initialSelected),
-        );
+        this.takeReset = restoreOnFormReset(this.value, 0, this.form, () => {
+            this.selectedValue.set(this.initialSelected);
+            this.open.set(false);
+        });
     }
 
     ngAfterViewInit(): void {
@@ -160,6 +161,7 @@ export class Combobox implements OnInit, AfterViewInit {
             open: () => this.open(),
             setOpen: (next) => this.open.set(next),
             choose: (chosen) => {
+                this.takeReset();
                 this.value.set(chosen);
                 this.selectedValue.set(chosen);
                 this.selected.emit(chosen);

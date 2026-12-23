@@ -54,6 +54,7 @@
 //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { warnMissingName } from "./dev-warning";
 
@@ -83,8 +84,8 @@ export default function DateTimeNowInput({
     dateLabel,
     timeLabel,
     nowLabel,
-    dateValue = "",
-    timeValue = "",
+    dateValue,
+    timeValue,
     onDateChange,
     onTimeChange,
     required = false,
@@ -97,25 +98,35 @@ export default function DateTimeNowInput({
         restProps["aria-label"],
         restProps["aria-labelledby"],
     );
-    function handleNow() {
+    const date = React.useRef<HTMLInputElement>(null);
+    const time = React.useRef<HTMLInputElement>(null);
+    function handleNow(event: React.MouseEvent<HTMLButtonElement>) {
+        if (event.defaultPrevented || event.currentTarget.matches(":disabled")) return;
         const now = new Date();
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, "0");
         const day = String(now.getDate()).padStart(2, "0");
         const hours = String(now.getHours()).padStart(2, "0");
         const minutes = String(now.getMinutes()).padStart(2, "0");
-        onDateChange?.(`${year}-${month}-${day}`);
-        onTimeChange?.(`${hours}:${minutes}`);
+        const localDate = `${year}-${month}-${day}`;
+        const localTime = `${hours}:${minutes}`;
+        // Leave controlled fields to the parent. Updating only the native value
+        // of an uncontrolled input preserves its form reset value.
+        if (dateValue === undefined && date.current) date.current.value = localDate;
+        if (timeValue === undefined && time.current) time.current.value = localTime;
+        onDateChange?.(localDate);
+        onTimeChange?.(localTime);
     }
 
     return (
         <div
             className={`date-time-now-input ${className}`}
             role="group"
-            aria-label={label || undefined}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             <input
+                ref={date}
                 type="date"
                 aria-label={dateLabel}
                 value={dateValue}
@@ -124,6 +135,7 @@ export default function DateTimeNowInput({
                 disabled={disabled}
             />
             <input
+                ref={time}
                 type="time"
                 aria-label={timeLabel}
                 value={timeValue}

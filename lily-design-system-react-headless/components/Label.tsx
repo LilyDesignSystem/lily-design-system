@@ -53,6 +53,7 @@ import React from "react";
 export interface LabelProps {
     className?: string;
     for?: string;
+    htmlFor?: string;
     children: React.ReactNode;
     [key: string]: unknown;
 }
@@ -60,13 +61,14 @@ export interface LabelProps {
 export default function Label({
     className = "",
     for: forProp = undefined,
+    htmlFor,
     children,
     ...restProps
 }: LabelProps) {
     return (
         <label
             className={`label ${className}`}
-            htmlFor={forProp}
+            htmlFor={htmlFor?.trim() ? htmlFor : forProp?.trim() ? forProp : undefined}
             {...restProps}
         >
             {children}

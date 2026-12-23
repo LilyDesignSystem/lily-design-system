@@ -1,55 +1,11 @@
-// Cascader component
-//
-// A multi-level dropdown for selecting a value from a hierarchy. The
-// component is a `role="combobox"` container with a trigger button and a
-// panel that holds nested option lists supplied by the consumer.
-//
-// Props:
-//   className    — string, optional. CSS class name.
-//   label        — string, REQUIRED. aria-label for the combobox.
-//   expanded     — boolean, default false. Whether the panel is open.
-//   disabled     — boolean, default false. Disables the trigger button.
-//   placeholder  — string, optional. Placeholder shown on the trigger when no value.
-//   value        — string, optional. Display value on the trigger.
-//   onClick      — (event: React.MouseEvent) => void, optional. Trigger click handler.
-//   children     — ReactNode, required. Panel content (typically nested option lists).
-//   ...restProps — additional HTML attributes spread onto the root <div>.
-//
-// Syntax:
-//   <Cascader label="Region" expanded={open} value={selected} onClick={toggle}>
-//     <ul>…</ul>
-//   </Cascader>
-//
-// Examples:
-//
-//   <Cascader label="Region" placeholder="Select…" expanded={false}>
-//     <ul role="tree">…</ul>
-//   </Cascader>
-//
-// Keyboard:
-//   - Tab: focus the trigger
-//   - Enter / Space on trigger: opens the panel (consumer toggles `expanded`)
-//
-// Accessibility:
-//   - role="combobox", aria-haspopup="tree", aria-expanded, aria-label
-//
-// Internationalization:
-//   - label, placeholder, value are all consumer-supplied
-//
-// Claude rules:
-//   - Headless: no CSS, no styles
-//   - label is non-optional in the interface
-//
-// References:
-//   - Ant Design Cascader: https://ant.design/components/cascader
-
 import React from "react";
+import { compositeAria } from "./composite-aria";
 import { attachTreePopup, type TreeSelection } from "./widget-keys";
 import { usePopoverState } from "./Popover";
 
 export interface CascaderProps {
     className?: string;
-    /** aria-label for the combobox (required) */
+    /** Name the trigger here or associate a visible label with inputId or labelledBy. */
     label?: string;
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     inputId?: string;
@@ -89,19 +45,22 @@ export default function Cascader({
     children,
     ...restProps
 }: CascaderProps) {
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
+    const panelId = React.useId();
     const panelRef = React.useRef<HTMLDivElement>(null);
-    usePopoverState(panelRef, expanded);
+    const open = expanded && !disabled;
+    usePopoverState(panelRef, open);
     const rootRef = React.useRef<HTMLDivElement>(null);
     const latest = React.useRef({ onExpandedChange, onSelect });
     latest.current = { onExpandedChange, onSelect };
-    React.useEffect(
+    React.useLayoutEffect(
         () =>
             attachTreePopup(rootRef.current!, {
                 exclusive: true,
                 onOpen: (open) => latest.current.onExpandedChange?.(open),
                 onSelect: (selection) => latest.current.onSelect?.(selection),
             }),
-        [],
+        [open],
     );
 
     return (
@@ -109,24 +68,32 @@ export default function Cascader({
             ref={rootRef}
             className={`cascader ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             <button
                 className="cascader-trigger"
                 type="button"
                 role="combobox"
                 aria-haspopup="tree"
-                aria-expanded={expanded}
+                aria-controls={panelId}
+                aria-expanded={open}
                 id={inputId}
-                aria-labelledby={labelledBy}
-                aria-label={label || undefined}
+                {...aria.control}
                 disabled={disabled}
-                onClick={onClick}
+                // The tree listens directly on the button. Let the caller veto the click first.
+                onClickCapture={
+                    onClick &&
+                    ((event) => {
+                        if (!event.currentTarget.matches(":disabled")) onClick(event);
+                    })
+                }
             >
                 {value || placeholder}
             </button>
             <div
                 className="cascader-panel"
                 ref={panelRef}
+                id={panelId}
                 popover="manual"
             >
                 {children}

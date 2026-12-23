@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, input, output, signal, OnInit } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    effect,
+    input,
+    output,
+    signal,
+    OnInit,
+} from "@angular/core";
+import { slidePosition } from "./slide-keys";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -44,45 +53,22 @@ export class SliderButton implements OnInit {
 
     protected readonly position = signal(0);
 
-    private moveTo(next: number): void {
-        if (next >= 100) {
-            this.position.set(0);
-            this.confirm.emit();
-        } else {
-            this.position.set(Math.max(0, next));
-        }
+    constructor() {
+        effect(() => {
+            if (this.disabled()) this.position.set(0);
+        });
     }
 
     protected onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (this.disabled()) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-                this.moveTo(this.position() + this.step());
-                break;
-            case "ArrowLeft":
-                this.moveTo(this.position() - this.step());
-                break;
-            case "Home":
-                this.moveTo(0);
-                break;
-            case "End":
-            case "Enter":
-            case " ":
-                this.moveTo(100);
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        const next = slidePosition(
+            event,
+            event.currentTarget as HTMLButtonElement,
+            this.position(),
+            this.step(),
+        );
+        if (next === undefined) return;
+        this.position.set(next === 100 ? 0 : next);
+        if (next === 100) this.confirm.emit();
     }
 
     ngOnInit(): void {

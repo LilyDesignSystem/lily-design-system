@@ -2,6 +2,8 @@
 
 An inline-editable text component that toggles between a read-only display and an input field for editing. The root is a `<div class="editable">`; in display mode it holds a native `<button type="button">` showing the value, in edit mode an `<input type="text">`. Enter confirms the edit and Escape cancels it; focus moves to the input on edit and back to the button on confirm or cancel.
 
+Press Enter to save the draft or Escape to discard it. Both actions return focus to the display button. While composing text with an input method, these keys remain available to the input method. Disabling the component also disables an open editor.
+
 ## Props
 
 - `class` — string, optional. CSS class name.
@@ -16,7 +18,7 @@ An inline-editable text component that toggles between a read-only display and a
 ```tsx
 <Editable
   label="Name"
-  value={value}
+  value={value()}
   onValueChange={setValue}
 />
 ```
@@ -24,9 +26,9 @@ An inline-editable text component that toggles between a read-only display and a
 ```tsx
 <Editable
   label="Title"
-  value={value}
+  value={value()}
   onValueChange={setValue}
-  editing={editing}
+  editing={editing()}
   onEditingChange={setEditing}
 />
 ```

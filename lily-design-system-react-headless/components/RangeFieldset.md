@@ -4,6 +4,8 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 
 **Status:** experimental — new, implemented and unit-tested in every headless library; not yet exercised in a composed flow.
 
+Pass `form` to associate both slider inputs with an external form. Reset restores the initial pair. If a later update moves the lower value above the upper value, the lower thumb stops at the upper one.
+
 ## Implementation Notes
 
 - Renders `<fieldset class="range-fieldset">` with `<legend class="range-fieldset-legend">`, then `<input type="range" class="range-fieldset-minimum">` and `<input type="range" class="range-fieldset-maximum">`

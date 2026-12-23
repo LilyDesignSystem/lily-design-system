@@ -102,3 +102,33 @@ describe("NestNav", () => {
         expect(document.activeElement).toBe(document.body);
     });
 });
+
+test("a reused row can change its level id and later lose the level without leaving a dangling reference", async () => {
+    function menu(id?: string) {
+        return (
+            <NestNav label="Departments">
+                <NestList>
+                    <NestListItem value="books">
+                        <NestButton>Books</NestButton>
+                        {id && (
+                            <NestList id={id}>
+                                <NestListItem>
+                                    <a href="#new">New arrivals</a>
+                                </NestListItem>
+                            </NestList>
+                        )}
+                    </NestListItem>
+                </NestList>
+            </NestNav>
+        );
+    }
+    const { rerender } = render(menu("books"));
+    const opener = button("Books");
+    expect(opener.getAttribute("aria-controls")).toBe("books");
+    rerender(menu("library"));
+    await Promise.resolve();
+    expect(opener.getAttribute("aria-controls")).toBe("library");
+    rerender(menu());
+    await Promise.resolve();
+    expect(opener.hasAttribute("aria-controls")).toBe(false);
+});

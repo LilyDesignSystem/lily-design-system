@@ -6,6 +6,8 @@ A headless wrapper for a collapsible record of one tool invocation by an AI agen
 
 See [components/tool-call/index.md](../../components/tool-call/index.md) for the full component documentation: ARIA, behaviour, props and guidance.
 
+Set `aria-disabled="true"` to keep the disclosure focusable while preventing clicks, Enter and Space from changing its state. Changing `open` updates the disclosure without calling `onChange`. The `onToggle` handler receives the native disclosure event independently.
+
 ## Usage
 
 ```tsx

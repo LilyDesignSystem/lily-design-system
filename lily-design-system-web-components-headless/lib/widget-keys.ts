@@ -51,101 +51,145 @@
 // bin/sync-shared-modules strips the types for Nunjucks and Blazor and inlines the result in the HTML snippets. Edit it
 // here. The contracts in pattern-contracts.json hold every port to it.
 
-const FOCUSABLE = 'button,a[href],input,select,textarea,[role="button"],[tabindex]';
-
-/** A toolbar's popup: its own keys are its own. Without the Popover API the attribute is gone, so the role says it. */
-const OVERLAY = "[popover],[hidden],[role='menu']";
-
-const enabled = (el: Element): boolean =>
-    !(el as HTMLButtonElement).disabled && el.getAttribute("aria-disabled") !== "true";
+const groups = {
+    tabs: { items: '[role="tab"]', boundary: '[role="tablist"]', entry: '[aria-selected="true"]' },
+    radio: {
+        items: '[role="radio"]',
+        boundary: '[role="radiogroup"]',
+        entry: '[aria-checked="true"]',
+    },
+    toolbar: {
+        items: 'button,a[href],input,select,textarea,[role="button"],[tabindex]',
+        boundary: '[popover],[role="menu"],[role="toolbar"],[role="tablist"],[role="radiogroup"]',
+        entry: '[tabindex="0"]',
+    },
+};
 
 const isRtl = (el: Element): boolean =>
     el.ownerDocument.defaultView?.getComputedStyle(el).direction === "rtl";
+
+// Only a boundary inside this widget excludes an item. A whole toolbar can
+// itself be in a popover, or in a panel that is hidden until it opens.
+function inside(root: HTMLElement, item: Element, selector: string): boolean {
+    const ancestor = item.closest(selector);
+    return !!ancestor && ancestor !== root && root.contains(ancestor);
+}
+
+// aria-hidden leaves descendants in the DOM. Keep keyboard navigation
+// out of those subtrees just as for hidden and inert content.
+const HIDDEN_SUBTREE = '[hidden],[inert],[aria-hidden="true"]';
+
+function available(root: HTMLElement, item: HTMLElement): boolean {
+    return (
+        !item.matches(':disabled,[aria-disabled="true"],input[type="hidden"]') &&
+        !inside(root, item, HIDDEN_SUBTREE)
+    );
+}
+
+function ownItems(root: HTMLElement, kind: keyof typeof groups): HTMLElement[] {
+    const { items, boundary } = groups[kind];
+    return [...root.querySelectorAll<HTMLElement>(items)].filter(
+        (item) => !inside(root, item, boundary),
+    );
+}
+
+function tabStop(items: HTMLElement[], stop: HTMLElement | undefined): void {
+    for (const item of items) {
+        const index = item === stop ? "0" : "-1";
+        if (item.getAttribute("tabindex") !== index) item.setAttribute("tabindex", index);
+    }
+}
+
+/** Restore one entry point after a render, without changing the selection. */
+export function syncTabStops(root: HTMLElement, kind: keyof typeof groups): void {
+    const items = ownItems(root, kind);
+    const candidates = items.filter((item) => available(root, item));
+    const selected = candidates.find((item) => item.matches(groups[kind].entry));
+    tabStop(items, selected ?? candidates[0]);
+}
 
 export interface ToolbarOptions {
     /** A selector for the button Escape clicks, such as a clear-selection button. */
     dismiss?: string;
 }
 
-/** The toolbar's own controls: not what sits in its popover. */
-function toolbarItems(root: HTMLElement): HTMLElement[] {
-    return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-        (el) => enabled(el) && !el.closest(OVERLAY),
-    );
+// Some hosts forward a key to the group itself. Resolve its focused child
+// within this document or shadow root, leaving other widgets alone.
+function keyTarget(root: HTMLElement, event: KeyboardEvent): HTMLElement {
+    if (event.target !== root) return event.target as HTMLElement;
+    const active = ((root.getRootNode?.() ?? root.ownerDocument) as Document | ShadowRoot)
+        .activeElement;
+    return active && root.contains(active) ? (active as HTMLElement) : root;
+}
+
+/** Manual tabs and toolbars share direction, orientation and wrapping. */
+function moveFocus(
+    root: HTMLElement,
+    event: KeyboardEvent,
+    kind: "tabs" | "toolbar",
+    dismiss?: string,
+): void {
+    if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+    )
+        return;
+    const target = keyTarget(root, event);
+    if (inside(root, target, groups[kind].boundary)) return;
+    if (event.key === "Escape" && dismiss) {
+        const button = ownItems(root, kind).find(
+            (item) => item.matches(dismiss) && available(root, item),
+        );
+        if (button) {
+            event.preventDefault();
+            button.click();
+        }
+        return;
+    }
+    // Editable controls keep their arrows, Home and End.
+    if (target.matches("input,select,textarea") || target.isContentEditable) return;
+    if (event.key !== "Home" && event.key !== "End" && !event.key.startsWith("Arrow")) return;
+    const items = ownItems(root, kind).filter((item) => available(root, item));
+    const index = items.indexOf(target);
+    if (index < 0) return;
+    const vertical = root.getAttribute("aria-orientation") === "vertical";
+    const rtl = !vertical && isRtl(root);
+    const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+    let to: HTMLElement | undefined;
+    if (event.key === next) to = items[(index + 1) % items.length];
+    else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
+    else if (event.key === "Home") to = items[0];
+    else if (event.key === "End") to = items[items.length - 1];
+    if (!to) return;
+    event.preventDefault();
+    to.focus();
 }
 
 export function attachTabs(root: HTMLElement): () => void {
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        const target = event.target as HTMLElement;
-        if (target.getAttribute("role") !== "tab") return;
-        const items = [...root.querySelectorAll<HTMLElement>('[role="tab"]')].filter(enabled);
-        if (items.length === 0) return;
-        const vertical = root.getAttribute("aria-orientation") === "vertical";
-        const rtl = isRtl(root);
-        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
-        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
-        const index = items.indexOf(target);
-        let to: HTMLElement | undefined;
-        if (event.key === next) to = items[(index + 1) % items.length];
-        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
-        else if (event.key === "Home") to = items[0];
-        else if (event.key === "End") to = items[items.length - 1];
-        if (!to) return;
-        event.preventDefault();
-        to.focus();
+        moveFocus(root, event, "tabs");
     }
     root.addEventListener("keydown", onKeydown);
     return () => root.removeEventListener("keydown", onKeydown);
 }
 
 export function attachToolbar(root: HTMLElement, options: ToolbarOptions = {}): () => void {
-    const tabStop = (item: HTMLElement): void => {
-        for (const el of toolbarItems(root)) el.tabIndex = el === item ? 0 : -1;
-    };
-
     function onKeydown(event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        const target = event.target as HTMLElement;
-        if (target.closest(OVERLAY)) return;
-        if (event.key === "Escape") {
-            const button = options.dismiss
-                ? root.querySelector<HTMLElement>(options.dismiss)
-                : null;
-            if (button) {
-                event.preventDefault();
-                button.click();
-            }
-            return;
-        }
-        // An editable control keeps its arrows, Home and End.
-        if (target.matches("input,select,textarea")) return;
-        const items = toolbarItems(root);
-        if (items.length === 0) return;
-        const vertical = root.getAttribute("aria-orientation") === "vertical";
-        const rtl = isRtl(root);
-        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
-        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
-        const index = items.indexOf(root.ownerDocument.activeElement as HTMLElement);
-        let to: HTMLElement | undefined;
-        if (event.key === next) to = items[(index + 1) % items.length];
-        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
-        else if (event.key === "Home") to = items[0];
-        else if (event.key === "End") to = items[items.length - 1];
-        if (!to) return;
-        event.preventDefault();
-        to.focus();
+        moveFocus(root, event, "toolbar", options.dismiss);
     }
     function onFocusin(event: FocusEvent): void {
         const target = event.target as HTMLElement;
-        if (toolbarItems(root).includes(target)) tabStop(target);
+        const controls = ownItems(root, "toolbar");
+        if (controls.includes(target) && available(root, target)) tabStop(controls, target);
     }
 
     root.addEventListener("keydown", onKeydown);
     root.addEventListener("focusin", onFocusin);
-    const first = toolbarItems(root)[0];
-    if (first) tabStop(first);
+    syncTabStops(root, "toolbar");
     return () => {
         root.removeEventListener("keydown", onKeydown);
         root.removeEventListener("focusin", onFocusin);
@@ -153,21 +197,19 @@ export function attachToolbar(root: HTMLElement, options: ToolbarOptions = {}): 
 }
 
 export function attachRadioGroup(root: HTMLElement): () => void {
-    const radios = (): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('[role="radio"]')];
-    const mark = (checked: HTMLElement | undefined): void => {
-        const stop = checked ?? radios().find(enabled);
-        for (const el of radios()) {
-            if (checked) el.setAttribute("aria-checked", String(el === checked));
-            el.tabIndex = el === stop ? 0 : -1;
-        }
-    };
-    const current = (): HTMLElement | undefined =>
-        radios().find((el) => el.getAttribute("aria-checked") === "true");
+    const radios = () => ownItems(root, "radio");
 
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = radios().filter(enabled);
-        const active = root.ownerDocument.activeElement as HTMLElement;
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        const items = radios().filter((item) => available(root, item));
+        const active = keyTarget(root, event);
         const index = items.indexOf(active);
         if (index < 0) return;
         const rtl = isRtl(root);
@@ -186,12 +228,16 @@ export function attachRadioGroup(root: HTMLElement): () => void {
     }
     function onClick(event: Event): void {
         const radio = (event.target as Element).closest<HTMLElement>('[role="radio"]');
-        if (radio && enabled(radio)) mark(radio);
+        if (!radio || !available(root, radio)) return;
+        const items = radios();
+        if (!items.includes(radio)) return;
+        for (const item of items) item.setAttribute("aria-checked", String(item === radio));
+        tabStop(items, radio);
     }
 
     root.addEventListener("keydown", onKeydown);
     root.addEventListener("click", onClick);
-    mark(current());
+    syncTabStops(root, "radio");
     return () => {
         root.removeEventListener("keydown", onKeydown);
         root.removeEventListener("click", onClick);
@@ -222,23 +268,41 @@ export interface SplitterOptions {
  * Roadmaps audit, 2026-12-16: 280 units of 1px was written as 280%).
  */
 export function splitterPosition(value: number, unitSize?: number): string {
-    return unitSize && unitSize > 0 ? `${value * unitSize}px` : `${value}%`;
+    return unitSize && unitSize > 0 && Number.isFinite(unitSize)
+        ? `${value * unitSize}px`
+        : `${value}%`;
 }
 
+/** Keep the rendered ARIA value and the position used for movement in the same range. */
+export function splitterValue(value: number, min = 0, max = 100): number {
+    return Math.min(max, Math.max(min, Number.isFinite(value) ? value : 50));
+}
+
+// A custom Splitter and its containing SplitView can mount in either order.
+// The component that knows the step and units owns the input handlers.
+const splitters = new WeakMap<HTMLElement, { detach: () => void; refresh: () => void }>();
+
 export function attachSplitter(separator: HTMLElement, options: SplitterOptions = {}): () => void {
+    const step = options.step ?? 1;
+    if (!Number.isFinite(step) || step <= 0) {
+        throw new RangeError("Splitter step must be a positive finite number.");
+    }
+    splitters.get(separator)?.detach();
     const number = (name: string, fallback: number): number => {
         const read = Number(separator.getAttribute(name));
         return separator.hasAttribute(name) && Number.isFinite(read) ? read : fallback;
     };
-    const step = options.step ?? 1;
     let restore: number | null = null;
+
+    const disabled = () => separator.getAttribute("aria-disabled") === "true";
+
+    function bounded(value: number): number {
+        return splitterValue(value, number("aria-valuemin", 0), number("aria-valuemax", 100));
+    }
 
     /** Moves the separator; true when the value changed. */
     function set(value: number): boolean {
-        const next = Math.min(
-            number("aria-valuemax", 100),
-            Math.max(number("aria-valuemin", 0), value),
-        );
+        const next = bounded(value);
         if (next === number("aria-valuenow", 50)) return false;
         separator.setAttribute("aria-valuenow", String(next));
         separator.style.setProperty(
@@ -266,7 +330,7 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
     let dragging: { id: number; moved: boolean; value: number; x: number; y: number } | null = null;
     function position(event: PointerEvent): number | null {
         const unit = options.unitSize;
-        if (unit && unit > 0 && dragging) {
+        if (unit && unit > 0 && Number.isFinite(unit) && dragging) {
             const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
             const moved = vertical
                 ? (event.clientX - dragging.x) * (isRtl(separator) ? -1 : 1)
@@ -287,8 +351,14 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
     }
     function onPointermove(event: PointerEvent): void {
         if (!dragging || event.pointerId !== dragging.id) return;
+        if (disabled()) {
+            endDrag(event);
+            return;
+        }
+        const drag = dragging;
         const value = position(event);
-        if (value !== null && set(value)) dragging.moved = true;
+        // The change callback can synchronously remove the separator.
+        if (value !== null && Number.isFinite(value) && set(value)) drag.moved = true;
     }
     function endDrag(event: PointerEvent): void {
         if (!dragging || event.pointerId !== dragging.id) return;
@@ -303,9 +373,11 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         if (moved) commit();
     }
     function onPointerdown(event: PointerEvent): void {
-        if (dragging || event.button !== 0) return;
+        if (event.defaultPrevented || dragging || event.button !== 0 || disabled()) return;
         event.preventDefault();
         separator.focus();
+        // A focus handler can unmount or replace the separator synchronously.
+        if (splitters.get(separator)?.detach !== detach || dragging || disabled()) return;
         // Capture first: when the pointer has already gone, setPointerCapture throws, and a drag marked active before
         // it would stay stuck with no end listeners. Abandon that drag; the next pointerdown starts afresh (Roadmaps
         // tracker, Splitter in 0.19.0).
@@ -328,6 +400,14 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
     }
 
     function onKeydown(event: KeyboardEvent): void {
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.target !== separator ||
+            disabled()
+        )
+            return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
         const rtl = vertical && isRtl(separator);
@@ -342,6 +422,11 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         else if (event.key === "Home") moved = set(min);
         else if (event.key === "End") moved = set(number("aria-valuemax", 100));
         else if (event.key === "Enter") {
+            // Arrow keys repeat continuously. Enter toggles just once per press.
+            if (event.repeat) {
+                event.preventDefault();
+                return;
+            }
             if (now > min) {
                 restore = now;
                 moved = set(min);
@@ -351,34 +436,99 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         if (moved) commit();
     }
 
-    // Through the CSSOM, never a style attribute, so a strict style-src policy allows it; set at once, not on the first move.
-    separator.style.setProperty(
-        "--splitter-position",
-        splitterPosition(number("aria-valuenow", 50), options.unitSize),
-    );
-    separator.addEventListener("keydown", onKeydown);
-    separator.addEventListener("pointerdown", onPointerdown);
-    return () => {
+    function refresh(): void {
+        const value = bounded(number("aria-valuenow", 50));
+        if (separator.getAttribute("aria-valuenow") !== String(value)) {
+            separator.setAttribute("aria-valuenow", String(value));
+        }
+        const position = splitterPosition(value, options.unitSize);
+        if (separator.style.getPropertyValue("--splitter-position") !== position) {
+            separator.style.setProperty("--splitter-position", position);
+        }
+    }
+
+    function detach(): void {
+        if (splitters.get(separator)?.detach !== detach) return;
+        splitters.delete(separator);
         separator.removeEventListener("keydown", onKeydown);
         separator.removeEventListener("pointerdown", onPointerdown);
         separator.removeEventListener("pointermove", onPointermove);
         separator.removeEventListener("pointerup", endDrag);
         separator.removeEventListener("pointercancel", endDrag);
         separator.removeEventListener("lostpointercapture", endDrag);
+        if (dragging && separator.hasPointerCapture?.(dragging.id)) {
+            separator.releasePointerCapture(dragging.id);
+        }
         dragging = null;
-    };
+    }
+
+    refresh();
+    splitters.set(separator, { detach, refresh });
+    separator.addEventListener("keydown", onKeydown);
+    separator.addEventListener("pointerdown", onPointerdown);
+    return detach;
 }
 
-export function attachSplitView(root: HTMLElement, options: SplitterOptions = {}): () => void {
-    const separator = root.querySelector<HTMLElement>('[role="separator"]');
-    if (!separator) return () => {};
-    return attachSplitter(separator, {
-        ...options,
-        onChange(value) {
-            root.setAttribute("data-split-percent", String(value));
-            options.onChange?.(value);
-        },
-    });
+/** The divider slot can wrap its separator. Neither panel belongs to the search. */
+function splitViewDivider(root: HTMLElement): HTMLElement | null {
+    for (const slot of Array.from(root.children)) {
+        if (slot.matches(".split-view-primary,.split-view-secondary")) continue;
+        if (slot.matches('[role="separator"]')) return slot as HTMLElement;
+        const nested = slot.querySelector<HTMLElement>('[role="separator"]');
+        if (nested) return nested;
+    }
+    return null;
+}
+
+/** Call refresh after rendering a new divider or changing its value from outside. */
+export function attachSplitView(root: HTMLElement, options: SplitterOptions = {}) {
+    let separator: HTMLElement | null = null;
+    let detach: (() => void) | undefined;
+
+    function changed(event: Event): void {
+        if (event.target !== separator) return;
+        const { value } = (event as CustomEvent<{ value: number }>).detail;
+        root.setAttribute("data-split-percent", String(value));
+        options.onChange?.(value);
+    }
+    function committed(event: Event): void {
+        if (event.target === separator) {
+            options.onCommit?.((event as CustomEvent<{ value: number }>).detail.value);
+        }
+    }
+    function cleanup(): void {
+        separator?.removeEventListener("splitter-change", changed);
+        separator?.removeEventListener("splitter-commit", committed);
+        detach?.();
+        detach = undefined;
+        separator = null;
+    }
+    function refresh(): void {
+        const next = splitViewDivider(root);
+        if (next !== separator) {
+            cleanup();
+            separator = next;
+            if (!separator) return;
+            separator.addEventListener("splitter-change", changed);
+            if (options.onCommit) separator.addEventListener("splitter-commit", committed);
+        }
+        if (!separator) return;
+        const binding = splitters.get(separator);
+        if (binding) binding.refresh();
+        else {
+            detach = attachSplitter(separator, {
+                step: options.step,
+                unitSize: options.unitSize,
+            });
+        }
+        const value = separator.getAttribute("aria-valuenow");
+        if (value !== null && root.getAttribute("data-split-percent") !== value) {
+            root.setAttribute("data-split-percent", value);
+        }
+    }
+
+    refresh();
+    return Object.assign(cleanup, { refresh });
 }
 
 /** Show or hide a panel by the Popover API, or `hidden` where it is gone. */
@@ -438,15 +588,27 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
     if (!panel.id) panel.id = `${hook}-panel-${++treePopupCount}`;
     trigger.setAttribute("aria-controls", panel.id);
 
-    const items = (): HTMLElement[] => [...panel.querySelectorAll<HTMLElement>(TREE_ITEM)];
-    const parentOf = (item: HTMLElement): HTMLElement | null =>
-        item.parentElement?.closest<HTMLElement>(TREE_ITEM) ?? null;
+    const treeRoot = (): HTMLElement => panel.querySelector<HTMLElement>('[role="tree"]') ?? panel;
+    const items = (): HTMLElement[] => {
+        const tree = treeRoot();
+        return [...tree.querySelectorAll<HTMLElement>(TREE_ITEM)].filter(
+            (item) => !inside(tree, item, '[role="tree"]'),
+        );
+    };
+    const parentOf = (item: HTMLElement): HTMLElement | null => {
+        const parent = item.parentElement?.closest<HTMLElement>(TREE_ITEM);
+        return parent && panel.contains(parent) ? parent : null;
+    };
     const visible = (): HTMLElement[] =>
-        items().filter((item) => {
-            for (let p = parentOf(item); p; p = parentOf(p))
-                if (p.getAttribute("aria-expanded") === "false") return false;
-            return true;
-        });
+        items().filter(
+            (item) =>
+                available(panel, item) &&
+                !inside(
+                    panel,
+                    item.parentElement!,
+                    '[role="treeitem"][aria-expanded="false"],[aria-disabled="true"]',
+                ),
+        );
     const ownText = (item: HTMLElement): string =>
         [...item.childNodes]
             .filter((n) => !(n instanceof Element && n.getAttribute("role") === "group"))
@@ -474,7 +636,7 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
     }
     function focusItem(item: HTMLElement | undefined): void {
         if (!item) return;
-        for (const el of items()) el.tabIndex = el === item ? 0 : -1;
+        tabStop(items(), item);
         item.focus();
     }
     function setOpen(open: boolean): void {
@@ -482,13 +644,20 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
         showPanel(panel as HTMLElement, open);
         options.onOpen?.(open);
     }
-    function open(): void {
+    function prepareTree(): void {
         for (const item of items())
             for (const group of item.querySelectorAll<HTMLElement>(':scope > [role="group"]'))
-                group.hidden = item.getAttribute("aria-expanded") === "false";
+                if (item.hasAttribute("aria-expanded"))
+                    group.hidden = item.getAttribute("aria-expanded") === "false";
         const tree = panel?.querySelector('[role="tree"]');
-        if (tree && multiple()) tree.setAttribute("aria-multiselectable", "true");
-        setOpen(true);
+        if (tree) {
+            if (multiple()) tree.setAttribute("aria-multiselectable", "true");
+            else tree.removeAttribute("aria-multiselectable");
+        }
+    }
+    function open(): void {
+        prepareTree();
+        if (!isOpen()) setOpen(true);
         const shown = visible();
         focusItem(shown.find((el) => el.getAttribute("aria-selected") === "true") ?? shown[0]);
     }
@@ -519,32 +688,39 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
         else choose(item);
     }
 
-    function onTriggerClick(): void {
-        if ((trigger as HTMLButtonElement).disabled) return;
+    function onTriggerClick(event: Event): void {
+        if (event.defaultPrevented || !available(root, trigger!)) return;
         if (isOpen()) setOpen(false);
         else open();
     }
     function onTriggerKeydown(event: KeyboardEvent): void {
         // Alt+ArrowDown opens too; Ctrl and Meta are the browser's (tasks.md P69-T2).
-        if (event.ctrlKey || event.metaKey) return;
-        if (event.key === "ArrowDown" && !isOpen() && !(trigger as HTMLButtonElement).disabled) {
+        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowDown" && available(root, trigger!)) {
             event.preventDefault();
             open();
         }
     }
     function onRootKeydown(event: KeyboardEvent): void {
-        if (event.key === "Escape" && isOpen() && !event.defaultPrevented) {
+        if (event.key === "Escape" && !event.isComposing && isOpen() && !event.defaultPrevented) {
             event.preventDefault();
-            setOpen(false);
-            (trigger as HTMLElement).focus();
+            close();
         }
     }
     function onPanelKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        const item = (event.target as Element).closest<HTMLElement>(TREE_ITEM);
-        if (!item) return;
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        const item = event.target as HTMLElement;
+        if (!isOpen() || !available(root, trigger!) || !item.matches(TREE_ITEM)) return;
         const shown = visible();
         const index = shown.indexOf(item);
+        if (index < 0) return;
         const rtl = isRtl(item);
         const go = (to: HTMLElement | null | undefined): void => {
             if (!to) return;
@@ -574,7 +750,8 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
                     if (expanded === "false") {
                         event.preventDefault();
                         setExpanded(item, true);
-                    } else if (expanded === "true") go(item.querySelector<HTMLElement>(TREE_ITEM));
+                    } else if (expanded === "true")
+                        go(shown.find((child) => parentOf(child) === item));
                 } else if (expanded === "true") {
                     event.preventDefault();
                     setExpanded(item, false);
@@ -584,14 +761,24 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
         go(typeahead(shown, index, event, ownText));
     }
     function onPanelClick(event: Event): void {
-        const item = (event.target as Element).closest<HTMLElement>(TREE_ITEM);
-        if (item) activate(item);
+        if (event.defaultPrevented || !isOpen() || !available(root, trigger!)) return;
+        const target = event.target as Element;
+        const item = target.closest<HTMLElement>(TREE_ITEM);
+        if (
+            !item ||
+            inside(item, target, "button,a[href],input,select,textarea,[contenteditable]") ||
+            !visible().includes(item)
+        )
+            return;
+        focusItem(item);
+        activate(item);
     }
     function onFocusout(event: FocusEvent): void {
         if (isOpen() && event.relatedTarget && !root.contains(event.relatedTarget as Node))
             setOpen(false);
     }
 
+    if (isOpen()) prepareTree();
     trigger.addEventListener("click", onTriggerClick);
     trigger.addEventListener("keydown", onTriggerKeydown);
     panel.addEventListener("keydown", onPanelKeydown);
@@ -618,26 +805,102 @@ export interface MentionsOptions {
 
 export function attachMentions(root: HTMLElement, options: MentionsOptions = {}): () => void {
     const input = root.querySelector<HTMLInputElement>('input,textarea,[role="combobox"]');
-    const panel =
-        input && root.ownerDocument.getElementById(input.getAttribute("aria-controls") ?? "");
-    if (!input || !panel) return () => {};
+    const id = input?.getAttribute("aria-controls");
+    if (!input || !id) return () => {};
+    // Look in the input's own tree, including a shadow root or detached component.
+    const scope = (root.getRootNode?.() ?? root.ownerDocument) as
+        Document | DocumentFragment | Element;
+    const byId = (key: string) =>
+        "getElementById" in scope
+            ? scope.getElementById(key)
+            : [...scope.querySelectorAll<HTMLElement>("[id]")].find((el) => el.id === key);
+    const panel = byId(id);
+    if (!panel) return () => {};
     const trigger = (): string => root.dataset["triggerChar"] || "@";
     const isOpen = (): boolean => input.getAttribute("aria-expanded") === "true";
+    const canEdit = (): boolean => !input.readOnly && available(root, input);
+    const optionSelector = '[role="option"]';
     const shown = (): HTMLElement[] =>
-        [...panel.querySelectorAll<HTMLElement>('[role="option"]')].filter(
-            (o) => !o.hidden && o.getAttribute("aria-disabled") !== "true",
-        );
+        [...panel.querySelectorAll<HTMLElement>(optionSelector)].filter((o) => available(panel, o));
+    let nextId = 0;
+    let active: HTMLElement | null = null;
+    let activeValue: string;
+    let observer: MutationObserver | undefined;
+    const suggestion = (option: HTMLElement) =>
+        option.dataset["value"] ?? (option.textContent ?? "").trim();
+
+    // Search results can reuse a DOM node. Check again on a key event
+    // because it can arrive before the observer sees the replacement.
+    function syncHighlight(): void {
+        if (
+            active &&
+            (!isOpen() ||
+                !canEdit() ||
+                !panel!.contains(active) ||
+                !active.matches(optionSelector) ||
+                !available(panel!, active) ||
+                active.id !== input!.getAttribute("aria-activedescendant") ||
+                suggestion(active) !== activeValue)
+        )
+            highlight(null);
+    }
 
     function highlight(option: HTMLElement | null): void {
-        [...panel!.querySelectorAll<HTMLElement>('[role="option"]')].forEach((el, index) => {
-            if (el === option && !el.id) el.id = `${panel!.id}-option-${index}`;
-            el.setAttribute("aria-selected", String(el === option));
-            el.toggleAttribute("data-active", el === option);
-        });
-        if (option) {
-            input!.setAttribute("aria-activedescendant", option.id);
-            option.scrollIntoView?.({ block: "nearest" });
-        } else input!.removeAttribute("aria-activedescendant");
+        observer?.disconnect();
+        if (active) {
+            if (active.matches(optionSelector)) active.setAttribute("aria-selected", "false");
+            else active.removeAttribute("aria-selected");
+            active.removeAttribute("data-active");
+        }
+        active = option;
+        if (!option) {
+            input!.removeAttribute("aria-activedescendant");
+            return;
+        }
+        activeValue = suggestion(option);
+        // Filtering can move an option to a different position. Its id stays with it.
+        if (!option.id) {
+            let candidate: string;
+            do candidate = `${panel!.id}-option-${++nextId}`;
+            while (byId(candidate));
+            option.id = candidate;
+        }
+        option.setAttribute("aria-selected", "true");
+        option.toggleAttribute("data-active", true);
+        input!.setAttribute("aria-activedescendant", option.id);
+        option.scrollIntoView?.({ block: "nearest" });
+        // Watch only while an option is highlighted. An asynchronous result list
+        // may remove or disable it without another input or keyboard event.
+        if (typeof MutationObserver !== "undefined") {
+            observer ??= new MutationObserver(syncHighlight);
+            observer.observe(panel!, {
+                subtree: true,
+                childList: true,
+                characterData: true,
+                attributeFilter: [
+                    "role",
+                    "id",
+                    "hidden",
+                    "inert",
+                    "disabled",
+                    "aria-disabled",
+                    "aria-hidden",
+                    "data-value",
+                ],
+            });
+            observer.observe(input!, {
+                attributeFilter: [
+                    "disabled",
+                    "readonly",
+                    "aria-expanded",
+                    "aria-activedescendant",
+                    "aria-disabled",
+                    "hidden",
+                    "aria-hidden",
+                    "inert",
+                ],
+            });
+        }
     }
     function setOpen(open: boolean): void {
         if (!open) highlight(null);
@@ -658,7 +921,7 @@ export function attachMentions(root: HTMLElement, options: MentionsOptions = {})
     function write(option: HTMLElement): void {
         const found = mention();
         if (!found) return;
-        const value = option.dataset["value"] ?? (option.textContent ?? "").trim();
+        const value = suggestion(option);
         const end = found.at + trigger().length + found.query.length;
         const text = input!.value;
         const inserted = `${trigger()}${value} `;
@@ -678,25 +941,37 @@ export function attachMentions(root: HTMLElement, options: MentionsOptions = {})
     }
 
     function onInput(): void {
+        if (!canEdit()) return;
         const found = mention();
-        highlight(null);
+        if (found) highlight(null);
         setOpen(found !== null);
         if (found) options.onQuery?.(found.query);
     }
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !isOpen())
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            !isOpen() ||
+            !canEdit()
+        )
             return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+            return;
+        }
+        if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
+        syncHighlight();
         const options_ = shown();
-        const id = input!.getAttribute("aria-activedescendant");
-        const index = id ? options_.findIndex((o) => o.id === id) : -1;
+        const index = active ? options_.indexOf(active) : -1;
         const move = (option: HTMLElement): void => {
             event.preventDefault();
             highlight(option);
         };
-        if (event.key === "Escape") {
-            event.preventDefault();
-            setOpen(false);
-        } else if (options_.length === 0) return;
+        if (options_.length === 0) return;
         else if (event.key === "ArrowDown") move(options_[(index + 1) % options_.length]);
         else if (event.key === "ArrowUp")
             move(options_[index > 0 ? index - 1 : options_.length - 1]);
@@ -712,8 +987,9 @@ export function attachMentions(root: HTMLElement, options: MentionsOptions = {})
         event.preventDefault();
     }
     function onClick(event: Event): void {
-        const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
-        if (option && option.getAttribute("aria-disabled") !== "true") write(option);
+        if (event.defaultPrevented || !isOpen() || !canEdit()) return;
+        const option = (event.target as Element).closest<HTMLElement>(optionSelector);
+        if (option && panel!.contains(option) && available(panel!, option)) write(option);
     }
 
     input.addEventListener("input", onInput);
@@ -722,6 +998,7 @@ export function attachMentions(root: HTMLElement, options: MentionsOptions = {})
     panel.addEventListener("mousedown", onMousedown);
     panel.addEventListener("click", onClick);
     return () => {
+        highlight(null);
         input.removeEventListener("input", onInput);
         input.removeEventListener("keydown", onKeydown);
         input.removeEventListener("blur", onBlur);
@@ -779,8 +1056,17 @@ export function attachCropper(root: HTMLElement, options: CropperOptions = {}): 
         );
     }
     function onKeydown(event: KeyboardEvent): void {
-        // A control inside it keeps its keys.
-        if (event.target !== root || event.ctrlKey || event.metaKey) return;
+        // A child control and an input method both keep their own keys.
+        if (
+            event.target !== root ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.ctrlKey ||
+            event.metaKey ||
+            root.getAttribute("aria-disabled") === "true"
+        )
+            return;
         const by = event.shiftKey ? 10 : 1;
         const delta: Record<string, [number, number]> = {
             ArrowLeft: [-by, 0],
@@ -806,21 +1092,20 @@ export function attachCropper(root: HTMLElement, options: CropperOptions = {}): 
 
 const GRID_CELL = 'th,td,[role="gridcell"],[role="columnheader"],[role="rowheader"]';
 const GRID_ROW = 'tr,[role="row"]';
-const GRID_WIDGET = "a[href],button,input,select,textarea,[tabindex]";
+const GRID_BOUNDARY = 'table,[role="grid"],[role="treegrid"],[role="table"]';
+const GRID_WIDGET =
+    'a[href],button,input,select,textarea,[tabindex],[contenteditable="true"],[contenteditable=""]';
 
-/** Each row's cells, not a nested table's. */
+/** Include only this grid's rows and cells, even when a cell contains another table. */
 function gridRows(root: HTMLElement): HTMLElement[][] {
     return [...root.querySelectorAll<HTMLElement>(GRID_ROW)]
+        .filter((row) => !inside(root, row, GRID_BOUNDARY))
         .map((row) =>
             [...row.querySelectorAll<HTMLElement>(GRID_CELL)].filter(
-                (cell) => cell.closest(GRID_ROW) === row,
+                (cell) => cell.closest(GRID_ROW) === row && !inside(row, cell, GRID_BOUNDARY),
             ),
         )
-        .filter((cells) => cells.length > 0 && root.contains(cells[0]));
-}
-
-function gridCells(root: HTMLElement): HTMLElement[] {
-    return ([] as HTMLElement[]).concat(...gridRows(root));
+        .filter((cells) => cells.length > 0);
 }
 
 export interface GridOptions {
@@ -829,26 +1114,78 @@ export interface GridOptions {
 }
 
 export function attachGrid(root: HTMLElement, options: GridOptions = {}): () => void {
-    // A consumer that runs its own grid keys, as the kanban-board helpers do, says so, or each key would move twice.
-    if (root.closest("[data-consumer-keys]")) return () => {};
-    const pageStep = options.pageStep ?? 10;
+    const grid = trackGrid(root, options);
+    if (!grid) return () => {};
+    root.addEventListener("keydown", grid.keydown);
+    return () => {
+        root.removeEventListener("keydown", grid.keydown);
+        grid.destroy();
+    };
+}
 
-    const tabStop = (cell: HTMLElement): void => {
-        for (const el of gridCells(root)) el.tabIndex = el === cell ? 0 : -1;
-    };
-    // Rows arrive after this runs in some catalogs, and a consumer may replace them.
-    const ensureTabStop = (): void => {
-        const cells = gridCells(root);
-        const stops = cells.filter((el) => el.tabIndex === 0);
-        if (cells.length > 0 && stops.length !== 1) tabStop(stops[0] ?? cells[0]);
-    };
+/** Track focus and cells separately for frameworks that delegate key events. */
+export function trackGrid(root: HTMLElement, options: GridOptions = {}) {
+    // A consumer that runs its own grid keys, as the kanban-board helpers do, says so, or each key would move twice.
+    if (root.closest("[data-consumer-keys]")) return;
+    const pageStep = options.pageStep ?? 10;
+    let rows: HTMLElement[][] = [];
+    let stop: HTMLElement | undefined;
+
+    // Rows can arrive after mount. Rebuild on structural changes, not at every
+    // arrow press. A cell explicitly made active by the application takes priority.
+    function refresh(): void {
+        const all = gridRows(root);
+        rows = all
+            .map((row) => row.filter((cell) => !inside(root, cell, HIDDEN_SUBTREE)))
+            .filter((row) => row.length > 0);
+        const active = ([] as HTMLElement[]).concat(...rows).filter((cell) => cell.tabIndex === 0);
+        stop = active.find((cell) => cell !== stop) ?? active[0] ?? rows[0]?.[0];
+        for (const row of all) tabStop(row, stop);
+    }
+
+    function changed(records: MutationRecord[]): void {
+        // Ignore our own two tabindex writes and any changes to a control's tab stop.
+        for (const record of records) {
+            if (record.attributeName === "tabindex") {
+                const cell = record.target as HTMLElement;
+                if (!cell.matches(GRID_CELL) || inside(root, cell, GRID_BOUNDARY)) continue;
+                if (cell.getAttribute("tabindex") === (cell === stop ? "0" : "-1")) continue;
+            }
+            refresh();
+            return;
+        }
+    }
+
+    const Observer = root.ownerDocument.defaultView?.MutationObserver;
+    const observer = Observer ? new Observer(changed) : null;
+    // A key can follow a synchronous row replacement before the observer runs.
+    function syncRows(): void {
+        if (observer) changed(observer.takeRecords());
+        else refresh();
+    }
+
+    function activate(cell: HTMLElement): void {
+        if (cell === stop) return;
+        // Both callers have established that the cell is in a visible
+        // row. refresh() assigns a tab stop whenever such a row exists.
+        stop!.tabIndex = -1;
+        cell.tabIndex = 0;
+        stop = cell;
+    }
 
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || event.altKey || event.shiftKey) return;
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.altKey ||
+            event.shiftKey
+        )
+            return;
         if ((event.ctrlKey || event.metaKey) && event.key !== "Home" && event.key !== "End") return;
         const target = event.target as HTMLElement;
         const cell = target.closest<HTMLElement>(GRID_CELL);
-        if (!cell || !root.contains(cell)) return;
+        if (!cell || !root.contains(cell) || inside(root, target, GRID_BOUNDARY)) return;
         // A control in a cell keeps its keys. Escape comes back to the cell.
         if (target !== cell) {
             if (event.key === "Escape") {
@@ -858,14 +1195,16 @@ export function attachGrid(root: HTMLElement, options: GridOptions = {}): () => 
             return;
         }
         if (event.key === "Enter" || event.key === "F2") {
-            const inner = cell.querySelector<HTMLElement>(GRID_WIDGET);
+            const inner = [...cell.querySelectorAll<HTMLElement>(GRID_WIDGET)].find(
+                (control) => !inside(cell, control, GRID_BOUNDARY) && available(cell, control),
+            );
             if (inner) {
                 event.preventDefault();
                 inner.focus();
             }
             return;
         }
-        const rows = gridRows(root);
+        syncRows();
         const fromRow = rows.findIndex((cells) => cells.includes(cell));
         if (fromRow === -1) return;
         const fromCol = rows[fromRow].indexOf(cell);
@@ -886,25 +1225,31 @@ export function attachGrid(root: HTMLElement, options: GridOptions = {}): () => 
         event.preventDefault();
         const cells = rows[Math.min(Math.max(row, 0), lastRow)];
         const to = cells[Math.min(Math.max(col, 0), cells.length - 1)];
-        tabStop(to);
+        // At an edge focus may stay put, so no focusin event will follow.
+        activate(to);
         to.focus();
     }
     function onFocusin(event: FocusEvent): void {
-        const cell = (event.target as HTMLElement).closest<HTMLElement>(GRID_CELL);
-        if (cell && root.contains(cell)) tabStop(cell);
+        const target = event.target as HTMLElement;
+        const cell = target.closest<HTMLElement>(GRID_CELL);
+        if (!cell || !root.contains(cell) || inside(root, target, GRID_BOUNDARY)) return;
+        syncRows();
+        if (cell !== stop && rows.some((row) => row.includes(cell))) activate(cell);
     }
 
-    // A server's DOM may have no MutationObserver, and there are no keys to press there.
-    const Observer = root.ownerDocument.defaultView?.MutationObserver;
-    const observer = Observer ? new Observer(ensureTabStop) : null;
-    observer?.observe(root, { childList: true, subtree: true });
-    root.addEventListener("keydown", onKeydown);
+    refresh();
+    observer?.observe(root, {
+        childList: true,
+        subtree: true,
+        attributeFilter: ["hidden", "inert", "aria-hidden", "role", "tabindex"],
+    });
     root.addEventListener("focusin", onFocusin);
-    ensureTabStop();
-    return () => {
-        observer?.disconnect();
-        root.removeEventListener("keydown", onKeydown);
-        root.removeEventListener("focusin", onFocusin);
+    return {
+        keydown: onKeydown,
+        destroy() {
+            observer?.disconnect();
+            root.removeEventListener("focusin", onFocusin);
+        },
     };
 }
 

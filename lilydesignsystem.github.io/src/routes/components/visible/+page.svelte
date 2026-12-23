@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"visible\" aria-label=\"an IntersectionObserver wrapper that exposes element visibility state\">Visible</div>";
   const svelteSource: string = "// In your Svelte component:\nimport Visible from \"lily-design-system-svelte-headless/components/Visible/Visible.svelte\";\n\n<Visible>\n  <!-- content -->\n</Visible>\n";
-  const usageCode: string = "<Visible\n  once\n  threshold=\"{0.5}\"\n>\n  {(isVisible) => isVisible ?\n  <img\n    src=\"photo.jpg\"\n    alt=\"Lazy loaded photo\"\n  />\n  :\n  <div class=\"placeholder\" />\n  }\n</Visible>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Visible from \"./Visible.svelte\";\n  let once = $state(false);\n<\/script>\n\n<label\n  ><input\n    type=\"checkbox\"\n    bind:checked={once}\n  /> Remember the first view</label\n>\n<Visible\n  {once}\n  threshold={0.5}\n  data-testid=\"preview\"\n>\n  {#snippet children(visible)}<p>\n      {visible ? \"Preview in view\" : \"Waiting for the preview\"}\n    </p>{/snippet}\n</Visible>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

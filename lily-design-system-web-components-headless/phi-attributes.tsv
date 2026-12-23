@@ -9,6 +9,7 @@ allergy-record-list-item	data-verification-status	whether a problem or allergy i
 allergy-record-list-item	datetime	the date, time or duration shown (a date of birth, an onset)
 body-map	checked	the answer chosen
 body-map	data-selected	whether an anatomical drawing shape is chosen
+body-map	form	the form ID supplied by the app, which may identify a record
 body-map	value	the result, the option chosen or the region selected
 context-menu	aria-label	the app's own label, which may name the patient or the record
 date-time-view	aria-label	the app's own label, which may name the patient or the record
@@ -48,6 +49,7 @@ medication-record-list	data-status	the state of a record, an entry or a list (no
 medication-record-list-item	data-status	the state of a record, an entry or a list (not recorded, none known, final)
 medication-record-list-item	datetime	the date, time or duration shown (a date of birth, an onset)
 numeric-rating-scale-picker	checked	the answer chosen
+numeric-rating-scale-picker	form	the form ID supplied by the app, which may identify a record
 numeric-rating-scale-picker	value	the result, the option chosen or the region selected
 observation-view	data-interpretation	whether a result is normal, high, low or critical
 observation-view	data-status	the state of a record, an entry or a list (not recorded, none known, final)

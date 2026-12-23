@@ -2,6 +2,8 @@
 
 A headless password input with an optional show/hide toggle button. It renders a wrapper `<div>` containing an `<input>` that dynamically switches between type="password" and type="text", plus a toggle button with aria-pressed state. Includes autocomplete="current-password" for browser password manager support. Commonly used in login forms, registration forms, and account settings.
 
+The password is hidden again when you remove the toggle, set `disabled`, or reset the native form. Cancelling the reset leaves visibility unchanged. Keep the toggle label stable so that `aria-pressed` communicates whether the password is visible.
+
 ## Props
 
 - `class` — string, optional. CSS class name.

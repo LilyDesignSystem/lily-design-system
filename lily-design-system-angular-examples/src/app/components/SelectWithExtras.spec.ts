@@ -7,7 +7,7 @@ import { SelectWithExtras } from "./SelectWithExtras";
 @Component({
     standalone: true,
     imports: [SelectWithExtras],
-    template: `<lily-select-with-extras label="Pick" className="extra" [(value)]="value" [disabled]="disabled">
+    template: `<lily-select-with-extras label="Pick" name="day" form="schedule" className="extra" [(value)]="value" [disabled]="disabled">
         <span before>Before</span>
         <option value="a">A</option>
         <option value="b">B</option>
@@ -26,6 +26,12 @@ function make() {
 }
 
 describe("SelectWithExtras", () => {
+    test("the native select receives the submission name and external form", () => {
+        const field = make().nativeElement.querySelector("select") as HTMLSelectElement;
+        expect(field.name).toBe("day");
+        expect(field.getAttribute("form")).toBe("schedule");
+    });
+
     test("renders the root with the base class and the className input", () => {
         const el = make().nativeElement.querySelector("div.select-with-extras");
         expect(el.classList.contains("extra")).toBe(true);

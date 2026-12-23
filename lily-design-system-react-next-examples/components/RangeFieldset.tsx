@@ -11,7 +11,8 @@
 // Keyboard: native range keys on each thumb; Tab moves from the lower to the upper.
 // References: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
+import { rangeLimits, rangeValue, nativeRangeValue } from "./range-value";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 export interface RangeFieldsetProps {
@@ -66,12 +67,31 @@ export default function RangeFieldset({
     const lower = useRef<HTMLInputElement>(null);
     const upper = useRef<HTMLInputElement>(null);
 
-    useEffect(() => {
-        if (lower.current) lower.current.value = String(minimum);
-    }, [minimum]);
-    useEffect(() => {
-        if (upper.current) upper.current.value = String(maximum);
-    }, [maximum]);
+    const form = typeof restProps.form === "string" ? restProps.form : undefined;
+    const limits = rangeLimits(min, max);
+    const high = rangeValue(maximum, limits.min, limits.max);
+    const initial = useRef({ low: rangeValue(minimum, limits.min, high), high });
+    const previous = useRef({ minimum, maximum });
+
+    // Preserve edits to the opposite thumb when only one prop changes.
+    // Read the native values after the browser has applied the new scale.
+    useLayoutEffect(() => {
+        const low = lower.current!;
+        const high = upper.current!;
+        const top = nativeRangeValue(
+            high,
+            Object.is(maximum, previous.current.maximum) ? high.valueAsNumber : maximum,
+            limits.min,
+            limits.max,
+        );
+        nativeRangeValue(
+            low,
+            Object.is(minimum, previous.current.minimum) ? low.valueAsNumber : minimum,
+            limits.min,
+            top,
+        );
+        previous.current = { minimum, maximum };
+    }, [minimum, maximum, limits.min, limits.max, step]);
 
     function move(which: "lower" | "upper") {
         const low = lower.current!;
@@ -94,10 +114,11 @@ export default function RangeFieldset({
                 type="range"
                 aria-label={minimumLabel}
                 name={minimumName}
-                min={min}
-                max={max}
+                form={form}
+                min={limits.min}
+                max={limits.max}
                 step={step}
-                defaultValue={minimum}
+                defaultValue={initial.current.low}
                 onInput={() => move("lower")}
             />
             <input
@@ -106,10 +127,11 @@ export default function RangeFieldset({
                 type="range"
                 aria-label={maximumLabel}
                 name={maximumName}
-                min={min}
-                max={max}
+                form={form}
+                min={limits.min}
+                max={limits.max}
                 step={step}
-                defaultValue={maximum}
+                defaultValue={initial.current.high}
                 onInput={() => move("upper")}
             />
         </fieldset>

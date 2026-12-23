@@ -49,6 +49,7 @@
 //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radiobutton/
 //   - MDN input type="radio": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio
 
+import { resolveLabel } from "./resolve-label";
 import React from "react";
 
 export interface RadioInputProps {
@@ -88,14 +89,14 @@ export default function RadioInput({
     return (
         <input
             className={`radio-input ${className}`}
-            type="radio"
-            aria-label={label || undefined}
             name={name}
             value={value}
             defaultChecked={checkedProp}
             disabled={disabled}
             onChange={handleChange}
             {...restProps}
+            aria-label={resolveLabel(label, restProps["aria-label"])}
+            type="radio"
         />
     );
 }
