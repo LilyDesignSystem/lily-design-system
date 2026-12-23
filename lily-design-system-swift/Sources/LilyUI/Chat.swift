@@ -41,6 +41,11 @@ extension LilySemantics {
         !shift && !otherModifier && !composing
     }
 
+    /// Keep a stable VoiceOver label while the reply changes. Include the whole reply once it settles.
+    public static func streamingLabel(label: String?, text: String, streaming: Bool) -> String {
+        spoken(label, streaming ? nil : text) ?? ""
+    }
+
     /// The announcement when a streamed reply changes: the whole text, politely, once, when it stops streaming; nothing while
     /// it moves, nothing for a reply that was never streaming, nothing for an empty one.
     public static func streamingAnnouncement(wasStreaming: Bool, isStreaming: Bool, text: String) -> AttributedString? {
@@ -126,8 +131,7 @@ public struct StreamingText: View {
         Text(verbatim: text)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: LilySemantics.spoken(label, text) ?? ""))
-            .accessibilityAddTraits(streaming ? .updatesFrequently : [])
+            .accessibilityLabel(Text(verbatim: LilySemantics.streamingLabel(label: label, text: text, streaming: streaming)))
             .onChange(of: streaming) { was, now in
                 LilySemantics.announce(LilySemantics.streamingAnnouncement(wasStreaming: was, isStreaming: now, text: text))
             }

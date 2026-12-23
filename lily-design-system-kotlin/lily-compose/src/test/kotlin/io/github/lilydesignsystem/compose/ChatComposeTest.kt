@@ -69,6 +69,21 @@ class ChatComposeTest {
         rule.onNodeWithContentDescription("Assistant\nOpen until 18:00.").assert(hasLiveRegion(LiveRegionMode.Polite))
     }
 
+    @Test fun blankRepliesAndRestartedStreamsDoNotAnnounceTheLabelOrPartialWords() {
+        var streaming by mutableStateOf(false)
+        var text by mutableStateOf(" \n\u3000")
+        rule.setContent { StreamingText(text, streaming = streaming, label = "Assistant") }
+        rule.onNodeWithContentDescription("Assistant").assert(hasNoLiveRegion)
+        text = "  営業中  "
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Assistant\n  営業中  ").assert(hasLiveRegion(LiveRegionMode.Polite))
+        streaming = true
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Assistant").assert(hasNoLiveRegion)
+        assertEquals("", ChatRules.streaming("Partial", true, "\u3000").description)
+        assertEquals(null, ChatRules.streaming("", false, null).liveRegion)
+    }
+
     @Test fun conversationPartsCarryTheirNamesAndTheCurrentItemIsSelected() {
         rule.setContent {
             ChatList(label = "Conversation") {

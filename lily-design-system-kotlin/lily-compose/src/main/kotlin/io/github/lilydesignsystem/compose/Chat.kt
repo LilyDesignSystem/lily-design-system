@@ -89,9 +89,9 @@ public object ChatRules {
     public fun returnSends(shift: Boolean, otherModifier: Boolean, composing: Boolean): Boolean =
         !shift && !otherModifier && !composing
 
-    /** While streaming, the label alone and no live region; settled, the label and the words in a polite live region. */
+    /** Only a settled reply with words gets a polite live region. Otherwise expose just the label. */
     public fun streaming(text: String, streaming: Boolean, label: String?): StreamingSemantics =
-        if (streaming) StreamingSemantics(label.orEmpty(), null)
+        if (streaming || text.isBlank()) StreamingSemantics(LilySemantics.spoken(label).orEmpty(), null)
         else StreamingSemantics(LilySemantics.spoken(label, text).orEmpty(), LiveRegionMode.Polite)
 }
 

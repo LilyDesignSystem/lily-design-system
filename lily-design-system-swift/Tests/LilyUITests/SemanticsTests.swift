@@ -139,6 +139,16 @@ import Testing
     #expect(!LilySemantics.chatComposerReturnSends(shift: false, otherModifier: false, composing: true))
 }
 
+@Test func streamingLabelStaysStableAcrossChunksAndRestarts() {
+    for chunk in ["", "Op", "Open now"] {
+        #expect(LilySemantics.streamingLabel(label: "Assistant", text: chunk, streaming: true) == "Assistant")
+    }
+    #expect(LilySemantics.streamingLabel(label: "Assistant", text: "Open now", streaming: false) == "Assistant\nOpen now")
+    #expect(LilySemantics.streamingLabel(label: "\u{3000}", text: "New", streaming: true).isEmpty)
+    #expect(LilySemantics.streamingLabel(label: nil, text: "  営業中  ", streaming: false) == "  営業中  ")
+    #expect(LilySemantics.streamingLabel(label: "Assistant", text: "\n", streaming: false) == "Assistant")
+}
+
 @Test func streamingTextIsAnnouncedOncePolitelyWhenItSettles() {
     let settled = LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: false, text: "Open until 18:00.")
     #expect(settled.map { String($0.characters) } == "Open until 18:00.")

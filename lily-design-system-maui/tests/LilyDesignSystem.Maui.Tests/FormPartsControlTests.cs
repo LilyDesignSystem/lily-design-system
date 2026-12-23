@@ -161,6 +161,30 @@ public class FormPartsControlTests
     }
 
     [Fact]
+    public void QuantityErrorsAnnounceOnlyChangesWhileLoadedAndCanRecurAfterClearing()
+    {
+        var previous = LilyAnnouncer.Current;
+        var spoken = new RecordingAnnouncer();
+        try
+        {
+            LilyAnnouncer.Current = spoken;
+            var input = new QuantityInput { Label = "Weight", Error = "Missing" };
+            input.SetError("Missing", loaded: true);
+            input.SetError("\u3000", loaded: true);
+            Assert.Empty(spoken.Spoken);
+            input.SetError("  Too high  ", loaded: true);
+            input.SetError("  Too high  ", loaded: true);
+            input.SetError(null, loaded: true);
+            input.SetError("  Too high  ", loaded: true);
+            Assert.Equal(["  Too high  ", "  Too high  "], spoken.Spoken);
+        }
+        finally
+        {
+            LilyAnnouncer.Current = previous;
+        }
+    }
+
+    [Fact]
     public void RepeatableFieldsetSkipsBlankAnnouncementsButKeepsTheAppsSpacing()
     {
         var previous = LilyAnnouncer.Current;
