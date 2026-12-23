@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "nunjucks": "^3.2.4",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
