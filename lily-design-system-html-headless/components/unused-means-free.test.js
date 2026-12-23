@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const slugs = [
+    "accordion-checkbox",
     "combobox",
     "tooltip",
     "toast",

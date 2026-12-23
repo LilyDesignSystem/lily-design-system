@@ -9,12 +9,10 @@
     - accordion-checkbox-label  (on the <label>)
     - accordion-checkbox-panel  (on the revealable <div>)
 
-  This headless macro emits the static markup. To toggle visibility at
-  runtime, the consumer wires up a tiny JavaScript handler that toggles
-  the panel's `hidden` attribute and the checkbox's `aria-expanded`
-  attribute when the checkbox `change` event fires. Server-side, the
-  `checked` param renders the initial state (panel visible when checked,
-  hidden when not).
+  The macro renders the initial state on the server. The optional
+  autoInit() in components/widget-init.js keeps the region and
+  aria-expanded in sync on native checkbox changes and form resets.
+  Consumers can also supply their own change and reset handlers.
 
   Params:
     label        string   Required. The checkbox label text.

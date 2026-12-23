@@ -31,6 +31,10 @@ const render = (html: string) => document.body.insertAdjacentHTML("beforeend", h
 
 const cases: [string, () => unknown][] = [
     [
+        "a collapsed accordion checkbox",
+        () => render('<lily-accordion-checkbox label="More"></lily-accordion-checkbox>'),
+    ],
+    [
         "a closed combobox",
         () =>
             render(

@@ -137,6 +137,25 @@ describe("AccordionCheckbox in a host", () => {
         fixture.nativeElement.remove();
     });
 
+    test("the owner checkbox receives focus when a binding or reset collapses the focused panel", async () => {
+        const { fixture, el, box } = hosted();
+        await fixture.whenStable();
+        const child = el.querySelector("#content")!.appendChild(document.createElement("button"));
+        for (const mode of ["binding", "reset"]) {
+            box.click();
+            fixture.detectChanges();
+            child.focus();
+            expect(document.activeElement).toBe(child);
+            if (mode === "binding") fixture.componentInstance.on.set(false);
+            else el.querySelector("form")!.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            fixture.detectChanges();
+            expect(document.activeElement).toBe(box);
+            expect(box.getAttribute("aria-expanded")).toBe("false");
+        }
+        fixture.nativeElement.remove();
+    });
+
     test("a form reset closes the panel and clears the bound state", async () => {
         const { fixture, el, box } = hosted();
         await fixture.whenStable();

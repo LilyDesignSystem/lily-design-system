@@ -18,6 +18,7 @@ import {
     attachTreePopup,
 } from "./widget-keys.js";
 import {
+    attachAccordionCheckbox,
     attachCharacterCounter,
     attachChatComposer,
     attachCountedTextarea,
@@ -87,6 +88,7 @@ function refuseWhileDisabled(button) {
 export function autoInit(doc = document) {
     const all = (selector, wire) => [...doc.querySelectorAll(selector)].map(wire);
     return [
+        ...all(".accordion-checkbox", attachAccordionCheckbox),
         ...all(".action-bar", (el) => attachToolbar(el, { dismiss: ".action-bar-clear" })),
         ...all(".action-group", (el) => attachToolbar(el)),
         ...all(".task-bar", (el) => attachToolbar(el)),

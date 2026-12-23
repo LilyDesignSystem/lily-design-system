@@ -1,10 +1,61 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./AccordionCheckbox";
 
 describe("AccordionCheckbox", () => {
+    test("reset returns focus from a closing panel and leaves outside focus alone", async () => {
+        const { container } = render(
+            <form>
+                <Subject label="Show">
+                    <button type="button">Inner</button>
+                </Subject>
+            </form>,
+        );
+        const form = container.querySelector("form")!;
+        const box = container.querySelector("input")!;
+        const child = container.querySelector("button")!;
+
+        const user = userEvent.setup();
+        await user.click(box);
+        child.focus();
+        expect(document.activeElement).toBe(child);
+        await act(async () => {
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        });
+        expect(box.checked).toBe(false);
+        expect(box.getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(box);
+        const outside = form.appendChild(document.createElement("button"));
+        await user.click(box);
+        outside.focus();
+        await act(async () => {
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        });
+        expect(document.activeElement).toBe(outside);
+    });
+    test("a toggle immediately after a native reset wins", async () => {
+        const { container } = render(
+            <form>
+                <Subject label="Show">Body</Subject>
+            </form>,
+        );
+        const box = container.querySelector("input")!;
+        fireEvent.click(box);
+        expect(box.checked).toBe(true);
+        await act(async () => {
+            container.querySelector("form")!.reset();
+            fireEvent.click(box);
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        });
+        expect(box.checked).toBe(true);
+        expect(box.getAttribute("aria-expanded")).toBe("true");
+        expect(container.querySelector<HTMLElement>('[role="region"]')!.hidden).toBe(false);
+    });
+
     test("renders the root div with class accordion-checkbox", () => {
         const { container } = render(<Subject label="Show">Body</Subject>);
         expect(container.querySelector(".accordion-checkbox")).toBeTruthy();

@@ -54,7 +54,7 @@
 //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
@@ -86,12 +86,13 @@ export default function AccordionCheckbox(props: AccordionCheckboxProps) {
 
     const [internalChecked, setInternalChecked] = createSignal(untrack(() => p.checked ?? false));
     const isControlled = () => p.checked !== undefined;
-    const rootRef: { current: HTMLDivElement | null } = { current: null };
+    let field: HTMLInputElement | undefined;
+    let panel: HTMLDivElement | undefined;
     const initialChecked = { current: p.checked ?? false };
 
     // Form reset: restore the initial state and tell the consumer.
-    useFormReset(
-        () => rootRef.current,
+    const takeReset = useFormReset(
+        () => field,
         () => {
             if (!isControlled()) setInternalChecked(initialChecked.current);
             p.onChange?.(initialChecked.current);
@@ -99,7 +100,13 @@ export default function AccordionCheckbox(props: AccordionCheckboxProps) {
     );
     const checked = () => (isControlled() ? p.checked : internalChecked());
 
+    createEffect(checked, (open) => {
+        if (!open && panel?.contains((panel.getRootNode() as Document | ShadowRoot).activeElement))
+            field?.focus();
+    });
+
     const handleChange = (e: Event & { currentTarget: HTMLInputElement }) => {
+        takeReset();
         const next = e.currentTarget.checked;
         if (!isControlled()) setInternalChecked(next);
         p.onChange?.(next);
@@ -107,18 +114,18 @@ export default function AccordionCheckbox(props: AccordionCheckboxProps) {
 
     return (
         <div
-            ref={(el) => (rootRef.current = el)}
             class={`accordion-checkbox ${p.class}`}
             {...restProps}
         >
             <input
+                ref={(el) => (field = el)}
                 type="checkbox"
                 class="accordion-checkbox-input"
                 id={checkboxId()}
                 aria-controls={panelId()}
                 aria-expanded={attr(checked())}
                 checked={checked()}
-                defaultChecked={checked()}
+                defaultChecked={initialChecked.current}
                 onChange={handleChange}
             />
             <label
@@ -128,6 +135,7 @@ export default function AccordionCheckbox(props: AccordionCheckboxProps) {
                 {p.label}
             </label>
             <div
+                ref={(el) => (panel = el)}
                 class="accordion-checkbox-panel"
                 id={panelId()}
                 role="region"

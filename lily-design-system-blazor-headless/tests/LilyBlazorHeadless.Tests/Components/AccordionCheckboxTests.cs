@@ -6,6 +6,28 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class AccordionCheckboxTests : TestContext
 {
+    public AccordionCheckboxTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task FormResetRestoresThePanelAndReportsOnlyAnActualChange(bool initial)
+    {
+        var changes = new List<bool>();
+        var cut = RenderComponent<AccordionCheckbox>(p => p
+            .Add(x => x.Label, "More")
+            .Add(x => x.Checked, initial)
+            .Add(x => x.CheckedChanged, value => changes.Add(value))
+            .AddChildContent("Body"));
+        cut.Find("input").Change(!initial);
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Equal(new[] { !initial, initial }, changes);
+        Assert.Equal(initial, cut.Find("input").HasAttribute("checked"));
+        Assert.Equal(initial ? "true" : "false", cut.Find("input").GetAttribute("aria-expanded"));
+        Assert.Equal(!initial, cut.Find("[role=region]").HasAttribute("hidden"));
+    }
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {

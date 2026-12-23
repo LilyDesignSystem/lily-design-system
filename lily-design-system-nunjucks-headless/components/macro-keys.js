@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { watchAccordionReset } from "./accordion-reset.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { slidePosition } from "./slide-keys.js";
 import { textLength } from "./text-length.js";
@@ -23,6 +24,25 @@ const emit = (el, name, detail) => {
     const { CustomEvent } = el.ownerDocument.defaultView;
     el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
 };
+
+/** Keep the region in sync with its own native checkbox, even for nested panels. */
+export function attachAccordionCheckbox(root) {
+    const box = root.querySelector(":scope > .accordion-checkbox-input");
+    const panel = root.querySelector(":scope > .accordion-checkbox-panel");
+    if (!box || !panel) return () => {};
+    const sync = () => {
+        if (!box.checked && panel.contains(panel.getRootNode().activeElement)) box.focus();
+        box.setAttribute("aria-expanded", String(box.checked));
+        panel.hidden = !box.checked;
+    };
+    sync();
+    const stopChange = listen(box, "change", sync);
+    const stopReset = watchAccordionReset(box, sync);
+    return () => {
+        stopChange();
+        stopReset();
+    };
+}
 
 /** div[role=slider]: the arrows move one step (Shift ten; reversed under RTL for left and right), Home and End go to the
  * ends. The value is aria-valuenow, mirrored to data-value and to a hidden input, then "input" and "change" bubble. */

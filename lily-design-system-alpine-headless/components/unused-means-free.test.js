@@ -31,6 +31,7 @@ afterEach(() => {
 
 describe("unused means free", () => {
     for (const slug of [
+        "accordion-checkbox",
         "combobox",
         "tooltip",
         "toast",

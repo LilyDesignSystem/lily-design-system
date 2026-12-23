@@ -24,6 +24,7 @@
 //   - components/accordion-checkbox/index.md (canonical contract)
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+import { watchAccordionReset } from "../lib/accordion-reset.js";
 import { applySelfClassName, nextId } from "../lib/dom-utils.js";
 
 export class AccordionCheckbox extends HTMLElement {
@@ -33,10 +34,9 @@ export class AccordionCheckbox extends HTMLElement {
 
     #built = false;
     #input: HTMLInputElement | null = null;
+    #label: HTMLLabelElement | null = null;
     #panel: HTMLDivElement | null = null;
-    #initialChecked = false;
-    #form: HTMLFormElement | null = null;
-    #resetTimer: ReturnType<typeof setTimeout> | undefined;
+    #stopReset?: ReturnType<typeof watchAccordionReset>;
 
     connectedCallback(): void {
         if (!this.#built) {
@@ -74,34 +74,30 @@ export class AccordionCheckbox extends HTMLElement {
             this.appendChild(panel);
 
             this.#input = input;
+            this.#label = label;
             this.#panel = panel;
-            this.#initialChecked = this.hasAttribute("checked");
-            // defaultChecked, not checked: a form reset restores the checkbox to its default.
-            input.defaultChecked = this.#initialChecked;
+            input.defaultChecked = this.hasAttribute("checked");
         }
-        // Form reset: the browser restores the checkbox but not the host's `checked`
-        // attribute or the panel, so put both back one tick later (not when cancelled).
-        this.#form = this.closest("form");
-        this.#form?.addEventListener("reset", this.#onReset);
+        const field = this.#input!;
+        this.#stopReset = watchAccordionReset(field, () => {
+            this.toggleAttribute("checked", field.checked);
+            this.#sync();
+        });
         this.#sync();
     }
 
     disconnectedCallback(): void {
-        clearTimeout(this.#resetTimer);
-        this.#form?.removeEventListener("reset", this.#onReset);
-        this.#form = null;
+        this.#stopReset?.();
+        this.#stopReset = undefined;
     }
 
-    #onReset = (event: Event): void => {
-        clearTimeout(this.#resetTimer);
-        this.#resetTimer = setTimeout(() => {
-            if (event.defaultPrevented) return;
-            this.toggleAttribute("checked", this.#initialChecked);
-            this.#sync();
-        }, 0);
-    };
-
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string): void {
+        // A label edit between reset and its deferred callback must leave
+        // the browser's restored checkbox value alone.
+        if (name === "label") {
+            if (this.#label) this.#label.textContent = this.getAttribute("label") ?? "";
+            return;
+        }
         this.#sync();
     }
 
@@ -109,18 +105,16 @@ export class AccordionCheckbox extends HTMLElement {
         if (!this.#built || !this.#input || !this.#panel) return;
         const checked = this.hasAttribute("checked");
         this.#input.checked = checked;
+        this.#stopReset?.sync();
         this.#input.setAttribute("aria-expanded", checked ? "true" : "false");
+        const root = this.#panel.getRootNode() as Document | ShadowRoot;
+        if (!checked && this.#panel.contains(root.activeElement)) this.#input.focus();
         this.#panel.hidden = !checked;
-
-        const label = this.getAttribute("label");
-        const labelEl = this.querySelector<HTMLLabelElement>(
-            ":scope > label.accordion-checkbox-label",
-        );
-        if (label !== null && labelEl) labelEl.textContent = label;
     }
 
     #onChange = (): void => {
-        const checked = this.#input?.checked ?? false;
+        if (!this.isConnected || !this.#input || this.#input.matches(":disabled")) return;
+        const checked = this.#input.checked;
         this.toggleAttribute("checked", checked);
         this.dispatchEvent(
             new CustomEvent("lily-change", { detail: { checked }, bubbles: true, composed: true }),

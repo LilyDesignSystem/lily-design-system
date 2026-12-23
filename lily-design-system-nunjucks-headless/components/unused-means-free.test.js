@@ -5,6 +5,7 @@
 // watched, and nothing may be outstanding. Toast, timeout dialog, carousel and the two menus are markup only.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "../test/render.js";
+import { attachAccordionCheckbox } from "./macro-keys.js";
 import { initCombobox } from "./combobox/combobox.js";
 import { autoInit as tooltips } from "./tooltip/tooltip-trigger.js";
 
@@ -29,6 +30,7 @@ afterEach(() => {
 // Rendered once, before the clock is faked: the template engine's own scheduling is not a component's.
 const body = (name, params) => render(name, params).document.body.innerHTML;
 const html = {
+    accordion: body("accordion-checkbox", { id: "a", label: "More" }),
     combobox: body("combobox", { id: "fruit", label: "Fruit" }),
     tooltip: body("tooltip", { id: "t", text: "Save the draft", trigger: "save" }),
     toast: body("toast", { label: "Saved" }),
@@ -39,6 +41,13 @@ const html = {
 };
 
 const cases = [
+    [
+        "a collapsed accordion checkbox",
+        () => {
+            document.body.innerHTML = html.accordion;
+            attachAccordionCheckbox(document.querySelector(".accordion-checkbox"));
+        },
+    ],
     [
         "a closed combobox",
         () => {

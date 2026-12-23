@@ -8,6 +8,32 @@ describe("AccordionCheckbox", function () {
         await browser.url("file://" + path.resolve(__dirname, "accordion-checkbox.html"));
     });
 
+    it("returns focus from a panel closed by the live form and keeps a newer toggle", async function () {
+        const states = await browser.execute(async () => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "owner";
+            const box = document.querySelector(".accordion-checkbox-input");
+            box.setAttribute("form", form.id);
+            const panel = document.querySelector(".accordion-checkbox-panel");
+            box.click();
+            panel.appendChild(document.createElement("button")).focus();
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            const closed = [
+                box.checked,
+                panel.hidden,
+                box.getAttribute("aria-expanded"),
+                document.activeElement === box,
+            ];
+            box.click();
+            form.reset();
+            box.click();
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            return [...closed, box.checked, panel.hidden, box.getAttribute("aria-expanded")];
+        });
+        expect(states).toEqual([false, true, "false", true, true, false, "true"]);
+    });
+
     it("renders the root div with class accordion-checkbox", async function () {
         const el = await $("div.accordion-checkbox");
         await expect(el).toExist();

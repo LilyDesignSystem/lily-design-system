@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    afterRenderEffect,
+    ElementRef,
+    input,
+    model,
+    OnInit,
+    viewChild,
+} from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -21,6 +31,7 @@ let nextId = 0;
     standalone: true,
     template: `<div class="accordion-checkbox {{ className() }}">
         <input
+            #field
             type="checkbox"
             class="accordion-checkbox-input"
             [attr.id]="checkboxId()"
@@ -32,6 +43,7 @@ let nextId = 0;
         />
         <label class="accordion-checkbox-label" [attr.for]="checkboxId()">{{ label() }}</label>
         <div
+            #panel
             class="accordion-checkbox-panel"
             [attr.id]="panelId()"
             role="region"
@@ -60,8 +72,19 @@ export class AccordionCheckbox implements OnInit {
     protected readonly checkboxId = computed(() => `${this.baseId()}-checkbox`);
     protected readonly panelId = computed(() => `${this.baseId()}-panel`);
 
+    private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
+    private readonly panel = viewChild<ElementRef<HTMLElement>>("panel");
+
     constructor() {
         restoreOnFormReset(this.checked);
+        afterRenderEffect(() => {
+            const body = this.panel()?.nativeElement;
+            if (
+                !this.checked() &&
+                body?.contains((body.getRootNode() as Document | ShadowRoot).activeElement)
+            )
+                this.field()?.nativeElement.focus();
+        });
     }
 
     ngOnInit(): void {

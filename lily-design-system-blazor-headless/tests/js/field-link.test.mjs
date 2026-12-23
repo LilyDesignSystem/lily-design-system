@@ -16,9 +16,53 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true 
 for (const k of ["window", "document", "HTMLElement", "Node", "MutationObserver", "Event"]) {
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
+const { attach: attachAccordion } =
+    await import("../../src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js");
 const { attach } = await import("../../src/LilyBlazorHeadless/Components/Field.razor.js");
 const { attachFormReset, attachRatingReset, attachRegionReset, attachDecisionReset } =
     await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
+
+test("accordion reset follows the native owner, preserves subsequent edits and restores panel focus", async () => {
+    document.body.innerHTML =
+        '<form id="one"><input type="checkbox"><div role="region"><button type="button">Inner</button></div></form><form id="two"></form>';
+    const [one, two] = document.forms;
+    const box = one.querySelector("input");
+    const panel = one.querySelector("div");
+    const calls = [];
+    const handle = attachAccordion(
+        box,
+        panel,
+        { invokeMethodAsync: (name) => calls.push(name) },
+        false,
+    );
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+    box.click();
+    box.defaultChecked = true;
+    handle.set(true);
+    assert.equal(box.defaultChecked, false);
+    assert.equal(box.checked, true);
+    box.setAttribute("form", "two");
+    one.reset();
+    await tick();
+    assert.deepEqual(calls, []);
+    two.reset();
+    box.click();
+    await tick();
+    assert.equal(box.checked, true);
+    assert.deepEqual(calls, []);
+    one.querySelector("button").focus();
+    two.reset();
+    two.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    two.reset();
+    await tick();
+    assert.deepEqual(calls, ["OnFormReset"]);
+    assert.equal(box.checked, false);
+    assert.equal(document.activeElement, box);
+    two.reset();
+    handle.dispose();
+    await tick();
+    assert.equal(calls.length, 1);
+});
 
 test("Field puts its ids first on the control, keeps the consumer's, and takes back only its own", () => {
     document.body.innerHTML = `<div class="field"><label for="medicine">Medicine</label>

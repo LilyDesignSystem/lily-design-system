@@ -2,7 +2,7 @@
 
 A compound disclosure widget that pairs a checkbox option with a revealable panel. The user sees a checkbox option; checking the box reveals an accordion panel of additional content beneath it. Multiple `accordion-checkbox` instances stacked vertically form a list of independent toggleable options.
 
-Unlike `details`, which uses a `<summary>` toggle, this component uses a real form control. The `checked` param renders the initial state on the server; the consumer attaches a small JavaScript handler to toggle the panel `hidden` attribute and the checkbox `aria-expanded` attribute on the `change` event.
+The checkbox is a native form control. The `checked` parameter sets the initial state on the server. Enable the optional widget script to keep the panel in sync after a change or form reset.
 
 ## When to use it
 
@@ -58,7 +58,15 @@ The macro can also be invoked with `{% call accordionCheckbox(...) %}…{% endca
 
 ## Consumer JavaScript
 
-This headless macro renders only the static HTML. To toggle the panel at runtime, attach a `change` handler that mirrors the checkbox's checked state into `aria-expanded` on the input and toggles the `hidden` attribute on the panel.
+Call `autoInit` once after the page markup is ready. If your page already calls it, the accordion checkbox is included.
+
+```js
+import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/widget-init.js";
+
+const cleanups = autoInit(document);
+```
+
+The script updates `aria-expanded` and `hidden` together. When a form reset closes a panel containing focus, focus returns to its checkbox. A cancelled reset leaves the panel alone. Before replacing the page content, run `cleanups.forEach((stop) => stop())` to remove the listeners.
 
 ## Related components
 

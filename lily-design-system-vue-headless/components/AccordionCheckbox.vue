@@ -52,7 +52,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
-import { computed, ref, useAttrs, useId } from "vue";
+import { computed, ref, useAttrs, useId, watch } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -72,7 +72,13 @@ warnMissingName(
 
 const checked = defineModel<boolean>("checked", { default: false });
 const field = ref<HTMLInputElement | null>(null);
+const panel = ref<HTMLElement | null>(null);
 useFormReset(checked, field);
+watch(checked, (open) => {
+    const body = panel.value;
+    if (!open && body?.contains((body.getRootNode() as Document | ShadowRoot).activeElement))
+        field.value?.focus();
+});
 
 // useId, not Math.random: the server and the browser must agree on the id, or hydration breaks the label link.
 const generatedId = useId();
@@ -100,6 +106,7 @@ const panelId = computed(() => `${baseId.value}-panel`);
             {{ label }}
         </label>
         <div
+            ref="panel"
             class="accordion-checkbox-panel"
             :id="panelId"
             role="region"

@@ -1,7 +1,33 @@
 import { describe, it, expect } from "vitest";
 import { render } from "../../test/render.js";
 
+import { autoInit } from "../widget-init.js";
+
 describe("accordion-checkbox", () => {
+    it("autoInit links changes, reset and focus to the correct checkbox and can detach", async () => {
+        const { document } = render("accordion-checkbox", {
+            label: "More",
+            id: "one",
+            html: '<button type="button">Inner</button>',
+        });
+        const form = document.body.appendChild(document.createElement("form"));
+        form.append(document.querySelector(".accordion-checkbox"));
+        const stops = autoInit(document);
+        const box = form.querySelector("input");
+        const panel = form.querySelector('[role="region"]');
+        box.click();
+        expect(panel.hidden).toBe(false);
+        expect(box.getAttribute("aria-expanded")).toBe("true");
+        panel.querySelector("button").focus();
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(document.activeElement).toBe(box);
+        expect(panel.hidden).toBe(true);
+        stops.forEach((stop) => stop());
+        box.click();
+        expect(panel.hidden).toBe(true);
+    });
+
     it("renders a <div> with class accordion-checkbox", () => {
         const { document } = render("accordion-checkbox", {
             id: "demo",

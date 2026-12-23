@@ -39,6 +39,7 @@ import { attachFieldAutoResize } from "./auto-resize.js";
 import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
+import { watchAccordionReset } from "./accordion-reset.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
@@ -1054,9 +1055,23 @@ export default function lily(Alpine) {
     // CheckboxAccordion: a real checkbox is the disclosure control.
     Alpine.data("lilyCheckboxAccordion", (checked = false) => ({
         checked,
+        init() {
+            const box = this.$el.querySelector(":scope > .accordion-checkbox-input");
+            if (!box) return;
+            box.defaultChecked = checked;
+            this._stopReset = watchAccordionReset(box, () => {
+                this.checked = box.checked;
+            });
+        },
+        destroy() {
+            this._stopReset?.();
+        },
         input: {
-            ":checked"() {
-                return this.checked;
+            // The :checked binding would update defaultChecked as well,
+            // changing the starting point of a click immediately after reset.
+            "x-effect"() {
+                this.$el.checked = this.checked;
+                this._stopReset?.sync();
             },
             ":aria-expanded"() {
                 return String(this.checked);
@@ -1067,6 +1082,11 @@ export default function lily(Alpine) {
         },
         panel: {
             ":hidden"() {
+                const panel = this.$el;
+                if (!this.checked && panel.contains(panel.getRootNode().activeElement))
+                    panel.parentElement
+                        .querySelector(":scope > .accordion-checkbox-input")
+                        ?.focus();
                 return !this.checked;
             },
         },

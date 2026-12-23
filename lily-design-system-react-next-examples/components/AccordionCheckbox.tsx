@@ -94,17 +94,25 @@ export default function AccordionCheckbox({
 
     const [internalChecked, setInternalChecked] = useState(checkedProp ?? false);
     const isControlled = checkedProp !== undefined;
-    const rootRef = useRef<HTMLDivElement>(null);
+    const field = useRef<HTMLInputElement>(null);
+    const panel = useRef<HTMLDivElement>(null);
     const initialChecked = useRef(checkedProp ?? false);
 
     // Form reset: restore the initial state and tell the consumer.
-    useFormReset(rootRef, () => {
+    const takeReset = useFormReset(field, () => {
         if (!isControlled) setInternalChecked(initialChecked.current);
         onChange?.(initialChecked.current);
     });
     const checked = isControlled ? checkedProp : internalChecked;
 
+    React.useLayoutEffect(() => {
+        const body = panel.current;
+        if (!checked && body?.contains((body.getRootNode() as Document | ShadowRoot).activeElement))
+            field.current?.focus();
+    }, [checked]);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        takeReset();
         const next = e.target.checked;
         if (!isControlled) setInternalChecked(next);
         onChange?.(next);
@@ -112,17 +120,18 @@ export default function AccordionCheckbox({
 
     return (
         <div
-            ref={rootRef}
             className={`accordion-checkbox ${className}`}
             {...restProps}
         >
             <input
+                ref={field}
                 type="checkbox"
                 className="accordion-checkbox-input"
                 id={checkboxId}
                 aria-controls={panelId}
                 aria-expanded={checked}
                 checked={checked}
+                onInput={() => takeReset()}
                 onChange={handleChange}
             />
             <label
@@ -132,6 +141,7 @@ export default function AccordionCheckbox({
                 {label}
             </label>
             <div
+                ref={panel}
                 className="accordion-checkbox-panel"
                 id={panelId}
                 role="region"

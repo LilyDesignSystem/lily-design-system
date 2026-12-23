@@ -67,6 +67,74 @@ describe("AccordionCheckbox", () => {
         expect(host.querySelector("input")!.getAttribute("aria-expanded")).toBe("true");
     });
 
+    test("a shadow-root collapse returns focus to its own checkbox and clears a removed label", () => {
+        const root = document.body
+            .appendChild(document.createElement("div"))
+            .attachShadow({ mode: "open" });
+        root.innerHTML =
+            '<lily-accordion-checkbox label="Details" checked><button type="button">More</button></lily-accordion-checkbox>';
+        const host = root.querySelector("lily-accordion-checkbox")!;
+        const box = root.querySelector("input")!;
+        root.querySelector("button")!.focus();
+        host.removeAttribute("checked");
+        expect(root.activeElement).toBe(box);
+        host.removeAttribute("label");
+        expect(root.querySelector("label")!.textContent).toBe("");
+        const changes = vi.fn();
+        host.addEventListener("lily-change", changes);
+        box.disabled = true;
+        box.dispatchEvent(new Event("change"));
+        expect(changes).not.toHaveBeenCalled();
+    });
+
+    test("a successful reset survives cancellation and moves focus before hiding content", async () => {
+        document.body.innerHTML =
+            '<form><lily-accordion-checkbox label="More"><button type="button">Inner</button></lily-accordion-checkbox></form>';
+        const form = document.forms[0];
+        const box = form.querySelector("input")!;
+        const host = form.querySelector("lily-accordion-checkbox")!;
+        const changes = vi.fn();
+        host.addEventListener("lily-change", changes);
+        box.click();
+        form.querySelector("button")!.focus();
+        form.reset();
+        host.setAttribute("label", "Updated");
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(host.querySelector("label")!.textContent).toBe("Updated");
+        expect(host.hasAttribute("checked")).toBe(false);
+        expect(box.checked).toBe(false);
+        expect(box.getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(box);
+        expect(changes).toHaveBeenCalledTimes(1);
+    });
+
+    test("a later toggle wins on an external form and detached controls release reset listeners", async () => {
+        document.body.innerHTML =
+            '<form id="other"></form><form><lily-accordion-checkbox label="More"></lily-accordion-checkbox></form>';
+        const [external, original] = document.forms;
+        const box = original.querySelector("input")!;
+        const host = original.querySelector("lily-accordion-checkbox")!;
+        box.setAttribute("form", "other");
+        box.click();
+        original.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(box.checked).toBe(true);
+        external.reset();
+        box.click();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(host.hasAttribute("checked")).toBe(true);
+        external.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(host.hasAttribute("checked")).toBe(false);
+        box.click();
+        external.reset();
+        host.remove();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(host.hasAttribute("checked")).toBe(true);
+    });
+
     test("toggling the checkbox reveals the panel and dispatches lily-change", () => {
         const host = render(
             '<lily-accordion-checkbox label="Comments">Content</lily-accordion-checkbox>',
