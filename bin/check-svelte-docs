@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Each Svelte block is a standalone example. Type-check its imports and props
+// against the component sources, without building or modifying the packages.
+// Pass component names to check a subset, for example bin/check-svelte-docs Button.
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const pkg = path.resolve(__dirname, "..", "lily-design-system-svelte-headless");
+const components = path.join(pkg, "components");
+const selection = process.argv.slice(2);
+const pages = fs
+    .readdirSync(components)
+    .filter((name) => fs.existsSync(path.join(components, name, "index.md")));
+for (const name of selection) {
+    if (!pages.includes(name)) throw new Error("Unknown Svelte component: " + name);
+}
+
+const checker = path.join(pkg, "node_modules/.bin/svelte-check");
+if (!fs.existsSync(checker)) {
+    console.error("Install dependencies in " + pkg + " to run svelte-check.");
+    process.exit(1);
+}
+const work = fs.mkdtempSync(path.join(pkg, ".docs-check-"));
+try {
+    const examples = new Map();
+    for (const name of selection.length ? selection : pages) {
+        const source = fs.readFileSync(path.join(components, name, "index.md"), "utf8");
+        const blocks = source.matchAll(/^(`{3,})svelte[ \t]*\r?\n([\s\S]*?)^\1[ \t]*\r?$/gm);
+        let remaining = source.match(/^`{3,}svelte[ \t]*\r?$/gm)?.length ?? 0;
+        for (const match of blocks) {
+            remaining--;
+            const code = match[2];
+            const line = source.slice(0, match.index).split("\n").length + 1;
+            if (/^\s*import\s+/.test(code)) {
+                throw new Error(
+                    `components/${name}/index.md:${line} Move the import inside <script> or use a ts code fence.`,
+                );
+            }
+            const filename = name + "/example-" + line + ".svelte";
+            fs.mkdirSync(path.join(work, name), { recursive: true });
+            // Svelte treats markup without a script as unchecked JavaScript.
+            const script = /<script\b/.test(code) ? "" : '\n<script lang="ts"></script>\n';
+            fs.writeFileSync(path.join(work, filename), code + script);
+            examples.set(filename, { name, line });
+        }
+        if (remaining)
+            throw new Error(`components/${name}/index.md has an unclosed Svelte example`);
+    }
+    if (!examples.size) throw new Error("No Svelte examples found");
+    const locale = "@lilydesignsystem/svelte-locale-translations";
+    const config = {
+        extends: "../tsconfig.json",
+        compilerOptions: {
+            noEmit: true,
+            rootDirs: [".", "../components"],
+            paths: {
+                [locale]: ["../../lily-design-system-svelte-locale-translations/index.ts"],
+                [locale + "/*"]: [
+                    "../../lily-design-system-svelte-locale-translations/label-packs/*.json",
+                ],
+            },
+        },
+        include: [...examples.keys()],
+    };
+    fs.writeFileSync(path.join(work, "tsconfig.json"), JSON.stringify(config));
+    console.log("Checking " + examples.size + " Svelte examples...");
+    const result = spawnSync(
+        checker,
+        ["--tsconfig", "./tsconfig.json", "--fail-on-warnings", "--output", "machine-verbose"],
+        { cwd: work, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+    );
+    if (result.error) throw result.error;
+    if (result.stderr) process.stderr.write(result.stderr);
+    for (const row of result.stdout.trim().split("\n")) {
+        // machine-verbose prefixes each diagnostic with a timestamp.
+        const content = row.replace(/^\d+ /, "");
+        if (content.startsWith("START ")) continue;
+        if (!content.startsWith("{")) {
+            console.log(content);
+            continue;
+        }
+        const { filename, start, type, message } = JSON.parse(content);
+        const page = examples.get(filename?.split(path.sep).join("/"));
+        if (!page || !start) {
+            console.error(content);
+            continue;
+        }
+        console.error(
+            `components/${page.name}/index.md:${page.line + start.line}:${start.character + 1} ${type} ${message}`,
+        );
+    }
+    process.exitCode = result.status ?? 1;
+} finally {
+    fs.rmSync(work, { recursive: true, force: true });
+}

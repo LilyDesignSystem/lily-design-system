@@ -17,10 +17,11 @@ while [ "$#" -gt 0 ]; do
         --changed) MODE="changed"; shift ;;
         --no-cache|--full) USE_CACHE=0; shift ;;
         --base)
-            [ "$#" -ge 2 ] || { >&2 printf %s\\n "bin/test: --base requires a git ref"; exit 2; }
+            [ -n "${2:-}" ] || { >&2 printf %s\\n "bin/test: --base requires a git ref"; exit 2; }
             BASE_REF="$2"
             shift 2
             ;;
+        --base=) echo "bin/test: --base requires a git ref" >&2; exit 2 ;;
         --base=*) BASE_REF="${1#--base=}"; shift ;;
         -h|--help)
             sed -n '5,10p' "$0" | sed 's/^# \{0,1\}//'
@@ -43,7 +44,7 @@ ERRFLAG="$(mktemp)"
 # The output of the check that is running, which check_err prints: without it a check that crashed reads like a stale file
 # (tasks.md P48-T5).
 CHECKLOG="$(mktemp)"
-trap 'rm -f "$ERRFLAG" "$CHECKLOG" "${ERRFLAG}.slugs" "${ERRFLAG}.dirs" "${ERRFLAG}.locks"' EXIT
+trap 'rm -f "$ERRFLAG" "$CHECKLOG" "${ERRFLAG}.slugs" "${ERRFLAG}.dirs" "${ERRFLAG}.locks" "${ERRFLAG}.changed"' EXIT
 
 err() { >&2 printf %s\\n "Error: ${*}"; printf 1 >> "$ERRFLAG"; }
 check_err() {
@@ -114,6 +115,10 @@ ai_exists_or_err() {
 ## Main
 
 top="$(git rev-parse --show-toplevel)"
+if test "$MODE" = "changed"; then
+    # Use the same change set for scaffolding and the external checks.
+    node "$top/bin/changed-files.mjs" "$BASE_REF" > "${ERRFLAG}.changed"
+fi
 
 # repo_root_ai_exists_or_err is identical to ai_exists_or_err now that
 # every dir uses spec/index.md; kept as an alias for callers that read
@@ -476,27 +481,9 @@ fi
 # .docs-check directories created by check-*-docs cannot race with git status --porcelain.
 run_scaffolder_dry_run=1
 if test "$MODE" = "changed"; then
-    # Only run scaffolder dry-run if a scaffolder or catalog changed
-    run_scaffolder_dry_run="$(node - "$top" "$BASE_REF" <<'JS'
-const { execFileSync } = require("node:child_process");
-const [top, baseRef] = process.argv.slice(2);
-const lines = (cmd, args) => {
-    try { return execFileSync(cmd, args, { cwd: top, encoding: "utf8" }).split("\n").filter(Boolean); }
-    catch { return []; }
-};
-const changed = new Set([
-    ...lines("git", ["diff", "--name-only", "HEAD"]),
-    ...lines("git", ["ls-files", "--others", "--exclude-standard"]),
-    ...(baseRef ? lines("git", ["diff", "--name-only", `${baseRef}...HEAD`]) : []),
-]);
-if (changed.size === 0) {
-    for (const f of lines("git", ["diff", "--name-only", "@{upstream}...HEAD"])) changed.add(f);
-    if (changed.size === 0) for (const f of lines("git", ["diff", "--name-only", "HEAD~1...HEAD"])) changed.add(f);
-}
-const watch = /^(bin\/(new-component|create-component-directory|create-implementation-directory|test)|components\.tsv|components-categories\.tsv)/;
-console.log([...changed].some((f) => watch.test(f)) ? "1" : "0");
-JS
-)"
+    if ! grep -Eq '^(bin/(new-component|create-component-directory|create-implementation-directory|test)|components(-categories)?\.tsv)' "${ERRFLAG}.changed"; then
+        run_scaffolder_dry_run=0
+    fi
 fi
 if test "$run_scaffolder_dry_run" = "1"; then
     dry_before="$(git -C "$top" status --porcelain -- . ':(exclude).claude' | cksum)"
@@ -511,7 +498,7 @@ if test "$run_scaffolder_dry_run" = "1"; then
 fi
 
 # Parallel + content-cached runner for external checks and Angular prerender sweep.
-if ! node - "$top" "$MODE" "$USE_CACHE" "$BASE_REF" <<'JS'
+if ! node - "$top" "$MODE" "$USE_CACHE" "${ERRFLAG}.changed" <<'JS'
 "use strict";
 const fs = require("node:fs");
 const os = require("node:os");
@@ -519,22 +506,13 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const { execFileSync, spawn } = require("node:child_process");
 
-const [top, mode, useCacheArg, baseRef] = process.argv.slice(2);
+const [top, mode, useCacheArg, changedPath] = process.argv.slice(2);
 const useCache = useCacheArg === "1" && (mode === "all" || mode === "changed");
 const cacheDir = path.join(top, ".ci", "test-cache");
 const hasPrettier = fs.existsSync(path.join(top, "node_modules/prettier/package.json"));
 const hasMarked = fs.existsSync(path.join(top, "lilydesignsystem.github.io/node_modules/marked/package.json"));
 const hasAngularVitest = fs.existsSync(path.join(top, "lily-design-system-angular-headless/node_modules/.bin/vitest"));
-
-function gitLines(args) {
-    try {
-        return execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
-            .split("\n")
-            .filter(Boolean);
-    } catch {
-        return [];
-    }
-}
+const hasSvelteCheck = fs.existsSync(path.join(top, "lily-design-system-svelte-headless/node_modules/.bin/svelte-check"));
 
 // One snapshot of tracked + dirty/untracked files in memory (milliseconds total, zero per-check git forks).
 const trackedOids = new Map();
@@ -552,24 +530,14 @@ for (const entry of lsRaw.split("\0")) {
     trackedOids.set(file, meta[1]);
 }
 
-const dirtySet = new Set();
-const statusRaw = execFileSync("git", ["status", "--porcelain=v1", "-z", "-uall", "--", ".", ":(exclude).claude"], {
+const statusRaw = execFileSync("git", ["status", "--porcelain=v1", "-z", "--no-renames", "-uall", "--", ".", ":(exclude).claude"], {
     cwd: top,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
 });
-const tokens = statusRaw.split("\0");
-for (let i = 0; i < tokens.length; i++) {
-    const rec = tokens[i];
+for (const rec of statusRaw.split("\0")) {
     if (!rec) continue;
-    const xy = rec.slice(0, 2);
     const file = rec.slice(3);
-    if (!file) continue;
-    dirtySet.add(file);
-    if (xy[0] === "R" || xy[0] === "C") {
-        const orig = tokens[++i];
-        if (orig) dirtySet.add(orig);
-    }
     const full = path.join(top, file);
     if (!fs.existsSync(full)) {
         trackedOids.delete(file);
@@ -590,18 +558,7 @@ for (let i = 0; i < tokens.length; i++) {
 
 const allFiles = [...trackedOids.keys()].sort();
 
-// Changed paths for --changed mode.
-let changedFiles = null;
-if (mode === "changed") {
-    const changed = new Set(dirtySet);
-    if (baseRef) {
-        for (const f of gitLines(["diff", "--name-only", `${baseRef}...HEAD`])) changed.add(f);
-    } else if (changed.size === 0) {
-        for (const f of gitLines(["diff", "--name-only", "@{upstream}...HEAD"])) changed.add(f);
-        if (changed.size === 0) for (const f of gitLines(["diff", "--name-only", "HEAD~1...HEAD"])) changed.add(f);
-    }
-    changedFiles = [...changed];
-}
+const changedFiles = mode === "changed" ? fs.readFileSync(changedPath, "utf8").split("\n").filter(Boolean) : [];
 
 // Fast collision-resistant 128-bit fingerprint over sorted (file, oid) pairs.
 function fingerprint(matchFn, extra) {
@@ -731,7 +688,7 @@ const checks = [
     { id: "check-ci-green-test", cmd: ["bin/check-ci-green.test"], err: "bin/check-ci-green would let a publish through without green CI; run bin/check-ci-green.test", watch: matchAny("bin/check-ci-green", "bin/check-ci-green.test") },
     { id: "release-test", cmd: ["bin/release.test"], err: "bin/release orders a release wrongly or accepts what it should refuse; run bin/release.test", watch: matchAny("bin/release", "bin/release.test", "bin/check-package-metadata.changelog-allow.json") },
     { id: "commit-if-green-test", cmd: ["bin/commit-if-green.test"], err: "bin/commit-if-green would commit past a failing bin/test, or commit more than the paths named; see bin/commit-if-green.test", watch: matchAny("bin/commit-if-green", "bin/commit-if-green.test") },
-    { id: "ci-test", cmd: ["bin/ci.test"], err: "bin/ci self-tests failed; see bin/ci.test", watch: matchAny("bin/ci", "bin/ci.test", "bin/check-ci-green", "bin/list-helper-packages", "bin/coverage-report") },
+    { id: "ci-test", cmd: ["bin/ci.test"], err: "bin/ci self-tests failed; see bin/ci.test", watch: matchAny("bin/ci", "bin/ci.test", "bin/changed-files.mjs", "bin/check-ci-green", "bin/list-helper-packages", "bin/coverage-report") },
     { id: "check-generated-files", cmd: ["bin/check-generated-files"], err: "the Generated files table in AGENTS/lily.md disagrees with bin/; run bin/check-generated-files", watch: matchAny("bin/check-generated-files", "AGENTS/lily.md", "bin/") },
     { id: "check-port-parity", cmd: ["bin/check-port-parity", "--quiet"], err: "a port (Web Components, Alpine) drifted from its reference; run bin/check-port-parity", watch: matchAny("bin/check-port-parity", "bin/check-port-parity.allow.json", "bin/list-helper-packages", isHelperPkg) },
     { id: "check-aria-baseline", cmd: ["bin/check-aria-baseline", "--quiet"], err: "an HTML or Blazor root differs from what Svelte renders; run bin/check-aria-baseline", watch: matchAny("bin/check-aria-baseline", "shared/aria-baseline.json", /^lily-design-system-(html|blazor|svelte)-headless/, "components.tsv") },
@@ -747,6 +704,7 @@ const checks = [
     { id: "check-documented-props", cmd: ["bin/check-documented-props"], err: "a component contract documents a prop the component does not have; run bin/check-documented-props", watch: matchAny("bin/check-documented-props", "bin/check-documented-props.allow.json", "components/", "components.tsv", /^lily-design-system-svelte-headless/) },
     { id: "check-vue-docs", cmd: ["bin/check-vue-docs"], err: "a Vue component doc shows another framework's code, or an example its component does not accept; run bin/check-vue-docs", wave: 2, watch: matchAny("bin/check-vue-docs", /^lily-design-system-vue-headless/) },
     { id: "check-solid-docs", cmd: ["bin/check-solid-docs"], err: "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs", wave: 2, watch: matchAny("bin/check-solid-docs", /^lily-design-system-solid-headless/) },
+    { id: "check-svelte-docs", cmd: ["bin/check-svelte-docs"], err: "a Svelte example does not type-check. Run bin/check-svelte-docs", need: "svelte-check", wave: 2, watch: matchAny("bin/check-svelte-docs", /^lily-design-system-svelte-(headless|locale-translations)\//) },
     { id: "check-react-docs", cmd: ["bin/check-react-docs"], err: "a React component page has an example that does not type-check; run bin/check-react-docs", wave: 2, watch: matchAny("bin/check-react-docs", /^lily-design-system-react-headless/) },
     { id: "check-html-docs", cmd: ["bin/check-html-docs"], err: "an HTML or Alpine Usage note disagrees with its markup, or an HTML or Alpine component page's Markup is stale; run bin/check-html-docs", watch: matchAny("bin/check-html-docs", /^lily-design-system-(html|alpine)-headless/) },
     { id: "check-dropped-children", cmd: ["bin/check-dropped-children"], err: "content is passed to a component that renders none; run bin/check-dropped-children", watch: matchAny("bin/check-dropped-children", isHeadless, isExample, /\.(tsx|jsx|svelte|vue|ts|html)$/) },
@@ -784,6 +742,9 @@ if (!hasPrettier) {
 if (!hasPrettier || !hasMarked) {
     reportErr("bin/test-generators needs the root install and the docs site's (marked); run pnpm install in both");
 }
+if (!hasSvelteCheck) {
+    process.stdout.write("bin/test: skipped Svelte examples. Run pnpm install in lily-design-system-svelte-headless\n");
+}
 if (!hasAngularVitest) {
     process.stdout.write("bin/test: skipped the Angular prerender sweep (no node_modules; run pnpm install there)\n");
 }
@@ -799,6 +760,7 @@ for (const c of checks) {
     if (c.need === "prettier-optional" && !hasPrettier) continue;
     if (c.need === "prettier+marked" && (!hasPrettier || !hasMarked)) continue;
     if (c.need === "angular-vitest" && !hasAngularVitest) continue;
+    if (c.need === "svelte-check" && !hasSvelteCheck) continue;
     if (mode === "changed" && !runAllInChanged) {
         if (changedFiles.length === 0) continue;
         if (!changedFiles.some((f) => c.watch(f))) continue;

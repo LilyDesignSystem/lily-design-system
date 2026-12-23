@@ -66,18 +66,29 @@ Fail fast in **2–3.5 s** on cheap structural checks before launching any compi
 
 ### Tier 2 — Changed-Only Testing (`bin/test --changed`, `bin/ci --changed`, `make test-changed`)
 
-Scope both structural checks and framework test suites to only what changed:
+Use `bin/test --changed` to check repository rules while editing. Use `bin/ci --changed` to add lint and package tests.
 
-- **Change detection:** Collects modified and untracked working-tree files via `git status --porcelain=v1 -z -uall -- . ':(exclude).claude'`. If `--base <ref>` is supplied (or if the working tree is clean), it adds `git diff --name-only <ref>...HEAD` (falling back to `@{upstream}...HEAD` and then `HEAD~1...HEAD`).
-- **Scoped `bin/test --changed` checks:** Each external check in `bin/test` declares a `watch` matcher built with `matchAny(...)` supporting path prefixes, exact file paths, predicate functions (`isHeadless`, `isExample`, `isSite`, `isTheme`, `isCatalog`, `isCompDocs`, `isHelperPkg`), and regular expressions. Only checks whose `watch` patterns match at least one changed file execute (unless core catalog inputs `bin/test`, `components.tsv`, or `components-categories.tsv` changed, which triggers the full external set). Cached passing results from `.ci/test-cache/` are reused in `--changed` mode too unless `--no-cache` is passed.
-- **Two-stage `bin/ci --changed [--base <ref>] [--with-e2e]`:**
-  1. **Stage 1 (fail-fast cheap checks):** Clean working-tree guard, path-scoped Prettier and ESLint, offline-aware `cspell`, and `bin/test --changed`. If any Stage 1 step fails, Stage 2 never boots any test runner.
-  2. **Stage 2 (targeted package runners):** Maps changed files per package cleanly:
-     - **JS/TS Vitest packages (headless, `-headless-identifiers`, helpers, example apps, and `shared/`):** Runs `./node_modules/.bin/vitest related --run -- <files>` for modified files inside that package (or full Vitest `--run` when `package.json` or a Vitest/Vite config changed, respecting local worker limits). Changes under `shared/` also map synced consumer targets via `vitest related`.
-     - **`lily-design-system-html-headless` and `-identifiers`:** Runs WDIO selectively with `--spec <file>` for changed `*.test.js` / `*.spec.js` files instead of sweeping every component.
-     - **Blazor (`lily-design-system-blazor-headless` / helpers):** Runs `dotnet test --filter FullyQualifiedName~<ClassName>` for changed `*Tests.cs` or component test classes.
-     - **`.vscode/` tests:** Skipped locally when not installed and deferred to GitHub CI.
-     - **Browser smoke (`--with-e2e`):** Off by default to avoid local browser launches; when `--with-e2e` is passed, runs `--project=chromium` only for Playwright example apps / helpers whose files changed, or `LILY_BROWSER_SMOKE=1` Chromium-only Vitest browser smoke for Svelte/React headless. Cross-browser Firefox/WebKit suites, `coverage-floor`, `consumer-smoke`, and `shadcn-registry` stay deferred to free GitHub CI (`bin/ci --remote`).
+| To check                                   | Run                                              |
+| ------------------------------------------ | ------------------------------------------------ |
+| Staged, unstaged and untracked files only  | `bin/ci --changed --base HEAD`                   |
+| Branch changes plus local edits            | `bin/ci --changed --base origin/main`            |
+| The same changes with Chromium smoke tests | `bin/ci --changed --base origin/main --with-e2e` |
+
+Both commands use [the same Git comparison](../../../bin/changed-files.mjs). An explicit base includes changes since its common ancestor with `HEAD` and any local edits. A missing ref or failed comparison stops the run. Without `--base`, local edits take precedence. On a clean tree the commands try the upstream branch, then the previous commit. Both sides of a rename count, and `.claude/` worktrees are excluded.
+
+`bin/test --changed` always runs the structural checks. It selects external checks by the files each check watches. Changes to `bin/test`, `components.tsv` or `components-categories.tsv` select every runnable check. Use `--no-cache` to rerun selected checks even when their inputs match a previous pass.
+
+`bin/ci --changed` exits early if there are no changes. Otherwise it checks for tracked build artifacts, runs path-scoped formatting, lint and offline spelling checks where available, then runs `bin/test --changed`. A failure here stops the run before package tests start.
+
+| Changed files                                                     | Package tests                                                                                                                                                  |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript, TypeScript and framework sources, including `shared/` | Vitest runs related tests in each changed package. Edits to `package.json`, `tsconfig.json` or the main Vite or Vitest config select the package's unit suite. |
+| HTML headless components and identifiers                          | WebdriverIO runs matching component specs for up to 15 changed slugs. Larger sweeps run in CI.                                                                 |
+| Blazor components or tests                                        | The .NET runner filters by test class when possible. Changed JavaScript tests under `tests/js/` run with Node when the scratch jsdom install is available.     |
+
+Some tests read JSON from disk, so Vitest cannot infer the dependency from imports. A change under `label-packs/` also selects the package’s label pack and zone name tests. A change under `zone-names/` selects the zone name tests.
+
+Add `--with-e2e` to run Vitest browser tests and Playwright in Chromium. Edited specs run directly. If no edited spec remains, React and Svelte headless run the Chromium browser suite, and Playwright runs one smoke spec per changed package. Playwright prefers the accessibility spec, then the component index, then the first top-level spec in filename order. HTML headless WebdriverIO tests run independently of this flag. Full cross-browser and cross-framework runs remain available through `bin/ci --remote`.
 
 ### Tier 3 — Bounded-Parallel Content-Cached Full Gate (`bin/test`, `bin/test --no-cache`)
 

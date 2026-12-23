@@ -4,6 +4,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 top="$(dirname "$here")"
 unset $(git rev-parse --local-env-vars)
+# A nested bin/ci must not append its simulated failures to the parent job's receipt.
+unset LILY_CI_STEP_LOG LILY_BROWSER_SMOKE
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 
@@ -26,7 +28,7 @@ node "$top/bin/coverage-report" --only shared >/dev/null 2>&1 || rc=$?
 repo="$scratch/repo"
 fake="$scratch/fake"
 mkdir -p "$repo/bin" "$fake"
-cp "$top/bin/ci" "$top/bin/check-ci-green" "$repo/bin/"
+cp "$top/bin/ci" "$top/bin/changed-files.mjs" "$top/bin/check-ci-green" "$repo/bin/"
 cat > "$repo/bin/test" <<'EOF'
 #!/usr/bin/env bash
 exit "${FAKE_BIN_TEST_EXIT:-0}"
@@ -58,6 +60,7 @@ git config user.email test@example.com
 git config user.name test
 git config commit.gpgsign false
 echo "# Readme" > README.md
+printf 'node_modules/\n.ci/\n' > .gitignore
 git add -A
 git commit -q -m "initial"
 sha="$(git rev-parse HEAD)"
@@ -96,8 +99,120 @@ if FAKE_BIN_TEST_EXIT=1 bin/ci --changed >/dev/null 2>&1; then
     fail "bin/ci --changed exited 0 when bin/test --changed failed"
 fi
 
-# Clean tree with single commit and no upstream: bin/ci --changed prints no changed files or diffs HEAD~1..HEAD cleanly.
+# Clean tree with a single commit and no upstream.
 git checkout -q -- README.md
-bin/ci --changed >/dev/null 2>&1 || fail "bin/ci --changed failed on clean repo"
+bin/ci --changed > "$scratch/log" 2>&1 || fail "bin/ci --changed failed on clean repo"
+grep -q 'no changed files' "$scratch/log" || fail "expected an empty change set"
+
+# Neither gate may treat a typo as an empty diff.
+for gate in bin/ci "$top/bin/test"; do
+    if "$gate" --changed --base missing-base > "$scratch/log" 2>&1; then
+        fail "$gate accepted an unknown base"
+    fi
+    grep -q 'cannot resolve --base missing-base' "$scratch/log" || fail "$gate did not explain the bad ref"
+    rc=0
+    "$gate" --changed --base= > "$scratch/log" 2>&1 || rc=$?
+    [ "$rc" -eq 2 ] || fail "$gate accepted an empty --base"
+done
+
+# 5. Exercise the real planner and shell dispatch without installing packages or starting browsers.
+export RUNNER_TEMP="$scratch/runner" CALLS="$scratch/calls"
+react=lily-design-system-react-headless
+app=lily-design-system-blazor-web-examples
+blazor=lily-design-system-blazor-headless
+locale=lily-design-system-react-locale-translations
+mkdir -p "$locale/label-packs"
+touch "$locale/label-pack.test.ts" "$locale/zone-names.test.ts" "$locale/intl-labels.test.ts"
+mkdir -p "$react/browser-tests" "$app/e2e" "$blazor/tests/js" "$RUNNER_TEMP/jsdom/node_modules/jsdom"
+touch "$react/vitest.browser.config.ts" "$app/playwright.config.ts" "$app/e2e/accessibility.spec.ts"
+git add -A
+git commit -q -m "runner configs"
+cat > "$fake/runner" <<'EOF'
+#!/usr/bin/env bash
+printf '%s %s %s %s\n' "${PWD##*/}" "${0##*/}" "${LILY_BROWSER_SMOKE:-off}" "$*" >> "$CALLS"
+exit "${FAKE_RUNNER_EXIT:-0}"
+EOF
+chmod +x "$fake/runner"
+for pkg in "$react" "$app" shared "$locale"; do
+    mkdir -p "$pkg/node_modules/.bin"
+    cp "$fake/runner" "$pkg/node_modules/.bin/vitest"
+done
+cp "$fake/runner" "$app/node_modules/.bin/playwright"
+touch "$react/browser-tests/dialog.browser.tsx" "$app/e2e/booking.spec.ts" shared/search.ts
+cat > "$blazor/tests/js/dialog.test.mjs" <<'EOF'
+import assert from "node:assert/strict";
+import { appendFileSync } from "node:fs";
+import { join } from "node:path";
+assert.equal(process.env.JSDOM_PATH, join(process.env.RUNNER_TEMP, "jsdom/node_modules/jsdom"));
+appendFileSync(process.env.CALLS, "node test\n");
+EOF
+
+run_changed() {
+    : > "$CALLS"
+    bin/ci --changed "$@" > "$scratch/log" 2>&1 || { cat "$scratch/log" >&2; fail "bin/ci --changed $* failed"; }
+    sort "$CALLS" > "$scratch/actual"
+    sort > "$scratch/expected"
+    diff -u "$scratch/expected" "$scratch/actual" || fail "unexpected runners for --changed $*"
+}
+
+if FAKE_BIN_TEST_EXIT=1 bin/ci --changed --with-e2e > "$scratch/log" 2>&1; then
+    fail "failed gate accepted"
+fi
+[ ! -s "$CALLS" ] || fail "a package runner started after a failed gate"
+run_changed <<EOF
+node test
+shared vitest off related --run search.ts
+EOF
+run_changed --with-e2e <<EOF
+node test
+shared vitest off related --run search.ts
+$react vitest 1 run --config vitest.browser.config.ts browser-tests/dialog.browser.tsx
+$app playwright off test --project=chromium e2e/booking.spec.ts
+EOF
+if FAKE_RUNNER_EXIT=1 bin/ci --changed > "$scratch/log" 2>&1; then
+    fail "a failed package runner returned success"
+fi
+
+# A clean tree falls back to the previous commit only without an explicit base.
+git add -A
+git commit -q -m "specs"
+run_changed --base=HEAD </dev/null
+run_changed <<EOF
+node test
+shared vitest off related --run search.ts
+EOF
+
+# An explicit base adds committed files to local edits. Keep both sides of
+# renames, preserve non-ASCII paths and prune agent worktrees.
+mkdir -p .claude/worktrees/ignored
+touch .claude/worktrees/ignored/file.ts
+git mv shared/search.ts "shared/café search.ts"
+touch shared/vitest.config.ts "$app/Index.razor" "$react/vite.config.js"
+if bin/ci --changed --base=missing-base > "$scratch/log" 2>&1; then
+    fail "local edits hid a bad base"
+fi
+node bin/changed-files.mjs HEAD > "$scratch/paths"
+grep -Fxq "shared/café search.ts" "$scratch/paths" || fail "missing rename destination"
+grep -Fxq shared/search.ts "$scratch/paths" || fail "missing rename source"
+if grep -q '^\.claude/' "$scratch/paths"; then fail "included agent worktrees"; fi
+run_changed --with-e2e --base HEAD <<EOF
+shared vitest off run
+$react vitest off run
+$react vitest 1 run --config vitest.browser.config.ts
+$app playwright off test --project=chromium e2e/accessibility.spec.ts
+EOF
+run_changed --base HEAD~1 <<EOF
+node test
+shared vitest off run
+$react vitest off run
+EOF
+
+# JSON packs are opened dynamically. Vitest needs their readers named explicitly.
+touch "$locale/label-packs/vi-001.json"
+run_changed <<EOF
+shared vitest off run
+$react vitest off run
+$locale vitest off related --run label-packs/vi-001.json label-pack.test.ts zone-names.test.ts
+EOF
 
 echo "ci.test: OK"

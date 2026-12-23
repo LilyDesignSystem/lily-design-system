@@ -4,7 +4,7 @@
 #   bin/ci --list                 the jobs, in the order --full runs them
 #   bin/ci --smoke                seconds: structural smoke checks + lint/format on dirty files
 #   bin/ci --changed [--base R] [--with-e2e]
-#                                 smoke-first + changed-only local tests, deferring full suites to GitHub CI
+#                                 targeted local tests. Add --with-e2e for Chromium smoke in Vitest and Playwright
 #   bin/ci --remote [--watch] [--dispatch]
 #                                 check, watch, or dispatch free remote GitHub Actions CI
 #   bin/ci --job <name> [arg...]  one job; a matrix job takes its matrix values (default: all of them)
@@ -184,44 +184,14 @@ lint_paths() {
     return "$failed"
 }
 
-resolve_changed_files() {
-    local base_ref="${1:-}"
-    node - "$top" "$base_ref" <<'JS'
-const { execFileSync } = require("node:child_process");
-const [top, baseRef] = process.argv.slice(2);
-const lines = (args) => {
-    try {
-        return execFileSync("git", args, { cwd: top, encoding: "utf8" })
-            .split("\n")
-            .filter((l) => l && !l.startsWith(".claude/"));
-    } catch {
-        return [];
-    }
-};
-const out = new Set();
-if (baseRef) {
-    for (const f of lines(["diff", "--name-only", `${baseRef}...HEAD`])) out.add(f);
-    for (const f of lines(["diff", "--name-only", "HEAD"])) out.add(f);
-    for (const f of lines(["ls-files", "--others", "--exclude-standard", "--", ".", ":(exclude).claude"])) out.add(f);
-} else {
-    for (const f of lines(["diff", "--name-only", "HEAD"])) out.add(f);
-    for (const f of lines(["ls-files", "--others", "--exclude-standard", "--", ".", ":(exclude).claude"])) out.add(f);
-    if (out.size === 0) {
-        for (const f of lines(["diff", "--name-only", "@{upstream}...HEAD"])) out.add(f);
-        if (out.size === 0) for (const f of lines(["diff", "--name-only", "HEAD~1...HEAD"])) out.add(f);
-    }
-}
-process.stdout.write([...out].sort().join("\n") + (out.size ? "\n" : ""));
-JS
-}
-
 smoke_checks() {
-    local failed=0 dirty=()
+    local failed=0 dirty=() files
     step "smoke: no tracked node_modules or dist" no_junk || failed=1
     step "smoke: bin/test --smoke" bin/test --smoke || failed=1
+    files="$(node bin/changed-files.mjs)" || return 1
     while IFS= read -r line; do
         [ -n "$line" ] && dirty+=("$line")
-    done < <(resolve_changed_files "")
+    done <<< "$files"
     if [ "${#dirty[@]}" -gt 0 ]; then
         lint_paths "${dirty[@]}" || failed=1
     fi
@@ -233,17 +203,19 @@ changed_checks() {
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --base)
-                [ "$#" -ge 2 ] || usage
+                [ -n "${2:-}" ] || usage
                 base_ref="$2"; shift 2 ;;
+            --base=) usage ;;
             --base=*) base_ref="${1#--base=}"; shift ;;
             --with-e2e) with_e2e=1; shift ;;
             *) usage ;;
         esac
     done
-    local changed=()
+    local changed=() files
+    files="$(node bin/changed-files.mjs "$base_ref")" || return 1
     while IFS= read -r line; do
         [ -n "$line" ] && changed+=("$line")
-    done < <(resolve_changed_files "$base_ref")
+    done <<< "$files"
     if [ "${#changed[@]}" -eq 0 ]; then
         echo "bin/ci --changed: no changed files"
         return 0
@@ -289,10 +261,26 @@ for (const f of files) {
 for (const [pkg, rels] of [...byPkg.entries()].sort()) {
     const pkgDir = path.join(top, pkg);
     if (!fs.existsSync(pkgDir)) continue;
-    if (pkg === "shared") {
-        const ts = rels.filter((r) => /\.(ts|js|mjs|json)$/.test(r));
-        if (ts.length) console.log(["shared", pkg, ...ts].join("\t"));
-        continue;
+    const exists = (r) => fs.existsSync(path.join(pkgDir, r));
+
+    // Browser suites are opt-in, including in packages with their own unit runner (Blazor).
+    if (withE2e && exists("vitest.browser.config.ts")) {
+        const specs = rels.filter((r) => /^browser-tests\/.*\.browser\.(ts|tsx|js)$/.test(r) && exists(r));
+        console.log(["vitest-browser-smoke", pkg, ...specs].join("\t"));
+    }
+    const testDir = pkg === "lilydesignsystem.github.io" ? "tests" : "e2e";
+    const isPlaywright = exists("playwright.config.ts");
+    if (withE2e && isPlaywright) {
+        const isSpec = (r) => /\.(spec|test)\.(ts|tsx|js)$/.test(r);
+        const specs = rels.filter((r) => r.startsWith(testDir + "/") && isSpec(r) && exists(r));
+        if (!specs.length && exists(testDir)) {
+            // Prefer the example apps' accessibility smoke. Alpine has a component index
+            // test instead. Helpers have small, package-specific suites.
+            const names = fs.readdirSync(path.join(pkgDir, testDir)).filter(isSpec).sort();
+            const smoke = ["accessibility.spec.ts", "components-index.spec.ts"].find((name) => names.includes(name)) ?? names[0];
+            if (smoke) specs.push(testDir + "/" + smoke);
+        }
+        if (specs.length) console.log(["playwright-chromium", pkg, ...specs].join("\t"));
     }
     if (pkg.startsWith("lily-design-system-blazor-")) {
         const csprojs = [];
@@ -303,7 +291,7 @@ for (const [pkg, rels] of [...byPkg.entries()].sort()) {
             }
         };
         walk(pkgDir);
-        const jsTests = rels.filter((r) => r.startsWith("tests/js/") && /\.(js|mjs|ts)$/.test(r));
+        const jsTests = rels.filter((r) => r.startsWith("tests/js/") && /\.(js|mjs|ts)$/.test(r) && exists(r));
         if (jsTests.length) console.log(["node-test", pkg, ...jsTests].join("\t"));
         if (csprojs.length) {
             const compNames = [...new Set(rels.map((r) => {
@@ -324,22 +312,31 @@ for (const [pkg, rels] of [...byPkg.entries()].sort()) {
         else if (rels.length) console.log(["wdio-all", pkg].join("\t"));
         continue;
     }
-    const browserFiles = rels.filter((r) => /^browser-tests\/.*\.browser\.(ts|tsx|js)$/.test(r));
-    if (browserFiles.length) console.log(["vitest-browser-smoke", pkg, ...browserFiles].join("\t"));
-    const e2eFiles = rels.filter((r) => /^e2e\/.*\.(spec|test)\.(ts|tsx|js)$/.test(r));
-    if (e2eFiles.length || (withE2e && pkg.endsWith("-examples"))) {
-        console.log(["playwright-chromium", pkg, ...(e2eFiles.length ? e2eFiles : ["e2e/accessibility.spec.ts"])].join("\t"));
-    }
-    const unitRels = rels.filter((r) => !/^browser-tests\//.test(r) && !/^e2e\//.test(r) && /\.(ts|tsx|js|mjs|cjs|svelte|vue|njk|html|json)$/.test(r));
+    if (!exists("package.json") && !exists("node_modules/.bin/vitest")) continue;
+    const unitRels = rels.filter((r) =>
+        !r.startsWith("browser-tests/") && !r.startsWith("e2e/") &&
+        !(isPlaywright && r.startsWith(testDir + "/")) &&
+        r !== "vitest.browser.config.ts" && r !== "playwright.config.ts" &&
+        /\.(ts|tsx|js|mjs|cjs|svelte|vue|njk|html|json)$/.test(r));
     if (unitRels.length) {
-        const kind = unitRels.some((r) => r === "package.json" || r === "tsconfig.json" || r === "vitest.config.ts" || r === "vite.config.ts")
+        const kind = unitRels.some((r) => r === "package.json" || r === "tsconfig.json" || /^vite(st)?\.config\.[cm]?[jt]s$/.test(r))
             ? "vitest-all"
             : "vitest-related";
-        console.log([kind, pkg, ...unitRels].join("\t"));
+        // Vitest cannot infer dependencies on packs read via readdirSync/readFileSync.
+        const inputs = new Set(unitRels);
+        if (unitRels.some((r) => r.startsWith("label-packs/"))) {
+            for (const test of fs.readdirSync(pkgDir).sort()) {
+                if (/^label-pack.*\.test\.ts$/.test(test)) inputs.add(test);
+            }
+        }
+        if (unitRels.some((r) => /^(label-packs|zone-names)\//.test(r)) && exists("zone-names.test.ts")) {
+            inputs.add("zone-names.test.ts");
+        }
+        console.log([kind, pkg, ...inputs].join("\t"));
     }
 }
 JS
-)"
+)" || return 1
 
     local kind arg1 rest
     while IFS=$'\t' read -r kind arg1 rest; do
@@ -349,31 +346,25 @@ JS
             IFS=$'\t' read -r -a items <<< "$rest"
         fi
         case "$kind" in
-            shared|vitest-related)
+            vitest-related|vitest-all)
                 if [ -x "$arg1/node_modules/.bin/vitest" ]; then
-                    local extra=()
-                    if [ "$arg1" = "lily-design-system-angular-headless" ] || [ "$arg1" = "lily-design-system-angular-headless-identifiers" ]; then
-                        extra=(--project unit)
+                    local args=(run) label="vitest"
+                    if [ "$kind" = vitest-related ]; then
+                        args=(related --run)
+                        label="vitest related"
                     fi
-                    step "changed: $arg1 (vitest related)" in_dir "$arg1" ./node_modules/.bin/vitest related --run ${extra[@]+"${extra[@]}"} "${items[@]}" || failed=1
-                else
-                    echo "bin/ci --changed: skipped $arg1 unit tests (not installed locally; deferred to GitHub CI)"
-                fi
-                ;;
-            vitest-all)
-                if [ -x "$arg1/node_modules/.bin/vitest" ]; then
-                    local extra=()
                     if [ "$arg1" = "lily-design-system-angular-headless" ] || [ "$arg1" = "lily-design-system-angular-headless-identifiers" ]; then
-                        extra=(--project unit)
+                        args+=(--project unit)
                     fi
-                    step "changed: $arg1 (vitest)" in_dir "$arg1" ./node_modules/.bin/vitest run ${extra[@]+"${extra[@]}"} || failed=1
+                    if [ "$kind" = vitest-related ]; then args+=("${items[@]}"); fi
+                    step "changed: $arg1 ($label)" in_dir "$arg1" ./node_modules/.bin/vitest "${args[@]}" || failed=1
                 else
                     echo "bin/ci --changed: skipped $arg1 unit tests (not installed locally; deferred to GitHub CI)"
                 fi
                 ;;
             vitest-browser-smoke)
                 if [ -x "$arg1/node_modules/.bin/vitest" ]; then
-                    step "changed: $arg1 (chromium browser smoke)" env LILY_BROWSER_SMOKE=1 in_dir "$arg1" ./node_modules/.bin/vitest run --config vitest.browser.config.ts "${items[@]}" || failed=1
+                    step "changed: $arg1 (chromium browser smoke)" in_dir "$arg1" env LILY_BROWSER_SMOKE=1 ./node_modules/.bin/vitest run --config vitest.browser.config.ts ${items[@]+"${items[@]}"} || failed=1
                 else
                     echo "bin/ci --changed: skipped $arg1 browser smoke (not installed locally; deferred to GitHub CI)"
                 fi
@@ -406,20 +397,14 @@ JS
                 ;;
             node-test)
                 if [ -d "$SCRATCH/jsdom/node_modules/jsdom" ]; then
-                    step "changed: $arg1 tests/js" env JSDOM_PATH="$SCRATCH/jsdom/node_modules/jsdom" in_dir "$arg1" node --test "${items[@]}" || failed=1
+                    step "changed: $arg1 tests/js" in_dir "$arg1" env JSDOM_PATH="$SCRATCH/jsdom/node_modules/jsdom" node --test "${items[@]}" || failed=1
                 else
                     echo "bin/ci --changed: skipped $arg1 tests/js (no scratch jsdom; deferred to GitHub CI)"
                 fi
                 ;;
             playwright-chromium)
                 if [ -x "$arg1/node_modules/.bin/playwright" ]; then
-                    local specs=() s
-                    for s in "${items[@]}"; do
-                        [ -f "$arg1/$s" ] && specs+=("$s")
-                    done
-                    if [ "${#specs[@]}" -gt 0 ]; then
-                        step "changed: $arg1 (playwright chromium)" in_dir "$arg1" ./node_modules/.bin/playwright test --project=chromium "${specs[@]}" || failed=1
-                    fi
+                    step "changed: $arg1 (playwright chromium)" in_dir "$arg1" ./node_modules/.bin/playwright test --project=chromium "${items[@]}" || failed=1
                 else
                     echo "bin/ci --changed: skipped $arg1 playwright (not installed locally; deferred to GitHub CI)"
                 fi
@@ -510,7 +495,8 @@ job_helper_packages() {
 headless_one() {
     local dir="$1"
     (cd "$dir" && pnpm install --frozen-lockfile --prefer-offline && pnpm run check) || return 1
-    # The Vue docs' usage blocks, type-checked against the components (tasks.md P65-T28).
+    # Type-check the usage examples against the installed framework packages.
+    if test "$dir" = lily-design-system-svelte-headless; then bin/check-svelte-docs || return 1; fi
     if test "$dir" = lily-design-system-vue-headless; then bin/check-vue-docs || return 1; fi
     if test "$dir" = lily-design-system-solid-headless; then bin/check-solid-docs || return 1; fi
     if test "$dir" = lily-design-system-react-headless; then bin/check-react-docs || return 1; fi
