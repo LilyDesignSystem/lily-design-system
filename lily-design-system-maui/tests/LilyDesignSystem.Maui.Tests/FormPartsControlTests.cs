@@ -9,6 +9,39 @@ namespace LilyDesignSystem.Maui.Tests;
 public class FormPartsControlTests
 {
     [Fact]
+    public void ReentrantAndReplacedRowsDoNotAnnounceSupersededChanges()
+    {
+        var previous = LilyAnnouncer.Current;
+        var spoken = new RecordingAnnouncer();
+        try
+        {
+            LilyAnnouncer.Current = spoken;
+            var rows = new RepeatableFieldset<string>
+            {
+                NewItem = () => "A",
+                AddedLabel = n => $"Added {n}",
+                RemovedLabel = n => $"Removed {n}",
+            };
+            var changes = 0;
+            rows.ItemsChanged += (_, _) =>
+            {
+                if (++changes == 1) rows.RemoveButtons[0].SendClicked();
+                if (changes == 3) rows.Items = ["Replacement"];
+            };
+            rows.AddButton.SendClicked();
+            Assert.Empty(rows.Items);
+            Assert.Equal(["Removed 1"], spoken.Spoken);
+            rows.AddButton.SendClicked();
+            Assert.Equal(["Replacement"], rows.Items);
+            Assert.Equal(["Removed 1"], spoken.Spoken);
+        }
+        finally
+        {
+            LilyAnnouncer.Current = previous;
+        }
+    }
+
+    [Fact]
     public void StaleButtonsCannotDeleteAnInPlaceReplacementOrReportAChange()
     {
         var rows = new List<string> { "A", "B", "C" };

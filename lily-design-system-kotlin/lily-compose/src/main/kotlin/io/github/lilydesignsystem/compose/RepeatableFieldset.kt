@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,7 +66,11 @@ public fun <T> RepeatableFieldset(
     val styles = LocalLilyTextStyles.current
     val count = items.size
     val (canAdd, canRemove) = repeatableAllowed(count, min, max)
-    var status by remember { mutableStateOf("") }
+    // A controlled parent may apply a change on a later render. Keep the
+    // requested feedback quiet until the resulting row count is present.
+    var pending by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    val status = remember(count) { pending?.takeIf { it.first == count }?.second.orEmpty() }
+    if (pending?.first == count) SideEffect { pending = null }
     Column(modifier = modifier.semantics { contentDescription = legend }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BasicText(legend, style = styles.strong, modifier = Modifier.semantics { heading() })
         items.forEachIndexed { index, entry ->
@@ -79,7 +84,7 @@ public fun <T> RepeatableFieldset(
                         modifier = Modifier.defaultMinSize(minHeight = LilyMinimumTouchTarget).clickable(role = Role.Button) {
                             if (items.size != count || items[index] != entry) return@clickable
                             onItemsChange(items.filterIndexed { i, _ -> i != index })
-                            status = removedLabel?.invoke(index + 1).orEmpty()
+                            pending = (count - 1) to removedLabel?.invoke(index + 1).orEmpty()
                         },
                     )
                 }
@@ -95,7 +100,7 @@ public fun <T> RepeatableFieldset(
                     val entry = newItem()
                     if (items.size != count) return@clickable
                     onItemsChange(items + entry)
-                    status = addedLabel?.invoke(count + 1).orEmpty()
+                    pending = (count + 1) to addedLabel?.invoke(count + 1).orEmpty()
                 }
                 .semantics { if (!canAdd) disabled() },
         )

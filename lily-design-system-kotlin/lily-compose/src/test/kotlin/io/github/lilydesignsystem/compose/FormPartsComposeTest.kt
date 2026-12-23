@@ -124,6 +124,28 @@ class FormPartsComposeTest {
         assertEquals(listOf("Ramipril"), items)
     }
 
+    @Test fun fieldsetFeedbackWaitsForTheControlledRowsAndDoesNotReplay() {
+        var items by mutableStateOf(listOf("A"))
+        var requested = emptyList<String>()
+        rule.setContent {
+            RepeatableFieldset(
+                "Rows", items, { requested = it }, { "B" }, { "Row $it" }, "Add", { "Remove $it" },
+                addedLabel = { "Added $it" }, removedLabel = { "Removed $it" },
+            ) { name, _ -> BasicText(name) }
+        }
+        rule.onNodeWithText("Add").performClick()
+        rule.onAllNodesWithText("Added 2").assertCountEquals(0)
+        items = requested
+        rule.onNodeWithText("Added 2").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion))
+        rule.onNodeWithText("Remove 1").performClick()
+        rule.onAllNodesWithText("Removed 1").assertCountEquals(0)
+        items = requested
+        rule.onNodeWithText("Removed 1").assertExists()
+        items = listOf("C", "D")
+        rule.onAllNodesWithText("Added 2").assertCountEquals(0)
+        rule.onAllNodesWithText("Removed 1").assertCountEquals(0)
+    }
+
     @Test fun staleFieldsetActionsCannotEditReplacementRowsOrExceedTheLimit() {
         val items = mutableListOf("A", "B")
         var changes = 0

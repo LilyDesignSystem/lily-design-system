@@ -95,7 +95,7 @@ public struct RepeatableFieldset<Item, ItemContent: View>: View {
         let entry = newItem()
         guard items.count == renderedCount else { return }
         items.append(entry)
-        if let addedLabel {
+        if items.count == renderedCount + 1, let addedLabel {
             LilySemantics.announce(
                 LilySemantics.announcement(heading: nil, message: addedLabel(items.count), politeness: .polite))
         }
@@ -105,7 +105,7 @@ public struct RepeatableFieldset<Item, ItemContent: View>: View {
         guard items.count == renderedCount, items.indices.contains(index),
             Self.allowed(count: items.count, min: min, max: max).remove else { return }
         items.remove(at: index)
-        if let removedLabel {
+        if items.count == renderedCount - 1, let removedLabel {
             LilySemantics.announce(
                 LilySemantics.announcement(heading: nil, message: removedLabel(index + 1), politeness: .polite))
         }

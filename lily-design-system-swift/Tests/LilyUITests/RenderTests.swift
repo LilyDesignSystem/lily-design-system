@@ -636,3 +636,21 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(created == 1)
     #expect(values == ["B", "D"])
 }
+
+@Test @MainActor func rejectedRepeatableChangesDoNotAnnounceSuccess() {
+    var announcements = [Int]()
+    var values = ["A", "B"]
+    var accepting = false
+    let fieldset = RepeatableFieldset(
+        legend: "Rows", items: Binding(get: { values }, set: { if accepting { values = $0 } }),
+        newItem: { "C" }, itemLegend: { "Row \($0)" }, addLabel: "Add", removeLabel: { "Remove \($0)" },
+        addedLabel: { announcements.append($0); return "" }, removedLabel: { announcements.append(-$0); return "" }
+    ) { value, _ in TextField("Value", text: value) }
+    fieldset.add(renderedCount: 2)
+    fieldset.remove(0, renderedCount: 2)
+    #expect(announcements.isEmpty)
+    accepting = true
+    fieldset.add(renderedCount: 2)
+    fieldset.remove(1, renderedCount: 3)
+    #expect(announcements == [3, -2])
+}

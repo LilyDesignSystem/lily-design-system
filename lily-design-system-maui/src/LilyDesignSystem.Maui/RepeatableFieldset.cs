@@ -13,6 +13,7 @@ namespace LilyDesignSystem.Maui;
 /// </summary>
 public class RepeatableFieldset<T> : VerticalStackLayout
 {
+    private long revision;
     private readonly ButtonActions actions = new();
 
     private readonly Label legend = Lily.Text("repeatable-fieldset-legend");
@@ -93,10 +94,12 @@ public class RepeatableFieldset<T> : VerticalStackLayout
         var count = rows.Count;
         var entry = NewItem();
         if (!ReferenceEquals(rows, Items) || rows.Count != count || !Allowed().Add) return;
+        var action = ++revision;
         Items.Add(entry);
         Rebuild();
         ItemsChanged?.Invoke(this, EventArgs.Empty);
-        LilyAnnouncer.Announce(AddedLabel?.Invoke(count + 1));
+        if (action == revision && ReferenceEquals(rows, Items) && Items.Count == count + 1)
+            LilyAnnouncer.Announce(AddedLabel?.Invoke(count + 1));
     }
 
     private void Remove(int index, int count, T entry)
@@ -108,10 +111,13 @@ public class RepeatableFieldset<T> : VerticalStackLayout
             return;
         }
         if (!Allowed().Remove) return;
+        var rows = Items;
+        var action = ++revision;
         Items.RemoveAt(index);
         Rebuild();
         ItemsChanged?.Invoke(this, EventArgs.Empty);
-        LilyAnnouncer.Announce(RemovedLabel?.Invoke(index + 1));
+        if (action == revision && ReferenceEquals(rows, Items) && Items.Count == count - 1)
+            LilyAnnouncer.Announce(RemovedLabel?.Invoke(index + 1));
     }
 
     private void Rebuild()
