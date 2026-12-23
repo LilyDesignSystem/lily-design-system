@@ -384,7 +384,7 @@ describe("flags", () => {
 });
 ```
 
-Run `npx vitest run`: 15 tests pass. Now break the rules, one at a time, and watch a test fail each time:
+Run `pnpm exec vitest run`: 15 tests pass. Now break the rules, one at a time, and watch a test fail each time:
 
 - In `allergyStatus`, return `"none-known"` when the list is empty rather than when the patient says no.
 - In `sent`, send `bloodThinnerName` whatever the answer above it.

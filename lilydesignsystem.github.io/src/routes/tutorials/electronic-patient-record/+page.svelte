@@ -415,7 +415,7 @@ describe("compare", () => {
 });`}</code></pre>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <pre tabindex="0"><code>{`npx vitest run`}</code></pre>
+  <pre tabindex="0"><code>{`pnpm exec vitest run`}</code></pre>
 
   <div class="callout">
     <p style="margin: 0;"><strong>Check your work:</strong> nine tests pass. Change <code>compare</code> so that two empty values agree, and run them again: one fails.</p>

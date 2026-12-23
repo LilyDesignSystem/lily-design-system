@@ -37,7 +37,7 @@ take the screenshot again. `tests/book-appointment-tutorials.spec.ts` checks the
 - **Published packages only.** The install commands on the page are what a reader runs, so a tutorial may not use an unreleased
   prop. When a published package has a defect, the tutorial stays clear of it and the defect is a task.
 - **Commands use pnpm.** A new SvelteKit app requires pnpm, so `npx` stops with `EBADDEVENGINES`: write `pnpm exec vitest run`
-  (found 2026-12-22; the pages still say `npx` until tasks.md P99-T4).
+  (tasks.md P99-T4). `bin/check-tutorials --syntax`, in `bin/test`, fails a page that uses `npx` for anything but `sv`.
 - **Rules before screens.** The rules that matter (what absence means, a stale change, a silent patient) are pure code with tests,
   written before the page that shows them.
 - **A test the reader can break.** Each tutorial names a mistake to make and says a test will fail. `bin/check-tutorials` makes it.

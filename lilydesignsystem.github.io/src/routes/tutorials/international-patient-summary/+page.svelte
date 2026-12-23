@@ -466,7 +466,7 @@ describe("readSummary", () => {
 });`}</code></pre>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <pre tabindex="0"><code>{`npx vitest run`}</code></pre>
+  <pre tabindex="0"><code>{`pnpm exec vitest run`}</code></pre>
 
   <div class="callout">
     <p style="margin: 0;"><strong>Check your work:</strong> twelve tests pass. Now make an empty section return "none-known" and run them again: one fails. That is the mistake that hurts people, and the test is what stops it.</p>

@@ -86,7 +86,11 @@ const TUTORIALS = {
             ["src/lib/page.ts", "  if (month === 2 && day === 29 && !leap(to)) day = 28;\n", ""],
             ["src/lib/page.ts", "    .toLowerCase()\n", ""],
             // Bad input is an error, never a quiet guess.
-            ["src/lib/page.ts", "if (!Number.isInteger(years) || years < 0)", "if (Number.isNaN(years))"],
+            [
+                "src/lib/page.ts",
+                "if (!Number.isInteger(years) || years < 0)",
+                "if (Number.isNaN(years))",
+            ],
             // The service is fictional: the content names no real service.
             ["src/lib/words.ts", 'service: "Example Health",', 'service: "NHS",'],
         ],
@@ -124,6 +128,8 @@ function readPage(slug) {
         .matchAll(/href="(\/[^"#]*)"/g))
         if (!fs.existsSync(path.join(site, "src/routes", href, "+page.svelte")))
             problems.push(`${href} is not a page`);
+    // Inside the app, npx stops with EBADDEVENGINES: a new SvelteKit app requires pnpm (tasks.md P99-T4).
+    if (/\bnpx (?!(--yes )?sv\b)/.test(source)) problems.push("a command uses npx, not pnpm exec");
     for (const [file, from] of TUTORIALS[slug].mistakes)
         if ((files.get(file) ?? "").split(from).length !== 2)
             problems.push(`${file}: a mistake to make is not there once: ${from}`);
@@ -145,8 +151,8 @@ function must(ok, what) {
 // administration app marks its cookie Secure when built, which a browser drops over http, so it alone runs in dev.
 async function browse(dir, port, mode, flow) {
     const server = spawn(
-        "npx",
-        ["vite", mode, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
+        "pnpm",
+        ["exec", "vite", mode, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
         { cwd: dir, detached: true, stdio: "ignore" },
     );
     const { chromium } = require(path.join(site, "node_modules/@playwright/test"));
@@ -304,9 +310,17 @@ const FLOWS = {
     },
     async "public-health-information-page"({ page, go, accessible, see }) {
         await go("/medicines/paracetamol-for-adults/");
-        await see(page.locator("h1"), "Paracetamol for adults", "the medicine page has its heading");
+        await see(
+            page.locator("h1"),
+            "Paracetamol for adults",
+            "the medicine page has its heading",
+        );
         await see(page.locator(".care-card"), "Urgent advice", "urgent advice is in a care card");
-        await see(page.locator("time.review-date"), "24 March 2029", "the next review is three years on");
+        await see(
+            page.locator("time.review-date"),
+            "24 March 2029",
+            "the next review is three years on",
+        );
         await page.keyboard.press("Tab");
         must(
             await page.locator(".skip-link").evaluate((e) => e === document.activeElement),
@@ -464,7 +478,7 @@ async function check(slug, port, repeat) {
     }
     must(run(dir, "pnpm", ["run", "check"]).status === 0, "it type-checks");
     const { tests, mistakes } = TUTORIALS[slug];
-    const result = run(dir, "npx", ["vitest", "run", "--no-color"]);
+    const result = run(dir, "pnpm", ["exec", "vitest", "run", "--no-color"]);
     must(
         result.status === 0 && new RegExp(`Tests\\s+${tests} passed`).test(result.stdout),
         `its ${tests} tests pass`,
@@ -476,7 +490,7 @@ async function check(slug, port, repeat) {
             files.get(file).replace(from, () => to),
         );
         const failed = /Tests\s+\d+ failed/.test(
-            run(dir, "npx", ["vitest", "run", "--no-color"], false).stdout,
+            run(dir, "pnpm", ["exec", "vitest", "run", "--no-color"], false).stdout,
         );
         fs.writeFileSync(target, files.get(file));
         must(failed, `a test catches: ${from.split("\n").pop().trim()}`);

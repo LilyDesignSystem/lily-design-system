@@ -468,7 +468,7 @@ describe("readSummary", () => {
 ```
 
 ```
-npx vitest run
+pnpm exec vitest run
 ```
 
 **Check your work:** twelve tests pass. Now make an empty section return "none-known" and run them again: one fails. That is the mistake that hurts people, and the test is what stops it.

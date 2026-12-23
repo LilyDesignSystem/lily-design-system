@@ -204,7 +204,7 @@ describe("nextStep", () => {
 ```
 
 ```
-npx vitest run
+pnpm exec vitest run
 ```
 
 ## Step 5: Make safe reply links

@@ -378,7 +378,7 @@ describe("flags", () => {
   });
 });`}</code></pre>
 
-  <p>Run <code>npx vitest run</code>: 15 tests pass. Now break the rules, one at a time, and watch a test fail each time:</p>
+  <p>Run <code>pnpm exec vitest run</code>: 15 tests pass. Now break the rules, one at a time, and watch a test fail each time:</p>
 
   <ul>
     <li>In <code>allergyStatus</code>, return <code>"none-known"</code> when the list is empty rather than when the patient says no.</li>

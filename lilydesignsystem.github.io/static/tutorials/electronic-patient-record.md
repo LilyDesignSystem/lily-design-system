@@ -423,7 +423,7 @@ describe("compare", () => {
 ```
 
 ```
-npx vitest run
+pnpm exec vitest run
 ```
 
 **Check your work:** nine tests pass. Change `compare` so that two empty values agree, and run them again: one fails.

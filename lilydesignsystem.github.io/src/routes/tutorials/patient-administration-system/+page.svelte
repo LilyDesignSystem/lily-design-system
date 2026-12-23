@@ -200,7 +200,7 @@ describe("nextStep", () => {
 });`}</code></pre>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <pre tabindex="0"><code>{`npx vitest run`}</code></pre>
+  <pre tabindex="0"><code>{`pnpm exec vitest run`}</code></pre>
 
   <h2>Step 5: Make safe reply links</h2>
 
