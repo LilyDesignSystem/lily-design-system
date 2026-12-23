@@ -7,6 +7,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import AccordionCheckbox from "../AccordionCheckbox/AccordionCheckbox.svelte";
 import AngleSliderRangeInput from "../AngleSliderRangeInput/AngleSliderRangeInput.svelte";
 import Autosuggest from "../Autosuggest/Autosuggest.svelte";
+import ChatComposer from "../ChatComposer/ChatComposer.svelte";
 import Combobox from "../Combobox/Combobox.svelte";
 import Command from "../Command/Command.svelte";
 import MentionsInput from "../MentionsInput/MentionsInput.svelte";
@@ -84,6 +85,30 @@ test("AccordionCheckbox preserves a toggle made before hydration and keeps the o
         await new Promise((resolve) => setTimeout(resolve, 5));
         expect(input.checked).toBe(false);
         expect(input.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+        await unmount(app);
+    }
+});
+
+test("ChatComposer hydrates the live multiline draft and preserves its reset value", async () => {
+    const target = document.body.appendChild(document.createElement("div"));
+    target.innerHTML =
+        '<!--[--><form class="chat-composer"><!----> <textarea class="chat-composer-input" aria-label="Message" rows="1">Original</textarea> <button class="chat-composer-button" type="submit" data-state="send"><span class="chat-composer-button-label">Send</span></button></form><!--]-->';
+    const field = target.querySelector("textarea")!;
+    field.value = "Line one\nLine two";
+    const app = hydrate(ChatComposer, {
+        target,
+        props: { label: "Message", sendLabel: "Send", stopLabel: "Stop", value: "Original" },
+    });
+    try {
+        await tick();
+        expect(target.querySelector("textarea")).toBe(field);
+        expect(field.value).toBe("Line one\nLine two");
+        expect(field.rows).toBe(2);
+        field.form!.reset();
+        await tick();
+        expect(field.value).toBe("Original");
+        expect(field.rows).toBe(1);
     } finally {
         await unmount(app);
     }

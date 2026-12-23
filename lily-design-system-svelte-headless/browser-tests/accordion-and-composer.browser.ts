@@ -107,3 +107,37 @@ test("composer Enter validates, respects cancellation and identifies Send", asyn
         host.remove();
     }
 });
+
+test("a composer draft typed before hydration can be sent and reset", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.innerHTML = Object.values(written)[0].ChatComposer;
+    const field = host.querySelector("textarea")!;
+    const sent: string[] = [];
+    field.focus();
+    await userEvent.keyboard("Early draft");
+    expect(field.value).toBe("Early draft");
+    const app = hydrate(ChatComposer as unknown as Component, {
+        target: host,
+        props: { onSend: (message: string) => sent.push(message) },
+    });
+    try {
+        flushSync();
+        expect(host.querySelector("textarea")).toBe(field);
+        expect(field.value).toBe("Early draft");
+        expect(host.querySelector("button")!.disabled).toBe(false);
+        await userEvent.keyboard("{Shift>}{Enter}{/Shift}More");
+        expect(sent).toEqual([]);
+        expect(field.rows).toBe(2);
+        await userEvent.keyboard("{Enter}");
+        expect(sent).toEqual(["Early draft\nMore"]);
+        field.form!.reset();
+        field.form!.requestSubmit();
+        await tick();
+        expect(sent).toEqual(["Early draft\nMore"]);
+        expect(field.value).toBe("");
+        expect(host.querySelector("button")!.disabled).toBe(true);
+    } finally {
+        await unmount(app);
+        host.remove();
+    }
+});

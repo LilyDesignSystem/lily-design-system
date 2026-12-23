@@ -79,6 +79,12 @@
         | "children"
     > = $props();
 
+    // Use an attachment so the binding reads pre-hydration edits before the
+    // first render. A delayed reset must also respect a newer draft.
+    function followReset(input: HTMLTextAreaElement) {
+        return syncIsolatedReset(input, (node) => (value = node.value))?.destroy;
+    }
+
     let field: HTMLTextAreaElement;
     let button: HTMLButtonElement;
     const initialValue = untrack(() => value);
@@ -86,10 +92,6 @@
     const rows = $derived(
         Math.max(1, Math.min(maxRows, Math.max(minRows, value.split(/\r\n?|\n/).length))),
     );
-
-    function canSend() {
-        return !busy && !disabled && !empty && !field.matches(":disabled");
-    }
 
     function onKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
         restProps.onkeydown?.(event);
@@ -100,7 +102,10 @@
         restProps.onsubmit?.(event);
         if (event.defaultPrevented) return;
         event.preventDefault();
-        if (canSend()) onSend?.(value);
+        // The browser restores the textarea before the reset binding runs.
+        const draft = field.value;
+        if (!busy && !disabled && draft.trim() !== "" && !field.matches(":disabled"))
+            onSend?.(draft);
     }
 </script>
 
@@ -116,9 +121,9 @@
         class="chat-composer-input"
         aria-label={label}
         bind:this={field}
-        bind:value
+        bind:value={() => value, (next) => (value = field?.value ?? next)}
         defaultValue={initialValue}
-        use:syncIsolatedReset={(input) => (value = input.value)}
+        {@attach followReset}
         {rows}
         {placeholder}
         {name}

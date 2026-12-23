@@ -227,3 +227,30 @@ it("leaves Enter in an accessory textarea to the caller", async () => {
     expect(onSend).not.toHaveBeenCalled();
     expect(ta.value).toBe("draft");
 });
+
+it("a new draft typed in the same task as reset survives and is the text sent", async () => {
+    const { ta, onSend } = setup({ value: "Original" });
+    await type(ta, "Old draft");
+    ta.form!.reset();
+    ta.value = "New draft";
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(ta.value).toBe("New draft");
+    await fireEvent.keyDown(ta, { key: "Enter" });
+    expect(onSend).toHaveBeenCalledExactlyOnceWith("New draft");
+    ta.form!.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(ta.value).toBe("Original");
+});
+
+it.each(["Original", ""])(
+    "an immediate submit after reset reads the restored draft %j",
+    async (initial) => {
+        const { ta, onSend } = setup({ value: initial });
+        await type(ta, "Discarded");
+        ta.form!.reset();
+        ta.form!.requestSubmit();
+        expect(onSend.mock.calls).toEqual(initial ? [[initial]] : []);
+        expect(ta.value).toBe(initial);
+    },
+);
