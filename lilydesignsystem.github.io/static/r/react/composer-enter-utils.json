@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-enter-utils",
+  "type": "registry:lib",
+  "title": "composer-enter.ts",
+  "description": "Shared helper module composer-enter.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/composer-enter.ts",
+      "content": "/** Keep Enter on the same form validation and cancellation path as a click on Send. */\nexport function composerEnter(\n    event: KeyboardEvent,\n    field: HTMLTextAreaElement,\n    button: HTMLButtonElement | null,\n    shortcuts = false,\n): void {\n    if (\n        event.key !== \"Enter\" ||\n        event.defaultPrevented ||\n        event.shiftKey ||\n        event.altKey ||\n        (!shortcuts && (event.ctrlKey || event.metaKey)) ||\n        event.isComposing ||\n        event.keyCode === 229 ||\n        field.matches(\":disabled\")\n    )\n        return;\n\n    // A held key must not send multiple messages or insert newlines. Stop is button-only.\n    event.preventDefault();\n    if (\n        event.repeat ||\n        !field.value.trim() ||\n        !button ||\n        button.type !== \"submit\" ||\n        button.matches(\":disabled\") ||\n        button.form !== field.form\n    )\n        return;\n    field.form?.requestSubmit(button);\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/composer-enter.ts"
+    }
+  ]
+}

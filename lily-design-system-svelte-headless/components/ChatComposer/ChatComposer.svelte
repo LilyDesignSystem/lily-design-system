@@ -22,6 +22,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no inline styles, no animation, no hardcoded strings
+    import { composerEnter } from "../composer-enter";
     import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
@@ -92,22 +93,7 @@
 
     function onKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
         restProps.onkeydown?.(event);
-        if (
-            event.target !== field ||
-            event.key !== "Enter" ||
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.shiftKey ||
-            event.ctrlKey ||
-            event.altKey ||
-            event.metaKey
-        )
-            return;
-        event.preventDefault();
-        // Submit through the form so required controls supplied by the caller
-        // and the submit event behave just as they do with the Send button.
-        if (!event.repeat && canSend()) event.currentTarget.requestSubmit(button);
+        if (event.target === field) composerEnter(event, field, button);
     }
 
     function onSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
@@ -143,7 +129,11 @@
         type={busy ? "button" : "submit"}
         data-state={busy ? "stop" : "send"}
         disabled={disabled || (!busy && empty)}
-        onclick={busy ? () => onStop?.() : undefined}
+        onclick={busy
+            ? (event) => {
+                  if (!event.defaultPrevented && !button.matches(":disabled")) onStop?.();
+              }
+            : undefined}
     >
         <span class="chat-composer-button-label">{busy ? stopLabel : sendLabel}</span>
     </button>

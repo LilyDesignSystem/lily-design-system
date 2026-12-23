@@ -159,8 +159,33 @@ class ChatComposeTest {
         box.requestFocus()
         box.performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.Enter) } }
         assertEquals(emptyList<String>(), sent)
-        box.performKeyInput { pressKey(Key.Enter) }
+        // Hold through the repeat delay. A single key press sends only one message.
+        box.performKeyInput { withKeyDown(Key.Enter) { advanceEventTime(750) } }
         assertEquals(listOf("Is it open?"), sent)
+    }
+
+    @Test fun returnNeverStopsAReplyAndTheButtonStillCan() {
+        val sent = mutableListOf<String>()
+        var stops = 0
+        var busy by mutableStateOf(true)
+        rule.setContent {
+            ChatComposer(
+                label = "Message", sendLabel = "Send", stopLabel = "Stop", value = "Next",
+                onValueChange = {}, onSend = { sent += it }, busy = busy, onStop = { stops++ },
+            )
+        }
+        val box = rule.onNode(hasSetTextAction())
+        box.requestFocus()
+        box.performKeyInput { pressKey(Key.Enter); pressKey(Key.NumPadEnter) }
+        assertEquals(emptyList<String>(), sent)
+        assertEquals(0, stops)
+        rule.onNodeWithText("Stop").performClick()
+        assertEquals(1, stops)
+        rule.runOnIdle { busy = false }
+        box.requestFocus()
+        box.performKeyInput { pressKey(Key.NumPadEnter) }
+        assertEquals(listOf("Next"), sent)
+        assertEquals(1, stops)
     }
 
     @Test fun composerRefusesRowsOutOfOrder() {

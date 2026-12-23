@@ -77,6 +77,7 @@
     "components/transfer-list/transfer-focus.js",
     "components/clipboard-copy.js",
     "components/clipboard-button.js",
+    "components/composer-enter.js",
     "components/accordion-reset.js",
     "components/after-form-reset.js",
     "components/wheel-picker.js",

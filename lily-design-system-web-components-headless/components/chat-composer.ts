@@ -16,6 +16,8 @@
 // References:
 //   - components/chat-composer/index.md (canonical contract)
 
+import { composerEnter } from "../lib/composer-enter.js";
+import { afterFormReset } from "../lib/after-form-reset.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
@@ -45,6 +47,7 @@ export class ChatComposer extends HTMLElement {
         "value",
     ];
 
+    #reset?: ReturnType<typeof afterFormReset>;
     #form: HTMLFormElement | null = null;
     #textarea: HTMLTextAreaElement | null = null;
     #button: HTMLButtonElement | null = null;
@@ -74,6 +77,7 @@ export class ChatComposer extends HTMLElement {
         button.addEventListener("click", this.#onButtonClick);
 
         this.appendChild(form);
+        this.#reset = afterFormReset(form, () => this.#sync(), textarea);
         this.#form = form;
         this.#textarea = textarea;
         this.#button = button;
@@ -82,8 +86,10 @@ export class ChatComposer extends HTMLElement {
     }
 
     attributeChangedCallback(name: string): void {
-        if (name === "value" && this.#textarea)
-            this.#textarea.value = this.getAttribute("value") ?? "";
+        if (name === "value" && this.#textarea) {
+            this.#textarea.defaultValue = this.getAttribute("value") ?? "";
+            this.#textarea.value = this.#textarea.defaultValue;
+        }
         this.#sync();
     }
 
@@ -133,7 +139,13 @@ export class ChatComposer extends HTMLElement {
     }
 
     #trySend(): void {
-        if (this.#disabled || this.#busy || this.value.trim() === "") return;
+        if (
+            this.#disabled ||
+            this.#busy ||
+            this.#textarea?.matches(":disabled") ||
+            this.value.trim() === ""
+        )
+            return;
         this.dispatchEvent(
             new CustomEvent("lily-send", {
                 detail: { value: this.value },
@@ -148,21 +160,18 @@ export class ChatComposer extends HTMLElement {
     };
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key !== "Enter") return;
-        if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
-        // IME: Enter that confirms a composition must not send.
-        if (event.isComposing || event.keyCode === 229) return;
-        event.preventDefault();
-        this.#trySend();
+        if (this.#reset?.takeReset()) this.#sync();
+        composerEnter(event, event.currentTarget as HTMLTextAreaElement, this.#button);
     };
 
     #onSubmit = (event: Event): void => {
+        if (event.defaultPrevented) return;
         event.preventDefault();
         this.#trySend();
     };
 
-    #onButtonClick = (): void => {
-        if (this.#busy)
+    #onButtonClick = (event: Event): void => {
+        if (this.#busy && !event.defaultPrevented && !this.#button?.matches(":disabled"))
             this.dispatchEvent(new CustomEvent("lily-stop", { bubbles: true, composed: true }));
     };
 }

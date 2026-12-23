@@ -10,6 +10,7 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { composerEnter } from "./composer-enter";
 import { attr } from "./attr";
 export interface ChatComposerProps {
     class?: string;
@@ -29,6 +30,7 @@ export interface ChatComposerProps {
     /** A reply is in progress. */
     busy?: boolean;
     disabled?: boolean;
+    onSubmit?: (event: SubmitEvent) => void;
     onSend?: (value: string) => void;
     onStop?: () => void;
     children?: JSX.Element;
@@ -61,6 +63,7 @@ export default function ChatComposer(props: ChatComposerProps) {
         "maxRows",
         "busy",
         "disabled",
+        "onSubmit",
         "onSend",
         "onStop",
         "children",
@@ -68,22 +71,26 @@ export default function ChatComposer(props: ChatComposerProps) {
     const empty = () => p.value.trim() === "";
     const rows = () => Math.min(p.maxRows, Math.max(p.minRows, p.value.split("\n").length));
 
-    const trySend = () => {
-        if (p.disabled || p.busy || empty()) return;
-        p.onSend?.(p.value);
-    };
+    let field!: HTMLTextAreaElement;
+    let button!: HTMLButtonElement;
 
     return (
         <form
             class={`chat-composer ${p.class}`}
             onSubmit={(e) => {
+                p.onSubmit?.(e);
+                if (e.defaultPrevented) return;
                 e.preventDefault();
-                trySend();
+                if (!p.disabled && !p.busy && !empty() && !field.matches(":disabled"))
+                    p.onSend?.(p.value);
             }}
             {...restProps}
         >
             {p.children}
             <textarea
+                ref={(input) => {
+                    field = input;
+                }}
                 class="chat-composer-input"
                 aria-label={p.label}
                 value={p.value}
@@ -93,24 +100,21 @@ export default function ChatComposer(props: ChatComposerProps) {
                 placeholder={p.placeholder}
                 name={p.name}
                 disabled={p.disabled}
-                onKeyDown={(e) => {
-                    if (e.key !== "Enter") return;
-                    if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
-                    // IME: Enter that confirms a composition must not send.
-                    if (e.isComposing || e.keyCode === 229) return;
-                    e.preventDefault();
-                    trySend();
-                }}
+                onKeyDown={(event) => composerEnter(event, field, button)}
             ></textarea>
             <button
+                ref={(node) => {
+                    button = node;
+                }}
                 class="chat-composer-button"
                 type={p.busy ? "button" : "submit"}
                 data-state={attr(p.busy ? "stop" : "send")}
                 disabled={p.disabled || (!p.busy && empty())}
                 // Read busy when pressed: Solid sets an event handler once, so a handler chosen by busy at render time would
                 // never become Stop when a reply starts after the first render (found by the chat-interface example, P22-T29).
-                onClick={() => {
-                    if (p.busy) p.onStop?.();
+                onClick={(event) => {
+                    if (p.busy && !event.defaultPrevented && !button.matches(":disabled"))
+                        p.onStop?.();
                 }}
             >
                 <span class="chat-composer-button-label">{p.busy ? p.stopLabel : p.sendLabel}</span>

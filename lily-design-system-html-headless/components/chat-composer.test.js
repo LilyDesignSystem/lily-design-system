@@ -8,6 +8,27 @@ describe("ChatComposer", function () {
         await browser.url("file://" + path.resolve(__dirname, "chat-composer.html"));
     });
 
+    it("Space activates Stop without submitting the busy form or clearing its draft", async function () {
+        await browser.execute(() => {
+            const form = document.querySelector("#chat-composer-busy");
+            window.actions = [];
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                window.actions.push("submit");
+            });
+            form.querySelector("button").addEventListener("click", () =>
+                window.actions.push("stop"),
+            );
+        });
+        const field = await $("#chat-composer-busy textarea");
+        const draft = await field.getValue();
+        await field.click();
+        await browser.keys("Tab");
+        await browser.keys("Space");
+        expect(await browser.execute(() => window.actions)).toEqual(["stop"]);
+        expect(await field.getValue()).toBe(draft);
+    });
+
     it("should render a form with the base class as its first class", async function () {
         const els = await $$("form.chat-composer");
         expect(els.length).toBe(2);

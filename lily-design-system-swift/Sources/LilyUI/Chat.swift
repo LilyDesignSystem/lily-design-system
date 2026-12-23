@@ -312,6 +312,11 @@ public struct ChatComposer<Accessory: View>: View {
         LilySemantics.chatComposerAction(text: text, busy: busy, disabled: disabled)
     }
 
+    // Return belongs to the draft. Only the explicit Stop button can cancel a reply.
+    func pressReturn() {
+        if action == .send { onSend(text) }
+    }
+
     func press() {
         switch action {
         case .send: onSend(text)
@@ -334,7 +339,7 @@ public struct ChatComposer<Accessory: View>: View {
                 guard LilySemantics.chatComposerReturnSends(
                     shift: press.modifiers.contains(.shift), otherModifier: other, composing: false)
                 else { return .ignored }
-                self.press()
+                self.pressReturn()
                 return .handled
             }
             Button(action: press) {

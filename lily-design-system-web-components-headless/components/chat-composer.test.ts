@@ -164,3 +164,84 @@ describe("ChatComposer", () => {
         expect(h.querySelectorAll("form.chat-composer").length).toBe(1);
     });
 });
+
+test("Enter uses the validated send button and respects cancellation and key repeat", () => {
+    const host = render('value="draft"');
+    const field = ta(host);
+    const called = vi.fn();
+    host.addEventListener("lily-send", called);
+    const form = field.form!;
+    const button = form.querySelector("button")!;
+    expect(field.getAttribute("aria-label")).toBe("Message");
+    const enter = (init: KeyboardEventInit = {}) =>
+        field.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    const submitters: (HTMLElement | null)[] = [];
+    form.addEventListener("submit", (event) => submitters.push(event.submitter), true);
+    field.addEventListener("keydown", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(enter({ shiftKey: true })).toBe(true);
+    expect(enter({ keyCode: 229 })).toBe(true);
+    enter({ repeat: true });
+    const attachment = document.createElement("input");
+    attachment.required = true;
+    form.prepend(attachment);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([]);
+    expect(called.mock.calls.length).toBe(0);
+    attachment.value = "ready";
+    form.addEventListener("submit", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(called.mock.calls.length).toBe(0);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([button, button]);
+    expect(called.mock.calls.length).toBe(1);
+    expect(field.value).toBe("draft");
+});
+
+test("the Stop button respects cancellation and never reacts to Enter in the draft", () => {
+    const host = render('value="draft" busy');
+    const field = ta(host);
+    const called = vi.fn();
+    host.addEventListener("lily-stop", called);
+    const button = field.form!.querySelector("button")!;
+    field.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    button.addEventListener("click", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    button.click();
+    expect(called.mock.calls.length).toBe(0);
+    button.click();
+    expect(called.mock.calls.length).toBe(1);
+});
+
+test("a native reset restores the draft, row count and Send availability before the next Enter", () => {
+    const host = render('value="first"');
+    const sent = vi.fn();
+    host.addEventListener("lily-send", sent);
+    type(host, "");
+    expect(btn(host).disabled).toBe(true);
+    host.setAttribute("value", "next\nline");
+    type(host, "");
+    ta(host).form!.reset();
+    key(ta(host), { key: "Enter" });
+    expect(ta(host).value).toBe("next\nline");
+    expect(ta(host).rows).toBe(2);
+    expect(btn(host).disabled).toBe(false);
+    expect(sent).toHaveBeenCalledOnce();
+});

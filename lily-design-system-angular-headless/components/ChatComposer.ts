@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from "@angular/core";
+import { composerEnter } from "./composer-enter";
 import { restoreOnFormReset } from "./form-reset";
 
 /**
@@ -13,7 +14,7 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-chat-composer",
     standalone: true,
-    template: `<form class="chat-composer {{ className() }}" (submit)="onSubmit($event)"><ng-content /><textarea
+    template: `<form class="chat-composer {{ className() }}" (submit)="onSubmit($event, field)"><ng-content /><textarea #field
       class="chat-composer-input"
       [attr.aria-label]="label()"
       [value]="value()"
@@ -22,13 +23,13 @@ import { restoreOnFormReset } from "./form-reset";
       [attr.name]="name() || null"
       [disabled]="disabled()"
       (input)="value.set($any($event.target).value)"
-      (keydown)="onKeydown($event)"
-    ></textarea><button
+      (keydown)="onKeydown($event, field, button)"
+    ></textarea><button #button
       class="chat-composer-button"
       [attr.type]="busy() ? 'button' : 'submit'"
       [attr.data-state]="busy() ? 'stop' : 'send'"
       [disabled]="disabled() || (!busy() && empty())"
-      (click)="onButtonClick()"
+      (click)="onButtonClick($event, button)"
     ><span class="chat-composer-button-label">{{ busy() ? stopLabel() : sendLabel() }}</span></button></form>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -57,27 +58,24 @@ export class ChatComposer {
         Math.min(this.maxRows(), Math.max(this.minRows(), this.value().split("\n").length)),
     );
 
-    private trySend(): void {
-        if (this.disabled() || this.busy() || this.empty()) return;
+    protected onKeydown(
+        event: KeyboardEvent,
+        field: HTMLTextAreaElement,
+        button: HTMLButtonElement,
+    ): void {
+        composerEnter(event, field, button);
+    }
+
+    protected onSubmit(event: Event, field: HTMLTextAreaElement): void {
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        if (this.disabled() || this.busy() || this.empty() || field.matches(":disabled")) return;
         this.send.emit(this.value());
     }
 
-    protected onKeydown(event: KeyboardEvent): void {
-        if (event.key !== "Enter") return;
-        if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
-        // IME: Enter that confirms a composition must not send.
-        if (event.isComposing || event.keyCode === 229) return;
-        event.preventDefault();
-        this.trySend();
-    }
-
-    protected onSubmit(event: Event): void {
-        event.preventDefault();
-        this.trySend();
-    }
-
-    protected onButtonClick(): void {
-        if (this.busy()) this.stop.emit();
+    protected onButtonClick(event: Event, button: HTMLButtonElement): void {
+        if (this.busy() && !event.defaultPrevented && !button.matches(":disabled"))
+            this.stop.emit();
     }
 
     constructor() {

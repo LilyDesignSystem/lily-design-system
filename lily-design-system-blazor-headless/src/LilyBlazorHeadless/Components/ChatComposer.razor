@@ -87,11 +87,12 @@
 
     private async Task OnKeyDownAsync(KeyboardEventArgs e)
     {
-        if (e.Key == "Enter" && (e.CtrlKey || e.MetaKey)) await TrySendAsync();
+        if (e.Key == "Enter" && !e.Repeat && !e.ShiftKey && !e.AltKey && (e.CtrlKey || e.MetaKey))
+            await TrySendAsync();
     }
 
     private async Task OnButtonClickAsync()
     {
-        if (Busy) await OnStop.InvokeAsync();
+        if (Busy && !Disabled) await OnStop.InvokeAsync();
     }
 }

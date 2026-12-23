@@ -578,6 +578,21 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     }
 }
 
+@MainActor @Test func composerReturnCannotStopAReply() {
+    var sent: [String] = []
+    var stops = 0
+    for busy in [true, false] {
+        let composer = ChatComposer(
+            label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant("Next"), busy: busy,
+            onSend: { sent.append($0) }, onStop: { stops += 1 })
+        composer.pressReturn()
+        #expect(stops == (busy ? 0 : 1))
+        if busy { composer.press() }
+    }
+    #expect(sent == ["Next"])
+    #expect(stops == 1)
+}
+
 @MainActor @Test func chatComposerRendersSendStopAndDisabledAndItsButtonDoesWhatItSays() {
     var sent: [String] = []
     var stops = 0

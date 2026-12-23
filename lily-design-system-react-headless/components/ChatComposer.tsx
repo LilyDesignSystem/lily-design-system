@@ -8,6 +8,7 @@
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
 import React from "react";
+import { composerEnter } from "./composer-enter";
 import { useFormReset } from "./form-reset";
 
 export interface ChatComposerProps {
@@ -92,14 +93,10 @@ export default function ChatComposer({
                 name={name}
                 disabled={disabled}
                 onKeyDown={(e) => {
-                    if (e.defaultPrevented || e.key !== "Enter") return;
-                    if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
-                    // IME: Enter that confirms a composition must not send.
-                    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-                    e.preventDefault();
-                    // Use the native submit path for validation and the caller's submit handler.
-                    if (!e.repeat && canSend() && submitButton.current)
-                        e.currentTarget.form?.requestSubmit(submitButton.current);
+                    if (e.defaultPrevented) return;
+                    composerEnter(e.nativeEvent, e.currentTarget, submitButton.current);
+                    // Keep the synthetic event in sync for React listeners on ancestors.
+                    if (e.nativeEvent.defaultPrevented) e.preventDefault();
                 }}
             ></textarea>
             <button
@@ -108,7 +105,17 @@ export default function ChatComposer({
                 type={busy ? "button" : "submit"}
                 data-state={busy ? "stop" : "send"}
                 disabled={disabled || (!busy && empty)}
-                onClick={busy ? () => onStop?.() : undefined}
+                onClick={
+                    busy
+                        ? (event) => {
+                              if (
+                                  !event.defaultPrevented &&
+                                  !event.currentTarget.matches(":disabled")
+                              )
+                                  onStop?.();
+                          }
+                        : undefined
+                }
             >
                 <span className="chat-composer-button-label">{busy ? stopLabel : sendLabel}</span>
             </button>

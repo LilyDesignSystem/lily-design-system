@@ -133,6 +133,26 @@ public class ChatComposerTests : TestContext
     }
 
     [Fact]
+    public void Repeated_or_modified_shortcuts_do_not_send_and_disabled_stop_is_inert()
+    {
+        var stops = 0;
+        var sent = new List<string>();
+        var c = Render(p => p.Add(x => x.Value, "Next")
+            .Add(x => x.OnSend, EventCallback.Factory.Create<string>(this, v => sent.Add(v)))
+            .Add(x => x.OnStop, EventCallback.Factory.Create(this, () => stops++)));
+        var field = c.Find("textarea");
+        field.KeyDown(new KeyboardEventArgs { Key = "Enter", CtrlKey = true, ShiftKey = true });
+        field.KeyDown(new KeyboardEventArgs { Key = "Enter", MetaKey = true, AltKey = true });
+        field.KeyDown(new KeyboardEventArgs { Key = "Enter", CtrlKey = true, Repeat = true });
+        Assert.Empty(sent);
+        field.KeyDown(new KeyboardEventArgs { Key = "Enter", CtrlKey = true });
+        Assert.Equal(["Next"], sent);
+        c.SetParametersAndRender(p => p.Add(x => x.Busy, true).Add(x => x.Disabled, true));
+        c.Find("button").TriggerEvent("onclick", new MouseEventArgs());
+        Assert.Equal(0, stops);
+    }
+
+    [Fact]
     public void Cmd_Enter_sends_as_Ctrl_Enter_does()
     {
         var sent = new List<string>();

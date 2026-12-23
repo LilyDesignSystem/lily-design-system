@@ -8,6 +8,7 @@
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
 import { computed, ref } from "vue";
+import { composerEnter } from "./composer-enter";
 import { useFormReset } from "./form-reset";
 
 const props = withDefaults(
@@ -36,7 +37,7 @@ const props = withDefaults(
     },
 );
 
-const emit = defineEmits<{ send: [value: string]; stop: [] }>();
+const emit = defineEmits<{ submit: [event: SubmitEvent]; send: [value: string]; stop: [] }>();
 const value = defineModel<string>({ default: "" });
 const valueField = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 useFormReset(value, valueField);
@@ -46,18 +47,23 @@ const rows = computed(() =>
     Math.min(props.maxRows, Math.max(props.minRows, value.value.split("\n").length)),
 );
 
-function trySend(): void {
-    if (props.disabled || props.busy || empty.value) return;
+const button = ref<HTMLButtonElement | null>(null);
+
+function onSubmit(event: SubmitEvent) {
+    emit("submit", event);
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    if (props.disabled || props.busy || empty.value || valueField.value?.matches(":disabled"))
+        return;
     emit("send", value.value);
 }
 
-function onKeydown(event: KeyboardEvent): void {
-    if (event.key !== "Enter") return;
-    if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
-    // IME: Enter that confirms a composition must not send.
-    if (event.isComposing || event.keyCode === 229) return;
-    event.preventDefault();
-    trySend();
+function onKeydown(event: KeyboardEvent) {
+    composerEnter(event, event.currentTarget as HTMLTextAreaElement, button.value);
+}
+
+function onClick(event: MouseEvent) {
+    if (props.busy && !event.defaultPrevented && !button.value?.matches(":disabled")) emit("stop");
 }
 </script>
 
@@ -65,7 +71,7 @@ function onKeydown(event: KeyboardEvent): void {
     <!-- ChatComposer.vue -->
     <form
         class="chat-composer"
-        @submit.prevent="trySend"
+        @submit="onSubmit"
     >
         <slot />
         <textarea
@@ -80,11 +86,12 @@ function onKeydown(event: KeyboardEvent): void {
             @keydown="onKeydown"
         ></textarea>
         <button
+            ref="button"
             class="chat-composer-button"
             :type="busy ? 'button' : 'submit'"
             :data-state="busy ? 'stop' : 'send'"
             :disabled="disabled || (!busy && empty)"
-            @click="busy ? emit('stop') : undefined"
+            @click="onClick"
         >
             <span class="chat-composer-button-label">{{ busy ? stopLabel : sendLabel }}</span>
         </button>

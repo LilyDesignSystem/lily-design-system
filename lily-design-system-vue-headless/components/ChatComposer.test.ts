@@ -139,3 +139,82 @@ describe("ChatComposer", () => {
         ).toBe("extra");
     });
 });
+
+test("Enter uses the validated send button and respects cancellation and key repeat", () => {
+    const { ta: field, emitted } = setup({ modelValue: "draft", busy: false });
+    const count = () => emitted().send?.length ?? 0;
+    const form = field.form!;
+    const button = form.querySelector("button")!;
+    expect(field.getAttribute("aria-label")).toBe("Message");
+    const enter = (init: KeyboardEventInit = {}) =>
+        field.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    const submitters: (HTMLElement | null)[] = [];
+    form.addEventListener("submit", (event) => submitters.push(event.submitter), true);
+    field.addEventListener("keydown", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(enter({ shiftKey: true })).toBe(true);
+    expect(enter({ keyCode: 229 })).toBe(true);
+    enter({ repeat: true });
+    const attachment = document.createElement("input");
+    attachment.required = true;
+    form.prepend(attachment);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([]);
+    expect(count()).toBe(0);
+    attachment.value = "ready";
+    form.addEventListener("submit", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(count()).toBe(0);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([button, button]);
+    expect(count()).toBe(1);
+    expect(field.value).toBe("draft");
+});
+
+test("the Stop button respects cancellation and never reacts to Enter in the draft", () => {
+    const { ta: field, emitted } = setup({ modelValue: "draft", busy: true });
+    const count = () => emitted().stop?.length ?? 0;
+    const button = field.form!.querySelector("button")!;
+    field.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    button.addEventListener("click", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    button.click();
+    expect(count()).toBe(0);
+    button.click();
+    expect(count()).toBe(1);
+});
+
+test("the caller can cancel both Send and Enter before the draft is delivered", () => {
+    const submitters: (HTMLElement | null)[] = [];
+    const { ta, emitted } = setup({
+        modelValue: "draft",
+        onSubmit: (event: SubmitEvent) => {
+            submitters.push(event.submitter);
+            event.preventDefault();
+        },
+    });
+    const button = ta.form!.querySelector("button")!;
+    button.click();
+    ta.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    expect(submitters).toEqual([button, button]);
+    expect(emitted().send).toBeUndefined();
+});

@@ -134,3 +134,61 @@ describe("chat-composer keys", () => {
         expect(stopped).toBe(1);
     });
 });
+
+it("submits through Send exactly once after an attachment is valid", () => {
+    const document = doc({ value: "draft" });
+    const form = document.querySelector("form");
+    const input = form.querySelector("textarea");
+    const button = form.querySelector("button");
+    const attachment = document.createElement("input");
+    form.prepend(attachment);
+    autoInit(document);
+    const submitters = [];
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitters.push(event.submitter);
+    });
+    input.addEventListener("keydown", (e) => e.preventDefault(), { capture: true, once: true });
+    on(input).press("Enter");
+    for (const init of [{ keyCode: 229 }, { repeat: true }, { ctrlKey: true }, { shiftKey: true }])
+        on(input).press("Enter", init);
+    attachment.required = true;
+    on(input).press("Enter");
+    expect(submitters).toEqual([]);
+    attachment.value = "ready";
+    on(input).press("Enter");
+    expect(submitters).toEqual([button]);
+});
+
+it("a cancelled click does not stop a reply", () => {
+    const document = doc({ busy: true });
+    autoInit(document);
+    const button = document.querySelector("button");
+    let stops = 0;
+    document.querySelector("form").addEventListener("stop", () => stops++);
+    button.addEventListener("click", (e) => e.preventDefault(), { capture: true, once: true });
+    button.click();
+    expect(stops).toBe(0);
+    button.click();
+    expect(stops).toBe(1);
+});
+
+it("reset refreshes Send before the next Enter", () => {
+    const document = doc({ value: "draft" });
+    autoInit(document);
+    const form = document.querySelector("form");
+    const input = form.querySelector("textarea");
+    const button = form.querySelector("button");
+    input.value = "";
+    input.dispatchEvent(new document.defaultView.Event("input"));
+    expect(button.disabled).toBe(true);
+    form.reset();
+    let sent = 0;
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sent++;
+    });
+    on(input).press("Enter");
+    expect(button.disabled).toBe(false);
+    expect(sent).toBe(1);
+});

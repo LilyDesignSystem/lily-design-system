@@ -1,0 +1,32 @@
+/** Keep Enter on the same form validation and cancellation path as a click on Send. */
+export function composerEnter(
+    event: KeyboardEvent,
+    field: HTMLTextAreaElement,
+    button: HTMLButtonElement | null,
+    shortcuts = false,
+): void {
+    if (
+        event.key !== "Enter" ||
+        event.defaultPrevented ||
+        event.shiftKey ||
+        event.altKey ||
+        (!shortcuts && (event.ctrlKey || event.metaKey)) ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        field.matches(":disabled")
+    )
+        return;
+
+    // A held key must not send multiple messages or insert newlines. Stop is button-only.
+    event.preventDefault();
+    if (
+        event.repeat ||
+        !field.value.trim() ||
+        !button ||
+        button.type !== "submit" ||
+        button.matches(":disabled") ||
+        button.form !== field.form
+    )
+        return;
+    field.form?.requestSubmit(button);
+}

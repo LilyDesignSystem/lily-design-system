@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { composerEnter } from "./composer-enter.js";
 import { watchAccordionReset } from "./accordion-reset.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { slidePosition } from "./slide-keys.js";
@@ -649,14 +650,16 @@ export function attachChatComposer(form) {
         input.rows = clamp(input.value.split("\n").length, min, max);
         if (!busy() && !input.disabled) button.disabled = !ready();
     };
+    const reset = afterFormReset(form, fit, input);
     const stops = [
+        reset,
         listen(input, "input", fit),
         listen(input, "keydown", (event) => {
-            if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
-            event.preventDefault();
-            if (ready()) form.requestSubmit();
+            if (reset.takeReset()) fit();
+            composerEnter(event, input, button);
         }),
-        listen(button, "click", () => {
+        listen(button, "click", (event) => {
+            if (event.defaultPrevented || button.matches(":disabled")) return;
             if (busy()) emit(form, "stop");
         }),
     ];

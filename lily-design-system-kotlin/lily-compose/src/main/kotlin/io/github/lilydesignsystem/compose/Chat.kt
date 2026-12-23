@@ -307,7 +307,12 @@ public fun ChatComposer(
                         if (!ChatRules.returnSends(event.isShiftPressed, other, composing = field.composition != null)) {
                             return@onPreviewKeyEvent false
                         }
-                        if (event.type == KeyEventType.KeyDown) press()
+                        if (event.type == KeyEventType.KeyDown &&
+                            action == ChatComposerAction.Send &&
+                            event.nativeKeyEvent.repeatCount == 0
+                        ) {
+                            onSend(value)
+                        }
                         true
                     }
                     .semantics { contentDescription = label },
