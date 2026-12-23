@@ -153,6 +153,10 @@ Nuxt, Angular and HTML; Alpine's and Blazor's run in their own jobs), and every 
 HTML, Blazor and Solid weekly (`.github/workflows/example-browser-suites.yml`, `bin/ci --job example-browser-suites`). Nunjucks and
 Alpine run all of their specs on every push. The weekly run on Linux compares no screenshots: the references are macOS ones.
 
+**A red scheduled run is a defect (2026-12-22).** The weekly suites failed four weeks in a row, from 30 November, and hid new faults
+behind stale tests. A failed scheduled workflow opens an issue (tasks.md P99-T6), and a change that removes a behaviour on purpose
+updates the weekly specs in the same commit.
+
 | App                        | Clean | Status                                                                                                                                                                                                                                                                                    |
 | -------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | svelte-sveltekit-examples  | 31/31 | full pass (plus 581/581 on the separate full-catalog `axe-catalog.spec.ts` sweep, re-run 2026-10-25 after fixing three demos: `go-to-next-section` / `go-to-previous-section` (`aria-label` now equals the visible text) and `overlay-container` (dark text on the scrim) — — see §11.5a) |
@@ -329,11 +333,16 @@ moved to the other matching option and back. Testing candidate confirmation with
 
 `bin/coverage-report` measures executable TypeScript and JavaScript in the shared modules and Svelte headless library,
 and C# in the Blazor headless library. The report is published in [`docs/coverage.md`](../../docs/coverage.md), with a
-badge on the repository index. The latest run covered 96.1% of lines across the three measured suites: 95.4% in
-`shared/`, 96.2% in Svelte and 96.4% in Blazor.
+badge on the repository index. All three suites are at 100% (measured 2026-11-30), and `coverage-floor.tsv` allows no uncovered line
+or branch in them.
 
-Run `pnpm coverage` from `shared/` for the fastest gate. Its Vitest configuration requires at least 95% line coverage
-and 95% function coverage. The 949-test run reached 95.43% of lines and 95.25% of functions. Direct tests exercise the
+No other package is measured in CI. The audit of 2026-12-22 found 95.1% of lines and 93.8% of branches in React headless, 96.3% and
+90.6% in Vue headless, and 76.7% to 94.8% of branches in the helpers it measured
+([docs/audits/2026-12-22.md](../../docs/audits/2026-12-22.md)). Every package gets a floor at its current figure, which only rises
+(tasks.md P99-T9).
+
+Run `pnpm coverage` from `shared/` for the fastest gate. Its Vitest configuration requires 100% of lines, branches, functions and
+statements. Direct tests exercise the
 pattern driver through production handlers and fixtures, cell-type behavior and wheel scrolling, including cleanup and
 disabled states.
 
@@ -553,6 +562,8 @@ It covers all 16 composed pages, the catalog and every component page, and opens
 - [x] axe-core runs against every example app and hits its full route baseline clean (31/31, or 29/29 for html-css-js-examples).
 - [x] The responsive viewport sweep runs on all seven example apps across the four viewport sizes, and in Chromium, Firefox and WebKit (P18-T1).
 - [ ] Every component with a keyboard contract has a test that sends its keys: 260 gaps listed in `bin/check-coverage.keys-allow.json` (P12-T5a).
+- [ ] Every headless catalog and helper package has a coverage floor (P99-T9).
+- [ ] A failed scheduled workflow opens an issue (P99-T6).
 - [ ] The Alpine.js headless library is in `bin/check-coverage` and `bin/check-class-names`.
 - [x] `bin/test` passes for required-file coverage across repo, components, and subprojects.
 - [x] Helper-picker interaction contracts are asserted end-to-end, not implied: every pointer selection test checks `aria-expanded` and the list's `hidden`, and the apply path is asserted to fire its change callback once per applied change.

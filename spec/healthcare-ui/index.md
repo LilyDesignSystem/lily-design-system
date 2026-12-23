@@ -169,6 +169,9 @@ labels the specification does not supply). Its needs, against Phase 27 (tasks [P
       `overrideReasons` asks for one; key and ARIA tests.
 - [x] 5. `early-warning-score-view` in all nine catalogs; it has no scoring code (a review check in its `AGENTS.md`).
 - [x] 6. `age-view` and `ageParts()` with tests at each band boundary.
+- [ ] 6a. One written rule for an age counted from the end of a month, chosen with a clinical safety reviewer: whether someone born on
+      31 January is a month older on 28 February, and whether someone born on 29 February turns 18 on 28 February or 1 March
+      (tasks.md P99-T8).
 - [x] 7. The patient banner rules are in `medical-banner`'s docs and `AGENTS/components.md`, with an e2e test at 320px.
 - [x] 8. `shared/clinical-format.ts` with tests, synced by `bin/sync-shared-modules`.
 - [x] 9. The five example pages exist in the SvelteKit app, pass axe, and are reachable by keyboard alone.

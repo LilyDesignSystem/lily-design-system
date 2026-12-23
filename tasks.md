@@ -5335,6 +5335,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
       consumer's error message, document blocking behavior when no message is supplied, and clear errors on
       correction, Escape, reset, and dialog commit. Verify: real form tests cover `required`, invalid typed
       dates (e.g. `2026-02-31`), `disabled` with zone enabled, optional fields, and submit while focused.
+      Rechecked 2026-12-22: Svelte sets native validity and disables its hidden inputs. Left: confirm the ports.
 - [ ] **P98-T3 (P0) Keep `date-time-picker` keyboard cursor separate from valid selection when all days are blocked.**
       Advice: `nearestSelectable` returns its input after searching 366 days, letting `commit()` emit a vetoed
       day. Clamp initial cursor to distant `min`/`max` boundaries and re-verify `!dayDisabled(pendingDate)` at
@@ -5350,6 +5351,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
       exists, and the current value matches the expected side of the history entry; provide an invalidation hook
       for dataset replacement. Port across Svelte, React, and sibling catalogs. Verify: regression tests cover
       removed rows, changed permissions, rejected edits, concurrent updates, and normal controlled updates.
+      Rechecked 2026-12-22: the current-value check is done. Left: skip a step whose column is now read-only.
 - [x] **P98-T6 (P1) Validate bare time-zone offsets and format DST `zoneLabel` at the resolved wall-time instant.**
       (done 2026-12-20 in `shared/cell-types.ts` and synced via `bin/sync-shared-modules`: rejected bare offsets
       with hours `> 23` or minutes `> 59`, and passed `v.time` to `zoneLabel` so `00:30` `Europe/London` on
@@ -5364,11 +5366,13 @@ impact on release integrity, form data safety, data correctness, keyboard access
       working-day loop, and compare against exhaustive search on small generated calendars (including negative
       lags, long closures, and sparse working weeks). Verify: the 2026-01-05..2026-02-05 closure repro marks
       task A movable (positive slack, non-critical).
+      Rechecked 2026-12-22: the closure repro now gives task A 21 days of slack. Left: the `lag` check (see P99-T10).
 - [ ] **P98-T9 (P1) Preserve keyboard focus in `shared/overflow-navigation.ts` in both resize directions.**
       Advice: when shrinking hides a focused link inside the closed `More` disclosure, move focus to `More` (or
       open the disclosure and retain focus); when widening hides a focused `More`, focus the first restored
       link. Leave focus outside the nav alone. Verify: Chromium, Firefox, and WebKit Playwright tests cover
       both directions alongside the existing open-list test.
+      Rechecked 2026-12-22: narrowing is done. Left: widening, which drops focus to `<body>` in Chromium, Firefox and WebKit.
 - [ ] **P98-T10 (P1) Skip disabled, hidden, and inert controls in `shared/data-grid-cells.ts` `enterCell`.**
       Advice: query only focusable enabled/visible/non-inert controls and verify `document.activeElement` moved
       before returning `true` and marking the cell entered. Verify: cross-browser tests cover first control
@@ -5384,6 +5388,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
       `event.isComposing || event.keyCode === 229` across Svelte, React, Solid, Vue, Angular, HTML, and Web
       Components. Verify: round-trip tests cover midnight, noon, non-Latin digits, ISO input, single edited
       minute, and IME composition.
+      Rechecked 2026-12-22: the time split is done. Left: the composition guard, which no catalog has.
 - [x] **P98-T13 (P2) Prevent `aggregateValues("range")` call-stack overflow and reuse `Intl.Collator` per column.**
       (done 2026-12-20 in `shared/cell-types.ts` and synced: replaced `Math.max(...numbers) - Math.min(...numbers)`
       with a single-pass loop and hoisted `Intl.Collator` creation outside `compare` for `text`, `link`, and
@@ -5405,6 +5410,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
       update the stale `Dialog` `showModal()` rationale comment; (e) `shared/critical-path.ts`: replace queue
       shifting and linear search with a queue cursor and indegree counts; (f) add collator-reuse sorting
       benchmarks to `shared/benchmarks.bench.ts`. Verify: targeted regression tests plus benchmark output.
+      Rechecked 2026-12-22: for (c), changing `storageKey` also writes the old view over the new key's saved one (read, not run).
 - [x] **P98-T17 (hygiene) Exclude generated `coverage/` directories from Git, `bin/check-worldwide`, and `bin/check-crypto-inventory`.**
       (done 2026-12-20: added `coverage/` and `**/coverage/` to `.gitignore`, `"coverage"` to `SKIP_DIRS` in
       `bin/check-worldwide`, and `:!coverage` / `:!**/coverage` to `NOT_SCANNED` in `bin/check-crypto-inventory`;
@@ -5418,3 +5424,56 @@ impact on release integrity, form data safety, data correctness, keyboard access
       `bin/generate-browser-support`, regenerate lockfiles, pass CI, then close superseded PRs. (Note:
       `shared/label-packs/vi-001.json` was updated on 2026-12-20 via `bin/check-label-packs --write-plurals` for CLDR 49.0.)
       Verify: `gh pr list -R LilyDesignSystem/lily-design-system --author app/dependabot --state open` is empty.
+
+## Phase 99 — Audit of 22 December 2026 (2026-12-22)
+
+From [docs/audits/2026-12-22.md](docs/audits/2026-12-22.md), audited at `7d0437b440`. Do P99-T1 and P99-T2 first, then finish the open
+P0 and P1 items of Phase 98, whose state was rechecked the same day.
+
+- [ ] (maintainer: needs npmjs.com) **P99-T1 (P0) Publish the rest of release 0.9.1 to npm.**
+      163 of 202 packages are behind the repository (152) or have never been published (11), because npm refuses the workflow
+      without a trusted publisher. Advice: add the publishers, make the 11 first publishes, then run `publish.yml` again. Verify:
+      `bin/verify-published` finds every package at its current version.
+- [ ] **P99-T2 (P1) `copyToClipboard` must not report a copy it did not make.**
+      Without `navigator.clipboard`, a copy inside a modal returns `true` and leaves the old text on the clipboard, and a copy on
+      the page drops focus to `<body>`. Advice: in `shared/export-data.ts`, add the text area inside the open dialog that holds focus,
+      return `false` unless it took focus, and give focus back. Verify: a browser test in Chromium, Firefox and WebKit, in a
+      modal and on the page, checks the result and the focus, and reads the clipboard back where the engine allows it.
+- [ ] **P99-T3 (P1) Fix the stale weekly browser tests.**
+      Angular and Blazor `composed-inputs.spec.ts` expect the `role="alert"` removed in P86-T3; Blazor `menu-popover.spec.ts` expects
+      the focus from before P85-T8; SvelteKit `search-clear.spec.ts` takes its picture during the focus ring's transition. Verify:
+      the four specs pass in `example-browser-suites.yml`.
+- [ ] **P99-T4 (P1) Tutorials: `pnpm exec vitest run` in place of `npx vitest run`.**
+      A new SvelteKit app requires pnpm, so `npx` stops with `EBADDEVENGINES`. Change `bin/check-tutorials` and the four project
+      tutorial pages that show the command. Verify: `bin/ci --job tutorials`.
+- [ ] **P99-T5 (P1) Find the cause of the other weekly failures.**
+      Blazor `popups-in-a-modal.spec.ts:124` (contrast, first) and `timeout-dialog.spec.ts:91`; SvelteKit `task-board-drag.spec.ts:10` and
+      `overlay-focus.spec.ts` in WebKit; Angular `focus-obscured.spec.ts` in Firefox and `angular-forms.spec.ts:24`. Verify: each has a
+      fix, or a written cause, and two weekly runs in a row are green.
+- [ ] **P99-T6 (P1) Open an issue when a scheduled workflow fails.**
+      The weekly suites were red for four weeks. Advice: one open issue per workflow, updated by later failures and closed by a
+      green run. Add a daily check of the repository's versions against npm and NuGet. Verify: a forced failure opens one issue.
+- [ ] **P99-T7 (P1) Make `/components/` on the docs site faster.**
+      Lighthouse performance is 63 against a floor of 73. Advice: measure first; the page lists all 674 components. Verify:
+      `bin/check-lighthouse` passes without lowering the floor.
+- [ ] (needs a clinical safety decision) **P99-T8 (P1) Settle how `ageParts` counts from the end of a month.**
+      Born 31 January 2025, on 28 February 2026 the result is 12 months and 28 days, but the function's comment says 13 months.
+      Born 29 February 2008, on 28 February 2026 it is 17 years. Advice: choose the rule, write it in
+      [spec/healthcare-ui](spec/healthcare-ui/index.md), then make the code, the comment and every port agree. Verify: shared vectors
+      for 29, 30 and 31 of a month, run in every language.
+- [ ] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.**
+      `bin/coverage-report` covers three packages. Advice: add the others with their current figures as floors, so coverage can only
+      rise, then add tests for the uncovered branches, starting with `DataGrid` and `DateTimePicker`. Verify: `docs/coverage.md` lists
+      every package, and `coverage-floor.tsv` has a row for each.
+- [ ] **P99-T10 (P2) `criticalPath`: refuse a `lag` that is not a whole number.**
+      `"2"` gives a finish in the year 7571, `NaN` is ignored, and 1.5 differs between calendar and working days. Raise a
+      `RangeError`; no fallback. Verify: tests for a string, `NaN`, `Infinity` and a fraction, in both lag units.
+- [ ] **P99-T11 (P2) Excel and CSV export: the edge cases of the formats.**
+      In `toXlsx`, escape text that looks like `_x0041_` and a carriage return, refuse or report a cell over 32,767 characters, and
+      replace an apostrophe at either end of a sheet name. In `cellText`, defuse text that starts with a line feed or a full-width `＝`.
+      Verify: unit tests, and one file opened in Excel and LibreOffice.
+- [ ] **P99-T12 (P2) Clear the Blazor build warnings.**
+      Malformed XML comments in the `*RecordListItem.razor` files (CS1570) and unguarded JavaScript calls (BL0016). Verify: a
+      build with neither warning, then make both errors.
+- [ ] **P99-T13 (P2) Update `http-proxy-middleware` to 4.2.2 or later and `semver` to 7.8.6 or later.**
+      Development tools only. Do it with P98-T18. Verify: `bin/security-audit` reports neither.

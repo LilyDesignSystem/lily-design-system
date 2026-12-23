@@ -77,6 +77,11 @@ publishing is the procedure.
 | NuGet       | Trusted Publishing available for GitHub Actions                                                                           | GitHub ✔ — **adopted 2026-09** via [`NuGet/login@v1`](https://github.com/NuGet/login) in `publish.yml`, `NUGET_API_KEY` retired as a secret; update policy environment to `production` to match `publish.yml`                                                        |
 | (crates.io) | Supported for GitHub Actions — noted because this position is shared across the maintainer's projects; Lily ships no Rust | n/a                                                                                                                                                                                                                                                                  |
 
+On 2026-12-22, 39 of the 202 npm packages were at the repository's version: 152 were behind and 11 had never been published. The
+publish run of 2026-12-20 failed with `ENEEDAUTH` for packages with no trusted publisher
+([docs/audits/2026-12-22.md](../../docs/audits/2026-12-22.md), tasks.md P99-T1). A package needs one publish before npm lets it have a
+trusted publisher, so each new package needs a first publish by the maintainer.
+
 ## Adoption checklist
 
 Completed in repository (2026-09 NuGet; 2026-11-30 npm & `production` environment):
@@ -100,6 +105,7 @@ One-time maintainer setup outside this repository:
 - [x] npm Trusted Publishing wired in `publish.yml` (`NPM_TOKEN` removed from workflow, `NPM_CONFIG_PROVENANCE=true`, `environment: production`), and docs updated in the same commit.
 - [ ] One-time external setup complete: `production` GitHub Environment configured, npmjs.com & nuget.org Trusted Publisher policies bound to `production`, and retired `NPM_TOKEN` deleted/revoked.
 - [x] Monorepo publishing: every published `package.json` names `LilyDesignSystem/lily-design-system` as `repository.url` with its own `repository.directory`, every packable `.csproj` names it as `<RepositoryUrl>`, and `bin/check-package-metadata` enforces both (2026-10-10).
+- [ ] Every public package is on its registry at the repository's version after a release, checked by `bin/verify-published` (P99-T1).
 - [ ] First real release published through `publish.yml` (`environment: production`) with OIDC Trusted Publishing and npm provenance attestation.
 
 ## Related topics

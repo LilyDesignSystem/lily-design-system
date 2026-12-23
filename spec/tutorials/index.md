@@ -36,6 +36,8 @@ take the screenshot again. `tests/book-appointment-tutorials.spec.ts` checks the
   whole file. Nothing is elided with "...", and no file is shown twice.
 - **Published packages only.** The install commands on the page are what a reader runs, so a tutorial may not use an unreleased
   prop. When a published package has a defect, the tutorial stays clear of it and the defect is a task.
+- **Commands use pnpm.** A new SvelteKit app requires pnpm, so `npx` stops with `EBADDEVENGINES`: write `pnpm exec vitest run`
+  (found 2026-12-22; the pages still say `npx` until tasks.md P99-T4).
 - **Rules before screens.** The rules that matter (what absence means, a stale change, a silent patient) are pure code with tests,
   written before the page that shows them.
 - **A test the reader can break.** Each tutorial names a mistake to make and says a test will fail. `bin/check-tutorials` makes it.
@@ -105,6 +107,7 @@ the iPhone 17 simulator, and has no screen-driving test yet.
       assessment since 2026-11-27, tasks.md P62-T2).
 - [x] Each is linked from `/tutorials/`, the site map and the sitemap, and has a Markdown twin.
 - [x] Every repository link resolves to a public file (checked 2026-11-25).
+- [ ] The tutorials job is green in the weekly run (red since 2026-11-30, tasks.md P99-T4).
 - [ ] A developer new to Lily follows one from start to end, and what stopped them is fixed (tasks.md P51-T5).
 
 ## Related topics
