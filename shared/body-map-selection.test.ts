@@ -84,3 +84,16 @@ test("server rendering does not need MutationObserver", () => {
         vi.unstubAllGlobals();
     }
 });
+
+test("a click outside dispatch or from a text node cannot select a region", () => {
+    const figure = document.createElement("div");
+    figure.innerHTML = '<span data-region="arm">Arm</span>';
+    const regions = [{ id: "arm" }];
+    const event = new MouseEvent("click", { bubbles: true });
+    expect(clickedRegion(event, regions)).toBeUndefined();
+    figure.addEventListener("click", (click) =>
+        expect(clickedRegion(click, regions)).toBeUndefined(),
+    );
+    figure.querySelector("span")!.firstChild!.dispatchEvent(event);
+    expect(clickedRegion(event, regions)).toBeUndefined();
+});

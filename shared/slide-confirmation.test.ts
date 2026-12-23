@@ -226,3 +226,13 @@ test("a document without a window falls back to the enclosing direction", () => 
         10,
     );
 });
+
+test("held keys never complete a slide at the final step", () => {
+    const { button, key } = setup();
+    for (const name of ["ArrowRight", "ArrowUp", "End", "Enter", " "]) {
+        const held = key(name, { repeat: true });
+        expect(slidePosition(held, button, 99, 1)).toBeUndefined();
+        expect(held.preventDefault).toHaveBeenCalledOnce();
+        expect(slidePosition(key(name), button, 99, 1)).toBe(100);
+    }
+});

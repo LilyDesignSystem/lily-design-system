@@ -238,13 +238,12 @@ describe("prerendering", () => {
         expect(empty).toEqual([]);
     });
 
-    // HC-C17, tasks.md P86-T8: "none known" is not said above an entry before the script runs, when the app gives entryCount.
     const typeOf = (name: string) => components.find((c) => c.name === name)!.type;
     it("renders the submitted body region and external owner on the server", async () => {
         const { errors, html } = await render(typeOf("BodyMap"), {
             label: "Pain",
             name: "sites",
-            ...DATA.BodyMap,
+            ...DATA["BodyMap"],
         });
         expect(errors).toEqual([]);
         const checkbox = html.match(/<input[^>]*>/)?.[0];
@@ -253,6 +252,7 @@ describe("prerendering", () => {
         expect(checkbox).toContain("checked");
     });
 
+    // HC-C17, tasks.md P86-T8: "none known" is not said above an entry before the script runs, when the app gives entryCount.
     for (const name of [
         "AllergyRecordList",
         "MedicationRecordList",

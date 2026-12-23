@@ -4,11 +4,12 @@ export function clickedRegion(
     event: Pick<Event, "currentTarget" | "target" | "defaultPrevented">,
     regions: readonly { id: string }[],
 ) {
-    const figure = event.currentTarget as Element;
-    const target = event.target as Element;
+    const figure = event.currentTarget as Element | null;
+    const target = event.target as Element | null;
     if (
         event.defaultPrevented ||
-        !target.closest ||
+        !target?.closest ||
+        !figure ||
         figure.closest("fieldset")?.matches(":disabled")
     )
         return;
@@ -19,7 +20,7 @@ export function clickedRegion(
     const shape = target.closest("[data-region]");
     if (!shape || !figure.contains(shape)) return;
     const id = shape.getAttribute("data-region");
-    if (id && regions.some((region) => region.id === id)) return id;
+    return id && regions.some((region) => region.id === id) ? id : undefined;
 }
 
 export function toggleRegion(selected: readonly string[], id: string) {

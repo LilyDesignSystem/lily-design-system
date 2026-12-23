@@ -66,5 +66,5 @@ export function slidePosition(
             return;
     }
     event.preventDefault();
-    if (!event.repeat) return Math.min(100, Math.max(0, next));
+    return event.repeat ? undefined : Math.min(100, Math.max(0, next));
 }
