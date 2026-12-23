@@ -13,6 +13,9 @@ describe("ProcedureRecordList", function () {
         await expect(list).toExist();
         expect(await list.getAttribute("data-status")).toBe("known");
         expect(await list.getAttribute("aria-label")).toBe("Procedures");
+        expect(await list.getComputedRole()).toBe("list");
+        expect(await list.getComputedLabel()).toBe("Procedures");
+        await expect($("li.procedure-record-list-status")).not.toExist();
         await expect($("li.procedure-record-list-item")).toExist();
     });
 });

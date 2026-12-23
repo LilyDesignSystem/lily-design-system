@@ -125,6 +125,22 @@ class DecisionSupportTest {
 }
 
 class RecordListTest {
+    @Test fun blankOrRepeatedRecordLabelsCannotHideTheCurrentState() {
+        val blank = "\t\u3000"
+        assertEquals("Known", RecordRules.listName(blank, "Known"))
+        assertEquals(1, RecordRules.listWarnings(blank).size)
+        assertEquals(2, RecordRules.itemWarnings("active", blank, RecordEntryState.Withheld, blank).size)
+        fun shown(label: String, conflict: String) =
+            RecordListShown.of(false, true, "No known allergies", conflict, label, true)
+        val repeated = " No\u00a0known  allergies "
+        assertEquals("  確認  ", shown(blank, "  確認  ").name)
+        assertEquals("確認", shown(repeated, "確認").name)
+        assertEquals(null, shown(repeated, repeated).name)
+        assertEquals("  記録  ", shown("  記録  ", repeated).name)
+        assertEquals(null, shown("  記録  ", repeated).item)
+        assertEquals(1, shown(blank, repeated).warnings("RecordList").size)
+    }
+
     @Test fun rulesNeverHideARecordSilently() {
         RecordListStatus.entries.forEach { assertEquals(it != RecordListStatus.Known, RecordRules.showsStatusItem(it)) }
         assertEquals("Immunisations", RecordRules.listName("Immunisations", "Known"))

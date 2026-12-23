@@ -97,6 +97,25 @@ import Testing
         ).isEmpty)
 }
 
+@Test func blankOrRepeatedRecordLabelsCannotHideTheCurrentState() {
+    let blank = "\t\u{3000}"
+    #expect(RecordRules.listName(label: blank, statusLabel: "Known") == "Known")
+    #expect(RecordRules.listWarnings(statusLabel: blank).count == 1)
+    #expect(RecordRules.itemWarnings(status: "active", statusLabel: blank, entryState: .withheld, entryStateLabel: blank).count == 2)
+    func shown(_ label: String, _ conflict: String) -> RecordListShown {
+        RecordListShown(
+            isKnown: false, isNoneKnown: true, statusLabel: "No known allergies", conflictLabel: conflict,
+            label: label, hasEntries: true)
+    }
+    let repeated = " No\u{a0}known  allergies "
+    #expect(shown(blank, "  確認  ").name == "  確認  ")
+    #expect(shown(repeated, "確認").name == "確認")
+    #expect(shown(repeated, repeated).name == nil)
+    #expect(shown("  記録  ", repeated).name == "  記録  ")
+    #expect(shown("  記録  ", repeated).item == nil)
+    #expect(shown(blank, repeated).warnings("RecordList").count == 1)
+}
+
 @Test func recordListRulesNeverHideARecordSilently() {
     for status in RecordListStatus.allCases { #expect(RecordRules.showsStatusItem(status) == (status != .known)) }
     #expect(RecordRules.listName(label: "Immunisations", statusLabel: "Known") == "Immunisations")

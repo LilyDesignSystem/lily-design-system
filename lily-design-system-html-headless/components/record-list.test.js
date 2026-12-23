@@ -13,6 +13,9 @@ describe("RecordList", function () {
         await expect(list).toExist();
         expect(await list.getAttribute("data-status")).toBe("known");
         expect(await list.getAttribute("aria-label")).toBe("Vital signs");
+        expect(await list.getComputedRole()).toBe("list");
+        expect(await list.getComputedLabel()).toBe("Vital signs");
+        await expect($("li.record-list-status")).not.toExist();
         await expect($("li.record-list-item")).toExist();
     });
 });

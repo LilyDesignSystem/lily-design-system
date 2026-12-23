@@ -26,6 +26,22 @@ describe.each([
         conflictLabel: "Check: none known, but one is listed",
     } as const;
 
+    test("HC-C17: the server suppresses copies of the contradicted status in both labels", () => {
+        const inputs = { ...props, entryCount: 1, label: " None\u3000known " };
+        const named = render(Component as typeof AllergyRecordList, {
+            props: { ...inputs, conflictLabel: "確認" },
+        }).body;
+        expect(named).toContain('aria-label="確認"');
+        expect(named).not.toContain("None");
+        const unnamed = render(Component as typeof AllergyRecordList, {
+            props: { ...inputs, conflictLabel: "None  known" },
+        }).body;
+        expect(unnamed).toContain('data-status="conflict"');
+        expect(unnamed).not.toContain("aria-label=");
+        expect(unnamed).not.toContain("None");
+        expect(unnamed).not.toContain(base + "-status");
+    });
+
     test("with an entry counted, the server HTML shows the conflict, not 'none known'", () => {
         const { body } = render(Component as typeof AllergyRecordList, {
             props: { ...props, entryCount: 1 },

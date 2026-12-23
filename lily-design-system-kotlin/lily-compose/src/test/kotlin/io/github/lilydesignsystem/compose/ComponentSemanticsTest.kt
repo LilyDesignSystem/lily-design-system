@@ -416,6 +416,29 @@ class ComponentSemanticsTest {
         assertEquals(0, durationWarnings("PT90M").size)
     }
 
+    @Test fun allergyListNameFollowsWithdrawalAndReinstatement() {
+        val withdrawn = androidx.compose.runtime.mutableStateOf(false)
+        rule.setContent {
+            AllergyRecordList(
+                io.github.lilydesignsystem.core.AllergyListStatus.NoneKnown, "No known allergies",
+                label = if (withdrawn.value) "\t\u3000" else " No\u3000known allergies ", conflictLabel = "確認",
+            ) {
+                AllergyRecordListItem(
+                    io.github.lilydesignsystem.core.AllergyWords("Egg", verificationStatus = if (withdrawn.value) "Refuted" else null),
+                    codes = io.github.lilydesignsystem.core.AllergyCodes(verificationStatus = if (withdrawn.value) "refuted" else null),
+                )
+            }
+        }
+        rule.onNodeWithContentDescription("確認").assertExists()
+        withdrawn.value = true
+        rule.onNodeWithContentDescription("No known allergies").assertExists()
+        rule.onNodeWithText("確認").assertDoesNotExist()
+        withdrawn.value = false
+        rule.onNodeWithContentDescription("確認").assertExists()
+        rule.onNodeWithText("No known allergies").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Egg").assertExists()
+    }
+
     @Test fun allergyRecordListIsNeverBlankAndItemsSpeakInOrder() {
         val words = io.github.lilydesignsystem.core.AllergyWords(
             "Peanut", "Mother", "Anaphylaxis", "Severe", "High risk", "Active", "Confirmed", "Allergy", "Food", "3 Nov 2026",

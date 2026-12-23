@@ -43,6 +43,26 @@ public class RecordListConflictTests : TestContext
         return given;
     }
 
+    [Theory]
+    [MemberData(nameof(Lists))]
+    public void Repeated_labels_follow_entry_withdrawal(Type list, string css, Type item, string parameter, string value)
+    {
+        var given = Given("none-known", None, Conflict, Item(item));
+        given["Label"] = " No\u3000known allergies ";
+        var cut = RenderComponent<DynamicComponent>(p => p.Add(x => x.Type, list).Add(x => x.Parameters, given));
+        string? Name() => cut.Find($"ul.{css}").GetAttribute("aria-label");
+        Assert.Equal(Conflict, Name());
+        given["ConflictLabel"] = "No known  allergies";
+        cut.SetParametersAndRender(p => p.Add(x => x.Parameters, given));
+        Assert.Null(Name());
+        Assert.Empty(cut.FindAll($".{css}-status"));
+        Assert.Contains("Penicillin", cut.Markup);
+        given["Label"] = "\u3000";
+        given["ChildContent"] = Item(item, parameter, value);
+        cut.SetParametersAndRender(p => p.Add(x => x.Parameters, given));
+        Assert.Equal(None, Name());
+    }
+
     // HC-C17
     [Theory]
     [MemberData(nameof(Lists))]

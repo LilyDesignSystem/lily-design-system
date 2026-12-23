@@ -13,6 +13,9 @@ describe("DeviceRecordList", function () {
         await expect(list).toExist();
         expect(await list.getAttribute("data-status")).toBe("known");
         expect(await list.getAttribute("aria-label")).toBe("Medical devices");
+        expect(await list.getComputedRole()).toBe("list");
+        expect(await list.getComputedLabel()).toBe("Medical devices");
+        await expect($("li.device-record-list-status")).not.toExist();
         await expect($("li.device-record-list-item")).toExist();
     });
 });

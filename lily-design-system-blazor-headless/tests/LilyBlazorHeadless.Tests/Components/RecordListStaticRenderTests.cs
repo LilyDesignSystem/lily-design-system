@@ -62,6 +62,20 @@ public class RecordListStaticRenderTests
         }),
     };
 
+    [Theory]
+    [MemberData(nameof(Lists))]
+    public async Task Static_conflicts_drop_copies_of_the_status(Type list, Type item)
+    {
+        var given = Given(Item(item));
+        given["Label"] = "No\u00a0known records ";
+        given["ConflictLabel"] = " No known  records";
+        var html = await Render(list, given);
+        Assert.Contains("data-status=\"conflict\"", html);
+        Assert.DoesNotContain("aria-label=", html);
+        Assert.DoesNotContain("known", html);
+        Assert.Contains("Penicillin", html);
+    }
+
     // HC-C17
     [Theory]
     [MemberData(nameof(Lists))]

@@ -15,11 +15,25 @@ public struct RecordListShown: Sendable, Equatable {
         isKnown: Bool, isNoneKnown: Bool, statusLabel: String, conflictLabel: String?, label: String?, hasEntries: Bool
     ) {
         conflict = isNoneKnown && hasEntries
-        let words: String? = conflict ? (hasWords(conflictLabel) ? conflictLabel : nil) : statusLabel
+        func repeatsStatus(_ text: String) -> Bool {
+            text.split(whereSeparator: \.isWhitespace) == statusLabel.split(whereSeparator: \.isWhitespace)
+        }
+        let words: String?
+        if !conflict {
+            words = statusLabel
+        } else if let conflictLabel, hasWords(conflictLabel), !repeatsStatus(conflictLabel) {
+            words = conflictLabel
+        } else {
+            words = nil
+        }
         item = isKnown ? nil : words
         entries = isKnown || isNoneKnown
         // A label that only repeats the status is the status, so it goes with it.
-        if let label, !label.isEmpty, !(conflict && label == statusLabel) { name = label } else { name = words }
+        if let label, !label.allSatisfy(\.isWhitespace), !(conflict && repeatsStatus(label)) {
+            name = label
+        } else {
+            name = words
+        }
     }
 
     public func warnings(_ list: String) -> [String] {

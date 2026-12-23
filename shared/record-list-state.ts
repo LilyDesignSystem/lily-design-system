@@ -5,7 +5,7 @@
  * "none known" go, and the app's own words for the conflict (`conflictLabel`) take their place, as the list's item and its name.
  *
  * A list cannot know its entries until they are in the page: in most frameworks an empty loop and a full one look the same to it.
- * So the entries are read from the page and watched. HTML from a server shows the status as given until the script runs.
+ * So the entries are read from the page and watched. On the server, entryCount supplies the initial state.
  */
 import { hasWords } from "./clinical-format";
 
@@ -80,6 +80,11 @@ export function watchConflict(section: Element, changed: (conflict: boolean) => 
     return () => observer.disconnect();
 }
 
+// Compare the words independently of spacing. Keep the original strings for display and speech.
+function comparable(text: string | undefined): string | undefined {
+    return text?.trim().replace(/\s+/gu, " ");
+}
+
 /** What the list shows, given whether it holds an entry. Pure. */
 export function recordListState(
     given: {
@@ -92,11 +97,17 @@ export function recordListState(
 ): RecordListState {
     const { status, statusLabel, conflictLabel, label } = given;
     const conflict = status === "none-known" && entries;
-    const words = conflict ? (hasWords(conflictLabel) ? conflictLabel : undefined) : statusLabel;
+    const repeated = (text: string | undefined) =>
+        conflict && comparable(text) === comparable(statusLabel);
+    const words = !conflict
+        ? statusLabel
+        : hasWords(conflictLabel) && !repeated(conflictLabel)
+          ? conflictLabel
+          : undefined;
     return {
         status: conflict ? "conflict" : status,
         // A label that only repeats the status is the status, so it goes with it.
-        name: label === undefined || (conflict && label === statusLabel) ? words : label,
+        name: !label?.trim() || repeated(label) ? words : label,
         showItem: status !== "known" && !(conflict && words === undefined),
         words,
         conflict,

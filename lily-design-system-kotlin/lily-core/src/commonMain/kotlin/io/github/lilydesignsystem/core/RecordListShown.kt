@@ -22,6 +22,9 @@ public data class RecordListShown(
         }
 
     public companion object {
+        private val spacing = Regex("[\\s\\p{Z}]+")
+        private fun String.comparable(): String = trim().replace(spacing, " ")
+
         public fun of(
             isKnown: Boolean,
             isNoneKnown: Boolean,
@@ -31,10 +34,11 @@ public data class RecordListShown(
             hasEntries: Boolean,
         ): RecordListShown {
             val conflict = isNoneKnown && hasEntries
-            val words = if (conflict) conflictLabel?.takeIf { hasWords(it) } else statusLabel
+            fun repeatsStatus(text: String): Boolean = conflict && text.comparable() == statusLabel.comparable()
+            val words = if (conflict) conflictLabel?.takeIf { hasWords(it) && !repeatsStatus(it) } else statusLabel
             return RecordListShown(
                 // A label that only repeats the status is the status, so it goes with it.
-                name = if (label.isNullOrEmpty() || (conflict && label == statusLabel)) words else label,
+                name = if (label.isNullOrBlank() || repeatsStatus(label)) words else label,
                 item = if (isKnown) null else words,
                 entries = isKnown || isNoneKnown,
                 conflict = conflict,

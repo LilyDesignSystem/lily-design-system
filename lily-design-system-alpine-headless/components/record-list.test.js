@@ -16,4 +16,11 @@ describe("RecordList", () => {
         await mount("record-list");
         expect(el().tagName.toLowerCase()).toBe("ul");
     });
+    it("names the known list and shows entries without a conflicting status item", async () => {
+        await mount("record-list");
+        expect(el().getAttribute("aria-label")?.trim()).toBeTruthy();
+        expect(el().getAttribute("data-status")).toBe("known");
+        expect(el().querySelector(":scope > li.record-list-item")).not.toBeNull();
+        expect(el().querySelector(":scope > li.record-list-status")).toBeNull();
+    });
 });

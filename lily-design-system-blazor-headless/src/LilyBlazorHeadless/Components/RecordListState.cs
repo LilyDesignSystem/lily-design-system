@@ -7,14 +7,23 @@ namespace LilyBlazorHeadless.Components;
 /// </summary>
 internal readonly record struct RecordListState(string? Status, string? Name, bool ShowItem, string? Words)
 {
+    // Compare words independently of spacing without changing the strings used for display and speech.
+    private static bool RepeatsStatus(string? text, string? statusLabel) =>
+        text is not null && statusLabel is not null &&
+        text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+            .SequenceEqual(statusLabel.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    internal static bool HasConflictWords(string? conflictLabel, string? statusLabel) =>
+        ClinicalFormat.HasWords(conflictLabel) && !RepeatsStatus(conflictLabel, statusLabel);
+
     public static RecordListState Of(string? status, string? statusLabel, string? conflictLabel, string? label, bool entries)
     {
         var conflict = status == "none-known" && entries;
-        var words = !conflict ? statusLabel : ClinicalFormat.HasWords(conflictLabel) ? conflictLabel : null;
+        var words = !conflict ? statusLabel : HasConflictWords(conflictLabel, statusLabel) ? conflictLabel : null;
         return new RecordListState(
             conflict ? "conflict" : status,
             // A label that only repeats the status is the status, so it goes with it.
-            label is null || (conflict && label == statusLabel) ? words : label,
+            string.IsNullOrWhiteSpace(label) || (conflict && RepeatsStatus(label, statusLabel)) ? words : label,
             status != "known" && !(conflict && words is null),
             words);
     }

@@ -147,6 +147,26 @@ describe("international-patient-summary-section", () => {
         });
     });
 
+    it.each([
+        ["<ul data-status = 'conflict'><li>Egg</li></ul>", true],
+        ["<ul data-status=conflict><li>Egg</li></ul>", true],
+        ['<ul x-data-status="conflict"></ul>', false],
+        [`<ul title='check data-status="conflict"'></ul>`, false],
+        ['<!-- <ul data-status="conflict"></ul> -->', false],
+        ['<p>data-status="conflict"</p>', false],
+    ])("HC-C17: checks actual status attributes in %s", (html, conflict) => {
+        const { document } = render("international-patient-summary-section", {
+            section: "allergies",
+            heading: "Allergies",
+            status: "none-known",
+            statusLabel: "None known",
+            html,
+        });
+        expect(
+            document.querySelector(".international-patient-summary-section-status")?.textContent,
+        ).toBe(conflict ? undefined : "None known");
+    });
+
     it("never prints none known above a record list in conflict (HC-C17, P50-T29)", () => {
         const params = {
             section: "allergies",

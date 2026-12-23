@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, test } from "vitest";
 
+import { AllergyRecordList } from "./allergy-record-list.js";
 import { InternationalPatientSummarySection } from "./international-patient-summary-section.js";
 
+if (!customElements.get("lily-allergy-record-list"))
+    customElements.define("lily-allergy-record-list", AllergyRecordList);
 if (!customElements.get("lily-international-patient-summary-section"))
     customElements.define(
         "lily-international-patient-summary-section",
@@ -126,6 +129,31 @@ describe("InternationalPatientSummarySection", () => {
             ).toBe("Required");
             expect(section.querySelector("[slot]")).toBeNull();
         });
+    });
+
+    test("HC-C17: wait for the last list conflict to clear before restoring the section status", async () => {
+        document.body.innerHTML = `
+            <lily-international-patient-summary-section section="allergies" heading="Allergies" status="none-known" status-label="None known">
+                <lily-allergy-record-list status="none-known" status-label="None known" label=" None   known " conflict-label="None known"><li>Egg</li></lily-allergy-record-list>
+                <lily-allergy-record-list status="none-known" status-label="None known" label=" " conflict-label="Check"><li>Milk</li></lily-allergy-record-list>
+            </lily-international-patient-summary-section>`;
+        const line = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            return document.querySelector(".international-patient-summary-section-status")
+                ?.textContent;
+        };
+        expect(await line()).toBeUndefined();
+        const [first, second] = document.querySelectorAll("ul");
+        expect(first.hasAttribute("aria-label")).toBe(false);
+        expect(second.getAttribute("aria-label")).toBe("Check");
+        second.closest("lily-allergy-record-list")!.remove();
+        expect(await line()).toBeUndefined();
+        const entry = first.querySelector("li")!;
+        entry.setAttribute("data-verification-status", "refuted");
+        expect(await line()).toBe("None known");
+        entry.removeAttribute("data-verification-status");
+        expect(await line()).toBeUndefined();
+        expect(first.textContent).toBe("Egg");
     });
 
     test("never prints none known above a record list in conflict, and says it again when the entry goes (HC-C17, P50-T29)", async () => {

@@ -24,7 +24,32 @@ const withoutStyleAttribute = (example, ...rest) => [
     ...rest.map((line) => `  ${line}`),
 ];
 
+const recordLists = [
+    "record-list",
+    "allergy-record-list",
+    "device-record-list",
+    "immunization-record-list",
+    "medication-record-list",
+    "problem-record-list",
+    "procedure-record-list",
+];
+
 export default {
+    ...Object.fromEntries(
+        recordLists.map((base) => [
+            base,
+            {
+                test: `
+  it("names the known list and shows entries without a conflicting status item", async () => {
+    await mount("${base}");
+    expect(el().getAttribute("aria-label")?.trim()).toBeTruthy();
+    expect(el().getAttribute("data-status")).toBe("known");
+    expect(el().querySelector(":scope > li.${base}-item")).not.toBeNull();
+    expect(el().querySelector(":scope > li.${base}-status")).toBeNull();
+  });`,
+            },
+        ]),
+    ),
     "decision-support-card": {
         test: `
   it("keyboard suggestions and required dismissal submit only an offered reason", async () => {

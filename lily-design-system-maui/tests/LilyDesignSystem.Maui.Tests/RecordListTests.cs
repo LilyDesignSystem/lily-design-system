@@ -18,6 +18,28 @@ public class RecordListTests
     };
 
     [Fact]
+    public void EchoesOfTheStatusCannotNameOrDescribeAConflict()
+    {
+        var list = new AllergyRecordList
+        {
+            Status = RecordListStatus.NoneKnown, StatusLabel = "No known allergies",
+            Label = " No\u3000known allergies ", ConflictLabel = "確認",
+        };
+        list.Items.Add(Allergy("Egg"));
+        Assert.Equal("確認", Spoken(list));
+        list.ConflictLabel = "No known  allergies";
+        Assert.True(list.IsConflict);
+        Assert.Null(Spoken(list));
+        Assert.False(Status(list).IsVisible);
+        Assert.Contains(list.Warnings, w => w.Contains("ConflictLabel"));
+        list.Label = "  記録  ";
+        Assert.Equal("  記録  ", Spoken(list));
+        list.Items.Clear();
+        Assert.Empty(list.Warnings);
+        Assert.Equal("No known allergies", Status(list).Text);
+    }
+
+    [Fact]
     public void BlankListLabelsLeaveTheStatusAndConflictNamesIntact()
     {
         var list = new AllergyRecordList { Label = "\t\u3000", StatusLabel = "不明", Status = RecordListStatus.NoneKnown };

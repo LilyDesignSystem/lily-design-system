@@ -37,6 +37,27 @@ describe.each(LISTS)("%s", (base) => {
     };
     const status = (ul: Element) => ul.querySelector(`:scope > .${base}-status`)?.textContent;
 
+    test("HC-C17: a changed name and a withdrawn entry never leave a stale status", async () => {
+        const { host, ul } = await show("<li>Egg</li>");
+        const entry = ul.lastElementChild!;
+        host.setAttribute("label", " No\u3000known allergies ");
+        await settle();
+        expect(ul.getAttribute("aria-label")).toBe(conflictLabel);
+        host.setAttribute("conflict-label", "No known  allergies");
+        await settle();
+        expect(ul.hasAttribute("aria-label")).toBe(false);
+        expect(status(ul)).toBeUndefined();
+        expect(ul.textContent).toBe("Egg");
+        host.setAttribute("label", "\t\u3000");
+        entry.setAttribute("data-verification-status", "refuted");
+        await settle();
+        expect(ul.getAttribute("aria-label")).toBe("No known allergies");
+        entry.removeAttribute("data-verification-status");
+        await settle();
+        expect(ul.hasAttribute("aria-label")).toBe(false);
+        expect(ul.firstElementChild).toBe(entry);
+    });
+
     test("HC-C17: none known beside an entry shows the entry and the conflict, never none known", async () => {
         const { ul } = await show("<li>Penicillin</li>");
         expect(ul.textContent).toContain("Penicillin");

@@ -13,6 +13,9 @@ describe("ImmunizationRecordList", function () {
         await expect(list).toExist();
         expect(await list.getAttribute("data-status")).toBe("known");
         expect(await list.getAttribute("aria-label")).toBe("Immunizations");
+        expect(await list.getComputedRole()).toBe("list");
+        expect(await list.getComputedLabel()).toBe("Immunizations");
+        await expect($("li.immunization-record-list-status")).not.toExist();
         await expect($("li.immunization-record-list-item")).toExist();
     });
 });

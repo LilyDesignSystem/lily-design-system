@@ -22,9 +22,18 @@
 {%- set p = params | default({}) -%}
 {%- if p.html %}{% set body = p.html %}{% elif caller %}{% set body = caller() %}{% else %}{% set body = "" %}{% endif -%}
 {#- An entry that is refuted or entered in error does not contradict "none known" (shared/record-list-state.ts). -#}
-{%- set conflict = p.status == "none-known" and r/<li(?![^>]*(data-entry-state="entered-in-error"|data-verification-status="(entered-in-error|refuted)"|data-status="entered-in-error"))[\s>]/.test(body) -%}
-{%- if conflict %}{% set words = p.conflictLabel if r/[0-9A-Za-z\u00aa\u00b5\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u167f\u1681-\u180d\u180f-\u1fff\u2c00-\u2dff\u3041-\ud7ff\ud800-\udfff\uf900-\ufdff\ufe70-\ufefc\uff10-\uff19\uff21-\uff3a\uff41-\uff5a\uff66-\uffdc]/.test(p.conflictLabel or "") else "" %}{% else %}{% set words = p.statusLabel %}{% endif -%}
-{%- set name = words if (not p.label or (conflict and p.label == p.statusLabel)) else p.label -%}
+{#- Skip quoted attribute values so text inside another attribute cannot withdraw the entry. -#}
+{%- set entry = r/<[lL][iI](?=[\s>])(?!(?:[^"'>]|"[^"]*"|'[^']*')*\sdata-(?:(?:entry-state|status)\s*=\s*(["']?)entered-in-error\1|verification-status\s*=\s*(["']?)(?:entered-in-error|refuted)\2)(?=[\s>]))/ -%}
+{%- set conflict = p.status == "none-known" and entry.test(body | replace(r/<!--[\s\S]*?-->/g, "")) -%}
+{#- Ignore spacing only for comparisons. Leave the app's words intact. -#}
+{%- set statusText = (p.statusLabel or "") | replace(r/\s+/g, " ") | trim -%}
+{%- set labelText = (p.label or "") | replace(r/\s+/g, " ") | trim -%}
+{%- set conflictText = (p.conflictLabel or "") | replace(r/\s+/g, " ") | trim -%}
+{%- set words = p.statusLabel -%}
+{%- if conflict -%}
+  {%- set words = p.conflictLabel if conflictText != statusText and r/[0-9A-Za-z\u00aa\u00b5\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u167f\u1681-\u180d\u180f-\u1fff\u2c00-\u2dff\u3041-\ud7ff\ud800-\udfff\uf900-\ufdff\ufe70-\ufefc\uff10-\uff19\uff21-\uff3a\uff41-\uff5a\uff66-\uffdc]/.test(conflictText) else "" -%}
+{%- endif -%}
+{%- set name = words if (not labelText or (conflict and labelText == statusText)) else p.label -%}
 <ul
   class="allergy-record-list{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.status %} data-status="{{ "conflict" if conflict else p.status }}"{% endif %}{% if name or not conflict %} aria-label="{{ name }}"{% endif %}

@@ -17,6 +17,30 @@ describe.each([
     const show = (params) => render(base, params).document.querySelector(`ul.${base}`);
     const status = (ul) => ul.querySelector(`.${base}-status`)?.textContent;
 
+    test("HC-C17: copies of the status cannot name or describe a conflicting list", () => {
+        const given = { ...NONE, label: " No\u3000known allergies ", html: "<li>Egg</li>" };
+        expect(show({ ...given, conflictLabel }).getAttribute("aria-label")).toBe(conflictLabel);
+        const repeated = { ...given, conflictLabel: "No known  allergies" };
+        const ul = show(repeated);
+        expect(ul.hasAttribute("aria-label")).toBe(false);
+        expect(status(ul)).toBeUndefined();
+        expect(ul.textContent.trim()).toBe("Egg");
+        expect(show({ ...repeated, label: "  記録  " }).getAttribute("aria-label")).toBe(
+            "  記録  ",
+        );
+        expect(show({ ...NONE, label: "\u3000" }).getAttribute("aria-label")).toBe(
+            NONE.statusLabel,
+        );
+    });
+
+    test.each([
+        "<LI>Egg</LI>",
+        '<li x-data-status="entered-in-error">Egg</li>',
+        "<li title='other data-status=\"entered-in-error\"'>Egg</li>",
+    ])("HC-C17: the entry %s counts", (html) => {
+        expect(status(show({ ...NONE, conflictLabel, html }))).toBe(conflictLabel);
+    });
+
     test("HC-C17: none known beside an entry shows the entry and the conflict, never none known", () => {
         const ul = show({ ...NONE, conflictLabel, html: '<li class="x">Penicillin</li>' });
         expect(ul.textContent).toContain("Penicillin");
@@ -40,6 +64,9 @@ describe.each([
         undefined,
         "",
         "\n  ",
+        "<!-- <li>Removed</li> -->",
+        "<li data-verification-status = 'refuted'>Latex</li>",
+        "<li data-entry-state=entered-in-error>Latex</li>",
         '<li data-verification-status="refuted">Latex</li>',
         '<li class="x" data-entry-state="entered-in-error">Latex</li>',
         '<li data-status="entered-in-error">Latex</li>',

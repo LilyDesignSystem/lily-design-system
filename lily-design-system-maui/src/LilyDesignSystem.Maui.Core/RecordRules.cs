@@ -80,7 +80,7 @@ public static class RecordRules
     {
         var warnings = new List<string>();
         if (string.IsNullOrWhiteSpace(statusLabel)) warnings.Add($"{list}: a StatusLabel is required, so the list is never blank");
-        if (status == RecordListStatus.NoneKnown && entries && !ClinicalFormat.HasWords(conflictLabel))
+        if (status == RecordListStatus.NoneKnown && entries && !RecordListState.HasConflictWords(conflictLabel, statusLabel))
             warnings.Add($"{list}: it says none are known and holds an entry; give a ConflictLabel, your words for that");
         return warnings;
     }
@@ -118,7 +118,7 @@ public static class RecordRules
     public static (string? Name, string? Item, bool Conflict) Shown(
         RecordListStatus status, string statusLabel, string? conflictLabel, string? label, bool entries)
     {
-        var state = RecordListState.Of(Key(status), statusLabel, conflictLabel, string.IsNullOrWhiteSpace(label) ? null : label, entries);
+        var state = RecordListState.Of(Key(status), statusLabel, conflictLabel, label, entries);
         return (state.Name, state.ShowItem ? state.Words : null, state.Status == "conflict");
     }
 }

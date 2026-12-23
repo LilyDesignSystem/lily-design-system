@@ -262,6 +262,23 @@ describe("prerendering", () => {
         "DeviceRecordList",
         "RecordList",
     ]) {
+        it("suppresses repeated status labels in server-rendered " + name, async () => {
+            const given = {
+                status: "none-known",
+                statusLabel: "None known",
+                label: " None\u3000known ",
+                entryCount: 1,
+            };
+            const named = await render(typeOf(name), { ...given, conflictLabel: "確認" });
+            expect(named.errors).toEqual([]);
+            expect(named.html).toContain('aria-label="確認"');
+            const unnamed = await render(typeOf(name), { ...given, conflictLabel: "None  known" });
+            expect(unnamed.errors).toEqual([]);
+            expect(unnamed.html).toContain('data-status="conflict"');
+            expect(unnamed.html).not.toContain("aria-label=");
+            expect(unnamed.html).not.toContain("None");
+        });
+
         it(`HC-C17: ${name} shows the conflict on the server when an entry is counted`, async () => {
             const given = {
                 status: "none-known",

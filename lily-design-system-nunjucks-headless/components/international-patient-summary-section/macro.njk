@@ -49,7 +49,9 @@
 {#- The entries are rendered first, so the section can see a record list in conflict inside them: "none known" is never printed
     above a list that holds an entry (HC-C17, tasks.md P50-T29); the list says the conflict in the consumer's words. -#}
 {%- set body = (p.html | safe) if p.html else (caller() if caller else "") -%}
-{%- set listInConflict = status == "none-known" and (body | string).indexOf('data-status="conflict"') != -1 -%}
+{#- Look for the attribute on a start tag, ignoring quoted values of other attributes and comments. -#}
+{%- set conflictTag = r/<[a-zA-Z](?:[^"'<>]|"[^"]*"|'[^']*')*\sdata-status\s*=\s*(["']?)conflict\1(?=[\s>])/ -%}
+{%- set listInConflict = status == "none-known" and conflictTag.test(body | replace(r/<!--[\s\S]*?-->/g, "")) -%}
 {%- set ipsLevel = p.level or ("required" if p.section in IPS_REQUIRED else ("recommended" if p.section in IPS_RECOMMENDED else ("optional" if IPS_CODES[p.section] else ""))) -%}
 <section
   class="international-patient-summary-section{% if p.classes %} {{ p.classes }}{% endif %}"

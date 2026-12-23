@@ -12,7 +12,7 @@ public enum class RecordEntryState(public val key: String) { Withheld("withheld"
 public object RecordRules {
     public fun showsStatusItem(status: RecordListStatus): Boolean = status != RecordListStatus.Known
 
-    public fun listName(label: String?, statusLabel: String): String = if (label.isNullOrEmpty()) statusLabel else label
+    public fun listName(label: String?, statusLabel: String): String = if (label.isNullOrBlank()) statusLabel else label
 
     /** Whether the record's content is shown: never for a withheld record. */
     public fun showsContent(entryState: RecordEntryState?): Boolean = entryState != RecordEntryState.Withheld
@@ -21,7 +21,7 @@ public object RecordRules {
     public fun strikesContent(entryState: RecordEntryState?): Boolean = entryState == RecordEntryState.EnteredInError
 
     public fun listWarnings(statusLabel: String?): List<String> =
-        if (statusLabel.isNullOrEmpty()) listOf("RecordList: a statusLabel is required, so the list is never blank") else emptyList()
+        if (statusLabel.isNullOrBlank()) listOf("RecordList: a statusLabel is required, so the list is never blank") else emptyList()
 
     public fun itemWarnings(
         status: String?,
@@ -29,10 +29,10 @@ public object RecordRules {
         entryState: RecordEntryState?,
         entryStateLabel: String?,
     ): List<String> = buildList {
-        if (!status.isNullOrEmpty() && statusLabel.isNullOrEmpty()) {
+        if (!status.isNullOrEmpty() && statusLabel.isNullOrBlank()) {
             add("RecordListItem: status $status needs a statusLabel, or it is shown as a code or a colour")
         }
-        if (entryState != null && entryStateLabel.isNullOrEmpty()) {
+        if (entryState != null && entryStateLabel.isNullOrBlank()) {
             add("RecordListItem: entryState ${entryState.key} needs an entryStateLabel")
         }
     }

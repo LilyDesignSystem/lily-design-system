@@ -40,6 +40,35 @@ describe("recordListState", () => {
         );
     });
 
+    test.each(["", "\t\u3000", "\u00a0"])("blank name %j follows the current status", (label) => {
+        const given = { ...NONE, label, conflictLabel: "  確認  " };
+        expect(recordListState(given, false).name).toBe(NONE.statusLabel);
+        expect(recordListState(given, true).name).toBe(given.conflictLabel);
+        expect(recordListState({ ...given, status: "known" }, true).name).toBe(NONE.statusLabel);
+    });
+
+    test("HC-C17: spacing cannot bring the status back as the name or the conflict item", () => {
+        const given = {
+            ...NONE,
+            statusLabel: " No\u00a0known allergies ",
+            label: "No known\tallergies",
+        };
+        expect(recordListState({ ...given, conflictLabel: "Check" }, true).name).toBe("Check");
+        for (const conflictLabel of [given.statusLabel, "\tNo known\u3000allergies "]) {
+            expect(recordListState({ ...given, conflictLabel }, true)).toEqual({
+                status: "conflict",
+                name: undefined,
+                words: undefined,
+                showItem: false,
+                conflict: true,
+            });
+            const label = "  記録  ";
+            expect(recordListState({ ...given, conflictLabel, label }, true).name).toBe(label);
+        }
+        expect(recordListState({ ...given, label: "0", conflictLabel: "0" }, true).name).toBe("0");
+        expect(recordListState(given, false).name).toBe(given.label);
+    });
+
     test("without entries, and for every other status, nothing changes", () => {
         expect(recordListState({ ...NONE, conflictLabel: "Check" }, false)).toMatchObject({
             status: "none-known",

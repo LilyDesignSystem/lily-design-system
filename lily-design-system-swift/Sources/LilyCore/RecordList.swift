@@ -18,7 +18,7 @@ public enum RecordRules {
     public static func showsStatusItem(_ status: RecordListStatus) -> Bool { status != .known }
 
     public static func listName(label: String?, statusLabel: String) -> String {
-        if let label, !label.isEmpty { return label }
+        if let label, !label.allSatisfy(\.isWhitespace) { return label }
         return statusLabel
     }
 
@@ -29,17 +29,17 @@ public enum RecordRules {
     public static func strikesContent(_ entryState: RecordEntryState?) -> Bool { entryState == .enteredInError }
 
     public static func listWarnings(statusLabel: String?) -> [String] {
-        statusLabel?.isEmpty ?? true ? ["RecordList: a statusLabel is required, so the list is never blank"] : []
+        statusLabel?.allSatisfy(\.isWhitespace) ?? true ? ["RecordList: a statusLabel is required, so the list is never blank"] : []
     }
 
     public static func itemWarnings(
         status: String?, statusLabel: String?, entryState: RecordEntryState?, entryStateLabel: String?
     ) -> [String] {
         var out: [String] = []
-        if let status, !status.isEmpty, statusLabel?.isEmpty ?? true {
+        if let status, !status.isEmpty, statusLabel?.allSatisfy(\.isWhitespace) ?? true {
             out.append("RecordListItem: status \(status) needs a statusLabel, or it is shown as a code or a colour")
         }
-        if let entryState, entryStateLabel?.isEmpty ?? true {
+        if let entryState, entryStateLabel?.allSatisfy(\.isWhitespace) ?? true {
             out.append("RecordListItem: entryState \(entryState.rawValue) needs an entryStateLabel")
         }
         return out

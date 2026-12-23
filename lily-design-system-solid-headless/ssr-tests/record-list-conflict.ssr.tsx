@@ -31,6 +31,18 @@ describe.each(LISTS)("%s server render", (_name, List, base) => {
         conflictLabel: "Check: none known, but one is listed",
     } as const;
 
+    test("HC-C17: the server suppresses copies of the contradicted status in both labels", () => {
+        const inputs = { ...given, entryCount: 1, label: " None\u3000known " };
+        const named = render(List, { ...inputs, conflictLabel: "確認" });
+        expect(named).toContain('aria-label="確認"');
+        expect(named).not.toContain("None");
+        const unnamed = render(List, { ...inputs, conflictLabel: "None  known" });
+        expect(unnamed).toContain('data-status="conflict"');
+        expect(unnamed).not.toContain("aria-label=");
+        expect(unnamed).not.toContain("None");
+        expect(unnamed).not.toContain(base + "-status");
+    });
+
     test("HC-C17: with an entry counted, it shows the conflict, not 'none known'", () => {
         const html = render(List, { ...given, entryCount: 1 });
         expect(html).toContain('data-status="conflict"');
