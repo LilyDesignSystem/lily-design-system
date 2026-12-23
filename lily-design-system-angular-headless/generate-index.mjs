@@ -44,12 +44,14 @@ function isComponentSource(name) {
             "date-parts.ts",
             "dial-keys.ts",
             "file-tree-keys.ts",
+            "horizontal-scroll.ts",
             "body-map-selection.ts",
             "decision-card.ts",
             "rating-scale.ts",
             "transfer-focus.ts",
             "option-highlight.ts",
             "combobox-keys.ts",
+            "clipboard-copy.ts",
             "command-keys.ts",
             "context-menu-release.ts",
             "dev-warning.ts",
@@ -60,7 +62,11 @@ function isComponentSource(name) {
             "record-list-entries.ts",
             "record-list-state.ts",
             "select-text.ts",
+            "slide-keys.ts",
+            "sortable-focus.ts",
             "tag-entry.ts",
+            "tree-list-keys.ts",
+            "timer-fieldset.ts",
         ].includes(name)
     )
         return false;
