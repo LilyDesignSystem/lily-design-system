@@ -68,3 +68,26 @@ test("a switch with no name only toggles, and autoInit wires every switch", () =
     expect([...new FormData(form).keys()]).toEqual([]);
     handle!.dispose();
 });
+
+test("a click on a switch marked aria-disabled does nothing", () => {
+    const { button } = mount(false);
+    const handle = initSwitchButton(button);
+    button.setAttribute("aria-disabled", "true");
+    button.click();
+    expect(button.getAttribute("aria-checked")).toBe("false");
+    handle.dispose();
+});
+
+test("a click straight after a form reset toggles from the first state, and the reset does not undo it", async () => {
+    const { form, button } = mount(false);
+    const handle = initSwitchButton(button);
+    button.click();
+    expect(button.getAttribute("aria-checked")).toBe("true");
+    form.reset();
+    button.click();
+    expect(button.getAttribute("aria-checked")).toBe("true");
+    await tick();
+    expect(button.getAttribute("aria-checked")).toBe("true");
+    expect(new FormData(form).get("reminders")).toBe("yes");
+    handle.dispose();
+});
