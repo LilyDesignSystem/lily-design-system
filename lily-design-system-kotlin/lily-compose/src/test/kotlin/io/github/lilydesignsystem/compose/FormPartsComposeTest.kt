@@ -50,6 +50,25 @@ class FormPartsComposeTest {
         assertEquals(0, dateFieldWarnings(DateFieldPrecision.Year, mapOf(DateFieldPart.Year to "Year")).size)
     }
 
+    @Test fun blankErrorsAreAbsentFromDateAndQuantitySemantics() {
+        val units = listOf(QuantityUnit("kg", "kilograms", 1.0, 400.0))
+        var problem by mutableStateOf("\t\u00A0")
+        rule.setContent {
+            androidx.compose.foundation.layout.Column {
+                DateField("Date", parts, DateFieldOrder.Dmy, "", {}, error = problem)
+                QuantityInput("Mass", "Value", units, "", {}, "kg", {}, error = problem)
+            }
+        }
+        val fields = listOf("Date\nDay", "Date\nMonth", "Date\nYear", "Mass\nValue\nkilograms")
+        fields.forEach { name ->
+            rule.onNodeWithContentDescription(name).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+        }
+        rule.runOnIdle { problem = "  必須  " }
+        fields.forEach { name ->
+            rule.onNodeWithContentDescription(name).assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, "  必須  "))
+        }
+    }
+
     @Test fun aQuantityKeepsToItsUnitsLimitsAndTheUnitsAreRadios() {
         val units = listOf(QuantityUnit("kg", "kilograms", 1.0, 400.0), QuantityUnit("lb", "pounds", 2.0, 880.0))
         assertEquals(QuantityProblem.AboveMaximum, quantityInputProblem("500", "kg", units))

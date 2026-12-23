@@ -146,7 +146,7 @@ public class DecisionSupportCard : VerticalStackLayout
         }
         refused = true;
         Update();
-        if (!string.IsNullOrEmpty(OverrideReasonError) && IsLoaded) LilyAnnouncer.Current.Announce(OverrideReasonError);
+        if (IsLoaded) LilyAnnouncer.Announce(OverrideReasonError);
         // Focus moves to the first reason; only a rendered view can take it (SetSemanticFocus needs a handler).
         var first = body.Children.OfType<VerticalStackLayout>().SelectMany(v => v.Children.OfType<RadioButton>()).FirstOrDefault();
         if (first?.Handler is not null) first.SetSemanticFocus();

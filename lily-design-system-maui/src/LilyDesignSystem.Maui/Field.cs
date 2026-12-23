@@ -93,6 +93,6 @@ public class Field : VerticalStackLayout
         error.Text = Error;
         error.IsVisible = !string.IsNullOrEmpty(Error);
         if (Control is not null) SemanticProperties.SetDescription(Control, SpokenName);
-        if (announce && IsLoaded && !string.IsNullOrEmpty(Error)) LilyAnnouncer.Current.Announce(Error);
+        if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
     }
 }

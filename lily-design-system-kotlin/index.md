@@ -67,6 +67,7 @@ looks but never what TalkBack reads. Text uses only the gated colour pairs; a se
 - Native controls first: Lily ships no button, switch, checkbox, slider, date picker, sheet or navigation; on Compose those are
   Material 3's. See [mobile/components-mobile.tsv](../mobile/components-mobile.tsv) for each component's Android decision.
 - `lily-compose` never depends on Material; `./gradlew checkNoMaterial` fails if it does.
+- Spoken descriptions skip blank parts. A badge with a blank accessibility label uses its visible text.
 - Spoken joins are line breaks, never words or punctuation of Lily's own. Tappable parts are at least 48 by 48 dp.
 
 ## Develop

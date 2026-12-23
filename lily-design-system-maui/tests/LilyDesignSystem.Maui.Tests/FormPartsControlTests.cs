@@ -53,6 +53,36 @@ public class FormPartsControlTests
     }
 
     [Fact]
+    public void RepeatableFieldsetSkipsBlankAnnouncementsButKeepsTheAppsSpacing()
+    {
+        var previous = LilyAnnouncer.Current;
+        var spoken = new RecordingAnnouncer();
+        try
+        {
+            LilyAnnouncer.Current = spoken;
+            var fieldset = new RepeatableFieldset<string>
+            {
+                NewItem = () => "",
+                ItemView = (item, _) => new Label { Text = item },
+                AddedLabel = _ => "\t\u00A0",
+                RemovedLabel = _ => "\u3000",
+            };
+            fieldset.AddButton.SendClicked();
+            Assert.Single(fieldset.Items);
+            fieldset.RemoveButtons[0].SendClicked();
+            Assert.Empty(fieldset.Items);
+            Assert.Empty(spoken.Spoken);
+            fieldset.AddedLabel = _ => "  追加しました  ";
+            fieldset.AddButton.SendClicked();
+            Assert.Equal(["  追加しました  "], spoken.Spoken);
+        }
+        finally
+        {
+            LilyAnnouncer.Current = previous;
+        }
+    }
+
+    [Fact]
     public void ARepeatableFieldsetAddsAndRemovesWithinItsLimits_AndAnnouncesEachChange()
     {
         var spoken = new RecordingAnnouncer();

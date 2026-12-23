@@ -16,8 +16,7 @@ extension LilySemantics {
 
     /// A rail link's accessibility value: the consumer's word for "current page" when it is the current one, else `nil`.
     public static func railLinkValue(current: Bool, currentLabel: String?) -> String? {
-        guard current, let currentLabel, !currentLabel.isEmpty else { return nil }
-        return currentLabel
+        current ? spoken(currentLabel) : nil
     }
 }
 

@@ -118,6 +118,6 @@ public class DateField : VerticalStackLayout
             entries[part] = entry;
             row.Children.Add(new VerticalStackLayout { Children = { Lily.Hidden(Lily.Text("date-field-part-label", PartLabel(part))), entry } });
         }
-        if (announce && IsLoaded && !string.IsNullOrEmpty(Error)) LilyAnnouncer.Current.Announce(Error);
+        if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
     }
 }

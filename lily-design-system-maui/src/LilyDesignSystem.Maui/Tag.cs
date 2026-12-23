@@ -26,7 +26,7 @@ public class Tag : Microsoft.Maui.Controls.Label
         {
             if (e.PropertyName != TextProperty.PropertyName) return;
             Describe();
-            if (Live && IsLoaded && !string.IsNullOrEmpty(Text)) LilyAnnouncer.Current.Announce(Spoken);
+            if (Live && IsLoaded && !string.IsNullOrWhiteSpace(Text)) LilyAnnouncer.Announce(Spoken);
         };
         Describe();
     }

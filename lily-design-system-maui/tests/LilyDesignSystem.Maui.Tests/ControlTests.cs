@@ -37,6 +37,44 @@ public class ControlTests
     }
 
     [Fact]
+    public void AnAlertSkipsBlankPiecesOnLoadAndChange()
+    {
+        var previous = LilyAnnouncer.Current;
+        var spoken = new RecordingAnnouncer();
+        try
+        {
+            LilyAnnouncer.Current = spoken;
+            var alert = new LilyAlert { Heading = "\t\u00A0", Message = "\u3000" };
+            alert.SimulateLoaded();
+            Assert.Empty(spoken.Spoken);
+            alert.Message = "  تم الحفظ  ";
+            Assert.Equal("  تم الحفظ  ", SemanticProperties.GetDescription(alert));
+            alert.Message = "\n";
+            Assert.Equal(["  تم الحفظ  "], spoken.Spoken);
+        }
+        finally
+        {
+            LilyAnnouncer.Current = previous;
+        }
+    }
+
+    [Fact]
+    public void BlankLabelsKeepVisibleNamesWhenControlsChange()
+    {
+        var badge = new LilyBadge { Text = "三", Label = "  未読  " };
+        var tag = new Tag { Text = "新着", Label = "  未読  " };
+        var link = new RailLink { Label = "Inbox", IsCurrent = true, CurrentLabel = "  現在のページ  " };
+        Assert.Equal("  未読  ", SemanticProperties.GetDescription(badge));
+        Assert.Equal("新着\n  未読  ", SemanticProperties.GetDescription(tag));
+        Assert.Equal("Inbox\n  現在のページ  ", SemanticProperties.GetDescription(link));
+        badge.Label = tag.Label = link.CurrentLabel = "\t\u00A0\u3000";
+        Assert.Equal("三", SemanticProperties.GetDescription(badge));
+        Assert.Equal("新着", SemanticProperties.GetDescription(tag));
+        Assert.Equal("Inbox", SemanticProperties.GetDescription(link));
+        Assert.Contains("rail-link-current", link.StyleClass!);
+    }
+
+    [Fact]
     public void AnAlertWithNoHeadingHidesTheHeadingLabel()
     {
         var alert = new LilyAlert { Message = "Hello" };

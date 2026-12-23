@@ -81,7 +81,7 @@ public fun QuantityInput(
                     .then(LocalLilyDecoration.current.field())
                     .semantics {
                         contentDescription = LilySemantics.spoken(label, magnitudeLabel, if (units.size == 1) chosen?.label else null).orEmpty()
-                        if (!error.isNullOrEmpty()) error(error)
+                        if (!error.isNullOrBlank()) error(error)
                     },
             )
             if (units.size == 1) BasicText(chosen?.label.orEmpty(), style = styles.body, modifier = Modifier.clearAndSetSemantics {})

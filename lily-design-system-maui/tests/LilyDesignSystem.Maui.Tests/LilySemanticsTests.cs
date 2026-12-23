@@ -5,6 +5,28 @@ namespace LilyDesignSystem.Maui.Tests;
 public class LilySemanticsTests
 {
     [Fact]
+    public void BlankSpeechPiecesDoNotCreatePausesOrEmptyAnnouncements()
+    {
+        Assert.Equal("山田 太郎\n  A  ", LilySemantics.Spoken("  ", "山田 太郎", "\t", "  A  "));
+        Assert.Null(LilySemantics.Spoken("\u00A0", "\n"));
+    }
+
+    [Fact]
+    public void BlankBadgeLabelKeepsTheVisibleText()
+    {
+        Assert.Equal("3", LilySemantics.BadgeLabel("3", " \u00A0"));
+        Assert.Equal("  三  ", LilySemantics.BadgeLabel("3", "  三  "));
+    }
+
+    [Fact]
+    public void FieldDescriptionSkipsBlankPartsWithoutLosingTheNameOrError()
+    {
+        Assert.Equal("氏名\n必須\n入力してください",
+            LilySemantics.FieldDescription("氏名", " \u00A0", true, "必須", "入力してください"));
+        Assert.Equal("氏名", LilySemantics.FieldDescription("氏名", "\t", true, "\n", " "));
+    }
+
+    [Fact]
     public void SpokenJoinsWithALineBreakAndDropsEmptyPieces()
     {
         Assert.Equal("Heading\nMessage", LilySemantics.Spoken("Heading", null, "", "Message"));

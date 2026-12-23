@@ -45,7 +45,7 @@ public class LilyBadge : Label
         {
             if (e.PropertyName != TextProperty.PropertyName) return;
             Describe();
-            if (IsLoaded && !string.IsNullOrEmpty(Text)) LilyAnnouncer.Current.Announce(LilySemantics.BadgeLabel(Text, Label));
+            if (IsLoaded && !string.IsNullOrWhiteSpace(Text)) LilyAnnouncer.Announce(LilySemantics.BadgeLabel(Text, Label));
         };
         Describe();
     }

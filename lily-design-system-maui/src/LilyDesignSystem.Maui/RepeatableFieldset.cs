@@ -90,7 +90,7 @@ public class RepeatableFieldset<T> : VerticalStackLayout
         Items.Add(NewItem());
         Rebuild();
         ItemsChanged?.Invoke(this, EventArgs.Empty);
-        if (AddedLabel is not null) LilyAnnouncer.Current.Announce(AddedLabel(Items.Count));
+        LilyAnnouncer.Announce(AddedLabel?.Invoke(Items.Count));
     }
 
     private void Remove(int index)
@@ -99,7 +99,7 @@ public class RepeatableFieldset<T> : VerticalStackLayout
         Items.RemoveAt(index);
         Rebuild();
         ItemsChanged?.Invoke(this, EventArgs.Empty);
-        if (RemovedLabel is not null) LilyAnnouncer.Current.Announce(RemovedLabel(index + 1));
+        LilyAnnouncer.Announce(RemovedLabel?.Invoke(index + 1));
     }
 
     private void Rebuild()

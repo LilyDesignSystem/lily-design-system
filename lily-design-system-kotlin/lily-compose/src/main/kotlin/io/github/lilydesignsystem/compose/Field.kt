@@ -37,7 +37,7 @@ public fun Field(
     val errorText = error
     val controlSemantics = Modifier.semantics {
         contentDescription = LilySemantics.fieldDescription(label, description, required, requiredLabel)
-        if (!errorText.isNullOrEmpty()) error(errorText)
+        if (!errorText.isNullOrBlank()) error(errorText)
     }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(modifier = Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(2.dp)) {

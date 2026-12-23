@@ -21,9 +21,9 @@ public enum HeadingLevel: Int, Sendable, CaseIterable {
 
 public enum LilySemantics {
     /// Joins consumer-supplied pieces of spoken text with a line break, which VoiceOver reads as a pause in every language.
-    /// Lily adds no words or punctuation of its own. Empty pieces are dropped; nothing left is `nil`.
+    /// Lily adds no words or punctuation of its own. Whitespace-only and empty pieces are dropped; nothing left is `nil`.
     public static func spoken(_ pieces: String?...) -> String? {
-        let kept = pieces.compactMap { $0 }.filter { !$0.isEmpty }
+        let kept = pieces.compactMap { $0 }.filter { !$0.allSatisfy(\.isWhitespace) }
         return kept.isEmpty ? nil : kept.joined(separator: "\n")
     }
 
@@ -50,7 +50,7 @@ public enum LilySemantics {
 
     /// A badge's spoken name: the label when given, else the visible text.
     public static func badgeLabel(text: String, label: String?) -> String {
-        if let label, !label.isEmpty { return label }
+        if let label, !label.allSatisfy(\.isWhitespace) { return label }
         return text
     }
 

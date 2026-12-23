@@ -72,7 +72,7 @@ public class QuantityInput : VerticalStackLayout
     public event EventHandler? UnitChanged;
 
     /// <summary>The error, in the app's language; shown and spoken after the number's name, and announced when it is set.</summary>
-    public string? Error { get => errorText; set { errorText = value; Update(); if (IsLoaded && !string.IsNullOrEmpty(value)) LilyAnnouncer.Current.Announce(value); } }
+    public string? Error { get => errorText; set { errorText = value; Update(); if (IsLoaded) LilyAnnouncer.Announce(value); } }
 
     /// <summary>What is wrong with the number as typed, in the chosen unit ("empty", "not-a-number", …), or null.</summary>
     public string? Problem

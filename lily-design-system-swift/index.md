@@ -81,6 +81,7 @@ The themed styles use only the colour pairs the web themes gate at 4.5:1; a seve
   [mobile/components-mobile.tsv](../mobile/components-mobile.tsv) for each component's Apple decision.
 - Text comes from parameters of type `String`, shown with `Text(verbatim:)`, so Lily never looks a string up in its own bundle.
 - Dynamic Type, Reduce Motion, contrast and language are the system's; no component reads or overrides them except to adapt.
+- Spoken descriptions skip blank parts. A badge with a blank accessibility label uses its visible text.
 - Spoken joins are line breaks, never words or punctuation of Lily's own.
 
 ## Develop

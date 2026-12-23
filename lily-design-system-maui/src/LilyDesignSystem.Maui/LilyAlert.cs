@@ -86,8 +86,7 @@ public class LilyAlert : VerticalStackLayout
     private void Announce()
     {
         if (Politeness == Politeness.Off) return;
-        var spoken = LilySemantics.Spoken(Heading, Message);
-        if (spoken is not null) LilyAnnouncer.Current.Announce(spoken);
+        LilyAnnouncer.Announce(LilySemantics.Spoken(Heading, Message));
     }
 
     /// <summary>For tests: behave as if the alert had been added to a loaded page.</summary>

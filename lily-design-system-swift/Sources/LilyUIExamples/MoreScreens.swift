@@ -3,6 +3,7 @@
 // a pathway and a bed is kept until a move is confirmed; a session is shown as extended only when the service says so.
 // ScreensTests checks the models. All of it is invented.
 
+import Combine
 import Foundation
 import LilyUI
 import Observation

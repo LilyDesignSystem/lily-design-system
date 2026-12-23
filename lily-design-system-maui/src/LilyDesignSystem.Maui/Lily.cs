@@ -19,6 +19,11 @@ public static class LilyAnnouncer
     /// <summary>The announcer in use; the platform screen reader by default.</summary>
     public static ILilyAnnouncer Current { get; set; } = new ScreenReaderAnnouncer();
 
+    internal static void Announce(string? text)
+    {
+        if (!string.IsNullOrWhiteSpace(text)) Current.Announce(text);
+    }
+
     private sealed class ScreenReaderAnnouncer : ILilyAnnouncer
     {
         public void Announce(string text) => SemanticScreenReader.Default.Announce(text);

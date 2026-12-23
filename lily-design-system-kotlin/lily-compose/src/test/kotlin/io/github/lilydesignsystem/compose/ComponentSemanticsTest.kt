@@ -51,6 +51,21 @@ class ComponentSemanticsTest {
     private fun hasError(text: String) = SemanticsMatcher.expectValue(SemanticsProperties.Error, text)
     private fun hasRole(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
 
+    @Test fun blankSpeechPiecesDoNotCreatePausesOrEmptyAnnouncements() {
+        assertEquals("山田 太郎\n  A  ", LilySemantics.spoken("  ", "山田 太郎", "\t", "  A  "))
+        assertNull(LilySemantics.spoken("\u00A0", "\n"))
+    }
+
+    @Test fun blankBadgeLabelKeepsTheVisibleText() {
+        assertEquals("3", LilySemantics.badgeLabel("3", " \u00A0"))
+        assertEquals("  三  ", LilySemantics.badgeLabel("3", "  三  "))
+    }
+
+    @Test fun fieldDescriptionSkipsBlankPartsWithoutLosingTheNameOrRequiredWord() {
+        assertEquals("氏名\n必須", LilySemantics.fieldDescription("氏名", " \u00A0", true, "必須"))
+        assertEquals("氏名", LilySemantics.fieldDescription("氏名", "\t", true, "\n"))
+    }
+
     @Test fun spokenJoinsConsumerTextWithALineBreakOnly() {
         assertEquals("Error\nEnter a date", LilySemantics.spoken("Error", "Enter a date"))
         assertEquals("Only", LilySemantics.spoken(null, "", "Only"))
@@ -112,6 +127,19 @@ class ComponentSemanticsTest {
         rule.onNode(hasContentDescription("Name")).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
     }
 
+    @Test fun clearingAnErrorWithWhitespaceRemovesItsSemantics() {
+        var problem by mutableStateOf("  أدخل الاسم  ")
+        rule.setContent {
+            Field("Name", error = problem, description = "\u3000", required = true, requiredLabel = "\t") {
+                BasicTextField("", {}, modifier = it)
+            }
+        }
+        val field = rule.onNodeWithContentDescription("Name")
+        field.assert(hasError("  أدخل الاسم  "))
+        rule.runOnIdle { problem = "\t\u00A0" }
+        field.assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+    }
+
     // Combobox's describedBy and invalid (tasks.md P96-T39): on Android a combobox is the platform control
     // (mobile/components-mobile.tsv), placed in Field. Field's description is the describedBy and its error the invalid
     // state, added to the control's own semantics, so the control keeps its dropdown role; the error goes when it is cleared.
@@ -154,6 +182,19 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("3 unread messages").assert(hasLiveRegion(LiveRegionMode.Polite))
         rule.onNodeWithContentDescription("New").assert(hasLiveRegion(LiveRegionMode.Polite))
         assertEquals("New", LilySemantics.badgeLabel("New", ""))
+    }
+
+    @Test fun blankBadgeAndTagLabelsKeepTheVisibleTextAfterRecomposition() {
+        var label by mutableStateOf("  未読  ")
+        rule.setContent {
+            LilyBadge("三", label = label)
+            Tag("新着", label = label)
+        }
+        rule.onNodeWithContentDescription("  未読  ").assert(hasLiveRegion(LiveRegionMode.Polite))
+        rule.onNodeWithContentDescription("新着\n  未読  ").assert(hasNoLiveRegion)
+        rule.runOnIdle { label = "\u00A0\t" }
+        rule.onNodeWithContentDescription("三").assert(hasLiveRegion(LiveRegionMode.Polite))
+        rule.onNodeWithContentDescription("新着").assert(hasNoLiveRegion)
     }
 
     @Test fun tagSpeaksTextThenLabelAndIsLiveOnlyWhenAsked() {
@@ -305,6 +346,16 @@ class ComponentSemanticsTest {
         assertNull(LilySemantics.railLinkState(false, "Current page"))
         assertNull(LilySemantics.railLinkState(true, null))
         assertNull(LilySemantics.railLinkState(true, ""))
+    }
+
+    @Test fun blankCurrentLabelKeepsSelectionWithoutAnEmptyStateDescription() {
+        var currentLabel by mutableStateOf("  現在のページ  ")
+        rule.setContent { RailLink("Inbox", {}, current = true, currentLabel = currentLabel) }
+        val link = rule.onNodeWithContentDescription("Inbox")
+        link.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "  現在のページ  "))
+        rule.runOnIdle { currentLabel = "\t\u00A0\u3000" }
+        link.assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
     }
 
     @Test fun insetTextIsOneStop() {

@@ -89,7 +89,7 @@ public fun DateField(
                             .then(decoration.field())
                             .semantics {
                                 contentDescription = LilySemantics.spoken(label, partLabel, description).orEmpty()
-                                if (!error.isNullOrEmpty()) error(error)
+                                if (!error.isNullOrBlank()) error(error)
                             },
                     )
                 }

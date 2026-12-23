@@ -22,11 +22,11 @@ public static class LilySemantics
 {
     /// <summary>
     /// Joins consumer-supplied pieces of spoken text with a line break, which TalkBack, VoiceOver and Narrator read as a
-    /// pause in every language. Lily adds no words or punctuation of its own. Empty pieces are dropped; nothing left is null.
+    /// pause in every language. Lily adds no words or punctuation of its own. Whitespace-only and empty pieces are dropped; nothing left is null.
     /// </summary>
     public static string? Spoken(params string?[] pieces)
     {
-        var kept = pieces.Where(p => !string.IsNullOrEmpty(p)).ToArray();
+        var kept = pieces.Where(p => !string.IsNullOrWhiteSpace(p)).ToArray();
         return kept.Length == 0 ? null : string.Join("\n", kept);
     }
 
@@ -79,7 +79,7 @@ public static class LilySemantics
         path.Count >= level.Count && path.Take(level.Count).SequenceEqual(level);
 
     /// <summary>A badge's spoken name: the label when given, else the visible text.</summary>
-    public static string BadgeLabel(string text, string? label) => string.IsNullOrEmpty(label) ? text : label;
+    public static string BadgeLabel(string text, string? label) => string.IsNullOrWhiteSpace(label) ? text : label;
 
     /// <summary>A tag's spoken name: the text then the label, or, when live, the label then the text (its state).</summary>
     public static string TagLabel(string text, string label, bool live) =>

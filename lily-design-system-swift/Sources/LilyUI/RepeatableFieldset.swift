@@ -80,11 +80,17 @@ public struct RepeatableFieldset<Item, ItemContent: View>: View {
 
     private func add() {
         items.append(newItem())
-        if let addedLabel { LilySemantics.announce(AttributedString(addedLabel(items.count))) }
+        if let addedLabel {
+            LilySemantics.announce(
+                LilySemantics.announcement(heading: nil, message: addedLabel(items.count), politeness: .polite))
+        }
     }
 
     private func remove(_ index: Int) {
         items.remove(at: index)
-        if let removedLabel { LilySemantics.announce(AttributedString(removedLabel(index + 1))) }
+        if let removedLabel {
+            LilySemantics.announce(
+                LilySemantics.announcement(heading: nil, message: removedLabel(index + 1), politeness: .polite))
+        }
     }
 }

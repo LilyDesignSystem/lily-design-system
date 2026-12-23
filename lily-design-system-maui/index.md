@@ -58,6 +58,7 @@ Style a control by its class hook, the same kebab-case name as on the web, with 
   (`alert`, `alert-heading`); a severity or variant is a property (`Kind`) for a `DataTrigger`, never a colour.
 - **No words of Lily's own.** Every label, heading, prefix and "required" word is a property the app sets. A missing word stays
   missing; Lily never fills one in English.
+- Spoken descriptions skip blank parts. A badge with a blank accessibility label uses its visible text.
 - **Accessibility.** The spoken name is `SemanticProperties.Description`, headings use `SemanticProperties.HeadingLevel`, a
   visible copy already in a spoken name is taken out of the tree with `AutomationProperties.IsInAccessibleTree`. MAUI has no
   live-region property, so a control whose text changes in place announces it through `LilyAnnouncer`.

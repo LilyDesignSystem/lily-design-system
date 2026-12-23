@@ -47,6 +47,23 @@ import Testing
     #expect(LilySemantics.railLinkValue(current: true, currentLabel: "") == nil)
 }
 
+@Test func railLinkDropsBlankStateAndKeepsLocalizedSpacing() {
+    #expect(LilySemantics.railLinkValue(current: true, currentLabel: "\t\u{00A0}\u{3000}") == nil)
+    #expect(LilySemantics.railLinkValue(current: true, currentLabel: "  現在のページ  ") == "  現在のページ  ")
+}
+
+@Test func blankPartsDoNotAddPausesToAnnouncementsOrStaticTags() throws {
+    let message = "  تم الحفظ  "
+    let spoken = try #require(
+        LilySemantics.announcement(heading: "\u{00A0}", message: message, politeness: .assertive))
+    #expect(String(spoken.characters) == message)
+    #expect(spoken.accessibilitySpeechAnnouncementPriority == .high)
+    #expect(LilySemantics.announcement(heading: "\t", message: "\u{3000}", politeness: .polite) == nil)
+    #expect(LilySemantics.announcement(heading: nil, message: "\t\u{00A0}", politeness: .polite) == nil)
+    #expect(LilySemantics.tagLabel(text: message, label: "\n", live: false) == message)
+    #expect(LilySemantics.tagLabel(text: "\u{00A0}", label: message, live: false) == message)
+}
+
 @Test func fieldHintPutsTheErrorFirstThenTheDescriptionThenRequired() {
     #expect(
         LilySemantics.fieldHint(
@@ -131,4 +148,21 @@ import Testing
     #expect(LilySemantics.streamingAnnouncement(wasStreaming: false, isStreaming: true, text: "") == nil)
     #expect(LilySemantics.streamingAnnouncement(wasStreaming: false, isStreaming: false, text: "Open") == nil)
     #expect(LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: false, text: "") == nil)
+    #expect(LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: false, text: "\n\u{3000}") == nil)
+}
+
+@Test func blankSpeechPiecesDoNotCreatePausesOrEmptyAnnouncements() {
+    #expect(LilySemantics.spoken("  ", "山田 太郎", "\t", "  A  ") == "山田 太郎\n  A  ")
+    #expect(LilySemantics.spoken("\u{00A0}", "\n") == nil)
+    #expect(LilySemantics.announcement(heading: nil, message: " ", politeness: .polite) == nil)
+}
+
+@Test func blankBadgeLabelKeepsTheVisibleText() {
+    #expect(LilySemantics.badgeLabel(text: "3", label: " \u{00A0}") == "3")
+    #expect(LilySemantics.badgeLabel(text: "3", label: "  三  ") == "  三  ")
+}
+
+@Test func fieldHintSkipsBlankPartsWithoutLosingTheErrorOrRequiredWord() {
+    #expect(LilySemantics.fieldHint(description: " \u{00A0}", error: "入力してください", required: true, requiredLabel: "必須") == "入力してください\n必須")
+    #expect(LilySemantics.fieldHint(description: "\t", error: " ", required: true, requiredLabel: "\n") == nil)
 }
