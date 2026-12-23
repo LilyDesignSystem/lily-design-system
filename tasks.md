@@ -5431,7 +5431,9 @@ impact on release integrity, form data safety, data correctness, keyboard access
 From [docs/audits/2026-12-22.md](docs/audits/2026-12-22.md), audited at `7d0437b440`. Do P99-T1 and P99-T2 first, then finish the open
 P0 and P1 items of Phase 98, whose state was rechecked the same day.
 
-- [ ] (maintainer: needs npmjs.com) **P99-T1 (P0) Publish the rest of release 0.9.1 to npm.**
+- [x] **P99-T1 (P0) Publish the rest of release 0.9.1 to npm.** Done 2026-12-23: the maintainer added the trusted publishers and
+      made the 11 first publishes, then approved publish run 51431604739 (from `15ded43f1a`), which published the other 152 with
+      provenance. All 202 packages are at the repository's version on npm `latest`, and `bin/verify-published` passes. Original:
       163 of 202 packages are behind the repository (152) or have never been published (11), because npm refuses the workflow
       without a trusted publisher. Advice: add the publishers, make the 11 first publishes, then run `publish.yml` again. Verify:
       `bin/verify-published` finds every package at its current version.

@@ -82,6 +82,10 @@ publish run of 2026-12-20 failed with `ENEEDAUTH` for packages with no trusted p
 ([docs/audits/2026-12-22.md](../../docs/audits/2026-12-22.md), tasks.md P99-T1). A package needs one publish before npm lets it have a
 trusted publisher, so each new package needs a first publish by the maintainer.
 
+On 2026-12-23 all 202 npm packages were at the repository's version. The maintainer added every missing trusted publisher and made the
+11 first publishes by hand (version 0.1.0, so those 11 versions carry no provenance); publish run 51431604739 then published the
+other 152 through OIDC, each with a provenance attestation.
+
 ## Adoption checklist
 
 Completed in repository (2026-09 NuGet; 2026-11-30 npm & `production` environment):
@@ -105,8 +109,8 @@ One-time maintainer setup outside this repository:
 - [x] npm Trusted Publishing wired in `publish.yml` (`NPM_TOKEN` removed from workflow, `NPM_CONFIG_PROVENANCE=true`, `environment: production`), and docs updated in the same commit.
 - [ ] One-time external setup complete: `production` GitHub Environment configured, npmjs.com & nuget.org Trusted Publisher policies bound to `production`, and retired `NPM_TOKEN` deleted/revoked.
 - [x] Monorepo publishing: every published `package.json` names `LilyDesignSystem/lily-design-system` as `repository.url` with its own `repository.directory`, every packable `.csproj` names it as `<RepositoryUrl>`, and `bin/check-package-metadata` enforces both (2026-10-10).
-- [ ] Every public package is on its registry at the repository's version after a release, checked by `bin/verify-published` (P99-T1).
-- [ ] First real release published through `publish.yml` (`environment: production`) with OIDC Trusted Publishing and npm provenance attestation.
+- [x] Every public package is on its registry at the repository's version after a release, checked by `bin/verify-published` (P99-T1, 2026-12-23).
+- [x] First real release published through `publish.yml` (`environment: production`) with OIDC Trusted Publishing and npm provenance attestation.
 
 ## Related topics
 
