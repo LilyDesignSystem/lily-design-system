@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing one component alone now costs more in 204 of the 486 components: a median of 20 bytes gzipped over all of them, and at most 1.4 KB (`MentionsInput`). The code added is shared: an accessible name that prefers a passed `aria-label` and leaves out a blank one (89 components), a form reset followed in a form inside a shadow tree or another document (58), and a disclosure marked `aria-disabled` that does not open or close (12). Each figure is for one component alone, so an application that uses several pays for the shared part once. `import-sizes.tsv` has the new figures.
 - **Fixed:** a `Tooltip` showing when its `trigger` is taken away hides, instead of staying on the page (tasks.md P85-T10).
 - **Fixed:** a `TextAreaInput` with `autoResize` keeps `rows` as its smallest height and its own width in every browser; CSS `field-sizing: content`, used before, ignored both. A `content-box` field is no longer taller than its text by its padding (tasks.md P87-T16).
 - **Fixed (accessibility):** `labelledBy` also names the suggestion list of `Autosuggest` and `Combobox`, and `aria-labelledby` on `TagInputDiv` or `PinInputDiv` also names the fields inside. They had no name when no `label` was given (WCAG 4.1.2; tasks.md P85-T24).
