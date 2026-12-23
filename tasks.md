@@ -5443,7 +5443,8 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 - [x] **P99-T3 (P1) Fix the stale weekly browser tests.** (done 2026-12-23)
       Angular and Blazor `composed-inputs.spec.ts` now expect Field's error to describe its control, after the hint, and to be no
       alert (P86-T3); Blazor `menu-popover.spec.ts` expects a click to focus the menu and a key to focus an item (P85-T8); SvelteKit
-      `search-clear.spec.ts` takes its pictures with transitions finished. The Blazor spec also failed about once in 30 in
+      `search-clear.spec.ts` takes its pictures with transitions finished, which showed that WebKit on Linux kept its own clear
+      icon beside ours: the themes hide it with `display: none` now, not `appearance`. The Blazor spec also failed about once in 30 in
       WebKit, a real fault: a popup opened while its script was attaching said it was open and showed nothing. Fixed in the
       eight Blazor components that attach `Popover.razor.js` (`PopoverAttachRaceTests`, bite-checked). Verify: the four specs
       pass in `example-browser-suites.yml`.
@@ -5455,6 +5456,9 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Blazor `popups-in-a-modal.spec.ts:124` (contrast, first) and `timeout-dialog.spec.ts:91`; SvelteKit `task-board-drag.spec.ts:10` and
       `overlay-focus.spec.ts` in WebKit; Angular `focus-obscured.spec.ts` in Firefox and `angular-forms.spec.ts:24`. Verify: each has a
       fix, or a written cause, and two weekly runs in a row are green.
+      Run of 2026-12-23 (`57bbf8ff33`): all of Blazor passed. Still failing: SvelteKit `task-board-drag` and `overlay-focus` (WebKit),
+      Angular `focus-obscured` (Firefox) and `angular-forms`. Passed on a retry: SvelteKit `axe-catalog` on `file-dialog` (WebKit) and
+      Angular `sortable-priorities` (Chromium and WebKit).
 - [ ] **P99-T6 (P1) Open an issue when a scheduled workflow fails.**
       The weekly suites were red for four weeks. Advice: one open issue per workflow, updated by later failures and closed by a
       green run. Add a daily check of the repository's versions against npm and NuGet. Verify: a forced failure opens one issue.

@@ -31,23 +31,18 @@ test("the clear button shows with text, clears, and puts focus back in the field
     await expect(dialog).toHaveJSProperty("open", true);
 });
 
-test("there is one clear button: the browser's own icon is hidden", async ({
-    page,
-    browserName,
-}) => {
-    test.skip(browserName === "firefox", "Firefox draws no clear icon of its own");
+test("there is one clear button: the browser's own icon is hidden", async ({ page }) => {
     const dialog = await openDialog(page);
     const field = dialog.getByRole("searchbox", { name: "Search medicines" });
     await field.fill("ib");
-    // getComputedStyle cannot read ::-webkit-search-cancel-button in WebKit, so compare pictures: without the
-    // attribute the browser draws its icon, so the field looks different. Each picture is taken with transitions finished:
-    // the focus ring's was still running in the first one, so the last never matched it (tasks.md P99-T3).
+    // getComputedStyle cannot read ::-webkit-search-cancel-button in WebKit, so compare pictures: with any icon forced off,
+    // the field must look the same. It holds where the browser draws none (Firefox, and WebKit on Linux). Each picture is
+    // taken with transitions finished, or the focus ring's makes any two differ (tasks.md P99-T3).
     const picture = () => field.screenshot({ animations: "disabled" });
     const own = await picture();
-    await field.evaluate((input) => input.removeAttribute("data-lily-own-clear"));
-    const native = await picture();
-    expect(own.equals(native)).toBe(false);
-    await field.evaluate((input) => input.setAttribute("data-lily-own-clear", ""));
+    await page.addStyleTag({
+        content: "input::-webkit-search-cancel-button { display: none !important; }",
+    });
     expect((await picture()).equals(own)).toBe(true);
 });
 
