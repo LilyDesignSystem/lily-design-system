@@ -263,13 +263,48 @@ describe("clipboard", () => {
         vi.unstubAllGlobals();
     });
 
-    test("copyToClipboard falls back to a hidden textarea and execCommand", async () => {
-        vi.stubGlobal("navigator", {});
-        const exec = vi.fn(() => true);
+    /** A browser's `execCommand("copy")`: it fires a `copy` event, and what the listeners set is on the clipboard. */
+    function browserCopy({ returns = true, data = true } = {}) {
+        const setData = vi.fn();
+        const exec = vi.fn(() => {
+            const event = new Event("copy", { bubbles: true, cancelable: true });
+            Object.defineProperty(event, "clipboardData", { value: data ? { setData } : null });
+            document.body.dispatchEvent(event);
+            return returns;
+        });
         (document as unknown as { execCommand: unknown }).execCommand = exec;
+        return { exec, setData };
+    }
+
+    test("copyToClipboard falls back to a copy event, and adds nothing to the page (P99-T2)", async () => {
+        vi.stubGlobal("navigator", {});
+        const { exec, setData } = browserCopy();
+        const add = vi.spyOn(document, "createElement");
+        const pageCopy = vi.fn();
+        document.addEventListener("copy", pageCopy, true);
         expect(await copyToClipboard("hi")).toBe(true);
         expect(exec).toHaveBeenCalledWith("copy");
-        expect(document.querySelector("textarea")).toBeNull();
+        expect(setData).toHaveBeenCalledExactlyOnceWith("text/plain", "hi");
+        expect(add).not.toHaveBeenCalled();
+        // The page's own copy handler cannot replace the text, and sees the next copy again.
+        expect(pageCopy).not.toHaveBeenCalled();
+        exec();
+        expect(pageCopy).toHaveBeenCalledOnce();
+        expect(setData).toHaveBeenCalledOnce();
+        document.removeEventListener("copy", pageCopy, true);
+        add.mockRestore();
+        vi.unstubAllGlobals();
+    });
+
+    test("copyToClipboard believes the event, not execCommand: WebKit returns false for a copy it made", async () => {
+        vi.stubGlobal("navigator", {});
+        browserCopy({ returns: false });
+        expect(await copyToClipboard("hi")).toBe(true);
+        // The other way round: a copy with nowhere to put the text is not a copy, whatever is returned.
+        browserCopy({ data: false });
+        expect(await copyToClipboard("hi")).toBe(false);
+        (document as unknown as { execCommand: unknown }).execCommand = () => true;
+        expect(await copyToClipboard("hi")).toBe(false);
         vi.unstubAllGlobals();
     });
 
@@ -340,13 +375,17 @@ describe("edges: invalid dates, the download link, a clipboard with no DOM", () 
         URL.createObjectURL = saved;
     });
 
-    test("copyToClipboard resolves false when the textarea path itself throws", async () => {
+    test("copyToClipboard resolves false when execCommand throws, and with no window", async () => {
         vi.stubGlobal("navigator", {});
-        const create = vi.spyOn(document, "createElement").mockImplementation(() => {
-            throw new Error("no DOM");
-        });
+        const remove = vi.spyOn(window, "removeEventListener");
+        (document as unknown as { execCommand: unknown }).execCommand = () => {
+            throw new Error("not supported");
+        };
         expect(await copyToClipboard("x")).toBe(false);
-        create.mockRestore();
+        expect(remove).toHaveBeenCalledWith("copy", expect.any(Function), true);
+        remove.mockRestore();
+        vi.stubGlobal("window", undefined);
+        expect(await copyToClipboard("x")).toBe(false);
         vi.unstubAllGlobals();
     });
 });

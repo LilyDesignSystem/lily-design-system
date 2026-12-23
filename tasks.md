@@ -5434,11 +5434,12 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       163 of 202 packages are behind the repository (152) or have never been published (11), because npm refuses the workflow
       without a trusted publisher. Advice: add the publishers, make the 11 first publishes, then run `publish.yml` again. Verify:
       `bin/verify-published` finds every package at its current version.
-- [ ] **P99-T2 (P1) `copyToClipboard` must not report a copy it did not make.**
-      Without `navigator.clipboard`, a copy inside a modal returns `true` and leaves the old text on the clipboard, and a copy on
-      the page drops focus to `<body>`. Advice: in `shared/export-data.ts`, add the text area inside the open dialog that holds focus,
-      return `false` unless it took focus, and give focus back. Verify: a browser test in Chromium, Firefox and WebKit, in a
-      modal and on the page, checks the result and the focus, and reads the clipboard back where the engine allows it.
+- [x] **P99-T2 (P1) `copyToClipboard` must not report a copy it did not make.** (done 2026-12-23)
+      Without `navigator.clipboard`, a copy inside a modal returned `true` and left the old text on the clipboard, and a copy on
+      the page dropped focus to `<body>`. Fixed in `shared/export-data.ts`, synced to the 33 packages that carry it: in place of the
+      hidden text area, the text now goes on the browser's own `copy` event, which works behind a modal and moves no focus. The
+      listener says whether it worked, because WebKit's `execCommand` returns `false` for a copy it made. Verify:
+      `browser-tests/copy-without-clipboard-api.browser.ts` in Svelte headless pastes the text back in Chromium, Firefox and WebKit.
 - [ ] **P99-T3 (P1) Fix the stale weekly browser tests.**
       Angular and Blazor `composed-inputs.spec.ts` expect the `role="alert"` removed in P86-T3; Blazor `menu-popover.spec.ts` expects
       the focus from before P85-T8; SvelteKit `search-clear.spec.ts` takes its picture during the focus ring's transition. Verify:

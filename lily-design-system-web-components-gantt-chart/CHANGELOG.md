@@ -5,6 +5,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 - **Fixed:** focus survives a redraw: a press on a cell, or new tasks arriving, sent focus to the page, so the arrow keys stopped working. The cell, button or search field that had focus keeps it, the search field with its caret (tasks.md P97-T15).
 
 ## 0.8.5 — 2026-12-10

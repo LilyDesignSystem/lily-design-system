@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 - **Fixed:** `onViewChange`, `onAnchorDateChange`, `onSelectedDateChange`, `onSelectedDatesChange` and `onSelectedRangeChange` were declared and never called, so a calendar whose value the app holds could not change (tasks.md P97-T13).
 - **Added:** `selectionMode="range"`: a date range in two presses, by touch, mouse or keyboard, with no Shift, in either order, previewed between (`data-range-preview`). `labels.rangeStartAnnouncement(date)` says the first end is chosen; Escape drops it. `isRangeAllowed(start, end)` refuses a range in every way of making one, and `labels.rangeRefused(start, end)` says so (tasks.md P97-T3).
 - **Fixed:** `weekendDays` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had marked Saturday only (P97-T4).

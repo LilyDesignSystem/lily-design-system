@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
+
 ## 0.12.0 — 2026-12-17
 
 - **Added:** a `failed` snippet, the consumer's words when the rows could not be loaded. It replaces every row and the `empty` row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows" (spec §8.156, §8.157; tasks.md P91-T1, from OpenEMR #15827).

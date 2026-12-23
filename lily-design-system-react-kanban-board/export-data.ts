@@ -428,9 +428,14 @@ export function toClipboardText(table: ExportTable): string {
 }
 
 /**
- * Write `text` to the clipboard: the async Clipboard API where there is one, otherwise a hidden, selected `<textarea>` and
- * `document.execCommand("copy")`. Resolves true when something was copied, false when neither path worked (no permission, no
- * secure context, no DOM). Never throws.
+ * Write `text` to the clipboard: the async Clipboard API where there is one, otherwise a `copy` event that carries it.
+ * Resolves true when something was copied, false when neither path worked (no permission, no secure context, no DOM). Never
+ * throws, and never moves focus or the selection.
+ *
+ * The second path asks the browser to copy and puts `text` on the event itself, so it needs no text area: one on the page is
+ * inert behind a modal dialog, where the copy took nothing and still said it had worked (tasks.md P99-T2). The listener, not
+ * `execCommand`, says whether it worked: the browser fires no event when it refuses, and WebKit returns false for a copy that
+ * was made.
  */
 export async function copyToClipboard(text: string): Promise<boolean> {
     try {
@@ -439,22 +444,25 @@ export async function copyToClipboard(text: string): Promise<boolean> {
             return true;
         }
     } catch {
-        // fall through to the textarea path
+        // fall through to the copy event
     }
+    if (typeof window === "undefined") return false;
+    let copied = false;
+    const onCopy = (event: ClipboardEvent): void => {
+        // Without somewhere to put the text, the browser would copy the selection instead.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.clipboardData) return;
+        event.clipboardData.setData("text/plain", text);
+        copied = true;
+    };
+    // On the window, in the capture phase: before any copy handler of the page's own.
+    window.addEventListener("copy", onCopy, true);
     try {
-        if (typeof document === "undefined") return false;
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.setAttribute("aria-hidden", "true");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        const ok = typeof document.execCommand === "function" && document.execCommand("copy");
-        area.remove();
-        return !!ok;
+        document.execCommand("copy");
     } catch {
-        return false;
+        // no execCommand: nothing was copied
     }
+    window.removeEventListener("copy", onCopy, true);
+    return copied;
 }

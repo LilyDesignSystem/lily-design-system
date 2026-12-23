@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 - **Fixed:** `weekends` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had shaded Saturday only (tasks.md P97-T4).
 
 ## 0.8.3 — 2026-12-10

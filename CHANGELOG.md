@@ -9,6 +9,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 The living specification is [spec/index.md](spec/index.md); its §14.1 mirrors these
 highlights.
 
+## Unreleased
+
+- **Fixed:** in the data grid, calendar, Gantt chart and kanban board of every TypeScript catalog, a copy inside a modal dialog, on a page with no async Clipboard API (plain HTTP, for example), put nothing on the clipboard and was announced as done. It now copies, and never moves keyboard focus (`shared/export-data.ts`, tasks.md P99-T2).
+
 ## 0.9.1 — 2026-12-20
 
 - **Fixed (shared modules, tasks.md Phase 98):** triaged `docs/audits/codex/index.md` into `tasks.md` Phase 98 (`P98-T1`–`P98-T18`) and removed the audit file from the tree (retained in history as `git show 91880e7f9f:docs/audits/codex/index.md`). Fixed in `shared/` and propagated across catalogs via `bin/sync-shared-modules`:
