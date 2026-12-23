@@ -11,6 +11,7 @@
 //   Alpine.plugin(lily);
 //   Alpine.start();
 
+import { searchValue } from "./search-action.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
@@ -2474,8 +2475,12 @@ export default function lily(Alpine) {
     // TextInputWithSearch: Enter in the field or the button emits `lily:search`.
     Alpine.data("lilySearch", (value = "") => ({
         value,
-        search() {
-            this.$dispatch("lily:search", { value: this.value });
+        search(event = new Event("click")) {
+            const field = this.$root.querySelector('input[type="text"]');
+            const query = searchValue(field, event);
+            if (query === undefined) return;
+            this.value = query;
+            this.$dispatch("lily:search", { value: query });
         },
         input: {
             type: "text",
@@ -2485,14 +2490,14 @@ export default function lily(Alpine) {
             "@input"(event) {
                 this.value = event.target.value;
             },
-            "@keydown.enter.prevent"() {
-                this.search();
+            "@keydown"(event) {
+                this.search(event);
             },
         },
         button: {
             type: "button",
-            "@click"() {
-                this.search();
+            "@click"(event) {
+                this.search(event);
             },
         },
     }));

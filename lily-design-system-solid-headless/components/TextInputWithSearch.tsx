@@ -43,6 +43,7 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { searchValue } from "./search-action";
 import { warnMissingName } from "./dev-warning";
 
 export interface TextInputWithSearchProps {
@@ -87,15 +88,12 @@ export default function TextInputWithSearch(props: TextInputWithSearchProps) {
         "disabled",
     );
     warnMissingName("TextInputWithSearch", p.label, p["aria-label"], p["aria-labelledby"]);
-    function handleSearch() {
-        p.onSearch?.(p.value);
-    }
+    let field!: HTMLInputElement;
 
-    function handleKeydown(e: KeyboardEvent) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            handleSearch();
-        }
+    function handleSearch(event: KeyboardEvent | MouseEvent) {
+        const query = searchValue(field, event);
+        if (query === undefined) return;
+        p.onSearch?.(query);
     }
 
     return (
@@ -106,13 +104,16 @@ export default function TextInputWithSearch(props: TextInputWithSearchProps) {
             {...restProps}
         >
             <input
+                ref={(input) => {
+                    field = input;
+                }}
                 type="text"
                 aria-label={p.inputLabel}
                 value={p.value}
                 defaultValue={p.value}
                 placeholder={p.placeholder}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
-                onKeyDown={handleKeydown}
+                onKeyDown={handleSearch}
                 required={p.required}
                 disabled={p.disabled}
             />

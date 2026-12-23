@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-action-utils",
+  "type": "registry:lib",
+  "title": "search-action.ts",
+  "description": "Shared helper module search-action.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/search-action.ts",
+      "content": "/**\n * Read the live field (including edits and native resets that have not reached a model yet).\n * A valid empty query is distinct from an unavailable or invalid search.\n */\nexport function searchValue(\n    field: HTMLInputElement | HTMLTextAreaElement | null,\n    event: Pick<Event, \"type\" | \"defaultPrevented\" | \"preventDefault\"> & { nativeEvent?: Event },\n): string | undefined {\n    if (!field || event.defaultPrevented || field.matches(\":disabled\")) return;\n    if (event.type === \"keydown\") {\n        const key = (event.nativeEvent ?? event) as KeyboardEvent;\n        // Some IMEs clear isComposing just before the confirming Enter.\n        if (key.key !== \"Enter\" || key.isComposing || key.keyCode === 229) return;\n        // Even an invalid query must not submit the surrounding form.\n        event.preventDefault();\n    }\n    return field.reportValidity() ? field.value : undefined;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/search-action.ts"
+    }
+  ]
+}

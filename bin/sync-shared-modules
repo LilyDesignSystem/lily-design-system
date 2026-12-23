@@ -322,6 +322,21 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/components/part-attributes.ts",
         "lily-design-system-web-components-headless/lib/part-attributes.ts",
     ],
+    "search-action.ts": [
+        "lily-design-system-svelte-headless/components/search-action.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/search-action.ts",
+        "lily-design-system-react-headless/components/search-action.ts",
+        "lily-design-system-react-next-examples/components/search-action.ts",
+        "lily-design-system-vue-headless/components/search-action.ts",
+        "lily-design-system-vue-nuxt-examples/components/search-action.ts",
+        "lily-design-system-solid-headless/components/search-action.ts",
+        "lily-design-system-angular-headless/components/search-action.ts",
+        "lily-design-system-angular-examples/src/app/components/search-action.ts",
+        "lily-design-system-web-components-headless/lib/search-action.ts",
+        "lily-design-system-alpine-headless/search-action.js",
+        "lily-design-system-html-headless/components/text-input-with-search.html",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js",
+    ],
     "repeatable-focus.ts": [
         "lily-design-system-svelte-headless/components/repeatable-focus.ts",
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/repeatable-focus.ts",
@@ -972,6 +987,7 @@ EXTRA_TARGETS["accordion-reset.ts"] = [
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",
 ]
 REGION_TARGETS = {
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",
     "shared/switch-button-client.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/form-reset.js",

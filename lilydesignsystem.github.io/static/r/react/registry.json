@@ -10388,6 +10388,20 @@
       ]
     },
     {
+      "name": "search-action-utils",
+      "type": "registry:lib",
+      "title": "search-action.ts",
+      "description": "Shared helper module search-action.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/search-action.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/search-action.ts"
+        }
+      ]
+    },
+    {
       "name": "search-input",
       "type": "registry:component",
       "title": "SearchInput",
@@ -12035,7 +12049,8 @@
       "description": "A single-line text input field <input type=\"text\"> with search capability.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/search-action-utils"
       ],
       "categories": [
         "content"

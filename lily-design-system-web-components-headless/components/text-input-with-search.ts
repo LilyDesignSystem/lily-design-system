@@ -24,6 +24,7 @@
 //   - components/text-input-with-search/index.md (canonical contract)
 //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
+import { searchValue } from "../lib/search-action.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -84,11 +85,7 @@ export class TextInputWithSearch extends HTMLElement {
         if (placeholder !== null) input.placeholder = placeholder;
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;
-        input.addEventListener("keydown", (event: KeyboardEvent) => {
-            if (event.key !== "Enter") return;
-            event.preventDefault();
-            this.#search();
-        });
+        input.addEventListener("keydown", (event) => this.#search(event));
 
         const searchLabel = this.getAttribute("search-label");
         const button = document.createElement("button");
@@ -98,7 +95,7 @@ export class TextInputWithSearch extends HTMLElement {
             button.textContent = searchLabel;
         }
         if (this.hasAttribute("disabled")) button.disabled = true;
-        button.addEventListener("click", () => this.#search());
+        button.addEventListener("click", (event) => this.#search(event));
 
         this.appendChild(input);
         this.appendChild(button);
@@ -115,8 +112,9 @@ export class TextInputWithSearch extends HTMLElement {
         else this.setAttribute("value", v);
     }
 
-    #search(): void {
-        const value = this.value;
+    #search(event: Event): void {
+        const value = searchValue(this.#input, event);
+        if (value === undefined) return;
         this.dispatchEvent(
             new CustomEvent("lily-search", { detail: { value }, bubbles: true, composed: true }),
         );

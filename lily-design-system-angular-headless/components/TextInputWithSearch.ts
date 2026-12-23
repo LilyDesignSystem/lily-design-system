@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, OnInit, output } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { searchValue } from "./search-action";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
 
@@ -14,7 +15,7 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => TextInputWithSearch, "value")],
     standalone: true,
     template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
-        <input
+        <input #field
             type="text"
             [attr.aria-label]="inputLabel() || null"
             [value]="value()"
@@ -22,13 +23,13 @@ import { provideFormValue } from "./form-value";
             [required]="required()"
             [disabled]="disabled()"
             (input)="value.set($any($event.target).value)"
-            (keydown.enter)="onEnter($event)"
+            (keydown)="onSearch(field, $event)"
         />
         <button
             type="button"
             [attr.aria-label]="searchLabel() || null"
             [disabled]="disabled()"
-            (click)="search.emit(value())"
+            (click)="onSearch(field, $event)"
         >
             {{ searchLabel() }}
         </button>
@@ -55,11 +56,9 @@ export class TextInputWithSearch implements OnInit {
         restoreOnFormReset(this.value);
     }
 
-    protected onEnter(event: Event): void {
-        // Enter confirming an IME composition is not a search.
-        if ((event as KeyboardEvent).isComposing) return;
-        event.preventDefault();
-        this.search.emit(this.value());
+    protected onSearch(field: HTMLInputElement, event: Event): void {
+        const query = searchValue(field, event);
+        if (query !== undefined) this.search.emit(query);
     }
 
     ngOnInit(): void {

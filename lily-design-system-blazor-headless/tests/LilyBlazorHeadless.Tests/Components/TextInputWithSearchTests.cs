@@ -49,6 +49,19 @@ public class TextInputWithSearchTests : TestContext
     }
 
     [Fact]
+    public async Task Empty_required_or_disabled_fields_ignore_late_actions()
+    {
+        var seen = new List<string>();
+        var cut = Make(p => p.Add(x => x.Required, true).Add(x => x.OnSearch, (string v) => seen.Add(v)));
+        cut.Find("button").Click();
+        await cut.InvokeAsync(() => cut.Instance.OnEnter(""));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true).Add(x => x.Value, "kept"));
+        await cut.InvokeAsync(() => cut.Instance.OnEnter("stale"));
+        Assert.Empty(seen);
+        Assert.Equal("kept", cut.Instance.Value);
+    }
+
+    [Fact]
     public void Disabled_reaches_both_controls()
     {
         var cut = Make(p => p.Add(x => x.Disabled, true));

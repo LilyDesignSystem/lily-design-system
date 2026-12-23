@@ -43,6 +43,7 @@
 //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
 import React from "react";
+import { searchValue } from "./search-action";
 import { warnMissingName } from "./dev-warning";
 
 export interface TextInputWithSearchProps {
@@ -89,24 +90,12 @@ export default function TextInputWithSearch({
     );
     const field = React.useRef<HTMLInputElement>(null);
 
-    function handleSearch() {
-        const input = field.current;
-        if (!input || input.disabled || !input.reportValidity()) return;
-        onSearch?.(input.value);
-    }
-
-    function handleKeydown(event: React.KeyboardEvent<HTMLInputElement>) {
-        // Enter can confirm an IME candidate. Some browsers end composition
-        // just before this keydown and still report the composition key code.
-        if (
-            event.key !== "Enter" ||
-            event.defaultPrevented ||
-            event.nativeEvent.isComposing ||
-            event.nativeEvent.keyCode === 229
-        )
-            return;
-        event.preventDefault();
-        handleSearch();
+    function handleSearch(
+        event: React.KeyboardEvent<HTMLInputElement> | React.MouseEvent<HTMLButtonElement>,
+    ) {
+        const query = searchValue(field.current, event);
+        if (query === undefined) return;
+        onSearch?.(query);
     }
 
     return (
@@ -123,7 +112,7 @@ export default function TextInputWithSearch({
                 value={value}
                 placeholder={placeholder}
                 onChange={(e) => onChange?.(e.target.value)}
-                onKeyDown={handleKeydown}
+                onKeyDown={handleSearch}
                 required={required}
                 disabled={disabled}
             />

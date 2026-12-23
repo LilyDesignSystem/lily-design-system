@@ -62,6 +62,7 @@ function isComponentSource(name) {
             "record-list-entries.ts",
             "record-list-state.ts",
             "repeatable-focus.ts",
+            "search-action.ts",
             "select-text.ts",
             "slide-keys.ts",
             "sortable-focus.ts",

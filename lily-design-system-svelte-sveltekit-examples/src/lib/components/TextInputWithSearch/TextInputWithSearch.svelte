@@ -44,6 +44,7 @@
     import { untrack } from "svelte";
     import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { searchValue } from "../search-action";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -91,24 +92,10 @@
     const initialValue = untrack(() => value);
     let field: HTMLInputElement;
 
-    function handleSearch() {
-        if (field.matches(":disabled") || !field.reportValidity()) return;
-        onsearch?.(field.value);
-    }
-
-    function handleKeydown(event: KeyboardEvent) {
-        // Enter can confirm an input method candidate. Some browsers report
-        // key code 229 even after the composition has just ended.
-        if (
-            event.key !== "Enter" ||
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            disabled
-        )
-            return;
-        event.preventDefault();
-        handleSearch();
+    function handleSearch(event: KeyboardEvent | MouseEvent) {
+        const query = searchValue(field, event);
+        if (query === undefined) return;
+        onsearch?.(query);
     }
 </script>
 
@@ -129,7 +116,7 @@
         {placeholder}
         {required}
         {disabled}
-        onkeydown={handleKeydown}
+        onkeydown={handleSearch}
     />
     <button
         type="button"

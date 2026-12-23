@@ -141,6 +141,8 @@ lily-design-system-nunjucks-theme-picker/theme-color.js
 lily-design-system-nunjucks-theme-picker/view-transition.js
 # Added 2026-12-23: copies written by bin/sync-shared-modules with their types stripped
 lily-design-system-alpine-headless/accordion-reset.js
+lily-design-system-alpine-headless/search-action.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js
 lily-design-system-alpine-headless/clipboard-copy.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableListItem.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js

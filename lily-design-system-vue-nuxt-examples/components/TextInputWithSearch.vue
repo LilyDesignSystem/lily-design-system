@@ -39,6 +39,7 @@
 
 import { ref, useAttrs } from "vue";
 import { useFormReset } from "./form-reset";
+import { searchValue } from "./search-action";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -71,16 +72,11 @@ const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 useFormReset(modelValue, field);
 
-function handleSearch() {
-    props.onsearch?.(modelValue.value);
-    emit("search", modelValue.value);
-}
-
-function handleKeydown(e: KeyboardEvent) {
-    if (e.key === "Enter") {
-        e.preventDefault();
-        handleSearch();
-    }
+function handleSearch(event: KeyboardEvent | MouseEvent) {
+    const query = searchValue(field.value, event);
+    if (query === undefined) return;
+    props.onsearch?.(query);
+    emit("search", query);
 }
 </script>
 
@@ -99,7 +95,7 @@ function handleKeydown(e: KeyboardEvent) {
             :placeholder="placeholder"
             :required="required"
             :disabled="disabled"
-            @keydown="handleKeydown"
+            @keydown="handleSearch"
         />
         <button
             type="button"

@@ -21,7 +21,7 @@
 
 <div class="@($"text-input-with-search {CssClass}".Trim())" role="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     <input type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
-    <button type="button" aria-label="@SearchLabel" disabled="@Disabled" @onclick="@(() => OnSearch.InvokeAsync(Value))">@SearchLabel</button>
+    <button type="button" aria-label="@SearchLabel" disabled="@Disabled" @ref="_button" @onclick="SearchAsync">@SearchLabel</button>
 </div>
 
 @code {
@@ -38,7 +38,7 @@
     /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/TextInputWithSearch.razor.js";
 
-    private ElementReference _field;
+    private ElementReference _field, _button;
     private ElementModule? _module;
     private DotNetObjectReference<TextInputWithSearch>? _self;
 
@@ -46,13 +46,18 @@
     {
         if (!firstRender) return;
         _self = DotNetObjectReference.Create(this);
-        _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self);
+        _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self, _button);
     }
+
+    private bool CanSearch(string value) => !Disabled && (!Required || !string.IsNullOrEmpty(value));
+
+    private Task SearchAsync() => CanSearch(Value) ? OnSearch.InvokeAsync(Value) : Task.CompletedTask;
 
     /// <summary>Called from JS: Enter in the field, with its text.</summary>
     [JSInvokable]
     public async Task OnEnter(string value)
     {
+        if (!CanSearch(value)) return;
         await SetValueAsync(value);
         await OnSearch.InvokeAsync(value);
     }
