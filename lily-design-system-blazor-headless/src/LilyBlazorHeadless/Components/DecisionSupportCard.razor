@@ -70,7 +70,8 @@
     private ElementReference select;
     private object? identity;
 
-    private bool Offered => !string.IsNullOrWhiteSpace(reason) && OverrideReasons?.Any(option => option.Code == reason) == true;
+    // A reason is only ever set from the list, and is cleared with it.
+    private bool Offered => !string.IsNullOrWhiteSpace(reason) && OverrideReasons!.Any(option => option.Code == reason);
 
     // A chosen reason belongs to one card, and to the reasons it offers.
     protected override void OnParametersSet()

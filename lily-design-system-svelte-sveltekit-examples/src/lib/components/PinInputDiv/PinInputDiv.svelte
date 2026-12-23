@@ -140,7 +140,7 @@
             update(restored);
             // A native reset can clear even a box whose state didn't change.
             restored.forEach((digit, i) => {
-                if (inputRefs[i]) inputRefs[i].value = digit;
+                inputRefs[i].value = digit;
             });
         });
     });

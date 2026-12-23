@@ -86,9 +86,8 @@
     // A <label for> or a wrapping <label> names it too: input.labels finds both (tasks.md P85-T6).
     let input: HTMLInputElement | undefined = $state();
     $effect(() => {
-        if (input)
-            return syncIsolatedReset(input, (field) => (checked = field.checked), restProps.form)
-                ?.destroy;
+        return syncIsolatedReset(input!, (field) => (checked = field.checked), restProps.form)
+            ?.destroy;
     });
     $effect(() =>
         warnMissingName(

@@ -9,13 +9,16 @@ A navigation landmark for a table of contents: a `<nav>` wrapping a ContentsList
 From the Storybook story, `components/contents-nav.stories.ts`.
 
 ```html
-<lily-contents-nav label="On this page"
+<lily-contents-nav
+  label="On this page"
+  spy
+  current="location"
   ><ol>
-    <li><a href="#introduction">Introduction</a></li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#examples">Examples</a></li>
+    <li><a href="#guide-intro">Introduction</a></li>
   </ol></lily-contents-nav
 >
+<h2 id="guide-intro">Introduction</h2>
+<p>Choose a section to read.</p>
 ```
 
 ## Attributes

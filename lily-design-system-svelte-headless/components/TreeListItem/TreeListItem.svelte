@@ -72,7 +72,6 @@
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         const rtl = item.ownerDocument.defaultView?.getComputedStyle(item).direction === "rtl";
         const open = rtl ? "ArrowLeft" : "ArrowRight";
-        const close = rtl ? "ArrowRight" : "ArrowLeft";
         if (event.key === open) {
             if (expanded === false) {
                 event.preventDefault();
@@ -92,7 +91,7 @@
                     child.focus();
                 }
             }
-        } else if (event.key === close) {
+        } else {
             if (expanded === true) {
                 event.preventDefault();
                 expanded = false;

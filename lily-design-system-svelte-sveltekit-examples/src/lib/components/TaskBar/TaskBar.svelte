@@ -74,9 +74,8 @@
     let barRef: HTMLElement | undefined = $state(undefined);
 
     $effect(() => {
-        const root = barRef;
-        if (root)
-            return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
+        const root = barRef!;
+        return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
     });
 </script>
 

@@ -9,15 +9,15 @@ A horizontally scrollable content container with keyboard scrolling. The custom 
 From the Storybook story, `components/horizontal-scroller.stories.ts`.
 
 ```html
-<lily-horizontal-scroller label="Photo gallery"
-  ><img
-    src="https://placehold.co/200x150"
-    alt="Photo 1" /><img
-    src="https://placehold.co/200x150"
-    alt="Photo 2" /><img
-    src="https://placehold.co/200x150"
-    alt="Photo 3"
-/></lily-horizontal-scroller>
+<lily-horizontal-scroller
+  label="Weekly notes"
+  style="display: flex; overflow-x: auto; max-width: 24rem;"
+  ><label>Monday<input type="text" /></label>
+  <p>Tuesday</p>
+  <p>Wednesday</p>
+  <p>Thursday</p>
+  <p>Friday</p></lily-horizontal-scroller
+>
 ```
 
 ## Attributes

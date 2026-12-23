@@ -119,9 +119,8 @@
     let element: HTMLInputElement | undefined = $state();
 
     $effect(() => {
-        if (!element) return;
         void step;
-        const current = nativeRangeValue(element, value, limits.min, limits.max);
+        const current = nativeRangeValue(element!, value, limits.min, limits.max);
         if (current !== value) value = current;
     });
 

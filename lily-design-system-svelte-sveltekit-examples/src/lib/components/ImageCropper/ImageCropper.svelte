@@ -85,15 +85,13 @@
 
     // A consumer can cancel a crop key before the native controller sees it.
     $effect(() => {
-        if (!rootEl) return;
-        return on(rootEl, "keydown", (event) => onkeydown?.(event));
+        return on(rootEl!, "keydown", (event) => onkeydown?.(event));
     });
 
     // Start from the latest pointer edit or reset, including a replacement
     // object passed by a parent. External changes do not call onCropChange.
     $effect(() => {
-        if (!rootEl) return;
-        return attachCropper(rootEl, {
+        return attachCropper(rootEl!, {
             crop,
             onChange: (next) => onCropChange?.(next),
         });

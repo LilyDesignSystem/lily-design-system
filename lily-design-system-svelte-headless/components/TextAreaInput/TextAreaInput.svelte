@@ -88,9 +88,8 @@
 
     const initialValue = untrack(() => value);
     $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
     });
 
     // Auto-resize: fitted while it is on, and nothing at all while it is off.

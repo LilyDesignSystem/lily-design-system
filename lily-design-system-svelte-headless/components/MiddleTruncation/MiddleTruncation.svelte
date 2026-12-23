@@ -104,8 +104,7 @@
 
     // A web font can change text metrics without resizing the container.
     onMount(() => {
-        if (!root) return;
-        const fonts = root.ownerDocument.fonts;
+        const fonts = root!.ownerDocument.fonts;
         let frame: number | undefined;
         function schedule() {
             if (frame !== undefined) cancelAnimationFrame(frame);
@@ -113,7 +112,7 @@
         }
         const observer =
             typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : undefined;
-        observer?.observe(root);
+        observer?.observe(root!);
         fonts?.addEventListener("loadingdone", schedule);
         return () => {
             fonts?.removeEventListener("loadingdone", schedule);

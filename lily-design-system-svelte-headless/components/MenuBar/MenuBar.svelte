@@ -75,7 +75,7 @@
     let barRef: HTMLElement | undefined = $state(undefined);
 
     $effect(() => {
-        if (barRef) return attachMenuNavigation(barRef, "horizontal");
+        return attachMenuNavigation(barRef!, "horizontal");
     });
 </script>
 

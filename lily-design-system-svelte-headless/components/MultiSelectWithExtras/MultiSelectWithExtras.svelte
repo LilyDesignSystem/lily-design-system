@@ -86,12 +86,11 @@
 
     let element = $state<HTMLSelectElement>();
     $effect(() => {
-        if (element)
-            return syncIsolatedReset(
-                element,
-                (field) => (value = Array.from(field.selectedOptions, (option) => option.value)),
-                form,
-            )?.destroy;
+        return syncIsolatedReset(
+            element!,
+            (field) => (value = Array.from(field.selectedOptions, (option) => option.value)),
+            form,
+        )?.destroy;
     });
 
     const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));

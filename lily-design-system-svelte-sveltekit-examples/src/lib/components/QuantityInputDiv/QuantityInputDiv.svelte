@@ -177,7 +177,7 @@
             name={name ? `${name}-unit` : undefined}
             bind:this={select}
             {form}
-            value={chosen?.value}
+            value={`${chosen!.value}`}
             onchange={(event) => {
                 edits.record("unit");
                 unit = event.currentTarget.value;

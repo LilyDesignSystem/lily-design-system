@@ -124,8 +124,7 @@
     // Native listeners must see cancellation before the splitter controller.
     // A custom divider can also be wired by its enclosing SplitView.
     $effect(() => {
-        if (!separator) return;
-        const key = on(separator, "keydown", (event) => {
+        const key = on(separator!, "keydown", (event) => {
             if (
                 disabled &&
                 !event.altKey &&
@@ -145,7 +144,7 @@
             }
             onkeydown?.(event);
         });
-        const press = on(separator, "pointerdown", (event) => {
+        const press = on(separator!, "pointerdown", (event) => {
             if (disabled && event.button === 0) event.preventDefault();
             else onpointerdown?.(event);
         });

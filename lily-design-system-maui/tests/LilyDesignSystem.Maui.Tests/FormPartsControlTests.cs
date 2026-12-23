@@ -177,7 +177,9 @@ public class FormPartsControlTests
     {
         var input = new QuantityInput
         {
-            Label = "Mass", MagnitudeLabel = "Amount", UnitLabel = "Unit",
+            Label = "Mass",
+            MagnitudeLabel = "Amount",
+            UnitLabel = "Unit",
             Units = [new("kg", "kilograms"), new("lb", "pounds")],
             Unit = "lb",
         };

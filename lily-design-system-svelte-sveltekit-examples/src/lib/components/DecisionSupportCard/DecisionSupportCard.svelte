@@ -196,7 +196,7 @@
                         required
                         aria-invalid={invalid ? "true" : undefined}
                         bind:this={select}
-                        value={reason}
+                        value={`${reason}`}
                         onchange={(event) => {
                             stop?.takeReset();
                             reason = event.currentTarget.value;

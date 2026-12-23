@@ -86,13 +86,12 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() => {
-        const root = rootEl;
-        if (root)
-            return watchTabStops(
-                root,
-                () => syncTabStops(root, "toolbar"),
-                attachToolbar(root, { dismiss: ".action-bar-clear" }),
-            );
+        const root = rootEl!;
+        return watchTabStops(
+            root,
+            () => syncTabStops(root, "toolbar"),
+            attachToolbar(root, { dismiss: ".action-bar-clear" }),
+        );
     });
 </script>
 

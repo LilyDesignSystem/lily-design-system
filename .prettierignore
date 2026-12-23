@@ -139,6 +139,15 @@ lily-design-system-nunjucks-headless/components/menu/menu-keys.js
 lily-design-system-nunjucks-headless/components/widget-keys.js
 lily-design-system-nunjucks-theme-picker/theme-color.js
 lily-design-system-nunjucks-theme-picker/view-transition.js
+# Added 2026-12-23: copies written by bin/sync-shared-modules with their types stripped
+lily-design-system-alpine-headless/accordion-reset.js
+lily-design-system-alpine-headless/clipboard-copy.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableListItem.razor.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js
+lily-design-system-nunjucks-headless/components/accordion-reset.js
+lily-design-system-nunjucks-headless/components/after-form-reset.js
+lily-design-system-nunjucks-headless/components/clipboard-button.js
+lily-design-system-nunjucks-headless/components/clipboard-copy.js
 # Written by bin/generate-core
 docs/core.md
 docs/accessibility-conformance-report.md
