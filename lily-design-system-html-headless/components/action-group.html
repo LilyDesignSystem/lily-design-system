@@ -1313,9 +1313,8 @@ function attach(
     });
 
     var native = typeof HTMLElement.prototype.showPopover === "function";
-    var groups = document.querySelectorAll('div.action-group');
 
-    groups.forEach(function (group) {
+    document.querySelectorAll('div.action-group').forEach(function (group) {
       var trigger = group.querySelector('.action-group-overflow-trigger');
       if (!trigger) return;
 
