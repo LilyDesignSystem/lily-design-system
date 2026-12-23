@@ -63,7 +63,8 @@ public fun <T> RepeatableFieldset(
     item: @Composable (T, Int) -> Unit,
 ) {
     val styles = LocalLilyTextStyles.current
-    val (canAdd, canRemove) = repeatableAllowed(items.size, min, max)
+    val count = items.size
+    val (canAdd, canRemove) = repeatableAllowed(count, min, max)
     var status by remember { mutableStateOf("") }
     Column(modifier = modifier.semantics { contentDescription = legend }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BasicText(legend, style = styles.strong, modifier = Modifier.semantics { heading() })
@@ -76,6 +77,7 @@ public fun <T> RepeatableFieldset(
                         removeLabel(index + 1),
                         style = styles.body,
                         modifier = Modifier.defaultMinSize(minHeight = LilyMinimumTouchTarget).clickable(role = Role.Button) {
+                            if (items.size != count || items[index] != entry) return@clickable
                             onItemsChange(items.filterIndexed { i, _ -> i != index })
                             status = removedLabel?.invoke(index + 1).orEmpty()
                         },
@@ -89,13 +91,16 @@ public fun <T> RepeatableFieldset(
             modifier = Modifier
                 .defaultMinSize(minHeight = LilyMinimumTouchTarget)
                 .clickable(enabled = canAdd, role = Role.Button) {
-                    onItemsChange(items + newItem())
-                    status = addedLabel?.invoke(items.size + 1).orEmpty()
+                    if (!canAdd || items.size != count) return@clickable
+                    val entry = newItem()
+                    if (items.size != count) return@clickable
+                    onItemsChange(items + entry)
+                    status = addedLabel?.invoke(count + 1).orEmpty()
                 }
                 .semantics { if (!canAdd) disabled() },
         )
         if (addedLabel != null || removedLabel != null) {
-            BasicText(status, style = styles.small, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            BasicText(status, style = styles.small, modifier = Modifier.semantics { if (status.isNotBlank()) liveRegion = LiveRegionMode.Polite })
         }
     }
 }

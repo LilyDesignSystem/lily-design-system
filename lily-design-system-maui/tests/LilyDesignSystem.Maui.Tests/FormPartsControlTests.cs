@@ -9,6 +9,43 @@ namespace LilyDesignSystem.Maui.Tests;
 public class FormPartsControlTests
 {
     [Fact]
+    public void StaleButtonsCannotDeleteAnInPlaceReplacementOrReportAChange()
+    {
+        var rows = new List<string> { "A", "B", "C" };
+        var fieldset = new RepeatableFieldset<string> { Items = rows };
+        var changes = 0;
+        fieldset.ItemsChanged += (_, _) => changes++;
+        rows.RemoveAt(0);
+        fieldset.RemoveButtons[2].SendClicked();
+        Assert.Equal(2, fieldset.RemoveButtons.Count);
+        rows[1] = "D";
+        fieldset.RemoveButtons[1].SendClicked();
+        Assert.Equal(["B", "D"], rows);
+        Assert.Equal(0, changes);
+        fieldset.RemoveButtons[1].SendClicked();
+        Assert.Equal(["B"], rows);
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void AFactoryReplacingTheListCannotAppendToRetiredRows()
+    {
+        var rows = new List<string> { "A" };
+        var fieldset = new RepeatableFieldset<string> { Items = rows, Max = 2 };
+        fieldset.NewItem = () =>
+        {
+            fieldset.Items = ["B", "C"];
+            return "stale";
+        };
+        var changes = 0;
+        fieldset.ItemsChanged += (_, _) => changes++;
+        fieldset.AddButton.SendClicked();
+        Assert.Equal(["A"], rows);
+        Assert.Equal(["B", "C"], fieldset.Items);
+        Assert.Equal(0, changes);
+    }
+
+    [Fact]
     public void ADetachedRemoveButtonCannotDeleteTheReplacementRow()
     {
         var fieldset = new RepeatableFieldset<string> { Items = ["a", "b", "c"] };

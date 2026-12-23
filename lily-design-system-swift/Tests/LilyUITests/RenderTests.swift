@@ -607,3 +607,32 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(QuantityInput.unitWarnings(count: 2, label: "\t\u{3000}").count == 1)
     #expect(QuantityInput.unitWarnings(count: 2, label: "  単位  ").isEmpty)
 }
+
+@Test @MainActor func retiredRepeatableRowsCannotEditOrRemoveTheirNeighbours() {
+    var values = ["A", "B", "C"]
+    var created = 0
+    let fieldset = RepeatableFieldset(
+        legend: "Rows", items: Binding(get: { values }, set: { values = $0 }),
+        newItem: { created += 1; return "D" }, itemLegend: { "Row \($0)" },
+        addLabel: "Add", removeLabel: { "Remove \($0)" }, min: 1, max: 3
+    ) { value, _ in TextField("Value", text: value) }
+    let first = fieldset.rowBinding(0, rendered: values)
+    let last = fieldset.rowBinding(2, rendered: values)
+    first.wrappedValue = "edited"
+    #expect(first.wrappedValue == "edited")
+    fieldset.add(renderedCount: 3)
+    #expect(created == 0)
+    fieldset.remove(0, renderedCount: 3)
+    first.wrappedValue = "stale"
+    last.wrappedValue = "stale"
+    #expect(last.wrappedValue == "C")
+    fieldset.remove(0, renderedCount: 3)
+    fieldset.remove(2, renderedCount: 2)
+    #expect(values == ["B", "C"])
+    fieldset.remove(1, renderedCount: 2)
+    fieldset.remove(0, renderedCount: 1)
+    fieldset.add(renderedCount: 1)
+    fieldset.add(renderedCount: 1)
+    #expect(created == 1)
+    #expect(values == ["B", "D"])
+}

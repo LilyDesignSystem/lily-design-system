@@ -89,14 +89,24 @@ public class RepeatableFieldset<T> : VerticalStackLayout
     private void Add()
     {
         if (NewItem is null || !Allowed().Add) return;
-        Items.Add(NewItem());
+        var rows = Items;
+        var count = rows.Count;
+        var entry = NewItem();
+        if (!ReferenceEquals(rows, Items) || rows.Count != count || !Allowed().Add) return;
+        Items.Add(entry);
         Rebuild();
         ItemsChanged?.Invoke(this, EventArgs.Empty);
-        LilyAnnouncer.Announce(AddedLabel?.Invoke(Items.Count));
+        LilyAnnouncer.Announce(AddedLabel?.Invoke(count + 1));
     }
 
-    private void Remove(int index)
+    private void Remove(int index, int count, T entry)
     {
+        // The app can mutate the supplied List in place before refreshing the controls.
+        if (Items.Count != count || !EqualityComparer<T>.Default.Equals(Items[index], entry))
+        {
+            Rebuild();
+            return;
+        }
         if (!Allowed().Remove) return;
         Items.RemoveAt(index);
         Rebuild();
@@ -122,7 +132,9 @@ public class RepeatableFieldset<T> : VerticalStackLayout
             if (allowed.Remove)
             {
                 var remove = new Button { Text = RemoveLabel(index + 1), StyleClass = ["repeatable-fieldset-remove"] };
-                actions.Add(remove, () => Remove(index));
+                var count = Items.Count;
+                var entry = Items[index];
+                actions.Add(remove, () => Remove(index, count, entry));
                 item.Children.Add(remove);
                 removes.Add(remove);
             }

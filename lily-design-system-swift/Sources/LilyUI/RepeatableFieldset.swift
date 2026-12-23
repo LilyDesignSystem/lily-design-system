@@ -58,35 +58,52 @@ public struct RepeatableFieldset<Item, ItemContent: View>: View {
     }
 
     public var body: some View {
-        let allowed = Self.allowed(count: items.count, min: min, max: max)
+        let rows = items
+        let allowed = Self.allowed(count: rows.count, min: min, max: max)
         VStack(alignment: .leading, spacing: 12) {
             Text(verbatim: legend).bold().accessibilityAddTraits(.isHeader)
-            ForEach(items.indices, id: \.self) { index in
+            ForEach(rows.indices, id: \.self) { index in
                 VStack(alignment: .leading, spacing: 8) {
                     Text(verbatim: itemLegend(index + 1)).accessibilityAddTraits(.isHeader)
-                    item($items[index], index)
+                    item(rowBinding(index, rendered: rows), index)
                     if allowed.remove {
-                        Button(removeLabel(index + 1)) { remove(index) }
+                        Button(removeLabel(index + 1)) { remove(index, renderedCount: rows.count) }
                     }
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(Text(verbatim: itemLegend(index + 1)))
             }
-            Button(addLabel) { add() }.disabled(!allowed.add)
+            Button(addLabel) { add(renderedCount: rows.count) }.disabled(!allowed.add)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: legend))
     }
 
-    private func add() {
-        items.append(newItem())
+    // A field can finish editing while SwiftUI is retiring its row. Never
+    // subscript a shorter array or send the edit to the next row.
+    func rowBinding(_ index: Int, rendered: [Item]) -> Binding<Item> {
+        Binding(
+            get: { items.count == rendered.count ? items[index] : rendered[index] },
+            set: { value in
+                guard items.count == rendered.count else { return }
+                items[index] = value
+            })
+    }
+
+    func add(renderedCount: Int) {
+        guard items.count == renderedCount, Self.allowed(count: items.count, min: min, max: max).add else { return }
+        let entry = newItem()
+        guard items.count == renderedCount else { return }
+        items.append(entry)
         if let addedLabel {
             LilySemantics.announce(
                 LilySemantics.announcement(heading: nil, message: addedLabel(items.count), politeness: .polite))
         }
     }
 
-    private func remove(_ index: Int) {
+    func remove(_ index: Int, renderedCount: Int) {
+        guard items.count == renderedCount, items.indices.contains(index),
+            Self.allowed(count: items.count, min: min, max: max).remove else { return }
         items.remove(at: index)
         if let removedLabel {
             LilySemantics.announce(

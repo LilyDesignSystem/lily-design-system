@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import io.github.lilydesignsystem.core.DateFieldOrder
 import io.github.lilydesignsystem.core.DateFieldPart
@@ -120,6 +122,39 @@ class FormPartsComposeTest {
         rule.onNodeWithText("Remove medicine 2").performClick()
         rule.waitForIdle()
         assertEquals(listOf("Ramipril"), items)
+    }
+
+    @Test fun staleFieldsetActionsCannotEditReplacementRowsOrExceedTheLimit() {
+        val items = mutableListOf("A", "B")
+        var changes = 0
+        var created = 0
+        rule.setContent {
+            RepeatableFieldset(
+                "Rows", items, { changes++ }, { created++; "C" }, { "Row $it" }, "Add", { "Remove $it" }, max = 2,
+            ) { name, _ -> BasicText(name) }
+        }
+        rule.onNodeWithText("Add").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(0, created)
+        items[1] = "replacement"
+        rule.onNodeWithText("Remove 2").performClick()
+        items.clear()
+        rule.onNodeWithText("Remove 1").performClick()
+        assertEquals(0, changes)
+    }
+
+    @Test fun blankFieldsetFeedbackIsQuietAndTheNewPositionUsesTheOriginalCount() {
+        val items = mutableListOf("A")
+        var position = 0
+        rule.setContent {
+            RepeatableFieldset(
+                "Rows", items, { rows -> items.clear(); items.addAll(rows) }, { "B" }, { "Row $it" },
+                "Add", { "Remove $it" }, addedLabel = { position = it; "\u3000" },
+            ) { name, _ -> BasicText(name) }
+        }
+        rule.onNodeWithText("Add").performClick()
+        rule.waitForIdle()
+        assertEquals(2, position)
+        rule.onNodeWithText("\u3000").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.LiveRegion))
     }
 
     @Test fun eachStepSaysItsStatusInWords() {
