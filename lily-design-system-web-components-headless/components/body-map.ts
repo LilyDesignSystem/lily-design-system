@@ -8,7 +8,8 @@ import { afterFieldReset } from "../lib/after-form-reset.js";
 import { clickedRegion, markRegions } from "../lib/body-map-selection.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
-const HANDLED = new Set(["label", "regions", "selected", "name"]);
+// disabled is set as a property: the attribute's own text must not reach the fieldset (phi-attributes.tsv).
+const HANDLED = new Set(["label", "regions", "selected", "name", "disabled"]);
 
 function parseList<T>(raw: string | null): T[] {
     if (!raw) return [];
@@ -28,7 +29,7 @@ export class BodyMap extends HTMLElement {
     // A change to label, regions, selected, name or class is shown (tasks.md P50-T28): the regions are built again. selected is
     // the default, as a checkbox's checked attribute is: a region the person ticked or unticked keeps their choice.
     static get observedAttributes(): string[] {
-        return [...HANDLED, "class", "form", "disabled"];
+        return [...HANDLED, "class", "form"];
     }
 
     attributeChangedCallback(attribute: string): void {
@@ -62,6 +63,7 @@ export class BodyMap extends HTMLElement {
         const fieldset = document.createElement("fieldset");
         fieldset.className = rootClassName(this, "body-map");
         passThroughAttributes(this, fieldset, HANDLED);
+        fieldset.disabled = this.hasAttribute("disabled");
         const legend = document.createElement("legend");
         legend.className = "body-map-legend";
         legend.textContent = this.getAttribute("label") ?? "";
