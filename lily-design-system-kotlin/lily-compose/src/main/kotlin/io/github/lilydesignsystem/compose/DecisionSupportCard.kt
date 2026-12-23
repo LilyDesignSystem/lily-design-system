@@ -123,8 +123,8 @@ public fun DecisionSupportCard(
                         .focusable()
                         .selectableGroup()
                         .semantics {
-                            contentDescription = overrideReasonLabel ?: ""
-                            if (refused && !errorText.isNullOrEmpty()) error(errorText)
+                            if (!overrideReasonLabel.isNullOrBlank()) contentDescription = overrideReasonLabel
+                            if (refused && !errorText.isNullOrBlank()) error(errorText)
                         },
                 ) {
                     overrideReasons.forEach { reason ->

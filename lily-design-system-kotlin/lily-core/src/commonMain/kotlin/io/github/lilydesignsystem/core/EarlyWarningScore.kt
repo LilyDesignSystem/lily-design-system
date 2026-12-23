@@ -4,7 +4,7 @@ package io.github.lilydesignsystem.core
 
 public object EarlyWarningScoreRules {
     public fun warnings(band: String?, bandLabel: String?): List<String> =
-        if (!band.isNullOrEmpty() && bandLabel.isNullOrEmpty()) {
+        if (!band.isNullOrEmpty() && bandLabel.isNullOrBlank()) {
             listOf("EarlyWarningScoreView: band $band needs a bandLabel, or the band is colour alone")
         } else {
             emptyList()
@@ -12,5 +12,5 @@ public object EarlyWarningScoreRules {
 
     /** Everything spoken, in order: label, system, score, band, escalation. */
     public fun spoken(label: String?, system: String?, score: String, bandLabel: String?, escalation: String?): String =
-        listOf(label, system, score, bandLabel, escalation).filterNotNull().filter { it.isNotEmpty() }.joinToString("\n")
+        listOf(label, system, score, bandLabel, escalation).filterNotNull().filter { it.isNotBlank() }.joinToString("\n")
 }

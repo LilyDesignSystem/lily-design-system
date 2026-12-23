@@ -14,7 +14,7 @@ public sealed interface DismissOutcome {
 
 public object DecisionSupportRules {
     /** The card's accessible name: the label, else the summary. */
-    public fun name(label: String?, summary: String): String = if (label.isNullOrEmpty()) summary else label
+    public fun name(label: String?, summary: String): String = if (label.isNullOrBlank()) summary else label
 
     /** Which card this is: the app's id (the CDS Hooks uuid with the patient's id), else what it says. */
     public fun identity(cardId: String?, summary: String, indicator: DecisionSupportIndicator, sourceLabel: String): List<String> =
@@ -34,11 +34,11 @@ public object DecisionSupportRules {
         reasonsOffered: Boolean = false,
         overrideReasonLabel: String? = null,
     ): List<String> = buildList {
-        if (reasonsOffered && overrideReasonLabel.isNullOrEmpty()) {
+        if (reasonsOffered && overrideReasonLabel.isNullOrBlank()) {
             add("DecisionSupportCard: overrideReasons need an overrideReasonLabel to name the picker")
         }
         if (summary.length > 140) add("DecisionSupportCard: CDS Hooks keeps a summary under 140 characters")
-        if (indicatorLabel.isEmpty()) add("DecisionSupportCard: an indicatorLabel is required, or urgency is colour alone")
-        if (sourceLabel.isEmpty()) add("DecisionSupportCard: a sourceLabel is required")
+        if (indicatorLabel.isBlank()) add("DecisionSupportCard: an indicatorLabel is required, or urgency is colour alone")
+        if (sourceLabel.isBlank()) add("DecisionSupportCard: a sourceLabel is required")
     }
 }

@@ -489,6 +489,27 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("1").assertExists()
     }
 
+    @Test fun reasonGroupClearsBlankSpeechWithoutChangingItsSelectionContract() {
+        var words by mutableStateOf("Reason")
+        rule.setContent {
+            DecisionSupportCard(
+                summary = "Summary", label = "\t", indicator = io.github.lilydesignsystem.core.DecisionSupportIndicator.Info,
+                indicatorLabel = "Info", sourceLabel = "Source", dismissLabel = "Close",
+                overrideReasons = listOf(OverrideReason("other", "Other")),
+                overrideReasonLabel = words, overrideReasonError = words,
+            )
+        }
+        rule.onNodeWithContentDescription("Summary").assertExists()
+        rule.onNodeWithText("Close").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        rule.onNodeWithContentDescription("Reason").assert(hasError("Reason"))
+        rule.runOnIdle { words = "\u3000" }
+        val group = rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup))
+        group.assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+        group.assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
+        rule.runOnIdle { words = "  理由  " }
+        rule.onNodeWithContentDescription("  理由  ").assert(hasError("  理由  "))
+    }
+
     @Test fun decisionSupportCardRefusesADismissalWithoutAReason() {
         val dismissed = mutableListOf<String?>()
         val suggested = mutableListOf<String>()

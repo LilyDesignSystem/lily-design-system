@@ -277,7 +277,12 @@ public class ControlTests
         ((IButtonController)buttons[1]).SendClicked();
         Assert.Equal(["dob"], chosen);
         summary.Problems.RemoveAt(0);
-        Assert.Single(summary.Children.OfType<Button>());
+        var remaining = Assert.Single(summary.Children.OfType<Button>());
+        buttons[0].SendClicked();
+        buttons[1].SendClicked();
+        Assert.Equal(["dob"], chosen);
+        remaining.SendClicked();
+        Assert.Equal(["dob", "dob"], chosen);
     }
 
     [Fact]

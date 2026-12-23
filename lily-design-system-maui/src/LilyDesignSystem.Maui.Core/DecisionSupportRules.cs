@@ -20,7 +20,7 @@ public readonly record struct DismissOutcome(bool Dismissed, string? Reason);
 public static class DecisionSupportRules
 {
     /// <summary>The card's spoken name: the label, else the summary.</summary>
-    public static string Name(string? label, string summary) => string.IsNullOrEmpty(label) ? summary : label;
+    public static string Name(string? label, string summary) => string.IsNullOrWhiteSpace(label) ? summary : label;
 
     /// <summary>Which card this is: the app's id (the CDS Hooks uuid with the patient's id), else what it says.</summary>
     public static string Identity(string? cardId, string summary, DecisionSupportIndicator indicator, string sourceLabel) =>
@@ -36,17 +36,17 @@ public static class DecisionSupportRules
     public static IReadOnlyList<string> Warnings(string summary, string indicatorLabel, string sourceLabel, bool reasonsOffered, string? overrideReasonLabel)
     {
         var warnings = new List<string>();
-        if (reasonsOffered && string.IsNullOrEmpty(overrideReasonLabel))
+        if (reasonsOffered && string.IsNullOrWhiteSpace(overrideReasonLabel))
             warnings.Add("DecisionSupportCard: OverrideReasons need an OverrideReasonLabel to name the group");
         if (summary.Length > 140) warnings.Add("DecisionSupportCard: CDS Hooks keeps a summary under 140 characters");
-        if (string.IsNullOrEmpty(indicatorLabel)) warnings.Add("DecisionSupportCard: an IndicatorLabel is required, or urgency is colour alone");
-        if (string.IsNullOrEmpty(sourceLabel)) warnings.Add("DecisionSupportCard: a SourceLabel is required");
+        if (string.IsNullOrWhiteSpace(indicatorLabel)) warnings.Add("DecisionSupportCard: an IndicatorLabel is required, or urgency is colour alone");
+        if (string.IsNullOrWhiteSpace(sourceLabel)) warnings.Add("DecisionSupportCard: a SourceLabel is required");
         return warnings;
     }
 
     /// <summary>An early warning score's warning: a band key needs its words.</summary>
     public static IReadOnlyList<string> ScoreWarnings(string? band, string? bandLabel) =>
-        !string.IsNullOrEmpty(band) && string.IsNullOrEmpty(bandLabel)
+        !string.IsNullOrEmpty(band) && string.IsNullOrWhiteSpace(bandLabel)
             ? [$"EarlyWarningScoreView: band {band} needs a BandLabel, or the band is colour alone"]
             : [];
 

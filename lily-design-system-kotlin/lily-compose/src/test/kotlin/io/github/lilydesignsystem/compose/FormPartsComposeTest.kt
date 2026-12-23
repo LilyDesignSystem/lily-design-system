@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import io.github.lilydesignsystem.core.DateFieldOrder
@@ -50,6 +51,13 @@ class FormPartsComposeTest {
         assertEquals(0, dateFieldWarnings(DateFieldPrecision.Year, mapOf(DateFieldPart.Year to "Year")).size)
     }
 
+    @Test fun dateWarningsRequireSpokenLabelsOnlyForShownParts() {
+        val labels = parts + mapOf(DateFieldPart.Day to "\u3000", DateFieldPart.Month to "\t\u00a0", DateFieldPart.Year to "  年  ")
+        assertEquals(2, dateFieldWarnings(DateFieldPrecision.Day, labels).size)
+        assertEquals(1, dateFieldWarnings(DateFieldPrecision.Month, labels).size)
+        assertEquals(0, dateFieldWarnings(DateFieldPrecision.Year, labels).size)
+    }
+
     @Test fun blankErrorsAreAbsentFromDateAndQuantitySemantics() {
         val units = listOf(QuantityUnit("kg", "kilograms", 1.0, 400.0))
         var problem by mutableStateOf("\t\u00A0")
@@ -67,6 +75,21 @@ class FormPartsComposeTest {
         fields.forEach { name ->
             rule.onNodeWithContentDescription(name).assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, "  必須  "))
         }
+        rule.runOnIdle { problem = "\u3000" }
+        fields.forEach { name ->
+            rule.onNodeWithContentDescription(name).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+        }
+    }
+
+    @Test fun aUnitGroupClearsABlankNameAndReadsTheReplacementLabel() {
+        val units = listOf(QuantityUnit("kg", "kilograms"), QuantityUnit("lb", "pounds"))
+        var name by mutableStateOf("Unit")
+        rule.setContent { QuantityInput("Mass", "Amount", units, "70", {}, "kg", {}, unitLabel = name) }
+        rule.onNodeWithContentDescription("Unit").assertExists()
+        rule.runOnIdle { name = "\u3000" }
+        rule.onNodeWithText("kilograms").onParent().assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
+        rule.runOnIdle { name = "  単位  " }
+        rule.onNodeWithContentDescription("  単位  ").assertExists()
     }
 
     @Test fun aQuantityKeepsToItsUnitsLimitsAndTheUnitsAreRadios() {

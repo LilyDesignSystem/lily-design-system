@@ -18,6 +18,31 @@ public class RecordListTests
     };
 
     [Fact]
+    public void BlankListLabelsLeaveTheStatusAndConflictNamesIntact()
+    {
+        var list = new AllergyRecordList { Label = "\t\u3000", StatusLabel = "不明", Status = RecordListStatus.NoneKnown };
+        Assert.Equal("不明", Spoken(list));
+        list.ConflictLabel = "確認";
+        list.Items.Add(Allergy("卵"));
+        Assert.Equal("確認", Spoken(list));
+        list.Label = "  記録  ";
+        Assert.Equal("  記録  ", Spoken(list));
+        list.StatusLabel = "\u00a0";
+        Assert.Single(list.Warnings);
+    }
+
+    [Fact]
+    public void BlankCodeLabelsStillWarnAndDoNotIntroduceExtraPauses()
+    {
+        var words = new AllergyWords("  卵  ", Subject: "母", Reaction: "\t", Severity: " ", Criticality: "\u3000",
+            ClinicalStatus: "\n", VerificationStatus: "\u00a0", Updated: "昨日");
+        var codes = new AllergyCodes("severe", "high", "active", "confirmed");
+        Assert.Equal(4, RecordRules.AllergyWarnings(codes, words).Count);
+        Assert.Equal("母\n  卵  \n昨日", RecordRules.AllergySpoken(words));
+        Assert.Equal(2, RecordRules.ItemWarnings("active", "\t", RecordEntryState.Withheld, "\u3000").Count);
+    }
+
+    [Fact]
     public void AnEmptyListShowsItsStatusWordsAsItsItemAndName()
     {
         var list = new AllergyRecordList { Status = RecordListStatus.NoneKnown, StatusLabel = "No known allergies" };

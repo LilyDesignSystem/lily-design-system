@@ -131,6 +131,8 @@ public class InternationalPatientSummary : VerticalStackLayout
     /// <summary>The document's details (date, author, version).</summary>
     public static readonly BindableProperty DetailsProperty = Create(nameof(Details), typeof(View), null);
 
+    private readonly ButtonActions actions = new();
+
     private readonly ContentView banner = new();
     private readonly VerticalStackLayout contents = new() { StyleClass = ["international-patient-summary-contents"] };
     private readonly VerticalStackLayout sections = new();
@@ -192,13 +194,14 @@ public class InternationalPatientSummary : VerticalStackLayout
             ? IpsSections.Contents(given, headings)
             : given.Select(s => new IpsContentsEntry(s.Key, s.Heading, s.Status, IpsSections.Id(s.Key), IpsSections.Code(s.Key), IpsSections.IsRequired(s.Key), false)).ToList();
 
+        actions.Clear();
         contents.Children.Clear();
         contents.IsVisible = !string.IsNullOrEmpty(ContentsLabel);
         SemanticProperties.SetDescription(contents, ContentsLabel);
         foreach (var entry in Contents)
         {
             var button = new Button { Text = entry.Heading, StyleClass = ["international-patient-summary-contents-entry"], LineBreakMode = LineBreakMode.WordWrap };
-            button.Clicked += (_, _) => SectionSelected?.Invoke(this, entry.Key);
+            actions.Add(button, () => SectionSelected?.Invoke(this, entry.Key));
             contents.Children.Add(button);
         }
 

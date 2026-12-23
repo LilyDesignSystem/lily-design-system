@@ -3,12 +3,12 @@
 
 public enum EarlyWarningScoreRules {
     public static func warnings(band: String?, bandLabel: String?) -> [String] {
-        guard let band, !band.isEmpty, bandLabel?.isEmpty ?? true else { return [] }
+        guard let band, !band.isEmpty, bandLabel?.allSatisfy(\.isWhitespace) ?? true else { return [] }
         return ["EarlyWarningScoreView: band \(band) needs a bandLabel, or the band is colour alone"]
     }
 
     /// Everything spoken, in order: label, system, score, band, escalation.
     public static func spoken(label: String?, system: String?, score: String, bandLabel: String?, escalation: String?) -> String {
-        [label, system, score, bandLabel, escalation].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
+        [label, system, score, bandLabel, escalation].compactMap { $0 }.filter { !$0.allSatisfy(\.isWhitespace) }.joined(separator: "\n")
     }
 }

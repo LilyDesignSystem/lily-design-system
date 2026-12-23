@@ -42,7 +42,7 @@ public struct DateField: View {
 
     /// Words a part needs but was not given, for a development warning.
     public static func warnings(precision: DateFieldPrecision, labels: [DateFieldPart: String]) -> [String] {
-        datePartsShown(precision).filter { (labels[$0] ?? "").isEmpty }.map { "DateField: the \($0.rawValue) part needs a label" }
+        datePartsShown(precision).filter { LilySemantics.spoken(labels[$0]) == nil }.map { "DateField: the \($0.rawValue) part needs a label" }
     }
 
     public var body: some View {

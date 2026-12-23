@@ -56,6 +56,10 @@ public struct QuantityInput: View {
         return try quantityProblem(magnitude, min: chosen?.min, max: chosen?.max)
     }
 
+    static func unitWarnings(count: Int, label: String?) -> [String] {
+        count > 1 && LilySemantics.spoken(label) == nil ? ["QuantityInput: the unit menu needs a unitLabel"] : []
+    }
+
     public var body: some View {
         let chosen = units.first { $0.value == unit } ?? units.first
         VStack(alignment: .leading, spacing: 4) {
@@ -70,7 +74,7 @@ public struct QuantityInput: View {
                         .textFieldStyle(.roundedBorder)
                         .accessibilityLabel(Text(verbatim: magnitudeLabel))
                         .accessibilityValue(Text(verbatim: LilySemantics.spoken(magnitude, units.count == 1 ? chosen?.label : nil) ?? ""))
-                        .accessibilityHint(Text(verbatim: error ?? ""))
+                        .accessibilityHint(Text(verbatim: LilySemantics.spoken(error) ?? ""))
                 }
                 if units.count > 1 {
                     Picker(selection: $unit) {
@@ -79,7 +83,7 @@ public struct QuantityInput: View {
                         Text(verbatim: unitLabel ?? "")
                     }
                     .pickerStyle(.menu)
-                    .accessibilityLabel(Text(verbatim: unitLabel ?? ""))
+                    .accessibilityLabel(Text(verbatim: LilySemantics.spoken(unitLabel) ?? ""))
                 } else if let chosen {
                     Text(verbatim: chosen.label).accessibilityHidden(true)
                 }
@@ -88,7 +92,7 @@ public struct QuantityInput: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: label))
         .onAppear {
-            if units.count > 1, (unitLabel ?? "").isEmpty { LilySemantics.warn(["QuantityInput: the unit menu needs a unitLabel"]) }
+            LilySemantics.warn(Self.unitWarnings(count: units.count, label: unitLabel))
         }
         .onChange(of: error, LilySemantics.errorChanged)
     }

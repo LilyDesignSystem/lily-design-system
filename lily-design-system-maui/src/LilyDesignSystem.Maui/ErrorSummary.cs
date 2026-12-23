@@ -25,6 +25,8 @@ public class ErrorSummary : VerticalStackLayout
     public static readonly BindableProperty FocusOnLoadedProperty = BindableProperty.Create(
         nameof(FocusOnLoaded), typeof(bool), typeof(ErrorSummary), true);
 
+    private readonly ButtonActions actions = new();
+
     private readonly Label title = Lily.Text("error-summary-title");
 
     /// <summary>Creates an empty summary; set <see cref="Title"/> and add to <see cref="Problems"/>.</summary>
@@ -51,11 +53,12 @@ public class ErrorSummary : VerticalStackLayout
 
     private void OnProblemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
+        actions.Clear();
         while (Children.Count > 1) Children.RemoveAt(1);
         foreach (var problem in Problems)
         {
             var button = new Button { Text = problem.Message, StyleClass = ["error-summary-problem"], LineBreakMode = LineBreakMode.WordWrap };
-            button.Clicked += (_, _) => problem.OnSelected();
+            actions.Add(button, problem.OnSelected);
             Children.Add(button);
         }
     }

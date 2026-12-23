@@ -13,6 +13,8 @@ namespace LilyDesignSystem.Maui;
 /// </summary>
 public class RepeatableFieldset<T> : VerticalStackLayout
 {
+    private readonly ButtonActions actions = new();
+
     private readonly Label legend = Lily.Text("repeatable-fieldset-legend");
     private readonly VerticalStackLayout list = new() { Spacing = 12 };
     private readonly Button add = new() { StyleClass = ["repeatable-fieldset-add"] };
@@ -107,6 +109,7 @@ public class RepeatableFieldset<T> : VerticalStackLayout
         var allowed = Allowed();
         SemanticProperties.SetDescription(this, Legend);
         add.IsEnabled = allowed.Add;
+        actions.Clear();
         list.Children.Clear();
         var removes = new List<Button>();
         for (var i = 0; i < Items.Count; i++)
@@ -119,7 +122,7 @@ public class RepeatableFieldset<T> : VerticalStackLayout
             if (allowed.Remove)
             {
                 var remove = new Button { Text = RemoveLabel(index + 1), StyleClass = ["repeatable-fieldset-remove"] };
-                remove.Clicked += (_, _) => Remove(index);
+                actions.Add(remove, () => Remove(index));
                 item.Children.Add(remove);
                 removes.Add(remove);
             }

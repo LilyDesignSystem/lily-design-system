@@ -52,3 +52,23 @@ internal static class Lily
         SemanticProperties.SetDescription(container, description);
     }
 }
+
+/// <summary>Detach the previous buttons before rebuilding a list. A retained
+/// button must never apply an old row index or action to the new model.</summary>
+internal sealed class ButtonActions
+{
+    private readonly List<(Button Button, EventHandler Handler)> bindings = [];
+
+    public void Add(Button button, Action onClick)
+    {
+        EventHandler handler = (_, _) => onClick();
+        button.Clicked += handler;
+        bindings.Add((button, handler));
+    }
+
+    public void Clear()
+    {
+        foreach (var (button, handler) in bindings) button.Clicked -= handler;
+        bindings.Clear();
+    }
+}

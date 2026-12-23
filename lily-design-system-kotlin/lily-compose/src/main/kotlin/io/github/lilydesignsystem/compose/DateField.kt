@@ -100,7 +100,7 @@ public fun DateField(
 
 /** Words a part needs but was not given, for a development warning. */
 public fun dateFieldWarnings(precision: DateFieldPrecision, partLabels: Map<DateFieldPart, String>): List<String> =
-    datePartsShown(precision).filter { partLabels[it].isNullOrEmpty() }.map { "DateField: the ${it.key} part needs a label" }
+    datePartsShown(precision).filter { partLabels[it].isNullOrBlank() }.map { "DateField: the ${it.key} part needs a label" }
 
 /** The parts of [value] at [precision], for an app that shows them elsewhere. */
 public fun dateFieldParts(value: String, precision: DateFieldPrecision): DateParts = splitDateValue(value, precision)

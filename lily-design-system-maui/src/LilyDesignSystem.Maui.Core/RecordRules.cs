@@ -79,7 +79,7 @@ public static class RecordRules
     public static IReadOnlyList<string> ListWarnings(string list, string? statusLabel, RecordListStatus status, string? conflictLabel, bool entries)
     {
         var warnings = new List<string>();
-        if (string.IsNullOrEmpty(statusLabel)) warnings.Add($"{list}: a StatusLabel is required, so the list is never blank");
+        if (string.IsNullOrWhiteSpace(statusLabel)) warnings.Add($"{list}: a StatusLabel is required, so the list is never blank");
         if (status == RecordListStatus.NoneKnown && entries && !ClinicalFormat.HasWords(conflictLabel))
             warnings.Add($"{list}: it says none are known and holds an entry; give a ConflictLabel, your words for that");
         return warnings;
@@ -89,9 +89,9 @@ public static class RecordRules
     public static IReadOnlyList<string> ItemWarnings(string? status, string? statusLabel, RecordEntryState? state, string? stateLabel)
     {
         var warnings = new List<string>();
-        if (!string.IsNullOrEmpty(status) && string.IsNullOrEmpty(statusLabel))
+        if (!string.IsNullOrEmpty(status) && string.IsNullOrWhiteSpace(statusLabel))
             warnings.Add($"RecordListItem: status {status} needs a StatusLabel, or it is shown as a code or a colour");
-        if (state is not null && string.IsNullOrEmpty(stateLabel))
+        if (state is not null && string.IsNullOrWhiteSpace(stateLabel))
             warnings.Add($"RecordListItem: entry state {state} needs an EntryStateLabel");
         return warnings;
     }
@@ -105,7 +105,7 @@ public static class RecordRules
             ("clinicalStatus", codes.ClinicalStatus, words.ClinicalStatus),
             ("verificationStatus", codes.VerificationStatus, words.VerificationStatus),
         }
-        .Where(c => c.Code is not null && string.IsNullOrEmpty(c.Label))
+        .Where(c => c.Code is not null && string.IsNullOrWhiteSpace(c.Label))
         .Select(c => $"AllergyRecordListItem: {c.Name} {c.Code} needs its words, or it is shown as a code or a colour")
         .ToList();
 
@@ -118,7 +118,7 @@ public static class RecordRules
     public static (string? Name, string? Item, bool Conflict) Shown(
         RecordListStatus status, string statusLabel, string? conflictLabel, string? label, bool entries)
     {
-        var state = RecordListState.Of(Key(status), statusLabel, conflictLabel, string.IsNullOrEmpty(label) ? null : label, entries);
+        var state = RecordListState.Of(Key(status), statusLabel, conflictLabel, string.IsNullOrWhiteSpace(label) ? null : label, entries);
         return (state.Name, state.ShowItem ? state.Words : null, state.Status == "conflict");
     }
 }

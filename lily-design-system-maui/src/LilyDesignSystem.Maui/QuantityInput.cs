@@ -19,6 +19,7 @@ public class QuantityInput : VerticalStackLayout
     private readonly Label single = Lily.Hidden(Lily.Text("quantity-input-div-unit"));
     private readonly Picker picker = new() { StyleClass = ["quantity-input-div-unit"] };
     private IReadOnlyList<QuantityUnit> units = [];
+    private bool replacingUnits;
     private string labelText = "", magnitudeLabel = "";
     private string? unitLabel, errorText;
 
@@ -31,7 +32,7 @@ public class QuantityInput : VerticalStackLayout
         Magnitude.WidthRequest = 120;
         picker.SelectedIndexChanged += (_, _) =>
         {
-            if (picker.SelectedIndex >= 0) Unit = units[picker.SelectedIndex].Value;
+            if (!replacingUnits && picker.SelectedIndex >= 0) Unit = units[picker.SelectedIndex].Value;
         };
         Children.Add(label);
         Children.Add(error);
@@ -52,7 +53,24 @@ public class QuantityInput : VerticalStackLayout
     public string? UnitLabel { get => unitLabel; set { unitLabel = value; Update(); } }
 
     /// <summary>The units offered, each with its limits.</summary>
-    public IReadOnlyList<QuantityUnit> Units { get => units; set { units = value; Update(); } }
+    public IReadOnlyList<QuantityUnit> Units
+    {
+        get => units;
+        set
+        {
+            var wasOffered = units.Any(option => option.Value == Unit);
+            units = value;
+            // Replacing the choices can transiently change SelectedIndex.
+            replacingUnits = true;
+            try { picker.ItemsSource = units.Select(u => u.Label).ToList(); }
+            finally { replacingUnits = false; }
+            // If a selection disappears, use the same unit for speech, limits and submission.
+            if (wasOffered && !units.Any(option => option.Value == Unit))
+                Unit = units.FirstOrDefault()?.Value ?? "";
+            else
+                Update();
+        }
+    }
 
     /// <summary>The chosen unit's <see cref="QuantityUnit.Value"/>; the first unit's until one is chosen.</summary>
     public string Unit
@@ -90,16 +108,14 @@ public class QuantityInput : VerticalStackLayout
         label.Text = Label;
         error.Text = Error;
         error.IsVisible = !string.IsNullOrEmpty(Error);
-        var chosen = Units.FirstOrDefault(u => u.Value == Unit);
         single.Text = Units.Count == 1 ? Units[0].Label : null;
         single.IsVisible = Units.Count == 1;
         picker.IsVisible = Units.Count > 1;
         picker.Title = UnitLabel;
-        if (!ReferenceEquals(picker.ItemsSource, units)) picker.ItemsSource = units.Select(u => u.Label).ToList();
         var index = units.ToList().FindIndex(u => u.Value == Unit);
         if (picker.SelectedIndex != index) picker.SelectedIndex = index;
-        SemanticProperties.SetDescription(picker, UnitLabel);
+        SemanticProperties.SetDescription(picker, LilySemantics.Spoken(UnitLabel));
         SemanticProperties.SetDescription(
-            Magnitude, LilySemantics.Spoken(Label, MagnitudeLabel, Units.Count == 1 ? chosen?.Label : null, Error));
+            Magnitude, LilySemantics.Spoken(Label, MagnitudeLabel, single.Text, Error));
     }
 }

@@ -34,6 +34,7 @@ public class Field : VerticalStackLayout
     public static readonly BindableProperty ControlProperty = BindableProperty.Create(
         nameof(Control), typeof(View), typeof(Field), null, propertyChanged: (b, o, n) => ((Field)b).SetControl(o as View, n as View));
 
+    private string? previousDescription, appliedDescription;
     private readonly Label label = Lily.Hidden(Lily.Text("field-label"));
     private readonly Label requiredMark = Lily.Hidden(Lily.Text("field-required"));
     private readonly Label description = Lily.Hidden(Lily.Text("field-description"));
@@ -78,7 +79,16 @@ public class Field : VerticalStackLayout
 
     private void SetControl(View? old, View? control)
     {
-        if (old is not null) Children.Remove(old);
+        if (old is not null)
+        {
+            if (SemanticProperties.GetDescription(old) == appliedDescription)
+            {
+                if (previousDescription is null) old.ClearValue(SemanticProperties.DescriptionProperty);
+                else SemanticProperties.SetDescription(old, previousDescription);
+            }
+            Children.Remove(old);
+        }
+        previousDescription = control is null ? null : SemanticProperties.GetDescription(control);
         if (control is not null) Children.Add(control);
         Update(announce: false);
     }
@@ -92,7 +102,11 @@ public class Field : VerticalStackLayout
         description.IsVisible = !string.IsNullOrEmpty(Description);
         error.Text = Error;
         error.IsVisible = !string.IsNullOrEmpty(Error);
-        if (Control is not null) SemanticProperties.SetDescription(Control, SpokenName);
+        if (Control is not null)
+        {
+            appliedDescription = SpokenName;
+            SemanticProperties.SetDescription(Control, appliedDescription);
+        }
         if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
     }
 }

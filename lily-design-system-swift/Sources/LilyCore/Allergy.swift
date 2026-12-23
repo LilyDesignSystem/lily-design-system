@@ -60,12 +60,12 @@ public enum AllergyRules {
 
     /// The list's accessible name: the label, else the status words.
     public static func listName(label: String?, statusLabel: String) -> String {
-        if let label, !label.isEmpty { return label }
+        if let label, !label.allSatisfy(\.isWhitespace) { return label }
         return statusLabel
     }
 
     public static func listWarnings(statusLabel: String?) -> [String] {
-        statusLabel?.isEmpty ?? true ? ["AllergyRecordList: a statusLabel is required, so the list is never blank"] : []
+        statusLabel?.allSatisfy(\.isWhitespace) ?? true ? ["AllergyRecordList: a statusLabel is required, so the list is never blank"] : []
     }
 
     /// A warning for each code given without its words.
@@ -76,7 +76,7 @@ public enum AllergyRules {
             ("verificationStatus", codes.verificationStatus, words.verificationStatus),
         ]
         return pairs.compactMap { name, code, label in
-            guard let code, label?.isEmpty ?? true else { return nil }
+            guard let code, label?.allSatisfy(\.isWhitespace) ?? true else { return nil }
             return "AllergyRecordListItem: \(name) \(code) needs its label, or it is shown as a code or a colour"
         }
     }
@@ -86,6 +86,6 @@ public enum AllergyRules {
         [
             words.subject, words.substance, words.reaction, words.severity, words.criticality, words.clinicalStatus,
             words.verificationStatus, words.type, words.category, words.updated,
-        ].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
+        ].compactMap { $0 }.filter { !$0.allSatisfy(\.isWhitespace) }.joined(separator: "\n")
     }
 }

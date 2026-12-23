@@ -70,10 +70,17 @@ public class InternationalPatientSummaryTests
         string? chosen = null;
         summary.SectionSelected += (_, key) => chosen = key;
         var contents = (VerticalStackLayout)summary.Children[1];
-        ((IButtonController)contents.Children.OfType<Button>().First()).SendClicked();
+        var first = contents.Children.OfType<Button>().First();
+        first.SendClicked();
         Assert.Equal("medications", chosen);
         summary.ContentsLabel = null;
         Assert.False(contents.IsVisible);
+        chosen = null;
+        first.SendClicked();
+        Assert.Null(chosen);
+        summary.ContentsLabel = "Contents";
+        contents.Children.OfType<Button>().Last().SendClicked();
+        Assert.Equal(summary.Contents.Last().Key, chosen);
     }
 
     [Fact]

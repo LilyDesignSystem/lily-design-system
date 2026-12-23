@@ -62,7 +62,7 @@ public fun QuantityInput(
     val styles = LocalLilyTextStyles.current
     val chosen = units.firstOrNull { it.value == unit } ?: units.firstOrNull()
     LaunchedEffect(units.size, unitLabel) {
-        if (units.size > 1 && unitLabel.isNullOrEmpty()) LilyWarnings.warn("QuantityInput: the unit choice needs a unitLabel")
+        if (units.size > 1 && unitLabel.isNullOrBlank()) LilyWarnings.warn("QuantityInput: the unit choice needs a unitLabel")
     }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         BasicText(label, style = styles.body, modifier = Modifier.clearAndSetSemantics {})
@@ -90,7 +90,7 @@ public fun QuantityInput(
             BasicText(unitLabel.orEmpty(), style = styles.small, modifier = Modifier.clearAndSetSemantics {})
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.selectableGroup().semantics { contentDescription = unitLabel.orEmpty() },
+                modifier = Modifier.selectableGroup().semantics { if (!unitLabel.isNullOrBlank()) contentDescription = unitLabel },
             ) {
                 units.forEach { option ->
                     val selected = option.value == unit

@@ -547,3 +547,18 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(sent == ["Hi"])
     #expect(stops == 1)
 }
+
+@MainActor @Test func dateWarningsRequireSpokenLabelsOnlyForShownParts() {
+    let labels: [DateFieldPart: String] = [.day: "\u{3000}", .month: "\t\u{00a0}", .year: "  年  "]
+    #expect(DateField.warnings(precision: .day, labels: labels).count == 2)
+    #expect(DateField.warnings(precision: .month, labels: labels).count == 1)
+    #expect(DateField.warnings(precision: .year, labels: labels).isEmpty)
+    #expect(DateField.warnings(precision: .year, labels: [.year: " "]).count == 1)
+}
+
+@MainActor @Test func onlyAUnitMenuNeedsASpokenLabel() {
+    #expect(QuantityInput.unitWarnings(count: 1, label: nil).isEmpty)
+    #expect(QuantityInput.unitWarnings(count: 2, label: nil).count == 1)
+    #expect(QuantityInput.unitWarnings(count: 2, label: "\t\u{3000}").count == 1)
+    #expect(QuantityInput.unitWarnings(count: 2, label: "  単位  ").isEmpty)
+}

@@ -34,10 +34,10 @@ public object AllergyRules {
     public fun showsStatusItem(status: AllergyListStatus): Boolean = status != AllergyListStatus.Known
 
     /** The list's accessible name: the label, else the status words. */
-    public fun listName(label: String?, statusLabel: String): String = if (label.isNullOrEmpty()) statusLabel else label
+    public fun listName(label: String?, statusLabel: String): String = if (label.isNullOrBlank()) statusLabel else label
 
     public fun listWarnings(statusLabel: String?): List<String> =
-        if (statusLabel.isNullOrEmpty()) listOf("AllergyRecordList: a statusLabel is required, so the list is never blank") else emptyList()
+        if (statusLabel.isNullOrBlank()) listOf("AllergyRecordList: a statusLabel is required, so the list is never blank") else emptyList()
 
     /** A warning for each code given without its words. */
     public fun itemWarnings(codes: AllergyCodes, words: AllergyWords): List<String> = listOf(
@@ -46,12 +46,12 @@ public object AllergyRules {
         Triple("clinicalStatus", codes.clinicalStatus, words.clinicalStatus),
         Triple("verificationStatus", codes.verificationStatus, words.verificationStatus),
     ).mapNotNull { (name, code, label) ->
-        if (code != null && label.isNullOrEmpty()) "AllergyRecordListItem: $name $code needs its label, or it is shown as a code or a colour" else null
+        if (code != null && label.isNullOrBlank()) "AllergyRecordListItem: $name $code needs its label, or it is shown as a code or a colour" else null
     }
 
     /** Everything an item says, in order, joined by line breaks; Lily adds no words. */
     public fun spoken(words: AllergyWords): String = listOf(
         words.subject, words.substance, words.reaction, words.severity, words.criticality, words.clinicalStatus,
         words.verificationStatus, words.type, words.category, words.updated,
-    ).filterNotNull().filter { it.isNotEmpty() }.joinToString("\n")
+    ).filterNotNull().filter { it.isNotBlank() }.joinToString("\n")
 }

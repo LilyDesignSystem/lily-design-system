@@ -9,6 +9,26 @@ namespace LilyDesignSystem.Maui.Tests;
 public class FormPartsControlTests
 {
     [Fact]
+    public void ADetachedRemoveButtonCannotDeleteTheReplacementRow()
+    {
+        var fieldset = new RepeatableFieldset<string> { Items = ["a", "b", "c"] };
+        var old = fieldset.RemoveButtons[0];
+        var changes = 0;
+        fieldset.ItemsChanged += (_, _) => changes++;
+        old.SendClicked();
+        old.SendClicked();
+        Assert.Equal(["b", "c"], fieldset.Items);
+        Assert.Equal(1, changes);
+        var last = fieldset.RemoveButtons[1];
+        fieldset.Items = ["d"];
+        last.SendClicked();
+        Assert.Equal(["d"], fieldset.Items);
+        fieldset.RemoveButtons[0].SendClicked();
+        Assert.Empty(fieldset.Items);
+        Assert.Equal(2, changes);
+    }
+
+    [Fact]
     public void ADateFieldsPartsAreInTheReadersOrder_SpokenWithTheDate_AndJoinToIso()
     {
         var field = new DateField { Label = "Date of birth", DayLabel = "Day", MonthLabel = "Month", YearLabel = "Year", Order = "dmy", Error = "Enter a date" };
@@ -23,6 +43,94 @@ public class FormPartsControlTests
         Assert.Equal("25", field.PartEntries["day"].Text);
         Assert.Empty(field.Warnings());
         Assert.Equal(2, new DateField { YearLabel = "Year" }.Warnings().Count);
+    }
+
+    [Fact]
+    public void DateWarningsRequireSpokenLabelsOnlyForShownParts()
+    {
+        var field = new DateField { DayLabel = "\u3000", MonthLabel = "\t\u00a0", YearLabel = "  年  " };
+        Assert.Equal(2, field.Warnings().Count);
+        field.Precision = "month";
+        Assert.Single(field.Warnings());
+        field.Precision = "year";
+        Assert.Empty(field.Warnings());
+    }
+
+    [Fact]
+    public void DateHelpAndErrorChangesKeepTheEditingControlAndItsCurrentText()
+    {
+        var field = new DateField { Label = "Date", DayLabel = "Day", Description = "Example" };
+        var day = field.PartEntries["day"];
+        day.Text = "7";
+        field.Error = "  必須  ";
+        Assert.Same(day, field.PartEntries["day"]);
+        Assert.Equal("Date\nDay\nExample\n  必須  ", SemanticProperties.GetDescription(day));
+        field.Description = "\t";
+        field.Error = "\u3000";
+        field.DayLabel = "日";
+        Assert.Equal("Date\n日", SemanticProperties.GetDescription(day));
+        Assert.Equal("7", day.Text);
+        field.Value = "2001-02-03";
+        Assert.Equal("03", day.Text);
+    }
+
+    [Fact]
+    public void ADatePartRemovedByPrecisionCannotChangeTheDate()
+    {
+        var field = new DateField { Value = "2020-12-31" };
+        var year = field.PartEntries["year"];
+        field.Precision = "year";
+        field.Value = "2024";
+        year.Text = "1999";
+        Assert.Equal("2024", field.Value);
+        Assert.Equal("2024", field.PartEntries["year"].Text);
+    }
+
+    [Fact]
+    public void ReplacingAFieldControlRestoresItsOwnDescriptionUnlessTheAppChangedIt()
+    {
+        var entry = new Entry();
+        SemanticProperties.SetDescription(entry, "Original");
+        var field = new Field { Label = "First", Control = entry };
+        field.Error = "Check";
+        var next = new Entry();
+        field.Control = next;
+        Assert.Equal("Original", SemanticProperties.GetDescription(entry));
+        Assert.Equal("First\nCheck", SemanticProperties.GetDescription(next));
+        SemanticProperties.SetDescription(next, "App update");
+        field.Control = null;
+        Assert.Equal("App update", SemanticProperties.GetDescription(next));
+    }
+
+    [Fact]
+    public void UpdatingQuantityHelpKeepsTheSelectionAndReadsTheCurrentSingleUnit()
+    {
+        var input = new QuantityInput
+        {
+            Label = "Mass", MagnitudeLabel = "Amount", UnitLabel = "Unit",
+            Units = [new("kg", "kilograms"), new("lb", "pounds")],
+            Unit = "lb",
+        };
+        var picker = Assert.Single(Assert.Single(input.Children.OfType<HorizontalStackLayout>()).Children.OfType<Picker>());
+        var source = picker.ItemsSource;
+        input.Error = "Check";
+        input.UnitLabel = "\u3000";
+        Assert.Same(source, picker.ItemsSource);
+        Assert.Equal(1, picker.SelectedIndex);
+        Assert.True(string.IsNullOrEmpty(SemanticProperties.GetDescription(picker)));
+        input.Error = "\t";
+        input.Magnitude.Text = "500";
+        var changes = new List<string>();
+        input.UnitChanged += (_, _) => changes.Add(input.Unit);
+        input.Units = [new("lb", "pounds"), new("kg", "kilograms")];
+        Assert.Equal(0, picker.SelectedIndex);
+        Assert.Empty(changes);
+        input.Units = [new("g", "  グラム  ", 0, 400)];
+        Assert.Equal(["g"], changes);
+        Assert.Equal("g", input.Unit);
+        Assert.Equal("above-maximum", input.Problem);
+        Assert.Equal("500", input.Magnitude.Text);
+        Assert.Equal("Mass\nAmount\n  グラム  ", SemanticProperties.GetDescription(input.Magnitude));
     }
 
     [Fact]

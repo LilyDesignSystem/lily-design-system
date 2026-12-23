@@ -148,7 +148,7 @@ public class DecisionSupportCard : VerticalStackLayout
         Update();
         if (IsLoaded) LilyAnnouncer.Announce(OverrideReasonError);
         // Focus moves to the first reason; only a rendered view can take it (SetSemanticFocus needs a handler).
-        var first = body.Children.OfType<VerticalStackLayout>().SelectMany(v => v.Children.OfType<RadioButton>()).FirstOrDefault();
+        var first = ReasonButtons().FirstOrDefault();
         if (first?.Handler is not null) first.SetSemanticFocus();
         return outcome;
     }
@@ -164,11 +164,21 @@ public class DecisionSupportCard : VerticalStackLayout
     private static BindableProperty Create(string property, Type type, object? initial) =>
         BindableProperty.Create(property, type, typeof(DecisionSupportCard), initial, propertyChanged: (b, _, _) => ((DecisionSupportCard)b).Update());
 
+    private readonly ButtonActions actions = new();
+
     private Button Action(string text, string styleClass, Action onClick)
     {
         var button = new Button { Text = text, StyleClass = [styleClass], LineBreakMode = LineBreakMode.WordWrap };
-        button.Clicked += (_, _) => onClick();
+        actions.Add(button, onClick);
         return button;
+    }
+
+    private IEnumerable<RadioButton> ReasonButtons() =>
+        body.Children.OfType<VerticalStackLayout>().SelectMany(v => v.Children.OfType<RadioButton>());
+
+    private void ReasonChanged(object? sender, CheckedChangedEventArgs e)
+    {
+        if (e.Value && sender is RadioButton { Value: string code }) Choose(code);
     }
 
     private void Update()
@@ -188,6 +198,8 @@ public class DecisionSupportCard : VerticalStackLayout
         summary.Text = Summary;
         SemanticProperties.SetDescription(this, DecisionSupportRules.Name(Label, Summary));
 
+        foreach (var radio in ReasonButtons()) radio.CheckedChanged -= ReasonChanged;
+        actions.Clear();
         body.Children.Clear();
         body.Children.Add(string.IsNullOrEmpty(SourceUrl)
             ? Lily.Text("decision-support-card-source", SourceLabel)
@@ -201,12 +213,12 @@ public class DecisionSupportCard : VerticalStackLayout
         if (reasons.Count > 0)
         {
             var group = new VerticalStackLayout { StyleClass = ["decision-support-card-reasons"] };
-            SemanticProperties.SetDescription(group, OverrideReasonLabel);
+            SemanticProperties.SetDescription(group, LilySemantics.Spoken(OverrideReasonLabel));
             group.Children.Add(Lily.Text("decision-support-card-reasons-label", OverrideReasonLabel));
             foreach (var r in reasons)
             {
                 var radio = new RadioButton { Content = r.Display, Value = r.Code, GroupName = this.group, IsChecked = r.Code == ChosenReason, StyleClass = ["decision-support-card-reason"] };
-                radio.CheckedChanged += (_, e) => { if (e.Value) Choose(r.Code); };
+                radio.CheckedChanged += ReasonChanged;
                 group.Children.Add(radio);
             }
             var error = Lily.Text("decision-support-card-reason-error", OverrideReasonError);

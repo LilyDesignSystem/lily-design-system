@@ -175,3 +175,27 @@ import Testing
     #expect(RecordRules.isWithdrawn(status: "entered-in-error", entryState: nil))
     #expect(!RecordRules.isWithdrawn(status: "active", entryState: .withheld))
 }
+
+@Test func blankDecisionLabelsDoNotHideTheSummaryOrSuppressWarnings() {
+    #expect(DecisionSupportRules.name(label: "\t\u{3000}", summary: "要約") == "要約")
+    #expect(DecisionSupportRules.name(label: "  説明  ", summary: "要約") == "  説明  ")
+    #expect(DecisionSupportRules.warnings(summary: "S", indicatorLabel: " ", sourceLabel: "\t", reasonsOffered: true, overrideReasonLabel: "\u{00A0}").count == 3)
+    #expect(DecisionSupportRules.reasonHint(refused: true, error: "\t") == "")
+    #expect(DecisionSupportRules.reasonHint(refused: true, error: "  選択  ") == "  選択  ")
+}
+
+@Test func scoreSkipsBlankSpeechAndKeepsLocalizedWordsAndZero() {
+    #expect(EarlyWarningScoreRules.warnings(band: "a", bandLabel: "\u{3000}").count == 1)
+    #expect(EarlyWarningScoreRules.spoken(label: "  値  ", system: "\t", score: "0", bandLabel: "\u{00A0}", escalation: "次") == "  値  \n0\n次")
+}
+
+@Test func blankAllergyLabelsLeaveTheStatusAndSpokenOrderIntact() {
+    #expect(AllergyRules.listName(label: "\t\u{3000}", statusLabel: "不明") == "不明")
+    #expect(AllergyRules.listName(label: "  記録  ", statusLabel: "不明") == "  記録  ")
+    #expect(AllergyRules.listWarnings(statusLabel: "\u{a0}").count == 1)
+    let words = AllergyWords(subject: "母", substance: "  卵  ", reaction: "\t", severity: " ", criticality: "\u{3000}",
+                             clinicalStatus: "\n", verificationStatus: "\u{a0}", updated: "昨日")
+    let codes = AllergyCodes(severity: "severe", criticality: "high", clinicalStatus: "active", verificationStatus: "confirmed")
+    #expect(AllergyRules.itemWarnings(codes: codes, words: words).count == 4)
+    #expect(AllergyRules.spoken(words) == "母\n  卵  \n昨日")
+}

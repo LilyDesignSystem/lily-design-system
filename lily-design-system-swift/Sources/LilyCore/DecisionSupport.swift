@@ -16,7 +16,7 @@ public enum DismissOutcome: Equatable, Sendable {
 public enum DecisionSupportRules {
     /// The card's accessible name: the label, else the summary.
     public static func name(label: String?, summary: String) -> String {
-        if let label, !label.isEmpty { return label }
+        if let label, !label.allSatisfy(\.isWhitespace) { return label }
         return summary
     }
 
@@ -35,7 +35,8 @@ public enum DecisionSupportRules {
 
     /// The reason picker's hint: the app's error words after a refused dismissal, else nothing.
     public static func reasonHint(refused: Bool, error: String?) -> String {
-        refused ? (error ?? "") : ""
+        guard refused, let error, !error.allSatisfy(\.isWhitespace) else { return "" }
+        return error
     }
 
     public static func warnings(
@@ -43,12 +44,12 @@ public enum DecisionSupportRules {
         overrideReasonLabel: String? = nil
     ) -> [String] {
         var out: [String] = []
-        if reasonsOffered, overrideReasonLabel?.isEmpty ?? true {
+        if reasonsOffered, overrideReasonLabel?.allSatisfy(\.isWhitespace) ?? true {
             out.append("DecisionSupportCard: overrideReasons need an overrideReasonLabel to name the picker")
         }
         if summary.count > 140 { out.append("DecisionSupportCard: CDS Hooks keeps a summary under 140 characters") }
-        if indicatorLabel.isEmpty { out.append("DecisionSupportCard: an indicatorLabel is required, or urgency is colour alone") }
-        if sourceLabel.isEmpty { out.append("DecisionSupportCard: a sourceLabel is required") }
+        if indicatorLabel.allSatisfy(\.isWhitespace) { out.append("DecisionSupportCard: an indicatorLabel is required, or urgency is colour alone") }
+        if sourceLabel.allSatisfy(\.isWhitespace) { out.append("DecisionSupportCard: a sourceLabel is required") }
         return out
     }
 }

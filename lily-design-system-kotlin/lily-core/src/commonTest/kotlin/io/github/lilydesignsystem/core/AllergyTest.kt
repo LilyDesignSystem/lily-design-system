@@ -7,6 +7,30 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class AllergyTest {
+    @Test fun blankAllergyLabelsLeaveTheStatusAndSpokenOrderIntact() {
+        assertEquals("不明", AllergyRules.listName("\t\u3000", "不明"))
+        assertEquals("  記録  ", AllergyRules.listName("  記録  ", "不明"))
+        assertEquals(1, AllergyRules.listWarnings("\u00a0").size)
+        val words = AllergyWords(
+            "  卵  ", subject = "母", reaction = "\t", severity = " ", criticality = "\u3000",
+            clinicalStatus = "\n", verificationStatus = "\u00a0", updated = "昨日",
+        )
+        val codes = AllergyCodes("severe", "high", "active", "confirmed")
+        assertEquals(4, AllergyRules.itemWarnings(codes, words).size)
+        assertEquals("母\n  卵  \n昨日", AllergyRules.spoken(words))
+    }
+
+    @Test fun blankDecisionLabelsDoNotHideTheSummaryOrSuppressWarnings() {
+        assertEquals("要約", DecisionSupportRules.name("\t\u3000", "要約"))
+        assertEquals("  説明  ", DecisionSupportRules.name("  説明  ", "要約"))
+        assertEquals(3, DecisionSupportRules.warnings("S", " ", "\t", true, "\u00a0").size)
+    }
+
+    @Test fun scoreSkipsBlankSpeechAndKeepsLocalizedWordsAndZero() {
+        assertEquals(1, EarlyWarningScoreRules.warnings("a", "\u3000").size)
+        assertEquals("  値  \n0\n次", EarlyWarningScoreRules.spoken("  値  ", "\t", "0", "\u00a0", "次"))
+    }
+
     @Test fun anyStatusButKnownShowsItsWordsAsTheOneItem() {
         AllergyListStatus.entries.forEach { assertEquals(it != AllergyListStatus.Known, AllergyRules.showsStatusItem(it)) }
     }

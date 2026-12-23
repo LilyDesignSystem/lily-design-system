@@ -19,13 +19,14 @@ public class DateField : VerticalStackLayout
 
     /// <summary>The error, in the app's language; shown, spoken last, and announced when it is set.</summary>
     public static readonly BindableProperty ErrorProperty = BindableProperty.Create(
-        nameof(Error), typeof(string), typeof(DateField), null, propertyChanged: (b, _, _) => ((DateField)b).Rebuild(announce: true));
+        nameof(Error), typeof(string), typeof(DateField), null, propertyChanged: (b, _, _) => ((DateField)b).UpdateLabels(announce: true));
 
     private readonly Label label = Lily.Hidden(Lily.Text("date-field-label"));
     private readonly Label description = Lily.Hidden(Lily.Text("date-field-description"));
     private readonly Label error = Lily.Hidden(Lily.Text("date-field-error"));
     private readonly HorizontalStackLayout row = new() { Spacing = 12 };
     private readonly Dictionary<string, Entry> entries = [];
+    private readonly Dictionary<string, Label> partLabels = [];
     private DateParts parts = new();
     private string labelText = "", order = "ymd", precision = "day";
     private string? dayLabel, monthLabel, yearLabel, descriptionText;
@@ -38,29 +39,29 @@ public class DateField : VerticalStackLayout
         Children.Add(description);
         Children.Add(error);
         Children.Add(row);
-        Rebuild(announce: false);
+        Rebuild();
     }
 
     /// <summary>Names the whole date ("Date of birth"); spoken before each part's label.</summary>
-    public string Label { get => labelText; set { labelText = value; Rebuild(false); } }
+    public string Label { get => labelText; set { labelText = value; UpdateLabels(false); } }
 
     /// <summary>The day part's label; needed when <see cref="Precision"/> is "day".</summary>
-    public string? DayLabel { get => dayLabel; set { dayLabel = value; Rebuild(false); } }
+    public string? DayLabel { get => dayLabel; set { dayLabel = value; UpdateLabels(false); } }
 
     /// <summary>The month part's label; needed unless <see cref="Precision"/> is "year".</summary>
-    public string? MonthLabel { get => monthLabel; set { monthLabel = value; Rebuild(false); } }
+    public string? MonthLabel { get => monthLabel; set { monthLabel = value; UpdateLabels(false); } }
 
     /// <summary>The year part's label.</summary>
-    public string? YearLabel { get => yearLabel; set { yearLabel = value; Rebuild(false); } }
+    public string? YearLabel { get => yearLabel; set { yearLabel = value; UpdateLabels(false); } }
 
     /// <summary>The order the reader writes a date in: "ymd", "dmy" or "mdy". The app's, never assumed.</summary>
-    public string Order { get => order; set { order = value; Rebuild(false); } }
+    public string Order { get => order; set { order = value; Rebuild(); } }
 
     /// <summary>"day" (all three parts), "month" or "year".</summary>
-    public string Precision { get => precision; set { precision = value; parts = FormParts.SplitDateValue(Value, value); Rebuild(false); } }
+    public string Precision { get => precision; set { precision = value; parts = FormParts.SplitDateValue(Value, value); Rebuild(); } }
 
     /// <summary>Help text, such as an example date, spoken after each part's label.</summary>
-    public string? Description { get => descriptionText; set { descriptionText = value; Rebuild(false); } }
+    public string? Description { get => descriptionText; set { descriptionText = value; UpdateLabels(false); } }
 
     /// <inheritdoc cref="ValueProperty"/>
     public string Value { get => (string)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
@@ -73,7 +74,7 @@ public class DateField : VerticalStackLayout
 
     /// <summary>Words a part needs but was not given, for a development warning.</summary>
     public IReadOnlyList<string> Warnings() =>
-        [.. FormParts.DatePartsShown(Precision).Where(p => string.IsNullOrEmpty(PartLabel(p))).Select(p => $"DateField: the {p} part needs a label")];
+        [.. FormParts.DatePartsShown(Precision).Where(p => string.IsNullOrWhiteSpace(PartLabel(p))).Select(p => $"DateField: the {p} part needs a label")];
 
     private string? PartLabel(string part) => part switch { "day" => DayLabel, "month" => MonthLabel, _ => YearLabel };
 
@@ -85,13 +86,25 @@ public class DateField : VerticalStackLayout
         foreach (var (part, entry) in entries) entry.Text = parts[part];
     }
 
-    private void Rebuild(bool announce)
+    private void UpdateLabels(bool announce)
     {
         label.Text = Label;
         description.Text = Description;
         description.IsVisible = !string.IsNullOrEmpty(Description);
         error.Text = Error;
         error.IsVisible = !string.IsNullOrEmpty(Error);
+        foreach (var (part, entry) in entries)
+        {
+            partLabels[part].Text = PartLabel(part);
+            SemanticProperties.SetDescription(entry, LilySemantics.Spoken(Label, PartLabel(part), Description, Error));
+        }
+        if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
+    }
+
+    private void Rebuild()
+    {
+        foreach (var entry in entries.Values) entry.TextChanged -= PartChanged;
+        partLabels.Clear();
         row.Children.Clear();
         entries.Clear();
         foreach (var part in FormParts.DateSequence(Order, Precision))
@@ -104,20 +117,23 @@ public class DateField : VerticalStackLayout
                 WidthRequest = part == "year" ? 80 : 56,
                 StyleClass = ["date-field-part", $"date-field-{part}"],
             };
-            SemanticProperties.SetDescription(entry, LilySemantics.Spoken(Label, PartLabel(part), Description, Error));
-            entry.TextChanged += (_, e) =>
-            {
-                parts = part switch
-                {
-                    "year" => parts with { Year = e.NewTextValue ?? "" },
-                    "month" => parts with { Month = e.NewTextValue ?? "" },
-                    _ => parts with { Day = e.NewTextValue ?? "" },
-                };
-                Value = FormParts.JoinDateParts(parts, Precision);
-            };
+            entry.TextChanged += PartChanged;
             entries[part] = entry;
-            row.Children.Add(new VerticalStackLayout { Children = { Lily.Hidden(Lily.Text("date-field-part-label", PartLabel(part))), entry } });
+            partLabels[part] = Lily.Hidden(Lily.Text("date-field-part-label"));
+            row.Children.Add(new VerticalStackLayout { Children = { partLabels[part], entry } });
         }
-        if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
+        UpdateLabels(announce: false);
+    }
+
+    private void PartChanged(object? sender, TextChangedEventArgs e)
+    {
+        var part = entries.First(pair => pair.Value == sender).Key;
+        parts = part switch
+        {
+            "year" => parts with { Year = e.NewTextValue ?? "" },
+            "month" => parts with { Month = e.NewTextValue ?? "" },
+            _ => parts with { Day = e.NewTextValue ?? "" },
+        };
+        Value = FormParts.JoinDateParts(parts, Precision);
     }
 }
