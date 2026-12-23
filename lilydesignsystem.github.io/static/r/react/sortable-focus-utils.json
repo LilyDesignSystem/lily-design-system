@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-focus-utils",
+  "type": "registry:lib",
+  "title": "sortable-focus.ts",
+  "description": "Shared helper module sortable-focus.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/sortable-focus.ts",
+      "content": "// Reordering a keyed row can drop focus to the document body. Restore it\n// only while the pressed button is still present and no other control took focus.\nconst pending = new WeakMap<Document, object>();\n\nfunction focused(button: HTMLElement) {\n    return (\n        (button.getRootNode() as Document | ShadowRoot).activeElement ??\n        button.ownerDocument.activeElement\n    );\n}\n\n/** Also called after Blazor renders. An optional move button may have disappeared. */\nexport function restoreMoveFocus(button: HTMLElement | null, previous?: Element | null): boolean {\n    if (!button?.isConnected || button.closest(\":disabled, [hidden], [inert]\")) return false;\n    const active = focused(button);\n    if (active === button) return true;\n    if (active && active !== button.ownerDocument.body && active !== previous) return false;\n    button.focus();\n    return focused(button) === button;\n}\n\n/** Report before queueing so the framework gets the first render turn.\n * A second check covers a deferred render, never a later Tab or another move. */\nexport function reportMove(button: HTMLElement, report?: () => void): void {\n    const root = button.getRootNode();\n    const doc = button.ownerDocument;\n    const previous = focused(button);\n    const request = {};\n    pending.set(doc, request);\n    report?.();\n    const current = () => pending.get(doc) === request && button.getRootNode() === root;\n    queueMicrotask(() => {\n        if (!current() || !restoreMoveFocus(button, previous)) return;\n        setTimeout(() => {\n            if (current()) restoreMoveFocus(button);\n        }, 0);\n    });\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/sortable-focus.ts"
+    }
+  ]
+}

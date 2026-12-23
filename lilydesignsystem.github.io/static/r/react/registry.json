@@ -11009,6 +11009,20 @@
       ]
     },
     {
+      "name": "sortable-focus-utils",
+      "type": "registry:lib",
+      "title": "sortable-focus.ts",
+      "description": "Shared helper module sortable-focus.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/sortable-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/sortable-focus.ts"
+        }
+      ]
+    },
+    {
       "name": "sortable-list",
       "type": "registry:component",
       "title": "SortableList",
@@ -11034,6 +11048,9 @@
       "title": "SortableListItem",
       "description": "One item in a sortable list, with move up and move down buttons.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/sortable-focus-utils"
+      ],
       "categories": [
         "lists"
       ],

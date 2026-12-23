@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { attach, autoInit, updateEnds } from "./sortable-list";
+import { attach, autoInit, updateEnds } from "./sortable-list.js";
 
 const item = (name: string) =>
     `<li class="sortable-list-item">${name} <button type="button" class="sortable-list-item-up">Move ${name} up</button><button type="button" class="sortable-list-item-down">Move ${name} down</button></li>`;
@@ -18,6 +18,43 @@ afterEach(() => {
 });
 
 describe("attach", () => {
+    test("cancelled and disabled controls cannot move, including a click on nested content", () => {
+        document.body.innerHTML = markup();
+        const list = document.querySelector("ol")!;
+        const moved = vi.fn();
+        attach(list, { onMove: moved });
+        const down = button("Move A down");
+        const icon = down.appendChild(document.createElement("span"));
+        icon.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        icon.click();
+        down.disabled = true;
+        icon.click();
+        expect(moved).not.toHaveBeenCalled();
+        expect(order()).toEqual(["A", "B", "C"]);
+        down.disabled = false;
+        icon.click();
+        expect(moved).toHaveBeenCalledExactlyOnceWith({ from: 0, to: 1 });
+    });
+
+    test("move events belong to the list's own window and still work in detached documents", () => {
+        const frame = document.body.appendChild(document.createElement("iframe"));
+        const owner = frame.contentDocument!;
+        owner.body.innerHTML = markup();
+        const list = owner.querySelector("ol")!;
+        attach(list);
+        const events: Event[] = [];
+        list.addEventListener("move", (event) => events.push(event));
+        list.querySelector<HTMLButtonElement>(".sortable-list-item-down")!.click();
+        expect(events[0]).toBeInstanceOf(owner.defaultView!.CustomEvent);
+        const detached = document.implementation.createHTMLDocument();
+        detached.body.innerHTML = markup();
+        const other = detached.querySelector("ol")!;
+        attach(other);
+        other.addEventListener("move", (event) => events.push(event));
+        other.querySelector<HTMLButtonElement>(".sortable-list-item-down")!.click();
+        expect(events).toHaveLength(2);
+    });
+
     test("marks the ends aria-disabled", () => {
         document.body.innerHTML = markup();
         attach(document.querySelector("ol")!);

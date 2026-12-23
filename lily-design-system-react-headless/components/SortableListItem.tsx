@@ -5,6 +5,8 @@
 
 import React from "react";
 
+import { reportMove } from "./sortable-focus";
+
 export interface SortableListItemProps {
     className?: string;
     /** The move-up button's name, naming the item. */
@@ -32,17 +34,6 @@ export interface SortableListItemProps {
     [key: string]: unknown;
 }
 
-// Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this item's <li>,
-// and Chromium then drops focus to <body>. The microtask runs straight after the framework's own update, so a repeated
-// key press never lands on <body>; the timer covers a render that is scheduled later.
-function keepFocus(button: HTMLElement): void {
-    const restore = () => {
-        if (button.isConnected && document.activeElement !== button) button.focus();
-    };
-    queueMicrotask(restore);
-    setTimeout(restore, 0);
-}
-
 export default function SortableListItem({
     className = "",
     moveUpLabel,
@@ -59,9 +50,8 @@ export default function SortableListItem({
     ...restProps
 }: SortableListItemProps) {
     function move(event: React.MouseEvent<HTMLElement>, end: boolean, report?: () => void): void {
-        if (end) return;
-        report?.();
-        keepFocus(event.currentTarget);
+        if (end || event.defaultPrevented) return;
+        reportMove(event.currentTarget as HTMLElement, report);
     }
     return (
         <li

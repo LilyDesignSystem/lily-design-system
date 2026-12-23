@@ -9,7 +9,14 @@ public class SortableListItemTests : TestContext
 {
     private readonly List<string> _log = new();
 
-    public SortableListItemTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+    private readonly BunitJSModuleInterop _module;
+
+    public SortableListItemTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        _module = JSInterop.SetupModule(SortableListItem.ModulePath);
+        _module.SetupVoid("restoreMoveFocus", _ => true).SetVoidResult();
+    }
 
     private IRenderedComponent<SortableListItem> Item(bool first = false, bool last = false, bool toEnds = false) =>
         RenderComponent<SortableListItem>(p => p
@@ -51,7 +58,7 @@ public class SortableListItemTests : TestContext
         cut.Find(".sortable-list-item-first").Click();
         cut.Find(".sortable-list-item-last").Click();
         Assert.Equal(new[] { "first", "last" }, _log);
-        Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "Blazor._internal.domWrapper.focus"));
+        Assert.Equal(2, _module.Invocations.Count(i => i.Identifier == "restoreMoveFocus"));
     }
 
     [Fact]
@@ -73,7 +80,20 @@ public class SortableListItemTests : TestContext
         cut.Find(".sortable-list-item-up").Click();
         cut.Find(".sortable-list-item-down").Click();
         Assert.Equal(new[] { "up", "down" }, _log);
-        Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "Blazor._internal.domWrapper.focus"));
+        Assert.Equal(2, _module.Invocations.Count(i => i.Identifier == "restoreMoveFocus"));
+    }
+
+    [Fact]
+    public void Each_move_checks_its_own_button_after_render()
+    {
+        var cut = Item(toEnds: true);
+        foreach (var direction in new[] { "last", "first", "down", "up" })
+        {
+            var button = cut.Find($".sortable-list-item-{direction}");
+            button.Click();
+            var check = _module.Invocations.Last(i => i.Identifier == "restoreMoveFocus");
+            check.Arguments[0].ShouldBeElementReferenceTo(button);
+        }
     }
 
     [Fact]

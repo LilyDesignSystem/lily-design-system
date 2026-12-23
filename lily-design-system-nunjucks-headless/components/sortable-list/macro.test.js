@@ -34,6 +34,23 @@ describe("sortableList", () => {
 });
 
 describe("sortable-list.js", () => {
+    it("respects a cancelled click and leaves focus on the move button", () => {
+        document.body.innerHTML = render("sortable-list", {
+            label: "Priorities",
+            html: items,
+        }).html;
+        const [wired] = autoInit();
+        const button = document.querySelector('[aria-label="Move Milk down"]');
+        button.focus();
+        button.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        button.click();
+        expect(document.querySelector("li").contains(button)).toBe(true);
+        expect(document.activeElement).toBe(button);
+        button.click();
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        wired.dispose();
+    });
+
     it("moves an item with its button (Enter or Space on a native button), keeping the ends right", () => {
         document.body.innerHTML = render("sortable-list", {
             label: "Priorities",

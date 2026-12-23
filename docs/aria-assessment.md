@@ -27,7 +27,7 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Custom-key cells: the browser's, or another part's        | 398        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 2          |
-| ARIA contracts asserted in all eight libraries            | 184 of 577 |
+| ARIA contracts asserted in all eight libraries            | 185 of 577 |
 | End-to-end evidence in Chromium, Firefox and WebKit       | 68 of 674  |
 | No keyboard or ARIA contract at all                       | 82 of 674  |
 <!-- END generated: bin/generate-core -->

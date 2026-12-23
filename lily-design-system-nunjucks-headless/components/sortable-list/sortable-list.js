@@ -41,8 +41,9 @@ export function attach(
 )                                       {
     updateEnds(list);
     const onClick = (event       ) => {
+        if (event.defaultPrevented) return;
         const button = (event.target           ).closest("button");
-        if (!button || button.getAttribute("aria-disabled") === "true") return;
+        if (!button || button.matches(':disabled, [aria-disabled="true"]')) return;
         const kind = KINDS.find((name) => button.classList.contains(`sortable-list-item-${name}`));
         if (!kind) return;
         const all = items(list);
@@ -62,7 +63,8 @@ export function attach(
         updateEnds(list);
         const move = { from, to };
         options.onMove?.(move);
-        list.dispatchEvent(new CustomEvent("move", { bubbles: true, detail: move }));
+        const MoveEvent = list.ownerDocument.defaultView?.CustomEvent ?? CustomEvent;
+        list.dispatchEvent(new MoveEvent("move", { bubbles: true, detail: move }));
     };
     list.addEventListener("click", onClick);
     const destroy = () => list.removeEventListener("click", onClick);

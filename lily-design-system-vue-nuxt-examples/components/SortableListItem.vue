@@ -4,6 +4,8 @@
 // one item in a sortable list, with move up and move down buttons. Each button emits moveUp or moveDown (and, when their labels are given, moveFirst or moveLast); the consumer reorders its list. At an end the button that cannot
 // move is aria-disabled, so it keeps focus, and does nothing. See components/sortable-list-item/AGENTS.md.
 
+import { reportMove } from "./sortable-focus";
+
 const props = withDefaults(
     defineProps<{
         /** The move-up button's name, naming the item. */
@@ -28,28 +30,18 @@ const emit = defineEmits<{
     (event: "moveLast"): void;
 }>();
 
-// Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this item's <li>,
-// and Chromium then drops focus to <body>. The microtask runs straight after the framework's own update, so a repeated
-// key press never lands on <body>; the timer covers a render that is scheduled later.
-function keepFocus(button: HTMLElement): void {
-    const restore = () => {
-        if (button.isConnected && document.activeElement !== button) button.focus();
-    };
-    queueMicrotask(restore);
-    setTimeout(restore, 0);
-}
-
 function move(
     event: MouseEvent,
     end: boolean,
     name: "moveUp" | "moveDown" | "moveFirst" | "moveLast",
 ): void {
-    if (end) return;
-    if (name === "moveUp") emit("moveUp");
-    else if (name === "moveDown") emit("moveDown");
-    else if (name === "moveFirst") emit("moveFirst");
-    else emit("moveLast");
-    keepFocus(event.currentTarget as HTMLElement);
+    if (end || event.defaultPrevented) return;
+    reportMove(event.currentTarget as HTMLElement, () => {
+        if (name === "moveUp") emit("moveUp");
+        else if (name === "moveDown") emit("moveDown");
+        else if (name === "moveFirst") emit("moveFirst");
+        else emit("moveLast");
+    });
 }
 </script>
 

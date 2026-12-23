@@ -342,6 +342,18 @@ EXTRA_TARGETS = {
         "lily-design-system-nunjucks-headless/components/clipboard-button.js",
         "lily-design-system-html-headless/components/clipboard-copy-button.html",
     ],
+    "sortable-focus.ts": [
+        "lily-design-system-svelte-headless/components/sortable-focus.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/sortable-focus.ts",
+        "lily-design-system-react-headless/components/sortable-focus.ts",
+        "lily-design-system-react-next-examples/components/sortable-focus.ts",
+        "lily-design-system-vue-headless/components/sortable-focus.ts",
+        "lily-design-system-vue-nuxt-examples/components/sortable-focus.ts",
+        "lily-design-system-solid-headless/components/sortable-focus.ts",
+        "lily-design-system-angular-headless/components/sortable-focus.ts",
+        "lily-design-system-angular-examples/src/app/components/sortable-focus.ts",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableListItem.razor.js",
+    ],
     "select-text.ts": [
         "lily-design-system-svelte-headless/components/select-text.ts",
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/select-text.ts",

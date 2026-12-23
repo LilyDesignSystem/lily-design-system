@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
+import { reportMove } from "./sortable-focus";
 
 /**
  * SortableListItem — one item in a sortable list, with move up and move down buttons.
@@ -67,19 +68,12 @@ export class SortableListItem {
         end: boolean,
         direction: "up" | "down" | "first" | "last",
     ): void {
-        if (end) return;
-        if (direction === "up") this.moveUp.emit();
-        else if (direction === "down") this.moveDown.emit();
-        else if (direction === "first") this.moveFirst.emit();
-        else this.moveLast.emit();
-        // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this
-        // item's <li>, and Chromium then drops focus to <body>. The microtask runs straight after a synchronous
-        // update, so a repeated key press never lands on <body>; the timer covers a render that is scheduled later.
-        const button = event.currentTarget as HTMLElement;
-        const restore = () => {
-            if (button.isConnected && document.activeElement !== button) button.focus();
-        };
-        queueMicrotask(restore);
-        setTimeout(restore, 0);
+        if (end || event.defaultPrevented) return;
+        reportMove(event.currentTarget as HTMLElement, () => {
+            if (direction === "up") this.moveUp.emit();
+            else if (direction === "down") this.moveDown.emit();
+            else if (direction === "first") this.moveFirst.emit();
+            else this.moveLast.emit();
+        });
     }
 }

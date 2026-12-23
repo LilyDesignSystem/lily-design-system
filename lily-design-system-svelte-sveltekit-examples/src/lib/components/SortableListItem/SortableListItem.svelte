@@ -5,7 +5,8 @@
     // is aria-disabled, so it keeps focus, and does nothing. See components/sortable-list-item/AGENTS.md.
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { tick, type Snippet } from "svelte";
+    import type { Snippet } from "svelte";
+    import { reportMove } from "../sortable-focus";
 
     let {
         class: className = "",
@@ -59,18 +60,9 @@
         | "children"
     > = $props();
 
-    // Moving a keyed row can drop focus to the document body. Wait for the
-    // Svelte update and restore it once, without overriding a later Tab or click.
-    async function move(event: MouseEvent, end: boolean, report: (() => void) | undefined) {
+    function move(event: MouseEvent, end: boolean, report: (() => void) | undefined) {
         if (end || event.defaultPrevented) return;
-        const button = event.currentTarget as HTMLButtonElement;
-        const root = button.getRootNode() as Document | ShadowRoot;
-        report?.();
-        const previous = root.activeElement ?? button.ownerDocument.activeElement;
-        await tick();
-        if (!button.isConnected || root.activeElement === button) return;
-        const current = root.activeElement ?? button.ownerDocument.activeElement;
-        if (current === previous || current === button.ownerDocument.body) button.focus();
+        reportMove(event.currentTarget as HTMLElement, report);
     }
 </script>
 

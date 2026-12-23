@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, test, vi } from "vitest";
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
@@ -22,6 +23,64 @@ class EndsHost {
 }
 
 describe("SortableListItem", () => {
+    function row(onMoveDown: () => void) {
+        const fixture = TestBed.createComponent(SortableListItem);
+        fixture.componentRef.setInput("moveUpLabel", "Up");
+        fixture.componentRef.setInput("moveDownLabel", "Down");
+        fixture.componentInstance.moveDown.subscribe(onMoveDown);
+        fixture.detectChanges();
+        const [up, down] = fixture.nativeElement.querySelectorAll(
+            "button",
+        ) as NodeListOf<HTMLButtonElement>;
+
+        return { up, down };
+    }
+
+    test("Enter and Space report one move each and keep the button ready for another", async () => {
+        const user = userEvent.setup();
+        const move = vi.fn();
+        const { down } = row(move);
+        down.focus();
+        await user.keyboard("{Enter}");
+        expect(move).toHaveBeenCalledOnce();
+        await user.keyboard(" ");
+        expect(move).toHaveBeenCalledTimes(2);
+        expect(document.activeElement).toBe(down);
+        expect(down.getAttribute("aria-label")).toBe("Down");
+    });
+
+    test("respects focus moved by a consumer during the move callback", async () => {
+        const { up, down } = row(() => up.focus());
+        down.focus();
+        down.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(document.activeElement).toBe(up);
+    });
+
+    test("a later focus change wins over a delayed render", async () => {
+        const { up, down } = row(vi.fn());
+        down.focus();
+        down.click();
+        await Promise.resolve();
+        up.focus();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(document.activeElement).toBe(up);
+    });
+
+    test("a prevented click does not report a move or change focus", async () => {
+        const move = vi.fn();
+        const { up, down } = row(move);
+        up.focus();
+        down.addEventListener("click", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        down.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(move).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(up);
+    });
+
     test("is the native li with two named move buttons; its moves are tested in SortableList's spec", () => {
         const fixture = TestBed.createComponent(Host);
         fixture.detectChanges();

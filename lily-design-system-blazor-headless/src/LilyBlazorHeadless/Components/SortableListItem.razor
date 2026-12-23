@@ -1,4 +1,7 @@
 @namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@implements IDisposable
 
 @*
     SortableListItem component
@@ -6,7 +9,7 @@
 
     Each button raises OnMoveUp or OnMoveDown (and, when MoveFirstLabel and MoveLastLabel are given, two more buttons
     raise OnMoveFirst and OnMoveLast); the consumer reorders its list (with @key, so this item's element is
-    kept). The pressed button gets focus back after the re-render. At an end (First, Last) the button is
+    kept). A re-render that drops focus returns it to the pressed button. At an end (First, Last) the button is
     aria-disabled="true", keeps focus and does nothing. Unmatched attributes spread onto the <li>.
 *@
 
@@ -38,6 +41,8 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/SortableListItem.razor.js";
+    private long _request;
     private ElementReference _first;
     private ElementReference _up;
     private ElementReference _down;
@@ -52,6 +57,7 @@
     private async Task MoveAsync(bool end, Func<ElementReference> button, EventCallback report)
     {
         if (end) return;
+        _request++;
         _refocus = button();
         await report.InvokeAsync();
     }
@@ -60,6 +66,20 @@
     {
         if (_refocus is not { } button) return;
         _refocus = null;
-        await button.FocusAsync();
+        // Only the browser can tell whether focus fell to the body or the user
+        // has already moved on. A newer move or disposal invalidates a slow import.
+        var current = _request;
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            if (current == _request) await module.InvokeVoidAsync("restoreMoveFocus", button);
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    public void Dispose()
+    {
+        _request++;
+        _refocus = null;
     }
 }

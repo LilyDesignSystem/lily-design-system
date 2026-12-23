@@ -28,6 +28,24 @@ function make() {
 }
 
 describe("SortableList", () => {
+    test("cancelled moves preserve order and reconnecting wires the same button once", async () => {
+        const { host, button, order } = make();
+        const down = button("Move Milk down");
+        const move = vi.fn();
+        host.addEventListener("move", move);
+        down.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        down.click();
+        expect(order()).toEqual(["Milk", "Eggs", "Bread"]);
+        expect(move).not.toHaveBeenCalled();
+        host.remove();
+        document.body.appendChild(host);
+        down.focus();
+        down.click();
+        expect(order()).toEqual(["Eggs", "Milk", "Bread"]);
+        expect(move).toHaveBeenCalledOnce();
+        expect(document.activeElement).toBe(down);
+    });
+
     test("renders a named ordered list of items with two named buttons, the ends aria-disabled", async () => {
         const { ol, button } = make();
         expect(ol.className).toBe("sortable-list extra");
