@@ -31,7 +31,10 @@ From the Storybook story, `components/slider.stories.ts`.
 
 ## Keyboard
 
-ArrowRight/ArrowUp increase by one step; ArrowLeft/ArrowDown decrease by one step; Home jumps to min; End jumps to max. Fires a bubbling, composed "lily-change" CustomEvent<{ value: number }> whenever the value changes by keyboard interaction.
+ArrowRight and ArrowUp increase the value by one step. ArrowLeft and ArrowDown decrease it by one step.
+Horizontal arrows reverse in right-to-left text. PageUp and PageDown move ten steps. Home and End jump to the limits.
+A keyboard change fires a bubbling, composed `lily-change` event with the new number in `detail.value`.
+A key that leaves the value at its limit fires no change event.
 
 ## References
 

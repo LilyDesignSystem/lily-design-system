@@ -8,6 +8,7 @@ function press(
     step: number,
     options: KeyboardEventInit = {},
     rtl = false,
+    mode: "dial" | "slider" = "dial",
 ) {
     const dial = document.createElement("div");
     if (rtl) dial.style.direction = "rtl";
@@ -20,7 +21,10 @@ function press(
     document.body.append(dial);
     try {
         dial.dispatchEvent(event);
-        return { next: dialKey(event, dial, value, 0, 10, step), consumed: event.defaultPrevented };
+        return {
+            next: dialKey(event, dial, value, 0, 10, step, mode),
+            consumed: event.defaultPrevented,
+        };
     } finally {
         dial.remove();
     }
@@ -77,4 +81,15 @@ test("retired, disabled and composing controls let the browser keep its keys", (
         group.removeAttribute(attribute);
     }
     expect(press("ArrowUp", 4, 1, { keyCode: 229 })).toEqual({ next: undefined, consumed: false });
+});
+
+test("a slider takes ten steps per page and one per arrow even with Shift", () => {
+    const slide = (key: string, shiftKey = false) =>
+        press(key, 1.1, 0.1, { shiftKey }, true, "slider");
+    expect(slide("PageUp")).toEqual({ next: 2.1, consumed: true });
+    expect(slide("PageDown", true)).toEqual({ next: 0.1, consumed: true });
+    expect(slide("ArrowLeft", true)).toEqual({ next: 1.2, consumed: true });
+    expect(slide("ArrowDown")).toEqual({ next: 1, consumed: true });
+    expect(slide("Tab")).toEqual({ next: undefined, consumed: false });
+    expect(press("PageDown", 2, 1)).toEqual({ next: undefined, consumed: false });
 });

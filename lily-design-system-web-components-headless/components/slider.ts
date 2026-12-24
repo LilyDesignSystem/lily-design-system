@@ -24,7 +24,8 @@
 //   disabled — presence-based boolean.
 //
 // Keyboard: ArrowRight/ArrowUp increase by one step; ArrowLeft/ArrowDown
-// decrease by one step; Home jumps to min; End jumps to max. Fires a
+// decrease by one step. PageUp and PageDown move ten steps.
+// Home jumps to min and End jumps to max. Fires a
 // bubbling, composed "lily-change" CustomEvent<{ value: number }>
 // whenever the value changes by keyboard interaction.
 //
@@ -33,100 +34,83 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { dialKey } from "../lib/dial-keys.js";
+import { rangeLimits, rangeValue } from "../lib/range-value.js";
 
 export class Slider extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["value", "min", "max", "step", "label", "disabled"];
+        return ["value", "min", "max", "label", "disabled", "aria-disabled", "tabindex", "class"];
     }
 
-    #built = false;
+    #connected = false;
+    #syncing = false;
+    #ariaDisabled: string | null = null;
+    #tabIndex: string | null = null;
 
     connectedCallback(): void {
-        if (!this.#built) {
-            this.#built = true;
-            applySelfClassName(this, "slider");
-            this.setAttribute("role", "slider");
-            this.addEventListener("keydown", this.#onKeydown);
-        }
+        this.#connected = true;
+        this.setAttribute("role", "slider");
+        this.addEventListener("keydown", this.#onKeydown);
         this.#sync();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    disconnectedCallback(): void {
+        this.#connected = false;
+        this.removeEventListener("keydown", this.#onKeydown);
     }
 
-    get #min(): number {
-        const raw = this.getAttribute("min");
-        return raw !== null ? Number(raw) : 0;
+    attributeChangedCallback(name: string, previous: string | null, value: string | null): void {
+        if (this.#syncing) return;
+        // Keep the caller's attributes separate from those set while disabled.
+        if (name === "aria-disabled") this.#ariaDisabled = value;
+        if (name === "tabindex") this.#tabIndex = value;
+        if (name === "label" && !value && this.getAttribute("aria-label") === previous)
+            this.removeAttribute("aria-label");
+        if (this.#connected) this.#sync();
     }
 
-    get #max(): number {
-        const raw = this.getAttribute("max");
-        return raw !== null ? Number(raw) : 100;
-    }
-
-    get #step(): number {
-        const raw = this.getAttribute("step");
-        return raw !== null ? Number(raw) : 1;
+    get #limits() {
+        return rangeLimits(
+            Number(this.getAttribute("min")?.trim() || NaN),
+            Number(this.getAttribute("max")?.trim() || NaN),
+        );
     }
 
     get value(): number {
-        const raw = this.getAttribute("value");
-        return raw !== null ? Number(raw) : 50;
+        const { min, max } = this.#limits;
+        const raw = this.getAttribute("value") ?? "50";
+        return rangeValue(Number(raw.trim() || NaN), min, max);
     }
 
     set value(v: number) {
-        const clamped = Math.min(this.#max, Math.max(this.#min, v));
-        this.setAttribute("value", String(clamped));
+        const { min, max } = this.#limits;
+        this.setAttribute("value", String(rangeValue(v, min, max)));
     }
 
     #sync(): void {
-        if (!this.#built) return;
-        const label = this.getAttribute("label");
-        if (label) this.setAttribute("aria-label", label);
-        this.setAttribute("aria-valuemin", String(this.#min));
-        this.setAttribute("aria-valuemax", String(this.#max));
-        this.setAttribute("aria-valuenow", String(this.value));
-        if (this.hasAttribute("disabled")) {
-            this.tabIndex = -1;
-            this.setAttribute("aria-disabled", "true");
-        } else {
-            this.tabIndex = 0;
-            this.removeAttribute("aria-disabled");
+        this.#syncing = true;
+        try {
+            if (!this.classList.contains("slider")) applySelfClassName(this, "slider");
+            const label = this.getAttribute("label");
+            if (label) this.setAttribute("aria-label", label);
+            const { min, max } = this.#limits;
+            this.setAttribute("aria-valuemin", String(min));
+            this.setAttribute("aria-valuemax", String(max));
+            this.setAttribute("aria-valuenow", String(this.value));
+            const disabled = this.hasAttribute("disabled") ? "true" : this.#ariaDisabled;
+            if (disabled === null) this.removeAttribute("aria-disabled");
+            else this.setAttribute("aria-disabled", disabled);
+            this.setAttribute("tabindex", disabled === "true" ? "-1" : (this.#tabIndex ?? "0"));
+        } finally {
+            this.#syncing = false;
         }
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (this.hasAttribute("disabled")) return;
-        let next: number;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(this).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                next = this.value + this.#step;
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                next = this.value - this.#step;
-                break;
-            case "Home":
-                next = this.#min;
-                break;
-            case "End":
-                next = this.#max;
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
+        const { min, max } = this.#limits;
+        const step = Number(this.getAttribute("step"));
+        const next = dialKey(event, this, this.value, min, max, step, "slider");
+        if (next === undefined) return;
         this.value = next;
         this.dispatchEvent(
             new CustomEvent("lily-change", {

@@ -1,5 +1,5 @@
 // Generated from shared/dial-keys.ts by bin/sync-shared-modules; edit the shared module, never this copy.
-// The interactive dial adapters share the same keyboard and value rules.
+// Dials and custom sliders share arrow, direction and decimal stepping rules.
 export function dialValue(value        , min        , max        )         {
     return Math.min(max, Math.max(min, Number.isFinite(value) ? value : 0));
 }
@@ -19,6 +19,7 @@ export function dialKey(
     min        ,
     max        ,
     step        ,
+    mode                    = "dial",
 )                     {
     if (
         event.defaultPrevented ||
@@ -35,7 +36,9 @@ export function dialKey(
     else if (key === "End") next = max;
     else {
         let direction        ;
-        if (key === "ArrowUp" || key === "ArrowRight") direction = 1;
+        const page = mode === "slider" && (key === "PageUp" || key === "PageDown");
+        if (page) direction = key === "PageUp" ? 1 : -1;
+        else if (key === "ArrowUp" || key === "ArrowRight") direction = 1;
         else if (key === "ArrowDown" || key === "ArrowLeft") direction = -1;
         else return;
         if (
@@ -45,7 +48,8 @@ export function dialKey(
             direction *= -1;
         }
         const increment = Number.isFinite(step) && step > 0 ? step : 1;
-        const raw = value + direction * increment * (event.shiftKey ? 10 : 1);
+        const large = page || (mode === "dial" && event.shiftKey);
+        const raw = value + direction * increment * (large ? 10 : 1);
         const precision = Math.max(places(value), places(increment));
         next = precision <= 100 ? Number(raw.toFixed(precision)) : raw;
     }
