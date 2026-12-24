@@ -3,12 +3,14 @@ import {
     Component,
     ElementRef,
     afterRenderEffect,
+    effect,
     input,
     model,
     signal,
+    untracked,
     viewChild,
 } from "@angular/core";
-import { readCurrencyText, watchAmountRange } from "./amount-text";
+import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
 
@@ -123,6 +125,18 @@ export class CurrencyInput {
 
     constructor() {
         restoreOnFormReset(this.value);
+        // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again. Text
+        // that changes together with the locale is the consumer's, already written for it (P98-T16).
+        let last: { text: string; locale: string | undefined } | undefined;
+        effect(() => {
+            const text = this.value();
+            const locale = this.locale();
+            if (last && locale !== last.locale && text === last.text) {
+                const { value } = readCurrencyText(text, last.locale, untracked(this.currencyCode));
+                if (value !== undefined) this.value.set(formatAmountText(value, locale));
+            }
+            last = { text: untracked(this.value), locale };
+        });
         // After the DOM has the text, and again when it or a limit changes.
         afterRenderEffect((onCleanup) => {
             this.value();

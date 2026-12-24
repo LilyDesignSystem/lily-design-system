@@ -898,13 +898,11 @@ import { isRtl, logicalKey } from "./direction";
 // unmounted on close, which would invalidate `dialogEl` and every ref
 // this component keeps across opens, and it changes the documented
 // markup contract (`:hidden="open ? undefined : true"`, element always
-// present) to "absent when closed". It also brings no real modal
-// guarantee: it sets the `open` attribute declaratively rather than
-// calling `.showModal()`, so it would not actually trap focus or
-// render to the top layer — the two things this component's own
-// hand-rolled focus trap exists to provide (`aria-modal="true"` is a
-// promise the browser does not keep on its own — see the focus-trap
-// code below). The calendar grid is bespoke civil-date business logic
+// present) to "absent when closed". This element is a
+// `<div role="dialog">` drawn beside its field, so its own focus trap
+// keeps what `aria-modal="true"` promises (see the code below); `Dialog`
+// keeps it with `showModal()`, which centres the dialog in the top
+// layer. The calendar grid is bespoke civil-date business logic
 // with no generic headless equivalent to compose.
 
 const props = withDefaults(defineProps<Props>(), {

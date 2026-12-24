@@ -203,3 +203,32 @@ describe("CurrencyInput limits", () => {
         expect(host.querySelectorAll("input")).toHaveLength(1);
     });
 });
+
+describe("CurrencyInput follows a new locale (P98-T16)", () => {
+    test("a readable amount is written for it, so the next key adds to the same amount; unreadable text stays", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="EUR" locale="fr-FR" value="3.5"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        const el = host.querySelector("input") as HTMLInputElement;
+        const type = (text: string) => {
+            el.value = text;
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        expect(el.value).toBe("3,5");
+        host.setAttribute("locale", "en-GB");
+        expect(el.value).toBe("3.5");
+        // Not touched yet, so the value attribute still decides what it shows.
+        host.setAttribute("value", "4.5");
+        expect(el.value).toBe("4.5");
+
+        type("12.50");
+        host.setAttribute("locale", "fr-FR");
+        expect(el.value).toBe("12,5");
+        type(el.value + "1");
+        expect(host.value).toBe(12.51);
+        type("abc");
+        host.setAttribute("locale", "en-GB");
+        expect(el.value).toBe("abc");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+});

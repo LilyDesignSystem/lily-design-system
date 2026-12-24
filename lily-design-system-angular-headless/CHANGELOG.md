@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `CurrencyInput`: a new `locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).
+
 ## 0.20.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).

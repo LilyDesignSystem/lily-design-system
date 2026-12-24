@@ -261,4 +261,18 @@ public class CurrencyInputTests : TestContext
         cut.SetParametersAndRender(p => p.Add(x => x.Value, 10));
         Assert.Equal("105", cut.Find("input").GetAttribute("value"));
     }
+
+    // tasks.md P98-T16: without this, "12,50" typed in French is read as 1250 at the next edit in English.
+    [Fact]
+    public void A_new_locale_writes_a_readable_amount_for_it_and_leaves_other_text()
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Locale, "fr-FR"));
+        cut.Find("input").Change("12,50");
+        cut.SetParametersAndRender(p => p.Add(x => x.Locale, "en-GB"));
+        Assert.Equal("12.5", cut.Find("input").GetAttribute("value"));
+        cut.Find("input").Change("abc");
+        cut.SetParametersAndRender(p => p.Add(x => x.Locale, "fr-FR"));
+        Assert.Equal("abc", cut.Find("input").GetAttribute("value"));
+        Assert.Equal("not-a-number", cut.Find("input").GetAttribute("data-amount-invalid"));
+    }
 }

@@ -124,7 +124,7 @@ public static partial class FormParts
         var n = double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
         if (n < min) return "below-minimum";
         if (n > max) return "above-maximum";
-        return null;
+        return double.IsFinite(n) ? null : "not-a-number";
     }
 
     /// <summary>Whether a repeatable fieldset may add another item: below its maximum, or always when it has none.</summary>

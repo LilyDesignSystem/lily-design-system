@@ -208,3 +208,25 @@ describe("CurrencyInput limits", () => {
         expect(el.validationMessage).toBe("");
     });
 });
+
+describe("CurrencyInput follows a new locale (P98-T16)", () => {
+    test("a readable amount is written for it, so the next key adds to the same amount; unreadable text stays", async () => {
+        const props = {
+            label: "Amount",
+            currencyCode: "EUR",
+            locale: "fr-FR",
+            modelValue: undefined,
+        };
+        const { rerender, emitted } = render(Subject, { props });
+        const el = screen.getByLabelText("Amount") as HTMLInputElement;
+        await fireEvent.update(el, "12,50");
+        await rerender({ locale: "en-GB" });
+        expect(el.value).toBe("12.5");
+        await fireEvent.update(el, el.value + "1");
+        expect(emitted("update:modelValue").at(-1)).toEqual([12.51]);
+        await fireEvent.update(el, "abc");
+        await rerender({ locale: "fr-FR" });
+        expect(el.value).toBe("abc");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+});

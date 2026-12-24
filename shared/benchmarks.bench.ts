@@ -8,6 +8,7 @@ import { Bench } from "tinybench";
 import { test } from "vitest";
 
 import { criticalPath, type CriticalPathTask } from "./critical-path";
+import { sortEntries, type PipelineEntry, type SortKey } from "./data-grid-pipeline";
 import { toCsv, toXlsx, type ExportTable } from "./export-data";
 import { toPredicate, type FilterField, type FilterGroup } from "./filter-model";
 import { listboxKeydown, initialListboxState } from "./listbox-machine";
@@ -41,6 +42,13 @@ const ROWS = Array.from({ length: 10_000 }, (_, i) => ({
 const TABLE: ExportTable = {
     headers: Object.keys(ROWS[0]),
     rows: ROWS.map((r) => Object.values(r)),
+};
+type Row = (typeof ROWS)[number];
+type SortColumn = { id: keyof Row; locale?: string };
+const ENTRIES: PipelineEntry<Row>[] = ROWS.map((row, i) => ({ row, id: String(i) }));
+const sortBy = (id: keyof Row, locale?: string) => {
+    const keys: SortKey<SortColumn>[] = [{ column: { id }, dir: 1 }];
+    sortEntries(ENTRIES, keys, { read: (column, row) => row[column.id], locale });
 };
 const ROW_TEXT = ROWS.map((r) => Object.values(r).join(" "));
 
@@ -117,6 +125,16 @@ group("data grid, 10,000 rows", () => {
         let n = 0;
         for (const row of ROWS) if (keep(row)) n++;
         if (n < 0) throw new Error("unreachable");
+    });
+    // One collator per key for the whole sort: building one per comparison takes many times as long.
+    bench("sort: text with a locale's collator", () => {
+        sortBy("name", "fr");
+    });
+    bench("sort: text without a locale", () => {
+        sortBy("name");
+    });
+    bench("sort: numbers", () => {
+        sortBy("dose");
     });
     bench("export: toCsv", () => {
         toCsv(TABLE);

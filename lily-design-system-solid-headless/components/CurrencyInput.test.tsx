@@ -350,3 +350,35 @@ describe("CurrencyInput limits", () => {
         );
     });
 });
+
+describe("CurrencyInput follows a new locale (P98-T16)", () => {
+    test("a readable amount is written for it, so the next key adds to the same amount; unreadable text stays", async () => {
+        const user = userEvent.setup();
+        const [locale, setLocale] = createSignal("fr-FR");
+        let amount: number | undefined;
+        render(() => (
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                locale={locale()}
+                onChange={(value: number | undefined) => (amount = value)}
+            />
+        ));
+        const el = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(el, "12,50");
+        flush();
+        setLocale("en-GB");
+        flush();
+        expect(el.value).toBe("12.5");
+        await user.type(el, "1");
+        flush();
+        expect(amount).toBe(12.51);
+        await user.clear(el);
+        await user.type(el, "abc");
+        flush();
+        setLocale("fr-FR");
+        flush();
+        expect(el.value).toBe("abc");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+});

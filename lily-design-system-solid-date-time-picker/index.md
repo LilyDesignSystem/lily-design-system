@@ -95,6 +95,9 @@ without touching your backend.
 wall-clock time. If you need an instant, combine the value with a zone in
 your own code, deliberately.
 
+The time-zone select, when you show it, applies a zone as soon as it is
+chosen: Cancel and `Escape` discard the pending date, not the zone.
+
 ## Everything it does
 
 ### Constrain what can be picked

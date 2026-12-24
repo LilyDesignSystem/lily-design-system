@@ -102,6 +102,14 @@ watch(
     },
 );
 
+// In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
+watch(
+    () => props.locale,
+    (locale) => {
+        if (read !== undefined) text.value = formatAmountText(read, locale);
+    },
+);
+
 // After the DOM has the text, and again when it or a limit changes.
 watchEffect(
     (cleanup) => {

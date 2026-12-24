@@ -95,7 +95,8 @@ export type QuantityProblem = "empty" | "not-a-number" | "below-minimum" | "abov
 
 /**
  * What is wrong with a magnitude as typed, against its unit's limits, or null when nothing is. The number is written with a full
- * stop for its decimal mark, as an HTML number input gives it; a field that takes a locale's own mark converts it first.
+ * stop for its decimal mark, as an HTML number input gives it; a field that takes a locale's own mark converts it first. A
+ * number too large to hold (over 308 digits) is "not-a-number", as an HTML number input treats it, unless it passes a limit.
  */
 export function quantityProblem(
     magnitude: string,
@@ -114,7 +115,7 @@ export function quantityProblem(
     const n = Number(text);
     if (min !== null && n < min) return "below-minimum";
     if (max !== null && n > max) return "above-maximum";
-    return null;
+    return Number.isFinite(n) ? null : "not-a-number";
 }
 
 function checkCount(count: number): void {

@@ -61,9 +61,13 @@
     private double? _read;
     private double? _seen;
     private bool _shown;
+    private string? _locale;
 
     protected override void OnParametersSet()
     {
+        // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
+        if (_shown && Locale != _locale && _read is not null) _text = AmountText.Format(_read, Locale);
+        _locale = Locale;
         // Equals, not ==, so that NaN passed again is not taken for a change.
         if (_shown && Nullable.Equals(Value, _seen)) return;
         _seen = Value;

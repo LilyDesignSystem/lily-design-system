@@ -182,18 +182,16 @@ export function criticalPath(
         outgoing.get(e.from)!.push(e);
         incoming.get(e.to)!.push(e);
     }
-    const order: string[] = [];
-    const queue = [...nodes.keys()].filter((id) => indegree.get(id) === 0);
-    while (queue.length > 0) {
-        const id = queue.shift()!;
-        order.push(id);
+    const order = [...nodes.keys()].filter((id) => indegree.get(id) === 0);
+    // The loop also visits the ids it adds, so `order` is its own queue.
+    for (const id of order) {
         for (const e of outgoing.get(id)!) {
             const n = indegree.get(e.to)! - 1;
             indegree.set(e.to, n);
-            if (n === 0) queue.push(e.to);
+            if (n === 0) order.push(e.to);
         }
     }
-    const cycle = [...nodes.keys()].filter((id) => !order.includes(id));
+    const cycle = [...nodes.keys()].filter((id) => indegree.get(id)! > 0);
     const result: CriticalPathResult = { tasks: new Map(), cycle, finish: null };
     if (order.length === 0) return result;
 

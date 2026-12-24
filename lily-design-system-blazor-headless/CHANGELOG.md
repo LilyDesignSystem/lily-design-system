@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `CurrencyInput`: a new `Locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).
+
 ## 0.16.0 — 2026-12-24
 
 - **Fixed:** the XML comments of five record list items were malformed, so an editor showed no help for those parameters (tasks.md P99-T12).

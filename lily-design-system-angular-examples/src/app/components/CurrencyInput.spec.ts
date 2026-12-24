@@ -9,6 +9,14 @@ function create(code = "EUR") {
     return fixture;
 }
 
+function type(fixture: ReturnType<typeof create>, text: string) {
+    const el = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+    el.value = text;
+    el.dispatchEvent(new Event("input"));
+    fixture.detectChanges();
+    return el;
+}
+
 describe("CurrencyInput", () => {
     test("renders the input root with the base class", () => {
         const fixture = create();
@@ -54,14 +62,6 @@ describe("CurrencyInput", () => {
 });
 
 describe("CurrencyInput locale (P54-T2)", () => {
-    function type(fixture: ReturnType<typeof create>, text: string) {
-        const el = fixture.nativeElement.querySelector("input") as HTMLInputElement;
-        el.value = text;
-        el.dispatchEvent(new Event("input"));
-        fixture.detectChanges();
-        return el;
-    }
-
     test("fr-FR reads 12,50 as 12.5, a grouping space, zero and blank; the text stays as typed", () => {
         const fixture = create("EUR");
         fixture.componentRef.setInput("locale", "fr-FR");
@@ -129,5 +129,36 @@ describe("CurrencyInput limits", () => {
         fixture.detectChanges();
         expect(el.hasAttribute("data-amount-out-of-range")).toBe(false);
         expect(el.validationMessage).toBe("");
+    });
+});
+
+describe("CurrencyInput follows a new locale (P98-T16)", () => {
+    test("a readable amount is written for it, so the next key adds to the same amount; unreadable text stays", () => {
+        const fixture = create("EUR");
+        const locale = (tag: string) => {
+            fixture.componentRef.setInput("locale", tag);
+            fixture.detectChanges();
+        };
+        locale("fr-FR");
+        const el = type(fixture, "12,50");
+        locale("en-GB");
+        expect(el.value).toBe("12.5");
+        type(fixture, el.value + "1");
+        expect(fixture.componentInstance.amount()).toBe(12.51);
+        type(fixture, "abc");
+        locale("fr-FR");
+        expect(el.value).toBe("abc");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+
+    test("text given together with the locale is already written for it", () => {
+        const fixture = create("EUR");
+        fixture.componentRef.setInput("locale", "de-DE");
+        fixture.componentRef.setInput("value", "2");
+        fixture.detectChanges();
+        fixture.componentRef.setInput("locale", "en-GB");
+        fixture.componentRef.setInput("value", "1.500");
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector("input").value).toBe("1.500");
     });
 });

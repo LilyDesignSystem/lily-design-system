@@ -166,7 +166,7 @@ public static class CriticalPath
                 if (--indegree[e.To] == 0) queue.Enqueue(e.To);
             }
         }
-        var cycle = ids.Where(id => !order.Contains(id)).ToList();
+        var cycle = ids.Where(id => indegree[id] > 0).ToList();
         if (order.Count == 0) return new CriticalPathResult(new Dictionary<string, CriticalPathTaskResult>(), cycle, null);
 
         // Forward pass: earliest start (never before the task's own start).

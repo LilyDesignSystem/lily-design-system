@@ -661,6 +661,9 @@ the grid so the zone is chosen before the instant.
   hidden input, `{name}-time-zone`, and is reflected as `data-time-zone`
   on the root (absent while empty). `onTimeZoneChange` fires once per
   applied change.
+- A zone applies **as soon as it is chosen**, unlike the pending date and
+  time: Cancel and `Escape` do not undo it. An app that wants them to
+  keeps the zone it had when the dialog opened, and sets it back.
 - The picker's **value contract is unchanged** — still a civil
   `YYYY-MM-DD` / `HH:MM` / `YYYY-MM-DDTHH:MM`. A zone is metadata about
   _where_ the civil time applies, not part of the civil time; converting

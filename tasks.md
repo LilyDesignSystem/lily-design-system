@@ -5434,6 +5434,11 @@ impact on release integrity, form data safety, data correctness, keyboard access
       update the stale `Dialog` `showModal()` rationale comment; (e) `shared/critical-path.ts`: replace queue
       shifting and linear search with a queue cursor and indegree counts; (f) add collator-reuse sorting
       benchmarks to `shared/benchmarks.bench.ts`. Verify: targeted regression tests plus benchmark output.
+      (a) locale done 2026-12-24: Svelte and React already rewrote a readable amount for a new `locale`; Vue, Solid, Angular, Web Components and
+      Blazor do now (Alpine's is fixed at start). Left: Svelte alone reads a draft again when `currencyCode` changes ("2.50" in JPY).
+      (b), (d), (e) and (f) done 2026-12-24. (b) A magnitude too large to hold is `not-a-number`, unless a limit already refuses it. (d) A
+      time zone applies at once and Cancel does not undo it: now written in the spec and each `index.md`. (e) `criticalPath` walks its own
+      order as the queue. (f) `bin/benchmark` times three sorts of 10,000 rows.
       (c) done 2026-12-24: a new `storageKey` loads the view saved under it, in every port that saves one (React and Solid already did;
       Alpine saves none). Its saved fields were already checked one by one (P80-T5).
 - [x] **P98-T17 (hygiene) Exclude generated `coverage/` directories from Git, `bin/check-worldwide`, and `bin/check-crypto-inventory`.**

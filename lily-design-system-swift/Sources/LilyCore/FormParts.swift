@@ -132,7 +132,7 @@ public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) thr
     else { return .notANumber }
     if let min, n < min { return .belowMinimum }
     if let max, n > max { return .aboveMaximum }
-    return nil
+    return n.isFinite ? nil : .notANumber
 }
 
 /// Whether a repeatable fieldset may add another item: below its maximum, or always when it has none.

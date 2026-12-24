@@ -99,7 +99,7 @@ public fun quantityProblem(magnitude: String, min: Double?, max: Double?): Quant
     val n = text.toDouble()
     if (min != null && n < min) return QuantityProblem.BelowMinimum
     if (max != null && n > max) return QuantityProblem.AboveMaximum
-    return null
+    return if (n.isFinite()) null else QuantityProblem.NotANumber
 }
 
 /** Whether a repeatable fieldset may add another item: below its maximum, or always when it has none. */

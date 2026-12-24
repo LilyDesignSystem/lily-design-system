@@ -53,11 +53,18 @@ export class CurrencyInput extends HTMLElement {
         return [...HANDLED, "class"];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string, old: string | null): void {
         const input = this.#input;
         if (!input) return;
+        const amount = name === "locale" ? this.#read(old).value : undefined;
         followInput(this, input, "currency-input", { range: true });
         input.defaultValue = this.#shown(this.getAttribute("value"));
+        // In a new locale typed text would read as another amount ("12,50" is 1250 in English), so it is written again
+        // (P98-T16). A field nobody has typed in already shows the new default.
+        if (amount !== undefined) {
+            const text = formatAmountText(amount, this.getAttribute("locale") ?? undefined);
+            if (input.value !== text) input.value = text;
+        }
         setOrRemove(input, "data-currency-code", this.getAttribute("currency-code"));
         this.#watch();
     }
@@ -126,11 +133,14 @@ export class CurrencyInput extends HTMLElement {
             : value;
     }
 
-    #read(): { value: number | undefined; invalid?: "not-a-number" | "decimals" } {
+    #read(locale = this.getAttribute("locale")): {
+        value: number | undefined;
+        invalid?: "not-a-number" | "decimals";
+    } {
         const text = this.#input?.value ?? this.getAttribute("value") ?? "";
         return readCurrencyText(
             text,
-            this.getAttribute("locale") ?? undefined,
+            locale ?? undefined,
             this.getAttribute("currency-code") ?? "",
         );
     }

@@ -17,11 +17,10 @@ import { isRtl, logicalKey } from "./direction";
 // on close, which would invalidate `dialogRef` and every ref this
 // component keeps across opens, and it changes the documented markup
 // contract (`hidden={!open}`, element always present) to "absent when
-// closed". It also brings no real modal guarantee: `Dialog` sets no
-// `.showModal()` call, so composing it would not actually trap focus
-// or reach the top layer — the two things this component's own
-// hand-rolled focus trap exists to provide (`aria-modal="true"` is a
-// promise the browser does not keep on its own). The calendar grid is
+// closed". This element is a `<div role="dialog">` drawn beside its
+// field, so its own focus trap keeps what `aria-modal="true"` promises;
+// `Dialog` keeps it with `showModal()`, which centres the dialog in the
+// top layer. The calendar grid is
 // bespoke civil-date business logic with no generic headless
 // equivalent to compose.
 

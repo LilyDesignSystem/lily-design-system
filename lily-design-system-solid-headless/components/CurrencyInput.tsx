@@ -110,6 +110,13 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             setInvalid(undefined);
         },
     );
+    // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
+    createEffect(
+        () => p.locale,
+        (locale) => {
+            if (read() !== undefined) setText(formatAmountText(read(), locale));
+        },
+    );
     let field!: HTMLInputElement;
     // After the DOM has the text, and again when it or a limit changes.
     createEffect(
