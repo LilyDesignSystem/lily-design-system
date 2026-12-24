@@ -167,8 +167,9 @@
 
     const edits = resetEdits<Part>();
     let root: HTMLFieldSetElement | undefined = $state();
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(root, form));
     $effect(() => {
-        const owner = formOwner(root, form);
         if (!owner) return;
         return edits.listen(owner, (changed) => {
             const restored = split(initial, shown);

@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** the XML comments of five record list items were malformed, so an editor showed no help for those parameters (tasks.md P99-T12).
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
 
 ## Unreleased — 2026-12-14

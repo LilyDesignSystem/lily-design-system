@@ -38,6 +38,28 @@ describe("SwitchButton", () => {
         expect(sw.getAttribute("aria-checked")).toBe("true");
     });
 
+    test("a render between a form reset and its restoration does not lose the reset (P99-T15)", async () => {
+        const [props, setProps] = createSignal<{ label: string; name: string; class?: string }>({
+            label: "Toggle",
+            name: "on",
+        });
+        const { container } = render(() => (
+            <form>
+                <Subject {...props()} />
+            </form>
+        ));
+        const form = container.querySelector("form")!;
+        await userEvent.setup().click(screen.getByRole("switch"));
+        expect(new FormData(form).has("on")).toBe(true);
+        form.reset();
+        setProps({ label: "Toggle", name: "on", class: "changed" });
+        flush();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        flush();
+        expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("false");
+        expect(new FormData(form).has("on")).toBe(false);
+    });
+
     test("supports disabled", () => {
         render(() => (
             <Subject

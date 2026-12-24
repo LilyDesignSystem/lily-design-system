@@ -9,7 +9,7 @@
     [Parameter] public string? SubjectLabel { get; set; }
     /// <summary>the vaccine given; never truncated.</summary>
     [Parameter, EditorRequired] public string Vaccine { get; set; } = "";
-    /// <summary>when it was given, for <time datetime>.</summary>
+    /// <summary>when it was given, for &lt;time datetime&gt;.</summary>
     [Parameter] public string? Occurrence { get; set; }
     [Parameter] public string? OccurrenceLabel { get; set; }
     /// <summary>the dose in words ("Dose 2 of 2").</summary>

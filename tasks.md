@@ -5516,6 +5516,9 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 - [ ] **P99-T12 (P2) Clear the Blazor build warnings.**
       Malformed XML comments in the `*RecordListItem.razor` files (CS1570) and unguarded JavaScript calls (BL0016). Verify: a
       build with neither warning, then make both errors.
+      Part done 2026-12-24: the five comments are fixed and CS1570 is an error in Blazor headless. Left: BL0016, at 91 calls. A
+      try/catch round each would hide real script errors; advice: one helper that ignores only `JSDisconnectedException`, used by
+      them all, then make BL0016 an error.
 - [x] **P99-T13 (P2) Update `http-proxy-middleware` to 4.2.2 or later and `semver` to 7.8.6 or later.** (done 2026-12-24)
       Development tools only. Do it with P98-T18. Verify: `bin/security-audit` reports neither.
 - [ ] **P99-T14 (P2) Svelte: move from `use:` to `{@attach}` and from `{@const}` to declaration tags.**
@@ -5524,11 +5527,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Advice: `npx sv migrate const` for the second, but declaration tags need a newer Svelte than the `^5.29.0` the packages
       promise, so settle that range first. `{@attach}` works from 5.29; `fromAction` needs 5.32. An attachment reruns when what it
       reads changes, unlike an action, so test each one for focus and reset. Verify: `check` passes with no `--compiler-warnings`.
-- [ ] **P99-T15 (P1) Svelte: a form reset is lost when the component renders before it is applied.**
+- [x] **P99-T15 (P1) Svelte: a form reset is lost when the component renders before it is applied.**
       The browser resets the fields at once, and the component puts its own state back a moment later. In `Combobox` a render in
       between, such as the page's own `onreset` changing a prop, re-ran the effect that holds the listener, which threw the
-      waiting reset away: the form went on submitting the old choice. Fixed in `Combobox` 2026-12-24 by deriving the form, so
-      the effect runs again only when the form changes. Left: check the others that listen inside an `$effect` (`RangeFieldset`,
-      `NumericRatingScalePicker`, `QuantityInputDiv`, `DateField`, `SwitchButton`, `BodyMap`, `CurrencyInput`, `FileUpload`,
-      `Autosuggest`, `MentionsInput`, `PasswordInputOrTextInputDiv`, `Command`). Verify: for each, reset, then `rerender` with a changed prop
-      before the timer; the initial value comes back.
+      waiting reset away: the form went on submitting the old choice. Done 2026-12-24: `BodyMap`, `CurrencyInput`, `DateField`,
+      `NumericRatingScalePicker`, `QuantityInputDiv`, `RangeFieldset` and `SwitchButton` lost it in the same way. All eight derive
+      the form now, so the effect runs again only when the form changes. The components that read the form from the element itself
+      were not affected. Each has a test that renders between the two steps, and each test failed before. React, Vue and Angular
+      keep one listener across renders already, and Solid passes the same test (kept for `SwitchButton`).

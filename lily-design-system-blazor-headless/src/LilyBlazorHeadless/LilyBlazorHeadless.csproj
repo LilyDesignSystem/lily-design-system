@@ -18,6 +18,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <NoWarn>CS1591</NoWarn>
+    <!-- A malformed XML comment reaches the reader's IntelliSense broken (tasks.md P99-T12). -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS1570</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

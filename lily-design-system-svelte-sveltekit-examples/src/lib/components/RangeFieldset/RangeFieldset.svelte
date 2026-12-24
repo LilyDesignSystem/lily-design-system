@@ -168,8 +168,9 @@
 
     // A fieldset's form attribute doesn't associate its descendants. Follow the
     // lower input's native owner after both thumbs have received the new id.
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(lower, restProps.form ?? undefined));
     $effect(() => {
-        const owner = formOwner(lower, restProps.form ?? undefined);
         if (!owner) return;
         return edits.listen(owner, (changed) => {
             if (!changed.has("lower")) minimum = initialMinimum;

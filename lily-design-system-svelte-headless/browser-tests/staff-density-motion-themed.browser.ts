@@ -230,13 +230,17 @@ describe("component motion", () => {
             theme(themes[path]);
             const el = details();
             panel(el);
-            el.open = true;
-            await sleep(50);
+            // A long fade is still running whenever this looks; a set wait against the real one can end before its first frame.
             // Firefox shows the panel at once: the fade is progressive enhancement.
-            if (chromium) expect(panel(el), "a fade runs").toBeGreaterThan(0);
+            el.style.setProperty("--lily-duration-disclosure", "60s");
+            el.open = true;
+            await frame();
             if (chromium) expect(panel(el), "a fade runs").toBeLessThan(1);
-            await sleep(300);
-            expect(panel(el)).toBe(1);
+            el.open = false;
+            el.style.removeProperty("--lily-duration-disclosure");
+            await frame();
+            el.open = true;
+            await expect.poll(() => panel(el), "the fade ends").toBe(1);
             el.open = false;
             expect(
                 el.querySelector("p")!.checkVisibility(),
