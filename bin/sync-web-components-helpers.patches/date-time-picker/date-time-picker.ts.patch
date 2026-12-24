@@ -41,7 +41,7 @@
  export type DateTimeMode = "date" | "time" | "datetime";
 
  /**
-@@ -1002,11 +1017,73 @@
+@@ -1004,11 +1019,73 @@
 
      readonly #baseId = nextDateTimePickerId();
 
@@ -115,8 +115,8 @@
 -    #tooltip: { el: HTMLDivElement; update: () => void; destroy: () => void } | null = null;
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
-     #statusEl: HTMLSpanElement | null = null;
-@@ -1486,7 +1563,7 @@
+     #confirmEl: HTMLButtonElement | null = null;
+@@ -1489,7 +1566,7 @@
          clearTimeout(this.#resetTimer);
          this.#resetForm?.removeEventListener("reset", this.#onFormReset);
          this.#resetForm = null;
@@ -125,7 +125,7 @@
          document.removeEventListener("click", this.#onDocumentClick);
      }
 
-@@ -2229,7 +2306,7 @@
+@@ -2272,7 +2349,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -134,7 +134,7 @@
 
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -2493,29 +2570,83 @@
+@@ -2525,29 +2602,83 @@
          fieldEl.addEventListener("keydown", this.#onFieldKeydown);
          fieldWrap.appendChild(fieldEl);
 
@@ -239,7 +239,7 @@
 
          root.appendChild(fieldWrap);
 
-@@ -2877,7 +3008,6 @@
+@@ -2910,7 +3041,6 @@
 
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -247,7 +247,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2899,109 +3029,11 @@
+@@ -2932,109 +3062,11 @@
          this.#yearOptionsKey = "";
 
          this.replaceChildren(root);

@@ -1759,4 +1759,111 @@ public class DateTimePickerTests : TestContext, IDisposable
         Assert.Contains("if(document.activeElement===focusable[index])return;", script);
         Assert.DoesNotContain("active===last", script);
     }
+
+    /// <summary>What a form would send for the picker now: the date, then the time zone; null when its input is disabled.</summary>
+    private static (string? Date, string? Zone) Sent(IRenderedComponent<DateTimePicker> cut)
+    {
+        var inputs = cut.FindAll("input[type='hidden']");
+        string? Value(int i) => i < inputs.Count && !inputs[i].HasAttribute("disabled") ? inputs[i].GetAttribute("value") ?? "" : null;
+        return (Value(0), Value(1));
+    }
+
+    private static IElement ConfirmButton(IRenderedComponent<DateTimePicker> cut) => cut.Find("button.date-time-picker-confirm");
+
+    [Fact]
+    public async Task Section_7_110_A_Form_Gets_A_Date_As_It_Is_Typed_And_Nothing_For_One_That_Is_Refused()
+    {
+        var changed = 0;
+        var cut = Render(p => p.Add(x => x.Value, "2026-12-07").Add(x => x.TimeZone, "Europe/London").Add(x => x.OnChange, _ => changed++),
+            labels: Labels with { TimeZone = "Time zone" });
+        Assert.Equal(("2026-12-07", "Europe/London"), Sent(cut));
+        Field(cut).Input("08/12/2026");
+        Assert.Equal(("2026-12-08", "Europe/London"), Sent(cut));
+        Field(cut).Input("31/02/2026");
+        Assert.Equal((null, null), Sent(cut));
+        Assert.Equal("31/02/2026", cut.Instance.ValidityMessage);
+        // Not marked yet: the person is still typing.
+        Assert.False(Field(cut).HasAttribute("aria-invalid"));
+        Field(cut).Input("");
+        Assert.Equal(("", "Europe/London"), Sent(cut));
+        Assert.Equal("", cut.Instance.ValidityMessage);
+        Field(cut).Input("31/02/2026");
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Escape" });
+        Assert.Equal(("2026-12-07", "Europe/London"), Sent(cut));
+        Assert.Equal("", cut.Instance.ValidityMessage);
+        Assert.Equal(0, changed);
+    }
+
+    [Fact]
+    public async Task Section_7_111_With_Every_Day_Blocked_Confirm_Says_So_And_Commits_Nothing()
+    {
+        var changed = 0;
+        var cut = Render(p => p.Add(x => x.IsDateDisabled, _ => true).Add(x => x.OnChange, _ => changed++));
+        await OpenAsync(cut);
+        Assert.Equal("2026-03-15", CursorDate(cut));
+        Assert.Equal("true", ConfirmButton(cut).GetAttribute("aria-disabled"));
+        await ConfirmButton(cut).ClickAsync(new MouseEventArgs());
+        Assert.Equal(0, changed);
+        Assert.Equal("", Sent(cut).Date);
+        Assert.False(Dialog(cut).HasAttribute("hidden"));
+    }
+
+    [Theory]
+    [InlineData("2028-01-10", null, "2028-01-10")]
+    [InlineData(null, "2020-01-10", "2020-01-10")]
+    public async Task Section_7_111_A_Limit_More_Than_A_Year_Away_Is_The_Day_Offered(string? min, string? max, string offered)
+    {
+        string? changed = null;
+        var cut = Render(p => p.Add(x => x.Min, min).Add(x => x.Max, max).Add(x => x.OnChange, v => changed = v));
+        await OpenAsync(cut);
+        Assert.Equal(offered, CursorDate(cut));
+        Assert.False(ConfirmButton(cut).HasAttribute("aria-disabled"));
+        await ConfirmButton(cut).ClickAsync(new MouseEventArgs());
+        Assert.Equal(offered, changed);
+    }
+
+    [Fact]
+    public async Task Section_7_111_A_Day_Blocked_Since_It_Was_Chosen_Is_Refused_And_The_Committed_Value_Stays()
+    {
+        var changed = 0;
+        var blocked = false;
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-10").Add(x => x.ConfirmOnSelect, false)
+            .Add(x => x.IsDateDisabled, _ => blocked).Add(x => x.OnChange, _ => changed++));
+        await OpenAsync(cut);
+        await Day(cut, "2026-03-12").ClickAsync(new MouseEventArgs());
+        blocked = true;
+        await ConfirmButton(cut).ClickAsync(new MouseEventArgs());
+        Assert.False(Dialog(cut).HasAttribute("hidden"));
+        Assert.Equal("2026-03-10", Sent(cut).Date);
+        await Trigger(cut).ClickAsync(new MouseEventArgs());
+        await OpenAsync(cut);
+        Assert.False(ConfirmButton(cut).HasAttribute("aria-disabled"));
+        await ConfirmButton(cut).ClickAsync(new MouseEventArgs());
+        Assert.True(Dialog(cut).HasAttribute("hidden"));
+        Assert.Equal(0, changed);
+    }
+
+    [Fact]
+    public async Task Section_7_111_A_Blocked_Day_Does_Not_Stop_A_Time()
+    {
+        string? changed = null;
+        var cut = Render(p => p.Add(x => x.Mode, DateTimeMode.Time).Add(x => x.IsDateDisabled, _ => true).Add(x => x.OnChange, v => changed = v), labels: TimeLabels);
+        await OpenAsync(cut);
+        await ConfirmButton(cut).ClickAsync(new MouseEventArgs());
+        Assert.Equal("10:30", changed);
+    }
+
+    [Fact]
+    public async Task Section_7_112_Keys_Pressed_While_An_Input_Method_Composes_Are_Left_To_It()
+    {
+        var changed = new List<string>();
+        var cut = Render(p => p.Add(x => x.Value, "2026-12-07").Add(x => x.OnChange, v => changed.Add(v)));
+        Field(cut).Input("08/12/2026");
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter", IsComposing = true });
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Escape", IsComposing = true });
+        Assert.Empty(changed);
+        Assert.Equal("08/12/2026", Field(cut).GetAttribute("value"));
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
+        Assert.Equal(["2026-12-08"], changed);
+    }
 }

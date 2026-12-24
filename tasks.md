@@ -5333,18 +5333,22 @@ impact on release integrity, form data safety, data correctness, keyboard access
       completed units against the expected unit set for that run, require matching clean `HEAD` at start and
       finish, and replace the receipt atomically (`tmp` + `mv`). Verify: `bin/ci.test` covers failed install,
       missing worker result, missing `consumer-smoke` result, failed step, and complete cached/uncached runs.
-- [ ] **P98-T2 (P0) Align `date-time-picker` form submission validity across Svelte and all eight ports.**
+- [x] **P98-T2 (P0) Align `date-time-picker` form submission validity across Svelte and all eight ports.**
       Advice: excluded/disabled, rejected, and unresolved drafts must never submit a stale committed value in
       hidden form inputs (`new FormData(form)` or submit event). Wire native custom validity with the
       consumer's error message, document blocking behavior when no message is supplied, and clear errors on
       correction, Escape, reset, and dialog commit. Verify: real form tests cover `required`, invalid typed
       dates (e.g. `2026-02-31`), `disabled` with zone enabled, optional fields, and submit while focused.
       Rechecked 2026-12-22: Svelte sets native validity and disables its hidden inputs. Left: confirm the ports.
-- [ ] **P98-T3 (P0) Keep `date-time-picker` keyboard cursor separate from valid selection when all days are blocked.**
+      Done 2026-12-24 in all nine: the hidden inputs hold what the field says, a date as it is typed, and are disabled while
+      its text is refused, so `novalidate` and a scripted `FormData` no longer send the last committed date. Spec §7.110.
+- [x] **P98-T3 (P0) Keep `date-time-picker` keyboard cursor separate from valid selection when all days are blocked.**
       Advice: `nearestSelectable` returns its input after searching 366 days, letting `commit()` emit a vetoed
       day. Clamp initial cursor to distant `min`/`max` boundaries and re-verify `!dayDisabled(pendingDate)` at
       commit time (including after prop changes). Port to all nine catalogs. Verify: tests cover all days
       disabled, `min` more than a year ahead, newly blocked selection, and time-only mode.
+      Done 2026-12-24 in all nine: Confirm is `aria-disabled` and commits nothing for a day the calendar refuses now; with no
+      selectable day none is pending, and a limit more than a year away is the day offered. Spec §7.111.
 - [ ] **P98-T4 (P1) Anchor `data-grid` Shift-selection by stable row ID instead of numeric index.**
       Advice: sorting, filtering, or paging between clicks shifts numeric indices and exports the wrong
       contiguous range. Store the anchor row ID, resolve its position in the current filtered order, and reset
@@ -5386,13 +5390,14 @@ impact on release integrity, form data safety, data correctness, keyboard access
       `activeIndex` against `labels.length` so `Enter`/`Space` cannot activate a missing option, stale cursors
       clear to `-1`, and typeahead never throws `findTypeaheadMatch` out of bounds.) Verify:
       `cd shared && pnpm exec vitest run listbox-machine.test.ts`.
-- [ ] **P98-T12 (P1) Parse localized 12-hour `datetime` suffixes and guard IME composition in `date-time-picker`.**
+- [x] **P98-T12 (P1) Parse localized 12-hour `datetime` suffixes and guard IME composition in `date-time-picker`.**
       Advice: splitting on only the final token drops `01:30` from `Mar 15, 2026 01:30 PM`, leaving `PM`. Parse
       a complete date prefix and time suffix preserving spaces and localized day-period words; guard Enter with
       `event.isComposing || event.keyCode === 229` across Svelte, React, Solid, Vue, Angular, HTML, and Web
       Components. Verify: round-trip tests cover midnight, noon, non-Latin digits, ISO input, single edited
       minute, and IME composition.
       Rechecked 2026-12-22: the time split is done. Left: the composition guard, which no catalog has.
+      Done 2026-12-24 in all nine: composing keys are left to the input method. Spec §7.112. Not tried with a real one.
 - [x] **P98-T13 (P2) Prevent `aggregateValues("range")` call-stack overflow and reuse `Intl.Collator` per column.**
       (done 2026-12-20 in `shared/cell-types.ts` and synced: replaced `Math.max(...numbers) - Math.min(...numbers)`
       with a single-pass loop and hoisted `Intl.Collator` creation outside `compare` for `text`, `link`, and

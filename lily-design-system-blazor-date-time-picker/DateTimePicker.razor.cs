@@ -356,6 +356,9 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// </summary>
     private string? _typed;
 
+    /// <summary><c>_typed</c> as an ISO value, read at each keystroke; null when it is refused.</summary>
+    private string? _draft = "";
+
     /// <summary>
     /// The pending selection, live only while the dialog is open. Kept
     /// separate from <see cref="Value"/> so Cancel and Escape can genuinely
@@ -788,10 +791,15 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
     }
 
-    /// <summary>The field's native validity message: a rejected typed edit fails constraint validation, so the form will
-    /// not submit the last committed date behind it (tasks.md P72-T1). Labels.Invalid, else the rejected text; empty while
-    /// valid. Sent only when it changes.</summary>
-    internal string ValidityMessage => _invalid ? (HasInvalidLabel ? Labels.Invalid! : _typed ?? "") : "";
+    /// <summary>What the form submits: the committed value, or the text being typed as it reads now. Null when that text
+    /// is refused: nothing is submitted then, so a form that skips native validation cannot send the last committed date
+    /// behind it (tasks.md P98-T2).</summary>
+    private string? Submitted => _typed is null ? SafeValue : _draft;
+
+    /// <summary>The field's native validity message: a refused typed edit fails constraint validation, so the form will
+    /// not submit without it (tasks.md P72-T1). Labels.Invalid, else the refused text; empty while valid. Sent only when
+    /// it changes.</summary>
+    internal string ValidityMessage => Submitted is not null ? "" : HasInvalidLabel ? Labels.Invalid! : _typed!;
 
     private string _sentValidity = "";
 
@@ -875,21 +883,29 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         return IsDateDisabled?.Invoke(isoDate) == true;
     }
 
-    /// <summary>The nearest selectable day to <paramref name="isoDate"/>,
-    /// searching outwards. Bounded to a year either way, far beyond any
-    /// real min/max window, so a predicate that disables everything cannot
-    /// hang this.</summary>
+    /// <summary><paramref name="isoDate"/>, or the limit it is past.</summary>
+    private string ClampDay(string isoDate)
+    {
+        var limit = !string.IsNullOrEmpty(Min) && string.CompareOrdinal(isoDate, Min) < 0 ? Min
+            : !string.IsNullOrEmpty(Max) && string.CompareOrdinal(isoDate, Max) > 0 ? Max
+            : isoDate;
+        return ParseIsoDate(limit) is null ? isoDate : limit;
+    }
+
+    /// <summary>The selectable day nearest to <paramref name="isoDate"/>, or "" when there is none within a year of it. No
+    /// day is offered then: Confirm must never commit one the calendar refuses (tasks.md P98-T3).</summary>
     private string NearestSelectable(string isoDate)
     {
-        if (!DayDisabled(isoDate)) return isoDate;
-        for (var delta = 1; delta <= 366; delta++)
+        var from = ClampDay(isoDate);
+        // Bounded: an unbounded search would hang on a predicate that disables everything.
+        for (var delta = 0; delta <= 366; delta++)
         {
-            var after = AddDays(isoDate, delta);
+            var after = AddDays(from, delta);
             if (!DayDisabled(after)) return after;
-            var before = AddDays(isoDate, -delta);
+            var before = AddDays(from, -delta);
             if (!DayDisabled(before)) return before;
         }
-        return isoDate;
+        return "";
     }
 
     // -------------------------------------------------------------------
@@ -912,8 +928,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         var committed = Committed;
         _pendingDate = !string.IsNullOrEmpty(committed.Date) ? committed.Date : NearestSelectable(_today);
         _pendingTime = !string.IsNullOrEmpty(committed.Time) ? committed.Time : DefaultTime();
-        _cursor = _pendingDate;
-        var anchor = ParseIsoDate(_pendingDate) ?? ParseIsoDate(_today);
+        _cursor = _pendingDate != "" ? _pendingDate : ClampDay(_today);
+        var anchor = ParseIsoDate(_cursor);
         if (anchor is { } a)
         {
             _viewStart = CalendarSystem.MonthStart(FormatIsoDate(a), CalendarId);
@@ -938,13 +954,22 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
     }
 
+    /// <summary>The value the pending day and time make, or "" when Confirm must not commit them. An incomplete datetime is
+    /// not committed: half a timestamp is not a smaller truth, it is a different one. Nor is a day that the limits or
+    /// IsDateDisabled refuse now, which may be since it was chosen (tasks.md P98-T3). The value already committed stays.
+    /// </summary>
+    private string Confirmable()
+    {
+        var next = JoinValue(_pendingDate, _pendingTime, Mode);
+        if (string.IsNullOrEmpty(next)) return "";
+        return next != SafeValue && UsesDate && DayDisabled(_pendingDate) ? "" : next;
+    }
+
     /// <summary>Commit the pending selection to <see cref="Value"/> and notify.</summary>
     private async Task CommitAsync()
     {
-        var next = JoinValue(_pendingDate, _pendingTime, Mode);
-        // An incomplete datetime is not committed. Half a timestamp is not
-        // a smaller truth; it is a different one.
-        if (string.IsNullOrEmpty(next)) return;
+        var next = Confirmable();
+        if (next == "") return;
         _typed = null;
         _invalid = false;
         if (next != SafeValue)
@@ -1242,7 +1267,11 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // Text field.
     // -------------------------------------------------------------------
 
-    private void OnFieldInput(ChangeEventArgs args) => _typed = args.Value?.ToString() ?? "";
+    private void OnFieldInput(ChangeEventArgs args)
+    {
+        _typed = args.Value?.ToString() ?? "";
+        _draft = ReadTyped(_typed);
+    }
 
     /// <summary>Default text parsing, per mode.</summary>
     private string? ParseTypedForMode(string text)
@@ -1274,55 +1303,42 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     }
 
     /// <summary>Resolve typed text on blur or Enter.</summary>
+    /// <summary>Typed text as an ISO value: "" when blank, null when it is not a date and time this picker takes.</summary>
+    private string? ReadTyped(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return "";
+        var parsed = ParseInput is not null ? ParseInput(text) : ParseTypedForMode(text);
+        if (parsed is null) return null;
+        // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
+        // invalid, rather than silently snapping to some nearby legal date the user never typed.
+        var (date, _) = SplitValue(parsed, Mode);
+        return UsesDate && !string.IsNullOrEmpty(date) && DayDisabled(date) ? null : parsed;
+    }
+
     private async Task ResolveTypedAsync()
     {
         if (_typed is null) return;
-        var text = _typed;
-
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            _typed = null;
-            _invalid = false;
-            if (SafeValue != "")
-            {
-                Value = "";
-                await ValueChanged.InvokeAsync("");
-                await OnChange.InvokeAsync("");
-            }
-            return;
-        }
-
-        var parsed = ParseInput is not null ? ParseInput(text) : ParseTypedForMode(text);
-        if (parsed is null)
+        var next = ReadTyped(_typed);
+        if (next is null)
         {
             _invalid = true;
-            await OnInvalidInput.InvokeAsync(text);
+            await OnInvalidInput.InvokeAsync(_typed);
             return;
         }
-
-        var (date, _) = SplitValue(parsed, Mode);
-        if (UsesDate && !string.IsNullOrEmpty(date) && DayDisabled(date))
-        {
-            // Parseable but out of bounds. Same outcome as unparseable: the
-            // text stays put and the field is marked invalid, rather than
-            // silently snapping to some nearby legal date the user never typed.
-            _invalid = true;
-            await OnInvalidInput.InvokeAsync(text);
-            return;
-        }
-
         _typed = null;
         _invalid = false;
-        if (parsed != SafeValue)
+        if (next != SafeValue)
         {
-            Value = parsed;
-            await ValueChanged.InvokeAsync(parsed);
-            await OnChange.InvokeAsync(parsed);
+            Value = next;
+            await ValueChanged.InvokeAsync(next);
+            await OnChange.InvokeAsync(next);
         }
     }
 
     private async Task OnFieldKeyDownAsync(KeyboardEventArgs args)
     {
+        // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
+        if (args.IsComposing) return;
         if (args.Key == "Enter")
         {
             await ResolveTypedAsync();

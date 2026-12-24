@@ -932,13 +932,18 @@ export class DateTimePickerIcon {
       [attr.data-mode]="mode()"
       [attr.data-time-zone]="timeZone() || null"
     >
-      <input type="hidden" [name]="name()" [value]="value()" [disabled]="disabled()" />
+      <input
+        type="hidden"
+        [name]="name()"
+        [value]="submitted() ?? value()"
+        [disabled]="disabled() || submitted() === null"
+      />
       @if (labels().timeZone) {
         <input
           type="hidden"
           [name]="name() + '-time-zone'"
           [value]="timeZone()"
-          [disabled]="disabled()"
+          [disabled]="disabled() || submitted() === null"
         />
       }
 
@@ -958,7 +963,7 @@ export class DateTimePickerIcon {
           [attr.aria-errormessage]="
             invalid() && labels().invalid ? statusId : null
           "
-          (input)="typed.set($any($event.target).value)"
+          (input)="onInput($event)"
           (blur)="resolveTyped()"
           (keydown)="onFieldKeydown($event)"
         />
@@ -1373,6 +1378,9 @@ export class DateTimePickerIcon {
           <button
             type="button"
             class="date-time-picker-confirm"
+            [attr.aria-disabled]="
+              open() && !confirmable(pendingDate(), pendingTime()) ? 'true' : null
+            "
             (click)="commit()"
           >
             {{ labels().confirm }}
@@ -1585,11 +1593,24 @@ export class DateTimePicker {
      * collapse into `null`.
      */
     protected readonly typed = signal<string | null>(null);
+
+    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
+    private readonly draft = signal<string | null>("");
+    /**
+     * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
+     * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
+     * (tasks.md P98-T2).
+     */
+    protected readonly submitted = computed(() =>
+        this.typed() === null ? this.value() : this.draft(),
+    );
+
     // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
     // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
     // reset clear it.
     private readonly invalidValidity = effect(() => {
-        const message = this.invalid() ? this.labels().invalid || this.typed() || "" : "";
+        const message =
+            this.submitted() === null ? this.labels().invalid || this.typed() || "" : "";
         this.rootRef()
             .nativeElement.querySelector<HTMLInputElement>(".date-time-picker-input")
             ?.setCustomValidity(message);
@@ -1943,19 +1964,28 @@ export class DateTimePicker {
         return this.isDateDisabled()?.(isoDate) === true;
     }
 
-    /** The nearest selectable day to `isoDate`, searching outwards. */
+    /** `isoDate`, or the limit it is past. */
+    private clampDay(isoDate: string): string {
+        const min = this.min();
+        const max = this.max();
+        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
+        return parseIsoDate(limit) ? limit : isoDate;
+    }
+
+    /**
+     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
+     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
+     */
     private nearestSelectable(isoDate: string): string {
-        if (!this.dayDisabled(isoDate)) return isoDate;
-        // Bounded: a year either way is far beyond any real min/max window,
-        // and an unbounded search would hang on a predicate that disables
-        // everything.
-        for (let delta = 1; delta <= 366; delta++) {
-            const after = addDays(isoDate, delta);
+        const from = this.clampDay(isoDate);
+        // Bounded: an unbounded search would hang on a predicate that disables everything.
+        for (let delta = 0; delta <= 366; delta++) {
+            const after = addDays(from, delta);
             if (!this.dayDisabled(after)) return after;
-            const before = addDays(isoDate, -delta);
+            const before = addDays(from, -delta);
             if (!this.dayDisabled(before)) return before;
         }
-        return isoDate;
+        return "";
     }
 
     // ---------------------------------------------------------------
@@ -1978,8 +2008,9 @@ export class DateTimePicker {
         const pendingDate = this.committed().date || this.nearestSelectable(today);
         this.pendingDate.set(pendingDate);
         this.pendingTime.set(this.committed().time || this.defaultTime());
-        this.cursor.set(pendingDate);
-        const anchor = parseIsoDate(pendingDate) ?? parseIsoDate(today);
+        const cursor = pendingDate || this.clampDay(today);
+        this.cursor.set(cursor);
+        const anchor = parseIsoDate(cursor);
         if (anchor) {
             this.viewStart.set(calendarMonthStart(formatIsoDate(anchor), this.calendar()));
         }
@@ -2020,11 +2051,20 @@ export class DateTimePicker {
         }
     }
 
+    /**
+     * The value a pending day and time make, or `""` when Confirm must not commit them. An incomplete datetime is not
+     * committed: half a timestamp is not a smaller truth, it is a different one. Nor is a day that the limits or
+     * `isDateDisabled` refuse now, which may be since it was chosen (tasks.md P98-T3). The value already committed stays.
+     */
+    protected confirmable(date: string, time: string): string {
+        const next = joinValue(date, time, this.mode());
+        if (next && next !== this.value() && this.usesDate() && this.dayDisabled(date)) return "";
+        return next;
+    }
+
     /** Commit the pending selection to `value` and notify. */
     protected commit(): void {
-        const next = joinValue(this.pendingDate(), this.pendingTime(), this.mode());
-        // An incomplete datetime is not committed. Half a timestamp is not a
-        // smaller truth; it is a different one.
+        const next = this.confirmable(this.pendingDate(), this.pendingTime());
         if (!next) return;
         this.typed.set(null);
         this.invalid.set(false);
@@ -2385,48 +2425,45 @@ export class DateTimePicker {
         return parseDateTimeInput(text, this.locale() || undefined);
     }
 
+    protected onInput(event: Event): void {
+        const text = (event.target as HTMLInputElement).value;
+        this.typed.set(text);
+        this.draft.set(this.readTyped(text));
+    }
+
+    /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
+    private readTyped(text: string): string | null {
+        if (!text.trim()) return "";
+        const parser = this.parseInput();
+        const parsed = parser ? parser(text) : this.parseTypedForMode(text);
+        if (!parsed) return null;
+        // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
+        // invalid, rather than being silently snapped to some nearby legal date the user never typed.
+        const { date } = splitValue(parsed, this.mode());
+        return this.usesDate() && date && this.dayDisabled(date) ? null : parsed;
+    }
+
     /** Resolve typed text on blur or Enter. */
     protected resolveTyped(): void {
         const text = this.typed();
         if (text === null) return;
-
-        if (!text.trim()) {
-            this.typed.set(null);
-            this.invalid.set(false);
-            if (this.value() !== "") {
-                this.value.set("");
-                this.change.emit("");
-            }
-            return;
-        }
-
-        const parser = this.parseInput();
-        const parsed = parser ? parser(text) : this.parseTypedForMode(text);
-        if (!parsed) {
+        const next = this.readTyped(text);
+        if (next === null) {
             this.invalid.set(true);
             this.invalidInput.emit(text);
             return;
         }
-
-        const { date } = splitValue(parsed, this.mode());
-        if (this.usesDate() && date && this.dayDisabled(date)) {
-            // Parseable but out of bounds. Same outcome as unparseable: the
-            // text stays put and the field is marked invalid, rather than being
-            // silently snapped to some nearby legal date the user never typed.
-            this.invalid.set(true);
-            this.invalidInput.emit(text);
-            return;
-        }
-
         this.typed.set(null);
         this.invalid.set(false);
-        if (parsed !== this.value()) {
-            this.value.set(parsed);
-            this.change.emit(parsed);
+        if (next !== this.value()) {
+            this.value.set(next);
+            this.change.emit(next);
         }
     }
 
     protected onFieldKeydown(event: KeyboardEvent): void {
+        // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
             this.resolveTyped();

@@ -26,10 +26,10 @@
      @onkeydown="OnTipRootKeyDown"
      @attributes="AdditionalAttributes">
 
-    <input type="hidden" name="@Name" value="@SafeValue" disabled="@Disabled" />
+    <input type="hidden" name="@Name" value="@(Submitted ?? SafeValue)" disabled="@(Disabled || Submitted is null)" />
     @if (HasTimeZoneLabel)
     {
-        <input type="hidden" name="@($"{Name}-time-zone")" value="@SafeTimeZone" disabled="@Disabled" />
+        <input type="hidden" name="@($"{Name}-time-zone")" value="@SafeTimeZone" disabled="@(Disabled || Submitted is null)" />
     }
 
     <div class="date-time-picker-field">
@@ -340,7 +340,8 @@
                 <button type="button" class="date-time-picker-clear" @onclick="ClearAsync">@Labels.Clear</button>
             }
             <button type="button" class="date-time-picker-cancel" @onclick="() => CloseDialog(true)">@Labels.Cancel</button>
-            <button type="button" class="date-time-picker-confirm" @onclick="CommitAsync">@Labels.Confirm</button>
+            <button type="button" class="date-time-picker-confirm"
+                    aria-disabled="@(_open && Confirmable() == "" ? "true" : null)" @onclick="CommitAsync">@Labels.Confirm</button>
         </div>
     </div>
 </div>

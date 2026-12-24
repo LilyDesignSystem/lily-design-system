@@ -1132,6 +1132,8 @@ export function initDateTimePicker(root, opts = {}) {
         invalid: false,
         /** Text typed but not yet resolved. null = "show the formatted value". */
         typed: null,
+        /** `typed` as an ISO value, read at each keystroke; null when it is refused. */
+        draft: "",
         pendingDate: "",
         pendingTime: "",
         viewStart: calendarMonthStart(new Date().toISOString().slice(0, 10), calendar),
@@ -1157,16 +1159,26 @@ export function initDateTimePicker(root, opts = {}) {
         });
     }
 
-    /** The nearest selectable day to `isoDate`, searching outwards. */
+    /** `isoDate`, or the limit it is past. */
+    function clampDay(isoDate) {
+        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
+        return parseIsoDate(limit) ? limit : isoDate;
+    }
+
+    /**
+     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
+     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
+     */
     function nearestSelectable(isoDate) {
-        if (!dayDisabled(isoDate)) return isoDate;
-        for (let delta = 1; delta <= 366; delta++) {
-            const after = addDays(isoDate, delta);
+        const from = clampDay(isoDate);
+        // Bounded: an unbounded search would hang on a predicate that disables everything.
+        for (let delta = 0; delta <= 366; delta++) {
+            const after = addDays(from, delta);
             if (!dayDisabled(after)) return after;
-            const before = addDays(isoDate, -delta);
+            const before = addDays(from, -delta);
             if (!dayDisabled(before)) return before;
         }
-        return isoDate;
+        return "";
     }
 
     /** Where an unset time starts: now, snapped down to the step. */
@@ -1185,13 +1197,39 @@ export function initDateTimePicker(root, opts = {}) {
         return defaultFormatValue(isoValue, mode, locale, hour12);
     }
 
+    /**
+     * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
+     * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
+     * (tasks.md P98-T2).
+     */
+    function submitted() {
+        return state.typed === null ? state.value : state.draft;
+    }
+
+    /** Writes what the form submits, and the field's native validity. */
+    function syncSubmitted() {
+        const next = submitted();
+        // A refused edit fails native constraint validation, so the form will not submit without it (tasks.md P72-T1).
+        // The message is labels.invalid, else the refused text.
+        input.setCustomValidity(next === null ? invalidLabel || state.typed : "");
+        hiddenInput.value = next ?? state.value;
+        hiddenInput.disabled = input.disabled || next === null;
+        if (hiddenZoneInput) hiddenZoneInput.disabled = hiddenInput.disabled;
+    }
+
+    /** aria-disabled, not `disabled`, so the button keeps focus when the veto changes under it. */
+    function syncConfirm() {
+        if (!confirmButton) return;
+        if (state.open && !confirmable(state.pendingDate, state.pendingTime))
+            confirmButton.setAttribute("aria-disabled", "true");
+        else confirmButton.removeAttribute("aria-disabled");
+    }
+
     function refreshField() {
         input.value = state.typed !== null ? state.typed : formatForDisplay(state.value);
         if (state.invalid) input.setAttribute("aria-invalid", "true");
         else input.removeAttribute("aria-invalid");
-        // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
-        // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text.
-        input.setCustomValidity(state.invalid ? invalidLabel || state.typed || "" : "");
+        syncSubmitted();
         // The announcement (labels.invalid only): fill the status region
         // while invalid, wire the field to it via aria-errormessage, and
         // chain its id after the consumer's own aria-describedby. Empty and
@@ -1271,6 +1309,7 @@ export function initDateTimePicker(root, opts = {}) {
     // -------------------------------------------------------------
 
     function renderGrid() {
+        syncConfirm();
         if (!usesDate || !gridBody) return;
         gridBody.innerHTML = "";
         const weeks = calendarMonthMatrix(state.viewStart, firstDayOfWeek, calendar);
@@ -1638,6 +1677,7 @@ export function initDateTimePicker(root, opts = {}) {
         const minute = parsedPending ? parsedPending.minute : 0;
         state.pendingTime = formatIsoTime({ hour, minute });
         renderTimeOptions();
+        syncConfirm();
     }
 
     function setMinute(minute) {
@@ -1645,6 +1685,7 @@ export function initDateTimePicker(root, opts = {}) {
         const hour = parsedPending ? parsedPending.hour : 0;
         state.pendingTime = formatIsoTime({ hour, minute });
         renderTimeOptions();
+        syncConfirm();
     }
 
     /** Cross between AM and PM without changing the minute of the hour. */
@@ -1686,8 +1727,8 @@ export function initDateTimePicker(root, opts = {}) {
         const c = committed();
         state.pendingDate = c.date || nearestSelectable(state.today);
         state.pendingTime = c.time || defaultTime();
-        state.cursor = state.pendingDate;
-        const anchor = parseIsoDate(state.pendingDate) || parseIsoDate(state.today);
+        state.cursor = state.pendingDate || clampDay(state.today);
+        const anchor = parseIsoDate(state.cursor);
         if (anchor) {
             state.viewStart = calendarMonthStart(formatIsoDate(anchor), calendar);
         }
@@ -1718,16 +1759,25 @@ export function initDateTimePicker(root, opts = {}) {
         }
     }
 
+    /**
+     * The value a pending day and time make, or `""` when Confirm must not commit them. An incomplete datetime is not
+     * committed: half a timestamp is not a smaller truth, it is a different one. Nor is a day that the limits or
+     * `isDateDisabled` refuse now, which may be since it was chosen (tasks.md P98-T3). The value already committed stays.
+     */
+    function confirmable(date, time) {
+        const next = joinValue(date, time, mode);
+        if (next && next !== state.value && usesDate && dayDisabled(date)) return "";
+        return next;
+    }
+
     function commit() {
-        const next = joinValue(state.pendingDate, state.pendingTime, mode);
-        // An incomplete datetime is not committed -- half a timestamp is a
-        // different truth, not a smaller one.
+        const next = confirmable(state.pendingDate, state.pendingTime);
         if (!next) return;
         state.typed = null;
         state.invalid = false;
         if (next !== state.value) {
             state.value = next;
-            hiddenInput.value = next;
+            syncSubmitted();
             if (typeof opts.onChange === "function") opts.onChange(next);
         }
         refreshField();
@@ -1739,7 +1789,7 @@ export function initDateTimePicker(root, opts = {}) {
         state.invalid = false;
         if (state.value !== "") {
             state.value = "";
-            hiddenInput.value = "";
+            syncSubmitted();
             if (typeof opts.onChange === "function") opts.onChange("");
         }
         refreshField();
@@ -1850,6 +1900,8 @@ export function initDateTimePicker(root, opts = {}) {
 
     function onInput(event) {
         state.typed = event.currentTarget.value;
+        state.draft = readTyped(state.typed);
+        syncSubmitted();
     }
 
     function parseTypedForMode(text) {
@@ -1859,53 +1911,42 @@ export function initDateTimePicker(root, opts = {}) {
         return parseDateTimeInput(text, locale);
     }
 
+    /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
+    function readTyped(text) {
+        if (!text.trim()) return "";
+        const parsed =
+            typeof opts.parseInput === "function" ? opts.parseInput(text) : parseTypedForMode(text);
+        if (!parsed) return null;
+        // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
+        // invalid, rather than being silently snapped to some nearby legal date the user never typed.
+        const { date } = splitValue(parsed, mode);
+        return usesDate && date && dayDisabled(date) ? null : parsed;
+    }
+
+    /** Resolve typed text on blur or Enter. */
     function resolveTyped() {
         if (state.typed === null) return;
         const text = state.typed;
-
-        if (!text.trim()) {
-            state.typed = null;
-            state.invalid = false;
-            if (state.value !== "") {
-                state.value = "";
-                hiddenInput.value = "";
-                if (typeof opts.onChange === "function") opts.onChange("");
-            }
-            refreshField();
-            return;
-        }
-
-        const parsed =
-            typeof opts.parseInput === "function" ? opts.parseInput(text) : parseTypedForMode(text);
-        if (!parsed) {
+        const next = readTyped(text);
+        if (next === null) {
             state.invalid = true;
             refreshField();
             if (typeof opts.onInvalidInput === "function") opts.onInvalidInput(text);
             return;
         }
-
-        const { date } = splitValue(parsed, mode);
-        if (usesDate && date && dayDisabled(date)) {
-            // Parseable but out of bounds. The text stays put and the field
-            // is marked invalid rather than silently snapped to a nearby
-            // legal date the user never typed.
-            state.invalid = true;
-            refreshField();
-            if (typeof opts.onInvalidInput === "function") opts.onInvalidInput(text);
-            return;
-        }
-
         state.typed = null;
         state.invalid = false;
-        if (parsed !== state.value) {
-            state.value = parsed;
-            hiddenInput.value = parsed;
-            if (typeof opts.onChange === "function") opts.onChange(parsed);
+        if (next !== state.value) {
+            state.value = next;
+            syncSubmitted();
+            if (typeof opts.onChange === "function") opts.onChange(next);
         }
         refreshField();
     }
 
     function onFieldKeydown(event) {
+        // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
             resolveTyped();
@@ -2098,7 +2139,6 @@ export function initDateTimePicker(root, opts = {}) {
             state.typed = null;
             state.invalid = false;
             state.value = initialValue;
-            hiddenInput.value = initialValue;
             state.timeZone = initialZone;
             if (hiddenZoneInput) hiddenZoneInput.value = initialZone;
             if (zoneSelect) zoneSelect.value = initialZone;

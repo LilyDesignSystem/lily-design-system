@@ -218,6 +218,9 @@ Returns `{open, close, commit, clear, getValue, destroy}`.
   can be activated repeatedly; grid `PageUp`/`PageDown` carries focus
   with the cursor.
 
+While the text is refused a form does not submit: the field fails native validation, and a `novalidate` form sends no
+date at all, never the last committed one.
+
 ### Stop at the limits, and say so
 
 A key or step button that would go past `min` or `max` stops on the limit, and

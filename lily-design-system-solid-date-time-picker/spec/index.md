@@ -496,7 +496,8 @@ different one.
 ### 5.2 Opening
 
 On open the component samples today, seeds the pending date from the
-committed value (or the nearest selectable day to today), seeds the
+committed value (or the nearest selectable day to today, a limit more than a year away
+included; none when no day can be chosen), seeds the
 pending time from the committed time (or now, snapped down to
 `minuteStep`), points the view at that month, and moves focus to the grid
 cursor — or, in `"time"` mode, to the first control in the dialog.
@@ -520,6 +521,10 @@ focus, since the user has already put it somewhere.
 
 `onChange` fires only when the committed value actually differs from the
 previous one.
+
+Confirm commits only a day that can be chosen now. When the limits or the veto refuse the pending day, which may be since
+it was chosen, or when no day can be chosen, the button is `aria-disabled` and does nothing; it keeps focus. The value
+already committed is not refused: confirming it closes the dialog (P98-T3).
 
 ### 5.4 Typed input
 
@@ -555,6 +560,14 @@ does not propagate, so a surrounding dialog stays open. When no edit is
 pending the key is untouched.
 
 Clearing the field to empty commits `""`.
+
+A form gets what the field says. While text is being typed the hidden input already holds the date it reads as, so a form
+sent from the keyboard or by script does not send the old one. While the text is refused both hidden inputs are disabled
+and the field fails native validation, so a form that skips validation (`novalidate`) sends no date rather than the last
+committed one (P98-T2).
+
+A key pressed while an input method composes belongs to it: Enter confirms its characters and Escape drops them, and the
+picker does nothing (P98-T12).
 
 `"time"` mode accepts `9:30`, `09:30`, `0930`, `9.30`, and a trailing
 `am`/`pm`.
@@ -866,6 +879,9 @@ title carries its clause number. 65 tests total, using vitest + jsdom +
 | §7.105 | The selects stay within `min` and `max`: only those years, months outside them disabled, and a year that would pass a limit lands on it (P97-T6).                                                                                                                                                                                                                                                 |
 | §7.106 | The selects follow `calendar`: thirteen months in a Hebrew leap year, and a leap month finds its place in another year (P97-T6).                                                                                                                                                                                                                                                                  |
 | §7.109 | Tab and Shift+Tab go to the next control and round the ends, passing one that cannot take focus, whatever the browser would skip (P97-T12).                                                                                                                                                                                                                                                       |
+| §7.110 | A form gets what the field says: a date as it is typed, before blur; nothing, neither date nor zone, while the text is refused, even from a form that skips native validation (P98-T2).                                                                                                                                                                                                           |
+| §7.111 | Confirm never commits a day the limits or the veto refuse, also when they changed after it was chosen; it is then `aria-disabled` and the dialog stays open. With no selectable day none is pending, and a limit more than a year away is the day offered (P98-T3).                                                                                                                               |
+| §7.112 | Keys pressed while an input method composes are left to it: Enter commits nothing and Escape discards nothing (P98-T12).                                                                                                                                                                                                                                                                          |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

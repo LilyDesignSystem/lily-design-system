@@ -394,6 +394,9 @@ dialog (matching `<input type="date">`); `Escape` discards a pending
 typed edit — the committed value comes back on display and the invalid
 state clears — and is left alone when nothing is pending.
 
+While the text is refused a form does not submit: the field fails native validation, and a `novalidate` form sends no
+date at all, never the last committed one.
+
 On the **grid**: arrows move by a day / a week; `Home`/`End` reach the
 week's ends; `Page Up`/`Page Down` page the month, `Shift` pages the
 year; `Enter`/`Space` selects the cursor's day. Paging from the header's

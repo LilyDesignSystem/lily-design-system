@@ -211,6 +211,9 @@ never silently snapped to a nearby legal date. Supply `parseInput` to plug
 in your own parser. `Escape` discards a pending edit and shows the
 committed value again.
 
+While the text is refused a form does not submit: the field fails native validation, and a `novalidate` form sends no
+date at all, never the last committed one.
+
 ### Announce refusals, and explain the keyboard
 
 Two optional labels make the control markedly better with a screen

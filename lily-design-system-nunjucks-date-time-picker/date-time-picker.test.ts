@@ -1574,6 +1574,119 @@ describe("P72-T1", () => {
     });
 });
 
+// A form gets what the field says, and Confirm never commits a refused day (tasks.md P98-T2, P98-T3, P98-T12).
+describe("P98 form safety", () => {
+    let at: Parts;
+    const confirm = () => document.querySelector(".date-time-picker-confirm") as HTMLButtonElement;
+    /** What a form would send for the picker now, in name order: the date, then the time zone. */
+    const sent = () => {
+        const form = document.createElement("form");
+        form.append(at.root.cloneNode(true));
+        const data = new FormData(form);
+        const name = at.hiddenInput.name;
+        return [data.get(name), data.get(`${name}-time-zone`)];
+    };
+
+    test("§7.110 a form gets a date as it is typed, and nothing for one that is refused", () => {
+        const onChange = vi.fn();
+        at = setup(
+            {
+                value: "2026-12-07",
+                timeZone: "Europe/London",
+                labels: { ...LABELS, timeZone: "Time zone" },
+            },
+            { onChange, today: "2026-03-15" },
+        );
+        expect(sent()).toEqual(["2026-12-07", "Europe/London"]);
+        at.input.value = "08/12/2026";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        expect(sent()).toEqual(["2026-12-08", "Europe/London"]);
+        at.input.value = "31/02/2026";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        expect(sent()).toEqual([null, null]);
+        expect(at.input.validity.valid).toBe(false);
+        // Not marked yet: the person is still typing.
+        expect(at.input.getAttribute("aria-invalid")).toBeNull();
+        at.input.value = "";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        expect(sent()).toEqual(["", "Europe/London"]);
+        expect(at.input.validity.valid).toBe(true);
+        at.input.value = "31/02/2026";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        keydown(at.input, "Escape");
+        expect(sent()).toEqual(["2026-12-07", "Europe/London"]);
+        expect(at.input.validity.valid).toBe(true);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.111 with every day blocked, Confirm says so and commits nothing", () => {
+        const onChange = vi.fn();
+        at = setup({}, { onChange, today: "2026-03-15", isDateDisabled: () => true });
+        click(at.button);
+        expect(cursorDate(at.dialog)).toBe("2026-03-15");
+        expect(confirm().getAttribute("aria-disabled")).toBe("true");
+        click(confirm());
+        expect(onChange).not.toHaveBeenCalled();
+        expect(sent()[0]).toBe("");
+        expect(at.dialog.hidden).toBe(false);
+    });
+
+    test("§7.111 a first day more than a year ahead is the day offered", () => {
+        const onChange = vi.fn();
+        at = setup({ min: "2028-01-10" }, { onChange, today: "2026-03-15" });
+        click(at.button);
+        expect(cursorDate(at.dialog)).toBe("2028-01-10");
+        expect(confirm().getAttribute("aria-disabled")).toBeNull();
+        click(confirm());
+        expect(onChange).toHaveBeenCalledExactlyOnceWith("2028-01-10");
+    });
+
+    test("§7.111 a day blocked since it was chosen is refused, and the value already committed stays", () => {
+        const onChange = vi.fn();
+        let blocked = false;
+        at = setup(
+            { value: "2026-03-10", confirmOnSelect: false },
+            { onChange, today: "2026-03-15", isDateDisabled: () => blocked },
+        );
+        click(at.button);
+        click(dayButton(at.dialog, "2026-03-12"));
+        blocked = true;
+        click(confirm());
+        expect(at.dialog.hidden).toBe(false);
+        expect(sent()[0]).toBe("2026-03-10");
+        keydown(at.dialog, "Escape");
+        click(at.button);
+        expect(confirm().getAttribute("aria-disabled")).toBeNull();
+        click(confirm());
+        expect(at.dialog.hidden).toBe(true);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.111 a blocked day does not stop a time", () => {
+        const onChange = vi.fn();
+        at = setup(
+            { mode: "time", labels: LABELS },
+            { onChange, today: "2026-03-15", isDateDisabled: () => true },
+        );
+        click(at.button);
+        click(confirm());
+        expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^\d\d:\d\d$/));
+    });
+
+    test("§7.112 keys pressed while an input method composes are left to it", () => {
+        const onChange = vi.fn();
+        at = setup({ value: "2026-12-07" }, { onChange, today: "2026-03-15" });
+        at.input.value = "08/12/2026";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        keydown(at.input, "Enter", { isComposing: true });
+        keydown(at.input, "Escape", { keyCode: 229 });
+        expect(onChange).not.toHaveBeenCalled();
+        expect(at.input.value).toBe("08/12/2026");
+        keydown(at.input, "Enter");
+        expect(onChange).toHaveBeenCalledExactlyOnceWith("2026-12-08");
+    });
+});
+
 describe("P72-T5", () => {
     test("§7.96 years are checked as written: 2e3 and a five-digit year are rejected, 0099 is the year 99, and only two digits pivot", () => {
         expect(parseDateInput("15/03/2e3", "en-GB")).toBeNull();

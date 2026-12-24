@@ -172,6 +172,9 @@ never silently snapped to a nearby legal date the user did not type.
 committed display and clearing the invalid state without committing
 anything; when nothing is pending the key is left alone.
 
+While the text is refused a form does not submit: the field fails native validation, and a `novalidate` form sends no
+date at all, never the last committed one.
+
 Supply `Labels.Invalid` to have the refusal _announced_ as well as
 marked: a `role="status"` live region (class hook
 `date-time-picker-status`, present-but-empty while the field is valid)

@@ -1033,12 +1033,21 @@
      */
     let typed = $state<string | null>(null);
 
+    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
+    let draft = $state<string | null>("");
+    /**
+     * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
+     * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
+     * (tasks.md P98-T2).
+     */
+    const submitted = $derived(typed === null ? (value ?? "") : draft);
+
     let rootEl: HTMLDivElement | undefined = $state();
     // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
     // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
     // reset clear it.
     $effect(() => {
-        const message = invalid ? labels.invalid || typed || "" : "";
+        const message = submitted === null ? labels.invalid || typed || "" : "";
         rootEl
             ?.querySelector<HTMLInputElement>(".date-time-picker-input")
             ?.setCustomValidity(message);
@@ -1291,19 +1300,26 @@
         return isDateDisabled?.(isoDate) === true;
     }
 
-    /** The nearest selectable day to `isoDate`, searching outwards. */
+    /** `isoDate`, or the limit it is past. */
+    function clampDay(isoDate: string): string {
+        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
+        return parseIsoDate(limit) ? limit : isoDate;
+    }
+
+    /**
+     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
+     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
+     */
     function nearestSelectable(isoDate: string): string {
-        if (!dayDisabled(isoDate)) return isoDate;
-        // Bounded: a year either way is far beyond any real min/max window,
-        // and an unbounded search would hang on a predicate that disables
-        // everything.
-        for (let delta = 1; delta <= 366; delta++) {
-            const after = addDays(isoDate, delta);
+        const from = clampDay(isoDate);
+        // Bounded: an unbounded search would hang on a predicate that disables everything.
+        for (let delta = 0; delta <= 366; delta++) {
+            const after = addDays(from, delta);
             if (!dayDisabled(after)) return after;
-            const before = addDays(isoDate, -delta);
+            const before = addDays(from, -delta);
             if (!dayDisabled(before)) return before;
         }
-        return isoDate;
+        return "";
     }
 
     // ---------------------------------------------------------------
@@ -1319,8 +1335,8 @@
         deviceToday = todayIso();
         pendingDate = committed.date || nearestSelectable(today);
         pendingTime = committed.time || defaultTime();
-        cursor = pendingDate;
-        const anchor = parseIsoDate(pendingDate) ?? parseIsoDate(today);
+        cursor = pendingDate || clampDay(today);
+        const anchor = parseIsoDate(cursor);
         if (anchor) viewStart = calendarMonthStart(formatIsoDate(anchor), calendar);
         open = true;
         queueMicrotask(() => focusInitial());
@@ -1387,11 +1403,20 @@
         };
     });
 
+    /**
+     * The value a pending day and time make, or `""` when Confirm must not commit them. An incomplete datetime is not
+     * committed: half a timestamp is not a smaller truth, it is a different one. Nor is a day that the limits or
+     * `isDateDisabled` refuse now, which may be since it was chosen (tasks.md P98-T3). The value already committed stays.
+     */
+    function confirmable(date: string, time: string): string {
+        const next = joinValue(date, time, mode);
+        if (next && next !== value && usesDate && dayDisabled(date)) return "";
+        return next;
+    }
+
     /** Commit the pending selection to `value` and notify. */
     function commit(): void {
-        const next = joinValue(pendingDate, pendingTime, mode);
-        // An incomplete datetime is not committed. Half a timestamp is not
-        // a smaller truth; it is a different one.
+        const next = confirmable(pendingDate, pendingTime);
         if (!next) return;
         typed = null;
         invalid = false;
@@ -1703,6 +1728,7 @@
 
     function onInput(event: Event): void {
         typed = (event.currentTarget as HTMLInputElement).value;
+        draft = readTyped(typed);
     }
 
     /** Default text parsing, per mode. */
@@ -1713,48 +1739,37 @@
         return parseDateTimeInput(text, locale);
     }
 
+    /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
+    function readTyped(text: string): string | null {
+        if (!text.trim()) return "";
+        const parsed = parseInput ? parseInput(text) : parseTypedForMode(text);
+        if (!parsed) return null;
+        // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
+        // invalid, rather than being silently snapped to some nearby legal date the user never typed.
+        const { date } = splitValue(parsed, mode);
+        return usesDate && date && dayDisabled(date) ? null : parsed;
+    }
+
     /** Resolve typed text on blur or Enter. */
     function resolveTyped(): void {
         if (typed === null) return;
-        const text = typed;
-
-        if (!text.trim()) {
-            typed = null;
-            invalid = false;
-            if (value !== "") {
-                value = "";
-                onChange?.("");
-            }
-            return;
-        }
-
-        const parsed = parseInput ? parseInput(text) : parseTypedForMode(text);
-        if (!parsed) {
+        const next = readTyped(typed);
+        if (next === null) {
             invalid = true;
-            onInvalidInput?.(text);
+            onInvalidInput?.(typed);
             return;
         }
-
-        const { date } = splitValue(parsed, mode);
-        if (usesDate && date && dayDisabled(date)) {
-            // Parseable but out of bounds. Same outcome as unparseable: the
-            // text stays put and the field is marked invalid, rather than
-            // being silently snapped to some nearby legal date the user
-            // never typed.
-            invalid = true;
-            onInvalidInput?.(text);
-            return;
-        }
-
         typed = null;
         invalid = false;
-        if (parsed !== value) {
-            value = parsed;
-            onChange?.(parsed);
+        if (next !== value) {
+            value = next;
+            onChange?.(next);
         }
     }
 
     function onFieldKeydown(event: KeyboardEvent): void {
+        // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
             resolveTyped();
@@ -1889,15 +1904,15 @@
     <input
         type="hidden"
         {name}
-        value={value ?? ""}
-        {disabled}
+        value={submitted ?? value ?? ""}
+        disabled={disabled || submitted === null}
     />
     {#if labels.timeZone}
         <input
             type="hidden"
             name={`${name}-time-zone`}
             value={timeZone}
-            {disabled}
+            disabled={disabled || submitted === null}
         />
     {/if}
 
@@ -2364,6 +2379,7 @@
             <button
                 type="button"
                 class="date-time-picker-confirm"
+                aria-disabled={open && !confirmable(pendingDate, pendingTime) ? "true" : undefined}
                 onclick={commit}
             >
                 {labels.confirm}

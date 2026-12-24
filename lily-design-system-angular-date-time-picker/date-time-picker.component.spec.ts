@@ -1561,6 +1561,115 @@ describe("P72-T1", () => {
     });
 });
 
+// A form gets what the field says, and Confirm never commits a refused day (tasks.md P98-T2, P98-T3, P98-T12).
+describe("P98 form safety", () => {
+    let fixture: ComponentFixture<DateTimePicker>;
+    const confirm = () => document.querySelector(".date-time-picker-confirm") as HTMLButtonElement;
+    /** What a form would send for the picker now, in name order: the date, then the time zone. */
+    const sent = () => {
+        const form = document.createElement("form");
+        form.append(root(fixture).cloneNode(true));
+        const data = new FormData(form);
+        const name = hidden(fixture).name;
+        return [data.get(name), data.get(`${name}-time-zone`)];
+    };
+
+    test("§7.110 a form gets a date as it is typed, and nothing for one that is refused", async () => {
+        const onChange = vi.fn();
+        fixture = mount({
+            value: "2026-12-07",
+            timeZone: "Europe/London",
+            labels: { ...LABELS, timeZone: "Time zone" },
+        });
+        fixture.componentInstance.change.subscribe(onChange);
+        expect(sent()).toEqual(["2026-12-07", "Europe/London"]);
+        typeInto(fixture, field(fixture), "08/12/2026");
+        expect(sent()).toEqual(["2026-12-08", "Europe/London"]);
+        typeInto(fixture, field(fixture), "31/02/2026");
+        expect(sent()).toEqual([null, null]);
+        expect(field(fixture).validity.valid).toBe(false);
+        // Not marked yet: the person is still typing.
+        expect(field(fixture).getAttribute("aria-invalid")).toBeNull();
+        typeInto(fixture, field(fixture), "");
+        expect(sent()).toEqual(["", "Europe/London"]);
+        expect(field(fixture).validity.valid).toBe(true);
+        typeInto(fixture, field(fixture), "31/02/2026");
+        await keydownSettled(fixture, field(fixture), "Escape");
+        expect(sent()).toEqual(["2026-12-07", "Europe/London"]);
+        expect(field(fixture).validity.valid).toBe(true);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.111 with every day blocked, Confirm says so and commits nothing", async () => {
+        const onChange = vi.fn();
+        fixture = mount({ isDateDisabled: () => true });
+        fixture.componentInstance.change.subscribe(onChange);
+        await open(fixture);
+        expect(cursorDate(fixture)).toBe("2026-03-15");
+        expect(confirm().getAttribute("aria-disabled")).toBe("true");
+        await clickSettled(fixture, confirm());
+        expect(onChange).not.toHaveBeenCalled();
+        expect(sent()[0]).toBe("");
+        expect(dialog(fixture).hidden).toBe(false);
+    });
+
+    test("§7.111 a first day more than a year ahead is the day offered", async () => {
+        const onChange = vi.fn();
+        fixture = mount({ min: "2028-01-10" });
+        fixture.componentInstance.change.subscribe(onChange);
+        await open(fixture);
+        expect(cursorDate(fixture)).toBe("2028-01-10");
+        expect(confirm().getAttribute("aria-disabled")).toBeNull();
+        await clickSettled(fixture, confirm());
+        expect(onChange).toHaveBeenCalledExactlyOnceWith("2028-01-10");
+    });
+
+    test("§7.111 a day blocked since it was chosen is refused, and the value already committed stays", async () => {
+        const onChange = vi.fn();
+        let blocked = false;
+        fixture = mount({
+            value: "2026-03-10",
+            confirmOnSelect: false,
+            isDateDisabled: () => blocked,
+        });
+        fixture.componentInstance.change.subscribe(onChange);
+        await open(fixture);
+        await clickSettled(fixture, day(fixture, "2026-03-12"));
+        blocked = true;
+        await clickSettled(fixture, confirm());
+        expect(dialog(fixture).hidden).toBe(false);
+        expect(sent()[0]).toBe("2026-03-10");
+        await keydownSettled(fixture, dialog(fixture), "Escape");
+        await open(fixture);
+        expect(confirm().getAttribute("aria-disabled")).toBeNull();
+        await clickSettled(fixture, confirm());
+        expect(dialog(fixture).hidden).toBe(true);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.111 a blocked day does not stop a time", async () => {
+        const onChange = vi.fn();
+        fixture = mount({ mode: "time", labels: TIME_LABELS, isDateDisabled: () => true });
+        fixture.componentInstance.change.subscribe(onChange);
+        await open(fixture);
+        await clickSettled(fixture, confirm());
+        expect(onChange).toHaveBeenCalledExactlyOnceWith("10:30");
+    });
+
+    test("§7.112 keys pressed while an input method composes are left to it", async () => {
+        const onChange = vi.fn();
+        fixture = mount({ value: "2026-12-07" });
+        fixture.componentInstance.change.subscribe(onChange);
+        typeInto(fixture, field(fixture), "08/12/2026");
+        await keydownSettled(fixture, field(fixture), "Enter", { isComposing: true });
+        await keydownSettled(fixture, field(fixture), "Escape", { keyCode: 229 });
+        expect(onChange).not.toHaveBeenCalled();
+        expect(field(fixture).value).toBe("08/12/2026");
+        await keydownSettled(fixture, field(fixture), "Enter");
+        expect(onChange).toHaveBeenCalledExactlyOnceWith("2026-12-08");
+    });
+});
+
 describe("P72-T5", () => {
     test("§7.96 years are checked as written: 2e3 and a five-digit year are rejected, 0099 is the year 99, and only two digits pivot", () => {
         expect(parseDateInput("15/03/2e3", "en-GB")).toBeNull();
