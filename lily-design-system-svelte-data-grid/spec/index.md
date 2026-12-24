@@ -392,7 +392,9 @@ Keys pressed on a widget inside a cell are never swallowed (§6).
   is absent.
 - §8.14 `storageKey` persists column widths, hidden columns, and sort
   state to `localStorage` and restores them on a fresh mount; it never
-  persists `rows` or `selected`.
+  persists `rows` or `selected`. When `storageKey` changes, the view
+  saved under the new key replaces the one on screen; with none saved,
+  the one on screen stays and is saved under the new key.
 - §8.15 Extra attributes spread onto the root `<div>`.
 - §8.16 No virtualization: every row of the current page renders
   eagerly, with no windowing/recycling machinery — documented non-goal,

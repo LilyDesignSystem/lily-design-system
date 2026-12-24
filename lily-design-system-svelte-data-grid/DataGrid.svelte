@@ -1061,11 +1061,12 @@
     // Persistence (view state only: widths, hidden columns, sort — never rows/selection)
     // ---------------------------------------------------------------
 
-    let restored = false;
+    let restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
 
     $effect(() => {
-        if (!storageKey || restored) return;
-        restored = true;
+        if (storageKey === restoredKey) return;
+        restoredKey = storageKey;
+        if (!storageKey) return;
         const saved = loadViewState<DataGridSort>(storageKey, {
             columnIds: columns.map((c) => c.id),
             upgrade: storageUpgrade,

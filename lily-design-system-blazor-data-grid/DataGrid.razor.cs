@@ -208,7 +208,7 @@ public partial class DataGrid : ComponentBase
     private bool _focusEditorPending;
     // Set when typing opened the editor (EditOnType), so the caret goes after the typed key instead of selecting it.
     private bool _caretAtEnd;
-    private bool _restored;
+    private string? _restoredKey; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
     private bool _indeterminateDirty = true;
     private double _scrollTop;
     private string? _draggingColumnId;
@@ -1060,8 +1060,9 @@ public partial class DataGrid : ComponentBase
 
     private async Task RestoreAsync()
     {
-        if (string.IsNullOrEmpty(StorageKey) || _restored) return;
-        _restored = true;
+        if (StorageKey == _restoredKey) return;
+        _restoredKey = StorageKey;
+        if (string.IsNullOrEmpty(StorageKey)) return;
         try
         {
             var raw = await JS.InvokeAsync<string?>("eval", $"localStorage.getItem({JsonString(StorageKey)})");
@@ -1069,6 +1070,7 @@ public partial class DataGrid : ComponentBase
             var saved = DataGridViewStates.Read(raw, Columns.Select(c => c.Id).ToList(), StorageUpgrade);
             if (saved is not null)
             {
+                _columnWidths.Clear();
                 foreach (var (k, v) in saved.ColumnWidths) _columnWidths[k] = v;
                 if (saved.HiddenColumnIds is not null) { _hiddenColumnIds.Clear(); foreach (var id in saved.HiddenColumnIds) _hiddenColumnIds.Add(id); }
                 if (saved.Sort is { } sort)
@@ -1090,7 +1092,7 @@ public partial class DataGrid : ComponentBase
 
     private async Task PersistAsync()
     {
-        if (string.IsNullOrEmpty(StorageKey) || !_restored) return;
+        if (string.IsNullOrEmpty(StorageKey) || StorageKey != _restoredKey) return;
         try
         {
             var snapshot = JsonSerializer.Serialize(new
@@ -1115,7 +1117,7 @@ public partial class DataGrid : ComponentBase
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender) await RestoreAsync();
+        await RestoreAsync();
         try
         {
             if (_scrollToPending is { } scrollTo)

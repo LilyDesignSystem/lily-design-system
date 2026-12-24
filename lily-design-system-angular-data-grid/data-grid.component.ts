@@ -1331,12 +1331,12 @@ export class DataGrid {
         });
 
         // Persistence (view state only: widths, hidden columns, sort — never rows/selection).
-        let restored = false;
+        let restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
         effect(() => {
             const key = this.storageKey();
-            if (!key || restored) return;
-            restored = true;
-            untracked(() => this.restoreView(key));
+            if (key === restoredKey) return;
+            restoredKey = key;
+            if (key) untracked(() => this.restoreView(key));
         });
         effect(() => {
             const key = this.storageKey();

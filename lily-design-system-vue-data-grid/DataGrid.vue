@@ -1410,11 +1410,12 @@ function onGridKeydown(event: KeyboardEvent): void {
 // Persistence (view state only: widths, hidden columns, sort — never rows/selection)
 // ---------------------------------------------------------------
 
-let restored = false;
+let restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
 
 function restoreView(): void {
-    if (!props.storageKey || restored) return;
-    restored = true;
+    if (props.storageKey === restoredKey) return;
+    restoredKey = props.storageKey;
+    if (!props.storageKey) return;
     const saved = loadViewState<DataGridSort>(props.storageKey, {
         columnIds: props.columns.map((c) => c.id),
         upgrade: props.storageUpgrade,
@@ -1425,11 +1426,11 @@ function restoreView(): void {
     if (saved.sort) sort.value = saved.sort;
     if (saved.columnOrder) columnOrder.value = saved.columnOrder;
 }
-restoreView();
 
 watch(
-    [columnWidths, hiddenColumnIds, sort, columnOrder],
+    [() => props.storageKey, columnWidths, hiddenColumnIds, sort, columnOrder],
     () => {
+        restoreView();
         if (!props.storageKey) return;
         saveViewState(props.storageKey, {
             columnWidths: columnWidths.value,

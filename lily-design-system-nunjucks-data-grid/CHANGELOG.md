@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** changing `storageKey` did not load the view saved under the new key, and saved the old key's view over it (tasks.md P98-T16).
+
 ## 0.11.2 — 2026-12-24
 
 - **Fixed (accessibility):** Enter on a cell whose first control is disabled, hidden or inert goes to the next one that takes focus. A cell with none left is no longer marked entered, and Enter activates its row (tasks.md P98-T10).

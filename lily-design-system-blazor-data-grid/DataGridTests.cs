@@ -518,6 +518,29 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void P98_T16_A_New_StorageKey_Loads_The_View_Saved_Under_It_And_Writes_Over_Neither()
+    {
+        var writes = new List<string>();
+        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
+        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem(\"lily-key-b\")"))
+            .SetResult("""{"version":1,"columnWidths":{"name":200},"columnOrder":["email","name"]}""");
+        var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-key-a"));
+        string FirstCell() => Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]);
+        Assert.Equal("Bob", FirstCell());
+
+        cut.SetParametersAndRender(p => p.Add(x => x.StorageKey, "lily-key-b"));
+        Assert.Equal("bob@example.com", FirstCell());
+        Assert.All(writes.Where(w => w.Contains("lily-key-b")), w => Assert.Contains("200", w));
+        Assert.All(writes.Where(w => w.Contains("lily-key-a")), w => Assert.DoesNotContain("200", w));
+
+        // Nothing is saved under this one, so the view on screen stays and is saved.
+        cut.SetParametersAndRender(p => p.Add(x => x.StorageKey, "lily-key-c"));
+        Assert.Equal("bob@example.com", FirstCell());
+        Assert.Contains("lily-key-c", writes.Last());
+        Assert.Contains("200", writes.Last());
+    }
+
+    [Fact]
     public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
     {
         var writes = new List<string>();

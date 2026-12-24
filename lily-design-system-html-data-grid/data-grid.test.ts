@@ -496,6 +496,23 @@ describe("footer totals, pinned offset, remembered order (ported from Svelte)", 
             "bob@example.com",
         );
     });
+
+    test("a new storageKey loads the view saved under it and writes over neither (P98-T16)", async () => {
+        const read = (key: string) => JSON.parse(localStorage.getItem(key)!);
+        const firstCell = () => bodyRows()[0].querySelectorAll(".data-table-td")[0].textContent;
+        const saved = { version: 1, columnWidths: { name: 200 }, columnOrder: ["email", "name"] };
+        localStorage.setItem("lily-key-b", JSON.stringify(saved));
+        mount({}, { "storage-key": "lily-key-a" });
+        expect(firstCell()).toBe("Bob");
+        grid.storageKey = "lily-key-b";
+        expect(firstCell()).toBe("bob@example.com");
+        expect(read("lily-key-b")).toMatchObject(saved);
+        expect(read("lily-key-a")).toMatchObject({ columnWidths: {}, columnOrder: [] });
+        // Nothing is saved under this one, so the view on screen stays and is saved.
+        grid.storageKey = "lily-key-c";
+        expect(firstCell()).toBe("bob@example.com");
+        expect(read("lily-key-c")).toMatchObject(saved);
+    });
 });
 
 describe("a saved view survives a change of shape (P80-T5)", () => {

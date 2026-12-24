@@ -520,7 +520,7 @@ export class DataGrid extends HTMLElement {
     #statusMessage = "";
     #scrollTop = 0;
     #draggingColumnId: string | null = null;
-    #restored = false;
+    #restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
     #rendering = false;
     #pendingFocus: "cell" | "editor" | "search" | null = null;
     #searchSelection: [number, number] | null = null;
@@ -1216,8 +1216,9 @@ export class DataGrid extends HTMLElement {
 
     #restoreView(): void {
         const key = this.storageKey;
-        if (!key || this.#restored) return;
-        this.#restored = true;
+        if (key === this.#restoredKey) return;
+        this.#restoredKey = key;
+        if (!key) return;
         const saved = loadViewState<DataGridSort>(key, {
             columnIds: this.columns.map((c) => c.id),
             upgrade: this.#storageUpgrade,
@@ -1233,7 +1234,7 @@ export class DataGrid extends HTMLElement {
 
     #persistView(): void {
         const key = this.storageKey;
-        if (!key || !this.#restored) return;
+        if (!key || key !== this.#restoredKey) return;
         saveViewState(key, {
             columnWidths: this.#widths,
             hiddenColumnIds: [...this.#hidden],

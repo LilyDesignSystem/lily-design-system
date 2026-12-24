@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** changing `StorageKey` did not load the view saved under the new key, and saved the old key's view over it (tasks.md P98-T16).
+
 ## 0.11.3 — 2026-12-24
 
 - **Fixed:** a Shift-click selected the wrong rows when the grid was sorted, filtered or given new rows after the first click, because the start of the range was kept as a place, not as a row (tasks.md P98-T4).
