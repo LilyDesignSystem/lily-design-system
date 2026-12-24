@@ -118,3 +118,108 @@ describe("RangeFieldset", () => {
         expect((root.querySelector("fieldset") as HTMLFieldSetElement).disabled).toBe(true);
     });
 });
+
+test("the form owns both thumbs and resets to the ordered pair even after an immediate edit", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "outside-range";
+    try {
+        const { fixture, lower, upper } = render({
+            minimum: 75,
+            maximum: 30,
+            minimumName: "from",
+            maximumName: "to",
+            form: form.id,
+        });
+        const read = () => [...new FormData(form).values()];
+        expect(read()).toEqual(["30", "30"]);
+        upper.value = "95";
+        upper.dispatchEvent(new Event("input", { bubbles: true }));
+        form.reset();
+        lower.value = "15";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.minimum()).toBe(15);
+        expect(fixture.componentInstance.maximum()).toBe(30);
+        expect(read()).toEqual(["15", "30"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("disabled thumbs do not publish queued input events", () => {
+    const { fixture, lower, upper } = render({ minimum: 20, maximum: 80, disabled: true });
+    const changes: unknown[] = [];
+    fixture.componentInstance.change.subscribe((pair) => changes.push(pair));
+    for (const field of [lower, upper]) {
+        field.value = "42";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    expect(changes).toEqual([]);
+    expect(fixture.componentInstance.minimum()).toBe(20);
+});
+
+test("reversed limits leave a single position for both thumbs", () => {
+    const { fixture, lower, upper } = render({ min: 65, max: 10, minimum: -8, maximum: 92 });
+    for (const field of [lower, upper])
+        expect([field.min, field.max, field.value]).toEqual(["65", "65", "65"]);
+});
+
+test("narrowing the scale keeps an edit on the other thumb and does not change reset defaults", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "changing-scale";
+    try {
+        const { fixture, lower, upper } = render({ form: form.id, minimum: 20, maximum: 80 });
+        const update = (max: number) => {
+            fixture.componentRef.setInput("max", max);
+            fixture.detectChanges();
+        };
+        expect(lower.form).toBe(form);
+        lower.value = "45";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await update(60);
+        expect([lower.value, upper.value]).toEqual(["45", "60"]);
+        await update(35);
+        expect([lower.value, upper.value]).toEqual(["35", "35"]);
+        await update(100);
+        form.reset();
+        expect([lower.value, upper.value]).toEqual(["20", "80"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("reset follows the current form, ignores cancellation and stops on destroy", async () => {
+    const first = document.body.appendChild(document.createElement("form"));
+    const second = document.body.appendChild(document.createElement("form"));
+    first.id = "first-owner";
+    second.id = "second-owner";
+    try {
+        const { fixture, lower, upper } = render({ minimum: 15, maximum: 70, form: first.id });
+        const model = fixture.componentInstance;
+        const read = () => [model.minimum(), model.maximum()];
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+        move(lower, "40");
+        move(upper, "65");
+        fixture.componentRef.setInput("form", second.id);
+        fixture.detectChanges();
+        expect(lower.form).toBe(second);
+        expect(upper.form).toBe(second);
+        first.reset();
+        second.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        second.reset();
+        await settle();
+        expect(read()).toEqual([40, 65]);
+        second.reset();
+        await settle();
+        expect(read()).toEqual([15, 70]);
+        move(upper, "55");
+        second.reset();
+        fixture.destroy();
+        await settle();
+        expect(read()).toEqual([15, 55]);
+    } finally {
+        first.remove();
+        second.remove();
+    }
+});

@@ -59,6 +59,7 @@ function isComponentSource(name) {
             "menu-keys.ts",
             "modal-stack.ts",
             "pin-keys.ts",
+            "range-value.ts",
             "print-open.ts",
             "record-list-entries.ts",
             "record-list-state.ts",

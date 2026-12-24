@@ -147,8 +147,8 @@ EXTRA_TARGETS = {
     "range-value.ts": [
         "lily-design-system-svelte-headless/components/RangeInput/range-value.ts",
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/RangeInput/range-value.ts",
-        "lily-design-system-react-headless/components/range-value.ts",
-        "lily-design-system-react-next-examples/components/range-value.ts",
+        *[f"{directory}/range-value.ts" for directory in FRAMEWORK_COMPONENT_DIRS if "svelte" not in directory],
+        "lily-design-system-web-components-headless/lib/range-value.ts",
     ],
     **{
         name: [f"{directory}/{name}" for directory in FRAMEWORK_COMPONENT_DIRS]

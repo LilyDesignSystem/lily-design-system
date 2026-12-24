@@ -36,6 +36,25 @@ describe("RangeFieldset", () => {
         await move(upper(), "10");
         expect(upper().value).toBe("30");
     });
+    it("keeps edits after a cancelled reset and uses restored values for an immediate move", async () => {
+        await mount("range-fieldset");
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "range-owner";
+        lower().name = "from";
+        upper().name = "to";
+        for (const field of [lower(), upper()]) field.setAttribute("form", form.id);
+        const values = () => [...new FormData(form).values()];
+        await move(lower(), "45");
+        await move(upper(), "65");
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        expect(values()).toEqual(["45", "65"]);
+        form.reset();
+        await move(lower(), "95");
+        expect(values()).toEqual(["80", "80"]);
+        el().disabled = true;
+        expect(values()).toEqual([]);
+    });
     it("a form reset puts both thumbs back", async () => {
         await mount("range-fieldset");
         const fieldset = el();

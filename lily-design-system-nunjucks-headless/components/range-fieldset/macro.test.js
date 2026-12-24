@@ -59,3 +59,37 @@ describe("rangeFieldset", () => {
         expect(root.getAttribute("data-k")).toBe("v");
     });
 });
+
+it("associates both ordered defaults with the named external form and respects disabled ancestors", () => {
+    const { document } = render("range-fieldset", {
+        ...base,
+        attributes: { form: "external" },
+        minimum: 85,
+        maximum: 35,
+        minimumName: "from",
+        maximumName: "to",
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "external";
+    const group = document.querySelector("fieldset");
+    const values = () => [...new document.defaultView.FormData(form).values()];
+    expect(values()).toEqual(["35", "35"]);
+    group.disabled = true;
+    expect(values()).toEqual([]);
+    group.disabled = false;
+    group.querySelector("input").value = "10";
+    form.reset();
+    expect(values()).toEqual(["35", "35"]);
+});
+
+it("collapses a reversed scale before rendering the default pair", () => {
+    const { document } = render("range-fieldset", {
+        ...base,
+        min: 65,
+        max: 10,
+        minimum: -20,
+        maximum: 120,
+    });
+    for (const field of document.querySelectorAll("input"))
+        expect([field.min, field.max, field.defaultValue]).toEqual(["65", "65", "65"]);
+});

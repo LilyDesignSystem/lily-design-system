@@ -25,6 +25,7 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 - `step`: number (default: 1) — the increment of both thumbs
 - `minimumName`: string (optional) — the form field name of the lower value
 - `maximumName`: string (optional) — the form field name of the upper value
+- `form` (optional) supplies the form ID for both inputs when the group is outside its form.
 - `disabled`: boolean (default: false) — disables both thumbs
 - `onchange`: (minimum, maximum) => void (optional) — called when either value changes
 - `...restProps`: any — additional HTML attributes spread onto the `<fieldset>`

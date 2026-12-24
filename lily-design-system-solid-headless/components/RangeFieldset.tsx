@@ -12,6 +12,7 @@
 // References: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
 import { omit, createEffect, untrack } from "solid-js";
+import { rangeLimits, rangePair, nativeRangePair } from "./range-value";
 import { withDefaults } from "./defaults";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -89,24 +90,31 @@ export default function RangeFieldset(props: RangeFieldsetProps) {
     const lower: { current: HTMLInputElement | null } = { current: null };
     const upper: { current: HTMLInputElement | null } = { current: null };
 
+    const limits = () => rangeLimits(p.min, p.max);
+    const form = () => (typeof p.form === "string" ? p.form : undefined);
+    const initial = untrack(() => rangePair(p.minimum, p.maximum, limits()));
+    let previous = untrack(() => ({ minimum: p.minimum, maximum: p.maximum }));
     createEffect(
-        () => [p.minimum],
-        () =>
-            untrack(() => {
-                if (lower.current) lower.current.value = String(p.minimum);
-            }),
-    );
-    createEffect(
-        () => [p.maximum],
-        () =>
-            untrack(() => {
-                if (upper.current) upper.current.value = String(p.maximum);
-            }),
+        () => ({ minimum: p.minimum, maximum: p.maximum, scale: limits(), step: p.step }),
+        ({ minimum, maximum, scale }) => {
+            const low = lower.current;
+            const high = upper.current;
+            if (!low || !high) return;
+            nativeRangePair(
+                low,
+                high,
+                Object.is(previous.minimum, minimum) ? low.valueAsNumber : minimum,
+                Object.is(previous.maximum, maximum) ? high.valueAsNumber : maximum,
+                scale,
+            );
+            previous = { minimum, maximum };
+        },
     );
 
     function move(which: "lower" | "upper") {
         const low = lower.current!;
         const high = upper.current!;
+        if ((which === "lower" ? low : high).matches(":disabled")) return;
         if (which === "lower" && Number(low.value) > Number(high.value)) low.value = high.value;
         if (which === "upper" && Number(high.value) < Number(low.value)) high.value = low.value;
         p.onChange?.(Number(low.value), Number(high.value));
@@ -125,10 +133,11 @@ export default function RangeFieldset(props: RangeFieldsetProps) {
                 type="range"
                 aria-label={p.minimumLabel}
                 name={p.minimumName}
-                min={p.min}
-                max={p.max}
+                form={form()}
+                min={limits().min}
+                max={limits().max}
                 step={p.step}
-                defaultValue={p.minimum}
+                defaultValue={initial.low}
                 onInput={() => move("lower")}
             />
             <input
@@ -137,10 +146,11 @@ export default function RangeFieldset(props: RangeFieldsetProps) {
                 type="range"
                 aria-label={p.maximumLabel}
                 name={p.maximumName}
-                min={p.min}
-                max={p.max}
+                form={form()}
+                min={limits().min}
+                max={limits().max}
                 step={p.step}
-                defaultValue={p.maximum}
+                defaultValue={initial.high}
                 onInput={() => move("upper")}
             />
         </fieldset>

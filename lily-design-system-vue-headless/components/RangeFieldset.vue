@@ -9,7 +9,9 @@
 // Keyboard: native range keys on each thumb; Tab moves from the lower to the upper.
 // References: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch, watchPostEffect } from "vue";
+import { rangeLimits, rangePair, nativeRangePair } from "./range-value";
+import { followReset } from "./after-form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 const props = withDefaults(
@@ -32,6 +34,8 @@ const props = withDefaults(
         maximumName?: string;
         /** Disables both thumbs. */
         disabled?: boolean;
+        /** Form id for both thumbs when the group is outside its form. */
+        form?: string;
     }>(),
     { min: 0, max: 100, step: 1, disabled: false },
 );
@@ -53,50 +57,61 @@ const minimum = defineModel<number>("minimum");
 const maximum = defineModel<number>("maximum");
 
 // The values a form reset returns to.
-const initialMinimum = minimum.value ?? props.min;
-const initialMaximum = maximum.value ?? props.max;
-
+const limits = computed(() => rangeLimits(props.min, props.max));
+const initial = rangePair(
+    minimum.value ?? limits.value.min,
+    maximum.value ?? limits.value.max,
+    limits.value,
+);
 const lower = ref<HTMLInputElement | null>(null);
 const upper = ref<HTMLInputElement | null>(null);
 
-// The value attribute is what a form reset returns to, and Vue's :value binding writes
-// it too, so a model change sets only the value property.
-watch(minimum, (value) => {
-    if (lower.value && value !== undefined) lower.value.value = String(value);
+watch(
+    [minimum, maximum, limits, () => props.step],
+    ([min, max, scale], [oldMin, oldMax]) => {
+        const low = lower.value,
+            high = upper.value;
+        if (!low || !high) return;
+        nativeRangePair(
+            low,
+            high,
+            Object.is(min, oldMin) ? low.valueAsNumber : (min ?? scale.min),
+            Object.is(max, oldMax) ? high.valueAsNumber : (max ?? scale.max),
+            scale,
+        );
+    },
+    { flush: "post" },
+);
+
+// Read both native values after reset unless an input already consumed the pair.
+const follow = followReset(() => {
+    minimum.value = lower.value!.valueAsNumber;
+    maximum.value = upper.value!.valueAsNumber;
 });
-watch(maximum, (value) => {
-    if (upper.value && value !== undefined) upper.value.value = String(value);
+watchPostEffect(() => {
+    void props.form;
+    follow(lower.value?.form ?? null);
 });
+onBeforeUnmount(() => follow(null));
 
 function move(which: "lower" | "upper") {
     const low = lower.value!;
     const high = upper.value!;
+    if ((which === "lower" ? low : high).matches(":disabled")) return;
+    follow.takeReset();
     if (which === "lower" && Number(low.value) > Number(high.value)) low.value = high.value;
     if (which === "upper" && Number(high.value) < Number(low.value)) high.value = low.value;
     minimum.value = Number(low.value);
     maximum.value = Number(high.value);
-    emit("change", minimum.value, maximum.value);
+    emit("change", low.valueAsNumber, high.valueAsNumber);
 }
-
-// A form reset restores the inputs after the reset event, so read them on the next task.
-let form: HTMLFormElement | null = null;
-function onReset() {
-    setTimeout(() => {
-        if (lower.value) minimum.value = Number(lower.value.value);
-        if (upper.value) maximum.value = Number(upper.value.value);
-    }, 0);
-}
-onMounted(() => {
-    form = lower.value?.form ?? null;
-    form?.addEventListener("reset", onReset);
-});
-onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
 </script>
 
 <template>
     <!-- RangeFieldset.vue -->
     <fieldset
         class="range-fieldset"
+        :form="form"
         :disabled="disabled"
     >
         <legend class="range-fieldset-legend">{{ legend }}</legend>
@@ -106,10 +121,11 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
             type="range"
             :aria-label="minimumLabel"
             :name="minimumName"
-            :min="min"
-            :max="max"
+            :form="form"
+            :min="limits.min"
+            :max="limits.max"
             :step="step"
-            :defaultValue="initialMinimum"
+            :defaultValue="initial.low"
             @input="move('lower')"
         />
         <input
@@ -118,10 +134,11 @@ onBeforeUnmount(() => form?.removeEventListener("reset", onReset));
             type="range"
             :aria-label="maximumLabel"
             :name="maximumName"
-            :min="min"
-            :max="max"
+            :form="form"
+            :min="limits.min"
+            :max="limits.max"
             :step="step"
-            :defaultValue="initialMaximum"
+            :defaultValue="initial.high"
             @input="move('upper')"
         />
     </fieldset>

@@ -53,4 +53,28 @@ describe("RangeFieldset", function () {
         });
         expect(result).toEqual(["20", "80", "20", "80"]);
     });
+    it("resets against the current scale and only submits enabled thumbs to their owner", async function () {
+        const result = await browser.execute(() => {
+            const group = document.querySelector(".range-fieldset");
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "range-owner";
+            const [lower, upper] = group.querySelectorAll("input");
+            for (const input of [lower, upper]) {
+                input.setAttribute("form", form.id);
+                input.min = "30";
+                input.max = "70";
+            }
+            lower.value = "40";
+            upper.value = "55";
+            const values = () => [...new FormData(form).values()];
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            const cancelled = values();
+            form.reset();
+            const reset = values();
+            group.disabled = true;
+            return [cancelled, reset, values()];
+        });
+        expect(result).toEqual([["40", "55"], ["30", "70"], []]);
+    });
 });

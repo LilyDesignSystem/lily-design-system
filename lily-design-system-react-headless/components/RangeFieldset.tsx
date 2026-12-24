@@ -12,7 +12,7 @@
 // References: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
 import React, { useLayoutEffect, useRef } from "react";
-import { rangeLimits, rangeValue, nativeRangeValue } from "./range-value";
+import { rangeLimits, rangePair, nativeRangePair } from "./range-value";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 export interface RangeFieldsetProps {
@@ -69,8 +69,7 @@ export default function RangeFieldset({
 
     const form = typeof restProps.form === "string" ? restProps.form : undefined;
     const limits = rangeLimits(min, max);
-    const high = rangeValue(maximum, limits.min, limits.max);
-    const initial = useRef({ low: rangeValue(minimum, limits.min, high), high });
+    const initial = useRef(rangePair(minimum, maximum, limits));
     const previous = useRef({ minimum, maximum });
 
     // Preserve edits to the opposite thumb when only one prop changes.
@@ -78,17 +77,12 @@ export default function RangeFieldset({
     useLayoutEffect(() => {
         const low = lower.current!;
         const high = upper.current!;
-        const top = nativeRangeValue(
-            high,
-            Object.is(maximum, previous.current.maximum) ? high.valueAsNumber : maximum,
-            limits.min,
-            limits.max,
-        );
-        nativeRangeValue(
+        nativeRangePair(
             low,
+            high,
             Object.is(minimum, previous.current.minimum) ? low.valueAsNumber : minimum,
-            limits.min,
-            top,
+            Object.is(maximum, previous.current.maximum) ? high.valueAsNumber : maximum,
+            limits,
         );
         previous.current = { minimum, maximum };
     }, [minimum, maximum, limits.min, limits.max, step]);
@@ -96,6 +90,7 @@ export default function RangeFieldset({
     function move(which: "lower" | "upper") {
         const low = lower.current!;
         const high = upper.current!;
+        if ((which === "lower" ? low : high).matches(":disabled")) return;
         if (which === "lower" && Number(low.value) > Number(high.value)) low.value = high.value;
         if (which === "upper" && Number(high.value) < Number(low.value)) high.value = low.value;
         onChange?.(Number(low.value), Number(high.value));

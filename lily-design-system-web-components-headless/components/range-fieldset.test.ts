@@ -131,3 +131,42 @@ describe("RangeFieldset follows its attributes (P50-T28)", () => {
         expect(upper.value).toBe("65");
     });
 });
+
+test("orders defaults, follows a new form and keeps edits separate from reset values", () => {
+    const { host, lower, upper } = render(
+        'minimum="90" maximum="40" minimum-name="from" maximum-name="to"',
+    );
+    const outside = document.body.appendChild(document.createElement("form"));
+    outside.id = "outside";
+    host.setAttribute("form", outside.id);
+    const values = () => [...new FormData(outside).values()];
+    expect(values()).toEqual(["40", "40"]);
+    move(lower, "10");
+    move(upper, "75");
+    host.setAttribute("maximum", "35");
+    expect(values()).toEqual(["10", "75"]);
+    outside.reset();
+    expect(values()).toEqual(["35", "35"]);
+    host.removeAttribute("form");
+    expect(values()).toEqual([]);
+    expect(lower.form).toBe(host.closest("form"));
+});
+
+test("reversed and malformed limits leave a finite ordered scale", () => {
+    const { host, lower, upper } = render('min="65" max="10"');
+    for (const field of [lower, upper])
+        expect([field.min, field.max, field.value]).toEqual(["65", "65", "65"]);
+    host.setAttribute("max", "Infinity");
+    host.setAttribute("min", "oops");
+    expect([lower.min, upper.max]).toEqual(["0", "100"]);
+});
+
+test("a nonfinite property assignment cannot cross the other thumb", () => {
+    const { host } = render('minimum="5" maximum="10"');
+    host.minimum = NaN;
+    expect(host.minimum).toBeLessThanOrEqual(host.maximum);
+    host.maximum = 95;
+    host.minimum = 80;
+    host.maximum = NaN;
+    expect(host.maximum).toBeGreaterThanOrEqual(host.minimum);
+});

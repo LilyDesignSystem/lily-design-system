@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { expect, test, vi } from "vitest";
-import { nativeRangeValue, rangeLimits, rangeValue } from "./range-value";
+import {
+    rangePair,
+    nativeRangePair,
+    nativeRangeValue,
+    rangeLimits,
+    rangeValue,
+} from "./range-value";
 
 test("a reversed scale has a single position and nonfinite limits use the control's defaults", () => {
     expect(rangeLimits(70, 10)).toEqual({ min: 70, max: 70 });
@@ -23,4 +29,16 @@ test("a range binding reads the browser's actual position and avoids redundant w
     expect(nativeRangeValue(field, 80, 0, 40)).toBe(40);
     expect(write).toHaveBeenCalledExactlyOnceWith("40");
     expect(nativeRangeValue(field, NaN, 0, 40)).toBe(20);
+});
+
+test("two thumbs share ordered defaults and clamp against the browser's rounded position", () => {
+    const limits = rangeLimits(0, 100);
+    expect(rangePair(70, 30, limits)).toEqual({ low: 30, high: 30 });
+    expect(rangePair(-5, Infinity, limits)).toEqual({ low: 0, high: 50 });
+    const lower = document.createElement("input");
+    const upper = document.createElement("input");
+    lower.type = upper.type = "range";
+    vi.spyOn(upper, "valueAsNumber", "get").mockReturnValue(40);
+    expect(nativeRangePair(lower, upper, 42, 43, limits)).toEqual({ low: 40, high: 40 });
+    expect(lower.value).toBe("40");
 });

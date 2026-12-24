@@ -1,3 +1,5 @@
+import { createSignal } from "solid-js";
+import { act } from "./test-act";
 import { fireEvent, render, screen } from "./test-utils";
 import { describe, expect, test, vi } from "vitest";
 
@@ -141,4 +143,98 @@ describe("RangeFieldset", () => {
         ));
         expect(screen.getByTestId("rf")).toBeTruthy();
     });
+});
+
+test("the form owns both thumbs and resets to the ordered pair even after an immediate edit", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "outside-range";
+    try {
+        render(() => (
+            <Subject
+                {...base}
+                {...{
+                    minimum: 75,
+                    maximum: 30,
+                    minimumName: "from",
+                    maximumName: "to",
+                    form: form.id,
+                }}
+            />
+        ));
+        const { lower, upper } = thumbs();
+        const read = () => [...new FormData(form).values()];
+        expect(read()).toEqual(["30", "30"]);
+        upper.value = "95";
+        upper.dispatchEvent(new Event("input", { bubbles: true }));
+        form.reset();
+        lower.value = "15";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(read()).toEqual(["15", "30"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("disabled thumbs do not publish queued input events", () => {
+    const changed = vi.fn();
+    render(() => (
+        <Subject
+            {...base}
+            {...{ minimum: 20, maximum: 80, disabled: true, onChange: changed }}
+        />
+    ));
+    const { lower, upper } = thumbs();
+    for (const field of [lower, upper]) {
+        field.value = "42";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    expect(changed).not.toHaveBeenCalled();
+});
+
+test("reversed limits leave a single position for both thumbs", () => {
+    render(() => (
+        <Subject
+            {...base}
+            {...{ min: 65, max: 10, minimum: -8, maximum: 92 }}
+        />
+    ));
+    const { lower, upper } = thumbs();
+    for (const field of [lower, upper])
+        expect([field.min, field.max, field.value]).toEqual(["65", "65", "65"]);
+});
+
+test("narrowing the scale keeps an edit on the other thumb and does not change reset defaults", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "changing-scale";
+    try {
+        const [limit, setLimit] = createSignal(100);
+        render(() => (
+            <Subject
+                {...base}
+                form={form.id}
+                minimum={20}
+                maximum={80}
+                max={limit()}
+            />
+        ));
+        const update = (max: number) =>
+            act(() => {
+                setLimit(max);
+            });
+        const { lower, upper } = thumbs();
+        expect(lower.form).toBe(form);
+        lower.value = "45";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await update(60);
+        expect([lower.value, upper.value]).toEqual(["45", "60"]);
+        await update(35);
+        expect([lower.value, upper.value]).toEqual(["35", "35"]);
+        await update(100);
+        form.reset();
+        expect([lower.value, upper.value]).toEqual(["20", "80"]);
+    } finally {
+        form.remove();
+    }
 });

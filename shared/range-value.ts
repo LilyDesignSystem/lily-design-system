@@ -17,3 +17,21 @@ export function nativeRangeValue(field: HTMLInputElement, value: number, min: nu
     if (field.valueAsNumber !== bounded) field.value = String(bounded);
     return field.valueAsNumber;
 }
+
+/** Keep the upper endpoint authoritative when both endpoints are supplied. */
+export function rangePair(minimum: number, maximum: number, limits: { min: number; max: number }) {
+    const high = rangeValue(maximum, limits.min, limits.max);
+    return { low: rangeValue(minimum, limits.min, high), high };
+}
+
+/** Clamp the lower thumb against the actual step-rounded upper position. */
+export function nativeRangePair(
+    lower: HTMLInputElement,
+    upper: HTMLInputElement,
+    minimum: number,
+    maximum: number,
+    limits: { min: number; max: number },
+) {
+    const high = nativeRangeValue(upper, maximum, limits.min, limits.max);
+    return { low: nativeRangeValue(lower, minimum, limits.min, high), high };
+}

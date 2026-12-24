@@ -20,9 +20,14 @@
 {%- set p = params | default({}) -%}
 {%- set min = p.min if p.min is defined else 0 -%}
 {%- set max = p.max if p.max is defined else 100 -%}
+{%- if max | float < min | float %}{% set max = min %}{% endif -%}
 {%- set step = p.step if p.step is defined else 1 -%}
 {%- set minimum = p.minimum if p.minimum is defined else min -%}
 {%- set maximum = p.maximum if p.maximum is defined else max -%}
+{%- if maximum | float > max | float %}{% set maximum = max %}{% endif -%}
+{%- if maximum | float < min | float %}{% set maximum = min %}{% endif -%}
+{%- if minimum | float > maximum | float %}{% set minimum = maximum %}{% endif -%}
+{%- if minimum | float < min | float %}{% set minimum = min %}{% endif -%}
 <fieldset
   class="range-fieldset{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
@@ -30,7 +35,7 @@
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
   <legend class="range-fieldset-legend">{{ p.legend }}</legend>
-  <input class="range-fieldset-minimum" type="range"{% if p.minimumLabel %} aria-label="{{ p.minimumLabel }}"{% endif %}{% if p.minimumName %} name="{{ p.minimumName }}"{% endif %} min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ minimum }}">
-  <input class="range-fieldset-maximum" type="range"{% if p.maximumLabel %} aria-label="{{ p.maximumLabel }}"{% endif %}{% if p.maximumName %} name="{{ p.maximumName }}"{% endif %} min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ maximum }}">
+  <input class="range-fieldset-minimum" type="range"{% if p.attributes and p.attributes.form %} form="{{ p.attributes.form }}"{% endif %}{% if p.minimumLabel %} aria-label="{{ p.minimumLabel }}"{% endif %}{% if p.minimumName %} name="{{ p.minimumName }}"{% endif %} min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ minimum }}">
+  <input class="range-fieldset-maximum" type="range"{% if p.attributes and p.attributes.form %} form="{{ p.attributes.form }}"{% endif %}{% if p.maximumLabel %} aria-label="{{ p.maximumLabel }}"{% endif %}{% if p.maximumName %} name="{{ p.maximumName }}"{% endif %} min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ maximum }}">
 </fieldset>
 {%- endmacro -%}

@@ -9,9 +9,9 @@
 <fieldset class="@($"range-fieldset {CssClass}".Trim())" disabled="@Disabled" @attributes="AdditionalAttributes">
     <legend class="range-fieldset-legend">@Legend</legend>
     <input class="range-fieldset-minimum" type="range" aria-label="@MinimumLabel" name="@MinimumName"
-           min="@Format(Min)" max="@Format(Max)" step="@Format(Step)" value="@Format(Lower)" @oninput="OnLowerInput" />
+           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Step)" value="@Format(_lowerEdit ?? Lower)" @oninput="OnLowerInput" />
     <input class="range-fieldset-maximum" type="range" aria-label="@MaximumLabel" name="@MaximumName"
-           min="@Format(Min)" max="@Format(Max)" step="@Format(Step)" value="@Format(Upper)" @oninput="OnUpperInput" />
+           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Step)" value="@Format(_upperEdit ?? Upper)" @oninput="OnUpperInput" />
 </fieldset>
 
 @code {
@@ -44,29 +44,36 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
-    private double Lower => Minimum ?? Min;
-    private double Upper => Maximum ?? Max;
+    private string? Form => AdditionalAttributes?.TryGetValue("form", out var form) == true ? form as string : null;
+    private double Start => double.IsFinite(Min) ? Min : 0;
+    private double End => Math.Max(Start, double.IsFinite(Max) ? Max : 100);
+    private double Upper => Bound(Maximum ?? End, End);
+    private double Lower => Bound(Minimum ?? Start, Upper);
+    private double Bound(double value, double ceiling) =>
+        double.IsFinite(value) ? Math.Clamp(value, Start, ceiling) : Start / 2 + ceiling / 2;
 
     private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
 
-    private static double Parse(ChangeEventArgs e) =>
-        double.TryParse(e.Value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : 0;
+    // Blazor must see the browser's edit before reverting a thumb to its previous position.
+    private double? _lowerEdit;
+    private double? _upperEdit;
+    private Task OnLowerInput(ChangeEventArgs e) => MoveAsync(lower: true, e);
+    private Task OnUpperInput(ChangeEventArgs e) => MoveAsync(lower: false, e);
 
-    private Task OnLowerInput(ChangeEventArgs e) => MoveAsync(lower: true, Parse(e));
-
-    private Task OnUpperInput(ChangeEventArgs e) => MoveAsync(lower: false, Parse(e));
-
-    private async Task MoveAsync(bool lower, double raw)
+    private async Task MoveAsync(bool lower, ChangeEventArgs e)
     {
-        var clamped = lower ? Math.Min(raw, Upper) : Math.Max(raw, Lower);
+        if (Disabled || !double.TryParse(e.Value?.ToString() ?? "0", NumberStyles.Float, CultureInfo.InvariantCulture, out var raw)
+            || !double.IsFinite(raw)) return;
+        var clamped = lower ? Math.Clamp(raw, Start, Upper) : Math.Clamp(raw, Lower, End);
         if (clamped != raw)
         {
             // The browser already shows the raw value. Render it first, so the clamped value is a change the
             // renderer writes back to the input; rendering only the clamped value, unchanged, would leave the thumb
             // past the other.
-            if (lower) Minimum = raw; else Maximum = raw;
+            if (lower) _lowerEdit = raw; else _upperEdit = raw;
             StateHasChanged();
             await Task.Yield();
+            if (lower) _lowerEdit = null; else _upperEdit = null;
         }
         if (lower) { Minimum = clamped; await MinimumChanged.InvokeAsync(clamped); }
         else { Maximum = clamped; await MaximumChanged.InvokeAsync(clamped); }

@@ -1,17 +1,17 @@
 import {
     ChangeDetectionStrategy,
     Component,
-    DestroyRef,
     ElementRef,
     OnInit,
-    afterNextRender,
+    afterRenderEffect,
     computed,
-    inject,
     input,
     model,
     output,
     viewChild,
 } from "@angular/core";
+import { rangeLimits, rangePair, nativeRangePair } from "./range-value";
+import { restoreOnOwnFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
 /**
@@ -34,11 +34,12 @@ import { warnMissingName, warnMissingProp } from "./dev-warning";
       type="range"
       [attr.aria-label]="minimumLabel() || null"
       [attr.name]="minimumName() || null"
-      [min]="min()"
-      [max]="max()"
+      [attr.form]="form() ?? null"
+      [min]="limits().min"
+      [max]="limits().max"
       [step]="step()"
       [attr.value]="initialMinimum"
-      [value]="lowerValue()"
+      [value]="pair().low"
       (input)="move('lower')"
     />
     <input
@@ -47,11 +48,12 @@ import { warnMissingName, warnMissingProp } from "./dev-warning";
       type="range"
       [attr.aria-label]="maximumLabel() || null"
       [attr.name]="maximumName() || null"
-      [min]="min()"
-      [max]="max()"
+      [attr.form]="form() ?? null"
+      [min]="limits().min"
+      [max]="limits().max"
       [step]="step()"
       [attr.value]="initialMaximum"
-      [value]="upperValue()"
+      [value]="pair().high"
       (input)="move('upper')"
     />
   </fieldset>`,
@@ -78,6 +80,8 @@ export class RangeFieldset implements OnInit {
     readonly minimumName = input<string>("");
     /** Form field name of the upper value. */
     readonly maximumName = input<string>("");
+    /** Form id for both thumbs when the group is outside its form. */
+    readonly form = input<string>();
     /** Disables both thumbs. */
     readonly disabled = input<boolean>(false);
     /** Extra CSS classes appended to the base class. */
@@ -85,10 +89,14 @@ export class RangeFieldset implements OnInit {
     /** Either value changed: [minimum, maximum]. */
     readonly change = output<[number, number]>();
 
-    protected readonly lowerValue = computed(() => this.minimum() ?? this.min());
-    protected readonly upperValue = computed(() => this.maximum() ?? this.max());
-
-    /** The values a form reset returns to. */
+    protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
+    protected readonly pair = computed(() =>
+        rangePair(
+            this.minimum() ?? this.limits().min,
+            this.maximum() ?? this.limits().max,
+            this.limits(),
+        ),
+    );
     protected initialMinimum = 0;
     protected initialMaximum = 100;
 
@@ -96,24 +104,32 @@ export class RangeFieldset implements OnInit {
     private readonly upper = viewChild.required<ElementRef<HTMLInputElement>>("upper");
 
     constructor() {
-        const destroyRef = inject(DestroyRef);
-        afterNextRender(() => {
-            const form = this.lower().nativeElement.form;
-            if (!form) return;
-            // The browser restores the inputs after the reset event, so read them on the next task.
-            const onReset = () =>
-                setTimeout(() => {
-                    this.minimum.set(Number(this.lower().nativeElement.value));
-                    this.maximum.set(Number(this.upper().nativeElement.value));
-                }, 0);
-            form.addEventListener("reset", onReset);
-            destroyRef.onDestroy(() => form.removeEventListener("reset", onReset));
+        restoreOnOwnFormReset(
+            () => {
+                this.form();
+                return this.lower().nativeElement.form;
+            },
+            () => {
+                this.minimum.set(this.lower().nativeElement.valueAsNumber);
+                this.maximum.set(this.upper().nativeElement.valueAsNumber);
+            },
+        );
+        afterRenderEffect(() => {
+            this.step();
+            const { low, high } = this.pair();
+            nativeRangePair(
+                this.lower().nativeElement,
+                this.upper().nativeElement,
+                low,
+                high,
+                this.limits(),
+            );
         });
     }
 
     ngOnInit(): void {
-        this.initialMinimum = this.lowerValue();
-        this.initialMaximum = this.upperValue();
+        this.initialMinimum = this.pair().low;
+        this.initialMaximum = this.pair().high;
         warnMissingProp(
             "RangeFieldset",
             "legend",
@@ -127,6 +143,7 @@ export class RangeFieldset implements OnInit {
     protected move(which: "lower" | "upper"): void {
         const low = this.lower().nativeElement;
         const high = this.upper().nativeElement;
+        if ((which === "lower" ? low : high).matches(":disabled")) return;
         if (which === "lower" && Number(low.value) > Number(high.value)) low.value = high.value;
         if (which === "upper" && Number(high.value) < Number(low.value)) high.value = low.value;
         this.minimum.set(Number(low.value));

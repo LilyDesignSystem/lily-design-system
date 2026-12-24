@@ -89,4 +89,42 @@ public class RangeFieldsetTests : TestContext
     {
         Assert.Equal("value", Render(p => p.AddUnmatched("data-test", "value")).Find(".range-fieldset").GetAttribute("data-test"));
     }
+
+    [Fact]
+    public void Both_thumbs_use_the_external_form_and_ordered_defaults()
+    {
+        var cut = Render(p => p.AddUnmatched("form", "outside").Add(x => x.Minimum, 85).Add(x => x.Maximum, 45));
+        foreach (var input in cut.FindAll("input"))
+        {
+            Assert.Equal("outside", input.GetAttribute("form"));
+            Assert.Equal("45", input.GetAttribute("value"));
+        }
+    }
+
+    [Fact]
+    public void Reversed_limits_collapse_and_nonfinite_values_never_reach_the_track()
+    {
+        var cut = Render(p => p.Add(x => x.Min, 60).Add(x => x.Max, 5).Add(x => x.Maximum, double.NaN));
+        foreach (var input in cut.FindAll("input"))
+        {
+            Assert.Equal("60", input.GetAttribute("max"));
+            Assert.Equal("60", input.GetAttribute("value"));
+        }
+    }
+
+    [Fact]
+    public async Task Disabled_and_invalid_inputs_do_not_publish_and_other_edits_respect_the_scale()
+    {
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Min, -10).Add(x => x.Max, 60)
+            .Add(x => x.Disabled, true).Add(x => x.OnChange, pair => changes.Add(pair)));
+        var low = cut.Find(".range-fieldset-minimum");
+        await low.InputAsync(new ChangeEventArgs { Value = "30" });
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        foreach (var invalid in new[] { "bad", "NaN", "Infinity" })
+            await low.InputAsync(new ChangeEventArgs { Value = invalid });
+        Assert.Empty(changes);
+        await low.InputAsync(new ChangeEventArgs { Value = "-999" });
+        Assert.Equal((-10d, 60d), Assert.Single(changes));
+    }
 }

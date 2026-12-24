@@ -23,6 +23,7 @@
 //   - WAI-ARIA Multi-Thumb Slider: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { rangeLimits, rangePair, nativeRangePair, nativeRangeValue } from "../lib/range-value.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set([
@@ -37,6 +38,7 @@ const HANDLED = new Set([
     "minimum-name",
     "maximum-name",
     "disabled",
+    "form",
 ]);
 
 export class RangeFieldset extends HTMLElement {
@@ -51,6 +53,10 @@ export class RangeFieldset extends HTMLElement {
     }
 
     attributeChangedCallback(): void {
+        this.#sync();
+    }
+
+    #sync(): void {
         const root = this.#root;
         const lower = this.#lower;
         const upper = this.#upper;
@@ -59,55 +65,51 @@ export class RangeFieldset extends HTMLElement {
         root.disabled = this.hasAttribute("disabled");
         const legend = root.querySelector(":scope > .range-fieldset-legend");
         if (legend) legend.textContent = this.getAttribute("legend") ?? "";
-        const min = this.getAttribute("min") ?? "0";
-        const max = this.getAttribute("max") ?? "100";
-        for (const [part, input, fallback] of [
-            ["minimum", lower, min],
-            ["maximum", upper, max],
+        const form = this.getAttribute("form");
+        setOrRemove(root, "form", form);
+        const limits = rangeLimits(
+            Number(this.getAttribute("min") ?? 0),
+            Number(this.getAttribute("max") ?? 100),
+        );
+        const initial = rangePair(
+            Number(this.getAttribute("minimum") ?? limits.min),
+            Number(this.getAttribute("maximum") ?? limits.max),
+            limits,
+        );
+        for (const [part, input, value] of [
+            ["minimum", lower, initial.low],
+            ["maximum", upper, initial.high],
         ] as const) {
             setOrRemove(input, "aria-label", this.getAttribute(`${part}-label`));
             setOrRemove(input, "name", this.getAttribute(`${part}-name`));
-            input.min = min;
-            input.max = max;
+            setOrRemove(input, "form", form);
+            input.min = String(limits.min);
+            input.max = String(limits.max);
             input.step = this.getAttribute("step") ?? "1";
-            input.defaultValue = this.getAttribute(part) ?? fallback;
+            input.defaultValue = String(value);
         }
+        nativeRangePair(lower, upper, lower.valueAsNumber, upper.valueAsNumber, limits);
     }
 
     connectedCallback(): void {
         if (this.#root) return;
 
         const root = document.createElement("fieldset");
-        root.className = rootClassName(this, "range-fieldset");
-        if (this.hasAttribute("disabled")) root.disabled = true;
         passThroughAttributes(this, root, HANDLED);
 
         const legend = document.createElement("legend");
         legend.className = "range-fieldset-legend";
-        legend.textContent = this.getAttribute("legend") ?? "";
         root.appendChild(legend);
 
-        const min = this.getAttribute("min") ?? "0";
-        const max = this.getAttribute("max") ?? "100";
-        const step = this.getAttribute("step") ?? "1";
-        const thumb = (part: "minimum" | "maximum", value: string): HTMLInputElement => {
+        const thumb = (part: "minimum" | "maximum") => {
             const input = document.createElement("input");
             input.className = `range-fieldset-${part}`;
             input.type = "range";
-            const label = this.getAttribute(`${part}-label`);
-            if (label !== null) input.setAttribute("aria-label", label);
-            const name = this.getAttribute(`${part}-name`);
-            if (name !== null) input.name = name;
-            input.min = min;
-            input.max = max;
-            input.step = step;
-            input.defaultValue = value;
             root.appendChild(input);
             return input;
         };
-        const lower = thumb("minimum", this.getAttribute("minimum") ?? min);
-        const upper = thumb("maximum", this.getAttribute("maximum") ?? max);
-
+        const lower = thumb("minimum");
+        const upper = thumb("maximum");
         lower.addEventListener("input", () => {
             if (Number(lower.value) > Number(upper.value)) lower.value = upper.value;
         });
@@ -115,10 +117,11 @@ export class RangeFieldset extends HTMLElement {
             if (Number(upper.value) < Number(lower.value)) upper.value = lower.value;
         });
 
-        this.appendChild(root);
         this.#root = root;
         this.#lower = lower;
         this.#upper = upper;
+        this.#sync();
+        this.appendChild(root);
     }
 
     get minimum(): number {
@@ -128,7 +131,7 @@ export class RangeFieldset extends HTMLElement {
     }
 
     set minimum(v: number) {
-        if (this.#lower) this.#lower.value = String(Math.min(v, this.maximum));
+        if (this.#lower) nativeRangeValue(this.#lower, v, Number(this.#lower.min), this.maximum);
         else this.setAttribute("minimum", String(v));
     }
 
@@ -139,7 +142,7 @@ export class RangeFieldset extends HTMLElement {
     }
 
     set maximum(v: number) {
-        if (this.#upper) this.#upper.value = String(Math.max(v, this.minimum));
+        if (this.#upper) nativeRangeValue(this.#upper, v, this.minimum, Number(this.#upper.max));
         else this.setAttribute("maximum", String(v));
     }
 }
