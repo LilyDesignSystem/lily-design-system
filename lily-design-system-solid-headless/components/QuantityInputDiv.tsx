@@ -82,7 +82,11 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
     const generated = `quantity-input-div-${createUniqueId()}`;
     const baseId = () => p.id ?? generated;
     const [magnitude, setMagnitude] = createSignal(untrack(() => p.magnitude ?? ""));
-    const [unit, setUnit] = createSignal(untrack(() => p.unit ?? p.units[0]?.value ?? ""));
+    const available = (value: string | undefined) =>
+        p.units.find((option) => option.value === value)?.value ?? p.units[0]?.value ?? "";
+    const [unit, setUnit] = createSignal<string>((previous) =>
+        available(previous ?? untrack(() => p.unit)),
+    );
     createEffect(
         () => [p.magnitude],
         () =>
@@ -94,7 +98,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
         () => [p.unit],
         () =>
             untrack(() => {
-                if (p.unit !== undefined) setUnit(p.unit);
+                if (p.unit !== undefined) setUnit(available(p.unit));
             }),
     );
     const chosen = () => p.units.find((u) => u.value === unit()) ?? p.units[0];
@@ -114,11 +118,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
     const takeUnitReset = useFormReset(
         () => number,
         () => {
-            setUnit(
-                p.units.find((option) => option.value === initial.unit)?.value ??
-                    p.units[0]?.value ??
-                    "",
-            );
+            setUnit(available(initial.unit));
         },
         () => p.form,
     );

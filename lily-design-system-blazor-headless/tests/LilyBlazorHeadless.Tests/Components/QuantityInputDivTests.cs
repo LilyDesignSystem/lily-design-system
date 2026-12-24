@@ -19,6 +19,34 @@ public class QuantityInputDivTests : TestContext
             more?.Invoke(p);
         });
 
+    [Fact]
+    public void Disabled_inputs_ignore_queued_edits_to_both_parts()
+    {
+        var changes = new List<string>();
+        var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "kg").Add(x => x.Magnitude, "0")
+            .Add(x => x.Disabled, true).Add(x => x.MagnitudeChanged, changes.Add).Add(x => x.UnitChanged, changes.Add));
+        cut.Find("input").Input("55");
+        cut.Find("select").Change("[lb_av]");
+        Assert.Empty(changes);
+        Assert.Equal("0", cut.Instance.Magnitude);
+        Assert.Equal("kg", cut.Instance.Unit);
+    }
+
+    [Fact]
+    public void A_late_change_cannot_select_a_removed_unit()
+    {
+        var changes = new List<string>();
+        var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "kg").Add(x => x.UnitChanged, changes.Add));
+        cut.SetParametersAndRender(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
+        cut.Find("select").Change("[lb_av]");
+        Assert.Empty(changes);
+        Assert.Equal("kg", cut.Instance.Unit);
+        Assert.Equal("300", cut.Find("input").GetAttribute("max"));
+        cut.Find("select").Change("g");
+        Assert.Equal(new[] { "g" }, changes);
+        Assert.Null(cut.Find("input").GetAttribute("max"));
+    }
+
     [Theory]
     [InlineData(1)]
     [InlineData(2)]

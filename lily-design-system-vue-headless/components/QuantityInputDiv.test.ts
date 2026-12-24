@@ -183,3 +183,60 @@ test.each(["magnitude", "unit"])(
         }
     },
 );
+
+test.each(["single", "empty", "multiple"])(
+    "a removed unit stays removed when the replacement list is %s",
+    async (kind) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        try {
+            const { rerender } = render(Subject, {
+                container: form,
+                props: {
+                    label: "Weight",
+                    magnitudeLabel: "Amount",
+                    unitLabel: "Unit",
+                    units,
+                    name: "weight",
+                    magnitude: "0",
+                },
+            });
+            const replace = async (options: typeof units) => rerender({ units: options });
+            const select = form.querySelector("select")!;
+            const read = () => [
+                new FormData(form).get("weight-magnitude"),
+                new FormData(form).get("weight-unit"),
+                form.querySelector("input")!.max,
+            ];
+            await fireEvent.change(select, { target: { value: "[lb_av]" } });
+            expect(read()).toEqual(["0", "[lb_av]", "660"]);
+            const grams = { value: "g", label: "grams", min: 0, max: 1000, step: 1 };
+            await replace(
+                kind === "single" ? [units[0]] : kind === "empty" ? [] : [units[0], grams],
+            );
+            expect(read()).toEqual(kind === "empty" ? ["0", null, ""] : ["0", "kg", "300"]);
+            await replace([...units]);
+            expect(read()).toEqual(["0", "kg", "300"]);
+        } finally {
+            form.remove();
+        }
+    },
+);
+
+test("an unavailable unit from the parent is replaced before a later list can revive it", async () => {
+    const { rerender, emitted } = render(Subject, {
+        props: {
+            label: "Weight",
+            magnitudeLabel: "Amount",
+            unitLabel: "Unit",
+            units,
+            unit: "[lb_av]",
+        },
+    });
+    await rerender({ unit: "g" });
+    expect(emitted()["update:unit"]?.at(-1)).toEqual(["kg"]);
+    await rerender({
+        units: [...units, { value: "g", label: "grams", min: 0, max: 1000, step: 1 }],
+    });
+    expect((screen.getByLabelText("Unit") as HTMLSelectElement).value).toBe("kg");
+    expect((screen.getByLabelText("Amount") as HTMLInputElement).max).toBe("300");
+});

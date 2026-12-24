@@ -2,6 +2,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    effect,
     ElementRef,
     afterNextRender,
     inject,
@@ -107,6 +108,11 @@ export class QuantityInputDiv implements OnInit {
     protected readonly takeUnitReset: () => boolean;
 
     constructor() {
+        effect(() => {
+            const current = this.unit();
+            const available = this.chosen()?.value ?? "";
+            if (current && current !== available) this.unit.set(available);
+        });
         // A form reset puts the native controls back; put the models back with them.
         let initialUnit: string;
         afterNextRender(() => {

@@ -203,3 +203,22 @@ test.each(["magnitude", "unit"])(
         }
     },
 );
+
+test("malformed options do not break the remaining units or leave stale limits", () => {
+    document.body.innerHTML = `<form><lily-quantity-input-div name="weight" magnitude="0" units='${UNITS}'></lily-quantity-input-div></form>`;
+    const host = document.querySelector("lily-quantity-input-div") as QuantityInputDiv;
+    const form = document.querySelector("form")!;
+    host.setAttribute(
+        "units",
+        JSON.stringify([null, {}, false, { value: "g", label: "grams", min: 0, step: "any" }]),
+    );
+    expect(host.unit).toBe("g");
+    expect(host.querySelector("select")).toBeNull();
+    const number = host.querySelector("input")!;
+    expect([number.min, number.max, number.step]).toEqual(["0", "", "any"]);
+    expect([...new FormData(form).values()]).toEqual(["0", "g"]);
+    host.setAttribute("units", JSON.stringify([null, { value: 12, label: "bad" }]));
+    expect(host.unit).toBe("");
+    expect([...new FormData(form).values()]).toEqual(["0"]);
+    expect(host.querySelector("input")!.hasAttribute("min")).toBe(false);
+});

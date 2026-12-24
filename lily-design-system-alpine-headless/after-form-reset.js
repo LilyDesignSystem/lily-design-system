@@ -10,7 +10,7 @@ export function afterFormReset(form         , restore            , field        
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
 export function afterFieldReset(
-    field                                        ,
+    field                                                            ,
     restore            ,
     editor          ,
 ) {

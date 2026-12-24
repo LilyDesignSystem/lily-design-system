@@ -16,6 +16,27 @@ describe("QuantityInputDiv", () => {
         await mount("quantity-input-div");
         expect(el().tagName.toLowerCase()).toBe("div");
     });
+    it("submits both fields to the current owner and excludes a disabled group", async () => {
+        await mount("quantity-input-div");
+        const first = document.body.appendChild(document.createElement("form"));
+        const second = document.body.appendChild(document.createElement("form"));
+        second.id = "outside";
+        const group = first.appendChild(document.createElement("fieldset"));
+        group.append(el());
+        const amount = group.querySelector("input");
+        const unit = group.querySelector("select");
+        amount.value = "0";
+        unit.value = "[lb_av]";
+        for (const field of [amount, unit]) field.setAttribute("form", second.id);
+        first.reset();
+        expect([...new FormData(first)]).toEqual([]);
+        expect([...new FormData(second).values()]).toEqual(["0", "[lb_av]"]);
+        group.disabled = true;
+        expect([...new FormData(second)]).toEqual([]);
+        second.reset();
+        group.disabled = false;
+        expect([...new FormData(second).values()]).toEqual(["", "kg"]);
+    });
     it("resets both parts without discarding edits on a cancelled reset", async () => {
         await mount("quantity-input-div");
         const form = document.createElement("form");

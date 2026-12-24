@@ -120,7 +120,8 @@
     // Keep the bound unit consistent with the visible limits and form data
     // when the available choices change. The number is never converted.
     $effect.pre(() => {
-        if (chosen && chosen.value !== unit) unit = chosen.value;
+        const available = chosen?.value ?? "";
+        if (available !== unit) unit = available;
     });
     let number: HTMLInputElement | undefined = $state();
     let select: HTMLSelectElement | undefined = $state();

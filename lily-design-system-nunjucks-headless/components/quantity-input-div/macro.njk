@@ -16,7 +16,7 @@
     form             id of the form that owns both fields, including when outside it
     required, disabled, id, classes, attributes
 
-  The limits rendered are the starting unit's; the client script (or the consumer) updates them when the unit changes.
+  The limits follow the starting unit. Call autoInit from components/widget-init.js to update them on change and reset.
     labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
       own; label is then optional (tasks.md P85-T24).
 

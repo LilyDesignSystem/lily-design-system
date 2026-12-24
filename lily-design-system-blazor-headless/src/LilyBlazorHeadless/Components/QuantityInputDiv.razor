@@ -63,12 +63,14 @@
 
     private async Task SetMagnitudeAsync(string? value)
     {
+        if (Disabled) return;
         Magnitude = value ?? "";
         await MagnitudeChanged.InvokeAsync(Magnitude);
     }
 
     private async Task SetUnitAsync(string? value)
     {
+        if (Disabled || (!string.IsNullOrEmpty(value) && !Units.Any(option => option.Value == value))) return;
         Unit = value ?? "";
         await UnitChanged.InvokeAsync(Unit);
     }

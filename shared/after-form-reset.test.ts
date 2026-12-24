@@ -168,30 +168,33 @@ test("a reset still in dispatch can be cancelled after a control checks for a co
     stop();
 });
 
-test("a hidden field follows its live owner in a shadow tree and discards stale work", async () => {
-    const root = document.body
-        .appendChild(document.createElement("div"))
-        .attachShadow({ mode: "open" });
-    root.innerHTML = '<form id="a"></form><form id="b"></form><input type="hidden" form="a">';
-    const [a, b] = root.querySelectorAll("form");
-    const field = root.querySelector("input")!;
-    const restore = vi.fn();
-    const stop = afterFieldReset(field, restore);
-    a.reset();
-    field.setAttribute("form", "b");
-    await vi.runAllTimersAsync();
-    a.reset();
-    await vi.runAllTimersAsync();
-    expect(restore).not.toHaveBeenCalled();
-    b.reset();
-    await vi.runAllTimersAsync();
-    expect(restore).toHaveBeenCalledOnce();
-    b.reset();
-    stop();
-    expect(stop.takeReset()).toBe(false);
-    await vi.runAllTimersAsync();
-    expect(restore).toHaveBeenCalledOnce();
-});
+test.each(['<input type="hidden" form="a">', '<select form="a"></select>'])(
+    "%s follows its live owner in a shadow tree and discards stale work",
+    async (markup) => {
+        const root = document.body
+            .appendChild(document.createElement("div"))
+            .attachShadow({ mode: "open" });
+        root.innerHTML = '<form id="a"></form><form id="b"></form>' + markup;
+        const [a, b] = root.querySelectorAll("form");
+        const field = root.querySelector<HTMLInputElement | HTMLSelectElement>("input,select")!;
+        const restore = vi.fn();
+        const stop = afterFieldReset(field, restore);
+        a.reset();
+        field.setAttribute("form", "b");
+        await vi.runAllTimersAsync();
+        a.reset();
+        await vi.runAllTimersAsync();
+        expect(restore).not.toHaveBeenCalled();
+        b.reset();
+        await vi.runAllTimersAsync();
+        expect(restore).toHaveBeenCalledOnce();
+        b.reset();
+        stop();
+        expect(stop.takeReset()).toBe(false);
+        await vi.runAllTimersAsync();
+        expect(restore).toHaveBeenCalledOnce();
+    },
+);
 
 test("edits during dispatch precede the native reset, edits after it win", async () => {
     const form = document.createElement("form");

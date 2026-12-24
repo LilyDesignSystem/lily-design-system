@@ -33,7 +33,10 @@ export class QuantityInputDiv extends HTMLElement {
     #units(): Unit[] {
         try {
             const parsed = JSON.parse(this.getAttribute("units") || "[]");
-            return Array.isArray(parsed) ? parsed : [];
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(
+                (unit) => typeof unit?.value === "string" && typeof unit.label === "string",
+            );
         } catch {
             return [];
         }

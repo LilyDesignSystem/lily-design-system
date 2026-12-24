@@ -1,3 +1,4 @@
+import { autoInit } from "../widget-init.js";
 import { describe, expect, it } from "vitest";
 import { render } from "../../test/render.js";
 
@@ -99,4 +100,54 @@ it.each([1, 2])("an external form resets zero and the chosen unit with %i choice
     expect(data()).toEqual({ "weight-magnitude": "54", "weight-unit": "kg" });
     form.reset();
     expect(data()).toEqual(initial);
+});
+
+it("keeps limits in sync with the selected unit across external resets and cleanup", async () => {
+    const { document } = render("quantity-input-div", {
+        label: "Weight",
+        magnitudeLabel: "Amount",
+        unitLabel: "Unit",
+        name: "weight",
+        units: [...units, { value: "g", label: "grams", step: "any" }],
+        unit: "[lb_av]",
+        magnitude: "420",
+        form: "outside",
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "outside";
+    const number = document.querySelector("input");
+    const select = document.querySelector("select");
+    const choose = (value) => {
+        select.value = value;
+        select.dispatchEvent(new document.defaultView.Event("change", { bubbles: true }));
+    };
+    const limits = () => [
+        number.min,
+        number.max,
+        number.step,
+        number.validity.rangeOverflow,
+        number.value,
+    ];
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const stops = autoInit(document);
+    choose("kg");
+    expect(limits()).toEqual(["0", "300", "0.1", true, "420"]);
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await tick();
+    expect(limits()).toEqual(["0", "300", "0.1", true, "420"]);
+    choose("g");
+    expect(limits()).toEqual(["", "", "any", false, "420"]);
+    form.reset();
+    await tick();
+    expect(limits()).toEqual(["0", "660", "0.1", false, "420"]);
+    form.reset();
+    choose("kg");
+    await tick();
+    expect(limits()).toEqual(["0", "300", "0.1", true, "420"]);
+    form.reset();
+    stops.forEach((stop) => stop());
+    await tick();
+    choose("g");
+    expect(limits()).toEqual(["0", "300", "0.1", true, "420"]);
 });

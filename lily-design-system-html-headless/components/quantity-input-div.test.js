@@ -41,6 +41,31 @@ describe("QuantityInputDiv", function () {
         ]);
     });
 
+    it("moves both fields to their new form and excludes a disabled group", async function () {
+        const states = await browser.execute(() => {
+            const first = document.body.appendChild(document.createElement("form"));
+            const second = document.body.appendChild(document.createElement("form"));
+            second.id = "outside";
+            const group = first.appendChild(document.createElement("fieldset"));
+            group.append(document.querySelector(".quantity-input-div"));
+            const amount = group.querySelector("input");
+            const unit = group.querySelector("select");
+            amount.value = "0";
+            unit.value = "[lb_av]";
+            for (const field of [amount, unit]) field.setAttribute("form", second.id);
+            first.reset();
+            const read = () => [...new FormData(second).values()];
+            const results = [[...new FormData(first).values()], read()];
+            group.disabled = true;
+            results.push(read());
+            second.reset();
+            group.disabled = false;
+            results.push(read());
+            return results;
+        });
+        expect(states).toEqual([[], ["0", "[lb_av]"], [], ["", "kg"]]);
+    });
+
     it("each unit's limits sit on its option, for the consumer's script", async function () {
         expect(await $('option[value="[lb_av]"]').getAttribute("data-max")).toBe("660");
     });

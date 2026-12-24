@@ -27,6 +27,28 @@ const emit = (el, name, detail) => {
     el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
 };
 
+/** The selected unit controls validation without converting the entered amount. */
+export function attachQuantityInput(root) {
+    const amount = root.querySelector("input.quantity-input-div-magnitude");
+    const select = root.querySelector("select.quantity-input-div-unit");
+    if (!amount || !select) return () => {};
+    const apply = () => {
+        const option = select.selectedOptions[0];
+        for (const key of ["min", "max", "step"]) {
+            const value = option?.getAttribute("data-" + key);
+            if (value == null) amount.removeAttribute(key);
+            else amount.setAttribute(key, value);
+        }
+    };
+    apply();
+    const stopChange = listen(select, "change", apply);
+    const stopReset = afterFieldReset(select, apply);
+    return () => {
+        stopChange();
+        stopReset();
+    };
+}
+
 /** Keep the region in sync with its own native checkbox, even for nested panels. */
 export function attachAccordionCheckbox(root) {
     const box = root.querySelector(":scope > .accordion-checkbox-input");

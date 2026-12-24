@@ -29,7 +29,6 @@ const props = withDefaults(
 
 const magnitude = defineModel<string>("magnitude", { default: "" });
 const unit = defineModel<string>("unit", { default: "" });
-if (!unit.value) unit.value = props.units[0]?.value ?? "";
 
 warnMissingName(
     "QuantityInputDiv",
@@ -55,16 +54,17 @@ const generated = `quantity-input-div-${useId()}`;
 const baseId = computed(() => props.id ?? generated);
 const chosen = computed(() => props.units.find((u) => u.value === unit.value) ?? props.units[0]);
 watch(
-    () => props.units,
-    (next) => {
-        if (!next.some((u) => u.value === unit.value)) unit.value = next[0]?.value ?? "";
+    [unit, () => chosen.value?.value ?? ""],
+    ([current, available]) => {
+        if (current !== available) unit.value = available;
     },
+    { immediate: true },
 );
 
 // A form reset puts the native controls back; put the models back with them.
 const number = ref<HTMLInputElement | null>(null);
 const select = ref<HTMLSelectElement | null>(null);
-const initialUnit = unit.value;
+const initialUnit = chosen.value?.value ?? "";
 useFormReset(magnitude, number);
 const takeUnitReset = useFormResetOf(select, () => {
     const restored = props.units.find((option) => option.value === initialUnit) ?? props.units[0];

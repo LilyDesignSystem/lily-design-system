@@ -79,10 +79,13 @@ export default function QuantityInputDiv({
     const [magnitude, setMagnitude] = useFollowedProp(magnitudeProp, magnitudeProp ?? "");
     const [unit, setUnit] = useFollowedProp(unitProp, unitProp ?? units[0]?.value ?? "");
     const chosen = units.find((u) => u.value === unit) ?? units[0];
+    // Once a unit disappears, keep the replacement even if the old option returns.
+    const available = chosen?.value ?? "";
+    if (unit !== available) setUnit((current) => (current === unit ? available : current));
 
     const number = useRef<HTMLInputElement>(null);
     const select = useRef<HTMLSelectElement>(null);
-    const initial = useRef({ magnitude, unit });
+    const initial = useRef({ magnitude, unit: available });
     // An edit just after reset supersedes only its own part of the quantity.
     const takeMagnitudeReset = useFormReset(number, () => {
         setMagnitude(initial.current.magnitude);

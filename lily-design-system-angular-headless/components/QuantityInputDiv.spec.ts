@@ -196,3 +196,37 @@ test.each(["magnitude", "unit"])(
         }
     },
 );
+
+test.each(["single", "empty", "multiple"])(
+    "a removed unit stays removed when the replacement list is %s",
+    async (kind) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        try {
+            const fixture = make({ name: "weight", magnitude: "0" });
+            form.append(fixture.nativeElement);
+            const replace = async (options: typeof units) => {
+                fixture.componentRef.setInput("units", options);
+                fixture.detectChanges();
+            };
+            const select = form.querySelector("select")!;
+            const read = () => [
+                new FormData(form).get("weight-magnitude"),
+                new FormData(form).get("weight-unit"),
+                form.querySelector("input")!.max,
+            ];
+            select.value = "[lb_av]";
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            fixture.detectChanges();
+            expect(read()).toEqual(["0", "[lb_av]", "660"]);
+            const grams = { value: "g", label: "grams", min: 0, max: 1000, step: 1 };
+            await replace(
+                kind === "single" ? [units[0]] : kind === "empty" ? [] : [units[0], grams],
+            );
+            expect(read()).toEqual(kind === "empty" ? ["0", null, ""] : ["0", "kg", "300"]);
+            await replace([...units]);
+            expect(read()).toEqual(["0", "kg", "300"]);
+        } finally {
+            form.remove();
+        }
+    },
+);

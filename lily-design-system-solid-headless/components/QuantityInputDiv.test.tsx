@@ -1,3 +1,5 @@
+import { createSignal } from "solid-js";
+import { act } from "./test-act";
 import { fireEvent, render, screen } from "./test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -196,6 +198,50 @@ test.each(["magnitude", "unit"])(
             form.reset();
             await new Promise((resolve) => setTimeout(resolve, 0));
             expect(values()).toEqual(["75", "[lb_av]", "660"]);
+        } finally {
+            form.remove();
+        }
+    },
+);
+
+test.each(["single", "empty", "multiple"])(
+    "a removed unit stays removed when the replacement list is %s",
+    async (kind) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        try {
+            const [options, setOptions] = createSignal(units);
+            render(
+                () => (
+                    <Subject
+                        label="Weight"
+                        magnitudeLabel="Amount"
+                        unitLabel="Unit"
+                        units={options()}
+                        name="weight"
+                        magnitude="0"
+                    />
+                ),
+                { container: form },
+            );
+            const replace = async (next: typeof units) =>
+                act(() => {
+                    setOptions(next);
+                });
+            const select = form.querySelector("select")!;
+            const read = () => [
+                new FormData(form).get("weight-magnitude"),
+                new FormData(form).get("weight-unit"),
+                form.querySelector("input")!.max,
+            ];
+            await fireEvent.change(select, { target: { value: "[lb_av]" } });
+            expect(read()).toEqual(["0", "[lb_av]", "660"]);
+            const grams = { value: "g", label: "grams", min: 0, max: 1000, step: 1 };
+            await replace(
+                kind === "single" ? [units[0]] : kind === "empty" ? [] : [units[0], grams],
+            );
+            expect(read()).toEqual(kind === "empty" ? ["0", null, ""] : ["0", "kg", "300"]);
+            await replace([...units]);
+            expect(read()).toEqual(["0", "kg", "300"]);
         } finally {
             form.remove();
         }
