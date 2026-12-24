@@ -39,7 +39,7 @@ export class SelectWithExtras extends HTMLElement {
         followSelect(this, select);
         nameControl(this, select);
         const value = this.getAttribute("value");
-        if (name === "value" && value !== null) defaultValues(select, [value]);
+        if (name === "value") defaultValues(select, value === null ? [] : [value]);
     }
 
     connectedCallback(): void {

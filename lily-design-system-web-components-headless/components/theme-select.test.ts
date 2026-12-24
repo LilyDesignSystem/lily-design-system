@@ -113,3 +113,32 @@ describe("ThemeSelect follows its attributes (P50-T28)", () => {
         ).toEqual(["dark"]);
     });
 });
+
+test.each([PLAIN_OPTIONS, NESTED_OPTIONS])(
+    "option upgrade keeps an early edit and the reset default",
+    async (options) => {
+        const form = render(
+            `<form><lily-theme-select label="Theme" value="dark">${options}</lily-theme-select></form>`,
+        ) as HTMLFormElement;
+        const host = form.querySelector("lily-theme-select") as ThemeSelect;
+        host.value = "light";
+        await Promise.resolve();
+        expect(host.value).toBe("light");
+        form.reset();
+        expect(host.value).toBe("dark");
+    },
+);
+
+test("a changed default is not undone by a queued upgrade", async () => {
+    const form = render(
+        `<form><lily-theme-select label="Theme" value="light">${NESTED_OPTIONS}</lily-theme-select></form>`,
+    ) as HTMLFormElement;
+    const host = form.querySelector("lily-theme-select") as ThemeSelect;
+    host.setAttribute("value", "dark");
+    await Promise.resolve();
+    form.reset();
+    expect(host.value).toBe("dark");
+    host.removeAttribute("value");
+    form.reset();
+    expect(host.value).toBe("light");
+});

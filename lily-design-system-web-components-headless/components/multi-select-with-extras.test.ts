@@ -110,3 +110,34 @@ describe("multi-select-with-extras follows its attributes (P50-T28)", () => {
         expect(Array.from(select.selectedOptions).map((o) => o.value)).toEqual(["b", "c"]);
     });
 });
+
+test("the initial selection is the form default and live changes survive cancelled resets", () => {
+    const form = render(
+        `<form><lily-multi-select-with-extras label="Tags" value='["a","c"]'>${OPTIONS}</lily-multi-select-with-extras></form>`,
+    ) as HTMLFormElement;
+    const host = form.querySelector("lily-multi-select-with-extras") as MultiSelectWithExtras;
+    const select = host.querySelector("select")!;
+    select.name = "tags";
+    host.value = ["b"];
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    expect(new FormData(form).getAll("tags")).toEqual(["b"]);
+    form.reset();
+    expect(new FormData(form).getAll("tags")).toEqual(["a", "c"]);
+    host.value = ["b"];
+    host.setAttribute("value", "c");
+    expect(host.value).toEqual(["b"]);
+    form.reset();
+    expect(new FormData(form).getAll("tags")).toEqual(["c"]);
+});
+
+test("native selected options supply the defaults when value is omitted", () => {
+    const form = render(
+        `<form><lily-multi-select-with-extras label="Tags"><optgroup label="Group"><option selected value="a">A</option><option value="b">B</option></optgroup></lily-multi-select-with-extras></form>`,
+    ) as HTMLFormElement;
+    const host = form.querySelector("lily-multi-select-with-extras") as MultiSelectWithExtras;
+    expect(host.value).toEqual(["a"]);
+    host.value = ["b"];
+    form.reset();
+    expect(host.querySelector("select")!.value).toBe("a");
+});

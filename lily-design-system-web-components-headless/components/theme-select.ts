@@ -4,16 +4,9 @@
 // ThemeSelectOption elements (or plain <option> elements). The component
 // does not apply the theme — the consumer reacts to `value` changes.
 //
-// Timing note: ThemeSelectOption children upgrade via "upgrade in place"
-// (see theme-select-option.ts) — they are not yet real <option> elements
-// at the moment this component's own connectedCallback runs (custom
-// element upgrade reactions for a parent always complete before its
-// not-yet-upgraded children's reactions do, matching the same ordering
-// BreadcrumbList relies on for BreadcrumbListItem). So an initial `value`
-// attribute is applied twice: once synchronously (a no-op unless the
-// children were already-real <option> elements) and once more from a
-// queued microtask, by which point every nested ThemeSelectOption has
-// finished replacing itself with a real <option> the browser can match.
+// ThemeSelectOption replaces itself with a native option when connected.
+// Apply defaults after insertion so the upgraded children participate
+// without queuing another write over a consumer's first edit.
 //
 // Attributes:
 //   label — optional when visible text names it. Accessible name, via aria-label.
@@ -48,7 +41,7 @@ export class ThemeSelect extends HTMLElement {
         if (label) select.setAttribute("aria-label", label);
         else select.removeAttribute("aria-label");
         const value = this.getAttribute("value");
-        if (name === "value" && value !== null) defaultValues(select, [value]);
+        if (name === "value") defaultValues(select, value === null ? [] : [value]);
     }
 
     connectedCallback(): void {
@@ -61,20 +54,11 @@ export class ThemeSelect extends HTMLElement {
         passThroughAttributes(this, select, HANDLED);
 
         moveChildrenInto(this, select);
-
-        const value = this.getAttribute("value");
-        if (value !== null) {
-            select.value = value;
-            queueMicrotask(() => {
-                select.value = value;
-                // A form reset restores a <select> to its defaultSelected options.
-                for (const option of Array.from(select.options))
-                    option.defaultSelected = option.selected;
-            });
-        }
-
         this.appendChild(select);
         this.#select = select;
+
+        const value = this.getAttribute("value");
+        if (value !== null) defaultValues(select, [value]);
     }
 
     get value(): string {

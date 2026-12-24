@@ -55,7 +55,9 @@ export class MultiSelect extends HTMLElement {
         passThroughAttributes(this, select, HANDLED);
 
         moveChildrenInto(this, select);
-        selectValues(select, parseValues(this.getAttribute("value")));
+        // Honour native selected options unless the host supplies defaults.
+        const value = this.getAttribute("value");
+        if (value !== null) defaultValues(select, parseValues(value));
 
         this.appendChild(select);
         this.#select = select;

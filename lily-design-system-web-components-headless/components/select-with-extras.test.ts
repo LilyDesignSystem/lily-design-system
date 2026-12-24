@@ -123,3 +123,13 @@ describe("select-with-extras follows its attributes (P50-T28)", () => {
         expect(Array.from(select.selectedOptions).map((o) => o.value)).toEqual(["b"]);
     });
 });
+
+test("removing the value attribute releases the old form default", () => {
+    const form = render(
+        `<form><lily-select-with-extras label="Country" value="uk">${OPTIONS}</lily-select-with-extras></form>`,
+    ) as HTMLFormElement;
+    const host = form.querySelector("lily-select-with-extras") as SelectWithExtras;
+    host.removeAttribute("value");
+    form.reset();
+    expect(host.value).toBe("us");
+});

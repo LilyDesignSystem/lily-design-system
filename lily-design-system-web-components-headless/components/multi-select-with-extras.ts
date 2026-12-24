@@ -66,7 +66,9 @@ export class MultiSelectWithExtras extends HTMLElement {
         if (this.hasAttribute("disabled")) select.disabled = true;
 
         moveChildrenInto(this, select);
-        selectValues(select, parseValues(this.getAttribute("value")));
+        // Honour native selected options unless the host supplies defaults.
+        const value = this.getAttribute("value");
+        if (value !== null) defaultValues(select, parseValues(value));
 
         applySelfClassName(this, "multi-select-with-extras");
         if (before) this.appendChild(before);
