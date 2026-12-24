@@ -5,6 +5,18 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.1.0 — Unreleased
+
+- `createRecordDraft(fields, values, { baseline })`, `reset(values, { baseline })`, `context.baseline`, `maxItemCodePoints(…, { parse })` and `draft.reject(errors)`, and `draft.accept(values)` for part of a draft saved (P85-T2, P85-T14, from the Roadmaps integration).
+- First version, a Vue 3 port of `@lilydesignsystem/svelte-record-editor` (tasks.md P84-T2): `createRecordDraft`,
+  the same framework-free draft (from `shared/`); `RecordEditor`, the form of fields; `RecordEditorDialog`, a modal
+  dialog, centred or as a side panel, that requests closing with a reason and returns focus. No data source access.
+  Headless, SSR-safe, no CSS.
+
+---
+
+Lily™ and Lily Design System™ are trademarks.
+
 - **Added:** docs: the editor in a dialog of your own, with what that dialog must do (tasks.md P85-T12).
 - **Fixed:** the dialog opens on a radio group's checked radio, passes over hidden inputs and enters a closed section at its summary, and a body that overflows is a named tab stop, so the keyboard can scroll it, as in Svelte (tasks.md P86-T6).
 - **Added:** `required: true` on a field, with `requiredText` and `optionalText` on the editor, puts your "(required)" or "(optional)" after the label, as the headless `Field` does, and `data-required` on the field (tasks.md P86-T10).
@@ -25,15 +37,3 @@ system, with its reasoning.
 - **Changed:** each field also carries Field's classes beside its own (`field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error`), as in Svelte, so a theme's Field rules reach it (tasks.md P93-T3).
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).
 - **Added:** `visibleWhen` on a field: show it only while a rule on the draft is true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated or patched, and has no error; its draft is kept, so showing it again restores what was typed. Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up goes with it. A value already saved is left alone: clear it yourself if hiding should. `draft.hidden` lists the hidden keys, and `reject()` throws on one (tasks.md P86-T6).
-
-## 0.1.0 — Unreleased
-
-- `createRecordDraft(fields, values, { baseline })`, `reset(values, { baseline })`, `context.baseline`, `maxItemCodePoints(…, { parse })` and `draft.reject(errors)`, and `draft.accept(values)` for part of a draft saved (P85-T2, P85-T14, from the Roadmaps integration).
-- First version, a Vue 3 port of `@lilydesignsystem/svelte-record-editor` (tasks.md P84-T2): `createRecordDraft`,
-  the same framework-free draft (from `shared/`); `RecordEditor`, the form of fields; `RecordEditorDialog`, a modal
-  dialog, centred or as a side panel, that requests closing with a reason and returns focus. No data source access.
-  Headless, SSR-safe, no CSS.
-
----
-
-Lily™ and Lily Design System™ are trademarks.

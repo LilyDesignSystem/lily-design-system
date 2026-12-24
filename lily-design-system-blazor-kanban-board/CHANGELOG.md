@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.1 — 2026-12-24
+
 - **Fixed:** undo and redo overwrote a field someone else had changed since the edit, wrote to one that could no longer be edited, and reported an edit for a card that was gone. Such a step is now dropped, and `Labels.FieldUndoSkipped` announced when given (tasks.md P98-T5).
 
 ## 0.9.0 — 2026-12-16

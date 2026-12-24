@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-24
+
+- **Fixed (accessibility):** the space between a view's hidden label and its number is a no-break space. Orca drops a plain one, and read the two as one word (tasks.md P96-T41).
+
 ## 0.4.0 — 2026-12-16
 
 - Released to npm `latest` with the changes made in `lily-design-system-html-headless-identifiers/` since 0.3.0; see the monorepo history for this directory.

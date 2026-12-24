@@ -4,8 +4,8 @@
  "language": "tsx",
  "package": "@lilydesignsystem/react-headless",
  "identifiersPackage": "@lilydesignsystem/react-headless-identifiers",
- "version": "0.17.0",
- "identifiersVersion": "0.4.0",
+ "version": "0.18.0",
+ "identifiersVersion": "0.4.1",
  "supports": "react ^18.0.0 || ^19.0.0, react-dom ^18.0.0 || ^19.0.0",
  "registry": "npm",
  "components": {

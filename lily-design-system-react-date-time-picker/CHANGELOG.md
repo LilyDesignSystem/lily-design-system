@@ -6,9 +6,17 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.2.4 — 2026-12-24
+
 - **Fixed:** a form that skips native validation (`novalidate`), or a `FormData` built by script, sent the last committed date while the field showed a refused one, and the old date while a new one was being typed. The hidden inputs now follow the field, and send nothing while its text is refused (tasks.md P98-T2).
 - **Fixed:** Confirm committed today when every day was blocked, or when the first allowed day was more than a year away, and a day blocked after it was chosen. It is now `aria-disabled` and commits nothing; a distant limit is the day offered (tasks.md P98-T3).
 - **Fixed:** Enter and Escape pressed while an input method composes (Japanese, Chinese, Korean) no longer commit or discard the text (tasks.md P98-T12).
+
+## 0.2.3 — 2026-12-10
+
+Fixed: a form reset now restores the initial date (and time zone) in the field, the consumer (through `onChange`) and the submitted value,
+unless the reset is cancelled. Before, a reset kept the typed date instead of the initial one. See `spec/index.md` §5.10.
+
 - **Fixed:** Tab left the open dialog in Safari, which skips buttons and so never stopped on the last one, where the focus trap waited. Every Tab is now moved by the picker, in order, to every control, whatever the browser would skip (tasks.md P97-T12).
 - **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
 - **Fixed:** with `showWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
@@ -24,11 +32,6 @@ and the project follows [Semantic Versioning](https://semver.org/).
 ## 0.2.1 — 2026-11-05
 
 - Depends on `react-headless` ^0.7.0.
-
-## 0.2.3 — 2026-12-10
-
-Fixed: a form reset now restores the initial date (and time zone) in the field, the consumer (through `onChange`) and the submitted value,
-unless the reset is cancelled. Before, a reset kept the typed date instead of the initial one. See `spec/index.md` §5.10.
 
 ## 0.2.0 — 2026-10-04
 

@@ -5,12 +5,11 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Added:** words for date parts, search results, chosen files and the password toggle in all 64 packs' `forms` section (unreviewed drafts except English; tasks.md P86-T11).
-- **Added:** plural forms in the English and Welsh packs, and `pluralCategories` in all 64 (tasks.md P87-T13). They need the `LabelPack` of the data-grid package released with them: an older one leaves those labels null.
-
 ## 0.6.0 — 2026-12-10
 
 - **Added:** the filter's `undoClearAll` ("Undo") and `allRestored` ("Conditions restored") in all 64 label packs (tasks.md P48-T11); 63 are unreviewed drafts, like the rest.
+- **Added:** words for date parts, search results, chosen files and the password toggle in all 64 packs' `forms` section (unreviewed drafts except English; tasks.md P86-T11).
+- **Added:** plural forms in the English and Welsh packs, and `pluralCategories` in all 64 (tasks.md P87-T13). They need the `LabelPack` of the data-grid package released with them: an older one leaves those labels null.
 
 ## 0.5.0 — 2026-11-25
 

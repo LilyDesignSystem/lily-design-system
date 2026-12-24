@@ -4,8 +4,8 @@
  "language": "html",
  "package": "@lilydesignsystem/html-headless",
  "identifiersPackage": "@lilydesignsystem/html-headless-identifiers",
- "version": "0.18.0",
- "identifiersVersion": "0.4.0",
+ "version": "0.19.0",
+ "identifiersVersion": "0.4.1",
  "supports": "",
  "registry": "npm",
  "components": {

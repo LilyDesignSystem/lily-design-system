@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+## 0.17.0 — 2026-12-24
+
 - **Fixed (looks):** a search input marked `data-lily-own-clear` hides the browser's own clear icon in WebKit on Linux too, in all 74 themes. That browser draws it whatever `appearance` says, so the field had two clear buttons (tasks.md P99-T3).
 - **Fixed (looks):** a folded `rail-nav`'s label (`rail-link-tooltip`, `rail-nav-tooltip`) stays level with its link in all 74 themes. When focus jumped to a link out of sight, or at the edge of the screen, the label was drawn a whole label too high, beside the link above (tasks.md P85-T36).
 - **Fixed (looks, barely visible):** the exceptional button in the NHS Wales patients and practitioners themes is DHCW 1.9.0's `#f5bb6b`, not `#f5bb66`; its text stays 8.4:1 (tasks.md P96-T29).
@@ -21,7 +23,6 @@ anything that can change how an existing page lays out. The monorepo's root
 - **Added, changed (looks):** `--lily-success-text` in all 74 themes, used for a passed `validation-list-item` and the ticks of `check-list` and `do-list`, which had used the success fill's colour (1.96:1 in `light`) (P96-T71).
 - **Fixed (NHS Wales and DHCW themes):** a pressed (`aria-pressed="true"`) secondary, warning or exceptional button looks pressed (P96-T71).
 - **Changed (looks):** a `step-list`'s states no longer rest on colour alone (WCAG 1.4.1), in all 74 themes: a finished step's number is drawn as a tick, a failed one's as an exclamation mark, and the step with `data-current` is bold (P96-T70).
-
 - **Fixed (looks, the Roadmaps tracker):** the record editor's `select` and `textarea` (`.record-editor-select`, `.record-editor-textarea`) take each theme's own select and text area look in all 74 themes, with its hover, disabled, invalid and focus states. They had drawn as the browser's own controls: 13px text, a 24px select, no theme surface. The rules are in the `record-editor` entry (P96-T69).
 - **Fixed (looks):** a disabled or invalid `.select` looks it, as a text input does: the muted surface, or the error border (P96-T69).
 

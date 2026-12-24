@@ -5,7 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-24
+
 - **Fixed:** importing a file under `components/` by the package's name failed: the package used a form of `exports` that Node removed in version 17.
+- **Fixed (accessibility):** the space between a view's hidden label and its number is a no-break space. Orca drops a plain one, and read the two as one word (tasks.md P96-T41).
 
 ## 0.4.0 — 2026-12-16
 

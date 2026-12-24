@@ -6,8 +6,6 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- **Added:** count labels may be plural forms, as a label pack gives them, chosen with `labels.pluralCategories` (tasks.md P87-T13). The 2026-12-18 label packs need this version.
-
 ## 0.3.0 — 2026-12-10
 
 - Fixed: SQL dropped rows with a missing value that the local predicate keeps, for negative conditions (such as "not equals")
@@ -18,6 +16,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
   `RegExp`. It is now `{ $not: { $regex, $options: "i" } }`, which needs MongoDB 4.0.7 or later (P65-T15).
 - **Added:** undo for remove all (tasks.md P48-T11), as in the Svelte reference: `labels.undoClearAll` shows `button.filter-undo-clear-all` in the remove-all button's place after a remove all; it puts the filter back, announces `labels.allRestored` and returns focus to remove all. One level; the next edit, or a different filter from the app, ends it.
 - **Changed:** the partial-date conditions refuse what no output can write (tasks.md P48-T13): `PartialDateAtom.relations` is one or two relations and an `any` or `all` list is never empty, in the types (`PartialDateRelations`, `NonEmptyList`), and `partialDateHolds` and every writer throw `FilterError` for a value the types rule out, instead of writing it wrongly.
+- **Added:** count labels may be plural forms, as a label pack gives them, chosen with `labels.pluralCategories` (tasks.md P87-T13). The 2026-12-18 label packs need this version.
 
 ## 0.2.0 — 2026-11-24
 

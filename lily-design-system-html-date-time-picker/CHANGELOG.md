@@ -6,9 +6,17 @@ and this package uses [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.2.2 — 2026-12-24
+
 - **Fixed:** a form that skips native validation (`novalidate`), or a `FormData` built by script, sent the last committed date while the field showed a refused one, and the old date while a new one was being typed. The hidden inputs now follow the field, and send nothing while its text is refused (tasks.md P98-T2).
 - **Fixed:** Confirm committed today when every day was blocked, or when the first allowed day was more than a year away, and a day blocked after it was chosen. It is now `aria-disabled` and commits nothing; a distant limit is the day offered (tasks.md P98-T3).
 - **Fixed:** Enter and Escape pressed while an input method composes (Japanese, Chinese, Korean) no longer commit or discard the text (tasks.md P98-T12).
+
+## 0.2.1 — 2026-12-10
+
+Fixed: a form reset now restores the initial date (and time zone) in the field, the element and the submitted value,
+unless the reset is cancelled. Before, the field and the form's submitted value disagreed after a reset. See `spec/index.md` §5.10.
+
 - **Fixed:** Tab left the open dialog in Safari, which skips buttons and so never stopped on the last one, where the focus trap waited. Every Tab is now moved by the picker, in order, to every control, whatever the browser would skip (tasks.md P97-T12).
 - **Fixed:** a press on the calendar icon opened the dialog and closed it again at once, because opening redraws the icon and the pressed one then looked like a press outside. Only a press on the button's edge, or the keyboard, opened it (tasks.md P97-T11).
 - **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
@@ -17,11 +25,6 @@ and this package uses [semantic versioning](https://semver.org/).
 - **Added:** `labels.month` and `labels.year`: a native select for each, so a date years away is two choices (`.date-time-picker-month-year`) (P97-T6).
 - **Added:** `today`, the service's own date, for the marked day, the opening month and the shortcuts (P97-T2).
 - **Added:** `labels.weekNumber(week)`, the accessible name of a week cell (P97-T5). `first-day-of-week` takes 7 as Sunday beside 0 (P97-T4).
-
-## 0.2.1 — 2026-12-10
-
-Fixed: a form reset now restores the initial date (and time zone) in the field, the element and the submitted value,
-unless the reset is cancelled. Before, the field and the form's submitted value disagreed after a reset. See `spec/index.md` §5.10.
 
 ## 0.2.0 — 2026-10-04
 

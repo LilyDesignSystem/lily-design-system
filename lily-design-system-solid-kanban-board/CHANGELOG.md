@@ -5,14 +5,16 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.1.2 — 2026-12-24
+
 - **Fixed:** undo and redo overwrote a field someone else had changed since the edit, wrote to one that could no longer be edited, and reported an edit for a card that was gone. Such a step is now dropped, and `labels.fieldUndoSkipped` announced when given (tasks.md P98-T5).
-- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 
 ## 0.1.1 — 2026-12-10
 
 - Changed: the board's layout and move rules moved into `kanban-board-layout.ts`, a tested pure module shared with the other catalogs (tasks.md P12-T11); no change in behaviour.
 - Fixed: a real date in a year below 100 was reported as not a date (tasks.md P65-T22).
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
+- **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 
 ## 0.1.0 — 2026-11-18
 

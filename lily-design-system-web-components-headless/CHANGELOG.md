@@ -15,10 +15,9 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.20.0 — 2026-12-24
+
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
-
-## Unreleased — 2026-12-14
-
 - **Fixed (privacy):** `body-map` copied the text of its `disabled` attribute to the `<fieldset>` inside. It now sets only whether the fieldset is disabled, so no value written there by mistake is repeated (`phi-attributes.tsv`).
 - **Added:** `lily-tag-input-div` takes two properties: `parse`, which splits text into tags for Enter and paste and keeps only the rejected ones in the field, and `inputAttributes`, more attributes for the field (tasks.md P85-T9).
 - **Added:** `lily-tooltip` takes a `trigger` property, the element itself, for one with no id, in a portal or a shadow root (tasks.md P85-T10). `lily-splitter` takes `unit-size`, pixels per unit, for a drag relative to where it was pressed. `lily-clipboard-copy-button` takes `copy` (the text at click time), `fallback` (an element whose text is selected when the copy fails) as properties and `duration` as an attribute; a second copy starts the time again (tasks.md P85-T9).

@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.12.1 — 2026-12-24
+
 - **Fixed (accessibility):** Enter on a cell whose first control is disabled, hidden or inert goes to the next one that takes focus. A cell with none left is no longer marked entered, and Enter activates its row (tasks.md P98-T10).
 - **Fixed:** a Shift-click selected the wrong rows when the grid was sorted, filtered or given new rows after the first click, because the start of the range was kept as a place, not as a row (tasks.md P98-T4).
 - **Fixed:** undo and redo wrote to a column that could no longer be edited. The step is now dropped, as it is when the cell changed since (tasks.md P98-T5).

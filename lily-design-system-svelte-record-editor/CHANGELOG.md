@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-24
+
 - **Added:** docs: the editor in a dialog of your own, with what that dialog must do (tasks.md P85-T12).
 - **Added:** `required: true` on a field, with `requiredText` and `optionalText` on the editor, puts your "(required)" or "(optional)" after the label, as the headless `Field` does, and `data-required` on the field (tasks.md P86-T10).
 - **Added:** field kind `group`: fields that are `partOf` it answer one question together, such as a start and an end, with one legend and one error between them; the patch has only the parts that changed (tasks.md P86-T6).
@@ -26,7 +28,6 @@ system, with its reasoning.
 - **Added:** `readOnly` on a field: its label and value as selectable text, with no control, among fields that are still edited. It is not validated or patched, and `draft.reject()` throws on it; other fields' rules still see its value (tasks.md P86-T6).
 - **Added:** `visibleWhen` on a field: show it only while a rule on the draft is true ("Which medicine?" after "Yes"). A hidden field is not drawn, validated or patched, and has no error; its draft is kept, so showing it again restores what was typed. Rules are read in field order and see a hidden field as `""`, so a follow-up of a hidden follow-up goes with it. A value already saved is left alone: clear it yourself if hiding should. `draft.hidden` lists the hidden keys, and `reject()` throws on one (tasks.md P86-T6).
 - **Added:** two examples of the dialog parts: `examples/caller-owned-dialog.svelte` (RecordEditor in the caller's own dialog) and `examples/centred-dialog.svelte` (RecordEditorDialog with its heading, close button, scrolling body and footer), with tests. A table in the specification lists the parts it shares with the confirmation and timeout dialogs (tasks.md P96-T21).
-
 - **Added:** `readOnly` on `RecordEditor`: every field's label and value as selectable text, in `record-editor-value` named by its label (a set's chosen options as a list, each in its language; a choice by its option's label, a retired one by `unlistedLabel`), with no controls, errors, counts or actions, and `data-read-only` on the form. `confirm()` does nothing, and the confirm and cancel labels are not required. `custom` and `list` fields are drawn by `custom`, whose argument now has `readOnly` (tasks.md P86-T6).
 - **Fixed:** `RecordEditorDialog`'s first focus passed to a hidden input (so nothing took focus) and entered a radio group at its first radio even when another was checked; it now passes over hidden inputs and enters a group at its checked radio, as Tab does (tasks.md P86-T6).
 - **Added:** a `RecordEditorDialog` body that overflows is a tab stop, `role="region"` named by the heading, with `data-scrollable`, so the keyboard can scroll a body with nothing focusable in it (WCAG 2.1.1, axe `scrollable-region-focusable`). A `ResizeObserver` watches it only while the dialog is open (tasks.md P86-T6).

@@ -7,10 +7,9 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-24
+
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
-
-## Unreleased — 2026-12-14
-
 - **Added:** `textAreaInput` takes `autoResize` (with `widget-init.js`): the field grows and shrinks with its text, never below `rows`. `dropdownMenu` takes `initialFocus: "first"`: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).
 - **Added:** with `widget-init.js`, `closeOnBackdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not; `returnFocus` names the element a `dialog` or `alertDialog` focuses on closing; and `alertDialog` takes `dismissible: false`, which keeps it open on Escape (tasks.md P85-T16).
 - **Fixed:** the scripts the docs tell you to import, such as `@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js`, could not be loaded by Node or by a bundler that follows `exports`: the package used a form of `exports` that Node removed in version 17.

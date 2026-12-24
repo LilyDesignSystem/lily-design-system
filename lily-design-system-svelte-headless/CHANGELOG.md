@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.24.0 — 2026-12-24
+
 - **Changed:** importing `WheelPicker` alone costs 91 bytes more gzipped (3896 to 3987). The code added guards a cancelled gesture and a page step larger than the list.
 - **Changed:** importing `NavigationMenu` alone costs 74 bytes more gzipped (2,186 to 2,260). The code added moves focus when the More button goes.
 - **Fixed:** a form reset is no longer lost when the page renders again before it is applied, as when its own `onreset` changes a prop. The form went on submitting the old value in `BodyMap`, `Combobox`, `CurrencyInput`, `DateField`, `NumericRatingScalePicker`, `QuantityInputDiv`, `RangeFieldset` and `SwitchButton` (tasks.md P99-T15).

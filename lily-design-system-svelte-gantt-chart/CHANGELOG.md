@@ -6,9 +6,19 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.1 — 2026-12-24
+
+- **Changed:** depends on `@lilydesignsystem/svelte-date-time-picker` `^0.2.2 || ^0.3.0 || ^0.4.0`.
 - **Fixed:** `criticalPath` throws a `RangeError` for a `lag` that is not a whole number; `"2"` gave a finish in the year 7571 and `NaN` was ignored (tasks.md P99-T10).
 - **Fixed:** undo and redo overwrote a field someone else had changed since the edit, wrote to one that could no longer be edited, and reported an edit for a task that was gone. Such a step is now dropped, and `messages.undoSkipped` announced when given (tasks.md P98-T5).
 - **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
+
+## 0.9.0 — 2026-12-16
+
+- **Changed:** depends on `@lilydesignsystem/svelte-date-time-picker` `^0.2.2 || ^0.3.0` while 0.3.0 reaches npm, then `^0.3.0` for this release, whose `messages` prop the chart now passes.
+- **Breaking:** the `labels` prop is renamed `messages`, and its type `GanttLabels` → `GanttMessages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`. The `dateTimePickerLabels` member is now `dateTimePickerMessages`, passed to the date-time-picker's `messages`; this release needs the date-time-picker release that renamed it.
+- **Breaking:** `nextGanttChartId()` is removed (deprecated in the previous release). Ids come from `$props.id()`; pass `id` where a fixed one is needed (P87-T4).
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
 - **Fixed:** `weekends` takes 7 for Sunday, as `Intl`'s week information and ISO 8601 number it; `[6, 7]` had shaded Saturday only (tasks.md P97-T4).
 
 ## 0.8.3 — 2026-12-10
@@ -80,13 +90,6 @@ and the project follows [Semantic Versioning](https://semver.org/).
   and `slack` data hooks (ideas A1–A4 of the SVAR survey; spec §12).
 
 ## Unreleased
-
-## 0.9.0 — 2026-12-16
-
-- **Changed:** depends on `@lilydesignsystem/svelte-date-time-picker` `^0.2.2 || ^0.3.0` while 0.3.0 reaches npm, then `^0.3.0` for this release, whose `messages` prop the chart now passes.
-- **Breaking:** the `labels` prop is renamed `messages`, and its type `GanttLabels` → `GanttMessages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`. The `dateTimePickerLabels` member is now `dateTimePickerMessages`, passed to the date-time-picker's `messages`; this release needs the date-time-picker release that renamed it.
-- **Breaking:** `nextGanttChartId()` is removed (deprecated in the previous release). Ids come from `$props.id()`; pass `id` where a fixed one is needed (P87-T4).
-- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
 
 ## 0.8.4 — 2026-12-15
 

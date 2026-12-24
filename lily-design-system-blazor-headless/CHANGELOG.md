@@ -15,11 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-24
+
 - **Fixed:** the XML comments of five record list items were malformed, so an editor showed no help for those parameters (tasks.md P99-T12).
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
-
-## Unreleased — 2026-12-14
-
 - **Fixed:** `ActionGroup`, `Combobox`, `ContextMenu`, `ContextualHelp`, `DropdownMenu`, `Popover`, `Popup` and `SplitButton` opened by the page while their script was still loading said they were open and showed nothing, until closed and opened again. The popup now shows as soon as the script is ready (tasks.md P99-T3).
 - **Added:** `TagInputDiv` takes `Parse`, which splits text into tags for Enter and paste and keeps only the rejected ones in the field, and `InputAttributes`, more attributes for the field (tasks.md P85-T9).
 - **Added:** `Tooltip` takes `Trigger`, a function that returns the trigger's `ElementReference`, for one with no id (tasks.md P85-T10). `Splitter` takes `UnitSize`, pixels per unit, for a drag relative to where it was pressed. `ClipboardCopyButton` takes `Copy` (the text at click time), `Fallback` (an element whose text is selected when the copy fails) and `Duration` (tasks.md P85-T9).

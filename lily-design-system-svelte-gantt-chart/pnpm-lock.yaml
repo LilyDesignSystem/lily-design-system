@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/svelte-date-time-picker':
-        specifier: ^0.2.2 || ^0.3.0
+        specifier: ^0.2.2 || ^0.3.0 || ^0.4.0
         version: 0.2.2(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0))(svelte@5.63.0)
     devDependencies:
       '@lilydesignsystem/svelte-headless':

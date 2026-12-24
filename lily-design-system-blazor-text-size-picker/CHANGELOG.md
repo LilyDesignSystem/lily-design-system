@@ -4,6 +4,13 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.6.0 — 2026-12-24
+
+- **Added:** `TextSizeSteps`, the themes' ten steps, and `UserChosenSizes`, the three below 75% (`tiny`, `tinier`, `tiniest`), which a person may choose and an author may not make the default (tasks.md P96-T40).
+- **Changed:** a `DefaultValue` among `UserChosenSizes` throws an `ArgumentOutOfRangeException`. With no choice and no `DefaultValue`, the size is `medium`, then `normal`, then the first that is not user-chosen; it was the first in the list.
+
 ## 0.5.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing

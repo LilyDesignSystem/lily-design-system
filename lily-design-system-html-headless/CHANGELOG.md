@@ -7,10 +7,9 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-24
+
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
-
-## Unreleased — 2026-12-14
-
 - **Added:** `data-auto-resize` on a `text-area-input`: the field grows and shrinks with its text, never below `rows`. `data-initial-focus="first"` on a `dropdown-menu`'s menu: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).
 - **Added:** `data-close-on-backdrop`, off by default, closes a `dialog` or `drawer` on a click on the backdrop, and a text selection dragged out does not. `data-return-focus="id"` names the element focused on closing, instead of the opener. `data-dismissible="false"` keeps an `alert-dialog` open on Escape (tasks.md P85-T16).
 - **Added:** `character-counter` can count what a person sees as one character, so an emoji is 1 (`data-unit="grapheme"`; the default still counts as a native `maxlength` does), stay quiet below `data-threshold`, and use your own words through `data-counter-template` and `data-over-template` (tasks.md P85-T31).

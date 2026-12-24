@@ -5,9 +5,15 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.1.2 — 2026-12-24
+
 - **Fixed:** a form that skips native validation (`novalidate`), or a `FormData` built by script, sent the last committed date while the field showed a refused one, and the old date while a new one was being typed. The hidden inputs now follow the field, and send nothing while its text is refused (tasks.md P98-T2).
 - **Fixed:** Confirm committed today when every day was blocked, or when the first allowed day was more than a year away, and a day blocked after it was chosen. It is now `aria-disabled` and commits nothing; a distant limit is the day offered (tasks.md P98-T3).
 - **Fixed:** Enter and Escape pressed while an input method composes (Japanese, Chinese, Korean) no longer commit or discard the text (tasks.md P98-T12).
+
+## 0.1.1 — 2026-12-10
+
+- Fixed: a year below 100 was read as 19xx by the day arithmetic, weekday and month length (`addDays("0099-01-01", 1)` gave 1999) (tasks.md P65-T22).
 - **Fixed:** Tab left the open dialog in Safari, which skips buttons and so never stopped on the last one, where the focus trap waited. Every Tab is now moved by the picker, in order, to every control, whatever the browser would skip (tasks.md P97-T12).
 - **Fixed:** paging past `min` or `max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (tasks.md P97-T1).
 - **Fixed:** with `showWeekNumbers` and a week that starts on Sunday or Saturday, each row showed the week before's number. The row's Thursday now decides, as ISO 8601 says (P97-T5).
@@ -15,10 +21,6 @@ system, with its reasoning.
 - **Added:** `labels.month` and `labels.year`: a native select for each, so a date years away is two choices (`.date-time-picker-month-year`) (P97-T6).
 - **Added:** `today`, the service's own date, for the marked day, the opening month and the shortcuts (P97-T2).
 - **Added:** `labels.weekNumber(week)`, the accessible name of a week cell (P97-T5). `firstDayOfWeek` documents and tests 7 as Sunday beside 0 (P97-T4).
-
-## 0.1.1 — 2026-12-10
-
-- Fixed: a year below 100 was read as 19xx by the day arithmetic, weekday and month length (`addDays("0099-01-01", 1)` gave 1999) (tasks.md P65-T22).
 
 ## 0.1.0 — 2026-11-18
 

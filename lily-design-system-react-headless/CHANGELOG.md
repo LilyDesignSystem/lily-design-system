@@ -5,10 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-24
+
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
-
-## Unreleased — 2026-12-14
-
 - **Added:** `Tooltip` takes `trigger`, the element itself, for one with no id, in a portal or a shadow root (tasks.md P85-T10). `Splitter` takes `unitSize`, pixels per unit, for a drag relative to where it was pressed, and its position follows a value set from outside. `ClipboardCopyButton` takes `copy` (the text at click time), `fallback` (an element whose text is selected when the copy fails) and `duration`; a second copy starts the time again (tasks.md P85-T9).
 - **Fixed:** a `TextAreaInput` with `autoResize` keeps `rows` as its smallest height and its own width in every browser; CSS `field-sizing: content`, used before, ignored both. A `content-box` field is no longer taller than its text by its padding (tasks.md P87-T16).
 - **Changed (accessibility):** a visible label can name the inputs made of several parts. `inputId` (for a `<label for>`) and `labelledBy` name the control inside `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`, `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and `TreeSelect`; `labelledBy` names `WheelPicker`; `aria-labelledby` names the eight groups such as `DateRange` and `TagInputDiv`, with their fields. `label` is then optional, and an empty one renders no `aria-label` (WCAG 2.5.3, 4.1.2; tasks.md P85-T24).
@@ -33,7 +32,6 @@ and the package follows [Semantic Versioning](https://semver.org/).
 - **Added:** `Expander` `trigger` (the button's content), `actions` (controls beside the button, in `.expander-actions`) and `region` (false: no labelled region); the parts carry `expander-trigger` and `expander-content`; collapsing with focus inside returns focus to the trigger, and a changed `expanded` prop is followed (tasks.md P96-T53, as Svelte's P85-T7).
 - **Added:** `Field` takes a function child, which receives `{ id, describedBy, invalid }`, and `errorPrefix` (in `field-error-prefix`, inside the error's `field-error` paragraph) (tasks.md P96-T53, as Svelte).
 - **Added:** `TagInputDiv` `inputAttributes` for the inner field (its value, onChange and onKeyDown stay the component's), and `TextAreaInput` `autoResize` (CSS `field-sizing: content`, else fitted by script; `data-auto-resize`) (tasks.md P96-T53, as Svelte).
-
 - **Added:** `CheckListItem` `name`, `value` and `description` (after the label, linked with `aria-describedby`); `checked` follows the prop and the user's ticks, reported through `onChange(checked)`, and a form reset restores it. **Breaking:** an `onChange` now gets the boolean, not the event, and no longer goes on the `<li>` (tasks.md P96-T43, as Svelte's P96-T30).
 - **Added:** `Button` `disabledFocusable`, a modifier of `disabled`: the button stays focusable with `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing; without `disabled` it changes nothing (tasks.md P96-T35, as Svelte's P85-T15).
 - **Fixed:** `DropdownMenu` focuses its trigger when Escape or a chosen item closes the menu with focus inside. In WebKit, which never focuses a clicked button, a pointer opening then Escape left focus on the closed menu (tasks.md P96-T35; browser tests in all three engines).

@@ -6,9 +6,17 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.3.3 — 2026-12-24
+
 - **Fixed:** a form that skips native validation (`novalidate`), or a `FormData` built by script, sent the last committed date while the field showed a refused one, and the old date while a new one was being typed. The hidden inputs now follow the field, and send nothing while its text is refused (tasks.md P98-T2).
 - **Fixed:** Confirm committed today when every day was blocked, or when the first allowed day was more than a year away, and a day blocked after it was chosen. It is now `aria-disabled` and commits nothing; a distant limit is the day offered (tasks.md P98-T3).
 - **Fixed:** Enter and Escape pressed while an input method composes (Japanese, Chinese, Korean) no longer commit or discard the text (tasks.md P98-T12).
+
+## 0.3.2 — 2026-12-10
+
+Documented: unlike the other seven ports, this one does not restore its initial value on a form `reset` (no JS
+interop module); reset the bound value instead. See `spec/index.md` §5.10.
+
 - **Fixed:** Tab left the open dialog in Safari, which skips buttons and so never stopped on the last one, where the focus trap waited. Every Tab is now moved by the picker, in order, to every control, whatever the browser would skip (tasks.md P97-T12).
 - **Fixed:** in Chromium and Firefox the dialog closed when focus moved from one of its controls to another, so Tab from a day, or a press on the hour select, shut it and a time could not be chosen. It now closes only when focus leaves the picker (tasks.md P97-T10).
 - **Fixed:** paging past `Min` or `Max` (Page Up, Page Down, with Shift, or the month and year buttons) left every arrow key dead, because the arrow keys refused any day outside the limits. Every move now stops on the limit (P97-T1).
@@ -21,11 +29,6 @@ and the project follows [Semantic Versioning](https://semver.org/).
 ## 0.3.1 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.
-
-## 0.3.2 — 2026-12-10
-
-Documented: unlike the other seven ports, this one does not restore its initial value on a form `reset` (no JS
-interop module); reset the bound value instead. See `spec/index.md` §5.10.
 
 ## 0.3.0 — 2026-10-04
 
