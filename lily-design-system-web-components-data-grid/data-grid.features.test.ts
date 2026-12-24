@@ -255,6 +255,42 @@ describe("keyboard: type-ahead, right-to-left, movable columns", () => {
     });
 });
 
+describe("Shift range (§8.158)", () => {
+    const names = (...list: string[]) => list.map((name) => ({ name, team: "x" }));
+    const boxes = () =>
+        Array.from(
+            grid.querySelectorAll<HTMLInputElement>(".data-table-body input[type=checkbox]"),
+        );
+    const press = (box: HTMLInputElement, shiftKey = false) =>
+        box.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey }));
+    const shared = { selectionMode: "multiple", rowId: (row: { name: string }) => row.name };
+
+    test("§8.158 a Shift range runs from the row clicked first, wherever sorting has moved it", () => {
+        const onSelectionChange = vi.fn();
+        mount({ ...shared, rows: names("A", "B", "C", "D") });
+        grid.addEventListener("selectionchange", onSelectionChange);
+        press(boxes()[0]); // A
+        sortButton("Name").click();
+        sortButton("Name").click(); // descending: D C B A
+        press(boxes()[1], true); // C
+        expect(
+            [...(onSelectionChange.mock.lastCall![0] as CustomEvent<string[]>).detail].sort(),
+        ).toEqual(["A", "B", "C"]);
+    });
+    test("§8.158 when a filter has taken the first row away, a Shift click selects only the row clicked", () => {
+        const onSelectionChange = vi.fn();
+        mount({ ...shared, rows: names("Ann", "Bob", "Bea", "Bo") });
+        grid.addEventListener("selectionchange", onSelectionChange);
+        press(boxes()[0]); // Ann
+        type("B");
+        expect(boxes()).toHaveLength(3);
+        press(boxes()[2], true); // Bo
+        expect((onSelectionChange.mock.lastCall![0] as CustomEvent<string[]>).detail).toEqual([
+            "Bo",
+        ]);
+    });
+});
+
 describe("in-place edit: undo and redo", () => {
     const cols: DataGridColumn[] = [{ id: "name", header: "Name", editable: true }];
     const L = {
@@ -326,6 +362,28 @@ describe("in-place edit: undo and redo", () => {
         expect(onCellEdit).not.toHaveBeenCalled();
         expect(rows[0].name).toBe("Zed");
         expect(status()).toBe("Name changed since; not undone");
+        key(cell(0, 0), "y", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+    });
+    test("§8.159 an undo is dropped when its column can no longer be edited", () => {
+        const onCellEdit = applies();
+        const columns: DataGridColumn[] = [
+            { id: "name", header: "Name", editable: true },
+            { id: "team", header: "Team", editable: true },
+        ];
+        mount({
+            columns,
+            rows,
+            labels: { ...L, undoSkipped: (h: string) => `${h} not undone` },
+            onCellEdit,
+        });
+        edit("Bea");
+        grid.columns = [{ id: "name", header: "Name" }, columns[1]]; // the person's permission was taken away
+        onCellEdit.mockClear();
+        key(cell(0, 0), "z", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Name not undone");
+        grid.columns = columns;
         key(cell(0, 0), "y", { ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
     });

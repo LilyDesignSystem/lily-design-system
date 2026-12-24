@@ -202,7 +202,8 @@ public partial class DataGrid : ComponentBase
     // The id of the row the roving position is on, so a sort, a filter or new rows keep it on the same record (§8.150).
     private string? _focusedRowId;
     private int _focusedCol;
-    private int _lastSelectedIndex = -1;
+    /// <summary>The row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4).</summary>
+    private string? _anchorId;
     private bool _focusPending;
     private bool _focusEditorPending;
     // Set when typing opened the editor (EditOnType), so the caret goes after the typed key instead of selecting it.
@@ -444,9 +445,10 @@ public partial class DataGrid : ComponentBase
         }
         else if (SelectionMode == DataGridSelectionMode.Multiple)
         {
-            if (shift && _lastSelectedIndex >= 0)
+            var anchor = shift && _anchorId is not null ? _sorted.Select(e => e.Id).ToList().IndexOf(_anchorId) : -1;
+            if (anchor >= 0)
             {
-                var (start, end) = _lastSelectedIndex < index ? (_lastSelectedIndex, index) : (index, _lastSelectedIndex);
+                var (start, end) = anchor < index ? (anchor, index) : (index, anchor);
                 var range = _sorted.Skip(start).Take(end - start + 1).Select(e => e.Id);
                 await SetSelectedAsync(Selected.Union(range).ToList());
             }
@@ -459,7 +461,7 @@ public partial class DataGrid : ComponentBase
                 await SetSelectedAsync(IsSelected(id) && Selected.Count == 1 ? Array.Empty<string>() : new[] { id });
             }
         }
-        _lastSelectedIndex = index;
+        _anchorId = id;
     }
 
     private async Task ToggleSelectAllAsync()
@@ -739,6 +741,10 @@ public partial class DataGrid : ComponentBase
     // Cell editing
     // -------------------------------------------------------------------
 
+    /// <summary>The value the row holds: a formula column holds its expression, not the result the cell shows.</summary>
+    private static object? HeldValue(DataGridColumn column, DataGridRow row)
+        => column.Type == DataGridCellType.Formula && column.Source is not null ? column.Source(row) : RawValue(column, row);
+
     /// <summary>A cell the person can edit through the grid's edit model (not a rollup, a file cell with its own widgets, or a person cell with no editor).</summary>
     private static bool IsEditable(DataGridColumn column)
     {
@@ -758,7 +764,7 @@ public partial class DataGrid : ComponentBase
     {
         if (!IsEditable(column)) return;
         // A formula's editor shows the expression the row holds, not the result.
-        var raw = column.Type == DataGridCellType.Formula && column.Source is not null ? column.Source(entry.Row) : RawValue(column, entry.Row);
+        var raw = HeldValue(column, entry.Row);
         if (column.Type == DataGridCellType.TimeZone)
         {
             var zoned = raw as DataGridZonedTime;
@@ -816,7 +822,7 @@ public partial class DataGrid : ComponentBase
             Announce(Labels.EditError?.Invoke(column.Header, text));
             return false;
         }
-        var previous = column.Type == DataGridCellType.Formula && column.Source is not null ? column.Source(entry.Row) : RawValue(column, entry.Row);
+        var previous = HeldValue(column, entry.Row);
         _editing = null;
         if (!SameValue(value, previous))
         {
@@ -1009,9 +1015,18 @@ public partial class DataGrid : ComponentBase
     {
         var step = action == "undo" ? _history.UndoStep() : _history.RedoStep();
         if (step.Record is not { } record) return;
-        _history = step.History;
         var entry = _entries.FirstOrDefault(e => e.Id == record.OwnerId);
         var column = _resolved.FirstOrDefault(c => c.Id == record.FieldId);
+        // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be editable
+        // (P98-T5), or the step is dropped from both stacks.
+        if (entry is not null && column is not null
+            && !(IsEditable(column) && SameValue(HeldValue(column, entry.Row), action == "undo" ? record.Value : record.Previous)))
+        {
+            _history = action == "undo" ? _history with { Undo = step.History.Undo } : _history with { Redo = step.History.Redo };
+            Announce(Labels.UndoSkipped?.Invoke(column.Header));
+            return;
+        }
+        _history = step.History;
         if (entry is null || column is null) return;
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;

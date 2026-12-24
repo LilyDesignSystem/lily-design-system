@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** a Shift-click selected the wrong rows when the grid was sorted, filtered or given new rows after the first click, because the start of the range was kept as a place, not as a row (tasks.md P98-T4).
+- **Fixed:** undo and redo overwrote a value someone else had changed since the edit. A step is now dropped, and `Labels.UndoSkipped` announced when given, when the cell no longer holds what the step left or its column can no longer be edited (tasks.md P98-T5).
 - **Added:** `LabelPack` reads plural forms in every function label, and `PluralCategory(count)` (tasks.md P87-T13). The 2026-12-18 label packs need this version: an older one leaves those labels null.
 
 ## 0.11.2 — 2026-12-10

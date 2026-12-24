@@ -56,7 +56,7 @@ describe("nextSort, additive (Shift)", () => {
 
 describe("nextSelection", () => {
     const ids = ["a", "b", "c", "d", "e"];
-    const base = { ids, lastIndex: -1 };
+    const base = { ids, anchorId: null };
     test("a grid that is not selectable returns null", () => {
         expect(nextSelection({ ...base, mode: "none", selected: [], index: 1 })).toBeNull();
     });
@@ -94,7 +94,7 @@ describe("nextSelection", () => {
                 mode: "multiple",
                 selected: ["a"],
                 index: 3,
-                lastIndex: 1,
+                anchorId: "b",
                 shift: true,
             }),
         ).toEqual(["a", "b", "c", "d"]);
@@ -104,10 +104,34 @@ describe("nextSelection", () => {
                 mode: "multiple",
                 selected: ["e"],
                 index: 1,
-                lastIndex: 3,
+                anchorId: "d",
                 shift: true,
             }),
         ).toEqual(["e", "b", "c", "d"]);
+    });
+    test("the anchor is a row, not a place: after a reversed sort the range runs to where that row is now (P98-T4)", () => {
+        expect(
+            nextSelection({
+                mode: "multiple",
+                selected: ["a"],
+                ids: [...ids].reverse(),
+                index: 2,
+                anchorId: "a",
+                shift: true,
+            }),
+        ).toEqual(["a", "c", "b"]);
+    });
+    test("an anchor that is no longer shown is no anchor (P98-T4)", () => {
+        expect(
+            nextSelection({
+                ...base,
+                mode: "multiple",
+                selected: ["z"],
+                index: 2,
+                anchorId: "z",
+                shift: true,
+            }),
+        ).toEqual(["c"]);
     });
     test("Shift with no anchor acts like a plain click", () => {
         expect(

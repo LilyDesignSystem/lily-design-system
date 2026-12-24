@@ -445,6 +445,13 @@ role="rowheader">`.
   P91-T1).
 - §8.157 `failed` and `empty` never render together; with `failed`, a paged,
   virtual or unknown-count grid's `aria-rowcount` is 1, the header row.
+- §8.158 A Shift range runs from the row clicked before it, kept by its id, so
+  sorting or filtering between the two clicks does not move the start to
+  another row. When that row is no longer shown, a Shift click selects only the
+  row clicked (tasks.md P98-T4).
+- §8.159 An undo or redo whose column can no longer be edited is dropped like
+  one whose cell changed since: nothing is reported, and `messages.undoSkipped`
+  is announced when given (tasks.md P98-T5).
 - §8.33 The table sits in a `data-grid-scroll` region named by `label`
   unless `scroll` is `false`; the region is a tab stop only in table mode.
 - §8.34 `Enter` on a body cell without a widget, and a click outside any
@@ -591,7 +598,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 
 - `validate` and `aria-invalid` on a refused cell were already there; undo and redo are new.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onCellEdit`. `messages.undoAnnouncement(header, text)` / `messages.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
-- **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). Otherwise the row was changed since, by someone else or from outside, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `messages.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; the Alpine and Blazor grids have no undo.
+- **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). The column must also still be editable (P98-T5, §8.159). Otherwise the row was changed since, by someone else or from outside, or the person may no longer edit it, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `messages.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; Blazor since 2026-12-24 (P98-T5); the Alpine grid has no undo.
 
 ## Defaults, locale, fields, labels and direction (0.10.0, 2026-10-17)
 

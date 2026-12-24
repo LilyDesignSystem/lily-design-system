@@ -172,9 +172,9 @@ public class DataGridFeaturesTests : TestContext
         var edits = new List<DataGridCellEdit>();
         var cut = Render(p =>
         {
-            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e)));
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => { edits.Add(e); e.Row[e.ColumnId] = e.Value; }));
             p.Add(x => x.Labels, new DataGridLabels { UndoAnnouncement = (h, t) => $"Undid {h}: {t}", RedoAnnouncement = (h, t) => $"Redid {h}: {t}" });
-        });
+        }, rows: OneRow());
         DataCell(cut, 0, 2).FocusIn(new FocusEventArgs());
         DataCell(cut, 0, 2).KeyDown(Key("F2"));
         var editor = cut.Find(".data-grid-cell-editor");
@@ -190,6 +190,97 @@ public class DataGridFeaturesTests : TestContext
         Assert.Equal(3, edits.Count);
         Assert.Equal(31d, Convert.ToDouble(edits[2].Value));
         Assert.StartsWith("Redid Age", Status(cut));
+    }
+
+    private static IReadOnlyList<DataGridRow> OneRow() => new[] { R(("name", "Ann"), ("city", "Rome"), ("age", 30)) };
+
+    /// <summary>A grid whose consumer writes each edit into the row, with the age of the first row edited to 31.</summary>
+    private (IRenderedComponent<DataGrid> Cut, DataGridRow Row, List<DataGridCellEdit> Edits) EditedAge(bool skippedLabel = true)
+    {
+        var rows = OneRow();
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(p =>
+        {
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => { edits.Add(e); e.Row[e.ColumnId] = e.Value; }));
+            p.Add(x => x.Labels, new DataGridLabels { UndoAnnouncement = (h, t) => $"Undid {h}", UndoSkipped = skippedLabel ? h => $"{h} not undone" : null });
+        }, rows: rows);
+        DataCell(cut, 0, 2).FocusIn(new FocusEventArgs());
+        DataCell(cut, 0, 2).KeyDown(Key("F2"));
+        cut.Find(".data-grid-cell-editor").Input("31");
+        cut.Find(".data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Single(edits);
+        return (cut, rows[0], edits);
+    }
+
+    [Fact]
+    public void Section_8_153_An_Undo_Is_Dropped_When_The_Cell_Changed_Since_The_Edit()
+    {
+        var (cut, row, edits) = EditedAge();
+        row["age"] = 50; // someone else changed it
+        DataCell(cut, 0, 2).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal(50, row["age"]);
+        Assert.Equal("Age not undone", Status(cut));
+        DataCell(cut, 0, 2).KeyDown(Key("y", ctrl: true));
+        Assert.Single(edits); // the dropped step is not on the redo stack either
+    }
+
+    [Fact]
+    public void Section_8_154_A_Redo_Is_Dropped_When_The_Cell_No_Longer_Holds_What_The_Undo_Left()
+    {
+        var (cut, row, edits) = EditedAge(skippedLabel: false);
+        DataCell(cut, 0, 2).KeyDown(Key("z", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        row["age"] = 50;
+        DataCell(cut, 0, 2).KeyDown(Key("y", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        Assert.Equal(50, row["age"]);
+        Assert.DoesNotContain("not undone", Status(cut));
+    }
+
+    [Fact]
+    public void Section_8_159_An_Undo_Is_Dropped_When_Its_Column_Can_No_Longer_Be_Edited()
+    {
+        var (cut, row, edits) = EditedAge();
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, Columns.Select(c => c.Id == "age" ? new DataGridColumn { Id = "age", Header = "Age", Type = DataGridCellType.Number } : c).ToList()));
+        DataCell(cut, 0, 2).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal(31d, Convert.ToDouble(row["age"]));
+        Assert.Equal("Age not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_For_A_Row_That_Is_Gone_Reports_Nothing()
+    {
+        var (cut, _, edits) = EditedAge();
+        cut.SetParametersAndRender(p => p.Add(x => x.Rows, Array.Empty<DataGridRow>()));
+        cut.Find("[data-row='-1'][data-col='0']").KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+    }
+
+    [Fact]
+    public void Section_8_158_A_Shift_Range_Runs_From_The_Row_Clicked_First_Wherever_Sorting_Has_Moved_It()
+    {
+        IReadOnlyList<string> selected = Array.Empty<string>();
+        var cut = Render(p =>
+        {
+            p.Add(x => x.SelectionMode, DataGridSelectionMode.Multiple);
+            p.Add(x => x.RowId, (row, _) => (string)row["name"]!);
+            p.Add(x => x.SelectedChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, v => selected = v));
+            p.Add(x => x.Labels, new DataGridLabels { Search = "Search" });
+        }, rows: new[] { "A", "B", "C", "D" }.Select(n => R(("name", n), ("city", "x"), ("age", 1))).ToList());
+        cut.FindAll(".data-table-body input[type='checkbox']")[0].Click();
+        cut.FindAll(".data-grid-sort-button")[0].Click();
+        cut.FindAll(".data-grid-sort-button")[0].Click(); // descending: D C B A
+        cut.FindAll(".data-table-body input[type='checkbox']")[1].Click(new MouseEventArgs { ShiftKey = true });
+        Assert.Equal(new[] { "A", "B", "C" }, selected.OrderBy(x => x));
+
+        // A filter takes that row away: a Shift click then selects only the row clicked.
+        cut.Find(".data-grid-search").Input("D");
+        cut.FindAll(".data-table-body input[type='checkbox']")[0].Click();
+        cut.Find(".data-grid-search").Input("B");
+        cut.FindAll(".data-table-body input[type='checkbox']")[0].Click(new MouseEventArgs { ShiftKey = true });
+        Assert.Equal(new[] { "B" }, selected);
     }
 
     [Fact]

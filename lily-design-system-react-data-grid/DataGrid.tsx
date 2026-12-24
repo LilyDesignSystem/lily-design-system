@@ -597,7 +597,7 @@ export function DataGrid({
     const [columnWidths, setColumnWidths] = React.useState<Record<string, number>>({});
     const [focusedRow, setFocusedRow] = React.useState(-1); // -1 = header row
     const [focusedCol, setFocusedCol] = React.useState(0);
-    const lastSelectedIndexRef = React.useRef(-1); // index into sortedEntries, not into the page
+    const anchorIdRef = React.useRef<string | null>(null); // the row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4)
     const pendingFocusRef = React.useRef(false);
     // The id of the row the roving position is on, so a sort, a filter or new rows keep it on the same record (§8.150).
     const focusedRowIdRef = React.useRef<string | null>(null);
@@ -919,13 +919,13 @@ export function DataGrid({
             selected,
             ids: sortedEntries.map((entry) => entry.id),
             index,
-            lastIndex: lastSelectedIndexRef.current,
+            anchorId: anchorIdRef.current,
             shift: event?.shiftKey,
             ctrl: event?.ctrlKey,
             meta: event?.metaKey,
         });
         if (next) setSelected(next);
-        lastSelectedIndexRef.current = index;
+        anchorIdRef.current = sortedEntries[index].id;
     }
 
     function toggleSelectAll(): void {
@@ -1176,7 +1176,8 @@ export function DataGrid({
 
     /** Put an earlier cell value back, or re-apply it, through `onCellEdit`. */
     function stepHistory(direction: "undo" | "redo"): void {
-        // Never over a later change (P80-T2): the cell must still hold what the step left, or the step is dropped.
+        // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be
+        // editable (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? historyRef.current.undo : historyRef.current.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1184,7 +1185,10 @@ export function DataGrid({
         const column = columns.find((c) => c.id === top.fieldId);
         const now =
             entry && column
-                ? { current: heldValue(column, entry.row, defaultAccessor), equals: sameValue }
+                ? {
+                      current: heldValue(column, entry.row, defaultAccessor),
+                      equals: isEditableColumn(column) ? sameValue : () => false,
+                  }
                 : undefined;
         const step =
             direction === "undo"

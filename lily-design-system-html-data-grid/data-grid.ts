@@ -514,7 +514,8 @@ export class DataGrid extends HTMLElement {
     // The id of the row the roving position is on, so a sort, a filter or new rows keep it on the same record (§8.150).
     #focusedRowId: string | null = null;
     #focusedCol = 0;
-    #lastSelectedIndex = -1;
+    /** The row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4). */
+    #anchorId: string | null = null;
     #editing: Editing | null = null;
     #statusMessage = "";
     #scrollTop = 0;
@@ -1130,13 +1131,13 @@ export class DataGrid extends HTMLElement {
             selected: this.#selected,
             ids: this.#sorted.map((e) => e.id),
             index,
-            lastIndex: this.#lastSelectedIndex,
+            anchorId: this.#anchorId,
             shift: event?.shiftKey,
             ctrl: event?.ctrlKey,
             meta: event?.metaKey,
         });
         if (next) this.#setSelected(next);
-        this.#lastSelectedIndex = index;
+        this.#anchorId = this.#sorted[index].id;
     }
 
     #toggleSelectAll(): void {
@@ -1328,7 +1329,8 @@ export class DataGrid extends HTMLElement {
 
     /** Put an earlier cell value back, or re-apply it, through `onCellEdit` and the `celledit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
-        // Never over a later change (P80-T2): the cell must still hold what the step left, or the step is dropped.
+        // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be
+        // editable (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1336,7 +1338,10 @@ export class DataGrid extends HTMLElement {
         const column = this.#resolved.find((c) => c.id === top.fieldId);
         const now =
             entry && column
-                ? { current: heldValue(column, entry.row, defaultAccessor), equals: sameValue }
+                ? {
+                      current: heldValue(column, entry.row, defaultAccessor),
+                      equals: isEditableColumn(column) ? sameValue : () => false,
+                  }
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);

@@ -400,6 +400,8 @@ public sealed record DataGridLabels
     public Func<string, string, string>? UndoAnnouncement { get; init; }
     /// <summary>Announced after a redo: (header, the re-applied text).</summary>
     public Func<string, string, string>? RedoAnnouncement { get; init; }
+    /// <summary>Announced when an undo or redo is dropped, because the cell changed since or can no longer be edited: (header).</summary>
+    public Func<string, string>? UndoSkipped { get; init; }
     public string? ColumnVisibility { get; init; }
     public Func<string, string>? ColumnVisibilityOption { get; init; }
     public Func<string, string>? ResizeHandle { get; init; }

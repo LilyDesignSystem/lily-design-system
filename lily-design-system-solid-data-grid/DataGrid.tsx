@@ -629,7 +629,7 @@ export function DataGrid(props: Props) {
     const [columnWidths, setColumnWidths] = createSignal<Record<string, number>>({});
     const [focusedRow, setFocusedRow] = createSignal(-1); // -1 = header row
     const [focusedCol, setFocusedCol] = createSignal(0);
-    const lastSelectedIndexRef = { current: -1 }; // index into sortedEntries, not into the page
+    const anchorIdRef: { current: string | null } = { current: null }; // the row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4)
     // A focus request is a signal, so the effect below runs once the DOM has updated (the new tab stop exists). Each
     // request is a new object, so asking twice still runs.
     const [focusRequest, setFocusRequest] = createSignal<object | null>(null);
@@ -965,13 +965,13 @@ export function DataGrid(props: Props) {
             selected: selected(),
             ids: sortedEntries().map((entry) => entry.id),
             index,
-            lastIndex: lastSelectedIndexRef.current,
+            anchorId: anchorIdRef.current,
             shift: event?.shiftKey,
             ctrl: event?.ctrlKey,
             meta: event?.metaKey,
         });
         if (next) setSelected(next);
-        lastSelectedIndexRef.current = index;
+        anchorIdRef.current = sortedEntries()[index].id;
     }
 
     function toggleSelectAll(): void {
@@ -1225,7 +1225,8 @@ export function DataGrid(props: Props) {
 
     /** Put an earlier cell value back, or re-apply it, through `onCellEdit`. */
     function stepHistory(direction: "undo" | "redo"): void {
-        // Never over a later change (P80-T2): the cell must still hold what the step left, or the step is dropped.
+        // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be
+        // editable (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? historyRef.current.undo : historyRef.current.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1233,7 +1234,10 @@ export function DataGrid(props: Props) {
         const column = columns().find((c) => c.id === top.fieldId);
         const now =
             entry && column
-                ? { current: heldValue(column, entry.row, defaultAccessor), equals: sameValue }
+                ? {
+                      current: heldValue(column, entry.row, defaultAccessor),
+                      equals: isEditableColumn(column) ? sameValue : () => false,
+                  }
                 : undefined;
         const step =
             direction === "undo"

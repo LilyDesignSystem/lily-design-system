@@ -49,7 +49,9 @@ export function nextSort(
 
 /**
  * The selection after a row is activated, or `null` when the grid is not selectable. `ids` are the ids of every row in
- * display order and `index` the activated row's place in them (not on the page); `lastIndex` is the previous anchor, -1 for none.
+ * display order and `index` the activated row's place in them (not on the page); `anchorId` is the row activated before it, `null`
+ * for none. The anchor is an id, not a place, so sorting or filtering in between does not move it to another row; one that is no
+ * longer in `ids` is no anchor (tasks.md P98-T4).
  * Single mode toggles one row. Multiple: Shift adds the range from the anchor, Ctrl or Meta toggles one, a plain click selects
  * only this row (or clears it when it is already the only one).
  */
@@ -58,18 +60,19 @@ export function nextSelection(options: {
     selected: readonly string[];
     ids: readonly string[];
     index: number;
-    lastIndex: number;
+    anchorId: string | null;
     shift?: boolean;
     ctrl?: boolean;
     meta?: boolean;
 }): string[] | null {
-    const { mode, selected, ids, index, lastIndex } = options;
+    const { mode, selected, ids, index } = options;
     if (mode === "none") return null;
     const id = ids[index];
     const isSelected = selected.includes(id);
     if (mode === "single") return isSelected ? [] : [id];
-    if (options.shift && lastIndex >= 0) {
-        const [start, end] = lastIndex < index ? [lastIndex, index] : [index, lastIndex];
+    const anchor = options.anchorId === null ? -1 : ids.indexOf(options.anchorId);
+    if (options.shift && anchor >= 0) {
+        const [start, end] = anchor < index ? [anchor, index] : [index, anchor];
         return [...new Set([...selected, ...ids.slice(start, end + 1)])];
     }
     if (options.ctrl || options.meta)

@@ -5349,17 +5349,22 @@ impact on release integrity, form data safety, data correctness, keyboard access
       disabled, `min` more than a year ahead, newly blocked selection, and time-only mode.
       Done 2026-12-24 in all nine: Confirm is `aria-disabled` and commits nothing for a day the calendar refuses now; with no
       selectable day none is pending, and a limit more than a year away is the day offered. Spec §7.111.
-- [ ] **P98-T4 (P1) Anchor `data-grid` Shift-selection by stable row ID instead of numeric index.**
+- [x] **P98-T4 (P1) Anchor `data-grid` Shift-selection by stable row ID instead of numeric index.**
       Advice: sorting, filtering, or paging between clicks shifts numeric indices and exports the wrong
       contiguous range. Store the anchor row ID, resolve its position in the current filtered order, and reset
       when the anchor row disappears. Port across Svelte, React, and sibling catalogs. Verify: reversing sort
       between click A and Shift-click C selects `C, B, A` (not `A, D, C`) and matches exported IDs.
-- [ ] **P98-T5 (P1) Guard `data-grid` undo/redo against read-only columns, replaced records, and concurrent edits.**
+      Done 2026-12-24 in the nine grids with row selection by Shift (Alpine has no Shift range): `nextSelection` takes
+      `anchorId`. An anchor a filter has taken away is no anchor. Spec §8.158; the tests fail on the old code in every port.
+- [x] **P98-T5 (P1) Guard `data-grid` undo/redo against read-only columns, replaced records, and concurrent edits.**
       Advice: before emitting an undo/redo edit, verify the column is still editable, the record identity still
       exists, and the current value matches the expected side of the history entry; provide an invalidation hook
       for dataset replacement. Port across Svelte, React, and sibling catalogs. Verify: regression tests cover
       removed rows, changed permissions, rejected edits, concurrent updates, and normal controlled updates.
       Rechecked 2026-12-22: the current-value check is done. Left: skip a step whose column is now read-only.
+      Done 2026-12-24: a step whose column is now read-only is dropped (§8.159), in all nine. Blazor had undo after all,
+      with no later-change check, so it overwrote other people's edits; it now has the check and `Labels.UndoSkipped`. No
+      separate hook for a replaced dataset: a step whose cell does not hold the value it left is dropped already.
 - [x] **P98-T6 (P1) Validate bare time-zone offsets and format DST `zoneLabel` at the resolved wall-time instant.**
       (done 2026-12-20 in `shared/cell-types.ts` and synced via `bin/sync-shared-modules`: rejected bare offsets
       with hours `> 23` or minutes `> 59`, and passed `v.time` to `zoneLabel` so `00:30` `Europe/London` on

@@ -459,6 +459,58 @@ describe("DataGrid — row identity (§8.17)", () => {
         await fireEvent.click(boxes[1], { shiftKey: true });
         expect(onSelectionChange).toHaveBeenLastCalledWith(["2", "3"]);
     });
+
+    test("§8.158 a Shift range runs from the row clicked first, wherever sorting has moved it", async () => {
+        const onSelectionChange = vi.fn();
+        const rows = ["A", "B", "C", "D"].map((name) => ({ name, email: `${name}@example.com` }));
+        render(DataGrid, {
+            props: {
+                label: "Users",
+                columns: COLUMNS,
+                rows,
+                selectionMode: "multiple",
+                rowId: (row: Record<string, unknown>) => String(row.name),
+                labels: LABELS,
+                "onUpdate:selected": onSelectionChange,
+            },
+        });
+        const box = (row: number) =>
+            within(document.querySelector(".data-table-body") as HTMLElement).getAllByRole(
+                "checkbox",
+            )[row];
+        await fireEvent.click(box(0)); // A
+        await fireEvent.click(screen.getByRole("button", { name: "Name" }));
+        await fireEvent.click(screen.getByRole("button", { name: "Name" })); // descending: D C B A
+        await fireEvent.click(box(1), { shiftKey: true }); // C
+        expect([...onSelectionChange.mock.lastCall![0]].sort()).toEqual(["A", "B", "C"]);
+    });
+
+    test("§8.158 when a filter has taken the first row away, a Shift click selects only the row clicked", async () => {
+        const onSelectionChange = vi.fn();
+        const rows = ["Ann", "Bob", "Bea", "Bo"].map((name) => ({ name, email: "x@example.com" }));
+        render(DataGrid, {
+            props: {
+                label: "Users",
+                columns: COLUMNS,
+                rows,
+                selectionMode: "multiple",
+                rowId: (row: Record<string, unknown>) => String(row.name),
+                labels: { ...LABELS, search: "Search" },
+                "onUpdate:selected": onSelectionChange,
+            },
+        });
+        const boxes = () =>
+            within(document.querySelector(".data-table-body") as HTMLElement).getAllByRole(
+                "checkbox",
+            );
+        await fireEvent.click(boxes()[0]); // Ann
+        await fireEvent.input(document.querySelector(".data-grid-search")!, {
+            target: { value: "B" },
+        });
+        expect(boxes()).toHaveLength(3);
+        await fireEvent.click(boxes()[2], { shiftKey: true }); // Bo
+        expect(onSelectionChange).toHaveBeenLastCalledWith(["Bo"]);
+    });
 });
 
 describe("DataGrid — hot-path cost (§8.18)", () => {
@@ -2834,6 +2886,32 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         expect(onCellEdit).not.toHaveBeenCalled();
         expect(ROWS2[0].name).toBe("Zed");
         expect(status()).toBe("Name changed since; not undone");
+        await fireEvent.keyDown(cell(0, 0), { key: "y", ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+    });
+
+    test("§8.159 an undo is dropped when its column can no longer be edited", async () => {
+        const onCellEdit = applies();
+        const columns: DataGridColumn[] = [
+            { id: "name", header: "Name", editable: true },
+            { id: "age", header: "Age", editable: true },
+        ];
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns,
+                rows: ROWS2,
+                onCellEdit,
+                labels: { ...L, undoSkipped: (h: string) => `${h} not undone` },
+            },
+        });
+        await edit(0, 0, "Bea", "Name");
+        columns[0].editable = false; // the person's permission was taken away
+        onCellEdit.mockClear();
+        await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Name not undone");
+        columns[0].editable = true;
         await fireEvent.keyDown(cell(0, 0), { key: "y", ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
     });
