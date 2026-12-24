@@ -73,3 +73,27 @@ test("Enter and click validate the live query and leave cancelled or composing a
     button.click();
     expect(searches).toEqual(["  東京  ", "إبرة"]);
 });
+
+test("a reset restores the controlled query before Enter or button validation", () => {
+    const queries: string[] = [];
+    render(
+        <form>
+            <Component
+                label="Site"
+                inputLabel="Terms"
+                searchLabel="Find"
+                value="  東京  "
+                required
+                onSearch={(value) => queries.push(value)}
+            />
+        </form>,
+    );
+    const input = document.querySelector("input")!;
+    input.value = "Discarded";
+    input.form!.reset();
+    input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    input.form!.querySelector("button")!.click();
+    expect(queries).toEqual(["  東京  ", "  東京  "]);
+});

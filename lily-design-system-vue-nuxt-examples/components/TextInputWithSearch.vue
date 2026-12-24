@@ -37,7 +37,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 
-import { ref, useAttrs } from "vue";
+import { onMounted, ref, useAttrs } from "vue";
 import { useFormReset } from "./form-reset";
 import { searchValue } from "./search-action";
 import { warnMissingName } from "./dev-warning";
@@ -69,10 +69,16 @@ warnMissingName(
 const emit = defineEmits<{ search: [value: string] }>();
 
 const modelValue = defineModel<string>({ default: "" });
-const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
-useFormReset(modelValue, field);
+const field = ref<HTMLInputElement | null>(null);
+const initial = modelValue.value;
+const takeReset = useFormReset(modelValue, field);
+onMounted(() => {
+    // A native reset must restore the original query before validation.
+    field.value!.defaultValue = initial;
+});
 
 function handleSearch(event: KeyboardEvent | MouseEvent) {
+    if (takeReset()) modelValue.value = initial;
     const query = searchValue(field.value, event);
     if (query === undefined) return;
     props.onsearch?.(query);

@@ -170,6 +170,53 @@ test("a query typed before hydration is searched once and can be reset", async (
     }
 });
 
+test("reset restores a required query before immediate Enter and button activation", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    const searches: string[] = [];
+    const app = mount(TextInputWithSearch, {
+        target: form,
+        props: {
+            label: "Site",
+            inputLabel: "Terms",
+            searchLabel: "Find",
+            required: true,
+            value: "  東京  ",
+            onsearch: (query: string) => {
+                searches.push(query);
+            },
+        },
+    });
+    try {
+        flushSync();
+        const field = form.querySelector("input")!;
+        const edit = (value: string) => {
+            field.value = value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        edit("Discarded");
+        form.reset();
+        expect(
+            field.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    key: "Enter",
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            ),
+        ).toBe(false);
+        edit("");
+        form.reset();
+        form.querySelector("button")!.click();
+        edit("إبرة");
+        await tick();
+        expect(field.value).toBe("إبرة");
+        expect(searches).toEqual(["  東京  ", "  東京  "]);
+    } finally {
+        await unmount(app);
+        form.remove();
+    }
+});
+
 test("a task checked before hydration keeps its state until reset", async () => {
     const form = document.body.appendChild(document.createElement("form"));
     const list = form.appendChild(document.createElement("ul"));

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/vue";
-import { describe, expect, test } from "vitest";
+import { describe, expect, onTestFinished, test } from "vitest";
 
 import Subject from "./TextInputWithSearch.vue";
 
@@ -64,3 +64,57 @@ test("Enter and click validate the live query and leave cancelled or composing a
     button.click();
     expect(searches).toEqual(["  東京  ", "إبرة"]);
 });
+
+test.each(["Enter", "button"])(
+    "a same-task %s search after reset validates the original query",
+    async (trigger) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        onTestFinished(() => form.remove());
+        const queries: string[] = [];
+        render(Subject, {
+            container: form,
+            props: {
+                label: "Site",
+                inputLabel: "Terms",
+                searchLabel: "Search",
+                required: true,
+                modelValue: "  東京  ",
+                onsearch: (query: string) => {
+                    queries.push(query);
+                },
+            },
+        });
+        const input = form.querySelector("input")!;
+        const search = () => {
+            if (trigger === "button") form.querySelector("button")!.click();
+            else
+                expect(
+                    input.dispatchEvent(
+                        new KeyboardEvent("keydown", {
+                            key: "Enter",
+                            bubbles: true,
+                            cancelable: true,
+                        }),
+                    ),
+                ).toBe(false);
+        };
+        const edit = (value: string) => {
+            input.value = value;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        edit("Discarded");
+        form.reset();
+        search();
+        expect(queries).toEqual(["  東京  "]);
+        edit("Keep");
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        search();
+        form.reset();
+        edit("إبرة");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        search();
+        expect(input.value).toBe("إبرة");
+        expect(queries).toEqual(["  東京  ", "Keep", "إبرة"]);
+    },
+);
