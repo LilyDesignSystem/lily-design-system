@@ -163,6 +163,37 @@ const type = async (text) => { input().value = text; input().dispatchEvent(new E
 const fruit = ["apple", "apricot", "avocado"];
 ${press}`,
         test: `${compositionTest("autosuggest")}
+  it("resets the query before Enter and keeps newer navigation and input", async () => {
+    await mount("autosuggest", "<form>" + snippet("autosuggest").replace("lilyAutosuggest()", "lilyAutosuggest('a')") + "</form>");
+    const form = input().form;
+    await type("old"); await suggest(fruit);
+    await press(input(), "ArrowDown");
+    form.reset();
+    await press(input(), "Enter");
+    expect(input().value).toBe("a");
+    expect(active()).toBe(-1);
+    await press(input(), "ArrowDown");
+    form.reset();
+    await press(input(), "ArrowDown");
+    await tick();
+    expect(active()).toBe(0);
+    form.reset();
+    await type("fresh");
+    await tick();
+    expect(input().value).toBe("fresh");
+    expect(list().hidden).toBe(false);
+  });
+  it("follows a reordered suggestion and forgets a removed one before Enter", async () => {
+    await mount("autosuggest"); await suggest(fruit);
+    await press(input(), "ArrowDown");
+    list().append(opts()[0]);
+    await press(input(), "Enter");
+    expect(input().value).toBe("apple");
+    await press(input(), "ArrowDown");
+    opts()[0].remove();
+    await press(input(), "Enter");
+    expect(input().value).toBe("apple");
+  });
   it("starts closed with the combobox contract on the input", async () => {
     await mount("autosuggest");
     expect(input().getAttribute("role")).toBe("combobox");

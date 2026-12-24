@@ -164,3 +164,67 @@ test("IME confirmation keeps the highlighted suggestion and the typed text", () 
         expect(input.value).toBe("");
     }
 });
+
+test.each(["Enter", "ArrowDown", "edit", "click", "cancel"])(
+    "reset followed immediately by %s uses the current query and highlight",
+    async (action) => {
+        const onSelect = vi.fn();
+        const { container } = render(() => (
+            <form>
+                <Autosuggest
+                    label="Fruit"
+                    suggestions={fruit}
+                    defaultValue="a"
+                    onSelect={onSelect}
+                />
+            </form>
+        ));
+        const input = container.querySelector("input")!;
+        const form = input.form!;
+        const press = (key: string) => fireEvent.keyDown(input, { key });
+        const type = (value: string) => fireEvent.input(input, { target: { value } });
+        type("old");
+        press("ArrowDown");
+        if (action === "cancel") form.addEventListener("reset", (event) => event.preventDefault());
+        form.reset();
+        if (action === "click") fireEvent.click(container.querySelectorAll('[role="option"]')[1]);
+        else if (action === "edit") type("fresh");
+        else if (action === "ArrowDown") press("ArrowDown");
+        else press("Enter");
+        await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+        if (action === "cancel" || action === "click") {
+            const choice = action === "cancel" ? "apple" : "apricot";
+            expect(onSelect).toHaveBeenCalledExactlyOnceWith(choice);
+            expect(input.value).toBe(choice);
+            return;
+        }
+        expect(onSelect).not.toHaveBeenCalled();
+        expect(input.value).toBe(action === "edit" ? "fresh" : "a");
+        expect(input.getAttribute("aria-expanded")).toBe(String(action !== "Enter"));
+        expect(input.getAttribute("aria-activedescendant")).toBe(
+            action === "ArrowDown" ? container.querySelector('[role="option"]')!.id : null,
+        );
+    },
+);
+
+test("a reset preserves the controlled query but never commits its discarded highlight", async () => {
+    const onSelect = vi.fn();
+    const { container } = render(() => (
+        <form>
+            <Autosuggest
+                label="Fruit"
+                suggestions={fruit}
+                value="東京"
+                onSelect={onSelect}
+            />
+        </form>
+    ));
+    const input = container.querySelector("input")!;
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    input.form!.reset();
+    fireEvent.keyDown(input, { key: "Enter" });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(input.value).toBe("東京");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+});

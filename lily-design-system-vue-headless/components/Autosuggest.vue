@@ -86,7 +86,7 @@ const emit = defineEmits<{ input: [query: string]; select: [value: string] }>();
 /** The input's text. */
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | null>(null);
-useFormReset(modelValue, field, onblur);
+const takeReset = useFormReset(modelValue, field, onblur);
 
 const uid = useId();
 const listId = `autosuggest-list-${uid}`;
@@ -109,6 +109,7 @@ const open = computed(() => wanted.value && props.suggestions.length > 0);
 function choose(index: number) {
     const suggestion = props.suggestions[index];
     if (!suggestion) return;
+    takeReset();
     modelValue.value = suggestion.value;
     wanted.value = false;
     activeValue.value = undefined;
@@ -123,6 +124,7 @@ function oninput(event: Event) {
 }
 
 function onkeydown(event: KeyboardEvent) {
+    takeReset.flush();
     const action = autosuggestKey(event, props.suggestions.length, wanted.value, active.value);
     if (!action) return;
     if (action.kind !== "close" || open.value) event.preventDefault();

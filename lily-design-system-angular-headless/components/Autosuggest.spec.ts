@@ -145,3 +145,54 @@ test("IME confirmation keeps the highlighted suggestion and the typed text", () 
         expect(input.value).toBe("");
     }
 });
+
+test.each(["Enter", "ArrowDown", "click", "cancel"])(
+    "a reset just before %s discards only the old highlight",
+    async (action) => {
+        const form = document.createElement("form");
+        document.body.append(form);
+        try {
+            const onSelect = vi.fn();
+            const fixture = TestBed.createComponent(Autosuggest);
+            form.append(fixture.nativeElement);
+            fixture.componentRef.setInput("label", "Fruit");
+            fixture.componentRef.setInput("suggestions", fruit);
+            fixture.componentRef.setInput("value", "a");
+            fixture.componentInstance.selected.subscribe(onSelect);
+            fixture.detectChanges();
+            await fixture.whenStable();
+            const input = form.querySelector("input")!;
+            const press = (key: string) =>
+                input.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+                );
+            input.value = "old";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            press("ArrowDown");
+            fixture.detectChanges();
+            if (action === "cancel")
+                form.addEventListener("reset", (event) => event.preventDefault());
+            form.reset();
+            if (action === "click")
+                form.querySelectorAll<HTMLElement>('[role="option"]')[1].click();
+            else if (action === "ArrowDown") press("ArrowDown");
+            else press("Enter");
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            fixture.detectChanges();
+            if (action === "cancel" || action === "click") {
+                const choice = action === "cancel" ? "apple" : "apricot";
+                expect(onSelect).toHaveBeenCalledExactlyOnceWith(choice);
+                expect(input.value).toBe(choice);
+                return;
+            }
+            expect(onSelect).not.toHaveBeenCalled();
+            expect(input.value).toBe("a");
+            expect(input.getAttribute("aria-expanded")).toBe(String(action === "ArrowDown"));
+            expect(input.getAttribute("aria-activedescendant")).toBe(
+                action === "ArrowDown" ? form.querySelector('[role="option"]')!.id : null,
+            );
+        } finally {
+            form.remove();
+        }
+    },
+);

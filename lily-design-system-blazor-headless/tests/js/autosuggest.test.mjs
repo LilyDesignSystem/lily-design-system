@@ -17,11 +17,13 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true 
 for (const k of ["window", "document", "HTMLElement", "Node", "KeyboardEvent"]) {
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
-const { attach } = await import("../../src/LilyBlazorHeadless/Components/Autosuggest.razor.js");
+const { importComponent } = await import("./import-component.mjs");
+const { attach } = await importComponent("Autosuggest");
 
 function mount(expanded) {
     document.body.innerHTML = `<input role="combobox" aria-expanded="${expanded}">`;
     const input = document.querySelector("input");
+    if (expanded === "true") input.setAttribute("aria-activedescendant", "row");
     return { input, handle: attach(input) };
 }
 const press = (el, key) => {
@@ -88,4 +90,63 @@ test("legacy IME list keys bypass Blazor's delegated handler only while attached
     } finally {
         document.removeEventListener("keydown", onKey);
     }
+});
+
+test("reset reaches the binding before delegated keys, never after a newer edit or disposal", async () => {
+    document.body.innerHTML =
+        '<form id="a"></form><form id="b"></form><input form="a" role="combobox" aria-expanded="true" aria-activedescendant="row">';
+    const [a, b] = document.forms;
+    const input = document.querySelector("input");
+    const calls = [];
+    const dotnet = { invokeMethodAsync: (name, value) => calls.push([name, value]) };
+    const handle = attach(input, dotnet, "initial");
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    input.value = "old";
+    document.addEventListener("keydown", (event) => calls.push(event.key), { once: true });
+    a.reset();
+    assert.equal(press(input, "Enter"), false);
+    assert.deepEqual(calls, [["OnFormReset", "initial"], "Enter"]);
+    await tick();
+    assert.equal(calls.length, 2);
+    input.value = "keep";
+    a.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    a.reset();
+    await tick();
+    assert.equal(input.value, "keep");
+    input.setAttribute("form", "b");
+    a.reset();
+    await tick();
+    assert.equal(calls.length, 2);
+    b.reset();
+    input.value = "fresh";
+    input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    await tick();
+    assert.equal(calls.length, 2);
+    b.reset();
+    await tick();
+    assert.deepEqual(calls[2], ["OnFormReset", "initial"]);
+    b.reset();
+    handle.dispose();
+    await tick();
+    assert.equal(calls.length, 3);
+});
+
+test("an unhighlighted Enter submits normally and a newer option click wins over a reset", async () => {
+    document.body.innerHTML =
+        '<form><input aria-expanded="true"><ul><li role="option">New</li></ul></form>';
+    const input = document.querySelector("input");
+    const list = document.querySelector("ul");
+    const calls = [];
+    const handle = attach(
+        input,
+        { invokeMethodAsync: (name) => calls.push(name) },
+        "initial",
+        list,
+    );
+    assert.equal(press(input, "Enter"), false);
+    input.form.reset();
+    list.firstElementChild.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.deepEqual(calls, []);
+    handle.dispose();
 });

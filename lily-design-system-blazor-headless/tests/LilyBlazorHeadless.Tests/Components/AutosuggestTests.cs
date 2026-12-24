@@ -47,6 +47,81 @@ public class AutosuggestTests : TestContext
     private static string? Expanded(IRenderedComponent<Autosuggest> cut) => cut.Find("input").GetAttribute("aria-expanded");
 
     [Fact]
+    public async Task Reset_updates_the_binding_without_replaying_a_query_or_selection()
+    {
+        var changes = new List<string>();
+        var cut = Render(value: "a");
+        cut.SetParametersAndRender(p => p.Add(x => x.ValueChanged, (string v) => changes.Add(v)));
+        cut.Find("input").Input("old");
+        Press(cut, "ArrowDown");
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset("a"));
+        Press(cut, "Enter");
+        Assert.Equal(["old", "a"], changes);
+        Assert.Equal(["old"], _typed);
+        Assert.Empty(_selected);
+        Assert.Equal("false", Expanded(cut));
+        Assert.Equal(-1, Active(cut));
+        Press(cut, "ArrowDown");
+        Press(cut, "Enter");
+        Assert.Equal(["apple"], _selected);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_reset_supersedes_a_query_or_choice_waiting_for_the_binding(bool choosing)
+    {
+        var started = new TaskCompletionSource();
+        var done = new TaskCompletionSource();
+        async Task Change(string value)
+        {
+            if (value == "initial") return;
+            started.TrySetResult();
+            await done.Task;
+        }
+        var cut = Render(value: "initial");
+        cut.SetParametersAndRender(p => p.Add(x => x.ValueChanged,
+            Microsoft.AspNetCore.Components.EventCallback.Factory.Create<string>(this, Change)));
+        Press(cut, "ArrowDown");
+        var pending = choosing
+            ? cut.Find("input").KeyDownAsync(new KeyboardEventArgs { Key = "Enter" })
+            : cut.Find("input").InputAsync(new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = "old" });
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset("initial"));
+        done.SetResult();
+        await pending;
+        Assert.Empty(_selected);
+        Assert.Empty(_typed);
+        Assert.Equal("initial", cut.Instance.Value);
+    }
+
+    [Fact]
+    public void Reordered_results_keep_the_value_and_removed_results_cannot_be_chosen()
+    {
+        var cut = Render();
+        Press(cut, "ArrowDown");
+        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[1], Fruit[0]]));
+        Assert.Equal(1, Active(cut));
+        Press(cut, "Enter");
+        Assert.Equal(["apple"], _selected);
+        Press(cut, "ArrowDown");
+        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[2]]));
+        Assert.Equal(-1, Active(cut));
+        Press(cut, "Enter");
+        Assert.Equal(["apple"], _selected);
+    }
+
+    [Fact]
+    public void Escape_withdraws_a_pending_request_before_results_arrive()
+    {
+        var cut = Render(suggestions: []);
+        cut.Find("input").Input("ap");
+        Press(cut, "Escape");
+        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, Fruit));
+        Assert.Equal("false", Expanded(cut));
+    }
+
+    [Fact]
     public void Composing_keys_leave_the_highlight_and_input_alone()
     {
         var cut = Render();

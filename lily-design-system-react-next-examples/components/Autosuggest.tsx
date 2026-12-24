@@ -126,7 +126,7 @@ export default function Autosuggest({
     }, [active, activeValue]);
     // React keeps a controlled field's default in step with its value, so the
     // browser's reset is a no-op: restore the starting text ourselves.
-    useFormReset(inputRef, () => {
+    const takeReset = useFormReset(inputRef, () => {
         if (!isControlled) setInternalValue(defaultValue);
         setWanted(false);
         setActiveValue(undefined);
@@ -135,6 +135,7 @@ export default function Autosuggest({
     function choose(index: number) {
         const suggestion = suggestions[index];
         if (!suggestion) return;
+        takeReset();
         if (!isControlled) setInternalValue(suggestion.value);
         setWanted(false);
         setActiveValue(undefined);
@@ -142,6 +143,7 @@ export default function Autosuggest({
     }
 
     function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+        takeReset();
         const next = event.currentTarget.value;
         if (!isControlled) setInternalValue(next);
         setWanted(true);
@@ -150,7 +152,14 @@ export default function Autosuggest({
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-        const action = autosuggestKey(event.nativeEvent, suggestions.length, wanted, active);
+        // Rendering may be batched, so start from a closed list on a completed reset.
+        const reset = takeReset.flush();
+        const action = autosuggestKey(
+            event.nativeEvent,
+            suggestions.length,
+            reset ? false : wanted,
+            reset ? -1 : active,
+        );
         if (!action) return;
         if (action.kind !== "close" || open) event.preventDefault();
         if (action.kind === "close") return handleBlur();

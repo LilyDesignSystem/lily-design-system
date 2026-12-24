@@ -44,6 +44,9 @@
 //   - components/autosuggest/index.md (canonical contract)
 //   - WAI-ARIA Combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+import { afterFieldReset } from "../lib/after-form-reset.js";
+import { autosuggestKey } from "../lib/autosuggest-keys.js";
+import { optionValue } from "../lib/option-highlight.js";
 import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
 
 export class Autosuggest extends HTMLElement {
@@ -56,7 +59,8 @@ export class Autosuggest extends HTMLElement {
     #list: HTMLUListElement | null = null;
     #observer: MutationObserver | null = null;
     #wanted = false;
-    #active = -1;
+    #activeValue: string | undefined;
+    #reset?: ReturnType<typeof afterFieldReset>;
 
     connectedCallback(): void {
         if (!this.#built) {
@@ -94,9 +98,16 @@ export class Autosuggest extends HTMLElement {
             this.appendChild(list);
             this.#input = input;
             this.#list = list;
-
+        }
+        if (this.#list) {
             this.#observer = new MutationObserver(this.#render);
-            this.#observer.observe(list, { childList: true, subtree: true });
+            this.#observer.observe(this.#list, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ["role", "data-value"],
+            });
         }
         this.#sync();
         this.#render();
@@ -105,6 +116,7 @@ export class Autosuggest extends HTMLElement {
     disconnectedCallback(): void {
         this.#observer?.disconnect();
         this.#observer = null;
+        this.#close();
     }
 
     attributeChangedCallback(): void {
@@ -124,30 +136,37 @@ export class Autosuggest extends HTMLElement {
         return Array.from(this.#list?.querySelectorAll<HTMLElement>("[role='option']") ?? []);
     }
 
-    #isOpen(): boolean {
-        return this.#input?.getAttribute("aria-expanded") === "true";
+    #highlight(options: HTMLElement[]): number {
+        return options.findIndex((option) => optionValue(option) === this.#activeValue);
     }
 
     // Writes the open state, the option ids and the highlight to the DOM.
     #render = (): void => {
         if (!this.#input || !this.#list) return;
         const options = this.#options();
-        if (this.#active >= options.length) this.#active = -1;
+        const index = this.#highlight(options);
+        if (index < 0) this.#activeValue = undefined;
+        if (this.#wanted && this.isConnected) {
+            this.#reset ??= afterFieldReset(this.#input, this.#close, this.#input);
+        } else {
+            this.#reset?.();
+            this.#reset = undefined;
+        }
         const open = this.#wanted && options.length > 0;
         this.#input.setAttribute("aria-expanded", String(open));
         this.#list.hidden = !open;
-        options.forEach((option, index) => {
+        options.forEach((option, position) => {
             if (!option.id) option.id = nextId("autosuggest-option");
-            option.setAttribute("aria-selected", String(open && index === this.#active));
+            option.setAttribute("aria-selected", String(open && position === index));
         });
-        const active = open ? options[this.#active] : undefined;
+        const active = open ? options[index] : undefined;
         if (active) this.#input.setAttribute("aria-activedescendant", active.id);
         else this.#input.removeAttribute("aria-activedescendant");
     };
 
     #onInput = (): void => {
         this.#wanted = true;
-        this.#active = -1;
+        this.#activeValue = undefined;
         this.#render();
         this.dispatchEvent(
             new CustomEvent("lily-input", {
@@ -160,13 +179,13 @@ export class Autosuggest extends HTMLElement {
 
     #close = (): void => {
         this.#wanted = false;
-        this.#active = -1;
+        this.#activeValue = undefined;
         this.#render();
     };
 
     #choose(option: HTMLElement): void {
         if (!this.#input) return;
-        const value = option.getAttribute("data-value") ?? option.textContent?.trim() ?? "";
+        const value = optionValue(option);
         this.#input.value = value;
         this.#close();
         this.dispatchEvent(
@@ -180,63 +199,19 @@ export class Autosuggest extends HTMLElement {
     };
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.ctrlKey ||
-            event.metaKey
-        )
-            return; // The key is the IME's or the browser's.
-        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        this.#reset?.flush();
         const options = this.#options();
-        const count = options.length;
-        const open = this.#isOpen();
-        switch (event.key) {
-            case "ArrowDown":
-                if (count === 0) return;
-                if (event.altKey) {
-                    if (open) return;
-                    this.#wanted = true;
-                    break;
-                }
-                this.#active = open ? (this.#active + 1) % count : 0;
-                this.#wanted = true;
-                break;
-            case "ArrowUp":
-                if (event.altKey) {
-                    if (!open) return;
-                    this.#wanted = false;
-                    this.#active = -1;
-                    break;
-                }
-                if (count === 0) return;
-                this.#active = open && this.#active > 0 ? this.#active - 1 : count - 1;
-                this.#wanted = true;
-                break;
-            case "Home":
-                if (!open) return;
-                this.#active = 0;
-                break;
-            case "End":
-                if (!open) return;
-                this.#active = count - 1;
-                break;
-            case "Enter":
-                if (!open || this.#active < 0) return;
-                event.preventDefault();
-                this.#choose(options[this.#active]);
-                return;
-            case "Escape":
-                if (!open) return;
-                this.#wanted = false;
-                this.#active = -1;
-                break;
-            default:
-                return;
+        const index = this.#highlight(options);
+        const action = autosuggestKey(event, options.length, this.#wanted, index);
+        if (!action) {
+            if (index < 0 && this.#activeValue !== undefined) this.#render();
+            return;
         }
-        event.preventDefault();
+        if (action.kind !== "close" || options.length) event.preventDefault();
+        if (action.kind === "close") return this.#close();
+        if (action.kind === "choose") return this.#choose(options[index]);
+        this.#wanted = true;
+        this.#activeValue = action.index < 0 ? undefined : optionValue(options[action.index]);
         this.#render();
     };
 

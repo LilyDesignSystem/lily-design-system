@@ -40,3 +40,30 @@ test("IME candidate selection leaves the highlighted suggestion intact", () => {
         handle.dispose();
     }
 });
+
+test("an immediate Enter cannot accept the highlight from before a reset", async () => {
+    const html = render("autosuggest", {
+        id: "fruit",
+        label: "Fruit",
+        value: "a",
+        ...autosuggestFixture,
+    }).document.body.innerHTML;
+    document.body.innerHTML = `<form>${html}</form>`;
+    const root = document.querySelector(".autosuggest");
+    const handle = initAutosuggest(root);
+    const input = root.querySelector("input");
+    const key = (key) =>
+        input.dispatchEvent(new KeyboardEvent("keydown", { key, cancelable: true }));
+    try {
+        key("ArrowDown");
+        expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+        input.form.reset();
+        expect(key("Enter")).toBe(true);
+        expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+        key("ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+    } finally {
+        handle.dispose();
+    }
+});

@@ -42,6 +42,7 @@ import { attachDialogAttributes } from "./dialog-attributes.js";
 import { linkFieldMarkup } from "./field-control.js";
 
 import { watchAccordionReset } from "./accordion-reset.js";
+import { autosuggestKey } from "./autosuggest-keys.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
@@ -1701,46 +1702,84 @@ export default function lily(Alpine) {
         value,
         wanted: false,
         active: -1,
+        activeValue: undefined,
         count: 0,
         get open() {
             return this.wanted && this.count > 0;
         },
         init() {
             const list = this.$refs.list;
+            const input = this.$root.querySelector('input[x-bind="input"]');
+            if (input) input.defaultValue = value;
+            this.trackReset = () => {
+                if (input?.form && (this.wanted || this.value !== value)) {
+                    this.stopReset ??= afterFieldReset(
+                        input,
+                        () => {
+                            this.value = value;
+                            this.close();
+                        },
+                        input,
+                    );
+                } else {
+                    this.stopReset?.();
+                    this.stopReset = undefined;
+                }
+            };
             this.refresh();
-            new MutationObserver(() => this.refresh()).observe(list, {
+            this.observer = new MutationObserver(() => this.refresh());
+            this.observer.observe(list, {
                 childList: true,
                 subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ["role", "data-value"],
             });
+        },
+        destroy() {
+            this.observer?.disconnect();
+            this.stopReset?.();
         },
         options() {
             return Array.from(this.$refs.list.querySelectorAll('[role="option"]'));
         },
+        optionValue(el) {
+            return el.getAttribute("data-value") ?? el.textContent.trim();
+        },
         refresh() {
             const options = this.options();
             this.count = options.length;
-            if (this.active >= this.count) this.active = -1;
+            this.active = options.findIndex((el) => this.optionValue(el) === this.activeValue);
+            if (this.active < 0) this.activeValue = undefined;
             this.mark();
         },
         mark() {
             const list = this.$refs.list;
+            this.trackReset();
             this.options().forEach((el, i) => {
-                if (!el.id) el.id = `${list.id}-option-${i}`;
+                if (!el.id) {
+                    let n = i;
+                    while (document.getElementById(`${list.id}-option-${n}`)) n++;
+                    el.id = `${list.id}-option-${n}`;
+                }
                 el.setAttribute("aria-selected", String(this.open && i === this.active));
             });
         },
         move(active) {
             this.active = active;
+            this.activeValue = active < 0 ? undefined : this.optionValue(this.options()[active]);
             this.wanted = true;
             this.mark();
         },
         close() {
             this.wanted = false;
             this.active = -1;
+            this.activeValue = undefined;
             this.mark();
         },
         choose(el) {
-            const chosen = el.getAttribute("data-value") ?? el.textContent.trim();
+            this.stopReset?.takeReset();
+            const chosen = this.optionValue(el);
             this.value = chosen;
             this.close();
             this.$dispatch("lily:select", { value: chosen });
@@ -1764,62 +1803,19 @@ export default function lily(Alpine) {
                 this.value = event.target.value;
                 this.wanted = true;
                 this.active = -1;
+                this.activeValue = undefined;
                 this.mark();
                 this.$dispatch("lily:input", { value: this.value });
             },
             "@keydown"(event) {
-                if (
-                    event.defaultPrevented ||
-                    event.isComposing ||
-                    event.keyCode === 229 ||
-                    event.ctrlKey ||
-                    event.metaKey
-                )
-                    return;
-                // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
-                if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-                const count = this.count;
-                const open = this.open;
-                switch (event.key) {
-                    case "ArrowDown":
-                        if (count === 0) return;
-                        if (event.altKey) {
-                            if (open) return;
-                            this.wanted = true;
-                            this.mark();
-                            break;
-                        }
-                        this.move(open ? (this.active + 1) % count : 0);
-                        break;
-                    case "ArrowUp":
-                        if (event.altKey) {
-                            if (!open) return;
-                            this.close();
-                            break;
-                        }
-                        if (count === 0) return;
-                        this.move(open && this.active > 0 ? this.active - 1 : count - 1);
-                        break;
-                    case "Home":
-                        if (!open) return;
-                        this.move(0);
-                        break;
-                    case "End":
-                        if (!open) return;
-                        this.move(count - 1);
-                        break;
-                    case "Enter":
-                        if (!open || this.active < 0) return;
-                        this.choose(this.options()[this.active]);
-                        break;
-                    case "Escape":
-                        if (!open) return;
-                        this.close();
-                        break;
-                    default:
-                        return;
-                }
-                event.preventDefault();
+                this.stopReset?.flush();
+                this.refresh();
+                const action = autosuggestKey(event, this.count, this.wanted, this.active);
+                if (!action) return;
+                if (action.kind !== "close" || this.open) event.preventDefault();
+                if (action.kind === "close") return this.close();
+                if (action.kind === "choose") return this.choose(this.options()[this.active]);
+                this.move(action.index);
             },
             "@blur"() {
                 this.close();

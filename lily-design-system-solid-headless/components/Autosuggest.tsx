@@ -131,7 +131,7 @@ export default function Autosuggest(props: AutosuggestProps) {
     const inputRef: { current: HTMLInputElement | null } = { current: null };
     // React keeps a controlled field's default in step with its value(), so the
     // browser's reset is a no-op: restore the starting text ourselves.
-    useFormReset(
+    const takeReset = useFormReset(
         () => inputRef.current,
         () => {
             if (!isControlled()) setInternalValue(p.defaultValue);
@@ -143,6 +143,7 @@ export default function Autosuggest(props: AutosuggestProps) {
     function choose(index: number) {
         const suggestion = p.suggestions[index];
         if (!suggestion) return;
+        takeReset();
         if (!isControlled()) setInternalValue(suggestion.value);
         setWanted(false);
         setActiveValue(undefined);
@@ -150,6 +151,7 @@ export default function Autosuggest(props: AutosuggestProps) {
     }
 
     function handleChange(event: Event & { currentTarget: HTMLInputElement }) {
+        takeReset();
         const next = event.currentTarget.value;
         if (!isControlled()) setInternalValue(next);
         setWanted(true);
@@ -158,7 +160,14 @@ export default function Autosuggest(props: AutosuggestProps) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-        const action = autosuggestKey(event, p.suggestions.length, wanted(), active());
+        // Rendering may be batched, so start from a closed list on a completed reset.
+        const reset = takeReset.flush();
+        const action = autosuggestKey(
+            event,
+            p.suggestions.length,
+            reset ? false : wanted(),
+            reset ? -1 : active(),
+        );
         if (!action) return;
         if (action.kind !== "close" || open()) event.preventDefault();
         if (action.kind === "close") return handleBlur();

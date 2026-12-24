@@ -97,6 +97,62 @@ describe("Autosuggest", () => {
         expect(input(host).getAttribute("aria-expanded")).toBe("false");
     });
 
+    test("reset drops the highlight before Enter but preserves fresh navigation", async () => {
+        const form = render(
+            `<form><lily-autosuggest label="Country" value="Fr">${OPTIONS}</lily-autosuggest></form>`,
+        ) as HTMLFormElement;
+        const select = vi.fn();
+        form.addEventListener("lily-select", select);
+        type(form, "Un");
+        press(form, "ArrowDown");
+        form.reset();
+        expect(press(form, "Enter").defaultPrevented).toBe(false);
+        expect(select).not.toHaveBeenCalled();
+        expect(input(form).value).toBe("Fr");
+        expect(list(form).hidden).toBe(true);
+        press(form, "ArrowDown");
+        form.reset();
+        press(form, "ArrowDown");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(active(form)).toBe(0);
+        form.addEventListener("reset", (event) => event.preventDefault());
+        form.reset();
+        press(form, "Enter");
+        expect(input(form).value).toBe("uk");
+    });
+
+    test("reconnection observes late results and a reset withdraws a pending request", async () => {
+        const form = render(
+            '<form><lily-autosuggest label="Country"></lily-autosuggest></form>',
+        ) as HTMLFormElement;
+        const host = form.firstElementChild!;
+        host.remove();
+        form.append(host);
+        type(form, "Un");
+        list(form).innerHTML = OPTIONS;
+        await Promise.resolve();
+        expect(list(form).hidden).toBe(false);
+        list(form).replaceChildren();
+        type(form, "new");
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        list(form).innerHTML = OPTIONS;
+        await Promise.resolve();
+        expect(list(form).hidden).toBe(true);
+    });
+
+    test("Enter follows the value through a reorder and ignores a removed result before the observer runs", () => {
+        const host = render(`<lily-autosuggest label="Country">${OPTIONS}</lily-autosuggest>`);
+        press(host, "ArrowDown");
+        list(host).append(options(host)[0]);
+        press(host, "Enter");
+        expect(input(host).value).toBe("uk");
+        press(host, "ArrowDown");
+        options(host)[0].remove();
+        expect(press(host, "Enter").defaultPrevented).toBe(false);
+        expect(input(host).value).toBe("uk");
+    });
+
     test("ArrowDown and ArrowUp move the highlight, wrapping", () => {
         const host = render(`<lily-autosuggest label="Country">${THREE}</lily-autosuggest>`);
 

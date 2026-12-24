@@ -119,8 +119,9 @@ export class Autosuggest implements OnInit {
     );
     protected readonly open = computed(() => this.wanted() && this.suggestions().length > 0);
 
+    private readonly takeReset = restoreOnFormReset(this.value, 0, undefined, () => this.close());
+
     constructor() {
-        restoreOnFormReset(this.value, 0, undefined, () => this.close());
         afterRenderEffect(() => {
             const index = this.active();
             if (index < 0) this.activeValue.set(undefined);
@@ -135,6 +136,7 @@ export class Autosuggest implements OnInit {
     protected choose(index: number): void {
         const suggestion = this.suggestions()[index];
         if (!suggestion) return;
+        this.takeReset();
         this.value.set(suggestion.value);
         this.close();
         this.selected.emit(suggestion.value);
@@ -153,6 +155,7 @@ export class Autosuggest implements OnInit {
     }
 
     protected onKeydown(event: KeyboardEvent): void {
+        this.takeReset.flush();
         const action = autosuggestKey(
             event,
             this.suggestions().length,

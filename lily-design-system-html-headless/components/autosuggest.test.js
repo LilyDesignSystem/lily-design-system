@@ -73,6 +73,33 @@ describe("Autosuggest keyboard", function () {
         });
     }
 
+    it("resets before Enter, follows reordered results and forgets removed ones", async function () {
+        await setup();
+        const result = await browser.execute(async () => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.append(document.querySelector(".autosuggest"));
+            const input = form.querySelector("input");
+            const list = form.querySelector("ul");
+            const press = (key) =>
+                input.dispatchEvent(new KeyboardEvent("keydown", { key, cancelable: true }));
+            input.value = "a";
+            input.dispatchEvent(new Event("input"));
+            press("ArrowDown");
+            form.reset();
+            const native = press("Enter");
+            press("ArrowDown");
+            list.append(list.firstElementChild);
+            press("Enter");
+            press("ArrowDown");
+            list.firstElementChild.remove();
+            const removed = press("Enter");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            return { native, removed, chosen: window.chosen, hidden: list.hidden };
+        });
+        expect(result).toEqual({ native: true, removed: true, chosen: ["apple"], hidden: true });
+    });
+
     it("leaves IME candidate selection to the input method", async function () {
         await setup();
         await browser.keys(["a", "ArrowDown"]);
