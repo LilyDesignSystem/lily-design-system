@@ -9,11 +9,13 @@ allowBuilds:
 # the only thing sockjs uses -- is stable across the 8-11 line, so
 # overriding straight to the patched major is safe.
 overrides:
-  # GHSA-2xp8-p559-r942 (2026-12-10): css-select 4 and 5 pin css-what 6, which has no fix; they load 8.1.0 unchanged on Node 26.
-  "css-what@6": "8.1.0"
+  # Dependabot domutils alerts (2026-12-24): older css-select, htmlparser2 and cheerio pin domutils 2 or 3, which have no fix; 4.1 has.
+  # css-select 4 and 5 call functions domutils 4 removed, so they move to 7, the release written for it.
+  "domutils@<4.1.0": "^4.1.2"
+  "css-select@<7": "^7.0.0"
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
   "terser@>=5.0.0 <5.51.3": "^5.51.4"
-  "http-proxy-middleware@>=4.0.0-beta.0 <4.2.1": "^4.2.1"
+  "http-proxy-middleware@>=4.0.0-beta.0 <4.2.2": "^4.2.2"
   "minimatch@<11.0.1": "^11.0.1"
   vite: "8.3.8"
   uuid: "11.1.1"

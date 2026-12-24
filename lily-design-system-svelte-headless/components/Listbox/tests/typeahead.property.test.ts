@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/svelte";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createRawSnippet } from "svelte";
 import { expect, test } from "vitest";
 import Listbox from "../Listbox.svelte";

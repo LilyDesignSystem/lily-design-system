@@ -42,6 +42,22 @@ directories with no entry: the Web Components library and its helpers, the nine 
 (25 `npm`, 15 `nuget` in all); every manifest directory is now covered. When adding a package, add its
 directory to the entry for its catalog.
 
+### The round of 2026-12-24 (tasks.md P98-T18, P99-T13)
+
+All 213 lockfiles updated in one batch: every package to its newest minor or patch version, and Rollup 5, `chromedriver` 159,
+`@sveltejs/adapter-auto` 10, `@sveltejs/package` 3 and fast-check 5 as majors. What the versions changed, for the next round:
+
+- **Overrides for `domutils` (fixed in 4.1.0).** Angular's build pulls it in through `css-select` 4 and 5, which cannot use
+  `domutils` 4, so `pnpm-workspace.yaml` there raises both (`css-select` 7). In the HTML packages it comes from WebdriverIO's
+  `cheerio`, which only `getHTML()` loads and no spec calls: the override `webdriverio>cheerio: "-"` leaves it out. Remove each
+  override when its parent asks for `domutils` 4 itself.
+- **jsdom 31.3** has `matchMedia`, and its `setPointerCapture` throws for a pointer that is not down, as a browser's does. A test
+  that makes up pointer events stubs `setPointerCapture`; a test of a missing `matchMedia` takes it away itself.
+- **fast-check 5** has no default export: `import * as fc from "fast-check"`.
+- **Svelte 5.62** warns that `use:` and `{@const}` are deprecated. Both still work, so `check` in Svelte headless ignores those two
+  codes until tasks.md P99-T14; every other warning still fails it.
+- Held back still: Eleventy 3.1.8 (P74-T2) and Prettier 3.10 (P74-T1).
+
 ## Vulnerability audit (2026-11-19, tasks.md P38-T10)
 
 Dependabot proposes updates; nothing checked what is already locked. `bin/security-audit` runs `pnpm audit` in every

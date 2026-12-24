@@ -1,5 +1,5 @@
 // Property tests (fast-check): undo and redo are each other's inverse, and the stacks never exceed their limit.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import {

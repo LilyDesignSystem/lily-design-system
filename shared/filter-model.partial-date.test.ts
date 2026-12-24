@@ -1,7 +1,7 @@
 // Partial dates in the filter (spec/lessons/openehr-rust item 5): a row known only to the year or month is matched only when
 // the comparison is certain, in every output and under `not`. The predicate is the reference; SQLite runs the SQL for real.
 import { DatabaseSync } from "node:sqlite";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import {

@@ -28,6 +28,8 @@ function setup(
     document.body.innerHTML = `<div id="p" ${parentAttrs}><div role="separator" tabindex="0" aria-valuenow="50" aria-valuemin="10" aria-valuemax="90" ${attrs}></div></div>`;
     const parent = document.getElementById("p")!;
     const separator = parent.firstElementChild as HTMLElement;
+    // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+    separator.setPointerCapture = () => {};
     parent.getBoundingClientRect = () =>
         ({ ...box, right: box.left + box.width, bottom: box.top + box.height }) as DOMRect;
     const onChange = vi.fn();

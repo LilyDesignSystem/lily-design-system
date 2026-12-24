@@ -97,6 +97,10 @@ test("the follow-up list is shown only to a role allowed to see that district", 
 });
 
 test("passes axe, and does not scroll sideways at 320px", async ({ page }) => {
+    // A button that has just been enabled fades to its colour, and axe would measure it half way.
+    await page.waitForFunction(() =>
+        document.getAnimations().every((a) => a.playState !== "running"),
+    );
     const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();

@@ -23,5 +23,8 @@ coverage/
 # bin/ci --full receipts (tasks.md P24-T5)
 .ci/
 
+# Storybook 11.1 leaves its lock file behind after a build
+**/.storybook/storybook.lock
+
 # Build output of a Rust or Cargo tool run at the repository root
 target/

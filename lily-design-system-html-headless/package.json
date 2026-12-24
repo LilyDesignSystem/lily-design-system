@@ -13,16 +13,16 @@
     "build-storybook": "storybook build"
   },
   "devDependencies": {
-    "@storybook/html-vite": "^11.0.3",
-    "@types/node": "^26.6.11",
+    "@storybook/html-vite": "^11.1.0",
+    "@types/node": "^26.6.12",
     "@wdio/cli": "^10.2.0",
     "@wdio/local-runner": "^10.2.0",
     "@wdio/mocha-framework": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
-    "chromedriver": "^158.0.2",
-    "storybook": "^11.0.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "chromedriver": "^159.0.3",
+    "storybook": "^11.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "wdio-chromedriver-service": "^8.1.1"
   },
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",

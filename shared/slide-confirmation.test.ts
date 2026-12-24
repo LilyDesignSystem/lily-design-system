@@ -11,6 +11,8 @@ afterEach(() => {
 function setup() {
     const button = document.createElement("button");
     document.body.append(button);
+    // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+    button.setPointerCapture = () => {};
     const rect = vi
         .spyOn(button, "getBoundingClientRect")
         .mockReturnValue(new DOMRect(20, 10, 100, 20));

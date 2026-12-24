@@ -76,6 +76,8 @@ const splitterTests = `
   });
   it("dragging maps the pointer onto the parent and stops on release", async () => {
     await mount("splitter");
+    // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+    el().setPointerCapture = () => {};
     rect(200, 100);
     const seen = vi.fn();
     parent().addEventListener("lily:change", (e) => seen(e.detail));

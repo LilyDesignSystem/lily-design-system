@@ -1,6 +1,6 @@
 // Property tests (fast-check): whatever key is pressed, from wherever, the cursor stays inside the grid, and
 // right-to-left only swaps ArrowLeft and ArrowRight.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import { type GridNavigation, gridMove } from "./grid-navigation";

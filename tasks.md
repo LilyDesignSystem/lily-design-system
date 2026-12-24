@@ -5417,7 +5417,9 @@ impact on release integrity, form data safety, data correctness, keyboard access
       `bin/check-worldwide`, and `:!coverage` / `:!**/coverage` to `NOT_SCANNED` in `bin/check-crypto-inventory`;
       `bin/generate-bootstrap-migration --check` and `AGENTS/examples.md` 674 count are already current.)
       Verify: `bin/test --smoke` and `bin/check-crypto-inventory`.
-- [ ] **P98-T18 (deps) Review and land the 22 open Dependabot PRs (#572–#601).**
+- [x] **P98-T18 (deps) Review and land the open Dependabot PRs.** (done 2026-12-24, 30 PRs, #572 to #627)
+      All landed as one update of the 213 lockfiles, except Eleventy 3.1.8 in #573 (held back, P74-T2). What changed and what to know
+      next time: [spec/dependabot](spec/dependabot/index.md). Original:
       Advice: as of 2026-12-20 there are 0 open Dependabot security alerts, 9 green grouped PRs (#575, #576,
       #579, #583, #587, #590, #591, #592, #593 — 9 total), and 13 PRs with a failing check (notably `@playwright/test`
       1.66.0 triggering `bin/test` drift checks on #572/#580 and `alpine-headless` on #588; major bumps include
@@ -5459,6 +5461,9 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Blazor `popups-in-a-modal.spec.ts:124` (contrast, first) and `timeout-dialog.spec.ts:91`; SvelteKit `task-board-drag.spec.ts:10` and
       `overlay-focus.spec.ts` in WebKit; Angular `focus-obscured.spec.ts` in Firefox and `angular-forms.spec.ts:24`. Verify: each has a
       fix, or a written cause, and two weekly runs in a row are green.
+      `popups-in-a-modal` found (2026-12-24): axe measured the modal while it faded in; all eight copies now wait for its animations, as two already did.
+      So do `funding` and `immunization-coverage`, whose button fades from disabled to enabled. About two thirds of the axe specs in the
+      example apps have no such wait; add it to one that fails for contrast only sometimes.
       Run of 2026-12-23 (`57bbf8ff33`): all of Blazor passed. Still failing: SvelteKit `task-board-drag` and `overlay-focus` (WebKit),
       Angular `focus-obscured` (Firefox) and `angular-forms`. Passed on a retry: SvelteKit `axe-catalog` on `file-dialog` (WebKit) and
       Angular `sortable-priorities` (Chromium and WebKit).
@@ -5487,5 +5492,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 - [ ] **P99-T12 (P2) Clear the Blazor build warnings.**
       Malformed XML comments in the `*RecordListItem.razor` files (CS1570) and unguarded JavaScript calls (BL0016). Verify: a
       build with neither warning, then make both errors.
-- [ ] **P99-T13 (P2) Update `http-proxy-middleware` to 4.2.2 or later and `semver` to 7.8.6 or later.**
+- [x] **P99-T13 (P2) Update `http-proxy-middleware` to 4.2.2 or later and `semver` to 7.8.6 or later.** (done 2026-12-24)
       Development tools only. Do it with P98-T18. Verify: `bin/security-audit` reports neither.
+- [ ] **P99-T14 (P2) Svelte: move from `use:` to `{@attach}` and from `{@const}` to declaration tags.**
+      Svelte 5.62 deprecates both. `use:` is in 34 Svelte headless components, `data-grid` and `record-editor`; `{@const}` is in
+      `PinInputDiv`, eight helpers, the example app and the docs site. `check` in Svelte headless ignores the two codes until then.
+      Advice: `npx sv migrate const` for the second, but declaration tags need a newer Svelte than the `^5.29.0` the packages
+      promise, so settle that range first. `{@attach}` works from 5.29; `fromAction` needs 5.32. An attachment reruns when what it
+      reads changes, unlike an action, so test each one for focus and reset. Verify: `check` passes with no `--compiler-warnings`.

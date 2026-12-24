@@ -1,6 +1,6 @@
 // Property tests (fast-check): every colour model the colour picker offers converts to hex and back without drift.
 // The example-based tests in colors.test.ts pin known values; these check the conversions hold for any colour.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import {

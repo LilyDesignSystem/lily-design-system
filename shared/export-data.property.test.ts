@@ -1,6 +1,6 @@
 // Property tests (fast-check): a CSV or TSV export reads back as the cells that went in, and a safe export never
 // starts a cell with a character a spreadsheet would run as a formula.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import { cellText, toDelimited } from "./export-data";

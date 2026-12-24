@@ -131,9 +131,13 @@ describe("ThemePicker — pure helpers", () => {
     });
 
     test("matchSystemTheme returns '' when matchMedia is unavailable (SSR)", () => {
-        // jsdom does not implement matchMedia; the guard must hold.
-        expect(window.matchMedia).toBeUndefined();
-        expect(matchSystemTheme(THEMES)).toBe("");
+        // jsdom 31.3 implements matchMedia; an older browser or a server does not.
+        vi.stubGlobal("matchMedia", undefined);
+        try {
+            expect(matchSystemTheme(THEMES)).toBe("");
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 });
 

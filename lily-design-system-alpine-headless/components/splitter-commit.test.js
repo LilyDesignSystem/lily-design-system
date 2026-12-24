@@ -9,6 +9,8 @@ async function setup() {
     await mount("splitter");
     const commits = [];
     separator().addEventListener("lily:commit", (e) => commits.push(e.detail.value));
+    // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+    separator().setPointerCapture = () => {};
     const parent = separator().parentElement;
     parent.getBoundingClientRect = () => ({
         left: 100,

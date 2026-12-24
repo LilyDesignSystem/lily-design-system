@@ -16,17 +16,17 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
-    "@sveltejs/adapter-auto": "^9.0.0",
-    "@sveltejs/kit": "^3.5.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/svelte": "^5.4.2",
-    "@testing-library/user-event": "^14.6.14",
-    "jsdom": "^31.0.1",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
+    "@testing-library/user-event": "^14.6.15",
+    "jsdom": "^31.3.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B",
@@ -41,12 +41,12 @@
     "url": "https://github.com/LilyDesignSystem/lily-design-system/issues"
   },
   "dependencies": {
-    "@lilydesignsystem/svelte-headless": "0.19.0",
-    "@lilydesignsystem/svelte-kanban-board": "0.8.5",
-    "@lilydesignsystem/svelte-locale-picker": "0.4.1",
-    "@lilydesignsystem/svelte-locale-translations": "0.8.0",
-    "@lilydesignsystem/svelte-text-size-picker": "0.4.1",
-    "@lilydesignsystem/svelte-theme-picker": "0.6.1"
+    "@lilydesignsystem/svelte-headless": "0.23.0",
+    "@lilydesignsystem/svelte-kanban-board": "0.9.0",
+    "@lilydesignsystem/svelte-locale-picker": "0.5.0",
+    "@lilydesignsystem/svelte-locale-translations": "0.10.0",
+    "@lilydesignsystem/svelte-text-size-picker": "0.5.0",
+    "@lilydesignsystem/svelte-theme-picker": "0.7.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

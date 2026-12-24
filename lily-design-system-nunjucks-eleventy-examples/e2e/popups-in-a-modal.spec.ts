@@ -142,6 +142,11 @@ for (const { place, opener, modal } of cases) {
 
         test("passes axe with the modal open", async ({ page }) => {
             await openModal(page, opener, modal);
+            // Measured while the modal fades in, its text is still pale and fails the contrast rule: wait for the fade,
+            // as the SvelteKit app does (tasks.md P96-T60). A real failure stays one when settled.
+            await page.waitForFunction(() =>
+                document.getAnimations().every((a) => a.playState !== "running"),
+            );
             const results = await new AxeBuilder({ page })
                 .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
                 .analyze();

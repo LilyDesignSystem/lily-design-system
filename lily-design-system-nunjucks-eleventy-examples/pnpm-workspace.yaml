@@ -1,6 +1,8 @@
 allowBuilds:
   esbuild: true
 overrides:
+  # Dependabot domutils alerts (2026-12-24): older css-select, htmlparser2 and cheerio pin domutils 2 or 3, which have no fix; 4.1 has.
+  "domutils@<4.1.0": "^4.1.2"
   "minimatch@<11.0.1": "^11.0.1"
   # js-yaml 3 (via gray-matter) needs argparse only for its own CLI, which
   # nothing here runs; dropping it drops sprintf-js, which has no patched

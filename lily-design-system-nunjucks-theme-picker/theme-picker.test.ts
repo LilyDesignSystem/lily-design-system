@@ -623,10 +623,13 @@ describe("ThemePicker — pure helpers (§7.12)", () => {
     });
 
     test("§7.26 matchSystemTheme returns '' when matchMedia is unavailable (SSR / jsdom)", () => {
-        // jsdom does not implement matchMedia, so this is the ambient
-        // state — the guard is required, not defensive decoration.
-        expect(typeof window.matchMedia).not.toBe("function");
-        expect(matchSystemTheme(["light", "dark"])).toBe("");
+        // jsdom 31.3 implements matchMedia; an older browser or a server does not.
+        vi.stubGlobal("matchMedia", undefined);
+        try {
+            expect(matchSystemTheme(["light", "dark"])).toBe("");
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 });
 
