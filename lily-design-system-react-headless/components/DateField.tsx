@@ -126,12 +126,13 @@ export default function DateField({
 
     const year = useRef<HTMLInputElement>(null);
     const initial = useRef(value);
-    useFormReset(year, () => setParts(split(initial.current, shown)));
+    const takeReset = useFormReset(year, () => setParts(split(initial.current, shown)));
 
     const labels: Parts = { day: dayLabel ?? "", month: monthLabel ?? "", year: yearLabel };
 
     function update(part: Part, text: string) {
-        const next = { ...parts, [part]: text };
+        const base = takeReset() ? split(initial.current, shown) : parts;
+        const next = { ...base, [part]: text };
         setParts(next);
         onChange?.(join(next, shown));
     }

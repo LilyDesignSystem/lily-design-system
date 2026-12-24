@@ -124,3 +124,29 @@ describe("date-field", () => {
         expect(document.querySelector(".date-field-year").getAttribute("value")).toBe("");
     });
 });
+
+it.each(["10000-01-01", "2024-002-29", "2024-02-2x", "2024-02-٢٩", "2024-02-29\n"])(
+    "rejects the entire malformed date %s",
+    (value) => {
+        const { document } = render("date-field", { label: "Date", ...labels, value });
+        expect([...document.querySelectorAll("input")].map((input) => input.value)).toEqual([
+            "",
+            "",
+            "",
+        ]);
+    },
+);
+
+it("falls back to ISO order for inherited keys and preserves short numeric parts", () => {
+    const { document } = render("date-field", {
+        label: "Date",
+        ...labels,
+        value: "9-2-7",
+        order: "constructor",
+    });
+    expect([...document.querySelectorAll("input")].map((input) => input.value)).toEqual([
+        "9",
+        "2",
+        "7",
+    ]);
+});

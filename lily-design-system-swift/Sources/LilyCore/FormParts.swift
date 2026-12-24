@@ -67,7 +67,7 @@ public func dateSequence(_ order: DateFieldOrder, _ precision: DateFieldPrecisio
 }
 
 private func isDigits(_ text: Substring, from: Int, to: Int) -> Bool {
-    (from...to).contains(text.count) && text.allSatisfy { ("0"..."9").contains($0) }
+    (from...to).contains(text.utf8.count) && text.utf8.allSatisfy { (48...57).contains($0) }
 }
 
 /// The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else.
@@ -85,10 +85,10 @@ private func pad(_ text: String, _ width: Int) -> String {
     String(repeating: "0", count: max(0, width - text.count)) + text
 }
 
-/// The value once every part asked for is a number, padded to ISO 8601, else "". The calendar check is `isCalendarDate`'s.
+/// The value once every part asked for fits its ISO width, padded to ISO 8601, else "". The calendar check is `isCalendarDate`'s.
 public func joinDateParts(_ parts: DateParts, _ precision: DateFieldPrecision) -> String {
     let shown = datePartsShown(precision)
-    guard shown.allSatisfy({ !parts[$0].isEmpty && parts[$0].allSatisfy { ("0"..."9").contains($0) } }) else { return "" }
+    guard shown.allSatisfy({ isDigits(parts[$0][...], from: 1, to: $0 == .year ? 4 : 2) }) else { return "" }
     let iso = [pad(parts.year, 4), pad(parts.month, 2), pad(parts.day, 2)]
     return iso.prefix(shown.count).joined(separator: "-")
 }

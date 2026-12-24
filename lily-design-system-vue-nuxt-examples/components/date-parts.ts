@@ -24,9 +24,11 @@ export function split(v: string | null | undefined, shown: Part[]): Parts {
     return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
 }
 
-/** The value when every shown part is a number, else "". The calendar check is the consumer's. */
+/** The value when every shown part fits its ISO width, else "". The calendar check is the consumer's. */
 export function join(p: Parts, shown: Part[]): string {
-    if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
+    // Programmatic input and restored values can bypass the native maxlength.
+    if (!shown.every((part) => (part === "year" ? /^\d{1,4}$/ : /^\d{1,2}$/).test(p[part])))
+        return "";
     const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
     return iso.slice(0, shown.length).join("-");
 }

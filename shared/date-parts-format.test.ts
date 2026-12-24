@@ -56,3 +56,20 @@ test("an empty or malformed value clears mounted parts even during a partial ren
         ]);
     }
 });
+
+test.each([
+    ["year", "10000"],
+    ["month", "002"],
+    ["day", "029"],
+    ["year", "２０２４"],
+    ["day", "2\u0301"],
+])("a programmatic %s edit of %s cannot produce a value that split rejects", (part, value) => {
+    const shown = dateParts("day");
+    expect(join({ ...split("2024-02-29", shown), [part]: value }, shown)).toBe("");
+});
+
+test("width limits apply only to the displayed parts and leave calendar checks to consumers", () => {
+    const parts = { year: "9", month: "2", day: "999" };
+    expect(join(parts, dateParts("month"))).toBe("0009-02");
+    expect(join({ ...parts, day: "31" }, dateParts("day"))).toBe("0009-02-31");
+});

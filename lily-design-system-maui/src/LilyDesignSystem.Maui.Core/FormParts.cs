@@ -47,10 +47,10 @@ public static partial class FormParts
         ["mdy"] = ["month", "day", "year"],
     };
 
-    [GeneratedRegex(@"^([0-9]{1,4})(?:-([0-9]{1,2})(?:-([0-9]{1,2}))?)?$")]
+    [GeneratedRegex(@"^([0-9]{1,4})(?:-([0-9]{1,2})(?:-([0-9]{1,2}))?)?\z")]
     private static partial Regex ValuePattern();
 
-    [GeneratedRegex(@"^([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?$")]
+    [GeneratedRegex(@"^([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?\z")]
     private static partial Regex CalendarPattern();
 
     [GeneratedRegex(@"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$")]
@@ -84,11 +84,11 @@ public static partial class FormParts
         return new DateParts(groups[0].Value, groups[1].Value, groups[2].Value);
     }
 
-    /// <summary>The value once every part asked for is a number, padded to ISO 8601, else "".</summary>
+    /// <summary>The value once every part asked for fits its ISO width, padded to ISO 8601, else "".</summary>
     public static string JoinDateParts(DateParts parts, string precision)
     {
         var shown = ShownFor(precision);
-        if (!shown.All(p => parts[p].Length > 0 && parts[p].All(c => c is >= '0' and <= '9'))) return "";
+        if (!shown.All(p => parts[p].Length > 0 && parts[p].Length <= (p == "year" ? 4 : 2) && parts[p].All(char.IsAsciiDigit))) return "";
         string[] iso = [parts.Year.PadLeft(4, '0'), parts.Month.PadLeft(2, '0'), parts.Day.PadLeft(2, '0')];
         return string.Join("-", iso.Take(shown.Length));
     }

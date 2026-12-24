@@ -62,10 +62,13 @@ public fun splitDateValue(value: String, precision: DateFieldPrecision): DatePar
     return DateParts(groups[0], groups[1], groups[2])
 }
 
-/** The value once every part asked for is a number, padded to ISO 8601, else "". The calendar check is [isCalendarDate]'s. */
+/** The value once every part asked for fits its ISO width, padded to ISO 8601, else "". The calendar check is [isCalendarDate]'s. */
 public fun joinDateParts(parts: DateParts, precision: DateFieldPrecision): String {
     val shown = datePartsShown(precision)
-    if (!shown.all { p -> parts[p].isNotEmpty() && parts[p].all { it in '0'..'9' } }) return ""
+    for (part in shown) {
+        val width = if (part == DateFieldPart.Year) 4 else 2
+        if (parts[part].length !in 1..width || !parts[part].all { it in '0'..'9' }) return ""
+    }
     val iso = listOf(parts.year.padStart(4, '0'), parts.month.padStart(2, '0'), parts.day.padStart(2, '0'))
     return iso.take(shown.size).joinToString("-")
 }

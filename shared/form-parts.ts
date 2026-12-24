@@ -1,8 +1,10 @@
 // The rules of four form parts the mobile catalogs draw natively (tasks.md P62-T3): date-field, quantity-input-div,
-// repeatable-fieldset and step-list. The web components keep these rules inline; this module states them once, with the same
+// repeatable-fieldset and step-list. Date parsing and formatting use the web helpers, with the same
 // results, so the Swift, Kotlin and .NET MAUI ports can prove they behave alike through shared/vectors/form-parts.json.
 //
 // Checked arithmetic: an input outside its valid range is an error (FormPartsError, with a reason), never clamped or defaulted.
+
+import { join, split } from "./date-parts";
 
 export type DatePart = "year" | "month" | "day";
 export type DatePrecision = "day" | "month" | "year";
@@ -32,13 +34,12 @@ const SEQUENCES: Record<DateOrder, DatePart[]> = {
 };
 
 function shownFor(precision: DatePrecision): DatePart[] {
-    const shown = SHOWN[precision];
-    if (!shown)
+    if (!Object.hasOwn(SHOWN, precision))
         throw new FormPartsError(
             "precision",
             `precision ${String(precision)} is not day, month or year`,
         );
-    return shown;
+    return SHOWN[precision];
 }
 
 /** The parts a date field asks for at a precision, in ISO 8601 order. */
@@ -48,32 +49,20 @@ export function datePartsShown(precision: DatePrecision): DatePart[] {
 
 /** The parts in the order the reader writes them, leaving out those the precision does not ask for. */
 export function dateSequence(order: DateOrder, precision: DatePrecision): DatePart[] {
-    const sequence = SEQUENCES[order];
-    if (!sequence)
+    if (!Object.hasOwn(SEQUENCES, order))
         throw new FormPartsError("order", `order ${String(order)} is not ymd, dmy or mdy`);
     const shown = shownFor(precision);
-    return sequence.filter((part) => shown.includes(part));
+    return SEQUENCES[order].filter((part) => shown.includes(part));
 }
 
 /** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
 export function splitDateValue(value: string, precision: DatePrecision): DateParts {
-    const shown = shownFor(precision);
-    const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(value);
-    const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
-    if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
-    return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
+    return split(value, shownFor(precision));
 }
 
-/** The value once every part asked for is a number, padded to ISO 8601, else "". The calendar check is isCalendarDate's. */
+/** The value once every part asked for fits its ISO width, padded to ISO 8601, else "". The calendar check is isCalendarDate's. */
 export function joinDateParts(parts: DateParts, precision: DatePrecision): string {
-    const shown = shownFor(precision);
-    if (!shown.every((part) => /^\d+$/.test(parts[part]))) return "";
-    const iso = [
-        parts.year.padStart(4, "0"),
-        parts.month.padStart(2, "0"),
-        parts.day.padStart(2, "0"),
-    ];
-    return iso.slice(0, shown.length).join("-");
+    return join(parts, shownFor(precision));
 }
 
 /** Whether a value (YYYY, YYYY-MM or YYYY-MM-DD) names a real year, month or day in the Gregorian calendar. */

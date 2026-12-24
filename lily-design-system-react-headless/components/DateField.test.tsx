@@ -170,3 +170,55 @@ describe("DateField", () => {
         expect(onChange).toHaveBeenLastCalledWith("2019");
     });
 });
+
+test.each([false, true])(
+    "the first edit after reset uses the correct year and survives the timer (cancelled=%s)",
+    async (cancelled) => {
+        const form = document.createElement("form");
+        form.id = "booking";
+        document.body.append(form);
+        try {
+            const onChange = vi.fn();
+            const { container } = render(
+                <Subject
+                    label="Onset"
+                    {...labels}
+                    order="dmy"
+                    name="start"
+                    form={form.id}
+                    value="2024-02-29"
+                    onChange={onChange}
+                />,
+            );
+            const read = () => onChange.mock.lastCall?.[0];
+            const field = (part: string) =>
+                container.querySelector<HTMLInputElement>(".date-field-" + part)!;
+            const edit = async (part: string, value: string) => {
+                await fireEvent.change(field(part), { target: { value } });
+            };
+            await edit("year", "1999");
+            expect(read()).toBe("1999-02-29");
+            if (cancelled)
+                form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            const year = cancelled ? "1999" : "2024";
+            await edit("month", "3");
+            expect(read()).toBe(year + "-03-29");
+            await edit("day", "7");
+            await new Promise((resolve) => setTimeout(resolve, 0));
+
+            expect(read()).toBe(year + "-03-07");
+            expect(Object.fromEntries(new FormData(form))).toEqual({
+                "start-year": year,
+                "start-month": "3",
+                "start-day": "7",
+            });
+            await edit("year", "10000");
+            expect(read()).toBe("");
+            await edit("year", "9");
+            expect(read()).toBe("0009-03-07");
+        } finally {
+            form.remove();
+        }
+    },
+);

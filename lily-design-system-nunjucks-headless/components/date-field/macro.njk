@@ -43,9 +43,9 @@
 {%- set precision = p.precision if p.precision in ['month', 'year'] else 'day' -%}
 {%- set shownParts = { day: ['year', 'month', 'day'], month: ['year', 'month'], year: ['year'] }[precision] -%}
 {%- set sequence = [] -%}
-{%- for part in (sequences[p.order] or sequences.ymd) %}{% if part in shownParts %}{% set sequence = sequence.concat([part]) %}{% endif %}{% endfor -%}
+{%- for part in (sequences[p.order] if p.order in ['dmy', 'mdy'] else sequences.ymd) %}{% if part in shownParts %}{% set sequence = sequence.concat([part]) %}{% endif %}{% endfor -%}
 {%- set m = (p.value | default('')) | string -%}
-{%- set pieces = m.split('-') if m else [] -%}
+{%- set pieces = m.split('-') if m.match(r/^[0-9]{1,4}(-[0-9]{1,2}){0,2}$/) else [] -%}
 {%- set whole = pieces | length == shownParts | length -%}
 {%- set values = { year: pieces[0] if whole else p.year, month: pieces[1] if whole else p.month, day: pieces[2] if whole else p.day } -%}
 {%- set labels = { day: p.dayLabel, month: p.monthLabel, year: p.yearLabel } -%}

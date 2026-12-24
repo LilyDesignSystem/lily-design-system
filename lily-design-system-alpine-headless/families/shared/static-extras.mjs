@@ -35,6 +35,29 @@ const recordLists = [
 ];
 
 export default {
+    "date-field": {
+        test: `
+  it("keeps native date widths and submits the first edit after reset", async () => {
+    await mount("date-field");
+    const form = document.body.appendChild(document.createElement("form"));
+    form.append(el());
+    const fields = [...form.querySelectorAll("input")];
+    expect(fields.map(field => field.maxLength)).toEqual([4, 2, 2]);
+    for (const [i, field] of fields.entries()) {
+      field.name = field.id;
+      field.defaultValue = ["2024", "02", "29"][i];
+      field.value = "";
+    }
+    form.reset();
+    fields[1].value = "3";
+    await tick();
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      "date-field-year": "2024",
+      "date-field-month": "3",
+      "date-field-day": "29",
+    });
+  });`,
+    },
     ...Object.fromEntries(
         recordLists.map((base) => [
             base,

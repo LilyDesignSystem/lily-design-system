@@ -161,4 +161,30 @@ public class DateFieldTests : TestContext
         cut.Find(".date-field-year").TriggerEvent("oninput", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
         Assert.Equal("", reported);
     }
+
+    [Theory]
+    [InlineData("year", "10000")]
+    [InlineData("month", "002")]
+    [InlineData("day", "029")]
+    [InlineData("day", "٢٩")]
+    [InlineData("day", "2\n")]
+    public void MalformedEditsClearTheBoundDateAndCanBeCorrected(string part, string text)
+    {
+        string? reported = null;
+        var cut = Make(p => p.Add(x => x.Value, "2024-02-29").Add(x => x.ValueChanged, v => reported = v));
+        cut.Find(".date-field-" + part).Input(text);
+        Assert.Equal("", reported);
+        cut.Find(".date-field-" + part).Input("1");
+        Assert.Equal(part switch { "year" => "0001-02-29", "month" => "2024-01-29", _ => "2024-02-01" }, reported);
+    }
+
+    [Theory]
+    [InlineData("2024-02-٢٩")]
+    [InlineData("2024-02-29\n")]
+    [InlineData("2024-002-29")]
+    public void MalformedInitialDatesLeaveAllPartsEmpty(string value)
+    {
+        var cut = Make(p => p.Add(x => x.Value, value));
+        Assert.All(cut.FindAll("input"), input => Assert.Equal("", input.GetAttribute("value")));
+    }
 }

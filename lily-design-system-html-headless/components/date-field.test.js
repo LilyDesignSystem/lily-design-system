@@ -29,4 +29,29 @@ describe("DateField", function () {
             ["date-field-day", "numeric", true],
         ]);
     });
+
+    it("submits the restored year and day with a new month immediately after reset", async function () {
+        const result = await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.append(document.querySelector("fieldset.date-field"));
+            const fields = [...form.querySelectorAll("input")];
+            for (const [i, field] of fields.entries()) {
+                field.name = field.id;
+                field.defaultValue = ["2024", "02", "29"][i];
+                field.value = "";
+            }
+            form.reset();
+            fields[1].value = "3";
+            return {
+                widths: fields.map((field) => field.maxLength),
+                data: Object.fromEntries(new FormData(form)),
+            };
+        });
+        expect(result.widths).toEqual([4, 2, 2]);
+        expect(result.data).toEqual({
+            "date-field-year": "2024",
+            "date-field-month": "3",
+            "date-field-day": "29",
+        });
+    });
 });

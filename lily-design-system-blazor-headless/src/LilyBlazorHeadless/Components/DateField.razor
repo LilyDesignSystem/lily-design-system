@@ -110,18 +110,17 @@
     /// <summary>The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else.</summary>
     private static Dictionary<string, string> Split(string? value, string[] shown)
     {
-        var m = System.Text.RegularExpressions.Regex.Match(value ?? "", @"^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$");
+        var m = System.Text.RegularExpressions.Regex.Match(value ?? "", @"^([0-9]{1,4})(?:-([0-9]{1,2})(?:-([0-9]{1,2}))?)?\z");
         var filled = m.Success ? 1 + (m.Groups[2].Success ? 1 : 0) + (m.Groups[3].Success ? 1 : 0) : 0;
         return m.Success && filled == shown.Length
             ? new() { ["year"] = m.Groups[1].Value, ["month"] = m.Groups[2].Value, ["day"] = m.Groups[3].Value }
             : new() { ["year"] = "", ["month"] = "", ["day"] = "" };
     }
 
-    /// <summary>The value when every shown part is a number, else "". The calendar check is the consumer's.</summary>
+    /// <summary>The value when every shown part fits its ISO width, else "". The calendar check is the consumer's.</summary>
     private static string Join(Dictionary<string, string> p, string[] shown)
     {
-        var digits = new System.Text.RegularExpressions.Regex(@"^\d+$");
-        if (!shown.All(part => digits.IsMatch(p[part]))) return "";
+        if (!shown.All(part => p[part].Length > 0 && p[part].Length <= (part == "year" ? 4 : 2) && p[part].All(char.IsAsciiDigit))) return "";
         var iso = new[] { p["year"].PadLeft(4, '0'), p["month"].PadLeft(2, '0'), p["day"].PadLeft(2, '0') };
         return string.Join("-", iso.Take(shown.Length));
     }

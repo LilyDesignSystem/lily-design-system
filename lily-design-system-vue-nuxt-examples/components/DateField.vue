@@ -133,14 +133,18 @@ watch([modelValue, shownParts], ([value, shown], [, previous]) => {
 });
 
 function update(part: Part, text: string) {
-    parts.value = { ...parts.value, [part]: text };
-    modelValue.value = join(parts.value, shownParts.value);
+    const shown = shownParts.value;
+    const reset = takeReset();
+    const base = reset ? split(initial, shown) : parts.value;
+    parts.value = { ...base, [part]: text };
+    if (reset) restoreDateFields(root.value, parts.value, shown);
+    modelValue.value = join(parts.value, shown);
 }
 
 // A form reset blanks the parts in the DOM; put the model and the parts back to the first value.
 const root = ref<HTMLFieldSetElement | null>(null);
 const initial = modelValue.value;
-useFormResetOf(root, () => {
+const takeReset = useFormResetOf(root, () => {
     const shown = shownParts.value;
     const restored = split(initial, shown);
     modelValue.value = restored.year ? initial : "";

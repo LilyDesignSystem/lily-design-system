@@ -132,7 +132,7 @@ export default function DateField(props: DateFieldProps) {
     const initial = untrack(() => p.value);
     const [parts, setParts] = createSignal<Parts>(() => split(initial, shown()));
     let root: HTMLFieldSetElement | undefined;
-    useFormReset(
+    const takeReset = useFormReset(
         () => root,
         () => setParts(split(initial, shown())),
         () => p.form,
@@ -161,7 +161,8 @@ export default function DateField(props: DateFieldProps) {
     });
 
     function update(part: Part, text: string) {
-        const next = { ...parts(), [part]: text };
+        const base = takeReset() ? split(initial, shown()) : parts();
+        const next = { ...base, [part]: text };
         setParts(next);
         p.onChange?.(join(next, shown()));
     }

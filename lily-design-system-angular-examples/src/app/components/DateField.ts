@@ -134,6 +134,10 @@ export class DateField implements OnInit {
     }));
     protected readonly parts = signal<Parts>({ year: "", month: "", day: "" });
 
+    private initial = "";
+    private readonly takeReset: () => boolean;
+    private readonly root = () => this.lilyHost.nativeElement.querySelector("fieldset");
+
     constructor() {
         let previous: Part[] | undefined;
         effect(() => {
@@ -143,22 +147,20 @@ export class DateField implements OnInit {
                 this.parts.set(split(value, shown));
             previous = shown;
         });
-        let initial: string;
         afterNextRender(() => {
-            initial = this.value();
+            this.initial = this.value();
         });
-        const root = () => this.lilyHost.nativeElement.querySelector("fieldset");
-        restoreOnOwnFormReset(
+        this.takeReset = restoreOnOwnFormReset(
             () => {
                 this.form(); // Recheck the native owner after Angular changes the form attribute.
-                return root()?.form ?? null;
+                return this.root()?.form ?? null;
             },
             () => {
                 const shown = this.shown();
-                const restored = split(initial, shown);
-                this.value.set(restored.year ? initial : "");
+                const restored = split(this.initial, shown);
+                this.value.set(restored.year ? this.initial : "");
                 this.parts.set(restored);
-                restoreDateFields(root(), restored, shown);
+                restoreDateFields(this.root(), restored, shown);
             },
         );
     }
@@ -182,8 +184,12 @@ export class DateField implements OnInit {
     }
 
     protected update(part: Part, text: string): void {
-        const next = { ...this.parts(), [part]: text };
+        const shown = this.shown();
+        const reset = this.takeReset();
+        const base = reset ? split(this.initial, shown) : this.parts();
+        const next = { ...base, [part]: text };
+        if (reset) restoreDateFields(this.root(), next, shown);
         this.parts.set(next);
-        this.value.set(join(next, this.shown()));
+        this.value.set(join(next, shown));
     }
 }
