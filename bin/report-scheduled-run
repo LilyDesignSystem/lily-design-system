@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+// bin/report-scheduled-run — one open issue for each scheduled workflow that is failing (tasks.md P99-T6).
+//
+// The weekly browser suites were red for four weeks and nobody was told: GitHub shows a failed scheduled run only to someone
+// who opens the Actions tab. The workflow scheduled-results.yml runs this after each of them ends:
+//
+//   failed, timed out or could not start: opens an issue, or comments on the one already open for that workflow
+//   passed: comments on that issue and closes it
+//   anything else (cancelled, skipped): changes nothing, since it says nothing about the code
+//
+//   GITHUB_REPOSITORY=owner/name GH_TOKEN=... bin/report-scheduled-run <workflow name> <conclusion> <run id>
+//
+// Only issues that GitHub Actions opened are looked at, so one written by a visitor under the same title is never closed.
+// bin/report-scheduled-run.test runs it against a stand-in gh.
+import { execFileSync } from "node:child_process";
+
+const [workflow, conclusion, run] = process.argv.slice(2);
+const repository = process.env.GITHUB_REPOSITORY;
+if (process.argv.length !== 5 || !workflow || !conclusion || !/^\d+$/.test(run) || !repository) {
+    console.error("usage: GITHUB_REPOSITORY=owner/name bin/report-scheduled-run <workflow name> <conclusion> <run id>");
+    process.exit(2);
+}
+const gh = (...args) => execFileSync("gh", [...args, "-R", repository], { encoding: "utf8" }).trim();
+
+const failed = ["failure", "timed_out", "startup_failure"].includes(conclusion);
+if (!failed && conclusion !== "success") {
+    console.log(`${workflow}: ${conclusion}; nothing to report`);
+    process.exit(0);
+}
+
+const title = `Scheduled run failing: ${workflow}`;
+const url = `https://github.com/${repository}/actions/runs/${run}`;
+const open = JSON.parse(
+    gh("issue", "list", "--state", "open", "--app", "github-actions", "--limit", "200", "--json", "number,title"),
+).find((issue) => issue.title === title);
+
+if (failed) {
+    const jobs = JSON.parse(gh("run", "view", run, "--json", "jobs")).jobs.filter(
+        (job) => !["success", "skipped", "neutral"].includes(job.conclusion),
+    );
+    const body = [
+        `[This run](${url}) of "${workflow}" ended with: ${conclusion}.`,
+        "",
+        ...jobs.map((job) => `- ${job.name}: ${job.conclusion}`),
+        "",
+        "This issue closes itself after a run that passes.",
+    ].join("\n");
+    if (open) gh("issue", "comment", String(open.number), "--body", body);
+    else gh("issue", "create", "--title", title, "--body", body);
+    console.log(`${workflow}: ${conclusion}; ${open ? `added to issue ${open.number}` : "opened an issue"}`);
+} else if (open) {
+    gh("issue", "close", String(open.number), "--comment", `[This run](${url}) passed.`);
+    console.log(`${workflow}: passed; closed issue ${open.number}`);
+} else {
+    console.log(`${workflow}: passed; no issue was open`);
+}

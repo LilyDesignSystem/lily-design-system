@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// bin/check-registry-versions — has every package version in the repository reached npm or NuGet? (tasks.md P99-T6)
+//
+// A version is bumped in a commit and published later, by hand, after an approval. In December 2026, 152 packages sat at
+// versions that had never been published, and nobody noticed for a week. The daily workflow registry-versions.yml runs this.
+//
+//   bin/check-registry-versions               fail for a version still missing two days after its commit
+//   bin/check-registry-versions --days <n>    another number of days (0: fail for every missing version)
+//
+// Needs the full git history (a version's age is its commit's) and the network. A registry that does not answer is a failure,
+// not "missing". Packages in bin/check-package-metadata.changelog-allow.json are held on purpose and are only listed.
+// bin/release --plan gives the order to publish in. bin/check-registry-versions.test checks this with stand-in answers.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const git = (...args) => execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
+
+/** Every published package of the repository: its manifest, id, version, and the text that sets the version. */
+export function packages() {
+    const found = [];
+    for (const file of git("ls-files", "lily-design-system-*/package.json").split("\n")) {
+        const data = JSON.parse(fs.readFileSync(path.join(top, file), "utf8"));
+        if (data.private || !data.name?.startsWith("@lilydesignsystem/")) continue;
+        found.push({ file, registry: "npm", id: data.name, version: data.version, set: `"version": "${data.version}"` });
+    }
+    for (const file of git("ls-files", "*.csproj").split("\n")) {
+        const text = fs.readFileSync(path.join(top, file), "utf8");
+        const id = text.match(/<PackageId>([^<]+)</)?.[1];
+        const version = text.match(/<Version>([^<]+)</)?.[1];
+        if (id && version) found.push({ file, registry: "NuGet", id, version, set: `<Version>${version}</Version>` });
+    }
+    return found;
+}
+
+/** The versions a registry has; none for a package it has never seen. Throws when it does not answer. */
+export async function published({ registry, id }, get = fetch) {
+    const url =
+        registry === "npm"
+            ? `https://registry.npmjs.org/${id.replace("/", "%2f")}`
+            : `https://api.nuget.org/v3-flatcontainer/${id.toLowerCase()}/index.json`;
+    const response = await get(url, { headers: { accept: "application/vnd.npm.install-v1+json, application/json" } });
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error(`${registry} answered ${response.status} for ${id}`);
+    const body = await response.json();
+    return registry === "npm" ? Object.keys(body.versions) : body.versions;
+}
+
+/** Sorts the packages whose version is missing into those held on purpose, those still in time, and those overdue. */
+export async function report(list, { days, now, held, versionsOf, setAt }) {
+    const missing = { held: [], waiting: [], overdue: [] };
+    const queue = [...list];
+    const worker = async () => {
+        for (let item = queue.shift(); item; item = queue.shift()) {
+            if ((await versionsOf(item)).includes(item.version)) continue;
+            const age = (now - setAt(item)) / 86_400_000;
+            const group = held.has(item.file.split("/")[0]) ? "held" : age < days ? "waiting" : "overdue";
+            missing[group].push({ ...item, age });
+        }
+    };
+    await Promise.all(Array.from({ length: 12 }, worker));
+    for (const group of Object.values(missing)) group.sort((a, b) => a.id.localeCompare(b.id, "en"));
+    return missing;
+}
+
+async function main() {
+    const argv = process.argv.slice(2);
+    const days = argv.length === 0 ? 2 : Number(argv[1]);
+    if (argv.length !== 0 && (argv.length !== 2 || argv[0] !== "--days" || !argv[1] || !Number.isInteger(days) || days < 0)) {
+        console.error("usage: bin/check-registry-versions [--days <whole number>]");
+        process.exit(2);
+    }
+    if (git("rev-parse", "--is-shallow-repository") === "true") {
+        console.error("check-registry-versions: this checkout has no history, so a version's age is unknown (fetch-depth: 0)");
+        process.exit(2);
+    }
+    const list = packages();
+    const missing = await report(list, {
+        days,
+        now: Date.now(),
+        held: new Set(
+            Object.keys(JSON.parse(fs.readFileSync(path.join(top, "bin/check-package-metadata.changelog-allow.json"), "utf8"))),
+        ),
+        versionsOf: (item) => published(item),
+        setAt: ({ file, set }) => Number(git("log", "-1", "--format=%ct", `-S${set}`, "--", file)) * 1000,
+    });
+    const show = (title, items) => {
+        if (items.length === 0) return;
+        console.log(`${title}:`);
+        for (const { id, version, registry, age } of items) {
+            console.log(`  ${id} ${version} (${registry}, ${Math.floor(age)} days)`);
+        }
+    };
+    show("held on purpose", missing.held);
+    show(`not published yet, under ${days} days old`, missing.waiting);
+    show(`not published ${days} days or more after the version was set`, missing.overdue);
+    if (missing.overdue.length > 0) {
+        console.error(`check-registry-versions: ${missing.overdue.length} of ${list.length} packages are overdue`);
+        process.exit(1);
+    }
+    console.log(`check-registry-versions: OK (${list.length} packages)`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) await main();

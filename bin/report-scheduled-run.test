@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// bin/report-scheduled-run.test — a failed scheduled run opens one issue, later ones add to it, a green one closes it
+// (tasks.md P99-T6). A stand-in gh keeps the issues in a file, so nothing reaches GitHub.
+const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+const script = path.join(__dirname, "report-scheduled-run");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scheduled-"));
+const store = path.join(dir, "issues.json");
+const issues = () => JSON.parse(fs.readFileSync(store, "utf8"));
+fs.writeFileSync(
+    path.join(dir, "gh"),
+    `#!/usr/bin/env node
+const fs = require("node:fs");
+const store = ${JSON.stringify(store)};
+const issues = JSON.parse(fs.readFileSync(store, "utf8"));
+const args = process.argv.slice(2);
+const value = (name) => args[args.indexOf(name) + 1];
+if (value("-R") !== "o/r") process.exit(9);
+const command = args.slice(0, 2).join(" ");
+if (command === "issue list") {
+    const app = args.includes("--app") ? value("--app") : undefined;
+    console.log(JSON.stringify(issues.filter((i) => i.open && (!app || i.app === app))));
+} else if (command === "run view") {
+    console.log(JSON.stringify({ jobs: [{ name: "Vue", conclusion: "success" }, { name: "Angular", conclusion: "failure" }] }));
+} else if (command === "issue create") {
+    issues.push({ number: issues.length + 1, title: value("--title"), open: true, app: "github-actions", notes: [value("--body")] });
+} else {
+    const issue = issues.find((i) => String(i.number) === args[2]);
+    issue.notes.push(value(command === "issue close" ? "--comment" : "--body"));
+    if (command === "issue close") issue.open = false;
+}
+fs.writeFileSync(store, JSON.stringify(issues));
+`,
+    { mode: 0o755 },
+);
+const report = (...args) =>
+    spawnSync(process.execPath, [script, ...args], {
+        encoding: "utf8",
+        env: { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}`, GITHUB_REPOSITORY: "o/r" },
+    }).status;
+
+try {
+    const visitor = { number: 1, title: "Scheduled run failing: weekly", open: true, app: "someone", notes: [] };
+    fs.writeFileSync(store, JSON.stringify([visitor]));
+
+    assert.equal(report("weekly", "success", "10"), 0);
+    assert.deepEqual(issues(), [visitor], "a green run leaves a visitor's issue alone");
+
+    assert.equal(report("weekly", "failure", "11"), 0);
+    assert.equal(issues().length, 2, "a failure opens an issue");
+    assert.match(issues()[1].notes[0], /actions\/runs\/11[^]*- Angular: failure/);
+    assert.doesNotMatch(issues()[1].notes[0], /Vue/);
+
+    assert.equal(report("weekly", "timed_out", "12"), 0);
+    assert.equal(issues().length, 2, "a second failure opens no second issue");
+    assert.equal(issues()[1].notes.length, 2);
+
+    assert.equal(report("other", "failure", "13"), 0);
+    assert.equal(issues().length, 3, "another workflow has its own issue");
+
+    const before = issues();
+    assert.equal(report("weekly", "cancelled", "14"), 0);
+    assert.deepEqual(issues(), before, "a cancelled run changes nothing");
+
+    assert.equal(report("weekly", "success", "15"), 0);
+    assert.deepEqual(
+        issues().map((issue) => issue.open),
+        [true, false, true],
+        "a green run closes its own workflow's issue only",
+    );
+
+    assert.equal(report("weekly", "failure", "not-a-run"), 2);
+    assert.equal(report("weekly", "failure"), 2);
+    // Every workflow with a schedule is reported on.
+    const workflows = path.join(__dirname, "../.github/workflows");
+    const text = (name) => fs.readFileSync(path.join(workflows, name), "utf8");
+    const scheduled = fs
+        .readdirSync(workflows)
+        .map(text)
+        .filter((yaml) => /^ {2}schedule:$/m.test(yaml))
+        .map((yaml) => yaml.match(/^name: (.+)$/m)[1]);
+    const reported = text("scheduled-results.yml").match(/^ {4}workflows: \[(.+)\]$/m)[1].split(", ");
+    assert.deepEqual(reported.toSorted(), scheduled.toSorted(), "scheduled-results.yml names every scheduled workflow");
+    console.log("report-scheduled-run.test: OK");
+} finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+}

@@ -1,0 +1,40 @@
+# One open issue for each scheduled workflow that is failing (tasks.md P99-T6). Runs after each workflow named below ends: a
+# failure opens an issue or adds to the open one, and a run that passes closes it (bin/report-scheduled-run).
+#
+# workflow_run gives this job a token that can write issues, so it takes nothing from the run it reports on but its name,
+# conclusion and id, and it runs the script of the default branch.
+name: scheduled results
+
+on:
+  workflow_run:
+    workflows: [example browser suites, security audit, registry versions]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: open or close the issue
+    if: github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the run's failed jobs
+      issues: write
+    concurrency:
+      group: scheduled-results-${{ github.event.workflow_run.name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: bin/report-scheduled-run "$WORKFLOW" "$CONCLUSION" "$RUN"

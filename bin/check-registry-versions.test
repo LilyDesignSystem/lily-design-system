@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+// bin/check-registry-versions.test — a version that never reached its registry is reported, and a registry that is down is not
+// taken for one without the package (tasks.md P99-T6). No network: the answers are stand-ins.
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+async function main() {
+    const { packages, published, report } = await import(pathToFileURL(path.join(__dirname, "check-registry-versions")).href);
+
+    const answer = (status, body) => async () => ({ status, ok: status === 200, json: async () => body });
+    const npm = { registry: "npm", id: "@lilydesignsystem/x" };
+    const nuget = { registry: "NuGet", id: "LilyDesignSystem.X" };
+    assert.deepEqual(await published(npm, answer(200, { versions: { "0.1.0": {}, "0.2.0": {} } })), ["0.1.0", "0.2.0"]);
+    assert.deepEqual(await published(nuget, answer(200, { versions: ["0.1.0"] })), ["0.1.0"]);
+    assert.deepEqual(await published(npm, answer(404)), []);
+    await assert.rejects(published(npm, answer(503)), /npm answered 503/);
+
+    const day = 86_400_000;
+    const item = (name, age) => ({ file: `${name}/package.json`, id: name, version: "0.2.0", age });
+    const options = {
+        days: 2,
+        now: 100 * day,
+        held: new Set(["held"]),
+        versionsOf: async ({ id }) => (id === "there" ? ["0.1.0", "0.2.0"] : ["0.1.0"]),
+        setAt: ({ age }) => (100 - age) * day,
+    };
+    const missing = await report([item("there", 9), item("fresh", 1), item("late", 2), item("held", 30)], options);
+    const ids = Object.fromEntries(Object.entries(missing).map(([group, items]) => [group, items.map(({ id }) => id)]));
+    assert.deepEqual(ids, { held: ["held"], waiting: ["fresh"], overdue: ["late"] });
+    await assert.rejects(
+        report([item("late", 9)], {
+            ...options,
+            versionsOf: async () => {
+                throw new Error("down");
+            },
+        }),
+        /down/,
+    );
+
+    const list = packages();
+    for (const id of ["@lilydesignsystem/svelte-headless", "@lilydesignsystem/themes", "LilyDesignSystem.Blazor.Headless"]) {
+        assert.ok(
+            list.some((entry) => entry.id === id && /^\d+\.\d+\.\d+/.test(entry.version)),
+            `${id} is checked`,
+        );
+    }
+    console.log("check-registry-versions.test: OK");
+}
+
+main();

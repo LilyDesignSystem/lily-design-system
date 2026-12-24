@@ -5490,9 +5490,13 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Run of 2026-12-23 (`57bbf8ff33`): all of Blazor passed. Still failing: SvelteKit `task-board-drag` and `overlay-focus` (WebKit),
       Angular `focus-obscured` (Firefox) and `angular-forms`. Passed on a retry: SvelteKit `axe-catalog` on `file-dialog` (WebKit) and
       Angular `sortable-priorities` (Chromium and WebKit).
-- [ ] **P99-T6 (P1) Open an issue when a scheduled workflow fails.**
+- [x] **P99-T6 (P1) Open an issue when a scheduled workflow fails.** (built 2026-12-24; watch the first real one)
       The weekly suites were red for four weeks. Advice: one open issue per workflow, updated by later failures and closed by a
       green run. Add a daily check of the repository's versions against npm and NuGet. Verify: a forced failure opens one issue.
+      Done: `scheduled-results.yml` runs `bin/report-scheduled-run` after the browser suites, the security audit and the new daily
+      `registry-versions.yml` (`bin/check-registry-versions`: a version still missing two days after its commit). A test with a
+      stand-in `gh` forces each case; the first real failure on `main` is still to be seen. A new scheduled workflow must be added to
+      the list in `scheduled-results.yml`; `bin/report-scheduled-run.test` fails when one is missing.
 - [ ] **P99-T7 (P1) Make `/components/` on the docs site faster.**
       Lighthouse performance is 63 against a floor of 73. Advice: measure first; the page lists all 674 components. Verify:
       `bin/check-lighthouse` passes without lowering the floor.
