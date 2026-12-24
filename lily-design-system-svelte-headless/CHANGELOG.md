@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing `NavigationMenu` alone costs 74 bytes more gzipped (2,186 to 2,260). The code added moves focus when the More button goes.
+- **Fixed:** `Combobox`: a form reset is no longer lost when the page renders again before it is applied; the form went on submitting the old choice (tasks.md P99-T15).
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
 - **Changed:** importing `TagInputDiv` alone costs 75 bytes more gzipped (2,088 to 2,163) and `Combobox` 52 (3,804 to 3,856). The code added lets a key pressed straight after a form reset start from the restored state (`after-form-reset.ts`).
 - **Changed:** importing one of four components alone costs more gzipped: `ChatComposer` 101 bytes (1,678 to 1,779), `TextInputWithSearch` 53, `TagInputDiv` 46 and `AccordionCheckbox` 20. The code added keeps a draft typed before hydration or changed during a callback, and leaves cancelled and composing key presses alone.
 - **Changed:** importing `RepeatableFieldset` alone costs 177 bytes more gzipped (2,109 to 2,286). The code added moves focus to the first usable field after a row is added or removed (`repeatable-focus.ts`).

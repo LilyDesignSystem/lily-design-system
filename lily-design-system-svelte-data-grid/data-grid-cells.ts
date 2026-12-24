@@ -32,13 +32,20 @@ export function markEntered(cell: Element): void {
     setWidgetTabindex(cell, "0");
 }
 
-/** Enters a cell and focuses its first widget. False, and nothing changes, when it has none. */
+/**
+ * Enters a cell and focuses its first widget that takes focus: the browser refuses a disabled, hidden or inert one, so it
+ * is passed over. False, and the cell is not entered, when none does.
+ */
 export function enterCell(cell: Element): boolean {
-    const first = widgetsIn(cell)[0];
-    if (!first) return false;
+    const widgets = widgetsIn(cell);
+    if (widgets.length === 0) return false;
     markEntered(cell);
-    first.focus();
-    return true;
+    for (const widget of widgets) {
+        widget.focus();
+        if (widget.matches(":focus")) return true;
+    }
+    leaveCell(cell);
+    return false;
 }
 
 /** Takes an entered cell's widgets out of the tab order again. */

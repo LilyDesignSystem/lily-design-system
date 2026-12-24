@@ -184,6 +184,41 @@ describe("Combobox", () => {
             form.remove();
         });
 
+        test("a value the page sets immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            const props = { label: "Medicine", name: "medicine", children: valueOptions() };
+            const { rerender } = render(Subject, { target: form, props });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await rerender({ ...props, value: "Amoxicillin", selected: "amoxicillin" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(input.value).toBe("Amoxicillin");
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.remove();
+        });
+
+        test("a render between the reset and its restoration does not lose the reset", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            const props = { label: "Medicine", name: "medicine", children: valueOptions() };
+            const { rerender } = render(Subject, { target: form, props });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+
+            form.reset();
+            await rerender({ ...props, label: "Medicine name" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(input.value).toBe("");
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.remove();
+        });
+
         test("choosing an option immediately after reset wins over pending restoration", async () => {
             const form = document.createElement("form");
             document.body.append(form);

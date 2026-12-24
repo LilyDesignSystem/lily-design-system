@@ -1,6 +1,7 @@
 using System;
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Xunit;
 
@@ -387,6 +388,74 @@ public class ComboboxTests : TestContext
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
         await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("pear"));
         resume.SetResult();
+        await pending;
+        Assert.Equal("pear", cut.Instance.Value);
+        Assert.Equal("pear", cut.Instance.Selected);
+    }
+
+    /// <summary>A binding callback that waits, the first time it is called with <paramref name="on"/>, until told to go on.</summary>
+    private static (Func<T, Task> Callback, Task Started, Action Resume) Slow<T>(T on)
+    {
+        var started = new TaskCompletionSource();
+        var resume = new TaskCompletionSource();
+        async Task Callback(T value)
+        {
+            if (!Equals(value, on) || started.Task.IsCompleted) return;
+            started.SetResult();
+            await resume.Task;
+        }
+        return (Callback, started.Task, () => resume.SetResult());
+    }
+
+    [Theory]
+    [InlineData(false)] // the page is still handling ValueChanged for the older choice
+    [InlineData(true)] // or SelectedChanged
+    public async Task A_slow_choice_cannot_replace_a_more_recent_one(bool selected)
+    {
+        var chosen = new List<string>();
+        var slow = Slow("apple");
+        var callback = EventCallback.Factory.Create<string>(this, slow.Callback);
+        var cut = RenderComponent<Combobox>(p =>
+        {
+            p.Add(x => x.Label, "Fruit").Add(x => x.OnSelect, v => chosen.Add(v));
+            if (selected) p.Add(x => x.SelectedChanged, callback);
+            else p.Add(x => x.ValueChanged, callback);
+        });
+        var pending = cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("apple"));
+        await slow.Started.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("pear"));
+        slow.Resume();
+        await pending;
+        Assert.Equal("pear", cut.Instance.Value);
+        Assert.Equal("pear", cut.Instance.Selected);
+        Assert.Equal(["pear"], chosen);
+    }
+
+    [Fact]
+    public async Task A_choice_made_while_the_page_handles_the_close_of_a_reset_is_kept()
+    {
+        var slow = Slow(false);
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Open, true)
+            .Add(x => x.OpenChanged, EventCallback.Factory.Create<bool>(this, slow.Callback)));
+        var pending = cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await slow.Started.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("pear"));
+        slow.Resume();
+        await pending;
+        Assert.Equal("pear", cut.Instance.Value);
+        Assert.Equal("pear", cut.Instance.Selected);
+    }
+
+    [Fact]
+    public async Task A_choice_made_while_the_page_handles_typing_is_kept()
+    {
+        var slow = Slow("");
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "Apple").Add(x => x.Selected, "a")
+            .Add(x => x.SelectedChanged, EventCallback.Factory.Create<string>(this, slow.Callback)));
+        var pending = cut.Find("input").InputAsync(new ChangeEventArgs { Value = "pe" });
+        await slow.Started.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("pear"));
+        slow.Resume();
         await pending;
         Assert.Equal("pear", cut.Instance.Value);
         Assert.Equal("pear", cut.Instance.Selected);

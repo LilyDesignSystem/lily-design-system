@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## Unreleased
+
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
+
 ## Unreleased — 2026-12-14
 
 - **Added:** `textAreaInput` takes `autoResize` (with `widget-init.js`): the field grows and shrinks with its text, never below `rows`. `dropdownMenu` takes `initialFocus: "first"`: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).

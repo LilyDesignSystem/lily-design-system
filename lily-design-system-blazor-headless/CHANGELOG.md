@@ -13,6 +13,10 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased
+
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
+
 ## Unreleased — 2026-12-14
 
 - **Fixed:** `ActionGroup`, `Combobox`, `ContextMenu`, `ContextualHelp`, `DropdownMenu`, `Popover`, `Popup` and `SplitButton` opened by the page while their script was still loading said they were open and showed nothing, until closed and opened again. The popup now shows as soon as the script is ready (tasks.md P99-T3).

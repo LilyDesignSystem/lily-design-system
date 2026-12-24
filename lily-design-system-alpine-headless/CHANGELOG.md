@@ -13,6 +13,10 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased
+
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
+
 ## Unreleased — 2026-12-14
 
 - **Added:** `x-lily-auto-resize` on a `text-area-input`: the field grows and shrinks with its text, never below `rows`. `data-initial-focus="first"` on a `dropdown-menu`'s popup: it opens on its first item though a later one is checked (tasks.md P85-T8, P87-T16).

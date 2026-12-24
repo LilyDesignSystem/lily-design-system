@@ -218,8 +218,9 @@
     }
 
     const initialSelected = untrack(() => selected);
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it.
+    const owner = $derived(formOwner(input, form));
     $effect(() => {
-        const owner = formOwner(input, form);
         if (!owner) return;
         reset = afterFormReset(
             owner,

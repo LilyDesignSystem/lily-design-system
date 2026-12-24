@@ -87,6 +87,7 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
                 }
 
         const active = doc.activeElement;
+        const wereInMore = Array.from(moreList.children);
         // Put everything back in order so each item can be measured where it sits on the row.
         for (const item of all) list.insertBefore(item, more);
         more.hidden = true;
@@ -103,7 +104,14 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
             more.hidden = true;
             setOpen(false);
         }
-        if (
+        if (active === button && more.hidden) {
+            // The focused More button is going: the first item it held takes focus, rather than the body (WCAG 2.4.3).
+            for (const item of wereInMore) {
+                const target = item.querySelector<HTMLElement>("a[href], button");
+                target?.focus();
+                if (target && doc.activeElement === target) break;
+            }
+        } else if (
             active instanceof HTMLElement &&
             active !== doc.body &&
             doc.contains(active) &&

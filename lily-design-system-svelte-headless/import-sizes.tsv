@@ -90,7 +90,7 @@ ColorInput	2455	1096
 ColorRadioGroup	1708	889
 ColorRadioInput	1257	642
 ColumnChart	1100	581
-Combobox	10806	3856
+Combobox	10831	3865
 Command	6715	2538
 Comment	717	441
 ComposedChart	1110	582
@@ -290,7 +290,7 @@ MockupWindow	933	529
 MonthInput	2406	1076
 MultiSelect	3394	1514
 MultiSelectWithExtras	4920	1952
-NavigationMenu	5359	2186
+NavigationMenu	5543	2260
 NestBackButton	1498	742
 NestButton	1419	709
 NestList	687	429

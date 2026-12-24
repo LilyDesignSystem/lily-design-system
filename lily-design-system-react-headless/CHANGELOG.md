@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
+
 ## Unreleased — 2026-12-14
 
 - **Added:** `Tooltip` takes `trigger`, the element itself, for one with no id, in a portal or a shadow root (tasks.md P85-T10). `Splitter` takes `unitSize`, pixels per unit, for a drag relative to where it was pressed, and its position follows a value set from outside. `ClipboardCopyButton` takes `copy` (the text at click time), `fallback` (an element whose text is selected when the copy fails) and `duration`; a second copy starts the time again (tasks.md P85-T9).

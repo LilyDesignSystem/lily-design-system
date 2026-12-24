@@ -134,6 +134,19 @@ test("overflow navigation: the opened list is in normal flow and pushes content 
     );
 });
 
+test("overflow navigation: widening hands focus from the More button to the first link it held", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 420, height: 800 });
+    await gotoSettled(page);
+    const first = (await rowState(page)).moved[0];
+    await page.getByRole("button", { name: "More" }).focus();
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect.poll(async () => (await rowState(page)).moreHidden).toBe(true);
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(nav.getByRole("link", { name: first })).toBeFocused();
+});
+
 test.describe("overflow navigation: no JavaScript", () => {
     test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
     test("at 320px the links wrap with no horizontal overflow", async ({ page }) => {

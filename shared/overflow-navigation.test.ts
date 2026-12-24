@@ -208,6 +208,30 @@ describe("setupOverflowNavigation", () => {
         expect(document.activeElement).toBe(button);
     });
 
+    test("widening that hides the focused More button gives focus to the first item it held (P98-T9)", () => {
+        const { root, button, more } = build();
+        width = 300; // i2, i3 and i4 are in More
+        setupOverflowNavigation(root);
+        root.querySelector("#i2")!.innerHTML = "<span>Not a link</span>"; // passed over: it cannot take focus
+        button.focus();
+        width = 1000;
+        for (const cb of callbacks) cb();
+        expect(more.hidden).toBe(true);
+        expect(document.activeElement).toBe(root.querySelector("#i3 a"));
+    });
+
+    test("widening leaves focus elsewhere on the page alone", () => {
+        const { root } = build();
+        document.body.insertAdjacentHTML("beforeend", "<button id='out'>Out</button>");
+        width = 300;
+        setupOverflowNavigation(root);
+        const out = document.getElementById("out")!;
+        out.focus();
+        width = 1000;
+        for (const cb of callbacks) cb();
+        expect(document.activeElement).toBe(out);
+    });
+
     test("resizes before the next frame re-measure once, and a frame after dispose does nothing", () => {
         const frames: FrameRequestCallback[] = [];
         vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));

@@ -91,6 +91,117 @@ if PATH="$fake:$PATH" FAKE_GH_VERDICT=green bin/ci --verify-receipt >/dev/null 2
     fail "--verify-receipt accepted dirty working tree"
 fi
 
+git checkout -q -- README.md
+
+# 3e. A complete green receipt passes; each way it can be incomplete is refused (tasks.md P98-T1). Remote CI is red, so only the
+# receipt can satisfy the gate, and the consumer smoke test has passed for this commit.
+mkdir -p .git/lily-ci
+echo "2026-01-01T00:00:00Z" > ".git/lily-ci/consumer-smoke-$sha"
+verify() { PATH="$fake:$PATH" FAKE_GH_VERDICT=red bin/ci --verify-receipt > "$scratch/log" 2>&1; }
+refused() {
+    if verify; then fail "--verify-receipt accepted $1"; fi
+    grep -q "$2" "$scratch/log" || { cat "$scratch/log" >&2; fail "--verify-receipt did not explain $1"; }
+}
+smoke='{"name":"consumer-smoke","result":"skipped (local)"}'
+receipt() { printf '{"sha":"%s","clean":true,"exit":%s,"units":%s,"steps":%s}\n' "$sha" "$1" "$2" "$3" > .ci/receipt.json; }
+receipt 0 '[{"name":"alpha","status":"0"}]' "[{\"name\":\"alpha\",\"result\":\"pass\"},$smoke]"
+verify || { cat "$scratch/log" >&2; fail "--verify-receipt refused a complete green receipt"; }
+receipt 1 '[{"name":"alpha","status":"0"}]' "[{\"name\":\"alpha\",\"result\":\"pass\"},$smoke]"
+refused "a run that exited 1" "the run exited 1"
+receipt 0 '[]' "[{\"name\":\"alpha\",\"result\":\"pass\"},$smoke]"
+refused "a receipt with no list of jobs" "which jobs"
+receipt 0 '[{"name":"alpha","status":"0"},{"name":"beta","status":"missing"}]' "[{\"name\":\"alpha\",\"result\":\"pass\"},$smoke]"
+refused "a job with no result" "beta (missing)"
+receipt 0 '[{"name":"alpha","status":"0"}]' '[{"name":"alpha","result":"pass"}]'
+refused "a receipt with no consumer-smoke result" "no consumer-smoke result"
+receipt 0 '[{"name":"alpha","status":"0"}]' "[{\"name\":\"alpha\",\"result\":\"FAIL (1)\"},$smoke]"
+refused "a failed step" "alpha (FAIL (1))"
+printf '{"sha":"%s","clean":tr' "$sha" > .ci/receipt.json
+refused "half a receipt" "cannot be read"
+rm -f .ci/receipt.json
+
+# 3f. What --full writes, with two small jobs in place of the real ones: alpha does what $FAKE_ALPHA says.
+full="$scratch/full"
+git clone -q "$repo" "$full"
+cd "$full"
+git config user.email test@example.com
+git config user.name test
+git config commit.gpgsign false
+cat > "$scratch/jobs.sh" <<'EOF'
+JOBS=(alpha consumer-smoke)
+build_units() { add_unit nunjucks "alpha"; add_unit consumer "consumer-smoke"; }
+job_alpha() {
+    step "alpha: first" true
+    case "${FAKE_ALPHA:-pass}" in
+        fail) step "alpha: second" false ;;
+        die) exit 3 ;;
+        kill) kill -9 $$ ;;
+        silent) : > "${LILY_CI_STEP_LOG:-/dev/null}"; STEPS=() ;;
+        commit) git commit -q --allow-empty -m "another commit" ;;
+    esac
+}
+
+EOF
+node - "$scratch/jobs.sh" <<'EOF'
+const fs = require("node:fs");
+const jobs = fs.readFileSync(process.argv[2], "utf8");
+const script = fs.readFileSync("bin/ci", "utf8");
+const at = script.indexOf('case "${1:-}" in\n    --list)');
+if (at < 0) throw new Error("bin/ci has no command line to put the test jobs before");
+fs.writeFileSync("bin/ci", script.slice(0, at) + jobs + script.slice(at));
+EOF
+cat > "$fake/pnpm" <<'EOF'
+#!/usr/bin/env bash
+[ "${1:-}" = install ] && exit "${FAKE_INSTALL_EXIT:-0}"
+echo 10.0.0
+EOF
+chmod +x "$fake/pnpm"
+mkdir -p lilydesignsystem.github.io shared
+echo x | tee lilydesignsystem.github.io/x > shared/x
+git add -A
+git commit -q -m "two small jobs"
+sha="$(git rev-parse HEAD)"
+mkdir -p .git/lily-ci
+run_full() { # expected exit status, then the environment and the arguments
+    local expected="$1" rc=0
+    shift
+    env PATH="$fake:$PATH" CI= LILY_CI_ALLOW_CONSUMER_SMOKE= "$@" > "$scratch/log" 2>&1 || rc=$?
+    [ "$rc" -eq "$expected" ] || { cat "$scratch/log" >&2; fail "$* exited $rc, expected $expected"; }
+}
+for mode in "" --serial; do
+    echo "2026-01-01T00:00:00Z" > ".git/lily-ci/consumer-smoke-$sha"
+    rm -rf .ci
+    run_full 0 bin/ci --full $mode
+    verify || { cat "$scratch/log" >&2; fail "a complete run${mode:+ ($mode)} was refused"; }
+    if [ -z "$mode" ]; then
+        run_full 0 bin/ci --full
+        grep -q 'pass (cached)' .ci/receipt.json || fail "the second run was not cached"
+        verify || { cat "$scratch/log" >&2; fail "a complete cached run was refused"; }
+    fi
+    run_full 1 env FAKE_ALPHA=fail LILY_CI_NO_CACHE=1 bin/ci --full $mode
+    refused "a failed step in a run${mode:+ ($mode)}" "alpha"
+done
+run_full 1 env FAKE_ALPHA=die LILY_CI_NO_CACHE=1 bin/ci --full
+refused "a job that exited part-way with no failed step" "alpha (3)"
+run_full 1 env FAKE_ALPHA=kill LILY_CI_NO_CACHE=1 bin/ci --full
+refused "a killed job" "alpha (137)"
+run_full 1 env FAKE_ALPHA=silent LILY_CI_NO_CACHE=1 bin/ci --full
+refused "a job that recorded no step" "alpha (missing)"
+run_full 1 env FAKE_INSTALL_EXIT=1 bin/ci --full
+refused "a failed install" "alpha (missing)"
+grep -q '"name": "install: the root"' .ci/receipt.json || fail "the receipt does not record the install"
+# A run that is stopped leaves no older receipt to trust. The serial run exits with the job.
+run_full 0 bin/ci --full
+[ -f .ci/receipt.json ] || fail "no receipt to replace"
+run_full 3 env FAKE_ALPHA=die bin/ci --full --serial
+[ ! -e .ci/receipt.json ] || fail "a run that stopped left the receipt of the run before"
+run_full 0 env FAKE_ALPHA=commit LILY_CI_NO_CACHE=1 bin/ci --full
+sha="$(git rev-parse HEAD)"
+echo "2026-01-01T00:00:00Z" > ".git/lily-ci/consumer-smoke-$sha"
+refused "a run during which HEAD moved" "stayed at one commit"
+cd "$repo"
+echo "edit" >> README.md
+
 # 4. bin/ci --changed: Markdown edit exits 0 and skips code runners; failing bin/test --changed fails fast.
 if ! bin/ci --changed >/dev/null 2>&1; then
     fail "bin/ci --changed failed on clean Markdown edit"

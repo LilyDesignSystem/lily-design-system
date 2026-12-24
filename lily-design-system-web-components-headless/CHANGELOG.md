@@ -13,6 +13,10 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased
+
+- **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
+
 ## Unreleased — 2026-12-14
 
 - **Fixed (privacy):** `body-map` copied the text of its `disabled` attribute to the `<fieldset>` inside. It now sets only whether the fieldset is disabled, so no value written there by mistake is repeated (`phi-attributes.tsv`).

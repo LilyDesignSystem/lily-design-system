@@ -142,6 +142,19 @@ test("overflow navigation: narrowing hands focus from a link that moves into Mor
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
 });
 
+test("overflow navigation: widening hands focus from the More button to the first link it held", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 420, height: 800 });
+    await gotoSettled(page);
+    const first = (await rowState(page)).moved[0];
+    await page.getByRole("button", { name: "More" }).focus();
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect.poll(async () => (await rowState(page)).moreHidden).toBe(true);
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(nav.getByRole("link", { name: first })).toBeFocused();
+});
+
 test("overflow navigation: labels that grow in a list of the same width move into More", async ({
     page,
 }) => {

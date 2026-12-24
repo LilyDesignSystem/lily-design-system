@@ -5327,12 +5327,15 @@ From `docs/audits/codex/index.md` (audited at `2ec7b79907`, Node 26.15.0 on macO
 triaging here, kept in history as `git show 91880e7f9f:docs/audits/codex/index.md`). Priorities are ordered by
 impact on release integrity, form data safety, data correctness, keyboard access/i18n, and performance.
 
-- [ ] **P98-T1 (P0) Harden `bin/ci` receipt generation and verification beyond empty-`steps` checks.**
+- [x] **P98-T1 (P0) Harden `bin/ci` receipt generation and verification beyond empty-`steps` checks.**
       Advice: `check_receipt` now rejects empty `steps: []`, but `--full` should also invalidate any prior
       `.ci/receipt.json` at startup, record both initial install results and overall exit status, compare
       completed units against the expected unit set for that run, require matching clean `HEAD` at start and
       finish, and replace the receipt atomically (`tmp` + `mv`). Verify: `bin/ci.test` covers failed install,
       missing worker result, missing `consumer-smoke` result, failed step, and complete cached/uncached runs.
+      Done 2026-12-24: the receipt lists every job the run was meant to finish with its exit status, the two installs and the run's
+      own exit status; it is deleted when a run starts and appears whole or not at all. Found on the way: a receipt cut short
+      passed the gate, because the check that could not read it printed no problem. It is refused now, as is one in the old format.
 - [x] **P98-T2 (P0) Align `date-time-picker` form submission validity across Svelte and all eight ports.**
       Advice: excluded/disabled, rejected, and unresolved drafts must never submit a stale committed value in
       hidden form inputs (`new FormData(form)` or submit event). Wire native custom validity with the
@@ -5383,16 +5386,20 @@ impact on release integrity, form data safety, data correctness, keyboard access
       lags, long closures, and sparse working weeks). Verify: the 2026-01-05..2026-02-05 closure repro marks
       task A movable (positive slack, non-critical).
       Rechecked 2026-12-22: the closure repro now gives task A 21 days of slack. Done 2026-12-24 with the `lag` check (P99-T10).
-- [ ] **P98-T9 (P1) Preserve keyboard focus in `shared/overflow-navigation.ts` in both resize directions.**
+- [x] **P98-T9 (P1) Preserve keyboard focus in `shared/overflow-navigation.ts` in both resize directions.**
       Advice: when shrinking hides a focused link inside the closed `More` disclosure, move focus to `More` (or
       open the disclosure and retain focus); when widening hides a focused `More`, focus the first restored
       link. Leave focus outside the nav alone. Verify: Chromium, Firefox, and WebKit Playwright tests cover
       both directions alongside the existing open-list test.
       Rechecked 2026-12-22: narrowing is done. Left: widening, which drops focus to `<body>` in Chromium, Firefox and WebKit.
-- [ ] **P98-T10 (P1) Skip disabled, hidden, and inert controls in `shared/data-grid-cells.ts` `enterCell`.**
+      Done 2026-12-24: the first link that More held takes focus. Tested in the three browsers in the SvelteKit app; the same test is
+      in the Blazor app's spec.
+- [x] **P98-T10 (P1) Skip disabled, hidden, and inert controls in `shared/data-grid-cells.ts` `enterCell`.**
       Advice: query only focusable enabled/visible/non-inert controls and verify `document.activeElement` moved
       before returning `true` and marking the cell entered. Verify: cross-browser tests cover first control
       disabled, all controls unavailable, hidden inputs, and Escape after entry.
+      Done 2026-12-24: the grid tries each control and asks the browser which one took focus, so it needs no list of reasons. Tested
+      in the three browsers with `hidden`, `inert`, `display: none` and `visibility: hidden`. Blazor's grid has no such controls.
 - [x] **P98-T11 (P1) Normalize stale `activeIndex` in `shared/listbox-machine.ts` when options shrink.**
       (done 2026-12-20 in `shared/listbox-machine.ts` and synced to all six adapter libraries: normalized
       `activeIndex` against `labels.length` so `Enter`/`Space` cannot activate a missing option, stale cursors
@@ -5517,3 +5524,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Advice: `npx sv migrate const` for the second, but declaration tags need a newer Svelte than the `^5.29.0` the packages
       promise, so settle that range first. `{@attach}` works from 5.29; `fromAction` needs 5.32. An attachment reruns when what it
       reads changes, unlike an action, so test each one for focus and reset. Verify: `check` passes with no `--compiler-warnings`.
+- [ ] **P99-T15 (P1) Svelte: a form reset is lost when the component renders before it is applied.**
+      The browser resets the fields at once, and the component puts its own state back a moment later. In `Combobox` a render in
+      between, such as the page's own `onreset` changing a prop, re-ran the effect that holds the listener, which threw the
+      waiting reset away: the form went on submitting the old choice. Fixed in `Combobox` 2026-12-24 by deriving the form, so
+      the effect runs again only when the form changes. Left: check the others that listen inside an `$effect` (`RangeFieldset`,
+      `NumericRatingScalePicker`, `QuantityInputDiv`, `DateField`, `SwitchButton`, `BodyMap`, `CurrencyInput`, `FileUpload`,
+      `Autosuggest`, `MentionsInput`, `PasswordInputOrTextInputDiv`, `Command`). Verify: for each, reset, then `rerender` with a changed prop
+      before the timer; the initial value comes back.

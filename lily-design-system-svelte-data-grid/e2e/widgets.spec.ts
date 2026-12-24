@@ -77,3 +77,38 @@ test("a click on a widget moves the roving position to its cell", async ({ page 
     await expect(cell).toHaveAttribute("tabindex", "0");
     await expect(cell.locator(".w-input")).toHaveAttribute("tabindex", "0");
 });
+
+test("P98-T10 Enter passes over a widget that cannot take focus; Escape still returns to the cell", async ({
+    page,
+}) => {
+    const cell = emailCell(page, 0);
+    for (const block of ["hidden", "inert", "display", "visibility"]) {
+        await cell.locator(".w-link").evaluate((link, how) => {
+            link.removeAttribute("hidden");
+            link.removeAttribute("inert");
+            link.removeAttribute("style");
+            if (how === "display") link.style.display = "none";
+            else if (how === "visibility") link.style.visibility = "hidden";
+            else link.toggleAttribute(how, true);
+        }, block);
+        await cell.focus();
+        await page.keyboard.press("Enter");
+        await expect(cell.locator(".w-input"), block).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(cell, block).toBeFocused();
+    }
+});
+
+test("P98-T10 a cell whose widgets are all unavailable is not entered, and Enter activates its row", async ({
+    page,
+}) => {
+    const cell = emailCell(page, 0);
+    await cell.locator(".w-link").evaluate((link) => link.toggleAttribute("inert", true));
+    await cell.locator(".w-input").evaluate((input) => input.toggleAttribute("disabled", true));
+    await cell.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#activated")).toHaveText("Bob");
+    await expect(cell).toBeFocused();
+    await expect(cell).not.toHaveAttribute("data-grid-entered");
+    await expect(cell.locator(".w-input")).toHaveAttribute("tabindex", "-1");
+});

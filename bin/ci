@@ -611,14 +611,11 @@ accessibility_examples() {
 }
 
 job_accessibility_examples() {
-    local app
-    if [ -n "${1:-}" ]; then
-        step "accessibility-examples: $1" accessibility_examples "$1"
-        return
-    fi
-    for app in "${ACCESSIBILITY_APPS[@]}"; do
-        step "accessibility-examples: $app" accessibility_examples "$app"
+    local app failed=0
+    for app in "${@:-${ACCESSIBILITY_APPS[@]}}"; do
+        step "accessibility-examples: $app" accessibility_examples "$app" || failed=1
     done
+    return "$failed"
 }
 
 job_security_audit() { step "security-audit" bin/security-audit; }
@@ -900,34 +897,65 @@ job_coverage_floor() { step "coverage-floor" bin/coverage-report --floor-only; }
 # --- the command line ---
 
 # The receipt of a --full run (tasks.md P24-T5): the commit, whether the tree was clean, each step's result and seconds, the
-# tool versions and the date. It is self-asserted: it proves discipline, not integrity.
+# tool versions and the date. It is self-asserted: it proves discipline, not integrity. It also lists every unit the run was
+# meant to finish with its exit status ("missing" when it left none), and the run's own exit status, so a job that died
+# part-way cannot leave a green receipt (tasks.md P98-T1). `clean` holds only when the tree was clean and at this commit both
+# at the start and at the end. The file appears whole or not at all.
+RUN_UNITS=()
+RUN_UNIT_RESULTS=()
+START_SHA=""
+START_DIRTY=""
+
+begin_receipt() {
+    # An older receipt must not outlive the start of a new run, which may fail or be stopped.
+    rm -f .ci/receipt.json .ci/receipt.json.tmp
+    START_SHA="$(git rev-parse HEAD)"
+    START_DIRTY="$(git status --porcelain | head -1)"
+}
+
+# The result of one unit for the receipt: its exit status, and "missing" when it left none or recorded no step.
+record_unit() {
+    local status="$2"
+    [ "$status" = 0 ] && [ "${3:-0}" -eq 0 ] && status=missing
+    RUN_UNITS+=("$1")
+    RUN_UNIT_RESULTS+=("$status")
+}
+
 write_receipt() {
-    local sha clean i steps
+    local exit_status="$1" sha clean i steps units=""
     sha="$(git rev-parse HEAD)"
-    if [ -z "$(git status --porcelain)" ]; then clean=true; else clean=false; fi
+    if [ -z "$START_DIRTY" ] && [ "$sha" = "$START_SHA" ] && [ -z "$(git status --porcelain)" ]; then clean=true; else clean=false; fi
+    for i in "${!RUN_UNITS[@]}"; do units+="${RUN_UNITS[$i]}"$'\t'"${RUN_UNIT_RESULTS[$i]}"$'\n'; done
     steps=""
     for i in "${!STEPS[@]}"; do
         steps+="${STEPS[$i]}"$'\t'"${RESULTS[$i]}"$'\t'"${SECONDS_TAKEN[$i]}"$'\n'
     done
     mkdir -p .ci
-    STEPS_TSV="$steps" SHA="$sha" CLEAN="$clean" node --input-type=module -e '
+    STEPS_TSV="$steps" UNITS_TSV="$units" EXIT_STATUS="$exit_status" SHA="$sha" CLEAN="$clean" node --input-type=module -e '
         import { execSync } from "node:child_process";
-        import { writeFileSync } from "node:fs";
+        import { renameSync, writeFileSync } from "node:fs";
         const version = (cmd) => { try { return execSync(cmd, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n")[0]; } catch { return null; } };
         const steps = process.env.STEPS_TSV.split("\n").filter(Boolean).map((line) => {
             const [name, result, seconds] = line.split("\t");
             return { name, result, seconds: Number(seconds) };
         });
+        const units = process.env.UNITS_TSV.split("\n").filter(Boolean).map((line) => {
+            const [name, status] = line.split("\t");
+            return { name, status };
+        });
         const receipt = {
             sha: process.env.SHA,
             clean: process.env.CLEAN === "true",
+            exit: Number(process.env.EXIT_STATUS),
             date: new Date().toISOString(),
             tools: { node: process.version, pnpm: version("pnpm --version"), dotnet: version("dotnet --version"), git: version("git --version") },
+            units,
             steps,
         };
-        writeFileSync(".ci/receipt.json", JSON.stringify(receipt, null, 2) + "\n");
-    '
-    echo "bin/ci: wrote .ci/receipt.json for $sha ($([ "$clean" = true ] && echo clean || echo "dirty tree"))"
+        writeFileSync(".ci/receipt.json.tmp", JSON.stringify(receipt, null, 2) + "\n");
+        renameSync(".ci/receipt.json.tmp", ".ci/receipt.json");
+    ' || return 1
+    echo "bin/ci: wrote .ci/receipt.json for $sha ($([ "$clean" = true ] && echo clean || echo "not a clean tree at one commit throughout"))"
 }
 
 # The publish gate: exit 0 only for a receipt of HEAD, written from a clean tree that is still clean, with every step passing,
@@ -960,24 +988,30 @@ check_receipt() {
             const steps = Array.isArray(r.steps) ? r.steps : [];
             console.log(steps.filter((s) => s.result.startsWith("skipped")).map((s) => s.name).join(", "));
         }
-    ')"
+    ' 2>/dev/null)"
     [ -n "$skipped" ] && smoke="$(consumer_smoke_evidence "$sha")"
     problem="$(SMOKE="$smoke" SHA="$sha" DIRTY="$dirty" node --input-type=module -e '
         import { existsSync, readFileSync } from "node:fs";
         const file = ".ci/receipt.json";
         if (!existsSync(file)) { console.log("there is no .ci/receipt.json and remote GitHub CI has not passed for HEAD; run bin/ci --full or wait for GitHub CI"); process.exit(0); }
         const r = JSON.parse(readFileSync(file, "utf8"));
+        const units = Array.isArray(r.units) ? r.units : [];
+        const unfinished = units.filter((u) => u.status !== "0");
         if (r.sha !== process.env.SHA) console.log(`the receipt is for ${r.sha}, not HEAD ${process.env.SHA}; run bin/ci --full or wait for GitHub CI`);
-        else if (!r.clean) console.log("the receipt was written from a dirty tree; commit or stash, then run bin/ci --full");
+        else if (!r.clean) console.log("the receipt was not written from a clean tree that stayed at one commit; commit or stash, then run bin/ci --full");
         else if (!Array.isArray(r.steps) || r.steps.length === 0) console.log("the receipt records no completed steps; run bin/ci --full");
+        else if (units.length === 0) console.log("the receipt does not say which jobs the run was meant to finish; run bin/ci --full");
+        else if (unfinished.length) console.log("not every job finished and passed: " + unfinished.map((u) => `${u.name} (${u.status})`).join(", "));
+        else if (!r.steps.some((s) => s.name === "consumer-smoke")) console.log("the receipt has no consumer-smoke result; run bin/ci --full");
         else {
             const bad = r.steps.filter((s) => !s.result.startsWith("pass") && !(s.name === "consumer-smoke" && s.result.startsWith("skipped")));
             if (bad.length) console.log("not every step passed: " + bad.map((s) => `${s.name} (${s.result})`).join(", "));
             else if (r.steps.some((s) => s.name === "consumer-smoke" && s.result.startsWith("skipped")) && !process.env.SMOKE)
                 console.log("consumer-smoke was skipped and has not passed for this commit; run LILY_CI_ALLOW_CONSUMER_SMOKE=1 bin/ci --job consumer-smoke in a fresh worktree, or wait for CI on GitHub");
             else if (process.env.DIRTY) console.log("the tree is dirty now; commit or stash first");
+            else if (r.exit !== 0) console.log(`the run exited ${r.exit}; run bin/ci --full`);
         }
-    ')"
+    ' 2>/dev/null)" || problem="the receipt .ci/receipt.json cannot be read; run bin/ci --full"
     if [ -z "$problem" ]; then
         echo "bin/ci: the receipt for $(git rev-parse --short HEAD) is clean and green${skipped:+; skipped here: $skipped (passed: $smoke)}"
         return 0
@@ -1106,10 +1140,11 @@ full_parallel() {
     mkdir -p .ci/logs .ci/units
     rm -f .ci/units/* .ci/logs/*
     # The two installs every job needs, once, before the lanes start.
-    group "installs"
-    pnpm install --frozen-lockfile || return 1
-    (cd lilydesignsystem.github.io && pnpm install --frozen-lockfile) || return 1
-    endgroup
+    if ! step "install: the root" pnpm install --frozen-lockfile ||
+        ! step "install: the docs site" in_dir lilydesignsystem.github.io pnpm install --frozen-lockfile; then
+        for i in "${!UNIT_ARGS[@]}"; do record_unit "${UNIT_ARGS[$i]}" "missing" 0; done
+        return 1
+    fi
     export LILY_CI_PREINSTALLED=1
     # Every test tool defaults to about half the cores (or all of them), so lanes side by side oversubscribe the machine and
     # tests time out (a load average of 345 on 16 cores, 2026-11-23). Give each lane its share: Playwright, WebDriverIO and
@@ -1136,10 +1171,12 @@ full_parallel() {
     # Collect the steps in unit order, so the table and the receipt read like a serial run's.
     for i in "${!UNIT_LANES[@]}"; do
         id="$(unit_id "${UNIT_LANES[$i]}" "${UNIT_ARGS[$i]}")"
+        record_unit "${UNIT_ARGS[$i]}" "$(cat ".ci/units/$id.status" 2>/dev/null || echo missing)" \
+            "$(grep -c . ".ci/units/$id.tsv" 2>/dev/null || true)"
         if [ -f ".ci/units/$id.tsv" ]; then
             while IFS=$'\t' read -r name result secs; do record "$name" "$result" "$secs"; done < ".ci/units/$id.tsv"
         fi
-        if [ "$(cat ".ci/units/$id.status" 2>/dev/null || echo 1)" != "0" ]; then
+        if [ "${RUN_UNIT_RESULTS[$i]}" != 0 ]; then
             failed=1
             log=".ci/logs/${UNIT_LANES[$i]}-${UNIT_ARGS[$i]%% *}-$id.log"
             echo "---- FAILED: ${UNIT_ARGS[$i]} (${UNIT_LANES[$i]}); the end of $log" >&2
@@ -1235,13 +1272,20 @@ case "${1:-}" in
                 *) usage ;;
             esac
         done
+        begin_receipt
         if [ -n "$serial" ]; then
-            for name in "${JOBS[@]}"; do run_job "$name" || failed=1; done
+            for name in "${JOBS[@]}"; do
+                before="${#STEPS[@]}"
+                run_job "$name"
+                status=$?
+                record_unit "$name" "$status" $((${#STEPS[@]} - before))
+                [ "${RUN_UNIT_RESULTS[${#RUN_UNIT_RESULTS[@]} - 1]}" = 0 ] || failed=1
+            done
         else
             full_parallel || failed=1
         fi
         table
-        write_receipt
+        write_receipt "$failed" || failed=1
         exit "$failed"
         ;;
     --clean)

@@ -42,6 +42,18 @@ describe("data grid cell widgets", () => {
         expect(enterCell(second)).toBe(false);
         expect(second.getAttribute("data-grid-entered")).toBeNull();
     });
+    test("a widget that cannot take focus is passed over; a cell with no other is not entered (P98-T10)", () => {
+        const { first, second } = grid();
+        first.innerHTML =
+            '<button disabled>Archive</button><input type="hidden"><a href="#b">Open</a>';
+        expect(enterCell(first)).toBe(true);
+        expect(document.activeElement).toBe(first.querySelector("a"));
+        second.innerHTML = '<button disabled>Archive</button><input type="hidden">';
+        expect(enterCell(second)).toBe(false);
+        expect(second.getAttribute("data-grid-entered")).toBeNull();
+        expect(tabs(second)).toEqual(["-1", "-1"]);
+        expect(document.activeElement).toBe(first.querySelector("a"));
+    });
     test("leaving restores -1, and does nothing to a cell that was not entered", () => {
         const { first } = grid();
         leaveCell(first);
