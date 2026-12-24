@@ -8,4 +8,4 @@ allowBuilds:
 # The @angular/build here pins vite exactly, below the 8.3.7 security fix (GHSA-p4f5-76q4-ffq7); 22.3.2 ships 8.3.8;
 # drop this override once @angular/build ships a patched vite.
 overrides:
-  vite: "8.3.8"
+  vite: "^8.4.5"

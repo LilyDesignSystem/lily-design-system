@@ -1,6 +1,9 @@
 allowBuilds:
   esbuild: true
 overrides:
+  # Eleventy 3.1.8 and later use upstream nunjucks 3.2.4, which escapes the output of caller() in a {% call %} block, so every
+  # demo rendered as text. This gives Eleventy the patched release the app itself uses (tasks.md P74-T2).
+  "@11ty/eleventy>nunjucks": "npm:@11ty/nunjucks@^3.3.0"
   # Dependabot domutils alerts (2026-12-24): older css-select, htmlparser2 and cheerio pin domutils 2 or 3, which have no fix; 4.1 has.
   "domutils@<4.1.0": "^4.1.2"
   "minimatch@<11.0.1": "^11.0.1"

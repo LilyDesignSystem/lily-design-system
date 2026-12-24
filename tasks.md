@@ -3557,7 +3557,10 @@ that a version bump should not.
       bump, format the sources, re-run every generator and `bin/sync`, `bin/sync-special-files` and
       `bin/sync-shared-modules`, and never pass a generated file to Prettier by path. Verify: `pnpm format:check` and every
       generator's `--check` pass.
-- [ ] **P74-T2 Eleventy 3.1.8 escapes every page.** With 3.1.8 the Nunjucks example app's component pages render their demo
+- [x] **P74-T2 Eleventy 3.1.8 escapes every page.** (done 2026-12-24)
+      Eleventy 3.1.8 and 3.2.0 use upstream `nunjucks` 3.2.4, which escapes `caller()`; an override gives Eleventy the patched
+      `@11ty/nunjucks` 3.3.0 that the app itself uses. On 3.2.0 the built site is identical to the one from 3.1.7, file for file.
+      Original: with 3.1.8 the Nunjucks example app's component pages render their demo
       markup as text (`&lt;h2&gt;Default` in `_site`), so the axe sweep passes on pages with no widgets in them and most
       e2e specs time out. Pinned at exactly `3.1.7` in `lily-design-system-nunjucks-eleventy-examples`; do not merge a
       Dependabot bump to 3.1.8. Find whether the change is Eleventy's (a release note or an issue) or this app's
@@ -5418,7 +5421,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
       `bin/generate-bootstrap-migration --check` and `AGENTS/examples.md` 674 count are already current.)
       Verify: `bin/test --smoke` and `bin/check-crypto-inventory`.
 - [x] **P98-T18 (deps) Review and land the open Dependabot PRs.** (done 2026-12-24, 30 PRs, #572 to #627)
-      All landed as one update of the 213 lockfiles, except Eleventy 3.1.8 in #573 (held back, P74-T2). What changed and what to know
+      All landed as one update of the 213 lockfiles, and Eleventy straight after, as 3.2.0 (P74-T2). What changed and what to know
       next time: [spec/dependabot](spec/dependabot/index.md). Original:
       Advice: as of 2026-12-20 there are 0 open Dependabot security alerts, 9 green grouped PRs (#575, #576,
       #579, #583, #587, #590, #591, #592, #593 — 9 total), and 13 PRs with a failing check (notably `@playwright/test`

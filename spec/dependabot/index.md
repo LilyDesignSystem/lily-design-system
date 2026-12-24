@@ -26,8 +26,7 @@ Enable GitHub Dependabot .github/dependabot.yml for scheduled update PRs.
 
 `.github/dependabot.yml` carries `ignore` entries only where an update is known to break something, each with the reason in a comment:
 `typescript` major versions (Angular and Vue tooling) in the example and catalog entries, (and, until 2026-10-18, `@axe-core/playwright` 4.14 in the Angular, Next and
-SvelteKit examples: it found a real WCAG 2.5.3 defect in the headless `Editable`, fixed under `tasks.md` P11-T14, so the ignore is gone). Since 2026-11-17, `@11ty/eleventy` 3.1.8 in the Eleventy examples: it swaps the patched `@11ty/nunjucks` for upstream
-`nunjucks` 3.2.4, which escapes `caller()` output, so every macro-built demo rendered as text; the app is pinned to 3.1.7.
+SvelteKit examples: it found a real WCAG 2.5.3 defect in the headless `Editable`, fixed under `tasks.md` P11-T14, so the ignore is gone). `@11ty/eleventy` 3.1.8 had one from 2026-11-17 to 2026-12-24; an override replaced it (below).
 
 To close a round of grouped PRs without merging them one by one: apply every bump to the manifests in one pass (the same dependency across
 all packages together, so a partial bump cannot fail restore, as the separate NuGet PRs did with NU1605), regenerate each lockfile, build and
@@ -56,7 +55,12 @@ All 213 lockfiles updated in one batch: every package to its newest minor or pat
 - **fast-check 5** has no default export: `import * as fc from "fast-check"`.
 - **Svelte 5.62** warns that `use:` and `{@const}` are deprecated. Both still work, so `check` in Svelte headless ignores those two
   codes until tasks.md P99-T14; every other warning still fails it.
-- Held back still: Eleventy 3.1.8 (P74-T2) and Prettier 3.10 (P74-T1).
+- **Eleventy 3.2** (P74-T2) needs the override `"@11ty/eleventy>nunjucks": "npm:@11ty/nunjucks@^3.3.0"`: its own Nunjucks escapes
+  every macro call. Dependabot never applied the old `ignore` rule with `versions: ["3.1.8"]` (its job log shows no conditions), so
+  do not rely on one; `update-types` rules do reach it.
+- **An exact override hides an update.** The 24 Angular packages pinned `vite: "8.3.8"`, so a new `vite` in `package.json` changed
+  nothing and Dependabot proposed it again. They now say `^8.4.5`.
+- Held back still: Prettier 3.10 (P74-T1).
 
 ## Vulnerability audit (2026-11-19, tasks.md P38-T10)
 

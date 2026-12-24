@@ -20,7 +20,7 @@ overrides:
   # others, 2026-12-02); it arrives through @mapbox/node-pre-gyp under nitro's file tracing.
   "tar@<8": "^8.0.2"
   "minimatch@<11.0.1": "^11.0.1"
-  vite: "8.3.8"
+  vite: "^8.4.5"
   esbuild: "0.28.2"
   # js-yaml 3 (via front-matter) needs argparse only for its own CLI, which
   # nothing here runs; dropping it drops sprintf-js, which has no patched
