@@ -90,7 +90,7 @@ ColorInput	2455	1096
 ColorRadioGroup	1708	889
 ColorRadioInput	1257	642
 ColumnChart	1100	581
-Combobox	10797	3804
+Combobox	10806	3856
 Command	6715	2538
 Comment	717	441
 ComposedChart	1110	582
@@ -428,7 +428,7 @@ TableTD	758	452
 TableTH	816	474
 Tag	1333	631
 TagGroup	675	426
-TagInputDiv	5041	2088
+TagInputDiv	5164	2163
 TaskBar	4650	1978
 TaskBarButton	1360	693
 TaskList	672	425

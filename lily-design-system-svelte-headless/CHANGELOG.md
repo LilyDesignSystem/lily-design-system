@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing `TagInputDiv` alone costs 75 bytes more gzipped (2,088 to 2,163) and `Combobox` 52 (3,804 to 3,856). The code added lets a key pressed straight after a form reset start from the restored state (`after-form-reset.ts`).
 - **Changed:** importing one of four components alone costs more gzipped: `ChatComposer` 101 bytes (1,678 to 1,779), `TextInputWithSearch` 53, `TagInputDiv` 46 and `AccordionCheckbox` 20. The code added keeps a draft typed before hydration or changed during a callback, and leaves cancelled and composing key presses alone.
 - **Changed:** importing `RepeatableFieldset` alone costs 177 bytes more gzipped (2,109 to 2,286). The code added moves focus to the first usable field after a row is added or removed (`repeatable-focus.ts`).
 - **Fixed:** `DateField`, `PinInputDiv`, `QuantityInputDiv` and `RangeFieldset` follow a form reset even when the page's own `reset` listener stops the event. The browser reset the inputs, and the bound value kept the old one.
