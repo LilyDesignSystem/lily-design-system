@@ -20,7 +20,7 @@
 *@
 
 <div class="@($"text-input-with-search {CssClass}".Trim())" role="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
-    <input type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+    <input type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="EditAsync" @bind:event="oninput" />
     <button type="button" aria-label="@SearchLabel" disabled="@Disabled" @ref="_button" @onclick="SearchAsync">@SearchLabel</button>
 </div>
 
@@ -42,28 +42,63 @@
     private ElementModule? _module;
     private DotNetObjectReference<TextInputWithSearch>? _self;
 
+    private bool _disposed;
+    private long _revision;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender) return;
-        _self = DotNetObjectReference.Create(this);
-        _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self, _button);
+        if (!firstRender || _disposed) return;
+        // Keep the callback reference alive until the async import has
+        // finished handing it to JS, even if this field leaves the page.
+        var self = DotNetObjectReference.Create(this);
+        try
+        {
+            var module = await ElementModule.AttachAsync(JS, ModulePath, _field, self, _button, Value ?? "");
+            if (_disposed) await module.DisposeAsync();
+            else
+            {
+                _self = self;
+                _module = module;
+            }
+        }
+        catch (JSDisconnectedException) { }
+        finally
+        {
+            if (_self is null) self.Dispose();
+        }
     }
 
-    private bool CanSearch(string value) => !Disabled && (!Required || !string.IsNullOrEmpty(value));
+    private bool CanSearch(string value) => !_disposed && !Disabled && (!Required || !string.IsNullOrEmpty(value));
 
-    private Task SearchAsync() => CanSearch(Value) ? OnSearch.InvokeAsync(Value) : Task.CompletedTask;
+    private Task EditAsync(string? value)
+    {
+        _revision++;
+        return SetValueAsync(value);
+    }
+
+    private Task SearchAsync()
+    {
+        if (!CanSearch(Value)) return Task.CompletedTask;
+        _revision++;
+        return OnSearch.InvokeAsync(Value);
+    }
 
     /// <summary>Called from JS: Enter in the field, with its text.</summary>
     [JSInvokable]
     public async Task OnEnter(string value)
     {
         if (!CanSearch(value)) return;
+        // A binding callback may yield while a newer edit, reset or search arrives.
+        var revision = ++_revision;
         await SetValueAsync(value);
+        if (revision != _revision || Value != value || !CanSearch(value)) return;
         await OnSearch.InvokeAsync(value);
     }
 
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
+        _disposed = true;
         if (_module is not null) await _module.DisposeAsync();
         _self?.Dispose();
     }

@@ -278,7 +278,7 @@ test("Details: a named group member opened for print leaves the group while prin
     handles.forEach((h) => h.dispose());
 });
 
-const search = await import(`${modules}TextInputWithSearch.razor.js`);
+const search = await importComponent("TextInputWithSearch");
 const upload = await import(`${modules}FileUpload.razor.js`);
 
 test("TextInputWithSearch: Enter searches with the field's text and never submits", () => {

@@ -61,6 +61,36 @@ public class TextInputWithSearchTests : TestContext
         Assert.Equal("kept", cut.Instance.Value);
     }
 
+    [Theory]
+    [InlineData("edit")]
+    [InlineData("disable")]
+    [InlineData("dispose")]
+    [InlineData("retry")]
+    public async Task An_awaited_value_change_cannot_resume_an_obsolete_search(string action)
+    {
+        var started = new TaskCompletionSource();
+        var done = new TaskCompletionSource();
+        var seen = new List<string>();
+        async Task Change(string value)
+        {
+            if (value != "Old") return;
+            started.TrySetResult();
+            await done.Task;
+        }
+        var cut = Make(p => p.Add(x => x.OnSearch, (string query) => seen.Add(query))
+            .Add(x => x.ValueChanged, Microsoft.AspNetCore.Components.EventCallback.Factory.Create<string>(this, Change)));
+        var pending = cut.InvokeAsync(() => cut.Instance.OnEnter("Old"));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        if (action == "edit") cut.Find("input").Input("New");
+        if (action == "disable") cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        if (action == "dispose") await cut.InvokeAsync(() => cut.Instance.DisposeAsync().AsTask());
+        if (action == "retry") cut.Find("button").Click();
+        done.SetResult();
+        await pending;
+        if (action == "retry") Assert.Equal(["Old"], seen);
+        else Assert.Empty(seen);
+    }
+
     [Fact]
     public void Disabled_reaches_both_controls()
     {

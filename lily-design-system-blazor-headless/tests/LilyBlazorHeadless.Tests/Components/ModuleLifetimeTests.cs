@@ -126,6 +126,28 @@ public class ModuleLifetimeTests : TestContext
         cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
     }
 
+    [Theory]
+    [InlineData("import")]
+    [InlineData("attach")]
+    public async Task A_search_field_removed_while_its_script_loads_is_detached(string hold)
+    {
+        var runtime = Use(hold: hold);
+        var cut = RenderComponent<TextInputWithSearch>(p =>
+            p.Add(x => x.InputLabel, "Terms").Add(x => x.SearchLabel, "Search"));
+        await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
+        runtime.Resume.SetResult();
+        cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
+    }
+
+    [Fact]
+    public void A_circuit_that_drops_while_loading_search_is_not_an_error()
+    {
+        var runtime = Use(drop: "import");
+        RenderComponent<TextInputWithSearch>(p =>
+            p.Add(x => x.InputLabel, "Terms").Add(x => x.SearchLabel, "Search"));
+        Assert.Equal(["import"], runtime.Calls);
+    }
+
     [Fact]
     public void A_tag_field_given_Parse_while_its_script_loads_tells_the_script_once_it_has()
     {
