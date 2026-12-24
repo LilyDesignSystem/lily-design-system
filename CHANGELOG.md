@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Blazor):** under Blazor Server, a circuit that dropped while a component loaded or called its script (a closed tab, a lost connection) logged an unhandled `JSDisconnectedException`. All 34 components with such a call now ignore that one error, through one internal helper (`ScriptCalls`); an error in a script still reaches the app. An unguarded script call (BL0016) and a malformed XML comment (CS1570) now fail the build of every Blazor package (tasks.md P99-T12).
 - **Fixed:** `quantityProblem` (`shared/form-parts.ts`, Swift, Kotlin and .NET MAUI) accepted a number too large to hold when it had no limit; it is now `not-a-number` (tasks.md P98-T16).
 - **Changed:** the Forgejo mirror is now [CodeFloe](https://codefloe.com/LilyDesignSystem) instead of Codeberg, in the docs, the site's help pages (every language), `bin/check-pqc-hops` and the deleted-mirror check in `bin/test`. Older entries below still name Codeberg, as it was then.
 - **Fixed:** in the data grid, calendar, Gantt chart and kanban board of every TypeScript catalog, a copy inside a modal dialog, on a page with no async Clipboard API (plain HTTP, for example), put nothing on the clipboard and was announced as done. It now copies, and never moves keyboard focus (`shared/export-data.ts`, tasks.md P99-T2).

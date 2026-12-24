@@ -179,11 +179,7 @@ public partial class MenuPicker : ComponentBase
             // Enter and Space already produce a click; the arrows open and move into the panel.
             _suppressNextClick = true;
             if (!Open) await SetOpenAsync(true, focusPanel: true);
-            else
-            {
-                _focusPanelPending = true;
-                StateHasChanged();
-            }
+            else _focusPanelPending = true; // the render after this event moves the focus
         }
     }
 

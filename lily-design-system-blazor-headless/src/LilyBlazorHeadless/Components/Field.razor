@@ -115,26 +115,18 @@ else
         if (Grouped) return; // the fieldset is described itself, in the markup
         if (firstRender)
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _root);
+            _module = await JS.ImportAsync(ModulePath);
+            _handle = await _module.CallAsync<IJSObjectReference>("attach", _root);
         }
         var link = $"{FieldId}|{DescribedByIds}|{Invalid}";
         if (_handle is null || link == _linked) return;
         _linked = link;
-        await _handle.InvokeVoidAsync("set", FieldId, DescribedByIds ?? "", Invalid);
+        await _handle.CallVoidAsync("set", FieldId, DescribedByIds ?? "", Invalid);
     }
 
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            if (_handle is not null)
-            {
-                await _handle.InvokeVoidAsync("dispose");
-                await _handle.DisposeAsync();
-            }
-            if (_module is not null) await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
     }
 }

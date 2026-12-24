@@ -25,7 +25,7 @@
 
     private ElementReference _field;
     private IJSObjectReference? _module;
-    private Task<IJSObjectReference>? _resizer;
+    private Task<IJSObjectReference?>? _resizer;
     private string? _fitted;
 
     // The task is kept, not its result, so a change that comes while the module loads waits for it.
@@ -44,14 +44,14 @@
         else if (_fitted != Value)
         {
             _fitted = Value;
-            await (await _resizer).InvokeVoidAsync("refit");
+            await (await _resizer).CallVoidAsync("refit");
         }
     }
 
-    private async Task<IJSObjectReference> AttachAsync()
+    private async Task<IJSObjectReference?> AttachAsync()
     {
-        _module ??= await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-        return await _module.InvokeAsync<IJSObjectReference>("attachFieldAutoResize", _field);
+        _module ??= await JS.ImportAsync(ModulePath);
+        return await _module.CallAsync<IJSObjectReference>("attachFieldAutoResize", _field);
     }
 
     private async Task StopAsync()
@@ -59,17 +59,12 @@
         if (_resizer is null) return;
         var resizer = await _resizer;
         _resizer = null;
-        await resizer.InvokeVoidAsync("stop");
-        await resizer.DisposeAsync();
+        await resizer.DetachAsync("stop");
     }
 
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            await StopAsync();
-            if (_module is not null) await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await StopAsync();
+        await _module.ReleaseAsync();
     }
 }

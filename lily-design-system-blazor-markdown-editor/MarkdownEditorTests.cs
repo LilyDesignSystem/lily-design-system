@@ -47,6 +47,19 @@ public class MarkdownEditorTests : TestContext
         JSInterop.Invocations.Where(i => i.Identifier == "eval" && ((string)i.Arguments[0]!).Contains("insertText"))
             .Select(i => (string)i.Arguments[0]!).LastOrDefault();
 
+    // Under Blazor Server the browser can go while a tool runs (tasks.md P99-T12).
+    [Fact]
+    public void A_circuit_that_drops_while_a_tool_runs_is_not_an_error()
+    {
+        JSInterop.Setup<int[]?>("eval", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        var changed = 0;
+        var cut = RenderComponent<MarkdownEditor>(p => p
+            .Add(c => c.Label, "Message").Add(c => c.ToolbarLabel, "Formatting").Add(c => c.Labels, AllLabels)
+            .Add(c => c.Value, "hello").Add(c => c.ValueChanged, (string _) => changed++));
+        cut.Find("button[aria-label=Bold]").Click();
+        Assert.Equal(0, changed);
+    }
+
     // ---- structure ----
 
     [Fact]

@@ -144,14 +144,19 @@ public partial class OrgEditor : ComponentBase
     private async Task RunAsync(string tool)
     {
         if (Disabled || ReadOnly) return;
-        var selection = await JS.InvokeAsync<int[]?>("eval", BuildSelectionScript(TextareaId));
-        var text = Value ?? "";
-        var start = selection is { Length: 2 } ? Math.Clamp(selection[0], 0, text.Length) : text.Length;
-        var end = selection is { Length: 2 } ? Math.Clamp(selection[1], start, text.Length) : text.Length;
-        var edit = OrgFormat.ApplyTool(tool, text, start, end, Options());
-        if (edit.Text == text && edit.Start == start && edit.End == end) return;
-        await JS.InvokeVoidAsync("eval", BuildApplyScript(TextareaId, edit.Text, edit.Start, edit.End));
-        await SetValueAsync(edit.Text);
+        try
+        {
+            var selection = await JS.InvokeAsync<int[]?>("eval", BuildSelectionScript(TextareaId));
+            var text = Value ?? "";
+            var start = selection is { Length: 2 } ? Math.Clamp(selection[0], 0, text.Length) : text.Length;
+            var end = selection is { Length: 2 } ? Math.Clamp(selection[1], start, text.Length) : text.Length;
+            var edit = OrgFormat.ApplyTool(tool, text, start, end, Options());
+            if (edit.Text == text && edit.Start == start && edit.End == end) return;
+            await JS.InvokeVoidAsync("eval", BuildApplyScript(TextareaId, edit.Text, edit.Start, edit.End));
+            await SetValueAsync(edit.Text);
+        }
+        // Under Blazor Server the browser can go while a tool runs: no page is left to update (tasks.md P99-T12).
+        catch (JSDisconnectedException) { }
     }
 
     private async Task OnInputAsync(ChangeEventArgs e) => await SetValueAsync(e.Value?.ToString() ?? "");

@@ -50,22 +50,14 @@
     {
         await base.OnAfterRenderAsync(firstRender);
         if (!firstRender || !HasTrigger) return;
-        _triggerModule = await TriggerJS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-        _trigger = await _triggerModule.InvokeAsync<IJSObjectReference>("attach", Root, Trigger is null ? TriggerId : Trigger());
+        _triggerModule = await TriggerJS.ImportAsync(ModulePath);
+        _trigger = await _triggerModule.CallAsync<IJSObjectReference>("attach", Root, Trigger is null ? TriggerId : Trigger());
     }
 
     public override async ValueTask DisposeAsync()
     {
-        try
-        {
-            if (_trigger is not null)
-            {
-                await _trigger.InvokeVoidAsync("dispose");
-                await _trigger.DisposeAsync();
-            }
-            if (_triggerModule is not null) await _triggerModule.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await _trigger.DetachAsync("dispose");
+        await _triggerModule.ReleaseAsync();
         await base.DisposeAsync();
     }
 }

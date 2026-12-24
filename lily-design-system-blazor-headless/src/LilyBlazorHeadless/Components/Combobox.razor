@@ -211,20 +211,20 @@
         if (firstRender)
         {
             _self = DotNetObjectReference.Create(this);
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
+            _module = await JS.ImportAsync(Popover.ModulePath);
             // What is sent is what is remembered: a change while these calls are under way is sent below (tasks.md P99-T3).
             _synced = Open;
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _listbox, _self, Open, null);
-            _keysModule = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-            _keys = await _keysModule.InvokeAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self, _initialValue);
+            _handle = await _module.CallAsync<IJSObjectReference>("attach", _listbox, _self, Open, null);
+            _keysModule = await JS.ImportAsync(ModulePath);
+            _keys = await _keysModule.CallAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self, _initialValue);
         }
         // _keys is attached last, so by then both can be told.
         if (_handle is not null && _keys is not null && _synced != Open)
         {
             _synced = Open;
-            await _handle.InvokeVoidAsync("set", Open);
+            await _handle.CallVoidAsync("set", Open);
             // Changed by the page: mirror it on the input, and drop the highlight on close.
-            await _keys.InvokeVoidAsync("sync", Open);
+            await _keys.CallVoidAsync("sync", Open);
         }
     }
 
@@ -290,22 +290,10 @@
     {
         _revision++;
         _statusTimer?.Cancel();
-        try
-        {
-            if (_keys is not null)
-            {
-                await _keys.InvokeVoidAsync("dispose");
-                await _keys.DisposeAsync();
-            }
-            if (_keysModule is not null) await _keysModule.DisposeAsync();
-            if (_handle is not null)
-            {
-                await _handle.InvokeVoidAsync("dispose");
-                await _handle.DisposeAsync();
-            }
-            if (_module is not null) await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await _keys.DetachAsync("dispose");
+        await _keysModule.ReleaseAsync();
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
         _self?.Dispose();
     }
 

@@ -47,11 +47,11 @@
     {
         try
         {
-            await handle.InvokeVoidAsync("dispose");
+            await handle.CallVoidAsync("dispose");
         }
         finally
         {
-            await handle.DisposeAsync();
+            await handle.ReleaseAsync();
         }
     }
 
@@ -59,11 +59,7 @@
     {
         if (_disposed) return;
         _disposed = true;
-        try
-        {
-            if (_handle is not null) await ReleaseAsync(_handle);
-        }
-        catch (JSDisconnectedException) { }
+        if (_handle is not null) await ReleaseAsync(_handle);
         GC.SuppressFinalize(this);
     }
 }

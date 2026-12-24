@@ -31,7 +31,7 @@ public static class FilterOperators
 {
     public const string Contains = "contains";
     public const string NotContains = "not-contains";
-    public const string Equals = "equals";
+    public new const string Equals = "equals";
     public const string NotEquals = "not-equals";
     public const string StartsWith = "starts-with";
     public const string EndsWith = "ends-with";

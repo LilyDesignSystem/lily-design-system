@@ -8,10 +8,11 @@ namespace LilyBlazorHeadless.Components;
 /// </summary>
 internal sealed class ElementModule : IAsyncDisposable
 {
-    private readonly IJSObjectReference _module;
-    private readonly IJSObjectReference _handle;
+    // Null when the circuit went before they were loaded.
+    private readonly IJSObjectReference? _module;
+    private readonly IJSObjectReference? _handle;
 
-    private ElementModule(IJSObjectReference module, IJSObjectReference handle)
+    private ElementModule(IJSObjectReference? module, IJSObjectReference? handle)
     {
         _module = module;
         _handle = handle;
@@ -19,20 +20,15 @@ internal sealed class ElementModule : IAsyncDisposable
 
     public static async Task<ElementModule> AttachAsync(IJSRuntime js, string path, params object?[] args)
     {
-        var module = await js.InvokeAsync<IJSObjectReference>("import", path);
-        return new ElementModule(module, await module.InvokeAsync<IJSObjectReference>("attach", args));
+        var module = await js.ImportAsync(path);
+        return new ElementModule(module, await module.CallAsync<IJSObjectReference>("attach", args));
     }
 
-    public ValueTask SetAsync(params object?[] args) => _handle.InvokeVoidAsync("set", args);
+    public Task SetAsync(params object?[] args) => _handle.CallVoidAsync("set", args);
 
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            await _handle.InvokeVoidAsync("dispose");
-            await _handle.DisposeAsync();
-            await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
     }
 }

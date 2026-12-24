@@ -5524,12 +5524,12 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       replace an apostrophe at either end of a sheet name. In `cellText`, defuse text that starts with a line feed or a full-width `＝`.
       Verify: unit tests, and one file opened in Excel and LibreOffice.
       Too long a text throws, naming the cell; it is never cut. LibreOffice read a file with all of these back as they were.
-- [ ] **P99-T12 (P2) Clear the Blazor build warnings.**
+- [x] **P99-T12 (P2) Clear the Blazor build warnings.** (done 2026-12-24)
       Malformed XML comments in the `*RecordListItem.razor` files (CS1570) and unguarded JavaScript calls (BL0016). Verify: a
       build with neither warning, then make both errors.
-      Part done 2026-12-24: the five comments are fixed and CS1570 is an error in Blazor headless. Left: BL0016, at 91 calls. A
-      try/catch round each would hide real script errors; advice: one helper that ignores only `JSDisconnectedException`, used by
-      them all, then make BL0016 an error.
+      The five comments are fixed. Every script call in Blazor headless that was unguarded goes through `ScriptCalls`, which ignores
+      only `JSDisconnectedException`; the two editors guard theirs. Both codes are errors in all the Blazor packages, and the
+      other warnings of the helpers (CS0108, BL0012) are gone.
 - [x] **P99-T13 (P2) Update `http-proxy-middleware` to 4.2.2 or later and `semver` to 7.8.6 or later.** (done 2026-12-24)
       Development tools only. Do it with P98-T18. Verify: `bin/security-audit` reports neither.
 - [ ] **P99-T14 (P2) Svelte: move from `use:` to `{@attach}` and from `{@const}` to declaration tags.**

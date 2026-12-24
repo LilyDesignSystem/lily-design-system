@@ -19,12 +19,14 @@ public class ModuleLifetimeTests : TestContext
         public readonly List<string> Calls = [];
         public string? Hold;
         public string? Drop;
+        public string? Fail;
         public bool NoModule;
 
         public async ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args)
         {
             Calls.Add(identifier);
             if (identifier == Drop) throw new JSDisconnectedException("The circuit has gone.");
+            if (identifier == Fail) throw new JSException("The script failed.");
             if (identifier == Hold) await Resume.Task;
             return typeof(T) == typeof(IJSObjectReference) && !NoModule ? (T)(object)this : default!;
         }
@@ -41,9 +43,9 @@ public class ModuleLifetimeTests : TestContext
 
     private static readonly DecisionSupportOverrideReason[] Reasons = [new("known", "Already known")];
 
-    private Runtime Use(string? hold = null, string? drop = null, bool noModule = false)
+    private Runtime Use(string? hold = null, string? drop = null, bool noModule = false, string? fail = null)
     {
-        var runtime = new Runtime { Hold = hold, Drop = drop, NoModule = noModule };
+        var runtime = new Runtime { Hold = hold, Drop = drop, NoModule = noModule, Fail = fail };
         Services.AddSingleton<IJSRuntime>(runtime);
         return runtime;
     }
@@ -102,7 +104,7 @@ public class ModuleLifetimeTests : TestContext
         var runtime = Use(drop: "dispose");
         var cut = Show(name);
         await cut.InvokeAsync(async () => await Instance(cut).DisposeAsync());
-        Assert.Equal(["import", attach, "dispose"], runtime.Calls);
+        Assert.Equal(["import", attach, "dispose", "release"], runtime.Calls);
     }
 
     [Theory, MemberData(nameof(Resetting))]
@@ -139,6 +141,24 @@ public class ModuleLifetimeTests : TestContext
         cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
     }
 
+    [Theory]
+    [InlineData("import")]
+    [InlineData("attach")]
+    public async Task An_autosuggest_removed_while_its_script_loads_is_detached(string hold)
+    {
+        var runtime = Use(hold: hold);
+        var cut = RenderComponent<Autosuggest>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "a"));
+        await cut.InvokeAsync(async () =>
+        {
+            await cut.Instance.DisposeAsync();
+            await cut.Instance.DisposeAsync();
+            await cut.Instance.OnFormReset("b");
+        });
+        runtime.Resume.SetResult();
+        cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
+        Assert.Equal("a", cut.Instance.Value);
+    }
+
     [Fact]
     public void A_circuit_that_drops_while_loading_search_is_not_an_error()
     {
@@ -167,6 +187,52 @@ public class ModuleLifetimeTests : TestContext
         var runtime = Use(drop: "import");
         Show(name);
         Assert.Equal(["import"], runtime.Calls);
+    }
+
+    // tasks.md P99-T12: one rule for every script call, in ScriptCalls.
+    [Theory]
+    [InlineData("import", "import")]
+    [InlineData("attach", "import,attach,release")]
+    [InlineData("set", "import,attach,set,dispose,release,release")]
+    public async Task A_circuit_that_drops_at_any_call_of_a_popup_is_not_an_error(string drop, string calls)
+    {
+        var runtime = Use(drop: drop);
+        var cut = RenderComponent<Popover>(p => p.Add(x => x.Label, "Help"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
+        Assert.Equal(calls.Split(','), runtime.Calls);
+    }
+
+    [Theory]
+    [InlineData("import", "import")]
+    [InlineData("attach", "import,attach,release")]
+    [InlineData("set", "import,attach,set,dispose,release,release")]
+    public async Task A_circuit_that_drops_at_any_call_of_an_attached_module_is_not_an_error(string drop, string calls)
+    {
+        var runtime = Use(drop: drop);
+        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Parse, text => text.Split(',')));
+        await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
+        Assert.Equal(calls.Split(','), runtime.Calls);
+    }
+
+    [Theory]
+    [InlineData("import", "import")]
+    [InlineData("open", "import,open")]
+    [InlineData("close", "import,open,close")]
+    public void A_circuit_that_drops_as_a_dialog_opens_or_closes_is_not_an_error(string drop, string calls)
+    {
+        var runtime = Use(drop: drop);
+        var cut = RenderComponent<Dialog>(p => p.Add(x => x.Label, "Edit").Add(x => x.Open, true));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        Assert.Equal(calls.Split(','), runtime.Calls);
+    }
+
+    [Fact]
+    public void An_error_in_the_script_itself_still_reaches_the_app()
+    {
+        Use(fail: "attach");
+        Assert.Throws<JSException>(() => RenderComponent<Popover>(p => p.Add(x => x.Label, "Help")));
     }
 
     [Fact]

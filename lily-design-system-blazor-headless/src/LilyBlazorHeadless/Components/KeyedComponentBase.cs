@@ -31,9 +31,9 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        _module = await JS.ImportAsync(ModulePath);
         _self = DotNetObjectReference.Create(this);
-        _handle = await _module.InvokeAsync<IJSObjectReference>("attach", Kind, Root, KeyOptions, _self);
+        _handle = await _module.CallAsync<IJSObjectReference>("attach", Kind, Root, KeyOptions, _self);
     }
 
     // Each entry point is [JSInvokable] and not virtual, and calls a hook. Blazor reads the attribute from the runtime
@@ -84,16 +84,8 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
 
     public virtual async ValueTask DisposeAsync()
     {
-        try
-        {
-            if (_handle is not null)
-            {
-                await _handle.InvokeVoidAsync("dispose");
-                await _handle.DisposeAsync();
-            }
-            if (_module is not null) await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
         _self?.Dispose();
         GC.SuppressFinalize(this);
     }

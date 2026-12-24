@@ -48,8 +48,8 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
     {
         if (Open && _handle is null)
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>("import", Drawer.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>(
+            _module ??= await JS.ImportAsync(Drawer.ModulePath);
+            _handle = await _module.CallAsync<IJSObjectReference>(
                 "open", DialogElement, IsModal, InitialFocusElement, ReturnFocusElement, ClosesOnBackdrop);
         }
         else if (!Open && _handle is not null)
@@ -73,22 +73,16 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
     {
         var handle = _handle;
         _handle = null;
-        if (handle is null) return;
         // Asked again: what the app wants focused may have changed while the dialog was open.
-        if (ReturnFocusElement is { } target) await handle.InvokeVoidAsync("close", target);
-        else await handle.InvokeVoidAsync("close");
-        await handle.DisposeAsync();
+        if (ReturnFocusElement is { } target) await handle.DetachAsync("close", target);
+        else await handle.DetachAsync("close");
     }
 
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            await ReleaseAsync();
-            if (_module is not null) await _module.DisposeAsync();
-            await DisposeOwnAsync();
-        }
-        catch (JSDisconnectedException) { }
+        await ReleaseAsync();
+        await _module.ReleaseAsync();
+        await DisposeOwnAsync();
         GC.SuppressFinalize(this);
     }
 }

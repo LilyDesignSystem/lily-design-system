@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** under Blazor Server, a circuit that drops while a tool runs is no longer an unhandled error (tasks.md P99-T12).
+
 ## 0.2.0 — 2026-12-16
 
 - Released to NuGet with the changes made in `lily-design-system-blazor-markdown-editor/` since 0.1.1; see the monorepo history for this directory.

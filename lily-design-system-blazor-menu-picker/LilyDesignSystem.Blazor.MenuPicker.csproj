@@ -18,6 +18,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <NoWarn>CS1591</NoWarn>
+    <!-- A malformed XML comment, and a script call that a dropped circuit turns into an error (tasks.md P99-T12). -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS1570;BL0016</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
