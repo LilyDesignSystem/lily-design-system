@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing `WheelPicker` alone costs 91 bytes more gzipped (3896 to 3987). The code added guards a cancelled gesture and a page step larger than the list.
 - **Changed:** importing `NavigationMenu` alone costs 74 bytes more gzipped (2,186 to 2,260). The code added moves focus when the More button goes.
 - **Fixed:** `Combobox`: a form reset is no longer lost when the page renders again before it is applied; the form went on submitting the old choice (tasks.md P99-T15).
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
