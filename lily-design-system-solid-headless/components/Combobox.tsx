@@ -198,6 +198,7 @@ export default function Combobox(props: ComboboxProps) {
     onSettled(() =>
         untrack(() =>
             attachCombobox(inputRef.current!, listboxRef.current!, {
+                flushReset: takeReset.flush,
                 open,
                 setOpen,
                 choose: (chosen) => {

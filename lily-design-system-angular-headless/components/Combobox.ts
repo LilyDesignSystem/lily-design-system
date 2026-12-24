@@ -147,17 +147,14 @@ export class Combobox implements OnInit, AfterViewInit {
 
     protected readonly listboxId = `combobox-listbox-${nextId++}`;
 
-    private readonly takeReset: () => boolean;
-
-    constructor() {
-        this.takeReset = restoreOnFormReset(this.value, 0, this.form, () => {
-            this.selectedValue.set(this.initialSelected);
-            this.open.set(false);
-        });
-    }
+    private readonly takeReset = restoreOnFormReset(this.value, 0, this.form, () => {
+        this.selectedValue.set(this.initialSelected);
+        this.open.set(false);
+    });
 
     ngAfterViewInit(): void {
         const detach = attachCombobox(this.field()!.nativeElement, this.panel()!.nativeElement, {
+            flushReset: this.takeReset.flush,
             open: () => this.open(),
             setOpen: (next) => this.open.set(next),
             choose: (chosen) => {

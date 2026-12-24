@@ -199,6 +199,37 @@ describe("Combobox form value", function () {
         });
     });
 
+    it("reset discards the old highlight before Enter and lets the next arrow reopen the popup", async function () {
+        const state = await browser.execute(() => {
+            const input = document.querySelector('[role="combobox"]');
+            const key = (key) =>
+                input.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+                );
+            key("ArrowDown");
+            input.form.reset();
+            const allowed = key("Enter");
+            const chosen = new FormData(input.form).get("fruit");
+            key("ArrowDown");
+            input.form.reset();
+            key("ArrowDown");
+            return { allowed, chosen };
+        });
+        expect(state).toEqual({ allowed: true, chosen: "" });
+        await browser.pause(50);
+        expect(
+            await browser.execute(() => {
+                const input = document.querySelector('[role="combobox"]');
+                return (
+                    input.getAttribute("aria-expanded") === "true" &&
+                    input.getAttribute("aria-activedescendant") ===
+                        document.querySelector('[role="option"]').id &&
+                    document.querySelector('[role="listbox"]').matches(":popover-open")
+                );
+            }),
+        ).toBe(true);
+    });
+
     it("sends the chosen option's value, clears it when the person types, and a reset restores it", async function () {
         const input = await $('[role="combobox"]');
         await input.click();

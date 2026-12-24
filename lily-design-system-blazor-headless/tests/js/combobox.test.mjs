@@ -77,42 +77,57 @@ test("sync carries a change the page made, and a close drops the highlight", () 
 });
 
 test("new text or a keyboard selection supersedes a pending Blazor reset", async () => {
-    const { attachFormReset } = await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
     const { input, list, calls, handle, key } = mount();
-    const form = document.createElement("form");
-    const field = document.createElement("input");
-    field.type = "hidden";
-    document.body.append(form);
-    form.append(input, field, list);
-    const reset = attachFormReset(
-        field,
-        {
-            invokeMethodAsync(name) {
-                calls.push([name]);
-            },
-        },
-        "reset",
-    );
+    const form = document.body.appendChild(document.createElement("form"));
+    form.append(input, list);
     const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
     form.reset();
     input.dispatchEvent(new window.Event("input", { bubbles: true }));
     await tick();
     assert.equal(
-        calls.some(([name]) => name === "reset"),
+        calls.some(([name]) => name === "OnFormReset"),
         false,
     );
     form.reset();
     key("ArrowDown");
     key("Enter");
     await tick();
-    assert.ok(calls.some(([name]) => name === "OnComboboxChoose"));
-    assert.equal(
-        calls.some(([name]) => name === "reset"),
-        false,
-    );
+    // Navigation flushes the reset before the choice. No deferred
+    // callback may replace that newer choice.
+    assert.deepEqual(calls.slice(-4), [
+        ["OnFormReset"],
+        ["OnComboboxOpen", true],
+        ["OnComboboxChoose", "Riverside Health Centre"],
+        ["OnComboboxOpen", false],
+    ]);
     form.reset();
     await tick();
-    assert.deepEqual(calls.at(-1), ["reset"]);
-    reset.dispose();
+    assert.deepEqual(calls.at(-1), ["OnFormReset"]);
     handle.dispose();
+});
+
+test("an external reset closes before Enter, then a new arrow starts fresh and survives", async () => {
+    const { input, list, calls, handle, key } = mount();
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "elsewhere";
+    input.setAttribute("form", form.id);
+    key("ArrowDown");
+    form.reset();
+    assert.equal(key("Enter"), true);
+    assert.equal(input.hasAttribute("aria-activedescendant"), false);
+    assert.equal(list.hidden, true);
+    assert.deepEqual(calls, [["OnComboboxOpen", true], ["OnFormReset"]]);
+    key("ArrowDown");
+    form.reset();
+    key("ArrowDown");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.equal(
+        document.getElementById(input.getAttribute("aria-activedescendant")).textContent,
+        "Riverside Health Centre",
+    );
+    assert.deepEqual(calls.slice(-2), [["OnFormReset"], ["OnComboboxOpen", true]]);
+    form.reset();
+    handle.dispose();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.equal(calls.filter(([name]) => name === "OnFormReset").length, 2);
 });

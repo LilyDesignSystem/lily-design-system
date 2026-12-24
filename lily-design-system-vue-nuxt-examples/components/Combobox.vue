@@ -145,6 +145,7 @@ usePopoverState(panelEl, open);
 let detach: (() => void) | undefined;
 onMounted(() => {
     detach = attachCombobox(field.value as HTMLInputElement, panelEl.value!, {
+        flushReset: takeReset.flush,
         open: () => open.value,
         setOpen: (next) => {
             open.value = next;

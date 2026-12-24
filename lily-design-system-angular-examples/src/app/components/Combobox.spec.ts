@@ -151,6 +151,29 @@ describe("Combobox as a form field (P96-T45)", () => {
         expect(new FormData(form).get("medicine")).toBe("");
     });
 
+    test("reset drops a stale highlight before Enter and preserves fresh arrow navigation", async () => {
+        const { fixture, form, input, key } = await setup();
+        expect(input.id).toBe("medicine");
+
+        key("ArrowDown");
+        fixture.detectChanges();
+        form.reset();
+        key("Enter");
+        await settle();
+        fixture.detectChanges();
+        expect(new FormData(form).get("medicine")).toBe("");
+        expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+        expect(input.getAttribute("aria-expanded")).toBe("false");
+        form.reset();
+        key("ArrowDown");
+
+        await settle();
+        fixture.detectChanges();
+
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+        expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+    });
+
     test("choosing an option immediately after reset wins over pending restoration", async () => {
         const { fixture, form, input, key } = await setup();
         expect(input.id).toBe("medicine");

@@ -167,3 +167,69 @@ test("disposing in a selection handler cannot restart reset tracking when the po
     await tick();
     expect(new FormData(form).get("medicine")).toBe("amoxicillin");
 });
+
+test("Enter does not choose a highlight from before reset, even before the timer", async () => {
+    const { form, input, handle, key } = mount({ value: "初期", selected: "initial" });
+    const choose = vi.fn();
+    form.addEventListener("combobox-select", choose);
+    key("ArrowDown");
+    form.reset();
+    expect(key("Enter")).toBe(true);
+    await tick();
+    expect(choose).not.toHaveBeenCalled();
+    expect(input.value).toBe("初期");
+    expect(new FormData(form).get("medicine")).toBe("initial");
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    handle.dispose();
+});
+
+test("a new arrow starts at the first option after reset and survives the timer", async () => {
+    const { form, input, handle, key, type } = mount({ value: "初期", selected: "initial" });
+    const list = form.querySelector('[role="listbox"]');
+    list.insertAdjacentHTML("beforeend", '<li role="option">Second</li>');
+    type("draft");
+    key("ArrowDown");
+    form.reset();
+    key("ArrowDown");
+    await tick();
+    expect(input.value).toBe("初期");
+    expect(new FormData(form).get("medicine")).toBe("initial");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(input.getAttribute("aria-activedescendant")).toBe(list.firstElementChild.id);
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    key("Enter");
+    await tick();
+    expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+    handle.dispose();
+});
+
+test("projected hidden fields in options are never used for selection", async () => {
+    const { form, key, handle } = mount({ name: undefined });
+    handle.dispose();
+    form.querySelector('[role="option"]').insertAdjacentHTML(
+        "beforeend",
+        '<input type="hidden" name="token" value="keep">',
+    );
+    const next = initCombobox(form.querySelector(".combobox"));
+    key("ArrowDown");
+    key("Enter");
+    expect(new FormData(form).get("token")).toBe("keep");
+    form.reset();
+    await tick();
+    next.dispose();
+});
+
+test("selection fields can be wrapped outside the list", () => {
+    const { form, key, handle } = mount();
+    handle.dispose();
+    const field = form.querySelector('input[type="hidden"]');
+    const wrapper = document.createElement("span");
+    field.replaceWith(wrapper);
+    wrapper.append(field);
+    const next = initCombobox(form.querySelector(".combobox"));
+    key("ArrowDown");
+    key("Enter");
+    expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+    next.dispose();
+});

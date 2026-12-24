@@ -142,6 +142,7 @@ export default function Combobox({
         };
         input.addEventListener("input", onInput);
         const detach = attachCombobox(input, listboxRef.current!, {
+            flushReset: takeReset.flush,
             open: () => latest.current.open,
             setOpen: (next) => {
                 if (next && typing.current) pendingOpen.current = true;

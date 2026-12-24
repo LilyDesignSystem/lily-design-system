@@ -64,6 +64,7 @@
 <div class="@($"combobox {CssClass}".Trim())" @attributes="AdditionalAttributes">
     <input
         @ref="_input"
+        form="@(string.IsNullOrEmpty(Form) ? null : Form)"
         type="text"
         role="combobox"
         id="@(string.IsNullOrEmpty(InputId) ? null : InputId)"
@@ -79,7 +80,7 @@
     />
     @if (!string.IsNullOrEmpty(Name))
     {
-        <input @ref="_hidden" type="hidden" name="@Name" value="@Selected" form="@(string.IsNullOrEmpty(Form) ? null : Form)" />
+        <input type="hidden" name="@Name" value="@Selected" form="@(string.IsNullOrEmpty(Form) ? null : Form)" />
     }
     <div role="listbox" id="@ListboxId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" popover="manual" @ref="_listbox">
         @ChildContent
@@ -111,7 +112,7 @@
     [Parameter] public EventCallback<string> SelectedChanged { get; set; }
     /// <summary>Form field name: a hidden input sends Selected, never the words in the field (tasks.md P96-T45).</summary>
     [Parameter] public string? Name { get; set; }
-    /// <summary>The id of the form the hidden input belongs to, when the combobox sits outside it.</summary>
+    /// <summary>The id of the form the editor and hidden input belong to, when the combobox sits outside it.</summary>
     [Parameter] public string? Form { get; set; }
     /// <summary>The id of the inner input, for a &lt;label for&gt; such as Field's (its InputId).</summary>
     [Parameter] public string? InputId { get; set; }
@@ -176,11 +177,9 @@
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Combobox.razor.js";
 
     private ElementReference _listbox;
-    private ElementReference _hidden;
+    private long _revision;
     private string _initialValue = "";
     private string _initialSelected = "";
-    private IJSObjectReference? _resetModule;
-    private IJSObjectReference? _reset;
     private ElementReference _input;
     private IJSObjectReference? _keysModule;
     private IJSObjectReference? _keys;
@@ -217,12 +216,7 @@
             _synced = Open;
             _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _listbox, _self, Open, null);
             _keysModule = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-            _keys = await _keysModule.InvokeAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self);
-            if (!string.IsNullOrEmpty(Name))
-            {
-                _resetModule = await JS.InvokeAsync<IJSObjectReference>("import", SwitchButton.FormResetModulePath);
-                _reset = await _resetModule.InvokeAsync<IJSObjectReference>("attachFormReset", _hidden, _self, nameof(OnFormReset));
-            }
+            _keys = await _keysModule.InvokeAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self, _initialValue);
         }
         // _keys is attached last, so by then both can be told.
         if (_handle is not null && _keys is not null && _synced != Open)
@@ -256,9 +250,12 @@
     [JSInvokable]
     public async Task OnComboboxChoose(string value)
     {
+        var revision = ++_revision;
         Value = value;
         await ValueChanged.InvokeAsync(value);
+        if (revision != _revision) return;
         await SetSelected(value);
+        if (revision != _revision) return;
         await OnSelect.InvokeAsync(value);
         StateHasChanged();
     }
@@ -267,11 +264,17 @@
     [JSInvokable]
     public async Task OnFormReset()
     {
+        // JS closed the old popup synchronously. A later edit or choice
+        // can arrive while the consumer awaits a binding callback.
+        var revision = ++_revision;
+        await OnComboboxOpen(false);
+        if (revision != _revision) return;
         if (Value != _initialValue)
         {
             Value = _initialValue;
             await ValueChanged.InvokeAsync(Value);
         }
+        if (revision != _revision) return;
         await SetSelected(_initialSelected);
         StateHasChanged();
     }
@@ -285,15 +288,10 @@
 
     public async ValueTask DisposeAsync()
     {
+        _revision++;
         _statusTimer?.Cancel();
         try
         {
-            if (_reset is not null)
-            {
-                await _reset.InvokeVoidAsync("dispose");
-                await _reset.DisposeAsync();
-            }
-            if (_resetModule is not null) await _resetModule.DisposeAsync();
             if (_keys is not null)
             {
                 await _keys.InvokeVoidAsync("dispose");
@@ -317,7 +315,9 @@
     {
         var next = e.Value?.ToString() ?? "";
         // Typed words name no chosen option (P96-T45).
+        var revision = ++_revision;
         await SetSelected("");
+        if (revision != _revision) return;
         if (Value != next)
         {
             Value = next;

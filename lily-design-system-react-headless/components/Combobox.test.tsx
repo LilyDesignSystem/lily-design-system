@@ -183,6 +183,31 @@ describe("Combobox as a form field (P96-T45)", () => {
         expect(new FormData(form).get("medicine")).toBe("");
     });
 
+    test("reset drops a stale highlight before Enter and preserves fresh arrow navigation", async () => {
+        const { container } = render(<Host />);
+        const form = container.querySelector("form")!;
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        form.reset();
+        fireEvent.keyDown(input, { key: "Enter" });
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(new FormData(form).get("medicine")).toBe("");
+        expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+        expect(input.getAttribute("aria-expanded")).toBe("false");
+        form.reset();
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+        expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+    });
+
     test("choosing an option immediately after reset wins over pending restoration", async () => {
         const { container } = render(<Host />);
         const form = container.querySelector("form")!;

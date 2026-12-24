@@ -36,6 +36,14 @@ function listenForReset(
         pending = pending.filter(({ event }) => event.eventPhase !== 0);
         return accepted;
     };
+    // A keyboard action may need the restored state before the timer runs.
+    // Return whether the action should start from that state, even when a
+    // framework batches the corresponding render.
+    const flush = () => {
+        if (!takeReset()) return false;
+        restore();
+        return true;
+    };
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onReset = (event: Event): void => {
         const form = owner();
@@ -44,7 +52,7 @@ function listenForReset(
         if (timer !== undefined) return;
         timer = setTimeout(() => {
             timer = undefined;
-            if (takeReset()) restore();
+            flush();
         }, 0);
     };
     const onInput = () => {
@@ -58,7 +66,7 @@ function listenForReset(
         field?.removeEventListener("input", onInput);
         target.removeEventListener("reset", onReset, true);
     };
-    return Object.assign(dispose, { takeReset });
+    return Object.assign(dispose, { takeReset, flush });
 }
 
 /** Keep the listener across renders of the same form. A field may be moved
@@ -75,7 +83,10 @@ export function followReset(restore: () => void) {
         current = field;
         detach = form ? afterFormReset(form, restore, field) : undefined;
     };
-    return Object.assign(follow, { takeReset: () => detach?.takeReset() ?? false });
+    const takeReset = Object.assign(() => detach?.takeReset() ?? false, {
+        flush: () => detach?.flush() ?? false,
+    });
+    return Object.assign(follow, { takeReset });
 }
 
 /** Prefer the native owner. A custom control such as a listbox can name

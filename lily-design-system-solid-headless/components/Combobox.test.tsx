@@ -179,6 +179,27 @@ describe("Combobox", () => {
             expect(new FormData(form).get("medicine")).toBe("");
         });
 
+        test("reset drops a stale highlight before Enter and preserves fresh arrow navigation", async () => {
+            const { container } = render(() => <Host name="medicine" />);
+            const form = container.querySelector("form")!;
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            fireEvent.keyDown(input, { key: "ArrowDown" });
+            await settle();
+            form.reset();
+            fireEvent.keyDown(input, { key: "Enter" });
+            await settle();
+            expect(new FormData(form).get("medicine")).toBe("");
+            expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+            expect(input.getAttribute("aria-expanded")).toBe("false");
+            form.reset();
+            fireEvent.keyDown(input, { key: "ArrowDown" });
+            await settle();
+
+            expect(input.getAttribute("aria-expanded")).toBe("true");
+            expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+        });
+
         test("choosing an option immediately after reset wins over pending restoration", async () => {
             const { container } = render(() => <Host name="medicine" />);
             const form = container.querySelector("form")!;

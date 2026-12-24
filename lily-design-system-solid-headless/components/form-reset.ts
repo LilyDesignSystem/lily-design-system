@@ -11,7 +11,7 @@ export function useFormReset(
     element: () => Element | null | undefined,
     onReset: () => void,
     formId?: () => string | undefined,
-): () => boolean {
+) {
     let stop: ReturnType<typeof afterFormReset> | undefined;
     const listen = () => {
         const owner = formOwner(element(), formId?.());
@@ -26,5 +26,7 @@ export function useFormReset(
             () => untrack(listen),
         );
     else onSettled(listen);
-    return () => stop?.takeReset() ?? false;
+    return Object.assign(() => stop?.takeReset() ?? false, {
+        flush: () => stop?.flush() ?? false,
+    });
 }

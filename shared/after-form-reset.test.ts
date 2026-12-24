@@ -209,3 +209,27 @@ test("edits during dispatch precede the native reset, edits after it win", async
     expect(restore).toHaveBeenCalledOnce();
     stop();
 });
+
+test("flush restores a completed reset exactly once and respects cancellation, edits and teardown", async () => {
+    const form = document.createElement("form");
+    const input = form.appendChild(document.createElement("input"));
+    const restore = vi.fn();
+    const follow = followReset(restore);
+    follow(form, input);
+    const { flush } = follow.takeReset;
+    form.addEventListener("reset", () => expect(flush()).toBe(false));
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    expect(flush()).toBe(false);
+    form.reset();
+    expect(flush()).toBe(true);
+    expect(flush()).toBe(false);
+    form.reset();
+    input.dispatchEvent(new Event("input"));
+    expect(flush()).toBe(false);
+    form.reset();
+    follow(null);
+    expect(flush()).toBe(false);
+    await vi.runAllTimersAsync();
+    expect(restore).toHaveBeenCalledOnce();
+});

@@ -359,6 +359,94 @@ ${press}`,
     form.reset(); await tick(); await tick();
     expect(new FormData(form).get("fruit")).toBe("");
     expect(input().value).toBe("");
+  });
+
+  describe("combobox reset and immediate keys", () => {
+      const key = (key) =>
+          input().dispatchEvent(
+              new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+          );
+      const setup = async (named) => {
+          const field = named ? '<input type="hidden" name="fruit" x-bind="field">' : "";
+          const html = snippet("combobox").replace(
+              /<input\\s+class="combobox-input"/,
+              (input) => field + input,
+          );
+          await mount("combobox", \`<form>\${html}</form>\`);
+          await label();
+          const form = input().form;
+          expect(!!form.querySelector("input[type=hidden]")).toBe(named);
+          return form;
+      };
+
+      it.each([false, true])("discards an old highlight before Enter (named %s)", async (named) => {
+          const form = await setup(named);
+          const choose = vi.fn();
+          form.addEventListener("lily:select", choose);
+          await press(input(), "ArrowDown");
+          form.reset();
+          expect(key("Enter")).toBe(true);
+          await tick();
+          expect(choose).not.toHaveBeenCalled();
+          expect(input().hasAttribute("aria-activedescendant")).toBe(false);
+          expect(input().getAttribute("aria-expanded")).toBe("false");
+      });
+
+      it.each([false, true])(
+          "navigates the restored options, then honours a cancelled reset (named %s)",
+          async (named) => {
+              const form = await setup(named);
+              await type("cher");
+              await press(input(), "ArrowDown");
+              form.reset();
+              key("ArrowDown");
+              key("Enter");
+              await tick();
+              expect(input().value).toBe("Apple");
+              if (named) expect(new FormData(form).get("fruit")).toBe("Apple");
+              await press(input(), "ArrowDown");
+              form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+              form.reset();
+              expect(key("Enter")).toBe(false);
+              await tick();
+              expect(input().value).toBe("Apple");
+          },
+      );
+
+      it("an unnamed combobox resets its filter, text and active option without another key", async () => {
+          const form = await setup(false);
+          await type("ban");
+          await press(input(), "ArrowDown");
+          form.reset();
+          await tick();
+          expect(input().value).toBe("");
+          expect(input().getAttribute("aria-expanded")).toBe("false");
+          expect(opts().map((option) => option.hidden)).toEqual([false, false, false]);
+          expect(input().hasAttribute("aria-activedescendant")).toBe(false);
+      });
+  });
+
+  it("combobox reset follows a reassigned owner and keeps a newer edit", async () => {
+      await mount(
+          "combobox",
+          \`<form id="first">\${snippet("combobox")}</form><form id="second"></form>\`,
+      );
+      await label();
+      const first = input().form;
+      const second = document.querySelector("#second");
+      await type("ban");
+      input().setAttribute("form", "second");
+      first.reset();
+      await tick();
+      expect(input().value).toBe("ban");
+      second.reset();
+      await type("app");
+      expect(input().value).toBe("app");
+      expect(input().getAttribute("aria-expanded")).toBe("true");
+      second.reset();
+      await tick();
+      expect(input().value).toBe("");
+      expect(input().getAttribute("aria-expanded")).toBe("false");
   });`,
     },
 

@@ -20,6 +20,8 @@ import {
 export { availableOption, setActiveOption };
 
 export interface ComboboxHost {
+    /** Restore a completed form reset before interpreting the next key. */
+    flushReset?: () => boolean;
     /** Whether the list is open: the framework's state. */
     open: () => boolean;
     /** Ask for the list to open or close. */
@@ -55,8 +57,12 @@ export function attachCombobox(
             return;
         // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
         if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-        const open = host.open();
         if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"].includes(event.key)) return;
+        // Never activate a highlight from before reset. State updates can
+        // be batched, so treat the list as closed even before it rerenders.
+        const reset = host.flushReset?.();
+        if (reset) clearActiveOption(input, list);
+        const open = !reset && host.open();
         if (!open && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         syncActiveOption(input, list);
         const all = allOptions(list);

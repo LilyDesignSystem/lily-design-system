@@ -1851,17 +1851,38 @@ export default function lily(Alpine) {
         active: "",
         init() {
             this.outside = closeOnOutsideClick(this, () => this.$root);
-            const initial = { value: this.value, selected: this.selected };
-            const field = this.$root.querySelector('input[type="hidden"]');
-            if (field)
-                this.stopReset = afterFieldReset(
-                    field,
-                    () => {
-                        this.value = initial.value;
-                        this.selected = initial.selected;
-                    },
-                    this.$root.querySelector('input[type="text"]'),
-                );
+            const input = this.$root.querySelector('input[x-bind="input"]');
+            const field = this.$root.querySelector('input[type="hidden"][x-bind="field"]');
+            if (!input) return;
+            input.defaultValue = value;
+            this.restore = () => {
+                // A same-task arrow must see the restored filter before
+                // Alpine updates the options' hidden bindings.
+                if (this.value !== value) {
+                    this.value = value;
+                    for (const option of this.$root.querySelectorAll('[role="option"][x-bind]'))
+                        option.hidden = !this.matches(option);
+                }
+                this.selected = selected;
+                this.open = false;
+                this.active = "";
+                this.trackReset();
+            };
+            // Follow the live form owner only while a reset could change state.
+            this.trackReset = () => {
+                const owner = field ?? input;
+                if (
+                    owner.form &&
+                    (this.open || this.value !== value || this.selected !== selected)
+                ) {
+                    this.stopReset ??= afterFieldReset(owner, this.restore, input);
+                } else {
+                    this.stopReset?.();
+                    this.stopReset = undefined;
+                }
+            };
+            this.$watch("open", this.trackReset);
+            this.trackReset();
         },
         destroy() {
             this.outside?.();
@@ -1886,6 +1907,7 @@ export default function lily(Alpine) {
             this.selected = el.dataset.value ?? this.value;
             this.open = false;
             this.active = "";
+            this.trackReset?.();
             this.$dispatch("lily:select", { value: this.value });
         },
         root: {
@@ -1911,6 +1933,7 @@ export default function lily(Alpine) {
                 this.selected = "";
                 this.open = true;
                 this.active = "";
+                this.trackReset?.();
             },
             "@keydown"(event) {
                 if (
@@ -1923,6 +1946,7 @@ export default function lily(Alpine) {
                     return;
                 // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
                 if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                this.stopReset?.flush();
                 const close = () => {
                     event.preventDefault();
                     this.open = false;
@@ -1951,6 +1975,7 @@ export default function lily(Alpine) {
                     if (this.open || !options.length) return;
                     event.preventDefault();
                     this.open = true;
+                    this.trackReset?.();
                     return;
                 }
                 const arrow = event.key === "ArrowDown" || event.key === "ArrowUp";
@@ -1966,6 +1991,7 @@ export default function lily(Alpine) {
                           false,
                       );
                 this.open = true;
+                this.trackReset?.();
                 this.active = target.id;
                 target.scrollIntoView?.({ block: "nearest" });
             },

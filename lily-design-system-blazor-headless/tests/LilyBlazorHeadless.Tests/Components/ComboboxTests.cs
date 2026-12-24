@@ -322,6 +322,7 @@ public class ComboboxTests : TestContext
             .Add(x => x.InputId, "medicine-input")
             .Add(x => x.SelectedChanged, v => selected = v)
             .AddChildContent("<div role=\"option\" data-value=\"amoxicillin\">Amoxicillin</div>"));
+        Assert.Equal("prescription", cut.Find("input[role=combobox]").GetAttribute("form"));
         Assert.Equal("medicine-input", cut.Find("input[role=combobox]").Id);
         var hidden = cut.Find("input[type=hidden]");
         Assert.Equal("medicine", hidden.GetAttribute("name"));
@@ -353,6 +354,42 @@ public class ComboboxTests : TestContext
         await cut.InvokeAsync(() => cut.Instance.OnFormReset());
         Assert.Equal("amoxicillin", cut.Find("input[type=hidden]").GetAttribute("value"));
         Assert.Equal("Amoxicillin", cut.Find("input[role=combobox]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public async Task Reset_closes_an_unnamed_combobox_and_reports_the_close_once()
+    {
+        var changes = new List<bool>();
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit")
+            .Add(x => x.Open, true).Add(x => x.OpenChanged, open => changes.Add(open)));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.False(cut.Instance.Open);
+        Assert.Equal([false], changes);
+    }
+
+    [Fact]
+    public async Task A_slow_reset_cannot_replace_a_more_recent_choice()
+    {
+        var started = new TaskCompletionSource();
+        var resume = new TaskCompletionSource();
+        async Task Change(string text)
+        {
+            if (text != "Apple") return;
+            started.TrySetResult();
+            await resume.Task;
+        }
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit")
+            .Add(x => x.Value, "Apple").Add(x => x.Selected, "a")
+            .Add(x => x.ValueChanged, Microsoft.AspNetCore.Components.EventCallback.Factory.Create<string>(this, Change)));
+        cut.Find("input").Input("edited");
+        var pending = cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("pear"));
+        resume.SetResult();
+        await pending;
+        Assert.Equal("pear", cut.Instance.Value);
+        Assert.Equal("pear", cut.Instance.Selected);
     }
 
     [Fact]

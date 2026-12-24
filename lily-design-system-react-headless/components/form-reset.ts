@@ -10,11 +10,7 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { followReset, formOwner } from "./after-form-reset";
 
-export function useFormReset(
-    ref: RefObject<Element | null>,
-    onReset: () => void,
-    formId?: string,
-): () => boolean {
+export function useFormReset(ref: RefObject<Element | null>, onReset: () => void, formId?: string) {
     const latest = useRef(onReset);
     const [follow] = useState(() => followReset(() => latest.current()));
     useLayoutEffect(() => {

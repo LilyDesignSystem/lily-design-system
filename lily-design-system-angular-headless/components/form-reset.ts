@@ -82,9 +82,6 @@ export function restoreOnFormReset<T>(
         // A picker can calculate the next selection without emitting an
         // intermediate change for the reset itself.
         value: () => (managed ? model() : initial),
-        flush() {
-            if (follow.takeReset()) restore();
-        },
     });
 }
 

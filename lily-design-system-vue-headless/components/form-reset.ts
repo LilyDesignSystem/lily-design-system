@@ -27,11 +27,7 @@ function write(el: Field, value: unknown): void {
     }
 }
 
-export function useFormReset<T>(
-    model: Ref<T>,
-    field: Ref<Field | null>,
-    afterReset?: () => void,
-): () => boolean {
+export function useFormReset<T>(model: Ref<T>, field: Ref<Field | null>, afterReset?: () => void) {
     const initial = Array.isArray(model.value) ? ([...model.value] as T) : model.value;
     return useFormResetOf(field, () => {
         model.value = Array.isArray(initial) ? ([...initial] as T) : initial;
@@ -53,7 +49,7 @@ export function useFormResetOf(
     field: Ref<Element | null>,
     restore: () => void,
     formId?: () => string | undefined,
-): () => boolean {
+) {
     const follow = followReset(restore);
     const sync = () => {
         const el = field.value;

@@ -1,4 +1,4 @@
-// form-reset.js: a form reset for a hidden form field a Blazor component renders itself (SwitchButton's and Combobox's,
+// form-reset.js: a form reset for a hidden form field a Blazor component renders itself (SwitchButton's,
 // tasks.md P96-T45). A hidden input keeps its value through a reset, and the component's state is C#'s, so one tick after
 // the form's `reset`, and not when a listener cancelled it, the module calls back the component's [JSInvokable] method,
 // which puts its state back to what it was given first. The form is the field's own, so a `form` attribute counts.
@@ -43,6 +43,14 @@ function listenForReset(
         pending = pending.filter(({ event }) => event.eventPhase !== 0);
         return accepted;
     };
+    // A keyboard action may need the restored state before the timer runs.
+    // Return whether the action should start from that state, even when a
+    // framework batches the corresponding render.
+    const flush = () => {
+        if (!takeReset()) return false;
+        restore();
+        return true;
+    };
     let timer                                           ;
     const onReset = (event       )       => {
         const form = owner();
@@ -51,7 +59,7 @@ function listenForReset(
         if (timer !== undefined) return;
         timer = setTimeout(() => {
             timer = undefined;
-            if (takeReset()) restore();
+            flush();
         }, 0);
     };
     const onInput = () => {
@@ -65,7 +73,7 @@ function listenForReset(
         field?.removeEventListener("input", onInput);
         target.removeEventListener("reset", onReset, true);
     };
-    return Object.assign(dispose, { takeReset });
+    return Object.assign(dispose, { takeReset, flush });
 }
 
 /** Keep the listener across renders of the same form. A field may be moved
@@ -82,7 +90,10 @@ function followReset(restore            ) {
         current = field;
         detach = form ? afterFormReset(form, restore, field) : undefined;
     };
-    return Object.assign(follow, { takeReset: () => detach?.takeReset() ?? false });
+    const takeReset = Object.assign(() => detach?.takeReset() ?? false, {
+        flush: () => detach?.flush() ?? false,
+    });
+    return Object.assign(follow, { takeReset });
 }
 
 /** Prefer the native owner. A custom control such as a listbox can name
@@ -104,21 +115,17 @@ export { afterFieldReset, afterFormReset, formOwner };
 
 export function attachFormReset(field, dotnet, method) {
     const button = field.closest('button[role="switch"]');
-    const input = field.parentElement?.querySelector('input[role="combobox"]');
     const restore = () => dotnet.invokeMethodAsync(method);
-    const stop = afterFieldReset(field, restore, input);
+    const stop = afterFieldReset(field, restore);
     // Send a completed reset before Blazor's delegated click toggles the switch.
     const beforeClick = (event) => {
         if (!event.defaultPrevented && !button.matches(":disabled") && stop.takeReset()) restore();
     };
-    const choose = () => stop.takeReset();
     button?.addEventListener("click", beforeClick);
-    input?.addEventListener("lily:combobox-choose", choose);
     return {
         dispose() {
             stop();
             button?.removeEventListener("click", beforeClick);
-            input?.removeEventListener("lily:combobox-choose", choose);
         },
     };
 }
