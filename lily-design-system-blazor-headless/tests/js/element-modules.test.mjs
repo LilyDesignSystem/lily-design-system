@@ -21,7 +21,7 @@ globalThis.window = dom.window;
 // TagInputDiv.razor.js dispatches an input event of its own.
 globalThis.Event = Event;
 const modules = "../../src/LilyBlazorHeadless/Components/";
-const tagInputDiv = await import(`${modules}TagInputDiv.razor.js`);
+const tagInputDiv = await importComponent("TagInputDiv");
 const scroller = await import(`${modules}HorizontalScroller.razor.js`);
 const chatComposer = await importComponent("ChatComposer");
 const details = await import(`${modules}Details.razor.js`);

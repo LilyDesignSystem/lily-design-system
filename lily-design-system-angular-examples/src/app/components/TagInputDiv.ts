@@ -1,5 +1,8 @@
 import {
+    afterNextRender,
     ChangeDetectionStrategy,
+    DestroyRef,
+    inject,
     Component,
     effect,
     ElementRef,
@@ -10,8 +13,8 @@ import {
     viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
-import { restoreOnFormReset } from "./form-reset";
-import { provideFormValue } from "./form-value";
+import { followReset } from "./after-form-reset";
+import { LILY_FORM_MANAGED, provideFormValue } from "./form-value";
 import { applyPartAttributes, type PartAttributes } from "./part-attributes";
 import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
 
@@ -107,11 +110,30 @@ export class TagInputDiv implements OnInit {
     /** Emitted with the trimmed text when Enter adds a tag. */
     readonly added = output<string>();
 
+    private initial = "";
+    private readonly managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
+    private readonly reset = followReset(() => this.restore());
+
+    private restore(): void {
+        // Angular Forms has already chosen the reset value (including null,
+        // which its adapter maps to ""). Mirror it without emitting a change.
+        if (this.managed) this.field()!.nativeElement.value = this.value();
+        else this.value.set(this.initial);
+    }
+
     constructor() {
-        restoreOnFormReset(this.value);
+        inject(DestroyRef).onDestroy(() => this.reset(null));
+        afterNextRender(() => {
+            this.initial = this.value();
+            this.field()!.nativeElement.defaultValue = this.initial;
+        });
         effect((onCleanup) => {
             const field = this.field()?.nativeElement;
-            if (field) onCleanup(applyPartAttributes(field, this.inputAttributes(), FIELD_OWN));
+            if (!field) return;
+            onCleanup(applyPartAttributes(field, this.inputAttributes(), FIELD_OWN));
+            // Projected tags can contain other inputs. Follow only this editor,
+            // after its form attribute has been applied.
+            this.reset(field.form, field);
         });
     }
 
@@ -124,6 +146,10 @@ export class TagInputDiv implements OnInit {
     protected onKeydown(event: KeyboardEvent): void {
         const input = event.currentTarget as HTMLInputElement;
         if (!isTagEnter(event, input)) return;
+        // Native reset precedes the model update. Keep line breaks in the
+        // model for parse, even though a text input strips them.
+        const reset = this.reset.takeReset();
+        if (reset) this.restore();
         const draft = input.value;
         const text = this.value();
         const tags = tagsIn(text, this.parse());
@@ -131,11 +157,14 @@ export class TagInputDiv implements OnInit {
         event.preventDefault();
         const rest = offerTags(text, tags, this.add);
         if (input.value !== draft || this.value() !== text) return;
+        // Angular may skip the property write if this matches the last render.
+        if (reset && draft !== rest) input.value = rest;
         this.value.set(rest);
     }
 
     protected onPaste(event: ClipboardEvent): void {
         const field = event.currentTarget as HTMLInputElement;
+        if (this.reset.takeReset()) this.restore();
         if (pasteTags(event, field, this.parse(), this.add)) this.value.set(field.value);
     }
 

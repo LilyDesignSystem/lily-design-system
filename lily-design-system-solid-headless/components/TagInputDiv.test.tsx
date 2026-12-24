@@ -160,3 +160,26 @@ test("cancelled, composing and non-editable actions leave the draft and parser a
     expect(input.dispatchEvent(enterKey())).toBe(false);
     expect(add).toHaveBeenCalledOnce();
 });
+
+test("native reset restores the controlled draft and preserves multiline tag parsing", () => {
+    const onAdd = vi.fn((tag: string) => tag !== "Keep");
+    const onChange = vi.fn();
+    render(() => (
+        <form>
+            <Subject
+                label="Tags"
+                value={"One\nKeep,Two"}
+                parse={(text) => text.split(/[,\n]/)}
+                onAdd={onAdd}
+                onChange={onChange}
+            />
+        </form>
+    ));
+    const input = field("Tags");
+    input.value = "Discarded";
+    input.form!.reset();
+    expect(input.value).toBe("OneKeep,Two");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onAdd.mock.calls).toEqual([["One"], ["Keep"], ["Two"]]);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("Keep");
+});

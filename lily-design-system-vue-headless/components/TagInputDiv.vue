@@ -48,7 +48,7 @@
 // References:
 //   - WAI-ARIA textbox role: https://www.w3.org/TR/wai-aria-1.2/#textbox
 
-import { ref, useAttrs, type InputHTMLAttributes } from "vue";
+import { onMounted, ref, useAttrs, type InputHTMLAttributes } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 import { isTagEnter, offerTags, pasteTags, tagsIn } from "./tag-entry";
@@ -103,8 +103,12 @@ warnMissingName(
 const emit = defineEmits<{ add: [value: string] }>();
 
 const modelValue = defineModel<string>({ default: "" });
-const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
-useFormReset(modelValue, field);
+const field = ref<HTMLInputElement | null>(null);
+const initial = modelValue.value;
+const takeReset = useFormReset(modelValue, field);
+onMounted(() => {
+    field.value!.defaultValue = initial;
+});
 
 function add(tag: string): boolean {
     const accepted = props.onadd?.(tag) !== false;
@@ -116,18 +120,30 @@ function onkeydown(event: KeyboardEvent) {
     const input = event.currentTarget as HTMLInputElement;
     if (!isTagEnter(event, input)) return;
     const draft = input.value;
-    const text = modelValue.value;
+    const previous = modelValue.value;
+    // Native reset precedes the model update. Keep the original separators
+    // for parse, even though a text input strips line breaks.
+    const reset = takeReset();
+    const text = reset ? initial : previous;
     const tags = tagsIn(text, props.parse);
-    if (tags.length === 0) return;
+    if (tags.length === 0) {
+        if (reset) modelValue.value = initial;
+        return;
+    }
     event.preventDefault();
     const rest = offerTags(text, tags, add);
-    if (input.value !== draft || modelValue.value !== text) return;
+    if (input.value !== draft || modelValue.value !== previous) return;
+    // When the model already equals the result, Vue skips the DOM write.
+    if (reset && previous === rest) input.value = rest;
     modelValue.value = rest;
 }
 
 function onpaste(event: ClipboardEvent) {
     const input = event.currentTarget as HTMLInputElement;
-    if (pasteTags(event, input, props.parse, add)) modelValue.value = input.value;
+    if (pasteTags(event, input, props.parse, add)) {
+        takeReset();
+        modelValue.value = input.value;
+    }
 }
 </script>
 

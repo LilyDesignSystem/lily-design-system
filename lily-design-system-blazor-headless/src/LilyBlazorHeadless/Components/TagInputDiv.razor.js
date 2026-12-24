@@ -3,6 +3,8 @@
 // C# cannot prevent a browser default per key, and Enter must add a tag rather than submit the form only when the
 // field has text. Enter during an IME composition confirms the composition, so it adds nothing.
 
+import { afterFieldReset } from "../form-reset.js";
+
 // Puts text where the selection was, as typing would: insertText keeps undo and maxlength, and fires input itself.
 function insert(field, text, start, end) {
     field.setSelectionRange(start, end);
@@ -14,10 +16,20 @@ function insert(field, text, start, end) {
 }
 
 /** `parse` is true when the consumer gave Parse: .NET then splits the text (tasks.md P85-T9). */
-export function attach(field, dotnet, parse = false) {
+export function attach(field, dotnet, parse = false, initial) {
     let revision = 0;
     const invalidate = () => {
         revision++;
+    };
+    if (initial !== undefined) field.defaultValue = initial;
+    // A reset can restore the exact same text while a reply is in flight.
+    // Notify the binding before either a new command or the old reply runs.
+    const restore = () => {
+        field.dispatchEvent(new field.ownerDocument.defaultView.Event("input", { bubbles: true }));
+    };
+    const reset = afterFieldReset(field, restore, field);
+    const syncReset = () => {
+        if (reset.takeReset()) restore();
     };
     const editable = () => !field.readOnly && !field.matches(":disabled");
     const onKeydown = (event) => {
@@ -29,6 +41,7 @@ export function attach(field, dotnet, parse = false) {
             !editable()
         )
             return;
+        syncReset();
         const text = field.value;
         const value = text.trim();
         if (!value) return;
@@ -38,6 +51,7 @@ export function attach(field, dotnet, parse = false) {
             ? dotnet.invokeMethodAsync("OnTagsAdd", text)
             : dotnet.invokeMethodAsync("OnTagAdd", value);
         void Promise.resolve(result).then((answer) => {
+            syncReset();
             if (action !== revision || text !== field.value || !editable()) return;
             if (parse) field.value = answer;
             else if (answer !== false) field.value = "";
@@ -49,9 +63,11 @@ export function attach(field, dotnet, parse = false) {
         const text = event.clipboardData?.getData("text/plain");
         if (!text) return;
         event.preventDefault();
+        syncReset();
         const { selectionStart, selectionEnd, value } = field;
         const action = ++revision;
         void dotnet.invokeMethodAsync("OnTagsPaste", text).then((rest) => {
+            syncReset();
             if (rest && action === revision && value === field.value && editable()) {
                 insert(field, rest, selectionStart, selectionEnd);
             }
@@ -70,6 +86,7 @@ export function attach(field, dotnet, parse = false) {
         },
         dispose() {
             invalidate();
+            reset();
             field.removeEventListener("input", invalidate);
             field.removeEventListener("keydown", onKeydown);
             field.removeEventListener("paste", onPaste);

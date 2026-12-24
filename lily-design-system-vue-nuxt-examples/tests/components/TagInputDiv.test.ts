@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/vue";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 import { nextTick } from "vue";
 
 import Subject from "../../components/TagInputDiv.vue";
@@ -157,4 +157,113 @@ test("cancelled, composing and non-editable actions leave the draft and parser a
     group.disabled = false;
     expect(input.dispatchEvent(enterKey())).toBe(false);
     expect(add).toHaveBeenCalledOnce();
+});
+
+function resetPage(initial: string) {
+    const offer = vi.fn((tag: string) => tag !== "Keep");
+    const form = document.body.appendChild(document.createElement("form"));
+    onTestFinished(() => form.remove());
+    const page = render(Subject, {
+        container: form,
+        props: {
+            label: "Tags",
+            modelValue: initial,
+            parse: (text: string) => text.split(/[,\n]/),
+            onadd: offer,
+        },
+    });
+    const input = field("Tags");
+    const edit = (text: string) => fireEvent.update(input, text);
+    const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        await nextTick();
+        expect(page.emitted()["update:modelValue"]?.at(-1)).toEqual([input.value]);
+    };
+    return { input, edit, settle, offer };
+}
+
+function enter(input: HTMLInputElement) {
+    const event = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    input.dispatchEvent(event);
+    return event;
+}
+
+test.each([
+    { initial: "", offered: [], rest: "" },
+    { initial: "Original", offered: ["Original"], rest: "" },
+    { initial: "One\nKeep,Two", offered: ["One", "Keep", "Two"], rest: "Keep" },
+])(
+    "Enter immediately after reset uses $initial and the reset never replays",
+    async ({ initial, offered, rest }) => {
+        const { input, edit, settle, offer } = resetPage(initial);
+        await edit("Discarded");
+        input.form!.reset();
+        expect(enter(input).defaultPrevented).toBe(offered.length > 0);
+        await settle();
+        expect(offer.mock.calls.map(([tag]) => tag)).toEqual(offered);
+        expect(input.value).toBe(rest);
+    },
+);
+
+test("a cancelled reset keeps the draft and a later edit supersedes a successful reset", async () => {
+    const { input, edit, settle, offer } = resetPage("Original");
+    await edit("Current");
+    input.form!.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    input.form!.reset();
+    enter(input);
+    input.form!.reset();
+    await edit("New");
+    await settle();
+    expect(input.value).toBe("New");
+    enter(input);
+    expect(offer.mock.calls).toEqual([["Current"], ["New"]]);
+});
+
+test("a rejected paste after reset stays in the restored draft", async () => {
+    const { input, edit, settle, offer } = resetPage("AB");
+    await edit("Discarded");
+    input.form!.reset();
+    input.setSelectionRange(1, 1);
+    const event = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: { getData: () => "One,Keep" } });
+    expect(input.dispatchEvent(event)).toBe(false);
+    await settle();
+    expect(offer.mock.calls).toEqual([["One"], ["Keep"]]);
+    expect(input.value).toBe("AKeepB");
+});
+
+test("accepting a restored tag clears the field even if the previous model was empty", async () => {
+    const { input, edit, settle, offer } = resetPage("Original");
+    await edit("");
+    input.form!.reset();
+    enter(input);
+    await settle();
+    expect(offer.mock.calls).toEqual([["Original"]]);
+    expect(input.value).toBe("");
+});
+
+test("a rejected draft survives a second immediate Enter without replaying accepted tags", async () => {
+    const { input, edit, settle, offer } = resetPage("One,Keep");
+    await edit("Discarded");
+    input.form!.reset();
+    enter(input);
+    enter(input);
+    await settle();
+    expect(offer.mock.calls).toEqual([["One"], ["Keep"], ["Keep"]]);
+    expect(input.value).toBe("Keep");
+});
+
+test("an add callback can start a new draft during the first Enter after reset", async () => {
+    const { input, edit, settle, offer } = resetPage("Original");
+    await edit("Discarded");
+    offer.mockImplementationOnce(() => {
+        input.value = "Next";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return true;
+    });
+    input.form!.reset();
+    enter(input);
+    await settle();
+    expect(offer.mock.calls).toEqual([["Original"]]);
+    expect(input.value).toBe("Next");
 });

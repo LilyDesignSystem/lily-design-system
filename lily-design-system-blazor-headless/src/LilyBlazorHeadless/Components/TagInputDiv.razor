@@ -32,7 +32,7 @@
 
 <div class="@($"tag-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     @ChildContent
-    <input class="tag-input-div-field" type="text" @attributes="InputAttributes" aria-labelledby="@(string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+    <input class="tag-input-div-field" type="text" @attributes="InputAttributes" aria-labelledby="@(string.IsNullOrEmpty(Label) ? AdditionalAttributes?.GetValueOrDefault("aria-labelledby") : null)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled" placeholder="@Placeholder" name="@Name" required="@Required" @ref="_field" @bind:get="Value" @bind:set="EditAsync" @bind:event="oninput" />
 </div>
 
 @code {
@@ -62,13 +62,22 @@
     private bool _parsing;
     private bool _disposed;
 
+    // A newer edit or reset can have the same text as the pending action.
+    private long _revision;
+
+    private Task EditAsync(string? value)
+    {
+        _revision++;
+        return SetValueAsync(value);
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
             _self = DotNetObjectReference.Create(this);
             _parsing = Parse is not null;
-            _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self, _parsing);
+            _module = await ElementModule.AttachAsync(JS, ModulePath, _field, _self, _parsing, Value ?? "");
             if (_disposed)
             {
                 await _module.DisposeAsync();
@@ -100,11 +109,12 @@
     public async Task<string> OnTagsAdd(string text)
     {
         if (!CanParse) return text;
-        var draft = Value;
         var tags = TagsIn(text);
         if (tags.Count == 0) return text;
-        var rest = await OfferAsync(text, tags);
-        if (!CanParse || Value != draft) return Value;
+        var revision = ++_revision;
+        var draft = Value;
+        var rest = await OfferAsync(text, tags, revision, draft);
+        if (!CanParse || revision != _revision || Value != draft) return Value;
         await SetValueAsync(rest);
         StateHasChanged();
         return rest;
@@ -117,8 +127,10 @@
         if (!CanParse) return text;
         var tags = TagsIn(text);
         if (tags.Count < 2) return text;
-        var rest = await OfferAsync(text, tags);
-        if (!CanParse) return text;
+        var revision = ++_revision;
+        var draft = Value;
+        var rest = await OfferAsync(text, tags, revision, draft);
+        if (!CanParse || revision != _revision || Value != draft) return text;
         StateHasChanged();
         return rest;
     }
@@ -127,7 +139,7 @@
 
     // As offerTags in shared/tag-entry.ts: "" when all were accepted, the text itself when all were rejected, otherwise the
     // rejected tags as they stood in it, each followed by the separator that followed it there.
-    private async Task<string> OfferAsync(string text, List<string> tags)
+    private async Task<string> OfferAsync(string text, List<string> tags, long revision, string draft)
     {
         var refused = new List<int>();
         for (var i = 0; i < tags.Count; i++)
@@ -136,7 +148,7 @@
             else
             {
                 await OnAdd.InvokeAsync(tags[i]);
-                if (!CanParse) return text;
+                if (!CanParse || revision != _revision || Value != draft) return text;
             }
         }
         if (refused.Count == 0) return "";

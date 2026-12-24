@@ -142,6 +142,32 @@ public class TagInputDivTests : TestContext
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
+    public async Task Restoring_the_same_text_during_a_callback_stops_the_old_tag_batch(bool paste)
+    {
+        var added = new List<string>();
+        var started = new TaskCompletionSource();
+        var done = new TaskCompletionSource();
+        async Task OnAdd(string tag)
+        {
+            added.Add(tag);
+            started.TrySetResult();
+            await done.Task;
+        }
+        var cut = Make(p => p.Add(x => x.Value, "a,b")
+            .Add(x => x.Parse, text => text.Split(','))
+            .Add(x => x.OnAdd, EventCallback.Factory.Create<string>(this, OnAdd)));
+        var adding = cut.InvokeAsync(() => paste ? cut.Instance.OnTagsPaste("a,b") : cut.Instance.OnTagsAdd("a,b"));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        cut.Find("input").Input("a,b");
+        done.SetResult();
+        await adding;
+        Assert.Equal(["a"], added);
+        Assert.Equal("a,b", cut.Instance.Value);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
     public async Task Disabling_during_a_callback_stops_the_remaining_tags(bool paste)
     {
         var added = new List<string>();
