@@ -153,6 +153,31 @@
     },
     {
       "fn": "isCalendarDate",
+      "args": ["2024-12-32"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2024-12-31"],
+      "expected": true
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2024-02-29"],
+      "expected": true
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2024-02-30"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2024-02-00"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
       "args": ["2024-02-29\n"],
       "expected": false
     },
@@ -499,6 +524,16 @@
     },
     {
       "fn": "canAddItem",
+      "args": [2, 1],
+      "expected": false
+    },
+    {
+      "fn": "canAddItem",
+      "args": [0, 0],
+      "expected": false
+    },
+    {
+      "fn": "canAddItem",
       "args": [0, null],
       "expected": true
     },
@@ -526,6 +561,16 @@
       "fn": "canAddItem",
       "args": [1, -2],
       "throws": "limit"
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [1, 0],
+      "expected": true
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [1, 2],
+      "expected": false
     },
     {
       "fn": "canRemoveItem",
