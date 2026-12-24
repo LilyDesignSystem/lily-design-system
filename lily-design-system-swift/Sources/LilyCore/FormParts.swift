@@ -129,12 +129,27 @@ public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) thr
     let text = magnitude.trimmingCharacters(in: quantityWhitespace)
     if text.isEmpty { return .empty }
     let unsigned = text.first == "+" || text.first == "-" ? text.dropFirst() : Substring(text)
-    let halves = unsigned.split(separator: ".", omittingEmptySubsequences: false)
+    let halves = unsigned.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
     let digits = { (s: Substring) in s.utf8.allSatisfy { (48...57).contains($0) } }
-    guard (1...2).contains(halves.count), halves.allSatisfy(digits), !(halves.allSatisfy(\.isEmpty)),
-        !halves[0].isEmpty || (halves.count == 2 && !halves[1].isEmpty),
-        let n = Double(text.hasSuffix(".") ? text + "0" : text)
-    else { return .notANumber }
+    guard halves.allSatisfy(digits), !halves.allSatisfy(\.isEmpty) else { return .notANumber }
+    // Double.init can reject very long strings, even a small number padded with zeros.
+    let integer = halves[0].drop(while: { $0 == "0" })
+    let sign = text.first == "-" ? "-" : ""
+    let n: Double
+    if integer.count > 309 {
+        n = sign.isEmpty ? .infinity : -.infinity
+    } else {
+        var fraction = halves.count == 2 ? halves[1] : ""
+        // Double can round a midpoint up when it has a long suffix of zeros.
+        while fraction.last == "0" { fraction.removeLast() }
+        // Every binary64 rounding midpoint ends by decimal place 1075. Beyond
+        // that point only whether the remaining digits break a tie matters.
+        let tail = fraction.utf8.count > 1075 ? "1" : ""
+        let whole = integer.isEmpty ? "0" : String(integer)
+        let decimal = fraction.isEmpty ? "" : "." + String(fraction.prefix(1075)) + tail
+        guard let value = Double(sign + whole + decimal) else { return .notANumber }
+        n = value
+    }
     if let min, n < min { return .belowMinimum }
     if let max, n > max { return .aboveMaximum }
     return n.isFinite ? nil : .notANumber

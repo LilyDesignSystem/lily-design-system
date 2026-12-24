@@ -6,6 +6,20 @@ import Testing
 
 @testable import LilyCore
 
+@Test func quantityValidatesTheWholePasteBeforeCheckingLimits() throws {
+    let digits = String(repeating: "0", count: 50_000) + "12"
+    #expect(try quantityProblem(digits + "x", min: 0, max: 10) == .notANumber)
+    #expect(try quantityProblem(digits + ".5", min: 0, max: 10) == .aboveMaximum)
+    #expect(try quantityProblem(String(repeating: ".", count: 50_000), min: nil, max: nil) == .notANumber)
+    let nines = String(repeating: "9", count: 50_000)
+    #expect(try quantityProblem("-" + nines, min: 0, max: nil) == .belowMinimum)
+    #expect(try quantityProblem(nines, min: nil, max: nil) == .notANumber)
+    #expect(try quantityProblem("0." + nines, min: 1, max: 1) == nil)
+    let midpoint = "1.00000000000000011102230246251565404236316680908203125" + String(repeating: "0", count: 50_000)
+    #expect(try quantityProblem(midpoint, min: nil, max: 1) == nil)
+    #expect(try quantityProblem(midpoint + "1", min: nil, max: 1) == .aboveMaximum)
+}
+
 private struct Unknown: Error, CustomStringConvertible {
     let description: String
 }

@@ -273,6 +273,56 @@
     },
     {
       "fn": "quantityProblem",
+      "args": ["+.50", 0, 0.5],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-.5", -0.5, 0],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["+001.", 1, 1],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-.0", 0, 0],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1.2.3", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1..", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["+.", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1e2", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["2\u0000", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["−1", 0, 1],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
       "args": ["\ufeff +1.50\u00a0", 0, 2],
       "expected": null
     },

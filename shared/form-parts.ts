@@ -100,7 +100,7 @@ export function quantityProblem(
         throw new FormPartsError("limit", `min ${min} is above max ${max}`);
     const text = magnitude.trim();
     if (text === "") return "empty";
-    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(text)) return "not-a-number";
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return "not-a-number";
     const n = Number(text);
     if (min !== null && n < min) return "below-minimum";
     if (max !== null && n > max) return "above-maximum";

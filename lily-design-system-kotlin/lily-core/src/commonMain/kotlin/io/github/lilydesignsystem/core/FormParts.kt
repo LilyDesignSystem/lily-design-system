@@ -52,7 +52,7 @@ public fun dateSequence(order: DateFieldOrder, precision: DateFieldPrecision): L
 
 private val VALUE = Regex("^([0-9]{1,4})(?:-([0-9]{1,2})(?:-([0-9]{1,2}))?)?$")
 private val CALENDAR = Regex("^([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?$")
-private val NUMBER = Regex("^[+-]?([0-9]+\\.?[0-9]*|\\.[0-9]+)$")
+private val NUMBER = Regex("^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$")
 
 /** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
 public fun splitDateValue(value: String, precision: DateFieldPrecision): DateParts {

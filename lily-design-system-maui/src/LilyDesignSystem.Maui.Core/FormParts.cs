@@ -53,7 +53,7 @@ public static partial class FormParts
     [GeneratedRegex(@"^([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?\z")]
     private static partial Regex CalendarPattern();
 
-    [GeneratedRegex(@"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$")]
+    [GeneratedRegex(@"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)\z")]
     private static partial Regex NumberPattern();
 
     // ECMAScript whitespace and line terminators, as trimmed by shared/form-parts.ts.

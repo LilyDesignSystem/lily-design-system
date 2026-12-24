@@ -25,6 +25,14 @@ import kotlinx.serialization.json.jsonPrimitive
 
 class VectorTest {
     @Test
+    fun quantityValidatesTheWholePasteBeforeCheckingLimits() {
+        val digits = "0".repeat(50_000) + "12"
+        assertEquals(QuantityProblem.NotANumber, quantityProblem(digits + "x", 0.0, 10.0))
+        assertEquals(QuantityProblem.AboveMaximum, quantityProblem(digits + ".5", 0.0, 10.0))
+        assertEquals(QuantityProblem.NotANumber, quantityProblem(".".repeat(50_000), null, null))
+    }
+
+    @Test
     fun typeaheadRestartsAcrossTimestampExtremes() {
         for ((start, end) in listOf(Long.MIN_VALUE to Long.MAX_VALUE, Long.MAX_VALUE to Long.MIN_VALUE)) {
             assertEquals(TypeaheadState("b", end), nextTypeaheadState(TypeaheadState("a", start), "b", end))

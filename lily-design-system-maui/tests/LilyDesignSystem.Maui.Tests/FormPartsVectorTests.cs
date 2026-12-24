@@ -6,6 +6,15 @@ namespace LilyDesignSystem.Maui.Tests;
 // shared/vectors/form-parts.json against the C# port (tasks.md P62-T3): every case, including those that must throw.
 public class FormPartsVectorTests
 {
+    [Fact]
+    public void Quantity_validates_the_whole_paste_before_checking_limits()
+    {
+        var digits = new string('0', 50_000) + "12";
+        Assert.Equal("not-a-number", FormParts.QuantityProblem(digits + "x", 0, 10));
+        Assert.Equal("above-maximum", FormParts.QuantityProblem(digits + ".5", 0, 10));
+        Assert.Equal("not-a-number", FormParts.QuantityProblem(new string('.', 50_000), null, null));
+    }
+
     private static int Whole(JsonElement e, string reason)
     {
         var n = e.GetDouble();
