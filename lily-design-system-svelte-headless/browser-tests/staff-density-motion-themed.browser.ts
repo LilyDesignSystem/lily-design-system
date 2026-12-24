@@ -240,7 +240,7 @@ describe("component motion", () => {
             el.style.removeProperty("--lily-duration-disclosure");
             await frame();
             el.open = true;
-            await expect.poll(() => panel(el), "the fade ends").toBe(1);
+            await expect.poll(() => panel(el), { message: "the fade ends" }).toBe(1);
             el.open = false;
             expect(
                 el.querySelector("p")!.checkVisibility(),
