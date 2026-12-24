@@ -118,7 +118,7 @@ Hwel tekst may hyllowgh skrifa ino, ha botton-ikon a idzhek kowtys dewis-deiz WA
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Botton-ikon a idzhek hwel whelas. Gwaskans Return, po botton &#9166; ryb an hwel
 
 ## picker-bar — an rew pennfolen kowl unweyth
 
-`picker-bar` a dhyskwedh whelas, tebel, yeth, myns skrif ha rannans yn unn rew, gans an set kowl a debelyow kehevelys ha skal tekst seyth-kamm kevrys a-rag. Pub hanow hedhesys a dheu yn unn `labels` objekt ilvyn. Ev a dhiskwa ynwedh link-picker kyns pan dhrehevyth kevrennow, ha time-zone-picker wosa an locale pan re'th leubel parth-termyn ha locale dhodho.
+`picker-bar` a dhyskwedh whelas, tebel, yeth, myns skrif ha rannans yn unn rew, gans an set kowl a debelyow kehevelys ha skal tekst seyth-kamm kevrys a-rag. Pub hanow hedhesys a dheu yn unn `messages` objekt ilvyn. Ev a dhiskwa ynwedh link-picker kyns pan dhrehevyth kevrennow, ha time-zone-picker wosa an locale pan re'th leubel parth-termyn ha locale dhodho.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Botton-ikon a idzhek hwel whelas. Gwaskans Return, po botton &#9166; ryb an hwel
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

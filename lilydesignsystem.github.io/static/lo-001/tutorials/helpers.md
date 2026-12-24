@@ -118,7 +118,7 @@ theme-picker, locale-picker ແລະ text-size-picker ແຕ່ລະອັນ�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ theme-picker, locale-picker ແລະ text-size-picker ແຕ່ລະອັນ�
 
 ## picker-bar — ທັງແຖວສ່ວນຫົວໃນຄັ້ງດຽວ
 
-`picker-bar` ສະແດງການຄົ້ນຫາ, ຮູບແບບສີສັນ, ໂລແຄລ, ຂະໜາດຕົວອັກສອນ ແລະການແບ່ງປັນໃນແຖວດຽວ, ພ້ອມຊຸດເຕັມຂອງຮູບແບບສີສັນອ້າງອີງ ແລະມາດຕາສ່ວນຂໍ້ຄວາມເຈັດຂັ້ນທີ່ເຊື່ອມຕໍ່ໄວ້ກ່ອນ. ທຸກຊື່ທີ່ເຂົ້າເຖິງໄດ້ມາໃນອອບເຈັກຈຳເປັນດຽວ `labels` . ມັນຍັງສະແດງ link-picker ກ່ອນເມື່ອທ່ານສົ່ງລິ້ງ, ແລະ time-zone-picker ຫຼັງ locale ເມື່ອທ່ານໃຫ້ປ້າຍເຂດເວລາ ແລະ locale.
+`picker-bar` ສະແດງການຄົ້ນຫາ, ຮູບແບບສີສັນ, ໂລແຄລ, ຂະໜາດຕົວອັກສອນ ແລະການແບ່ງປັນໃນແຖວດຽວ, ພ້ອມຊຸດເຕັມຂອງຮູບແບບສີສັນອ້າງອີງ ແລະມາດຕາສ່ວນຂໍ້ຄວາມເຈັດຂັ້ນທີ່ເຊື່ອມຕໍ່ໄວ້ກ່ອນ. ທຸກຊື່ທີ່ເຂົ້າເຖິງໄດ້ມາໃນອອບເຈັກຈຳເປັນດຽວ `messages` . ມັນຍັງສະແດງ link-picker ກ່ອນເມື່ອທ່ານສົ່ງລິ້ງ, ແລະ time-zone-picker ຫຼັງ locale ເມື່ອທ່ານໃຫ້ປ້າຍເຂດເວລາ ແລະ locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ theme-picker, locale-picker ແລະ text-size-picker ແຕ່ລະອັນ�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

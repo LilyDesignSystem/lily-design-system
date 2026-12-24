@@ -5535,3 +5535,12 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       the form now, so the effect runs again only when the form changes. The components that read the form from the element itself
       were not affected. Each has a test that renders between the two steps, and each test failed before. React, Vue and Angular
       keep one listener across renders already, and Solid passes the same test (kept for `SwitchButton`).
+- [x] **P99-T16 (P1) The docs site must build on every push.** (done 2026-12-24)
+      The dependency update of 24 December (P98-T18) moved the site to helper versions that renamed `labels` to `messages` (P87-T5).
+      Every page threw while it rendered, CI was green, and the deploy failed; the live site kept the version before. Only the weekly
+      jobs built the site. Fixed: ten calls pass `messages`; the calendar, grid, Gantt and kanban demos had lost their labels in
+      silence, since the prop is optional there. The helpers, patient administration and worldwide tutorials (every language) and
+      the Svelte label pack README taught the old prop. `bin/ci --job site-build` type-checks and prerenders the site in `ci.yml`.
+- [ ] **P99-T17 (P2) A renamed prop should fail loudly.** A Svelte helper given `labels` puts it in its rest props and renders
+      `labels="[object Object]"` on the root, with no name on its controls. Advice: a development warning when `labels` is passed to
+      a package that takes `messages`, for one minor release. Verify: a test per helper.

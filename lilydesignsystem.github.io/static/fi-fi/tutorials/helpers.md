@@ -118,7 +118,7 @@ Tekstikenttä, johon voi kirjoittaa, sekä kuvakepainike, joka avaa WAI-ARIA APG
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Kuvakepainike, joka avaa hakukentän. Return-näppäimen tai kentän vieressä o
 
 ## picker-bar — koko ylätunnisterivi kerralla
 
-`picker-bar` renderöi haun, teeman, kielen, tekstikoon ja jaon yhdelle riville, ja täysi viiteteemojen joukko sekä seitsenportainen tekstiasteikko on valmiiksi kytketty. Jokainen saavutettava nimi tulee yhdessä pakollisessa `labels` -oliossa. Se näyttää myös link-pickerin ensimmäisenä, kun annat linkit, ja time-zone-pickerin kieliasetuksen jälkeen, kun annat sille aikavyöhykkeen nimen ja kieliasetuksen.
+`picker-bar` renderöi haun, teeman, kielen, tekstikoon ja jaon yhdelle riville, ja täysi viiteteemojen joukko sekä seitsenportainen tekstiasteikko on valmiiksi kytketty. Jokainen saavutettava nimi tulee yhdessä pakollisessa `messages` -oliossa. Se näyttää myös link-pickerin ensimmäisenä, kun annat linkit, ja time-zone-pickerin kieliasetuksen jälkeen, kun annat sille aikavyöhykkeen nimen ja kieliasetuksen.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Kuvakepainike, joka avaa hakukentän. Return-näppäimen tai kentän vieressä o
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

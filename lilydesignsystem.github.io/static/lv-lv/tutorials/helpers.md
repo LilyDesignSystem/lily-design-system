@@ -118,7 +118,7 @@ Teksta lauks, kurā var rakstīt, plus ikonas poga, kas atver WAI-ARIA APG datum
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Ikonas poga, kas atver meklēšanas lauku. Nospiežot Return vai pogu &#9166; bl
 
 ## picker-bar — visa galvenes rinda uzreiz
 
-`picker-bar` attēlo meklēšanu, motīvu, lokāli, teksta izmēru un kopīgošanu vienā rindā, ar pilnu atsauces motīvu kopu un septiņpakāpju teksta skalu iepriekš savienotiem. Katrs pieejamais nosaukums nāk vienā obligātā `labels` objektā. Tā arī rāda link-picker pirmo, kad nododat saites, un time-zone-picker aiz lokalizācijas, kad tai dodat laika joslas etiķeti un lokalizāciju.
+`picker-bar` attēlo meklēšanu, motīvu, lokāli, teksta izmēru un kopīgošanu vienā rindā, ar pilnu atsauces motīvu kopu un septiņpakāpju teksta skalu iepriekš savienotiem. Katrs pieejamais nosaukums nāk vienā obligātā `messages` objektā. Tā arī rāda link-picker pirmo, kad nododat saites, un time-zone-picker aiz lokalizācijas, kad tai dodat laika joslas etiķeti un lokalizāciju.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Ikonas poga, kas atver meklēšanas lauku. Nospiežot Return vai pogu &#9166; bl
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

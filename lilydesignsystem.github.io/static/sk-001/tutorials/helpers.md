@@ -118,7 +118,7 @@ Textové pole, do ktorého možno písať, plus tlačidlo s ikonou, ktoré otvor
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Tlačidlo s ikonou, ktoré otvorí vyhľadávacie pole. Stlačenie Return alebo 
 
 ## picker-bar — celý riadok hlavičky naraz
 
-`picker-bar` vykresľuje vyhľadávanie, tému, miestne nastavenie, veľkosť textu a zdieľanie v jednom riadku, s úplnou sadou referenčných tém a sedemstupňovou škálou textu vopred zapojenými. Každý prístupný názov prichádza v jednom povinnom objekte `labels` . Zobrazí aj link-picker ako prvý, keď odovzdáte odkazy, a time-zone-picker za lokalitou, keď mu dáte označenie časového pásma a lokalitu.
+`picker-bar` vykresľuje vyhľadávanie, tému, miestne nastavenie, veľkosť textu a zdieľanie v jednom riadku, s úplnou sadou referenčných tém a sedemstupňovou škálou textu vopred zapojenými. Každý prístupný názov prichádza v jednom povinnom objekte `messages` . Zobrazí aj link-picker ako prvý, keď odovzdáte odkazy, a time-zone-picker za lokalitou, keď mu dáte označenie časového pásma a lokalitu.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Tlačidlo s ikonou, ktoré otvorí vyhľadávacie pole. Stlačenie Return alebo 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

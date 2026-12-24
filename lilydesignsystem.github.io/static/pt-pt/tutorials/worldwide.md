@@ -79,7 +79,7 @@ O seletor de idioma define `lang` e `dir` na página, para que o árabe ou o heb
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 A grelha de dados, o quadro kanban, o calendário, o gráfico de Gantt e o filtro têm muitos rótulos para leitores de tela. O Lily fornece-os em 64 idiomas como pacotes de rótulos. Só o inglês está revisto; os outros 63 são rascunhos automáticos, por isso peça a um falante nativo que verifique o texto antes de confiar num. Um pacote nunca recorre a outro idioma.

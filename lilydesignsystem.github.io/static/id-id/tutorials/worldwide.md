@@ -79,7 +79,7 @@ Pemilih bahasa menetapkan `lang` dan `dir` pada halaman, sehingga bahasa Arab at
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 Kisi data, papan kanban, kalender, bagan Gantt, dan filter membawa banyak label pembaca layar. Lily menyediakannya dalam 64 bahasa sebagai paket label. Hanya bahasa Inggris yang ditinjau; 63 lainnya draf mesin, jadi mintalah penutur asli memeriksa kata-katanya sebelum Anda mengandalkannya. Paket tidak pernah beralih ke bahasa lain.

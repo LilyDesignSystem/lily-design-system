@@ -118,7 +118,7 @@ Idatz dezakezun testu-eremu bat, gehi WAI-ARIA APG data-hautatzaile elkarrizketa
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Bilaketa-eremu bat irekitzen duen ikono-botoia. Return sakatzeak, edo eremuaren 
 
 ## picker-bar — goiburuko errenkada osoa aldi berean
 
-`picker-bar` bilaketa, gaia, locale-a, testu-tamaina eta partekatzea errenkada bakarrean errendatzen ditu, erreferentzia-gaien multzo osoarekin eta zazpi mailako testu-eskalarekin aurrekonfiguratuta. Izen irisgarri guztiak `labels` objektu beharrezko bakarrean datoz. Gainera, link-picker erakusten du lehenik estekak ematen dizkiozunean, eta time-zone-picker eskualde-ezarpenaren ondoren ordu-eremuaren etiketa eta eskualde-ezarpena ematen dizkiozunean.
+`picker-bar` bilaketa, gaia, locale-a, testu-tamaina eta partekatzea errenkada bakarrean errendatzen ditu, erreferentzia-gaien multzo osoarekin eta zazpi mailako testu-eskalarekin aurrekonfiguratuta. Izen irisgarri guztiak `messages` objektu beharrezko bakarrean datoz. Gainera, link-picker erakusten du lehenik estekak ematen dizkiozunean, eta time-zone-picker eskualde-ezarpenaren ondoren ordu-eremuaren etiketa eta eskualde-ezarpena ematen dizkiozunean.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Bilaketa-eremu bat irekitzen duen ikono-botoia. Return sakatzeak, edo eremuaren 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

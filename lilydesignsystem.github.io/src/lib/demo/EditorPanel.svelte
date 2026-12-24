@@ -27,7 +27,7 @@
     onchange={(v: string) => (markdown = v)}
     label={s.editor.label}
     toolbarLabel={s.editor.toolbarLabel}
-    labels={pick(MARKDOWN_TOOLS)}
+    messages={pick(MARKDOWN_TOOLS)}
     tools={MARKDOWN_TOOLS as never}
     rows={10}
     name="demo-markdown"
@@ -38,7 +38,7 @@
     onchange={(v: string) => (org = v)}
     label={s.editor.label}
     toolbarLabel={s.editor.toolbarLabel}
-    labels={pick(ORG_TOOLS)}
+    messages={pick(ORG_TOOLS)}
     tools={ORG_TOOLS as never}
     {today}
     rows={10}

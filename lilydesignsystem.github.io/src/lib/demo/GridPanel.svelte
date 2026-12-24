@@ -1,6 +1,6 @@
 <script lang="ts">
   import DataGrid from '@lilydesignsystem/svelte-data-grid';
-  import type { DataGridColumn, DataGridLabels } from '@lilydesignsystem/svelte-data-grid';
+  import type { DataGridColumn, DataGridMessages } from '@lilydesignsystem/svelte-data-grid';
   import { labelsFor, type LabelPack } from '@lilydesignsystem/svelte-locale-translations';
   import { addDays, type DemoStrings } from './strings.js';
 
@@ -25,7 +25,7 @@
       hours: [8, 12, 24, 10, 6, 4][i]
     }))
   );
-  const labels = $derived(labelsFor('data-grid', pack) as DataGridLabels);
+  const labels = $derived(labelsFor('data-grid', pack) as DataGridMessages);
   let selected = $state<string[]>([]);
 </script>
 
@@ -40,5 +40,5 @@
   bind:selected
   pageSize={4}
   movableColumns
-  {labels}
+  messages={labels}
 />

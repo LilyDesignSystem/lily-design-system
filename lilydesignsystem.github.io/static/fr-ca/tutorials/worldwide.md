@@ -79,7 +79,7 @@ Le sélecteur de langue définit `lang` et `dir` sur la page, si bien que l'arab
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 La grille de données, le tableau kanban, le calendrier, le diagramme de Gantt et le filtre contiennent de nombreuses étiquettes pour lecteurs d'écran. Lily les fournit en 64 langues sous forme de paquets d'étiquettes. Seul l'anglais est relu ; les 63 autres sont des brouillons automatiques : faites vérifier la formulation par un locuteur natif avant de vous y fier. Un paquet ne se rabat jamais sur une autre langue.

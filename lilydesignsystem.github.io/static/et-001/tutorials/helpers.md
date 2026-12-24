@@ -118,7 +118,7 @@ Tekstiväli, kuhu saab kirjutada, pluss ikoonnupp, mis avab WAI-ARIA APG kuupäe
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Ikoonnupp, mis avab otsinguvälja. Return-klahvi või välja kõrval oleva &#916
 
 ## picker-bar — kogu päisejada korraga
 
-`picker-bar` renderdab otsingu, teema, keele, teksti suuruse ja jagamise ühes reas, täieliku viiteteemade komplekti ja seitsmeastmelise tekstiskaalaga eelnevalt ühendatud. Iga ligipääsetav nimi tuleb ühes kohustuslikus `labels` objektis. See näitab ka link-pickerit esimesena, kui annate lingid, ja time-zone-pickerit lokaadi järel, kui annate sellele ajavööndi sildi ja lokaadi.
+`picker-bar` renderdab otsingu, teema, keele, teksti suuruse ja jagamise ühes reas, täieliku viiteteemade komplekti ja seitsmeastmelise tekstiskaalaga eelnevalt ühendatud. Iga ligipääsetav nimi tuleb ühes kohustuslikus `messages` objektis. See näitab ka link-pickerit esimesena, kui annate lingid, ja time-zone-pickerit lokaadi järel, kui annate sellele ajavööndi sildi ja lokaadi.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Ikoonnupp, mis avab otsinguvälja. Return-klahvi või välja kõrval oleva &#916
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

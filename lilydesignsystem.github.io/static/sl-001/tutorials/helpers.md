@@ -118,7 +118,7 @@ Besedilno polje, v katerega lahko tipkate, plus gumb z ikono, ki odpre pogovorno
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Gumb z ikono, ki odpre iskalno polje. Pritisk tipke Return ali gumba &#9166; ob 
 
 ## picker-bar — cela vrstica glave naenkrat
 
-`picker-bar` izriše iskanje, temo, področno nastavitev, velikost besedila in deljenje v eni vrstici, s popolnim naborom referenčnih tem in sedemstopenjsko lestvico besedila vnaprej povezanima. Vsako dostopno ime prihaja v enem obveznem `labels` objektu. Prikaže tudi link-picker na prvem mestu, ko podate povezave, in time-zone-picker za jezikovno nastavitvijo, ko mu date oznako časovnega pasu in jezikovno nastavitev.
+`picker-bar` izriše iskanje, temo, področno nastavitev, velikost besedila in deljenje v eni vrstici, s popolnim naborom referenčnih tem in sedemstopenjsko lestvico besedila vnaprej povezanima. Vsako dostopno ime prihaja v enem obveznem `messages` objektu. Prikaže tudi link-picker na prvem mestu, ko podate povezave, in time-zone-picker za jezikovno nastavitvijo, ko mu date oznako časovnega pasu in jezikovno nastavitev.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Gumb z ikono, ki odpre iskalno polje. Pritisk tipke Return ali gumba &#9166; ob 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

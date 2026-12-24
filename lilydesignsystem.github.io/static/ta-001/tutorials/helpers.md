@@ -118,7 +118,7 @@ theme-picker, locale-picker மற்றும் text-size-picker ஒவ்வ�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO மதிப்பு `<input type="date">` அனுப்புவதற�
 
 ## picker-bar — முழு தலைப்பு வரிசை ஒரே நேரத்தில்
 
-`picker-bar` தேடல், தீம், இடமொழி, உரை அளவு மற்றும் பகிர்வை ஒரு வரிசையில் வழங்குகிறது, முழு குறிப்புத் தீம் தொகுப்பு மற்றும் ஏழு-படி உரை அளவுகோல் முன்கூட்டியே இணைக்கப்பட்டவை. ஒவ்வொரு அணுகத்தக்க பெயரும் ஒரு கட்டாய `labels` பொருளில் வருகிறது. இணைப்புகளைக் கொடுத்தால் அது link-picker ஐ முதலில் காட்டும், நேர மண்டல லேபிளும் மொழியமைப்பும் கொடுத்தால் மொழியமைப்புக்குப் பிறகு time-zone-picker ஐக் காட்டும்.
+`picker-bar` தேடல், தீம், இடமொழி, உரை அளவு மற்றும் பகிர்வை ஒரு வரிசையில் வழங்குகிறது, முழு குறிப்புத் தீம் தொகுப்பு மற்றும் ஏழு-படி உரை அளவுகோல் முன்கூட்டியே இணைக்கப்பட்டவை. ஒவ்வொரு அணுகத்தக்க பெயரும் ஒரு கட்டாய `messages` பொருளில் வருகிறது. இணைப்புகளைக் கொடுத்தால் அது link-picker ஐ முதலில் காட்டும், நேர மண்டல லேபிளும் மொழியமைப்பும் கொடுத்தால் மொழியமைப்புக்குப் பிறகு time-zone-picker ஐக் காட்டும்.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO மதிப்பு `<input type="date">` அனுப்புவதற�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

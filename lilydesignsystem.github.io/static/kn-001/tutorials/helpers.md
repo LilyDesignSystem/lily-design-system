@@ -118,7 +118,7 @@ theme-picker, locale-picker, ಮತ್ತು text-size-picker ಪ್ರತಿಯ
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO ಮೌಲ್ಯವು ಇದು ಪೋಸ್ಟ್ ಮಾಡುವುದಕ�
 
 ## picker-bar — ಇಡೀ ಹೆಡರ್ ಸಾಲು ಒಮ್ಮೆಲೇ
 
-`picker-bar` ಹುಡುಕಾಟ, ಥೀಮ್, ಲೊಕೇಲ್, ಪಠ್ಯ-ಗಾತ್ರ ಮತ್ತು ಹಂಚಿಕೆಯನ್ನು ಒಂದೇ ಸಾಲಿನಲ್ಲಿ ರೆಂಡರ್ ಮಾಡುತ್ತದೆ, ಉಲ್ಲೇಖ ಥೀಮ್‌ಗಳ ಪೂರ್ಣ ಸೆಟ್ ಮತ್ತು ಏಳು-ಹಂತದ ಪಠ್ಯ ಮಾಪಕ ಮೊದಲೇ ವೈರ್ ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿ ಪ್ರವೇಶಿಸಬಹುದಾದ ಹೆಸರು ಒಂದು ಅಗತ್ಯ `labels` ಆಬ್ಜೆಕ್ಟ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ. ನೀವು ಲಿಂಕ್‌ಗಳನ್ನು ನೀಡಿದಾಗ ಅದು link-picker ಅನ್ನು ಮೊದಲು ತೋರಿಸುತ್ತದೆ, ಮತ್ತು ಸಮಯ ವಲಯದ ಲೇಬಲ್ ಮತ್ತು ಲೊಕೇಲ್ ನೀಡಿದಾಗ ಲೊಕೇಲ್ ನಂತರ time-zone-picker ಅನ್ನು ತೋರಿಸುತ್ತದೆ.
+`picker-bar` ಹುಡುಕಾಟ, ಥೀಮ್, ಲೊಕೇಲ್, ಪಠ್ಯ-ಗಾತ್ರ ಮತ್ತು ಹಂಚಿಕೆಯನ್ನು ಒಂದೇ ಸಾಲಿನಲ್ಲಿ ರೆಂಡರ್ ಮಾಡುತ್ತದೆ, ಉಲ್ಲೇಖ ಥೀಮ್‌ಗಳ ಪೂರ್ಣ ಸೆಟ್ ಮತ್ತು ಏಳು-ಹಂತದ ಪಠ್ಯ ಮಾಪಕ ಮೊದಲೇ ವೈರ್ ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿ ಪ್ರವೇಶಿಸಬಹುದಾದ ಹೆಸರು ಒಂದು ಅಗತ್ಯ `messages` ಆಬ್ಜೆಕ್ಟ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ. ನೀವು ಲಿಂಕ್‌ಗಳನ್ನು ನೀಡಿದಾಗ ಅದು link-picker ಅನ್ನು ಮೊದಲು ತೋರಿಸುತ್ತದೆ, ಮತ್ತು ಸಮಯ ವಲಯದ ಲೇಬಲ್ ಮತ್ತು ಲೊಕೇಲ್ ನೀಡಿದಾಗ ಲೊಕೇಲ್ ನಂತರ time-zone-picker ಅನ್ನು ತೋರಿಸುತ್ತದೆ.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO ಮೌಲ್ಯವು ಇದು ಪೋಸ್ಟ್ ಮಾಡುವುದಕ�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Ein Textfeld, in das du tippen kannst, plus ein Icon-Button, der einen WAI-ARIA-
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Ein Icon-Button, der ein Suchfeld öffnet. Drücken von Return oder der &#9166;-
 
 ## picker-bar — die ganze Kopfzeile auf einmal
 
-`picker-bar` rendert Suche, Theme, Sprache, Textgröße und Teilen in einer Zeile, mit dem vollständigen Satz an Referenz-Themes und der siebenstufigen Textskala bereits verdrahtet. Jeder zugängliche Name kommt in einem einzigen erforderlichen `labels` -Objekt. Sie zeigt außerdem link-picker zuerst, wenn Sie Links übergeben, und time-zone-picker nach der Locale, wenn Sie ihr eine Zeitzonen-Beschriftung und eine Locale geben.
+`picker-bar` rendert Suche, Theme, Sprache, Textgröße und Teilen in einer Zeile, mit dem vollständigen Satz an Referenz-Themes und der siebenstufigen Textskala bereits verdrahtet. Jeder zugängliche Name kommt in einem einzigen erforderlichen `messages` -Objekt. Sie zeigt außerdem link-picker zuerst, wenn Sie Links übergeben, und time-zone-picker nach der Locale, wenn Sie ihr eine Zeitzonen-Beschriftung und eine Locale geben.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Ein Icon-Button, der ein Suchfeld öffnet. Drücken von Return oder der &#9166;-
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

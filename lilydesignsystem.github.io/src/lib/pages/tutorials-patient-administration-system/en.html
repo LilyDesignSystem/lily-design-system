@@ -648,7 +648,7 @@ export const load: PageServerLoad = ({ locals }) =&gt; {
       bind:anchorDate
       today={data.today}
       {locale}
-      {labels}
+      messages={labels}
       events={appointmentEvents(data.appointments)}
       eventFields={[{ id: "status", header: "Status", type: "text" }]}
     &gt;
@@ -706,7 +706,7 @@ export const load: PageServerLoad = ({ locals }) =&gt; {
       label="Waiting list"
       columns={waitColumns}
       cards={waitCards(data.waits)}
-      labels={boardLabels}
+      messages={boardLabels}
       readonly
     /&gt;
   &lt;/div&gt;

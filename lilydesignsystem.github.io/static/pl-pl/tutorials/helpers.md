@@ -118,7 +118,7 @@ Pole tekstowe, w którym można pisać, plus przycisk-ikona otwierający okno wy
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Przycisk-ikona otwierający pole wyszukiwania. Naciśnięcie Return lub przycisk
 
 ## picker-bar — cały wiersz nagłówka naraz
 
-`picker-bar` renderuje wyszukiwanie, motyw, język, rozmiar tekstu i udostępnianie w jednym wierszu, z pełnym zestawem motywów referencyjnych i siedmiostopniową skalą tekstu podłączonymi z góry. Każda dostępna nazwa przychodzi w jednym wymaganym obiekcie `labels` . Wyświetla też link-picker jako pierwszy, gdy przekażesz linki, oraz time-zone-picker po ustawieniach regionalnych, gdy podasz mu etykietę strefy czasowej i ustawienia regionalne.
+`picker-bar` renderuje wyszukiwanie, motyw, język, rozmiar tekstu i udostępnianie w jednym wierszu, z pełnym zestawem motywów referencyjnych i siedmiostopniową skalą tekstu podłączonymi z góry. Każda dostępna nazwa przychodzi w jednym wymaganym obiekcie `messages` . Wyświetla też link-picker jako pierwszy, gdy przekażesz linki, oraz time-zone-picker po ustawieniach regionalnych, gdy podasz mu etykietę strefy czasowej i ustawienia regionalne.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Przycisk-ikona otwierający pole wyszukiwania. Naciśnięcie Return lub przycisk
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -66,7 +66,7 @@
         </nav>
         <PickerBar
             class="hc-pickers"
-            labels={pickerNames}
+            messages={pickerNames}
             themesUrl="/assets/themes/"
             themes={THEMES}
             themeProps={{

@@ -118,7 +118,7 @@ Filin rubutu da za ka iya rubutawa a ciki, tare da maɓallin alama da ke buɗe m
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Maɓallin alama da ke buɗe filin bincike. Danna Return, ko maɓallin &#9166; ku
 
 ## picker-bar — dukan layin kai a lokaci ɗaya
 
-`picker-bar` yana nuna bincike, jigo, yanayin yanki, girman rubutu da rabawa a layi ɗaya, tare da cikakken saitin jigogin tunani da ma'aunin rubutu na matakai bakwai da aka riga aka haɗa. Kowane suna mai sauƙin isa yana zuwa cikin abu ɗaya wajibi `labels` . Yana kuma nuna link-picker da farko idan kun ba shi hanyoyin haɗi, da time-zone-picker bayan yare idan kun ba shi lakabin yankin lokaci da yare.
+`picker-bar` yana nuna bincike, jigo, yanayin yanki, girman rubutu da rabawa a layi ɗaya, tare da cikakken saitin jigogin tunani da ma'aunin rubutu na matakai bakwai da aka riga aka haɗa. Kowane suna mai sauƙin isa yana zuwa cikin abu ɗaya wajibi `messages` . Yana kuma nuna link-picker da farko idan kun ba shi hanyoyin haɗi, da time-zone-picker bayan yare idan kun ba shi lakabin yankin lokaci da yare.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Maɓallin alama da ke buɗe filin bincike. Danna Return, ko maɓallin &#9166; ku
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

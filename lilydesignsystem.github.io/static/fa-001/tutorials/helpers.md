@@ -118,7 +118,7 @@ theme-picker، locale-picker و text-size-picker هر کدام صاحب یک *ت
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ theme-picker، locale-picker و text-size-picker هر کدام صاحب یک *ت
 
 ## picker-bar — کل ردیف سرصفحه یکجا
 
-`picker-bar` جست‌وجو، تم، محلی، اندازه متن و اشتراک‌گذاری را در یک ردیف نمایش می‌دهد، با مجموعه کامل تم‌های مرجع و مقیاس متن هفت‌پله‌ای از پیش سیم‌کشی‌شده. هر نام قابل‌دسترس در یک شیء الزامی `labels` می‌رسد. همچنین وقتی پیوند بدهید link-picker را اول نشان می‌دهد، و وقتی برچسب منطقه‌ی زمانی و زبان‌محلی بدهید time-zone-picker را پس از زبان‌محلی.
+`picker-bar` جست‌وجو، تم، محلی، اندازه متن و اشتراک‌گذاری را در یک ردیف نمایش می‌دهد، با مجموعه کامل تم‌های مرجع و مقیاس متن هفت‌پله‌ای از پیش سیم‌کشی‌شده. هر نام قابل‌دسترس در یک شیء الزامی `messages` می‌رسد. همچنین وقتی پیوند بدهید link-picker را اول نشان می‌دهد، و وقتی برچسب منطقه‌ی زمانی و زبان‌محلی بدهید time-zone-picker را پس از زبان‌محلی.
 
 ```
 <script>
@@ -189,7 +189,7 @@ theme-picker، locale-picker و text-size-picker هر کدام صاحب یک *ت
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

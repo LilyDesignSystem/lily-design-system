@@ -118,7 +118,7 @@ Un câmp de text în care poți tasta, plus un buton-pictogramă care deschide u
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Un buton-pictogramă care deschide un câmp de căutare. Apăsarea tastei Return
 
 ## picker-bar — tot rândul antetului deodată
 
-`picker-bar` randează căutarea, tema, localizarea, dimensiunea textului și partajarea într-un singur rând, cu setul complet de teme de referință și scara de text în șapte trepte preconectate. Fiecare nume accesibil vine într-un singur obiect `labels` obligatoriu. Afișează și link-picker primul când îi transmiteți linkuri, și time-zone-picker după localizare când îi dați o etichetă de fus orar și o localizare.
+`picker-bar` randează căutarea, tema, localizarea, dimensiunea textului și partajarea într-un singur rând, cu setul complet de teme de referință și scara de text în șapte trepte preconectate. Fiecare nume accesibil vine într-un singur obiect `messages` obligatoriu. Afișează și link-picker primul când îi transmiteți linkuri, și time-zone-picker după localizare când îi dați o etichetă de fus orar și o localizare.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Un buton-pictogramă care deschide un câmp de căutare. Apăsarea tastei Return
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

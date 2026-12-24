@@ -79,7 +79,7 @@ El selector de idioma establece `lang` y `dir` en la página, para que el árabe
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 La cuadrícula de datos, el tablero kanban, el calendario, el diagrama de Gantt y el filtro tienen muchas etiquetas para lectores de pantalla. Lily las ofrece en 64 idiomas como paquetes de etiquetas. Solo el inglés está revisado; los otros 63 son borradores automáticos, así que pide a un hablante nativo que revise la redacción antes de confiar en uno. Un paquete nunca recurre a otro idioma.

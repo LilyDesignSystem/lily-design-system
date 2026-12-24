@@ -141,7 +141,7 @@
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -206,7 +206,7 @@
   <h2>picker-bar — visa galvenes rinda uzreiz</h2>
   <p>
     <code>picker-bar</code> attēlo meklēšanu, motīvu, lokāli, teksta izmēru un kopīgošanu vienā rindā, ar pilnu atsauces motīvu kopu un septiņpakāpju teksta skalu iepriekš savienotiem. Katrs pieejamais nosaukums nāk vienā obligātā
-    <code>labels</code> objektā.
+    <code>messages</code> objektā.
     Tā arī rāda link-picker pirmo, kad nododat saites, un time-zone-picker aiz lokalizācijas, kad tai dodat laika joslas etiķeti un lokalizāciju.
   </p>
   
@@ -215,7 +215,7 @@
 &lt;/script&gt;
 
 &lt;PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

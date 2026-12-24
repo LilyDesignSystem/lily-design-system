@@ -118,7 +118,7 @@ Een tekstveld waarin je kunt typen, plus een pictogramknop die een WAI-ARIA APG-
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Een pictogramknop die een zoekveld opent. Op Return drukken, of op de &#9166;-kn
 
 ## picker-bar — de hele kopregel in één keer
 
-`picker-bar` rendert zoeken, thema, taal, tekstgrootte en delen in één rij, met de volledige set referentiethema's en de zeventrapsschaal voor tekst vooraf aangesloten. Elke toegankelijke naam komt in één verplicht `labels` -object. Hij toont ook link-picker als eerste wanneer je links meegeeft, en time-zone-picker na de locale wanneer je hem een tijdzonelabel en een locale geeft.
+`picker-bar` rendert zoeken, thema, taal, tekstgrootte en delen in één rij, met de volledige set referentiethema's en de zeventrapsschaal voor tekst vooraf aangesloten. Elke toegankelijke naam komt in één verplicht `messages` -object. Hij toont ook link-picker als eerste wanneer je links meegeeft, en time-zone-picker na de locale wanneer je hem een tijdzonelabel en een locale geeft.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Een pictogramknop die een zoekveld opent. Op Return drukken, of op de &#9166;-kn
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -79,7 +79,7 @@ Lily 面向所有国家，而非某一个。它不附带英文，也不预设任
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 数据网格、看板、日历、甘特图和筛选器有许多读屏标签。Lily 以标签包形式提供 64 种语言。只有英文经过审校；其余 63 种是机器初稿，所以在依赖之前请让母语者检查读屏措辞。标签包从不回退到其他语言。

@@ -79,7 +79,7 @@ The locale picker sets `lang` and `dir` on the page, so Arabic or Hebrew reads r
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 The data grid, kanban board, calendar, Gantt chart and filter carry many screen-reader labels. Lily ships them in 64 languages as label packs. Only English is reviewed; the other 63 are machine drafts, so have a native speaker check the screen-reader wording before you rely on one. A pack never falls back to another language.

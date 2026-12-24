@@ -118,7 +118,7 @@ theme-picker, locale-picker आ text-size-picker हर एक एगो प्�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO मान उहे ह जवन `<input type="date">` भेजेला, 
 
 ## picker-bar — पूरा हेडर पंक्ति एके बेर
 
-`picker-bar` खोज, थीम, लोकेल, पाठ आकार आ साझा करे के एके पंक्ति में देखावेला, पूरा संदर्भ थीम सेट आ सात-कदम पाठ पैमाना पहिले से जोड़ल। हर सुलभ नाम एगो जरूरी `labels` वस्तु में आवेला। ई link-picker के सबसे पहिले देखावेला जब रउआ लिंक देब, आ time-zone-picker के लोकेल के बाद जब रउआ समय-क्षेत्र के लेबल आ लोकेल देब।
+`picker-bar` खोज, थीम, लोकेल, पाठ आकार आ साझा करे के एके पंक्ति में देखावेला, पूरा संदर्भ थीम सेट आ सात-कदम पाठ पैमाना पहिले से जोड़ल। हर सुलभ नाम एगो जरूरी `messages` वस्तु में आवेला। ई link-picker के सबसे पहिले देखावेला जब रउआ लिंक देब, आ time-zone-picker के लोकेल के बाद जब रउआ समय-क्षेत्र के लेबल आ लोकेल देब।
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO मान उहे ह जवन `<input type="date">` भेजेला, 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

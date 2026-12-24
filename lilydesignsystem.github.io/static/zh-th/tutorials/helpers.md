@@ -118,7 +118,7 @@ theme-picker、locale-picker 和 text-size-picker 各自从头到尾负责一项
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ theme-picker、locale-picker 和 text-size-picker 各自从头到尾负责一项
 
 ## picker-bar——一次得到整个页眉行
 
-`picker-bar` 在一行中渲染搜索、主题、语言、文字大小和分享，并预先接好了全套参考主题和七级文字大小比例。所有可访问名称都通过一个必填的 `labels` 对象传入。 传入链接时，它还会把 link-picker 放在最前面；提供时区标签和区域设置时，会在区域设置之后显示 time-zone-picker。
+`picker-bar` 在一行中渲染搜索、主题、语言、文字大小和分享，并预先接好了全套参考主题和七级文字大小比例。所有可访问名称都通过一个必填的 `messages` 对象传入。 传入链接时，它还会把 link-picker 放在最前面；提供时区标签和区域设置时，会在区域设置之后显示 time-zone-picker。
 
 ```
 <script>
@@ -189,7 +189,7 @@ theme-picker、locale-picker 和 text-size-picker 各自从头到尾负责一项
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Kolom teks sing bisa diketik, ditambah tombol ikon sing mbukak dialog pamilih ta
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Tombol ikon sing mbukak kolom panggolèkan. Mencet Return, utawa tombol &#9166; 
 
 ## picker-bar — kabèh baris header sekaligus
 
-`picker-bar` nampilaké panggolèkan, tema, lokal, ukuran teks lan nuduhaké ing siji baris, kanthi set tema rujukan lengkap lan skala teks pitung undhak sing wis disambungaké. Saben jeneng sing bisa diakses teka ing siji obyèk wajib `labels` . Bilah iki uga nuduhake link-picker paling dhisik yen panjenengan menehi pranala, lan time-zone-picker sawise locale yen panjenengan menehi label zona wektu lan locale.
+`picker-bar` nampilaké panggolèkan, tema, lokal, ukuran teks lan nuduhaké ing siji baris, kanthi set tema rujukan lengkap lan skala teks pitung undhak sing wis disambungaké. Saben jeneng sing bisa diakses teka ing siji obyèk wajib `messages` . Bilah iki uga nuduhake link-picker paling dhisik yen panjenengan menehi pranala, lan time-zone-picker sawise locale yen panjenengan menehi label zona wektu lan locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Tombol ikon sing mbukak kolom panggolèkan. Mencet Return, utawa tombol &#9166; 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

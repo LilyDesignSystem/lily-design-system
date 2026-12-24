@@ -118,7 +118,7 @@ Một ô văn bản bạn có thể gõ vào, cùng nút biểu tượng mở h�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Một nút biểu tượng mở trường tìm kiếm. Nhấn Return, hoặc nú
 
 ## picker-bar — cả hàng đầu trang cùng lúc
 
-`picker-bar` hiển thị tìm kiếm, chủ đề, ngôn ngữ, cỡ chữ và chia sẻ trên một hàng, với bộ chủ đề tham chiếu đầy đủ và thang cỡ chữ bảy bậc được nối sẵn. Mọi tên có thể tiếp cận đến trong một đối tượng `labels` bắt buộc. Thanh này cũng hiển thị link-picker đầu tiên khi bạn truyền liên kết, và time-zone-picker sau locale khi bạn cung cấp nhãn múi giờ và locale.
+`picker-bar` hiển thị tìm kiếm, chủ đề, ngôn ngữ, cỡ chữ và chia sẻ trên một hàng, với bộ chủ đề tham chiếu đầy đủ và thang cỡ chữ bảy bậc được nối sẵn. Mọi tên có thể tiếp cận đến trong một đối tượng `messages` bắt buộc. Thanh này cũng hiển thị link-picker đầu tiên khi bạn truyền liên kết, và time-zone-picker sau locale khi bạn cung cấp nhãn múi giờ và locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Một nút biểu tượng mở trường tìm kiếm. Nhấn Return, hoặc nú
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

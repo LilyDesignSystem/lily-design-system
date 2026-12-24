@@ -103,7 +103,7 @@
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </` + `script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />`}</code></pre>
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />`}</code></pre>
   <p>
     The data grid, kanban board, calendar, Gantt chart and filter carry many
     screen-reader labels. Lily ships them in 64 languages as label packs.

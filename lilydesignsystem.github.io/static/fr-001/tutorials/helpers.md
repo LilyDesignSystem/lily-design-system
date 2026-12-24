@@ -118,7 +118,7 @@ Un champ de texte dans lequel vous pouvez taper, plus un bouton-icône qui ouvre
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Un bouton-icône qui ouvre un champ de recherche. Appuyer sur Entrée, ou sur le
 
 ## picker-bar — toute la ligne d'en-tête d'un coup
 
-`picker-bar` rend la recherche, le thème, la locale, la taille du texte et le partage sur une ligne, avec l'ensemble complet des thèmes de référence et l'échelle de texte à sept pas déjà câblés. Chaque nom accessible arrive dans un seul objet `labels` obligatoire. Elle affiche aussi link-picker en premier quand vous lui passez des liens, et time-zone-picker après la locale quand vous lui donnez un libellé de fuseau horaire et une locale.
+`picker-bar` rend la recherche, le thème, la locale, la taille du texte et le partage sur une ligne, avec l'ensemble complet des thèmes de référence et l'échelle de texte à sept pas déjà câblés. Chaque nom accessible arrive dans un seul objet `messages` obligatoire. Elle affiche aussi link-picker en premier quand vous lui passez des liens, et time-zone-picker après la locale quand vous lui donnez un libellé de fuseau horaire et une locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Un bouton-icône qui ouvre un champ de recherche. Appuyer sur Entrée, ou sur le
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

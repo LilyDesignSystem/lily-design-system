@@ -118,7 +118,7 @@ theme-picker, locale-picker आणि text-size-picker प्रत्येक 
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO मूल्य जे पाठवते त्याच्याशी ए
 
 ## picker-bar — संपूर्ण शीर्षलेख ओळ एकदम
 
-`picker-bar` शोध, थीम, लोकेल, मजकूर आकार आणि शेअरिंग एका ओळीत दाखवतो, संपूर्ण संदर्भ थीम संच आणि सात-पायरी मजकूर प्रमाण पूर्वजोडलेले. प्रत्येक सुलभ नाव एका आवश्यक `labels` ऑब्जेक्टमध्ये येते. तुम्ही दुवे दिल्यास तो link-picker सर्वात आधी दाखवतो, आणि वेळ क्षेत्राचे लेबल व लोकेल दिल्यास लोकेलनंतर time-zone-picker दाखवतो.
+`picker-bar` शोध, थीम, लोकेल, मजकूर आकार आणि शेअरिंग एका ओळीत दाखवतो, संपूर्ण संदर्भ थीम संच आणि सात-पायरी मजकूर प्रमाण पूर्वजोडलेले. प्रत्येक सुलभ नाव एका आवश्यक `messages` ऑब्जेक्टमध्ये येते. तुम्ही दुवे दिल्यास तो link-picker सर्वात आधी दाखवतो, आणि वेळ क्षेत्राचे लेबल व लोकेल दिल्यास लोकेलनंतर time-zone-picker दाखवतो.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO मूल्य जे पाठवते त्याच्याशी ए
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

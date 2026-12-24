@@ -118,7 +118,7 @@ theme-picker、locale-picker、text-size-picker は、それぞれ 1 つのユ�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO の値は、次が送信する値と同じです: `<input type="date">` な�
 
 ## picker-bar — ヘッダー行をまるごと
 
-`picker-bar` 検索、テーマ、ロケール、テキストサイズ、共有を 1 行で描画し、参照テーマの全セットと 7 段階のテキストスケールがあらかじめ組み込まれています。アクセシブルな名前はすべて、必須の 1 つの `labels` オブジェクトで渡します。 リンクを渡すと link-picker を先頭に、タイムゾーンのラベルとロケールを渡すとロケールの後に time-zone-picker も描画します。
+`picker-bar` 検索、テーマ、ロケール、テキストサイズ、共有を 1 行で描画し、参照テーマの全セットと 7 段階のテキストスケールがあらかじめ組み込まれています。アクセシブルな名前はすべて、必須の 1 つの `messages` オブジェクトで渡します。 リンクを渡すと link-picker を先頭に、タイムゾーンのラベルとロケールを渡すとロケールの後に time-zone-picker も描画します。
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO の値は、次が送信する値と同じです: `<input type="date">` な�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Varsa cihazın yerel paylaşım sayfasını açan, yoksa sizin verdiğiniz hedef
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Bir arama alanı açan simge düğmesi. Return'e veya alanın yanındaki &#9166;
 
 ## picker-bar — tüm üst bilgi satırı tek seferde
 
-`picker-bar` arama, tema, yerel ayar, metin boyutu ve paylaşımı tek satırda işler; tam referans tema kümesi ve yedi adımlı metin ölçeği önceden bağlanmıştır. Her erişilebilir ad tek bir zorunlu `labels` nesnesiyle gelir. Bağlantı verdiğinizde link-picker'ı en başta, saat dilimi etiketi ve yerel ayar verdiğinizde time-zone-picker'ı yerel ayardan sonra da gösterir.
+`picker-bar` arama, tema, yerel ayar, metin boyutu ve paylaşımı tek satırda işler; tam referans tema kümesi ve yedi adımlı metin ölçeği önceden bağlanmıştır. Her erişilebilir ad tek bir zorunlu `messages` nesnesiyle gelir. Bağlantı verdiğinizde link-picker'ı en başta, saat dilimi etiketi ve yerel ayar verdiğinizde time-zone-picker'ı yerel ayardan sonra da gösterir.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Bir arama alanı açan simge düğmesi. Return'e veya alanın yanındaki &#9166;
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

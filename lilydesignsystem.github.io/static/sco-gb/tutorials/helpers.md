@@ -118,7 +118,7 @@ A text field ye can type intae, plus an icon button that opens a WAI-ARIA APG da
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ An icon button that opens a seek field. Pressin Return, or the &#9166; button be
 
 ## picker-bar — the hail header row at ance
 
-`picker-bar` renders seek, theme, locale, text-size an share in ae row, wi the full set o reference themes an the seiven-step text scale pre-wired. Ilka accessible name comes in ae required `labels` object. It shaws link-picker first an aw whan ye pass it links, an time-zone-picker efter the locale whan ye gie it a time-zone label an a locale.
+`picker-bar` renders seek, theme, locale, text-size an share in ae row, wi the full set o reference themes an the seiven-step text scale pre-wired. Ilka accessible name comes in ae required `messages` object. It shaws link-picker first an aw whan ye pass it links, an time-zone-picker efter the locale whan ye gie it a time-zone label an a locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ An icon button that opens a seek field. Pressin Return, or the &#9166; button be
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

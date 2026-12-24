@@ -118,7 +118,7 @@ Réimse téacs inar féidir leat clóscríobh, móide cnaipe deilbhín a osclaí
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Cnaipe deilbhín a osclaíonn réimse cuardaigh. Nuair a bhrúnn tú Return, nó
 
 ## picker-bar — an tsraith ceanntásc iomlán in aon turas
 
-`picker-bar` rindreálann sé cuardach, téama, logchaighdeán, méid téacs agus roinnt in aon tsraith amháin, leis an tsraith iomlán téamaí tagartha agus scála téacs seacht gcéim réamhcheangailte. Tagann gach ainm inrochtana in aon réad riachtanach amháin `labels` . Taispeánann sé link-picker ar dtús freisin nuair a thugann tú naisc dó, agus time-zone-picker i ndiaidh an logánta nuair a thugann tú lipéad crios ama agus logánta dó.
+`picker-bar` rindreálann sé cuardach, téama, logchaighdeán, méid téacs agus roinnt in aon tsraith amháin, leis an tsraith iomlán téamaí tagartha agus scála téacs seacht gcéim réamhcheangailte. Tagann gach ainm inrochtana in aon réad riachtanach amháin `messages` . Taispeánann sé link-picker ar dtús freisin nuair a thugann tú naisc dó, agus time-zone-picker i ndiaidh an logánta nuair a thugann tú lipéad crios ama agus logánta dó.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Cnaipe deilbhín a osclaíonn réimse cuardaigh. Nuair a bhrúnn tú Return, nó
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

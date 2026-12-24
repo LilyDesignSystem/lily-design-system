@@ -79,7 +79,7 @@ Description: الأسماء والعناوين والتواريخ والمال �
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 تحمل شبكة البيانات ولوحة كانبان والتقويم ومخطط غانت والمرشّح تسميات كثيرة لقارئ الشاشة. يوفّرها Lily بـ64 لغة على شكل حزم تسميات. الإنجليزية وحدها مراجَعة؛ والـ63 الأخرى مسودات آلية، فاطلب من متحدث أصلي مراجعة الصياغة قبل الاعتماد عليها. ولا تلجأ الحزمة إلى لغة أخرى أبدًا.

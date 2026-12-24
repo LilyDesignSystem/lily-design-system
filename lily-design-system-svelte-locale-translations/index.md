@@ -8,10 +8,10 @@ Lily ships no English defaults, so every app used to write and translate about 1
 import { labelsFor } from "@lilydesignsystem/svelte-locale-translations";
 import cy from "@lilydesignsystem/svelte-locale-translations/cy-001";
 
-<DataGrid label="…" labels={labelsFor("data-grid", cy)} … />
+<DataGrid label="…" messages={labelsFor("data-grid", cy)} … />
 ```
 
-`labelsFor(helper, pack)` returns a ready `labels` for the Svelte helpers (`data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`).
+`labelsFor(helper, pack)` returns a ready `messages` for the Svelte helpers (`data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`).
 
 ## Which package
 

@@ -1,7 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+// The themes fade a tab's colours as it is selected; contrast measured mid-fade is of neither state.
+const settled = (page: Page) =>
+    page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
 
 test("install blocks expose one labelled tab set and copy the exact command", async ({
     context,
@@ -35,6 +39,7 @@ test("install blocks expose one labelled tab set and copy the exact command", as
         .poll(() => page.evaluate(() => navigator.clipboard.readText()))
         .toBe("npm install @lilydesignsystem/react-headless @lilydesignsystem/themes");
 
+    await settled(page);
     const { violations } = await new AxeBuilder({ page })
         .include(".package-manager-tabs")
         .withTags(wcagTags)

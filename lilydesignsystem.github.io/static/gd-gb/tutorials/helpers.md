@@ -118,7 +118,7 @@ Raon teacsa as urrainn dhut sgrìobhadh a-steach, a bharrachd air putan ìomhaig
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Putan ìomhaigh a dh’fhosglas raon luirg. Le bhith a’ brùthadh Return, no a
 
 ## picker-bar — an t-sreath-cinn gu lèir aig an aon àm
 
-`picker-bar` a’ reandaradh lorg, ùrlar, locale, meud teacsa agus co-roinn ann an aon sreath, leis an t-seata slàn de dh’ùrlaran-tùsais agus sgèile teacsa seachd-ceumannach ro-uèirichte. Tha gach ainm so-ruigsinneach a’ tighinn ann an aon `labels` nì riatanach. Seallaidh e link-picker an toiseach cuideachd nuair a bheir thu ceanglaichean dha, agus time-zone-picker às dèidh an locale nuair a bheir thu leubail roinn-tìde agus locale dha.
+`picker-bar` a’ reandaradh lorg, ùrlar, locale, meud teacsa agus co-roinn ann an aon sreath, leis an t-seata slàn de dh’ùrlaran-tùsais agus sgèile teacsa seachd-ceumannach ro-uèirichte. Tha gach ainm so-ruigsinneach a’ tighinn ann an aon `messages` nì riatanach. Seallaidh e link-picker an toiseach cuideachd nuair a bheir thu ceanglaichean dha, agus time-zone-picker às dèidh an locale nuair a bheir thu leubail roinn-tìde agus locale dha.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Putan ìomhaigh a dh’fhosglas raon luirg. Le bhith a’ brùthadh Return, no a
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

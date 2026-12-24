@@ -118,7 +118,7 @@ Ett textfält du kan skriva i, plus en ikonknapp som öppnar en WAI-ARIA APG-dat
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ En ikonknapp som öppnar ett sökfält. Att trycka på Retur, eller på &#9166;-
 
 ## picker-bar — hela rubrikraden på en gång
 
-`picker-bar` renderar sök, tema, språk, textstorlek och delning på en rad, med hela uppsättningen referensteman och den sjustegiga textskalan förkopplade. Varje tillgängligt namn kommer i ett enda obligatoriskt `labels` -objekt. Det visar också link-picker först när du skickar länkar, och time-zone-picker efter språkinställningen när du ger det en tidszonsetikett och en språkinställning.
+`picker-bar` renderar sök, tema, språk, textstorlek och delning på en rad, med hela uppsättningen referensteman och den sjustegiga textskalan förkopplade. Varje tillgängligt namn kommer i ett enda obligatoriskt `messages` -objekt. Det visar också link-picker först när du skickar länkar, och time-zone-picker efter språkinställningen när du ger det en tidszonsetikett och en språkinställning.
 
 ```
 <script>
@@ -189,7 +189,7 @@ En ikonknapp som öppnar ett sökfält. Att trycka på Retur, eller på &#9166;-
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

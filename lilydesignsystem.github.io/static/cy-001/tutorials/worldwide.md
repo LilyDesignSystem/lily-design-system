@@ -79,7 +79,7 @@ Mae'r dewisydd iaith yn gosod `lang` a `dir` ar y dudalen, felly mae Arabeg neu 
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 Mae'r grid data, y bwrdd kanban, y calendr, y siart Gantt a'r hidlydd yn cario llawer o labeli darllenydd sgrin. Mae Lily yn eu darparu mewn 64 iaith fel pecynnau labeli. Dim ond y Saesneg sydd wedi'i adolygu; drafftiau peiriant yw'r 63 arall, felly gofynnwch i siaradwr brodorol wirio'r geiriad cyn dibynnu ar un. Nid yw pecyn byth yn disgyn yn ôl i iaith arall.

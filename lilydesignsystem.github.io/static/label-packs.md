@@ -14,7 +14,7 @@ One JSON file per locale in [`shared/label-packs/`](https://github.com/LilyDesig
 
 ## Loading a pack
 
-- **Svelte, React, Vue, Angular, HTML, Web Components** — `labelsFor("data-grid", pack)` returns a ready `labels`.
+- **Svelte, React, Vue, Angular, HTML, Web Components** — `labelsFor("data-grid", pack)` returns a ready `labels` (the `messages` prop in Svelte).
 - **Nunjucks** — `nunjucksLabelsFor("kanban-board", pack)` returns `&#123; macro, client &#125;`: pass `macro` as the macro's `labels` and `client` as the client's `labels` option.
 - **Blazor** — `LabelPack.FromJson(json).ToDataGridLabels()`, and `ToKanbanLabels()`, `ToCalendarLabels()`, `ToGanttLabels()`, `ToFilterLabels()` in their packages.
 

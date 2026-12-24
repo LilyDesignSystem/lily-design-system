@@ -118,7 +118,7 @@ A text field you can type into, plus an icon button that opens a WAI-ARIA APG da
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ An icon button that opens a search field. Pressing Return, or the &#9166; button
 
 ## picker-bar — the whole header row at once
 
-`picker-bar` renders search, theme, locale, text-size and share in one row (plus link-picker first when you pass links, and time-zone-picker after locale when you give it a time-zone label and locale), with the full set of reference themes and the seven-step text scale pre-wired. Every accessible name arrives in one required `labels` object.
+`picker-bar` renders search, theme, locale, text-size and share in one row (plus link-picker first when you pass links, and time-zone-picker after locale when you give it a time-zone label and locale), with the full set of reference themes and the seven-step text scale pre-wired. Every accessible name arrives in one required `messages` object.
 
 ```
 <script>
@@ -189,7 +189,7 @@ An icon button that opens a search field. Pressing Return, or the &#9166; button
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

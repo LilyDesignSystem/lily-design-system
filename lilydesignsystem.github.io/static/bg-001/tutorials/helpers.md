@@ -118,7 +118,7 @@ theme-picker, locale-picker и text-size-picker притежават всеки 
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO стойността е идентична с това, което `<input t
 
 ## picker-bar — целият ред на заглавката наведнъж
 
-`picker-bar` рендира търсене, тема, локал, размер на текста и споделяне в един ред, с пълния набор референтни теми и седемстепенната скала за текст предварително свързани. Всяко достъпно име идва в един задължителен `labels` обект. Показва също link-picker най-напред, когато подадете връзки, и time-zone-picker след локала, когато му дадете етикет за часова зона и локал.
+`picker-bar` рендира търсене, тема, локал, размер на текста и споделяне в един ред, с пълния набор референтни теми и седемстепенната скала за текст предварително свързани. Всяко достъпно име идва в един задължителен `messages` обект. Показва също link-picker най-напред, когато подадете връзки, и time-zone-picker след локала, когато му дадете етикет за часова зона и локал.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO стойността е идентична с това, което `<input t
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

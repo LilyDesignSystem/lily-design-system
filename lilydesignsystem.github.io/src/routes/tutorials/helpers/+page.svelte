@@ -177,7 +177,7 @@
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -253,7 +253,7 @@
     in one row (plus link-picker first when you pass links, and time-zone-picker
     after locale when you give it a time-zone label and locale), with the full set of reference themes and the seven-step text
     scale pre-wired. Every accessible name arrives in one required
-    <code>labels</code> object.
+    <code>messages</code> object.
   </p>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <pre tabindex="0"><code>{`<` + `script>
@@ -261,7 +261,7 @@
 </` + `script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

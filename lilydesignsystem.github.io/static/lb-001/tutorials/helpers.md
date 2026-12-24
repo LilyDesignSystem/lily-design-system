@@ -118,7 +118,7 @@ E Textfeld, an dat Dir tippe kënnt, plus e Ikonknäppchen, dat en WAI-ARIA APG-
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ E Ikonknäppchen, dat e Sichfeld opmaacht. D'Drécke vun Return, oder vum &#9166
 
 ## picker-bar — déi ganz Kopzeil op eemol
 
-`picker-bar` rendert Sich, Thema, Lokal, Textgréisst an Deelen an enger Zeil, mam kompletten Set vu Referenzthemen an der siwenstufeger Textskala virverbonnen. All zougänglechen Numm kënnt an engem erfuerderlechen `labels` -Objet. Si weist och link-picker als éischt, wann Dir Linke weidergitt, an time-zone-picker no der Locale, wann Dir hir eng Zäitzon-Beschrëftung an eng Locale gitt.
+`picker-bar` rendert Sich, Thema, Lokal, Textgréisst an Deelen an enger Zeil, mam kompletten Set vu Referenzthemen an der siwenstufeger Textskala virverbonnen. All zougänglechen Numm kënnt an engem erfuerderlechen `messages` -Objet. Si weist och link-picker als éischt, wann Dir Linke weidergitt, an time-zone-picker no der Locale, wann Dir hir eng Zäitzon-Beschrëftung an eng Locale gitt.
 
 ```
 <script>
@@ -189,7 +189,7 @@ E Ikonknäppchen, dat e Sichfeld opmaacht. D'Drécke vun Return, oder vum &#9166
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

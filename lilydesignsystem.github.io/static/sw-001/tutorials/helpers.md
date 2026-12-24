@@ -118,7 +118,7 @@ Sehemu ya maandishi unayoweza kuandika ndani yake, pamoja na kitufe cha ikoni ki
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Kitufe cha ikoni kinachofungua sehemu ya utafutaji. Kubonyeza Return, au kitufe 
 
 ## picker-bar — safu nzima ya kichwa kwa mara moja
 
-`picker-bar` huonyesha utafutaji, mandhari, lugha-eneo, ukubwa wa maandishi na kushiriki katika safu moja, na seti kamili ya mandhari ya marejeo na kipimo cha hatua saba cha maandishi kimeunganishwa awali. Kila jina linalofikika huja katika kitu kimoja cha lazima cha `labels` kitu. Pia huonyesha link-picker kwanza unapopitisha viungo, na time-zone-picker baada ya lugha unapoipa lebo ya ukanda wa saa na lugha.
+`picker-bar` huonyesha utafutaji, mandhari, lugha-eneo, ukubwa wa maandishi na kushiriki katika safu moja, na seti kamili ya mandhari ya marejeo na kipimo cha hatua saba cha maandishi kimeunganishwa awali. Kila jina linalofikika huja katika kitu kimoja cha lazima cha `messages` kitu. Pia huonyesha link-picker kwanza unapopitisha viungo, na time-zone-picker baada ya lugha unapoipa lebo ya ukanda wa saa na lugha.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Kitufe cha ikoni kinachofungua sehemu ya utafutaji. Kubonyeza Return, au kitufe 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

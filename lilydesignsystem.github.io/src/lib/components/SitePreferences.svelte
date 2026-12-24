@@ -88,7 +88,7 @@
 
 <PickerBar
     class="site-preferences"
-    {labels}
+    messages={labels}
     {links}
     linkProps={{ navigate: (href: string) => goto(href) }}
     searchProps={{ action: "/components/", navigate: (href: string) => goto(href) }}

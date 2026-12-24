@@ -21,4 +21,4 @@
   }
 </script>
 
-<KanbanBoard label={s.kanban.label} {columns} {cards} {onMove} {labels} />
+<KanbanBoard label={s.kanban.label} {columns} {cards} {onMove} messages={labels} />

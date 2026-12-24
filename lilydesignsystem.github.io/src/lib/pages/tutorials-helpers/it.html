@@ -141,7 +141,7 @@
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -206,7 +206,7 @@
   <h2>picker-bar — l'intera riga dell'intestazione in una volta</h2>
   <p>
     <code>picker-bar</code> rende ricerca, tema, lingua, dimensione del testo e condivisione in una riga, con il set completo di temi di riferimento e la scala del testo a sette gradini già collegati. Ogni nome accessibile arriva in un unico oggetto
-    <code>labels</code> obbligatorio.
+    <code>messages</code> obbligatorio.
     Mostra anche link-picker per primo quando passi dei link, e time-zone-picker dopo la locale quando gli dai un'etichetta di fuso orario e una locale.
   </p>
   
@@ -215,7 +215,7 @@
 &lt;/script&gt;
 
 &lt;PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

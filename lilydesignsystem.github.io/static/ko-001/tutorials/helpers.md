@@ -118,7 +118,7 @@ theme-picker, locale-picker, text-size-picker는 각각 사용자 *환경설정*
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO 값은 다음이 전송하는 값과 같습니다: `<input type="date">` 따
 
 ## picker-bar — 헤더 행 전체를 한 번에
 
-`picker-bar` 검색, 테마, 로캘, 텍스트 크기, 공유를 한 행에 렌더링하며, 참조 테마 전체와 7단계 텍스트 스케일이 미리 연결되어 있습니다. 접근 가능한 이름은 모두 필수 `labels` 객체 하나로 전달합니다. 링크를 전달하면 link-picker를 맨 앞에, 시간대 레이블과 로캘을 주면 로캘 다음에 time-zone-picker도 렌더링합니다.
+`picker-bar` 검색, 테마, 로캘, 텍스트 크기, 공유를 한 행에 렌더링하며, 참조 테마 전체와 7단계 텍스트 스케일이 미리 연결되어 있습니다. 접근 가능한 이름은 모두 필수 `messages` 객체 하나로 전달합니다. 링크를 전달하면 link-picker를 맨 앞에, 시간대 레이블과 로캘을 주면 로캘 다음에 time-zone-picker도 렌더링합니다.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO 값은 다음이 전송하는 값과 같습니다: `<input type="date">` 따
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Description: Προσθέστε προτιμήσεις γλώσσας και μ�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Description: Προσθέστε προτιμήσεις γλώσσας και μ�
 
 ## picker-bar — ολόκληρη η γραμμή κεφαλίδας μαζί
 
-`picker-bar` αποδίδει αναζήτηση, θέμα, τοπική ρύθμιση, μέγεθος κειμένου και κοινοποίηση σε μία γραμμή, με το πλήρες σύνολο θεμάτων αναφοράς και την επταβάθμια κλίμακα κειμένου προ-συνδεδεμένα. Κάθε προσβάσιμο όνομα έρχεται σε ένα υποχρεωτικό αντικείμενο `labels` . Εμφανίζει επίσης πρώτο το link-picker όταν δίνετε συνδέσμους, και το time-zone-picker μετά τη γλώσσα όταν του δίνετε ετικέτα ζώνης ώρας και τοπικές ρυθμίσεις.
+`picker-bar` αποδίδει αναζήτηση, θέμα, τοπική ρύθμιση, μέγεθος κειμένου και κοινοποίηση σε μία γραμμή, με το πλήρες σύνολο θεμάτων αναφοράς και την επταβάθμια κλίμακα κειμένου προ-συνδεδεμένα. Κάθε προσβάσιμο όνομα έρχεται σε ένα υποχρεωτικό αντικείμενο `messages` . Εμφανίζει επίσης πρώτο το link-picker όταν δίνετε συνδέσμους, και το time-zone-picker μετά τη γλώσσα όταν του δίνετε ετικέτα ζώνης ώρας και τοπικές ρυθμίσεις.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Description: Προσθέστε προτιμήσεις γλώσσας και μ�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Teksto laukas, į kurį galima rašyti, plius piktogramos mygtukas, atidarantis 
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Piktogramos mygtukas, atidarantis paieškos lauką. Paspaudus Return arba šalia
 
 ## picker-bar — visa antraštės eilutė iš karto
 
-`picker-bar` atvaizduoja paiešką, temą, lokalę, teksto dydį ir bendrinimą vienoje eilutėje, su visu etalonų temų rinkiniu ir septynių pakopų teksto skale iš anksto sujungtais. Kiekvienas prieinamas pavadinimas ateina viename privalomame `labels` objekte. Ji taip pat rodo link-picker pirmą, kai perduodate nuorodas, ir time-zone-picker po lokalės, kai pateikiate laiko juostos etiketę ir lokalę.
+`picker-bar` atvaizduoja paiešką, temą, lokalę, teksto dydį ir bendrinimą vienoje eilutėje, su visu etalonų temų rinkiniu ir septynių pakopų teksto skale iš anksto sujungtais. Kiekvienas prieinamas pavadinimas ateina viename privalomame `messages` objekte. Ji taip pat rodo link-picker pirmą, kai perduodate nuorodas, ir time-zone-picker po lokalės, kai pateikiate laiko juostos etiketę ir lokalę.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Piktogramos mygtukas, atidarantis paieškos lauką. Paspaudus Return arba šalia
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

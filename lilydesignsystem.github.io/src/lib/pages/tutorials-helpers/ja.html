@@ -141,7 +141,7 @@
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -206,7 +206,7 @@
   <h2>picker-bar — ヘッダー行をまるごと</h2>
   <p>
     <code>picker-bar</code> 検索、テーマ、ロケール、テキストサイズ、共有を 1 行で描画し、参照テーマの全セットと 7 段階のテキストスケールがあらかじめ組み込まれています。アクセシブルな名前はすべて、必須の 1 つの
-    <code>labels</code> オブジェクトで渡します。
+    <code>messages</code> オブジェクトで渡します。
     リンクを渡すと link-picker を先頭に、タイムゾーンのラベルとロケールを渡すとロケールの後に time-zone-picker も描画します。
   </p>
   
@@ -215,7 +215,7 @@
 &lt;/script&gt;
 
 &lt;PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

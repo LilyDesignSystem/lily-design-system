@@ -118,7 +118,7 @@ Maes testun y gallwch deipio ynddo, ynghyd â botwm eicon sy'n agor deialog dewi
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Botwm eicon sy'n agor maes chwilio. Mae pwyso Return, neu'r botwm &#9166; wrth y
 
 ## picker-bar — y rhes pennawd gyfan ar unwaith
 
-`picker-bar` yn rendro chwilio, thema, locale, maint testun a rhannu mewn un rhes, gyda'r set lawn o themâu cyfeirio a'r raddfa testun saith cam wedi'u gwifro ymlaen llaw. Mae pob enw hygyrch yn cyrraedd mewn un gwrthrych `labels` gofynnol. Mae hefyd yn dangos link-picker yn gyntaf pan fyddwch yn rhoi dolenni, a time-zone-picker ar ôl y locale pan fyddwch yn rhoi label cylchfa amser a locale iddo.
+`picker-bar` yn rendro chwilio, thema, locale, maint testun a rhannu mewn un rhes, gyda'r set lawn o themâu cyfeirio a'r raddfa testun saith cam wedi'u gwifro ymlaen llaw. Mae pob enw hygyrch yn cyrraedd mewn un gwrthrych `messages` gofynnol. Mae hefyd yn dangos link-picker yn gyntaf pan fyddwch yn rhoi dolenni, a time-zone-picker ar ôl y locale pan fyddwch yn rhoi label cylchfa amser a locale iddo.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Botwm eicon sy'n agor maes chwilio. Mae pwyso Return, neu'r botwm &#9166; wrth y
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

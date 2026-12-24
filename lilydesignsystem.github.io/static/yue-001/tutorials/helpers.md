@@ -118,7 +118,7 @@ theme-picker、locale-picker 同 text-size-picker 各自由頭到尾擁有一個
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO 值同 `<input type="date">` 提交嘅一樣,所以你可以喺唔改動後�
 
 ## picker-bar — 一次過搞掂成行標題列
 
-`picker-bar` 喺一行入面渲染搜尋、主題、地區設定、文字大細同分享,預先接駁好完整嘅參考主題同七級文字比例。每個無障礙名稱都喺一個必需嘅 `labels` 物件入面傳入。 你傳入連結嗰陣，佢會將 link-picker 放喺最前；你俾佢時區標籤同地區設定嗰陣，佢會將 time-zone-picker 放喺地區設定後面。
+`picker-bar` 喺一行入面渲染搜尋、主題、地區設定、文字大細同分享,預先接駁好完整嘅參考主題同七級文字比例。每個無障礙名稱都喺一個必需嘅 `messages` 物件入面傳入。 你傳入連結嗰陣，佢會將 link-picker 放喺最前；你俾佢時區標籤同地區設定嗰陣，佢會將 time-zone-picker 放喺地區設定後面。
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO 值同 `<input type="date">` 提交嘅一樣,所以你可以喺唔改動後�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

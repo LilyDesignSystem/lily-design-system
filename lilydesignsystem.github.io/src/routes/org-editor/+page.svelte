@@ -58,7 +58,7 @@
   bind:value={notes}
   label="Notes"
   toolbarLabel="Formatting"
-  {labels}
+  messages={labels}
   name="notes"
   rows={12}
 />`}</code
@@ -83,7 +83,7 @@
             move between buttons, <kbd>Home</kbd> and <kbd>End</kbd> jump.
         </li>
         <li>
-            Icons are decorative; each button's name comes from <code>labels</code>.
+            Icons are decorative; each button's name comes from <code>messages</code>.
             <code>data-group</code> lets your CSS separate the four groups.
         </li>
         <li>

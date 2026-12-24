@@ -118,7 +118,7 @@ theme-picker, locale-picker మరియు text-size-picker ప్రతి ఒ
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ ISO విలువ `<input type="date">` పంపేదానితో ఒక�
 
 ## picker-bar — మొత్తం హెడర్ వరుస ఒకేసారి
 
-`picker-bar` శోధన, థీమ్, లొకేల్, టెక్స్ట్ పరిమాణం మరియు షేరింగ్‌ను ఒక వరుసలో చూపిస్తుంది, పూర్తి సూచన థీమ్‌ల సెట్ మరియు ఏడు-దశల టెక్స్ట్ స్కేల్ ముందే అనుసంధానించబడి. ప్రతి అందుబాటు పేరు ఒక తప్పనిసరి `labels` ఆబ్జెక్ట్‌లో వస్తుంది. మీరు లింకులు ఇస్తే అది link-picker ను ముందుగా చూపుతుంది, సమయ మండల లేబుల్ మరియు లొకేల్ ఇస్తే లొకేల్ తర్వాత time-zone-picker ను చూపుతుంది.
+`picker-bar` శోధన, థీమ్, లొకేల్, టెక్స్ట్ పరిమాణం మరియు షేరింగ్‌ను ఒక వరుసలో చూపిస్తుంది, పూర్తి సూచన థీమ్‌ల సెట్ మరియు ఏడు-దశల టెక్స్ట్ స్కేల్ ముందే అనుసంధానించబడి. ప్రతి అందుబాటు పేరు ఒక తప్పనిసరి `messages` ఆబ్జెక్ట్‌లో వస్తుంది. మీరు లింకులు ఇస్తే అది link-picker ను ముందుగా చూపుతుంది, సమయ మండల లేబుల్ మరియు లొకేల్ ఇస్తే లొకేల్ తర్వాత time-zone-picker ను చూపుతుంది.
 
 ```
 <script>
@@ -189,7 +189,7 @@ ISO విలువ `<input type="date">` పంపేదానితో ఒక�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

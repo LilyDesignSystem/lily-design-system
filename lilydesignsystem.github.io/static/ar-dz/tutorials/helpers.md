@@ -118,7 +118,7 @@ Description: أضف تفضيلات لغة المستخدم وحجم النص ب�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Description: أضف تفضيلات لغة المستخدم وحجم النص ب�
 
 ## picker-bar — صف الترويسة كله دفعة واحدة
 
-`picker-bar` يعرض البحث والسمة واللغة المحلية وحجم النص والمشاركة في صف واحد، مع المجموعة الكاملة لسمات المرجع ومقياس النص ذي السبع درجات موصولَين مسبقًا. يصل كل اسم قابل للوصول في كائن `labels` إلزامي واحد. ويعرض أيضًا link-picker أولًا عندما تمرّر روابط، وtime-zone-picker بعد اللغة المحلية عندما تعطيه تسمية للمنطقة الزمنية ولغة محلية.
+`picker-bar` يعرض البحث والسمة واللغة المحلية وحجم النص والمشاركة في صف واحد، مع المجموعة الكاملة لسمات المرجع ومقياس النص ذي السبع درجات موصولَين مسبقًا. يصل كل اسم قابل للوصول في كائن `messages` إلزامي واحد. ويعرض أيضًا link-picker أولًا عندما تمرّر روابط، وtime-zone-picker بعد اللغة المحلية عندما تعطيه تسمية للمنطقة الزمنية ولغة محلية.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Description: أضف تفضيلات لغة المستخدم وحجم النص ب�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

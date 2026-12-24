@@ -24,7 +24,7 @@
 </script>
 
 {#if anchorDate}
-  <CalendarView label={s.calendar.label} bind:view bind:anchorDate {events} {today} {labels}>
+  <CalendarView label={s.calendar.label} bind:view bind:anchorDate {events} {today} messages={labels}>
     {#snippet day({ events: onDay })}
       {#each onDay as event (event.id)}
         <span class="demo-event">{event.title}</span>

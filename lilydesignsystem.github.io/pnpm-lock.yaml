@@ -27,11 +27,11 @@ importers:
         specifier: ^0.10.0
         version: 0.10.0
       '@lilydesignsystem/svelte-markdown-editor':
-        specifier: ^0.1.0
-        version: 0.1.0(svelte@5.63.0)
+        specifier: ^0.2.0
+        version: 0.2.0(svelte@5.63.0)
       '@lilydesignsystem/svelte-org-editor':
-        specifier: ^0.1.0
-        version: 0.1.0(svelte@5.63.0)
+        specifier: ^0.2.0
+        version: 0.2.0(svelte@5.63.0)
       '@lilydesignsystem/svelte-picker-bar':
         specifier: ^0.13.0
         version: 0.13.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0))(svelte@5.63.0)
@@ -153,17 +153,17 @@ packages:
     resolution: {integrity: sha512-rJBtSCUHwOO3/fn5A3xyQNea+NVSi6FTD3Ybv21WxMv9qUGt58A/2k8a5llegKGyKPujrM53lB0alkMwwzs7Qg==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/svelte-markdown-editor@0.1.0':
-    resolution: {integrity: sha512-xwyIlem5lQ1NEUvSXsr1/hQXNabyETkpFdymy+llsApo2n5rkXrtrSnQ+fhIiYox6rG2tDEz6wHA+/AwiQl+uA==}
+  '@lilydesignsystem/svelte-markdown-editor@0.2.0':
+    resolution: {integrity: sha512-HxTZ9QoY491sfqqoZUiqRk2EDsb2PzUXryfyw7VYKUiON0JyYZPuQCkfPp2m7NSMQAn6TrAQflD/Dz3JJ+PPtA==}
     engines: {node: '>=26'}
     peerDependencies:
-      svelte: ^5.0.0
+      svelte: ^5.29.0
 
-  '@lilydesignsystem/svelte-org-editor@0.1.0':
-    resolution: {integrity: sha512-n19yJBkSErV9fJ9kH3ZHJ3+j6SakhBdsTMlLIU2gPuEnYAwBv+jUOPzWVGj0ue5WcbGCQir4MwoXml/MpUZsYA==}
+  '@lilydesignsystem/svelte-org-editor@0.2.0':
+    resolution: {integrity: sha512-4zNUjAb9mFdE+mosZ35b5BdVn+Z5b7gL7I6NiEgocXwipCecSTJ7UYcJ2KEt6GH6W6lMX7s9gbW9FtCUJzdPEg==}
     engines: {node: '>=26'}
     peerDependencies:
-      svelte: ^5.0.0
+      svelte: ^5.29.0
 
   '@lilydesignsystem/svelte-picker-bar@0.13.0':
     resolution: {integrity: sha512-oBEPwoYh5PLj/gDBYg1WZW+6UFeeKS+UcJrirYGrITK9F57vSOCD2wSH54hGAZIyd84Nrz+t8KxtLng6sgOePQ==}
@@ -734,11 +734,11 @@ snapshots:
 
   '@lilydesignsystem/svelte-locale-translations@0.10.0': {}
 
-  '@lilydesignsystem/svelte-markdown-editor@0.1.0(svelte@5.63.0)':
+  '@lilydesignsystem/svelte-markdown-editor@0.2.0(svelte@5.63.0)':
     dependencies:
       svelte: 5.63.0
 
-  '@lilydesignsystem/svelte-org-editor@0.1.0(svelte@5.63.0)':
+  '@lilydesignsystem/svelte-org-editor@0.2.0(svelte@5.63.0)':
     dependencies:
       svelte: 5.63.0
 

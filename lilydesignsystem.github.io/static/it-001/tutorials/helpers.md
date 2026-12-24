@@ -118,7 +118,7 @@ Un campo di testo in cui puoi scrivere, più un pulsante a icona che apre una fi
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Un pulsante a icona che apre un campo di ricerca. Premere Invio, o il pulsante &
 
 ## picker-bar — l'intera riga dell'intestazione in una volta
 
-`picker-bar` rende ricerca, tema, lingua, dimensione del testo e condivisione in una riga, con il set completo di temi di riferimento e la scala del testo a sette gradini già collegati. Ogni nome accessibile arriva in un unico oggetto `labels` obbligatorio. Mostra anche link-picker per primo quando passi dei link, e time-zone-picker dopo la locale quando gli dai un'etichetta di fuso orario e una locale.
+`picker-bar` rende ricerca, tema, lingua, dimensione del testo e condivisione in una riga, con il set completo di temi di riferimento e la scala del testo a sette gradini già collegati. Ogni nome accessibile arriva in un unico oggetto `messages` obbligatorio. Mostra anche link-picker per primo quando passi dei link, e time-zone-picker dopo la locale quando gli dai un'etichetta di fuso orario e una locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Un pulsante a icona che apre un campo di ricerca. Premere Invio, o il pulsante &
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

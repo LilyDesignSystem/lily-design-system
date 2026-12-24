@@ -118,7 +118,7 @@ Medan teks yang boleh anda taip, ditambah butang ikon yang membuka dialog pemili
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Butang ikon yang membuka medan carian. Menekan Return, atau butang &#9166; di se
 
 ## picker-bar — seluruh baris pengepala sekaligus
 
-`picker-bar` memaparkan carian, tema, lokal, saiz teks dan perkongsian dalam satu baris, dengan set penuh tema rujukan dan skala teks tujuh langkah yang sudah disambungkan. Setiap nama boleh diakses tiba dalam satu `labels` objek wajib. Ia juga memaparkan link-picker terlebih dahulu apabila anda memberikan pautan, dan time-zone-picker selepas locale apabila anda memberinya label zon waktu dan locale.
+`picker-bar` memaparkan carian, tema, lokal, saiz teks dan perkongsian dalam satu baris, dengan set penuh tema rujukan dan skala teks tujuh langkah yang sudah disambungkan. Setiap nama boleh diakses tiba dalam satu `messages` objek wajib. Ia juga memaparkan link-picker terlebih dahulu apabila anda memberikan pautan, dan time-zone-picker selepas locale apabila anda memberinya label zon waktu dan locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Butang ikon yang membuka medan carian. Menekan Return, atau butang &#9166; di se
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

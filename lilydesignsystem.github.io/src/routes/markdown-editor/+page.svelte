@@ -45,7 +45,7 @@
   bind:value={body}
   label="Message"
   toolbarLabel="Formatting"
-  {labels}
+  messages={labels}
   name="body"
   rows={8}
 />`}</code></pre>
@@ -58,7 +58,7 @@
   <ul>
     <li>A native <code>&lt;textarea&gt;</code> and native <code>&lt;button type="button"&gt;</code>s: form submission, <code>required</code>, spellcheck and IME all come from the platform.</li>
     <li><code>role="toolbar"</code> with a roving tabindex: one tab stop, <kbd>←</kbd> <kbd>→</kbd> move between buttons, <kbd>Home</kbd> and <kbd>End</kbd> jump.</li>
-    <li>Icons are decorative; each button's name comes from <code>labels</code>.</li>
+    <li>Icons are decorative; each button's name comes from <code>messages</code>.</li>
     <li>The result is Markdown, so a screen reader hears <code>**bold**</code> as typed. Offer a rendered preview if your readers will not read Markdown.</li>
   </ul>
 

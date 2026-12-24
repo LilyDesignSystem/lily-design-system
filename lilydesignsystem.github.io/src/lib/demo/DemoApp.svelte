@@ -238,7 +238,7 @@
         </NavigationMenu>
         <PickerBar
             class="site-preferences"
-            labels={pickerNames}
+            messages={pickerNames}
             {links}
             linkProps={{ navigate: (href: string) => goto(href) }}
             searchProps={{ action: "/components/", navigate: (href: string) => goto(href) }}

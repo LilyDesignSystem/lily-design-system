@@ -22,5 +22,5 @@
   range={{ start: addDays(today, -10), end: addDays(today, 16) }}
   {tasks}
   {today}
-  {labels}
+  messages={labels}
 />

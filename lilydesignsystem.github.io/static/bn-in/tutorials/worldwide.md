@@ -79,7 +79,7 @@ Lily একটি নয়, প্রতিটি দেশকে লক্ষ�
   import DataGrid from "@lilydesignsystem/svelte-data-grid";
 </script>
 
-<DataGrid label="Wagonjwa" labels={labelsFor("data-grid", sw)} … />
+<DataGrid label="Wagonjwa" messages={labelsFor("data-grid", sw)} … />
 ```
 
 ডেটা গ্রিড, কানবান বোর্ড, ক্যালেন্ডার, গ্যান্ট চার্ট আর ফিল্টারে স্ক্রিন রিডারের অনেক লেবেল আছে। Lily সেগুলো ৬৪টি ভাষায় লেবেল প্যাক হিসেবে দেয়। শুধু ইংরেজি পর্যালোচিত; বাকি ৬৩টি যন্ত্র-খসড়া, তাই নির্ভর করার আগে একজন মাতৃভাষীকে দিয়ে শব্দচয়ন যাচাই করান। কোনো প্যাক কখনো অন্য ভাষায় ফিরে যায় না।

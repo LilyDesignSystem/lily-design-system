@@ -141,7 +141,7 @@
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -206,7 +206,7 @@
   <h2>picker-bar — 一次過搞掂成行標題列</h2>
   <p>
     <code>picker-bar</code> 喺一行入面渲染搜尋、主題、地區設定、文字大細同分享,預先接駁好完整嘅參考主題同七級文字比例。每個無障礙名稱都喺一個必需嘅
-    <code>labels</code> 物件入面傳入。
+    <code>messages</code> 物件入面傳入。
     你傳入連結嗰陣，佢會將 link-picker 放喺最前；你俾佢時區標籤同地區設定嗰陣，佢會將 time-zone-picker 放喺地區設定後面。
   </p>
   
@@ -215,7 +215,7 @@
 &lt;/script&gt;
 
 &lt;PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

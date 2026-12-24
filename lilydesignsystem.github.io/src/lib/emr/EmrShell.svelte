@@ -106,7 +106,7 @@
         <p class="emr-user">CINDY W.</p>
         <PickerBar
             class="emr-pickers"
-            labels={pickerNames}
+            messages={pickerNames}
             themesUrl="/assets/themes/"
             themes={THEMES}
             themeProps={{

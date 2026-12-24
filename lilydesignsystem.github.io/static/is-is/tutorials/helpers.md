@@ -118,7 +118,7 @@ Textareitur sem þú getur skrifað í, auk táknhnapps sem opnar WAI-ARIA APG d
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Táknhnappur sem opnar leitarreit. Að ýta á Return, eða &#9166; hnappinn vi�
 
 ## picker-bar — alla hausröðina í einu
 
-`picker-bar` birtir leit, þema, staðfærslu, textastærð og deilingu í einni röð, með öllu safni viðmiðunarþema og sjö þrepa textakvarða forstilltu. Hvert aðgengilegt heiti kemur í einum nauðsynlegum `labels` hlut. Hún sýnir líka link-picker fyrst þegar þú sendir tengla, og time-zone-picker á eftir staðfærslunni þegar þú gefur henni merki tímabeltis og staðfærslu.
+`picker-bar` birtir leit, þema, staðfærslu, textastærð og deilingu í einni röð, með öllu safni viðmiðunarþema og sjö þrepa textakvarða forstilltu. Hvert aðgengilegt heiti kemur í einum nauðsynlegum `messages` hlut. Hún sýnir líka link-picker fyrst þegar þú sendir tengla, og time-zone-picker á eftir staðfærslunni þegar þú gefur henni merki tímabeltis og staðfærslu.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Táknhnappur sem opnar leitarreit. Að ýta á Return, eða &#9166; hnappinn vi�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

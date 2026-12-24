@@ -118,7 +118,7 @@ theme-picker, locale-picker і text-size-picker повністю володію�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ theme-picker, locale-picker і text-size-picker повністю володію�
 
 ## picker-bar — увесь рядок заголовка одразу
 
-`picker-bar` рендерить пошук, тему, локаль, розмір тексту й поширення в одному рядку з повним набором еталонних тем і семикроковою шкалою тексту, налаштованими наперед. Усі доступні назви надходять в одному обов’язковому `labels` об’єкті. Вона також показує link-picker першим, коли ви передаєте посилання, і time-zone-picker після локалі, коли ви даєте їй підпис часового поясу й локаль.
+`picker-bar` рендерить пошук, тему, локаль, розмір тексту й поширення в одному рядку з повним набором еталонних тем і семикроковою шкалою тексту, налаштованими наперед. Усі доступні назви надходять в одному обов’язковому `messages` об’єкті. Вона також показує link-picker першим, коли ви передаєте посилання, і time-zone-picker після локалі, коли ви даєте їй підпис часового поясу й локаль.
 
 ```
 <script>
@@ -189,7 +189,7 @@ theme-picker, locale-picker і text-size-picker повністю володію�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -176,7 +176,7 @@
         </p>
         <PickerBar
             class="wcp-pickers"
-            labels={{
+            messages={{
                 theme: "Theme",
                 locale: "Language",
                 textSize: "Text size",

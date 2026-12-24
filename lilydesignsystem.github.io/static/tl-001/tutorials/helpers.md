@@ -118,7 +118,7 @@ Isang text field na maaari mong i-type, kasama ang isang icon button na nagbubuk
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Isang icon button na nagbubukas ng search field. Ang pagpindot sa Return, o ang 
 
 ## picker-bar — ang buong header row nang sabay-sabay
 
-`picker-bar` ay nagre-render ng search, tema, locale, laki ng teksto at pagbabahagi sa isang row, na may buong hanay ng mga reference na tema at pitong-hakbang na text scale na naka-wire na. Dumarating ang bawat accessible na pangalan sa isang kinakailangang `labels` object. Ipinapakita rin nito ang link-picker sa unahan kapag nagpasa ka ng mga link, at ang time-zone-picker pagkatapos ng locale kapag binigyan mo ito ng label ng time zone at locale.
+`picker-bar` ay nagre-render ng search, tema, locale, laki ng teksto at pagbabahagi sa isang row, na may buong hanay ng mga reference na tema at pitong-hakbang na text scale na naka-wire na. Dumarating ang bawat accessible na pangalan sa isang kinakailangang `messages` object. Ipinapakita rin nito ang link-picker sa unahan kapag nagpasa ka ng mga link, at ang time-zone-picker pagkatapos ng locale kapag binigyan mo ito ng label ng time zone at locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Isang icon button na nagbubukas ng search field. Ang pagpindot sa Return, o ang 
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ theme-picker, locale-picker ו-text-size-picker מחזיקים כל אחד ב *�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ theme-picker, locale-picker ו-text-size-picker מחזיקים כל אחד ב *�
 
 ## picker-bar — כל שורת הכותרת בבת אחת
 
-`picker-bar` מציג חיפוש, ערכת נושא, אזור שפה, גודל טקסט ושיתוף בשורה אחת, עם הסט המלא של ערכות הייחוס וסולם טקסט של שבעה שלבים מחוברים מראש. כל שם נגיש מגיע ב `labels` אובייקט חובה אחד. הוא גם מציג את link-picker ראשון כשמעבירים קישורים, ואת time-zone-picker אחרי השפה כשנותנים לו תווית אזור זמן ו־locale.
+`picker-bar` מציג חיפוש, ערכת נושא, אזור שפה, גודל טקסט ושיתוף בשורה אחת, עם הסט המלא של ערכות הייחוס וסולם טקסט של שבעה שלבים מחוברים מראש. כל שם נגיש מגיע ב `messages` אובייקט חובה אחד. הוא גם מציג את link-picker ראשון כשמעבירים קישורים, ואת time-zone-picker אחרי השפה כשנותנים לו תווית אזור זמן ו־locale.
 
 ```
 <script>
@@ -189,7 +189,7 @@ theme-picker, locale-picker ו-text-size-picker מחזיקים כל אחד ב *�
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}

@@ -118,7 +118,7 @@ Egy szövegmező, amelybe gépelhetsz, plusz egy ikongomb, amely WAI-ARIA APG d�
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
@@ -181,7 +181,7 @@ Egy ikongomb, amely keresőmezőt nyit. A Return vagy a mező melletti &#9166; g
 
 ## picker-bar — az egész fejlécsor egyszerre
 
-`picker-bar` egy sorban rendereli a keresést, a témát, a területi beállítást, a szövegméretet és a megosztást, a referenciatémák teljes készletével és a hétfokozatú szövegskálával előre bekötve. Minden hozzáférhető név egyetlen kötelező `labels` objektumban érkezik. Elsőként a link-pickert is megjeleníti, ha hivatkozásokat ad át, és a time-zone-pickert a területi beállítás után, ha időzóna-címkét és területi beállítást ad meg.
+`picker-bar` egy sorban rendereli a keresést, a témát, a területi beállítást, a szövegméretet és a megosztást, a referenciatémák teljes készletével és a hétfokozatú szövegskálával előre bekötve. Minden hozzáférhető név egyetlen kötelező `messages` objektumban érkezik. Elsőként a link-pickert is megjeleníti, ha hivatkozásokat ad át, és a time-zone-pickert a területi beállítás után, ha időzóna-címkét és területi beállítást ad meg.
 
 ```
 <script>
@@ -189,7 +189,7 @@ Egy ikongomb, amely keresőmezőt nyit. A Return vagy a mező melletti &#9166; g
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search", searchInput: "Search terms", searchSubmit: "Search",
     theme: "Theme", locale: "Language", textSize: "Text size", share: "Share",
   }}
