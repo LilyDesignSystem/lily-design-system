@@ -197,7 +197,8 @@ test("HorizontalScroller: End goes the other way in right-to-left", () => {
 
 test("ChatComposer: plain Enter sends, and Shift+Enter and an IME composition do not", () => {
     const form = document.createElement("form");
-    form.innerHTML = '<textarea class="chat-composer-input">draft</textarea><button type="submit" class="chat-composer-button">Send</button>';
+    form.innerHTML =
+        '<textarea class="chat-composer-input">draft</textarea><button type="submit" class="chat-composer-button">Send</button>';
     document.body.append(form);
     let sent = 0;
     form.requestSubmit = () => sent++;

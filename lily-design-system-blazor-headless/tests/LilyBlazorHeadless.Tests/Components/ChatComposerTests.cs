@@ -60,6 +60,14 @@ public class ChatComposerTests : TestContext
         Assert.Equal(new[] { "hello" }, sent);
     }
     [Fact]
+    public void Clicking_send_never_raises_OnStop()
+    {
+        var stops = 0;
+        var c = Render(p => p.Add(x => x.Value, "hello").Add(x => x.OnStop, EventCallback.Factory.Create(this, () => stops++)));
+        c.Find("button").Click();
+        Assert.Equal(0, stops);
+    }
+    [Fact]
     public void Nothing_is_sent_when_empty_disabled_or_busy()
     {
         var sent = 0;

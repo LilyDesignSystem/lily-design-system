@@ -115,6 +115,29 @@ public class ModuleLifetimeTests : TestContext
     }
 
     [Theory]
+    [InlineData("import")]
+    [InlineData("attach")]
+    public async Task A_tag_field_removed_while_its_script_loads_is_detached(string hold)
+    {
+        var runtime = Use(hold: hold);
+        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
+        runtime.Resume.SetResult();
+        cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
+    }
+
+    [Fact]
+    public void A_tag_field_given_Parse_while_its_script_loads_tells_the_script_once_it_has()
+    {
+        var runtime = Use(hold: "attach");
+        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Parse, text => text.Split(',')));
+        Assert.Equal(["import", "attach"], runtime.Calls);
+        runtime.Resume.SetResult();
+        cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "set"], runtime.Calls));
+    }
+
+    [Theory]
     [InlineData(nameof(DecisionSupportCard))]
     [InlineData(nameof(SortableList))]
     public void A_circuit_that_drops_while_loading_is_not_an_error(string name)

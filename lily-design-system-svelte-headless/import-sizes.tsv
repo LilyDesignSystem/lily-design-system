@@ -1,5 +1,5 @@
 component	bytes	gzip bytes
-AccordionCheckbox	3772	1611
+AccordionCheckbox	3836	1631
 AccordionLink	725	446
 AccordionList	758	462
 AccordionListItem	1494	742
@@ -67,7 +67,7 @@ Carousel	713	438
 Cascader	9079	3226
 Character	837	486
 CharacterCounter	2056	923
-ChatComposer	3941	1678
+ChatComposer	4274	1779
 ChatList	687	430
 ChatListItem	786	470
 ChatMessage	706	435
@@ -428,7 +428,7 @@ TableTD	758	452
 TableTH	816	474
 Tag	1333	631
 TagGroup	675	426
-TagInputDiv	4905	2042
+TagInputDiv	5041	2088
 TaskBar	4650	1978
 TaskBarButton	1360	693
 TaskList	672	425
@@ -438,7 +438,7 @@ TelLink	713	450
 TextAreaInput	4299	1832
 TextAreaInputWithCharacterCounter	5205	2111
 TextInput	2402	1075
-TextInputWithSearch	3733	1643
+TextInputWithSearch	3937	1696
 ThemeProvider	1119	658
 ThemeSelect	2529	1149
 ThemeSelectOption	896	502
