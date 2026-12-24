@@ -298,6 +298,46 @@
     },
     {
       "fn": "quantityProblem",
+      "args": ["150.25", 100, 200],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["150.25", 150.25, 150.25],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["150.24999999999997", 150.25, null],
+      "expected": "below-minimum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["150.25000000000003", null, 150.25],
+      "expected": "above-maximum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-0.25", -1, -0.25],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-0.24999999999999997", -1, -0.25],
+      "expected": "above-maximum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-0.25000000000000006", -0.25, 0],
+      "expected": "below-minimum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-0.0", -0.25, 0],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
       "args": ["+.50", 0, 0.5],
       "expected": null
     },
