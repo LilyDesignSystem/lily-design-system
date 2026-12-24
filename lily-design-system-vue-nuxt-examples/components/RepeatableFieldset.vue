@@ -3,7 +3,7 @@
 // legend and a remove button, and an add button. The items are the consumer's; legends and labels come from functions of the
 // item's number. Focus moves to the new item's first field on add, to the add button on remove. Props: RepeatableFieldset.md.
 import { ref, watch } from "vue";
-import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
+import { appendRow, rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 const props = withDefaults(
@@ -48,13 +48,18 @@ function add(event: MouseEvent) {
     if (!canAdd()) return;
     const change = rowChange(event, items.value.length);
     if (!change) return;
-    const entry = props.newItem();
+    const next = appendRow(
+        change,
+        () => items.value,
+        () => props.newItem(),
+    );
+    if (!next) return;
     pending = change;
-    items.value = [...items.value, entry];
+    items.value = next;
 }
 
-function remove(event: MouseEvent, index: number) {
-    if (!canRemove()) return;
+function remove(event: MouseEvent, entry: T, index: number) {
+    if (!canRemove() || !Object.is(items.value[index], entry)) return;
     const change = rowChange(event, items.value.length, index);
     if (!change) return;
     pending = change;
@@ -86,7 +91,7 @@ function remove(event: MouseEvent, index: number) {
                 v-if="canRemove()"
                 type="button"
                 class="repeatable-fieldset-remove"
-                @click="remove($event, index)"
+                @click="remove($event, entry, index)"
             >
                 {{ removeLabel(index + 1) }}
             </button>

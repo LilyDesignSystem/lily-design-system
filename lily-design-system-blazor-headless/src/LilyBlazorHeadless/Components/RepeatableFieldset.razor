@@ -71,9 +71,10 @@
     private async Task AddAsync(int renderedCount)
     {
         if (Items.Count != renderedCount || (Max is int max && renderedCount >= max)) return;
+        var next = Items.ToList();
         var entry = NewItem();
-        if (Items.Count != renderedCount) return;
-        var next = Items.Append(entry).ToList();
+        if (!Items.SequenceEqual(next)) return;
+        next.Add(entry);
         await ApplyAsync(next, renderedCount, AddedLabel?.Invoke(next.Count));
         await OnAdd.InvokeAsync(renderedCount);
     }

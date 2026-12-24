@@ -90,10 +90,19 @@ public struct RepeatableFieldset<Item, ItemContent: View>: View {
             })
     }
 
+    // Compare snapshots when Item supports equality without requiring Equatable
+    // for callers that use other types. The count guard applies to every list.
+    private func matches<Rows: Equatable>(_ before: Rows, _ current: [Item]) -> Bool {
+        (current as? Rows) == before
+    }
+
     func add(renderedCount: Int) {
-        guard items.count == renderedCount, Self.allowed(count: items.count, min: min, max: max).add else { return }
+        let before = items
+        guard before.count == renderedCount, Self.allowed(count: renderedCount, min: min, max: max).add else { return }
         let entry = newItem()
-        guard items.count == renderedCount else { return }
+        let current = items
+        guard current.count == renderedCount else { return }
+        if let snapshot = (before as Any) as? any Equatable, !matches(snapshot, current) { return }
         items.append(entry)
         if items.count == renderedCount + 1, let addedLabel {
             LilySemantics.announce(

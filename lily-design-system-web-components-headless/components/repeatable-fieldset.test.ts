@@ -149,3 +149,21 @@ describe("RepeatableFieldset follows its attributes (P50-T28)", () => {
         expect(document.querySelector('[role="status"]')).toBeNull();
     });
 });
+
+test("inactive groups reject synthetic actions without announcing or changing rows", () => {
+    const host = make('count="1"');
+    const group = host.querySelector("fieldset")!;
+    for (const attribute of ["inert", "hidden"]) {
+        group.setAttribute(attribute, "");
+        add().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(host.count).toBe(1);
+        group
+            .querySelector(".repeatable-fieldset-remove")!
+            .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        expect(host.count).toBe(1);
+        expect(group.querySelector("[role=status]")!.textContent).toBe("");
+        group.removeAttribute(attribute);
+    }
+    add().click();
+    expect(host.count).toBe(2);
+});

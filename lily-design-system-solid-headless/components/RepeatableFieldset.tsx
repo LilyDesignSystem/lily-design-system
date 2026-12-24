@@ -5,7 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, omit, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
+import { appendRow, rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 export interface RepeatableFieldsetProps<T> {
@@ -86,13 +86,18 @@ export default function RepeatableFieldset<T>(props: RepeatableFieldsetProps<T>)
         if (!canAdd()) return;
         const change = rowChange(event, p.items.length);
         if (!change) return;
-        const entry = p.newItem();
+        const next = appendRow(
+            change,
+            () => p.items,
+            () => p.newItem(),
+        );
+        if (!next) return;
         pending = change;
-        p.onItemsChange([...p.items, entry]);
+        p.onItemsChange(next);
     }
 
-    function remove(event: MouseEvent, index: number) {
-        if (!canRemove()) return;
+    function remove(event: MouseEvent, entry: T, index: number) {
+        if (!canRemove() || !Object.is(p.items[index], entry)) return;
         const change = rowChange(event, p.items.length, index);
         if (!change) return;
         pending = change;
@@ -124,7 +129,7 @@ export default function RepeatableFieldset<T>(props: RepeatableFieldsetProps<T>)
                             <button
                                 type="button"
                                 class="repeatable-fieldset-remove"
-                                onClick={(event) => remove(event, index())}
+                                onClick={(event) => remove(event, entry(), index())}
                             >
                                 {p.removeLabel(index() + 1)}
                             </button>

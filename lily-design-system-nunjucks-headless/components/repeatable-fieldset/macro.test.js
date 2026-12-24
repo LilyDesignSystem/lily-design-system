@@ -91,4 +91,33 @@ describe("repeatable-fieldset", () => {
             true,
         );
     });
+    it("omits disabled rows and restores index zero even when both values match", () => {
+        const { document } = render("repeatable-fieldset", {
+            legend: "Medicines",
+            name: "medicines",
+            addLabel: "Add",
+            items,
+        });
+        const form = document.body.appendChild(document.createElement("form"));
+        const group = form.appendChild(document.querySelector("fieldset.repeatable-fieldset"));
+        const row = group.querySelector(".repeatable-fieldset-item");
+        const remove = row.querySelector(".repeatable-fieldset-remove");
+        for (const field of group.querySelectorAll("input")) field.value = "Same";
+        const entries = () => [...new document.defaultView.FormData(form, remove)];
+        row.disabled = true;
+        const disabledRow = entries();
+        row.disabled = false;
+        group.disabled = true;
+        const disabledGroup = entries();
+        group.disabled = false;
+        expect([disabledRow, disabledGroup, entries()]).toEqual([
+            [["medicine-1", "Same"]],
+            [],
+            [
+                ["medicine-0", "Same"],
+                ["medicines-remove", "0"],
+                ["medicine-1", "Same"],
+            ],
+        ]);
+    });
 });

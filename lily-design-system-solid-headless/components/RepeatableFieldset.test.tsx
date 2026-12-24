@@ -146,3 +146,35 @@ describe("RepeatableFieldset", () => {
         ).toBe(true);
     });
 });
+
+test("replacing a row in the factory cancels the add and retires the old remove action", async () => {
+    const rows = [{ id: 1, name: "A" }];
+    const changed = vi.fn();
+    render(() => (
+        <RepeatableFieldset<Medicine>
+            legend="Rows"
+            items={rows}
+            onItemsChange={changed}
+            newItem={() => {
+                rows[0] = { id: 2, name: "B" };
+                return { id: 3, name: "stale" };
+            }}
+            itemKey={(row) => row.id}
+            itemLegend={String}
+            addLabel="Add"
+            removeLabel={String}
+            renderItem={(row) => (
+                <input
+                    value={row.name}
+                    readonly
+                />
+            )}
+        />
+    ));
+    const remove = screen.getByRole("button", { name: "1" });
+    await fireEvent.click(screen.getByText("Add"));
+    expect(rows[0].name).toBe("B");
+    expect(changed).not.toHaveBeenCalled();
+    await fireEvent.click(remove);
+    expect(changed).not.toHaveBeenCalled();
+});

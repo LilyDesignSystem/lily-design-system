@@ -135,3 +135,36 @@ describe("RepeatableFieldset", () => {
         root.remove();
     });
 });
+
+test("a factory changing the list supersedes the pending add", async () => {
+    const fixture = TestBed.createComponent(Host);
+    const host = fixture.componentInstance;
+    host.newItem = () => {
+        host.items.push({ name: "B" });
+        return { name: "stale" };
+    };
+    host.items = [{ name: "A" }];
+    host.max.set(2);
+    document.body.append(fixture.nativeElement);
+    fixture.detectChanges();
+    button(fixture.nativeElement, "Add another medicine").click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(host.items.map((row) => row.name)).toEqual(["A", "B"]);
+    expect(button(fixture.nativeElement, "Add another medicine").disabled).toBe(true);
+    expect(fixture.nativeElement.querySelector("[role=status]").textContent.trim()).toBe("");
+    fixture.nativeElement.remove();
+});
+
+test("a pending remove cannot delete a replacement at the same index", async () => {
+    const fixture = make([{ name: "A" }]);
+    const host = fixture.componentInstance;
+    const remove = button(fixture.nativeElement, "Remove medicine 1");
+    host.items[0] = { name: "B" };
+    remove.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(host.items.map((row) => row.name)).toEqual(["B"]);
+    expect(fixture.nativeElement.querySelector("[role=status]").textContent.trim()).toBe("");
+    fixture.nativeElement.remove();
+});

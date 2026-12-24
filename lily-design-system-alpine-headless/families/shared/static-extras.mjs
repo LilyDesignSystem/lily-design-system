@@ -189,6 +189,29 @@ export default {
     expect(new FormData(form).has(zero.name)).toBe(false);
   });`,
     },
+    "repeatable-fieldset": {
+        test: `
+  it("omits disabled rows and restores index zero even when both values match", async () => {
+    await mount("repeatable-fieldset");
+    const form = document.body.appendChild(document.createElement("form"));
+    const group = form.appendChild(el());
+    const row = group.querySelector(".repeatable-fieldset-item");
+    const remove = row.querySelector(".repeatable-fieldset-remove");
+    for (const field of group.querySelectorAll("input")) field.value = "Same";
+    const entries = () => [...new FormData(form, remove)];
+    row.disabled = true;
+    const disabledRow = entries();
+    row.disabled = false;
+    group.disabled = true;
+    const disabledGroup = entries();
+    group.disabled = false;
+    expect([disabledRow, disabledGroup, entries()]).toEqual([
+      [["medicine-1","Same"]],
+      [],
+      [["medicine-0","Same"],["medicines-remove","0"],["medicine-1","Same"]]
+    ]);
+  });`,
+    },
     "quantity-input-div": {
         test: `
   it("submits both fields to the current owner and excludes a disabled group", async () => {

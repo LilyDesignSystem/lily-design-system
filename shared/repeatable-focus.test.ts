@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test } from "vitest";
-import { finishRowChange, rowChange } from "./repeatable-focus.js";
+import { appendRow, finishRowChange, rowChange } from "./repeatable-focus.js";
 
 afterEach(() => document.body.replaceChildren());
 
@@ -107,4 +107,72 @@ test("continues after a focus attempt fails and stops on an already focused fiel
     expect(document.activeElement).toBe(field);
     finishRowChange({ ...change, previous: field });
     expect(document.activeElement).toBe(field);
+});
+
+test("requires the current rows and an active group even for programmatic actions", () => {
+    const { root, append, event } = setup();
+    const row = append("");
+    expect(rowChange(event, 0)).toBeUndefined();
+    const remove = { ...event, currentTarget: row.querySelector("button")! };
+    expect(rowChange(remove, 2, 0)).toBeUndefined();
+    for (const attribute of ["inert", "hidden"]) {
+        root.setAttribute(attribute, "");
+        expect(rowChange(event, 1)).toBeUndefined();
+        expect(rowChange(remove, 1, 0)).toBeUndefined();
+        root.removeAttribute(attribute);
+    }
+    expect(rowChange(event, 1)?.index).toBe(1);
+});
+
+test("a newly hidden group never takes focus from another field", () => {
+    const { root, append, event } = setup();
+    const outside = document.body.appendChild(document.createElement("input"));
+    outside.focus();
+    const change = rowChange(event, 0)!;
+    append("<input>");
+    root.hidden = true;
+    expect(finishRowChange(change)).toBe(false);
+    expect(document.activeElement).toBe(outside);
+});
+
+test("an added row skips unavailable fields and any negative tab index", () => {
+    const { append, event } = setup();
+    const change = rowChange(event, 0)!;
+    const row = append(
+        '<input aria-disabled="true"><button tabindex="-2">Skip</button><input tabindex="0">',
+    );
+    expect(finishRowChange(change)).toBe(true);
+    expect(document.activeElement).toBe(row.querySelector('[tabindex="0"]'));
+});
+
+test("appends only while the rows and the add button are still current", () => {
+    const { append, event, add } = setup();
+    append("");
+    const change = rowChange(event, 1)!;
+    let rows = ["A"];
+    const attempt = (during: () => void) =>
+        appendRow(
+            change,
+            () => rows,
+            () => {
+                during();
+                return "B";
+            },
+        );
+    expect(attempt(() => {})).toEqual(["A", "B"]);
+    expect(rows).toEqual(["A"]);
+    expect(
+        attempt(() => {
+            rows = ["replacement"];
+        }),
+    ).toBeUndefined();
+    expect(attempt(() => rows.push("extra"))).toBeUndefined();
+    rows = ["A"];
+    expect(
+        attempt(() => {
+            add.disabled = true;
+        }),
+    ).toBeUndefined();
+    add.disabled = false;
+    expect(attempt(() => add.remove())).toBeUndefined();
 });

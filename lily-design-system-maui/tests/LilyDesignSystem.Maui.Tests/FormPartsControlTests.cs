@@ -61,6 +61,26 @@ public class FormPartsControlTests
     }
 
     [Fact]
+    public void ReplacingAnItemInPlaceDuringCreationCancelsThePendingAdd()
+    {
+        var rows = new List<string> { "A" };
+        var fieldset = new RepeatableFieldset<string> { Items = rows, Max = 2 };
+        fieldset.NewItem = () =>
+        {
+            rows[0] = "B";
+            return "stale";
+        };
+        var changes = 0;
+        fieldset.ItemsChanged += (_, _) => changes++;
+        fieldset.AddButton.SendClicked();
+        Assert.Equal(["B"], rows);
+        Assert.Equal(0, changes);
+        fieldset.RemoveButtons[0].SendClicked();
+        Assert.Empty(rows);
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
     public void AFactoryReplacingTheListCannotAppendToRetiredRows()
     {
         var rows = new List<string> { "A" };

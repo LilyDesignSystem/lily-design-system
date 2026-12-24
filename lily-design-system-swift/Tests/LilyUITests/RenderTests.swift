@@ -665,6 +665,46 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(values == ["B", "D"])
 }
 
+@Test @MainActor func aFactoryFillingTheLastSlotSupersedesThePendingAdd() {
+    var values = ["A"]
+    var announcements = [Int]()
+    let rows = RepeatableFieldset(
+        legend: "Rows", items: Binding(get: { values }, set: { values = $0 }),
+        newItem: { values.append("B"); return "stale" }, itemLegend: { "Row \($0)" },
+        addLabel: "Add", removeLabel: { "Remove \($0)" }, max: 2,
+        addedLabel: { announcements.append($0); return "" }
+    ) { value, _ in TextField("Value", text: value) }
+    rows.add(renderedCount: 1)
+    #expect(values == ["A", "B"])
+    #expect(announcements.isEmpty)
+}
+
+@Test @MainActor func aFactoryReplacingAnExistingRowCancelsTheAdd() {
+    var values = ["A"]
+    var announcements = [Int]()
+    let rows = RepeatableFieldset(
+        legend: "Rows", items: Binding(get: { values }, set: { values = $0 }),
+        newItem: { values[0] = "B"; return "stale" }, itemLegend: { "Row \($0)" },
+        addLabel: "Add", removeLabel: { "Remove \($0)" },
+        addedLabel: { announcements.append($0); return "" }
+    ) { value, _ in TextField("Value", text: value) }
+    rows.add(renderedCount: 1)
+    #expect(values == ["B"])
+    #expect(announcements.isEmpty)
+}
+
+@Test @MainActor func addingARowStillSupportsItemsWithoutEquatable() {
+    struct Row { var value: String }
+    var values = [Row(value: "A")]
+    let rows = RepeatableFieldset(
+        legend: "Rows", items: Binding(get: { values }, set: { values = $0 }),
+        newItem: { Row(value: "B") }, itemLegend: { "Row \($0)" },
+        addLabel: "Add", removeLabel: { "Remove \($0)" }
+    ) { row, _ in TextField("Value", text: row.value) }
+    rows.add(renderedCount: 1)
+    #expect(values.map(\.value) == ["A", "B"])
+}
+
 @Test @MainActor func rejectedRepeatableChangesDoNotAnnounceSuccess() {
     var announcements = [Int]()
     var values = ["A", "B"]

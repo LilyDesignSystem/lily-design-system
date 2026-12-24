@@ -115,3 +115,26 @@ describe("RepeatableFieldset", () => {
         ).toBe(true);
     });
 });
+
+test("replacing a row in the factory cancels the add and retires the old remove action", async () => {
+    const rows = [{ name: "A" }];
+    const { emitted } = render(RepeatableFieldset, {
+        props: {
+            legend: "Rows",
+            items: rows,
+            addLabel: "Add",
+            itemLegend: String,
+            removeLabel: String,
+            newItem: () => {
+                rows[0] = { name: "B" };
+                return { name: "stale" };
+            },
+        },
+    });
+    const remove = screen.getByRole("button", { name: "1" });
+    await fireEvent.click(screen.getByText("Add"));
+    expect(rows[0].name).toBe("B");
+    expect(emitted()["update:items"]).toBeUndefined();
+    await fireEvent.click(remove);
+    expect(emitted()["update:items"]).toBeUndefined();
+});

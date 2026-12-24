@@ -92,8 +92,16 @@ public class RepeatableFieldset<T> : VerticalStackLayout
         if (NewItem is null || !Allowed().Add) return;
         var rows = Items;
         var count = rows.Count;
+        var before = rows.ToArray();
         var entry = NewItem();
-        if (!ReferenceEquals(rows, Items) || rows.Count != count || !Allowed().Add) return;
+        if (!ReferenceEquals(rows, Items)) return;
+        if (!rows.SequenceEqual(before))
+        {
+            // Refresh the remove handlers to match the rows supplied by the factory.
+            Rebuild();
+            return;
+        }
+        if (!Allowed().Add) return;
         var action = ++revision;
         Items.Add(entry);
         Rebuild();

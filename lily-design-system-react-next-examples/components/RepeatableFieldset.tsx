@@ -2,7 +2,7 @@
 // legend and a remove button, and an add button. The items are the consumer's; legends and labels come from functions of the
 // item's number. Focus moves to the new item's first field on add, to the add button on remove. Props: RepeatableFieldset.md.
 import React, { useEffect, useRef, useState } from "react";
-import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
+import { appendRow, rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 export interface RepeatableFieldsetProps<T> {
@@ -62,13 +62,14 @@ export default function RepeatableFieldset<T>({
         if (!canAdd) return;
         const change = rowChange(event, items.length);
         if (!change) return;
-        const entry = newItem();
+        const next = appendRow(change, () => items, newItem);
+        if (!next) return;
         pending.current = { change, label: addedLabel };
-        onItemsChange([...items, entry]);
+        onItemsChange(next);
     }
 
-    function remove(event: React.MouseEvent<HTMLButtonElement>, index: number) {
-        if (!canRemove) return;
+    function remove(event: React.MouseEvent<HTMLButtonElement>, entry: T, index: number) {
+        if (!canRemove || !Object.is(items[index], entry)) return;
         const change = rowChange(event, items.length, index);
         if (!change) return;
         pending.current = { change, label: removedLabel };
@@ -97,7 +98,7 @@ export default function RepeatableFieldset<T>({
                         <button
                             type="button"
                             className="repeatable-fieldset-remove"
-                            onClick={(event) => remove(event, index)}
+                            onClick={(event) => remove(event, entry, index)}
                         >
                             {removeLabel(index + 1)}
                         </button>

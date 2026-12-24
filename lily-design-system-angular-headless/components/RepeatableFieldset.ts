@@ -2,7 +2,6 @@ import {
     afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
-    computed,
     contentChild,
     input,
     model,
@@ -12,7 +11,7 @@ import {
     TemplateRef,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
-import { rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
+import { appendRow, rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
 import { warnMissingProp } from "./dev-warning";
 
 /**
@@ -34,7 +33,7 @@ import { warnMissingProp } from "./dev-warning";
                     <ng-container *ngTemplateOutlet="template; context: { $implicit: entry, index: index }" />
                 }
                 @if (canRemove()) {
-                    <button type="button" class="repeatable-fieldset-remove" (click)="remove($event,index)">{{ removeLabel()(index + 1) }}</button>
+                    <button type="button" class="repeatable-fieldset-remove" (click)="remove($event, entry, index)">{{ removeLabel()(index + 1) }}</button>
                 }
             </fieldset>
         }
@@ -72,11 +71,13 @@ export class RepeatableFieldset<T = unknown> implements OnInit {
     protected readonly status = signal("");
     private readonly pendingFocus = signal<RowChange | undefined>(undefined);
 
-    protected readonly canAdd = computed(() => {
+    protected canAdd(): boolean {
         const max = this.max();
         return max === undefined || this.items().length < max;
-    });
-    protected readonly canRemove = computed(() => this.items().length > this.min());
+    }
+    protected canRemove(): boolean {
+        return this.items().length > this.min();
+    }
 
     constructor() {
         afterRenderEffect(() => {
@@ -104,14 +105,15 @@ export class RepeatableFieldset<T = unknown> implements OnInit {
         if (!this.canAdd()) return;
         const change = rowChange(event, this.items().length);
         if (!change) return;
-        const entry = this.newItem()();
+        const next = appendRow(change, () => this.items(), this.newItem());
+        if (!next) return;
         this.pendingFocus.set(change);
-        this.items.set([...this.items(), entry]);
+        this.items.set(next);
         this.itemAdded.emit(change.index);
     }
 
-    protected remove(event: MouseEvent, index: number): void {
-        if (!this.canRemove()) return;
+    protected remove(event: MouseEvent, entry: T, index: number): void {
+        if (!this.canRemove() || !Object.is(this.items()[index], entry)) return;
         const change = rowChange(event, this.items().length, index);
         if (!change) return;
         this.pendingFocus.set(change);

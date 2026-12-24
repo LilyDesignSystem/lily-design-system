@@ -35,6 +35,23 @@ public class RepeatableFieldsetTests : TestContext
         cut.FindAll(".repeatable-fieldset-item > legend").Select(l => l.TextContent).ToArray();
 
     [Fact]
+    public void A_factory_replacing_an_item_in_place_supersedes_the_pending_add()
+    {
+        var rows = new List<Medicine> { new() { Name = "A" } };
+        var changes = 0;
+        var cut = Make(rows, max: 2, changed: _ => changes++);
+        cut.SetParametersAndRender(p => p.Add(x => x.NewItem, () =>
+        {
+            rows[0] = new Medicine { Name = "B" };
+            return new Medicine { Name = "stale" };
+        }));
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Equal(0, changes);
+        Assert.Equal("B", Assert.Single(cut.Instance.Items).Name);
+        Assert.Empty(cut.Find("[role=status]").TextContent);
+    }
+
+    [Fact]
     public void Repeated_blank_values_have_distinct_rows_and_focus_targets()
     {
         var cut = RenderComponent<RepeatableFieldset<string>>(p => p

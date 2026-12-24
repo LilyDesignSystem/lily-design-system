@@ -58,4 +58,30 @@ describe("RepeatableFieldset", function () {
         expect(await remove[1].getAttribute("value")).toBe("1");
         expect(await $(".repeatable-fieldset-add").getAttribute("name")).toBe("medicines-add");
     });
+    it("omits disabled rows and restores index zero even when both values match", async function () {
+        const submissions = await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            const group = form.appendChild(document.querySelector("fieldset.repeatable-fieldset"));
+            const row = group.querySelector(".repeatable-fieldset-item");
+            const remove = row.querySelector(".repeatable-fieldset-remove");
+            for (const field of group.querySelectorAll("input")) field.value = "Same";
+            const entries = () => [...new FormData(form, remove)];
+            row.disabled = true;
+            const disabledRow = entries();
+            row.disabled = false;
+            group.disabled = true;
+            const disabledGroup = entries();
+            group.disabled = false;
+            return [disabledRow, disabledGroup, entries()];
+        });
+        expect(submissions).toEqual([
+            [["medicine-1", "Same"]],
+            [],
+            [
+                ["medicine-0", "Same"],
+                ["medicines-remove", "0"],
+                ["medicine-1", "Same"],
+            ],
+        ]);
+    });
 });

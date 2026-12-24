@@ -164,6 +164,23 @@ class FormPartsComposeTest {
         assertEquals(0, changes)
     }
 
+    @Test fun replacingAnItemInPlaceDuringCreationSupersedesThePendingAdd() {
+        val items = mutableListOf("A")
+        var changes = 0
+        var announcements = 0
+        rule.setContent {
+            RepeatableFieldset(
+                "Rows", items, { changes++ }, { items[0] = "B"; "stale" }, { "Row $it" },
+                "Add", { "Remove $it" }, max = 2, addedLabel = { announcements++; "Added $it" },
+            ) { name, _ -> BasicText(name) }
+        }
+        rule.onNodeWithText("Add").performClick()
+        rule.waitForIdle()
+        assertEquals(listOf("B"), items)
+        assertEquals(0, changes)
+        assertEquals(0, announcements)
+    }
+
     @Test fun blankFieldsetFeedbackIsQuietAndTheNewPositionUsesTheOriginalCount() {
         val items = mutableListOf("A")
         var position = 0

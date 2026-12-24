@@ -97,8 +97,9 @@ public fun <T> RepeatableFieldset(
                 .defaultMinSize(minHeight = LilyMinimumTouchTarget)
                 .clickable(enabled = canAdd, role = Role.Button) {
                     if (!canAdd || items.size != count) return@clickable
+                    val before = items.toList()
                     val entry = newItem()
-                    if (items.size != count) return@clickable
+                    if (items != before) return@clickable
                     onItemsChange(items + entry)
                     pending = (count + 1) to addedLabel?.invoke(count + 1).orEmpty()
                 }

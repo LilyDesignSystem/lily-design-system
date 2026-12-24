@@ -20,6 +20,12 @@ export type RowChange = {
     added: boolean;
 };
 
+function unavailable(trigger: HTMLButtonElement) {
+    return (
+        trigger.matches(':disabled, [aria-disabled="true"]') || trigger.closest("[hidden], [inert]")
+    );
+}
+
 /** Capture the position and focus before a consumer can mutate its array or move focus. */
 export function rowChange(
     event: { currentTarget: EventTarget | null; defaultPrevented: boolean },
@@ -27,20 +33,15 @@ export function rowChange(
     removeIndex?: number,
 ): RowChange | undefined {
     const trigger = event.currentTarget as HTMLButtonElement | null;
-    if (
-        !trigger ||
-        event.defaultPrevented ||
-        trigger.matches(':disabled, [aria-disabled="true"], [hidden]')
-    )
-        return;
+    if (!trigger || event.defaultPrevented || unavailable(trigger)) return;
     const root = trigger.closest<HTMLFieldSetElement>("fieldset.repeatable-fieldset");
     if (!root) return;
+    const rendered = root.querySelectorAll(rows);
+    if (rendered.length !== count) return;
     const added = removeIndex === undefined;
     if (
         !added &&
-        (removeIndex < 0 ||
-            removeIndex >= count ||
-            root.querySelectorAll(rows)[removeIndex] !== trigger.parentElement)
+        (removeIndex < 0 || removeIndex >= count || rendered[removeIndex] !== trigger.parentElement)
     )
         return;
     return {
@@ -51,6 +52,27 @@ export function rowChange(
         index: removeIndex ?? count,
         added,
     };
+}
+
+/** A consumer's factory can edit the list or retire the button before returning.
+ * Only append to the rows that were current when it was called. */
+export function appendRow<T>(
+    change: RowChange,
+    read: () => readonly T[],
+    create: () => T,
+): T[] | undefined {
+    const next = [...read()];
+    const entry = create();
+    const current = read();
+    if (
+        change.trigger.parentElement !== change.root ||
+        unavailable(change.trigger) ||
+        current.length !== next.length ||
+        next.some((item, index) => !Object.is(item, current[index]))
+    )
+        return;
+    next.push(entry);
+    return next;
 }
 
 function visible(field: HTMLElement): boolean {
@@ -77,7 +99,8 @@ function visible(field: HTMLElement): boolean {
 export function finishRowChange(change: RowChange): boolean {
     const { root, trigger, previous, count, index, added } = change;
     const rendered = root.querySelectorAll<HTMLFieldSetElement>(rows);
-    if (!root.isConnected || rendered.length !== count) return false;
+    if (!root.isConnected || rendered.length !== count || root.closest("[hidden], [inert]"))
+        return false;
     const current = active(root);
     if (
         current &&
@@ -94,8 +117,9 @@ export function finishRowChange(change: RowChange): boolean {
     for (const field of row.querySelectorAll<HTMLElement>(fields)) {
         if (
             field.matches(
-                ':disabled, input[type="hidden"], [tabindex="-1"], .repeatable-fieldset-remove, .repeatable-fieldset-add',
+                ':disabled, [aria-disabled="true"], input[type="hidden"], .repeatable-fieldset-remove, .repeatable-fieldset-add',
             ) ||
+            (field.hasAttribute("tabindex") && field.tabIndex < 0) ||
             field.closest('[hidden], [inert], [aria-hidden="true"]')
         )
             continue;
