@@ -56,6 +56,20 @@ class ComponentSemanticsTest {
         assertNull(LilySemantics.spoken("\u00A0", "\n"))
     }
 
+    @Test fun blankBadgeStateClearsSpokenWhitespaceWithoutLosingALocalizedName() {
+        val blank = "\u3000\t\u00A0"
+        var text by mutableStateOf("  三  ")
+        var label by mutableStateOf<String?>(null)
+        rule.setContent { LilyBadge(text, label = label) }
+        rule.onNodeWithContentDescription("  三  ").assert(hasLiveRegion(LiveRegionMode.Polite))
+        rule.runOnIdle { text = blank }
+        rule.onNodeWithContentDescription("").assert(hasLiveRegion(LiveRegionMode.Polite))
+        rule.runOnIdle { label = "  未読  " }
+        rule.onNodeWithContentDescription("  未読  ").assert(hasLiveRegion(LiveRegionMode.Polite))
+        rule.runOnIdle { label = blank }
+        rule.onNodeWithContentDescription("").assert(hasLiveRegion(LiveRegionMode.Polite))
+    }
+
     @Test fun blankBadgeLabelKeepsTheVisibleText() {
         assertEquals("3", LilySemantics.badgeLabel("3", " \u00A0"))
         assertEquals("  三  ", LilySemantics.badgeLabel("3", "  三  "))

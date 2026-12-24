@@ -167,6 +167,14 @@ import Testing
     #expect(LilySemantics.announcement(heading: nil, message: " ", politeness: .polite) == nil)
 }
 
+@Test func aBlankBadgeHasNoSpokenWhitespaceButCanStillHaveAName() {
+    let blank = "\u{3000}\t\u{00A0}"
+    #expect(LilySemantics.badgeLabel(text: blank, label: nil).isEmpty)
+    #expect(LilySemantics.badgeLabel(text: blank, label: blank).isEmpty)
+    #expect(LilySemantics.badgeLabel(text: blank, label: "  未読  ") == "  未読  ")
+    #expect(LilySemantics.badgeLabel(text: "  三  ", label: blank) == "  三  ")
+}
+
 @Test func blankBadgeLabelKeepsTheVisibleText() {
     #expect(LilySemantics.badgeLabel(text: "3", label: " \u{00A0}") == "3")
     #expect(LilySemantics.badgeLabel(text: "3", label: "  三  ") == "  三  ")

@@ -51,7 +51,7 @@ public enum LilySemantics {
     /// A badge's spoken name: the label when given, else the visible text.
     public static func badgeLabel(text: String, label: String?) -> String {
         if let label, !label.allSatisfy(\.isWhitespace) { return label }
-        return text
+        return text.allSatisfy(\.isWhitespace) ? "" : text
     }
 
     /// A tag's spoken name: the text then the label, or, when live, the label alone (its text is the value).

@@ -37,7 +37,8 @@ public object LilySemantics {
         spoken(label, description, if (required) requiredLabel else null) ?: label
 
     /** A badge's spoken name: the label when given, else the visible text. */
-    public fun badgeLabel(text: String, label: String?): String = if (label.isNullOrBlank()) text else label
+    public fun badgeLabel(text: String, label: String?): String =
+        if (label.isNullOrBlank()) text.ifBlank { "" } else label
 
     /** A tag's spoken name: the text then the label, or, when live, the label alone (its text is the state). */
     public fun tagLabel(text: String, label: String, live: Boolean): String =

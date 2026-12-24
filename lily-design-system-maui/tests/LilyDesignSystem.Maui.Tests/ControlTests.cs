@@ -93,6 +93,20 @@ public class ControlTests
     }
 
     [Fact]
+    public void ABlankBadgeClearsSpokenWhitespaceWithoutLosingALocalizedName()
+    {
+        const string blank = "\u3000\t\u00A0";
+        var badge = new LilyBadge { Text = "  三  ", Label = blank };
+        Assert.Equal("  三  ", SemanticProperties.GetDescription(badge));
+        badge.Text = blank;
+        Assert.Equal(string.Empty, SemanticProperties.GetDescription(badge));
+        badge.Label = "  未読  ";
+        Assert.Equal("  未読  ", SemanticProperties.GetDescription(badge));
+        badge.Label = null;
+        Assert.Equal(string.Empty, SemanticProperties.GetDescription(badge));
+    }
+
+    [Fact]
     public void ALiveTagKeepsOneSpokenCopyAcrossBlankStates()
     {
         const string blank = "\u00A0\t\u3000";

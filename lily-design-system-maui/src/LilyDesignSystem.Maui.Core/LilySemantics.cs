@@ -79,7 +79,11 @@ public static class LilySemantics
         path.Count >= level.Count && path.Take(level.Count).SequenceEqual(level);
 
     /// <summary>A badge's spoken name: the label when given, else the visible text.</summary>
-    public static string BadgeLabel(string text, string? label) => string.IsNullOrWhiteSpace(label) ? text : label;
+    public static string BadgeLabel(string text, string? label)
+    {
+        if (!string.IsNullOrWhiteSpace(label)) return label;
+        return string.IsNullOrWhiteSpace(text) ? string.Empty : text;
+    }
 
     /// <summary>A tag's spoken name: the text then the label, or, when live, the label then the text (its state).</summary>
     public static string TagLabel(string text, string label, bool live) =>
