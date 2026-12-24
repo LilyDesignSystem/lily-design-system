@@ -34,7 +34,7 @@
 
 import { ref, watch, watchEffect } from "vue";
 import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
-import { useFormResetToProp } from "./form-reset";
+import { useFormResetOf } from "./form-reset";
 
 const props = withDefaults(
     defineProps<{
@@ -79,7 +79,6 @@ const props = withDefaults(
 );
 
 const field = ref<HTMLInputElement | null>(null);
-useFormResetToProp(field, () => formatAmountText(props.modelValue, props.locale));
 
 const emit = defineEmits<{
     (e: "update:modelValue", value: number | undefined): void;
@@ -90,6 +89,13 @@ const emit = defineEmits<{
 const text = ref(formatAmountText(props.modelValue, props.locale));
 const invalid = ref<"not-a-number" | "decimals" | undefined>(undefined);
 let read: number | undefined = props.modelValue;
+useFormResetOf(field, () => {
+    read = props.modelValue;
+    text.value = formatAmountText(read, props.locale);
+    invalid.value = undefined;
+    // Native reset can blank the field without changing the reactive text.
+    if (field.value) field.value.value = text.value;
+});
 watch(
     () => props.modelValue,
     (value) => {

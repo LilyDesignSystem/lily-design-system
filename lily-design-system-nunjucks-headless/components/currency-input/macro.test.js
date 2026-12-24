@@ -47,3 +47,21 @@ describe("currency-input", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+it("submits the original decimal comma on reset of the external form", () => {
+    const { document } = render("currency-input", {
+        label: "Amount",
+        name: "amount",
+        currencyCode: "EUR",
+        value: "12,50",
+        attributes: { form: "payment" },
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "payment";
+    const input = document.querySelector("input");
+    input.value = "9,25";
+    const read = () => new document.defaultView.FormData(form).get("amount");
+    expect(read()).toBe("9,25");
+    form.reset();
+    expect(read()).toBe("12,50");
+});

@@ -275,4 +275,26 @@ public class CurrencyInputTests : TestContext
         Assert.Equal("abc", cut.Find("input").GetAttribute("value"));
         Assert.Equal("not-a-number", cut.Find("input").GetAttribute("data-amount-invalid"));
     }
+
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("fr-FR", "-")]
+    [InlineData("en-GB", "")]
+    public void OverflowCannotReachTheBindingOrMasqueradeAsARangeError(string? locale, string sign)
+    {
+        double? reported = 0;
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR")
+            .Add(x => x.Locale, locale).Add(x => x.Min, -10).Add(x => x.Max, 10)
+            .Add(x => x.ValueChanged, v => reported = v));
+        var text = sign + new string('9', 310);
+        cut.Find("input").Change(text);
+        var field = cut.Find("input");
+        Assert.Null(reported);
+        Assert.Equal(text, field.GetAttribute("value"));
+        Assert.Equal("not-a-number", field.GetAttribute("data-amount-invalid"));
+        Assert.False(field.HasAttribute("data-amount-out-of-range"));
+        cut.Find("input").Change("5");
+        Assert.Equal(5d, reported);
+        Assert.False(cut.Find("input").HasAttribute("data-amount-invalid"));
+    }
 }

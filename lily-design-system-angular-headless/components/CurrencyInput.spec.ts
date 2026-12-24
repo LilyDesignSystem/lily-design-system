@@ -162,3 +162,66 @@ describe("CurrencyInput follows a new locale (P98-T16)", () => {
         expect(fixture.nativeElement.querySelector("input").value).toBe("1.500");
     });
 });
+
+test.each(["invalid", "readable", "immediate"])(
+    "form reset keeps the amount, draft and validity in sync (%s)",
+    async (mode) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "payment";
+        try {
+            const fixture = create();
+            form.append(fixture.nativeElement);
+            fixture.componentRef.setInput("locale", "fr-FR");
+            fixture.componentRef.setInput("value", "12,5");
+            fixture.componentRef.setInput("max", 20);
+            fixture.componentRef.setInput("maxError", "Too high");
+            fixture.detectChanges();
+            const field = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+            const edit = async (value: string) => {
+                type(fixture, value);
+            };
+            await edit(mode === "invalid" ? "?" : "35,75");
+            if (mode === "invalid")
+                expect(field.getAttribute("data-amount-invalid")).toBe("not-a-number");
+            else expect(field.validationMessage).toBe("Too high");
+            form.reset();
+            if (mode === "immediate") await edit("17,25");
+            await new Promise<void>((resolve) => setTimeout(() => setTimeout(resolve, 0), 0));
+            fixture.detectChanges();
+            expect(field.value).toBe(mode === "immediate" ? "17,25" : "12,5");
+            expect(field.hasAttribute("data-amount-invalid")).toBe(false);
+            expect(field.validationMessage).toBe("");
+            expect(field.hasAttribute("data-amount-out-of-range")).toBe(false);
+            if (mode !== "immediate") expect(fixture.componentInstance.amount()).toBe(12.5);
+            fixture.componentRef.setInput("locale", "en-GB");
+            fixture.detectChanges();
+            expect(field.value).toBe(mode === "immediate" ? "17.25" : "12.5");
+        } finally {
+            form.remove();
+        }
+    },
+);
+
+test("a reset preserves the initial amount after a locale change", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    try {
+        const fixture = create();
+        form.append(fixture.nativeElement);
+        fixture.componentRef.setInput("locale", "fr-FR");
+        fixture.componentRef.setInput("value", "12,50");
+        fixture.detectChanges();
+        const field = type(fixture, "21,50");
+        fixture.componentRef.setInput("locale", "en-GB");
+        fixture.detectChanges();
+        expect(field.value).toBe("21.5");
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+        expect(field.value).toBe("12.5");
+        expect(fixture.componentInstance.value()).toBe("12.5");
+        expect(fixture.componentInstance.amount()).toBe(12.5);
+        expect(field.hasAttribute("data-amount-invalid")).toBe(false);
+    } finally {
+        form.remove();
+    }
+});

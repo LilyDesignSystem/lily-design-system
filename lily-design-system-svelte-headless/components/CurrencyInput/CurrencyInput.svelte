@@ -118,11 +118,15 @@
     const owner = $derived(formOwner(field, restProps.form ?? undefined));
     $effect(() => {
         if (!owner) return;
-        return afterFormReset(owner, () => {
-            if (field.value !== field.defaultValue) return;
-            edited = false;
-            readText(field.value);
-        });
+        return afterFormReset(
+            owner,
+            () => {
+                if (field.value !== field.defaultValue) return;
+                edited = false;
+                readText(field.value);
+            },
+            field,
+        );
     });
 </script>
 

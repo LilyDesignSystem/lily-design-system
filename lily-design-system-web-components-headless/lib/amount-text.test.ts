@@ -266,4 +266,73 @@ describe("limits (tasks.md P65-T18)", () => {
         expect(input.validationMessage).toBe("Too high");
         vi.useRealTimers();
     });
+
+    test("overflow is unreadable and cannot trigger a range message", () => {
+        for (const locale of ["en-GB", undefined]) {
+            for (const sign of ["", "-"]) {
+                const text = sign + "9".repeat(310);
+                expect(readCurrencyText(text, locale, "GBP").invalid).toBe("not-a-number");
+                expect(amountRangeIssue(text, { locale, min: -10, max: 10 })).toBeUndefined();
+            }
+        }
+    });
+
+    test("a replacement custom validity message belongs to the consumer", () => {
+        const input = field("11");
+        const stop = watchAmountRange(input, { max: 10, maxError: "Too high" });
+        input.setCustomValidity("Pending review");
+        type(input, "12");
+        expect(input.validationMessage).toBe("Pending review");
+        type(input, "9");
+        expect(input.validationMessage).toBe("Pending review");
+        input.setCustomValidity("");
+        type(input, "12");
+        expect(input.validationMessage).toBe("Too high");
+        stop();
+    });
+
+    test("a disabled field hides the message without transferring ownership", () => {
+        const input = field("11");
+        const stop = watchAmountRange(input, { max: 10, maxError: "Too high" });
+        input.disabled = true;
+        type(input, "9");
+        input.disabled = false;
+        expect(input.validationMessage).toBe("");
+        stop();
+    });
+
+    test.each(["shadow", "stopped", "cancelled", "disposed"])(
+        "reset inside a %s form respects event and watcher lifetimes",
+        (mode) => {
+            vi.useFakeTimers();
+            const host = document.body.appendChild(document.createElement("div"));
+            const root = mode === "shadow" ? host.attachShadow({ mode: "open" }) : host;
+            root.innerHTML = '<form id="pay"></form><input form="pay" value="5">';
+            const input = root.querySelector("input")!;
+            const form = input.form!;
+            const stop = watchAmountRange(input, { max: 10, maxError: "Too high" });
+            try {
+                type(input, "11");
+                if (mode === "stopped") form.addEventListener("reset", (e) => e.stopPropagation());
+                if (mode === "cancelled") {
+                    form.addEventListener("reset", (e) => e.preventDefault());
+                    input.value = "5";
+                }
+                form.reset();
+                if (mode === "disposed") {
+                    form.reset();
+                    vi.runOnlyPendingTimers();
+                    stop();
+                }
+                vi.runAllTimers();
+                const unchanged = mode === "cancelled" || mode === "disposed";
+                expect(input.validationMessage).toBe(unchanged ? "Too high" : "");
+                expect(input.hasAttribute("data-amount-out-of-range")).toBe(unchanged);
+            } finally {
+                stop();
+                host.remove();
+                vi.useRealTimers();
+            }
+        },
+    );
 });

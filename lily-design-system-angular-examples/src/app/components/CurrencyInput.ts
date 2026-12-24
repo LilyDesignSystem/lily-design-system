@@ -2,6 +2,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    afterNextRender,
     afterRenderEffect,
     effect,
     input,
@@ -114,6 +115,10 @@ export class CurrencyInput {
 
     protected read(text: string): void {
         this.value.set(text);
+        this.updateAmount(text);
+    }
+
+    private updateAmount(text: string): void {
         const next = readCurrencyText(text, this.locale(), this.currencyCode());
         this.invalid.set(next.invalid);
         this.amount.set(next.value);
@@ -124,7 +129,21 @@ export class CurrencyInput {
     readonly disabled = input<boolean>(false);
 
     constructor() {
-        restoreOnFormReset(this.value);
+        let initialLocale: string | undefined;
+        afterNextRender(() => {
+            initialLocale = this.locale();
+        });
+        restoreOnFormReset(
+            this.value,
+            0,
+            undefined,
+            () => this.updateAmount(this.value() ?? ""),
+            (text) => {
+                if (!text || initialLocale === this.locale()) return text;
+                const { value } = readCurrencyText(text, initialLocale, this.currencyCode());
+                return value === undefined ? text : formatAmountText(value, this.locale());
+            },
+        );
         // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again. Text
         // that changes together with the locale is the consumer's, already written for it (P98-T16).
         let last: { text: string; locale: string | undefined } | undefined;

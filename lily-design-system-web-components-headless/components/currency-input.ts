@@ -29,6 +29,7 @@
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
+import { afterFieldReset } from "../lib/after-form-reset.js";
 import { formatAmountText, readCurrencyText, watchAmountRange } from "../lib/amount-text.js";
 
 const HANDLED = new Set([
@@ -76,13 +77,23 @@ export class CurrencyInput extends HTMLElement {
             const text = this.getAttribute(name);
             return text === null || text.trim() === "" ? undefined : Number(text);
         };
-        this.#stop = watchAmountRange(this.#input!, {
+        const input = this.#input!;
+        const stopRange = watchAmountRange(input, {
             locale: this.getAttribute("locale") ?? undefined,
             min: limit("min"),
             max: limit("max"),
             minError: this.getAttribute("min-error") ?? undefined,
             maxError: this.getAttribute("max-error") ?? undefined,
         });
+        const stopReset = afterFieldReset(input, () => this.#validate(), input);
+        this.#stop = () => {
+            stopReset();
+            stopRange();
+        };
+    }
+
+    #validate(): void {
+        setOrRemove(this.#input!, "data-amount-invalid", this.#read().invalid ?? null);
     }
 
     disconnectedCallback(): void {
@@ -114,9 +125,7 @@ export class CurrencyInput extends HTMLElement {
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);
 
-        input.addEventListener("input", () => {
-            setOrRemove(input, "data-amount-invalid", this.#read().invalid ?? null);
-        });
+        input.addEventListener("input", () => this.#validate());
 
         this.appendChild(input);
         this.#input = input;

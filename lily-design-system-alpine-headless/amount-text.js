@@ -13,6 +13,7 @@
  *   readAmount("12,50", "en-GB", "GBP")   { kind: "invalid", reason: "not-a-number" }  (never 1250)
  *   readAmount("  ", "en-GB", "GBP")      { kind: "empty" }
  */
+import { afterFieldReset } from "./after-form-reset.js";
 
 function separators(locale        )             {
     // Nine digits and a decimal: every grouping shows, also where a four-digit number is not grouped (es-ES).
@@ -136,13 +137,14 @@ export function amountRangeIssue(text        , range             )              
     const trimmed = text.trim();
     const plain = trimmed === "" ? null : locale ? plainNumber(trimmed, locale) : trimmed;
     const amount = plain === null ? NaN : Number(plain);
+    if (!Number.isFinite(amount)) return undefined;
     if (min !== undefined && amount < min) return "min";
     if (max !== undefined && amount > max) return "max";
     return undefined;
 }
 
 // The inputs whose custom validity is ours, so that one set by the consumer is left alone.
-const refused = new WeakSet                  ();
+const refused = new WeakMap                          ();
 
 /**
  * Holds a text input to its limits, which `min` and `max` attributes cannot do on `type="text"` (tasks.md P65-T18):
@@ -156,23 +158,32 @@ export function watchAmountRange(input                  , range             )   
         if (issue) input.setAttribute("data-amount-out-of-range", issue);
         else input.removeAttribute("data-amount-out-of-range");
         const message = issue && (issue === "min" ? range.minError : range.maxError);
+        // Another validator may have replaced our message since the last edit.
+        // Disabled fields hide validationMessage even while a custom error is set.
+        const previous = refused.get(input);
+        if (
+            input.validity.customError &&
+            (previous === undefined || (input.willValidate && input.validationMessage !== previous))
+        ) {
+            refused.delete(input);
+            return;
+        }
         if (message) {
             input.setCustomValidity(message);
-            refused.add(input);
+            refused.set(input, message);
         } else if (refused.delete(input)) input.setCustomValidity("");
     };
     let timer                                           ;
     // Two turns: the browser resets the field, then a component may write its own value back.
-    const reset = (event       ) => {
-        if (event.target === input.form) timer = setTimeout(() => (timer = setTimeout(check)));
-    };
-    const page = input.ownerDocument;
+    const stopReset = afterFieldReset(input, () => {
+        clearTimeout(timer);
+        timer = setTimeout(check, 0);
+    });
     input.addEventListener("input", check);
-    page.addEventListener("reset", reset);
     check();
     return () => {
         clearTimeout(timer);
         input.removeEventListener("input", check);
-        page.removeEventListener("reset", reset);
+        stopReset();
     };
 }

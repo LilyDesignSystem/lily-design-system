@@ -230,3 +230,45 @@ describe("CurrencyInput follows a new locale (P98-T16)", () => {
         expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });
+
+test.each(["invalid", "readable", "immediate"])(
+    "form reset keeps the amount, draft and validity in sync (%s)",
+    async (mode) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "payment";
+        try {
+            const { rerender, emitted } = render(Subject, {
+                props: {
+                    label: "Amount",
+                    currencyCode: "EUR",
+                    locale: "fr-FR",
+                    name: "amount",
+                    form: form.id,
+                    modelValue: 12.5,
+                    max: 20,
+                    maxError: "Too high",
+                },
+            });
+            const field = screen.getByRole("textbox") as HTMLInputElement;
+            const edit = async (value: string) => {
+                await fireEvent.input(field, { target: { value } });
+            };
+            await edit(mode === "invalid" ? "?" : "35,75");
+            if (mode === "invalid") expect(field.dataset.amountInvalid).toBe("not-a-number");
+            else expect(field.validationMessage).toBe("Too high");
+            form.reset();
+            if (mode === "immediate") await edit("17,25");
+            await new Promise<void>((resolve) => setTimeout(() => setTimeout(resolve, 0), 0));
+            expect(field.value).toBe(mode === "immediate" ? "17,25" : "12,5");
+            expect(field.hasAttribute("data-amount-invalid")).toBe(false);
+            expect(field.validationMessage).toBe("");
+            expect(field.hasAttribute("data-amount-out-of-range")).toBe(false);
+            if (mode !== "immediate") expect(emitted("update:modelValue")).toHaveLength(1);
+            await rerender({ locale: "en-GB" });
+            expect(field.value).toBe(mode === "immediate" ? "17.25" : "12.5");
+            expect(new FormData(form).get("amount")).toBe(field.value);
+        } finally {
+            form.remove();
+        }
+    },
+);

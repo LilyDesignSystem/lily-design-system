@@ -380,6 +380,26 @@ const add = async (text) => { field().value = text; await press(field(), "Enter"
     expect(el().getAttribute("data-amount-out-of-range")).toBe("min");
     expect(el().validationMessage).toBe("");
   });
+  it("restores the default validity after reset without discarding a newer edit", async () => {
+    await mount("currency-input", '<form><input class="currency-input" value="5" x-data="lilyCurrencyInput(\\'EUR\\', 1, 10, { maxError: \\'High\\' })" x-bind="input" /></form>');
+    await type(el(), "?");
+    const form = el().form;
+    form.addEventListener("reset", event => event.preventDefault(), { once: true });
+    form.reset();
+    await tick();
+    expect(el().getAttribute("aria-invalid")).toBe("true");
+    form.reset();
+    await tick();
+    await tick();
+    expect(el().value).toBe("5");
+    expect(el().hasAttribute("data-amount-invalid")).toBe(false);
+    expect(el().hasAttribute("aria-invalid")).toBe(false);
+    form.reset();
+    await type(el(), "11");
+    await tick();
+    expect(el().validationMessage).toBe("High");
+    expect(el().getAttribute("aria-invalid")).toBe("true");
+  });
   it("flags aria-invalid outside min and max", async () => {
     await mount("currency-input");
     await type(el(), "150");

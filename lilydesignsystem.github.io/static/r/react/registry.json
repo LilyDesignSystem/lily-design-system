@@ -433,6 +433,9 @@
       "title": "amount-text.ts",
       "description": "Shared helper module amount-text.ts, used by Lily React headless components.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/after-form-reset-utils"
+      ],
       "files": [
         {
           "path": "lily-design-system-react-headless/components/amount-text.ts",

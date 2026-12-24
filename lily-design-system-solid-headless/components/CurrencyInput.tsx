@@ -41,6 +41,7 @@
 import { createEffect, createSignal, omit } from "solid-js";
 import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 import { withDefaults } from "./defaults";
+import { useFormReset } from "./form-reset";
 import { attr } from "./attr";
 export interface CurrencyInputProps {
     class?: string;
@@ -118,6 +119,17 @@ export default function CurrencyInput(props: CurrencyInputProps) {
         },
     );
     let field!: HTMLInputElement;
+    // The native default follows the current prop. Restore the parsed draft too,
+    // so a later locale change cannot bring back a discarded edit.
+    const takeReset = useFormReset(
+        () => field,
+        () => {
+            setRead(p.value);
+            setText(formatAmountText(p.value, p.locale));
+            setInvalid(undefined);
+        },
+        () => p.form as string | undefined,
+    );
     // After the DOM has the text, and again when it or a limit changes.
     createEffect(
         () => ({
@@ -132,6 +144,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     );
 
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
+        takeReset();
         const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
         setText(event.currentTarget.value);
         setRead(next.value);

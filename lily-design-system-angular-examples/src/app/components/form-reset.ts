@@ -45,6 +45,7 @@ export function restoreOnFormReset<T>(
     index = 0,
     formId?: () => string | undefined,
     afterReset?: () => void,
+    formatInitial?: (initial: T) => T,
 ) {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
     const managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
@@ -52,10 +53,15 @@ export function restoreOnFormReset<T>(
         host.nativeElement.querySelectorAll<Field>("input, select, textarea")[index];
     // Read the model once, even if an external form changes later.
     let initial: T;
+    // A localized text field can change its separators between mounting and reset.
+    const initialValue = () => (formatInitial ? formatInitial(initial) : initial);
     const restore = () => {
         // Angular Forms already reset its model. Writing the initial value
         // back would replace null and mark a freshly reset control dirty.
-        if (!managed) model.set(Array.isArray(initial) ? ([...initial] as T) : initial);
+        if (!managed) {
+            const value = initialValue();
+            model.set(Array.isArray(value) ? ([...value] as T) : value);
+        }
         const control = field();
         if (control) write(control, model());
         afterReset?.();
@@ -81,7 +87,7 @@ export function restoreOnFormReset<T>(
     return Object.assign(follow.takeReset, {
         // A picker can calculate the next selection without emitting an
         // intermediate change for the reset itself.
-        value: () => (managed ? model() : initial),
+        value: () => (managed ? model() : initialValue()),
     });
 }
 

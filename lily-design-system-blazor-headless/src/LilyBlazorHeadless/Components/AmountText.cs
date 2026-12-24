@@ -27,7 +27,8 @@ public static class AmountText
         if (plain is null || !Plain.IsMatch(plain)) return (null, "not-a-number");
         var decimals = plain.Contains('.') ? plain.Split('.')[1].Length : 0;
         if (locale is not null && decimals > CurrencyDecimals(currencyCode)) return (null, "decimals");
-        return (double.Parse(plain, CultureInfo.InvariantCulture), null);
+        var value = double.Parse(plain, CultureInfo.InvariantCulture);
+        return double.IsFinite(value) ? (value, null) : (null, "not-a-number");
     }
 
     /// <summary>
@@ -42,6 +43,7 @@ public static class AmountText
             : PlainNumber(trimmed, CultureInfo.GetCultureInfo(locale).NumberFormat);
         if (plain is null || !Plain.IsMatch(plain)) return null;
         var amount = double.Parse(plain, CultureInfo.InvariantCulture);
+        if (!double.IsFinite(amount)) return null;
         return amount < min ? "min" : amount > max ? "max" : null;
     }
 

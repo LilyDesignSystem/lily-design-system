@@ -27,4 +27,22 @@ describe("CurrencyInput", function () {
         expect(code).not.toBeNull();
         expect(code).not.toBe("USD");
     });
+
+    it("submits a decimal comma as typed after resetting an externally owned field", async function () {
+        const values = await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "payment";
+            const input = document.querySelector("input.currency-input");
+            input.setAttribute("form", form.id);
+            input.name = "amount";
+            input.defaultValue = "12,50";
+            input.value = "9,25";
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            const kept = new FormData(form).get("amount");
+            form.reset();
+            return [kept, new FormData(form).get("amount")];
+        });
+        expect(values).toEqual(["9,25", "12,50"]);
+    });
 });

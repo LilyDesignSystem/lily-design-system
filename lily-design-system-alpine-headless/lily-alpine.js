@@ -2467,13 +2467,24 @@ export default function lily(Alpine) {
     // options.maxError as the custom validity (amount-text.js). aria-invalid marks either.
     Alpine.data("lilyCurrencyInput", (currencyCode, min = null, max = null, options = {}) => {
         const range = { ...options, min: min ?? undefined, max: max ?? undefined };
-        let stop;
+        let stopRange, stopReset;
+        const validate = (field) => {
+            const { invalid } = readCurrencyText(field.value, options.locale, currencyCode);
+            if (invalid) field.setAttribute("data-amount-invalid", invalid);
+            else field.removeAttribute("data-amount-invalid");
+            if (invalid || amountRangeIssue(field.value, range))
+                field.setAttribute("aria-invalid", "true");
+            else field.removeAttribute("aria-invalid");
+        };
         return {
             init() {
-                stop = watchAmountRange(this.$el, range);
+                const field = this.$el;
+                stopRange = watchAmountRange(field, range);
+                stopReset = afterFieldReset(field, () => validate(field), field);
             },
             destroy() {
-                stop();
+                stopReset();
+                stopRange();
             },
             input: {
                 type: "text",
@@ -2482,13 +2493,7 @@ export default function lily(Alpine) {
                     return currencyCode ?? null;
                 },
                 "@input"() {
-                    const text = this.$el.value;
-                    const { invalid } = readCurrencyText(text, options.locale, currencyCode);
-                    if (invalid) this.$el.setAttribute("data-amount-invalid", invalid);
-                    else this.$el.removeAttribute("data-amount-invalid");
-                    if (invalid || amountRangeIssue(text, range))
-                        this.$el.setAttribute("aria-invalid", "true");
-                    else this.$el.removeAttribute("aria-invalid");
+                    validate(this.$el);
                 },
             },
         };

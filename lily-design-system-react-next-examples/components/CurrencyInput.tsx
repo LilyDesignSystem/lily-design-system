@@ -102,7 +102,7 @@ export default function CurrencyInput({
     const [read, setRead] = useState<number | undefined>(value);
     const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
     const initial = useRef(value);
-    useFormReset(field, () => {
+    const takeReset = useFormReset(field, () => {
         setText(formatAmountText(initial.current, locale));
         setRead(initial.current);
         setInvalid(undefined);
@@ -130,6 +130,7 @@ export default function CurrencyInput({
     );
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        takeReset();
         const next = readCurrencyText(event.target.value, locale, currencyCode);
         setText(event.target.value);
         setRead(next.value);
