@@ -60,6 +60,30 @@ public class SliderTests : TestContext
         Assert.True(markup.IndexOf("max=", StringComparison.Ordinal) < markup.IndexOf("value=", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(120, 90, 150, "120", "120", "120")]
+    [InlineData(double.NaN, double.PositiveInfinity, double.NaN, "0", "100", "50")]
+    [InlineData(-10, -0.25, 0, "-10", "-0.25", "-0.25")]
+    public void Uses_a_finite_ordered_scale(double min, double max, double value, string low, string high, string position)
+    {
+        var field = Make(p => p.Add(x => x.Min, min).Add(x => x.Max, max).Add(x => x.Value, value)).Find("input");
+        Assert.Equal(low, field.GetAttribute("min"));
+        Assert.Equal(high, field.GetAttribute("max"));
+        Assert.Equal(position, field.GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Clamps_input_and_ignores_pending_edits_when_disabled()
+    {
+        var edits = new List<double>();
+        var cut = Make(p => p.Add(x => x.Min, 100).Add(x => x.Max, 150.25).Add(x => x.Step, 0.25)
+            .Add(x => x.ValueChanged, (double value) => edits.Add(value)));
+        cut.Find("input").Input("180");
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Find("input").Input("140");
+        Assert.Equal(new double[] { 150.25 }, edits);
+    }
+
     [Fact]
     public void Moving_it_reports_the_number()
     {

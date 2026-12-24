@@ -4407,7 +4407,7 @@
    "story": "lily-design-system-alpine-headless/components/slider.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/slider.html",
    "docPath": "lily-design-system-alpine-headless/components/slider.md",
-   "doc": "# Slider\n\nA draggable control for selecting a value along a track.\n\n- HTML tag: `<div>`\n- CSS class: `slider`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<input\n  class=\"slider\"\n  type=\"range\"\n  min=\"0\"\n  max=\"100\"\n  aria-label=\"\"\n  x-data=\"{ value: 50 }\"\n  x-model.number=\"value\"\n  :data-value=\"value\"\n/>\n```\n\n## Keyboard\n\nnative range: arrows change by a step, Home/End jump, Page Up/Down change by more\n\n## Accessibility\n\nnative input type=range named by aria-label; x-model keeps the number in data-value\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# Slider\n\nA draggable control for selecting a value along a track.\n\n- HTML tag: `<input>`\n- CSS class: `slider`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<input\n  class=\"slider\"\n  type=\"range\"\n  min=\"0\"\n  max=\"100\"\n  aria-label=\"\"\n  value=\"50\"\n  x-data=\"lilySlider()\"\n  x-bind=\"slider\"\n/>\n```\n\n## Keyboard\n\nnative range: arrows change by a step, Home/End jump, Page Up/Down change by more\n\n## Accessibility\n\nGive the native range an accessible name using a linked label or `aria-label`.\nThe `value` attribute sets the reset default. The `value` property in Alpine and `data-value` follow the current number, including after a form reset.\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "slider-button": {
    "name": "SliderButton",

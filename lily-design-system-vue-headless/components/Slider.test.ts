@@ -58,12 +58,43 @@ test("a new slider edit survives a pending external form reset", async () => {
         field.dispatchEvent(new Event("input", { bubbles: true }));
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(field.value).toBe("75");
-        expect(emitted()["update:modelValue"]).toHaveLength(1);
+        expect(emitted()["update:modelValue"]).toEqual([[75]]);
         form.reset();
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(field.value).toBe("20");
     } finally {
         unmount();
+        form.remove();
+    }
+});
+
+test("a reset queued behind a fractional edit uses the original value on the new scale", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    try {
+        const { emitted, rerender } = render(Subject, {
+            container: form,
+            props: {
+                label: "Speed",
+                name: "speed",
+                min: 100,
+                max: 200,
+                step: 0.25,
+                modelValue: 150.25,
+            },
+        });
+        const field = screen.getByRole("slider") as HTMLInputElement;
+        expect(field.valueAsNumber).toBe(150.25);
+        await rerender({ min: 160 });
+        field.value = "175.5";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(new FormData(form).get("speed")).toBe("160");
+        await rerender({ disabled: true });
+        field.value = "190";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(emitted()["update:modelValue"]).toEqual([[175.5], [160]]);
+    } finally {
         form.remove();
     }
 });

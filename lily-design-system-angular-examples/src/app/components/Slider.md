@@ -17,6 +17,11 @@ in the canonical repo root for the cross-framework documentation.
 ></lily-slider>
 ```
 
+## Native forms
+
+Set `name` to submit the slider value. Set `form` to the id of the owning form when the slider sits outside it.
+Resetting the form restores the initial position within the current limits.
+
 ## Angular forms
 
 Works with `formControlName`, `[formControl]` and `ngModel` through `LilyFormControl`, the forms adapter

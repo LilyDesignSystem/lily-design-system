@@ -16,7 +16,7 @@
         CssClass, AdditionalAttributes (spread onto the input; aria-valuetext goes here).
 *@
 
-<input class="@($"slider {CssClass}".Trim())" type="range" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input class="@($"slider {CssClass}".Trim())" type="range" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" min="@Number(Lower)" max="@Number(Upper)" step="@Number(Step)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Bounded(Value)" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
@@ -31,9 +31,15 @@
 
     private static string Number(double value) => value.ToString(CultureInfo.InvariantCulture);
 
+    private double Lower => double.IsFinite(Min) ? Min : 0;
+    private double Upper => Math.Max(Lower, double.IsFinite(Max) ? Max : 100);
+    private double Bounded(double value) =>
+        double.IsFinite(value) ? Math.Clamp(value, Lower, Upper) : Lower / 2 + Upper / 2;
+
     private async Task SetValueAsync(double value)
     {
-        Value = value;
-        await ValueChanged.InvokeAsync(value);
+        if (Disabled) return;
+        Value = Bounded(value);
+        await ValueChanged.InvokeAsync(Value);
     }
 }

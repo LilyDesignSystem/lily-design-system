@@ -52,9 +52,8 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
-import { computed, ref, watch } from "vue";
-import { nativeRangeValue, rangeLimits, rangeValue } from "./range-value";
-import { useFormResetOf } from "./form-reset";
+import { ref } from "vue";
+import { useRangeInput } from "./range-input";
 import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
@@ -80,27 +79,8 @@ const props = withDefaults(
 
 const modelValue = defineModel<number>({ default: 50 });
 const field = ref<HTMLInputElement | null>(null);
-const limits = computed(() => rangeLimits(props.min, props.max));
-// Updating the value attribute on every edit also changes the reset default.
-const initial = rangeValue(modelValue.value, limits.value.min, limits.value.max);
-watch(
-    [modelValue, limits, () => props.step],
-    ([current, scale]) => {
-        // An input can queue this watcher just before form.reset() runs.
-        if (takeReset.flush()) return;
-        if (field.value) nativeRangeValue(field.value, current, scale.min, scale.max);
-    },
-    { flush: "post" },
-);
-function move() {
-    if (field.value && !field.value.matches(":disabled"))
-        modelValue.value = field.value.valueAsNumber;
-}
+const { initial, limits, move } = useRangeInput(props, modelValue, field);
 useNameWarning("RangeInput", props, field);
-const takeReset = useFormResetOf(field, () => {
-    // Reset may have rounded the initial position to a new step.
-    if (field.value) modelValue.value = field.value.valueAsNumber;
-});
 </script>
 
 <template>

@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    computed,
     input,
     model,
     ElementRef,
@@ -9,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { rangeLimits, rangeValue } from "./range-value";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -23,7 +25,21 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => Slider, "value")],
     standalone: true,
     template: `<input
-      [attr.id]="id() ?? null" class="slider {{ className() }}" type="range" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [value]="value()" [min]="min()" [max]="max()" [step]="step()" [disabled]="disabled()" (input)="onInput($event)" />`,
+      [attr.id]="id() ?? null"
+      class="slider {{ className() }}"
+      type="range"
+      [attr.aria-label]="label() || ariaLabel() || null"
+      [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"
+      [attr.name]="name() ?? null"
+      [attr.form]="form() ?? null"
+      [min]="limits().min"
+      [max]="limits().max"
+      [step]="step()"
+      [attr.value]="initial"
+      [value]="position()"
+      (input)="onInput($event)"
+      [disabled]="disabled()"
+    />`,
     host: {
         "[attr.id]": "null",
         "[attr.aria-label]": "null",
@@ -52,6 +68,10 @@ export class Slider implements AfterViewInit {
 
     readonly id = input<string | undefined>(undefined);
     readonly className = input<string>("");
+    /** Field name submitted by the native slider. */
+    readonly name = input<string>();
+    /** Id of an external form that owns the slider. */
+    readonly form = input<string>();
     /** Current value (two-way: [(value)]). */
     readonly value = model<number>(0);
     readonly min = input<number>(0);
@@ -59,12 +79,31 @@ export class Slider implements AfterViewInit {
     readonly step = input<number>(1);
     readonly disabled = input<boolean>(false);
 
+    protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
+    protected readonly position = computed(() => {
+        const { min, max } = this.limits();
+        return rangeValue(this.value(), min, max);
+    });
+    protected initial!: number;
+
+    ngOnInit(): void {
+        this.initial = this.position();
+    }
+
     constructor() {
-        restoreOnFormReset(this.value);
+        // Read the native reset position after the current limits and step apply.
+        restoreOnFormReset(
+            this.value,
+            0,
+            this.form,
+            undefined,
+            () => this.lilyHost.nativeElement.querySelector("input").valueAsNumber,
+        );
     }
 
     onInput(event: Event): void {
-        this.value.set(Number((event.target as HTMLInputElement).value));
+        const field = event.target as HTMLInputElement;
+        if (!field.matches(":disabled")) this.value.set(field.valueAsNumber);
     }
 
     // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).

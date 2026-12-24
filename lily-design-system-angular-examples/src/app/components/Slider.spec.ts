@@ -73,3 +73,57 @@ test("a slider edit after reset supersedes the pending model restore", async () 
         form.remove();
     }
 });
+
+test("a slider follows its external owner and submits a bounded fractional value", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "speed-owner";
+    const fixture = TestBed.createComponent(Slider);
+    try {
+        for (const [key, value] of Object.entries({
+            label: "Speed",
+            form: form.id,
+            name: "speed",
+            min: 100,
+            max: 200,
+            step: 0.25,
+            value: 150.25,
+        }))
+            fixture.componentRef.setInput(key, value);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const field: HTMLInputElement = fixture.nativeElement.querySelector("input");
+        expect(field.valueAsNumber).toBe(150.25);
+        expect(new FormData(form).get("speed")).toBe("150.25");
+        field.value = "175.75";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        fixture.componentRef.setInput("min", 160);
+        fixture.detectChanges();
+        form.reset();
+        expect(field.valueAsNumber).toBe(160);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(fixture.componentInstance.value()).toBe(160);
+        fixture.componentRef.setInput("disabled", true);
+        fixture.detectChanges();
+        field.value = "170";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        expect(fixture.componentInstance.value()).toBe(160);
+    } finally {
+        fixture.destroy();
+        form.remove();
+    }
+});
+
+test("a reversed range has a single position and malformed values use a finite midpoint", () => {
+    const fixture = TestBed.createComponent(Slider);
+    const field = () => fixture.nativeElement.querySelector("input") as HTMLInputElement;
+    for (const [min, max, value, expected] of [
+        [120, 90, 150, 120],
+        [NaN, Infinity, NaN, 50],
+    ]) {
+        for (const [key, prop] of Object.entries({ min, max, value }))
+            fixture.componentRef.setInput(key, prop);
+        fixture.detectChanges();
+        expect(field().valueAsNumber).toBe(expected);
+        expect(field().max).toBe(String(min === 120 ? 120 : 100));
+    }
+});

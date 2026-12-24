@@ -2823,6 +2823,41 @@ export default function lily(Alpine) {
         },
     }));
 
+    // Read the native thumb after a reset, including an external form
+    // associated after Alpine started. A later edit wins over that reset.
+    Alpine.data("lilySlider", () => ({
+        value: 50,
+        init() {
+            const field = this.$root;
+            this.value = field.valueAsNumber;
+            this.stopReset = afterFieldReset(
+                field,
+                () => {
+                    this.value = field.valueAsNumber;
+                },
+                field,
+            );
+            this.$watch("value", (next) => {
+                if (this.stopReset.flush() || field.valueAsNumber === next) return;
+                field.value = String(next);
+                this.value = field.valueAsNumber;
+            });
+        },
+        destroy() {
+            this.stopReset?.();
+        },
+        slider: {
+            ":data-value"() {
+                return this.value;
+            },
+            "@input"(event) {
+                const field = event.currentTarget;
+                if (field.matches(":disabled")) field.value = String(this.value);
+                else this.value = field.valueAsNumber;
+            },
+        },
+    }));
+
     // Dial: a role="slider" div (there is no native dial). Focusable unless
     // disabled; aria-disabled only when disabled; data-value for CSS.
     Alpine.data("lilyDial", (value = 0, min = 0, max = 100, step = 1, disabled = false) => {

@@ -29,3 +29,15 @@ describe("slider", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+it("bounds default and supplied positions before a form can reset them", () => {
+    for (const [props, expected] of [
+        [{ min: 120, max: 90, value: 150 }, ["120", "120", "120"]],
+        [{ min: 120, max: 200 }, ["120", "200", "120"]],
+        [{ min: -10, max: -0.25, value: 0 }, ["-10", "-0.25", "-0.25"]],
+    ]) {
+        const { document } = render("slider", props);
+        const field = document.querySelector("input");
+        expect([field.min, field.max, field.defaultValue]).toEqual(expected);
+    }
+});

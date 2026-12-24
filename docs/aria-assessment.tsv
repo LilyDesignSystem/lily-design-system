@@ -398,7 +398,7 @@ signature-pad	automated evidence complete	no	no	no	yes	5	8	no	-
 skeleton	automated evidence complete	no	no	no	yes	8	8	no	-
 skip-link	automated evidence complete	yes	yes	no	no	8	8	yes	-
 slide-out-drawer	automated evidence complete	no	yes	yes	yes	8	8	no	-
-slider	key evidence incomplete	no	yes	yes	yes	2	8	no	-
+slider	key evidence incomplete	no	yes	yes	yes	3	8	no	-
 slider-button	automated evidence complete	no	yes	yes	yes	8	8	no	-
 slovenija-emso-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 slovenija-emso-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-

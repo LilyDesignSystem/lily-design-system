@@ -51,7 +51,7 @@
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
 import { ref } from "vue";
-import { useFormReset } from "./form-reset";
+import { useRangeInput } from "./range-input";
 import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
@@ -76,9 +76,9 @@ const props = withDefaults(
 );
 
 const modelValue = defineModel<number>({ default: 50 });
-const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+const field = ref<HTMLInputElement | null>(null);
+const { initial, limits, move } = useRangeInput(props, modelValue, field);
 useNameWarning("Slider", props, field);
-useFormReset(modelValue, field);
 </script>
 
 <template>
@@ -88,10 +88,11 @@ useFormReset(modelValue, field);
         type="range"
         :aria-label="label || undefined"
         ref="field"
-        v-model="modelValue"
-        :min="min"
-        :max="max"
+        :min="limits.min"
+        :max="limits.max"
         :step="step"
+        :value.attr="initial"
+        @input="move"
         :disabled="disabled"
     />
 </template>

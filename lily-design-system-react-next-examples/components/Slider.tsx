@@ -94,7 +94,10 @@ export default function Slider({
             className={`slider ${className}`}
             value={value === undefined ? undefined : rangeValue(value, min, max)}
             defaultValue={value === undefined ? rangeValue(defaultValue, min, max) : undefined}
-            onChange={(e) => onChange?.(Number(e.target.value))}
+            onChange={(e) => {
+                if (!e.currentTarget.matches(":disabled"))
+                    onChange?.(e.currentTarget.valueAsNumber);
+            }}
             min={min}
             max={max}
             step={step}

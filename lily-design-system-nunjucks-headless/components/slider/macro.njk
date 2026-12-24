@@ -15,13 +15,19 @@
 #}
 {%- macro slider(params) -%}
 {%- set p = params | default({}) -%}
+{%- set min = p.min | default(0) -%}
+{%- set max = p.max | default(100) -%}
+{%- if max | float < min | float %}{% set max = min %}{% endif -%}
+{%- set value = p.value | default(0) -%}
+{%- if value | float < min | float %}{% set value = min %}{% endif -%}
+{%- if value | float > max | float %}{% set value = max %}{% endif -%}
 <input
   class="slider{% if p.classes %} {{ p.classes }}{% endif %}"
   type="range"
-  min="{{ p.min | default(0) }}"
-  max="{{ p.max | default(100) }}"
+  min="{{ min }}"
+  max="{{ max }}"
   step="{{ p.step | default(1) }}"
-  value="{{ p.value | default(0) }}"
+  value="{{ value }}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.name %} name="{{ p.name }}"{% endif %}
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}

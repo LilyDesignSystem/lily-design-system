@@ -21,6 +21,30 @@ describe("Slider", function () {
         expect(roleAttr).toBeNull();
     });
 
+    it("steps fractionally from the restored value with the keyboard", async function () {
+        const field = await $("input.slider");
+        await browser.execute(() => {
+            const input = document.querySelector("input.slider");
+            const form = document.body.appendChild(document.createElement("form"));
+            form.id = "owner";
+            input.setAttribute("form", form.id);
+            input.name = "speed";
+            input.min = "100";
+            input.max = "200";
+            input.step = "0.25";
+            input.defaultValue = "150.25";
+            input.value = "190";
+            form.reset();
+            input.focus();
+        });
+        await browser.keys("ArrowUp");
+        expect(await field.getValue()).toBe("150.5");
+        await browser.keys("Home");
+        expect(await field.getValue()).toBe("100");
+        await browser.keys("End");
+        expect(await field.getValue()).toBe("200");
+    });
+
     it("should have an aria-label attribute", async function () {
         const el = await $("input.slider");
         const label = await el.getAttribute("aria-label");

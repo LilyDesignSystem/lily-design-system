@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./Slider";
 
@@ -87,4 +87,28 @@ test("an uncontrolled slider keeps edits after a cancelled reset and honors its 
     expect(field.value).toBe("85");
     form.reset();
     expect(field.value).toBe("30");
+});
+
+test("keeps high fractional values and ignores changes in a disabled group", () => {
+    const onChange = vi.fn();
+    render(
+        <fieldset disabled>
+            <Subject
+                label="Speed"
+                name="speed"
+                min={100}
+                max={200}
+                step={0.25}
+                defaultValue={150.25}
+                onChange={onChange}
+            />
+        </fieldset>,
+    );
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    expect(field.valueAsNumber).toBe(150.25);
+    fireEvent.change(field, { target: { value: "160.5" } });
+    expect(onChange).not.toHaveBeenCalled();
+    field.closest("fieldset")!.disabled = false;
+    fireEvent.change(field, { target: { value: "175.75" } });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(175.75);
 });
