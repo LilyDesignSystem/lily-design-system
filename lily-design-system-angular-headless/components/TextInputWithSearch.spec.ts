@@ -1,4 +1,7 @@
 import { describe, expect, test } from "vitest";
+import { Component, signal } from "@angular/core";
+import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { LilyFormControl } from "./form-control";
 import { TestBed } from "@angular/core/testing";
 
 import { TextInputWithSearch } from "./TextInputWithSearch";
@@ -115,3 +118,104 @@ test("Enter and click validate the live query and leave cancelled or composing a
     button.click();
     expect(searches).toEqual(["  東京  ", "إبرة"]);
 });
+
+@Component({
+    standalone: true,
+    imports: [TextInputWithSearch],
+    template: `<form><lily-text-input-with-search label="Site" inputLabel="Terms" searchLabel="Search" [required]="true"
+        [(value)]="query" (search)="queries.push($event)" /></form>`,
+})
+class SearchHost {
+    readonly query = signal("  東京  ");
+    readonly queries: string[] = [];
+}
+
+@Component({
+    standalone: true,
+    imports: [ReactiveFormsModule, LilyFormControl, TextInputWithSearch],
+    template: `<form [formGroup]="form">
+        <lily-text-input-with-search label="First" inputLabel="First" searchLabel="Find" [required]="true" formControlName="first" (search)="queries.push($event)" />
+        <lily-text-input-with-search label="Second" inputLabel="Second" searchLabel="Find" [required]="true" formControlName="second" (search)="queries.push($event)" />
+    </form>`,
+})
+class ManagedSearchHost {
+    readonly form = new FormGroup({
+        first: new FormControl("Old"),
+        second: new FormControl("Original", { nonNullable: true }),
+    });
+    readonly queries: string[] = [];
+}
+
+test("immediate searches respect nullable and nonnullable form defaults and validation", async () => {
+    const fixture = TestBed.createComponent(ManagedSearchHost);
+    fixture.detectChanges();
+    const host = fixture.componentInstance;
+    const form: HTMLFormElement = fixture.nativeElement.querySelector("form");
+    const [first, second] = form.querySelectorAll("input");
+    type(first, "Edited");
+    type(second, "Discarded");
+    fixture.detectChanges();
+    form.reset();
+    let invalid = 0;
+    first.addEventListener("invalid", () => invalid++);
+    for (const field of [first, second]) {
+        expect(
+            field.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Enter", cancelable: true, bubbles: true }),
+            ),
+        ).toBe(false);
+        field.nextElementSibling!.dispatchEvent(
+            new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    fixture.detectChanges();
+    expect(host.queries).toEqual(["Original", "Original"]);
+    expect(invalid).toBe(2);
+    expect(host.form.value).toEqual({ first: null, second: "Original" });
+    expect(host.form.pristine).toBe(true);
+    expect(first.value).toBe("");
+    expect(second.value).toBe("Original");
+});
+
+test.each(["Enter", "button"])(
+    "a same-task %s search after reset validates the original query",
+    async (trigger) => {
+        const fixture = TestBed.createComponent(SearchHost);
+        fixture.detectChanges();
+        const form: HTMLFormElement = fixture.nativeElement.querySelector("form");
+        const { queries } = fixture.componentInstance;
+        const input = form.querySelector("input")!;
+        const search = () => {
+            if (trigger === "button") form.querySelector("button")!.click();
+            else
+                expect(
+                    input.dispatchEvent(
+                        new KeyboardEvent("keydown", {
+                            key: "Enter",
+                            bubbles: true,
+                            cancelable: true,
+                        }),
+                    ),
+                ).toBe(false);
+        };
+        const edit = (value: string) => {
+            input.value = value;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        edit("Discarded");
+        form.reset();
+        search();
+        expect(queries).toEqual(["  東京  "]);
+        edit("Keep");
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        search();
+        form.reset();
+        edit("إبرة");
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        search();
+        expect(input.value).toBe("إبرة");
+        expect(queries).toEqual(["  東京  ", "Keep", "إبرة"]);
+    },
+);

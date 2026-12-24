@@ -16,6 +16,7 @@ import { RadioGroup } from "./RadioGroup";
 import { RadioInput } from "./RadioInput";
 import { Select } from "./Select";
 import { Slider } from "./Slider";
+import { WheelPicker } from "./WheelPicker";
 import { SwitchButton } from "./SwitchButton";
 import { TextAreaInput } from "./TextAreaInput";
 import { TextInput } from "./TextInput";
@@ -60,6 +61,89 @@ class Reactive {
         contact: new FormControl("phone"),
     });
 }
+
+@Component({
+    standalone: true,
+    imports: [ReactiveFormsModule, LilyFormControl, SwitchButton],
+    template: `<form [formGroup]="form">
+        <lily-switch-button label="Alerts" name="alerts" formControlName="alerts" />
+        <lily-switch-button label="Messages" name="messages" formControlName="messages" />
+    </form>`,
+})
+class ManagedSwitches {
+    readonly form = new FormGroup({
+        alerts: new FormControl(true),
+        messages: new FormControl(true, { nonNullable: true }),
+    });
+}
+
+test.each([false, true])(
+    "named switches follow Angular defaults on reset (immediate click %s)",
+    async (click) => {
+        const fixture = TestBed.createComponent(ManagedSwitches);
+        fixture.detectChanges();
+        const group = fixture.componentInstance.form;
+        const form: HTMLFormElement = fixture.nativeElement.querySelector("form");
+        const buttons = form.querySelectorAll("button");
+        for (const button of buttons) button.click();
+        fixture.detectChanges();
+        form.reset();
+        if (click) for (const button of buttons) button.click();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(group.value).toEqual(
+            click ? { alerts: true, messages: false } : { alerts: null, messages: true },
+        );
+        expect(group.pristine).toBe(!click);
+        expect([...new FormData(form).keys()]).toEqual([click ? "alerts" : "messages"]);
+    },
+);
+
+@Component({
+    standalone: true,
+    imports: [ReactiveFormsModule, LilyFormControl, WheelPicker],
+    template: `<form [formGroup]="form">
+        <lily-wheel-picker label="Month" [options]="months" name="month" formControlName="month" />
+        <lily-wheel-picker label="Next" [options]="months" name="next" formControlName="next" />
+    </form>`,
+})
+class ManagedWheels {
+    readonly months = ["January", "February", "March"].map((label) => ({ value: label, label }));
+    readonly form = new FormGroup({
+        month: new FormControl("February"),
+        next: new FormControl("February", { nonNullable: true }),
+    });
+}
+
+test.each(["ArrowDown", "x"])(
+    "wheel %s immediately after reset follows each Angular default",
+    async (key) => {
+        const fixture = TestBed.createComponent(ManagedWheels);
+        fixture.detectChanges();
+        const group = fixture.componentInstance.form;
+        const form: HTMLFormElement = fixture.nativeElement.querySelector("form");
+        const move = (key: string) => {
+            for (const list of form.querySelectorAll('[role="listbox"]'))
+                list.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+                );
+        };
+        move("Home");
+        fixture.detectChanges();
+        form.reset();
+        move(key);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        const moved = key === "ArrowDown";
+        expect(group.value).toEqual(
+            moved ? { month: "January", next: "March" } : { month: null, next: "February" },
+        );
+        expect(group.pristine).toBe(!moved);
+        expect([...new FormData(form).values()]).toEqual(
+            moved ? ["January", "March"] : ["", "February"],
+        );
+    },
+);
 
 async function reactive() {
     const fixture = TestBed.createComponent(Reactive);
@@ -146,6 +230,29 @@ describe("LilyFormControl with ReactiveFormsModule", () => {
         fixture.detectChanges();
         expect(q<HTMLInputElement>("input.text-input").disabled).toBe(false);
         expect(q<HTMLButtonElement>("button.switch-button").disabled).toBe(false);
+    });
+
+    test("a native reset leaves the form pristine and does not replay initial values over null", async () => {
+        const { fixture, form, q } = await reactive();
+        type(q<HTMLInputElement>("input.text-input"), "Grace");
+        q<HTMLInputElement>("input.checkbox-input").click();
+        type(q<HTMLInputElement>('input[role="combobox"]'), "Swansea");
+        fixture.detectChanges();
+        q<HTMLFormElement>("form").reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(form.value).toEqual({
+            name: null,
+            agree: null,
+            alerts: null,
+            volume: null,
+            town: null,
+            contact: null,
+        });
+        expect(form.pristine).toBe(true);
+        expect(q<HTMLInputElement>("input.text-input").value).toBe("");
+        expect(q<HTMLInputElement>("input.checkbox-input").checked).toBe(false);
+        expect(q<HTMLInputElement>('input[role="combobox"]').value).toBe("");
     });
 
     test("reset() clears to the model's empty value, never null", async () => {

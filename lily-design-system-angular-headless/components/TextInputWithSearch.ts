@@ -52,11 +52,10 @@ export class TextInputWithSearch implements OnInit {
     readonly className = input<string>("");
     readonly search = output<string>();
 
-    constructor() {
-        restoreOnFormReset(this.value);
-    }
+    private readonly reset = restoreOnFormReset(this.value);
 
     protected onSearch(field: HTMLInputElement, event: Event): void {
+        this.reset.flush();
         const query = searchValue(field, event);
         if (query !== undefined) this.search.emit(query);
     }

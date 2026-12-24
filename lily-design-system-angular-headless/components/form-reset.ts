@@ -6,8 +6,9 @@
 // and the form disagree. Call this from the component's constructor with its
 // model. One tick after `reset`, once the browser has reset the DOM, and not when
 // a listener cancelled it, the model goes back to the value it had after the
-// first render and the control is rewritten to match — also when the model did
-// not change, which Angular would never re-render.
+// first render and the control is rewritten to match, even if the model did
+// not change. For Angular Forms the accessor has already supplied the value,
+// so only the native control needs updating.
 //
 // `index` picks which native control of the host the model drives (default the first).
 // `formId`, when it returns an id, names the form to follow instead of the one around the host (a control whose
@@ -44,16 +45,19 @@ export function restoreOnFormReset<T>(
     index = 0,
     formId?: () => string | undefined,
     afterReset?: () => void,
-): () => boolean {
+) {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
+    const managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
     const field = () =>
         host.nativeElement.querySelectorAll<Field>("input, select, textarea")[index];
     // Read the model once, even if an external form changes later.
     let initial: T;
     const restore = () => {
-        model.set(Array.isArray(initial) ? ([...initial] as T) : initial);
+        // Angular Forms already reset its model. Writing the initial value
+        // back would replace null and mark a freshly reset control dirty.
+        if (!managed) model.set(Array.isArray(initial) ? ([...initial] as T) : initial);
         const control = field();
-        if (control) write(control, initial);
+        if (control) write(control, model());
         afterReset?.();
     };
     const follow = followReset(restore);
@@ -72,7 +76,16 @@ export function restoreOnFormReset<T>(
             follow(formOwner(control ?? host.nativeElement, id), control);
         });
     }
-    return follow.takeReset;
+    // Actions such as Search need the restored field for native validation
+    // before the deferred callback. Other edits can still just take the reset.
+    return Object.assign(follow.takeReset, {
+        // A picker can calculate the next selection without emitting an
+        // intermediate change for the reset itself.
+        value: () => (managed ? model() : initial),
+        flush() {
+            if (follow.takeReset()) restore();
+        },
+    });
 }
 
 /** Angular binds checked as a property. Restore the selected radio even if

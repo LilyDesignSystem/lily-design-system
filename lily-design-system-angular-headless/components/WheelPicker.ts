@@ -88,7 +88,6 @@ export class WheelPicker implements OnInit {
         return this.options().findIndex((o) => o.value === value);
     });
 
-    private initialValue = "";
     private scroll?: ReturnType<typeof watchWheelScroll>;
     private readonly takeReset = restoreOnFormReset(this.value, 0, this.form, () => {
         this.scroll?.cancel();
@@ -153,12 +152,15 @@ export class WheelPicker implements OnInit {
             loop: this.loop(),
             pageSize: this.pageSize(),
             takeReset: this.takeReset,
-            initialIndex: () => this.options().findIndex((o) => o.value === this.initialValue),
+            initialIndex: () => {
+                const value = this.takeReset.value();
+                return this.options().findIndex((o) => o.value === value);
+            },
         });
         if (!step) return;
         this.typeahead = step.typeahead;
         if (step.index >= 0) this.commit(this.options()[step.index].value);
-        else if (step.reset) this.commit(this.initialValue);
+        else if (step.reset) this.commit(this.takeReset.value());
     }
 
     protected onClick(event: MouseEvent): void {
@@ -171,7 +173,6 @@ export class WheelPicker implements OnInit {
     }
 
     ngOnInit(): void {
-        this.initialValue = this.value();
         warnMissingName(
             "WheelPicker",
             this.label(),

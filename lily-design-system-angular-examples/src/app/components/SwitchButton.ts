@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    inject,
     input,
     model,
     ElementRef,
@@ -8,7 +9,7 @@ import {
     viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
-import { provideFormValue } from "./form-value";
+import { LILY_FORM_MANAGED, provideFormValue } from "./form-value";
 import { restoreOnOwnFormReset } from "./form-reset";
 
 /**
@@ -67,6 +68,12 @@ export class SwitchButton implements OnInit {
     private readonly takeReset: () => boolean;
 
     constructor() {
+        // Angular Forms writes the reset value synchronously. A named
+        // switch must toggle from that value and leave a reset form pristine.
+        if (inject(LILY_FORM_MANAGED, { self: true, optional: true })) {
+            this.takeReset = () => false;
+            return;
+        }
         this.takeReset = restoreOnOwnFormReset(
             () => {
                 this.form();
