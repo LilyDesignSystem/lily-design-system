@@ -72,4 +72,10 @@ describe("typeahead", () => {
         expect(findTypeaheadMatch(labels, 1, key.repeat(2))).toBe(0);
         expect(findTypeaheadMatch(labels, 1, key + "2")).toBe(1);
     });
+    it("starts at the top for a growing prefix when no row is current", () => {
+        const labels = ["East", "North", "Eagle"];
+        expect(findTypeaheadMatch(labels, -1, "ea")).toBe(0);
+        expect(findTypeaheadMatch(labels, 2, "ea")).toBe(2);
+        expect(findTypeaheadMatch(labels, 2, "ee")).toBe(0);
+    });
 });

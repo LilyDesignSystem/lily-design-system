@@ -169,7 +169,7 @@ function findTypeaheadMatch(
     const cycle = initials.every((initial) => initial === initials[0]);
     const needle = cycle ? initials[0] : foldText(prefix);
     // A growing prefix ("de") may keep the current row; a single letter, or a repeated one, must move on.
-    const startOffset = cycle ? 1 : 0;
+    const startOffset = from === -1 || cycle ? 1 : 0;
     for (let step = 0; step < labels.length; step++) {
         const index = (from + startOffset + step + labels.length) % labels.length;
         if (foldText(labels[index]).startsWith(needle)) return index;

@@ -57,7 +57,7 @@ public func findTypeaheadMatch(_ labels: [String], from: Int, prefix: String) th
     guard let first = initials.first else { return -1 }
     let cycle = initials.allSatisfy { $0 == first }
     let needle = Array((cycle ? first : foldText(prefix)).unicodeScalars)
-    let startOffset = cycle ? 1 : 0
+    let startOffset = (from == -1 || cycle) ? 1 : 0
     let count = labels.count
     for step in 0..<count {
         let index = ((from + startOffset + step) % count + count) % count

@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source 1513972c9dba4553, text 2703d84297d0483c. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source 8c2ba3f0b3d90abe, text e901f40e89546599. Do not edit.
 /**
  * ListboxController — shared WAI-ARIA APG listbox keyboard behaviour.
  *
@@ -159,7 +159,7 @@ function findTypeaheadMatch(labels, from, prefix) {
     const cycle = initials.every((initial) => initial === initials[0]);
     const needle = cycle ? initials[0] : foldText(prefix);
     // A growing prefix ("de") may keep the current row; a single letter, or a repeated one, must move on.
-    const startOffset = cycle ? 1 : 0;
+    const startOffset = from === -1 || cycle ? 1 : 0;
     for (let step = 0; step < labels.length; step++) {
         const index = (from + startOffset + step + labels.length) % labels.length;
         if (foldText(labels[index]).startsWith(needle)) return index;

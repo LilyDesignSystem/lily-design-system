@@ -34,4 +34,13 @@ public class WheelPickerKeysTests
     {
         Assert.Equal((expected, end), WheelPickerKeys.NextPrefix(("m", start), "j", end));
     }
+
+    [Fact]
+    public void GrowingPrefixStartsAtTheFirstEnabledMatchWithoutASelection()
+    {
+        WheelPickerOption[] options = [new("a", "Earth", true), new("b", "East"), new("c", "Eagle")];
+        Assert.Equal(1, WheelPickerKeys.TypeaheadIndex(options, -1, "ea"));
+        Assert.Equal(2, WheelPickerKeys.TypeaheadIndex(options, 2, "ea"));
+        Assert.Equal(1, WheelPickerKeys.TypeaheadIndex(options, 2, "ee"));
+    }
 }

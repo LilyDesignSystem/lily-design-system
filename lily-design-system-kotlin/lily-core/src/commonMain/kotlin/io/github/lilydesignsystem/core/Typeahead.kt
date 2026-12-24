@@ -49,7 +49,7 @@ public fun findTypeaheadMatch(labels: List<String>, from: Int, prefix: String): 
     if (initials.isEmpty()) return -1
     val cycle = initials.all { it == initials[0] }
     val needle = if (cycle) initials[0] else foldText(prefix)
-    val startOffset = if (cycle) 1 else 0
+    val startOffset = if (from == -1 || cycle) 1 else 0
     val count = labels.size
     for (step in 0 until count) {
         val index = ((from + startOffset + step) % count + count) % count
