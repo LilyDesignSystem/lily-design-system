@@ -49,6 +49,46 @@
     },
     {
       "fn": "splitDateValue",
+      "args": ["7-2-3", "day"],
+      "expected": { "year": "7", "month": "2", "day": "3" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["0007-02-03", "month"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["0007-02", "year"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["0007-", "month"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024--1", "day"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024-1-", "day"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024-01-123", "day"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024-13-00", "day"],
+      "expected": { "year": "2024", "month": "13", "day": "00" }
+    },
+    {
+      "fn": "splitDateValue",
       "args": ["1949-02-03", "day"],
       "expected": {
         "year": "1949",
