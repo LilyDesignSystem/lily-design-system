@@ -127,4 +127,15 @@ public class RangeFieldsetTests : TestContext
         await low.InputAsync(new ChangeEventArgs { Value = "-999" });
         Assert.Equal((-10d, 60d), Assert.Single(changes));
     }
+
+    // A native range input reads a limit that is no number as 0 or 100, so the thumbs do too.
+    [Fact]
+    public void A_limit_that_is_no_number_falls_back_to_the_native_scale()
+    {
+        var cut = RenderComponent<RangeFieldset>(p => p
+            .Add(x => x.Legend, "Price")
+            .Add(x => x.Min, double.NaN).Add(x => x.Max, double.PositiveInfinity)
+            .Add(x => x.Minimum, -5).Add(x => x.Maximum, 500));
+        Assert.Equal(["0", "100"], cut.FindAll("input").Select(input => input.GetAttribute("value")));
+    }
 }
