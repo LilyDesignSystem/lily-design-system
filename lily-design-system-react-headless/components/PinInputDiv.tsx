@@ -50,6 +50,7 @@
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
 import React, { useState, useRef } from "react";
+import { pinEntry, pinKey, pinSlots } from "./pin-keys";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -73,13 +74,6 @@ export interface PinInputDivProps {
     [key: string]: unknown;
 }
 
-function slots(source: string | string[], length: number): string[] {
-    return Array.from({ length }, (_, index) => {
-        const digit = source[index] ?? "";
-        return /^[0-9]$/.test(digit) ? digit : "";
-    });
-}
-
 export default function PinInputDiv({
     className = "",
     label,
@@ -97,14 +91,14 @@ export default function PinInputDiv({
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
     const [edit, setEdit] = useState(() => ({
         source: value,
-        digits: slots(initial.current, count),
+        digits: pinSlots(initial.current, count),
     }));
     const { digits } = edit;
     // A parent echoing onChange cannot represent empty slots in the middle.
     // Preserve those positions, but apply an external replacement before paint.
     if (edit.source !== value || digits.length !== count) {
         const replace = value !== undefined && value !== edit.source && value !== digits.join("");
-        setEdit({ source: value, digits: slots(replace ? value : digits, count) });
+        setEdit({ source: value, digits: pinSlots(replace ? value : digits, count) });
     }
 
     function update(next: string[]): void {
@@ -113,7 +107,7 @@ export default function PinInputDiv({
         if (combined !== digits.join("")) onChange?.(combined);
     }
 
-    useFormReset(root, () => update(slots(initial.current, count)));
+    const takeReset = useFormReset(root, () => update(pinSlots(initial.current, count)));
 
     function focus(index: number): void {
         const input = inputs.current[index];
@@ -123,44 +117,20 @@ export default function PinInputDiv({
 
     function enter(index: number, text: string): void {
         if (disabled || !/^[0-9]*$/.test(text)) return;
-        const next = digits.slice();
-        const inserted = text.slice(0, count - index);
-        if (inserted) {
-            for (let i = 0; i < inserted.length; i++) next[index + i] = inserted[i];
-        } else {
-            next[index] = "";
-        }
-        update(next);
-        if (inserted) focus(Math.min(index + inserted.length, count - 1));
+        const base = takeReset() ? pinSlots(initial.current, count) : digits;
+        update(pinEntry(base, index, text));
+        if (text) focus(Math.min(index + text.length, count - 1));
     }
 
     function handleKeyDown(index: number, event: React.KeyboardEvent<HTMLInputElement>): void {
-        if (
-            disabled ||
-            event.defaultPrevented ||
-            event.nativeEvent.isComposing ||
-            event.nativeEvent.keyCode === 229 ||
-            event.currentTarget.matches(":disabled") ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey
-        )
-            return;
-        if (event.key === "Backspace") {
-            event.preventDefault();
-            const target = !digits[index] && index > 0 ? index - 1 : index;
-            enter(target, "");
+        if (disabled || event.defaultPrevented) return;
+        const action = pinKey(event.nativeEvent, event.currentTarget, index, count);
+        if (action === "Backspace") {
+            const base = takeReset() ? pinSlots(initial.current, count) : digits;
+            const target = !base[index] && index > 0 ? index - 1 : index;
+            update(pinEntry(base, target, ""));
             if (target !== index) focus(target);
-            return;
-        }
-        if (event.shiftKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-        const input = event.currentTarget;
-        const rtl = input.ownerDocument.defaultView?.getComputedStyle(input).direction === "rtl";
-        const next = index + ((event.key === "ArrowLeft") === rtl ? 1 : -1);
-        if (next >= 0 && next < count) {
-            event.preventDefault();
-            focus(next);
-        }
+        } else if (action !== undefined) focus(action);
     }
 
     const forwarded = restProps["aria-label"];

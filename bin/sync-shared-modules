@@ -152,7 +152,7 @@ EXTRA_TARGETS = {
     ],
     **{
         name: [f"{directory}/{name}" for directory in FRAMEWORK_COMPONENT_DIRS]
-        for name in ("after-form-reset.ts", "autosuggest-keys.ts", "body-map-selection.ts", "button-countdown.ts", "date-parts.ts", "decision-card.ts", "dial-keys.ts", "file-tree-keys.ts", "rating-scale.ts", "transfer-focus.ts")
+        for name in ("after-form-reset.ts", "autosuggest-keys.ts", "body-map-selection.ts", "button-countdown.ts", "date-parts.ts", "decision-card.ts", "dial-keys.ts", "file-tree-keys.ts", "pin-keys.ts", "rating-scale.ts", "transfer-focus.ts")
     },
     # A right-click's own release does not close the context menu it opened (tasks.md P75-T1).
     "context-menu-release.ts": [
@@ -975,8 +975,13 @@ EXTRA_TARGETS["tooltip-trigger.ts"] += [
 # stays one classic-script-safe file (its wdio test injects it, bin/sync vendors it into the HTML example). A region target without its
 # markers is an error, never overwritten.
 # Build the shared ES module before distributing it and inlining it into HTML.
-for module in ("after-form-reset.ts", "body-map-selection.ts", "button-countdown.ts", "date-parts.ts", "decision-card.ts", "dial-keys.ts", "file-tree-keys.ts", "rating-scale.ts", "transfer-focus.ts"):
+for module in ("after-form-reset.ts", "body-map-selection.ts", "button-countdown.ts", "date-parts.ts", "decision-card.ts", "dial-keys.ts", "file-tree-keys.ts", "pin-keys.ts", "rating-scale.ts", "transfer-focus.ts"):
     EXTRA_TARGETS[module].append(f"lily-design-system-web-components-headless/lib/{module}")
+EXTRA_TARGETS["pin-keys.ts"].extend([
+    "lily-design-system-alpine-headless/pin-keys.js",
+    "lily-design-system-nunjucks-headless/components/pin-keys.js",
+    "lily-design-system-html-headless/components/pin-input-div.html",
+])
 EXTRA_TARGETS["autosuggest-keys.ts"].extend([
     "lily-design-system-web-components-headless/lib/autosuggest-keys.ts",
     "lily-design-system-alpine-headless/autosuggest-keys.js",

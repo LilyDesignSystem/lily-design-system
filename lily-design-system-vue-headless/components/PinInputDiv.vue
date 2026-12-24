@@ -49,13 +49,15 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Only accepts numeric characters (0-9); non-numeric input is rejected
-//   - The length prop is captured at initialization; do not change dynamically
+//   - Changing length preserves digits in the remaining boxes
 //   - Uses internal ref for digits array and computed for combined value
 //
 // References:
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect, useAttrs } from "vue";
+import { computed, ref, watch, watchEffect, useAttrs } from "vue";
+import { useFormResetOf } from "./form-reset";
+import { pinEntry, pinKey, pinSlots } from "./pin-keys";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -89,88 +91,54 @@ const modelValue = defineModel<string>({ default: "" });
 
 // Seeded from the initial model value, which the watchEffect below used to
 // overwrite with "" on mount.
-const initialDigits = Array.from({ length: props.length }, (_, i) =>
-    /^[0-9]$/.test(modelValue.value[i] ?? "") ? modelValue.value[i] : "",
-);
-const digits = ref<string[]>([...initialDigits]);
-
+const initial = modelValue.value;
+const digits = ref(pinSlots(initial, props.length));
 const inputRefs = ref<HTMLInputElement[]>([]);
+watch(
+    () => props.length,
+    (length) => {
+        digits.value = pinSlots(digits.value, length);
+        inputRefs.value.length = digits.value.length;
+    },
+);
 
-// Form reset: the inputs take a one-way value, which a reset changes without
-// telling this component, so the model would keep a value the form no longer
-// submits. Restore the initial value instead — one tick later, after the
-// browser has reset the DOM, and not when the reset was cancelled.
 const root = ref<HTMLElement | null>(null);
-let resetForm: HTMLFormElement | null = null;
-let resetTimer: ReturnType<typeof setTimeout> | undefined;
-function onReset(event: Event): void {
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-        if (event.defaultPrevented || !root.value) return;
-        digits.value = [...initialDigits];
-        inputRefs.value.forEach((input, i) => {
-            if (input) input.value = initialDigits[i];
-        });
-    }, 0);
+function restore(next: string[]) {
+    digits.value = next;
+    inputRefs.value.forEach((input, i) => {
+        if (input) input.value = next[i];
+    });
 }
-onMounted(() => {
-    resetForm = root.value?.closest("form") ?? null;
-    resetForm?.addEventListener("reset", onReset);
-});
-onBeforeUnmount(() => {
-    clearTimeout(resetTimer);
-    resetForm?.removeEventListener("reset", onReset);
-});
-
+const takeReset = useFormResetOf(root, () => restore(pinSlots(initial, props.length)));
 const combinedValue = computed(() => digits.value.join(""));
 
-function handleInput(index: number, event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const inputValue = target.value;
+function enter(index: number, text: string, backspace = false) {
+    const reset = takeReset();
+    const base = reset ? pinSlots(initial, props.length) : digits.value;
+    const target = backspace && !base[index] && index > 0 ? index - 1 : index;
+    const next = pinEntry(base, target, text);
+    if (reset) restore(next);
+    else digits.value = next;
+    if (text || target !== index)
+        inputRefs.value[Math.min(target + text.length, props.length - 1)]?.focus();
+}
 
-    // Only accept numeric characters
-    if (inputValue && !/^[0-9]$/.test(inputValue)) {
-        target.value = digits.value[index];
+function handleInput(index: number, event: Event): void {
+    const field = event.target as HTMLInputElement;
+    const text = field.value;
+    if (props.disabled || field.matches(":disabled") || !/^[0-9]*$/.test(text)) {
+        field.value = digits.value[index];
         return;
     }
-
-    // Update the digit in our state array
-    digits.value[index] = inputValue;
-
-    // Auto-focus the next input if a digit was entered
-    if (inputValue && index < props.length - 1) {
-        inputRefs.value[index + 1]?.focus();
-    }
+    if (text.length > 1) field.value = text[0];
+    enter(index, text);
 }
 
 function handleKeydown(index: number, event: KeyboardEvent): void {
-    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const target = event.target as HTMLInputElement;
-
-    // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-    let key = event.key;
-    if (
-        (key === "ArrowLeft" || key === "ArrowRight") &&
-        getComputedStyle(event.target as Element).direction === "rtl"
-    )
-        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-    if (event.key === "Backspace") {
-        if (!target.value && index > 0) {
-            // If current input is empty, move focus to previous and clear it
-            inputRefs.value[index - 1]?.focus();
-            digits.value[index - 1] = "";
-        } else {
-            // Clear current input
-            digits.value[index] = "";
-        }
-    } else if (key === "ArrowLeft" && index > 0) {
-        // Navigate to previous input
-        inputRefs.value[index - 1]?.focus();
-    } else if (key === "ArrowRight" && index < props.length - 1) {
-        // Navigate to next input
-        inputRefs.value[index + 1]?.focus();
-    }
+    if (props.disabled) return;
+    const action = pinKey(event, event.currentTarget as HTMLInputElement, index, props.length);
+    if (action === "Backspace") enter(index, "", true);
+    else if (action !== undefined) inputRefs.value[action]?.focus();
 }
 
 watchEffect(() => {

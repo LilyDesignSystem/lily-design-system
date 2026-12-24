@@ -31,6 +31,7 @@
 //   - components/pin-input-div/index.md (canonical contract)
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+import { pinKey } from "../lib/pin-keys.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -135,43 +136,29 @@ export class PinInputDiv extends HTMLElement {
     }
 
     #onInput(index: number, event: Event): void {
-        const input = event.target as HTMLInputElement;
-        const inputValue = input.value;
-
-        if (inputValue && !/^[0-9]$/.test(inputValue)) {
+        // A length change can replace the boxes while an event is in flight.
+        const input = this.#inputs[index];
+        if (input !== event.currentTarget) return;
+        if (input.matches(":disabled") || input.readOnly) return;
+        const text = input.value;
+        if (!/^[0-9]*$/.test(text)) {
             input.value = "";
             return;
         }
-
-        if (inputValue && index < this.#inputs.length - 1) {
-            this.#inputs[index + 1]?.focus();
-        }
+        if (!text) return;
+        const end = Math.min(index + text.length, this.#inputs.length);
+        for (let i = index; i < end; i++) this.#inputs[i].value = text[i - index];
+        this.#inputs[Math.min(end, this.#inputs.length - 1)].focus();
     }
 
     #onKeydown(index: number, event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const input = event.target as HTMLInputElement;
-
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(input).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        if (event.key === "Backspace") {
-            if (!input.value && index > 0) {
-                const previous = this.#inputs[index - 1];
-                previous?.focus();
-                if (previous) previous.value = "";
-            } else {
-                input.value = "";
-            }
-        } else if (key === "ArrowLeft" && index > 0) {
-            this.#inputs[index - 1]?.focus();
-        } else if (key === "ArrowRight" && index < this.#inputs.length - 1) {
-            this.#inputs[index + 1]?.focus();
-        }
+        const input = this.#inputs[index];
+        if (input !== event.currentTarget) return;
+        const action = pinKey(event, input, index, this.#inputs.length);
+        if (action === "Backspace") {
+            const target = !input.value && index > 0 ? index - 1 : index;
+            this.#inputs[target].value = "";
+            if (target !== index) this.#inputs[target].focus();
+        } else if (action !== undefined) this.#inputs[action].focus();
     }
 }

@@ -92,3 +92,92 @@ describe("pin-input-div in right-to-left", () => {
         expect(document.activeElement).toBe(one);
     });
 });
+
+it.each(["reset", "cancel", "backspace", "composition", "autofill"])(
+    "digit boxes keep their positions across %s",
+    async (mode) => {
+        const { document } = render("pin-input-div", { label: "Code", value: "123", length: 4 });
+        const form = document.body.appendChild(document.createElement("form"));
+        const root = document.querySelector(".pin-input-div");
+        form.append(root);
+        autoInit(document);
+        const { Event, KeyboardEvent } = document.defaultView;
+        const read = () => root.dataset.value;
+        try {
+            const boxes = Array.from(form.querySelectorAll("input"));
+
+            const edit = async (i, value) => {
+                boxes[i].value = value;
+                boxes[i].dispatchEvent(new Event("input", { bubbles: true }));
+            };
+            await edit(0, "9");
+            await edit(3, "8");
+            expect(read()).toBe("9238");
+            const last = boxes[3];
+            last.focus();
+            if (mode === "composition") {
+                for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+                    const event = new KeyboardEvent("keydown", {
+                        key: "Backspace",
+                        bubbles: true,
+                        cancelable: true,
+                        ...init,
+                    });
+                    last.dispatchEvent(event);
+                    expect(event.defaultPrevented).toBe(false);
+                }
+                last.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "ArrowLeft",
+                        shiftKey: true,
+                        bubbles: true,
+                    }),
+                );
+
+                expect(document.activeElement).toBe(last);
+                expect(boxes.map((box) => box.value)).toEqual(["9", "2", "3", "8"]);
+                return;
+            }
+            if (mode === "cancel")
+                form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            if (mode === "autofill") {
+                // A cancelled second reset must not hide the completed one.
+                form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+                form.reset();
+                await edit(1, "6540");
+                expect(read()).toBe("1654");
+                await new Promise((resolve) => setTimeout(resolve, 0));
+
+                expect(boxes.map((box) => box.value)).toEqual(["1", "6", "5", "4"]);
+                expect(document.activeElement).toBe(last);
+                return;
+            }
+            if (mode === "backspace") {
+                const event = new KeyboardEvent("keydown", {
+                    key: "Backspace",
+                    cancelable: true,
+                    bubbles: true,
+                });
+                last.dispatchEvent(event);
+
+                expect(event.defaultPrevented).toBe(true);
+                expect(document.activeElement).toBe(boxes[2]);
+            } else {
+                await edit(1, "7");
+                expect(read()).toBe(mode === "cancel" ? "9738" : "173");
+            }
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            const expected =
+                mode === "cancel"
+                    ? ["9", "7", "3", "8"]
+                    : mode === "backspace"
+                      ? ["1", "2", "", ""]
+                      : ["1", "7", "3", ""];
+            expect(boxes.map((box) => box.value)).toEqual(expected);
+            expect(read()).toBe(expected.join(""));
+        } finally {
+            form.remove();
+        }
+    },
+);

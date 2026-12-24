@@ -1,12 +1,9 @@
 import {
-    afterNextRender,
     ChangeDetectionStrategy,
     Component,
     computed,
-    DestroyRef,
     effect,
     ElementRef,
-    inject,
     input,
     model,
     OnInit,
@@ -14,6 +11,8 @@ import {
     viewChildren,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { restoreOnOwnFormReset } from "./form-reset";
+import { pinEntry, pinKey, pinSlots } from "./pin-keys";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -46,8 +45,6 @@ import { provideFormValue } from "./form-value";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PinInputDiv implements OnInit {
-    private readonly lilyHost = inject(ElementRef);
-
     readonly label = input<string>("");
     /** The id of visible text that names this, written as `aria-labelledby`; it goes on the element inside, not the host. */
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
@@ -66,44 +63,31 @@ export class PinInputDiv implements OnInit {
     protected readonly digits = signal<string[]>([]);
     protected readonly indexes = computed(() => Array.from({ length: this.length() }, (_, i) => i));
     private readonly inputs = viewChildren<ElementRef<HTMLInputElement>>("digit");
-    private initialDigits: string[] = [];
-    private readonly host = inject(ElementRef<HTMLElement>);
+    private initial = "";
+    private readonly takeReset: () => boolean;
 
     constructor() {
-        const destroyRef = inject(DestroyRef);
-        // Keep the bound string in step with the boxes (initial value is read once, in ngOnInit).
-        effect(() => this.value.set(this.digits().join("")));
-        // A native form reset restores the boxes to their initial digits.
-        afterNextRender(() => {
-            const form = (this.host.nativeElement as HTMLElement).closest("form");
-            if (!form) return;
-            let timer: ReturnType<typeof setTimeout> | undefined;
-            const onReset = (event: Event) => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    if (event.defaultPrevented) return;
-                    this.digits.set([...this.initialDigits]);
-                    this.inputs().forEach(
-                        (ref, i) => (ref.nativeElement.value = this.initialDigits[i] ?? ""),
-                    );
-                }, 0);
-            };
-            form.addEventListener("reset", onReset);
-            destroyRef.onDestroy(() => {
-                clearTimeout(timer);
-                form.removeEventListener("reset", onReset);
-            });
+        effect(() => {
+            const size = this.indexes().length;
+            const digits = this.digits();
+            if (digits.length !== size) this.digits.set(pinSlots(digits, size));
+            this.value.set(this.digits().join(""));
         });
+        this.takeReset = restoreOnOwnFormReset(
+            () => this.inputs()[0]?.nativeElement.form ?? null,
+            () => this.restore(pinSlots(this.initial, this.length())),
+        );
+    }
+
+    private restore(next: string[]): void {
+        this.digits.set(next);
+        this.inputs().forEach((ref, i) => (ref.nativeElement.value = next[i] ?? ""));
     }
 
     ngOnInit(): void {
-        const host: HTMLElement = this.lilyHost.nativeElement;
         warnMissingName("PinInputDiv", this.label(), this.ariaLabel(), this.ariaLabelledby());
-        const v = this.value();
-        this.initialDigits = Array.from({ length: this.length() }, (_, i) =>
-            /^[0-9]$/.test(v[i] ?? "") ? v[i] : "",
-        );
-        this.digits.set([...this.initialDigits]);
+        this.initial = this.value();
+        this.digits.set(pinSlots(this.initial, this.length()));
     }
 
     protected digitName(index: number): string | null {
@@ -111,40 +95,32 @@ export class PinInputDiv implements OnInit {
         return (fn ? fn(index + 1, this.length()) : this.label()) || null;
     }
 
+    private enter(index: number, text: string, backspace = false): void {
+        const reset = this.takeReset();
+        const base = reset ? pinSlots(this.initial, this.length()) : this.digits();
+        const target = backspace && !base[index] && index > 0 ? index - 1 : index;
+        const next = pinEntry(base, target, text);
+        if (reset) this.restore(next);
+        else this.digits.set(next);
+        if (text || target !== index)
+            this.inputs()[Math.min(target + text.length, this.length() - 1)]?.nativeElement.focus();
+    }
+
     protected onInput(index: number, event: Event): void {
-        const target = event.target as HTMLInputElement;
-        if (target.value && !/^[0-9]$/.test(target.value)) {
-            target.value = this.digits()[index] ?? "";
+        const field = event.target as HTMLInputElement;
+        const text = field.value;
+        if (this.disabled() || field.matches(":disabled") || !/^[0-9]*$/.test(text)) {
+            field.value = this.digits()[index] ?? "";
             return;
         }
-        this.digits.update((d) => d.map((c, i) => (i === index ? target.value : c)));
-        if (target.value && index < this.length() - 1)
-            this.inputs()[index + 1]?.nativeElement.focus();
+        if (text.length > 1) field.value = text[0];
+        this.enter(index, text);
     }
 
     protected onKeydown(index: number, event: KeyboardEvent): void {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const target = event.target as HTMLInputElement;
-        const refs = this.inputs();
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.target as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        if (event.key === "Backspace") {
-            if (!target.value && index > 0) {
-                refs[index - 1]?.nativeElement.focus();
-                this.digits.update((d) => d.map((c, i) => (i === index - 1 ? "" : c)));
-            } else {
-                this.digits.update((d) => d.map((c, i) => (i === index ? "" : c)));
-            }
-        } else if (key === "ArrowLeft" && index > 0) {
-            refs[index - 1]?.nativeElement.focus();
-        } else if (key === "ArrowRight" && index < this.length() - 1) {
-            refs[index + 1]?.nativeElement.focus();
-        }
+        if (this.disabled()) return;
+        const action = pinKey(event, event.currentTarget as HTMLInputElement, index, this.length());
+        if (action === "Backspace") this.enter(index, "", true);
+        else if (action !== undefined) this.inputs()[action]?.nativeElement.focus();
     }
 }

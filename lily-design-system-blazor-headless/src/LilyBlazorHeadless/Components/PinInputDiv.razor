@@ -72,6 +72,7 @@
 
     private async Task OnInput(int index, string? text)
     {
+        if (Disabled) return;
         text ??= "";
         // A non-digit is refused: the digit stays as it was. Blazor records what the browser sent for a bound value, so
         // the re-render after this event writes the old digit back into the input.
@@ -83,7 +84,8 @@
     private async Task OnKeyDown(int index, KeyboardEventArgs e)
     {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
+        if (Disabled || e.IsComposing || e.AltKey || e.CtrlKey || e.MetaKey) return;
+        if (e.ShiftKey && e.Key is "ArrowLeft" or "ArrowRight") return;
         switch (await _direction.KeyAsync(JS, _root, e.Key))
         {
             case "Backspace":

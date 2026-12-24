@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { pinKey } from "./pin-keys.js";
 import { composerEnter } from "./composer-enter.js";
 import { watchAccordionReset } from "./accordion-reset.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
@@ -119,33 +120,31 @@ export function attachPinInput(root) {
         listen(root, "input", (event) => {
             const all = inputs();
             const index = all.indexOf(event.target);
-            if (index < 0) return;
-            if (event.target.value && !/^\p{Nd}$/u.test(event.target.value))
-                event.target.value = "";
-            else if (event.target.value && index < all.length - 1) all[index + 1].focus();
+            if (index < 0 || event.target.matches(":disabled") || event.target.readOnly) return;
+            const digits = Array.from(event.target.value);
+            if (!digits.every((digit) => /^\p{Nd}$/u.test(digit))) event.target.value = "";
+            else if (digits.length) {
+                const end = Math.min(index + digits.length, all.length);
+                for (let i = index; i < end; i++) all[i].value = digits[i - index];
+                all[Math.min(end, all.length - 1)].focus();
+            }
             publish();
         }),
         listen(root, "keydown", (event) => {
-            // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-            let key = event.key;
-            if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(event.target))
-                key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
             const all = inputs();
             const index = all.indexOf(event.target);
             if (index < 0) return;
-            if (event.key === "Backspace") {
-                event.preventDefault();
-                if (!event.target.value && index > 0) {
-                    all[index - 1].value = "";
-                    all[index - 1].focus();
-                } else event.target.value = "";
+            const action = pinKey(event, event.target, index, all.length);
+            if (action === "Backspace") {
+                const target = !event.target.value && index > 0 ? index - 1 : index;
+                all[target].value = "";
+                if (target !== index) all[target].focus();
                 publish();
-            } else if (key === "ArrowLeft" && index > 0) all[index - 1].focus();
-            else if (key === "ArrowRight" && index < all.length - 1) all[index + 1].focus();
+            } else if (action !== undefined) all[action].focus();
         }),
     ];
+    const first = inputs()[0];
+    if (first) stops.push(afterFieldReset(first, publish));
     return () => stops.forEach((stop) => stop());
 }
 

@@ -13,6 +13,7 @@
 
 import { searchValue } from "./search-action.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
+import { pinKey } from "./pin-keys.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
 import { slidePosition } from "./slide-keys.js";
@@ -2350,6 +2351,17 @@ export default function lily(Alpine) {
     // box moves back, arrows move, and a paste fills the boxes from the focused
     // one. Non-digits are dropped. `lily:complete` fires when every box is filled.
     Alpine.data("lilyPinInput", () => ({
+        init() {
+            const first = this.boxes()[0];
+            if (first)
+                this.stopReset = afterFieldReset(first, () => {
+                    // A native reset changes the digits without completing a new code.
+                    this.$root.dataset.value = this.value;
+                });
+        },
+        destroy() {
+            this.stopReset?.();
+        },
         boxes() {
             return Array.from(this.$root.querySelectorAll("input"));
         },
@@ -2377,6 +2389,7 @@ export default function lily(Alpine) {
                 maxlength: "1",
                 autocomplete: "off",
                 "@input"(event) {
+                    if (event.target.matches(":disabled") || event.target.readOnly) return;
                     const boxes = this.boxes();
                     const digits = event.target.value.replace(/\D/g, "");
                     event.target.value = "";
@@ -2384,6 +2397,12 @@ export default function lily(Alpine) {
                     else this.sync();
                 },
                 "@paste"(event) {
+                    if (
+                        event.defaultPrevented ||
+                        event.target.matches(":disabled") ||
+                        event.target.readOnly
+                    )
+                        return;
                     event.preventDefault();
                     this.fill(
                         this.boxes(),
@@ -2392,28 +2411,14 @@ export default function lily(Alpine) {
                     );
                 },
                 "@keydown"(event) {
-                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                    if (event.altKey || event.ctrlKey || event.metaKey) return;
                     const boxes = this.boxes();
-                    // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-                    let key = event.key;
-                    if (
-                        (key === "ArrowLeft" || key === "ArrowRight") &&
-                        getComputedStyle(event.target).direction === "rtl"
-                    )
-                        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-                    if (event.key === "Backspace" && !event.target.value && i > 0) {
-                        event.preventDefault();
-                        boxes[i - 1].value = "";
-                        boxes[i - 1].focus();
+                    const action = pinKey(event, event.target, i, boxes.length);
+                    if (action === "Backspace") {
+                        const target = !event.target.value && i > 0 ? i - 1 : i;
+                        boxes[target].value = "";
+                        if (target !== i) boxes[target].focus();
                         this.sync();
-                    } else if (key === "ArrowLeft" && i > 0) {
-                        event.preventDefault();
-                        boxes[i - 1].focus();
-                    } else if (key === "ArrowRight" && i < boxes.length - 1) {
-                        event.preventDefault();
-                        boxes[i + 1].focus();
-                    }
+                    } else if (action !== undefined) boxes[action].focus();
                 },
             };
         },

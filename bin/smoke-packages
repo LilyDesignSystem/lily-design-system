@@ -381,6 +381,10 @@ if (!nhs.textContent.includes("943 476 5919")) throw new Error("web-components i
 console.log("web-components headless OK");'
 
 echo "== nunjucks =="
+# Import the browser helpers from the tarball so a missing internal module fails here.
+node --input-type=module -e '
+import { attachPinInput } from "@lilydesignsystem/nunjucks-headless/components/macro-keys.js";
+if (typeof attachPinInput !== "function") throw new Error("nunjucks: missing attachPinInput");'
 node -e '
 const lily = require("@lilydesignsystem/nunjucks-headless");
 const nunjucks = require("nunjucks");

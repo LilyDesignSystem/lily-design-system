@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pin-keys-utils",
+  "type": "registry:lib",
+  "title": "pin-keys.ts",
+  "description": "Shared helper module pin-keys.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/pin-keys.ts",
+      "content": "/** Return a box to focus, or Backspace for the caller to apply to the current\n * digits. A reset may have completed before the framework has drawn them. */\nexport function pinKey(\n    event: KeyboardEvent,\n    field: HTMLInputElement,\n    index: number,\n    count: number,\n): number | \"Backspace\" | undefined {\n    if (\n        event.defaultPrevented ||\n        event.isComposing ||\n        event.keyCode === 229 ||\n        event.altKey ||\n        event.ctrlKey ||\n        event.metaKey ||\n        field.readOnly ||\n        field.matches(\":disabled\")\n    )\n        return;\n    if (event.key === \"Backspace\") {\n        event.preventDefault();\n        return \"Backspace\";\n    }\n    if (event.shiftKey || (event.key !== \"ArrowLeft\" && event.key !== \"ArrowRight\")) return;\n    const rtl = field.ownerDocument.defaultView?.getComputedStyle(field).direction === \"rtl\";\n    const next = index + ((event.key === \"ArrowLeft\") === rtl ? 1 : -1);\n    if (next < 0 || next >= count) return;\n    event.preventDefault();\n    return next;\n}\n\n/** Keep empty positions while resizing or restoring the original code. */\nexport function pinSlots(source: string | readonly string[], length: number): string[] {\n    return Array.from({ length }, (_, index) => {\n        const digit = source[index] ?? \"\";\n        return /^[0-9]$/.test(digit) ? digit : \"\";\n    });\n}\n\n/** A single digit, an autofilled run of digits or an empty box. Leave\n * untouched positions in place, including gaps before an out-of-order edit. */\nexport function pinEntry(digits: readonly string[], index: number, text: string): string[] {\n    const next = digits.slice();\n    const inserted = text.slice(0, digits.length - index);\n    for (let i = 0; i < Math.max(1, inserted.length); i++) next[index + i] = inserted[i] ?? \"\";\n    return next;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/pin-keys.ts"
+    }
+  ]
+}

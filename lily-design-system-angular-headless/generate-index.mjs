@@ -58,6 +58,7 @@ function isComponentSource(name) {
             "field-control.ts",
             "menu-keys.ts",
             "modal-stack.ts",
+            "pin-keys.ts",
             "print-open.ts",
             "record-list-entries.ts",
             "record-list-state.ts",

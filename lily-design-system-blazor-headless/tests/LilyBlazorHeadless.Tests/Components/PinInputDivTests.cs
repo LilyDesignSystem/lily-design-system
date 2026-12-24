@@ -194,4 +194,28 @@ public class PinInputDivTests : TestContext
         Inputs(cut)[1].KeyDown("ArrowRight");
         Assert.Equal(0, Focused());
     }
+
+    [Fact]
+    public void DisabledBoxesIgnoreLateDigitAndKeyboardEvents()
+    {
+        var cut = Make("123", disabled: true);
+        Inputs(cut)[0].Input("9");
+        Inputs(cut)[1].KeyDown("Backspace");
+        Inputs(cut)[2].KeyDown("ArrowRight");
+        Assert.Null(_value);
+        Assert.Empty(JSInterop.Invocations);
+        Assert.Equal(["1", "2", "3", ""], Inputs(cut).Select(i => i.GetAttribute("value") ?? ""));
+    }
+
+    [Theory]
+    [InlineData("Backspace", true, false)]
+    [InlineData("ArrowRight", true, false)]
+    [InlineData("ArrowLeft", false, true)]
+    public void CompositionAndTextSelectionLeaveTheBoxesAlone(string key, bool composing, bool shift)
+    {
+        var cut = Make("123");
+        Inputs(cut)[1].KeyDown(new KeyboardEventArgs { Key = key, IsComposing = composing, ShiftKey = shift });
+        Assert.Null(_value);
+        Assert.Empty(JSInterop.Invocations);
+    }
 }

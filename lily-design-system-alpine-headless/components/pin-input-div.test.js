@@ -78,6 +78,34 @@ describe("PinInputDiv", () => {
         await press(boxes()[1], "ArrowLeft");
         expect(document.activeElement).toBe(boxes()[0]);
     });
+    it("composition and text selection do not erase digits or move between boxes", async () => {
+        await mount("pin-input-div");
+        const [one, two] = boxes();
+        one.value = "5";
+        two.focus();
+        two.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Backspace", isComposing: true, bubbles: true }),
+        );
+        two.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowLeft", shiftKey: true, bubbles: true }),
+        );
+        expect(one.value).toBe("5");
+        expect(document.activeElement).toBe(two);
+    });
+    it("reset republishes the restored digits without a completion event", async () => {
+        await mount(
+            "pin-input-div",
+            '<form><div class="pin-input-div" x-data="lilyPinInput()"><input x-bind="digit(0)"><input x-bind="digit(1)"><input x-bind="digit(2)"><input x-bind="digit(3)"></div></form>',
+        );
+        const done = vi.fn();
+        el().addEventListener("lily:complete", done);
+        boxes()[0].defaultValue = "1";
+        paste(boxes()[0], "9876");
+        boxes()[0].form.reset();
+        await tick();
+        expect(el().dataset.value).toBe("1");
+        expect(done).toHaveBeenCalledTimes(1);
+    });
     it("a paste spreads digits across the boxes and announces completion", async () => {
         await mount("pin-input-div");
         const done = vi.fn();

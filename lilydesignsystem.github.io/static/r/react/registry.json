@@ -8921,7 +8921,8 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
-        "@lily/form-reset-utils"
+        "@lily/form-reset-utils",
+        "@lily/pin-keys-utils"
       ],
       "categories": [
         "content"
@@ -8931,6 +8932,20 @@
           "path": "lily-design-system-react-headless/components/PinInputDiv.tsx",
           "type": "registry:component",
           "target": "@components/lily/PinInputDiv.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pin-keys-utils",
+      "type": "registry:lib",
+      "title": "pin-keys.ts",
+      "description": "Shared helper module pin-keys.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/pin-keys.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/pin-keys.ts"
         }
       ]
     },

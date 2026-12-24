@@ -8,6 +8,37 @@ describe("PinInputDiv", function () {
         await browser.url("file://" + path.resolve(__dirname, "pin-input-div.html"));
     });
 
+    it("leaves digits and focus alone during composition and text selection", async function () {
+        const result = await browser.execute(() => {
+            const [one, two] = document.querySelectorAll(".pin-input-div input");
+            one.value = "5";
+            two.focus();
+            two.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    key: "Backspace",
+                    isComposing: true,
+                    bubbles: true,
+                }),
+            );
+            two.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "ArrowLeft", shiftKey: true, bubbles: true }),
+            );
+            return [one.value, document.activeElement === two];
+        });
+        expect(result).toEqual(["5", true]);
+    });
+
+    it("fills consecutive boxes when autofill writes multiple digits", async function () {
+        const result = await browser.execute(() => {
+            const root = document.querySelector(".pin-input-div");
+            const boxes = root.querySelectorAll("input");
+            boxes[1].value = "7890";
+            boxes[1].dispatchEvent(new Event("input", { bubbles: true }));
+            return [root.dataset.value, document.activeElement === boxes[3]];
+        });
+        expect(result).toEqual(["789", true]);
+    });
+
     it("should render the div element with correct class", async function () {
         const el = await $("div.pin-input-div");
         await expect(el).toExist();
