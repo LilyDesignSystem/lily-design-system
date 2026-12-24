@@ -5434,7 +5434,8 @@ impact on release integrity, form data safety, data correctness, keyboard access
       update the stale `Dialog` `showModal()` rationale comment; (e) `shared/critical-path.ts`: replace queue
       shifting and linear search with a queue cursor and indegree counts; (f) add collator-reuse sorting
       benchmarks to `shared/benchmarks.bench.ts`. Verify: targeted regression tests plus benchmark output.
-      Rechecked 2026-12-22: for (c), changing `storageKey` also writes the old view over the new key's saved one (read, not run).
+      (c) done 2026-12-24: a new `storageKey` loads the view saved under it, in every port that saves one (React and Solid already did;
+      Alpine saves none). Its saved fields were already checked one by one (P80-T5).
 - [x] **P98-T17 (hygiene) Exclude generated `coverage/` directories from Git, `bin/check-worldwide`, and `bin/check-crypto-inventory`.**
       (done 2026-12-20: added `coverage/` and `**/coverage/` to `.gitignore`, `"coverage"` to `SKIP_DIRS` in
       `bin/check-worldwide`, and `:!coverage` / `:!**/coverage` to `NOT_SCANNED` in `bin/check-crypto-inventory`;
@@ -5548,3 +5549,7 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 - [ ] **P99-T17 (P2) A renamed prop should fail loudly.** A Svelte helper given `labels` puts it in its rest props and renders
       `labels="[object Object]"` on the root, with no name on its controls. Advice: a development warning when `labels` is passed to
       a package that takes `messages`, for one minor release. Verify: a test per helper.
+- [x] **P99-T18 (P1) Every unit test file runs.** (done 2026-12-24)
+      Twenty test files in five Angular packages (`calendar`, `data-grid`, `gantt-chart`, `kanban-board`, `time-zone-picker`) and one in
+      Nunjucks headless were outside their vitest `include`, so they had never run there. All passed once included.
+      `bin/check-tests-run` (in `bin/test`) fails for a file no `include` matches.

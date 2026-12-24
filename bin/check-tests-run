@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// bin/check-tests-run — does every unit test file match its package's vitest `include`? (tasks.md P99-T18)
+//
+// A test file outside `include` is never run, and nothing says so: 20 files in five Angular packages and one in Nunjucks headless
+// had never run when this was written (2026-12-24). A package whose config has no `include` runs vitest's default, every
+// *.test.* and *.spec.* file. A Playwright spec (one that imports @playwright/test) and a file in a nested package are left out.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const tracked = execFileSync("git", ["ls-files"], { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 }).split("\n");
+const read = (file) => fs.readFileSync(path.join(top, file), "utf8");
+const configs = tracked.filter((file) => /^[^/]+\/(vitest|vite)\.config\.\w+$/.test(file));
+const packages = new Set(tracked.filter((file) => file.endsWith("/package.json")).map((file) => path.dirname(file)));
+const packageOf = (file) => {
+    let dir = path.dirname(file);
+    while (dir !== "." && !packages.has(dir)) dir = path.dirname(dir);
+    return dir;
+};
+
+const patterns = new Map();
+for (const config of configs) {
+    const dir = path.dirname(config);
+    const globs = [...read(config).matchAll(/^\s*include: \[([^\]]*)\]/gm)]
+        .flatMap(([, list]) => [...list.matchAll(/"([^"]+)"/g)].map(([, glob]) => glob))
+        .filter((glob) => /test|spec/.test(glob));
+    if (globs.length > 0) patterns.set(dir, [...(patterns.get(dir) ?? []), ...globs]);
+}
+
+let checked = 0;
+const missed = tracked.filter((file) => {
+    if (!/\.(test|spec)\.[cm]?[jt]sx?$/.test(file)) return false;
+    const dir = packageOf(file);
+    const globs = patterns.get(dir);
+    if (!globs || !fs.existsSync(path.join(top, file)) || read(file).includes("@playwright/test")) return false;
+    checked += 1;
+    return !globs.some((glob) => path.matchesGlob(path.relative(dir, file), glob));
+});
+if (missed.length > 0) {
+    console.error("check-tests-run: no vitest `include` matches these files, so they never run:");
+    for (const file of missed) console.error(`  ${file}`);
+    process.exit(1);
+}
+console.log(`check-tests-run: OK (${checked} test files in ${patterns.size} packages)`);

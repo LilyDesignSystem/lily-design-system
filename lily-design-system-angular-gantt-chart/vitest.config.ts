@@ -33,7 +33,7 @@ export default defineConfig({
         globals: true,
         environment: "jsdom",
         setupFiles: ["./vitest-setup.ts"],
-        include: ["**/*.spec.ts"],
+        include: ["**/*.spec.ts", "**/*.test.ts"],
         exclude: ["node_modules/**", "dist/**"],
     },
 });
