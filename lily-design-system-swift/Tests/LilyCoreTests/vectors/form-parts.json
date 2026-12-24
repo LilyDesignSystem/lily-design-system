@@ -273,6 +273,51 @@
     },
     {
       "fn": "quantityProblem",
+      "args": ["\ufeff +1.50\u00a0", 0, 2],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\ufeff", 0, 2],
+      "expected": "empty"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u202f-1.\u2028", 0, 2],
+      "expected": "below-minimum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u00852", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1\u001c", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u200b1", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1\ufeff2", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\uff11.\uff15", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1\u0301", 0, 2],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
       "args": ["70", 1, 400],
       "expected": null
     },

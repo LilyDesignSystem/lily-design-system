@@ -56,6 +56,10 @@ public static partial class FormParts
     [GeneratedRegex(@"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$")]
     private static partial Regex NumberPattern();
 
+    // ECMAScript whitespace and line terminators, as trimmed by shared/form-parts.ts.
+    private static readonly char[] QuantityWhitespace =
+        "\t\n\v\f\r \u00A0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF".ToCharArray();
+
     private static string[] ShownFor(string precision) =>
         Shown.TryGetValue(precision, out var shown)
             ? shown
@@ -118,7 +122,7 @@ public static partial class FormParts
         if (min is { } lo && !double.IsFinite(lo)) throw new FormPartsException("limit", $"min {lo} is not a finite number");
         if (max is { } hi && !double.IsFinite(hi)) throw new FormPartsException("limit", $"max {hi} is not a finite number");
         if (min > max) throw new FormPartsException("limit", $"min {min} is above max {max}");
-        var text = magnitude.Trim();
+        var text = magnitude.Trim(QuantityWhitespace);
         if (text.Length == 0) return "empty";
         if (!NumberPattern().IsMatch(text)) return "not-a-number";
         var n = double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);

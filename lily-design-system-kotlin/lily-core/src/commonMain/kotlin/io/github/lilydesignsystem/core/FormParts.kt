@@ -96,7 +96,8 @@ public fun quantityProblem(magnitude: String, min: Double?, max: Double?): Quant
     if (min != null && !min.isFinite()) throw FormPartsException("limit", "min $min is not a finite number")
     if (max != null && !max.isFinite()) throw FormPartsException("limit", "max $max is not a finite number")
     if (min != null && max != null && min > max) throw FormPartsException("limit", "min $min is above max $max")
-    val text = magnitude.trim()
+    // Match JavaScript trim on pasted input, including a byte order mark but excluding record separators.
+    val text = magnitude.trim { it == '\uFEFF' || (it.isWhitespace() && it !in '\u001C'..'\u001F') }
     if (text.isEmpty()) return QuantityProblem.Empty
     if (!NUMBER.matches(text)) return QuantityProblem.NotANumber
     val n = text.toDouble()

@@ -116,16 +116,21 @@ public enum QuantityProblem: String, Sendable {
     case aboveMaximum = "above-maximum"
 }
 
+// Match JavaScript trim on pasted input. Foundation includes next line and zero-width space but omits the byte order mark.
+private let quantityWhitespace = CharacterSet.whitespacesAndNewlines
+    .subtracting(CharacterSet(charactersIn: "\u{85}\u{200B}"))
+    .union(CharacterSet(charactersIn: "\u{FEFF}"))
+
 /// What is wrong with a magnitude as typed, against its unit's limits, or nil when nothing is. The decimal mark is a full stop.
 public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) throws(FormPartsError) -> QuantityProblem? {
     if let min, !min.isFinite { throw .limit }
     if let max, !max.isFinite { throw .limit }
     if let min, let max, min > max { throw .limit }
-    let text = magnitude.trimmingCharacters(in: .whitespacesAndNewlines)
+    let text = magnitude.trimmingCharacters(in: quantityWhitespace)
     if text.isEmpty { return .empty }
     let unsigned = text.first == "+" || text.first == "-" ? text.dropFirst() : Substring(text)
     let halves = unsigned.split(separator: ".", omittingEmptySubsequences: false)
-    let digits = { (s: Substring) in s.allSatisfy { ("0"..."9").contains($0) } }
+    let digits = { (s: Substring) in s.utf8.allSatisfy { (48...57).contains($0) } }
     guard (1...2).contains(halves.count), halves.allSatisfy(digits), !(halves.allSatisfy(\.isEmpty)),
         !halves[0].isEmpty || (halves.count == 2 && !halves[1].isEmpty),
         let n = Double(text.hasSuffix(".") ? text + "0" : text)
