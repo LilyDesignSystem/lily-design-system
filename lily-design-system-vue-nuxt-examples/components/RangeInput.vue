@@ -52,8 +52,9 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
-import { ref } from "vue";
-import { useFormReset } from "./form-reset";
+import { computed, ref, watch } from "vue";
+import { nativeRangeValue, rangeLimits, rangeValue } from "./range-value";
+import { useFormResetOf } from "./form-reset";
 import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
@@ -78,9 +79,28 @@ const props = withDefaults(
 );
 
 const modelValue = defineModel<number>({ default: 50 });
-const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+const field = ref<HTMLInputElement | null>(null);
+const limits = computed(() => rangeLimits(props.min, props.max));
+// Updating the value attribute on every edit also changes the reset default.
+const initial = rangeValue(modelValue.value, limits.value.min, limits.value.max);
+watch(
+    [modelValue, limits, () => props.step],
+    ([current, scale]) => {
+        // An input can queue this watcher just before form.reset() runs.
+        if (takeReset.flush()) return;
+        if (field.value) nativeRangeValue(field.value, current, scale.min, scale.max);
+    },
+    { flush: "post" },
+);
+function move() {
+    if (field.value && !field.value.matches(":disabled"))
+        modelValue.value = field.value.valueAsNumber;
+}
 useNameWarning("RangeInput", props, field);
-useFormReset(modelValue, field);
+const takeReset = useFormResetOf(field, () => {
+    // Reset may have rounded the initial position to a new step.
+    if (field.value) modelValue.value = field.value.valueAsNumber;
+});
 </script>
 
 <template>
@@ -90,10 +110,11 @@ useFormReset(modelValue, field);
         type="range"
         :aria-label="label || undefined"
         ref="field"
-        v-model="modelValue"
-        :min="min"
-        :max="max"
+        :min="limits.min"
+        :max="limits.max"
         :step="step"
+        :value.attr="initial"
+        @input="move"
         :disabled="disabled"
     />
 </template>

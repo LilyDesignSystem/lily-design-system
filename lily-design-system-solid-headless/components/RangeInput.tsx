@@ -51,7 +51,8 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
-import { omit } from "solid-js";
+import { rangeLimits, rangeValue } from "./range-value";
+import { omit, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
 
@@ -90,18 +91,24 @@ export default function RangeInput(props: RangeInputProps) {
         "disabled",
         "onChange",
     );
+    const limits = () => rangeLimits(p.min, p.max);
+    const position = () => rangeValue(p.value, limits().min, limits().max);
+    const initial = untrack(position);
     return (
         <input
             ref={nameWarning("RangeInput", p)}
             class={`range-input ${p.class}`}
             type="range"
             aria-label={p.label || undefined}
-            value={p.value}
-            defaultValue={p.value}
-            onInput={(e) => p.onChange?.(Number(e.currentTarget.value))}
-            min={p.min}
-            max={p.max}
+            min={limits().min}
+            max={limits().max}
             step={p.step}
+            defaultValue={initial}
+            value={position()}
+            onInput={(e) => {
+                if (!e.currentTarget.matches(":disabled"))
+                    p.onChange?.(e.currentTarget.valueAsNumber);
+            }}
             disabled={p.disabled}
             {...restProps}
         />

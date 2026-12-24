@@ -1,6 +1,7 @@
 import { createRawSnippet } from "svelte";
 import { render } from "svelte/server";
 import { expect, test } from "vitest";
+import RangeInput from "../components/RangeInput/RangeInput.svelte";
 import HiddenInput from "../components/HiddenInput/HiddenInput.svelte";
 import PasswordInput from "../components/PasswordInput/PasswordInput.svelte";
 import MultiSelect from "../components/MultiSelect/MultiSelect.svelte";
@@ -38,4 +39,16 @@ test("a blank group name leaves the server-rendered legend in charge of naming",
     });
     expect(body).toContain("<legend>Size</legend>");
     expect(body).not.toContain("aria-label=");
+});
+
+test.each([
+    [100, 200, 150, 150],
+    [120, 50, 135, 120],
+    [NaN, Infinity, NaN, 50],
+])("the initial HTML has one bounded range value for %s to %s", (min, max, value, expected) => {
+    const props = { label: "Speed", name: "speed", form: "settings", min, max, value };
+    const html = render(RangeInput, { props }).body;
+    expect(html).toContain('type="range"');
+    expect(html).toContain('form="settings"');
+    expect(html.match(/\svalue="[^"]*"/g)).toEqual([` value="${expected}"`]);
 });

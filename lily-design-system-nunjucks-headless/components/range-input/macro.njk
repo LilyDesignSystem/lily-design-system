@@ -31,14 +31,22 @@
     {{ rangeInput({ id: "volume", min: 0, max: 100, value: 50 }) }}
 #}
 {%- macro rangeInput(params) -%}
+{%- set min = params.min | default(0) -%}
+{%- set max = params.max | default(100) -%}
+{%- if max | float < min | float %}{% set max = min %}{% endif -%}
+{%- set value = params.value -%}
+{%- if params.value is defined -%}
+  {%- if value | float < min | float %}{% set value = min %}{% endif -%}
+  {%- if value | float > max | float %}{% set value = max %}{% endif -%}
+{%- endif -%}
 <input
   class="range-input{% if params.classes %} {{ params.classes }}{% endif %}"
   type="range"
   id="{{ params.id }}"
   name="{{ params.name | default(params.id) }}"
-  {%- if params.value is defined %} value="{{ params.value }}"{% endif %}
+  {%- if params.value is defined %} value="{{ value }}"{% endif %}
   {%- if params.min is defined %} min="{{ params.min }}"{% endif %}
-  {%- if params.max is defined %} max="{{ params.max }}"{% endif %}
+  {%- if params.max is defined or min | float > 100 %} max="{{ max }}"{% endif %}
   {%- if params.step is defined %} step="{{ params.step }}"{% endif %}
   {%- if params.list %} list="{{ params.list }}"{% endif %}
   {%- if params.orient %} orient="{{ params.orient }}"{% endif %}

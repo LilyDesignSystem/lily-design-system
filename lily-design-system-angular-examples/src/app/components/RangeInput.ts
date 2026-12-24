@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    computed,
     input,
     model,
     ElementRef,
@@ -9,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { rangeLimits, rangeValue } from "./range-value";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -29,11 +31,14 @@ import { provideFormValue } from "./form-value";
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"
       autocomplete="off"
-      [min]="min()"
-      [max]="max()"
+      [attr.name]="name() ?? null"
+      [attr.form]="form() ?? null"
+      [min]="limits().min"
+      [max]="limits().max"
       [step]="step()"
-      [value]="value()"
-      (input)="value.set($any($event.target).value)"
+      [attr.value]="initial"
+      [value]="position()"
+      (input)="move($event)"
       [disabled]="disabled()"
       [required]="required()"
     />`,
@@ -65,6 +70,10 @@ export class RangeInput implements AfterViewInit {
     readonly id = input<string | undefined>(undefined);
     /** Extra CSS classes appended to the base class. */
     readonly className = input<string>("");
+    /** Field name submitted by the native input. */
+    readonly name = input<string>();
+    /** Id of an external form that owns the input. */
+    readonly form = input<string>();
     /** Smallest value. */
     readonly min = input<number>(0);
     /** Largest value. */
@@ -78,8 +87,29 @@ export class RangeInput implements AfterViewInit {
     /** Whether the input is disabled. */
     readonly disabled = input<boolean>(false);
 
+    protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
+    protected readonly position = computed(() => {
+        const raw = String(this.value() ?? "").trim();
+        const { min, max } = this.limits();
+        return rangeValue(raw ? Number(raw) : NaN, min, max);
+    });
+    protected initial!: number;
+
+    ngOnInit(): void {
+        this.initial = this.position();
+    }
+
     constructor() {
-        restoreOnFormReset(this.value);
+        // Read the browser's clamped, step-rounded position after a reset.
+        // An empty model still represents an unanswered field.
+        restoreOnFormReset(this.value, 0, this.form, undefined, (initial) =>
+            initial ? this.lilyHost.nativeElement.querySelector("input").value : initial,
+        );
+    }
+
+    protected move(event: Event): void {
+        const field = event.currentTarget as HTMLInputElement;
+        if (!field.matches(":disabled")) this.value.set(field.value);
     }
 
     // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).

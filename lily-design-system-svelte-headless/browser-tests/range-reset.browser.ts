@@ -1,5 +1,6 @@
 import { flushSync, mount, unmount } from "svelte";
 import { expect, test } from "vitest";
+import RangeInput from "../components/RangeInput/RangeInput.svelte";
 import RangeFieldset from "../components/RangeFieldset/RangeFieldset.svelte";
 
 test("two thumbs in a shadow tree use the external form's restored pair for an immediate move", async () => {
@@ -53,6 +54,66 @@ test("two thumbs in a shadow tree use the external form's restored pair for an i
             [80, 80],
             [20, 20],
         ]);
+    } finally {
+        await unmount(app);
+        host.remove();
+    }
+});
+
+test("a single range follows native steps, disabled fieldsets and resets in a shadow tree", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const form = root.appendChild(document.createElement("form"));
+    const group = root.appendChild(document.createElement("fieldset"));
+    form.id = "settings";
+    let position = 150;
+    const app = mount(RangeInput, {
+        target: group,
+        props: {
+            label: "Speed",
+            name: "speed",
+            form: form.id,
+            min: 100,
+            max: 200,
+            step: 5,
+            get value() {
+                return position;
+            },
+            set value(next: number) {
+                position = next;
+            },
+        },
+    });
+    try {
+        flushSync();
+        const field = group.querySelector("input")!;
+        const move = (value: string) => {
+            field.value = value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            flushSync();
+        };
+        const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
+        const read = () => new FormData(form).get("speed");
+        expect(read()).toBe("150");
+        move("176");
+        expect(position).toBe(175);
+        form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        form.reset();
+        await settled();
+        expect(read()).toBe("175");
+        form.reset();
+        move("189");
+        await settled();
+        expect(position).toBe(190);
+        group.disabled = true;
+        move("165");
+        expect(read()).toBeNull();
+        expect(position).toBe(190);
+        form.reset();
+        await settled();
+        group.disabled = false;
+        expect(position).toBe(150);
+        expect(read()).toBe("150");
     } finally {
         await unmount(app);
         host.remove();

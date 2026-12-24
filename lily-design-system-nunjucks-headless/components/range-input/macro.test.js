@@ -74,3 +74,19 @@ describe("range-input", () => {
         expect(html).not.toContain("style=");
     });
 });
+
+it("collapses inverted limits and submits the bounded default after reset", () => {
+    const { document } = render("range-input", {
+        id: "r",
+        min: 120,
+        max: 50,
+        value: 135,
+        attributes: { form: "owner" },
+    });
+    const field = document.querySelector("input");
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "owner";
+    expect([field.min, field.max, field.defaultValue]).toEqual(["120", "120", "120"]);
+    form.reset();
+    expect(new document.defaultView.FormData(form).get("r")).toBe("120");
+});

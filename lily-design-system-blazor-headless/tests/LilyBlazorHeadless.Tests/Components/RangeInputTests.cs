@@ -6,6 +6,36 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class RangeInputTests : TestContext
 {
+    [Theory]
+    [InlineData(120, 50, 135, "120", "120", "120")]
+    [InlineData(double.NaN, double.PositiveInfinity, double.NaN, "0", "100", "50")]
+    [InlineData(-5, 0, 30, "-5", "0", "0")]
+    public void Renders_a_bounded_position(double min, double max, double value, string lower, string upper, string position)
+    {
+        var input = RenderComponent<RangeInput>(p => p
+            .Add(x => x.Min, min).Add(x => x.Max, max).Add(x => x.Value, value)).Find("input");
+        Assert.Equal(lower, input.GetAttribute("min"));
+        Assert.Equal(upper, input.GetAttribute("max"));
+        Assert.Equal(position, input.GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Clamps_edits_and_ignores_a_pending_input_after_disabling()
+    {
+        var edits = new List<double>();
+        var cut = RenderComponent<RangeInput>(p => p
+            .Add(x => x.Min, 100).Add(x => x.Max, 200).Add(x => x.Value, 150)
+            .Add(x => x.ValueChanged, (double value) => edits.Add(value))
+            .AddUnmatched("form", "settings").AddUnmatched("name", "speed"));
+        var input = cut.Find("input");
+        Assert.Equal("settings", input.GetAttribute("form"));
+        Assert.Equal("speed", input.GetAttribute("name"));
+        input.Input("215");
+        cut.SetParametersAndRender(p => p.AddUnmatched("disabled", true));
+        cut.Find("input").Input("125");
+        Assert.Equal(new double[] { 200 }, edits);
+    }
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {

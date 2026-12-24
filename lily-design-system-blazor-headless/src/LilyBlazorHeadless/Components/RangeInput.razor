@@ -5,7 +5,7 @@
     a slider input for selecting a value within a range <input type="range">
 *@
 
-<input class="@($"range-input {CssClass}".Trim())" type="range" min="@Min.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input class="@($"range-input {CssClass}".Trim())" type="range" min="@Lower.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Upper.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Bounded(Value)" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
@@ -21,9 +21,15 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    private double Lower => double.IsFinite(Min) ? Min : 0;
+    private double Upper => Math.Max(Lower, double.IsFinite(Max) ? Max : 100);
+    private double Bounded(double value) =>
+        double.IsFinite(value) ? Math.Clamp(value, Lower, Upper) : Lower / 2 + Upper / 2;
+
     private async Task SetValueAsync(double value)
     {
-        Value = value;
-        await ValueChanged.InvokeAsync(value);
+        if (AdditionalAttributes?.TryGetValue("disabled", out var disabled) == true && disabled is not (null or false)) return;
+        Value = Bounded(value);
+        await ValueChanged.InvokeAsync(Value);
     }
 }

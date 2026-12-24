@@ -95,3 +95,39 @@ describe("RangeInput follows its attributes (P50-T28)", () => {
         expect(input.className).toBe("range-input wide");
     });
 });
+
+test("moves an edited range to the new form and name without losing its reset value", () => {
+    const host = render(
+        '<lily-range-input aria-label="Speed" min="100" max="200" value="150" name="speed" form="one"></lily-range-input><form id="one"></form><form id="two"></form>',
+    ) as RangeInput;
+    const [first, second] = document.forms;
+    expect(new FormData(first).get("speed")).toBe("150");
+    host.value = "175";
+    host.setAttribute("form", "two");
+    host.setAttribute("name", "rate");
+    first.reset();
+    expect(new FormData(first).has("speed")).toBe(false);
+    expect(new FormData(second).get("rate")).toBe("175");
+    expect(host.querySelector("input")!.getAttribute("aria-label")).toBe("Speed");
+    host.setAttribute("min", "160");
+    second.reset();
+    expect(host.value).toBe("160");
+    host.removeAttribute("form");
+    host.removeAttribute("name");
+    expect(host.querySelector("input")!.form).toBeNull();
+    expect(host.querySelector("input")!.name).toBe("");
+});
+
+test("normalizes reversed limits and recovers the original default when the scale expands", () => {
+    const host = render(
+        '<lily-range-input label="Speed" min="120" max="50" value="135"></lily-range-input>',
+    );
+    const field = host.querySelector("input")!;
+    expect([field.min, field.max, field.value]).toEqual(["120", "120", "120"]);
+    host.setAttribute("max", "200");
+    expect(field.value).toBe("135");
+    host.setAttribute("min", "bad");
+    host.setAttribute("max", "Infinity");
+    host.setAttribute("value", "");
+    expect([field.min, field.max, field.value]).toEqual(["0", "100", "50"]);
+});

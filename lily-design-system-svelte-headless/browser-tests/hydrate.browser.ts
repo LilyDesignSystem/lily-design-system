@@ -70,3 +70,30 @@ describe("hydration", () => {
         });
     }
 });
+
+test("a range moved before hydration keeps the edit and its original reset default", async () => {
+    const { default: RangeInput } = await import("../components/RangeInput/RangeInput.svelte");
+    const form = document.body.appendChild(document.createElement("form"));
+    container = form;
+    form.innerHTML = serverHtml.RangeInput;
+    const field = form.querySelector("input")!;
+    field.value = "75";
+    let level = 50;
+    hydrated = hydrate(RangeInput, {
+        target: form,
+        props: {
+            get value() {
+                return level;
+            },
+            set value(next: number) {
+                level = next;
+            },
+        },
+    });
+    flushSync();
+    expect(form.querySelector("input")).toBe(field);
+    expect([level, field.valueAsNumber]).toEqual([75, 75]);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect([level, field.valueAsNumber]).toEqual([50, 50]);
+});

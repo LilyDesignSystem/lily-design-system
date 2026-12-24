@@ -70,3 +70,23 @@ describe("hydration", () => {
         });
     }
 });
+
+test("a range moved before hydration preserves the edit and its original reset default", async () => {
+    const { default: RangeInput } = await import("../components/RangeInput.vue");
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML = serverHtml.RangeInput;
+    const field = form.querySelector("input")!;
+    field.value = "75";
+    const update = vi.fn();
+    app = createSSRApp({ render: () => h(RangeInput, { "onUpdate:modelValue": update }) });
+    app.mount(form);
+    expect(form.querySelector("input")).toBe(field);
+    expect(field.value).toBe("75");
+    field.value = "85";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(update).toHaveBeenLastCalledWith(85);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(field.value).toBe("50");
+    expect(update).toHaveBeenLastCalledWith(50);
+});

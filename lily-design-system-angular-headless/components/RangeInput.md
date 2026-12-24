@@ -11,6 +11,11 @@ in the canonical repo root for the cross-framework documentation.
 <lily-range-input></lily-range-input>
 ```
 
+## Native forms
+
+Use `name` to include the slider in submitted form data. Set `form` to a form id when the slider sits outside that form.
+A native reset restores the starting position within the current limits.
+
 ## Angular forms
 
 Works with `formControlName`, `[formControl]` and `ngModel` through `LilyFormControl`, the forms adapter
