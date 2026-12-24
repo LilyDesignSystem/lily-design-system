@@ -113,7 +113,7 @@ ConvertIntoDiv	642	409
 ConvertIntoUnitDiv	655	415
 ConvertIntoValueDiv	658	416
 CookieBanner	3892	1538
-CurrencyInput	6519	2554
+CurrencyInput	6714	2640
 DataFilterForm	968	551
 DataTable	5598	2325
 DataTableBody	643	409
@@ -122,7 +122,7 @@ DataTableHead	643	407
 DataTableRow	634	406
 DataTableTD	720	450
 DataTableTH	891	520
-DateField	7812	2936
+DateField	7246	2774
 DateInput	3223	1420
 DateRange	3439	1455
 DateTimeLocalInput	3271	1436

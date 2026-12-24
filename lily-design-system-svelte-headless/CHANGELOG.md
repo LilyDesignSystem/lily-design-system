@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** importing `CurrencyInput` alone costs 86 bytes more gzipped (2,554 to 2,640), and `DateField` 162 bytes less (2,936 to 2,774). `CurrencyInput` hands its field to the shared form reset code, so an edit made straight after a reset is kept; `DateField` uses that code too, in place of its own record of edits.
+
 ## 0.24.0 — 2026-12-24
 
 - **Changed:** importing `WheelPicker` alone costs 91 bytes more gzipped (3896 to 3987). The code added guards a cancelled gesture and a page step larger than the list.

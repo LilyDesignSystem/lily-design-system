@@ -37,6 +37,7 @@ test-results
 shared/zone-names
 **/zone-names/*.json
 # Written by bin/sync-shared-modules (TypeScript stripped to JavaScript)
+lily-design-system-alpine-headless/autosuggest-keys.js
 lily-design-system-alpine-headless/middle-truncation.js
 lily-design-system-alpine-headless/clinical-format.js
 lily-design-system-alpine-headless/wheel-picker.js

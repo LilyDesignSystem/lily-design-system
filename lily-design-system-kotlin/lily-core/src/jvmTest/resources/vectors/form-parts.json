@@ -113,43 +113,43 @@
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "12345", "month": "1", "day": "2"}, "day"],
+      "args": [{ "year": "12345", "month": "1", "day": "2" }, "day"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "2024", "month": "012", "day": ""}, "month"],
+      "args": [{ "year": "2024", "month": "012", "day": "" }, "month"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "2024", "month": "12", "day": "007"}, "day"],
+      "args": [{ "year": "2024", "month": "12", "day": "007" }, "day"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "2\u0301", "month": "2", "day": "3"}, "day"],
+      "args": [{ "year": "2\u0301", "month": "2", "day": "3" }, "day"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "9", "month": "2", "day": "999"}, "month"],
+      "args": [{ "year": "9", "month": "2", "day": "999" }, "month"],
       "expected": "0009-02"
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "2024", "month": "2", "day": "31"}, "day"],
+      "args": [{ "year": "2024", "month": "2", "day": "31" }, "day"],
       "expected": "2024-02-31"
     },
     {
       "fn": "splitDateValue",
       "args": ["2024-02-29\n", "day"],
-      "expected": {"year": "", "month": "", "day": ""}
+      "expected": { "year": "", "month": "", "day": "" }
     },
     {
       "fn": "splitDateValue",
       "args": ["2024-02-2\u0301", "day"],
-      "expected": {"year": "", "month": "", "day": ""}
+      "expected": { "year": "", "month": "", "day": "" }
     },
     {
       "fn": "isCalendarDate",

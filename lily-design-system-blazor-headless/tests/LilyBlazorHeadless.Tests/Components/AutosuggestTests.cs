@@ -96,6 +96,18 @@ public class AutosuggestTests : TestContext
     }
 
     [Fact]
+    public void A_press_on_a_suggestion_the_page_has_already_removed_chooses_nothing()
+    {
+        var fruit = new List<AutosuggestSuggestion>(Fruit);
+        var cut = Render(fruit);
+        Press(cut, "ArrowDown");
+        var last = cut.FindAll("[role=option]")[2];
+        fruit.RemoveAt(2);
+        last.Click();
+        Assert.Empty(_selected);
+    }
+
+    [Fact]
     public void Reordered_results_keep_the_value_and_removed_results_cannot_be_chosen()
     {
         var cut = Render();
