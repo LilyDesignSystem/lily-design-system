@@ -3,6 +3,213 @@
   "description": "wheelMoveKey, wheelIndexNearest, nextWheelIndex, nextWheelPrefix and wheelTypeaheadIndex from shared/wheel-picker.ts. Labels avoid characters whose lower case depends on the locale (the module uses toLocaleLowerCase).",
   "cases": [
     {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        2,
+        "PageUp",
+        {
+          "loop": true,
+          "pageSize": 2147483647
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        2,
+        "PageDown",
+        {
+          "loop": true,
+          "pageSize": 2147483647
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        3,
+        "PageUp",
+        {
+          "loop": true,
+          "pageSize": 2147483647
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        4,
+        "ArrowDown",
+        {
+          "loop": true
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        1,
+        "éé"
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          {
+            "value": "0",
+            "label": "A",
+            "disabled": true
+          },
+          {
+            "value": "1",
+            "label": "Éast"
+          },
+          {
+            "value": "2",
+            "label": "Eden",
+            "disabled": true
+          },
+          {
+            "value": "3",
+            "label": "Earth"
+          },
+          {
+            "value": "4",
+            "label": "Elm"
+          }
+        ],
+        2,
+        "ea"
+      ],
+      "expected": 3
+    },
+    {
       "fn": "nextWheelPrefix",
       "args": [{ "prefix": "m", "at": 500 }, "j", 499],
       "expected": { "prefix": "j", "at": 499 }

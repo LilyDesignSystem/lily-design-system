@@ -43,4 +43,18 @@ public class WheelPickerKeysTests
         Assert.Equal(2, WheelPickerKeys.TypeaheadIndex(options, 2, "ea"));
         Assert.Equal(1, WheelPickerKeys.TypeaheadIndex(options, 2, "ee"));
     }
+
+    [Fact]
+    public void PageAndTypeaheadMovesSkipDisabledRowsAfterTheSelectionIsDisabled()
+    {
+        WheelPickerOption[] options = [
+            new("0", "A", true), new("1", "Éast"), new("2", "Eden", true), new("3", "Earth"), new("4", "Elm")
+        ];
+        Assert.Equal(4, WheelPickerKeys.NextIndex(options, 2, "PageUp", true, int.MaxValue));
+        Assert.Equal(1, WheelPickerKeys.NextIndex(options, 2, "PageDown", true, int.MaxValue));
+        Assert.Equal(1, WheelPickerKeys.NextIndex(options, 3, "PageUp", true, int.MaxValue));
+        Assert.Equal(1, WheelPickerKeys.NextIndex(options, 4, "ArrowDown", true));
+        Assert.Equal(3, WheelPickerKeys.TypeaheadIndex(options, 1, "e\u0301é"));
+        Assert.Equal(3, WheelPickerKeys.TypeaheadIndex(options, 2, "ea"));
+    }
 }
