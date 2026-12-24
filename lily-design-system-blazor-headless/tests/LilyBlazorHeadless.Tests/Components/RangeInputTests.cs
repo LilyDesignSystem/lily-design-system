@@ -36,6 +36,17 @@ public class RangeInputTests : TestContext
         Assert.Equal(new double[] { 200 }, edits);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(null)]
+    public void A_disabled_attribute_that_is_off_leaves_it_enabled(bool? disabled)
+    {
+        var cut = RenderComponent<RangeInput>(p => p
+            .Add(x => x.AdditionalAttributes, new Dictionary<string, object> { ["disabled"] = disabled! }));
+        cut.Find("input").Input("60");
+        Assert.Equal("60", cut.Find("input").GetAttribute("value"));
+    }
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {

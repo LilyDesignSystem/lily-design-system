@@ -38,6 +38,8 @@ public class AngleSliderRangeInputTests : TestContext
     [InlineData(120, 30, 90, 15, "120")]
     [InlineData(0, 1, 0.15, 0.1, "0.2")]
     [InlineData(double.NaN, double.PositiveInfinity, double.NaN, 1, "180")]
+    [InlineData(0, 360, 10.4, 0, "10")]
+    [InlineData(0, 360, 10.4, double.NaN, "10")]
     public void Announces_the_submitted_step(double min, double max, double value, double step, string expected)
     {
         var field = RenderComponent<AngleSliderRangeInput>(p => p
@@ -59,6 +61,36 @@ public class AngleSliderRangeInputTests : TestContext
         cut.SetParametersAndRender(p => p.AddUnmatched("disabled", true));
         cut.Find("input").Input("60");
         Assert.Equal(new double[] { 195 }, edits);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(null)]
+    public void A_disabled_attribute_that_is_off_leaves_it_enabled(bool? disabled)
+    {
+        var cut = RenderComponent<AngleSliderRangeInput>(p => p
+            .Add(x => x.AdditionalAttributes, new Dictionary<string, object> { ["disabled"] = disabled! }));
+        cut.Find("input").Input("60");
+        Assert.Equal("60°", cut.Find("input").GetAttribute("aria-valuetext"));
+    }
+
+    [Theory]
+    [InlineData(360, 1e-300)]
+    [InlineData(1e30, 1)]
+    public void A_scale_too_fine_or_too_large_for_decimal_steps_keeps_the_position(double max, double step)
+    {
+        var field = RenderComponent<AngleSliderRangeInput>(p => p
+            .Add(x => x.Max, max).Add(x => x.Step, step).Add(x => x.Value, 0.15)).Find("input");
+        Assert.Equal("0.15", field.GetAttribute("aria-valuenow"));
+    }
+
+    [Fact]
+    public async Task Disposing_twice_is_safe()
+    {
+        var cut = RenderComponent<AngleSliderRangeInput>();
+        await cut.Instance.DisposeAsync();
+        await cut.Instance.DisposeAsync();
+        Assert.Single(JSInterop.Invocations["dispose"]);
     }
 
     [Fact]

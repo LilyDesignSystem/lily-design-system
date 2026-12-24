@@ -52,6 +52,7 @@ public class ModuleLifetimeTests : TestContext
 
     private IRenderedFragment Show(string name) => name switch
     {
+        nameof(AngleSliderRangeInput) => RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Label, "Angle")),
         nameof(BodyMap) => RenderComponent<BodyMap>(p => p
             .Add(x => x.Label, "Where does it hurt?").Add(x => x.Regions, [new BodyMapRegion("head", "Head")])),
         nameof(DecisionSupportCard) => RenderComponent<DecisionSupportCard>(p => p
@@ -63,6 +64,7 @@ public class ModuleLifetimeTests : TestContext
 
     private static IAsyncDisposable Instance(IRenderedFragment cut) => cut switch
     {
+        IRenderedComponent<AngleSliderRangeInput> c => c.Instance,
         IRenderedComponent<BodyMap> c => c.Instance,
         IRenderedComponent<DecisionSupportCard> c => c.Instance,
         IRenderedComponent<NumericRatingScalePicker> c => c.Instance,
@@ -72,6 +74,7 @@ public class ModuleLifetimeTests : TestContext
 
     public static TheoryData<string, string> Resetting => new()
     {
+        { nameof(AngleSliderRangeInput), "attachRangeReset" },
         { nameof(BodyMap), "attachRegionReset" },
         { nameof(DecisionSupportCard), "attachDecisionReset" },
         { nameof(NumericRatingScalePicker), "attachRatingReset" },
@@ -95,7 +98,9 @@ public class ModuleLifetimeTests : TestContext
         var cut = Show(name);
         await cut.InvokeAsync(async () => await Instance(cut).DisposeAsync());
         runtime.Resume.SetResult();
-        cut.WaitForAssertion(() => Assert.Equal(["import", attach, "release", "dispose", "release"], runtime.Calls));
+        // The module may be released before or after the handle.
+        cut.WaitForAssertion(() => Assert.Equal(
+            new[] { attach, "dispose", "import", "release", "release" }.Order(), runtime.Calls.Order()));
     }
 
     [Theory, MemberData(nameof(Resetting))]

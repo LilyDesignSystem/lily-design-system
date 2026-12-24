@@ -92,7 +92,9 @@ describe("every component with a modelValue text-like control", () => {
             probe.view.unmount();
             if (!control || !type || INITIAL[type] === undefined) return;
 
-            const { model, view, form } = harness(module.default, INITIAL[type]);
+            // A range declares a number, and treats anything else as no value.
+            const initial = type === "range" ? Number(INITIAL[type]) : INITIAL[type];
+            const { model, view, form } = harness(module.default, initial);
             const field = form.querySelector(FIELD) as HTMLInputElement;
             // Untouched, a reset must still leave the initial value showing: the
             // browser alone would blank it, and the model has nothing to change.

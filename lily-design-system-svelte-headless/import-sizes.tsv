@@ -17,7 +17,7 @@ Alert	2009	882
 AlertDialog	8962	3189
 AllergyRecordList	3913	1694
 AllergyRecordListItem	5818	1475
-AngleSliderRangeInput	4373	1789
+AngleSliderRangeInput	5096	2091
 AnnouncementBanner	737	447
 Answer	714	440
 AreaChart	1090	579
@@ -134,7 +134,7 @@ DescriptionListItem	657	411
 Details	2370	1082
 DeviceRecordList	3902	1691
 DeviceRecordListItem	2762	1102
-Dial	3246	1458
+Dial	3419	1550
 DialGroup	932	530
 Dialog	9005	3222
 Diff	693	434
@@ -349,7 +349,7 @@ RadioInput	1127	591
 RailLink	5210	2046
 RailNav	6414	2427
 RangeFieldset	6441	2353
-RangeInput	3930	1637
+RangeInput	4130	1721
 RecordList	4155	1736
 RecordListItem	3593	1277
 RecordProvenanceView	4654	1320
@@ -392,7 +392,7 @@ SignaturePad	4648	1863
 Skeleton	794	476
 SkipLink	1319	741
 SlideOutDrawer	7856	2910
-Slider	3913	1641
+Slider	4113	1721
 SliderButton	5382	2146
 Sonner	848	491
 SortableList	1330	734
