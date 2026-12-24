@@ -111,6 +111,41 @@ public class ExportDataTests
         Assert.Contains(">xy<", sheet);
     }
 
+    // tasks.md P99-T11: the edge cases of the formats.
+    [Fact]
+    public void P99_T11_A_Line_Feed_Or_A_Full_Width_Sign_At_The_Start_Is_Defused()
+    {
+        foreach (var text in new[] { "\n=1", "＝1", "＋1", "－1", "＠A1" }) Assert.Equal("'" + text, ExportData.CellText(text));
+    }
+
+    [Theory]
+    [InlineData("'Ward 7'", "Ward 7")]
+    [InlineData("Mothers' notes", "Mothers' notes")]
+    [InlineData("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx's notes", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")]
+    [InlineData("''", "Sheet1")]
+    public void P99_T11_An_Apostrophe_At_Either_End_Of_A_Sheet_Name_Is_Dropped(string name, string expected)
+    {
+        var workbook = Unzip(ExportData.ToXlsx(Table(new[] { "a" }, new object?[] { 1 }), name))["xl/workbook.xml"];
+        Assert.Contains($"<sheet name=\"{expected}\"", workbook);
+    }
+
+    [Fact]
+    public void P99_T11_Text_Like_A_Character_Code_And_A_Carriage_Return_Are_Written_As_Codes()
+    {
+        var sheet = Unzip(ExportData.ToXlsx(Table(new[] { "a", "b", "c" }, new object?[] { "_x0041_x0042_ a_xyz_", "a\r\nb", new ExportFormula("=A1", "_x000D_") })))["xl/worksheets/sheet1.xml"];
+        Assert.Contains(">_x005F_x0041_x005F_x0042_ a_xyz_</t>", sheet);
+        Assert.Contains(">a_x000D_\nb</t>", sheet);
+        Assert.Contains("<v>_x005F_x000D_</v>", sheet);
+    }
+
+    [Fact]
+    public void P99_T11_A_Cell_Holds_32767_Characters_And_One_More_Is_Refused_By_Name()
+    {
+        ExportData.ToXlsx(Table(new[] { "a" }, new object?[] { new string('x', 32_767) }));
+        var error = Assert.Throws<System.ArgumentException>(() => ExportData.ToXlsx(Table(new[] { "a" }, new object?[] { new string('x', 32_768) })));
+        Assert.Contains("cell A2 holds 32768 characters", error.Message);
+    }
+
     [Fact]
     public void Section_8_65_The_Sheet_Name_Is_Cleaned_And_Cut_To_31_Characters_The_Output_Is_Reproducible()
     {

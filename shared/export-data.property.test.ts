@@ -40,7 +40,23 @@ function parseDelimited(text: string, delimiter: string): string[][] {
 // Any text, including quotes, delimiters, line breaks and characters outside the BMP.
 const cell = fc.oneof(
     fc.string(),
-    fc.constantFrom('"', ",", "\t", "\n", "\r", "a\rb", "\r\n", '""', "a,b", "=1+1", "+", "-", "@"),
+    fc.constantFrom(
+        '"',
+        ",",
+        "\t",
+        "\n",
+        "\r",
+        "a\rb",
+        "\r\n",
+        '""',
+        "a,b",
+        "=1+1",
+        "+",
+        "-",
+        "@",
+        "＝1",
+        "\n=1",
+    ),
 );
 const table = fc.integer({ min: 1, max: 5 }).chain((cols) =>
     fc.record({
@@ -68,7 +84,8 @@ describe("export-data (properties)", () => {
                 expect(back).toEqual(
                     [t.headers, ...t.rows].map((r) => r.map((v) => cellText(v, true))),
                 );
-                for (const r of back) for (const v of r) expect(v).not.toMatch(/^[=+\-@\t\r]/);
+                for (const r of back)
+                    for (const v of r) expect(v).not.toMatch(/^[=+\-@\t\r\n＝＋－＠]/);
             }),
         );
     });
