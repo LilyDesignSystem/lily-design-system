@@ -218,3 +218,37 @@ test("the caller can cancel both Send and Enter before the draft is delivered", 
     expect(submitters).toEqual([button, button]);
     expect(emitted().send).toBeUndefined();
 });
+
+test.each(["Original", ""])(
+    "reset then immediate submit uses the original draft %j",
+    async (initial) => {
+        const { ta: field, emitted } = setup({ modelValue: initial });
+        const sent = () => emitted().send ?? [];
+        const edit = (text: string) => type(field, text);
+        await edit("Discarded\nsecond line");
+        field.form!.reset();
+        field.form!.requestSubmit();
+        expect(sent()).toEqual(initial ? [[initial]] : []);
+        expect(field.value).toBe(initial);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(field.rows).toBe(1);
+        expect(field.form!.querySelector("button")!.disabled).toBe(!initial);
+    },
+);
+
+test("a cancelled reset keeps the draft and a new edit supersedes a successful reset", async () => {
+    const initial = "Original";
+    const { ta: field, emitted } = setup({ modelValue: initial });
+    const sent = () => emitted().send ?? [];
+    const edit = (text: string) => type(field, text);
+    await edit("Keep");
+    field.form!.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    field.form!.reset();
+    key(field, { key: "Enter" });
+    field.form!.reset();
+    await edit("New draft");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    key(field, { key: "Enter" });
+    expect(sent()).toEqual([["Keep"], ["New draft"]]);
+    expect(field.value).toBe("New draft");
+});

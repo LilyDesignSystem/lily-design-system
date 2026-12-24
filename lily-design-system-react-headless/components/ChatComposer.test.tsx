@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import ChatComposer from "./ChatComposer";
 
 const LABELS = { label: "Message", sendLabel: "Send", stopLabel: "Stop" };
@@ -203,4 +203,54 @@ it("the Stop button respects cancellation and never reacts to Enter in the draft
     expect(called.mock.calls.length).toBe(0);
     button.click();
     expect(called.mock.calls.length).toBe(1);
+});
+
+it("reset discards a local draft before a same-task submit", () => {
+    const { ta, onSend } = setup();
+    fireEvent.change(ta, { target: { value: "Discarded" } });
+    ta.form!.reset();
+    fireEvent.submit(ta.form!);
+    expect(onSend).not.toHaveBeenCalled();
+    expect(ta.value).toBe("");
+    expect(ta.form!.querySelector("button")!.disabled).toBe(true);
+});
+
+it("a cancelled reset preserves the draft and an edit after reset wins", async () => {
+    const { ta, onSend } = setup();
+    fireEvent.change(ta, { target: { value: "Keep" } });
+    ta.form!.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    ta.form!.reset();
+    fireEvent.keyDown(ta, { key: "Enter" });
+    ta.form!.reset();
+    fireEvent.change(ta, { target: { value: "New draft" } });
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    });
+    fireEvent.keyDown(ta, { key: "Enter" });
+    expect(onSend.mock.calls).toEqual([["Keep"], ["New draft"]]);
+    expect(ta.value).toBe("New draft");
+});
+
+it("a native reset preserves the consumer's controlled draft", () => {
+    const { ta, onSend, onChange } = setup({ value: "Controlled" });
+    fireEvent.change(ta, { target: { value: "Proposed" } });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("Proposed");
+    ta.form!.reset();
+    fireEvent.keyDown(ta, { key: "Enter" });
+    expect(ta.value).toBe("Controlled");
+    expect(onSend).toHaveBeenCalledExactlyOnceWith("Controlled");
+});
+
+it("a reset without another event clears the draft, rows and Send state", async () => {
+    const { ta, onSend } = setup();
+    fireEvent.change(ta, { target: { value: "One\nTwo" } });
+    expect(ta.rows).toBe(2);
+    await act(async () => {
+        ta.form!.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    });
+    expect(ta.rows).toBe(1);
+    expect(ta.value).toBe("");
+    fireEvent.submit(ta.form!);
+    expect(onSend).not.toHaveBeenCalled();
 });

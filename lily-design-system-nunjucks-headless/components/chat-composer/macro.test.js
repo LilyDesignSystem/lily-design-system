@@ -192,3 +192,31 @@ it("reset refreshes Send before the next Enter", () => {
     expect(button.disabled).toBe(false);
     expect(sent).toBe(1);
 });
+
+it("a cancelled reset keeps the draft and a new edit after reset wins", async () => {
+    const document = doc({ value: "Original" });
+    autoInit(document);
+    const input = document.querySelector("textarea");
+    const form = input.form;
+    const sent = [];
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sent.push(input.value);
+    });
+    const edit = (value) => {
+        input.value = value;
+        input.dispatchEvent(new document.defaultView.Event("input"));
+    };
+    edit("Keep");
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    on(input).press("Enter");
+    form.reset();
+    on(input).press("Enter");
+    form.reset();
+    edit("New\ndraft");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    on(input).press("Enter");
+    expect(sent).toEqual(["Keep", "Original", "New\ndraft"]);
+    expect(input.rows).toBe(2);
+});

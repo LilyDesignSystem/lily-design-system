@@ -200,3 +200,40 @@ test("the Stop button respects cancellation and never reacts to Enter in the dra
     button.click();
     expect(called.mock.calls.length).toBe(1);
 });
+
+test.each(["Original", ""])(
+    "reset then immediate submit uses the original draft %j",
+    async (initial) => {
+        const { fixture, send } = make({ value: initial });
+        const field = ta(fixture);
+        const sent = () => send.mock.calls;
+        const edit = (text: string) => type(fixture, text);
+        await edit("Discarded\nsecond line");
+        field.form!.reset();
+        field.form!.requestSubmit();
+        expect(sent()).toEqual(initial ? [[initial]] : []);
+        expect(field.value).toBe(initial);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fixture.detectChanges();
+        expect(field.rows).toBe(1);
+        expect(field.form!.querySelector("button")!.disabled).toBe(!initial);
+    },
+);
+
+test("a cancelled reset keeps the draft and a new edit supersedes a successful reset", async () => {
+    const initial = "Original";
+    const { fixture, send } = make({ value: initial });
+    const field = ta(fixture);
+    const sent = () => send.mock.calls;
+    const edit = (text: string) => type(fixture, text);
+    await edit("Keep");
+    field.form!.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    field.form!.reset();
+    key(field, { key: "Enter" });
+    field.form!.reset();
+    await edit("New draft");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    key(field, { key: "Enter" });
+    expect(sent()).toEqual([["Keep"], ["New draft"]]);
+    expect(field.value).toBe("New draft");
+});

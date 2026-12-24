@@ -29,6 +29,22 @@ describe("ChatComposer", function () {
         expect(await field.getValue()).toBe(draft);
     });
 
+    it("each form restores its own draft and honours reset cancellation", async function () {
+        const drafts = await browser.execute(() => {
+            const [empty, busy] = document.querySelectorAll(".chat-composer-input");
+            empty.value = "New";
+            busy.value = "Replacement";
+            busy.form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            busy.form.reset();
+            const kept = busy.value;
+            busy.form.reset();
+            const other = empty.value;
+            empty.form.reset();
+            return [kept, busy.value, other, empty.value];
+        });
+        expect(drafts).toEqual(["Replacement", "Explain headless components", "New", ""]);
+    });
+
     it("should render a form with the base class as its first class", async function () {
         const els = await $$("form.chat-composer");
         expect(els.length).toBe(2);

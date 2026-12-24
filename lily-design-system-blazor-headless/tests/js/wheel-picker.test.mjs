@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+import { importComponent } from "./import-component.mjs";
 
 const { JSDOM } = process.env.JSDOM_PATH
     ? await import(pathToFileURL(path.join(process.env.JSDOM_PATH, "lib/api.js")).href).then(
@@ -9,15 +10,7 @@ const { JSDOM } = process.env.JSDOM_PATH
       )
     : await import("jsdom");
 
-import { readFile } from "node:fs/promises";
-
-// Blazor serves wwwroot beside Components. Resolve those two imports as the browser does.
-const assets = new URL("../../src/LilyBlazorHeadless/wwwroot/", import.meta.url);
-const source = await readFile(new URL("../Components/WheelPicker.razor.js", assets), "utf8");
-const { attach } = await import(
-    "data:text/javascript," +
-        encodeURIComponent(source.replaceAll('from "../', 'from "' + assets.href))
-);
+const { attach } = await importComponent("WheelPicker");
 
 function mount(t) {
     const dom = new JSDOM(`<form id="a"></form><form id="b"></form>

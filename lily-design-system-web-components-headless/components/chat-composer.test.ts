@@ -245,3 +245,21 @@ test("a native reset restores the draft, row count and Send availability before 
     expect(btn(host).disabled).toBe(false);
     expect(sent).toHaveBeenCalledOnce();
 });
+
+test("a cancelled reset keeps the draft and a new edit after reset wins", async () => {
+    const host = render('value="Original"');
+    const form = ta(host).form!;
+    const sent: string[] = [];
+    host.addEventListener("lily-send", (event) => sent.push((event as CustomEvent).detail.value));
+    type(host, "Keep");
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    form.requestSubmit();
+    form.reset();
+    form.requestSubmit();
+    type(host, "New\ndraft");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    key(ta(host), { key: "Enter" });
+    expect(sent).toEqual(["Keep", "Original", "New\ndraft"]);
+    expect(ta(host).rows).toBe(2);
+});

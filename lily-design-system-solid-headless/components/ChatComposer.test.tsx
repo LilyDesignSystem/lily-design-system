@@ -246,3 +246,11 @@ it("the caller can cancel both Send and Enter before the draft is delivered", ()
     expect(submitters).toEqual([button, button]);
     expect(onSend).not.toHaveBeenCalled();
 });
+
+it("a native reset preserves the consumer's controlled draft", () => {
+    const { ta, onSend } = setup({ value: "Controlled" });
+    ta.form!.reset();
+    fireEvent.keyDown(ta, { key: "Enter" });
+    expect(ta.value).toBe("Controlled");
+    expect(onSend).toHaveBeenCalledExactlyOnceWith("Controlled");
+});

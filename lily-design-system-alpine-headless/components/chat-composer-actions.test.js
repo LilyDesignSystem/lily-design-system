@@ -20,3 +20,18 @@ it("the initial empty Send is disabled and Space on Stop never submits the busy 
     await user.keyboard(" ");
     expect(events).toEqual(["stop"]);
 });
+
+it("each composer restores its own native draft and respects reset cancellation", async () => {
+    await mount("chat-composer");
+    const [empty, busy] = document.querySelectorAll(".chat-composer-input");
+    empty.value = "New";
+    busy.value = "Replacement";
+    busy.form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    busy.form.reset();
+    expect(busy.value).toBe("Replacement");
+    busy.form.reset();
+    expect(busy.value).toBe("Explain headless components");
+    expect(empty.value).toBe("New");
+    empty.form.reset();
+    expect(empty.value).toBe("");
+});

@@ -60,7 +60,7 @@ export default function ChatComposer({
     const submitButton = React.useRef<HTMLButtonElement>(null);
     const [draft, setDraft] = React.useState("");
     const value = valueProp ?? draft;
-    useFormReset(field, () => setDraft(""));
+    const takeReset = useFormReset(field, () => setDraft(""));
     const empty = value.trim() === "";
     const rows = Math.max(1, Math.min(maxRows, Math.max(minRows, value.split(/\r\n?|\n/).length)));
 
@@ -73,6 +73,12 @@ export default function ChatComposer({
                 onSubmit?.(e);
                 if (e.defaultPrevented) return;
                 e.preventDefault();
+                // React keeps defaultValue in sync with the local draft. Consume
+                // the reset before a same-task submit can send the discarded text.
+                if (valueProp === undefined && takeReset()) {
+                    setDraft("");
+                    return;
+                }
                 if (canSend()) onSend?.(value);
             }}
             {...restProps}
@@ -85,7 +91,10 @@ export default function ChatComposer({
                 value={value}
                 onChange={(event) => {
                     const next = event.currentTarget.value;
-                    if (valueProp === undefined) setDraft(next);
+                    if (valueProp === undefined) {
+                        takeReset();
+                        setDraft(next);
+                    }
                     onChange?.(next);
                 }}
                 rows={rows}

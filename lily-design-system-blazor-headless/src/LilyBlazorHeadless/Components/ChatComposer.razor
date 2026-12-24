@@ -60,7 +60,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender) _module = await ElementModule.AttachAsync(JS, ModulePath, _root);
+        if (firstRender) _module = await ElementModule.AttachAsync(JS, ModulePath, _root, Value ?? "");
     }
 
     public async ValueTask DisposeAsync()

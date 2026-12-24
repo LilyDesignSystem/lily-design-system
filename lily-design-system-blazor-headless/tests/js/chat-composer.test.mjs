@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+import { importComponent } from "./import-component.mjs";
 
 const { JSDOM } = process.env.JSDOM_PATH
     ? await import(pathToFileURL(path.join(process.env.JSDOM_PATH, "lib/api.js")).href).then(
@@ -11,7 +12,7 @@ const { JSDOM } = process.env.JSDOM_PATH
 
 const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true });
 const { document, KeyboardEvent } = dom.window;
-const composer = await import("../../src/LilyBlazorHeadless/Components/ChatComposer.razor.js");
+const composer = await importComponent("ChatComposer");
 
 test("Enter submits with Send only once, respecting cancellation, validation and busy state", () => {
     const form = document.body.appendChild(document.createElement("form"));
@@ -96,4 +97,76 @@ test("shortcuts submit once and cancelled events never reach delegated Blazor ha
     shortcut({ metaKey: true });
     assert.deepEqual(events, ["submit", "submit", "click", "keydown"]);
     host.remove();
+});
+
+for (const initial of ["Original", ""]) {
+    test(
+        "a reset updates the delegated input before an immediate submit with " +
+            JSON.stringify(initial),
+        (t) => {
+            const host = document.body.appendChild(document.createElement("div"));
+            host.innerHTML =
+                '<form><textarea class="chat-composer-input"></textarea><button class="chat-composer-button">Send</button></form>';
+            const field = host.querySelector("textarea");
+            const form = field.form;
+            field.value = initial;
+            const handle = composer.attach(form, initial);
+            t.after(() => {
+                handle.dispose();
+                host.remove();
+            });
+            const events = [];
+            let draft = "Discarded";
+            field.value = draft;
+            host.addEventListener("input", () => {
+                draft = field.value;
+                events.push(["input", draft]);
+            });
+            host.addEventListener("submit", (event) => {
+                event.preventDefault();
+                events.push(["submit", draft]);
+            });
+            form.reset();
+            form.requestSubmit();
+            assert.deepEqual(
+                events,
+                initial
+                    ? [
+                          ["input", initial],
+                          ["submit", initial],
+                      ]
+                    : [["input", ""]],
+            );
+        },
+    );
+}
+
+test("composer reset ignores cancellation, subsequent input and disposal", async (t) => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML =
+        '<textarea class="chat-composer-input">Original</textarea><button class="chat-composer-button">Send</button>';
+    const field = form.querySelector("textarea");
+    const handle = composer.attach(form, "Original");
+    t.after(() => form.remove());
+    const drafts = [];
+    form.addEventListener("input", () => drafts.push(field.value));
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+    field.value = "Keep";
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await settle();
+    assert.equal(field.value, "Keep");
+    form.reset();
+    field.value = "New";
+    field.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    await settle();
+    assert.deepEqual(drafts, ["New"]);
+    form.reset();
+    await settle();
+    assert.deepEqual(drafts, ["New", "Original"]);
+    field.value = "Last";
+    form.reset();
+    handle.dispose();
+    await settle();
+    assert.deepEqual(drafts, ["New", "Original"]);
 });

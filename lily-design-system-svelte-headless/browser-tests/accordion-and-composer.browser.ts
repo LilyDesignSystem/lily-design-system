@@ -4,6 +4,9 @@ import { userEvent } from "vitest/browser";
 import AccordionCheckbox from "../components/AccordionCheckbox/AccordionCheckbox.svelte";
 import ChatComposer from "../components/ChatComposer/ChatComposer.svelte";
 
+import TextInputWithSearch from "../components/TextInputWithSearch/TextInputWithSearch.svelte";
+import TaskListItem from "../components/TaskListItem/TaskListItem.svelte";
+
 // Use the same server output as hydrate.browser.ts. A user can press Space
 // after the page arrives but before Svelte has taken over the form.
 const written = import.meta.glob<Record<string, string>>("../ssr-tests/.out/server-html.json", {
@@ -139,5 +142,53 @@ test("a composer draft typed before hydration can be sent and reset", async () =
     } finally {
         await unmount(app);
         host.remove();
+    }
+});
+
+test("a query typed before hydration is searched once and can be reset", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML = Object.values(written)[0].TextInputWithSearch;
+    const field = form.querySelector("input")!;
+    const searches: string[] = [];
+    field.focus();
+    await userEvent.keyboard("Early query");
+    const app = hydrate(TextInputWithSearch as unknown as Component, {
+        target: form,
+        props: { onsearch: (query: string) => searches.push(query) },
+    });
+    try {
+        flushSync();
+        expect(document.activeElement).toBe(field);
+        await userEvent.keyboard("{Enter}");
+        expect(searches).toEqual(["Early query"]);
+        form.reset();
+        await tick();
+        expect(field.value).toBe("");
+    } finally {
+        await unmount(app);
+        form.remove();
+    }
+});
+
+test("a task checked before hydration keeps its state until reset", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    const list = form.appendChild(document.createElement("ul"));
+    list.innerHTML = Object.values(written)[0].TaskListItem;
+    const field = list.querySelector("input")!;
+    field.focus();
+    await userEvent.keyboard(" ");
+    const app = hydrate(TaskListItem as unknown as Component, { target: list, props: {} });
+    try {
+        flushSync();
+        expect(list.querySelector("input")).toBe(field);
+        expect(field.checked).toBe(true);
+        expect(list.querySelector("li")!.dataset.checked).toBe("true");
+        form.reset();
+        await tick();
+        expect(field.checked).toBe(false);
+        expect(list.querySelector("li")!.dataset.checked).toBe("false");
+    } finally {
+        await unmount(app);
+        form.remove();
     }
 });

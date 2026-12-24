@@ -1,6 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    ElementRef,
+    afterNextRender,
+    computed,
+    inject,
+    input,
+    model,
+    output,
+    viewChild,
+} from "@angular/core";
 import { composerEnter } from "./composer-enter";
-import { restoreOnFormReset } from "./form-reset";
+import { afterFormReset } from "./after-form-reset";
 
 /**
  * ChatComposer — a chat input form: a textarea that grows with its content, sends on Enter, and turns its
@@ -69,8 +81,10 @@ export class ChatComposer {
     protected onSubmit(event: Event, field: HTMLTextAreaElement): void {
         if (event.defaultPrevented) return;
         event.preventDefault();
-        if (this.disabled() || this.busy() || this.empty() || field.matches(":disabled")) return;
-        this.send.emit(this.value());
+        // Native reset has already restored the field even if the model is still pending.
+        const draft = field.value;
+        if (this.disabled() || this.busy() || !draft.trim() || field.matches(":disabled")) return;
+        this.send.emit(draft);
     }
 
     protected onButtonClick(event: Event, button: HTMLButtonElement): void {
@@ -78,7 +92,17 @@ export class ChatComposer {
             this.stop.emit();
     }
 
+    private readonly field = viewChild.required<ElementRef<HTMLTextAreaElement>>("field");
+
     constructor() {
-        restoreOnFormReset(this.value);
+        const destroy = inject(DestroyRef);
+        afterNextRender(() => {
+            // The form is inside the host and may also contain projected inputs.
+            const field = this.field().nativeElement;
+            field.defaultValue = this.value();
+            destroy.onDestroy(
+                afterFormReset(field.form!, () => this.value.set(field.value), field),
+            );
+        });
     }
 }

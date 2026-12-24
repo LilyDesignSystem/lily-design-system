@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+import { importComponent } from "./import-component.mjs";
 
 const { JSDOM } = process.env.JSDOM_PATH
     ? await import(pathToFileURL(path.join(process.env.JSDOM_PATH, "lib/api.js")).href).then(
@@ -22,7 +23,7 @@ globalThis.Event = Event;
 const modules = "../../src/LilyBlazorHeadless/Components/";
 const tagInputDiv = await import(`${modules}TagInputDiv.razor.js`);
 const scroller = await import(`${modules}HorizontalScroller.razor.js`);
-const chatComposer = await import(`${modules}ChatComposer.razor.js`);
+const chatComposer = await importComponent("ChatComposer");
 const details = await import(`${modules}Details.razor.js`);
 
 const recorder = () => {

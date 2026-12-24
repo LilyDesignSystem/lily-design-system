@@ -7,7 +7,7 @@
 // busy, disabled. v-model: the text. Emits: send(value), stop. Default slot: before the textarea.
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { composerEnter } from "./composer-enter";
 import { useFormReset } from "./form-reset";
 
@@ -39,8 +39,12 @@ const props = withDefaults(
 
 const emit = defineEmits<{ submit: [event: SubmitEvent]; send: [value: string]; stop: [] }>();
 const value = defineModel<string>({ default: "" });
-const valueField = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+const valueField = ref<HTMLTextAreaElement | null>(null);
 useFormReset(value, valueField);
+// Let the browser restore the same draft before the deferred model update.
+onMounted(() => {
+    valueField.value!.defaultValue = value.value;
+});
 
 const empty = computed(() => value.value.trim() === "");
 const rows = computed(() =>
@@ -53,9 +57,9 @@ function onSubmit(event: SubmitEvent) {
     emit("submit", event);
     if (event.defaultPrevented) return;
     event.preventDefault();
-    if (props.disabled || props.busy || empty.value || valueField.value?.matches(":disabled"))
-        return;
-    emit("send", value.value);
+    const field = valueField.value!;
+    if (props.disabled || props.busy || !field.value.trim() || field.matches(":disabled")) return;
+    emit("send", field.value);
 }
 
 function onKeydown(event: KeyboardEvent) {
