@@ -106,7 +106,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-time-zone-picker	11815	37084
 @lilydesignsystem/solid-calendar	133222	763610
 @lilydesignsystem/solid-color-picker	35888	141541
-@lilydesignsystem/solid-data-grid	179922	815043
+@lilydesignsystem/solid-data-grid	197956	875527
 @lilydesignsystem/solid-date-time-picker	105415	450314
 @lilydesignsystem/solid-filter	70999	301825
 @lilydesignsystem/solid-gantt-chart	195608	1086709
@@ -136,7 +136,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-gantt-chart	66435	237331
 @lilydesignsystem/svelte-headless	544751	2495074
 @lilydesignsystem/svelte-headless-identifiers	71093	592222
-@lilydesignsystem/svelte-kanban-board	61268	233977
+@lilydesignsystem/svelte-kanban-board	67851	253271
 @lilydesignsystem/svelte-link-picker	8446	26284
 @lilydesignsystem/svelte-locale-picker	23602	74994
 @lilydesignsystem/svelte-locale-translations	344809	1704040
