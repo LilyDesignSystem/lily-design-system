@@ -9,6 +9,13 @@ namespace LilyBlazorHeadless.Tests.Components;
 /// <summary>Every value input can be bound with @bind-Value, and none of the rest are forgotten.</summary>
 public class ValueBindingTests : TestContext
 {
+    public ValueBindingTests()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        var handle = module.SetupModule("attachRangeReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
     /// <summary>Inputs with no bound value, and why. Everything else must bind.</summary>
     private static readonly Dictionary<string, string> NoBinding = new()
     {

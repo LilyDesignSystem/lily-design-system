@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/vue";
+import { fireEvent, render, screen } from "@testing-library/vue";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -148,4 +148,37 @@ describe("AngleSliderRangeInput", () => {
         await user.tab();
         expect(document.activeElement).toBe(slider);
     });
+});
+
+test("announces numeric edits and restores the original step on the current scale", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "rotation";
+    try {
+        const { rerender, emitted } = render(Subject, {
+            props: { label: "Rotation", name: "angle", form: form.id, modelValue: 187.5, step: 15 },
+        });
+        const field = screen.getByRole("slider") as HTMLInputElement;
+        const read = () => [
+            new FormData(form).get("angle"),
+            field.getAttribute("aria-valuenow"),
+            field.getAttribute("aria-valuetext"),
+        ];
+        expect(read()).toEqual(["195", "195", "195°"]);
+        await fireEvent.update(field, "225");
+        expect(emitted()["update:modelValue"]).toEqual([[225]]);
+        expect(read()).toEqual(["225", "225", "225°"]);
+        form.reset();
+        await fireEvent.update(field, "240");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(read()).toEqual(["240", "240", "240°"]);
+        await rerender({ min: 210, valueTextSuffix: " degrees" });
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(read()).toEqual(["210", "210", "210 degrees"]);
+        await rerender({ disabled: true });
+        await fireEvent.update(field, "300");
+        expect(emitted()["update:modelValue"]).toEqual([[225], [240], [210]]);
+    } finally {
+        form.remove();
+    }
 });

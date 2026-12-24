@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    computed,
     input,
     model,
     ElementRef,
@@ -9,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { rangeLimits, steppedRangeValue } from "./range-value";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -28,17 +30,19 @@ import { provideFormValue } from "./form-value";
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"
       autocomplete="off"
-      [min]="min()"
-      [max]="max()"
+      [min]="limits().min"
+      [max]="limits().max"
       [step]="step()"
+      [attr.form]="form() ?? null"
       [attr.name]="name() ?? null"
       [attr.id]="id() ?? null"
-      [attr.aria-valuemin]="min()"
-      [attr.aria-valuemax]="max()"
-      [attr.aria-valuenow]="value()"
-      [attr.aria-valuetext]="value() + valueTextSuffix()"
-      [value]="value()"
-      (input)="value.set($any($event.target).value)"
+      [attr.aria-valuemin]="limits().min"
+      [attr.aria-valuemax]="limits().max"
+      [attr.aria-valuenow]="position()"
+      [attr.aria-valuetext]="position() + valueTextSuffix()"
+      [attr.value]="initial"
+      [value]="position()"
+      (input)="move($event)"
       [disabled]="disabled()"
       [required]="required()"
     />`,
@@ -75,6 +79,8 @@ export class AngleSliderRangeInput implements AfterViewInit {
     readonly max = input<number>(360);
     /** Angle step. */
     readonly step = input<number>(1);
+    /** ID of an external form that owns the input. */
+    readonly form = input<string>();
     /** Form field name. */
     readonly name = input<string | undefined>(undefined);
     /** Id of the input. */
@@ -88,8 +94,27 @@ export class AngleSliderRangeInput implements AfterViewInit {
     /** Whether the input is disabled. */
     readonly disabled = input<boolean>(false);
 
+    protected readonly limits = computed(() => rangeLimits(this.min(), this.max(), 360));
+    protected readonly position = computed(() => {
+        const raw = String(this.value() ?? "").trim();
+        const { min, max } = this.limits();
+        return steppedRangeValue(raw ? Number(raw) : NaN, min, max, this.step());
+    });
+    protected initial!: number;
+
+    ngOnInit(): void {
+        this.initial = this.position();
+    }
+
     constructor() {
-        restoreOnFormReset(this.value);
+        restoreOnFormReset(this.value, 0, this.form, undefined, (initial) =>
+            initial ? this.lilyHost.nativeElement.querySelector("input").value : initial,
+        );
+    }
+
+    protected move(event: Event): void {
+        const field = event.currentTarget as HTMLInputElement;
+        if (!field.matches(":disabled")) this.value.set(field.value);
     }
 
     // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).

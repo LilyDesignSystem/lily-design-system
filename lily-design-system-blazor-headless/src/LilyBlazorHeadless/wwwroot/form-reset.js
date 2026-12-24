@@ -189,3 +189,14 @@ export function attachDecisionReset(root, dotnet, method) {
         },
     };
 }
+
+// Blazor updates the live property. Keep the first position as the native
+// reset default and let the browser apply any later changes to the scale.
+export function attachRangeReset(field, initial, dotnet, method) {
+    field.defaultValue = String(initial);
+    const restore = () => {
+        field.value = String(initial);
+        return dotnet.invokeMethodAsync(method, field.valueAsNumber);
+    };
+    return { dispose: afterFieldReset(field, restore, field) };
+}

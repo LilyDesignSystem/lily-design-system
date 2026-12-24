@@ -134,3 +134,65 @@ describe("AngleSliderRangeInput follows its attributes (P50-T28)", () => {
         expect(input.className).toBe("angle-slider-range-input wide");
     });
 });
+
+test("angle text follows reset, cancellation, a new form and reconnection", async () => {
+    const host = render(
+        '<lily-angle-slider-range-input aria-label="Angle" value="165" name="angle" form="a"></lily-angle-slider-range-input><form id="a"></form><form id="b"></form>',
+    ) as AngleSliderRangeInput;
+    const field = host.querySelector("input")!;
+    const [first, second] = document.forms;
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const read = () => [
+        field.value,
+        field.getAttribute("aria-valuenow"),
+        field.getAttribute("aria-valuetext"),
+    ];
+    host.value = 240;
+    first.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    first.reset();
+    await settle();
+    expect(read()).toEqual(["240", "240", "240°"]);
+    first.reset();
+    await settle();
+    expect(read()).toEqual(["165", "165", "165°"]);
+    host.setAttribute("form", "b");
+    host.setAttribute("name", "rotation");
+    host.setAttribute("value-text-suffix", " degrees");
+    host.value = 225;
+    first.reset();
+    await settle();
+    expect(new FormData(second).get("rotation")).toBe("225");
+    second.reset();
+    field.value = "255";
+    field.dispatchEvent(new Event("input"));
+    await settle();
+    expect(read()).toEqual(["255", "255", "255 degrees"]);
+    host.remove();
+    document.body.append(host);
+    second.reset();
+    await settle();
+    expect(read()).toEqual(["165", "165", "165 degrees"]);
+    expect(field.getAttribute("aria-label")).toBe("Angle");
+});
+
+test("reversed and nonfinite limits keep a single valid native and spoken position", () => {
+    const host = render(
+        '<lily-angle-slider-range-input label="Rotation" min="120" max="40" value="90"></lily-angle-slider-range-input>',
+    );
+    const field = host.querySelector("input")!;
+    expect([field.min, field.max, field.value, field.getAttribute("aria-valuetext")]).toEqual([
+        "120",
+        "120",
+        "120",
+        "120°",
+    ]);
+    host.setAttribute("min", "NaN");
+    host.setAttribute("max", "Infinity");
+    host.setAttribute("value", "bad");
+    expect([field.min, field.max, field.value, field.getAttribute("aria-valuetext")]).toEqual([
+        "0",
+        "360",
+        "180",
+        "180°",
+    ]);
+});

@@ -28,3 +28,18 @@ describe("angle-slider-range-input", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+it("normalizes a reversed scale and preserves the external form name", () => {
+    const { document } = render("angle-slider-range-input", {
+        name: "rotation",
+        min: 120,
+        max: 40,
+        value: 90,
+        attributes: { form: "owner" },
+    });
+    const field = document.querySelector("input");
+    expect([field.min, field.max, field.defaultValue]).toEqual(["120", "120", "120"]);
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "owner";
+    expect(new document.defaultView.FormData(form).get("rotation")).toBe("120");
+});

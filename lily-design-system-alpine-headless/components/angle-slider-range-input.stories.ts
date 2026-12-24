@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<input\n  class="angle-slider-range-input"\n  type="range"\n  aria-label=""\n  min="0"\n  max="360"\n  step="1"\n>';
+    '<input class="angle-slider-range-input" type="range" aria-label="" min="0" max="360" step="1" value="0" x-data="lilySlider()" x-bind="slider" :aria-valuetext="value + suffix">';
 
 const meta = {
     title: "Headless/Angle Slider Range Input",

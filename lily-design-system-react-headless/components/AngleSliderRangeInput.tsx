@@ -63,7 +63,7 @@
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { rangeLimits, rangeValue } from "./range-value";
+import { rangeLimits, steppedRangeValue } from "./range-value";
 import { resolveLabel } from "./resolve-label";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { useFormReset } from "./form-reset";
@@ -112,6 +112,7 @@ export default function AngleSliderRangeInput({
     ...restProps
 }: AngleSliderRangeInputProps) {
     const { min, max } = rangeLimits(minimum, maximum, 360);
+    const snap = (raw: number) => steppedRangeValue(raw, min, max, step);
     const input = useRef<HTMLInputElement>(null);
     const setField = useNameWarning<HTMLInputElement>(
         "AngleSliderRangeInput",
@@ -125,13 +126,13 @@ export default function AngleSliderRangeInput({
     function readAngle() {
         const node = input.current;
         if (!node || value !== undefined) return;
-        const bounded = rangeValue(node.valueAsNumber, min, max);
+        const bounded = snap(node.valueAsNumber);
         if (bounded !== node.valueAsNumber) node.valueAsNumber = bounded;
         setAngle(node.valueAsNumber);
     }
     useFormReset(input, readAngle);
     useLayoutEffect(readAngle, [value, defaultValue, min, max, step]);
-    const position = rangeValue(value ?? angle, min, max);
+    const position = snap(value ?? angle);
     const valueText = `${position}${valueTextSuffix}`;
 
     return (
@@ -141,8 +142,9 @@ export default function AngleSliderRangeInput({
             max={max}
             step={step}
             value={value === undefined ? undefined : position}
-            defaultValue={value === undefined ? rangeValue(defaultValue, min, max) : undefined}
+            defaultValue={value === undefined ? snap(defaultValue) : undefined}
             onChange={(event) => {
+                if (event.currentTarget.matches(":disabled")) return;
                 const next = event.currentTarget.valueAsNumber;
                 if (value === undefined) setAngle(next);
                 onChange?.(next);

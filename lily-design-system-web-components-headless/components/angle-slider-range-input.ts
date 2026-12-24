@@ -21,49 +21,82 @@
 //   - components/angle-slider-range-input/index.md (canonical contract)
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { afterFieldReset } from "../lib/after-form-reset.js";
+import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { rangeLimits, rangeValue } from "../lib/range-value.js";
+import { setOrRemove } from "../lib/live-element.js";
 
-const HANDLED = new Set(["label", "value", "min", "max", "step", "value-text-suffix", "disabled"]);
+const HANDLED = new Set([
+    "label",
+    "value",
+    "min",
+    "max",
+    "step",
+    "disabled",
+    "name",
+    "form",
+    "value-text-suffix",
+    "aria-label",
+]);
 
 export class AngleSliderRangeInput extends HTMLElement {
+    #stopReset?: () => void;
     #input: HTMLInputElement | null = null;
 
-    // A change to label, value (the default), min, max, step, value-text-suffix, disabled or class is shown (tasks.md P50-T28),
-    // and the value text is written again.
     static get observedAttributes(): string[] {
         return [...HANDLED, "class"];
     }
 
     attributeChangedCallback(): void {
-        const input = this.#input;
-        if (!input) return;
-        followInput(this, input, "angle-slider-range-input");
-        input.min = this.getAttribute("min") ?? "0";
-        input.max = this.getAttribute("max") ?? "360";
+        if (this.#input) this.#sync(this.#input);
+    }
+
+    #sync(input: HTMLInputElement): void {
+        input.className = rootClassName(this, "angle-slider-range-input");
+        setOrRemove(
+            input,
+            "aria-label",
+            this.getAttribute("label") || this.getAttribute("aria-label"),
+        );
+        for (const key of ["name", "form"]) {
+            const value = this.getAttribute(key);
+            if (value === null) input.removeAttribute(key);
+            else input.setAttribute(key, value);
+        }
+        input.disabled = this.hasAttribute("disabled");
+        const { min, max } = rangeLimits(
+            Number(this.getAttribute("min")?.trim() || NaN),
+            Number(this.getAttribute("max")?.trim() || NaN),
+            360,
+        );
+        input.min = String(min);
+        input.max = String(max);
         input.step = this.getAttribute("step") ?? "1";
-        input.defaultValue = this.getAttribute("value") ?? "0";
+        // Only the default follows the attribute once the person has moved the thumb.
+        const raw = this.getAttribute("value") ?? "0";
+        input.defaultValue = String(rangeValue(Number(raw.trim() || NaN), min, max));
         this.#updateValueText();
     }
 
     connectedCallback(): void {
-        if (this.#input) return;
-
-        const input = document.createElement("input");
-        input.type = "range";
-        input.className = rootClassName(this, "angle-slider-range-input");
-        const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
-        input.min = this.getAttribute("min") ?? "0";
-        input.max = this.getAttribute("max") ?? "360";
-        input.step = this.getAttribute("step") ?? "1";
-        input.defaultValue = this.getAttribute("value") ?? "0";
-        if (this.hasAttribute("disabled")) input.disabled = true;
-        passThroughAttributes(this, input, HANDLED);
-        input.addEventListener("input", this.#onInput);
-
-        this.appendChild(input);
-        this.#input = input;
+        if (!this.#input) {
+            const input = document.createElement("input");
+            input.type = "range";
+            passThroughAttributes(this, input, HANDLED);
+            this.appendChild(input);
+            this.#input = input;
+            this.#sync(input);
+        }
+        const field = this.#input;
+        field.addEventListener("input", this.#onInput);
         this.#updateValueText();
+        this.#stopReset = afterFieldReset(field, () => this.#updateValueText(), field);
+    }
+
+    disconnectedCallback(): void {
+        this.#stopReset?.();
+        this.#stopReset = undefined;
+        this.#input?.removeEventListener("input", this.#onInput);
     }
 
     get value(): number {

@@ -64,8 +64,8 @@
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { computed, ref } from "vue";
-import { useFormReset } from "./form-reset";
+import { computed, onMounted, ref } from "vue";
+import { useRangeInput } from "./range-input";
 import { useNameWarning } from "./name-warning";
 
 const props = withDefaults(
@@ -99,11 +99,16 @@ const props = withDefaults(
 );
 
 const modelValue = defineModel<number>({ default: 0 });
-const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+const field = ref<HTMLInputElement | null>(null);
+const { initial, limits, move, position } = useRangeInput(props, modelValue, field, "angle");
 useNameWarning("AngleSliderRangeInput", props, field);
-useFormReset(modelValue, field);
 
-const valueText = computed(() => `${modelValue.value}${props.valueTextSuffix}`);
+// Keep the spoken angle in sync with edits made before hydration.
+onMounted(() => {
+    if (field.value && field.value.valueAsNumber !== initial) move();
+});
+
+const valueText = computed(() => `${position.value}${props.valueTextSuffix}`);
 </script>
 
 <template>
@@ -112,17 +117,18 @@ const valueText = computed(() => `${modelValue.value}${props.valueTextSuffix}`);
         class="angle-slider-range-input"
         type="range"
         ref="field"
-        v-model="modelValue"
-        :min="min"
-        :max="max"
+        :min="limits.min"
+        :max="limits.max"
         :step="step"
+        :value.attr="initial"
+        @input="move"
         :disabled="disabled"
         :name="name"
         :id="id"
         :aria-label="label || undefined"
-        :aria-valuemin="min"
-        :aria-valuemax="max"
-        :aria-valuenow="modelValue"
+        :aria-valuemin="limits.min"
+        :aria-valuemax="limits.max"
+        :aria-valuenow="position"
         :aria-valuetext="valueText"
     />
 </template>

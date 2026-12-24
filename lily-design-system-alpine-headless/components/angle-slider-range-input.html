@@ -4,8 +4,8 @@
   Description: a range input for selecting an angle in degrees
   HTML tag: <input>
   CSS class: angle-slider-range-input
-  Keyboard: Tab to focus, standard input keyboard interactions
-  Accessibility: Implicit input role, aria-label for accessible name
+  Keyboard: native range keys including arrows, Home and End
+  Accessibility: native range with the selected angle and a customizable unit in aria-valuetext
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
@@ -16,4 +16,8 @@
   min="0"
   max="360"
   step="1"
+  value="0"
+  x-data="lilySlider()"
+  x-bind="slider"
+  :aria-valuetext="value + suffix"
 />

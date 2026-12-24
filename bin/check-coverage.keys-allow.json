@@ -166,7 +166,6 @@
   "blazor:tree-menu": "browser-side: the keys are handled in TreeMenu.razor.js, which bUnit cannot run; tested by tests/js/tree-menu.test.mjs under jsdom, which CI runs (P12-T5a)",
   "blazor:tree-nav": "contract: the arrow keys belong to its TreeList child (\"managed by TreeList\"); tree-nav handles none itself (P12-T5a)",
   "blazor:week-input": "native: a native week input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
-  "html:angle-slider-range-input": "native: a native range input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "html:calendar-table-td": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "html:carousel": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "html:coachmark": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",

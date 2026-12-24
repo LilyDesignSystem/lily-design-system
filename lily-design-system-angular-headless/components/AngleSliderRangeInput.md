@@ -11,6 +11,11 @@ in the canonical repo root for the cross-framework documentation.
 <lily-angle-slider-range-input></lily-angle-slider-range-input>
 ```
 
+## Native forms
+
+Set `name` to submit the angle and `form` to associate an external form.
+The accessible value includes the selected step and the supplied `valueTextSuffix`.
+
 ## Angular forms
 
 Works with `formControlName`, `[formControl]` and `ngModel` through `LilyFormControl`, the forms adapter

@@ -17,6 +17,10 @@ The markup to copy, as the package ships it.
   min="0"
   max="360"
   step="1"
+  value="0"
+  x-data="lilySlider()"
+  x-bind="slider"
+  :aria-valuetext="value + suffix"
 />
 ```
 
@@ -26,7 +30,9 @@ Tab to focus, standard input keyboard interactions
 
 ## Accessibility
 
-Implicit input role, aria-label for accessible name
+Give the input a visible label or an accessible name with `aria-label`.
+Alpine keeps `aria-valuetext` in sync with the native angle, including after a form reset.
+Pass a localized suffix such as `lilySlider(' degrees')` to replace the default degree symbol.
 
 ## Requires
 

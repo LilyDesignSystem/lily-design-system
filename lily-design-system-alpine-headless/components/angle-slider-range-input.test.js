@@ -12,8 +12,34 @@ describe("AngleSliderRangeInput", () => {
         expect(el().classList.contains("angle-slider-range-input")).toBe(true);
     });
 
-    it("uses the input element", async () => {
+    it("announces the numeric value and follows an external reset and a later edit", async () => {
         await mount("angle-slider-range-input");
-        expect(el().tagName.toLowerCase()).toBe("input");
+        const field = el();
+        expect(field.type).toBe("range");
+        expect(field.getAttribute("aria-valuetext")).toBe("0°");
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "rotation";
+        field.setAttribute("form", form.id);
+        field.name = "angle";
+        const read = () => [new FormData(form).get("angle"), field.getAttribute("aria-valuetext")];
+        const move = (value) => {
+            field.value = value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        window.Alpine.$data(field).suffix = " degrees";
+        move("240");
+        await tick();
+        expect(read()).toEqual(["240", "240 degrees"]);
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        await tick();
+        expect(read()).toEqual(["240", "240 degrees"]);
+        form.reset();
+        move("195");
+        await tick();
+        expect(read()).toEqual(["195", "195 degrees"]);
+        form.reset();
+        await tick();
+        expect(read()).toEqual(["0", "0 degrees"]);
     });
 });

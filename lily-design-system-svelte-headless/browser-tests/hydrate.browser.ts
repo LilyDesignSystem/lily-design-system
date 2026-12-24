@@ -103,3 +103,24 @@ test.each(["RangeInput", "Slider"])(
         expect([level, field.valueAsNumber]).toEqual([50, 50]);
     },
 );
+
+test("angle hydration announces a pre-hydration edit and the restored default", async () => {
+    const { default: Subject } =
+        await import("../components/AngleSliderRangeInput/AngleSliderRangeInput.svelte");
+    const form = document.body.appendChild(document.createElement("form"));
+    container = form;
+    form.innerHTML = serverHtml.AngleSliderRangeInput;
+    const field = form.querySelector("input")!;
+    field.value = "225";
+    hydrated = hydrate(Subject, { target: form, props: {} });
+    flushSync();
+    const read = () => [
+        field.value,
+        field.getAttribute("aria-valuenow"),
+        field.getAttribute("aria-valuetext"),
+    ];
+    expect(read()).toEqual(["225", "225", "225°"]);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(read()).toEqual(["0", "0", "0°"]);
+});

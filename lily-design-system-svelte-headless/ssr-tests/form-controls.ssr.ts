@@ -2,6 +2,7 @@ import { createRawSnippet } from "svelte";
 import { render } from "svelte/server";
 import { expect, test } from "vitest";
 import RangeInput from "../components/RangeInput/RangeInput.svelte";
+import AngleSliderRangeInput from "../components/AngleSliderRangeInput/AngleSliderRangeInput.svelte";
 import Slider from "../components/Slider/Slider.svelte";
 import HiddenInput from "../components/HiddenInput/HiddenInput.svelte";
 import PasswordInput from "../components/PasswordInput/PasswordInput.svelte";
@@ -58,3 +59,15 @@ for (const [name, Subject] of Object.entries({ RangeInput, Slider })) {
         },
     );
 }
+
+test.each([
+    [0, 360, 187.5, 195],
+    [120, 20, 55, 120],
+    [NaN, Infinity, NaN, 180],
+])("angle markup announces the submitted step between %s and %s", (min, max, value, expected) => {
+    const props = { label: "Rotation", min, max, step: 15, value, valueTextSuffix: " degrees" };
+    const html = render(AngleSliderRangeInput, { props }).body;
+    expect(html).toContain(` value="${expected}"`);
+    expect(html).toContain(`aria-valuenow="${expected}"`);
+    expect(html).toContain(`aria-valuetext="${expected} degrees"`);
+});

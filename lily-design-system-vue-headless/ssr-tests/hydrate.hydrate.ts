@@ -96,3 +96,23 @@ test.each(["RangeInput", "Slider"])(
         expect(update).toHaveBeenLastCalledWith(50);
     },
 );
+
+test("angle hydration announces a pre-hydration edit and the restored default", async () => {
+    const { default: Subject } = await import("../components/AngleSliderRangeInput.vue");
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML = serverHtml.AngleSliderRangeInput;
+    const field = form.querySelector("input")!;
+    field.value = "225";
+    app = createSSRApp({ render: () => h(Subject) });
+    app.mount(form);
+    await Promise.resolve();
+    const read = () => [
+        field.value,
+        field.getAttribute("aria-valuenow"),
+        field.getAttribute("aria-valuetext"),
+    ];
+    expect(read()).toEqual(["225", "225", "225°"]);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(read()).toEqual(["0", "0", "0°"]);
+});

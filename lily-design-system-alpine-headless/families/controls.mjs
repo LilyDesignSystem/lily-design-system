@@ -1,4 +1,4 @@
-// Family: value controls. slider (native range + x-model), dial and
+// Family: value controls. slider and angle (native range), dial and
 // color-radio-group (role="slider" divs), splitter (role="separator" with keys and
 // drag), scroll-bar (role="scrollbar" with keys), slider-button (slide to confirm), tool-bar (an APG toolbar), tile-map (focusable tiles), resizable and scroll-area
 // (named regions the consumer's CSS sizes).
@@ -93,6 +93,44 @@ const splitterTests = `
   });`;
 
 export default {
+    "angle-slider-range-input": {
+        tag: "input",
+        keyboard: "native range keys including arrows, Home and End",
+        aria: "native range with the selected angle and a customizable unit in aria-valuetext",
+        markup: `<input class="angle-slider-range-input" type="range" aria-label="" min="0" max="360" step="1" value="0" x-data="lilySlider()" x-bind="slider" :aria-valuetext="value + suffix">`,
+        sel: "input.angle-slider-range-input",
+        test: `
+  it("announces the numeric value and follows an external reset and a later edit", async () => {
+    await mount("angle-slider-range-input");
+    const field = el();
+    expect(field.type).toBe("range");
+    expect(field.getAttribute("aria-valuetext")).toBe("0°");
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "rotation";
+    field.setAttribute("form", form.id);
+    field.name = "angle";
+    const read = () => [new FormData(form).get("angle"), field.getAttribute("aria-valuetext")];
+    const move = value => {
+      field.value = value;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    window.Alpine.$data(field).suffix = " degrees";
+    move("240");
+    await tick();
+    expect(read()).toEqual(["240", "240 degrees"]);
+    form.addEventListener("reset", event => event.preventDefault(), { once: true });
+    form.reset();
+    await tick();
+    expect(read()).toEqual(["240", "240 degrees"]);
+    form.reset();
+    move("195");
+    await tick();
+    expect(read()).toEqual(["195", "195 degrees"]);
+    form.reset();
+    await tick();
+    expect(read()).toEqual(["0", "0 degrees"]);
+  });`,
+    },
     slider: {
         tag: "input",
         keyboard:

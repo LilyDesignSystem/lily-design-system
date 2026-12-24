@@ -19,8 +19,13 @@ for (const k of ["window", "document", "HTMLElement", "Node", "MutationObserver"
 const { attach: attachAccordion } =
     await import("../../src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js");
 const { attach } = await import("../../src/LilyBlazorHeadless/Components/Field.razor.js");
-const { attachFormReset, attachRatingReset, attachRegionReset, attachDecisionReset } =
-    await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
+const {
+    attachFormReset,
+    attachRangeReset,
+    attachRatingReset,
+    attachRegionReset,
+    attachDecisionReset,
+} = await import("../../src/LilyBlazorHeadless/wwwroot/form-reset.js");
 
 test("accordion reset follows the native owner, preserves subsequent edits and restores panel focus", async () => {
     document.body.innerHTML =
@@ -329,4 +334,42 @@ test("only the current override form can reset a decision, before delegated subm
         document.removeEventListener("submit", submit);
         handle.dispose();
     }
+});
+
+test("range resets use the first angle, live scale and current form unless a newer edit wins", async () => {
+    document.body.innerHTML =
+        '<form id="one"></form><form id="two"></form><input type="range" form="one" min="0" max="360" step="15">';
+    const [one, two] = document.forms;
+    const field = document.querySelector("input");
+    const calls = [];
+    const dotnet = { invokeMethodAsync: (...args) => calls.push(args) };
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const handle = attachRangeReset(field, 195, dotnet, "Reset");
+    field.value = "225";
+    one.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    one.reset();
+    await tick();
+    assert.equal(field.value, "225");
+    one.reset();
+    field.value = "240";
+    field.dispatchEvent(new Event("input"));
+    await tick();
+    assert.equal(field.value, "240");
+    field.setAttribute("form", "two");
+    one.reset();
+    await tick();
+    assert.deepEqual(calls, []);
+    two.reset();
+    assert.equal(field.value, "195");
+    await tick();
+    assert.deepEqual(calls, [["Reset", 195]]);
+    field.max = "165";
+    field.disabled = true;
+    two.reset();
+    await tick();
+    assert.deepEqual(calls.at(-1), ["Reset", 165]);
+    two.reset();
+    handle.dispose();
+    await tick();
+    assert.equal(calls.length, 2);
 });

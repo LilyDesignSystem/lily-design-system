@@ -16,7 +16,7 @@ alba-community-health-index-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 alba-community-health-index-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 alert	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
 alert-dialog	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
-angle-slider-range-input	key evidence incomplete	no	yes	yes	yes	4	7	no	-
+angle-slider-range-input	key evidence incomplete	no	yes	yes	yes	5	8	no	-
 announcement-banner	key evidence incomplete	no	yes	no	yes	1	6	no	-
 answer	automated evidence complete	no	no	no	yes	1	8	no	-
 area-chart	automated evidence complete	no	no	no	yes	8	8	no	-

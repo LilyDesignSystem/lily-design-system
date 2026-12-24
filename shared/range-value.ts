@@ -10,6 +10,33 @@ export function rangeValue(value: number, min: number, max: number) {
     return Math.max(min, Math.min(number, max));
 }
 
+/** Match the native range step for value text rendered before the browser runs.
+ * Steps start at min. Halfway values go up, except past the last valid step.
+ * Work in decimal units to avoid announcing 0.30000000000000004. */
+export function steppedRangeValue(value: number, min: number, max: number, step: number) {
+    const bounded = rangeValue(value, min, max);
+    const increment = Number.isFinite(step) && step > 0 ? step : 1;
+    const places = (number: number) => {
+        const [mantissa, exponent] = String(number).split("e");
+        return (mantissa.split(".")[1]?.length ?? 0) - Number(exponent ?? 0);
+    };
+    const digits = Math.max(0, places(min), places(increment));
+    // Shift the decimal point before rounding. Multiplication alone can move
+    // the last step down by one (0.29 * 100 is just less than 29).
+    const shift = (number: number, by: number) => {
+        const [mantissa, exponent] = String(number).split("e");
+        return Number(`${mantissa}e${Number(exponent ?? 0) + by}`);
+    };
+    const start = shift(min, digits);
+    const stride = shift(increment, digits);
+    const span = shift(max, digits) - start;
+    // Leave extreme scales to the native control when steps cannot be counted safely.
+    if (![start, stride, Math.round(span)].every(Number.isSafeInteger)) return bounded;
+    const nearest = Math.round((shift(bounded, digits) - start) / stride);
+    const last = Math.floor(span / stride);
+    return rangeValue(shift(start + Math.min(nearest, last) * stride, -digits), min, max);
+}
+
 /** The browser may round to the nearest step without firing an input event.
  * Reapply a value outside new limits if the thumb hasn't moved yet. */
 export function nativeRangeValue(field: HTMLInputElement, value: number, min: number, max: number) {

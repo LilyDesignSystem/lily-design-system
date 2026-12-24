@@ -1,11 +1,16 @@
 @namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @*
     AngleSliderRangeInput component
     a range input for selecting an angle in degrees
 *@
 
-<input class="@($"angle-slider-range-input {CssClass}".Trim())" type="range" min="@Number(Min)" max="@Number(Max)" step="@Number(Step)" aria-valuemin="@Number(Min)" aria-valuemax="@Number(Max)" aria-valuenow="@Number(Value)" aria-valuetext="@($"{Number(Value)}{ValueTextSuffix}")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input @ref="_field" class="@($"angle-slider-range-input {CssClass}".Trim())" type="range" min="@Number(Lower)" max="@Number(Upper)" step="@Number(Increment)"
+       aria-valuemin="@Number(Lower)" aria-valuemax="@Number(Upper)" aria-valuenow="@Number(Position)"
+       aria-valuetext="@($"{Number(Position)}{ValueTextSuffix}")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Position" @bind:set="SetValueAsync" @bind:event="oninput" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
@@ -20,11 +25,100 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    private ElementReference _field;
+    private double _initial;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _handle;
+    private DotNetObjectReference<AngleSliderRangeInput>? _self;
+    private bool _disposed;
+
+    protected override void OnInitialized() => _initial = Position;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var module = await JS.ImportAsync(SwitchButton.FormResetModulePath);
+        if (_disposed || module is null)
+        {
+            await module.ReleaseAsync();
+            return;
+        }
+
+        var self = DotNetObjectReference.Create(this);
+        IJSObjectReference? handle = null;
+        try
+        {
+            handle = await module.CallAsync<IJSObjectReference>("attachRangeReset", _field, _initial, self, nameof(OnFormReset));
+            if (_disposed || handle is null) return;
+            _module = module;
+            _handle = handle;
+            _self = self;
+        }
+        finally
+        {
+            if (_self is null)
+            {
+                self.Dispose();
+                await handle.DetachAsync("dispose");
+                await module.ReleaseAsync();
+            }
+        }
+    }
+
+    /// <summary>Accept the position restored by the native range, including changes to its scale.</summary>
+    [JSInvokable]
+    public async Task OnFormReset(double position)
+    {
+        if (_disposed) return;
+        var restored = Snap(position);
+        if (Value == restored) return;
+        Value = restored;
+        await ValueChanged.InvokeAsync(Value);
+        if (!_disposed) StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
+        _self?.Dispose();
+    }
+
     private static string Number(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    private double Lower => double.IsFinite(Min) ? Min : 0;
+    private double Upper => Math.Max(Lower, double.IsFinite(Max) ? Max : 360);
+    private double Increment => double.IsFinite(Step) && Step > 0 ? Step : 1;
+    private double Position => Snap(Value);
+
+    private static decimal DecimalValue(double value) =>
+        decimal.Parse(Number(value), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
+
+    private double Snap(double value)
+    {
+        var bounded = double.IsFinite(value) ? Math.Clamp(value, Lower, Upper) : Lower / 2 + Upper / 2;
+        // Use decimal steps so ties such as 0.15 on a 0.1 scale round upward.
+        try
+        {
+            var start = DecimalValue(Lower);
+            var stride = DecimalValue(Increment);
+            if (stride == 0) return bounded;
+            var last = decimal.Floor((DecimalValue(Upper) - start) / stride);
+            var nearest = decimal.Round((DecimalValue(bounded) - start) / stride, MidpointRounding.AwayFromZero);
+            return (double)(start + Math.Min(last, nearest) * stride);
+        }
+        catch (OverflowException)
+        {
+            return bounded;
+        }
+    }
 
     private async Task SetValueAsync(double value)
     {
-        Value = value;
-        await ValueChanged.InvokeAsync(value);
+        if (AdditionalAttributes?.TryGetValue("disabled", out var disabled) == true && disabled is not (null or false)) return;
+        Value = Snap(value);
+        await ValueChanged.InvokeAsync(Value);
     }
 }

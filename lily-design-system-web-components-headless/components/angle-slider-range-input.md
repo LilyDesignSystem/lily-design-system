@@ -24,6 +24,9 @@ From the Storybook story, `components/angle-slider-range-input.stories.ts`.
 - `disabled` — presence-based boolean.
 - `...rest` — spread onto the `<input>` (name, id, …).
 
+Use `form` to associate an external form and `name` to submit the angle.
+Changing the owner preserves the current angle. A successful reset updates the accessible value text to match the native thumb.
+
 ## Keyboard
 
 Arrow Right/Up increases, Arrow Left/Down decreases, Home/End jump to min/max — all native `<input type="range">` behaviour.

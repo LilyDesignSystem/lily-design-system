@@ -49,3 +49,54 @@ describe("AngleSliderRangeInput", () => {
         expect(el.getAttribute("aria-valuetext")).toBe("90 degrees");
     });
 });
+
+test("the angle and value text follow the external form and live limits", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "rotation";
+    const fixture = TestBed.createComponent(AngleSliderRangeInput);
+    try {
+        for (const [key, value] of Object.entries({
+            label: "Rotation",
+            form: form.id,
+            name: "angle",
+            step: 15,
+            value: "187.5",
+        }))
+            fixture.componentRef.setInput(key, value);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const field: HTMLInputElement = fixture.nativeElement.querySelector("input");
+        const read = () => [
+            new FormData(form).get("angle"),
+            field.getAttribute("aria-valuenow"),
+            field.getAttribute("aria-valuetext"),
+        ];
+        expect(read()).toEqual(["195", "195", "195°"]);
+        field.value = "240";
+        field.dispatchEvent(new Event("input"));
+        fixture.componentRef.setInput("min", 210);
+        fixture.componentRef.setInput("valueTextSuffix", " degrees");
+        fixture.detectChanges();
+        expect(read()).toEqual(["240", "240", "240 degrees"]);
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        fixture.detectChanges();
+        expect(read()).toEqual(["210", "210", "210 degrees"]);
+        fixture.componentRef.setInput("disabled", true);
+        fixture.detectChanges();
+        field.value = "300";
+        field.dispatchEvent(new Event("input"));
+        expect(fixture.componentInstance.value()).toBe("210");
+    } finally {
+        fixture.destroy();
+        form.remove();
+    }
+});
+
+test("an empty angle has a numeric accessible value", () => {
+    const fixture = TestBed.createComponent(AngleSliderRangeInput);
+    fixture.detectChanges();
+    const field = fixture.nativeElement.querySelector("input");
+    expect(field.getAttribute("aria-valuenow")).toBe(field.value);
+    expect(field.getAttribute("aria-valuetext")).toBe(field.value + "°");
+});

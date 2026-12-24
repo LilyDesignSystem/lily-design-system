@@ -1,6 +1,6 @@
-import { render, screen } from "@solidjs/testing-library";
+import { waitFor, fireEvent, render, screen } from "@solidjs/testing-library";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./AngleSliderRangeInput";
 
@@ -132,4 +132,41 @@ describe("AngleSliderRangeInput", () => {
         await user.tab();
         expect(document.activeElement).toBe(slider);
     });
+});
+
+test("keeps submitted and spoken angles together through edits and an external reset", async () => {
+    const onChange = vi.fn();
+    render(() => (
+        <>
+            <form id="rotation" />
+            <fieldset>
+                <Subject
+                    label="Rotation"
+                    form="rotation"
+                    name="angle"
+                    value={187.5}
+                    step={15}
+                    valueTextSuffix=" degrees"
+                    onChange={onChange}
+                />
+            </fieldset>
+        </>
+    ));
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    const read = () => [
+        new FormData(field.form!).get("angle"),
+        field.getAttribute("aria-valuenow"),
+        field.getAttribute("aria-valuetext"),
+    ];
+    expect(read()).toEqual(["195", "195", "195 degrees"]);
+    fireEvent.input(field, { target: { value: "225" } });
+    await waitFor(() => expect(read()).toEqual(["225", "225", "225 degrees"]));
+    field.form!.reset();
+    fireEvent.input(field, { target: { value: "240" } });
+    await waitFor(() => expect(read()).toEqual(["240", "240", "240 degrees"]));
+    field.form!.reset();
+    await waitFor(() => expect(read()).toEqual(["195", "195", "195 degrees"]));
+    field.closest("fieldset")!.disabled = true;
+    fireEvent.input(field, { target: { value: "60" } });
+    expect(onChange.mock.calls).toEqual([[225], [240]]);
 });

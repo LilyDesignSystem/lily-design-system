@@ -2,6 +2,7 @@
 import { expect, test, vi } from "vitest";
 import {
     rangePair,
+    steppedRangeValue,
     nativeRangePair,
     nativeRangeValue,
     rangeLimits,
@@ -41,4 +42,20 @@ test("two thumbs share ordered defaults and clamp against the browser's rounded 
     vi.spyOn(upper, "valueAsNumber", "get").mockReturnValue(40);
     expect(nativeRangePair(lower, upper, 42, 43, limits)).toEqual({ low: 40, high: 40 });
     expect(lower.value).toBe("40");
+});
+
+test("angle steps start at the minimum and ties choose the higher available step", () => {
+    expect(steppedRangeValue(187.5, 0, 360, 15)).toBe(195);
+    expect(steppedRangeValue(-22.5, -90, 90, 15)).toBe(-15);
+    expect(steppedRangeValue(89, 10, 180, 15)).toBe(85);
+    expect(steppedRangeValue(180, 10, 180, 15)).toBe(175);
+    expect(steppedRangeValue(0.29, 0, 0.29, 0.01)).toBe(0.29);
+    expect(steppedRangeValue(1.005, 0, 2, 0.01)).toBe(1.01);
+    expect(steppedRangeValue(0.3, 0, 0.3, 0.1)).toBe(0.3);
+    expect(steppedRangeValue(0.15, 0, 1, 0.1)).toBe(0.2);
+    expect(steppedRangeValue(3e-7, 1e-7, 1e-6, 1e-7)).toBe(3e-7);
+    expect(steppedRangeValue(NaN, 0, 360, 0)).toBe(180);
+    expect(steppedRangeValue(40.5, 0, 360, Infinity)).toBe(41);
+    expect(steppedRangeValue(2, 0, 4, 1e-110)).toBe(2);
+    expect(steppedRangeValue(1, 0, 4, 10)).toBe(0);
 });

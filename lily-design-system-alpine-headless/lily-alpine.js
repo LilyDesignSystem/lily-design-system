@@ -2825,7 +2825,8 @@ export default function lily(Alpine) {
 
     // Read the native thumb after a reset, including an external form
     // associated after Alpine started. A later edit wins over that reset.
-    Alpine.data("lilySlider", () => ({
+    Alpine.data("lilySlider", (suffix = "°") => ({
+        suffix,
         value: 50,
         init() {
             const field = this.$root;

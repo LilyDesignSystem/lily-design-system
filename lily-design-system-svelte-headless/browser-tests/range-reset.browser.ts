@@ -1,5 +1,7 @@
 import { flushSync, mount, unmount } from "svelte";
+import { userEvent } from "vitest/browser";
 import { expect, test } from "vitest";
+import AngleSliderRangeInput from "../components/AngleSliderRangeInput/AngleSliderRangeInput.svelte";
 import Slider from "../components/Slider/Slider.svelte";
 import RangeInput from "../components/RangeInput/RangeInput.svelte";
 import RangeFieldset from "../components/RangeFieldset/RangeFieldset.svelte";
@@ -61,7 +63,7 @@ test("two thumbs in a shadow tree use the external form's restored pair for an i
     }
 });
 
-for (const [name, Subject] of Object.entries({ RangeInput, Slider })) {
+for (const [name, Subject] of Object.entries({ RangeInput, Slider, AngleSliderRangeInput })) {
     test(
         name + " follows native steps, disabled fieldsets and resets in a shadow tree",
         async () => {
@@ -125,3 +127,36 @@ for (const [name, Subject] of Object.entries({ RangeInput, Slider })) {
         },
     );
 }
+
+test("an angle announces the native step before and after a keyboard edit and reset", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    const app = mount(AngleSliderRangeInput, {
+        target: form,
+        props: {
+            label: "Rotation",
+            name: "angle",
+            step: 15,
+            value: 187.5,
+            valueTextSuffix: " degrees",
+        },
+    });
+    try {
+        flushSync();
+        const field = form.querySelector("input")!;
+        const read = () => [
+            new FormData(form).get("angle"),
+            field.getAttribute("aria-valuenow"),
+            field.getAttribute("aria-valuetext"),
+        ];
+        expect(read()).toEqual(["195", "195", "195 degrees"]);
+        field.focus();
+        await userEvent.keyboard("{ArrowUp}");
+        expect(read()).toEqual(["210", "210", "210 degrees"]);
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(read()).toEqual(["195", "195", "195 degrees"]);
+    } finally {
+        await unmount(app);
+        form.remove();
+    }
+});

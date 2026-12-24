@@ -25,7 +25,7 @@ public static class ComponentExamples
         ["alba-community-health-index-view"] = new("razor", "<AlbaCommunityHealthIndexView Label=\"Community Health Index\">...</AlbaCommunityHealthIndexView>\n", new List<ExampleVariant> { }),
         ["alert"] = new("razor", "<Alert>\n    Content\n</Alert>\n", new List<ExampleVariant> { }),
         ["alert-dialog"] = new("razor", "<AlertDialog Title=\"...\" Description=\"...\" @bind-Open=\"isOpen\">\n    Content\n</AlertDialog>\n", new List<ExampleVariant> { }),
-        ["angle-slider-range-input"] = new("razor", "<AngleSliderRangeInput Label=\"...\">\n    Content\n</AngleSliderRangeInput>\n", new List<ExampleVariant> { }),
+        ["angle-slider-range-input"] = new("razor", "<AngleSliderRangeInput Label=\"Rotation\" @bind-Value=\"rotation\" Step=\"15\" />\n\n@code {\n    private double rotation = 90;\n}\n", new List<ExampleVariant> { }),
         ["announcement-banner"] = new("html", "<div class=\"announcement-banner\" role=\"region\" aria-label=\"a banner highlighting important messages for all users\">AnnouncementBanner</div>\n", new List<ExampleVariant> { }),
         ["answer"] = new("razor", "<Answer>\n    Content\n</Answer>\n", new List<ExampleVariant> { }),
         ["area-chart"] = new("html", "<div class=\"area-chart\" aria-label=\"an area chart visualization showing sized components in continuous data\">AreaChart</div>\n", new List<ExampleVariant> { }),

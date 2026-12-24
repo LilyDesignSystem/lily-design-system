@@ -63,7 +63,9 @@
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { omit } from "solid-js";
+import { createEffect, createSignal, omit, onSettled, untrack } from "solid-js";
+import { afterFieldReset } from "./after-form-reset";
+import { rangeLimits, steppedRangeValue } from "./range-value";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { nameWarning } from "./name-warning";
@@ -120,27 +122,52 @@ export default function AngleSliderRangeInput(props: AngleSliderRangeInputProps)
         "valueTextSuffix",
         "onChange",
     );
-    const valueText = () => `${p.value}${p.valueTextSuffix}`;
+    const limits = () => rangeLimits(p.min, p.max, 360);
+    const snap = (angle: number) => steppedRangeValue(angle, limits().min, limits().max, p.step);
+    const initial = untrack(() => snap(p.value));
+    const [current, setCurrent] = createSignal(initial);
+    const position = () => snap(current());
+    createEffect(
+        () => p.value,
+        (next) => {
+            setCurrent(next);
+        },
+    );
+    let field!: HTMLInputElement;
+    const warn = nameWarning("AngleSliderRangeInput", p);
+    onSettled(() => {
+        const restore = () => setCurrent(field.valueAsNumber);
+        restore();
+        return afterFieldReset(field, restore, field);
+    });
 
     return (
         <input
-            ref={nameWarning("AngleSliderRangeInput", p)}
+            ref={(input) => {
+                field = input;
+                warn(input);
+            }}
             class={`angle-slider-range-input ${p.class}`}
             type="range"
-            value={p.value}
-            defaultValue={p.value}
-            onInput={(e) => p.onChange?.(Number(e.currentTarget.value))}
-            min={p.min}
-            max={p.max}
+            min={limits().min}
+            max={limits().max}
             step={p.step}
+            defaultValue={initial}
+            value={position()}
+            onInput={(e) => {
+                if (e.currentTarget.matches(":disabled")) return;
+                const next = e.currentTarget.valueAsNumber;
+                setCurrent(next);
+                p.onChange?.(next);
+            }}
             disabled={p.disabled}
             name={p.name}
             id={p.id}
             aria-label={p.label || undefined}
-            aria-valuemin={attr(p.min)}
-            aria-valuemax={attr(p.max)}
-            aria-valuenow={attr(p.value)}
-            aria-valuetext={valueText()}
+            aria-valuemin={attr(limits().min)}
+            aria-valuemax={attr(limits().max)}
+            aria-valuenow={attr(position())}
+            aria-valuetext={`${position()}${p.valueTextSuffix}`}
             {...restProps}
         />
     );
