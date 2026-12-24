@@ -18,6 +18,7 @@ const site = path.join(top, "lilydesignsystem.github.io");
 const routes = path.join(site, "src", "routes");
 const out = path.join(site, "static", "sitemap.xml");
 const ORIGIN = "https://lilydesignsystem.com";
+const check = process.argv.includes("--check");
 
 function walk(dir, rel, acc) {
     if (fs.existsSync(path.join(dir, "+page.svelte"))) acc.push(rel);
@@ -107,15 +108,16 @@ const body = pages
     .map((rel) => {
         const [freq, pri] = rank(rel);
         const loc = `${ORIGIN}/${rel ? rel + "/" : ""}`;
-        return `  <url><loc>${loc}</loc><lastmod>${lastmod(rel)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
+        // Check mode ignores dates, so skip the git log lookup for every route.
+        const date = check ? "" : `<lastmod>${lastmod(rel)}</lastmod>`;
+        return `  <url><loc>${loc}</loc>${date}<changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
     })
     .join("\n");
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 
-if (process.argv.includes("--check")) {
-    const strip = (s) => s.replace(/<lastmod>[^<]*<\/lastmod>/g, "");
+if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, "utf-8") : "";
-    if (strip(have) !== strip(xml)) {
+    if (have.replace(/<lastmod>[^<]*<\/lastmod>/g, "") !== xml) {
         console.error(
             "bin/generate-sitemap: static/sitemap.xml is out of date — run bin/generate-sitemap",
         );

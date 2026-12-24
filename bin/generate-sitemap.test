@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Verify static and generated framework URLs in a tiny checkout without relying on real Git history.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+site="$scratch/lilydesignsystem.github.io"
+mkdir -p "$scratch/bin" "$site/src/routes/guide" "$site/src/lib/framework-docs" "$site/static"
+cp "$here/generate-sitemap" "$scratch/bin/"
+touch "$site/src/routes/guide/+page.svelte"
+data="$site/src/lib/framework-docs/widgets.json"
+echo '{"id":"widgets","components":{"quantity-input-div":{}}}' > "$data"
+cat > "$scratch/bin/git" <<'GIT'
+#!/bin/sh
+echo call >> "$CALLS"
+echo 2026-01-01
+GIT
+chmod +x "$scratch/bin/git"
+export PATH="$scratch/bin:$PATH" CALLS="$scratch/calls"
+generate-sitemap
+grep -qF '/widgets/components/quantity-input-div/</loc><lastmod>2026-01-01</lastmod>' "$site/static/sitemap.xml"
+grep -qF '/guide/</loc><lastmod>2026-01-01</lastmod>' "$site/static/sitemap.xml"
+: > "$CALLS"
+generate-sitemap --check
+if [ -s "$CALLS" ]; then echo "check queried Git for ignored dates" >&2; exit 1; fi
+echo '{"id":"widgets","components":{"date-field":{}}}' > "$data"
+if generate-sitemap --check >"$scratch/output" 2>&1; then
+    echo "check missed a changed framework component" >&2
+    exit 1
+fi
+grep -qF "out of date" "$scratch/output"

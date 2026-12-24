@@ -40,11 +40,11 @@ for line in m.group(1).splitlines():
     elif "--check" in check and "--check" not in script.read_text():
         errors.append(f"{gen.group(1)} is listed with --check but the script has none")
 
-# The gate runners call other scripts' --check (commit-if-green runs Prettier's); they generate nothing.
-skip = {"bin/test", "bin/ci", "bin/ci.test", "bin/commit-if-green", "bin/check-generated-files"}
+# Gate runners and their .test scripts invoke generators without generating files themselves.
+skip = {"bin/test", "bin/ci", "bin/commit-if-green", "bin/check-generated-files"}
 for script in sorted((top / "bin").iterdir()):
     rel = f"bin/{script.name}"
-    if script.is_file() and rel not in skip and rel not in listed:
+    if script.is_file() and script.suffix != ".test" and rel not in skip and rel not in listed:
         try:
             if "--check" in script.read_text():
                 errors.append(f"{rel} supports --check but is missing from the Generated files table")
