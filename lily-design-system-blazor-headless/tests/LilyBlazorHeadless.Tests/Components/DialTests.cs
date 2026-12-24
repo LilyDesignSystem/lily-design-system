@@ -171,6 +171,19 @@ public class DialTests : TestContext
         Assert.Equal(0.3, _reported);
     }
 
+    [Theory]
+    [InlineData("3", "3")]
+    [InlineData(null, null)]
+    public void A_passed_tabindex_replaces_the_dials_own(string? given, string? rendered)
+    {
+        var cut = Make(20);
+        cut.SetParametersAndRender(p => p.Add(x => x.AdditionalAttributes,
+            new Dictionary<string, object> { ["tabindex"] = given!, ["aria-disabled"] = null! }));
+        Assert.Equal(rendered, cut.Find(".dial").GetAttribute("tabindex"));
+        Press(cut, "End");
+        Assert.Equal(100, _reported);
+    }
+
     [Fact]
     public void Aria_disabled_prevents_keyboard_changes_and_removes_the_tab_stop()
     {

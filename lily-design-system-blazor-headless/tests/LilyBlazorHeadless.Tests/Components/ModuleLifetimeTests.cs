@@ -321,6 +321,18 @@ public class ModuleLifetimeTests : TestContext
         Assert.Equal("0", cut.Find("button").GetAttribute("aria-valuenow"));
     }
 
+    [Fact]
+    public async Task A_dial_disabled_while_the_direction_loads_does_not_move()
+    {
+        var runtime = Use(hold: "import");
+        var cut = RenderComponent<Dial>(p => p.Add(x => x.Label, "Volume").Add(x => x.Value, 20));
+        var pressed = cut.Find(".dial").KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        runtime.Resume.SetResult();
+        await pressed.WaitAsync(TimeSpan.FromSeconds(3));
+        Assert.Equal("20", cut.Find(".dial").GetAttribute("aria-valuenow"));
+    }
+
     [Theory]
     [InlineData("true", false)]
     [InlineData("false", true)]
