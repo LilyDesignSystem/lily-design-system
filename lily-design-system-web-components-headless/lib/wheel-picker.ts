@@ -79,7 +79,8 @@ export function wheelIndexNearest(
 ): number {
     if (!Number.isFinite(centre))
         throw new WheelPickerError("centre", `centre ${String(centre)} is not a finite number`);
-    if (middles.length !== options.length || !middles.every(Number.isFinite)) {
+    // findIndex also visits missing coordinates in sparse arrays.
+    if (middles.length !== options.length || middles.findIndex((n) => !Number.isFinite(n)) !== -1) {
         throw new WheelPickerError(
             "middles",
             `middles must be ${options.length} finite numbers, one per option`,
@@ -90,7 +91,15 @@ export function wheelIndexNearest(
     options.forEach((option, index) => {
         if (option.disabled) return;
         const distance = Math.abs(middles[index] - centre);
-        if (distance < bestDistance) {
+        // Finite coordinates can still overflow on subtraction. Two
+        // overflowing middles must both be across zero from the centre.
+        if (
+            best === -1 ||
+            distance < bestDistance ||
+            (distance === Infinity &&
+                bestDistance === Infinity &&
+                Math.abs(middles[index]) < Math.abs(middles[best]))
+        ) {
             best = index;
             bestDistance = distance;
         }
@@ -127,6 +136,7 @@ export interface WheelScrollWatch {
  * Calling the returned function also removes the listeners.
  */
 export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch) {
+    let wheelEvent: Event | undefined;
     let turned = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     // Settle a quiet spell after the last wheel, scroll or scrollend event, never at once: Firefox fires scrollend after each
@@ -138,32 +148,44 @@ export function watchWheelScroll(list: HTMLElement, watch: WheelScrollWatch) {
     };
     const cancel = (): void => {
         turned = false;
+        wheelEvent = undefined;
         clearTimeout(timer);
     };
     const gesture = (): void => {
         cancel();
         turned = !watch.disabled();
     };
-    const wheeled = (): void => {
-        gesture();
+    const wheeled = (event: Event & { ctrlKey?: boolean }): void => {
+        // Browsers deliver pinch zoom as Ctrl+wheel. A listener later
+        // in the dispatch can also cancel a wheel before it scrolls.
+        cancel();
+        if (event.ctrlKey || event.defaultPrevented || watch.disabled()) return;
+        turned = true;
+        wheelEvent = event;
         rest();
     };
     const settle = (): void => {
+        const prevented = wheelEvent?.defaultPrevented;
         cancel();
-        if (watch.disabled()) return;
+        if (prevented || watch.disabled()) return;
         const horizontal = watch.orientation() === "horizontal";
         const box = list.getBoundingClientRect();
         const centre = horizontal ? box.left + box.width / 2 : box.top + box.height / 2;
-        const middles = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'), (el) => {
+        // Match click handling. A partial render has no reliable mapping
+        // from row positions to values, so wait for a new gesture.
+        const rows = list.querySelectorAll<HTMLElement>(':scope > [role="option"]');
+        const options = watch.options();
+        if (rows.length !== options.length) return;
+        const middles = Array.from(rows, (el) => {
             const row = el.getBoundingClientRect();
             return horizontal ? row.left + row.width / 2 : row.top + row.height / 2;
         });
-        const index = wheelIndexNearest(watch.options(), middles, centre);
+        const index = wheelIndexNearest(options, middles, centre);
         if (index < 0) return;
         if (index !== watch.selected()) watch.choose(index);
         else if (Math.abs(middles[index] - centre) > 1) watch.recentre();
     };
-    const events: [string, () => void][] = [
+    const events: [string, (event: Event) => void][] = [
         ["wheel", wheeled],
         ["touchstart", gesture],
         ["pointerdown", gesture],

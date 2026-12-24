@@ -96,6 +96,23 @@ async function settled(list: HTMLElement, changes: string[]) {
     return Number(last);
 }
 
+test("zoom and cancelled turns ignore a programmatic scroll, then normal selection resumes", async () => {
+    const { list, changes } = picker("06");
+    list.scrollTop += 120;
+    await expect.poll(() => middleOption(list)).not.toBe("06");
+    const turn = async (ctrlKey: boolean) => {
+        list.dispatchEvent(new WheelEvent("wheel", { ctrlKey, deltaY: 40, cancelable: true }));
+        await pause(WHEEL_SCROLL_SETTLE_MS + 50);
+    };
+    await turn(true);
+    list.addEventListener("wheel", (event) => event.preventDefault(), { once: true });
+    await turn(false);
+    expect(changes).toEqual([]);
+    expect(list.querySelector<HTMLElement>('[aria-selected="true"]')?.dataset.value).toBe("06");
+    await turn(false);
+    await expect.poll(() => changes).toEqual([middleOption(list)]);
+});
+
 test("a notched mouse wheel: three notches down choose one later hour, once", async () => {
     const { list, changes } = picker("06");
     await userEvent.hover(list);

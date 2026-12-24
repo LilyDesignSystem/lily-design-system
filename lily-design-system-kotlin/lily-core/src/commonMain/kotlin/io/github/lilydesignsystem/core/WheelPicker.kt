@@ -46,7 +46,10 @@ public fun wheelIndexNearest(options: List<WheelOption>, middles: List<Double>, 
     options.forEachIndexed { index, option ->
         if (option.disabled) return@forEachIndexed
         val distance = kotlin.math.abs(middles[index] - centre)
-        if (distance < bestDistance) {
+        // If both differences overflow, the nearer middle has the smaller magnitude.
+        if (best == -1 || distance < bestDistance ||
+            (distance.isInfinite() && bestDistance.isInfinite() && kotlin.math.abs(middles[index]) < kotlin.math.abs(middles[best]))
+        ) {
             best = index
             bestDistance = distance
         }
@@ -80,7 +83,7 @@ public fun nextWheelIndex(
     if (position == -1) return if (key == WheelMoveKey.ArrowDown || key == WheelMoveKey.PageDown) first else last
     if (key == WheelMoveKey.ArrowDown) return if (position + 1 < enabled.size) enabled[position + 1] else if (loop) first else current
     if (key == WheelMoveKey.ArrowUp) return if (position > 0) enabled[position - 1] else if (loop) last else current
-    if (key == WheelMoveKey.PageDown) return enabled[minOf(enabled.size - 1, position + page)]
+    if (key == WheelMoveKey.PageDown) return enabled[position + minOf(page, enabled.lastIndex - position)]
     return enabled[maxOf(0, position - page)] // PageUp; Home and End returned above
 }
 

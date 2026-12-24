@@ -4,6 +4,26 @@ namespace LilyDesignSystem.Maui.Tests;
 
 public class WheelPickerKeysTests
 {
+    [Fact]
+    public void OversizedPagesStopAtEnabledEnds()
+    {
+        WheelPickerOption[] options = [
+            new("a", "A"), new("b", "B"), new("c", "C"), new("d", "D", true)
+        ];
+        Assert.Equal(2, WheelPickerKeys.NextIndex(options, 1, "PageDown", true, int.MaxValue));
+        Assert.Equal(0, WheelPickerKeys.NextIndex(options, 1, "PageUp", true, int.MaxValue));
+    }
+
+    [Theory]
+    [InlineData("a\u20ddb")]
+    [InlineData("a\U0001d165b")]
+    [InlineData("a\u093eb")]
+    public void TypeaheadIgnoresAllCombiningMarkCategories(string label)
+    {
+        WheelPickerOption[] options = [new("a", label, true), new("b", label)];
+        Assert.Equal(1, WheelPickerKeys.TypeaheadIndex(options, -1, "ab"));
+    }
+
     [Theory]
     [InlineData(500, 499, "j")]
     [InlineData(500, 1200, "mj")]

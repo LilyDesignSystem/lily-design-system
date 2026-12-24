@@ -8,6 +8,34 @@ describe("WheelPicker", function () {
         await browser.url("file://" + path.resolve(__dirname, "wheel-picker.html"));
     });
 
+    it("zoom and late cancellation leave the submitted value alone until an ordinary turn", async function () {
+        const result = await browser.execute(async () => {
+            const list = document.querySelector(".wheel-picker-list");
+            const field = document.querySelector("input[type=hidden]");
+            const initial = field.value;
+            list.getBoundingClientRect = () => ({ top: 0, height: 100 });
+            list.querySelectorAll('[role="option"]').forEach((row) => {
+                row.getBoundingClientRect = () => ({
+                    top: row.dataset.value === "5" ? 40 : 0,
+                    height: 20,
+                });
+            });
+            const turn = async (ctrlKey) => {
+                list.dispatchEvent(
+                    new WheelEvent("wheel", { ctrlKey, cancelable: true, deltaY: 5 }),
+                );
+                await new Promise((resolve) => setTimeout(resolve, 200));
+                return field.value;
+            };
+            const zoom = await turn(true);
+            list.addEventListener("wheel", (event) => event.preventDefault(), { once: true });
+            return { initial, zoom, cancelled: await turn(false), moved: await turn(false) };
+        });
+        expect(result.zoom).toBe(result.initial);
+        expect(result.cancelled).toBe(result.initial);
+        expect(result.moved).toBe("5");
+    });
+
     it("uses the live owner and lets a new selection win after reset", async function () {
         const values = await browser.execute(async () => {
             const form = document.body.appendChild(document.createElement("form"));

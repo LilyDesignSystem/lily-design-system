@@ -76,6 +76,60 @@
       "fn": "wheelIndexNearest",
       "args": [
         [
+          { "value": "a", "label": "A" },
+          { "value": "b", "label": "B" },
+          { "value": "c", "label": "C", "disabled": true }
+        ],
+        [-1.7e308, -1.5e308, 0],
+        1.7e308
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          { "value": "a", "label": "A" },
+          { "value": "b", "label": "B" },
+          { "value": "c", "label": "C" },
+          { "value": "d", "label": "D", "disabled": true }
+        ],
+        1,
+        "PageDown",
+        { "pageSize": 1e30, "loop": true }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          { "value": "a", "label": "A", "disabled": true },
+          { "value": "b", "label": "B" },
+          { "value": "c", "label": "C" }
+        ],
+        2,
+        "PageUp",
+        { "pageSize": 1e30, "loop": true }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          { "value": "a", "label": "A\u20ddB", "disabled": true },
+          { "value": "b", "label": "A\ud834\udd65B" }
+        ],
+        -1,
+        "ab\u093e"
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
           {
             "value": "a",
             "label": "Ålesund"

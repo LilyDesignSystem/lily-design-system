@@ -56,7 +56,10 @@ public func wheelIndexNearest(_ options: [WheelOption], middles: [Double], centr
     var bestDistance = Double.infinity
     for (index, option) in options.enumerated() where !option.disabled {
         let distance = abs(middles[index] - centre)
-        if distance < bestDistance {
+        // If both differences overflow, the two middles lie on the
+        // opposite side of zero from the centre. Smaller magnitude wins.
+        if best == -1 || distance < bestDistance ||
+            (distance.isInfinite && bestDistance.isInfinite && abs(middles[index]) < abs(middles[best])) {
             best = index
             bestDistance = distance
         }
@@ -72,7 +75,6 @@ public func nextWheelIndex(
 ) throws(WheelPickerError) -> Int {
     try checkCurrent(current, options.count)
     guard pageSize.isFinite, pageSize >= 1, pageSize.rounded(.down) == pageSize else { throw .pageSize }
-    let page = Int(pageSize)
     let enabled = options.indices.filter { !options[$0].disabled }
     guard let first = enabled.first, let last = enabled.last else { return -1 }
     if key == .home { return first }
@@ -82,8 +84,12 @@ public func nextWheelIndex(
     }
     if key == .arrowDown { return position + 1 < enabled.count ? enabled[position + 1] : (loop ? first : current) }
     if key == .arrowUp { return position > 0 ? enabled[position - 1] : (loop ? last : current) }
-    if key == .pageDown { return enabled[min(enabled.count - 1, position + page)] }
-    return enabled[max(0, position - page)]  // PageUp; Home and End returned above
+    // Bound the distance before converting a potentially huge Double to Int.
+    if key == .pageDown {
+        let step = Int(min(pageSize, Double(enabled.count - 1 - position)))
+        return enabled[position + step]
+    }
+    return enabled[position - Int(min(pageSize, Double(position)))]
 }
 
 public struct WheelTypeahead: Sendable, Equatable {

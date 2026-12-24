@@ -94,3 +94,19 @@ test("reset follows the live owner, also without a hidden field, and stops on di
     await tick();
     assert.equal(calls.length, 2);
 });
+
+test("a zoom gesture or cancelled wheel never reports a selection to .NET", async (t) => {
+    const { list, calls, handle } = mount(t);
+    const { WheelEvent } = list.ownerDocument.defaultView;
+    const turn = async (ctrlKey) => {
+        list.dispatchEvent(new WheelEvent("wheel", { ctrlKey, deltaY: 5, cancelable: true }));
+        await new Promise((resolve) => setTimeout(resolve, 200));
+    };
+    await turn(true);
+    list.addEventListener("wheel", (event) => event.preventDefault(), { once: true });
+    await turn(false);
+    assert.deepEqual(calls, []);
+    await turn(false);
+    assert.deepEqual(calls, ["OnWheelChoose"]);
+    handle.dispose();
+});

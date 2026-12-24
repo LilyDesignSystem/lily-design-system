@@ -250,6 +250,93 @@ describe("watchWheelScroll", () => {
         vi.useRealTimers();
     });
 
+    test("zoom and cancelled wheel events never change the selection", () => {
+        const list = document.createElement("div");
+        list.innerHTML = '<div role="option">A</div>';
+        const choose = vi.fn();
+        const stop = watchWheelScroll(list, {
+            options: () => opts(["A"]),
+            selected: () => -1,
+            orientation: () => "vertical",
+            disabled: () => false,
+            choose,
+            recentre: vi.fn(),
+        });
+        list.dispatchEvent(new WheelEvent("wheel", { ctrlKey: true, deltaY: 10 }));
+        list.dispatchEvent(new Event("scroll"));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        const cancelled = new WheelEvent("wheel", { cancelable: true, deltaY: 10 });
+        cancelled.preventDefault();
+        list.dispatchEvent(cancelled);
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        list.addEventListener("wheel", (event) => event.preventDefault(), { once: true });
+        list.dispatchEvent(new WheelEvent("wheel", { cancelable: true, deltaY: 10 }));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        expect(choose).not.toHaveBeenCalled();
+        list.dispatchEvent(new WheelEvent("wheel", { deltaY: 10 }));
+        vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        expect(choose).toHaveBeenCalledExactlyOnceWith(0);
+        stop();
+    });
+
+    test("settling skips incomplete renders and never counts nested options", () => {
+        const list = document.createElement("div");
+        const choose = vi.fn();
+        const stop = watchWheelScroll(list, {
+            options: () => opts(["A", "B"]),
+            selected: () => -1,
+            orientation: () => "vertical",
+            disabled: () => false,
+            choose,
+            recentre: vi.fn(),
+        });
+        const settle = () => {
+            list.dispatchEvent(new Event("wheel"));
+            vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        };
+        list.innerHTML = '<div role="option">A</div>';
+        settle();
+        expect(choose).not.toHaveBeenCalled();
+        list.innerHTML =
+            '<div role="option">A<div role="option">nested</div></div><div role="option">B</div>';
+        list.firstElementChild!.getBoundingClientRect = () => ({ top: 30, height: 10 }) as DOMRect;
+        settle();
+        expect(choose).toHaveBeenCalledExactlyOnceWith(1);
+        stop();
+    });
+
+    test("horizontal settling ignores disabled rows and an already centred selection", () => {
+        const list = document.createElement("div");
+        list.innerHTML = '<div role="option">A</div><div role="option">B</div>';
+        list.getBoundingClientRect = () => ({ left: 10, width: 120 }) as DOMRect;
+        list.firstElementChild!.getBoundingClientRect = () => ({ left: 10, width: 20 }) as DOMRect;
+        list.lastElementChild!.getBoundingClientRect = () => ({ left: 60, width: 20 }) as DOMRect;
+        let options = opts(["A", "B"], [0, 1]);
+        const choose = vi.fn();
+        const recentre = vi.fn();
+        const stop = watchWheelScroll(list, {
+            options: () => options,
+            selected: () => 1,
+            orientation: () => "horizontal",
+            disabled: () => false,
+            choose,
+            recentre,
+        });
+        const turn = () => {
+            list.dispatchEvent(new Event("wheel"));
+            vi.advanceTimersByTime(WHEEL_SCROLL_SETTLE_MS);
+        };
+        turn();
+        options = opts(["A", "B"]);
+        turn();
+        expect(choose).not.toHaveBeenCalled();
+        expect(recentre).not.toHaveBeenCalled();
+        options = opts(["A", "B"], [1]);
+        turn();
+        expect(choose).toHaveBeenCalledExactlyOnceWith(0);
+        stop();
+    });
+
     test("chooses the enabled option at the centre, recentres the selected one, and cleans up", () => {
         const list = document.createElement("div");
         list.innerHTML = '<div role="option">A</div><div role="option">B</div>';
@@ -436,6 +523,9 @@ describe("invalid input is an error (checked arithmetic)", () => {
     });
     test("middles that do not match the options, or a centre that is not finite", () => {
         expect(reason(() => wheelIndexNearest(opts, [0], 10))).toBe("middles");
+        const partial: number[] = [];
+        partial[1] = 10;
+        expect(reason(() => wheelIndexNearest(opts, partial, 10))).toBe("middles");
         expect(reason(() => wheelIndexNearest(opts, [0, Infinity], 10))).toBe("middles");
         expect(reason(() => wheelIndexNearest(opts, [0, 40], NaN))).toBe("centre");
     });

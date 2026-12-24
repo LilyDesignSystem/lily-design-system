@@ -26,6 +26,24 @@ public class WheelPickerTests : TestContext
     private static string? Selected(IRenderedComponent<WheelPicker> c) =>
         c.FindAll("[role=option]").FirstOrDefault(o => o.GetAttribute("aria-selected") == "true")?.TextContent;
 
+    [Fact]
+    public void VeryLargePagesStopAtTheFirstAndLastEnabledOptions()
+    {
+        var cut = Render(p => p.Add(x => x.PageSize, int.MaxValue).Add(x => x.Loop, true));
+        cut.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
+        Assert.Equal("May", Selected(cut));
+        cut.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = "PageUp" });
+        Assert.Equal("January", Selected(cut));
+    }
+
+    [Fact]
+    public void TypeaheadSkipsMarksWithoutSplittingSupplementaryCharacters()
+    {
+        WheelPickerOption[] options = [new("a", "A\u20ddB"), new("b", "A\U0001d165B")];
+        Assert.Equal(0, WheelPickerKeys.TypeaheadIndex(options, 0, "ab\u093e"));
+        Assert.Equal(1, WheelPickerKeys.TypeaheadIndex(options, 1, "ab"));
+    }
+
     [Theory]
     [InlineData("reset")]
     [InlineData("move")]

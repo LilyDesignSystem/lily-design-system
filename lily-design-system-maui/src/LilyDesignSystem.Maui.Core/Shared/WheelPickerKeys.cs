@@ -52,7 +52,7 @@ public static class WheelPickerKeys
         {
             "ArrowDown" => position + 1 < enabled.Count ? enabled[position + 1] : loop ? first : current,
             "ArrowUp" => position > 0 ? enabled[position - 1] : loop ? last : current,
-            "PageDown" => enabled[Math.Min(enabled.Count - 1, position + pageSize)],
+            "PageDown" => enabled[position + Math.Min(pageSize, enabled.Count - 1 - position)],
             "PageUp" => enabled[Math.Max(0, position - pageSize)],
             _ => current,
         };
@@ -96,8 +96,10 @@ public static class WheelPickerKeys
     private static string Fold(string text)
     {
         var sb = new StringBuilder();
-        foreach (var c in text.Normalize(NormalizationForm.FormD))
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+        foreach (var rune in text.Normalize(NormalizationForm.FormD).EnumerateRunes())
+            if (Rune.GetUnicodeCategory(rune) is not (UnicodeCategory.NonSpacingMark or
+                UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark))
+                sb.Append(rune.ToString());
         return sb.ToString().ToLowerInvariant();
     }
 }

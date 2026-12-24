@@ -15,19 +15,19 @@ import {
 export function attach(list, dotnet, state) {
     let current = state;
     const options = () =>
-        Array.from(list.querySelectorAll('[role="option"]'), (el) => ({
+        Array.from(list.querySelectorAll(':scope > [role="option"]'), (el) => ({
             value: el.getAttribute("data-value") ?? "",
             label: el.textContent ?? "",
             disabled: el.getAttribute("aria-disabled") === "true",
         }));
     const selected = () =>
-        Array.from(list.querySelectorAll('[role="option"]')).findIndex(
+        Array.from(list.querySelectorAll(':scope > [role="option"]')).findIndex(
             (el) => el.getAttribute("aria-selected") === "true",
         );
     // Only the list scrolls, never the page, and instantly. Moving by the distance between the two middles works on either
     // axis and right-to-left.
     const centre = () => {
-        const option = list.querySelector('[role="option"][aria-selected="true"]');
+        const option = list.querySelector(':scope > [role="option"][aria-selected="true"]');
         if (!option) return;
         const box = list.getBoundingClientRect();
         const row = option.getBoundingClientRect();
