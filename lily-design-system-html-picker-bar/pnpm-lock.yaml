@@ -13,25 +13,25 @@ importers:
     dependencies:
       '@lilydesignsystem/html-link-picker':
         specifier: ^0.2.0 || ^0.3.0
-        version: 0.2.0
+        version: 0.3.0
       '@lilydesignsystem/html-locale-picker':
         specifier: ^0.3.3 || ^0.4.0
-        version: 0.3.3
+        version: 0.4.0(@lilydesignsystem/html-headless@0.18.0)
       '@lilydesignsystem/html-search-picker':
         specifier: ^0.2.0 || ^0.3.0
-        version: 0.2.0
+        version: 0.3.0
       '@lilydesignsystem/html-share-picker':
         specifier: ^0.3.0 || ^0.4.0
-        version: 0.3.0
+        version: 0.4.0
       '@lilydesignsystem/html-text-size-picker':
         specifier: ^0.3.2 || ^0.4.0
-        version: 0.3.2
+        version: 0.4.0(@lilydesignsystem/html-headless@0.18.0)
       '@lilydesignsystem/html-theme-picker':
         specifier: ^0.6.0 || ^0.7.0
-        version: 0.6.0
+        version: 0.7.0(@lilydesignsystem/html-headless@0.18.0)
       '@lilydesignsystem/html-time-zone-picker':
         specifier: ^0.1.2 || ^0.2.0
-        version: 0.1.2
+        version: 0.2.0(@lilydesignsystem/html-headless@0.18.0)
     devDependencies:
       jsdom:
         specifier: ^31.3.0
@@ -235,37 +235,45 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/html-headless@0.10.0':
-    resolution: {integrity: sha512-Yi2fg9rMO4/zbrL7rY69yLXkeP7MsYFxht1Lf0ggSRpUUhf/3D09mZMbvdHIQexP7tneiaTb2vQPqcACPjXBTw==}
+  '@lilydesignsystem/html-headless@0.18.0':
+    resolution: {integrity: sha512-oIMS/Vo/s9UCHjtbX+Y9L1kRv6n4PIPUatg1MFrjE1sqDMWKwgZHMRwwKbdhlhmYOegGRClxOsl9CFm5ghQK/g==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/html-link-picker@0.2.0':
-    resolution: {integrity: sha512-zXmNbRbkmVGkQghk/iomR3oNqDjK+x3fFEIwOWsdTR+/rNbq1jXcNl2mzYHSLaB4fEiCaReew43Xf9UlGV42tw==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/html-locale-picker@0.3.3':
-    resolution: {integrity: sha512-bbIT6SrYauVjCtMt1+Bs6jv65WT0aHhuyc9OtYbEWR93va2aERSsvVRMSP0xl5O0ebKvKZkfd3pC188FbbG/0w==}
+  '@lilydesignsystem/html-link-picker@0.3.0':
+    resolution: {integrity: sha512-0PbDpD0A6Ud7elp6kmvs2amHQebH4M/X8OOUfJo7khtV6fhbr5GhjqPpyQNRhWsL0FLYKy45fI1Op8PQhw1mng==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/html-search-picker@0.2.0':
-    resolution: {integrity: sha512-P5TzjFuff4psO6cuB9GbtGhZHaHiTWJ3Tq6WodAbTmcYoke1dwtPGR420ASgbt1QXD86rAnXPhZ8c5bveTnWtA==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/html-locale-picker@0.4.0':
+    resolution: {integrity: sha512-PZJsM1WLGb4ONqzi+BigzEMYZMcNOV3CR0nbggGNul0cNzSUU4KZVyFlrlj7opfLXzRRcaDJ448IEb+QhiY+Dw==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/html-headless': '>=0.13.0 <1.0.0'
 
-  '@lilydesignsystem/html-share-picker@0.3.0':
-    resolution: {integrity: sha512-GruZs1m2bojNQb/h0pnUVdRMs1AnXMFFyQyVrIiQCZ64pRm62NNrH//4eCmCptrRemm1417u/YNn5boUNAaphg==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/html-text-size-picker@0.3.2':
-    resolution: {integrity: sha512-9/PkJrUZNvStSg2gP4/m7f2yYM+r5AiLqgpBUe70MMxmHcEy/8OZlkrB9lVlrvwFbaW01y5wWdA0u9cMSr7Ufg==}
+  '@lilydesignsystem/html-search-picker@0.3.0':
+    resolution: {integrity: sha512-MOx1XiiTdRqpJ4q2JEo3JTQh6R5BH/dK9rByP2GCgarHb4/NKIg5q0e4Gz/mv7jQJeTSBOGVF+NwUorb4TYKIg==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/html-theme-picker@0.6.0':
-    resolution: {integrity: sha512-a/kYypQo5KuJd+RoiNYKPmnNgWCvdRdDK69+vrz9nq7AMpf7NLNlGkEaHStDmVru0bISh1jjllakSPBUZaf0+A==}
+  '@lilydesignsystem/html-share-picker@0.4.0':
+    resolution: {integrity: sha512-OZFrOmLnmEloY94U8i1Qkx6W227fcvo+SJ6GcqS//eXlniXf7gV3jfulNewRz54HZj+5a/Y4m4MxUu6BXgHKeA==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/html-time-zone-picker@0.1.2':
-    resolution: {integrity: sha512-BvIxrLBJlHYY5HEz833KwnmORa91scqLQPI+YvsmHE+tQZy+2wG6zuRUfv57gYD58pVlAXepBCtFWs1zHO3JyA==}
+  '@lilydesignsystem/html-text-size-picker@0.4.0':
+    resolution: {integrity: sha512-MGQ2x/6DsesmnWyom5PaOvnDWq+WD1CXGLMlH00rH4zND5JO0STIMnTQvGL24SMIa1fMzQvWWQKe1IsdXIdYXw==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/html-headless': '>=0.13.0 <1.0.0'
+
+  '@lilydesignsystem/html-theme-picker@0.7.0':
+    resolution: {integrity: sha512-wGj9Adkg67Slhbmfm5F285y507aWtGy30qX3/Y/KdahFlkB8gfyv1FvA2p9+gForOXHOadEZxiyIas4JTcAv+Q==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/html-headless': '>=0.13.0 <1.0.0'
+
+  '@lilydesignsystem/html-time-zone-picker@0.2.0':
+    resolution: {integrity: sha512-ZNZGdYoLpFvPITJDDrf2vDT4v1v5YCgbQN4IhE1nmpixwWWlu5Q7XBXSJwpRxHokrmuuOUqJhz95cgsNoSfW2g==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/html-headless': '>=0.10.0 <1.0.0'
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -1176,29 +1184,29 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/html-headless@0.10.0': {}
+  '@lilydesignsystem/html-headless@0.18.0': {}
 
-  '@lilydesignsystem/html-link-picker@0.2.0': {}
+  '@lilydesignsystem/html-link-picker@0.3.0': {}
 
-  '@lilydesignsystem/html-locale-picker@0.3.3':
+  '@lilydesignsystem/html-locale-picker@0.4.0(@lilydesignsystem/html-headless@0.18.0)':
     dependencies:
-      '@lilydesignsystem/html-headless': 0.10.0
+      '@lilydesignsystem/html-headless': 0.18.0
 
-  '@lilydesignsystem/html-search-picker@0.2.0': {}
+  '@lilydesignsystem/html-search-picker@0.3.0': {}
 
-  '@lilydesignsystem/html-share-picker@0.3.0': {}
+  '@lilydesignsystem/html-share-picker@0.4.0': {}
 
-  '@lilydesignsystem/html-text-size-picker@0.3.2':
+  '@lilydesignsystem/html-text-size-picker@0.4.0(@lilydesignsystem/html-headless@0.18.0)':
     dependencies:
-      '@lilydesignsystem/html-headless': 0.10.0
+      '@lilydesignsystem/html-headless': 0.18.0
 
-  '@lilydesignsystem/html-theme-picker@0.6.0':
+  '@lilydesignsystem/html-theme-picker@0.7.0(@lilydesignsystem/html-headless@0.18.0)':
     dependencies:
-      '@lilydesignsystem/html-headless': 0.10.0
+      '@lilydesignsystem/html-headless': 0.18.0
 
-  '@lilydesignsystem/html-time-zone-picker@0.1.2':
+  '@lilydesignsystem/html-time-zone-picker@0.2.0(@lilydesignsystem/html-headless@0.18.0)':
     dependencies:
-      '@lilydesignsystem/html-headless': 0.10.0
+      '@lilydesignsystem/html-headless': 0.18.0
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

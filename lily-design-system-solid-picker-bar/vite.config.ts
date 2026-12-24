@@ -40,5 +40,7 @@ export default defineConfig({
         setupFiles: ["./vitest-setup.ts"],
         include: ["**/*.test.tsx", "**/*.test.ts"],
         exclude: ["node_modules/**", "dist/**"],
+        // The pickers' peer dependency ships uncompiled JSX, which Node cannot import: let Vite compile it.
+        server: { deps: { inline: [/@lilydesignsystem\/solid-headless/] } },
     },
 });

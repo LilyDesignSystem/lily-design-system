@@ -13,17 +13,17 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/react-locale-picker':
-        specifier: 0.3.3
-        version: 0.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.4.0
+        version: 0.4.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lilydesignsystem/react-locale-translations':
-        specifier: 0.7.0
-        version: 0.7.0
+        specifier: 0.8.0
+        version: 0.8.0
       '@lilydesignsystem/react-text-size-picker':
-        specifier: 0.3.2
-        version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.4.0
+        version: 0.4.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lilydesignsystem/react-theme-picker':
-        specifier: 0.6.0
-        version: 0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.7.0
+        version: 0.7.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next:
         specifier: ^16.5.3
         version: 16.5.3(@babel/core@7.29.13)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -532,35 +532,38 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/react-headless@0.8.0':
-    resolution: {integrity: sha512-HvVdxa+e5z3c7LfO7rmlgfAcUImYHB7cHRXsJ+kr/OnuB1oHUNKKFR7+rgIn/BHTL2atXH4inpAN3o4sAnK82Q==}
+  '@lilydesignsystem/react-headless@0.17.0':
+    resolution: {integrity: sha512-sZ8uwOqa4Mu4s7KI267mRg8DEjcpWtk9wvGu1Mk7eDueUDOhXyRuvQpwmnNDgq5TdHh6p/QoeVvNQZBo3OIoLg==}
     engines: {node: '>=26'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@lilydesignsystem/react-locale-picker@0.3.3':
-    resolution: {integrity: sha512-JQzWuOLiAXDOoNiX45MdPA6WNIa/KT+6mFXr+I0UHsOInU5Ge0HSU6jmmzyrflPDONqw36Ttjrwwfne2RzEuaA==}
+  '@lilydesignsystem/react-locale-picker@0.4.0':
+    resolution: {integrity: sha512-IAFl2wQBdKVugkhpEy3A3hHNWZ/yOZtgtxk8UzV/JlzcgQMhLHqLdBPoyzOMKsK4p1TaXDPoedyQQKHE78iCjg==}
     engines: {node: '>=26'}
     peerDependencies:
+      '@lilydesignsystem/react-headless': '>=0.12.0 <1.0.0'
       react: '>=18'
       react-dom: '>=18'
 
-  '@lilydesignsystem/react-locale-translations@0.7.0':
-    resolution: {integrity: sha512-op+c2aLmK4glSHgpZ+xXxaFMaCJgKaHw+VELCC5T2WzPFq6wUx/YcPubN0mNJej7isMSaXK27t+d6Plfy5zaYw==}
+  '@lilydesignsystem/react-locale-translations@0.8.0':
+    resolution: {integrity: sha512-ItwlcXwQKjaaBA02BCFlILiIwxpxudokUDf7Jne8Bl0oAY8tfF4LoltGlA636LPl3zO443CWP8jTAGf8VpXPQg==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/react-text-size-picker@0.3.2':
-    resolution: {integrity: sha512-833Ffpq9Xk6lr34pt2A5jLeTb8Gdtgw1aPBSvJRrSQdEH+FB4mFQM+P5oIhP4jKJD+/p18So4PjA07eNdSXr4w==}
+  '@lilydesignsystem/react-text-size-picker@0.4.0':
+    resolution: {integrity: sha512-b2Rhb85fgKvpFmrGOOdhgv/sHolT9ByCaA4TQxkw254Pl05yBqZD+cGkwwl4fq4ywSIUD8Fv0RE6F6B/ZG8nvw==}
     engines: {node: '>=26'}
     peerDependencies:
+      '@lilydesignsystem/react-headless': '>=0.12.0 <1.0.0'
       react: '>=18'
       react-dom: '>=18'
 
-  '@lilydesignsystem/react-theme-picker@0.6.0':
-    resolution: {integrity: sha512-WngksH+zDhKha/tUFNWxccw3DMbFhbJSCWO2i+jD6lRHGHGl1nK7xMYoRXeeK3xBmaEmRV9EEBZUf7KCXFbYkg==}
+  '@lilydesignsystem/react-theme-picker@0.7.0':
+    resolution: {integrity: sha512-VBrxVVju2uo20aasczrufPbIQkFkKmoxyVSti/ADmNsc/bqdsaEv1xryKG6iV6uhgcRU2J8fvRQSDoLhU39Pdg==}
     engines: {node: '>=26'}
     peerDependencies:
+      '@lilydesignsystem/react-headless': '>=0.12.0 <1.0.0'
       react: '>=18'
       react-dom: '>=18'
 
@@ -2319,28 +2322,28 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/react-headless@0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lilydesignsystem/react-locale-picker@0.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-locale-picker@0.4.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@lilydesignsystem/react-headless': 0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lilydesignsystem/react-headless': 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lilydesignsystem/react-locale-translations@0.7.0': {}
+  '@lilydesignsystem/react-locale-translations@0.8.0': {}
 
-  '@lilydesignsystem/react-text-size-picker@0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-text-size-picker@0.4.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@lilydesignsystem/react-headless': 0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lilydesignsystem/react-headless': 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lilydesignsystem/react-theme-picker@0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-theme-picker@0.7.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@lilydesignsystem/react-headless': 0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lilydesignsystem/react-headless': 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 

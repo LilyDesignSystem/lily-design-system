@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@lilydesignsystem/nunjucks-listbox-behavior':
         specifier: ^0.1.0 || ^0.2.0
-        version: 0.1.0
+        version: 0.2.0
     devDependencies:
       jsdom:
         specifier: ^30.1.3
@@ -268,9 +268,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0':
-    resolution: {integrity: sha512-DaFmhvthcVR3I7Q6qDeywdNr2qSjLqJZId6/dA6eZOgrdMu/ozvqxXQkgVO4FeMnrK5c+Dk89M0cxyuixLRvFA==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0':
+    resolution: {integrity: sha512-6rYW50yjNZv65GXrJ0308GbIv7kdJa4JdH6JaSgDMXt4vcaG4wOVDY3U9BuYGHJjIFfGHetPJuJUUu1deOEekQ==}
+    engines: {node: '>=26'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -1241,7 +1241,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0': {}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

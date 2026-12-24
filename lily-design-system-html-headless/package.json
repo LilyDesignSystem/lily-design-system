@@ -22,7 +22,7 @@
     "chromedriver": "^159.0.3",
     "storybook": "^11.1.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "wdio-chromedriver-service": "^8.1.1"
   },
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",

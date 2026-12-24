@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@lilydesignsystem/nunjucks-listbox-behavior':
         specifier: ^0.1.0 || ^0.2.0
-        version: 0.1.0
+        version: 0.2.0
     devDependencies:
       '@lilydesignsystem/nunjucks-headless':
         specifier: ^0.15.0
@@ -232,9 +232,9 @@ packages:
       nunjucks:
         optional: true
 
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0':
-    resolution: {integrity: sha512-DaFmhvthcVR3I7Q6qDeywdNr2qSjLqJZId6/dA6eZOgrdMu/ozvqxXQkgVO4FeMnrK5c+Dk89M0cxyuixLRvFA==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0':
+    resolution: {integrity: sha512-6rYW50yjNZv65GXrJ0308GbIv7kdJa4JdH6JaSgDMXt4vcaG4wOVDY3U9BuYGHJjIFfGHetPJuJUUu1deOEekQ==}
+    engines: {node: '>=26'}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -1169,7 +1169,7 @@ snapshots:
     optionalDependencies:
       nunjucks: 3.2.4
 
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0': {}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

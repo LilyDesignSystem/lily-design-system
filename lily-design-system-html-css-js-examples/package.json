@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@lilydesignsystem/html-locale-translations": "0.7.0",
+    "@lilydesignsystem/html-locale-translations": "0.8.0",
     "@playwright/test": "^1.66.1",
     "@wdio/cli": "^10.2.0",
     "@wdio/local-runner": "^10.2.0",

@@ -13,25 +13,25 @@ importers:
     dependencies:
       '@lilydesignsystem/web-components-link-picker':
         specifier: ^0.2.3 || ^0.3.0
-        version: 0.2.3
+        version: 0.3.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-locale-picker':
         specifier: ^0.3.4 || ^0.4.0
-        version: 0.3.4
+        version: 0.4.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-search-picker':
         specifier: ^0.2.3 || ^0.3.0
-        version: 0.2.3
+        version: 0.3.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-share-picker':
         specifier: ^0.3.3 || ^0.4.0
-        version: 0.3.3
+        version: 0.4.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-text-size-picker':
         specifier: ^0.3.3 || ^0.4.0
-        version: 0.3.3
+        version: 0.4.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-theme-picker':
         specifier: ^0.6.0 || ^0.7.0
-        version: 0.6.0
+        version: 0.7.0(@lilydesignsystem/web-components-headless@0.19.0)
       '@lilydesignsystem/web-components-time-zone-picker':
         specifier: ^0.1.3 || ^0.2.0
-        version: 0.1.3
+        version: 0.2.0(@lilydesignsystem/web-components-headless@0.19.0)
     devDependencies:
       jsdom:
         specifier: ^30.1.3
@@ -283,37 +283,51 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/web-components-headless@0.9.0':
-    resolution: {integrity: sha512-O6crEtvig9x3WMAebozLt6MoBi4QjFFiajK2h0/Nv4FbczMXma3bHrjxakH9HDjIR7ESgIkkjn9lFZWzzm/OUg==}
+  '@lilydesignsystem/web-components-headless@0.19.0':
+    resolution: {integrity: sha512-Q9SkkZkgggGFlpPDdqdtm9snUdamhuMvYSOdg+WCcj4HpqPpN/lth676Fh0ruCeRXJeFcri1QVfSVRg1yew8Yw==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-link-picker@0.2.3':
-    resolution: {integrity: sha512-i1FROdSbTik3R5t9HRszt3xCV/3fJtSAwh/V3vV0s9SuTIhZE2/B2IOiP7HoUxTMlOY/cYLzs5ht1vfza2Rl3g==}
+  '@lilydesignsystem/web-components-link-picker@0.3.0':
+    resolution: {integrity: sha512-gsfJmTYhL2JGJ8vwdkmJ/QIg9ofQuACRtwR7IHvyNtZlB2mol0Cl4Y+febWwa+jqosz7P+63mPSov0f5F7oZXw==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-locale-picker@0.3.4':
-    resolution: {integrity: sha512-arHuqgpCUGIstHvOvUzVb475R9QyBe7Su1CbCYGcLJvop47aCcPZxuS9ExP9VicF2bAIq6k1rn8Ljm/QpIpJDA==}
+  '@lilydesignsystem/web-components-locale-picker@0.4.0':
+    resolution: {integrity: sha512-L9xinYPMR6Cpkw4GjhRJi6YJJYDr5n9HbA6iBzeFpIwp4FtskxyRdmaok5NgG9i9WmE3g51KUYPjD7YNdn05ow==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-search-picker@0.2.3':
-    resolution: {integrity: sha512-EcSAah2uSXaQu0ZmbOZ7hK0/N8efBKgj4O2grYKnIYO6284T1m6O8pLS3BdeN/9KKCTkvhcwyAt0JoTl769uKw==}
+  '@lilydesignsystem/web-components-search-picker@0.3.0':
+    resolution: {integrity: sha512-QJS8aXQa3owLTbm/jeGnCr20DH6gDXMXU83D/A1jGblSto7qjcxWfxFN/5zyLyaLWdia2+sWFO0nqtXUBGqkcA==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-share-picker@0.3.3':
-    resolution: {integrity: sha512-Jvb5AO4aHattJ+iX13WyDEmQO68YFMXkSLKSqh3ccE+reg/QnMow6qlFlA5uaaxgqshqK1KWpxlhfH2mnF7h9A==}
+  '@lilydesignsystem/web-components-share-picker@0.4.0':
+    resolution: {integrity: sha512-7hsFVBjCZe0ysbTL9RIgZAGt7lv0kfB09ZNma9jDIlqLSHe28SBrUvksUoUZ0Ell/zzcBMzmn6z1x3h+XVQfvw==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-text-size-picker@0.3.3':
-    resolution: {integrity: sha512-pzy/YVc4qTMM7UY6eaZJzlqDF1EGAfw26tx4DevtPxCPEdCUpdPqa3gg88oqvMZYY+3oVOV2KPXHltQrXYzRkA==}
+  '@lilydesignsystem/web-components-text-size-picker@0.4.0':
+    resolution: {integrity: sha512-Q8IpJ7icxyHfUDG2gLQsqdLDYQa1Ak0SfVqTfZfJpN+NwU+VfS/M3k5FH6DuF7LxOazO+G+6um2X3bdT++e5oA==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-theme-picker@0.6.0':
-    resolution: {integrity: sha512-LNdSfEooSe0iCA33MUQRi1/hcaWIJO1RsDvn8TZfo7KN3wddOFBzpj9tkJBX5ThJHa4UpjmlEPLteBz1UF3+HA==}
+  '@lilydesignsystem/web-components-theme-picker@0.7.0':
+    resolution: {integrity: sha512-/7lLcVGRunlhWnLgAqZZd0ej8j0SZQvD/FN7v/POCz9xup+1fkWorU8WhdXUFEUVBcYlk7n0DecmzXm6AVGNWA==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-time-zone-picker@0.1.3':
-    resolution: {integrity: sha512-+JQA0839fL6ZvEKvxs95xpv+98N7V3IILk3yWqJgrXTvQvL7i6emX6Edm3J8czGm5QRh9oXBDH4g5O+3g/Ze0A==}
+  '@lilydesignsystem/web-components-time-zone-picker@0.2.0':
+    resolution: {integrity: sha512-+ppv9elxHhqW37XvhGXuK2VQeaMD0RmA2XsntRfaNc8RdsSPxl5IHwCIlfBNKUe6V5cJrRmOl0VC/aktmJUbPg==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -1264,35 +1278,35 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/web-components-headless@0.9.0': {}
+  '@lilydesignsystem/web-components-headless@0.19.0': {}
 
-  '@lilydesignsystem/web-components-link-picker@0.2.3':
+  '@lilydesignsystem/web-components-link-picker@0.3.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-locale-picker@0.3.4':
+  '@lilydesignsystem/web-components-locale-picker@0.4.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-search-picker@0.2.3':
+  '@lilydesignsystem/web-components-search-picker@0.3.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-share-picker@0.3.3':
+  '@lilydesignsystem/web-components-share-picker@0.4.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-text-size-picker@0.3.3':
+  '@lilydesignsystem/web-components-text-size-picker@0.4.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-theme-picker@0.6.0':
+  '@lilydesignsystem/web-components-theme-picker@0.7.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-time-zone-picker@0.1.3':
+  '@lilydesignsystem/web-components-time-zone-picker@0.2.0(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

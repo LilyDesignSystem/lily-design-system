@@ -26,7 +26,7 @@
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B",
@@ -42,9 +42,9 @@
   },
   "dependencies": {
     "@lilydesignsystem/svelte-headless": "0.23.0",
-    "@lilydesignsystem/svelte-kanban-board": "0.9.0",
+    "@lilydesignsystem/svelte-kanban-board": "0.9.1",
     "@lilydesignsystem/svelte-locale-picker": "0.5.0",
-    "@lilydesignsystem/svelte-locale-translations": "0.10.0",
+    "@lilydesignsystem/svelte-locale-translations": "0.11.0",
     "@lilydesignsystem/svelte-text-size-picker": "0.5.0",
     "@lilydesignsystem/svelte-theme-picker": "0.7.0"
   },

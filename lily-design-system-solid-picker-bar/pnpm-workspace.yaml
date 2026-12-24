@@ -31,6 +31,7 @@ minimumReleaseAgeExclude:
   - "@lilydesignsystem/solid-share-picker@0.1.0"
   - "@lilydesignsystem/solid-text-size-picker@0.1.0"
   - "@lilydesignsystem/solid-time-zone-picker@0.1.0"
+  - vite@8.4.6
 overrides:
   # GHSA advisory (2026-12-24): @solidjs/babel-plugin asks for parse5 7, which has no fix for a denial of service; 8.1.1 has it.
   "parse5@<8.1.1": "^8.1.1"

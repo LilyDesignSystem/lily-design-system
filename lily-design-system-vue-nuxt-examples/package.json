@@ -15,10 +15,10 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@lilydesignsystem/vue-locale-picker": "0.3.3",
-    "@lilydesignsystem/vue-text-size-picker": "0.3.2",
-    "@lilydesignsystem/vue-theme-picker": "0.6.0",
-    "@lilydesignsystem/vue-locale-translations": "0.7.0",
+    "@lilydesignsystem/vue-locale-picker": "0.4.0",
+    "@lilydesignsystem/vue-text-size-picker": "0.4.0",
+    "@lilydesignsystem/vue-theme-picker": "0.7.0",
+    "@lilydesignsystem/vue-locale-translations": "0.8.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48"
   },
@@ -32,7 +32,7 @@
     "jsdom": "^31.3.0",
     "storybook": "^11.1.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.4"
   },

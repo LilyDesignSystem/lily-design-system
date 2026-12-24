@@ -14,12 +14,12 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@lilydesignsystem/svelte-calendar": "^0.8.0",
-    "@lilydesignsystem/svelte-data-grid": "^0.12.0",
-    "@lilydesignsystem/svelte-gantt-chart": "^0.9.0",
+    "@lilydesignsystem/svelte-calendar": "^0.8.1",
+    "@lilydesignsystem/svelte-data-grid": "^0.12.1",
+    "@lilydesignsystem/svelte-gantt-chart": "^0.9.1",
     "@lilydesignsystem/svelte-headless": "^0.23.0",
-    "@lilydesignsystem/svelte-kanban-board": "^0.9.0",
-    "@lilydesignsystem/svelte-locale-translations": "^0.10.0",
+    "@lilydesignsystem/svelte-kanban-board": "^0.9.1",
+    "@lilydesignsystem/svelte-locale-translations": "^0.11.0",
     "@lilydesignsystem/svelte-markdown-editor": "^0.2.0",
     "@lilydesignsystem/svelte-org-editor": "^0.2.0",
     "@lilydesignsystem/svelte-picker-bar": "^0.13.0",
@@ -35,7 +35,7 @@
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B",
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",

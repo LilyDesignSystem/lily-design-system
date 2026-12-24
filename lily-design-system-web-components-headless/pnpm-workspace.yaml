@@ -1,5 +1,8 @@
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - vite@8.4.6
+
 # vite@8.2.2's optional esbuild peer resolves to 0.27.7 (below the
 # 0.28.1 GHSA fix) while storybook pulls a separate, already-patched
 # 0.28.2 -- two copies in the tree. vite's own peer range (^0.27.0 ||

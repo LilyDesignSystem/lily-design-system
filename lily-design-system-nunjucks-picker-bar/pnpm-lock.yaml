@@ -13,25 +13,25 @@ importers:
     dependencies:
       '@lilydesignsystem/nunjucks-link-picker':
         specifier: ^0.2.0 || ^0.3.0
-        version: 0.2.0
+        version: 0.3.0
       '@lilydesignsystem/nunjucks-locale-picker':
         specifier: ^0.3.1 || ^0.4.0
-        version: 0.3.1
+        version: 0.4.0
       '@lilydesignsystem/nunjucks-search-picker':
         specifier: ^0.2.0 || ^0.3.0
-        version: 0.2.0
+        version: 0.3.0
       '@lilydesignsystem/nunjucks-share-picker':
         specifier: ^0.3.0 || ^0.4.0
-        version: 0.3.0
+        version: 0.4.0
       '@lilydesignsystem/nunjucks-text-size-picker':
         specifier: ^0.3.0 || ^0.4.0
-        version: 0.3.0
+        version: 0.4.0
       '@lilydesignsystem/nunjucks-theme-picker':
         specifier: ^0.6.0 || ^0.7.0
-        version: 0.6.0
+        version: 0.7.0
       '@lilydesignsystem/nunjucks-time-zone-picker':
         specifier: ^0.1.0 || ^0.2.0
-        version: 0.1.0
+        version: 0.2.0
     devDependencies:
       jsdom:
         specifier: ^31.3.0
@@ -238,36 +238,36 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/nunjucks-link-picker@0.2.0':
-    resolution: {integrity: sha512-hGIL3tJxTySwOFbyFOX+d/CCuPalFpeitc/tug9xLOg+bhjmGM2KxIRCV3FFCe3CCldkvZv3GCIuf76L6rwG/Q==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0':
-    resolution: {integrity: sha512-DaFmhvthcVR3I7Q6qDeywdNr2qSjLqJZId6/dA6eZOgrdMu/ozvqxXQkgVO4FeMnrK5c+Dk89M0cxyuixLRvFA==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/nunjucks-locale-picker@0.3.1':
-    resolution: {integrity: sha512-M73BlRY2vAvruBUW7JvSffxOvrognhePPVDC8mOGiQI1rqTjA1VQiHByybQp7YlBR7wRm5+BQrQvg7sG6sRHkA==}
+  '@lilydesignsystem/nunjucks-link-picker@0.3.0':
+    resolution: {integrity: sha512-/1Y8EMXV2YLehUdPM9xVmFV1aucTP72EWdXUO4dqR7vZXVYBKq/MBtzXpn5qFpX61ChP/qWPUNdqANb2r801Wg==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/nunjucks-search-picker@0.2.0':
-    resolution: {integrity: sha512-g7SCSfS+XQVO14m1ksdEqYnIUXPzvaFz+QzCs+3L7g86gG6pQHqpBUPH7MyjQcgPoh9DRY5tXLq/LvBf6s91yw==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/nunjucks-share-picker@0.3.0':
-    resolution: {integrity: sha512-mWgR/6O84eTCJWDubkZjtUBp40v3O+o5dKCMzcU0yLzWQb2HhPztt64ejbYi3kie2Oq7iFERbpmq3bwgIe8bXQ==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/nunjucks-text-size-picker@0.3.0':
-    resolution: {integrity: sha512-gP/aBKPAk75WeVtJdawhptBMJn2Awu/+rMpaRcOjeSQy1d0UNmnlA03abaN+MAjCuHYmTj+fmdbUOwBohyXABg==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/nunjucks-theme-picker@0.6.0':
-    resolution: {integrity: sha512-CBsjVklk24oCPe6lq4vn8TUah6bV6AV7aMSo3f7YI+vdq2bxNT1zve99tziYoBoVQ6uXiwTFwQBWGZ0VQagkIw==}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0':
+    resolution: {integrity: sha512-6rYW50yjNZv65GXrJ0308GbIv7kdJa4JdH6JaSgDMXt4vcaG4wOVDY3U9BuYGHJjIFfGHetPJuJUUu1deOEekQ==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/nunjucks-time-zone-picker@0.1.0':
-    resolution: {integrity: sha512-FwEqQPs4pGpO5TW/QQpXrAmrYY+dKFtJOwUBvZqk48v+I+AI3YJGtiuhI2d/0Si56iKjmPWuhsDO8RSc6eSMZw==}
+  '@lilydesignsystem/nunjucks-locale-picker@0.4.0':
+    resolution: {integrity: sha512-f70xCwvoDE5Ji9y+ZUdJgj5bRHWiwdFFq8aAUYr+yLHF14CDP8upW4h7jK/KLBXzFhtL1fpT/aEPABqZigjj+A==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/nunjucks-search-picker@0.3.0':
+    resolution: {integrity: sha512-bicTWqTj1BnYXiJ4rCIS+yWY0NFPEn6nuc6X3uVNMkHpITPCoRjYnGkeOhgWxHVA8MKBWYvU+rlKqvURwfcxJQ==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/nunjucks-share-picker@0.4.0':
+    resolution: {integrity: sha512-jFB3wMVvhtEQD2vhvOW/WaFVJJtc37yBG5sGWOIglwoODhpsU5/uCT3VHkvt8PJC7wz234bo2F8NSaJxC8UJgA==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/nunjucks-text-size-picker@0.4.0':
+    resolution: {integrity: sha512-FvWd/Au5qbYjV6BrYb6MlqrWR0OYMnbwRdrtMY1yu5D2gS6kXBQXCPzUCUbQjchy2IaSVitZ3T9fVmIs3i29qQ==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/nunjucks-theme-picker@0.7.0':
+    resolution: {integrity: sha512-EsTseToOtjIuIpI5/4Jp5vGI2S8VcWAayDXamOVufMdydN1/+/++15Yutlok1mCjxpv5AZYzpyL1n7EjHPy6Ug==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/nunjucks-time-zone-picker@0.2.0':
+    resolution: {integrity: sha512-L6BxPx0hv7LJmffWF7+KcW2qbwL9RXPFjaahvXwx4dE2eMy34rR0qYZcC1DO/pfyGFPgRVuvMrw16i2nOnT1bg==}
     engines: {node: '>=26'}
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -1199,29 +1199,29 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/nunjucks-link-picker@0.2.0': {}
+  '@lilydesignsystem/nunjucks-link-picker@0.3.0': {}
 
-  '@lilydesignsystem/nunjucks-listbox-behavior@0.1.0': {}
+  '@lilydesignsystem/nunjucks-listbox-behavior@0.2.0': {}
 
-  '@lilydesignsystem/nunjucks-locale-picker@0.3.1':
+  '@lilydesignsystem/nunjucks-locale-picker@0.4.0':
     dependencies:
-      '@lilydesignsystem/nunjucks-listbox-behavior': 0.1.0
+      '@lilydesignsystem/nunjucks-listbox-behavior': 0.2.0
 
-  '@lilydesignsystem/nunjucks-search-picker@0.2.0': {}
+  '@lilydesignsystem/nunjucks-search-picker@0.3.0': {}
 
-  '@lilydesignsystem/nunjucks-share-picker@0.3.0': {}
+  '@lilydesignsystem/nunjucks-share-picker@0.4.0': {}
 
-  '@lilydesignsystem/nunjucks-text-size-picker@0.3.0':
+  '@lilydesignsystem/nunjucks-text-size-picker@0.4.0':
     dependencies:
-      '@lilydesignsystem/nunjucks-listbox-behavior': 0.1.0
+      '@lilydesignsystem/nunjucks-listbox-behavior': 0.2.0
 
-  '@lilydesignsystem/nunjucks-theme-picker@0.6.0':
+  '@lilydesignsystem/nunjucks-theme-picker@0.7.0':
     dependencies:
-      '@lilydesignsystem/nunjucks-listbox-behavior': 0.1.0
+      '@lilydesignsystem/nunjucks-listbox-behavior': 0.2.0
 
-  '@lilydesignsystem/nunjucks-time-zone-picker@0.1.0':
+  '@lilydesignsystem/nunjucks-time-zone-picker@0.2.0':
     dependencies:
-      '@lilydesignsystem/nunjucks-listbox-behavior': 0.1.0
+      '@lilydesignsystem/nunjucks-listbox-behavior': 0.2.0
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

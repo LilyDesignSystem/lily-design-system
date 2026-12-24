@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@lilydesignsystem/web-components-date-time-picker':
         specifier: ^0.2.3
-        version: 0.2.3
+        version: 0.2.4(@lilydesignsystem/web-components-headless@0.19.0)
     devDependencies:
       jsdom:
         specifier: ^30.1.3
@@ -265,12 +265,14 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/web-components-date-time-picker@0.2.3':
-    resolution: {integrity: sha512-FFjiAOgV0zZXxazv0BOfDzULvCUKqxiiv0unRHaKubl6qBHMUtUdXMsxOQV6I188tKSpT08wdO98zaAOLVeSQg==}
+  '@lilydesignsystem/web-components-date-time-picker@0.2.4':
+    resolution: {integrity: sha512-qgiY20zxDuNRNlwciE6z4B4Aiic0b/XmJD33u5IeejDPE7y84wtFe6yhlifsgtieLbc5jJLR5BV3m6zJ8I2wsA==}
     engines: {node: '>=26'}
+    peerDependencies:
+      '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
 
-  '@lilydesignsystem/web-components-headless@0.9.0':
-    resolution: {integrity: sha512-O6crEtvig9x3WMAebozLt6MoBi4QjFFiajK2h0/Nv4FbczMXma3bHrjxakH9HDjIR7ESgIkkjn9lFZWzzm/OUg==}
+  '@lilydesignsystem/web-components-headless@0.19.0':
+    resolution: {integrity: sha512-Q9SkkZkgggGFlpPDdqdtm9snUdamhuMvYSOdg+WCcj4HpqPpN/lth676Fh0ruCeRXJeFcri1QVfSVRg1yew8Yw==}
     engines: {node: '>=26'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -1222,11 +1224,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/web-components-date-time-picker@0.2.3':
+  '@lilydesignsystem/web-components-date-time-picker@0.2.4(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.9.0
+      '@lilydesignsystem/web-components-headless': 0.19.0
 
-  '@lilydesignsystem/web-components-headless@0.9.0': {}
+  '@lilydesignsystem/web-components-headless@0.19.0': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

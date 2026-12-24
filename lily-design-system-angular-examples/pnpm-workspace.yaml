@@ -8,6 +8,7 @@ minimumReleaseAgeExclude:
   - "@lilydesignsystem/angular-locale-picker@0.1.3"
   - "@lilydesignsystem/angular-text-size-picker@0.1.2"
   - "@lilydesignsystem/angular-theme-picker@0.1.2 || 0.4.0"
+  - vite@8.4.6
 # vite's optional esbuild peer resolves to 0.27.7 (below the
 # 0.28.1 GHSA fix) alongside a separately-patched 0.28.2 pulled in
 # elsewhere in the tree -- two copies. vite's own peer range
@@ -20,7 +21,7 @@ overrides:
   # others, 2026-12-02); it arrives through @mapbox/node-pre-gyp under nitro's file tracing.
   "tar@<8": "^8.0.2"
   "minimatch@<11.0.1": "^11.0.1"
-  vite: "^8.4.5"
+  vite: "^8.4.6"
   esbuild: "0.28.2"
   # js-yaml 3 (via front-matter) needs argparse only for its own CLI, which
   # nothing here runs; dropping it drops sprintf-js, which has no patched
