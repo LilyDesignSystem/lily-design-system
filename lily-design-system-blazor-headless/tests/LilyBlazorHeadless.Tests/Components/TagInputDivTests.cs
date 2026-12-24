@@ -191,6 +191,17 @@ public class TagInputDivTests : TestContext
         Assert.Equal("a,b", cut.Instance.Value);
     }
 
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("draft", "draft")]
+    public void The_script_is_given_the_text_the_field_started_with(string? value, string given)
+    {
+        var module = JSInterop.SetupModule(TagInputDiv.ModulePath);
+        module.SetupModule("attach", _ => true);
+        Make(p => p.Add(x => x.Value, value!));
+        Assert.Equal(given, Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[^1]);
+    }
+
     // P85-T9: Parse, as offerTags in shared/tag-entry.ts.
     [Theory]
     [InlineData("a, b ,c,d", "b,d", "b ,d", "a,c")]

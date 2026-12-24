@@ -24,4 +24,6 @@ minimumReleaseAgeExclude:
 # (^0.27.0 || ^0.28.0) already accepts 0.28.x, so pinning everyone
 # to one patched version is safe.
 overrides:
+  # GHSA advisory (2026-12-24): @solidjs/babel-plugin asks for parse5 7, which has no fix for a denial of service; 8.1.1 has it.
+  "parse5@<8.1.1": "^8.1.1"
   esbuild: "0.28.2"

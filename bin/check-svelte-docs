@@ -68,7 +68,16 @@ try {
     console.log("Checking " + examples.size + " Svelte examples...");
     const result = spawnSync(
         checker,
-        ["--tsconfig", "./tsconfig.json", "--fail-on-warnings", "--output", "machine-verbose"],
+        [
+            "--tsconfig",
+            "./tsconfig.json",
+            // The components the examples import still use these two (tasks.md P99-T14).
+            "--compiler-warnings",
+            "action_deprecated:ignore,const_tag_deprecated:ignore",
+            "--fail-on-warnings",
+            "--output",
+            "machine-verbose",
+        ],
         { cwd: work, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
     );
     if (result.error) throw result.error;

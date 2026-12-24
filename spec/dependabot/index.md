@@ -50,7 +50,7 @@ All 213 lockfiles updated in one batch: every package to its newest minor or pat
 - **Overrides for `domutils` (fixed in 4.1.0).** Angular's build pulls it in through `css-select` 4 and 5, which cannot use
   `domutils` 4, so `pnpm-workspace.yaml` there raises both (`css-select` 7). In the HTML packages it comes from WebdriverIO's
   `cheerio`, which only `getHTML()` loads and no spec calls: the override `webdriverio>cheerio: "-"` leaves it out. Remove each
-  override when its parent asks for `domutils` 4 itself.
+  override when its parent asks for `domutils` 4 itself. In the 23 Solid packages, `parse5` 7 (from `@solidjs/babel-plugin`) goes to 8.1.1 the same way.
 - **jsdom 31.3** has `matchMedia`, and its `setPointerCapture` throws for a pointer that is not down, as a browser's does. A test
   that makes up pointer events stubs `setPointerCapture`; a test of a missing `matchMedia` takes it away itself.
 - **fast-check 5** has no default export: `import * as fc from "fast-check"`.

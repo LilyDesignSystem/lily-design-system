@@ -130,6 +130,7 @@ test("a parent with no size, or no parent, moves nothing", () => {
 
     const lone = document.createElement("div");
     lone.setAttribute("aria-valuenow", "50");
+    lone.setPointerCapture = () => {}; // it throws for an element outside the document
     const onChange = vi.fn();
     attachSplitter(lone, { onChange });
     pointer(lone, "pointerdown", { pointerId: 1, clientX: 10 });
