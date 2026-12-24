@@ -69,6 +69,7 @@ Tests §8.69–§8.82. The data grid's cell types and export, applied to events.
 - Added right-to-left arrow keys (`isRtl`, `logicalKey`; Alt+Arrow event moves follow the arrow).
 - Added copy to the clipboard: `labels.copy` renders a button that puts the export (header row first, tab-separated) on the clipboard; `labels.copyAnnouncement`, `labels.copyFailed`, the client option `onCopy({ text, rowCount })` (return `false` to take over) and the `copy` event.
 - Added field `validate` (the editor stays open with `aria-invalid`; `labels.editRefused` announces the reason) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) reported through `onFieldEdit` and the `fieldedit` event; `labels.fieldUndoAnnouncement` / `fieldRedoAnnouncement`.
+- **Never over a later change** (P98-T5): undo applies only while the event still holds what the edit left, and redo only while it holds what the undo left. If `setEvents` brought another value since, the step is dropped, `onFieldEdit` is not called, and `labels.fieldUndoSkipped(event, field)` is announced when you give it. Write each edit into your events, as the calendar reads the value from them.
 - Added `eventCompare(a, b)`, which orders a day's events (stable).
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter, `agendaBelow` / `agendaDate`, range labels as text.
 

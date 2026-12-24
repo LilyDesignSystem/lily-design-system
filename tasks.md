@@ -5365,6 +5365,9 @@ impact on release integrity, form data safety, data correctness, keyboard access
       Done 2026-12-24: a step whose column is now read-only is dropped (§8.159), in all nine. Blazor had undo after all,
       with no later-change check, so it overwrote other people's edits; it now has the check and `Labels.UndoSkipped`. No
       separate hook for a replaced dataset: a step whose cell does not hold the value it left is dropped already.
+      The kanban board, calendar and Gantt chart had the same fault for their typed fields in every catalog (the check of
+      P80-T2 was only ever wired in the grids), so undo overwrote later changes there too, and reported edits for records that
+      were gone. Fixed the same day in all nine; Nunjucks's Gantt chart owns its data, so nothing can change under it.
 - [x] **P98-T6 (P1) Validate bare time-zone offsets and format DST `zoneLabel` at the resolved wall-time instant.**
       (done 2026-12-20 in `shared/cell-types.ts` and synced via `bin/sync-shared-modules`: rejected bare offsets
       with hours `> 23` or minutes `> 59`, and passed `v.time` to `zoneLabel` so `00:30` `Europe/London` on
@@ -5373,13 +5376,13 @@ impact on release integrity, form data safety, data correctness, keyboard access
       (done 2026-12-20 in `shared/cell-types.ts` and synced: added `hasStyleOrFields` shared across
       `partialDateFormatter`, `resultFormatter`, and `typeDefaults` for `date`, `time`, and `time-zone`.)
       Verify: `cd shared && pnpm exec vitest run cell-types.test.ts`.
-- [ ] **P98-T8 (P1) Fix `shared/critical-path.ts` backward-pass upper bound across long closures and validate lags.**
+- [x] **P98-T8 (P1) Fix `shared/critical-path.ts` backward-pass upper bound across long closures and validate lags.**
       Advice: bound the search by the project's latest feasible finish rather than lag plus a fixed margin,
       solve the monotone constraint over the actual calendar, validate `lag` as a finite integer before the
       working-day loop, and compare against exhaustive search on small generated calendars (including negative
       lags, long closures, and sparse working weeks). Verify: the 2026-01-05..2026-02-05 closure repro marks
       task A movable (positive slack, non-critical).
-      Rechecked 2026-12-22: the closure repro now gives task A 21 days of slack. Left: the `lag` check (see P99-T10).
+      Rechecked 2026-12-22: the closure repro now gives task A 21 days of slack. Done 2026-12-24 with the `lag` check (P99-T10).
 - [ ] **P98-T9 (P1) Preserve keyboard focus in `shared/overflow-navigation.ts` in both resize directions.**
       Advice: when shrinking hides a focused link inside the closed `More` disclosure, move focus to `More` (or
       open the disclosure and retain focus); when widening hides a focused `More`, focus the first restored
@@ -5495,9 +5498,10 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       `bin/coverage-report` covers three packages. Advice: add the others with their current figures as floors, so coverage can only
       rise, then add tests for the uncovered branches, starting with `DataGrid` and `DateTimePicker`. Verify: `docs/coverage.md` lists
       every package, and `coverage-floor.tsv` has a row for each.
-- [ ] **P99-T10 (P2) `criticalPath`: refuse a `lag` that is not a whole number.**
+- [x] **P99-T10 (P2) `criticalPath`: refuse a `lag` that is not a whole number.** (done 2026-12-24)
       `"2"` gives a finish in the year 7571, `NaN` is ignored, and 1.5 differs between calendar and working days. Raise a
       `RangeError`; no fallback. Verify: tests for a string, `NaN`, `Infinity` and a fraction, in both lag units.
+      The error names both tasks. Blazor's `Lag` is an `int`, so it has no such value to refuse.
 - [ ] **P99-T11 (P2) Excel and CSV export: the edge cases of the formats.**
       In `toXlsx`, escape text that looks like `_x0041_` and a carriage return, refuse or report a cell over 32,767 characters, and
       replace an apostrophe at either end of a sheet name. In `cellText`, defuse text that starts with a line feed or a full-width `＝`.

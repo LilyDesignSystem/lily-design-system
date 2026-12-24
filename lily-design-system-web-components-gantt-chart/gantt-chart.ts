@@ -71,6 +71,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history.js";
 import {
@@ -90,6 +91,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type FieldDef,
     type ResolvedField,
@@ -233,6 +235,8 @@ export type GanttLabels = {
     undoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (task label, field header, the text). */
     redoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (task label, field header). */
+    undoSkipped?: (taskLabel: string, fieldHeader: string) => string;
 };
 
 /** Mirrors the observed attributes / properties for typing convenience. */
@@ -940,9 +944,29 @@ export class GanttChart extends HTMLElement {
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
-        const step = direction === "undo" ? undoEdit(this.#history) : redoEdit(this.#history);
-        if (!step.record) return;
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+        // (P98-T5), or the step is dropped.
+        const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const task = this.#tasks.find((t) => t.id === top.ownerId);
+        const f = this.#resolvedFields.find((x) => x.id === top.fieldId);
+        const now =
+            task && f
+                ? {
+                      current: fieldValue(f, task.values),
+                      equals: this.#isFieldEditable(f) ? sameValue : () => false,
+                  }
+                : undefined;
+        const step =
+            direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);
         this.#history = step.history;
+        if (step.skipped) {
+            if (task && f)
+                this.#announce(this.#labels.undoSkipped?.(this.#taskLabel(task), f.header));
+            return;
+        }
+        if (!step.record || !task || !f) return;
         const { ownerId, fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
@@ -960,9 +984,6 @@ export class GanttChart extends HTMLElement {
                 composed: true,
             }),
         );
-        const task = this.#tasks.find((t) => t.id === ownerId);
-        const f = this.#resolvedFields.find((x) => x.id === fieldId);
-        if (!task || !f) return;
         const text =
             restored === null || restored === undefined
                 ? ""

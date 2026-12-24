@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import "@lilydesignsystem/html-date-time-picker";
 import { GanttChart } from "./gantt-chart.js";
@@ -180,6 +180,14 @@ describe("in-place edit: validate, undo, redo", () => {
     const tasks: GanttTask[] = [
         { id: "a", label: "A", start: "2026-10-01", end: "2026-10-02", values: { cost: 5 } },
     ];
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { taskId: string; fieldId: string; value: unknown }) => {
+            tasks.find((x) => x.id === e.taskId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        tasks[0].values = { cost: 5 };
+    });
     function edit(value: string): void {
         chart.querySelector<HTMLElement>(".gantt-chart-field-button")!.click();
         const field = chart.querySelector<HTMLInputElement>(".gantt-chart-field-editor")!;
@@ -196,7 +204,7 @@ describe("in-place edit: validate, undo, redo", () => {
         expect(chart.textContent).toContain("must not be negative");
     });
     test("§18.37 Ctrl+Z reports the earlier value through onFieldEdit; Ctrl+Shift+Z redoes", () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         mount({ tasks, fields, onFieldEdit });
         edit("9");
         key(active(), "z", { ctrlKey: true });
@@ -214,6 +222,16 @@ describe("in-place edit: validate, undo, redo", () => {
             value: 9,
             previous: 5,
         });
+    });
+    test("§18.49 an undo or redo is dropped, not applied, when the field changed since", () => {
+        const onFieldEdit = applies();
+        mount({ tasks, fields, onFieldEdit });
+        edit("9");
+        tasks[0].values!.cost = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        key(active(), "z", { ctrlKey: true });
+        key(active(), "y", { ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // dropped from both stacks
     });
 });
 

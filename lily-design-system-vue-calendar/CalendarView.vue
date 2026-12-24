@@ -134,6 +134,8 @@ export type CalendarViewLabels = {
     undoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (event title, field header, the text). */
     redoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (event title, field header). */
+    undoSkipped?: (eventTitle: string, fieldHeader: string) => string;
 };
 
 export type Props = {
@@ -332,6 +334,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history";
 import { civilDateToDate } from "./cell-types";
@@ -345,6 +348,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type ResolvedField,
 } from "./typed-fields";
@@ -689,16 +693,35 @@ function commitFieldEdit(refocus = true): boolean {
 
 /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `field-edit`. */
 function stepHistory(direction: "undo" | "redo"): void {
-    const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-    if (!step.record) return;
+    // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+    // (P98-T5), or the step is dropped.
+    const stack = direction === "undo" ? history.undo : history.redo;
+    const top = stack[stack.length - 1];
+    if (!top) return;
+    const calendarEvent = eventById.value.get(top.ownerId);
+    const f = resolvedFields.value.find((x) => x.id === top.fieldId);
+    const now =
+        calendarEvent && f
+            ? {
+                  current: fieldValue(f, calendarEvent.values),
+                  equals: isFieldEditable(f) ? sameValue : () => false,
+              }
+            : undefined;
+    const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
     history = step.history;
+    if (step.skipped) {
+        const skipped =
+            calendarEvent && f
+                ? props.labels?.undoSkipped?.(eventTitle(calendarEvent), f.header)
+                : undefined;
+        if (skipped) statusMessage.value = skipped;
+        return;
+    }
+    if (!step.record || !calendarEvent || !f) return;
     const { ownerId, fieldId, value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
     emit("field-edit", { eventId: ownerId, fieldId, value: restored, previous: replaced });
-    const calendarEvent = eventById.value.get(ownerId);
-    const f = resolvedFields.value.find((x) => x.id === fieldId);
-    if (!calendarEvent || !f) return;
     const text =
         restored === null || restored === undefined
             ? ""

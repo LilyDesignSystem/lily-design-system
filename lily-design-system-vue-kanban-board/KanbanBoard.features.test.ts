@@ -1,6 +1,6 @@
 import { cleanup, render, screen, fireEvent, waitFor } from "@testing-library/vue";
 import { nextTick } from "vue";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import KanbanBoard from "./KanbanBoard.vue";
 import type { KanbanCard, KanbanColumn, KanbanLabels } from "./KanbanBoard.vue";
@@ -273,11 +273,21 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
         editRefused: (t, h, m) => `${t} ${h}: ${m}`,
         fieldUndoAnnouncement: (t, h, text) => `Undid ${t} ${h}: ${text}`,
         fieldRedoAnnouncement: (t, h, text) => `Redid ${t} ${h}: ${text}`,
+        fieldUndoSkipped: (t, h) => `${t} ${h}: not undone`,
     };
     const base = { label: "Board", columns: cols, cards, fields: [FIELD], labels: L };
     const status = () => document.querySelector(".kanban-board-status")?.textContent;
     const button = () => document.querySelector<HTMLElement>(".kanban-board-field-button")!;
     const cell = () => document.querySelector<HTMLElement>("[data-row][data-col]")!;
+
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { cardId: string; fieldId: string; value: unknown }) => {
+            cards.find((x) => x.id === e.cardId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        cards[0].values = { points: 3 };
+    });
 
     async function edit(value: string): Promise<HTMLInputElement> {
         await fireEvent.click(button());
@@ -288,7 +298,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     }
 
     test("§8.128 a value validate refuses keeps the editor open, aria-invalid, and announces the reason", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         await edit("-4");
         expect(onFieldEdit).not.toHaveBeenCalled();
@@ -299,7 +309,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.129 typing again clears aria-invalid, and an acceptable value then commits", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         const input = await edit("-4");
         await fireEvent.input(input, { target: { value: "5" } });
@@ -314,7 +324,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.130 Ctrl+Z reports the earlier value through onFieldEdit and announces it", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         await edit("8");
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -328,7 +338,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.131 Ctrl+Shift+Z and Ctrl+Y redo", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         await edit("8");
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -351,7 +361,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.132 undo walks back through several edits, newest first", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         await edit("5");
         await edit("9");
@@ -359,7 +369,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
         expect(onFieldEdit).toHaveBeenLastCalledWith({
             cardId: "c1",
             fieldId: "points",
-            value: 3,
+            value: 5,
             previous: 9,
         });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -371,8 +381,40 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
         });
     });
 
+    test("§8.156 an undo or redo is dropped, not applied, when the field changed since", async () => {
+        const onFieldEdit = applies();
+        render(KanbanBoard, { props: { ...base, onFieldEdit } });
+        await edit("5");
+        cards[0].values!.points = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("One Points: not undone");
+        await fireEvent.keyDown(cell(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+        cards[0].values!.points = 3;
+        await edit("5");
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        cards[0].values!.points = 7;
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+    });
+
+    test("§8.157 an undo is dropped for a card locked since", async () => {
+        const onFieldEdit = applies();
+        render(KanbanBoard, { props: { ...base, onFieldEdit } });
+        await edit("5");
+        cards[0].locked = true;
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        cards[0].locked = false;
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("One Points: not undone");
+    });
+
     test("§8.133 with nothing to undo Ctrl+Z does nothing, and a new edit ends the redo chain", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, onFieldEdit } });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
         expect(onFieldEdit).not.toHaveBeenCalled();
@@ -385,7 +427,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.134 with undoable on and a move to take back, Ctrl+Z takes the move back first, then the field edit", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         const onMove = vi.fn();
         const { rerender } = render(KanbanBoard, {
             props: { ...base, onFieldEdit, onMove, undoable: true },
@@ -415,7 +457,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
     });
 
     test("§8.135 undo and redo do nothing in a readonly board or without onFieldEdit", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(KanbanBoard, { props: { ...base, readonly: true, onFieldEdit } });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
         expect(onFieldEdit).not.toHaveBeenCalled();

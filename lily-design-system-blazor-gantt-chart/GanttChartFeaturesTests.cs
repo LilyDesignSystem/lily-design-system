@@ -45,6 +45,7 @@ public class GanttChartFeaturesTests : TestContext
         EditRefused = (task, field, message) => $"{task} {field}: {message}",
         FieldUndoAnnouncement = (task, field, text) => $"Undid {field}: {text}",
         FieldRedoAnnouncement = (task, field, text) => $"Redid {field}: {text}",
+        FieldUndoSkipped = (task, field) => $"{task} {field}: not undone",
     };
 
     public GanttChartFeaturesTests()
@@ -138,12 +139,19 @@ public class GanttChartFeaturesTests : TestContext
         Assert.Equal("0", Active(cut).GetAttribute("data-col"));
     }
 
+    /// <summary>The record the editable tests change; a new one for each test.</summary>
+    private readonly GanttTask _record = new GanttTask { Id = "a", Label = "Design login", Start = "2026-10-01", End = "2026-10-03", Values = Values(("cost", 5)) };
+
     private IRenderedComponent<GanttChart> RenderEditable(List<GanttFieldEdit> edits)
         => Render(p =>
         {
             p.Add(x => x.Fields, Fields);
-            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<GanttFieldEdit>(this, e => edits.Add(e)));
-        });
+            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<GanttFieldEdit>(this, e =>
+            {
+                edits.Add(e);
+                _record.Values![e.FieldId] = e.Value; // the consumer owns the data, so it writes the edit into its record
+            }));
+        }, new[] { _record });
 
     [Fact]
     public void Section_14_106_A_Value_Validate_Refuses_Keeps_The_Editor_Open_Invalid_And_Announces_The_Reason()
@@ -179,6 +187,66 @@ public class GanttChartFeaturesTests : TestContext
         Active(cut).KeyDown(Key("z", ctrl: true, shift: true));
         Assert.Equal(3, edits.Count);
         Assert.Equal(9d, Convert.ToDouble(edits[2].Value));
+    }
+
+    private IRenderedComponent<GanttChart> EditedTo9(List<GanttFieldEdit> edits)
+    {
+        var cut = RenderEditable(edits);
+        cut.Find("[data-task-id='a'] .gantt-chart-field-button").Click();
+        cut.Find("input.gantt-chart-field-editor").Input("9");
+        cut.Find("input.gantt-chart-field-editor").KeyDown(Key("Enter"));
+        Assert.Single(edits);
+        return cut;
+    }
+
+    [Fact]
+    public void An_Undo_Or_Redo_Is_Dropped_When_The_Field_Changed_Since()
+    {
+        var edits = new List<GanttFieldEdit>();
+        var cut = EditedTo9(edits);
+        _record.Values!["cost"] = 7; // someone else changed it
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Design login Cost: not undone", Status(cut));
+        _record.Values["cost"] = 9;
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits); // the dropped step is gone, not waiting
+        Active(cut).KeyDown(Key("y", ctrl: true));
+        Assert.Single(edits);
+    }
+
+    [Fact]
+    public void A_Redo_Is_Dropped_When_The_Field_No_Longer_Holds_What_The_Undo_Left()
+    {
+        var edits = new List<GanttFieldEdit>();
+        var cut = EditedTo9(edits);
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        _record.Values!["cost"] = 7;
+        Active(cut).KeyDown(Key("y", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        Assert.Equal("Design login Cost: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_Is_Dropped_When_The_Field_Can_No_Longer_Be_Edited()
+    {
+        var edits = new List<GanttFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Design login Cost: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_For_A_Record_That_Is_Gone_Reports_Nothing()
+    {
+        var edits = new List<GanttFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Tasks, new[] { new GanttTask { Id = "other", Label = "Design login", Start = "2026-10-01", End = "2026-10-03", Values = Values(("cost", 5)) } }));
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
     }
 
     [Fact]

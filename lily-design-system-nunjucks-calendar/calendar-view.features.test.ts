@@ -143,6 +143,12 @@ describe("right-to-left", () => {
     });
 });
 
+/** An `onFieldEdit` that writes each edit into the events, as the consumer owns the data. */
+const applies = (list: { id: string; values: Record<string, unknown> }[]) =>
+    vi.fn((e: { eventId: string; fieldId: string; value: unknown }) => {
+        list.find((x) => x.id === e.eventId)!.values[e.fieldId] = e.value;
+    });
+
 describe("edit validation, undo, redo (agenda)", () => {
     const events = [{ id: "e1", date: "2026-01-06", title: "Review", values: { cost: 5 } }];
     const base = { view: "agenda", anchorDate: "2026-01-15" };
@@ -173,9 +179,10 @@ describe("edit validation, undo, redo (agenda)", () => {
         expect(status()).toBe("Review Cost: must not be negative");
     });
     test("Ctrl+Z reports the earlier value; Ctrl+Shift+Z redoes", () => {
-        const onFieldEdit = vi.fn();
+        const list = [{ ...events[0], values: { cost: 5 } }];
+        const onFieldEdit = applies(list);
         setup(base, {
-            events,
+            events: list,
             eventFields: FIELDS,
             onFieldEdit,
             labels: {
@@ -200,15 +207,33 @@ describe("edit validation, undo, redo (agenda)", () => {
             previous: 5,
         });
     });
+    test("an undo is dropped, not applied, when setEvents has brought another value since", () => {
+        const list = [{ ...events[0], values: { cost: 5 } }];
+        const onFieldEdit = applies(list);
+        const { controller } = setup(base, {
+            events: list,
+            eventFields: FIELDS,
+            onFieldEdit,
+            labels: { fieldUndoSkipped: (t: string, f: string) => `${t} ${f}: not undone` },
+        });
+        edit("9");
+        controller.setEvents([{ ...events[0], values: { cost: 7 } }]); // someone else changed it
+        onFieldEdit.mockClear();
+        press(document.querySelector(".calendar-table")!, "z", { ctrlKey: true });
+        expect(status()).toBe("Review Cost: not undone");
+        press(document.querySelector(".calendar-table")!, "y", { ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // dropped from both stacks
+    });
 });
 
 describe("undo from the agenda list", () => {
     test("Ctrl+Z with focus on an agenda event undoes the last field edit", () => {
-        const onFieldEdit = vi.fn();
+        const list = [{ id: "e1", date: "2026-01-06", title: "Review", values: { cost: 5 } }];
+        const onFieldEdit = applies(list);
         setup(
             { view: "agenda", anchorDate: "2026-01-15" },
             {
-                events: [{ id: "e1", date: "2026-01-06", title: "Review", values: { cost: 5 } }],
+                events: list,
                 eventFields: FIELDS,
                 onFieldEdit,
             },

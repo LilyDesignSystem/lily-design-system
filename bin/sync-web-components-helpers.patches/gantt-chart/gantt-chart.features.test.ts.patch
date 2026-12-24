@@ -9,7 +9,7 @@
          th.textContent?.trim(),
      );
  const input = () => chart.querySelector<HTMLInputElement>(".gantt-chart-search")!;
-@@ -225,7 +225,7 @@
+@@ -243,7 +243,7 @@
          expect(th.getAttribute("data-unavailable")).toBe("holiday");
          expect(th.querySelector(".gantt-chart-unavailable-label")!.textContent).toBe("Day off");
          const column = heads().indexOf(th);

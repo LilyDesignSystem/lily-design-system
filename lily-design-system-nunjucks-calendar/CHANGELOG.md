@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** undo and redo overwrote a field that `setEvents` had changed since the edit. The step is now dropped, and `labels.fieldUndoSkipped` announced when given (tasks.md P98-T5).
 - **Fixed:** without the async Clipboard API (plain HTTP, for example), a copy inside a modal dialog put nothing on the clipboard and was announced as done; the earlier text stayed there. It now copies, and a copy on the page no longer drops keyboard focus. `copyToClipboard` resolves true only when the text was put on the clipboard (tasks.md P99-T2).
 - **Fixed:** a redraw sent focus from the day to the page, so after a mouse press, or when the events changed, the arrow keys did nothing. The day keeps focus (tasks.md P97-T14).
 - **Fixed:** the weekday header cells carry `data-weekend` like the day cells, as in the other catalogs.

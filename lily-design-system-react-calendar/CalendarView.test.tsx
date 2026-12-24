@@ -1,6 +1,6 @@
 import * as React from "react";
 import { act, render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 
@@ -1806,6 +1806,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
         editRefused: (t, h, m) => `${t} ${h}: ${m}`,
         undoAnnouncement: (t, h, text) => `Undid ${t} ${h}: ${text}`,
         redoAnnouncement: (t, h, text) => `Redid ${t} ${h}: ${text}`,
+        undoSkipped: (t, h) => `${t} ${h}: not undone`,
     };
     const base = {
         label: "Cal",
@@ -1819,6 +1820,15 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     const fieldButton = () => document.querySelector<HTMLElement>(".calendar-view-field-button")!;
     const root = () => document.querySelector<HTMLElement>(".calendar-view")!;
 
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { eventId: string; fieldId: string; value: unknown }) => {
+            EVS.find((x) => x.id === e.eventId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        EVS[0].values = { cost: 3 };
+    });
+
     async function edit(value: string): Promise<HTMLInputElement> {
         await fireEvent.click(fieldButton());
         const input = document.querySelector<HTMLInputElement>(".calendar-view-field-editor")!;
@@ -1828,7 +1838,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     }
 
     test("§8.115 a value validate refuses keeps the editor open, aria-invalid, and announces the reason", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1843,7 +1853,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     });
 
     test("§8.116 typing again clears aria-invalid, and an acceptable value then commits", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1862,7 +1872,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     });
 
     test("§8.117 Ctrl+Z reports the earlier value through onFieldEdit and announces it", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1880,7 +1890,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     });
 
     test("§8.118 Ctrl+Shift+Z and Ctrl+Y redo", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1907,7 +1917,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     });
 
     test("§8.119 undo walks back through several edits, newest first", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1919,7 +1929,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
         expect(onFieldEdit).toHaveBeenLastCalledWith({
             eventId: "e1",
             fieldId: "cost",
-            value: 3,
+            value: 5,
             previous: 9,
         });
         await fireEvent.keyDown(root(), { key: "z", ctrlKey: true });
@@ -1931,8 +1941,57 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
         });
     });
 
+    test("§8.158 an undo or redo is dropped, not applied, when the field changed since", async () => {
+        const onFieldEdit = applies();
+        render(
+            <CalendarView
+                {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
+            />,
+        );
+        await edit("5");
+        EVS[0].values!.cost = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(root(), { key: "z", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Standup Cost: not undone");
+        await fireEvent.keyDown(root(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+        EVS[0].values!.cost = 3;
+        await edit("5");
+        await fireEvent.keyDown(root(), { key: "z", ctrlKey: true });
+        EVS[0].values!.cost = 7;
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(root(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+    });
+
+    test("§8.159 an undo is dropped for a field that can no longer be edited", async () => {
+        const onFieldEdit = applies();
+        const { rerender } = render(
+            <CalendarView
+                {...({ ...base, eventFields: [FIELD], onFieldEdit } as React.ComponentProps<
+                    typeof CalendarView
+                >)}
+            />,
+        );
+        await edit("5");
+        rerender(
+            <CalendarView
+                {...({
+                    ...base,
+                    eventFields: [{ ...FIELD, editable: false }],
+                    onFieldEdit,
+                } as React.ComponentProps<typeof CalendarView>)}
+            />,
+        );
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(root(), { key: "z", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Standup Cost: not undone");
+    });
+
     test("§8.120 with nothing to undo Ctrl+Z does nothing, and a new edit ends the redo chain", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}
@@ -1949,7 +2008,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
     });
 
     test("§8.121 Ctrl+Z inside a field editor is left to the browser", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(
             <CalendarView
                 {...({ ...base, onFieldEdit } as React.ComponentProps<typeof CalendarView>)}

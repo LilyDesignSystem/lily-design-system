@@ -201,6 +201,8 @@ public sealed record CalendarViewLabels
 
     /// <summary>Announced after a field-edit redo: (event title, field header, the re-applied text).</summary>
     public Func<string, string, string, string>? FieldRedoAnnouncement { get; init; }
+    /// <summary>Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (event title, field header).</summary>
+    public Func<string, string, string>? FieldUndoSkipped { get; init; }
 
     /// <summary>A button that puts the export (header row first, tab-separated) on the clipboard; needs <c>ExportHeaders</c>.</summary>
     public string? Copy { get; init; }
@@ -1026,9 +1028,18 @@ public partial class CalendarView : ComponentBase
     {
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
-        _fieldHistory = step.History;
         var calendarEvent = Events.FirstOrDefault(e => e.Id == record.OwnerId);
         var field = ResolvedFields.FirstOrDefault(f => f.Id == record.FieldId);
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable (P98-T5),
+        // or the step is dropped from both stacks.
+        if (calendarEvent is not null && field is not null
+            && !(IsFieldEditable(field) && TypedFields.SameValue(TypedFields.Value(field, calendarEvent.Values), action == "undo" ? record.Value : record.Previous)))
+        {
+            _fieldHistory = action == "undo" ? _fieldHistory with { Undo = step.History.Undo } : _fieldHistory with { Redo = step.History.Redo };
+            if (Labels.FieldUndoSkipped?.Invoke(EventTitle(calendarEvent), field.Header) is { } skipped) _statusMessage = skipped;
+            return;
+        }
+        _fieldHistory = step.History;
         if (calendarEvent is null || field is null) return;
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;

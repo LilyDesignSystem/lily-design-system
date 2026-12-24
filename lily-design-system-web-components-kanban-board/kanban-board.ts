@@ -64,6 +64,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history.js";
 import {
@@ -82,6 +83,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type FieldDef,
     type ResolvedField,
@@ -220,6 +222,8 @@ export type KanbanLabels = {
     fieldUndoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies a field edit: (card title, field header, the text). */
     fieldRedoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (card title, field header). */
+    fieldUndoSkipped?: (cardTitle: string, fieldHeader: string) => string;
     cardCount?: (count: number) => string;
     overLimit?: (count: number, limit: number) => string;
     moveButton?: (card: KanbanCard) => string;
@@ -1263,9 +1267,29 @@ export class KanbanBoard extends HTMLElement {
 
     /** Put an earlier field value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
-        const step = direction === "undo" ? undoEdit(this.#history) : redoEdit(this.#history);
-        if (!step.record) return;
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+        // (P98-T5), or the step is dropped.
+        const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const card = this.#findCard(top.ownerId);
+        const f = this.#resolvedFields.find((x) => x.id === top.fieldId);
+        const now =
+            card && f
+                ? {
+                      current: fieldValue(f, card.values),
+                      equals: this.#isFieldEditable(f, card) ? sameValue : () => false,
+                  }
+                : undefined;
+        const step =
+            direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);
         this.#history = step.history;
+        if (step.skipped) {
+            if (card && f)
+                this.#announce(this.#labels.fieldUndoSkipped?.(this.#cardLabel(card), f.header));
+            return;
+        }
+        if (!step.record || !card || !f) return;
         const { ownerId, fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
@@ -1283,9 +1307,6 @@ export class KanbanBoard extends HTMLElement {
                 composed: true,
             }),
         );
-        const card = this.#findCard(ownerId);
-        const f = this.#resolvedFields.find((x) => x.id === fieldId);
-        if (!card || !f) return;
         const text =
             restored === null || restored === undefined
                 ? ""

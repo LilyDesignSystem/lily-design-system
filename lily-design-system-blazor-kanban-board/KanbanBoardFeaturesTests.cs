@@ -50,6 +50,7 @@ public class KanbanBoardFeaturesTests : TestContext
         EditRefused = (card, field, message) => $"{card} {field}: {message}",
         FieldUndoAnnouncement = (card, field, text) => $"Undid {field}: {text}",
         FieldRedoAnnouncement = (card, field, text) => $"Redid {field}: {text}",
+        FieldUndoSkipped = (card, field) => $"{card} {field}: not undone",
     };
 
     public KanbanBoardFeaturesTests()
@@ -148,12 +149,19 @@ public class KanbanBoardFeaturesTests : TestContext
         Assert.Equal("0", Active(cut).GetAttribute("data-col"));
     }
 
+    /// <summary>The record the editable tests change; a new one for each test.</summary>
+    private readonly KanbanCard _record = new KanbanCard { Id = "c1", ColumnId = "todo", Title = "Design login", Values = Values(("points", 5)) };
+
     private IRenderedComponent<KanbanBoard> RenderEditable(List<KanbanFieldEdit> edits)
         => Render(p =>
         {
             p.Add(x => x.Fields, Fields);
-            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<KanbanFieldEdit>(this, e => edits.Add(e)));
-        });
+            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<KanbanFieldEdit>(this, e =>
+            {
+                edits.Add(e);
+                _record.Values![e.FieldId] = e.Value; // the consumer owns the data, so it writes the edit into its record
+            }));
+        }, new[] { _record });
 
     [Fact]
     public void Section_8_116_A_Value_Validate_Refuses_Keeps_The_Editor_Open_Invalid_And_Announces_The_Reason()
@@ -189,6 +197,66 @@ public class KanbanBoardFeaturesTests : TestContext
         Active(cut).KeyDown(Key("z", ctrl: true, shift: true));
         Assert.Equal(3, edits.Count);
         Assert.Equal(9d, Convert.ToDouble(edits[2].Value));
+    }
+
+    private IRenderedComponent<KanbanBoard> EditedTo9(List<KanbanFieldEdit> edits)
+    {
+        var cut = RenderEditable(edits);
+        cut.Find("[data-card-id='c1'] .kanban-board-field-button").Click();
+        cut.Find("input.kanban-board-field-editor").Input("9");
+        cut.Find("input.kanban-board-field-editor").KeyDown(Key("Enter"));
+        Assert.Single(edits);
+        return cut;
+    }
+
+    [Fact]
+    public void An_Undo_Or_Redo_Is_Dropped_When_The_Field_Changed_Since()
+    {
+        var edits = new List<KanbanFieldEdit>();
+        var cut = EditedTo9(edits);
+        _record.Values!["points"] = 7; // someone else changed it
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Design login Points: not undone", Status(cut));
+        _record.Values["points"] = 9;
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits); // the dropped step is gone, not waiting
+        Active(cut).KeyDown(Key("y", ctrl: true));
+        Assert.Single(edits);
+    }
+
+    [Fact]
+    public void A_Redo_Is_Dropped_When_The_Field_No_Longer_Holds_What_The_Undo_Left()
+    {
+        var edits = new List<KanbanFieldEdit>();
+        var cut = EditedTo9(edits);
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        _record.Values!["points"] = 7;
+        Active(cut).KeyDown(Key("y", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        Assert.Equal("Design login Points: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_Is_Dropped_When_The_Field_Can_No_Longer_Be_Edited()
+    {
+        var edits = new List<KanbanFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "points", Header = "Points", Type = DataGridCellType.Number } }));
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Design login Points: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_For_A_Record_That_Is_Gone_Reports_Nothing()
+    {
+        var edits = new List<KanbanFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Cards, new[] { new KanbanCard { Id = "other", ColumnId = "todo", Title = "Design login", Values = Values(("points", 5)) } }));
+        Active(cut).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
     }
 
     [Fact]

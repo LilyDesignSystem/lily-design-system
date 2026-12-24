@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { KanbanBoard } from "./kanban-board.js";
 import type { KanbanCard, KanbanColumn, KanbanLabels } from "./kanban-board.js";
@@ -184,6 +184,14 @@ describe("in-place edit: validate, undo, redo", () => {
     const cards: KanbanCard[] = [
         { id: "c1", columnId: "todo", title: "Card", values: { cost: 5 } },
     ];
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { cardId: string; fieldId: string; value: unknown }) => {
+            cards.find((x) => x.id === e.cardId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        cards[0].values = { cost: 5 };
+    });
     function edit(value: string): HTMLInputElement {
         key(cell(0, 0), "F2");
         const field = board.querySelector<HTMLInputElement>(".kanban-board-field-editor")!;
@@ -200,7 +208,7 @@ describe("in-place edit: validate, undo, redo", () => {
         expect(board.textContent).toContain("must not be negative");
     });
     test("§8.130 Ctrl+Z reports the earlier value through onFieldEdit, Ctrl+Shift+Z redoes", () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         mount({ cards, fields, onFieldEdit });
         edit("9");
         key(cell(0, 0), "z", { ctrlKey: true });
@@ -218,6 +226,16 @@ describe("in-place edit: validate, undo, redo", () => {
             value: 9,
             previous: 5,
         });
+    });
+    test("§8.156 an undo or redo is dropped, not applied, when the field changed since", () => {
+        const onFieldEdit = applies();
+        mount({ cards, fields, onFieldEdit });
+        edit("9");
+        cards[0].values!.cost = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        key(cell(0, 0), "z", { ctrlKey: true });
+        key(cell(0, 0), "y", { ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // dropped from both stacks
     });
 });
 

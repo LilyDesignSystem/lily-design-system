@@ -50,6 +50,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history.js";
 import {
@@ -62,6 +63,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type FieldDef,
     type ResolvedField,
@@ -188,6 +190,8 @@ export type CalendarViewLabels = {
     undoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (event title, field header, the text). */
     redoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (event title, field header). */
+    undoSkipped?: (eventTitle: string, fieldHeader: string) => string;
 };
 
 /** What `renderDay` receives for one day cell. */
@@ -1178,9 +1182,31 @@ export class CalendarView extends HTMLElement {
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
-        const step = direction === "undo" ? undoEdit(this.#history) : redoEdit(this.#history);
-        if (!step.record) return;
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+        // (P98-T5), or the step is dropped.
+        const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const calendarEvent = this.#events.find((e) => e.id === top.ownerId);
+        const f = this.#resolved().find((x) => x.id === top.fieldId);
+        const now =
+            calendarEvent && f
+                ? {
+                      current: fieldValue(f, calendarEvent.values),
+                      equals: this.#isFieldEditable(f) ? sameValue : () => false,
+                  }
+                : undefined;
+        const step =
+            direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);
         this.#history = step.history;
+        if (step.skipped) {
+            if (calendarEvent && f)
+                this.#announceNow(
+                    this.#labels.undoSkipped?.(this.#eventTitle(calendarEvent), f.header),
+                );
+            return;
+        }
+        if (!step.record || !calendarEvent || !f) return;
         const { ownerId, fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
@@ -1198,9 +1224,6 @@ export class CalendarView extends HTMLElement {
                 composed: true,
             }),
         );
-        const calendarEvent = this.#events.find((e) => e.id === ownerId);
-        const f = this.#resolved().find((x) => x.id === fieldId);
-        if (!calendarEvent || !f) return;
         const text =
             restored === null || restored === undefined
                 ? ""

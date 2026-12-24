@@ -1641,9 +1641,21 @@ export function initKanbanBoard(root, opts = {}) {
 
     /** Put an earlier field value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     function stepHistory(direction) {
-        const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-        if (!step.record) return;
+        const stack = direction === "undo" ? history.undo : history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        // Never on a card locked since the edit (P98-T5): the step is dropped.
+        const owner = cellForCard(top.ownerId);
+        const locked = !!owner && owner.hasAttribute("data-locked");
+        const now = locked ? { current: undefined, equals: () => false } : undefined;
+        const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
         history = step.history;
+        if (step.skipped) {
+            const title = cardTitleOf(top.ownerId);
+            const header = fieldDef(top.fieldId).header;
+            announce(labelText("fieldUndoSkipped", { card: title, field: header }, title, header));
+            return;
+        }
         const { ownerId, fieldId, value, previous } = step.record;
         const f = fieldDef(fieldId);
         const data = dataCards.get(ownerId);

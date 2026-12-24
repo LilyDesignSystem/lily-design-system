@@ -200,6 +200,8 @@ public sealed record GanttLabels
 
     /// <summary>Announced after a field-edit redo: (task label, field header, the re-applied text).</summary>
     public Func<string, string, string, string>? FieldRedoAnnouncement { get; init; }
+    /// <summary>Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (task label, field header).</summary>
+    public Func<string, string, string>? FieldUndoSkipped { get; init; }
 
     /// <summary>A button that puts the export (header row first, tab-separated) on the clipboard; needs <c>ExportHeaders</c>.</summary>
     public string? Copy { get; init; }
@@ -1158,10 +1160,19 @@ public partial class GanttChart : ComponentBase
     {
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
-        _fieldHistory = step.History;
-        if (!TaskById.TryGetValue(record.OwnerId, out var task)) return;
+        var task = TaskById.GetValueOrDefault(record.OwnerId);
         var field = ResolvedFields.FirstOrDefault(f => f.Id == record.FieldId);
-        if (field is null) return;
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable (P98-T5),
+        // or the step is dropped from both stacks.
+        if (task is not null && field is not null
+            && !(IsFieldEditable(field) && TypedFields.SameValue(TypedFields.Value(field, task.Values), action == "undo" ? record.Value : record.Previous)))
+        {
+            _fieldHistory = action == "undo" ? _fieldHistory with { Undo = step.History.Undo } : _fieldHistory with { Redo = step.History.Redo };
+            Announce(Labels.FieldUndoSkipped?.Invoke(ResolveTaskLabel(task), field.Header));
+            return;
+        }
+        _fieldHistory = step.History;
+        if (task is null || field is null) return;
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;
         await OnFieldEdit.InvokeAsync(new GanttFieldEdit(task.Id, field.Id, restored, replaced));

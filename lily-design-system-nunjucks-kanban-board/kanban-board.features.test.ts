@@ -34,6 +34,7 @@ const LABELS = {
     editRefused: "{card} {field}: {message}",
     fieldUndoAnnouncement: "Undid {field}: {value}",
     fieldRedoAnnouncement: "Redid {field}: {value}",
+    fieldUndoSkipped: "{card} {field}: not undone",
     moveButton: "Move {card}",
     moveMenuLabel: "Move to column",
 };
@@ -210,6 +211,19 @@ describe("in-place edit: validate, undo, redo", () => {
             value: 9,
             previous: 5,
         });
+    });
+    test("§8.157 an undo is dropped for a card locked since", () => {
+        const onFieldEdit = vi.fn();
+        const { root } = setup({ cards, fields, editableFields: true }, { onFieldEdit });
+        edit(root, "9");
+        active(root).setAttribute("data-locked", "");
+        onFieldEdit.mockClear();
+        key(active(root), "z", { ctrlKey: true });
+        expect(status(root)).toBe("Card Cost: not undone");
+        active(root).removeAttribute("data-locked");
+        key(active(root), "z", { ctrlKey: true });
+        key(active(root), "y", { ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // dropped from both stacks
     });
 });
 

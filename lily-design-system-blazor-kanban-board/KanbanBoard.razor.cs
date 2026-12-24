@@ -228,6 +228,8 @@ public sealed record KanbanLabels
     public Func<string, string, string, string>? FieldUndoAnnouncement { get; init; }
     /// <summary>Announced after a field-edit redo: (card, field header, the re-applied text).</summary>
     public Func<string, string, string, string>? FieldRedoAnnouncement { get; init; }
+    /// <summary>Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (card title, field header).</summary>
+    public Func<string, string, string>? FieldUndoSkipped { get; init; }
     /// <summary>Announced after a search: (matching cards, all cards).</summary>
     public Func<int, int, string>? SearchAnnouncement { get; init; }
 
@@ -1495,9 +1497,18 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     {
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
-        _fieldHistory = step.History;
         var card = Cards.FirstOrDefault(c => c.Id == record.OwnerId);
         var field = ResolvedFields.FirstOrDefault(f => f.Id == record.FieldId);
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable (P98-T5),
+        // or the step is dropped from both stacks.
+        if (card is not null && field is not null
+            && !(IsFieldEditable(field, card) && TypedFields.SameValue(TypedFields.Value(field, card.Values), action == "undo" ? record.Value : record.Previous)))
+        {
+            _fieldHistory = action == "undo" ? _fieldHistory with { Undo = step.History.Undo } : _fieldHistory with { Redo = step.History.Redo };
+            Announce(Labels.FieldUndoSkipped?.Invoke(ResolveCardLabel(card), field.Header));
+            return;
+        }
+        _fieldHistory = step.History;
         if (card is null || field is null) return;
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;

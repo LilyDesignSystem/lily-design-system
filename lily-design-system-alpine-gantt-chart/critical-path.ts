@@ -23,6 +23,8 @@
  *   `options.weekends` (weekday numbers, 0 = Sunday; **required**, never defaulted: weekends differ by country, and `[]` means none;
  *   omitting it throws a `RangeError`, as does naming all seven days) and the dated `options.unavailable`
  *   ranges (holidays, time off; the chart's `unavailable` prop). Task spans stay as dated; only the gap between tasks changes.
+ * - A `lag` that is not a whole number (text such as `"2"`, `NaN`, `Infinity`, a fraction) throws a `RangeError` naming the
+ *   two tasks; nothing is put in its place.
  * - Slack is `latest start - earliest start` against the project's last finish. Critical means slack 0.
  * - A dependency cycle has no schedule: the tasks on or behind it are reported in `cycle` and left out of `tasks`.
  */
@@ -159,10 +161,15 @@ export function criticalPath(
     for (const t of tasks) {
         if (!nodes.has(t.id)) continue;
         for (const dep of t.dependsOn ?? []) {
-            const d = typeof dep === "string" ? { id: dep } : dep;
+            const d: CriticalPathDependency = typeof dep === "string" ? { id: dep } : dep;
+            const lag = d.lag ?? 0;
+            if (!Number.isInteger(lag))
+                throw new RangeError(
+                    `criticalPath: the lag of "${t.id}" on "${d.id}" is not a whole number of days.`,
+                );
             // A task that waits for itself is kept: it is a cycle, and the pass below reports it.
             if (!nodes.has(d.id)) continue;
-            edges.push({ from: d.id, to: t.id, type: d.type ?? "e2s", lag: d.lag ?? 0 });
+            edges.push({ from: d.id, to: t.id, type: d.type ?? "e2s", lag });
         }
     }
 

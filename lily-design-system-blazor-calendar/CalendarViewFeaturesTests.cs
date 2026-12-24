@@ -42,6 +42,7 @@ public class CalendarViewFeaturesTests : TestContext
         EditRefused = (title, field, message) => $"{title} {field}: {message}",
         FieldUndoAnnouncement = (title, field, text) => $"Undid {field}: {text}",
         FieldRedoAnnouncement = (title, field, text) => $"Redid {field}: {text}",
+        FieldUndoSkipped = (title, field) => $"{title} {field}: not undone",
     };
 
     public CalendarViewFeaturesTests()
@@ -130,12 +131,19 @@ public class CalendarViewFeaturesTests : TestContext
         Assert.True(string.CompareOrdinal(next, start) > 0);
     }
 
+    /// <summary>The record the editable tests change; a new one for each test.</summary>
+    private readonly CalendarEvent _record = new CalendarEvent { Id = "e1", Date = "2026-01-06", Title = "Review", Values = Values(("cost", 5)) };
+
     private IRenderedComponent<CalendarView> RenderEditable(List<CalendarFieldEdit> edits)
         => Render(p =>
         {
             p.Add(x => x.EventFields, Fields);
-            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<CalendarFieldEdit>(this, e => edits.Add(e)));
-        }, CalendarViewMode.Agenda, new[] { new CalendarEvent { Id = "e1", Date = "2026-01-06", Title = "Review", Values = Values(("cost", 5)) } });
+            p.Add(x => x.OnFieldEdit, EventCallback.Factory.Create<CalendarFieldEdit>(this, e =>
+            {
+                edits.Add(e);
+                _record.Values![e.FieldId] = e.Value; // the consumer owns the data, so it writes the edit into its record
+            }));
+        }, CalendarViewMode.Agenda, new[] { _record });
 
     [Fact]
     public void Section_8_116_A_Value_Validate_Refuses_Keeps_The_Editor_Open_Invalid_And_Announces_The_Reason()
@@ -171,5 +179,65 @@ public class CalendarViewFeaturesTests : TestContext
         cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true, shift: true));
         Assert.Equal(3, edits.Count);
         Assert.Equal(9d, Convert.ToDouble(edits[2].Value));
+    }
+
+    private IRenderedComponent<CalendarView> EditedTo9(List<CalendarFieldEdit> edits)
+    {
+        var cut = RenderEditable(edits);
+        cut.Find("[data-event-key='e1'] .calendar-view-field-button").Click();
+        cut.Find("input.calendar-view-field-editor").Input("9");
+        cut.Find("input.calendar-view-field-editor").KeyDown(Key("Enter"));
+        Assert.Single(edits);
+        return cut;
+    }
+
+    [Fact]
+    public void An_Undo_Or_Redo_Is_Dropped_When_The_Field_Changed_Since()
+    {
+        var edits = new List<CalendarFieldEdit>();
+        var cut = EditedTo9(edits);
+        _record.Values!["cost"] = 7; // someone else changed it
+        cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Review Cost: not undone", Status(cut));
+        _record.Values["cost"] = 9;
+        cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits); // the dropped step is gone, not waiting
+        cut.Find(".calendar-view-agenda").KeyDown(Key("y", ctrl: true));
+        Assert.Single(edits);
+    }
+
+    [Fact]
+    public void A_Redo_Is_Dropped_When_The_Field_No_Longer_Holds_What_The_Undo_Left()
+    {
+        var edits = new List<CalendarFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        _record.Values!["cost"] = 7;
+        cut.Find(".calendar-view-agenda").KeyDown(Key("y", ctrl: true));
+        Assert.Equal(2, edits.Count);
+        Assert.Equal("Review Cost: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_Is_Dropped_When_The_Field_Can_No_Longer_Be_Edited()
+    {
+        var edits = new List<CalendarFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.EventFields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
+        cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal("Review Cost: not undone", Status(cut));
+    }
+
+    [Fact]
+    public void An_Undo_For_A_Record_That_Is_Gone_Reports_Nothing()
+    {
+        var edits = new List<CalendarFieldEdit>();
+        var cut = EditedTo9(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Events, new[] { new CalendarEvent { Id = "other", Date = "2026-01-06", Title = "Review", Values = Values(("cost", 5)) } }));
+        cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
     }
 }

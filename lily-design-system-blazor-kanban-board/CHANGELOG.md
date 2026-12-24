@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** undo and redo overwrote a field someone else had changed since the edit, wrote to one that could no longer be edited, and reported an edit for a card that was gone. Such a step is now dropped, and `Labels.FieldUndoSkipped` announced when given (tasks.md P98-T5).
+
 ## 0.9.0 — 2026-12-16
 
 - Released to NuGet with the changes made in `lily-design-system-blazor-kanban-board/` since 0.8.2; see the monorepo history for this directory.

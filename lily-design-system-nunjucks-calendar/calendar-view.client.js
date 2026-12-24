@@ -44,6 +44,7 @@ import {
     draftOf,
     editorKind,
     evaluateEdit,
+    fieldValue,
     exportFieldCell,
     exportableFields,
     fieldText,
@@ -186,6 +187,7 @@ export function eventsByDay(events) {
  *     searchAnnouncement?: (matched: number, total: number) => string,
  *     editRefused?: (eventTitle: string, fieldHeader: string, message: string) => string,
  *     fieldUndoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string, fieldRedoAnnouncement?: same,
+ *     fieldUndoSkipped?: (eventTitle: string, fieldHeader: string) => string,
  *     copyAnnouncement?: (rowCount: number) => string, copyFailed?: string,
  *   },
  * }=} opts
@@ -541,13 +543,22 @@ export function initCalendarView(root, opts = {}) {
     let history = EMPTY_HISTORY;
 
     function stepHistory(direction) {
-        const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-        if (!step.record) return;
+        const stack = direction === "undo" ? history.undo : history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const event = eventById.get(top.ownerId);
+        const f = fieldDef(top.fieldId);
+        // Never over a later change (P80-T2): `setEvents` may have brought another value since. The step is then dropped.
+        const now = event && { current: fieldValue(f, event.values) };
+        const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
         history = step.history;
+        if (step.skipped) {
+            if (typeof labels.fieldUndoSkipped === "function")
+                say(labels.fieldUndoSkipped(eventTitle(event), f.header));
+            return;
+        }
+        if (!event) return;
         const { ownerId, fieldId, value, previous } = step.record;
-        const event = eventById.get(ownerId);
-        const f = fieldDef(fieldId);
-        if (!event || !f) return;
         const restored = direction === "undo" ? previous : value;
         event.values = { ...(event.values || {}), [fieldId]: restored };
         const edit = {

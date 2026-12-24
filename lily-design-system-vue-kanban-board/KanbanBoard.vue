@@ -139,6 +139,8 @@ export type KanbanLabels = {
     fieldUndoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies a field edit: (card title, field header, the text). */
     fieldRedoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (card title, field header). */
+    fieldUndoSkipped?: (cardTitle: string, fieldHeader: string) => string;
     cardCount?: (count: number) => string;
     overLimit?: (count: number, limit: number) => string;
     moveButton?: (card: KanbanCard) => string;
@@ -308,6 +310,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -326,6 +329,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type ResolvedField,
 } from "./typed-fields";
@@ -759,16 +763,31 @@ function onTitleEditorKeydown(event: KeyboardEvent): void {
 
 /** Put an earlier field value back, or re-apply it, through `field-edit`. */
 function stepHistory(direction: "undo" | "redo"): void {
-    const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-    if (!step.record) return;
+    // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+    // (P98-T5), or the step is dropped.
+    const stack = direction === "undo" ? history.undo : history.redo;
+    const top = stack[stack.length - 1];
+    if (!top) return;
+    const card = effectiveCards.value.find((c) => c.id === top.ownerId);
+    const f = resolvedFields.value.find((x) => x.id === top.fieldId);
+    const now =
+        card && f
+            ? {
+                  current: fieldValue(f, card.values),
+                  equals: isFieldEditable(f, card) ? sameValue : () => false,
+              }
+            : undefined;
+    const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
     history = step.history;
+    if (step.skipped) {
+        if (card && f) announce(props.labels?.fieldUndoSkipped?.(resolveCardLabel(card), f.header));
+        return;
+    }
+    if (!step.record || !card || !f) return;
     const { ownerId, fieldId, value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
     emit("field-edit", { cardId: ownerId, fieldId, value: restored, previous: replaced });
-    const card = effectiveCards.value.find((c) => c.id === ownerId);
-    const f = resolvedFields.value.find((x) => x.id === fieldId);
-    if (!card || !f) return;
     const text =
         restored === null || restored === undefined
             ? ""

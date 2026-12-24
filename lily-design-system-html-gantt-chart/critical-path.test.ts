@@ -100,6 +100,20 @@ describe("critical-path", () => {
         expect(r.tasks.get("b")!.slack).toBe(0);
     });
 
+    it("refuses a lag that is not a whole number, in either unit (P99-T10)", () => {
+        const working = { lagUnit: "working-days" as const, weekends: [0, 6] };
+        for (const lag of ["2" as unknown as number, NaN, Infinity, -Infinity, 1.5]) {
+            const tasks = [
+                t("a", "2026-01-05", "2026-01-09"),
+                t("b", "2026-01-05", "2026-01-05", { dependsOn: [{ id: "a", lag }] }),
+            ];
+            for (const options of [undefined, working]) {
+                expect(() => criticalPath(tasks, options)).toThrow(RangeError);
+                expect(() => criticalPath(tasks, options)).toThrow(/"b" on "a"/);
+            }
+        }
+    });
+
     describe("lag in working days", () => {
         // 2026-01-05 is a Monday; 01-09 a Friday; 01-10 and 01-11 the weekend.
         const wd = { lagUnit: "working-days" as const, weekends: [0, 6] };

@@ -1,6 +1,7 @@
+import { createSignal } from "solid-js";
 import { render, screen, fireEvent, cleanup, waitFor } from "./test-utils";
 import { act } from "./test-act";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import GanttChart, {
     compareISO,
@@ -2526,6 +2527,7 @@ describe("in-place edit: validate, undo, redo", () => {
         editRefused: (t, h, m) => `${t} ${h}: ${m}`,
         undoAnnouncement: (t, h, text) => `Undid ${t} ${h}: ${text}`,
         redoAnnouncement: (t, h, text) => `Redid ${t} ${h}: ${text}`,
+        undoSkipped: (t, h) => `${t} ${h}: not undone`,
     };
     const FIELD = {
         id: "points",
@@ -2538,6 +2540,15 @@ describe("in-place edit: validate, undo, redo", () => {
     const button = () => document.querySelector<HTMLElement>(".gantt-chart-field-button")!;
     const cell = () => document.querySelector<HTMLElement>(".gantt-table-td[data-row][data-col]")!;
 
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { taskId: string; fieldId: string; value: unknown }) => {
+            TASKS2.find((x) => x.id === e.taskId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        TASKS2[0].values = { points: 3 };
+    });
+
     async function edit(value: string): Promise<HTMLInputElement> {
         await fireEvent.click(button());
         const input = document.querySelector<HTMLInputElement>(".gantt-chart-field-editor")!;
@@ -2547,7 +2558,7 @@ describe("in-place edit: validate, undo, redo", () => {
     }
 
     test("§18.28 a value validate refuses keeps the editor open, marks it aria-invalid and announces the reason", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2572,7 +2583,7 @@ describe("in-place edit: validate, undo, redo", () => {
     });
 
     test("§18.29 typing again clears aria-invalid, and an acceptable value then commits", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2618,7 +2629,7 @@ describe("in-place edit: validate, undo, redo", () => {
     });
 
     test("§18.31 Ctrl+Z reports the earlier value through onFieldEdit and announces it", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2643,7 +2654,7 @@ describe("in-place edit: validate, undo, redo", () => {
     });
 
     test("§18.32 Ctrl+Shift+Z and Ctrl+Y redo", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2677,7 +2688,7 @@ describe("in-place edit: validate, undo, redo", () => {
     });
 
     test("§18.33 undo walks back through several edits, newest first", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2696,7 +2707,7 @@ describe("in-place edit: validate, undo, redo", () => {
         expect(onFieldEdit).toHaveBeenLastCalledWith({
             taskId: "t1",
             fieldId: "points",
-            value: 3,
+            value: 5,
             previous: 9,
         });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -2708,8 +2719,62 @@ describe("in-place edit: validate, undo, redo", () => {
         });
     });
 
+    test("§18.49 an undo or redo is dropped, not applied, when the field changed since", async () => {
+        const onFieldEdit = applies();
+        render(() => (
+            <GanttChart
+                {...({
+                    label: "Q4",
+                    range: RANGE,
+                    tasks: TASKS2,
+                    fields: [FIELD],
+                    onFieldEdit,
+                    labels: L,
+                } as Parameters<typeof GanttChart>[0])}
+            />
+        ));
+        await edit("5");
+        TASKS2[0].values!.points = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Design Points: not undone");
+        await fireEvent.keyDown(cell(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+        TASKS2[0].values!.points = 3;
+        await edit("5");
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        TASKS2[0].values!.points = 7;
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "y", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+    });
+
+    test("§18.50 an undo is dropped for a field that can no longer be edited", async () => {
+        const onFieldEdit = applies();
+        const [fields, setFields] = createSignal<object[]>([FIELD]);
+        render(() => (
+            <GanttChart
+                {...({
+                    label: "Q4",
+                    range: RANGE,
+                    tasks: TASKS2,
+                    fields: fields(),
+                    onFieldEdit,
+                    labels: L,
+                } as unknown as Parameters<typeof GanttChart>[0])}
+            />
+        ));
+        await edit("5");
+        await act(() => setFields([{ ...FIELD, editable: false }]));
+        onFieldEdit.mockClear();
+        await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
+        expect(onFieldEdit).not.toHaveBeenCalled();
+        expect(status()).toBe("Design Points: not undone");
+    });
+
     test("§18.34 with nothing to undo, Ctrl+Z does nothing, and a new edit ends the redo chain", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({
@@ -2733,7 +2798,7 @@ describe("in-place edit: validate, undo, redo", () => {
     });
 
     test("§18.35 undo and redo do nothing in a readonly chart or without onFieldEdit", async () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         render(() => (
             <GanttChart
                 {...({

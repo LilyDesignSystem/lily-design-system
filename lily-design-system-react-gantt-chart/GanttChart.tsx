@@ -30,6 +30,7 @@ import {
     recordEdit,
     redoEdit,
     undoEdit,
+    sameValue,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -49,6 +50,7 @@ import {
     isEditableField,
     neighbourField,
     resolveFields,
+    fieldValue,
     type Draft,
     type FieldDef,
     type ResolvedField,
@@ -206,6 +208,8 @@ export type GanttLabels = {
     undoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (task label, field header, the text). */
     redoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
+    /** Announced when an undo or redo is dropped, because the field changed since or can no longer be edited: (task label, field header). */
+    undoSkipped?: (taskLabel: string, fieldHeader: string) => string;
     /** Accessible name of the search field. Gates the field. */
     search?: string;
     /** Announced after the search changes: (matching tasks, all tasks). */
@@ -536,17 +540,34 @@ export function GanttChart({
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `onFieldEdit`. */
     function stepHistory(direction: "undo" | "redo"): void {
+        // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
+        // (P98-T5), or the step is dropped.
+        const stack = direction === "undo" ? historyRef.current.undo : historyRef.current.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const task = taskById.get(top.ownerId);
+        const f = resolvedFields.find((x) => x.id === top.fieldId);
+        const now =
+            task && f
+                ? {
+                      current: fieldValue(f, task.values),
+                      equals: isFieldEditable(f) ? sameValue : () => false,
+                  }
+                : undefined;
         const step =
-            direction === "undo" ? undoEdit(historyRef.current) : redoEdit(historyRef.current);
-        if (!step.record) return;
+            direction === "undo"
+                ? undoEdit(historyRef.current, now)
+                : redoEdit(historyRef.current, now);
         historyRef.current = step.history;
+        if (step.skipped) {
+            if (task && f) announce(labels.undoSkipped?.(taskLabel(task), f.header));
+            return;
+        }
+        if (!step.record || !task || !f) return;
         const { ownerId, fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
         onFieldEdit?.({ taskId: ownerId, fieldId, value: restored, previous: replaced });
-        const task = taskById.get(ownerId);
-        const f = resolvedFields.find((x) => x.id === fieldId);
-        if (!task || !f) return;
         const text =
             restored === null || restored === undefined
                 ? ""

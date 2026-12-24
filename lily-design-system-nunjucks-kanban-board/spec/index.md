@@ -340,6 +340,7 @@ Tests §8.95–§8.108. The data grid's cell types and export, applied to cards.
 - Added PageUp / PageDown, type-ahead on card titles in the focused column, and right-to-left arrow keys (`isRtl`, `logicalKey`; `gridMove` from `shared/`).
 - Added copy to the clipboard: `labels.copy` renders a button that puts the export (header row first, tab-separated) on the clipboard; `labels.copyAnnouncement`, `labels.copyFailed`, the client option `onCopy({ text, rowCount })` (return `false` to take over) and the `copy` event.
 - Added field `validate` (the editor stays open with `aria-invalid`; `labels.editRefused` announces the reason) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) reported through `onFieldEdit` and the `fieldedit` event; `labels.fieldUndoAnnouncement` / `fieldRedoAnnouncement`.
+- **Not on a locked card** (P98-T5): an undo or redo whose card was locked since is dropped, and `labels.fieldUndoSkipped` (tokens `{card}`, `{field}`) is announced when you give it.
 - Added a live drop cue: a card dragged over a cell its `canMove`, `allowedColumns` or strict WIP limit would refuse puts `data-drop-blocked` on the cell (not `data-drop-target`) and the browser shows its not-allowed cursor.
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter.
 

@@ -212,6 +212,14 @@ describe("in-place edit: validate, undo, redo", () => {
     const events: CalendarEvent[] = [
         { id: "e1", date: "2026-01-06", title: "Standup", values: { cost: 3 } },
     ];
+    // The consumer owns the data: it writes each edit into its records, so an undo finds the value the edit left.
+    const applies = () =>
+        vi.fn((e: { eventId: string; fieldId: string; value: unknown }) => {
+            events.find((x) => x.id === e.eventId)!.values![e.fieldId] = e.value;
+        });
+    beforeEach(() => {
+        events[0].values = { cost: 3 };
+    });
     function edit(value: string): void {
         document.querySelector<HTMLElement>(".calendar-view-field-button")!.click();
         const field = document.querySelector<HTMLInputElement>(".calendar-view-field-editor")!;
@@ -227,7 +235,7 @@ describe("in-place edit: validate, undo, redo", () => {
         ).toBe("true");
     });
     test("§8.117 Ctrl+Z reports the earlier value through onFieldEdit; Ctrl+Shift+Z redoes", () => {
-        const onFieldEdit = vi.fn();
+        const onFieldEdit = applies();
         mount({}, { events, eventFields: fields, onFieldEdit });
         edit("9");
         press(document.querySelector<HTMLElement>(".calendar-view-agenda")!, "z", {
@@ -250,6 +258,20 @@ describe("in-place edit: validate, undo, redo", () => {
             value: 9,
             previous: 3,
         });
+    });
+    test("§8.158 an undo or redo is dropped, not applied, when the field changed since", () => {
+        const onFieldEdit = applies();
+        mount({}, { events, eventFields: fields, onFieldEdit });
+        edit("9");
+        events[0].values!.cost = 7; // someone else changed it
+        onFieldEdit.mockClear();
+        press(document.querySelector<HTMLElement>(".calendar-view-agenda")!, "z", {
+            ctrlKey: true,
+        });
+        press(document.querySelector<HTMLElement>(".calendar-view-agenda")!, "y", {
+            ctrlKey: true,
+        });
+        expect(onFieldEdit).not.toHaveBeenCalled(); // dropped from both stacks
     });
 });
 
