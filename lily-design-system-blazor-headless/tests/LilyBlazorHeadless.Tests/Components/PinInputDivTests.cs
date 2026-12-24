@@ -211,6 +211,7 @@ public class PinInputDivTests : TestContext
     [InlineData("Backspace", true, false)]
     [InlineData("ArrowRight", true, false)]
     [InlineData("ArrowLeft", false, true)]
+    [InlineData("ArrowRight", false, true)]
     public void CompositionAndTextSelectionLeaveTheBoxesAlone(string key, bool composing, bool shift)
     {
         var cut = Make("123");

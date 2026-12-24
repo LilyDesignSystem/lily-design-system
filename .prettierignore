@@ -39,6 +39,8 @@ shared/zone-names
 # Written by bin/sync-shared-modules (TypeScript stripped to JavaScript)
 lily-design-system-alpine-headless/autosuggest-keys.js
 lily-design-system-alpine-headless/middle-truncation.js
+lily-design-system-alpine-headless/pin-keys.js
+lily-design-system-nunjucks-headless/components/pin-keys.js
 lily-design-system-alpine-headless/clinical-format.js
 lily-design-system-alpine-headless/wheel-picker.js
 lily-design-system-alpine-headless/text-length.js

@@ -80,6 +80,14 @@ describe("PinInputDiv", () => {
         }
     });
 
+    test("a key that reaches a disabled input changes nothing", async () => {
+        render(Subject, { props: { label: "Enter PIN", value: "12", disabled: true } });
+
+        const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
+        await fireEvent.keyDown(inputs[0], { key: "Backspace" });
+        expect(inputs.map((input) => input.value)).toEqual(["1", "2", "", ""]);
+    });
+
     test("all inputs are enabled by default", () => {
         render(Subject, { props: { label: "Enter PIN" } });
 
