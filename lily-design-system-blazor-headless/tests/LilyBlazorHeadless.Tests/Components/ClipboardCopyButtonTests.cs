@@ -97,6 +97,22 @@ public class ClipboardCopyButtonTests : TestContext
         Assert.Equal(1, success);
     }
 
+    // The timer can finish while the renderer is busy, so the cancellation that follows comes too late to stop it.
+    [Fact]
+    public async Task A_finished_timer_cannot_clear_the_mark_after_disposal()
+    {
+        JSInterop.SetupVoid("navigator.clipboard.writeText", "copy me").SetVoidResult();
+        var cut = Make(p => p.Add(x => x.Duration, 1));
+        await cut.InvokeAsync(() =>
+        {
+            _ = cut.Find("button").ClickAsync(new());
+            Thread.Sleep(200);
+            cut.Instance.Dispose();
+        });
+        await cut.InvokeAsync(() => { });
+        Assert.Equal("true", cut.Find("button").GetAttribute("data-copied"));
+    }
+
     [Fact]
     public async Task Disposal_invalidates_pending_text()
     {

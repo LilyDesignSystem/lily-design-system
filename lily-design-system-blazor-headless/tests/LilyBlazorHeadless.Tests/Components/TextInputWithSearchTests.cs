@@ -91,6 +91,17 @@ public class TextInputWithSearchTests : TestContext
         else Assert.Empty(seen);
     }
 
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("lily", "lily")]
+    public void The_script_is_given_the_text_the_field_started_with(string? value, string given)
+    {
+        var module = JSInterop.SetupModule(TextInputWithSearch.ModulePath);
+        module.SetupModule("attach", _ => true);
+        Make(p => p.Add(x => x.Value, value!));
+        Assert.Equal(given, Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[^1]);
+    }
+
     [Fact]
     public void Disabled_reaches_both_controls()
     {
