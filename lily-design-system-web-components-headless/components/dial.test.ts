@@ -180,3 +180,52 @@ test.each([0.2, 2])(
         expect(el.getAttribute("aria-valuenow")).toBe(initial === 2 ? "0.9" : "0.3");
     },
 );
+
+test("legacy composition and keys in inactive groups never move the dial", () => {
+    const dial = render('<lily-dial label="Volume" value="20"></lily-dial>');
+    const press = (keyCode: number) => {
+        const event = new KeyboardEvent("keydown", {
+            key: "End",
+            bubbles: true,
+            cancelable: true,
+            keyCode,
+        });
+        dial.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+    };
+    press(229);
+    for (const attribute of ["inert", "hidden"]) {
+        dial.setAttribute(attribute, "");
+        press(0);
+        dial.removeAttribute(attribute);
+    }
+    expect(dial.getAttribute("aria-valuenow")).toBe("20");
+});
+
+test("reversed limits expose only the minimum position", () => {
+    const dial = render('<lily-dial label="Volume" min="12" max="5" value="7"></lily-dial>');
+    expect(
+        ["aria-valuemin", "aria-valuemax", "aria-valuenow"].map((a) => dial.getAttribute(a)),
+    ).toEqual(["12", "12", "12"]);
+});
+
+test("an aria-disabled dial is outside the tab order and leaves keys alone", () => {
+    const dial = render('<lily-dial label="Volume" value="20" aria-disabled="true"></lily-dial>');
+    expect(dial.tabIndex).toBe(-1);
+    const event = new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true });
+    dial.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(dial.getAttribute("aria-valuenow")).toBe("20");
+});
+
+test("removing disabled preserves a caller's separate aria-disabled state", () => {
+    const dial = render('<lily-dial label="Volume" aria-disabled="true"></lily-dial>');
+    dial.setAttribute("disabled", "");
+    dial.removeAttribute("disabled");
+    expect(dial.tabIndex).toBe(-1);
+    expect(dial.getAttribute("aria-disabled")).toBe("true");
+    dial.removeAttribute("aria-disabled");
+    expect(dial.tabIndex).toBe(0);
+    dial.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    expect(dial.getAttribute("aria-valuenow")).toBe("100");
+});

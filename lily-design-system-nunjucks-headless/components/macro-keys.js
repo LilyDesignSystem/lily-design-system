@@ -2,6 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
+import { dialKey, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { composerEnter } from "./composer-enter.js";
 import { watchAccordionReset } from "./accordion-reset.js";
@@ -71,33 +72,32 @@ export function attachAccordionCheckbox(root) {
 /** div[role=slider]: the arrows move one step (Shift ten; reversed under RTL for left and right), Home and End go to the
  * ends. The value is aria-valuenow, mirrored to data-value and to a hidden input, then "input" and "change" bubble. */
 export function attachDial(dial) {
-    return listen(dial, "keydown", (event) => {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (dial.getAttribute("aria-disabled") === "true") return;
+    const field = dial.querySelector('input[type="hidden"]');
+    const initial = number(dial, "aria-valuenow", 0);
+    const write = (value) => {
+        dial.setAttribute("aria-valuenow", String(value));
+        dial.dataset.value = String(value);
+        if (field) field.value = String(value);
+    };
+    // Hidden inputs reflect edits into their default value. Keep the original
+    // position separately so a step immediately after reset starts there.
+    const reset = field ? afterFieldReset(field, () => write(initial)) : null;
+    const stop = listen(dial, "keydown", (event) => {
+        if (field?.matches(":disabled")) return;
+        reset?.flush();
         const min = number(dial, "aria-valuemin", 0);
-        const max = number(dial, "aria-valuemax", 100);
-        const step = number(dial, "data-step", 1) * (event.shiftKey ? 10 : 1);
-        const value = number(dial, "aria-valuenow", min);
-        const rtl = isRtl(dial);
-        let next;
-        if (event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight"))
-            next = value + step;
-        else if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft"))
-            next = value - step;
-        else if (event.key === "Home") next = min;
-        else if (event.key === "End") next = max;
-        else return;
-        event.preventDefault();
-        next = clamp(next, min, max);
-        if (next === value) return;
-        dial.setAttribute("aria-valuenow", String(next));
-        dial.setAttribute("data-value", String(next));
-        const field = dial.querySelector('input[type="hidden"]');
-        if (field) field.value = String(next);
+        const max = Math.max(min, number(dial, "aria-valuemax", 100));
+        const value = dialValue(number(dial, "aria-valuenow", min), min, max);
+        const next = dialKey(event, dial, value, min, max, number(dial, "data-step", 1));
+        if (next === undefined) return;
+        write(next);
         emit(dial, "input", { value: next });
         emit(dial, "change", { value: next });
     });
+    return () => {
+        stop();
+        reset?.();
+    };
 }
 
 /** .expander: the button shows and hides its region, and says which in aria-expanded. */

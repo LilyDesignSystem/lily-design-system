@@ -977,6 +977,11 @@ EXTRA_TARGETS["tooltip-trigger.ts"] += [
 # Build the shared ES module before distributing it and inlining it into HTML.
 for module in ("after-form-reset.ts", "body-map-selection.ts", "button-countdown.ts", "date-parts.ts", "decision-card.ts", "dial-keys.ts", "file-tree-keys.ts", "pin-keys.ts", "rating-scale.ts", "transfer-focus.ts"):
     EXTRA_TARGETS[module].append(f"lily-design-system-web-components-headless/lib/{module}")
+EXTRA_TARGETS["dial-keys.ts"].extend([
+    "lily-design-system-alpine-headless/dial-keys.js",
+    "lily-design-system-nunjucks-headless/components/dial-keys.js",
+    "lily-design-system-html-headless/components/dial.html",
+])
 EXTRA_TARGETS["pin-keys.ts"].extend([
     "lily-design-system-alpine-headless/pin-keys.js",
     "lily-design-system-nunjucks-headless/components/pin-keys.js",

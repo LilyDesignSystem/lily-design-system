@@ -154,3 +154,56 @@ test.each([0.2, 2])(
         expect(el.getAttribute("aria-valuenow")).toBe(initial === 2 ? "0.9" : "0.3");
     },
 );
+
+test("legacy composition and keys in inactive groups never move the dial", () => {
+    const fixture = TestBed.createComponent(Dial);
+    for (const [key, value] of Object.entries({ label: "Volume", value: 20 }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const dial: HTMLElement = fixture.nativeElement.querySelector(".dial");
+    const press = (keyCode: number) => {
+        const event = new KeyboardEvent("keydown", {
+            key: "End",
+            bubbles: true,
+            cancelable: true,
+            keyCode,
+        });
+        dial.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+    };
+    press(229);
+    for (const attribute of ["inert", "hidden"]) {
+        dial.setAttribute(attribute, "");
+        press(0);
+        dial.removeAttribute(attribute);
+    }
+    expect(dial.getAttribute("aria-valuenow")).toBe("20");
+});
+
+test("reversed limits expose only the minimum position", () => {
+    const fixture = TestBed.createComponent(Dial);
+    for (const [key, value] of Object.entries({ label: "Volume", min: 12, max: 5, value: 7 }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const dial: HTMLElement = fixture.nativeElement.querySelector(".dial");
+    expect(
+        ["aria-valuemin", "aria-valuemax", "aria-valuenow"].map((a) => dial.getAttribute(a)),
+    ).toEqual(["12", "12", "12"]);
+});
+
+test("an aria-disabled dial is outside the tab order and leaves keys alone", () => {
+    const fixture = TestBed.createComponent(Dial);
+    for (const [key, value] of Object.entries({
+        label: "Volume",
+        value: 20,
+        "aria-disabled": "true",
+    }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const dial: HTMLElement = fixture.nativeElement.querySelector(".dial");
+    expect(dial.tabIndex).toBe(-1);
+    const event = new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true });
+    dial.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(dial.getAttribute("aria-valuenow")).toBe("20");
+});

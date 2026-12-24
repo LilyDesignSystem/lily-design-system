@@ -87,3 +87,74 @@ describe("dial and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+it("resets the dial and submitted value before an immediate step, respecting cancellation and disposal", async () => {
+    const { document } = render("dial", {
+        label: "Volume",
+        name: "volume",
+        value: 0.2,
+        step: 0.1,
+        max: 1,
+        attributes: { form: "external" },
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "external";
+    const dial = document.querySelector(".dial");
+    const cleanups = autoInit(document);
+    const read = () => [
+        dial.dataset.value,
+        dial.getAttribute("aria-valuenow"),
+        new document.defaultView.FormData(form).get("volume"),
+    ];
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    on(dial).press("End");
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await settle();
+    expect(read()).toEqual(["1", "1", "1"]);
+    form.reset();
+    on(dial).press("ArrowUp");
+    await settle();
+    expect(read()).toEqual(["0.3", "0.3", "0.3"]);
+    form.reset();
+    await settle();
+    expect(read()).toEqual(["0.2", "0.2", "0.2"]);
+    on(dial).press("End");
+    form.reset();
+    cleanups.forEach((stop) => stop());
+    await settle();
+    expect(read()).toEqual(["1", "1", "1"]);
+});
+
+it("does not consume nested or composing keys or submit disabled dials", () => {
+    const { document } = render("dial", {
+        label: "Volume",
+        value: 50,
+        name: "volume",
+        disabled: true,
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    const dial = form.appendChild(document.querySelector(".dial"));
+    autoInit(document);
+    expect(new document.defaultView.FormData(form).has("volume")).toBe(false);
+    dial.removeAttribute("aria-disabled");
+    const child = dial.appendChild(document.createElement("input"));
+    expect(on(child).press("Home").defaultPrevented).toBe(false);
+    expect(on(dial).press("End", { isComposing: true }).defaultPrevented).toBe(false);
+    expect(dial.dataset.value).toBe("50");
+});
+
+it("collapses reversed limits before rendering the default and submitted value", () => {
+    const { document } = render("dial", {
+        label: "Volume",
+        min: 15,
+        max: 5,
+        value: 30,
+        name: "volume",
+    });
+    const dial = document.querySelector(".dial");
+    expect(
+        ["aria-valuemin", "aria-valuemax", "aria-valuenow"].map((a) => dial.getAttribute(a)),
+    ).toEqual(["15", "15", "15"]);
+    expect(dial.querySelector("input").value).toBe("15");
+});

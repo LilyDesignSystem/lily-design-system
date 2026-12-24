@@ -64,3 +64,17 @@ test("Home and End use the bounds and unrelated keys stay available", () => {
 test("left steps below the precision supported by toFixed", () => {
     expect(press("ArrowLeft", 2e-110, 1e-110)).toEqual({ next: 1e-110, consumed: true });
 });
+
+test("retired, disabled and composing controls let the browser keep its keys", () => {
+    const group = document.createElement("div");
+    const dial = group.appendChild(document.createElement("div"));
+    for (const attribute of ["hidden", "inert", "aria-disabled"]) {
+        group.setAttribute(attribute, "true");
+        const event = new KeyboardEvent("keydown", { key: "Home", cancelable: true });
+        dial.dispatchEvent(event);
+        expect(dialKey(event, dial, 3, 0, 10, 1)).toBeUndefined();
+        expect(event.defaultPrevented).toBe(false);
+        group.removeAttribute(attribute);
+    }
+    expect(press("ArrowUp", 4, 1, { keyCode: 229 })).toEqual({ next: undefined, consumed: false });
+});

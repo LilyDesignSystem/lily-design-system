@@ -102,7 +102,7 @@ export default function Dial({
         disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true";
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
         onKeyDown?.(event);
-        if (unavailable || event.defaultPrevented || event.nativeEvent.keyCode === 229) return;
+        if (unavailable || event.defaultPrevented) return;
         const next = dialKey(event.nativeEvent, event.currentTarget, value, min, max, step);
         if (next === undefined) return;
         setValue(next);

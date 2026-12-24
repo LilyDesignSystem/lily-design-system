@@ -52,6 +52,7 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
+import { rangeLimits } from "./range-value";
 import { dialKey, dialValue } from "./dial-keys";
 import { omit, createMemo, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
@@ -72,6 +73,7 @@ export interface DialProps {
     label: string;
     /** Whether the dial is disabled. */
     disabled?: boolean;
+    tabindex?: number | string;
     /** Callback when value changes. */
     onChange?: (value: number) => void;
     [key: string]: unknown;
@@ -91,6 +93,8 @@ export default function Dial(props: DialProps) {
         "step",
         "label",
         "disabled",
+        "aria-disabled",
+        "tabindex",
         "onChange",
     );
     warnMissingName("Dial", p.label, p["aria-label"], p["aria-labelledby"]);
@@ -99,11 +103,21 @@ export default function Dial(props: DialProps) {
     createEffect(supplied, (next) => {
         setValue(next);
     });
-    const value = createMemo(() => dialValue(current(), p.min, p.max));
+    const limits = createMemo(() => rangeLimits(p.min, p.max));
+    const value = createMemo(() => dialValue(current(), limits().min, limits().max));
+    const unavailable = () =>
+        p.disabled || p["aria-disabled"] === true || p["aria-disabled"] === "true";
 
     function handleKeyDown(event: KeyboardEvent) {
-        if (p.disabled) return;
-        const next = dialKey(event, event.currentTarget as Element, value(), p.min, p.max, p.step);
+        if (unavailable()) return;
+        const next = dialKey(
+            event,
+            event.currentTarget as Element,
+            value(),
+            limits().min,
+            limits().max,
+            p.step,
+        );
         if (next === undefined) return;
         setValue(next);
         p.onChange?.(next);
@@ -113,12 +127,12 @@ export default function Dial(props: DialProps) {
         <div
             class={`dial ${p.class}`}
             role="slider"
-            tabindex={p.disabled ? -1 : 0}
+            tabindex={unavailable() ? -1 : Number(p.tabindex ?? 0)}
             aria-label={p.label}
             aria-valuenow={attr(value())}
-            aria-valuemin={attr(p.min)}
-            aria-valuemax={attr(p.max)}
-            aria-disabled={attr(p.disabled || undefined)}
+            aria-valuemin={attr(limits().min)}
+            aria-valuemax={attr(limits().max)}
+            aria-disabled={attr(unavailable() || undefined)}
             onKeyDown={handleKeyDown}
             {...restProps}
         ></div>

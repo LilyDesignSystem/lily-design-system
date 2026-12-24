@@ -41,14 +41,18 @@ export class Dial extends HTMLElement {
     #min = 0;
     #max = 100;
     #step = 1;
+    #ariaDisabled = false;
+    #syncing = false;
 
     // A change to label, min, max, step, value, disabled or class is shown (tasks.md P50-T28). A new value attribute moves the
     // dial there; a new range keeps the current value inside it.
     static get observedAttributes(): string[] {
-        return ["label", "min", "max", "step", "value", "disabled", "class"];
+        return ["label", "min", "max", "step", "value", "disabled", "aria-disabled", "class"];
     }
 
     attributeChangedCallback(name: string): void {
+        if (this.#syncing) return;
+        if (name === "aria-disabled") this.#ariaDisabled = this.getAttribute(name) === "true";
         if (!this.#built) return;
         if (name === "class") {
             if (!this.classList.contains("dial")) applySelfClassName(this, "dial");
@@ -81,7 +85,7 @@ export class Dial extends HTMLElement {
             return raw?.trim() && Number.isFinite(number) ? number : fallback;
         };
         this.#min = read("min", 0);
-        this.#max = read("max", 100);
+        this.#max = Math.max(this.#min, read("max", 100));
         this.#step = read("step", 1);
         this.#value = dialValue(value, this.#min, this.#max);
         this.#sync();
@@ -110,10 +114,15 @@ export class Dial extends HTMLElement {
         this.setAttribute("aria-valuenow", String(this.#value));
         this.setAttribute("aria-valuemin", String(this.#min));
         this.setAttribute("aria-valuemax", String(this.#max));
-        const disabled = this.hasAttribute("disabled");
+        const disabled = this.disabled || this.#ariaDisabled;
         this.tabIndex = disabled ? -1 : 0;
-        if (disabled) this.setAttribute("aria-disabled", "true");
-        else this.removeAttribute("aria-disabled");
+        this.#syncing = true;
+        try {
+            if (disabled) this.setAttribute("aria-disabled", "true");
+            else this.removeAttribute("aria-disabled");
+        } finally {
+            this.#syncing = false;
+        }
     }
 
     #onKeydown = (event: KeyboardEvent): void => {

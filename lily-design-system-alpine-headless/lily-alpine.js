@@ -13,6 +13,7 @@
 
 import { searchValue } from "./search-action.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
+import { dialKey, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
@@ -2822,69 +2823,54 @@ export default function lily(Alpine) {
         },
     }));
 
-    // Dial / slider keys (APG slider): Right/Up raise, Left/Down lower, Shift
-    // moves ten steps, Home and End jump to the bounds. Right-to-left swaps the
-    // horizontal arrows, as the other components do (tasks.md P68-T2).
-    const sliderKey = (event, value, { min, max, step }, rtl = false) => {
-        const big = event.shiftKey ? 10 : 1;
-        let key = event.key;
-        if (rtl && (key === "ArrowLeft" || key === "ArrowRight"))
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        let next = value;
-        if (key === "ArrowRight" || key === "ArrowUp") next = value + step * big;
-        else if (key === "ArrowLeft" || key === "ArrowDown") next = value - step * big;
-        else if (key === "Home") next = min;
-        else if (key === "End") next = max;
-        else return null;
-        return Math.min(max, Math.max(min, next));
-    };
-
     // Dial: a role="slider" div (there is no native dial). Focusable unless
     // disabled; aria-disabled only when disabled; data-value for CSS.
-    Alpine.data("lilyDial", (value = 0, min = 0, max = 100, step = 1, disabled = false) => ({
-        value: Math.min(max, Math.max(min, value)),
-        min,
-        max,
-        step,
-        disabled,
-        dial: {
-            role: "slider",
-            ":tabindex"() {
-                return this.disabled ? "-1" : "0";
+    Alpine.data("lilyDial", (value = 0, min = 0, max = 100, step = 1, disabled = false) => {
+        min = Number.isFinite(min) ? min : 0;
+        max = Math.max(min, Number.isFinite(max) ? max : 100);
+        return {
+            value: dialValue(value, min, max),
+            min,
+            max,
+            step,
+            disabled,
+            dial: {
+                role: "slider",
+                ":tabindex"() {
+                    return this.disabled ? "-1" : "0";
+                },
+                ":aria-valuenow"() {
+                    return String(this.value);
+                },
+                ":aria-valuemin"() {
+                    return String(this.min);
+                },
+                ":aria-valuemax"() {
+                    return String(this.max);
+                },
+                ":aria-disabled"() {
+                    return this.disabled ? "true" : null;
+                },
+                ":data-value"() {
+                    return String(this.value);
+                },
+                "@keydown"(event) {
+                    if (this.disabled) return;
+                    const next = dialKey(
+                        event,
+                        this.$el,
+                        this.value,
+                        this.min,
+                        this.max,
+                        this.step,
+                    );
+                    if (next === undefined) return;
+                    this.value = next;
+                    this.$dispatch("lily:change", { value: next });
+                },
             },
-            ":aria-valuenow"() {
-                return String(this.value);
-            },
-            ":aria-valuemin"() {
-                return String(this.min);
-            },
-            ":aria-valuemax"() {
-                return String(this.max);
-            },
-            ":aria-disabled"() {
-                return this.disabled ? "true" : null;
-            },
-            ":data-value"() {
-                return String(this.value);
-            },
-            "@keydown"(event) {
-                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (this.disabled) return;
-                const next = sliderKey(
-                    event,
-                    this.value,
-                    this,
-                    getComputedStyle(this.$el).direction === "rtl",
-                );
-                if (next === null) return;
-                event.preventDefault();
-                if (next === this.value) return;
-                this.value = next;
-                this.$dispatch("lily:change", { value: next });
-            },
-        },
-    }));
+        };
+    });
 
     // ScrollBar: a focusable role="scrollbar" div. Up/Left lower and
     // Down/Right raise by step, Page Up/Down by pageStep, Home/End jump to the

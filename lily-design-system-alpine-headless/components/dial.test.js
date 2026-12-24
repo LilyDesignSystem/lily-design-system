@@ -58,6 +58,24 @@ describe("Dial", () => {
         await press(el(), "End");
         expect(el().getAttribute("aria-valuenow")).toBe("100");
     });
+    it("uses exact decimal steps and leaves nested, composing and cancelled keys alone", async () => {
+        await mount(
+            "dial",
+            snippet("dial").replace("lilyDial(50, 0, 100, 1)", "lilyDial(0.2, 0, 1, 0.1)"),
+        );
+        const seen = vi.fn();
+        el().addEventListener("lily:change", seen);
+        await press(el().appendChild(document.createElement("input")), "Home");
+        await press(el(), "End", { keyCode: 229 });
+        el().addEventListener("keydown", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        await press(el(), "End");
+        await press(el(), "ArrowUp");
+        expect(el().getAttribute("aria-valuenow")).toBe("0.3");
+        expect(seen).toHaveBeenCalledTimes(1);
+    });
     it("announces each change with lily:change", async () => {
         await mount("dial");
         const seen = vi.fn();

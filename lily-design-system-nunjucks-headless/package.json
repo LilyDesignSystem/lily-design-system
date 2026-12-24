@@ -74,6 +74,7 @@
     "components/widget-keys.js",
     "components/macro-keys.js",
     "components/slide-keys.js",
+    "components/dial-keys.js",
     "components/pin-keys.js",
     "components/transfer-list/transfer-focus.js",
     "components/clipboard-copy.js",

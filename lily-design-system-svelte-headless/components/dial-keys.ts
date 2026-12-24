@@ -1,4 +1,4 @@
-// The six interactive dial adapters share the same keyboard and value rules.
+// The interactive dial adapters share the same keyboard and value rules.
 export function dialValue(value: number, min: number, max: number): number {
     return Math.min(max, Math.max(min, Number.isFinite(value) ? value : 0));
 }
@@ -19,7 +19,14 @@ export function dialKey(
     max: number,
     step: number,
 ): number | undefined {
-    if (event.defaultPrevented || event.isComposing || event.target !== element) return;
+    if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.target !== element
+    )
+        return;
+    if (element.closest('[inert], [hidden], [aria-disabled="true"]')) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key;
     let next: number;

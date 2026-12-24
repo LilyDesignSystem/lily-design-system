@@ -20,14 +20,14 @@
 
 <div @ref="_root" class="@($"dial {CssClass}".Trim())"
      role="slider"
-     tabindex="@(Disabled ? "-1" : "0")"
      aria-label="@Label"
-     aria-valuenow="@Value.ToString(CultureInfo.InvariantCulture)"
-     aria-valuemin="@Min.ToString(CultureInfo.InvariantCulture)"
-     aria-valuemax="@Max.ToString(CultureInfo.InvariantCulture)"
-     aria-disabled="@(Disabled ? "true" : null)"
+     aria-valuenow="@Position.ToString(CultureInfo.InvariantCulture)"
+     aria-valuemin="@Start.ToString(CultureInfo.InvariantCulture)"
+     aria-valuemax="@End.ToString(CultureInfo.InvariantCulture)"
      @onkeydown="OnKeyDown"
-     @attributes="AdditionalAttributes">@ChildContent</div>
+     @attributes="AdditionalAttributes"
+     tabindex="@(Unavailable ? "-1" : TabIndex)"
+     aria-disabled="@(Unavailable ? "true" : null)">@ChildContent</div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
@@ -48,34 +48,49 @@
 
     public ValueTask DisposeAsync() => _direction.DisposeAsync();
 
+    private bool Unavailable => Disabled ||
+        (AdditionalAttributes?.TryGetValue("aria-disabled", out var value) == true &&
+         string.Equals(value?.ToString(), "true", StringComparison.OrdinalIgnoreCase));
+    private string? TabIndex => AdditionalAttributes?.TryGetValue("tabindex", out var value) == true
+        ? value?.ToString() : "0";
+    private double Start => double.IsFinite(Min) ? Min : 0;
+    private double End => Math.Max(Start, double.IsFinite(Max) ? Max : 100);
+    private double Position => Math.Clamp(double.IsFinite(Value) ? Value : 0, Start, End);
+
+    // Match the shared dial's rounding to the more precise of the starting
+    // value and the step, including values written in scientific notation.
+    private static int Places(double value)
+    {
+        var parts = value.ToString("R", CultureInfo.InvariantCulture).Split('E');
+        var point = parts[0].IndexOf('.');
+        var digits = point < 0 ? 0 : parts[0].Length - point - 1;
+        var exponent = parts.Length == 1 ? 0 : int.Parse(parts[1], CultureInfo.InvariantCulture);
+        return Math.Max(0, digits - exponent);
+    }
+
+    private static double Move(double value, double step)
+    {
+        var places = Math.Max(Places(value), Places(step));
+        return places <= 15 ? Math.Round(value + step, places, MidpointRounding.AwayFromZero) : value + step;
+    }
+
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
-        if (Disabled) return;
-        var step = Step * (e.ShiftKey ? 10 : 1);
-        double next;
-        switch (await _direction.KeyAsync(JS, _root, e.Key))
+        if (Unavailable || e.IsComposing || e.AltKey || e.CtrlKey || e.MetaKey) return;
+        var key = await _direction.KeyAsync(JS, _root, e.Key);
+        if (Unavailable) return;
+        var step = (double.IsFinite(Step) && Step > 0 ? Step : 1) * (e.ShiftKey ? 10 : 1);
+        var position = Position;
+        var next = key switch
         {
-            case "ArrowRight":
-            case "ArrowUp":
-                next = Value + step;
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                next = Value - step;
-                break;
-            case "Home":
-                next = Min;
-                break;
-            case "End":
-                next = Max;
-                break;
-            default:
-                return;
-        }
-        next = Math.Min(Max, Math.Max(Min, next));
-        if (next == Value) return;
+            "ArrowRight" or "ArrowUp" => Move(position, step),
+            "ArrowLeft" or "ArrowDown" => Move(position, -step),
+            "Home" => Start,
+            "End" => End,
+            _ => position,
+        };
+        next = Math.Clamp(next, Start, End);
+        if (next == position) return;
         Value = next;
         await ValueChanged.InvokeAsync(next);
     }

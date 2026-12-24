@@ -1,3 +1,4 @@
+import { rangeLimits } from "./range-value";
 import { dialKey, dialValue } from "./dial-keys";
 import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -15,16 +16,20 @@ import { warnMissingName } from "./dev-warning";
     template: `<div
     class="dial {{ className() }}"
     role="slider"
-    [attr.tabindex]="disabled() ? -1 : 0"
+    [attr.tabindex]="unavailable() ? -1 : 0"
     [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
     [attr.aria-valuenow]="position()"
-    [attr.aria-valuemin]="min()"
-    [attr.aria-valuemax]="max()"
-    [attr.aria-disabled]="disabled() ? 'true' : null"
+    [attr.aria-valuemin]="limits().min"
+    [attr.aria-valuemax]="limits().max"
+    [attr.aria-disabled]="unavailable() ? 'true' : null"
     (keydown)="onKeydown($event)"
   ><ng-content /></div>`,
-    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
+    host: {
+        "[attr.aria-disabled]": "null",
+        "[attr.aria-label]": "null",
+        "[attr.aria-labelledby]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dial implements OnInit {
@@ -41,16 +46,23 @@ export class Dial implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
-    protected readonly position = computed(() => dialValue(this.value(), this.min(), this.max()));
+    readonly ariaDisabled = input<boolean | string>(false, { alias: "aria-disabled" });
+    protected readonly unavailable = computed(
+        () => this.disabled() || this.ariaDisabled() === true || this.ariaDisabled() === "true",
+    );
+    protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
+    protected readonly position = computed(() =>
+        dialValue(this.value(), this.limits().min, this.limits().max),
+    );
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (this.disabled()) return;
+        if (this.unavailable()) return;
         const next = dialKey(
             event,
             event.currentTarget as Element,
             this.position(),
-            this.min(),
-            this.max(),
+            this.limits().min,
+            this.limits().max,
             this.step(),
         );
         if (next !== undefined) this.value.set(next);

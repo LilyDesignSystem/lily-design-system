@@ -16,14 +16,19 @@
 #}
 {%- macro dial(params) -%}
 {%- set p = params | default({}) -%}
+{%- set min = p.min | default(0) -%}
+{%- set max = p.max | default(100) -%}
+{%- if max | float < min | float %}{% set max = min %}{% endif -%}
 {%- set value = p.value | default(0) -%}
+{%- if value | float < min | float %}{% set value = min %}{% endif -%}
+{%- if value | float > max | float %}{% set value = max %}{% endif -%}
 <div
   class="dial{% if p.classes %} {{ p.classes }}{% endif %}"
   role="slider"
   tabindex="{{ '-1' if p.disabled else '0' }}"
   aria-valuenow="{{ value }}"
-  aria-valuemin="{{ p.min | default(0) }}"
-  aria-valuemax="{{ p.max | default(100) }}"
+  aria-valuemin="{{ min }}"
+  aria-valuemax="{{ max }}"
   data-step="{{ p.step | default(1) }}"
   data-value="{{ value }}"
   {%- if p.disabled %} aria-disabled="true"{% endif %}
@@ -31,6 +36,6 @@
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
-  {%- if p.name %}<input type="hidden" name="{{ p.name }}" value="{{ value }}">{% endif -%}
+  {%- if p.name %}<input type="hidden" name="{{ p.name }}" value="{{ value }}"{% if p.disabled %} disabled{% endif %}{% if p.attributes and p.attributes.form %} form="{{ p.attributes.form }}"{% endif %}>{% endif -%}
 </div>
 {%- endmacro -%}

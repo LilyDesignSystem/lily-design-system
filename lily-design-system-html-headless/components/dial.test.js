@@ -62,6 +62,29 @@ describe("Dial keyboard", function () {
             d.focus();
         }, extra || {});
     }
+    it("keeps nested and cancelled keys private, steps by decimals and emits once at the bound", async function () {
+        await setup({ "aria-valuenow": "0.2", "aria-valuemax": "0.3", "data-step": "0.1" });
+        const result = await browser.execute(() => {
+            const dial = document.querySelector(".dial");
+            const events = [];
+            dial.addEventListener("change", (e) => events.push(e.detail.value));
+            const press = (el, key, init = {}) =>
+                el.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
+                );
+            const nested = press(dial.appendChild(document.createElement("input")), "Home");
+            const composing = press(dial, "End", { isComposing: true });
+            dial.addEventListener("keydown", (e) => e.preventDefault(), {
+                capture: true,
+                once: true,
+            });
+            press(dial, "Home");
+            press(dial, "ArrowUp");
+            press(dial, "ArrowUp");
+            return [nested, composing, events, dial.getAttribute("aria-valuenow")];
+        });
+        expect(result).toEqual([true, true, [0.3], "0.3"]);
+    });
     it("ArrowRight/ArrowUp increase and ArrowLeft/ArrowDown decrease by step", async function () {
         await setup();
         await browser.keys("ArrowRight");

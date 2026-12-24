@@ -144,4 +144,51 @@ public class DialTests : TestContext
         Press(cut, "ArrowUp");
         Assert.Equal("51", Now(cut));
     }
+
+    [Fact]
+    public void Invalid_bounds_never_publish_an_inverted_or_nonfinite_slider()
+    {
+        var cut = Make(5, 60, 10);
+        Assert.Equal("60", Now(cut));
+        Assert.Equal("60", cut.Find(".dial").GetAttribute("aria-valuemax"));
+        Press(cut, "ArrowUp");
+        Assert.Null(_reported);
+        cut.SetParametersAndRender(p => p.Add(x => x.Min, double.NaN)
+            .Add(x => x.Max, double.PositiveInfinity).Add(x => x.Value, double.NaN));
+        Assert.Equal("0", Now(cut));
+        Assert.Equal("100", cut.Find(".dial").GetAttribute("aria-valuemax"));
+    }
+
+    [Fact]
+    public void Step_and_keyboard_movement_start_at_the_displayed_position()
+    {
+        var cut = Make(190, step: -1);
+        Press(cut, "ArrowDown");
+        Assert.Equal(99, _reported);
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 0.2).Add(x => x.Step, 0.1));
+        Press(cut, "ArrowUp");
+        Assert.Equal("0.3", Now(cut));
+        Assert.Equal(0.3, _reported);
+    }
+
+    [Fact]
+    public void Aria_disabled_prevents_keyboard_changes_and_removes_the_tab_stop()
+    {
+        var cut = Make(20);
+        cut.SetParametersAndRender(p => p.AddUnmatched("aria-disabled", "true"));
+        Press(cut, "End");
+        Assert.Equal("-1", cut.Find(".dial").GetAttribute("tabindex"));
+        Assert.Equal("20", Now(cut));
+        Assert.Null(_reported);
+    }
+
+    [Fact]
+    public void Composition_and_tiny_steps_preserve_the_current_precision()
+    {
+        var cut = Make(2e-110, step: 1e-110);
+        cut.Find(".dial").KeyDown(new KeyboardEventArgs { Key = "End", IsComposing = true });
+        Assert.Null(_reported);
+        Press(cut, "ArrowDown");
+        Assert.Equal(1e-110, _reported);
+    }
 }

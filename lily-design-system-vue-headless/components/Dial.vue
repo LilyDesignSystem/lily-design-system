@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { rangeLimits } from "./range-value";
 import { dialKey, dialValue } from "./dial-keys";
 import { computed, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
@@ -68,6 +69,8 @@ const props = withDefaults(
         label: string;
         /** Whether the dial is disabled. */
         disabled?: boolean;
+        ariaDisabled?: boolean | string;
+        tabindex?: number | string;
     }>(),
     {
         min: 0,
@@ -81,16 +84,20 @@ warnMissingName("Dial", props.label, useAttrs()["aria-label"], useAttrs()["aria-
 
 const modelValue = defineModel<number>({ default: 0 });
 
-const position = computed(() => dialValue(modelValue.value, props.min, props.max));
+const unavailable = computed(
+    () => props.disabled || props.ariaDisabled === true || props.ariaDisabled === "true",
+);
+const limits = computed(() => rangeLimits(props.min, props.max));
+const position = computed(() => dialValue(modelValue.value, limits.value.min, limits.value.max));
 
 function onkeydown(event: KeyboardEvent) {
-    if (props.disabled) return;
+    if (unavailable.value) return;
     const next = dialKey(
         event,
         event.currentTarget as Element,
         position.value,
-        props.min,
-        props.max,
+        limits.value.min,
+        limits.value.max,
         props.step,
     );
     if (next !== undefined) modelValue.value = next;
@@ -102,12 +109,12 @@ function onkeydown(event: KeyboardEvent) {
     <div
         class="dial"
         role="slider"
-        :tabindex="disabled ? -1 : 0"
+        :tabindex="unavailable ? -1 : Number(tabindex ?? 0)"
         :aria-label="label"
         :aria-valuenow="position"
-        :aria-valuemin="min"
-        :aria-valuemax="max"
-        :aria-disabled="disabled || undefined"
+        :aria-valuemin="limits.min"
+        :aria-valuemax="limits.max"
+        :aria-disabled="unavailable || undefined"
         @keydown="onkeydown"
     ></div>
 </template>

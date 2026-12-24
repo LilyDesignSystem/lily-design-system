@@ -64,6 +64,7 @@
     "menu-keys.js",
     "tree-list-keys.js",
     "slide-keys.js",
+    "dial-keys.js",
     "pin-keys.js",
     "search-action.js",
     "clipboard-copy.js",
