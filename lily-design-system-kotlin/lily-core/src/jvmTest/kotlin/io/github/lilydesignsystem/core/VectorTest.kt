@@ -24,6 +24,13 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 class VectorTest {
+    @Test
+    fun typeaheadRestartsAcrossTimestampExtremes() {
+        for ((start, end) in listOf(Long.MIN_VALUE to Long.MAX_VALUE, Long.MAX_VALUE to Long.MIN_VALUE)) {
+            assertEquals(TypeaheadState("b", end), nextTypeaheadState(TypeaheadState("a", start), "b", end))
+        }
+    }
+
     private fun files(): List<Pair<String, JsonArray>> {
         val url = checkNotNull(javaClass.classLoader.getResource("vectors")) { "no vectors resource; run bin/sync-shared-modules" }
         return File(url.toURI()).listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }.map {

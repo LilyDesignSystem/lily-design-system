@@ -35,7 +35,7 @@ export function nextTypeaheadState(
     now: number,
     resetMs: number = TYPEAHEAD_RESET_MS,
 ): TypeaheadState {
-    const continuing = now - previous.at <= resetMs;
+    const continuing = now >= previous.at && now - previous.at <= resetMs;
     return { prefix: (continuing ? previous.prefix : "") + key, at: now };
 }
 

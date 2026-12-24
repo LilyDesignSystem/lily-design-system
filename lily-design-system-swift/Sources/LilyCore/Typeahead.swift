@@ -36,7 +36,8 @@ public func isTypeaheadKey(
 public func nextTypeaheadState(
     _ previous: TypeaheadState, key: String, now: Int, resetMilliseconds: Int = typeaheadResetMilliseconds
 ) -> TypeaheadState {
-    let continuing = now - previous.at <= resetMilliseconds
+    let (elapsed, overflow) = now.subtractingReportingOverflow(previous.at)
+    let continuing = !overflow && elapsed >= 0 && elapsed <= resetMilliseconds
     return TypeaheadState(prefix: (continuing ? previous.prefix : "") + key, at: now)
 }
 

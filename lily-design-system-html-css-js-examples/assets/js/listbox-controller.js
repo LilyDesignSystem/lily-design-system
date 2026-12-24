@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source eb701b95d66973a3, text 3c0850d577ade364. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source 1513972c9dba4553, text 2703d84297d0483c. Do not edit.
 /**
  * ListboxController — shared WAI-ARIA APG listbox keyboard behaviour.
  *
@@ -127,7 +127,7 @@ function isTypeaheadKey(event) {
 
 /** The prefix after `key` is pressed at time `now`: it grows while presses are within `resetMs` of each other, else starts over. */
 function nextTypeaheadState(previous, key, now, resetMs = TYPEAHEAD_RESET_MS) {
-    const continuing = now - previous.at <= resetMs;
+    const continuing = now >= previous.at && now - previous.at <= resetMs;
     return { prefix: (continuing ? previous.prefix : "") + key, at: now };
 }
 

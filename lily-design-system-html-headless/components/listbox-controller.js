@@ -133,7 +133,7 @@ function nextTypeaheadState(
     now        ,
     resetMs         = TYPEAHEAD_RESET_MS,
 )                 {
-    const continuing = now - previous.at <= resetMs;
+    const continuing = now >= previous.at && now - previous.at <= resetMs;
     return { prefix: (continuing ? previous.prefix : "") + key, at: now };
 }
 

@@ -75,3 +75,10 @@ import Testing
     #expect(throws: ClinicalFormatError.meterValueOffScale) { try MeterReading(value: 2, scale: scale) }
     #expect(throws: (any Error).self) { try MeterReading(value: .nan, scale: scale) }
 }
+
+@Test func typeaheadRestartsAcrossTimestampExtremes() {
+    for (start, end) in [(Int.min, Int.max), (Int.max, Int.min)] {
+        let previous = TypeaheadState(prefix: "a", at: start)
+        #expect(nextTypeaheadState(previous, key: "b", now: end) == TypeaheadState(prefix: "b", at: end))
+    }
+}

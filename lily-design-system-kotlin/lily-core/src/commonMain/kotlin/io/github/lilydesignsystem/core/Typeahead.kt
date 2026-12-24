@@ -33,7 +33,7 @@ public fun nextTypeaheadState(
     now: Long,
     resetMs: Long = TYPEAHEAD_RESET_MS,
 ): TypeaheadState {
-    val continuing = now - previous.at <= resetMs
+    val continuing = now >= previous.at && now - previous.at in 0L..resetMs
     return TypeaheadState((if (continuing) previous.prefix else "") + key, now)
 }
 

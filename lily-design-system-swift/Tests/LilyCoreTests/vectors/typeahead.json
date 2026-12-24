@@ -3,6 +3,16 @@
   "description": "isTypeaheadKey, nextTypeaheadState and findTypeaheadMatch from shared/typeahead.ts, and logicalKey from shared/direction.ts. Times are milliseconds; nextTypeaheadState is always called with an explicit resetMs.",
   "cases": [
     {
+      "fn": "nextTypeaheadState",
+      "args": [{ "prefix": "old", "at": 500 }, "新", 499, 700],
+      "expected": { "prefix": "新", "at": 499 }
+    },
+    {
+      "fn": "nextTypeaheadState",
+      "args": [{ "prefix": "a", "at": -300 }, "b", 400, 700],
+      "expected": { "prefix": "ab", "at": 400 }
+    },
+    {
       "fn": "isTypeaheadKey",
       "args": [
         {
