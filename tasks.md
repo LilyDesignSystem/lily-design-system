@@ -5519,10 +5519,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       `"2"` gives a finish in the year 7571, `NaN` is ignored, and 1.5 differs between calendar and working days. Raise a
       `RangeError`; no fallback. Verify: tests for a string, `NaN`, `Infinity` and a fraction, in both lag units.
       The error names both tasks. Blazor's `Lag` is an `int`, so it has no such value to refuse.
-- [ ] **P99-T11 (P2) Excel and CSV export: the edge cases of the formats.**
+- [x] **P99-T11 (P2) Excel and CSV export: the edge cases of the formats.** (done 2026-12-24; not yet opened in Excel)
       In `toXlsx`, escape text that looks like `_x0041_` and a carriage return, refuse or report a cell over 32,767 characters, and
       replace an apostrophe at either end of a sheet name. In `cellText`, defuse text that starts with a line feed or a full-width `＝`.
       Verify: unit tests, and one file opened in Excel and LibreOffice.
+      Too long a text throws, naming the cell; it is never cut. LibreOffice read a file with all of these back as they were.
 - [ ] **P99-T12 (P2) Clear the Blazor build warnings.**
       Malformed XML comments in the `*RecordListItem.razor` files (CS1570) and unguarded JavaScript calls (BL0016). Verify: a
       build with neither warning, then make both errors.

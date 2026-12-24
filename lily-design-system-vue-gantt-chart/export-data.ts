@@ -42,14 +42,14 @@ export type DelimitedOptions = {
     header?: boolean;
     /** Prefix a UTF-8 byte-order mark so Excel opens the file as UTF-8. Default false. */
     bom?: boolean;
-    /** Defuse spreadsheet formulas: a string starting with `=`, `+`, `-`, `@`, tab or CR gets a leading `'`. Default true. */
+    /** Defuse spreadsheet formulas: a string starting with `=`, `+`, `-`, `@` (or their full-width forms), tab, CR or LF gets a leading `'`. Default true. */
     safe?: boolean;
     /** Line ending. Default `"\r\n"` (RFC 4180). */
     eol?: string;
 };
 
 export type XlsxOptions = {
-    /** Worksheet name (31 characters at most; `[]:*?/\` are replaced). Default `"Sheet1"`. */
+    /** Worksheet name (31 characters at most; `[]:*?/\` are replaced, and an apostrophe at either end is dropped). Default `"Sheet1"`. */
     sheetName?: string;
     /** Write the header row, in bold. Default true. */
     header?: boolean;
@@ -65,8 +65,9 @@ export const MIME_TYPES: Record<ExportFormat, string> = {
 // Delimited text (CSV / TSV)
 // ---------------------------------------------------------------------
 
-// Spreadsheets run a cell that starts with one of these as a formula (CSV injection). A leading `'` makes them read it as text.
-const FORMULA_START = /^[=+\-@\t\r]/;
+// Spreadsheets run a cell that starts with one of these as a formula (CSV injection), the full-width forms in some East Asian
+// versions. A leading `'` makes them read it as text.
+const FORMULA_START = /^[=+\-@\t\r\n＝＋－＠]/;
 
 /** One cell as text. Numbers and booleans are never treated as formulas; only strings are defused. */
 export function cellText(value: unknown, safe = true): string {
@@ -140,6 +141,22 @@ function xmlEscape(text: string): string {
         .replace(/>/g, "&gt;");
 }
 
+// The most characters Excel holds in a cell. It calls a workbook with a longer one damaged.
+const MAX_CELL_TEXT = 32_767;
+
+/**
+ * Text as a cell stores it. Excel reads `_x0041_` as the character with that code, so text that already looks like one has its
+ * first underscore written as a code; a carriage return is written as one, since XML would turn it into a line feed. Text too long
+ * for a cell is refused, naming the cell: cut text, or a file Excel calls damaged, would lose data without a word.
+ */
+function cellTextXml(ref: string, text: string): string {
+    if (text.length > MAX_CELL_TEXT)
+        throw new RangeError(
+            `toXlsx: cell ${ref} holds ${text.length} characters; an Excel cell holds at most ${MAX_CELL_TEXT}.`,
+        );
+    return xmlEscape(text.replace(/_(?=x[0-9A-Fa-f]{4}_)/g, "_x005F_").replace(/\r/g, "_x000D_"));
+}
+
 /** Column index (0-based) to a spreadsheet column name: 0 → A, 25 → Z, 26 → AA. */
 export function columnName(index: number): string {
     let n = index;
@@ -160,13 +177,14 @@ function excelSerial(date: Date): number {
     return serial >= 2 && serial < 61 ? serial - 1 : serial;
 }
 
-// Excel refuses a sheet name over 31 characters or with any of `[ ] : * ? / \`, so those are cleaned rather than left to corrupt the file.
+// Excel refuses a sheet name over 31 characters, with any of `[ ] : * ? / \`, or with an apostrophe at either end, so those are cleaned rather than left to corrupt the file.
 function sheetNameFor(name: string): string {
     const cleaned = name
         .replace(/[[\]:*?/\\]/g, " ")
         .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 31);
+        .replace(/^[' ]+/, "")
+        .slice(0, 31)
+        .replace(/[' ]+$/, "");
     return cleaned || "Sheet1";
 }
 
@@ -203,7 +221,7 @@ function formulaXml(ref: string, value: ExportFormula): string {
     }
     // No cached result: the cell still carries its formula, and the spreadsheet recalculates it on open.
     if (result === null || result === undefined) return `<c r="${ref}"><f>${expression}</f></c>`;
-    return `<c r="${ref}" t="str"><f>${expression}</f><v>${xmlEscape(String(result))}</v></c>`;
+    return `<c r="${ref}" t="str"><f>${expression}</f><v>${cellTextXml(ref, String(result))}</v></c>`;
 }
 
 function cellXml(ref: string, value: unknown, headerStyle = false): string {
@@ -220,7 +238,7 @@ function cellXml(ref: string, value: unknown, headerStyle = false): string {
         return Number.isFinite(value) ? `<c r="${ref}"${s}><v>${value}</v></c>` : "";
     if (typeof value === "boolean") return `<c r="${ref}"${s} t="b"><v>${value ? 1 : 0}</v></c>`;
     // A string is stored inline as text (no shared-strings part to maintain), so it is never read as a formula: no `'` defusing is needed here.
-    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEscape(String(value))}</t></is></c>`;
+    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${cellTextXml(ref, String(value))}</t></is></c>`;
 }
 
 function sheetXml(table: ExportTable, header: boolean): string {
@@ -250,7 +268,7 @@ function sheetXml(table: ExportTable, header: boolean): string {
     );
 }
 
-/** An .xlsx workbook with one worksheet, as bytes. */
+/** An .xlsx workbook with one worksheet, as bytes. Throws a `RangeError` for a text over 32,767 characters, the most a cell holds. */
 export function toXlsx(table: ExportTable, options: XlsxOptions = {}): Uint8Array {
     const { sheetName = "Sheet1", header = true } = options;
     const files: Record<string, string> = {

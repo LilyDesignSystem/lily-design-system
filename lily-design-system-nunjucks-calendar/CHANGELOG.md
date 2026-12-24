@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** exports: CSV, TSV and copied text defuse a cell that starts with a line feed or a full-width `＝`, `＋`, `－` or `＠`. In .xlsx, text such as `_x0041_` and a carriage return come back as they were, an apostrophe at either end of the sheet name is dropped, and a text over 32,767 characters, the most a cell holds, is refused with a `RangeError` naming the cell; Excel called the whole file damaged (tasks.md P99-T11).
+
 ## 0.7.4 — 2026-12-24
 
 - **Fixed:** undo and redo overwrote a field that `setEvents` had changed since the edit. The step is now dropped, and `labels.fieldUndoSkipped` announced when given (tasks.md P98-T5).

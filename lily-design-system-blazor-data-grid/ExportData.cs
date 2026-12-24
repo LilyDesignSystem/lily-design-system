@@ -63,7 +63,7 @@ public static class ExportData
         _ => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     };
 
-    private static readonly Regex FormulaStart = new(@"^[=+\-@\t\r]", RegexOptions.Compiled);
+    private static readonly Regex FormulaStart = new(@"^[=+\-@\t\r\n＝＋－＠]", RegexOptions.Compiled);
 
     /// <summary>One cell as text. Numbers and booleans are never treated as formulas; only strings are defused.</summary>
     public static string CellText(object? value, bool safe = true)
@@ -130,6 +130,19 @@ public static class ExportData
     // -------------------------------------------------------------------
 
     /// <summary>XML text with the characters XML 1.0 forbids removed.</summary>
+    // The most characters Excel holds in a cell. It calls a workbook with a longer one damaged.
+    private const int MaxCellText = 32_767;
+
+    // Excel reads _x0041_ as the character with that code, so text that already looks like one has its first underscore written as
+    // a code; a carriage return is written as one, since XML would turn it into a line feed. Text too long for a cell is refused,
+    // naming the cell: cut text, or a file Excel calls damaged, would lose data without a word.
+    private static string CellTextXml(string reference, string text)
+    {
+        if (text.Length > MaxCellText)
+            throw new ArgumentException($"ToXlsx: cell {reference} holds {text.Length} characters; an Excel cell holds at most {MaxCellText}.");
+        return XmlEscape(Regex.Replace(text, "_(?=x[0-9A-Fa-f]{4}_)", "_x005F_").Replace("\r", "_x000D_", StringComparison.Ordinal));
+    }
+
     private static string XmlEscape(string text)
     {
         var sb = new StringBuilder(text.Length);
@@ -164,8 +177,9 @@ public static class ExportData
 
     private static string SheetNameFor(string name)
     {
-        var cleaned = Regex.Replace(Regex.Replace(name, @"[\[\]:*?/\\]", " "), @"\s+", " ").Trim();
+        var cleaned = Regex.Replace(Regex.Replace(name, @"[\[\]:*?/\\]", " "), @"\s+", " ").TrimStart('\'', ' ');
         if (cleaned.Length > 31) cleaned = cleaned[..31];
+        cleaned = cleaned.TrimEnd('\'', ' ');
         return cleaned.Length == 0 ? "Sheet1" : cleaned;
     }
 
@@ -219,7 +233,7 @@ public static class ExportData
             case IFormattable number when IsNumber(result):
                 return $"<c r=\"{reference}\"><f>{expression}</f><v>{number.ToString(null, CultureInfo.InvariantCulture)}</v></c>";
         }
-        return $"<c r=\"{reference}\" t=\"str\"><f>{expression}</f><v>{XmlEscape(result.ToString() ?? "")}</v></c>";
+        return $"<c r=\"{reference}\" t=\"str\"><f>{expression}</f><v>{CellTextXml(reference, result.ToString() ?? "")}</v></c>";
     }
 
     private static string CellXml(string reference, object? value, bool headerStyle = false)
@@ -244,7 +258,7 @@ public static class ExportData
                 return $"<c r=\"{reference}\"{s}><v>{number.ToString(null, CultureInfo.InvariantCulture)}</v></c>";
         }
         // A string is stored as text, so it is never read as a formula.
-        return $"<c r=\"{reference}\"{s} t=\"inlineStr\"><is><t xml:space=\"preserve\">{XmlEscape(value.ToString() ?? "")}</t></is></c>";
+        return $"<c r=\"{reference}\"{s} t=\"inlineStr\"><is><t xml:space=\"preserve\">{CellTextXml(reference, value.ToString() ?? "")}</t></is></c>";
     }
 
     private static string SheetXml(ExportTable table, bool header)
@@ -270,7 +284,7 @@ public static class ExportData
             $"<sheetData>{string.Concat(rows)}</sheetData></worksheet>";
     }
 
-    /// <summary>An .xlsx workbook with one worksheet, as bytes.</summary>
+    /// <summary>An .xlsx workbook with one worksheet, as bytes. Throws an <see cref="ArgumentException"/> for a text over 32,767 characters, the most a cell holds.</summary>
     public static byte[] ToXlsx(ExportTable table, string sheetName = "Sheet1", bool header = true)
     {
         var files = new List<(string Name, byte[] Data)>

@@ -401,6 +401,53 @@ describe("edge cases of each format", () => {
         expect(files["xl/workbook.xml"]).toContain('<sheet name="Sheet1"');
     });
 
+    test("a line feed or a full-width sign at the start is defused too (P99-T11)", () => {
+        expect(["\n=1", "＝1", "＋1", "－1", "＠A1"].map((text) => cellText(text))).toEqual([
+            "'\n=1",
+            "'＝1",
+            "'＋1",
+            "'－1",
+            "'＠A1",
+        ]);
+        expect(cellText("\n=1", false)).toBe("\n=1");
+    });
+
+    test("an apostrophe at either end of a sheet name is dropped, also where the cut leaves one (P99-T11)", () => {
+        const nameOf = (sheetName: string) =>
+            /<sheet name="([^"]*)"/.exec(
+                unzip(toXlsx({ headers: ["A"], rows: [] }, { sheetName }))["xl/workbook.xml"],
+            )![1];
+        expect(nameOf("'Ward 7'")).toBe("Ward 7");
+        expect(nameOf("Mothers' notes")).toBe("Mothers' notes");
+        expect(nameOf(`${"x".repeat(30)}'s notes`)).toBe("x".repeat(30));
+        expect(nameOf("''")).toBe("Sheet1");
+    });
+
+    test("xlsx: text that looks like a character code, and a carriage return, are written as codes (P99-T11)", () => {
+        const rows = [["_x0041_x0042_ a_xyz_", "a\r\nb", { formula: "=A1", result: "_x000D_" }]];
+        const sheet = unzip(toXlsx({ headers: ["A", "B", "C"], rows }, { header: false }))[
+            "xl/worksheets/sheet1.xml"
+        ];
+        expect(sheet).toContain(">_x005F_x0041_x005F_x0042_ a_xyz_</t>");
+        expect(sheet).toContain(">a_x000D_\nb</t>");
+        expect(sheet).toContain("<v>_x005F_x000D_</v>");
+    });
+
+    test("xlsx: a cell holds 32,767 characters, and one more is refused by name (P99-T11)", () => {
+        const file = (length: number, result = false) => {
+            const text = "x".repeat(length);
+            return () =>
+                toXlsx({
+                    headers: ["A", "B"],
+                    rows: [["", result ? { formula: "=A1", result: text } : text]],
+                });
+        };
+        expect(file(32_767)).not.toThrow();
+        expect(file(32_768)).toThrow(RangeError);
+        expect(file(32_768)).toThrow(/cell B2 holds 32768 characters/);
+        expect(file(32_768, true)).toThrow(/cell B2/);
+    });
+
     test("xlsx: a false result, a formula dated with a time of day, a timed date, an infinite number and a false cell", () => {
         const at = new Date("2026-11-26T12:00:00Z");
         const sheet = unzip(
