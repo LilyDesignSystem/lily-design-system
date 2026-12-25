@@ -268,6 +268,26 @@
     },
     {
       "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "𠮷", "at": 1798200000000 }, "野", 1798200000700],
+      "expected": { "prefix": "𠮷野", "at": 1798200000700 }
+    },
+    {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "𠮷", "at": 1798200000000 }, "野", 1798200000701],
+      "expected": { "prefix": "野", "at": 1798200000701 }
+    },
+    {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "e", "at": 4200 }, "́", 4200],
+      "expected": { "prefix": "é", "at": 4200 }
+    },
+    {
+      "fn": "nextWheelPrefix",
+      "args": [{ "prefix": "é", "at": -1 }, "Ö", 0],
+      "expected": { "prefix": "éÖ", "at": 0 }
+    },
+    {
+      "fn": "nextWheelPrefix",
       "args": [{ "prefix": "m", "at": 500 }, "j", 499],
       "expected": { "prefix": "j", "at": 499 }
     },

@@ -30,6 +30,23 @@ public class VectorTests
         }
     }
 
+    [Fact]
+    public void WheelPickerPrefix()
+    {
+        var cases = Cases("wheel-picker", "nextWheelPrefix").ToList();
+        Assert.NotEmpty(cases);
+        foreach (var c in cases)
+        {
+            var args = c.GetProperty("args");
+            // The native control uses a fixed timeout.
+            if (args.GetArrayLength() > 3 && args[3].GetInt64() != WheelPickerKeys.TypeaheadResetMs) continue;
+            var previous = (args[0].GetProperty("prefix").GetString()!, args[0].GetProperty("at").GetInt64());
+            var actual = WheelPickerKeys.NextPrefix(previous, args[1].GetString()!, args[2].GetInt64());
+            var expected = c.GetProperty("expected");
+            Assert.Equal((expected.GetProperty("prefix").GetString(), expected.GetProperty("at").GetInt64()), actual);
+        }
+    }
+
     [Theory]
     [InlineData("nextWheelIndex")]
     [InlineData("wheelTypeaheadIndex")]
