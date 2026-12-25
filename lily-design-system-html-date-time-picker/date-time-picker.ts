@@ -983,8 +983,6 @@ export class DateTimePicker extends HTMLElement {
     #open = false;
     #invalid = false;
     #typed: string | null = null;
-    /** `#typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-    #draft: string | null = "";
 
     // Form reset (see #onFormReset): the value and zone when first connected,
     // and the form currently listened to.
@@ -1350,6 +1348,7 @@ export class DateTimePicker extends HTMLElement {
     }
     set parseInput(fn: ((text: string) => string | null) | undefined) {
         this.#parseInput = fn;
+        if (this.#typed !== null) this.#syncState();
     }
 
     // ---- Read-only getters ----
@@ -2009,12 +2008,11 @@ export class DateTimePicker extends HTMLElement {
      * (tasks.md P98-T2).
      */
     get #submitted(): string | null {
-        return this.#typed === null ? this.value : this.#draft;
+        return this.#typed === null ? this.value : this.#readTyped(this.#typed);
     }
 
     /** Writes what the form submits, and the field's native validity, after an edit or a change of state. */
-    #syncSubmitted(): void {
-        const submitted = this.#submitted;
+    #syncSubmitted(submitted = this.#submitted): void {
         // A refused edit fails native constraint validation, so the form will not submit without it (tasks.md P72-T1). The
         // message is labels.invalid, else the refused text.
         this.#fieldEl?.setCustomValidity(
@@ -2036,8 +2034,10 @@ export class DateTimePicker extends HTMLElement {
 
     #onFieldInput = (event: Event): void => {
         this.#typed = (event.currentTarget as HTMLInputElement).value;
-        this.#draft = this.#readTyped(this.#typed);
-        this.#syncSubmitted();
+        if (this.#invalid) {
+            this.#invalid = false;
+            this.#syncState();
+        } else this.#syncSubmitted();
     };
 
     #onFieldBlur = (): void => {
@@ -2277,6 +2277,10 @@ export class DateTimePicker extends HTMLElement {
         if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
         else this.#rootEl.removeAttribute("data-time-zone");
 
+        // Changing a limit or parser can make a previously refused edit valid.
+        const submitted = this.#submitted;
+        if (submitted !== null) this.#invalid = false;
+
         if (this.#buttonEl) {
             this.#buttonEl.setAttribute("aria-expanded", String(this.#open));
             this.#buttonEl.setAttribute("aria-label", this.label);
@@ -2328,7 +2332,7 @@ export class DateTimePicker extends HTMLElement {
             this.#statusEl.textContent = this.#invalid ? (this.#labels.invalid ?? "") : "";
         }
 
-        this.#syncSubmitted();
+        this.#syncSubmitted(submitted);
 
         // aria-disabled, not `disabled`, so the button keeps focus when the limits or the veto change under it.
         if (this.#open && !this.#confirmable(this.#pendingDate, this.#pendingTime))
@@ -2479,8 +2483,7 @@ export class DateTimePicker extends HTMLElement {
         if (!this.isConnected) return;
 
         this.#open = false;
-        this.#invalid = false;
-        this.#typed = null;
+        // Keep the text through locale and mode changes. #syncState rechecks it.
         // A rebuild detaches whatever opened the dialog last time.
         this.#openerEl = null;
 

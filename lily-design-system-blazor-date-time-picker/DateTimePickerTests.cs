@@ -1771,6 +1771,44 @@ public class DateTimePickerTests : TestContext, IDisposable
     private static IElement ConfirmButton(IRenderedComponent<DateTimePicker> cut) => cut.Find("button.date-time-picker-confirm");
 
     [Fact]
+    public void Section_7_110_Changing_a_limit_rechecks_the_date_and_zone_before_and_after_blur()
+    {
+        var changed = 0;
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-01").Add(x => x.Max, "2026-03-31")
+            .Add(x => x.TimeZone, "Europe/London").Add(x => x.OnChange, _ => changed++),
+            labels: Labels with { TimeZone = "Time zone" });
+        Field(cut).Input("15/03/2026");
+        Assert.Equal(("2026-03-15", "Europe/London"), Sent(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.Max, "2026-03-10"));
+        Assert.Equal((null, null), Sent(cut));
+        Assert.NotEmpty(cut.Instance.ValidityMessage);
+        Assert.False(Field(cut).HasAttribute("aria-invalid"));
+        Field(cut).Blur();
+        Assert.Equal("true", Field(cut).GetAttribute("aria-invalid"));
+        Assert.Equal((null, null), Sent(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.Max, "2026-03-31"));
+        Assert.False(Field(cut).HasAttribute("aria-invalid"));
+        Assert.Equal("", cut.Instance.ValidityMessage);
+        Assert.Equal(("2026-03-15", "Europe/London"), Sent(cut));
+        Assert.Equal(0, changed);
+    }
+
+    [Fact]
+    public void Section_7_110_Blur_rechecks_a_veto_even_when_the_callback_identity_is_unchanged()
+    {
+        var refused = false;
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-01")
+            .Add(x => x.IsDateDisabled, day => refused && day == "2026-03-15"));
+        Field(cut).Input("15/03/2026");
+        Assert.Equal(("2026-03-15", null), Sent(cut));
+        refused = true;
+        Field(cut).Blur();
+        Assert.Equal((null, null), Sent(cut));
+        Assert.NotEmpty(cut.Instance.ValidityMessage);
+        Assert.Equal("true", Field(cut).GetAttribute("aria-invalid"));
+    }
+
+    [Fact]
     public async Task Section_7_110_A_Form_Gets_A_Date_As_It_Is_Typed_And_Nothing_For_One_That_Is_Refused()
     {
         var changed = 0;

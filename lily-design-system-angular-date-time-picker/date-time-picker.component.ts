@@ -1573,7 +1573,6 @@ export class DateTimePicker {
         document.addEventListener("keydown", onKey);
         onCleanup(() => document.removeEventListener("keydown", onKey));
     });
-    protected readonly invalid = signal(false);
 
     /**
      * The element that opened the dialog, so close can return focus to it.
@@ -1592,17 +1591,19 @@ export class DateTimePicker {
      * string is a real state (the user cleared the field) and must not
      * collapse into `null`.
      */
-    protected readonly typed = signal<string | null>(null);
-
-    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-    private readonly draft = signal<string | null>("");
+    private readonly edit = signal<{ text: string; checked: boolean } | null>(null);
+    protected readonly typed = computed(() => this.edit()?.text ?? null);
     /**
      * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
      * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
      * (tasks.md P98-T2).
      */
-    protected readonly submitted = computed(() =>
-        this.typed() === null ? this.value() : this.draft(),
+    protected readonly submitted = computed(() => {
+        const edit = this.edit();
+        return edit === null ? this.value() : this.readTyped(edit.text);
+    });
+    protected readonly invalid = computed(
+        () => this.edit()?.checked === true && this.submitted() === null,
     );
 
     // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
@@ -1830,8 +1831,7 @@ export class DateTimePicker {
                 timer = setTimeout(() => {
                     if (event.defaultPrevented) return;
                     this.closeDialog(false);
-                    this.typed.set(null);
-                    this.invalid.set(false);
+                    this.edit.set(null);
                     this.value.set(initialValue);
                     this.timeZone.set(initialZone);
                     const field = root.querySelector<HTMLInputElement>(".date-time-picker-input");
@@ -2066,8 +2066,7 @@ export class DateTimePicker {
     protected commit(): void {
         const next = this.confirmable(this.pendingDate(), this.pendingTime());
         if (!next) return;
-        this.typed.set(null);
-        this.invalid.set(false);
+        this.edit.set(null);
         if (next !== this.value()) {
             this.value.set(next);
             this.change.emit(next);
@@ -2076,8 +2075,7 @@ export class DateTimePicker {
     }
 
     protected clear(): void {
-        this.typed.set(null);
-        this.invalid.set(false);
+        this.edit.set(null);
         if (this.value() !== "") {
             this.value.set("");
             this.change.emit("");
@@ -2427,8 +2425,7 @@ export class DateTimePicker {
 
     protected onInput(event: Event): void {
         const text = (event.target as HTMLInputElement).value;
-        this.typed.set(text);
-        this.draft.set(this.readTyped(text));
+        this.edit.set({ text, checked: false });
     }
 
     /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
@@ -2449,12 +2446,11 @@ export class DateTimePicker {
         if (text === null) return;
         const next = this.readTyped(text);
         if (next === null) {
-            this.invalid.set(true);
+            this.edit.set({ text, checked: true });
             this.invalidInput.emit(text);
             return;
         }
-        this.typed.set(null);
-        this.invalid.set(false);
+        this.edit.set(null);
         if (next !== this.value()) {
             this.value.set(next);
             this.change.emit(next);
@@ -2480,8 +2476,7 @@ export class DateTimePicker {
             // is pending the key is left alone.
             event.preventDefault();
             event.stopPropagation();
-            this.typed.set(null);
-            this.invalid.set(false);
+            this.edit.set(null);
         }
     }
 

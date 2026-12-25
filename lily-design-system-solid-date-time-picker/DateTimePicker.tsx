@@ -1079,7 +1079,6 @@ export function DateTimePicker(props: Props): JSX.Element {
     const fieldId = () => p.inputId ?? `${baseId}-input`;
 
     const [open, setOpen] = createSignal(false);
-    const [invalid, setInvalid] = createSignal(false);
 
     /**
      * Text the user has typed but not yet resolved.
@@ -1088,16 +1087,18 @@ export function DateTimePicker(props: Props): JSX.Element {
      * string is a real state (the user cleared the field) and must not
      * collapse into `null`.
      */
-    const [typed, setTyped] = createSignal<string | null>(null);
-
-    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-    const [draft, setDraft] = createSignal<string | null>("");
+    const [edit, setEdit] = createSignal<{ text: string; checked: boolean } | null>(null);
+    const typed = () => edit()?.text ?? null;
     /**
      * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
      * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
      * (tasks.md P98-T2).
      */
-    const submitted = () => (typed() === null ? currentValue() : draft());
+    const submitted = createMemo(() => {
+        const pending = edit();
+        return pending === null ? currentValue() : readTyped(pending.text);
+    });
+    const invalid = () => edit()?.checked === true && submitted() === null;
 
     /**
      * The pending selection, live only while the dialog is open.
@@ -1471,8 +1472,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     const resetRef: { current: () => void } = { current: () => {} };
     resetRef.current = () => {
         setOpen(false);
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(initialValueRef.current);
         if (currentZone() !== initialZoneRef.current) {
             if (!zoneControlled()) setInternalZone(initialZoneRef.current);
@@ -1522,15 +1522,13 @@ export function DateTimePicker(props: Props): JSX.Element {
     function commit(dateOverride?: string, timeOverride?: string): void {
         const next = confirmable(dateOverride ?? pendingDate(), timeOverride ?? pendingTime());
         if (!next) return;
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(next);
         closeDialog();
     }
 
     function clear(): void {
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue("");
         closeDialog();
     }
@@ -1835,8 +1833,7 @@ export function DateTimePicker(props: Props): JSX.Element {
 
     function onFieldChange(event: Event & { currentTarget: HTMLInputElement }): void {
         const text = event.currentTarget.value;
-        setTyped(text);
-        setDraft(readTyped(text));
+        setEdit({ text, checked: false });
     }
 
     /** Default text parsing, per mode. */
@@ -1864,12 +1861,11 @@ export function DateTimePicker(props: Props): JSX.Element {
         if (text === null) return;
         const next = readTyped(text);
         if (next === null) {
-            setInvalid(true);
+            setEdit({ text, checked: true });
             p.onInvalidInput?.(text);
             return;
         }
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(next);
     }
 
@@ -1893,8 +1889,7 @@ export function DateTimePicker(props: Props): JSX.Element {
             // When no edit is pending the key is left alone.
             event.preventDefault();
             event.stopPropagation();
-            setTyped(null);
-            setInvalid(false);
+            setEdit(null);
         }
     }
 

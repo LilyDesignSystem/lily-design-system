@@ -740,6 +740,15 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
     }
 
+    // A live limit, parser or veto can change while the field still holds an edit.
+    // Keep a single result for both hidden controls and native validation.
+    protected override void OnParametersSet()
+    {
+        if (_typed is null) return;
+        _draft = ReadTyped(_typed);
+        if (_draft is not null) _invalid = false;
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -1271,6 +1280,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     {
         _typed = args.Value?.ToString() ?? "";
         _draft = ReadTyped(_typed);
+        _invalid = false;
     }
 
     /// <summary>Default text parsing, per mode.</summary>
@@ -1319,6 +1329,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     {
         if (_typed is null) return;
         var next = ReadTyped(_typed);
+        _draft = next;
         if (next is null)
         {
             _invalid = true;

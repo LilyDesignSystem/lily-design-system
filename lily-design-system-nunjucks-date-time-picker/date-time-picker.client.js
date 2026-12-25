@@ -1132,8 +1132,6 @@ export function initDateTimePicker(root, opts = {}) {
         invalid: false,
         /** Text typed but not yet resolved. null = "show the formatted value". */
         typed: null,
-        /** `typed` as an ISO value, read at each keystroke; null when it is refused. */
-        draft: "",
         pendingDate: "",
         pendingTime: "",
         viewStart: calendarMonthStart(new Date().toISOString().slice(0, 10), calendar),
@@ -1203,7 +1201,7 @@ export function initDateTimePicker(root, opts = {}) {
      * (tasks.md P98-T2).
      */
     function submitted() {
-        return state.typed === null ? state.value : state.draft;
+        return state.typed === null ? state.value : readTyped(state.typed);
     }
 
     /** Writes what the form submits, and the field's native validity. */
@@ -1900,8 +1898,10 @@ export function initDateTimePicker(root, opts = {}) {
 
     function onInput(event) {
         state.typed = event.currentTarget.value;
-        state.draft = readTyped(state.typed);
-        syncSubmitted();
+        if (state.invalid) {
+            state.invalid = false;
+            refreshField();
+        } else syncSubmitted();
     }
 
     function parseTypedForMode(text) {

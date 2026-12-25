@@ -1614,6 +1614,69 @@ describe("P98 form safety", () => {
         return [data.get(name), data.get(`${name}-time-zone`)];
     };
 
+    test("§7.110 changing a limit rechecks the date and zone before and after blur", async () => {
+        const onChange = vi.fn();
+        const wide = "2026-03-31";
+        const tight = "2026-03-10";
+        const text = "15/03/2026";
+        const picker = mount(
+            base({ value: "2026-03-01", max: wide, "time-zone": "Europe/London" }),
+            { labels: { ...LABELS, timeZone: "Time zone" }, onChange },
+        );
+        await flush();
+        const limit = (max: string) => picker.setAttribute("max", max);
+        type(field(), text);
+        const input = field();
+        const both = ["2026-03-15", "Europe/London"];
+        expect(sent()).toEqual(both);
+        await limit(tight);
+        expect(sent()).toEqual([null, null]);
+        expect(input.checkValidity()).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        await limit(wide);
+        expect(sent()).toEqual(both);
+        expect(input.checkValidity()).toBe(true);
+        await limit(tight);
+        blur(field());
+        expect(input.value).toBe(text);
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(input.checkValidity()).toBe(false);
+        expect(sent()).toEqual([null, null]);
+        await limit(wide);
+        expect(input.checkValidity()).toBe(true);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        expect(sent()).toEqual(both);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.110 changing the parser, veto, locale or mode keeps the draft and rechecks it", async () => {
+        const picker = mount(base({ value: "2026-03-01", "time-zone": "Europe/London" }), {
+            labels: { ...LABELS, timeZone: "Time zone" },
+        });
+        await flush();
+        const text = "04/05/2026";
+        type(field(), text);
+        expect(sent()).toEqual(["2026-05-04", "Europe/London"]);
+        picker.parseInput = () => null;
+        expect(field().checkValidity()).toBe(false);
+        expect(sent()).toEqual([null, null]);
+        picker.parseInput = () => "2026-04-09";
+        expect(sent()).toEqual(["2026-04-09", "Europe/London"]);
+        picker.isDateDisabled = (day) => day === "2026-04-09";
+        expect(sent()).toEqual([null, null]);
+        picker.parseInput = undefined;
+        picker.locale = "en-US";
+        expect(field().value).toBe(text);
+        expect(sent()).toEqual(["2026-04-05", "Europe/London"]);
+        picker.mode = "time";
+        expect(field().value).toBe(text);
+        expect(field().checkValidity()).toBe(false);
+        expect(sent()).toEqual([null, null]);
+        picker.mode = "date";
+        expect(field().checkValidity()).toBe(true);
+        expect(sent()).toEqual(["2026-04-05", "Europe/London"]);
+    });
+
     test("§7.110 a form gets a date as it is typed, and nothing for one that is refused", async () => {
         const onChange = vi.fn();
         mount(base({ value: "2026-12-07", "time-zone": "Europe/London" }), {

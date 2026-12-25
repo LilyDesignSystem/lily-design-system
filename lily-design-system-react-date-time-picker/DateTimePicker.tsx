@@ -1121,7 +1121,6 @@ export function DateTimePicker({
     const fieldId = inputId ?? `${baseId}-input`;
 
     const [open, setOpen] = React.useState(false);
-    const [invalid, setInvalid] = React.useState(false);
 
     /**
      * Text the user has typed but not yet resolved.
@@ -1130,16 +1129,16 @@ export function DateTimePicker({
      * string is a real state (the user cleared the field) and must not
      * collapse into `null`.
      */
-    const [typed, setTyped] = React.useState<string | null>(null);
-
-    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-    const [draft, setDraft] = React.useState<string | null>("");
+    const [edit, setEdit] = React.useState<{ text: string; checked: boolean } | null>(null);
+    const typed = edit?.text ?? null;
+    const usesDate = mode !== "time";
     /**
      * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
      * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
      * (tasks.md P98-T2).
      */
-    const submitted = typed === null ? currentValue : draft;
+    const submitted = typed === null ? currentValue : readTyped(typed);
+    const invalid = edit?.checked === true && submitted === null;
 
     /**
      * The pending selection, live only while the dialog is open.
@@ -1224,7 +1223,6 @@ export function DateTimePicker({
     const committed = splitValue(currentValue, mode);
     const weekStart = (firstDayOfWeek ?? firstDayOfWeekFor(locale)) % 7;
     const commitOnDay = confirmOnSelect ?? mode === "date";
-    const usesDate = mode !== "time";
     const usesTime = mode !== "date";
 
     /**
@@ -1489,8 +1487,7 @@ export function DateTimePicker({
     const resetRef = React.useRef<() => void>(() => {});
     resetRef.current = () => {
         setOpen(false);
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(initialValueRef.current);
         if (currentZone !== initialZoneRef.current) {
             if (!zoneControlled) setInternalZone(initialZoneRef.current);
@@ -1538,15 +1535,13 @@ export function DateTimePicker({
     function commit(dateOverride?: string, timeOverride?: string): void {
         const next = confirmable(dateOverride ?? pendingDate, timeOverride ?? pendingTime);
         if (!next) return;
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(next);
         closeDialog();
     }
 
     function clear(): void {
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue("");
         closeDialog();
     }
@@ -1828,8 +1823,7 @@ export function DateTimePicker({
     // -------------------------------------------------------------
 
     function onFieldChange(event: React.ChangeEvent<HTMLInputElement>): void {
-        setTyped(event.target.value);
-        setDraft(readTyped(event.target.value));
+        setEdit({ text: event.target.value, checked: false });
     }
 
     /** Default text parsing, per mode. */
@@ -1856,12 +1850,11 @@ export function DateTimePicker({
         if (typed === null) return;
         const next = readTyped(typed);
         if (next === null) {
-            setInvalid(true);
+            setEdit({ text: typed, checked: true });
             onInvalidInput?.(typed);
             return;
         }
-        setTyped(null);
-        setInvalid(false);
+        setEdit(null);
         commitValue(next);
     }
 
@@ -1885,8 +1878,7 @@ export function DateTimePicker({
             // When no edit is pending the key is left alone.
             event.preventDefault();
             event.stopPropagation();
-            setTyped(null);
-            setInvalid(false);
+            setEdit(null);
         }
     }
 

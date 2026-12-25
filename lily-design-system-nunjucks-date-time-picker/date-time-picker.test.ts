@@ -1587,6 +1587,28 @@ describe("P98 form safety", () => {
         return [data.get(name), data.get(`${name}-time-zone`)];
     };
 
+    test("§7.110 a veto that changes before blur also blocks the date and zone", () => {
+        let refused = false;
+        const onChange = vi.fn();
+        at = setup(
+            {
+                value: "2026-03-01",
+                timeZone: "Europe/London",
+                labels: { ...LABELS, timeZone: "Time zone" },
+            },
+            { onChange, isDateDisabled: (date: string) => refused && date === "2026-03-15" },
+        );
+        at.input.value = "15/03/2026";
+        at.input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        expect(sent()).toEqual(["2026-03-15", "Europe/London"]);
+        refused = true;
+        at.input.dispatchEvent(new window.Event("blur"));
+        expect(at.input.getAttribute("aria-invalid")).toBe("true");
+        expect(at.input.checkValidity()).toBe(false);
+        expect(sent()).toEqual([null, null]);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
     test("§7.110 a form gets a date as it is typed, and nothing for one that is refused", () => {
         const onChange = vi.fn();
         at = setup(

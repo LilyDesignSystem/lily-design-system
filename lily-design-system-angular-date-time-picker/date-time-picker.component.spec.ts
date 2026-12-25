@@ -1574,6 +1574,64 @@ describe("P98 form safety", () => {
         return [data.get(name), data.get(`${name}-time-zone`)];
     };
 
+    test("§7.110 changing a limit rechecks the date and zone before and after blur", async () => {
+        const onChange = vi.fn();
+        const wide = "2026-03-31";
+        const tight = "2026-03-10";
+        const text = "15/03/2026";
+        fixture = mount({
+            value: "2026-03-01",
+            timeZone: "Europe/London",
+            labels: { ...LABELS, timeZone: "Time zone" },
+            max: wide,
+        });
+        fixture.componentInstance.change.subscribe(onChange);
+        const limit = (max: string) => {
+            fixture.componentRef.setInput("max", max);
+            fixture.detectChanges();
+        };
+        typeInto(fixture, field(fixture), text);
+        const input = field(fixture);
+        const both = ["2026-03-15", "Europe/London"];
+        expect(sent()).toEqual(both);
+        await limit(tight);
+        expect(sent()).toEqual([null, null]);
+        expect(input.checkValidity()).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        await limit(wide);
+        expect(sent()).toEqual(both);
+        expect(input.checkValidity()).toBe(true);
+        await limit(tight);
+        await blurSettled(fixture, field(fixture));
+        expect(input.value).toBe(text);
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(input.checkValidity()).toBe(false);
+        expect(sent()).toEqual([null, null]);
+        await limit(wide);
+        expect(input.checkValidity()).toBe(true);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        expect(sent()).toEqual(both);
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    test("§7.110 blur rechecks a veto even when the callback identity is unchanged", async () => {
+        let refused = false;
+        const isDateDisabled = (day: string) => refused && day === "2026-03-15";
+        const onChange = vi.fn();
+        const text = "15/03/2026";
+        fixture = mount({ value: "2026-03-01", isDateDisabled });
+        fixture.componentInstance.change.subscribe(onChange);
+        typeInto(fixture, field(fixture), text);
+        const input = field(fixture);
+        expect(sent()[0]).toBe("2026-03-15");
+        refused = true;
+        await blurSettled(fixture, input);
+        expect(sent()[0]).toBeNull();
+        expect(input.checkValidity()).toBe(false);
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
     test("§7.110 a form gets a date as it is typed, and nothing for one that is refused", async () => {
         const onChange = vi.fn();
         fixture = mount({

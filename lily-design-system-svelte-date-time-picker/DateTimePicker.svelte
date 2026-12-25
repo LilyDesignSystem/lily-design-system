@@ -1019,7 +1019,6 @@
     function onButtonKeydown(event: KeyboardEvent): void {
         if (event.key === "Escape" && tooltipVisible) dismissed = true;
     }
-    let invalid = $state(false);
 
     /**
      * Text the user has typed but not yet resolved.
@@ -1028,16 +1027,15 @@
      * string is a real state (the user cleared the field) and must not
      * collapse into `null`.
      */
-    let typed = $state<string | null>(null);
-
-    /** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-    let draft = $state<string | null>("");
+    let edit = $state<{ text: string; checked: boolean } | null>(null);
+    const typed = $derived(edit?.text ?? null);
     /**
      * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
      * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
      * (tasks.md P98-T2).
      */
-    const submitted = $derived(typed === null ? (value ?? "") : draft);
+    const submitted = $derived(edit === null ? (value ?? "") : readTyped(edit.text));
+    const invalid = $derived(edit?.checked === true && submitted === null);
 
     let rootEl: HTMLDivElement | undefined = $state();
     // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
@@ -1095,7 +1093,11 @@
 
     // The month shown, named by the ISO date of its first day in `calendar`.
     let viewStart = $state(
-        initialAnchor ? calendarMonthStart(formatIsoDate(initialAnchor), calendar) : "1970-01-01",
+        untrack(() =>
+            initialAnchor
+                ? calendarMonthStart(formatIsoDate(initialAnchor), calendar)
+                : "1970-01-01",
+        ),
     );
 
     /** The day the grid's roving tabindex sits on. */
@@ -1385,8 +1387,7 @@
             timer = setTimeout(() => {
                 if (event.defaultPrevented) return;
                 closeDialog(false);
-                typed = null;
-                invalid = false;
+                edit = null;
                 value = initialValue;
                 timeZone = initialTimeZone;
                 const field = rootEl?.querySelector<HTMLInputElement>(".date-time-picker-input");
@@ -1415,8 +1416,7 @@
     function commit(): void {
         const next = confirmable(pendingDate, pendingTime);
         if (!next) return;
-        typed = null;
-        invalid = false;
+        edit = null;
         if (next !== value) {
             value = next;
             onChange?.(next);
@@ -1425,8 +1425,7 @@
     }
 
     function clear(): void {
-        typed = null;
-        invalid = false;
+        edit = null;
         if (value !== "") {
             value = "";
             onChange?.("");
@@ -1724,8 +1723,7 @@
     // ---------------------------------------------------------------
 
     function onInput(event: Event): void {
-        typed = (event.currentTarget as HTMLInputElement).value;
-        draft = readTyped(typed);
+        edit = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
     }
 
     /** Default text parsing, per mode. */
@@ -1752,12 +1750,11 @@
         if (typed === null) return;
         const next = readTyped(typed);
         if (next === null) {
-            invalid = true;
+            edit = { text: typed, checked: true };
             onInvalidInput?.(typed);
             return;
         }
-        typed = null;
-        invalid = false;
+        edit = null;
         if (next !== value) {
             value = next;
             onChange?.(next);
@@ -1783,8 +1780,7 @@
             // is pending the key is left alone.
             event.preventDefault();
             event.stopPropagation();
-            typed = null;
-            invalid = false;
+            edit = null;
         }
     }
 

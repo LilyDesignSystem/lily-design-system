@@ -1023,7 +1023,13 @@ function setTooltipDocListener(on: boolean): void {
 }
 watch(tooltipVisible, (visible) => setTooltipDocListener(visible), { flush: "sync" });
 onBeforeUnmount(() => setTooltipDocListener(false));
-const invalid = ref(false);
+
+/**
+ * Internal source of truth for the committed value, so the control works
+ * both controlled (consumer drives `v-model:value`) and uncontrolled (no
+ * binding at all). Mirrors `locale-picker` / `theme-picker`.
+ */
+const current = ref(props.value ?? "");
 
 /**
  * Text the user has typed but not yet resolved.
@@ -1032,10 +1038,13 @@ const invalid = ref(false);
  * string is a real state (the user cleared the field) and must not
  * collapse into `null`.
  */
-const typed = ref<string | null>(null);
-
-/** `typed` as an ISO value, read at each keystroke; `null` when it is refused. */
-const draft = ref<string | null>("");
+const edit = ref<{ text: string; checked: boolean } | null>(null);
+const typed = computed(() => edit.value?.text ?? null);
+// Re-evaluate the text against current limits, locale, parser and veto (P98-T2).
+const submitted = computed(() =>
+    edit.value === null ? current.value : readTyped(edit.value.text),
+);
+const invalid = computed(() => edit.value?.checked === true && submitted.value === null);
 const rootEl = ref<HTMLDivElement | null>(null);
 // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date behind
 // it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form reset
@@ -1044,7 +1053,7 @@ watch(
     () =>
         [
             rootEl.value,
-            typed.value !== null && draft.value === null ? props.labels.invalid || typed.value : "",
+            submitted.value === null ? props.labels.invalid || typed.value || "" : "",
         ] as const,
     ([root, message]) => {
         root?.querySelector<HTMLInputElement>(".date-time-picker-input")?.setCustomValidity(
@@ -1094,20 +1103,6 @@ function supportedTimeZones(): string[] {
 
 const zoneOptions = computed(() => props.timeZones ?? supportedTimeZones());
 const pendingTime = ref("");
-
-/**
- * Internal source of truth for the committed value, so the control works
- * both controlled (consumer drives `v-model:value`) and uncontrolled (no
- * binding at all). Mirrors `locale-picker` / `theme-picker`.
- */
-const current = ref(props.value ?? "");
-
-/**
- * What the form submits: the committed value, or the text being typed as it reads now. `null` when that text is refused:
- * nothing is submitted then, so a form that skips native validation cannot send the last committed date behind it
- * (tasks.md P98-T2).
- */
-const submitted = computed(() => (typed.value === null ? current.value : draft.value));
 
 watch(
     () => props.value,
@@ -1443,8 +1438,7 @@ function confirmable(date: string, time: string): string {
 function commit(): void {
     const next = confirmable(pendingDate.value, pendingTime.value);
     if (!next) return;
-    typed.value = null;
-    invalid.value = false;
+    edit.value = null;
     if (next !== current.value) {
         current.value = next;
         emit("update:value", next);
@@ -1454,8 +1448,7 @@ function commit(): void {
 }
 
 function clear(): void {
-    typed.value = null;
-    invalid.value = false;
+    edit.value = null;
     if (current.value !== "") {
         current.value = "";
         emit("update:value", "");
@@ -1776,8 +1769,7 @@ function onDialogKeydown(event: KeyboardEvent): void {
 // ---------------------------------------------------------------
 
 function onInput(event: Event): void {
-    typed.value = (event.currentTarget as HTMLInputElement).value;
-    draft.value = readTyped(typed.value);
+    edit.value = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
 }
 
 /** Default text parsing, per mode. */
@@ -1806,12 +1798,11 @@ function resolveTyped(): void {
     if (typed.value === null) return;
     const next = readTyped(typed.value);
     if (next === null) {
-        invalid.value = true;
+        edit.value = { text: typed.value, checked: true };
         emit("invalidInput", typed.value);
         return;
     }
-    typed.value = null;
-    invalid.value = false;
+    edit.value = null;
     if (next !== current.value) {
         current.value = next;
         emit("update:value", next);
@@ -1838,8 +1829,7 @@ function onFieldKeydown(event: KeyboardEvent): void {
         // is pending the key is left alone.
         event.preventDefault();
         event.stopPropagation();
-        typed.value = null;
-        invalid.value = false;
+        edit.value = null;
     }
 }
 
@@ -2035,8 +2025,7 @@ function onFormReset(event: Event): void {
     resetTimer = setTimeout(() => {
         if (event.defaultPrevented) return;
         void closeDialog(false);
-        typed.value = null;
-        invalid.value = false;
+        edit.value = null;
         if (current.value !== initialValue) {
             current.value = initialValue;
             emit("update:value", initialValue);
