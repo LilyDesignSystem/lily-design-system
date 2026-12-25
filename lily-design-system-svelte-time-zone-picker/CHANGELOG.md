@@ -5,6 +5,10 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-25
+
+- **Fixed:** Time zone offsets now account for the era of ISO year zero and treat midnight as hour zero.
+
 ## 0.4.0 — 2026-12-16
 
 - **Breaking:** `nextTimeZonePickerId()` is removed (deprecated in the previous release). Ids come from `$props.id()`; pass `id` where a fixed one is needed (P87-T4).

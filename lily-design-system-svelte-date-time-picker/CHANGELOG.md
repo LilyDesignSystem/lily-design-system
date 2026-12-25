@@ -6,6 +6,11 @@ All notable changes to this package. Format follows
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-25
+
+- **Fixed:** Recheck pending dates when validation rules change. Closing a picker that becomes read-only or disabled prevents an open dialog from committing changes.
+- **Fixed:** A cancelled form reset no longer erases an earlier accepted reset.
+
 ## 0.4.0 — 2026-12-24
 
 - **Fixed:** a form that skips native validation (`novalidate`), or a `FormData` built by script, sent the last committed date while the field showed a refused one, and the old date while a new one was being typed. The hidden inputs now follow the field, and send nothing while its text is refused (tasks.md P98-T2).

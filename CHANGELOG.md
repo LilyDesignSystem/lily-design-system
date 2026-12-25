@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased
 
+- **Fixed:** [25 December audit](docs/audits/2026-12-25.md). Date pickers recheck pending input and respect new locks. Grids protect refreshed rows and numeric drafts, cancel interrupted resize gestures, and reuse sort keys. Workbook exports preserve early dates and complete sheet names.
+- **Changed:** the component index follows the search URL through navigation. The site loads translated page bodies only on translated routes and minifies the theme stylesheets in the production build.
+
 - **Fixed (Blazor):** under Blazor Server, a circuit that dropped while a component loaded or called its script (a closed tab, a lost connection) logged an unhandled `JSDisconnectedException`. All 34 components with such a call now ignore that one error, through one internal helper (`ScriptCalls`); an error in a script still reaches the app. An unguarded script call (BL0016) and a malformed XML comment (CS1570) now fail the build of every Blazor package (tasks.md P99-T12).
 - **Fixed:** `quantityProblem` (`shared/form-parts.ts`, Swift, Kotlin and .NET MAUI) accepted a number too large to hold when it had no limit; it is now `not-a-number` (tasks.md P98-T16).
 - **Changed:** the Forgejo mirror is now [CodeFloe](https://codefloe.com/LilyDesignSystem) instead of Codeberg, in the docs, the site's help pages (every language), `bin/check-pqc-hops` and the deleted-mirror check in `bin/test`. Older entries below still name Codeberg, as it was then.

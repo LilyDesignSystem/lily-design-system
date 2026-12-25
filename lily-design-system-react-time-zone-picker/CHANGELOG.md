@@ -1,5 +1,9 @@
 # CHANGELOG — @lilydesignsystem/react-time-zone-picker
 
+## 0.2.1 — 2026-12-25
+
+- **Fixed:** Time zone offsets now account for the era of ISO year zero and treat midnight as hour zero.
+
 ## 0.2.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
