@@ -2,6 +2,11 @@
   "module": "wheel-picker",
   "description": "wheelMoveKey, wheelIndexNearest, nextWheelIndex, nextWheelPrefix and wheelTypeaheadIndex from shared/wheel-picker.ts. Labels avoid characters whose lower case depends on the locale (the module uses toLocaleLowerCase).",
   "cases": [
+    { "fn": "wheelMoveKey", "args": ["PageUp", "horizontal", true], "expected": "PageUp" },
+    { "fn": "wheelMoveKey", "args": ["End", "horizontal", true], "expected": "End" },
+    { "fn": "wheelMoveKey", "args": ["ArrowUp", "horizontal", true], "expected": null },
+    { "fn": "wheelMoveKey", "args": ["ArrowRight", "vertical", true], "expected": null },
+    { "fn": "wheelMoveKey", "args": ["ArrowDown", "vertical", true], "expected": "ArrowDown" },
     {
       "fn": "nextWheelIndex",
       "args": [

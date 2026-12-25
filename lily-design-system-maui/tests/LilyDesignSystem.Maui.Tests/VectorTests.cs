@@ -16,6 +16,20 @@ public class VectorTests
             .ToList();
     }
 
+    [Fact]
+    public void WheelPickerMoveKeys()
+    {
+        var cases = Cases("wheel-picker", "wheelMoveKey").ToList();
+        Assert.NotEmpty(cases);
+        foreach (var c in cases)
+        {
+            var args = c.GetProperty("args");
+            var orientation = args.GetArrayLength() > 1 ? args[1].GetString()! : "vertical";
+            var rtl = args.GetArrayLength() > 2 && args[2].GetBoolean();
+            Assert.Equal(c.GetProperty("expected").GetString(), WheelPickerKeys.MoveKey(args[0].GetString()!, orientation, rtl));
+        }
+    }
+
     [Theory]
     [InlineData("nextWheelIndex")]
     [InlineData("wheelTypeaheadIndex")]
