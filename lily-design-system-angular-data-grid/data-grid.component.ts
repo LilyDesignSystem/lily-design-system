@@ -51,6 +51,7 @@ import {
 import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
+import { createGridColumnDrag } from "./grid-column-drag";
 import { createGridResize } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
@@ -586,7 +587,7 @@ export class DataGridAttrs {
                 [attr.style]="cellStyle(column)"
                 [attr.draggable]="isMovable(column) ? 'true' : null"
                 (dragstart)="onHeaderDragStart(column, $event)"
-                (dragover)="onHeaderDragOver($event)"
+                (dragover)="columnDrag.over($event)"
                 (drop)="onHeaderDrop(column.id, $event)"
               >
                 @if (column.sortable) {
@@ -852,7 +853,6 @@ export class DataGridAttrs {
                     <button
                       type="button"
                       class="data-grid-file-remove"
-                      data-grid-own
                       [attr.tabindex]="isGrid() ? -1 : null"
                       [attr.aria-label]="removeLabel(file.name)"
                       (click)="fileRemove.emit({ rowId: entry.id, row: entry.row, columnId: column.id, fileId: file.id })"
@@ -1039,7 +1039,7 @@ export class DataGrid {
     private anchorId: string | null = null;
     protected readonly editingState = signal<Editing | null>(null);
     private readonly scrollTop = signal(0);
-    private draggingColumnId: string | null = null;
+    protected readonly columnDrag = createGridColumnDrag();
 
     // ---- Derived data ----
 
@@ -1250,6 +1250,7 @@ export class DataGrid {
 
     constructor() {
         inject(DestroyRef).onDestroy(this.resize.stop);
+        inject(DestroyRef).onDestroy(this.columnDrag.stop);
         // When the rows on the page change, the roving position follows its record by id; a record that has left the
         // page leaves the position where it is, clamped (§8.150).
         effect(() => {
@@ -1549,20 +1550,12 @@ export class DataGrid {
     }
 
     protected onHeaderDragStart(column: DataGridColumn, event: Event): void {
-        if (!column.movable) return;
-        this.draggingColumnId = column.id;
-        (event as DragEvent).dataTransfer?.setData("text/plain", column.id);
-    }
-
-    protected onHeaderDragOver(event: Event): void {
-        if (this.draggingColumnId) event.preventDefault();
+        this.columnDrag.start(column.id, event as DragEvent, event.currentTarget as HTMLElement);
     }
 
     protected onHeaderDrop(targetId: string, event: Event): void {
-        event.preventDefault();
-        const id = this.draggingColumnId;
-        this.draggingColumnId = null;
-        if (!id || id === targetId) return;
+        const id = this.columnDrag.drop(event);
+        if (id === undefined || id === targetId) return;
         const to = this.visibleColumns().findIndex((c) => c.id === targetId);
         if (to >= 0) this.moveColumn(id, to);
     }
@@ -1995,6 +1988,7 @@ export class DataGrid {
         if (target !== cell && !target.closest("[data-grid-own]")) {
             if (e.key === "Escape") {
                 e.preventDefault();
+                leaveCell(cell);
                 cell.focus({ preventScroll: true });
             }
             return;

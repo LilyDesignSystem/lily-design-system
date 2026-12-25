@@ -23,6 +23,7 @@ import {
 import { foldText, searchTerms } from "./search-text.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { gridMove } from "./grid-navigation.js";
+import { createGridColumnDrag } from "./grid-column-drag.js";
 import { createGridResize } from "./grid-resize.js";
 import { missingLabels, type LabelFeatures } from "./label-coverage.js";
 import {
@@ -522,7 +523,7 @@ export class DataGrid extends HTMLElement {
     #editing: Editing | null = null;
     #statusMessage = "";
     #scrollTop = 0;
-    #draggingColumnId: string | null = null;
+    readonly #columnDrag = createGridColumnDrag();
     #restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
     #rendering = false;
     #pendingFocus: "cell" | "editor" | "search" | null = null;
@@ -884,6 +885,7 @@ export class DataGrid extends HTMLElement {
 
     disconnectedCallback(): void {
         this.#resize.stop();
+        this.#columnDrag.stop();
     }
 
     connectedCallback(): void {
@@ -1590,6 +1592,7 @@ export class DataGrid extends HTMLElement {
         if (target !== cell && !target.closest("[data-grid-own]")) {
             if (event.key === "Escape") {
                 event.preventDefault();
+                leaveCell(cell);
                 cell.focus({ preventScroll: true });
             }
             return;
@@ -1761,6 +1764,7 @@ export class DataGrid extends HTMLElement {
 
     #render(): void {
         if (!this.isConnected) return;
+        this.#columnDrag.stop();
         this.#restoreView();
         this.#derive();
         const labels = this.#labels;
@@ -1945,18 +1949,11 @@ export class DataGrid extends HTMLElement {
             });
             this.#applyCellStyle(th, column);
             if (this.#isMovable(column)) {
-                th.addEventListener("dragstart", (e) => {
-                    this.#draggingColumnId = column.id;
-                    e.dataTransfer?.setData("text/plain", column.id);
-                });
-                th.addEventListener("dragover", (e) => {
-                    if (this.#draggingColumnId) e.preventDefault();
-                });
+                th.addEventListener("dragstart", (e) => this.#columnDrag.start(column.id, e, th));
+                th.addEventListener("dragover", this.#columnDrag.over);
                 th.addEventListener("drop", (e) => {
-                    e.preventDefault();
-                    const id = this.#draggingColumnId;
-                    this.#draggingColumnId = null;
-                    if (!id || id === column.id) return;
+                    const id = this.#columnDrag.drop(e);
+                    if (id === undefined || id === column.id) return;
                     const to = this.#visible.findIndex((c) => c.id === column.id);
                     if (to >= 0 && this.#moveColumn(id, to)) this.#render();
                 });
@@ -2108,12 +2105,15 @@ export class DataGrid extends HTMLElement {
                     cell.setAttribute(name, value);
                 if (column.type === "file" && column.editable && !column.rowHeader) {
                     cell.addEventListener("dragover", (e) => {
-                        if (Array.from(e.dataTransfer?.types ?? []).includes("Files"))
+                        if (
+                            this.contains(cell) &&
+                            Array.from(e.dataTransfer?.types ?? []).includes("Files")
+                        )
                             e.preventDefault();
                     });
                     cell.addEventListener("drop", (e) => {
                         const dropped = Array.from(e.dataTransfer?.files ?? []);
-                        if (dropped.length === 0) return;
+                        if (!this.contains(cell) || dropped.length === 0) return;
                         e.preventDefault();
                         this.#reportFiles(
                             entry,
@@ -2558,6 +2558,7 @@ export class DataGrid extends HTMLElement {
                                 "data-grid-file-remove",
                                 null,
                                 () => {
+                                    if (!this.contains(cell)) return;
                                     const event = {
                                         rowId: entry.id,
                                         row: entry.row,
@@ -2568,7 +2569,6 @@ export class DataGrid extends HTMLElement {
                                     this.#emit("fileremove", event);
                                 },
                                 {
-                                    "data-grid-own": true,
                                     tabindex: isGrid ? -1 : null,
                                     "aria-label": labels.removeFile(file.name),
                                 },
@@ -2590,7 +2590,8 @@ export class DataGrid extends HTMLElement {
                 });
                 input.addEventListener("change", () => {
                     const chosen = Array.from(input.files ?? []);
-                    if (chosen.length > 0) this.#reportFiles(entry, column, chosen);
+                    if (this.contains(input) && chosen.length > 0)
+                        this.#reportFiles(entry, column, chosen);
                     input.value = "";
                 });
                 cell.append(input);

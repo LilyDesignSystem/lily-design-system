@@ -13,6 +13,7 @@ import {
 import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
+import { createGridColumnDrag } from "./grid-column-drag";
 import { createGridResize } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
@@ -934,13 +935,12 @@ function moveColumn(columnId: string, toVisibleIndex: number): boolean {
     return true;
 }
 
-let draggingColumnId: string | null = null;
+const columnDrag = createGridColumnDrag();
+onBeforeUnmount(columnDrag.stop);
 
 function onHeaderDrop(targetId: string, event: DragEvent): void {
-    event.preventDefault();
-    const id = draggingColumnId;
-    draggingColumnId = null;
-    if (!id || id === targetId) return;
+    const id = columnDrag.drop(event);
+    if (id === undefined || id === targetId) return;
     const to = visibleColumns.value.findIndex((c) => c.id === targetId);
     if (to >= 0) moveColumn(id, to);
 }
@@ -1306,6 +1306,7 @@ function onGridKeydown(event: KeyboardEvent): void {
     if (target !== cell && !target.closest("[data-grid-own]")) {
         if (event.key === "Escape") {
             event.preventDefault();
+            leaveCell(cell);
             cell.focus({ preventScroll: true });
         }
         return;
@@ -1732,21 +1733,14 @@ function entryById(id: string): Entry | undefined {
                             :style="cellStyle(column)"
                             :draggable="isMovable(column) ? 'true' : undefined"
                             @dragstart="
-                                isMovable(column)
-                                    ? ((e: DragEvent) => {
-                                          draggingColumnId = column.id;
-                                          e.dataTransfer?.setData('text/plain', column.id);
-                                      })($event)
-                                    : undefined
+                                columnDrag.start(
+                                    column.id,
+                                    $event,
+                                    $event.currentTarget as HTMLElement,
+                                )
                             "
-                            @dragover="
-                                isMovable(column)
-                                    ? ((e: DragEvent) => {
-                                          if (draggingColumnId) e.preventDefault();
-                                      })($event)
-                                    : undefined
-                            "
-                            @drop="isMovable(column) ? onHeaderDrop(column.id, $event) : undefined"
+                            @dragover="columnDrag.over($event)"
+                            @drop="onHeaderDrop(column.id, $event)"
                         >
                             <button
                                 v-if="column.sortable"
@@ -2223,7 +2217,6 @@ function entryById(id: string): Entry | undefined {
                                                         v-if="column.editable && labels.removeFile"
                                                         type="button"
                                                         class="data-grid-file-remove"
-                                                        data-grid-own
                                                         :tabindex="isGrid ? -1 : undefined"
                                                         :aria-label="labels.removeFile(file.name)"
                                                         @click="

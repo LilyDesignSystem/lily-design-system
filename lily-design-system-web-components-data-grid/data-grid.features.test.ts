@@ -827,3 +827,154 @@ describe("empty values, nulls first or last, locale sort, pager landmark, label 
         );
     });
 });
+
+describe("column drag and editable files", () => {
+    function drag(target: Element, type: string, dataTransfer: object = { setData: vi.fn() }) {
+        const event = Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+            dataTransfer,
+        });
+        target.dispatchEvent(event);
+        return event.defaultPrevented;
+    }
+    const headers = () => grid.querySelectorAll<HTMLElement>("thead th");
+    const columns = [
+        { id: "a", header: "A" },
+        { id: "b", header: "B", hidable: true },
+        { id: "c", header: "C" },
+    ];
+    test("column drag cancellation and unrelated drops leave order and defaults alone", () => {
+        mount({ columns, movableColumns: true });
+        const [a, b] = headers();
+        drag(a, "dragstart");
+        expect(drag(b, "dragover")).toBe(true);
+        drag(a, "dragend");
+        expect(drag(b, "dragover")).toBe(false);
+        expect(drag(b, "drop")).toBe(false);
+        expect(headers()[0].textContent).toBe("A");
+    });
+    test("column drag keeps a hidden column in its slot and consumes the drag once", () => {
+        mount({
+            columns,
+            movableColumns: true,
+            labels: {
+                columnVisibility: "Columns",
+                columnVisibilityOption: (h: string) => h,
+                columnMoveAnnouncement: (h: string, pos: number, n: number) =>
+                    h + " " + pos + "/" + n,
+            },
+        });
+        grid.querySelector<HTMLInputElement>("input[type=checkbox]")!.click();
+        const orders = vi.fn();
+        grid.addEventListener("columnorderchange", (e) => orders((e as CustomEvent).detail));
+        const [a, c] = headers();
+        drag(a, "dragstart");
+        expect(drag(c, "drop")).toBe(true);
+        expect(orders.mock.calls).toEqual([[["c", "b", "a"]]]);
+        expect(status()).toBe("A 2/2");
+        expect(drag(headers()[0], "drop")).toBe(false);
+        expect(orders).toHaveBeenCalledTimes(1);
+        headers()[1].focus();
+        key(headers()[1], "ArrowLeft", { altKey: true });
+        expect(orders).toHaveBeenLastCalledWith(["a", "b", "c"]);
+    });
+    test("column drag cannot move a replaced source", () => {
+        mount({ columns, movableColumns: true });
+        drag(headers()[0], "dragstart");
+        grid.columns = columns.map((c) => ({ ...c, movable: c.id !== "a" }));
+        drag(headers()[1], "drop");
+        expect(headers()[0].textContent).toBe("A");
+    });
+
+    const fileColumn: DataGridColumn = {
+        id: "f",
+        header: "Files",
+        type: "file",
+        editable: true,
+        multiple: false,
+        accept: ".txt",
+    };
+    const file = new File(["text"], "chosen.txt");
+    const input = () => grid.querySelector<HTMLInputElement>("input[type=file]")!;
+    const select = (control: HTMLInputElement, files: File[]) => {
+        Object.defineProperty(control, "files", { value: files, configurable: true });
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    test("file cell keyboard entry, empty chooser, repeated selection and single-file drops", () => {
+        const onFilesSelected = vi.fn(),
+            events = vi.fn();
+        mount({ columns: [fileColumn], rows: [{ f: null }], onFilesSelected });
+        grid.addEventListener("filesselected", (e) => events((e as CustomEvent).detail));
+        const cell = bodyRows()[0].querySelector<HTMLElement>("td")!;
+        cell.focus();
+        key(cell, "Enter");
+        expect(document.activeElement).toBe(input());
+        expect(input().accept).toBe(".txt");
+        expect(input().multiple).toBe(false);
+        key(input(), "Escape");
+        expect(document.activeElement).toBe(cell);
+        select(input(), []);
+        expect(onFilesSelected).not.toHaveBeenCalled();
+        select(input(), [file]);
+        select(input(), [file]);
+        expect(drag(cell, "dragover", { types: ["text/plain"] })).toBe(false);
+        expect(drag(cell, "dragover", { types: ["Files"] })).toBe(true);
+        expect(drag(cell, "drop", { files: [file, new File([], "other")] })).toBe(true);
+        expect(onFilesSelected).toHaveBeenCalledTimes(3);
+        for (const [event] of onFilesSelected.mock.calls)
+            expect(event).toMatchObject({ rowId: "0", columnId: "f", files: [file] });
+        expect(events.mock.calls).toEqual(onFilesSelected.mock.calls);
+    });
+    test("populated file cell allows keyboard access to remove and choose without deleting", () => {
+        const onFileRemove = vi.fn();
+        mount({
+            columns: [fileColumn],
+            rows: [{ f: [{ id: "one", name: "one.txt" }] }],
+            labels: { removeFile: (name: string) => name },
+            onFileRemove,
+        });
+        const cell = input().closest("td")!;
+        const remove = cell.querySelector<HTMLButtonElement>(".data-grid-file-remove")!;
+        cell.focus();
+        key(cell, "Enter");
+        expect(document.activeElement).toBe(remove);
+        expect(input().tabIndex).toBe(0);
+        key(remove, "Escape");
+        expect(document.activeElement).toBe(cell);
+        expect(remove.tabIndex).toBe(-1);
+        expect(input().tabIndex).toBe(-1);
+        expect(onFileRemove).not.toHaveBeenCalled();
+    });
+    test.each(["input", "remove", "drop"])(
+        "file cell ignores stale %s after permission changes",
+        (action) => {
+            const onFilesSelected = vi.fn(),
+                onFileRemove = vi.fn(),
+                events = vi.fn();
+            mount({
+                columns: [fileColumn],
+                rows: [{ f: [{ id: "old", name: "old.txt" }] }],
+                labels: { removeFile: (name: string) => name },
+                onFilesSelected,
+                onFileRemove,
+            });
+            grid.addEventListener("filesselected", events);
+            grid.addEventListener("fileremove", events);
+            const original = input(),
+                remove = grid.querySelector<HTMLButtonElement>(".data-grid-file-remove")!;
+            const cell = original.closest("td")!;
+            grid.columns = [{ ...fileColumn, editable: false }];
+            if (action === "input") select(original, [file]);
+            if (action === "remove") remove.click();
+            if (action === "drop") drag(cell, "drop", { files: [file] });
+            expect(onFilesSelected).not.toHaveBeenCalled();
+            expect(onFileRemove).not.toHaveBeenCalled();
+            expect(events).not.toHaveBeenCalled();
+            grid.columns = [fileColumn];
+            grid.querySelector<HTMLButtonElement>(".data-grid-file-remove")!.click();
+            expect(onFileRemove).toHaveBeenCalledExactlyOnceWith(
+                expect.objectContaining({ fileId: "old" }),
+            );
+            expect(events).toHaveBeenCalledTimes(1);
+        },
+    );
+});

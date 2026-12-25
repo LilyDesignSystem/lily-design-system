@@ -1030,6 +1030,57 @@ describe("DataGrid — column reordering and pinned columns (§8.40–§8.46)", 
         expect(headers()).toEqual(["A", "B", "C"]);
     });
 
+    test("column drag cancellation leaves the next unrelated drop alone", async () => {
+        const props = { label: "G", columns: cols, rows: rows3 };
+        renderGrid(props);
+        const dataTransfer = { setData: vi.fn() };
+        await fireEvent.dragStart(header("A"), { dataTransfer });
+        await fireEvent.dragEnd(header("A"), { dataTransfer });
+        const external = new Event("dragover", { bubbles: true, cancelable: true });
+        header("B").dispatchEvent(external);
+        expect(external.defaultPrevented).toBe(false);
+        await fireEvent.drop(header("B"));
+        expect(headers()).toEqual(["A", "B", "C"]);
+        await fireEvent.dragStart(header("B"), { dataTransfer });
+        await fireEvent.drop(header("A"), { dataTransfer });
+        expect(headers()).toEqual(["B", "A", "C"]);
+    });
+
+    test("column drag respects the grid default and an explicitly fixed target", async () => {
+        const props = {
+            label: "G",
+            columns: [
+                { id: "a", header: "A" },
+                { id: "b", header: "B" },
+                { id: "c", header: "C", movable: false },
+            ],
+            rows: rows3,
+            movableColumns: true,
+        };
+        renderGrid(props);
+        const dataTransfer = { setData: vi.fn() };
+        await fireEvent.dragStart(header("A"), { dataTransfer });
+        await fireEvent.drop(header("C"), { dataTransfer });
+        expect(headers()).toEqual(["A", "B", "C"]);
+        await fireEvent.dragEnd(header("A"), { dataTransfer });
+        await fireEvent.dragStart(header("A"), { dataTransfer });
+        await fireEvent.drop(header("B"), { dataTransfer });
+        expect(headers()).toEqual(["B", "A", "C"]);
+    });
+
+    test("column drag cannot move a source locked before drop", async () => {
+        const props = { label: "G", columns: cols, rows: rows3 };
+        const [state, setState] = createSignal(props);
+        render(() => <DataGrid {...state()} />);
+        const dataTransfer = { setData: vi.fn() };
+        await fireEvent.dragStart(header("A"), { dataTransfer });
+        const columns = cols.map((c) => (c.id === "a" ? { ...c, movable: false } : c));
+        setState({ ...props, columns });
+        flush();
+        await fireEvent.drop(header("B"), { dataTransfer });
+        expect(headers()).toEqual(["A", "B", "C"]);
+    });
+
     test("§8.43 dragging a movable header onto another moves it there", () => {
         renderGrid({ label: "G", columns: cols, rows: rows3 });
         const dt = { setData: vi.fn(), getData: () => "" };
@@ -2099,6 +2150,27 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
             await onExport.mock.calls[0][0].blob.arrayBuffer(),
         );
         expect(out).toBe("﻿P\r\nAnn; u7\r\n");
+    });
+
+    test("populated file cell allows keyboard access to remove and choose without deleting", async () => {
+        const onFileRemove = vi.fn();
+        mount(
+            [{ id: "f", header: "Files", type: "file", editable: true }],
+            [{ f: [{ id: "one", name: "one.txt" }] }],
+            { labels: { removeFile: (name: string) => name }, onFileRemove },
+        );
+        const cell = dataCell(0, 0) as HTMLElement;
+        const remove = cell.querySelector<HTMLButtonElement>(".data-grid-file-remove")!;
+        const input = cell.querySelector<HTMLInputElement>("input[type=file]")!;
+        cell.focus();
+        await fireEvent.keyDown(cell, { key: "Enter" });
+        expect(document.activeElement).toBe(remove);
+        expect(input.tabIndex).toBe(0);
+        await fireEvent.keyDown(remove, { key: "Escape" });
+        expect(document.activeElement).toBe(cell);
+        expect(remove.tabIndex).toBe(-1);
+        expect(input.tabIndex).toBe(-1);
+        expect(onFileRemove).not.toHaveBeenCalled();
     });
 
     test("§8.103 file shows names, a link only for a safe href, sizes through the consumer's formatter; the input reports File objects and uploads nothing", async () => {

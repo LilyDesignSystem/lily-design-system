@@ -34,6 +34,7 @@ import {
 import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
+import { createGridColumnDrag } from "./grid-column-drag";
 import { createGridResize } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
@@ -1118,13 +1119,12 @@ export function DataGrid(props: Props) {
         return true;
     }
 
-    const draggingColumnId: { current: string | null | null } = { current: null };
+    const columnDrag = createGridColumnDrag();
+    onSettled(() => columnDrag.stop);
 
     function onHeaderDrop(targetId: string, event: DragEvent): void {
-        event.preventDefault();
-        const id = draggingColumnId.current;
-        draggingColumnId.current = null;
-        if (!id || id === targetId) return;
+        const id = columnDrag.drop(event);
+        if (id === undefined || id === targetId) return;
         const to = visibleColumns().findIndex((c) => c.id === targetId);
         if (to >= 0) moveColumn(id, to);
     }
@@ -1476,6 +1476,7 @@ export function DataGrid(props: Props) {
         if (target !== cell && !target.closest("[data-grid-own]")) {
             if (event.key === "Escape") {
                 event.preventDefault();
+                leaveCell(cell);
                 cell.focus({ preventScroll: true });
             }
             return;
@@ -1736,7 +1737,6 @@ export function DataGrid(props: Props) {
                                         <button
                                             type="button"
                                             class="data-grid-file-remove"
-                                            data-grid-own=""
                                             tabindex={isGrid() ? -1 : undefined}
                                             aria-label={p.labels.removeFile(file.name)}
                                             onClick={() =>
@@ -2094,26 +2094,11 @@ export function DataGrid(props: Props) {
                             data-cell-type={attr(column.type)}
                             data-pinned={attr(column.pinned)}
                             draggable={isMovable(column) ? "true" : undefined}
-                            onDragStart={
-                                isMovable(column)
-                                    ? (e: DragEvent) => {
-                                          draggingColumnId.current = column.id;
-                                          e.dataTransfer?.setData("text/plain", column.id);
-                                      }
-                                    : undefined
+                            onDragStart={(e: DragEvent) =>
+                                columnDrag.start(column.id, e, e.currentTarget as HTMLElement)
                             }
-                            onDragOver={
-                                isMovable(column)
-                                    ? (e: DragEvent) => {
-                                          if (draggingColumnId.current) e.preventDefault();
-                                      }
-                                    : undefined
-                            }
-                            onDrop={
-                                isMovable(column)
-                                    ? (e: DragEvent) => onHeaderDrop(column.id, e)
-                                    : undefined
-                            }
+                            onDragOver={columnDrag.over}
+                            onDrop={(e: DragEvent) => onHeaderDrop(column.id, e)}
                             tabindex={
                                 isGrid()
                                     ? activeRow() === -1 && activeCol() === colOffset() + i
