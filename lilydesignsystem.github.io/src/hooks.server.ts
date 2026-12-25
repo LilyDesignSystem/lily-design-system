@@ -20,6 +20,9 @@ export const handle: Handle = async ({ event, resolve }) => {
   const dir = code && isRtl(code) ? 'rtl' : 'ltr';
 
   return resolve(event, {
+    // On the long catalog page, let the first card and styles load before
+    // the client modules compete for bandwidth. Hydration still runs as usual.
+    preload: event.route.id === '/components' ? ({ type }) => type === 'css' : undefined,
     transformPageChunk: ({ html }) => {
       html = html.replace('%lily.themes%', THEMES_JSON);
       return code ? html.replace('<html lang="en">', `<html lang="${lang}" dir="${dir}">`) : html;

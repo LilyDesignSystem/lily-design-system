@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("component search follows the URL through client navigation and history", async ({ page }) => {
+    const search = page.getByLabel("Search components");
+    await page.goto("/components/?date+%26+time");
+    await expect(search).toHaveValue("date & time");
+
+    // Follow a same-route link without reloading, so the mounted filter has to clear itself.
+    await page.evaluate(() => {
+        const link = document.createElement("a");
+        link.href = "/components/";
+        document.body.append(link);
+        link.click();
+        link.remove();
+    });
+    await expect(search).toHaveValue("");
+    await expect.poll(() => page.locator(".component-card").count()).toBeGreaterThan(600);
+    await page.goBack();
+    await expect(search).toHaveValue("date & time");
+});
+
+test("a pasted percent sign does not break component search", async ({ page }) => {
+    await page.goto("/components/?50%+A&B%2BC");
+    await expect(page.getByLabel("Search components")).toHaveValue("50% A&B+C");
+});
+
 // The Purpose filter on /components (tasks.md P46-T3): one select, above the search field, counts in its options, and it
 // narrows the list. No category pills and no "x of y components" counter.
 test("the Purpose filter narrows the component list and combines with search", async ({ page }) => {

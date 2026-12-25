@@ -9,11 +9,9 @@
 
 import extraPages from './extra-pages.json';
 
-const raw = import.meta.glob('/src/lib/pages/*/*.html', {
-  query: '?raw',
-  import: 'default',
-  eager: true
-}) as Record<string, string>;
+// Vite expands Object.keys(import.meta.glob(...)) to filenames alone. The layout
+// needs to know which links exist without downloading every translation.
+const paths = new Set(Object.keys(import.meta.glob('/src/lib/pages/*/*.html', { query: '?raw' })));
 
 /** The pages that have translations, in the order the generator and checker walk them. */
 export const PAGE_SLUGS = [
@@ -40,10 +38,8 @@ export type ExtraSlug = string;
 
 /** Does this locale's language have a translation of this extra page? */
 export function hasExtraPage(slug: ExtraSlug, locale: string): boolean {
-  return `/src/lib/pages/${slug}/${pageLanguage(locale)}.html` in raw;
+  return paths.has(`/src/lib/pages/${slug}/${pageLanguage(locale)}.html`);
 }
-
-export type TranslatedPage = { title: string; description: string; html: string };
 
 /** The language a locale code uses for its page files: `cy-gb` -> `cy`, `zh-cn` -> `zh`. */
 export function pageLanguage(locale: string): string {
@@ -53,20 +49,7 @@ export function pageLanguage(locale: string): string {
 /** Does this locale have translated pages? English locales use the English routes. */
 export function hasTranslatedPages(locale: string): boolean {
   const lang = pageLanguage(locale);
-  return lang !== 'en' && PAGE_SLUGS.every((s) => `/src/lib/pages/${s}/${lang}.html` in raw);
-}
-
-function parse(source: string): TranslatedPage {
-  const title = /<!--\s*title:\s*([\s\S]*?)\s*-->/.exec(source)?.[1] ?? '';
-  const description = /<!--\s*description:\s*([\s\S]*?)\s*-->/.exec(source)?.[1] ?? '';
-  const html = source.replace(/^(\s*<!--[\s\S]*?-->)+/, '').trim();
-  return { title, description: description || title, html };
-}
-
-/** The translated page, or null when this locale has none for the slug. */
-export function pageFor(slug: PageSlug | ExtraSlug, locale: string): TranslatedPage | null {
-  const source = raw[`/src/lib/pages/${slug}/${pageLanguage(locale)}.html`];
-  return source === undefined ? null : parse(source);
+  return lang !== 'en' && PAGE_SLUGS.every((s) => paths.has(`/src/lib/pages/${s}/${lang}.html`));
 }
 
 /**

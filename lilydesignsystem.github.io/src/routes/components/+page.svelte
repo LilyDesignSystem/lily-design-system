@@ -15,8 +15,10 @@
 
     // The header search picker navigates here with `?<text>`; seed and follow the filter from it.
     $effect(() => {
-        const q = decodeURIComponent(page.url.search.slice(1).replace(/\+/g, " "));
-        if (q) query = q;
+        // The whole query is one search term, even if it contains an ampersand.
+        // URLSearchParams also tolerates incomplete escapes in a pasted link.
+        const term = page.url.search.slice(1).replaceAll("&", "%26");
+        query = new URLSearchParams("q=" + term).get("q")!;
     });
 
     // The card image of a component (bin/generate-component-images): abstract and wordless, so it is decoration beside
@@ -69,7 +71,8 @@
                         alt=""
                         width="600"
                         height="400"
-                        loading="lazy"
+                        loading={component === LILY_COMPONENTS[0] ? "eager" : "lazy"}
+                        fetchpriority={component === LILY_COMPONENTS[0] ? "high" : undefined}
                         decoding="async"
                     />
                     <span class="component-list-item-name">{component.name}</span>

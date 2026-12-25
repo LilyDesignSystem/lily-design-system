@@ -20,7 +20,21 @@ for (const { slug, label, scheme } of CASES) {
         }).toPass({ timeout: 10000 });
         await page.getByRole("option", { name: label, exact: true }).click();
         await expect(page.locator("html")).toHaveAttribute("data-theme", slug);
-        await page.waitForTimeout(200);
+        // The picker sets data-theme before the new CSS necessarily arrives. The
+        // first link then transitions its colour against the new background.
+        await page.waitForFunction(
+            (slug) =>
+                Array.from(document.styleSheets).some((sheet) =>
+                    sheet.href?.endsWith(`/assets/themes/${slug}.css`),
+                ),
+            slug,
+        );
+        await page
+            .locator("main a")
+            .first()
+            .evaluate(async (link) => {
+                await Promise.all(link.getAnimations().map((animation) => animation.finished));
+            });
         const ratios = await page.evaluate(() => {
             const luminance = (colour: string) => {
                 const ctx = document.createElement("canvas").getContext("2d")!;

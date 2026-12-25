@@ -7,7 +7,8 @@
   the locale's own translated pages.
 -->
 <script lang="ts">
-  import { localizeLinks, pageFor, type ExtraSlug, type PageSlug } from '#lib/pages.js';
+  import { pageFor } from '#lib/page-content.js';
+  import { localizeLinks, type ExtraSlug, type PageSlug } from '#lib/pages.js';
 
   let { slug, locale }: { slug: PageSlug | ExtraSlug; locale: string } = $props();
 
