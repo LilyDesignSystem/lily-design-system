@@ -4,7 +4,13 @@
  * and they are tested without a browser (tasks.md P12-T11). The component keeps the editor, focus, history and announcements.
  */
 
-import { isInvalidForType, isZonedTime, linkParts, type TypedColumn } from "./cell-types";
+import {
+    isCivilTime,
+    isInvalidForType,
+    isZonedTime,
+    linkParts,
+    type TypedColumn,
+} from "./cell-types";
 
 export type EditableColumn<Row> = {
     type?: string;
@@ -13,7 +19,7 @@ export type EditableColumn<Row> = {
     personEditor?: unknown;
     source?: (row: Row) => unknown;
     parse?: (draft: string, row: Row) => unknown;
-    timeZones?: readonly { id: string }[];
+    timeZones?: readonly { id: string; disabled?: boolean }[];
     /** This column's BCP 47 locale; it wins over the grid's. */
     locale?: string;
 };
@@ -47,7 +53,7 @@ export function draftFor<Row>(
         const zoned = isZonedTime(held) ? held : null;
         return {
             draft: zoned?.time ?? "",
-            zone: zoned?.timeZone ?? column.timeZones?.[0]?.id ?? "",
+            zone: zoned?.timeZone ?? column.timeZones?.find((option) => !option.disabled)?.id ?? "",
         };
     }
     if (column.type === "link") return { draft: linkParts(held)?.href ?? "" };
@@ -128,26 +134,54 @@ export function parseDraft<Row>(
     return parseEdit(column, row, { draft, zone, locale: column.locale ?? locale });
 }
 
+// A native time field with step=1 may add or omit zero seconds. Preserve
+// the stored precision so this alone never creates a change or undo step.
+function timeDraft(draft: string, original: unknown): string {
+    return isCivilTime(original) &&
+        isCivilTime(draft) &&
+        (draft === original + ":00" || original === draft + ":00")
+        ? original
+        : draft;
+}
+
 /** An open editor keeps the effective locale it started with, even if the grid or column changes locale. */
 export function parseEdit<Row>(
     column: EditableColumn<Row>,
     row: Row,
     { draft, zone, locale }: { draft: string; zone?: string; locale?: string },
+    original?: unknown,
 ): unknown {
     if (column.parse) return column.parse(draft, row);
-    if (column.type === "time-zone")
-        return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
+    if (column.type === "time-zone") {
+        if (draft === "") return null;
+        const stored = isZonedTime(original) ? original : undefined;
+        const time = timeDraft(draft, stored?.time);
+        if (stored && stored.time === time && stored.timeZone === zone) return stored;
+        return { time, timeZone: zone ?? "" };
+    }
+    if (column.editor === "time") return draft === "" ? null : timeDraft(draft, original);
     if (column.editor === "number")
         return draft.trim() === "" ? null : parseLocaleNumber(draft, locale);
-    if (column.editor === "date" || column.editor === "time" || column.editor === "select")
-        return draft === "" ? null : draft;
+    if (column.editor === "date" || column.editor === "select") return draft === "" ? null : draft;
     return draft;
 }
 
-/** The built-in number editor can fail even when its column has no explicit type. */
-export function isInvalidEdit(column: TypedColumn, value: unknown): boolean {
+/** Check choices again at commit. A disabled option may still describe an
+ * existing value, but it cannot be newly assigned by a pending edit. */
+export function isInvalidEdit(column: TypedColumn, value: unknown, previous?: unknown): boolean {
     if (column.editor === "number" && !column.parse && value !== null && !Number.isFinite(value))
         return true;
+    if (
+        (column.type === "select" || column.type === "radio") &&
+        value !== previous &&
+        column.options?.some((option) => option.id === value && option.disabled)
+    )
+        return true;
+    if (column.type === "time-zone" && column.timeZones && isZonedTime(value))
+        return (
+            !sameValue(value, previous) &&
+            !column.timeZones.some((option) => option.id === value.timeZone && !option.disabled)
+        );
     return isInvalidForType(column, value);
 }
 

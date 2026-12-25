@@ -463,6 +463,218 @@ describe("in-place edit: undo and redo", () => {
         key(cell(0, 0), "y", { ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
     });
+    test("a grouped choice disabled during an edit cannot be saved on blur", async () => {
+        const onCellEdit = vi.fn();
+        const options = [
+            { id: "a", label: "Alpha" },
+            { id: "b", label: "Beta", group: "More" },
+            { id: "c", label: "Gamma", group: "More" },
+        ];
+        const column: DataGridColumn = {
+            id: "s",
+            header: "Status",
+            type: "select",
+            editable: true,
+            options,
+        };
+        const props = {
+            label: "G",
+            columns: [column],
+            rows: [{ s: "a" }],
+            onCellEdit,
+            labels: { invalidValue: () => "Choose again" },
+        };
+        mount(props);
+        const select = () =>
+            document.querySelector<HTMLSelectElement>("select.data-grid-cell-editor")!;
+        cell(0, 0).dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+        expect(select().querySelector("optgroup")!.label).toBe("More");
+        select().value = "b";
+        select().dispatchEvent(new Event("change", { bubbles: true }));
+        const columns = [
+            { ...column, options: options.map((o) => ({ ...o, disabled: o.id === "b" })) },
+        ];
+        grid.columns = columns;
+        select().dispatchEvent(new FocusEvent("blur"));
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(select().getAttribute("aria-invalid")).toBe("true");
+        select().value = "c";
+        select().dispatchEvent(new Event("change", { bubbles: true }));
+        key(select(), "Enter");
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ value: "c", previous: "a" }),
+        );
+    });
+
+    test("an empty zoned editor starts on the first enabled zone", async () => {
+        const column: DataGridColumn = {
+            id: "t",
+            header: "Start",
+            type: "time-zone",
+            editable: true,
+            timeZones: [
+                { id: "UTC", label: "Unavailable", disabled: true },
+                { id: "Asia/Tokyo", label: "Tokyo" },
+            ],
+        };
+        const props = { label: "G", columns: [column], rows: [{ t: null }] };
+        mount(props);
+        key(cell(0, 0), "F2");
+        const zone = document.querySelector<HTMLSelectElement>(".data-grid-zone-editor")!;
+        expect(zone.options[0].disabled).toBe(true);
+        expect(zone.value).toBe("Asia/Tokyo");
+        key(zone, "Escape");
+        expect(document.querySelector(".data-grid-zone-editor")).toBeNull();
+    });
+
+    test("both zoned editor controls describe the current error with a single valid id", async () => {
+        const onCellEdit = vi.fn();
+        const column: DataGridColumn = {
+            id: "t",
+            header: "Start",
+            type: "time-zone",
+            editable: true,
+            timeZones: [
+                { id: "UTC", label: "UTC" },
+                { id: "Asia/Tokyo", label: "Tokyo" },
+            ],
+            validate: () => "Check zone",
+        };
+        const props = {
+            label: "G",
+            columns: [column],
+            rows: [{ t: { time: "09:00", timeZone: "UTC" } }],
+            rowId: () => "row one",
+            onCellEdit,
+        };
+        mount(props);
+        key(cell(0, 0), "F2");
+        const select = () => document.querySelector<HTMLSelectElement>(".data-grid-zone-editor")!;
+        select().value = "Asia/Tokyo";
+        select().dispatchEvent(new Event("change", { bubbles: true }));
+        key(select(), "Enter");
+        expect(onCellEdit).not.toHaveBeenCalled();
+        const error = document.querySelector<HTMLElement>(".data-grid-cell-error")!;
+        expect(error.id).toMatch(/^\S+$/);
+        for (const control of [
+            select(),
+            document.querySelector(".data-grid-zoned-editor input")!,
+        ]) {
+            expect(control.getAttribute("aria-invalid")).toBe("true");
+            expect(control.getAttribute("aria-describedby")).toBe(error.id);
+        }
+    });
+
+    test("an old grouped select cannot change, save or cancel a later draft", () => {
+        const onCellEdit = vi.fn();
+        const options = [
+            { id: "a", label: "Alpha" },
+            { id: "b", label: "Beta", group: "Letters" },
+            { id: "c", label: "Gamma" },
+        ];
+        mount({
+            columns: [{ id: "s", header: "Choice", editable: true, type: "select", options }],
+            rows: [{ s: "a" }],
+            onCellEdit,
+        });
+        const select = () => grid.querySelector<HTMLSelectElement>(".data-grid-cell-editor")!;
+        key(cell(0, 0), "F2");
+        const old = select();
+        key(old, "Escape");
+        key(cell(0, 0), "F2");
+        const next = select();
+        next.value = "c";
+        next.dispatchEvent(new Event("change"));
+        old.value = "b";
+        old.dispatchEvent(new Event("change"));
+        old.dispatchEvent(new FocusEvent("blur"));
+        key(old, "Escape");
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(select()).toBe(next);
+        key(next, "Enter");
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ value: "c" }));
+    });
+
+    test("the zoned editor commits when focus leaves the pair and clears an error on correction", () => {
+        const onCellEdit = vi.fn();
+        const timeZones = [
+            { id: "UTC", label: "UTC" },
+            { id: "Asia/Tokyo", label: "Tokyo" },
+        ];
+        const column: DataGridColumn = {
+            id: "t",
+            header: "Start",
+            type: "time-zone",
+            editable: true,
+            timeZones,
+            validate: (v) => ((v as { time: string }).time === "10:00" ? "Unavailable" : undefined),
+        };
+        mount({
+            columns: [column],
+            rows: [{ t: { time: "09:00", timeZone: "UTC" } }],
+            labels: { editCell: () => "Edit start" },
+            onCellEdit,
+        });
+        grid.querySelector<HTMLButtonElement>(".data-grid-edit-button")!.click();
+        const time = () => grid.querySelector<HTMLInputElement>(".data-grid-zoned-editor input")!;
+        const zone = () => grid.querySelector<HTMLSelectElement>(".data-grid-zone-editor")!;
+        const changeTime = (value: string) => {
+            time().value = value;
+            time().dispatchEvent(new Event("input"));
+        };
+        const first = zone();
+        changeTime("10:00");
+        time().dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: first }));
+        expect(zone()).toBe(first);
+        first.value = "Asia/Tokyo";
+        first.dispatchEvent(new Event("change"));
+        first.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(time().getAttribute("aria-invalid")).toBe("true");
+        expect(zone().value).toBe("Asia/Tokyo");
+        changeTime("11:30");
+        expect(grid.querySelector(".data-grid-cell-error")).toBeNull();
+        for (const input of [time(), zone()]) {
+            expect(input.hasAttribute("aria-describedby")).toBe(false);
+            expect(input.hasAttribute("aria-invalid")).toBe(false);
+        }
+        first.value = "UTC";
+        first.dispatchEvent(new Event("change"));
+        first.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+        expect(onCellEdit).not.toHaveBeenCalled();
+        key(time(), "Enter");
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ value: { time: "11:30", timeZone: "Asia/Tokyo" } }),
+        );
+    });
+
+    test("a browser adding zero seconds does not change the stored time or add history", () => {
+        const onCellEdit = vi.fn();
+        const original = { timeZone: "UTC", time: "09:30" };
+        mount({
+            columns: [
+                {
+                    id: "t",
+                    header: "Time",
+                    type: "time-zone",
+                    editable: true,
+                    timeZones: [{ id: "UTC", label: "UTC" }],
+                },
+            ],
+            rows: [{ t: original }],
+            onCellEdit,
+        });
+        key(cell(0, 0), "F2");
+        const time = grid.querySelector<HTMLInputElement>(".data-grid-zoned-editor input")!;
+        time.value = "09:30:00";
+        time.dispatchEvent(new Event("input"));
+        key(time, "Enter");
+        expect(grid.querySelector(".data-grid-zoned-editor")).toBeNull();
+        expect(onCellEdit).not.toHaveBeenCalled();
+        key(cell(0, 0), "z", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+    });
+
     test.each(["lock", "refresh"])(
         "§8.160 rejects an open edit after a %s before parsing or recording it",
         async (change) => {

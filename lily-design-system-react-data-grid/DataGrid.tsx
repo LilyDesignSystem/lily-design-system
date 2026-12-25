@@ -1215,7 +1215,8 @@ export function DataGrid({
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidEdit(column, value);
+        const previous = heldValue(column, entry.row, defaultAccessor);
+        const invalidType = isInvalidEdit(column, value, previous);
         if (message || invalidType) {
             const text = message ?? labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             const current = editingRef.current;
@@ -1223,7 +1224,6 @@ export function DataGrid({
             announce(labels.editError?.(column.header, text));
             return false;
         }
-        const previous = heldValue(column, entry.row, defaultAccessor);
         setEditing(null);
         if (!sameValue(value, previous)) {
             historyRef.current = recordEdit(historyRef.current, {
@@ -1256,11 +1256,12 @@ export function DataGrid({
             cancelEdit();
             return;
         }
-        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+        const original = heldValue(column, entry.row, defaultAccessor);
+        if (!current.matchesOriginal(original)) {
             cancelEdit(true);
             return;
         }
-        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
         if (commitValue(entry, column, value)) pendingFocusRef.current = true;
     }
 
@@ -1744,7 +1745,7 @@ export function DataGrid({
         const rowLabel = () =>
             visibleColumns[0] ? cellFor(visibleColumns[0], entry.row).formatted : entry.id;
         if (editing && editing.rowId === entry.id && editing.columnId === column.id) {
-            const errorId = `${entry.id}-${column.id}-error`;
+            const errorId = `${gridId}-editor-error`;
             const common = {
                 className: "data-grid-cell-editor",
                 "aria-label":
@@ -1810,6 +1811,8 @@ export function DataGrid({
                             <select
                                 className="data-grid-cell-editor data-grid-zone-editor"
                                 aria-label={labels.timeZone?.(column.header) ?? column.header}
+                                aria-invalid={editing.error || editing.invalid ? "true" : undefined}
+                                aria-describedby={editing.error ? errorId : undefined}
                                 onKeyDown={onEditorKeydown}
                                 value={editing.zone}
                                 onChange={(e) => {
@@ -1827,6 +1830,7 @@ export function DataGrid({
                                     <option
                                         key={option.id}
                                         value={option.id}
+                                        disabled={option.disabled}
                                     >
                                         {option.label}
                                     </option>

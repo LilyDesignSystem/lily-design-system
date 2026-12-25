@@ -701,14 +701,14 @@
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidEdit(column, value);
+        const previous = heldValue(column, entry.row, defaultAccessor);
+        const invalidType = isInvalidEdit(column, value, previous);
         if (message || invalidType) {
             const text = message ?? labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             if (editing) editing = { ...editing, error: text || undefined, invalid: true };
             announce(labels.editError?.(column.header, text));
             return false;
         }
-        const previous = heldValue(column, entry.row, defaultAccessor);
         editing = null;
         if (!sameValue(value, previous)) {
             history = recordEdit(history, {
@@ -787,11 +787,12 @@
             cancelEdit();
             return;
         }
-        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+        const original = heldValue(column, entry.row, defaultAccessor);
+        if (!current.matchesOriginal(original)) {
             cancelEdit(true);
             return;
         }
-        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
         if (commitValue(entry, column, value)) focusActiveCell();
     }
 
@@ -1232,7 +1233,7 @@
                         aria-label={labels.cellEditor?.(column.header) ?? column.header}
                         aria-invalid={editing.error || editing.invalid ? "true" : undefined}
                         aria-describedby={editing.error
-                            ? `${entry.id}-${column.id}-error`
+                            ? `${gridId}-editor-error`
                             : undefined}
                         value={editing.draft}
                         oninput={(e: Event) => {
@@ -1250,6 +1251,8 @@
                     <select
                         class="data-grid-cell-editor data-grid-zone-editor"
                         aria-label={labels.timeZone?.(column.header) ?? column.header}
+                        aria-invalid={editing.error || editing.invalid ? "true" : undefined}
+                        aria-describedby={editing.error ? `${gridId}-editor-error` : undefined}
                         value={editing.zone}
                         onchange={(e: Event) => {
                             if (editing)
@@ -1265,6 +1268,7 @@
                         {#each column.timeZones ?? [] as option (option.id)}
                             <option
                                 value={option.id}
+                                disabled={option.disabled}
                                 selected={option.id === editing.zone}>{option.label}</option
                             >
                         {/each}
@@ -1275,7 +1279,7 @@
                     class="data-grid-cell-editor"
                     aria-label={labels.cellEditor?.(column.header) ?? column.header}
                     aria-invalid={editing.error || editing.invalid ? "true" : undefined}
-                    aria-describedby={editing.error ? `${entry.id}-${column.id}-error` : undefined}
+                    aria-describedby={editing.error ? `${gridId}-editor-error` : undefined}
                     value={editing.draft}
                     onchange={(e: Event) => {
                         if (editing)
@@ -1332,7 +1336,7 @@
                         labels.cellEditor?.(column.header) ??
                         column.header}
                     aria-invalid={editing.error || editing.invalid ? "true" : undefined}
-                    aria-describedby={editing.error ? `${entry.id}-${column.id}-error` : undefined}
+                    aria-describedby={editing.error ? `${gridId}-editor-error` : undefined}
                     value={editing.draft}
                     oninput={(e: Event) => {
                         if (editing)
@@ -1353,7 +1357,7 @@
             {#if editing.error}
                 <span
                     class="data-grid-cell-error"
-                    id={`${entry.id}-${column.id}-error`}>{editing.error}</span
+                    id={`${gridId}-editor-error`}>{editing.error}</span
                 >
             {/if}
         {:else if column.type === "radio" && column.editable}

@@ -737,7 +737,7 @@ export class DataGridAttrs {
               step="1"
               [attr.aria-label]="labels().cellEditor?.(column.header) ?? column.header"
               [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
-              [attr.aria-describedby]="editing.error ? entry.id + '-' + column.id + '-error' : null"
+              [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
               [value]="editing.draft"
               (input)="setDraft($event)"
               (keydown)="onEditorKeydown($event)"
@@ -745,11 +745,13 @@ export class DataGridAttrs {
             <select
               class="data-grid-cell-editor data-grid-zone-editor"
               [attr.aria-label]="labels().timeZone?.(column.header) ?? column.header"
+              [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
+              [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
               (change)="setZone($event)"
               (keydown)="onEditorKeydown($event)"
             >
               @for (option of column.timeZones ?? []; track option.id) {
-                <option [value]="option.id" [selected]="option.id === editing.zone">{{ option.label }}</option>
+                <option [value]="option.id" [disabled]="option.disabled ?? false" [selected]="option.id === editing.zone">{{ option.label }}</option>
               }
             </select>
           </span>
@@ -758,7 +760,7 @@ export class DataGridAttrs {
             class="data-grid-cell-editor"
             [attr.aria-label]="labels().cellEditor?.(column.header) ?? column.header"
             [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
-            [attr.aria-describedby]="editing.error ? entry.id + '-' + column.id + '-error' : null"
+            [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
             (change)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
             (blur)="onEditorBlur()"
@@ -783,7 +785,7 @@ export class DataGridAttrs {
             [attr.inputmode]="column.editor === 'number' ? 'decimal' : null"
             [attr.aria-label]="(column.type === 'formula' ? labels().formulaEditor?.(column.header) : undefined) ?? labels().cellEditor?.(column.header) ?? column.header"
             [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
-            [attr.aria-describedby]="editing.error ? entry.id + '-' + column.id + '-error' : null"
+            [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
             [value]="editing.draft"
             (input)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
@@ -791,7 +793,7 @@ export class DataGridAttrs {
           />
         }
         @if (editing.error) {
-          <span class="data-grid-cell-error" [id]="entry.id + '-' + column.id + '-error'">{{ editing.error }}</span>
+          <span class="data-grid-cell-error" [id]="gridId + '-editor-error'">{{ editing.error }}</span>
         }
       } @else if (column.type === 'radio' && column.editable) {
         <fieldset class="data-grid-radio-group" data-grid-own-group>
@@ -1763,7 +1765,8 @@ export class DataGrid {
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     protected commitValue(entry: DataGridEntry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidEdit(column, value);
+        const previous = heldValue(column, entry.row, defaultAccessor);
+        const invalidType = isInvalidEdit(column, value, previous);
         if (message || invalidType) {
             const text =
                 message ?? this.labels().invalidValue?.(column.header, column.type ?? "") ?? "";
@@ -1773,7 +1776,6 @@ export class DataGrid {
             this.announce(this.labels().editError?.(column.header, text));
             return false;
         }
-        const previous = heldValue(column, entry.row, defaultAccessor);
         this.editingState.set(null);
         if (!sameValue(value, previous)) {
             this.history = recordEdit(this.history, {
@@ -1812,11 +1814,12 @@ export class DataGrid {
             this.cancelEdit();
             return;
         }
-        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+        const original = heldValue(column, entry.row, defaultAccessor);
+        if (!current.matchesOriginal(original)) {
             this.cancelEdit(true);
             return;
         }
-        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
         if (this.commitValue(entry, column, value)) this.focusActiveCell();
     }
 

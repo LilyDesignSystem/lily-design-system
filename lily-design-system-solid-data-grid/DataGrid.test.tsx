@@ -2941,6 +2941,107 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
     });
 
+    test("a grouped choice disabled during an edit cannot be saved on blur", async () => {
+        const onCellEdit = vi.fn();
+        const options = [
+            { id: "a", label: "Alpha" },
+            { id: "b", label: "Beta", group: "More" },
+            { id: "c", label: "Gamma", group: "More" },
+        ];
+        const column: DataGridColumn = {
+            id: "s",
+            header: "Status",
+            type: "select",
+            editable: true,
+            options,
+        };
+        const props = {
+            label: "G",
+            columns: [column],
+            rows: [{ s: "a" }],
+            onCellEdit,
+            labels: { invalidValue: () => "Choose again" },
+        };
+        const [state, setState] = createSignal(props);
+        render(() => <DataGrid {...state()} />);
+        const select = () =>
+            document.querySelector<HTMLSelectElement>("select.data-grid-cell-editor")!;
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        expect(select().querySelector("optgroup")!.label).toBe("More");
+        await fireEvent.change(select(), { target: { value: "b" } });
+        const columns = [
+            { ...column, options: options.map((o) => ({ ...o, disabled: o.id === "b" })) },
+        ];
+        setState({ ...props, columns });
+        flush();
+        await fireEvent.blur(select());
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(select().getAttribute("aria-invalid")).toBe("true");
+        await fireEvent.change(select(), { target: { value: "c" } });
+        await fireEvent.keyDown(select(), { key: "Enter" });
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ value: "c", previous: "a" }),
+        );
+    });
+
+    test("an empty zoned editor starts on the first enabled zone", async () => {
+        const column: DataGridColumn = {
+            id: "t",
+            header: "Start",
+            type: "time-zone",
+            editable: true,
+            timeZones: [
+                { id: "UTC", label: "Unavailable", disabled: true },
+                { id: "Asia/Tokyo", label: "Tokyo" },
+            ],
+        };
+        const props = { label: "G", columns: [column], rows: [{ t: null }] };
+        renderGrid(props);
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        const zone = document.querySelector<HTMLSelectElement>(".data-grid-zone-editor")!;
+        expect(zone.options[0].disabled).toBe(true);
+        expect(zone.value).toBe("Asia/Tokyo");
+        await fireEvent.keyDown(zone, { key: "Escape" });
+        expect(document.querySelector(".data-grid-zone-editor")).toBeNull();
+    });
+
+    test("both zoned editor controls describe the current error with a single valid id", async () => {
+        const onCellEdit = vi.fn();
+        const column: DataGridColumn = {
+            id: "t",
+            header: "Start",
+            type: "time-zone",
+            editable: true,
+            timeZones: [
+                { id: "UTC", label: "UTC" },
+                { id: "Asia/Tokyo", label: "Tokyo" },
+            ],
+            validate: () => "Check zone",
+        };
+        const props = {
+            label: "G",
+            columns: [column],
+            rows: [{ t: { time: "09:00", timeZone: "UTC" } }],
+            rowId: () => "row one",
+            onCellEdit,
+        };
+        renderGrid(props);
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        const select = () => document.querySelector<HTMLSelectElement>(".data-grid-zone-editor")!;
+        await fireEvent.change(select(), { target: { value: "Asia/Tokyo" } });
+        await fireEvent.keyDown(select(), { key: "Enter" });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        const error = document.querySelector<HTMLElement>(".data-grid-cell-error")!;
+        expect(error.id).toMatch(/^\S+$/);
+        for (const control of [
+            select(),
+            document.querySelector(".data-grid-zoned-editor input")!,
+        ]) {
+            expect(control.getAttribute("aria-invalid")).toBe("true");
+            expect(control.getAttribute("aria-describedby")).toBe(error.id);
+        }
+    });
+
     test.each(["lock", "refresh"])(
         "§8.160 rejects an open edit after a %s before parsing or recording it",
         async (change) => {

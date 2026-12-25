@@ -1384,7 +1384,8 @@ export class DataGrid extends HTMLElement {
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     #commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidEdit(column, value);
+        const previous = heldValue(column, entry.row, defaultAccessor);
+        const invalidType = isInvalidEdit(column, value, previous);
         if (message || invalidType) {
             const text =
                 message ?? this.#labels.invalidValue?.(column.header, column.type ?? "") ?? "";
@@ -1396,7 +1397,6 @@ export class DataGrid extends HTMLElement {
             } else this.#announce(this.#labels.editError?.(column.header, text));
             return false;
         }
-        const previous = heldValue(column, entry.row, defaultAccessor);
         this.#editing = null;
         if (!sameValue(value, previous)) {
             this.#history = recordEdit(this.#history, {
@@ -1440,11 +1440,12 @@ export class DataGrid extends HTMLElement {
             this.#cancelEdit();
             return;
         }
-        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+        const original = heldValue(column, entry.row, defaultAccessor);
+        if (!current.matchesOriginal(original)) {
             this.#cancelEdit(true);
             return;
         }
-        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
         this.#commitValue(entry, column, value);
     }
 
@@ -2313,7 +2314,7 @@ export class DataGrid extends HTMLElement {
         const labels = this.#labels;
         const isGrid = this.#isGrid;
         const editing = this.#editing;
-        const errorId = `${entry.id}-${column.id}-error`;
+        const errorId = `${this.#gridId}-editor-error`;
 
         if (editing && editing.rowId === entry.id && editing.columnId === column.id) {
             const name =
@@ -2322,14 +2323,26 @@ export class DataGrid extends HTMLElement {
                 column.header;
             const invalid = editing.error || editing.invalid ? "true" : null;
             const describedBy = editing.error ? errorId : null;
-            const onDraft = (value: string): void => {
-                if (this.#editing)
-                    this.#editing = {
-                        ...this.#editing,
-                        draft: value,
-                        error: undefined,
-                        invalid: false,
-                    };
+            // Re-rendering can replace an editor within the same edit session.
+            // Ignore late events from both replaced controls and earlier sessions.
+            const current = () =>
+                !this.#rendering &&
+                this.#editing?.session === editing.session &&
+                this.contains(cell);
+            const onKey = (event: KeyboardEvent) => {
+                if (current()) this.#onEditorKeydown(event);
+            };
+            const onDraft = (patch: { draft: string } | { zone: string }) => {
+                if (!current() || !this.#editing) return;
+                // Clear the old error without replacing a focused control.
+                if (this.#editing.invalid) {
+                    cell.querySelector(".data-grid-cell-error")?.remove();
+                    for (const control of cell.querySelectorAll(".data-grid-cell-editor")) {
+                        control.removeAttribute("aria-invalid");
+                        control.removeAttribute("aria-describedby");
+                    }
+                }
+                this.#editing = { ...this.#editing, ...patch, error: undefined, invalid: false };
             };
             if (column.editor === "person" && column.personEditor) {
                 const node = nodeOf(
@@ -2359,32 +2372,27 @@ export class DataGrid extends HTMLElement {
                     "aria-describedby": describedBy,
                 });
                 time.value = editing.draft;
-                time.addEventListener("input", () => onDraft(time.value));
-                time.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
+                time.addEventListener("input", () => onDraft({ draft: time.value }));
+                time.addEventListener("keydown", onKey);
                 const select = el("select", "data-grid-cell-editor data-grid-zone-editor", {
                     "aria-label": labels.timeZone?.(column.header) ?? column.header,
+                    "aria-invalid": invalid,
+                    "aria-describedby": describedBy,
                 });
                 for (const option of column.timeZones ?? []) {
-                    const node = el("option", undefined, { value: option.id }, option.label);
+                    const node = el(
+                        "option",
+                        undefined,
+                        { value: option.id, disabled: option.disabled },
+                        option.label,
+                    );
                     node.selected = option.id === editing.zone;
                     select.append(node);
                 }
-                select.addEventListener("change", () => {
-                    if (this.#editing)
-                        this.#editing = {
-                            ...this.#editing,
-                            zone: select.value,
-                            error: undefined,
-                            invalid: false,
-                        };
-                });
-                select.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
+                select.addEventListener("change", () => onDraft({ zone: select.value }));
+                select.addEventListener("keydown", onKey);
                 group.addEventListener("focusout", (e) => {
-                    if (
-                        !this.#rendering &&
-                        this.#editing &&
-                        !group.contains(e.relatedTarget as Node | null)
-                    )
+                    if (current() && !group.contains(e.relatedTarget as Node | null))
                         this.#commitEdit();
                 });
                 group.append(time, select);
@@ -2419,10 +2427,10 @@ export class DataGrid extends HTMLElement {
                     select.append(optgroup);
                 }
                 select.value = editing.draft;
-                select.addEventListener("change", () => onDraft(select.value));
-                select.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
+                select.addEventListener("change", () => onDraft({ draft: select.value }));
+                select.addEventListener("keydown", onKey);
                 select.addEventListener("blur", () => {
-                    if (!this.#rendering && this.#editing) this.#commitEdit();
+                    if (current()) this.#commitEdit();
                 });
                 cell.append(select);
             } else {
@@ -2442,10 +2450,10 @@ export class DataGrid extends HTMLElement {
                     "aria-describedby": describedBy,
                 });
                 input.value = editing.draft;
-                input.addEventListener("input", () => onDraft(input.value));
-                input.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
+                input.addEventListener("input", () => onDraft({ draft: input.value }));
+                input.addEventListener("keydown", onKey);
                 input.addEventListener("blur", () => {
-                    if (!this.#rendering && this.#editing) this.#commitEdit();
+                    if (current()) this.#commitEdit();
                 });
                 cell.append(input);
             }

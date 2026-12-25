@@ -13,6 +13,42 @@ import {
     sameValue,
 } from "./data-grid-editing";
 
+describe("edits respect the available choices at commit time", () => {
+    const options = [
+        { id: "UTC", label: "Universal", disabled: true },
+        { id: "Asia/Tokyo", label: "Tokyo" },
+    ];
+    test.each(["select", "radio"] as const)(
+        "a disabled %s choice can be retained or cleared but not newly assigned",
+        (type) => {
+            const column = { id: "z", type, options };
+            expect(isInvalidEdit(column, "UTC", "Asia/Tokyo")).toBe(true);
+            expect(isInvalidEdit(column, "UTC", "UTC")).toBe(false);
+            expect(isInvalidEdit(column, "Asia/Tokyo", "UTC")).toBe(false);
+            expect(isInvalidEdit(column, null, "UTC")).toBe(false);
+            expect(isInvalidEdit({ ...column, options: undefined }, "UTC")).toBe(true);
+        },
+    );
+    test("new time drafts skip unavailable zones and do not invent a choice", () => {
+        const column = { type: "time-zone", timeZones: options };
+        expect(draftFor(column, null).zone).toBe("Asia/Tokyo");
+        expect(draftFor({ ...column, timeZones: options.slice(0, 1) }, null).zone).toBe("");
+        expect(draftFor(column, { time: "09:00", timeZone: "UTC" }).zone).toBe("UTC");
+    });
+    test("changed zoned times require a live enabled choice when a list was supplied", () => {
+        const column = { id: "z", type: "time-zone" as const, timeZones: options };
+        const utc = { time: "09:00", timeZone: "UTC" };
+        expect(isInvalidEdit(column, utc)).toBe(true);
+        expect(isInvalidEdit(column, utc, { ...utc })).toBe(false);
+        expect(isInvalidEdit(column, { ...utc, timeZone: "Asia/Tokyo" })).toBe(false);
+        expect(isInvalidEdit(column, { ...utc, timeZone: "Europe/London" })).toBe(true);
+        expect(isInvalidEdit({ ...column, timeZones: [] }, utc)).toBe(true);
+        expect(isInvalidEdit({ ...column, timeZones: undefined }, utc)).toBe(false);
+        expect(isInvalidEdit(column, null, utc)).toBe(false);
+        expect(isInvalidEdit(column, { time: "bad", timeZone: "UTC" })).toBe(true);
+    });
+});
+
 test("an open editor compares the original content, including changes made in place", () => {
     const held = { name: "Ann" };
     const edit = beginEdit({}, held);
@@ -149,6 +185,40 @@ describe("parseDraft", () => {
     });
     test("text stays text, empty included", () => {
         expect(parseDraft({}, {}, "")).toBe("");
+    });
+});
+
+describe("native time inputs may add or omit zero seconds", () => {
+    test.each([
+        ["09:30", "09:30:00"],
+        ["09:30:00", "09:30"],
+    ])("retains stored precision for %s", (stored, draft) => {
+        const time = { editor: "time" };
+        expect(parseEdit(time, {}, { draft }, stored)).toBe(stored);
+        const zoned = { type: "time-zone" };
+        const original = { timeZone: "UTC", time: stored };
+        const edit = { draft, zone: "UTC" };
+        expect(parseEdit(zoned, {}, edit, original)).toEqual(original);
+        expect(parseEdit(zoned, {}, { ...edit, zone: "Asia/Tokyo" }, original)).toEqual({
+            time: stored,
+            timeZone: "Asia/Tokyo",
+        });
+    });
+    test("real changes, clearing and custom parsers keep their meaning", () => {
+        const time = { editor: "time" };
+        const draft = "09:30:01";
+        expect(parseEdit(time, {}, { draft }, "09:30")).toBe(draft);
+        expect(parseEdit(time, {}, { draft: "" }, "09:30")).toBeNull();
+        expect(
+            parseEdit({ ...time, parse: (v: string) => v }, {}, { draft: "09:30:00" }, "09:30"),
+        ).toBe("09:30:00");
+        const zoned = { type: "time-zone" };
+        const original = { time: "09:30", timeZone: "UTC" };
+        expect(parseEdit(zoned, {}, { draft, zone: "UTC" }, original)).toEqual({
+            time: draft,
+            timeZone: "UTC",
+        });
+        expect(parseEdit(zoned, {}, { draft: "" }, original)).toBeNull();
     });
 });
 

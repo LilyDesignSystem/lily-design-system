@@ -1110,7 +1110,8 @@ function stepHistory(direction: "undo" | "redo"): void {
 /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
 function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
     const message = column.validate?.(value, entry.row);
-    const invalidType = isInvalidEdit(column, value);
+    const previous = heldValue(column, entry.row, defaultAccessor);
+    const invalidType = isInvalidEdit(column, value, previous);
     if (message || invalidType) {
         const text = message ?? props.labels.invalidValue?.(column.header, column.type ?? "") ?? "";
         if (editing.value)
@@ -1118,7 +1119,6 @@ function commitValue(entry: Entry, column: DataGridColumn, value: unknown): bool
         announce(props.labels.editError?.(column.header, text));
         return false;
     }
-    const previous = heldValue(column, entry.row, defaultAccessor);
     editing.value = null;
     if (!sameValue(value, previous)) {
         history = recordEdit(history, { ownerId: entry.id, fieldId: column.id, value, previous });
@@ -1152,11 +1152,12 @@ function commitEdit(choice?: { value: unknown }): void {
         cancelEdit();
         return;
     }
-    if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+    const original = heldValue(column, entry.row, defaultAccessor);
+    if (!current.matchesOriginal(original)) {
         cancelEdit(true);
         return;
     }
-    const value = choice ? choice.value : parseEdit(column, entry.row, current);
+    const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
     if (commitValue(entry, column, value)) focusActiveCell();
 }
 
@@ -1910,7 +1911,7 @@ function entryById(id: string): Entry | undefined {
                                                 "
                                                 :aria-describedby="
                                                     editing.error
-                                                        ? `${pageEntries[item.index].id}-${column.id}-error`
+                                                        ? `${gridId}-editor-error`
                                                         : undefined
                                                 "
                                                 :value="editing.draft"
@@ -1927,6 +1928,16 @@ function entryById(id: string): Entry | undefined {
                                                     labels.timeZone?.(column.header) ??
                                                     column.header
                                                 "
+                                                :aria-invalid="
+                                                    editing.error || editing.invalid
+                                                        ? 'true'
+                                                        : undefined
+                                                "
+                                                :aria-describedby="
+                                                    editing.error
+                                                        ? `${gridId}-editor-error`
+                                                        : undefined
+                                                "
                                                 :value="editing.zone"
                                                 @change="
                                                     setZone(
@@ -1939,6 +1950,7 @@ function entryById(id: string): Entry | undefined {
                                                     v-for="option in column.timeZones ?? []"
                                                     :key="option.id"
                                                     :value="option.id"
+                                                    :disabled="option.disabled"
                                                     :selected="option.id === editing.zone"
                                                 >
                                                     {{ option.label }}
@@ -1958,9 +1970,7 @@ function entryById(id: string): Entry | undefined {
                                                     : undefined
                                             "
                                             :aria-describedby="
-                                                editing.error
-                                                    ? `${pageEntries[item.index].id}-${column.id}-error`
-                                                    : undefined
+                                                editing.error ? `${gridId}-editor-error` : undefined
                                             "
                                             :value="editing.draft"
                                             @change="
@@ -2029,9 +2039,7 @@ function entryById(id: string): Entry | undefined {
                                                     : undefined
                                             "
                                             :aria-describedby="
-                                                editing.error
-                                                    ? `${pageEntries[item.index].id}-${column.id}-error`
-                                                    : undefined
+                                                editing.error ? `${gridId}-editor-error` : undefined
                                             "
                                             :value="editing.draft"
                                             @input="
@@ -2043,7 +2051,7 @@ function entryById(id: string): Entry | undefined {
                                         <span
                                             v-if="editing.error"
                                             class="data-grid-cell-error"
-                                            :id="`${pageEntries[item.index].id}-${column.id}-error`"
+                                            :id="`${gridId}-editor-error`"
                                             >{{ editing.error }}</span
                                         >
                                     </template>
