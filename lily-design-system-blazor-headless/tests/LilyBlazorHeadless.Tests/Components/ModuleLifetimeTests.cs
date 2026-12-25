@@ -52,6 +52,8 @@ public class ModuleLifetimeTests : TestContext
 
     private IRenderedFragment Show(string name) => name switch
     {
+        nameof(RangeFieldset) => RenderComponent<RangeFieldset>(p => p
+            .Add(x => x.Legend, "Price").Add(x => x.MinimumLabel, "From").Add(x => x.MaximumLabel, "To")),
         nameof(Slider) => RenderComponent<Slider>(p => p.Add(x => x.Label, "Volume")),
         nameof(RangeInput) => RenderComponent<RangeInput>(p => p.Add(x => x.Label, "Volume")),
         nameof(AngleSliderRangeInput) => RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Label, "Angle")),
@@ -66,6 +68,7 @@ public class ModuleLifetimeTests : TestContext
 
     private static IAsyncDisposable Instance(IRenderedFragment cut) => cut switch
     {
+        IRenderedComponent<RangeFieldset> c => c.Instance,
         IRenderedComponent<Slider> c => c.Instance,
         IRenderedComponent<RangeInput> c => c.Instance,
         IRenderedComponent<AngleSliderRangeInput> c => c.Instance,
@@ -78,6 +81,7 @@ public class ModuleLifetimeTests : TestContext
 
     public static TheoryData<string, string> Resetting => new()
     {
+        { nameof(RangeFieldset), "attachRangePairReset" },
         { nameof(Slider), "attachRangeReset" },
         { nameof(RangeInput), "attachRangeReset" },
         { nameof(AngleSliderRangeInput), "attachRangeReset" },

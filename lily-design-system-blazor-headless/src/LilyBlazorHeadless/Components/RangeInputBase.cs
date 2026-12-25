@@ -39,70 +39,36 @@ public abstract class RangeInputBase : ComponentBase, IAsyncDisposable
 
     protected async Task SetValueAsync(double value)
     {
-        if (_disposed || IsDisabled) return;
+        if (_reset.Disposed || IsDisabled) return;
         Value = Normalize(value);
         await ValueChanged.InvokeAsync(Value);
     }
 
     protected ElementReference Field;
     private double _initial;
-    private IJSObjectReference? _module;
-    private IJSObjectReference? _handle;
-    private DotNetObjectReference<RangeInputBase>? _self;
-    private bool _disposed;
+    private readonly RangeResetRegistration<RangeInputBase> _reset = new();
 
     protected override void OnInitialized() => _initial = Position;
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (!firstRender) return;
-        var module = await JS.ImportAsync(SwitchButton.FormResetModulePath);
-        if (_disposed || module is null)
-        {
-            await module.ReleaseAsync();
-            return;
-        }
-
-        var self = DotNetObjectReference.Create(this);
-        IJSObjectReference? handle = null;
-        try
-        {
-            handle = await module.CallAsync<IJSObjectReference>("attachRangeReset", Field, _initial, self, nameof(OnFormReset));
-            if (_disposed || handle is null) return;
-            _module = module;
-            _handle = handle;
-            _self = self;
-        }
-        finally
-        {
-            if (_self is null)
-            {
-                self.Dispose();
-                await handle.DetachAsync("dispose");
-                await module.ReleaseAsync();
-            }
-        }
-    }
+    protected override Task OnAfterRenderAsync(bool firstRender) => firstRender
+        ? _reset.AttachAsync(JS, this, "attachRangeReset", nameof(OnFormReset), Field, _initial)
+        : Task.CompletedTask;
 
     /// <summary>The native control restores a position on its current scale even when disabled.</summary>
     [JSInvokable]
     public async Task OnFormReset(double position)
     {
-        if (_disposed) return;
+        if (_reset.Disposed) return;
         var restored = Normalize(position);
         if (Value == restored) return;
         Value = restored;
         await ValueChanged.InvokeAsync(Value);
-        if (!_disposed) StateHasChanged();
+        if (!_reset.Disposed) StateHasChanged();
     }
 
     public async ValueTask DisposeAsync()
     {
-        if (_disposed) return;
-        _disposed = true;
-        await _handle.DetachAsync("dispose");
-        await _module.ReleaseAsync();
-        _self?.Dispose();
+        await _reset.DisposeAsync();
         GC.SuppressFinalize(this);
     }
 }

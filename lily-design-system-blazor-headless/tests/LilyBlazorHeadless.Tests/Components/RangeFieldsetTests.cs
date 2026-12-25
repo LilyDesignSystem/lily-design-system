@@ -7,6 +7,113 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class RangeFieldsetTests : TestContext
 {
+    public RangeFieldsetTests()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        var handle = module.SetupModule("attachRangePairReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
+    [Fact]
+    public void Attaches_once_with_the_first_ordered_pair_even_if_the_parameters_change()
+    {
+        var cut = Render(p => p.Add(x => x.Minimum, 90).Add(x => x.Maximum, 45.5)
+            .Add(x => x.Step, 0.5).AddUnmatched("form", "prices"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 10).Add(x => x.Maximum, 70));
+        var call = Assert.Single(JSInterop.Invocations["attachRangePairReset"]);
+        Assert.Equal(45.5, call.Arguments[1]);
+        Assert.Equal(45.5, call.Arguments[2]);
+        Assert.Equal("OnFormReset", call.Arguments[4]);
+    }
+
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Both_thumbs_use_the_native_default_for_an_invalid_step(double step)
+    {
+        var cut = Render(p => p.Add(x => x.Step, step));
+        Assert.All(cut.FindAll("input"), input => Assert.Equal("1", input.GetAttribute("step")));
+    }
+
+    [Fact]
+    public async Task Reset_restores_both_bindings_once_on_the_current_scale_even_when_disabled()
+    {
+        var lows = new List<double?>();
+        var highs = new List<double?>();
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 20.5).Add(x => x.Maximum, 80.5).Add(x => x.Step, 0.5)
+            .Add(x => x.MinimumChanged, value => lows.Add(value))
+            .Add(x => x.MaximumChanged, value => highs.Add(value))
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55)
+            .Add(x => x.Min, 30).Add(x => x.Max, 70).Add(x => x.Disabled, true));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(20.5, 80.5));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(30, 70));
+        Assert.Equal(["30", "70"], cut.FindAll("input").Select(input => input.GetAttribute("value")));
+        Assert.Equal(30, Assert.Single(lows));
+        Assert.Equal(70, Assert.Single(highs));
+        Assert.Equal((30d, 70d), Assert.Single(changes));
+
+        await cut.Instance.DisposeAsync();
+        await cut.Instance.DisposeAsync();
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(35, 55));
+        Assert.Single(changes);
+        Assert.Single(JSInterop.Invocations["dispose"]);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_new_edit_uses_the_restored_opposite_thumb(bool lower)
+    {
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 80)
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(20, 80));
+        await cut.FindAll("input")[lower ? 0 : 1].InputAsync(new ChangeEventArgs { Value = lower ? "95" : "5" });
+        Assert.Equal([(20d, 80d), lower ? (80d, 80d) : (20d, 20d)], changes);
+    }
+
+    [Fact]
+    public async Task Reset_only_publishes_the_changed_binding_and_keeps_the_pair_ordered()
+    {
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 90).Add(x => x.Maximum, 40)
+            .Add(x => x.MaximumChanged, _ => Assert.Fail("The maximum did not change."))
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(90, 40));
+        Assert.Equal((40d, 40d), Assert.Single(changes));
+        Assert.Equal(40, cut.Instance.Minimum);
+    }
+
+    [Fact]
+    public async Task A_second_reset_supersedes_an_earlier_suspended_callback()
+    {
+        var suspended = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var resume = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var highs = new List<double?>();
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 30).Add(x => x.Maximum, 60)
+            .Add(x => x.MinimumChanged, EventCallback.Factory.Create<double?>(this, async (double? value) =>
+            {
+                if (value != 20) return;
+                suspended.SetResult();
+                await resume.Task;
+            }))
+            .Add(x => x.MaximumChanged, value => highs.Add(value))
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        var first = cut.InvokeAsync(() => cut.Instance.OnFormReset(20, 80));
+        await suspended.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(25, 75));
+        resume.SetResult();
+        await first;
+        Assert.Equal(75, Assert.Single(highs));
+        Assert.Equal((25d, 75d), Assert.Single(changes));
+    }
+
     private IRenderedComponent<RangeFieldset> Render(Action<ComponentParameterCollectionBuilder<RangeFieldset>>? more = null) =>
         RenderComponent<RangeFieldset>(p =>
         {

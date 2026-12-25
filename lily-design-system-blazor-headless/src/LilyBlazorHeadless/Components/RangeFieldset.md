@@ -10,7 +10,8 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 - Both inputs have the same `min`, `max` and `step`, so a thumb's position means the same value on either input and the consumer's CSS can stack them over one track
 - A thumb moved past the other stops where the other is: the lower value never exceeds the upper one
 - Clamping, rather than changing each input's `min` and `max` as the other moves, keeps the two inputs on one scale; with different limits the same value would sit at different places on the two tracks
-- Each input submits its own field (`minimumName`, `maximumName`); a form reset returns both to their first values
+- Each input submits its own field (`MinimumName`, `MaximumName`). Set `form` to associate both inputs with a form elsewhere on the page.
+- An accepted form reset returns both thumbs to their first positions on the current scale, even when disabled. In interactive rendering it updates each changed binding and calls `OnChange` once with the restored pair. A cancelled reset leaves the pair alone. A subsequent edit uses the restored position of the other thumb.
 - HTML and Nunjucks render the markup; the clamp is the consumer's script, and without script the server takes the lower of the two as the minimum
 
 ## Props

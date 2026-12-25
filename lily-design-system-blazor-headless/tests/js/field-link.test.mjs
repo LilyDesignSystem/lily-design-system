@@ -22,6 +22,7 @@ const { attach } = await import("../../src/LilyBlazorHeadless/Components/Field.r
 const {
     attachFormReset,
     attachRangeReset,
+    attachRangePairReset,
     attachRatingReset,
     attachRegionReset,
     attachDecisionReset,
@@ -480,4 +481,104 @@ test("a range reset pending on an old form cannot change the new owner's value",
     } finally {
         handle.dispose();
     }
+});
+
+function rangePairFixture() {
+    document.body.innerHTML = `
+        <form id="one"></form><form id="two"></form>
+        <fieldset form="one">
+            <input type="range" form="one" min="0" max="100" step="0.5" name="min" value="35">
+            <input type="range" form="one" min="0" max="100" step="0.5" name="max" value="55">
+        </fieldset>`;
+    const group = document.querySelector("fieldset");
+    const [low, high] = group.querySelectorAll("input");
+    const [one, two] = document.forms;
+    const calls = [];
+    const handle = attachRangePairReset(
+        group,
+        20.5,
+        80.5,
+        { invokeMethodAsync: (...args) => calls.push(args) },
+        "Reset",
+    );
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+    return { group, low, high, one, two, calls, handle, tick };
+}
+
+test("two thumbs keep newer positions on attachment and reset together on their current scale", async () => {
+    const { group, low, high, one, calls, handle, tick } = rangePairFixture();
+    try {
+        assert.deepEqual([low.value, high.value], ["35", "55"]);
+        one.reset();
+        assert.deepEqual(
+            [...new window.FormData(one)],
+            [
+                ["min", "20.5"],
+                ["max", "80.5"],
+            ],
+        );
+        one.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        one.reset();
+        await tick();
+        assert.deepEqual(calls, [["Reset", 20.5, 80.5]]);
+        group.disabled = true;
+        low.min = high.min = "30";
+        low.max = high.max = "70";
+        one.reset();
+        low.value = "42";
+        low.dispatchEvent(new Event("input", { bubbles: true }));
+        await tick();
+        assert.deepEqual([low.value, high.value], ["30", "70"]);
+        assert.deepEqual(calls.at(-1), ["Reset", 30, 70]);
+    } finally {
+        handle.dispose();
+    }
+});
+
+for (const side of ["low", "high"]) {
+    test(`an immediate ${side} edit follows the accepted pair reset before delegated input`, async () => {
+        const { low, high, one, calls, handle, tick } = rangePairFixture();
+        const field = side === "low" ? low : high;
+        try {
+            one.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            one.reset();
+            await tick();
+            assert.deepEqual(calls, []);
+            one.reset();
+            field.value = side === "low" ? "95" : "5";
+            field.parentElement.addEventListener("input", () =>
+                calls.push(["input", low.value, high.value]),
+            );
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            await tick();
+            const stop = side === "low" ? "80.5" : "20.5";
+            assert.deepEqual(calls, [
+                ["Reset", 20.5, 80.5],
+                ["input", stop, stop],
+            ]);
+        } finally {
+            handle.dispose();
+        }
+    });
+}
+
+test("a pending pair reset cannot outlive its owner or listener", async () => {
+    const { group, low, high, one, two, calls, handle, tick } = rangePairFixture();
+    one.reset();
+    for (const element of [group, low, high]) element.setAttribute("form", "two");
+    low.value = "34";
+    high.value = "56";
+    await tick();
+    assert.deepEqual([low.value, high.value], ["34", "56"]);
+    assert.deepEqual(calls, []);
+    two.reset();
+    await tick();
+    assert.deepEqual(calls, [["Reset", 20.5, 80.5]]);
+    two.reset();
+    handle.dispose();
+    low.value = "92";
+    low.dispatchEvent(new Event("input", { bubbles: true }));
+    await tick();
+    assert.equal(low.value, "92");
+    assert.equal(calls.length, 1);
 });

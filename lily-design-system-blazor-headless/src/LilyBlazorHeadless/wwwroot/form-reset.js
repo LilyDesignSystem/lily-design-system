@@ -192,12 +192,16 @@ export function attachDecisionReset(root, dotnet, method) {
 
 // Blazor updates the live property. Keep the first position as the native
 // reset default and let the browser apply any later changes to the scale.
-export function attachRangeReset(field, initial, dotnet, method) {
+function setRangeDefault(field, initial) {
     // A render may have moved a pristine control while the module was loading.
     // Changing defaultValue would then also change the live value.
     const current = field.value;
     field.defaultValue = String(initial);
     if (field.value !== current) field.value = current;
+}
+
+export function attachRangeReset(field, initial, dotnet, method) {
+    setRangeDefault(field, initial);
     const restore = () => {
         field.value = String(initial);
         return dotnet.invokeMethodAsync(method, field.valueAsNumber);
@@ -211,6 +215,39 @@ export function attachRangeReset(field, initial, dotnet, method) {
         dispose() {
             stop();
             field.removeEventListener("input", edited);
+        },
+    };
+}
+
+// Both thumbs share one owner. Read their native positions after the browser
+// has applied the current min, max and step. Publish the pair in one call.
+export function attachRangePairReset(group, minimum, maximum, dotnet, method) {
+    const [low, high] = group.querySelectorAll(':scope > input[type="range"]');
+    setRangeDefault(low, minimum);
+    setRangeDefault(high, maximum);
+    const restore = () => {
+        low.value = String(minimum);
+        high.value = String(maximum);
+        return dotnet.invokeMethodAsync(method, low.valueAsNumber, high.valueAsNumber);
+    };
+    const stop = afterFieldReset(low, restore);
+    // A newer input reaches Blazor through document delegation. Send the
+    // reset first and clamp that edit against the restored opposite thumb.
+    const beforeInput = ({ target }) => {
+        if (target.matches(":disabled") || !stop.takeReset()) return;
+        const edit = target.valueAsNumber;
+        restore();
+        target.value = String(
+            target === low ? Math.min(edit, high.valueAsNumber) : Math.max(edit, low.valueAsNumber),
+        );
+    };
+    low.addEventListener("input", beforeInput);
+    high.addEventListener("input", beforeInput);
+    return {
+        dispose() {
+            stop();
+            low.removeEventListener("input", beforeInput);
+            high.removeEventListener("input", beforeInput);
         },
     };
 }

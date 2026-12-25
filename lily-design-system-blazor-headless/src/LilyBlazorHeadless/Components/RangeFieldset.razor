@@ -1,17 +1,20 @@
 @namespace LilyBlazorHeadless.Components
 @using System.Globalization
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 @*
     RangeFieldset: a two-thumb range (tasks.md P34-T1): a fieldset with a visible legend and two native range inputs on
     one scale, for the minimum and the maximum of a span of values. The thumbs cannot cross: a thumb moved past the other
-    stops where the other is. Each value is its own form field. A form reset puts the inputs back in the browser; Blazor
-    uses no JS interop, so it hears of the reset only at the next input. Props: RangeFieldset.md.
+    stops where the other is. Each value is its own form field. The native reset listener reports
+    both restored positions together because a reset raises no input event. Props: RangeFieldset.md.
 *@
-<fieldset class="@($"range-fieldset {CssClass}".Trim())" disabled="@Disabled" @attributes="AdditionalAttributes">
+<fieldset @ref="_group" class="@($"range-fieldset {CssClass}".Trim())" disabled="@Disabled" @attributes="AdditionalAttributes">
     <legend class="range-fieldset-legend">@Legend</legend>
     <input class="range-fieldset-minimum" type="range" aria-label="@MinimumLabel" name="@MinimumName"
-           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Step)" value="@Format(_lowerEdit ?? Lower)" @oninput="OnLowerInput" />
+           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Increment)" value="@Format(_lowerEdit ?? Lower)" @oninput="OnLowerInput" />
     <input class="range-fieldset-maximum" type="range" aria-label="@MaximumLabel" name="@MaximumName"
-           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Step)" value="@Format(_upperEdit ?? Upper)" @oninput="OnUpperInput" />
+           form="@Form" min="@Format(Start)" max="@Format(End)" step="@Format(Increment)" value="@Format(_upperEdit ?? Upper)" @oninput="OnUpperInput" />
 </fieldset>
 
 @code {
@@ -47,12 +50,62 @@
     private string? Form => AdditionalAttributes?.TryGetValue("form", out var form) == true ? form as string : null;
     private double Start => double.IsFinite(Min) ? Min : 0;
     private double End => Math.Max(Start, double.IsFinite(Max) ? Max : 100);
+    private double Increment => double.IsFinite(Step) && Step > 0 ? Step : 1;
     private double Upper => Bound(Maximum ?? End, End);
     private double Lower => Bound(Minimum ?? Start, Upper);
     private double Bound(double value, double ceiling) =>
         double.IsFinite(value) ? Math.Clamp(value, Start, ceiling) : Start / 2 + ceiling / 2;
 
     private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
+
+    private ElementReference _group;
+    private (double Low, double High) _initial;
+    private readonly RangeResetRegistration<RangeFieldset> _reset = new();
+    private int _resetVersion;
+
+    protected override void OnInitialized() => _initial = (Lower, Upper);
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => firstRender
+        ? _reset.AttachAsync(JS, this, "attachRangePairReset", nameof(OnFormReset), _group, _initial.Low, _initial.High)
+        : Task.CompletedTask;
+
+    /// <summary>Apply the browser's step-rounded pair, including when the fieldset is disabled.</summary>
+    [JSInvokable]
+    public async Task OnFormReset(double minimum, double maximum)
+    {
+        if (_reset.Disposed) return;
+        var high = Bound(maximum, End);
+        var low = Bound(minimum, high);
+        var changeLow = (Minimum ?? Start) != low;
+        var changeHigh = (Maximum ?? End) != high;
+        if (!changeLow && !changeHigh && _lowerEdit is null && _upperEdit is null) return;
+        var version = ++_resetVersion;
+        _lowerEdit = _upperEdit = null;
+        if (!changeLow && !changeHigh)
+        {
+            StateHasChanged();
+            return;
+        }
+
+        // A binding callback can re-render the parent and replace the parameters.
+        // Keep both native positions for the callbacks that follow.
+        if (changeLow)
+        {
+            Minimum = low;
+            await MinimumChanged.InvokeAsync(low);
+            if (_reset.Disposed || version != _resetVersion) return;
+        }
+        if (changeHigh)
+        {
+            Maximum = high;
+            await MaximumChanged.InvokeAsync(high);
+            if (_reset.Disposed || version != _resetVersion) return;
+        }
+        await OnChange.InvokeAsync((low, high));
+        if (!_reset.Disposed && version == _resetVersion) StateHasChanged();
+    }
+
+    public ValueTask DisposeAsync() => _reset.DisposeAsync();
 
     // Blazor must see the browser's edit before reverting a thumb to its previous position.
     private double? _lowerEdit;
@@ -62,8 +115,9 @@
 
     private async Task MoveAsync(bool lower, ChangeEventArgs e)
     {
-        if (Disabled || !double.TryParse(e.Value?.ToString() ?? "0", NumberStyles.Float, CultureInfo.InvariantCulture, out var raw)
+        if (_reset.Disposed || Disabled || !double.TryParse(e.Value?.ToString() ?? "0", NumberStyles.Float, CultureInfo.InvariantCulture, out var raw)
             || !double.IsFinite(raw)) return;
+        var version = _resetVersion;
         var clamped = lower ? Math.Clamp(raw, Start, Upper) : Math.Clamp(raw, Lower, End);
         if (clamped != raw)
         {
@@ -73,10 +127,11 @@
             if (lower) _lowerEdit = raw; else _upperEdit = raw;
             StateHasChanged();
             await Task.Yield();
+            if (_reset.Disposed || version != _resetVersion) return;
             if (lower) _lowerEdit = null; else _upperEdit = null;
         }
         if (lower) { Minimum = clamped; await MinimumChanged.InvokeAsync(clamped); }
         else { Maximum = clamped; await MaximumChanged.InvokeAsync(clamped); }
-        await OnChange.InvokeAsync((Lower, Upper));
+        if (!_reset.Disposed && version == _resetVersion) await OnChange.InvokeAsync((Lower, Upper));
     }
 }
