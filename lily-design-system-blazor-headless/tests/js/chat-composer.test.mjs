@@ -170,3 +170,48 @@ test("composer reset ignores cancellation, subsequent input and disposal", async
     await settle();
     assert.deepEqual(drafts, ["New", "Original"]);
 });
+
+test("an edit and Enter before the first server render can send once", (t) => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML =
+        '<textarea class="chat-composer-input"></textarea><button type="submit" data-state="send" class="chat-composer-button" disabled>Send</button>';
+    const field = form.querySelector("textarea");
+    const button = form.querySelector("button");
+    const handle = composer.attach(form, "");
+    t.after(() => {
+        handle.dispose();
+        form.remove();
+    });
+    const sent = [];
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sent.push(field.value);
+    });
+    const edit = (value) => {
+        field.value = value;
+        field.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+        field.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+        );
+    };
+    edit("one");
+    assert.deepEqual(sent, ["one"]);
+    edit("  ");
+    assert.equal(button.disabled, true);
+    field.disabled = true;
+    edit("disabled");
+    assert.equal(button.disabled, true);
+    field.disabled = false;
+    button.type = "button";
+    button.dataset.state = "stop";
+    button.disabled = false;
+    edit("");
+    assert.equal(button.disabled, false);
+    assert.deepEqual(sent, ["one"]);
+    handle.dispose();
+    button.type = "submit";
+    button.dataset.state = "send";
+    button.disabled = true;
+    edit("late");
+    assert.equal(button.disabled, true);
+});

@@ -45,6 +45,13 @@ export function attach(node, initial) {
         field.dispatchEvent(new field.ownerDocument.defaultView.Event("input", { bubbles: true }));
     };
     const reset = afterFormReset(node, restore, field);
+    // Enter can follow the first edit before Blazor Server re-renders Send.
+    // Mirror its empty-draft check locally. Stop and disabled composers
+    // remain under the component's control.
+    const syncSend = () => {
+        if (button?.dataset.state === "send" && button.type === "submit" && !field.matches(":disabled"))
+            button.disabled = !field.value.trim();
+    };
     const onKeydown = (event) => {
         // Keep Blazor's delegated Ctrl/Cmd+Enter fallback from sending a second time.
         if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) event.stopPropagation();
@@ -58,12 +65,14 @@ export function attach(node, initial) {
             event.stopPropagation();
         }
     };
+    field?.addEventListener("input", syncSend);
     field?.addEventListener("keydown", onKeydown);
     button?.addEventListener("click", guard);
     node.addEventListener("submit", guard);
     return {
         dispose() {
             reset();
+            field?.removeEventListener("input", syncSend);
             field?.removeEventListener("keydown", onKeydown);
             button?.removeEventListener("click", guard);
             node.removeEventListener("submit", guard);

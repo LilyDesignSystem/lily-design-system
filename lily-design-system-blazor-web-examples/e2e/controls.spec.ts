@@ -213,3 +213,16 @@ test("slider reset restores the C# binding and the form value", async ({ page })
     await slider.press("ArrowLeft");
     await expect(state).toHaveText("Volume: 149");
 });
+
+test("a draft and Enter in the same task reach the parent once", async ({ page }) => {
+    const composer = page.getByTestId("composer");
+    await expect(composer.locator("button")).toBeDisabled();
+    await composer.locator("textarea").evaluate((field: HTMLTextAreaElement) => {
+        field.value = "first draft";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        field.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+        );
+    });
+    await expect(page.getByTestId("composer-state")).toHaveText("Sent: 1 (first draft)");
+});
