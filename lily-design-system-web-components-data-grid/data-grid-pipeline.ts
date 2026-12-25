@@ -13,14 +13,13 @@ export function orderColumns<Column extends { id: string }>(
     order: readonly string[],
 ): Column[] {
     if (order.length === 0) return columns;
-    const rank = (id: string): number => {
-        const i = order.indexOf(id);
-        return i === -1 ? order.length : i;
-    };
-    return columns
-        .map((column, index) => ({ column, index }))
-        .sort((a, b) => rank(a.column.id) - rank(b.column.id) || a.index - b.index)
-        .map((x) => x.column);
+    // Keep the first position of a repeated id. The stable sort leaves unlisted columns in place relative to one another.
+    const ranks = new Map<string, number>();
+    order.forEach((id, index) => {
+        if (!ranks.has(id)) ranks.set(id, index);
+    });
+    const rank = (column: Column) => ranks.get(column.id) ?? order.length;
+    return [...columns].sort((a, b) => rank(a) - rank(b));
 }
 
 /**

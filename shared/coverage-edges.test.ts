@@ -900,17 +900,20 @@ describe("smaller shared modules edge branches", () => {
         });
         expect(rollupVal.exportValue?.({ r: [1] })).toBe("hi");
 
-        // cell-types L278 (offset === null on 2nd h23 call) & L306 (timeZoneName missing) — requires referenceDate
+        // The zone validates but its first wall-time lookup fails. A formatter may be reused.
         let h23Calls = 0;
         vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function (
             this: unknown,
             ...args: ConstructorParameters<typeof Intl.DateTimeFormat>
         ) {
-            if (args[1]?.hourCycle === "h23") {
-                h23Calls += 1;
-                if (h23Calls === 2) throw new RangeError("offset fail");
-            }
             const inst = new OrigDTF(...args);
+            if (args[1]?.hourCycle === "h23") {
+                const parts = inst.formatToParts.bind(inst);
+                inst.formatToParts = (date) => {
+                    if (++h23Calls === 2) throw new RangeError("offset fail");
+                    return parts(date);
+                };
+            }
             if (args[1]?.timeZoneName) {
                 inst.formatToParts = () => [];
             }

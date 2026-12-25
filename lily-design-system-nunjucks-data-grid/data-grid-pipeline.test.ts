@@ -28,6 +28,9 @@ describe("orderColumns", () => {
     test("an id that is not a column is ignored", () => {
         expect(orderColumns(cols, ["zz", "d"]).map((c) => c.id)).toEqual(["d", "a", "b", "c"]);
     });
+    test("a repeated id keeps its first rank and unlisted columns keep their order", () => {
+        expect(orderColumns(cols, ["c", "b", "c"]).map((c) => c.id)).toEqual(["c", "b", "a", "d"]);
+    });
 });
 
 describe("filterEntries", () => {

@@ -402,6 +402,21 @@ describe("virtualization, persistence, export, types", () => {
         expect(grid.querySelector(".data-grid-spacer")).toBeTruthy();
         expect(grid.querySelector("table")!.getAttribute("aria-rowcount")).toBe("201");
     });
+    test("§8.56 page keys reveal and focus rows outside the rendered window", () => {
+        const rows = Array.from({ length: 200 }, (_, i) => ({ name: `r${i}`, email: "" }));
+        mount({ rows, virtualize: { rowHeight: 20, height: 100, overscan: 0 } });
+        const scroll = () => grid.querySelector<HTMLElement>(".data-grid-scroll")!;
+        cell(0, 0).focus();
+        key(cell(0, 0), "PageDown");
+        expect(scroll().scrollTop).toBe(120);
+        expect(document.activeElement).toBe(cell(10, 0));
+        expect(cell(10, 0).tabIndex).toBe(0);
+
+        key(cell(10, 0), "PageUp");
+        expect(scroll().scrollTop).toBe(0);
+        expect(document.activeElement).toBe(cell(0, 0));
+        expect(cell(0, 0).tabIndex).toBe(0);
+    });
     test("storageKey persists sort and widths", () => {
         mount({}, { "storage-key": "k" });
         click(grid.querySelector(".data-grid-sort-button")!);

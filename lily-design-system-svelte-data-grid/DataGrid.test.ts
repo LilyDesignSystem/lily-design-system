@@ -1385,6 +1385,28 @@ describe("DataGrid — virtualize (§8.54–§8.56)", () => {
         expect(first.textContent).toContain("Row 50");
     });
 
+    test("§8.56 page keys reveal and focus rows outside the rendered window", async () => {
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: COLUMNS,
+                rows: BIG,
+                virtualize: { rowHeight: 20, height: 100, overscan: 0 },
+            },
+        });
+        const scroll = document.querySelector<HTMLElement>(".data-grid-scroll")!;
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "PageDown" });
+        expect(scroll.scrollTop).toBe(120);
+        expect(tabbableCells()[0].getAttribute("data-row")).toBe("10");
+        expect(document.activeElement).toBe(tabbableCells()[0]);
+
+        await fireEvent.keyDown(tabbableCells()[0], { key: "PageUp" });
+        expect(scroll.scrollTop).toBe(0);
+        expect(tabbableCells()[0].getAttribute("data-row")).toBe("0");
+        expect(document.activeElement).toBe(tabbableCells()[0]);
+    });
+
     test("§8.56 the roving tab stop's row stays rendered even outside the window", async () => {
         render(DataGrid, {
             props: {

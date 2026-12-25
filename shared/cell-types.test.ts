@@ -1,7 +1,7 @@
 // Unit tests for cell-types (tasks.md P38-T12). The data grid's tests reach this module only through the grid; these
 // pin each function and each column type's defaults directly, including the safety rules (links), the empty-value rules
 // (an empty value is never invalid, an empty aggregate is null) and the "a column's own props always win" rule.
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import {
     aggregateValues,
@@ -126,6 +126,33 @@ describe("time zones", () => {
         expect(zonedMinutes({ time: "09:30", timeZone: "Asia/Tokyo" })).toBe(570);
         expect(zonedMinutes({ time: "09:30:30", timeZone: "+01:00" })).toBe(570.5);
         expect(zonedMinutes("09:30")).toBeNull();
+    });
+
+    test("a zoned comparator reuses calculations until the time, zone or date changes", () => {
+        const column: TypedColumn = {
+            id: "at",
+            type: "time-zone",
+            referenceDate: "2026-01-15",
+        };
+        const { compare } = resolveColumn(column);
+        const a = { time: "08:00", timeZone: "Europe/London" };
+        const b = { time: "09:00", timeZone: "Europe/London" };
+        const parts = vi.spyOn(Intl.DateTimeFormat.prototype, "formatToParts");
+        try {
+            expect(compare!(a, b)).toBe(-60);
+            parts.mockClear();
+            expect(compare!(b, a)).toBe(60);
+            expect(parts).not.toHaveBeenCalled();
+            a.time = "09:00";
+            expect(compare!(a, b)).toBe(0);
+            a.timeZone = "-01:00";
+            expect(compare!(a, b)).toBe(60);
+            column.referenceDate = "2026-07-15";
+            expect(compare!(a, b)).toBe(120);
+            expect(compare!(null, undefined)).toBe(0);
+        } finally {
+            parts.mockRestore();
+        }
     });
 
     test("with a reference date, equal instants in different zones compare equal", () => {

@@ -124,6 +124,21 @@ describe("rowFilter and multi-column sort", () => {
         { id: "team", header: "Team", sortable: true },
         { id: "age", header: "Age", sortable: true, type: "number" },
     ];
+    test("changing sort, page and search field after mount updates the visible rows", () => {
+        mount({ columns: cols, rows: people, pageSize: 2 });
+        grid.sort = { columnId: "team", direction: "ascending" };
+        expect(firstCol()).toEqual(["Alice", "Cara"]);
+        grid.thenBy = [{ columnId: "age", direction: "ascending" }];
+        expect(firstCol()).toEqual(["Cara", "Alice"]);
+        grid.page = 2;
+        expect(firstCol()).toEqual(["Bob", "Dan"]);
+        grid.page = 1;
+        grid.filter = "b";
+        grid.filterField = "name";
+        expect(firstCol()).toEqual(["Bob"]);
+        grid.filterField = "team";
+        expect(firstCol()).toEqual(["Bob", "Dan"]);
+    });
     test("§8.95 rowFilter hides the rows it rejects, combining with the text filter", () => {
         mount({
             columns: cols,
@@ -176,6 +191,32 @@ describe("copy to clipboard", () => {
         { name: "Alice", team: "Red" },
     ];
     const flush = () => new Promise((r) => setTimeout(r, 0));
+    test("copy follows selection and scope changes across pages", () => {
+        const onCopy = vi.fn(() => false);
+        mount({ rows, labels: L, pageSize: 1, selectionMode: "multiple", onCopy });
+        const copy = () =>
+            grid.querySelector<HTMLButtonElement>('[data-grid-export-format="copy"]')!;
+        grid.exportScope = "selected";
+        expect(copy().disabled).toBe(true);
+        grid.selected = ["1"];
+        copy().click();
+        expect(onCopy).toHaveBeenLastCalledWith({
+            text: "Name\tTeam\r\nAlice\tRed\r\n",
+            rowCount: 1,
+        });
+        grid.selected = ["0"];
+        copy().click();
+        expect(onCopy).toHaveBeenLastCalledWith({
+            text: "Name\tTeam\r\nBob\tBlue\r\n",
+            rowCount: 1,
+        });
+        grid.exportScope = "view";
+        copy().click();
+        expect(onCopy).toHaveBeenLastCalledWith({
+            text: "Name\tTeam\r\nBob\tBlue\r\nAlice\tRed\r\n",
+            rowCount: 2,
+        });
+    });
     test("§8.103 the copy button renders only when labels.copy names it", () => {
         mount({ rows });
         expect(grid.querySelector('[data-grid-export-format="copy"]')).toBeNull();

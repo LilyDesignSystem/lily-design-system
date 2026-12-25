@@ -233,6 +233,10 @@ const isEmpty = (value: unknown) => value === null || value === undefined || val
 
 const OFFSET = /^([+-])(\d{2}):?(\d{2})$/;
 
+// Resolving one wall time reads the same zone several times. Retain only the
+// latest formatter, never the offset, which can change during the day.
+let lastZone: { id: string; formatter: Intl.DateTimeFormat } | undefined;
+
 /** The zone's offset from UTC, in minutes, at an instant. A bare offset (`+01:00`) is its own answer. Null when the zone is unknown. */
 function zoneOffsetMinutes(timeZone: string, instantMs: number): number | null {
     const bare = OFFSET.exec(timeZone);
@@ -243,17 +247,21 @@ function zoneOffsetMinutes(timeZone: string, instantMs: number): number | null {
         return (bare[1] === "-" ? -1 : 1) * (hours * 60 + minutes);
     }
     try {
-        const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone,
-            hourCycle: "h23",
-            era: "short",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-        }).formatToParts(new Date(instantMs));
+        if (lastZone?.id !== timeZone) {
+            const formatter = new Intl.DateTimeFormat("en-US", {
+                timeZone,
+                hourCycle: "h23",
+                era: "short",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+            });
+            lastZone = { id: timeZone, formatter };
+        }
+        const parts = lastZone.formatter.formatToParts(new Date(instantMs));
         const n = (type: string) => Number(parts.find((x) => x.type === type)?.value);
         // Read the zone's wall-clock fields as if they were UTC; the difference from the real instant is the offset.
         // `% 24`: some engines report midnight as hour 24 even with `hourCycle: "h23"`.
@@ -315,7 +323,9 @@ function wallOffsetMinutes(timeZone: string, wall: number): number | null {
     );
     if (near.includes(null)) return null;
     const offsets = near as number[];
-    const real = offsets.filter((o) => zoneOffsetMinutes(timeZone, wall - o * 60000) === o);
+    const real = [...new Set(offsets)].filter(
+        (o) => zoneOffsetMinutes(timeZone, wall - o * 60000) === o,
+    );
     // The larger offset is the earlier instant.
     return real.length ? Math.max(...real) : offsets[1];
 }
@@ -633,6 +643,28 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
             };
         }
         case "time-zone": {
+            // Sorting compares a cell many times. Keep only the latest key per live value
+            // and check the fields too, since a consumer can edit the object in place.
+            const keys = new WeakMap<
+                object,
+                DataGridZonedTime & { date?: string; minutes: number }
+            >();
+            const sortKey = (value: unknown) => {
+                if (value === null || typeof value !== "object") return 0;
+                const { time, timeZone } = value as DataGridZonedTime;
+                const date = column.referenceDate;
+                const cached = keys.get(value);
+                if (
+                    cached &&
+                    cached.time === time &&
+                    cached.timeZone === timeZone &&
+                    cached.date === date
+                )
+                    return cached.minutes;
+                const minutes = zonedMinutes(value, date) ?? 0;
+                keys.set(value, { time, timeZone, date, minutes });
+                return minutes;
+            };
             const formatter =
                 locale || column.timeFormat
                     ? new Intl.DateTimeFormat(locale, {
@@ -656,9 +688,7 @@ function typeDefaults(column: TypedColumn, gridLocale: string | undefined): Part
                 align: "start",
                 editor: "time-zone",
                 format: text,
-                compare: (a, b) =>
-                    (zonedMinutes(a, column.referenceDate) ?? 0) -
-                    (zonedMinutes(b, column.referenceDate) ?? 0),
+                compare: (a, b) => sortKey(a) - sortKey(b),
                 exportValue: (row) => {
                     const v = column.accessor ? column.accessor(row) : row[column.id];
                     return isZonedTime(v) ? `${v.time} ${v.timeZone}` : null;
