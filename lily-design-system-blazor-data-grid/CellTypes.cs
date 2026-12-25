@@ -22,7 +22,7 @@ public static class CellTypes
 {
     private static readonly Regex SafeScheme = new(@"^(https?:|mailto:|tel:)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex Relative = new(@"^(/(?!/)|\.\.?/|#|\?)", RegexOptions.Compiled);
-    private static readonly Regex Offset = new(@"^([+-])(\d{2}):?(\d{2})$", RegexOptions.Compiled);
+    private static readonly Regex Offset = new(@"^([+-])([0-9]{2}):?([0-9]{2})\z", RegexOptions.Compiled);
 
     /// <summary>An address safe to put in an <c>href</c>: http(s), mailto, tel, or a relative one. Anything else (<c>javascript:</c>, <c>data:</c>) is null.</summary>
     public static string? SafeHref(string? href)
@@ -84,7 +84,13 @@ public static class CellTypes
     private static double? ZoneOffsetMinutes(string timeZone, DateTime utcInstant)
     {
         var bare = Offset.Match(timeZone);
-        if (bare.Success) return (bare.Groups[1].Value == "-" ? -1 : 1) * (int.Parse(bare.Groups[2].Value) * 60 + int.Parse(bare.Groups[3].Value));
+        if (bare.Success)
+        {
+            var hours = int.Parse(bare.Groups[2].Value, CultureInfo.InvariantCulture);
+            var minutes = int.Parse(bare.Groups[3].Value, CultureInfo.InvariantCulture);
+            if (hours > 23 || minutes > 59) return null;
+            return (bare.Groups[1].Value == "-" ? -1 : 1) * (hours * 60 + minutes);
+        }
         try
         {
             return TimeZoneInfo.FindSystemTimeZoneById(timeZone).GetUtcOffset(DateTime.SpecifyKind(utcInstant, DateTimeKind.Utc)).TotalMinutes;
@@ -128,9 +134,18 @@ public static class CellTypes
     /// </summary>
     private static double? WallOffsetMinutes(string timeZone, DateTime wall)
     {
-        var near = new[] { -1, 0, 1 }.Select(days => ZoneOffsetMinutes(timeZone, wall.AddDays(days))).ToArray();
+        // At the limits of DateTime, probe only representable instants. A fixed offset
+        // can still map the local date to a UTC minute beyond the first or last day.
+        double? Probe(double minutes)
+        {
+            var ticks = wall.Ticks + (long)(minutes * TimeSpan.TicksPerMinute);
+            return ticks < 0 || ticks > DateTime.MaxValue.Ticks
+                ? null
+                : ZoneOffsetMinutes(timeZone, new DateTime(ticks, DateTimeKind.Utc));
+        }
+        var near = new[] { Probe(-1440), Probe(0), Probe(1440) };
         // The larger offset is the earlier instant.
-        return near.Where(o => o is not null && ZoneOffsetMinutes(timeZone, wall.AddMinutes(-o.Value)) == o).Max() ?? near[1];
+        return near.Where(o => o is not null && Probe(-o.Value) == o).Max() ?? near[1];
     }
 
     /// <summary>A zoned time as the UTC time of day (<c>HH:mm</c>) at a reference date. Null without a valid reference date or value.</summary>
@@ -138,7 +153,8 @@ public static class CellTypes
     {
         if (CivilDateOf(referenceDate) is null) return null;
         if (ZonedMinutes(value, referenceDate) is not { } minutes) return null;
-        var day = (((int)Math.Round(minutes) % 1440) + 1440) % 1440;
+        // Round half minutes forward as in the web grids, even before the epoch.
+        var day = (((long)Math.Floor(minutes + 0.5) % 1440) + 1440) % 1440;
         return $"{day / 60:D2}:{day % 60:D2}";
     }
 

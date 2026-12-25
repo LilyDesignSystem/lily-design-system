@@ -144,6 +144,27 @@ public class GridModulesTests
         Assert.False(CellTypes.IsInvalidForType(column, "2019"));
     }
 
+    [Theory]
+    [InlineData("+24:00")]
+    [InlineData("-00:60")]
+    [InlineData("+2399")]
+    public void Impossible_Offsets_Are_Not_Zones(string zone)
+    {
+        Assert.False(CellTypes.IsValidTimeZone(zone));
+        Assert.Null(CellTypes.ZonedMinutes(new DataGridZonedTime("12:30", zone), "2026-06-15"));
+    }
+
+    [Theory]
+    [InlineData("0001-01-01", "00:00", "+03:00", "21:00")]
+    [InlineData("9999-12-31", "23:59", "-03:00", "02:59")]
+    [InlineData("0001-01-01", "10:15", "UTC", "10:15")]
+    [InlineData("9999-12-31", "14:15", "UTC", "14:15")]
+    [InlineData("0099-12-31", "23:59", "+0000", "23:59")]
+    [InlineData("7000-01-01", "01:30", "UTC", "01:30")]
+    [InlineData("1969-12-31", "23:58:30", "UTC", "23:59")]
+    public void Zoned_Time_Wraps_At_Date_Limits_And_Rounds_Ties_Forward(string date, string time, string zone, string utc)
+        => Assert.Equal(utc, CellTypes.ZonedUtcTime(new DataGridZonedTime(time, zone), date));
+
     // P65-T14: each side of a clock change takes the offset in force at that instant, and a repeated time is the first of the two.
     [Theory]
     [InlineData("America/New_York", "2026-03-08", "01:30", "06:30")]

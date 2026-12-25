@@ -105,6 +105,7 @@ export function offsetMinutes(zone: string, date: Date): number | undefined {
             f = new Intl.DateTimeFormat("en-US", {
                 timeZone: zone,
                 hourCycle: "h23",
+                era: "short",
                 year: "numeric",
                 month: "numeric",
                 day: "numeric",
@@ -120,8 +121,14 @@ export function offsetMinutes(zone: string, date: Date): number | undefined {
         // the real instant is the offset, with daylight saving already in it.
         // `setUTCFullYear` and `setUTCHours`, not `Date.UTC`, which reads the years 0 to 99 as 1900 to 1999 (tasks.md P72-T9).
         const at = new Date(0);
-        at.setUTCFullYear(Number(p["year"]), Number(p["month"]) - 1, Number(p["day"]));
-        at.setUTCHours(Number(p["hour"]), Number(p["minute"]), Number(p["second"]));
+        // Intl numbers years within the era. ISO year zero is 1 BC.
+        const year = Number(p["year"]);
+        at.setUTCFullYear(
+            p["era"] === "BC" ? 1 - year : year,
+            Number(p["month"]) - 1,
+            Number(p["day"]),
+        );
+        at.setUTCHours(Number(p["hour"]) % 24, Number(p["minute"]), Number(p["second"]));
         const wall = at.getTime();
         // The fields have whole-second resolution, so drop the instant's milliseconds before subtracting.
         const instant = Math.floor(date.getTime() / 1000) * 1000;

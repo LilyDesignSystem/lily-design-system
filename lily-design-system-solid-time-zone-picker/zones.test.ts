@@ -16,6 +16,12 @@ const WINTER = new Date(Date.UTC(2026, 0, 15, 12, 0, 0));
 const SUMMER = new Date(Date.UTC(2026, 6, 15, 12, 0, 0));
 
 describe("offsetMinutes", () => {
+    it("keeps UTC offsets through year zero, including a local date in the previous era", () => {
+        const first = new Date("0000-01-01T00:00:00Z");
+        expect(offsetMinutes("UTC", first)).toBe(0);
+        expect(offsetMinutes("Etc/GMT+5", first)).toBe(-300);
+        expect(offsetMinutes("Etc/GMT-3", new Date("0000-12-31T22:00:00Z"))).toBe(180);
+    });
     it("is minutes east of UTC", () => {
         expect(offsetMinutes("UTC", WINTER)).toBe(0);
         expect(offsetMinutes("Europe/Paris", WINTER)).toBe(60);

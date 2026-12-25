@@ -246,6 +246,7 @@ function zoneOffsetMinutes(timeZone: string, instantMs: number): number | null {
         const parts = new Intl.DateTimeFormat("en-US", {
             timeZone,
             hourCycle: "h23",
+            era: "short",
             year: "numeric",
             month: "2-digit",
             day: "2-digit",
@@ -256,14 +257,12 @@ function zoneOffsetMinutes(timeZone: string, instantMs: number): number | null {
         const n = (type: string) => Number(parts.find((x) => x.type === type)?.value);
         // Read the zone's wall-clock fields as if they were UTC; the difference from the real instant is the offset.
         // `% 24`: some engines report midnight as hour 24 even with `hourCycle: "h23"`.
-        const local = Date.UTC(
-            n("year"),
-            n("month") - 1,
-            n("day"),
-            n("hour") % 24,
-            n("minute"),
-            n("second"),
-        );
+        // Date.UTC maps years 0..99 into the 1900s. Intl reports ISO year zero as 1 BC.
+        const year = n("year");
+        const bc = parts.some((part) => part.type === "era" && part.value === "BC");
+        const at = new Date(0);
+        at.setUTCFullYear(bc ? 1 - year : year, n("month") - 1, n("day"));
+        const local = at.setUTCHours(n("hour") % 24, n("minute"), n("second"));
         // The formatted fields have whole-second resolution, so drop the instant's milliseconds before subtracting.
         return (local - Math.floor(instantMs / 1000) * 1000) / 60000;
     } catch {
@@ -298,9 +297,8 @@ export function zonedMinutes(value: unknown, referenceDate?: string): number | n
     const [h, m, sec] = value.time.split(":").map(Number);
     const local = h * 60 + m + (sec || 0) / 60;
     if (!referenceDate || !isCivilDate(referenceDate)) return local;
-    const [y, mo, d] = referenceDate.split("-").map(Number);
-    // The stated local time read as UTC, then moved by the zone's offset at the true instant.
-    const wall = Date.UTC(y, mo - 1, d, h, m, sec || 0);
+    // Parse the validated ISO fields as UTC to keep the exact four-digit year.
+    const wall = Date.parse(referenceDate + "T" + value.time + "Z");
     const offset = wallOffsetMinutes(value.timeZone, wall);
     if (offset === null) return local;
     return wall / 60000 - offset;

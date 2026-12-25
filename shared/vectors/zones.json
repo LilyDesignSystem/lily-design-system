@@ -216,6 +216,46 @@
       "fn": "isDaylightTime",
       "args": ["America/New_York", "2026-12-31T23:30:00Z"],
       "expected": false
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["UTC", "0099-12-31T23:59:00Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["UTC", "0100-01-01T00:00:00Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/New_York", "2026-03-08T06:59:59Z"],
+      "expected": -300
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/New_York", "2026-03-08T07:00:00Z"],
+      "expected": -240
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/New_York", "2026-11-01T05:59:59Z"],
+      "expected": -240
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/New_York", "2026-11-01T06:00:00Z"],
+      "expected": -300
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Lord_Howe", "2026-04-04T14:59:59Z"],
+      "expected": 660
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Lord_Howe", "2026-04-04T15:00:00Z"],
+      "expected": 630
     }
   ]
 }
