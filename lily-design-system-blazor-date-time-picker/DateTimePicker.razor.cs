@@ -744,6 +744,16 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // Keep a single result for both hidden controls and native validation.
     protected override void OnParametersSet()
     {
+        if (Disabled || ReadOnly)
+        {
+            _typed = null;
+            _invalid = false;
+            _focusCursorAfterRender = _focusFirstControlAfterRender = false;
+            _focusOpenerAfterRender = _open && !Disabled;
+            _openerIsField = true;
+            CloseDialog(refocus: false);
+            return;
+        }
         if (_typed is null) return;
         _draft = ReadTyped(_typed);
         if (_draft is not null) _invalid = false;
@@ -977,6 +987,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// <summary>Commit the pending selection to <see cref="Value"/> and notify.</summary>
     private async Task CommitAsync()
     {
+        if (Disabled || ReadOnly) return;
         var next = Confirmable();
         if (next == "") return;
         _typed = null;
@@ -992,6 +1003,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private async Task ClearAsync()
     {
+        if (Disabled || ReadOnly) return;
         _typed = null;
         _invalid = false;
         if (SafeValue != "")
@@ -1071,6 +1083,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private async Task SelectDayAsync(string isoDate)
     {
+        if (Disabled || ReadOnly) return;
         if (DayDisabled(isoDate)) return;
         _pendingDate = isoDate;
         _cursor = isoDate;
@@ -1150,6 +1163,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private async Task OnTimeZoneChangeAsync(ChangeEventArgs args)
     {
+        if (Disabled || ReadOnly) return;
         var next = args.Value?.ToString() ?? "";
         if (next == SafeTimeZone) return;
         TimeZone = next;
@@ -1278,6 +1292,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private void OnFieldInput(ChangeEventArgs args)
     {
+        if (Disabled || ReadOnly) return;
         _typed = args.Value?.ToString() ?? "";
         _draft = ReadTyped(_typed);
         _invalid = false;
@@ -1327,6 +1342,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private async Task ResolveTypedAsync()
     {
+        if (Disabled || ReadOnly) return;
         if (_typed is null) return;
         var next = ReadTyped(_typed);
         _draft = next;
@@ -1557,6 +1573,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private async Task ApplyShortcutAsync(DateTimeShortcut shortcut)
     {
+        if (Disabled || ReadOnly) return;
         var baseDate = TodayIso();
         var target = shortcut.Date ?? baseDate;
         if (shortcut.Days is { } days) target = AddDays(baseDate, days);

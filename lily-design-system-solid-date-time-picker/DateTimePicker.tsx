@@ -23,6 +23,7 @@ import {
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
+import { afterFormReset } from "./after-form-reset";
 // Only the trigger button composes a headless primitive here. headless
 // `Dialog` renders `{open && <dialog ...>}` — the element is unmounted
 // on close, which would invalidate `dialogRef` and every ref this
@@ -1432,6 +1433,21 @@ export function DateTimePicker(props: Props): JSX.Element {
         });
     }
 
+    createEffect(
+        () => p.disabled || p.readonly,
+        (locked) => {
+            if (!locked) return;
+            setEdit(null);
+            if (!open()) return;
+            focusRequestRef.current = null;
+            setOpen(false);
+            if (!p.disabled && dialogRef.current?.contains(document.activeElement))
+                rootRef.current
+                    ?.querySelector<HTMLInputElement>(".date-time-picker-input")
+                    ?.focus();
+        },
+    );
+
     function openDialog(): void {
         if (p.disabled || p.readonly) return;
         const active = document.activeElement;
@@ -1483,18 +1499,8 @@ export function DateTimePicker(props: Props): JSX.Element {
         untrack(() => {
             const form = rootRef.current?.closest("form");
             if (!form) return;
-            let timer: ReturnType<typeof setTimeout> | undefined;
-            const onReset = (event: Event) => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    if (!event.defaultPrevented) resetRef.current();
-                }, 0);
-            };
-            form.addEventListener("reset", onReset);
-            return () => {
-                clearTimeout(timer);
-                form.removeEventListener("reset", onReset);
-            };
+            const field = rootRef.current?.querySelector(".date-time-picker-input");
+            return afterFormReset(form, () => resetRef.current(), field ?? undefined);
         }),
     );
 
@@ -1520,6 +1526,7 @@ export function DateTimePicker(props: Props): JSX.Element {
      * render's state at the point this function runs.
      */
     function commit(dateOverride?: string, timeOverride?: string): void {
+        if (p.disabled || p.readonly) return;
         const next = confirmable(dateOverride ?? pendingDate(), timeOverride ?? pendingTime());
         if (!next) return;
         setEdit(null);
@@ -1528,6 +1535,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function clear(): void {
+        if (p.disabled || p.readonly) return;
         setEdit(null);
         commitValue("");
         closeDialog();
@@ -1599,6 +1607,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function selectDay(isoDate: string): void {
+        if (p.disabled || p.readonly) return;
         if (dayDisabled(isoDate)) return;
         setPendingDate(isoDate);
         setCursor(isoDate);
@@ -1721,6 +1730,10 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function onTimeZoneSelect(event: Event & { currentTarget: HTMLSelectElement }): void {
+        if (p.disabled || p.readonly) {
+            event.currentTarget.value = currentZone();
+            return;
+        }
         const next = event.currentTarget.value;
         if (next === currentZone()) return;
         if (!zoneControlled()) setInternalZone(next);
@@ -1832,6 +1845,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     // -------------------------------------------------------------
 
     function onFieldChange(event: Event & { currentTarget: HTMLInputElement }): void {
+        if (p.disabled || p.readonly) return;
         const text = event.currentTarget.value;
         setEdit({ text, checked: false });
     }
@@ -1857,6 +1871,7 @@ export function DateTimePicker(props: Props): JSX.Element {
 
     /** Resolve typed text on blur or Enter. */
     function resolveTyped(): void {
+        if (p.disabled || p.readonly) return;
         const text = typed();
         if (text === null) return;
         const next = readTyped(text);
@@ -1942,6 +1957,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     // -------------------------------------------------------------
 
     function applyShortcut(shortcut: DateTimeShortcut): void {
+        if (p.disabled || p.readonly) return;
         const base = p.today ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);

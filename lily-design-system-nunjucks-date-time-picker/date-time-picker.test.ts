@@ -1507,6 +1507,25 @@ describe("DateTimePicker — form reset", () => {
         api.destroy();
     });
 
+    test.each([1, 2])(
+        "paired resets restore the original date when reset %i is cancelled",
+        async (cancelled) => {
+            const { form, field, api } = inForm();
+            expect(new window.FormData(form).get("when")).toBe("2026-10-09");
+            let attempt = 0;
+            form.addEventListener("reset", (event) => {
+                if (++attempt === cancelled) event.preventDefault();
+            });
+            form.reset();
+            form.reset();
+            await afterReset();
+            expect(api.getValue()).toBe("2026-10-01");
+            expect(new window.FormData(form).get("when")).toBe("2026-10-01");
+            expect(field.value).toBe("01 Oct 2026");
+            api.destroy();
+        },
+    );
+
     test("a cancelled reset changes nothing", async () => {
         const { form, api } = inForm();
         form.addEventListener("reset", (event) => event.preventDefault());
@@ -1532,6 +1551,62 @@ describe("P72-T3", () => {
             .filter((input) => !input.disabled)
             .map((input) => `${input.name}=${input.value}`);
     const both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
+
+    test("the controller refuses edits even before the lock observer has run", async () => {
+        const onChange = vi.fn();
+        const { api, input } = setup({ value: "2026-12-07" }, { onChange });
+        api.open();
+        input.readOnly = true;
+        click(document.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')!);
+        api.clear();
+        expect(api.getValue()).toBe("2026-12-07");
+        expect(onChange).not.toHaveBeenCalled();
+        await Promise.resolve();
+        api.destroy();
+        input.readOnly = false;
+        await Promise.resolve();
+        expect(
+            document.querySelector<HTMLButtonElement>(".date-time-picker-button")!.disabled,
+        ).toBe(true);
+    });
+
+    test.each(["readonly", "disabled"] as const)(
+        "locks an open dialog when %s changes and rejects late actions",
+        async (lock) => {
+            const onChange = vi.fn();
+            const labels = { ...LABELS, timeZone: "Zone", clear: "Clear" };
+            const options = {
+                value: "2026-12-07",
+                timeZone: "Europe/London",
+                labels,
+                confirmOnSelect: false,
+            };
+            const { api, input } = setup(options, { onChange });
+            api.open();
+            const panel = document.querySelector<HTMLElement>(".date-time-picker-dialog")!;
+            const clickDate = panel.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')!;
+            const confirm = panel.querySelector<HTMLButtonElement>(".date-time-picker-confirm")!;
+            const clear = panel.querySelector<HTMLButtonElement>(".date-time-picker-clear")!;
+            click(clickDate);
+            expect(panel.hidden).toBe(false);
+            expect(submitted()).toEqual(both);
+            input[lock === "readonly" ? "readOnly" : "disabled"] = true;
+            await Promise.resolve();
+            expect(panel.hidden).toBe(true);
+            click(confirm);
+            click(clear);
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(lock === "disabled" ? [] : both);
+            input[lock === "readonly" ? "readOnly" : "disabled"] = false;
+            await Promise.resolve();
+            expect(submitted()).toEqual(both);
+            api.open();
+            click(confirm);
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(both);
+            api.destroy();
+        },
+    );
 
     test("§7.94 a disabled picker submits nothing, neither its date nor its time zone; read-only still submits", () => {
         const opts = {

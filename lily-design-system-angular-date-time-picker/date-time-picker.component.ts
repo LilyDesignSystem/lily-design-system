@@ -46,6 +46,7 @@ import {
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
+import { afterFormReset } from "./after-form-reset";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -1825,11 +1826,9 @@ export class DateTimePicker {
             if (!form) return;
             const initialValue = this.value();
             const initialZone = this.timeZone();
-            let timer: ReturnType<typeof setTimeout> | undefined;
-            const onReset = (event: Event) => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    if (event.defaultPrevented) return;
+            const detach = afterFormReset(
+                form,
+                () => {
                     this.closeDialog(false);
                     this.edit.set(null);
                     this.value.set(initialValue);
@@ -1838,13 +1837,10 @@ export class DateTimePicker {
                     const formatter = this.formatValue() ?? ((v: string) => this.defaultFormat(v));
                     if (field) field.value = formatter(initialValue ?? "");
                     this.cdr.markForCheck();
-                }, 0);
-            };
-            form.addEventListener("reset", onReset);
-            destroyRef.onDestroy(() => {
-                clearTimeout(timer);
-                form.removeEventListener("reset", onReset);
-            });
+                },
+                root.querySelector(".date-time-picker-input") ?? undefined,
+            );
+            destroyRef.onDestroy(detach);
         });
     }
 
@@ -1992,6 +1988,18 @@ export class DateTimePicker {
     // Open / close / commit
     // ---------------------------------------------------------------
 
+    private readonly lockDialog = effect(() => {
+        if (!this.disabled() && !this.readOnly()) return;
+        this.edit.set(null);
+        if (!this.open()) return;
+        const inside = this.dialogRef().nativeElement.contains(document.activeElement);
+        this.closeDialog(false);
+        if (inside && !this.disabled())
+            this.rootRef()
+                .nativeElement.querySelector<HTMLInputElement>(".date-time-picker-input")
+                ?.focus();
+    });
+
     protected openDialog(): void {
         if (this.disabled() || this.readOnly()) return;
         // Remember what opened the dialog — the field on Alt+ArrowDown, the
@@ -2035,6 +2043,7 @@ export class DateTimePicker {
 
     /** Focus the grid cursor, or the first control when there is no grid. */
     private focusInitial(): void {
+        if (!this.open()) return;
         if (this.usesDate()) {
             this.focusCursor();
             return;
@@ -2064,6 +2073,7 @@ export class DateTimePicker {
 
     /** Commit the pending selection to `value` and notify. */
     protected commit(): void {
+        if (this.disabled() || this.readOnly()) return;
         const next = this.confirmable(this.pendingDate(), this.pendingTime());
         if (!next) return;
         this.edit.set(null);
@@ -2075,6 +2085,7 @@ export class DateTimePicker {
     }
 
     protected clear(): void {
+        if (this.disabled() || this.readOnly()) return;
         this.edit.set(null);
         if (this.value() !== "") {
             this.value.set("");
@@ -2149,6 +2160,7 @@ export class DateTimePicker {
     );
 
     private focusCursor(): void {
+        if (!this.open()) return;
         const dialogEl = this.dialogRef()?.nativeElement;
         const cursor = this.cursor();
         if (!dialogEl || !cursor) return;
@@ -2163,6 +2175,7 @@ export class DateTimePicker {
     }
 
     protected selectDay(isoDate: string): void {
+        if (this.disabled() || this.readOnly()) return;
         if (this.dayDisabled(isoDate)) return;
         this.pendingDate.set(isoDate);
         this.cursor.set(isoDate);
@@ -2298,6 +2311,10 @@ export class DateTimePicker {
     }
 
     protected onTimeZoneSelect(event: Event): void {
+        if (this.disabled() || this.readOnly()) {
+            (event.target as HTMLSelectElement).value = this.timeZone();
+            return;
+        }
         this.timeZone.set((event.target as HTMLSelectElement).value);
     }
 
@@ -2424,6 +2441,7 @@ export class DateTimePicker {
     }
 
     protected onInput(event: Event): void {
+        if (this.disabled() || this.readOnly()) return;
         const text = (event.target as HTMLInputElement).value;
         this.edit.set({ text, checked: false });
     }
@@ -2442,6 +2460,7 @@ export class DateTimePicker {
 
     /** Resolve typed text on blur or Enter. */
     protected resolveTyped(): void {
+        if (this.disabled() || this.readOnly()) return;
         const text = this.typed();
         if (text === null) return;
         const next = this.readTyped(text);
@@ -2502,6 +2521,7 @@ export class DateTimePicker {
     // ---------------------------------------------------------------
 
     protected applyShortcut(shortcut: DateTimeShortcut): void {
+        if (this.disabled() || this.readOnly()) return;
         const base = this.today() || todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);

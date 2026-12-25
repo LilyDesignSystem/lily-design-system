@@ -29,9 +29,10 @@
  import {
      calendarAddMonths,
      calendarAddYears,
-@@ -35,6 +45,11 @@
+@@ -35,7 +45,12 @@
  } from "./calendar-system.js";
  import { isRtl, logicalKey } from "./direction.js";
+ import { afterFormReset } from "./after-form-reset.js";
 
 +// -----------------------------------------------------------------------
 +// Types
@@ -116,16 +117,16 @@
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
      #confirmEl: HTMLButtonElement | null = null;
-@@ -1488,7 +1565,7 @@
-         clearTimeout(this.#resetTimer);
-         this.#resetForm?.removeEventListener("reset", this.#onFormReset);
-         this.#resetForm = null;
+@@ -1494,7 +1571,7 @@
+     disconnectedCallback(): void {
+         this.#detachReset?.();
+         this.#detachReset = undefined;
 -        this.#tooltip?.destroy();
 +        this.#resetTooltip();
          document.removeEventListener("click", this.#onDocumentClick);
      }
 
-@@ -2272,7 +2349,7 @@
+@@ -2292,7 +2369,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -134,7 +135,7 @@
 
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -2528,29 +2605,83 @@
+@@ -2548,29 +2625,83 @@
          fieldEl.addEventListener("keydown", this.#onFieldKeydown);
          fieldWrap.appendChild(fieldEl);
 
@@ -239,7 +240,7 @@
 
          root.appendChild(fieldWrap);
 
-@@ -2913,7 +3044,6 @@
+@@ -2933,7 +3064,6 @@
 
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -247,7 +248,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2935,109 +3065,11 @@
+@@ -2955,109 +3085,11 @@
          this.#yearOptionsKey = "";
 
          this.replaceChildren(root);

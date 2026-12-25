@@ -1286,6 +1286,38 @@ describe("DateTimePicker — form reset", () => {
         expect(field.value).toBe("01 Oct 2026");
     });
 
+    test("a newer edit survives the pending reset tick", async () => {
+        const form = inForm({ name: "when", value: "2026-10-01" });
+        form.reset();
+        field().value = "12/10/2026";
+        await fireEvent.input(field());
+        await afterReset();
+        expect(field().value).toBe("12/10/2026");
+        expect(new FormData(form).get("when")).toBe("2026-10-12");
+    });
+
+    test.each([1, 2])(
+        "paired resets restore the original date when reset %i is cancelled",
+        async (cancelled) => {
+            const form = inForm({ name: "when", value: "2026-10-01" });
+            const field = form.querySelector<HTMLInputElement>(".date-time-picker-input")!;
+            field.value = "09/10/2026";
+            await fireEvent.input(field);
+            await fireEvent.blur(field);
+            expect(new FormData(form).get("when")).toBe("2026-10-09");
+
+            let attempt = 0;
+            form.addEventListener("reset", (event) => {
+                if (++attempt === cancelled) event.preventDefault();
+            });
+            form.reset();
+            form.reset();
+            await afterReset();
+            expect(new FormData(form).get("when")).toBe("2026-10-01");
+            expect(field.value).toBe("01 Oct 2026");
+        },
+    );
+
     test("a cancelled reset changes nothing", async () => {
         const form = inForm({ name: "when", value: "2026-10-01" });
         const field = form.querySelector<HTMLInputElement>(".date-time-picker-input")!;
@@ -1364,6 +1396,87 @@ describe("P72-T3", () => {
             .filter((input) => !input.disabled)
             .map((input) => `${input.name}=${input.value}`);
     const both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
+
+    test("a delayed shortcut cannot notify after the picker is disabled", async () => {
+        const onShortcut = vi.fn();
+        const props = base({
+            value: "2026-03-15",
+            shortcuts: [{ id: "tomorrow", label: "Tomorrow", days: 1 }],
+            onShortcut,
+        });
+        const { rerender } = render(DateTimePicker, { props });
+        await open();
+        const shortcut = screen.getByText("Tomorrow");
+        await rerender({ ...props, disabled: true });
+        await fireEvent.click(shortcut);
+        expect(onShortcut).not.toHaveBeenCalled();
+        expect(hidden().value).toBe("2026-03-15");
+    });
+
+    test("a read-only picker returns focus to the field and refuses a late day and zone", async () => {
+        const onChange = vi.fn();
+        const onTimeZoneChange = vi.fn();
+        const props = base({
+            value: "2026-12-07",
+            timeZone: "Europe/London",
+            timeZones: ["Europe/London", "Asia/Tokyo"],
+            messages: { ...LABELS, timeZone: "Zone" },
+            onChange,
+            onTimeZoneChange,
+        });
+        const { rerender } = render(DateTimePicker, { props });
+        await open();
+        const choice = day("2026-12-15");
+        choice.focus();
+        const zone = dialog().querySelector<HTMLSelectElement>(
+            ".date-time-picker-time-zone-select",
+        )!;
+        await rerender({ ...props, readonly: true });
+        expect(document.activeElement).toBe(field());
+        await fireEvent.click(choice);
+        await fireEvent.change(zone, { target: { value: "Asia/Tokyo" } });
+        expect(onTimeZoneChange).not.toHaveBeenCalled();
+        expect(onChange).not.toHaveBeenCalled();
+        expect(submitted()).toEqual(both);
+        await rerender({ ...props, readonly: false });
+        await open();
+        expect(zone.value).toBe("Europe/London");
+    });
+
+    test.each(["readonly", "disabled"] as const)(
+        "locks an open dialog when %s changes and rejects late actions",
+        async (lock) => {
+            const onChange = vi.fn();
+            const labels = { ...LABELS, timeZone: "Zone", clear: "Clear" };
+            const options = {
+                value: "2026-12-07",
+                timeZone: "Europe/London",
+                confirmOnSelect: false,
+            };
+            const props = base({ ...options, messages: labels, onChange });
+            const { rerender } = render(DateTimePicker, { props });
+            await open();
+            const panel = document.querySelector<HTMLElement>(".date-time-picker-dialog")!;
+            const clickDate = panel.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')!;
+            const confirm = panel.querySelector<HTMLButtonElement>(".date-time-picker-confirm")!;
+            const clear = panel.querySelector<HTMLButtonElement>(".date-time-picker-clear")!;
+            await fireEvent.click(clickDate);
+            expect(panel.hidden).toBe(false);
+            expect(submitted()).toEqual(both);
+            await rerender({ ...props, [lock]: true });
+            expect(panel.hidden).toBe(true);
+            await fireEvent.click(confirm);
+            await fireEvent.click(clear);
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(lock === "disabled" ? [] : both);
+            await rerender({ ...props, [lock]: false });
+            expect(submitted()).toEqual(both);
+            await open();
+            await fireEvent.click(confirm);
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(both);
+        },
+    );
 
     test("§7.94 a disabled picker submits nothing, neither its date nor its time zone; read-only still submits", async () => {
         const props = base({

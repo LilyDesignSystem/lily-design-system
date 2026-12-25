@@ -50,6 +50,7 @@ import {
 /** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
 const YEARS_EACH_WAY = 100;
 import { isRtl, logicalKey } from "./direction";
+import { afterFormReset } from "./after-form-reset";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -1503,6 +1504,7 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function focusCursor() {
+        if (!state.open) return;
         if (!dialog || !state.cursor) return;
         const el = dialog.querySelector(`[data-date="${state.cursor}"]`);
         // Guard the methods, not only the element: jsdom implements no
@@ -1528,6 +1530,7 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function selectDay(isoDate) {
+        if (input.disabled || input.readOnly) return;
         if (dayDisabled(isoDate)) return;
         state.pendingDate = isoDate;
         state.cursor = isoDate;
@@ -1591,6 +1594,10 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function onZoneChange(next) {
+        if (input.disabled || input.readOnly) {
+            if (zoneSelect) zoneSelect.value = state.timeZone;
+            return;
+        }
         if (next === state.timeZone) return;
         state.timeZone = next;
         if (hiddenZoneInput) hiddenZoneInput.value = next;
@@ -1716,8 +1723,22 @@ export function initDateTimePicker(root, opts = {}) {
      */
     let openerEl = null;
 
+    // The native field carries live lock changes after the macro has rendered.
+    const locks = new input.ownerDocument.defaultView.MutationObserver(() => {
+        button.disabled = input.disabled || input.readOnly;
+        if (button.disabled) {
+            const inside = dialog.contains(input.ownerDocument.activeElement);
+            closeDialog(false);
+            state.typed = null;
+            state.invalid = false;
+            if (inside && !input.disabled) input.focus();
+        }
+        refreshField();
+    });
+    locks.observe(input, { attributes: true, attributeFilter: ["readonly", "disabled"] });
+
     function openDialog() {
-        if (button.disabled) return;
+        if (button.disabled || input.disabled || input.readOnly) return;
         const active = document.activeElement;
         openerEl = active && root.contains(active) ? active : button;
         state.today = todayIso();
@@ -1769,6 +1790,7 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function commit() {
+        if (input.disabled || input.readOnly) return;
         const next = confirmable(state.pendingDate, state.pendingTime);
         if (!next) return;
         state.typed = null;
@@ -1783,6 +1805,7 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function clearValue() {
+        if (input.disabled || input.readOnly) return;
         state.typed = null;
         state.invalid = false;
         if (state.value !== "") {
@@ -1897,6 +1920,7 @@ export function initDateTimePicker(root, opts = {}) {
     // -------------------------------------------------------------
 
     function onInput(event) {
+        if (input.disabled || input.readOnly) return;
         state.typed = event.currentTarget.value;
         if (state.invalid) {
             state.invalid = false;
@@ -1925,6 +1949,7 @@ export function initDateTimePicker(root, opts = {}) {
 
     /** Resolve typed text on blur or Enter. */
     function resolveTyped() {
+        if (input.disabled || input.readOnly) return;
         if (state.typed === null) return;
         const text = state.typed;
         const next = readTyped(text);
@@ -1981,6 +2006,7 @@ export function initDateTimePicker(root, opts = {}) {
     // -------------------------------------------------------------
 
     function applyShortcut(shortcutId, days, months, date) {
+        if (input.disabled || input.readOnly) return;
         const base = todayIso();
         let target = date || base;
         if (days !== undefined && days !== null && days !== "")
@@ -2130,24 +2156,24 @@ export function initDateTimePicker(root, opts = {}) {
     const initialValue = state.value;
     const initialZone = state.timeZone;
     const resetForm = root.closest("form");
-    let resetTimer;
-    function onFormReset(event) {
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-            if (event.defaultPrevented) return;
-            closeDialog(false);
-            state.typed = null;
-            state.invalid = false;
-            state.value = initialValue;
-            state.timeZone = initialZone;
-            if (hiddenZoneInput) hiddenZoneInput.value = initialZone;
-            if (zoneSelect) zoneSelect.value = initialZone;
-            if (initialZone) root.setAttribute("data-time-zone", initialZone);
-            else root.removeAttribute("data-time-zone");
-            refreshField();
-        }, 0);
-    }
-    if (resetForm) resetForm.addEventListener("reset", onFormReset);
+    const detachReset = resetForm
+        ? afterFormReset(
+              resetForm,
+              () => {
+                  closeDialog(false);
+                  state.typed = null;
+                  state.invalid = false;
+                  state.value = initialValue;
+                  state.timeZone = initialZone;
+                  if (hiddenZoneInput) hiddenZoneInput.value = initialZone;
+                  if (zoneSelect) zoneSelect.value = initialZone;
+                  if (initialZone) root.setAttribute("data-time-zone", initialZone);
+                  else root.removeAttribute("data-time-zone");
+                  refreshField();
+              },
+              input,
+          )
+        : undefined;
 
     return {
         open: openDialog,
@@ -2156,8 +2182,8 @@ export function initDateTimePicker(root, opts = {}) {
         clear: clearValue,
         getValue: () => state.value,
         destroy: () => {
-            clearTimeout(resetTimer);
-            if (resetForm) resetForm.removeEventListener("reset", onFormReset);
+            locks.disconnect();
+            detachReset?.();
             tooltipDestroy();
             if (calendarTable) calendarTable.removeEventListener("keydown", onGridKeydown);
             dialog.removeEventListener("keydown", onDialogKeydown);

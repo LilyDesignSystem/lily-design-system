@@ -1424,6 +1424,54 @@ public class DateTimePickerTests : TestContext, IDisposable
     }
 
     [Fact]
+    public async Task ReadOnly_Discards_The_Rejected_Draft_And_Blocks_Late_Day_And_Zone_Changes()
+    {
+        var changed = 0;
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-01")
+            .Add(x => x.TimeZone, "Europe/London").Add(x => x.OnChange, _ => changed++)
+            .Add(x => x.TimeZoneChanged, _ => changed++), labels: Labels with { TimeZone = "Zone" });
+        Field(cut).Input("31/02/2026");
+        Field(cut).Blur();
+        Assert.Equal((null, null), Sent(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        Assert.Equal("", cut.Instance.ValidityMessage);
+        Assert.False(Field(cut).HasAttribute("aria-invalid"));
+        Assert.Equal(("2026-03-01", "Europe/London"), Sent(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, false));
+        await OpenAsync(cut);
+        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        await Day(cut, "2026-03-15").ClickAsync(new MouseEventArgs());
+        cut.Find(".date-time-picker-time-zone-select").Change("Asia/Tokyo");
+        Assert.Equal(("2026-03-01", "Europe/London"), Sent(cut));
+        Assert.Equal(0, changed);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_Lock_Closes_The_Open_Dialog_And_Rejects_Late_Actions(bool disabled)
+    {
+        string? changed = null;
+        var cut = Render(p => p.Add(x => x.Value, "2026-03-01")
+            .Add(x => x.ConfirmOnSelect, false)
+            .Add(x => x.OnChange, value => changed = value), labels: Labels with { Clear = "Clear" });
+        await OpenAsync(cut);
+        await Day(cut, "2026-03-15").ClickAsync(new MouseEventArgs());
+        Assert.False(Dialog(cut).HasAttribute("hidden"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, disabled).Add(x => x.ReadOnly, !disabled));
+        Assert.True(Dialog(cut).HasAttribute("hidden"));
+        await cut.Find(".date-time-picker-confirm").ClickAsync(new MouseEventArgs());
+        await cut.Find(".date-time-picker-clear").ClickAsync(new MouseEventArgs());
+        Assert.Null(changed);
+        Assert.Equal(disabled, Hidden(cut).HasAttribute("disabled"));
+        Assert.Equal("2026-03-01", Hidden(cut).GetAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false).Add(x => x.ReadOnly, false));
+        await OpenAsync(cut);
+        await cut.Find(".date-time-picker-confirm").ClickAsync(new MouseEventArgs());
+        Assert.Null(changed);
+    }
+
+    [Fact]
     public void Section_7_94_A_Disabled_Picker_Submits_Nothing_Neither_Its_Date_Nor_Its_TimeZone_ReadOnly_Still_Submits()
     {
         // tasks.md P72-T3: the hidden inputs carry the disabled state, so the form leaves them out.

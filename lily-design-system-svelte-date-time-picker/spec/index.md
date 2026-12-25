@@ -680,6 +680,16 @@ first rendered — in the visible field, in the bound `value`, and in the hidden
 `reset` event, so the browser has reset the DOM first, and not at all when a listener cancelled the reset
 (`preventDefault()`). Like a native reset, it calls no `onChange`; a `bind:value` consumer sees the restored value. Before 2026-10-11 a reset blanked the field while `value` and the hidden input kept the date, so the field showed nothing and the form still submitted the old value.
 
+If the form resets twice in the same task and a listener cancels one attempt, the accepted reset still applies.
+Typing in the field after the reset takes precedence over its deferred update.
+
+### 5.11 Live changes to readonly and disabled
+
+Setting either flag closes an open dialog and discards pending selections and typed drafts. Late day, shortcut, Confirm,
+Clear and time-zone actions leave the committed value and zone unchanged and fire no change callbacks.
+A read-only field receives focus if focus was inside the dialog and still submits the committed values.
+Disabling the picker omits both fields from submission. Reopening starts from the committed value.
+
 ## 6. Accessibility
 
 ### 6.1 Roles and properties

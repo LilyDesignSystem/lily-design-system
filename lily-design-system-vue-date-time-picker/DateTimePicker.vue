@@ -893,6 +893,7 @@ import {
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
+import { afterFormReset } from "./after-form-reset";
 // Only the trigger button composes a headless primitive here. Vue's
 // headless `Dialog` renders `v-if="open"<dialog ...>` — the element is
 // unmounted on close, which would invalidate `dialogEl` and every ref
@@ -1368,6 +1369,19 @@ function nearestSelectable(isoDate: string): string {
 // Open / close / commit
 // ---------------------------------------------------------------
 
+watch(
+    () => props.disabled || props.readonly,
+    (locked) => {
+        if (!locked) return;
+        edit.value = null;
+        if (!open.value) return;
+        const inside = dialogEl.value?.contains(document.activeElement);
+        void closeDialog(false);
+        if (inside && !props.disabled)
+            rootEl.value?.querySelector<HTMLInputElement>(".date-time-picker-input")?.focus();
+    },
+);
+
 async function openDialog(): Promise<void> {
     if (props.disabled || props.readonly) return;
     const active = document.activeElement;
@@ -1403,6 +1417,7 @@ function defaultTime(): string {
 
 /** Focus the grid cursor, or the first control when there is no grid. */
 function focusInitial(): void {
+    if (!open.value) return;
     if (usesDate.value) {
         focusCursor();
         return;
@@ -1436,6 +1451,7 @@ function confirmable(date: string, time: string): string {
 
 /** Commit the pending selection to `value` and notify. */
 function commit(): void {
+    if (props.disabled || props.readonly) return;
     const next = confirmable(pendingDate.value, pendingTime.value);
     if (!next) return;
     edit.value = null;
@@ -1448,6 +1464,7 @@ function commit(): void {
 }
 
 function clear(): void {
+    if (props.disabled || props.readonly) return;
     edit.value = null;
     if (current.value !== "") {
         current.value = "";
@@ -1508,6 +1525,7 @@ const atMinDay = computed(() => !!props.min && !!cursor.value && cursor.value <=
 const atMaxDay = computed(() => !!props.max && !!cursor.value && cursor.value >= props.max);
 
 function focusCursor(): void {
+    if (!open.value) return;
     if (!dialogEl.value || !cursor.value) return;
     // An attribute selector, not `#id`: the id is not on this element, and
     // a value we generated as `YYYY-MM-DD` needs no escaping.
@@ -1521,6 +1539,7 @@ function focusCursor(): void {
 }
 
 function selectDay(isoDate: string): void {
+    if (props.disabled || props.readonly) return;
     if (dayDisabled(isoDate)) return;
     pendingDate.value = isoDate;
     cursor.value = isoDate;
@@ -1662,6 +1681,10 @@ async function shiftDays(delta: number): Promise<void> {
 }
 
 function onTimeZoneChange(event: Event): void {
+    if (props.disabled || props.readonly) {
+        (event.target as HTMLSelectElement).value = currentZone.value;
+        return;
+    }
     const next = (event.target as HTMLSelectElement).value;
     currentZone.value = next;
     emit("update:timeZone", next);
@@ -1769,6 +1792,7 @@ function onDialogKeydown(event: KeyboardEvent): void {
 // ---------------------------------------------------------------
 
 function onInput(event: Event): void {
+    if (props.disabled || props.readonly) return;
     edit.value = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
 }
 
@@ -1795,6 +1819,7 @@ function readTyped(text: string): string | null {
 
 /** Resolve typed text on blur or Enter. */
 function resolveTyped(): void {
+    if (props.disabled || props.readonly) return;
     if (typed.value === null) return;
     const next = readTyped(typed.value);
     if (next === null) {
@@ -1953,6 +1978,7 @@ function onShortcutClick(shortcut: DateTimeShortcut): void {
 // ---------------------------------------------------------------
 
 async function applyShortcut(shortcut: DateTimeShortcut): Promise<void> {
+    if (props.disabled || props.readonly) return;
     const base = props.today ?? todayIso();
     let target = shortcut.date ?? base;
     if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
@@ -2018,34 +2044,30 @@ onBeforeUnmount(() => {
 // `change`; `v-model` is kept in step through `update:value`.
 const initialValue = current.value;
 const initialZone = currentZone.value;
-let resetForm: HTMLFormElement | null = null;
-let resetTimer: ReturnType<typeof setTimeout> | undefined;
-function onFormReset(event: Event): void {
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-        if (event.defaultPrevented) return;
-        void closeDialog(false);
-        edit.value = null;
-        if (current.value !== initialValue) {
-            current.value = initialValue;
-            emit("update:value", initialValue);
-        }
-        if (currentZone.value !== initialZone) {
-            currentZone.value = initialZone;
-            emit("update:timeZone", initialZone);
-        }
-        const field = rootEl.value?.querySelector<HTMLInputElement>(".date-time-picker-input");
-        if (field) field.value = (props.formatValue ?? defaultFormat)(initialValue ?? "");
-    }, 0);
-}
+let detachReset: (() => void) | undefined;
 onMounted(() => {
-    resetForm = rootEl.value?.closest("form") ?? null;
-    resetForm?.addEventListener("reset", onFormReset);
+    const form = rootEl.value?.closest("form");
+    if (!form) return;
+    detachReset = afterFormReset(
+        form,
+        () => {
+            void closeDialog(false);
+            edit.value = null;
+            if (current.value !== initialValue) {
+                current.value = initialValue;
+                emit("update:value", initialValue);
+            }
+            if (currentZone.value !== initialZone) {
+                currentZone.value = initialZone;
+                emit("update:timeZone", initialZone);
+            }
+            const field = rootEl.value?.querySelector<HTMLInputElement>(".date-time-picker-input");
+            if (field) field.value = (props.formatValue ?? defaultFormat)(initialValue ?? "");
+        },
+        rootEl.value?.querySelector(".date-time-picker-input") ?? undefined,
+    );
 });
-onBeforeUnmount(() => {
-    clearTimeout(resetTimer);
-    resetForm?.removeEventListener("reset", onFormReset);
-});
+onBeforeUnmount(() => detachReset?.());
 </script>
 
 <template>

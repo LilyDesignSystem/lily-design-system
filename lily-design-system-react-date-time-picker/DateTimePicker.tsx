@@ -12,6 +12,7 @@ import {
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
+import { afterFormReset } from "./after-form-reset";
 // Only the trigger button composes a headless primitive here. headless
 // `Dialog` renders `{open && <dialog ...>}` — the element is unmounted
 // on close, which would invalidate `dialogRef` and every ref this
@@ -1448,6 +1449,16 @@ export function DateTimePicker({
         });
     }
 
+    React.useLayoutEffect(() => {
+        if (!disabled && !readonly) return;
+        setEdit(null);
+        if (!open) return;
+        focusRequestRef.current = null;
+        setOpen(false);
+        if (!disabled && dialogRef.current?.contains(document.activeElement))
+            rootRef.current?.querySelector<HTMLInputElement>(".date-time-picker-input")?.focus();
+    }, [disabled, readonly, open]);
+
     function openDialog(): void {
         if (disabled || readonly) return;
         const active = document.activeElement;
@@ -1497,18 +1508,8 @@ export function DateTimePicker({
     React.useEffect(() => {
         const form = rootRef.current?.closest("form");
         if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (!event.defaultPrevented) resetRef.current();
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        };
+        const field = rootRef.current?.querySelector(".date-time-picker-input");
+        return afterFormReset(form, () => resetRef.current(), field ?? undefined);
     }, []);
 
     /**
@@ -1533,6 +1534,7 @@ export function DateTimePicker({
      * render's state at the point this function runs.
      */
     function commit(dateOverride?: string, timeOverride?: string): void {
+        if (disabled || readonly) return;
         const next = confirmable(dateOverride ?? pendingDate, timeOverride ?? pendingTime);
         if (!next) return;
         setEdit(null);
@@ -1541,6 +1543,7 @@ export function DateTimePicker({
     }
 
     function clear(): void {
+        if (disabled || readonly) return;
         setEdit(null);
         commitValue("");
         closeDialog();
@@ -1615,6 +1618,7 @@ export function DateTimePicker({
     }
 
     function selectDay(isoDate: string): void {
+        if (disabled || readonly) return;
         if (dayDisabled(isoDate)) return;
         setPendingDate(isoDate);
         setCursor(isoDate);
@@ -1712,6 +1716,10 @@ export function DateTimePicker({
     }
 
     function onTimeZoneSelect(event: React.ChangeEvent<HTMLSelectElement>): void {
+        if (disabled || readonly) {
+            event.currentTarget.value = currentZone;
+            return;
+        }
         const next = event.target.value;
         if (next === currentZone) return;
         if (!zoneControlled) setInternalZone(next);
@@ -1823,6 +1831,7 @@ export function DateTimePicker({
     // -------------------------------------------------------------
 
     function onFieldChange(event: React.ChangeEvent<HTMLInputElement>): void {
+        if (disabled || readonly) return;
         setEdit({ text: event.target.value, checked: false });
     }
 
@@ -1847,6 +1856,7 @@ export function DateTimePicker({
 
     /** Resolve typed text on blur or Enter. */
     function resolveTyped(): void {
+        if (disabled || readonly) return;
         if (typed === null) return;
         const next = readTyped(typed);
         if (next === null) {
@@ -1928,6 +1938,7 @@ export function DateTimePicker({
     // -------------------------------------------------------------
 
     function applyShortcut(shortcut: DateTimeShortcut): void {
+        if (disabled || readonly) return;
         const base = todayProp ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);

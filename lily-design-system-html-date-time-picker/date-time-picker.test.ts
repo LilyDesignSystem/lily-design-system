@@ -1485,6 +1485,37 @@ describe("DateTimePicker — form reset", () => {
         expect(field().value).toBe("01 Oct 2026");
     });
 
+    test("a newer edit in a rebuilt field survives the pending reset tick", async () => {
+        const { form, el } = inForm();
+        const previous = field();
+        el.toggleAttribute("show-week-numbers", true);
+        expect(field()).not.toBe(previous);
+        form.reset();
+        field().value = "12/10/2026";
+        field().dispatchEvent(new Event("input", { bubbles: true }));
+        await vi.advanceTimersByTimeAsync(1);
+        expect(field().value).toBe("12/10/2026");
+        expect(new FormData(form).get("when")).toBe("2026-10-12");
+    });
+
+    test.each([1, 2])(
+        "paired resets restore the original date when reset %i is cancelled",
+        async (cancelled) => {
+            const { form, el } = inForm();
+            expect(new FormData(form).get("when")).toBe("2026-10-09");
+            let attempt = 0;
+            form.addEventListener("reset", (event) => {
+                if (++attempt === cancelled) event.preventDefault();
+            });
+            form.reset();
+            form.reset();
+            await vi.advanceTimersByTimeAsync(1);
+            expect(el.value).toBe("2026-10-01");
+            expect(new FormData(form).get("when")).toBe("2026-10-01");
+            expect(field().value).toBe("01 Oct 2026");
+        },
+    );
+
     test("a cancelled reset changes nothing", async () => {
         const { form } = inForm();
         form.addEventListener("reset", (event) => event.preventDefault());
@@ -1558,6 +1589,67 @@ describe("P72-T3", () => {
             .filter((input) => !input.disabled)
             .map((input) => `${input.name}=${input.value}`);
     const both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
+
+    test("read-only keeps focus on the field and refuses a late day selection", async () => {
+        const onChange = vi.fn();
+        const el = mount(base({ value: "2026-12-07" }), { onChange });
+        await open();
+        day("2026-12-15").focus();
+        el.readonly = true;
+        expect(document.activeElement).toBe(field());
+        click(day("2026-12-15"));
+        await flush();
+        expect(onChange).not.toHaveBeenCalled();
+        expect(el.value).toBe("2026-12-07");
+    });
+
+    test.each(["readonly", "disabled"] as const)(
+        "locks an open dialog when %s changes and rejects late actions",
+        async (lock) => {
+            const onChange = vi.fn();
+            const labels = { ...LABELS, timeZone: "Zone", clear: "Clear" };
+            const options = {
+                value: "2026-12-07",
+                timeZone: "Europe/London",
+                labels,
+                confirmOnSelect: false,
+            };
+            const el = mount(
+                base({
+                    value: options.value,
+                    "time-zone": options.timeZone,
+                    "confirm-on-select": "false",
+                }),
+                { labels, onChange },
+            );
+            await open();
+            const panel = document.querySelector<HTMLElement>(".date-time-picker-dialog")!;
+            const clickDate = panel.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')!;
+            const confirm = panel.querySelector<HTMLButtonElement>(".date-time-picker-confirm")!;
+            const clear = panel.querySelector<HTMLButtonElement>(".date-time-picker-clear")!;
+            click(clickDate);
+            await flush();
+            expect(panel.hidden).toBe(false);
+            expect(submitted()).toEqual(both);
+            el.toggleAttribute(lock, true);
+            await flush();
+            expect(panel.hidden).toBe(true);
+            click(confirm);
+            await flush();
+            click(clear);
+            await flush();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(lock === "disabled" ? [] : both);
+            el.toggleAttribute(lock, false);
+            await flush();
+            expect(submitted()).toEqual(both);
+            await open();
+            click(confirm);
+            await flush();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(submitted()).toEqual(both);
+        },
+    );
 
     test("§7.94 a disabled picker submits nothing, neither its date nor its time zone; read-only still submits", async () => {
         const el = mount(base({ value: "2026-12-07", "time-zone": "Europe/London" }), {

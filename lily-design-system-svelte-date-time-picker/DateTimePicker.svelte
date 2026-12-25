@@ -914,6 +914,7 @@
         calendarYearStart,
     } from "./calendar-system";
     import { isRtl, logicalKey } from "./direction";
+    import { afterFormReset } from "./after-form-reset";
 
     let {
         class: className = "",
@@ -1325,6 +1326,16 @@
     // Open / close / commit
     // ---------------------------------------------------------------
 
+    $effect(() => {
+        if (!disabled && !readonly) return;
+        edit = null;
+        if (!open) return;
+        const inside = dialogEl?.contains(document.activeElement);
+        closeDialog(false);
+        if (inside && !disabled)
+            rootEl?.querySelector<HTMLInputElement>(".date-time-picker-input")?.focus();
+    });
+
     function openDialog(): void {
         if (disabled || readonly) return;
         const active = document.activeElement;
@@ -1354,6 +1365,7 @@
 
     /** Focus the grid cursor, or the first control when there is no grid. */
     function focusInitial(): void {
+        if (!open) return;
         if (usesDate) {
             focusCursor();
             return;
@@ -1381,24 +1393,18 @@
     $effect(() => {
         const form = rootEl?.closest("form");
         if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
+        return afterFormReset(
+            form,
+            () => {
                 closeDialog(false);
                 edit = null;
                 value = initialValue;
                 timeZone = initialTimeZone;
                 const field = rootEl?.querySelector<HTMLInputElement>(".date-time-picker-input");
                 if (field) field.value = (formatValue ?? defaultFormat)(initialValue ?? "");
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        };
+            },
+            rootEl?.querySelector(".date-time-picker-input") ?? undefined,
+        );
     });
 
     /**
@@ -1414,6 +1420,7 @@
 
     /** Commit the pending selection to `value` and notify. */
     function commit(): void {
+        if (disabled || readonly) return;
         const next = confirmable(pendingDate, pendingTime);
         if (!next) return;
         edit = null;
@@ -1425,6 +1432,7 @@
     }
 
     function clear(): void {
+        if (disabled || readonly) return;
         edit = null;
         if (value !== "") {
             value = "";
@@ -1482,6 +1490,7 @@
     const atMaxDay = $derived(!!max && !!cursor && cursor >= max);
 
     function focusCursor(): void {
+        if (!open) return;
         if (!dialogEl || !cursor) return;
         // An attribute selector, not `#id`: the id is not on this element,
         // and a value we generated as `YYYY-MM-DD` needs no escaping.
@@ -1495,6 +1504,7 @@
     }
 
     function selectDay(isoDate: string): void {
+        if (disabled || readonly) return;
         if (dayDisabled(isoDate)) return;
         pendingDate = isoDate;
         cursor = isoDate;
@@ -1617,7 +1627,12 @@
         if (hadGridFocus) queueMicrotask(() => focusCursor());
     }
 
-    function onTimeZoneSelect(): void {
+    function onTimeZoneSelect(event: Event): void {
+        if (disabled || readonly) {
+            (event.currentTarget as HTMLSelectElement).value = timeZone;
+            return;
+        }
+        timeZone = (event.currentTarget as HTMLSelectElement).value;
         onTimeZoneChange?.(timeZone);
     }
 
@@ -1723,6 +1738,7 @@
     // ---------------------------------------------------------------
 
     function onInput(event: Event): void {
+        if (disabled || readonly) return;
         edit = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
     }
 
@@ -1747,6 +1763,7 @@
 
     /** Resolve typed text on blur or Enter. */
     function resolveTyped(): void {
+        if (disabled || readonly) return;
         if (typed === null) return;
         const next = readTyped(typed);
         if (next === null) {
@@ -1836,6 +1853,7 @@
     // ---------------------------------------------------------------
 
     function applyShortcut(shortcut: DateTimeShortcut): void {
+        if (disabled || readonly) return;
         const base = todayProp ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
@@ -2123,7 +2141,7 @@
                     <select
                         class="date-time-picker-time-zone-select"
                         id={timeZoneId}
-                        bind:value={timeZone}
+                        value={timeZone}
                         onchange={onTimeZoneSelect}
                     >
                         <option value=""></option>

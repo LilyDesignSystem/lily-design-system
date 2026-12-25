@@ -44,6 +44,7 @@ import {
     calendarYearStart,
 } from "./calendar-system.js";
 import { isRtl, logicalKey } from "./direction.js";
+import { afterFormReset } from "./after-form-reset.js";
 
 // -----------------------------------------------------------------------
 // Types
@@ -1003,8 +1004,7 @@ export class DateTimePicker extends HTMLElement {
     // and the form currently listened to.
     #initialValue = "";
     #initialZone = "";
-    #resetForm: HTMLFormElement | null = null;
-    #resetTimer: ReturnType<typeof setTimeout> | undefined;
+    #detachReset?: ReturnType<typeof afterFormReset>;
     #pendingDate = "";
     #pendingTime = "";
     /** The month shown, named by the ISO date of its first day in `calendar`. */
@@ -1511,8 +1511,8 @@ export class DateTimePicker extends HTMLElement {
         }
         this.#render();
         document.addEventListener("click", this.#onDocumentClick);
-        this.#resetForm = this.closest("form");
-        this.#resetForm?.addEventListener("reset", this.#onFormReset);
+        const form = this.closest("form");
+        if (form) this.#detachReset = afterFormReset(form, this.#onFormReset);
     }
 
     /**
@@ -1523,21 +1523,28 @@ export class DateTimePicker extends HTMLElement {
      * browser has reset the DOM) and not when the reset was cancelled. Like a
      * native reset it fires no change callback or event.
      */
-    #onFormReset = (event: Event): void => {
-        clearTimeout(this.#resetTimer);
-        this.#resetTimer = setTimeout(() => {
-            if (event.defaultPrevented) return;
-            this.#closeDialog(false);
-            this.#typed = null;
-            this.#invalid = false;
-            this.value = this.#initialValue;
-            this.timeZone = this.#initialZone;
-            this.#syncState();
-        }, 0);
+    #onFormReset = (): void => {
+        this.#closeDialog(false);
+        this.#typed = null;
+        this.#invalid = false;
+        this.value = this.#initialValue;
+        this.timeZone = this.#initialZone;
+        this.#syncState();
     };
 
     attributeChangedCallback(name: string, _old: string | null, _value: string | null): void {
         switch (name) {
+            case "disabled":
+            case "readonly":
+                if (this.disabled || this.readonly) {
+                    this.#typed = null;
+                    this.#invalid = false;
+                    const inside = this.#dialogEl?.contains(this.ownerDocument.activeElement);
+                    this.#open = false;
+                    this.#syncState();
+                    if (inside && !this.disabled) this.#fieldEl?.focus();
+                } else this.#syncState();
+                break;
             // Structural: these change which elements exist (the grid,
             // the time selects, the week column) or invalidate every
             // cached label/name in the dialog, so the subtree rebuilds.
@@ -1562,9 +1569,8 @@ export class DateTimePicker extends HTMLElement {
     }
 
     disconnectedCallback(): void {
-        clearTimeout(this.#resetTimer);
-        this.#resetForm?.removeEventListener("reset", this.#onFormReset);
-        this.#resetForm = null;
+        this.#detachReset?.();
+        this.#detachReset = undefined;
         this.#resetTooltip();
         document.removeEventListener("click", this.#onDocumentClick);
     }
@@ -1662,6 +1668,7 @@ export class DateTimePicker extends HTMLElement {
 
     /** Focus the grid cursor, or the first control when there is no grid. */
     #focusInitial(): void {
+        if (!this.#open) return;
         if (this.#usesDate()) {
             this.#focusCursor();
             return;
@@ -1685,6 +1692,10 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #commitTimeZone(next: string): void {
+        if (this.disabled || this.readonly) {
+            if (this.#zoneSelect) this.#zoneSelect.value = this.timeZone;
+            return;
+        }
         if (next === this.timeZone) return;
         this.timeZone = next;
         this.onTimeZoneChange?.(next);
@@ -1711,6 +1722,7 @@ export class DateTimePicker extends HTMLElement {
 
     /** Commit the pending selection to `value` and notify. */
     #commit(): void {
+        if (this.disabled || this.readonly) return;
         const next = this.#confirmable(this.#pendingDate, this.#pendingTime);
         if (!next) return;
         this.#typed = null;
@@ -1720,6 +1732,7 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #clear(): void {
+        if (this.disabled || this.readonly) return;
         this.#typed = null;
         this.#invalid = false;
         this.#commitValue("");
@@ -1784,6 +1797,7 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #focusCursor(): void {
+        if (!this.#open) return;
         if (!this.#dialogEl || !this.#cursor) return;
         // An attribute selector, not `#id`: the id is not on this
         // element, and a value we generated as `YYYY-MM-DD` needs no
@@ -1797,6 +1811,7 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #selectDay(isoDate: string): void {
+        if (this.disabled || this.readonly) return;
         if (this.#dayDisabled(isoDate)) return;
         this.#pendingDate = isoDate;
         this.#cursor = isoDate;
@@ -2057,6 +2072,7 @@ export class DateTimePicker extends HTMLElement {
 
     /** Resolve typed text on blur or Enter. */
     #resolveTyped(): void {
+        if (this.disabled || this.readonly) return;
         if (this.#typed === null) return;
         const text = this.#typed;
         const next = this.#readTyped(text);
@@ -2110,6 +2126,9 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #onFieldInput = (event: Event): void => {
+        if (this.disabled || this.readonly) return;
+        // Structural changes replace the input while the form listener stays attached.
+        this.#detachReset?.takeReset();
         this.#typed = (event.currentTarget as HTMLInputElement).value;
         if (this.#invalid) {
             this.#invalid = false;
@@ -2187,6 +2206,7 @@ export class DateTimePicker extends HTMLElement {
     // ---- Shortcuts ----
 
     #applyShortcut(shortcut: DateTimeShortcut): void {
+        if (this.disabled || this.readonly) return;
         const base = this.today ?? todayIso();
         let target = shortcut.date ?? base;
         if (shortcut.days !== undefined) target = addDays(base, shortcut.days);
