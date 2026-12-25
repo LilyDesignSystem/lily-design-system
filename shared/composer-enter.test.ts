@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { composerEnter } from "./composer-enter.js";
+import { composerEnter, syncComposerSend } from "./composer-enter.js";
 
 function fixture() {
     const form = document.createElement("form");
@@ -67,4 +67,34 @@ it("consumes Enter without sending repeated, empty or unavailable actions", () =
     field.remove();
     expect(press()).toBe(true);
     expect(submit).not.toHaveBeenCalled();
+});
+
+it("updates only the composer's own Send before a render", () => {
+    const { form, field, button, submit, press } = fixture();
+    button.dataset.state = "send";
+    field.value = "\uFEFF \u00A0";
+    syncComposerSend(field, button);
+    expect(button.disabled).toBe(true);
+    field.value = "draft";
+    form.querySelector("fieldset")!.disabled = true;
+    syncComposerSend(field, button);
+    expect(button.disabled).toBe(true);
+    form.querySelector("fieldset")!.disabled = false;
+    button.remove();
+    syncComposerSend(field, button);
+    expect(button.disabled).toBe(true);
+    form.append(button);
+    syncComposerSend(field, button);
+    expect(button.disabled).toBe(false);
+    press({ isComposing: true });
+    press({ repeat: true });
+    press();
+    expect(submit).toHaveBeenCalledExactlyOnceWith(button);
+    field.value = "";
+    button.type = "button";
+    syncComposerSend(field, button);
+    button.dataset.state = "stop";
+    syncComposerSend(field, button);
+    syncComposerSend(field, null);
+    expect(button.disabled).toBe(false);
 });

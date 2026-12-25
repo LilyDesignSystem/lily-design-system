@@ -226,3 +226,23 @@ test("a draft and Enter in the same task reach the parent once", async ({ page }
     });
     await expect(page.getByTestId("composer-state")).toHaveText("Sent: 1 (first draft)");
 });
+
+test("Enter sends a restored draft before Blazor renders the reset", async ({ page }) => {
+    const composer = page.getByTestId("composer");
+    const field = composer.locator("textarea");
+    await expect(composer.locator("button")).toBeDisabled();
+    await field.evaluate((input: HTMLTextAreaElement) => {
+        // Set a native default while keeping the current draft empty until reset.
+        input.value = "";
+        input.defaultValue = "restored draft";
+        const form = input.form!;
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        input.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+        );
+    });
+    await expect(page.getByTestId("composer-state")).toHaveText("Sent: 1 (restored draft)");
+    await expect(field).toHaveValue("restored draft");
+});

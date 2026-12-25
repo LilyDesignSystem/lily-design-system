@@ -33,6 +33,21 @@ function composerEnter(
         return;
     field.form?.requestSubmit(button);
 }
+
+/** The first edit or a native reset can precede the framework's next
+ * render. Keep Send current for a key or click in the same task. */
+function syncComposerSend(
+    field                     ,
+    button                          ,
+)       {
+    if (
+        button?.dataset["state"] === "send" &&
+        button.type === "submit" &&
+        button.form === field.form &&
+        !field.matches(":disabled")
+    )
+        button.disabled = !field.value.trim();
+}
 /* END shared/composer-enter.ts */
 
 export function attach(node, initial) {
@@ -45,16 +60,11 @@ export function attach(node, initial) {
         field.dispatchEvent(new field.ownerDocument.defaultView.Event("input", { bubbles: true }));
     };
     const reset = afterFormReset(node, restore, field);
-    // Enter can follow the first edit before Blazor Server re-renders Send.
-    // Mirror its empty-draft check locally. Stop and disabled composers
-    // remain under the component's control.
-    const syncSend = () => {
-        if (button?.dataset.state === "send" && button.type === "submit" && !field.matches(":disabled"))
-            button.disabled = !field.value.trim();
-    };
+    const syncSend = () => syncComposerSend(field, button);
     const onKeydown = (event) => {
         // Keep Blazor's delegated Ctrl/Cmd+Enter fallback from sending a second time.
         if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) event.stopPropagation();
+        if (event.key === "Enter") reset.flush();
         composerEnter(event, field, button, true);
     };
     const guard = (event) => {

@@ -8,9 +8,10 @@
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { createSignal, omit } from "solid-js";
+import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
-import { composerEnter } from "./composer-enter";
+import { composerEnter, syncComposerSend } from "./composer-enter";
 import { attr } from "./attr";
 export interface ChatComposerProps {
     class?: string;
@@ -20,7 +21,7 @@ export interface ChatComposerProps {
     sendLabel: string;
     /** Word for the stop button. */
     stopLabel: string;
-    /** The text (controlled). */
+    /** Omit for a local draft, or control the text with value and onChange. */
     value?: string;
     onChange?: (value: string) => void;
     placeholder?: string;
@@ -68,11 +69,19 @@ export default function ChatComposer(props: ChatComposerProps) {
         "onStop",
         "children",
     );
-    const empty = () => p.value.trim() === "";
-    const rows = () => Math.min(p.maxRows, Math.max(p.minRows, p.value.split("\n").length));
+    const [draft, setDraft] = createSignal("");
+    const value = () => props.value ?? draft();
+    const empty = () => value().trim() === "";
+    const rows = () => Math.min(p.maxRows, Math.max(p.minRows, value().split("\n").length));
 
     let field!: HTMLTextAreaElement;
     let button!: HTMLButtonElement;
+    const reset = useFormReset(
+        () => field,
+        () => {
+            if (props.value === undefined) setDraft("");
+        },
+    );
 
     return (
         <form
@@ -81,8 +90,10 @@ export default function ChatComposer(props: ChatComposerProps) {
                 p.onSubmit?.(e);
                 if (e.defaultPrevented) return;
                 e.preventDefault();
-                if (!p.disabled && !p.busy && !empty() && !field.matches(":disabled"))
-                    p.onSend?.(p.value);
+                // Read a local edit or native reset even before the signal has rendered.
+                const text = props.value ?? field.value;
+                if (!p.disabled && !p.busy && text.trim() && !field.matches(":disabled"))
+                    p.onSend?.(text);
             }}
             {...restProps}
         >
@@ -93,9 +104,17 @@ export default function ChatComposer(props: ChatComposerProps) {
                 }}
                 class="chat-composer-input"
                 aria-label={p.label}
-                value={p.value}
+                value={value()}
                 defaultValue={p.value}
-                onInput={(e) => p.onChange?.(e.currentTarget.value)}
+                onInput={(e) => {
+                    const next = e.currentTarget.value;
+                    if (props.value === undefined) {
+                        reset();
+                        setDraft(next);
+                        syncComposerSend(field, button);
+                    }
+                    p.onChange?.(next);
+                }}
                 rows={rows()}
                 placeholder={p.placeholder}
                 name={p.name}

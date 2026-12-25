@@ -254,3 +254,43 @@ it("a native reset preserves the consumer's controlled draft", () => {
     expect(ta.value).toBe("Controlled");
     expect(onSend).toHaveBeenCalledExactlyOnceWith("Controlled");
 });
+
+it("a local draft enables Send before Enter and returns to empty on reset", async () => {
+    const { ta, onSend, onChange } = setup();
+    ta.value = "One\nTwo";
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    const enter = () =>
+        ta.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+        );
+    enter();
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("One\nTwo");
+    expect(onSend.mock.calls).toEqual([["One\nTwo"]]);
+    flush();
+    expect(ta.rows).toBe(2);
+    ta.form!.reset();
+    enter();
+    expect(onSend).toHaveBeenCalledTimes(1);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    flush();
+    expect(ta.form!.querySelector("button")!.disabled).toBe(true);
+    expect(ta.rows).toBe(1);
+    expect(ta.value).toBe("");
+});
+
+it("an edit after reset stays available even before a signal render", async () => {
+    const { ta, onSend } = setup();
+    fireEvent.input(ta, { target: { value: "Discarded" } });
+    ta.form!.reset();
+    ta.form!.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    ta.form!.reset();
+    fireEvent.input(ta, { target: { value: "New draft" } });
+    fireEvent.keyDown(ta, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(ta, { key: "Enter", repeat: true });
+    fireEvent.keyDown(ta, { key: "Enter" });
+    expect(onSend.mock.calls).toEqual([["New draft"]]);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    flush();
+    expect(ta.value).toBe("New draft");
+    expect(ta.form!.querySelector("button")!.disabled).toBe(false);
+});

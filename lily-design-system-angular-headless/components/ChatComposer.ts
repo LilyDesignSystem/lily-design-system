@@ -11,7 +11,7 @@ import {
     output,
     viewChild,
 } from "@angular/core";
-import { composerEnter } from "./composer-enter";
+import { composerEnter, syncComposerSend } from "./composer-enter";
 import { afterFormReset } from "./after-form-reset";
 
 /**
@@ -34,7 +34,7 @@ import { afterFormReset } from "./after-form-reset";
       [attr.placeholder]="placeholder() || null"
       [attr.name]="name() || null"
       [disabled]="disabled()"
-      (input)="value.set($any($event.target).value)"
+      (input)="onInput(field, button)"
       (keydown)="onKeydown($event, field, button)"
     ></textarea><button #button
       class="chat-composer-button"
@@ -70,11 +70,19 @@ export class ChatComposer {
         Math.min(this.maxRows(), Math.max(this.minRows(), this.value().split("\n").length)),
     );
 
+    private reset?: ReturnType<typeof afterFormReset>;
+
+    protected onInput(field: HTMLTextAreaElement, button: HTMLButtonElement): void {
+        this.value.set(field.value);
+        syncComposerSend(field, button);
+    }
+
     protected onKeydown(
         event: KeyboardEvent,
         field: HTMLTextAreaElement,
         button: HTMLButtonElement,
     ): void {
+        if (event.key === "Enter" && this.reset?.flush()) syncComposerSend(field, button);
         composerEnter(event, field, button);
     }
 
@@ -100,9 +108,8 @@ export class ChatComposer {
             // The form is inside the host and may also contain projected inputs.
             const field = this.field().nativeElement;
             field.defaultValue = this.value();
-            destroy.onDestroy(
-                afterFormReset(field.form!, () => this.value.set(field.value), field),
-            );
+            this.reset = afterFormReset(field.form!, () => this.value.set(field.value), field);
+            destroy.onDestroy(this.reset);
         });
     }
 }

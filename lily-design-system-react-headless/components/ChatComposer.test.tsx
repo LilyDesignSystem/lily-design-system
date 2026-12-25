@@ -254,3 +254,20 @@ it("a reset without another event clears the draft, rows and Send state", async 
     fireEvent.submit(ta.form!);
     expect(onSend).not.toHaveBeenCalled();
 });
+
+it("a new edit after a reset and cancelled reset still sends exactly once", async () => {
+    const { ta, onSend } = setup();
+    fireEvent.change(ta, { target: { value: "Discarded" } });
+    ta.form!.reset();
+    ta.form!.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    ta.form!.reset();
+    fireEvent.change(ta, { target: { value: "New draft" } });
+    fireEvent.keyDown(ta, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(ta, { key: "Enter", repeat: true });
+    fireEvent.keyDown(ta, { key: "Enter" });
+    expect(onSend.mock.calls).toEqual([["New draft"]]);
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    });
+    expect(ta.value).toBe("New draft");
+});

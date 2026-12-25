@@ -11,6 +11,7 @@
 //   Alpine.plugin(lily);
 //   Alpine.start();
 
+import { composerEnter, syncComposerSend } from "./composer-enter.js";
 import { searchValue } from "./search-action.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
 import { dialKey, dialValue } from "./dial-keys.js";
@@ -2822,6 +2823,36 @@ export default function lily(Alpine) {
             type: "button",
             "@click"() {
                 this.now();
+            },
+        },
+    }));
+
+    // Keep the native submit path so the form validates attachments and
+    // the caller can cancel submission. A busy reply has a Stop button.
+    Alpine.data("lilyChatComposer", (minRows = 1, maxRows = 8) => ({
+        init() {
+            const field = this.$root.querySelector(".chat-composer-input");
+            this.stopReset = afterFieldReset(field, () => this.sync(field), field);
+        },
+        destroy() {
+            this.stopReset?.();
+        },
+        sync(field) {
+            const rows = field.value.split("\n").length;
+            field.rows = Math.max(1, minRows, Math.min(maxRows, rows));
+            syncComposerSend(field, this.$root.querySelector(".chat-composer-button"));
+        },
+        draft: {
+            "@input"(event) {
+                this.sync(event.currentTarget);
+            },
+            "@keydown"(event) {
+                if (event.key === "Enter") this.stopReset.flush();
+                composerEnter(
+                    event,
+                    event.currentTarget,
+                    this.$root.querySelector(".chat-composer-button"),
+                );
             },
         },
     }));

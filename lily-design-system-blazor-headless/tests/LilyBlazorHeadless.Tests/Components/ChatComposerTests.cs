@@ -8,6 +8,19 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class ChatComposerTests : TestContext
 {
+    [Theory]
+    [InlineData("\uFEFF \u00A0", false)]
+    [InlineData("\u0085", true)]
+    [InlineData("\uFEFFmessage\uFEFF", true)]
+    public void Button_and_submit_agree_with_the_browser_on_whitespace(string draft, bool send)
+    {
+        var sent = new List<string>();
+        var cut = Render(p => p.Add(x => x.Value, draft).Add(x => x.OnSend, value => sent.Add(value)));
+        Assert.Equal(!send, cut.Find("button").HasAttribute("disabled"));
+        cut.Find("form").Submit();
+        Assert.Equal(send ? new[] { draft } : Array.Empty<string>(), sent);
+    }
+
     public ChatComposerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<ChatComposer> Render(Action<Bunit.ComponentParameterCollectionBuilder<ChatComposer>>? extra = null) =>

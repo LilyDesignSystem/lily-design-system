@@ -215,3 +215,35 @@ test("an edit and Enter before the first server render can send once", (t) => {
     edit("late");
     assert.equal(button.disabled, true);
 });
+
+test("Enter immediately after reset can submit a restored nonempty message", (t) => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.innerHTML =
+        '<textarea class="chat-composer-input">Original</textarea><button type="submit" data-state="send" class="chat-composer-button">Send</button>';
+    const field = form.querySelector("textarea");
+    const button = form.querySelector("button");
+    const handle = composer.attach(form, "Original");
+    t.after(() => {
+        handle.dispose();
+        form.remove();
+    });
+    field.value = "";
+    field.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    assert.equal(button.disabled, true);
+    const events = [];
+    form.addEventListener("input", () => events.push(["input", field.value]));
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        events.push(["send", field.value]);
+    });
+    form.reset();
+    form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+    form.reset();
+    field.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    assert.deepEqual(events, [
+        ["input", "Original"],
+        ["send", "Original"],
+    ]);
+});

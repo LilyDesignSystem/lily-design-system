@@ -239,3 +239,44 @@ test("a task checked before hydration keeps its state until reset", async () => 
         form.remove();
     }
 });
+
+test("composer Enter uses an immediately restored message before the next render", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const sent: string[] = [];
+    const app = mount(ChatComposer, {
+        target: host,
+        props: {
+            label: "Message",
+            sendLabel: "Send",
+            stopLabel: "Stop",
+            value: "Saved",
+            onSend: (message: string) => sent.push(message),
+        },
+    });
+    try {
+        flushSync();
+        const field = host.querySelector("textarea")!;
+        const button = host.querySelector("button")!;
+        field.value = "";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        await tick();
+        expect(button.disabled).toBe(true);
+        field.form!.reset();
+        field.form!.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+        field.form!.reset();
+        const enter = () =>
+            field.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+            );
+        enter();
+        field.value = "Next";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        enter();
+        await tick();
+        expect(sent).toEqual(["Saved", "Next"]);
+        expect(field.value).toBe("Next");
+    } finally {
+        await unmount(app);
+        host.remove();
+    }
+});

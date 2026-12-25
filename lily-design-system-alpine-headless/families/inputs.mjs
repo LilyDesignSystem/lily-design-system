@@ -2,7 +2,8 @@
 // character-counter, password-input-or-text-input-div, pin-input-div,
 // tag-input-div, currency-input, text-input-with-search, mentions-input,
 // editable, inline-edit-form, data-filter-form, newsletter-signup,
-// date-time-now-input, time-picker-input, range-fieldset.
+// date-time-now-input, time-picker-input, range-fieldset, chat-composer.
+import { readFileSync } from "node:fs";
 
 const press = `const press = async (target, key, init = {}) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
@@ -17,7 +18,39 @@ const type = async (field, text) => {
 const withSnippet = (extra = "") =>
     `import { snippet } from "../test/mount.js";\n${press}\n${extra}`;
 
+// Keep the sample messages and labels in the shared HTML examples.
+const composer = readFileSync(
+    new URL(
+        "../../lily-design-system-html-headless/components/chat-composer.html",
+        import.meta.url,
+    ),
+    "utf8",
+);
+
 export default {
+    "chat-composer": {
+        tag: "form",
+        keyboard:
+            "Enter sends through the form. Shift+Enter inserts a line break. Composition and repeated keys never send.",
+        aria: "The textarea has an accessible label. The single button submits a nonempty draft or stops a busy reply.",
+        markup: composer
+            .slice(composer.indexOf('<form class="chat-composer"'))
+            .trim()
+            .replaceAll(
+                '<form class="chat-composer"',
+                '<form class="chat-composer" x-data="lilyChatComposer"',
+            )
+            .replaceAll(
+                'class="chat-composer-input"',
+                'class="chat-composer-input" x-bind="draft"',
+            ),
+        sel: "form.chat-composer",
+        test: `
+  it("uses the form element", async () => {
+    await mount("chat-composer");
+    expect(el().tagName.toLowerCase()).toBe("form");
+  });`,
+    },
     "character-counter": {
         tag: "span",
         keyboard: "None (passive element)",

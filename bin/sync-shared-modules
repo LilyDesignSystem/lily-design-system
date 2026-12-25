@@ -323,6 +323,7 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/part-attributes.ts",
     ],
     "composer-enter.ts": [
+        "lily-design-system-alpine-headless/composer-enter.js",
         "lily-design-system-react-headless/components/composer-enter.ts",
         "lily-design-system-react-next-examples/components/composer-enter.ts",
         "lily-design-system-svelte-headless/components/composer-enter.ts",

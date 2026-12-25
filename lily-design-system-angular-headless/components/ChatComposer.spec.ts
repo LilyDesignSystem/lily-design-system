@@ -237,3 +237,46 @@ test("a cancelled reset keeps the draft and a new edit supersedes a successful r
     expect(sent()).toEqual([["Keep"], ["New draft"]]);
     expect(field.value).toBe("New draft");
 });
+
+test.each(["", "Restored"])(
+    "Enter uses the current draft before the next render, initial %j",
+    async (initial) => {
+        const { fixture, send } = make({ value: initial });
+        const field = ta(fixture);
+        const sent = () => send.mock.calls;
+        const button = field.form!.querySelector("button")!;
+        if (initial) {
+            type(fixture, "");
+            expect(button.disabled).toBe(true);
+            field.form!.reset();
+            field.form!.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            field.form!.reset();
+        } else {
+            field.value = "First edit";
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        const enter = (init: KeyboardEventInit = {}) =>
+            field.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    key: "Enter",
+                    bubbles: true,
+                    cancelable: true,
+                    ...init,
+                }),
+            );
+        enter({ isComposing: true });
+        enter({ repeat: true });
+        expect(sent()).toEqual([]);
+        const submitters: (HTMLElement | null)[] = [];
+        field.form!.addEventListener("submit", (e) => submitters.push(e.submitter), true);
+        enter();
+        expect(submitters).toEqual([button]);
+        expect(sent()).toEqual([[initial || "First edit"]]);
+        field.value = "  ";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        enter();
+        expect(sent()).toHaveLength(1);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(field.value).toBe("  ");
+    },
+);

@@ -1,18 +1,19 @@
 # ChatComposer
 
-A chat input form with a text area that grows with its content, sends on Enter, and turns its send button into a stop button while a reply is in progress.
-
-- HTML tag: `<form containing textarea class="chat-composer-input" and one button class="chat-composer-button">`
-- CSS class: `chat-composer`
+A chat input form with a textarea and one button for Send or Stop.
 
 ## Markup
 
-The markup to copy, as the package ships it.
+The first form shows an empty draft. The second shows a reply in progress.
 
 ```html
-<form class="chat-composer">
+<form
+  class="chat-composer"
+  x-data="lilyChatComposer"
+>
   <textarea
     class="chat-composer-input"
+    x-bind="draft"
     aria-label="Message"
     rows="1"
   ></textarea>
@@ -27,10 +28,12 @@ The markup to copy, as the package ships it.
 </form>
 <form
   class="chat-composer"
+  x-data="lilyChatComposer"
   id="chat-composer-busy"
 >
   <textarea
     class="chat-composer-input"
+    x-bind="draft"
     aria-label="Message"
     rows="2"
   >
@@ -47,12 +50,14 @@ Explain headless components</textarea>
 
 ## Keyboard
 
-Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored
+Enter submits through the Send button and runs native form validation. A submit handler can cancel the submission.
+Shift+Enter inserts a line break. Holding Enter or confirming an input method composition never sends another message.
 
 ## Accessibility
 
-the textarea is named by aria-label; the one button is send (type=submit,
+Give the textarea an accessible label. Send stays disabled while the draft is blank.
+Use a button of type `button` with `data-state="stop"` while a reply is in progress.
 
 ## Requires
 
-Alpine.js with the Lily plugin (lily-alpine.js)
+Alpine.js with the Lily plugin (`lily-alpine.js`). The `lilyChatComposer(minRows, maxRows)` defaults are 1 and 8.

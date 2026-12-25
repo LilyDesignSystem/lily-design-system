@@ -8,7 +8,7 @@
 // Keyboard: Enter sends; Shift+Enter inserts a line break; Enter during IME composition is ignored.
 
 import { computed, onMounted, ref } from "vue";
-import { composerEnter } from "./composer-enter";
+import { composerEnter, syncComposerSend } from "./composer-enter";
 import { useFormReset } from "./form-reset";
 
 const props = withDefaults(
@@ -40,7 +40,7 @@ const props = withDefaults(
 const emit = defineEmits<{ submit: [event: SubmitEvent]; send: [value: string]; stop: [] }>();
 const value = defineModel<string>({ default: "" });
 const valueField = ref<HTMLTextAreaElement | null>(null);
-useFormReset(value, valueField);
+const reset = useFormReset(value, valueField);
 // Let the browser restore the same draft before the deferred model update.
 onMounted(() => {
     valueField.value!.defaultValue = value.value;
@@ -63,7 +63,9 @@ function onSubmit(event: SubmitEvent) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-    composerEnter(event, event.currentTarget as HTMLTextAreaElement, button.value);
+    const field = event.currentTarget as HTMLTextAreaElement;
+    if (event.key === "Enter" && reset.flush()) syncComposerSend(field, button.value);
+    composerEnter(event, field, button.value);
 }
 
 function onClick(event: MouseEvent) {
@@ -87,6 +89,7 @@ function onClick(event: MouseEvent) {
             :placeholder="placeholder"
             :name="name"
             :disabled="disabled"
+            @input="syncComposerSend($event.currentTarget as HTMLTextAreaElement, button)"
             @keydown="onKeydown"
         ></textarea>
         <button

@@ -220,3 +220,23 @@ it("a cancelled reset keeps the draft and a new edit after reset wins", async ()
     expect(sent).toEqual(["Keep", "Original", "New\ndraft"]);
     expect(input.rows).toBe(2);
 });
+
+it("a cancelled second reset still leaves the first draft ready for Enter", () => {
+    const document = doc({ value: "Saved" });
+    autoInit(document);
+    const field = document.querySelector("textarea");
+    field.value = "";
+    field.dispatchEvent(new document.defaultView.Event("input"));
+    const sent = [];
+    field.form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sent.push(field.value);
+    });
+    field.form.reset();
+    field.form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    field.form.reset();
+    on(field).press("Enter", { isComposing: true });
+    on(field).press("Enter", { repeat: true });
+    on(field).press("Enter");
+    expect(sent).toEqual(["Saved"]);
+});

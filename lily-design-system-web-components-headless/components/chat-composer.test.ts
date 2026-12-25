@@ -263,3 +263,19 @@ test("a cancelled reset keeps the draft and a new edit after reset wins", async 
     expect(sent).toEqual(["Keep", "Original", "New\ndraft"]);
     expect(ta(host).rows).toBe(2);
 });
+
+test("Enter sees the restored draft after a second reset was cancelled", () => {
+    const host = render('value="Saved"');
+    const field = ta(host);
+    const sent: string[] = [];
+    host.addEventListener("lily-send", (event) => sent.push((event as CustomEvent).detail.value));
+    type(host, "");
+    field.form!.reset();
+    field.form!.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    field.form!.reset();
+    key(field, { key: "Enter", isComposing: true });
+    key(field, { key: "Enter", repeat: true });
+    key(field, { key: "Enter" });
+    expect(sent).toEqual(["Saved"]);
+    expect(btn(host).disabled).toBe(false);
+});

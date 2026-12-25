@@ -68,7 +68,7 @@
         if (_module is not null) await _module.DisposeAsync();
     }
 
-    private bool Empty => string.IsNullOrWhiteSpace(Value);
+    private bool Empty => TextLength.Of(Value ?? "", TextLengthUnit.Utf16, trim: true) == 0;
     private int Rows => Math.Min(MaxRows, Math.Max(MinRows, (Value ?? "").Split('\n').Length));
 
     private async Task OnInputAsync(ChangeEventArgs e)

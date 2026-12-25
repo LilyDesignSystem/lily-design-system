@@ -30,3 +30,18 @@ export function composerEnter(
         return;
     field.form?.requestSubmit(button);
 }
+
+/** The first edit or a native reset can precede the framework's next
+ * render. Keep Send current for a key or click in the same task. */
+export function syncComposerSend(
+    field: HTMLTextAreaElement,
+    button: HTMLButtonElement | null,
+): void {
+    if (
+        button?.dataset["state"] === "send" &&
+        button.type === "submit" &&
+        button.form === field.form &&
+        !field.matches(":disabled")
+    )
+        button.disabled = !field.value.trim();
+}
