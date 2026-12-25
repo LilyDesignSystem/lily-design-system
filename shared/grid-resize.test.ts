@@ -16,7 +16,8 @@ function send(type: string, pointerId = 11) {
 
 test("the initiating pointer owns the drag until a matching release", () => {
     const resize = createGridResize();
-    const handle = document.createElement("span");
+    // jsdom only recognises mouse pointer 1. Model a successful capture of pointer 11.
+    const handle = Object.assign(document.createElement("span"), { setPointerCapture: vi.fn() });
     const width = vi.fn();
     const start = down();
     resize.start(start, handle, 140, width);

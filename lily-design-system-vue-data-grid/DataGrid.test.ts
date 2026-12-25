@@ -3947,11 +3947,12 @@ describe("column resize pointer ownership", () => {
             await send(end, 1);
             await send("pointermove", 1, 180);
             expect(width()).toBe("120");
-            await send("pointerdown", 2);
-            await send("pointermove", 2, 130);
-            await send("pointermove", 2, 140);
-            await send("pointerup", 2);
-            await send("pointermove", 2, 200);
+            // A fresh mouse press reuses pointer 1, the only active pointer in jsdom.
+            await send("pointerdown", 1);
+            await send("pointermove", 1, 130);
+            await send("pointermove", 1, 140);
+            await send("pointerup", 1);
+            await send("pointermove", 1, 200);
             expect(width()).toBe("160");
         },
     );

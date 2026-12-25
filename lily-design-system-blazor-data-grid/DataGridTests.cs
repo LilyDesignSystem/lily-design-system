@@ -914,7 +914,10 @@ public class DataGridTests : TestContext
         var parsed = false;
         var column = new DataGridColumn
         {
-            Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number,
+            Id = "dose",
+            Header = "Dose",
+            Editable = true,
+            Editor = DataGridEditor.Number,
             Parse = (text, _) => { parsed = true; return int.Parse(text); }
         };
         var labels = new DataGridLabels { EditCancelAnnouncement = h => $"{h} cancelled" };
@@ -945,7 +948,10 @@ public class DataGridTests : TestContext
         DataGridPersonEditorContext? active = null;
         var column = new DataGridColumn
         {
-            Id = "p", Header = "Person", Type = DataGridCellType.Person, Editable = true,
+            Id = "p",
+            Header = "Person",
+            Type = DataGridCellType.Person,
+            Editable = true,
             PersonEditor = ctx => b => { active = ctx; b.AddContent(0, "Pick"); }
         };
         var labels = new DataGridLabels { EditConflict = h => $"{h} changed" };
@@ -966,7 +972,10 @@ public class DataGridTests : TestContext
         DataGridPersonEditorContext? active = null;
         var column = new DataGridColumn
         {
-            Id = "p", Header = "Person", Type = DataGridCellType.Person, Editable = true,
+            Id = "p",
+            Header = "Person",
+            Type = DataGridCellType.Person,
+            Editable = true,
             PersonEditor = ctx => b => { active = ctx; b.AddContent(0, "Pick"); }
         };
         var cut = RenderEdit(edits, null, new[] { column }, new[] { R(("p", new DataGridPerson("a", "Ann"))) });
@@ -1159,8 +1168,12 @@ public class DataGridTests : TestContext
     {
         var column = new DataGridColumn
         {
-            Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number,
-            Locale = "de", Parse = (text, _) => text + " mg"
+            Id = "dose",
+            Header = "Dose",
+            Editable = true,
+            Editor = DataGridEditor.Number,
+            Locale = "de",
+            Parse = (text, _) => text + " mg"
         };
         var edits = new List<DataGridCellEdit>();
         var cut = Render(new[] { column }, new[] { R(("dose", 1.234f)) }, p =>

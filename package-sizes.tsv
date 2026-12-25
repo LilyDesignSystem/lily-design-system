@@ -33,7 +33,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-time-zone-picker	25295	94014
 @lilydesignsystem/html-calendar	39233	145573
 @lilydesignsystem/html-color-picker	14580	44244
-@lilydesignsystem/html-data-grid	45880	172780
+@lilydesignsystem/html-data-grid	51191	190732
 @lilydesignsystem/html-date-time-picker	33974	127264
 @lilydesignsystem/html-filter	21779	78893
 @lilydesignsystem/html-gantt-chart	51104	183493
@@ -57,7 +57,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/locale-translations	345748	1708560
 @lilydesignsystem/nunjucks-calendar	28632	110975
 @lilydesignsystem/nunjucks-color-picker	17052	51662
-@lilydesignsystem/nunjucks-data-grid	45775	171684
+@lilydesignsystem/nunjucks-data-grid	51172	189453
 @lilydesignsystem/nunjucks-date-time-picker	28413	109563
 @lilydesignsystem/nunjucks-filter	21435	77044
 @lilydesignsystem/nunjucks-gantt-chart	47349	173723
@@ -82,7 +82,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/pattern-testers	31472	209093
 @lilydesignsystem/react-calendar	34901	136113
 @lilydesignsystem/react-color-picker	13879	44780
-@lilydesignsystem/react-data-grid	44729	168678
+@lilydesignsystem/react-data-grid	49567	185800
 @lilydesignsystem/react-date-time-picker	26337	98319
 @lilydesignsystem/react-filter	19986	73916
 @lilydesignsystem/react-gantt-chart	44256	168531
@@ -179,7 +179,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-time-zone-picker	11764	33344
 @lilydesignsystem/web-components-calendar	39255	145683
 @lilydesignsystem/web-components-color-picker	14665	44539
-@lilydesignsystem/web-components-data-grid	45704	171294
+@lilydesignsystem/web-components-data-grid	51005	189246
 @lilydesignsystem/web-components-date-time-picker	34848	130138
 @lilydesignsystem/web-components-filter	21809	79038
 @lilydesignsystem/web-components-gantt-chart	50562	182611
