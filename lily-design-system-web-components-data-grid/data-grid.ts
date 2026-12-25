@@ -1254,10 +1254,10 @@ export class DataGrid extends HTMLElement {
 
     // ---- Windowing ----
 
-    #renderItems(): RenderItem[] {
+    #renderItems(focusedRow?: number): RenderItem[] {
         return windowItems(
             this.#pageEntries.length,
-            () => this.#activeRow,
+            () => focusedRow ?? this.#activeRow,
             () => this.#scrollTop,
             this.#virtualize,
         );
@@ -2031,7 +2031,7 @@ export class DataGrid extends HTMLElement {
         // Body.
         const tbody = el("tbody", "data-table-body");
         const selectedSet = this.#selectedSet();
-        for (const item of this.#renderItems()) {
+        const buildRow = (item: RenderItem): HTMLTableRowElement => {
             if (item.kind === "spacer") {
                 const spacer = el(
                     "tr",
@@ -2040,10 +2040,11 @@ export class DataGrid extends HTMLElement {
                     el("td", undefined, { colspan: this.#lastCol + 1 }),
                 );
                 spacer.style.height = `${item.rows * (this.#virtualize?.rowHeight ?? 0)}px`;
-                tbody.append(spacer);
-                continue;
+                return spacer;
             }
             const rowIndex = item.index;
+            // Pointer focus can move between scroll events without a full render.
+            const { row: activeRow, col: activeCol } = this.#roving;
             const entry = this.#pageEntries[rowIndex];
             const tr = el("tr", `data-table-row ${this.#rowClass?.(entry.row) ?? ""}`.trim(), {
                 "aria-selected": this.#hasSelection ? String(selectedSet.has(entry.id)) : null,
@@ -2123,8 +2124,31 @@ export class DataGrid extends HTMLElement {
                 this.#buildCellBody(cell, entry, column, ctx);
                 tr.append(cell);
             });
-            tbody.append(tr);
-        }
+            return tr;
+        };
+        // Scrolling changes only the window. The surviving rows stay in order,
+        // so never detach one (including a focused editor, its caret and IME).
+        let mounted = new Map<string | number, HTMLTableRowElement>();
+        const updateWindow = () => {
+            const focused = isGrid
+                ? null
+                : tbody.querySelector<HTMLElement>("[data-row]:focus-within");
+            const items = this.#renderItems(focused ? Number(focused.dataset.row) : undefined);
+            const next = new Map<string | number, HTMLTableRowElement>();
+            for (const item of items) {
+                const key = item.kind === "row" ? item.index : item.key + ":" + item.rows;
+                next.set(key, mounted.get(key) ?? buildRow(item));
+            }
+            for (const [key, row] of mounted) if (!next.has(key)) row.remove();
+            let cursor = tbody.firstElementChild;
+            for (const row of next.values()) {
+                if (row === cursor) cursor = row.nextElementSibling;
+                else tbody.insertBefore(row, cursor);
+            }
+            mounted = next;
+        };
+        if (this.#virtualize) updateWindow();
+        else for (const item of this.#renderItems()) tbody.append(buildRow(item));
         if (this.#pageEntries.length === 0 && this.#empty) {
             const content = nodeOf(this.#empty());
             const td = el("td", "data-table-td data-grid-empty", {
@@ -2171,8 +2195,10 @@ export class DataGrid extends HTMLElement {
                 scroll.style.height = `${this.#virtualize.height}px`;
                 scroll.style.overflow = "auto";
                 scroll.addEventListener("scroll", () => {
+                    if (scroll !== this.#scrollEl || scroll.scrollTop === this.#scrollTop) return;
                     this.#scrollTop = scroll.scrollTop;
-                    this.#render();
+                    updateWindow();
+                    this.#normaliseWidgets();
                 });
             }
             scroll.append(table);

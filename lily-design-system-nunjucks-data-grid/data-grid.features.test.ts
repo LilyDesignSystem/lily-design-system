@@ -113,6 +113,103 @@ describe("search: every word, any order, ignoring diacritics; Escape clears; fie
     });
 });
 
+describe("virtual scrolling", () => {
+    const cell = (r: number, c: number) =>
+        grid.querySelector<HTMLElement>(`.data-table-body [data-row="${r}"][data-col="${c}"]`)!;
+    function virtualGrid(props: Partial<DataGrid> = {}) {
+        const rows = Array.from({ length: 200 }, (_, i) => ({ name: "User " + i, email: "" }));
+        mount({ rows, virtualize: { rowHeight: 20, height: 100, overscan: 0 }, ...props });
+        const scroll = grid.querySelector<HTMLElement>(".data-grid-scroll")!;
+        function move(top: number) {
+            scroll.scrollTop = top;
+            scroll.dispatchEvent(new Event("scroll"));
+        }
+        return { scroll, move };
+    }
+
+    test("§8.55 scrolling keeps focus, row order and the scroll region across overlapping windows", () => {
+        const { scroll, move } = virtualGrid();
+        const first = cell(0, 0);
+        first.focus();
+        const common = cell(3, 0);
+        move(60);
+        expect(document.activeElement).toBe(first);
+        expect(cell(3, 0)).toBe(common);
+        expect(firstCol()).toEqual(["User 0", "User 3", "User 4", "User 5", "User 6", "User 7"]);
+        move(1000);
+        expect(firstCol()).toEqual([
+            "User 0",
+            "User 50",
+            "User 51",
+            "User 52",
+            "User 53",
+            "User 54",
+        ]);
+        expect(cell(50, 0).parentElement!.getAttribute("aria-rowindex")).toBe("52");
+        cell(52, 1).focus();
+        move(0);
+        expect(firstCol()).toEqual(["User 0", "User 1", "User 2", "User 3", "User 4", "User 52"]);
+        expect(document.activeElement).toBe(cell(52, 1));
+        expect(grid.querySelectorAll('[data-col][tabindex="0"]')).toHaveLength(1);
+        expect(grid.querySelector(".data-grid-scroll")).toBe(scroll);
+        key(cell(52, 1), "ArrowDown");
+        expect(document.activeElement).toBe(cell(53, 1));
+    });
+
+    test("§8.55 table mode keeps a focused control in its row until focus leaves", () => {
+        const { move } = virtualGrid({ mode: "table", selectionMode: "multiple" });
+        const checkbox = cell(1, 0).querySelector("input")!;
+        checkbox.focus();
+        move(1000);
+        expect(document.activeElement).toBe(checkbox);
+        expect(cell(1, 0).querySelector("input")).toBe(checkbox);
+        expect(cell(50, 0)).toBeTruthy();
+        checkbox.blur();
+        move(1100);
+        expect(cell(1, 0)).toBeNull();
+    });
+
+    test("§8.55 scroll events from the old region cannot move a new page or steal focus", () => {
+        const { move } = virtualGrid({ pageSize: 50 });
+        grid.page = 2;
+        cell(0, 0).focus();
+        move(400);
+        expect(document.activeElement).toBe(cell(0, 0));
+        expect(firstCol()).toEqual(["User 50", "User 51", "User 52", "User 53", "User 54"]);
+    });
+
+    test("§8.55 scrolling retains the active draft, its selection and exactly one commit", () => {
+        const onCellEdit = vi.fn();
+        virtualGrid({ columns: [{ id: "name", header: "Name", editable: true }], onCellEdit });
+        cell(2, 0).focus();
+        key(cell(2, 0), "F2");
+        const field = grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        field.value = "New name";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        field.setSelectionRange(1, 4);
+        const scroll = grid.querySelector<HTMLElement>(".data-grid-scroll")!;
+        scroll.scrollTop = 1100;
+        scroll.dispatchEvent(new Event("scroll"));
+        expect(document.activeElement).toBe(field);
+        expect([field.selectionStart, field.selectionEnd]).toEqual([1, 4]);
+        expect(cell(55, 0)).toBeTruthy();
+        expect(onCellEdit).not.toHaveBeenCalled();
+        key(field, "Enter");
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ value: "New name", previous: "User 2" }),
+        );
+    });
+
+    test("§8.55 filtering a deeply scrolled view renders the matching rows immediately", () => {
+        const { move } = virtualGrid();
+        move(3000);
+        grid.filter = "User 199";
+        expect(firstCol()).toEqual(["User 199"]);
+        grid.filter = "absent";
+        expect(firstCol()).toEqual([]);
+    });
+});
+
 describe("rowFilter and multi-column sort", () => {
     const people = [
         { name: "Bob", team: "b", age: 30 },
