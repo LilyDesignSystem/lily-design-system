@@ -87,14 +87,16 @@ export function moveColumnOrder(
     columnId: string,
     toVisibleIndex: number,
 ): { order: string[]; to: number; count: number } | null {
+    if (!Number.isInteger(toVisibleIndex)) return null;
     const ids = [...visibleIds];
     const from = ids.indexOf(columnId);
     const to = Math.min(Math.max(toVisibleIndex, 0), ids.length - 1);
     if (from === -1 || from === to) return null;
     ids.splice(to, 0, ...ids.splice(from, 1));
     // Hidden columns keep their places in the full order; visible ones are re-sequenced around them.
+    const visible = new Set(ids);
     let next = 0;
-    const order = fullOrder.map((id) => (ids.includes(id) ? ids[next++] : id));
+    const order = fullOrder.map((id) => (visible.has(id) ? ids[next++] : id));
     return { order, to, count: ids.length };
 }
 

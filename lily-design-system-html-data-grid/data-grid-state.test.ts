@@ -141,6 +141,25 @@ describe("nextSelection", () => {
 });
 
 describe("moveColumnOrder", () => {
+    test.each([NaN, Infinity, -Infinity, 1.5])(
+        "rejects an invalid target %s without reordering",
+        (target) => {
+            expect(
+                moveColumnOrder(["a", "b", "c"], ["a", "hidden", "b", "c"], "b", target),
+            ).toBeNull();
+        },
+    );
+    test("a wide grid keeps all interleaved hidden positions and never mutates inputs", () => {
+        const ids = Object.freeze(Array.from({ length: 2000 }, (_, i) => String(i)));
+        const visible = Object.freeze(ids.filter((_, i) => i % 2 === 0));
+        const moved = moveColumnOrder(visible, ids, "0", 999)!;
+        expect(moved.order.filter((_, i) => i % 2 === 1)).toEqual(
+            ids.filter((_, i) => i % 2 === 1),
+        );
+        expect(moved.order.filter((_, i) => i % 2 === 0)).toEqual([...visible.slice(1), "0"]);
+        expect(moved.to).toBe(999);
+    });
+
     test("moves a visible column and keeps hidden ones in their places", () => {
         // full order a h b c, with h hidden: moving c to the front gives c h a b
         expect(moveColumnOrder(["a", "b", "c"], ["a", "h", "b", "c"], "c", 0)).toEqual({
