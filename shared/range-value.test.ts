@@ -59,3 +59,21 @@ test("angle steps start at the minimum and ties choose the higher available step
     expect(steppedRangeValue(2, 0, 4, 1e-110)).toBe(2);
     expect(steppedRangeValue(1, 0, 4, 10)).toBe(0);
 });
+
+test("a negative origin cannot turn a value below a midpoint into a tie", () => {
+    expect(steppedRangeValue(0.49999999999999994, -1, 10, 1)).toBe(0);
+    expect(steppedRangeValue(0.49, -1e15, 5, 1)).toBe(0);
+    expect(steppedRangeValue(0.5, -1e15, 5, 1)).toBe(1);
+    expect(steppedRangeValue(-1.5150000000000001, -10.1, 13.13, 1.01)).toBe(-2.02);
+    expect(steppedRangeValue(0.000014999999999999999, -1e-5, 4e-5, 1e-5)).toBe(1e-5);
+    expect(steppedRangeValue(-0.5000000000000001, -10, 10, 1)).toBe(-1);
+    expect(steppedRangeValue(0.14999999999999997, -90, 90, 0.1)).toBe(0.1);
+    expect(steppedRangeValue(0.15, -90, 90, 0.1)).toBe(0.2);
+});
+
+test("the last step stays on the scale when the maximum just misses it", () => {
+    expect(steppedRangeValue(2, -1, 0.9999999999999999, 1)).toBe(0);
+    expect(steppedRangeValue(14, -10.1, 13.129999999999999, 1.01)).toBe(12.12);
+    expect(steppedRangeValue(3, -1e15, 2.99, 1)).toBe(2);
+    expect(steppedRangeValue(-0.1, -10, -0.10000000000000002, 0.1)).toBe(-0.2);
+});

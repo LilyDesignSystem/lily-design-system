@@ -100,3 +100,15 @@ test("an empty angle has a numeric accessible value", () => {
     expect(field.getAttribute("aria-valuenow")).toBe(field.value);
     expect(field.getAttribute("aria-valuetext")).toBe(field.value + "°");
 });
+
+test("a negative minimum preserves angles just below a decimal midpoint", () => {
+    const fixture = TestBed.createComponent(AngleSliderRangeInput);
+    fixture.componentRef.setInput("min", -90);
+    fixture.componentRef.setInput("step", 0.1);
+    fixture.componentRef.setInput("value", "0.14999999999999997");
+    fixture.detectChanges();
+    const field: HTMLInputElement = fixture.nativeElement.querySelector("input");
+    expect(field.value).toBe("0.1");
+    expect(field.getAttribute("aria-valuenow")).toBe("0.1");
+    expect(field.getAttribute("aria-valuetext")).toBe("0.1°");
+});

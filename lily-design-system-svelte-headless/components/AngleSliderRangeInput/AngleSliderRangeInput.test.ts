@@ -181,3 +181,13 @@ describe("AngleSliderRangeInput", () => {
         void unmount(component);
     });
 });
+
+test("a negative minimum preserves angles just below a decimal midpoint", () => {
+    render(Subject, {
+        props: { label: "Rotation", min: -90, step: 0.1, value: 0.14999999999999997 },
+    });
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    expect(field.value).toBe("0.1");
+    expect(field.getAttribute("aria-valuenow")).toBe("0.1");
+    expect(field.getAttribute("aria-valuetext")).toBe("0.1°");
+});

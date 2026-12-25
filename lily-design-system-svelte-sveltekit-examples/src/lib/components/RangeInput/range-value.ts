@@ -29,12 +29,21 @@ export function steppedRangeValue(value: number, min: number, max: number, step:
     };
     const start = shift(min, digits);
     const stride = shift(increment, digits);
-    const span = shift(max, digits) - start;
+    const end = Math.floor(shift(max, digits));
     // Leave extreme scales to the native control when steps cannot be counted safely.
-    if (![start, stride, Math.round(span)].every(Number.isSafeInteger)) return bounded;
-    const nearest = Math.round((shift(bounded, digits) - start) / stride);
-    const last = Math.floor(span / stride);
-    return rangeValue(shift(start + Math.min(nearest, last) * stride, -digits), min, max);
+    if (![start, stride, end, end - start].every(Number.isSafeInteger)) return bounded;
+
+    // Subtract the origin only from whole units. Subtracting a negative
+    // minimum from the fractional position can round it up to a false tie.
+    let whole = Math.floor(shift(bounded, digits));
+    // Shifting 13.129999999999999 by two places can itself round to 1313.
+    // Check the candidate and the midpoint in the original units.
+    if (shift(whole, -digits) > bounded) whole--;
+    const previous = whole - ((whole - start) % stride);
+    const low = shift(previous, -digits);
+    const high = shift(previous + stride, -digits);
+    const midpoint = shift(previous + stride / 2, -digits);
+    return high <= max && bounded > low && bounded >= midpoint ? high : low;
 }
 
 /** The browser may round to the nearest step without firing an input event.
