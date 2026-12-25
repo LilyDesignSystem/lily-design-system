@@ -16,6 +16,34 @@ public class VectorTests
             .ToList();
     }
 
+    [Theory]
+    [InlineData("nextWheelIndex")]
+    [InlineData("wheelTypeaheadIndex")]
+    public void WheelPickerNavigation(string fn)
+    {
+        // The native API takes integer positions and page sizes. Run the valid
+        // moves, including pages larger than the native integer range.
+        var cases = Cases("wheel-picker", fn).Where(c => !c.TryGetProperty("throws", out _)).ToList();
+        Assert.NotEmpty(cases);
+        foreach (var c in cases)
+        {
+            var args = c.GetProperty("args");
+            var options = args[0].EnumerateArray().Select(item => new WheelPickerOption(
+                item.GetProperty("value").GetString()!,
+                item.GetProperty("label").GetString()!,
+                item.TryGetProperty("disabled", out var disabled) && disabled.GetBoolean())).ToArray();
+            var current = args[1].GetInt32();
+            var key = args[2].GetString()!;
+            var loop = args.GetArrayLength() > 3 && args[3].TryGetProperty("loop", out var wrap) && wrap.GetBoolean();
+            var page = args.GetArrayLength() > 3 && args[3].TryGetProperty("pageSize", out var size)
+                ? (int)Math.Min(int.MaxValue, size.GetDouble()) : 5;
+            var actual = fn == "nextWheelIndex"
+                ? WheelPickerKeys.NextIndex(options, current, key, loop, page)
+                : WheelPickerKeys.TypeaheadIndex(options, current, key);
+            Assert.Equal(c.GetProperty("expected").GetInt32(), actual);
+        }
+    }
+
     [Fact]
     public void IpsSectionCodes()
     {

@@ -6,6 +6,58 @@
       "fn": "nextWheelIndex",
       "args": [
         [
+          { "label": "A", "value": "0", "disabled": true },
+          { "label": "Éast", "value": "1" },
+          { "label": "East", "value": "2", "disabled": true }
+        ],
+        1,
+        "PageDown",
+        { "loop": true, "pageSize": 2147483647 }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          { "label": "A", "value": "0", "disabled": true },
+          { "label": "Éast", "value": "1" },
+          { "label": "East", "value": "2", "disabled": true }
+        ],
+        2,
+        "PageUp",
+        { "loop": true }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          { "label": "A", "value": "0", "disabled": true },
+          { "label": "Éast", "value": "1" },
+          { "label": "East", "value": "2", "disabled": true }
+        ],
+        1,
+        "ee"
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [[{ "value": "1", "label": "East", "disabled": true }], 0, "PageDown"],
+      "expected": -1
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [[{ "value": "1", "label": "East", "disabled": true }], 0, "e"],
+      "expected": -1
+    },
+    { "fn": "nextWheelIndex", "args": [[], -1, "PageUp"], "expected": -1 },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
           {
             "value": "0",
             "label": "A",
