@@ -233,7 +233,10 @@ fires `onSelectionChange` with the new id array.
 and, independently, `ArrowLeft`/`ArrowRight` when that handle itself
 is focused (its own tab stop, outside the grid's roving-tabindex
 system — a resize handle is not a grid cell). Width is clamped to a
-40px minimum either way.
+40px minimum either way. The pointer that starts the drag owns it until
+release, cancellation, loss of capture, window blur or grid teardown.
+Other pointers cannot change the width or end that drag. Cancellation
+keeps the last applied width. A new drag starts from that width.
 
 **Column visibility.** Hiding a `hidable` column removes its `<th>`
 and every row's corresponding `<td>` from the DOM outright — not a

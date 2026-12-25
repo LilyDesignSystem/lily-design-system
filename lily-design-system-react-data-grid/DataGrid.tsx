@@ -21,6 +21,7 @@ import {
 import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
+import { createGridResize } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
     EMPTY_HISTORY,
@@ -993,23 +994,13 @@ export function DataGrid({
         }
     }
 
-    function onResizePointerDown(column: DataGridColumn, event: React.PointerEvent): void {
-        event.preventDefault();
-        const startX = event.clientX;
-        const target = event.target as HTMLElement;
-        const startWidth =
-            widthFor(column) ?? target.closest("th")?.getBoundingClientRect().width ?? 120;
-        target.setPointerCapture?.(event.pointerId);
+    const [resize] = React.useState(createGridResize);
+    React.useLayoutEffect(() => resize.stop, [resize]);
 
-        function onMove(moveEvent: PointerEvent): void {
-            setWidth(column, startWidth + (moveEvent.clientX - startX));
-        }
-        function onUp(): void {
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-        }
-        window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onUp);
+    function onResizePointerDown(column: DataGridColumn, event: React.PointerEvent): void {
+        resize.start(event, event.currentTarget as HTMLElement, widthFor(column), (width) =>
+            setWidth(column, width),
+        );
     }
 
     // ---------------------------------------------------------------

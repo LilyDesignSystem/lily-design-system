@@ -23,6 +23,7 @@ import {
 import { foldText, searchTerms } from "./search-text.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { gridMove } from "./grid-navigation.js";
+import { createGridResize } from "./grid-resize.js";
 import { missingLabels, type LabelFeatures } from "./label-coverage.js";
 import {
     EMPTY_HISTORY,
@@ -878,6 +879,12 @@ export class DataGrid extends HTMLElement {
     }
 
     // ---- Lifecycle ----
+
+    readonly #resize = createGridResize();
+
+    disconnectedCallback(): void {
+        this.#resize.stop();
+    }
 
     connectedCallback(): void {
         this.#restoreView();
@@ -2004,20 +2011,15 @@ export class DataGrid extends HTMLElement {
                         this.#setWidth(column, current - RESIZE_STEP);
                     }
                 });
-                handle.addEventListener("pointerdown", (e) => {
-                    e.preventDefault();
-                    const startX = e.clientX;
-                    const startWidth =
-                        this.#widthFor(column) ?? th.getBoundingClientRect().width ?? 120;
-                    handle.setPointerCapture?.(e.pointerId);
-                    const onMove = (moveEvent: PointerEvent): void =>
-                        this.#setWidth(column, startWidth + (moveEvent.clientX - startX));
-                    const onUp = (): void => {
-                        window.removeEventListener("pointermove", onMove);
-                        window.removeEventListener("pointerup", onUp);
-                    };
-                    window.addEventListener("pointermove", onMove);
-                    window.addEventListener("pointerup", onUp);
+                handle.addEventListener("pointerdown", (event) => {
+                    // Each width update replaces the header. Keep capture on the stable host.
+                    this.#resize.start(
+                        event,
+                        handle,
+                        this.#widthFor(column),
+                        (width) => this.#setWidth(column, width),
+                        this,
+                    );
                 });
                 th.append(handle);
             }

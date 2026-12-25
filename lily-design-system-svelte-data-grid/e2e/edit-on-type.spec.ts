@@ -112,3 +112,43 @@ for (const update of ["refresh", "lock"]) {
         else await expect(editor).toHaveValue("9");
     });
 }
+
+test("column resize stops on capture loss and accepts another drag and keyboard input", async ({
+    page,
+}) => {
+    const handle = page.getByRole("separator", { name: "Resize Ward" });
+    // Give the headless separator a hit area for real mouse events.
+    await page.addStyleTag({
+        content: ".data-grid-resize-handle { display: inline-block; width: 16px; height: 20px; }",
+    });
+    await handle.evaluate((el) =>
+        el.addEventListener("gotpointercapture", (event) => {
+            el.setAttribute("data-captured", String((event as PointerEvent).pointerId));
+        }),
+    );
+    const box = (await handle.boundingBox())!;
+    const x = Math.ceil(box.x) + 4;
+    const y = Math.ceil(box.y) + 4;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 30, y);
+    await expect(handle).toHaveAttribute("aria-valuenow", "150");
+    await expect(handle).toHaveAttribute("data-captured", /\d+/);
+    await handle.evaluate((el) =>
+        el.releasePointerCapture(Number(el.getAttribute("data-captured"))),
+    );
+    await page.mouse.move(x + 60, y);
+    await page.mouse.move(x + 70, y);
+    await page.mouse.up();
+    await expect(handle).toHaveAttribute("aria-valuenow", "150");
+
+    const next = (await handle.boundingBox())!;
+    const start = Math.ceil(next.x) + 4;
+    await page.mouse.move(start, y);
+    await page.mouse.down();
+    await page.mouse.move(start - 20, y);
+    await page.mouse.up();
+    await expect(handle).toHaveAttribute("aria-valuenow", "130");
+    await handle.press("ArrowRight");
+    await expect(handle).toHaveAttribute("aria-valuenow", "146");
+});

@@ -12,7 +12,7 @@
     let editable = $state(true);
     const columns: DataGridColumn[] = $derived([
         { id: "name", header: "Name", editable: true, editOnType: true },
-        { id: "ward", header: "Ward" },
+        { id: "ward", header: "Ward", resizable: true, width: 120 },
         { id: "dose", header: "Dose", editable, editor: "number" },
     ]);
     let edits: string[] = $state([]);
@@ -41,6 +41,7 @@
     label="Patients"
     {locale}
     messages={{
+        resizeHandle: (header) => `Resize ${header}`,
         editCell: (header, name) => `Edit ${header} for ${name}`,
         cellEditor: (header) => header,
         invalidValue: (header) => `${header} is invalid`,

@@ -13,6 +13,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     Directive,
+    DestroyRef,
     ElementRef,
     Injector,
     TemplateRef,
@@ -50,6 +51,7 @@ import {
 import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
+import { createGridResize } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
     EMPTY_HISTORY,
@@ -1238,6 +1240,7 @@ export class DataGrid {
     private focusedRowId: string | null = null;
 
     constructor() {
+        inject(DestroyRef).onDestroy(this.resize.stop);
         // When the rows on the page change, the roving position follows its record by id; a record that has left the
         // page leaves the position where it is, clamped (§8.150).
         effect(() => {
@@ -1493,22 +1496,15 @@ export class DataGrid {
         }
     }
 
+    private readonly resize = createGridResize();
+
     protected onResizePointerDown(column: DataGridColumn, event: Event): void {
-        const e = event as PointerEvent;
-        e.preventDefault();
-        const startX = e.clientX;
-        const target = e.target as HTMLElement;
-        const startWidth =
-            this.widthFor(column) ?? target.closest("th")?.getBoundingClientRect().width ?? 120;
-        target.setPointerCapture?.(e.pointerId);
-        const onMove = (moveEvent: PointerEvent): void =>
-            this.setWidth(column, startWidth + (moveEvent.clientX - startX));
-        const onUp = (): void => {
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-        };
-        window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onUp);
+        this.resize.start(
+            event as PointerEvent,
+            event.currentTarget as HTMLElement,
+            this.widthFor(column),
+            (width) => this.setWidth(column, width),
+        );
     }
 
     // ---- Column visibility, pagination ----

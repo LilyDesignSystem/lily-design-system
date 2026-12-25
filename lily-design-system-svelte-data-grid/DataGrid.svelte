@@ -14,6 +14,7 @@
     import { foldText, searchTerms } from "./search-text";
     import { isRtl, logicalKey } from "./direction";
     import { gridMove } from "./grid-navigation";
+    import { createGridResize } from "./grid-resize";
     import {
         clampRoving,
         filterEntries,
@@ -532,25 +533,13 @@
         }
     }
 
-    function onResizePointerDown(column: DataGridColumn, event: PointerEvent): void {
-        event.preventDefault();
-        const startX = event.clientX;
-        const startWidth =
-            widthFor(column) ??
-            (event.target as HTMLElement).closest("th")?.getBoundingClientRect().width ??
-            120;
-        const target = event.target as HTMLElement;
-        target.setPointerCapture?.(event.pointerId);
+    const resize = createGridResize();
+    $effect(() => resize.stop);
 
-        function onMove(moveEvent: PointerEvent): void {
-            setWidth(column, startWidth + (moveEvent.clientX - startX));
-        }
-        function onUp(): void {
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-        }
-        window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onUp);
+    function onResizePointerDown(column: DataGridColumn, event: PointerEvent): void {
+        resize.start(event, event.currentTarget as HTMLElement, widthFor(column), (width) =>
+            setWidth(column, width),
+        );
     }
 
     // ---------------------------------------------------------------

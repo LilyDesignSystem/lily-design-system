@@ -3862,3 +3862,75 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
         );
     });
 });
+
+describe("column resize pointer ownership", () => {
+    function setupResize() {
+        const columns = [{ id: "name", header: "Name", resizable: true, width: 120 }];
+        const { unmount } = renderGrid({ label: "Users", columns, rows: [], labels: LABELS });
+        const handle = () => document.querySelector<HTMLElement>(".data-grid-resize-handle")!;
+        const width = () => handle().getAttribute("aria-valuenow");
+        async function send(type: string, pointerId: number, clientX = 100) {
+            const target =
+                type === "pointerdown" || type === "lostpointercapture" ? handle() : window;
+            const event = new PointerEvent(type, {
+                pointerId,
+                clientX,
+                bubbles: true,
+                cancelable: true,
+            });
+            act(() => {
+                target.dispatchEvent(event);
+            });
+        }
+        return { send, width, unmount };
+    }
+
+    test.each(["pointercancel", "lostpointercapture"])(
+        "%s stops the drag and permits a fresh one",
+        async (end) => {
+            const { send, width } = setupResize();
+            await send("pointerdown", 1);
+            await send(end, 1);
+            await send("pointermove", 1, 180);
+            expect(width()).toBe("120");
+            await send("pointerdown", 2);
+            await send("pointermove", 2, 130);
+            await send("pointermove", 2, 140);
+            await send("pointerup", 2);
+            await send("pointermove", 2, 200);
+            expect(width()).toBe("160");
+        },
+    );
+
+    test("another pointer cannot move, take over or end the drag", async () => {
+        const { send, width } = setupResize();
+        await send("pointerdown", 1);
+        await send("pointerdown", 2, 150);
+        await send("pointermove", 2, 180);
+        expect(width()).toBe("120");
+        await send("pointerup", 2);
+        await send("pointercancel", 2);
+        await send("lostpointercapture", 2);
+        await send("pointermove", 1, 10);
+        expect(width()).toBe("40");
+        await send("pointerup", 1);
+    });
+
+    test("teardown removes the active window move listener", async () => {
+        const added = vi.spyOn(window, "addEventListener");
+        const removed = vi.spyOn(window, "removeEventListener");
+        try {
+            const { send, unmount } = setupResize();
+            await send("pointerdown", 1);
+            const move = added.mock.calls.find(([type]) => type === "pointermove")!;
+            expect(move).toBeDefined();
+            unmount();
+            expect(
+                removed.mock.calls.some(([type, fn]) => type === "pointermove" && fn === move[1]),
+            ).toBe(true);
+        } finally {
+            added.mockRestore();
+            removed.mockRestore();
+        }
+    });
+});

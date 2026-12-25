@@ -494,7 +494,7 @@ public partial class DataGrid : ComponentBase
             var i = _visible.ToList().FindIndex(c => c.Id == column.Id);
             var before = (column.Pinned == DataGridPinned.Start ? _visible.Take(i) : _visible.Skip(i + 1)).Where(c => c.Pinned == column.Pinned).ToList();
             var widths = before.Select(WidthFor).ToList();
-            if (widths.All(w => w is not null)) parts.Add($"--data-grid-pinned-offset:{widths.Sum(w => w ?? 0)}px");
+            if (widths.All(w => w is not null)) parts.Add($"--data-grid-pinned-offset:{widths.Sum(w => (long)(w ?? 0))}px");
         }
         return parts.Count > 0 ? string.Join(";", parts) : null;
     }
@@ -522,10 +522,10 @@ public partial class DataGrid : ComponentBase
 
     private async Task OnResizeKeyDownAsync(DataGridColumn column, KeyboardEventArgs args)
     {
-        var current = WidthFor(column) ?? 120;
-        if (args.Key == "ArrowRight") _columnWidths[column.Id] = Math.Max(MinColumnWidth, current + ResizeStep);
-        else if (args.Key == "ArrowLeft") _columnWidths[column.Id] = Math.Max(MinColumnWidth, current - ResizeStep);
-        else return;
+        if (args.Key is not ("ArrowRight" or "ArrowLeft")) return;
+        long current = WidthFor(column) ?? 120;
+        var delta = args.Key == "ArrowRight" ? ResizeStep : -ResizeStep;
+        _columnWidths[column.Id] = (int)Math.Clamp(current + delta, MinColumnWidth, int.MaxValue);
         await PersistAsync();
     }
 

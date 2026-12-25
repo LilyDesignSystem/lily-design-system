@@ -270,6 +270,31 @@ public class DataGridTests : TestContext
         Assert.Contains("width:104px", cut.Find(".data-table-head .data-table-th[data-col='0']").GetAttribute("style"));
     }
 
+    [Theory]
+    [InlineData(47, "ArrowLeft", "40")]
+    [InlineData(int.MaxValue - 5, "ArrowRight", "2147483647")]
+    public void Keyboard_Resize_Clamps_At_The_Width_Boundaries(int initial, string key, string expected)
+    {
+        var cut = Render(new[] { new DataGridColumn { Id = "name", Header = "Name", Width = initial, Resizable = true } });
+        cut.Find("[role='separator']").KeyDown(Key(key));
+        Assert.Equal(expected, cut.Find("[role='separator']").GetAttribute("aria-valuenow"));
+        Assert.Contains($"width:{expected}px", cut.Find(".data-table-head .data-table-th").GetAttribute("style"));
+    }
+
+    [Fact]
+    public void Resizing_A_Pinned_Column_Can_Carry_The_Combined_Offset_Past_Int_MaxValue()
+    {
+        var cut = Render(new[]
+        {
+            new DataGridColumn { Id = "a", Header = "A", Pinned = DataGridPinned.Start, Width = int.MaxValue - 50 },
+            new DataGridColumn { Id = "b", Header = "B", Pinned = DataGridPinned.Start, Width = 50, Resizable = true },
+            new DataGridColumn { Id = "c", Header = "C", Pinned = DataGridPinned.Start },
+        });
+        cut.Find("[role='separator']").KeyDown(Key("ArrowRight"));
+        var last = cut.FindAll(".data-table-head .data-table-th")[2];
+        Assert.Contains("--data-grid-pinned-offset:2147483663px", last.GetAttribute("style"));
+    }
+
     [Fact]
     public void Section_8_23_The_Resize_Handle_Exposes_Its_Minimum_Width()
     {
