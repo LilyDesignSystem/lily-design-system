@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Microsoft.AspNetCore.Components;
@@ -364,6 +366,28 @@ public class ListboxTests : TestContext
     }
 
     [Fact]
+    public void Nonpositive_page_size_uses_the_default_ten_options()
+    {
+        var (cut, moves) = Typeahead();
+        cut.SetParametersAndRender(p => p.Add(x => x.PageSize, 0).Add(x => x.OptionCount, 15));
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
+        Assert.Equal(new[] { 10 }, moves);
+    }
+
+    [Fact]
+    public void Typeahead_starts_a_new_prefix_when_the_clock_moves_backwards()
+    {
+        var (cut, moves) = Typeahead();
+        var root = cut.Find(".listbox");
+        root.KeyDown(new KeyboardEventArgs { Key = "b" });
+        // Simulate a clock correction without changing the machine clock or waiting.
+        typeof(Listbox).GetField("_typeaheadAt", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(cut.Instance, DateTimeOffset.MaxValue);
+        root.KeyDown(new KeyboardEventArgs { Key = "a" });
+        Assert.Equal(new[] { 1, 0 }, moves);
+    }
+
+    [Fact]
     public void Typeahead_repeating_one_letter_cycles_through_the_options_that_start_with_it()
     {
         var (cut, moves) = Typeahead();
@@ -389,7 +413,7 @@ public class ListboxTests : TestContext
     {
         var (cut, moves) = Typeahead(active: -1, count: 0);
         var root = cut.Find(".listbox");
-        foreach (var key in new[] { "ArrowDown", "ArrowUp", "Home", "a" })
+        foreach (var key in new[] { "ArrowDown", "ArrowUp", "Home", "End", "a" })
             root.KeyDown(new KeyboardEventArgs { Key = key });
         Assert.Empty(moves);
         Assert.Equal(-1, cut.Instance.ActiveIndex);
