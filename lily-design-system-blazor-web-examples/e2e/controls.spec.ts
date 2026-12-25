@@ -193,3 +193,23 @@ test("contents nav: the section in view reaches C#", async ({ page }) => {
         page.getByTestId("contents").getByRole("link", { name: "Second" }),
     ).toHaveAttribute("aria-current", "true");
 });
+
+test("slider reset restores the C# binding and the form value", async ({ page }) => {
+    const slider = page.getByTestId("slider");
+    const state = page.getByTestId("slider-state");
+    await slider.press("End");
+    await expect(state).toHaveText("Volume: 200");
+    const submitted = await slider.evaluate((input: HTMLInputElement) => {
+        const form = document.createElement("form");
+        form.id = "volume-settings";
+        document.body.append(form);
+        input.setAttribute("form", form.id);
+        input.name = "volume";
+        form.reset();
+        return new FormData(form).get("volume");
+    });
+    expect(submitted).toBe("150");
+    await expect(state).toHaveText("Volume: 150");
+    await slider.press("ArrowLeft");
+    await expect(state).toHaveText("Volume: 149");
+});

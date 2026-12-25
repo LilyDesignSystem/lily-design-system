@@ -6,6 +6,13 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class RangeInputTests : TestContext
 {
+    public RangeInputTests()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        var handle = module.SetupModule("attachRangeReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
     [Theory]
     [InlineData(120, 50, 135, "120", "120", "120")]
     [InlineData(double.NaN, double.PositiveInfinity, double.NaN, "0", "100", "50")]

@@ -52,6 +52,8 @@ public class ModuleLifetimeTests : TestContext
 
     private IRenderedFragment Show(string name) => name switch
     {
+        nameof(Slider) => RenderComponent<Slider>(p => p.Add(x => x.Label, "Volume")),
+        nameof(RangeInput) => RenderComponent<RangeInput>(p => p.Add(x => x.Label, "Volume")),
         nameof(AngleSliderRangeInput) => RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Label, "Angle")),
         nameof(BodyMap) => RenderComponent<BodyMap>(p => p
             .Add(x => x.Label, "Where does it hurt?").Add(x => x.Regions, [new BodyMapRegion("head", "Head")])),
@@ -64,6 +66,8 @@ public class ModuleLifetimeTests : TestContext
 
     private static IAsyncDisposable Instance(IRenderedFragment cut) => cut switch
     {
+        IRenderedComponent<Slider> c => c.Instance,
+        IRenderedComponent<RangeInput> c => c.Instance,
         IRenderedComponent<AngleSliderRangeInput> c => c.Instance,
         IRenderedComponent<BodyMap> c => c.Instance,
         IRenderedComponent<DecisionSupportCard> c => c.Instance,
@@ -74,6 +78,8 @@ public class ModuleLifetimeTests : TestContext
 
     public static TheoryData<string, string> Resetting => new()
     {
+        { nameof(Slider), "attachRangeReset" },
+        { nameof(RangeInput), "attachRangeReset" },
         { nameof(AngleSliderRangeInput), "attachRangeReset" },
         { nameof(BodyMap), "attachRegionReset" },
         { nameof(DecisionSupportCard), "attachDecisionReset" },

@@ -6,6 +6,13 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class SliderTests : TestContext
 {
+    public SliderTests()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        var handle = module.SetupModule("attachRangeReset", _ => true);
+        handle.SetupVoid("dispose").SetVoidResult();
+    }
+
     private IRenderedComponent<Slider> Make(Action<ComponentParameterCollectionBuilder<Slider>>? more = null) =>
         RenderComponent<Slider>(p =>
         {

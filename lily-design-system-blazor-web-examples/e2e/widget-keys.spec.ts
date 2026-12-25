@@ -170,3 +170,21 @@ test("a range keeps a value above 100 when its max is higher", async ({ page }) 
     await page.keyboard.press("ArrowRight");
     await expect(page.getByTestId("bound-state")).toContainText("volume: 151;");
 });
+
+test("a cancelled second reset preserves the range reset in C#", async ({ page }) => {
+    const range = page.getByTestId("bound-range");
+    const state = page.getByTestId("bound-state");
+    await range.press("Home");
+    await expect(state).toContainText("volume: 0;");
+    await range.evaluate((input: HTMLInputElement) => {
+        const form = document.createElement("form");
+        form.id = "bound-settings";
+        document.body.append(form);
+        input.setAttribute("form", form.id);
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+    });
+    await expect(state).toContainText("volume: 150;");
+    await expect(range).toHaveValue("150");
+});

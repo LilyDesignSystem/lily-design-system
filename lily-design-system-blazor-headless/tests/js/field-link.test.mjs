@@ -373,3 +373,111 @@ test("range resets use the first angle, live scale and current form unless a new
     await tick();
     assert.equal(calls.length, 2);
 });
+
+for (const cancelled of [1, 2]) {
+    test(`range restores its fractional default when reset ${cancelled} of two is cancelled`, async () => {
+        document.body.innerHTML =
+            '<form id="settings"></form><input type="range" min="100" max="200" step="0.25" name="speed" value="150.25" form="settings">';
+        const form = document.forms[0];
+        const field = document.querySelector("input");
+        const calls = [];
+        const handle = attachRangeReset(
+            field,
+            150.25,
+            { invokeMethodAsync: (...args) => calls.push(args) },
+            "OnFormReset",
+        );
+        try {
+            field.value = "180";
+            let count = 0;
+            form.addEventListener("reset", (event) => {
+                if (++count === cancelled) event.preventDefault();
+            });
+            form.reset();
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            assert.equal(new window.FormData(form).get("speed"), "150.25");
+            assert.deepEqual(calls, [["OnFormReset", 150.25]]);
+        } finally {
+            handle.dispose();
+        }
+    });
+}
+
+test("late range attachment preserves the current position until an accepted reset", async () => {
+    document.body.innerHTML = '<form><input type="range" value="70" name="zoom"></form>';
+    const field = document.querySelector("input");
+    const calls = [];
+    const handle = attachRangeReset(
+        field,
+        25,
+        { invokeMethodAsync: (...args) => calls.push(args) },
+        "OnFormReset",
+    );
+    try {
+        assert.equal(field.valueAsNumber, 70);
+        assert.equal(field.defaultValue, "25");
+        field.form.reset();
+        assert.equal(field.valueAsNumber, 25);
+        field.value = "85";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        assert.equal(field.valueAsNumber, 85);
+        assert.deepEqual(calls, []);
+        field.form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        assert.deepEqual(calls, [["OnFormReset", 25]]);
+    } finally {
+        handle.dispose();
+    }
+});
+
+test("a queued input from a disabled range cannot swallow a completed reset", async () => {
+    document.body.innerHTML = '<form><fieldset><input type="range" value="25"></fieldset></form>';
+    const field = document.querySelector("input");
+    const calls = [];
+    const handle = attachRangeReset(
+        field,
+        25,
+        { invokeMethodAsync: (...args) => calls.push(args) },
+        "OnFormReset",
+    );
+    try {
+        field.value = "60";
+        field.form.reset();
+        field.closest("fieldset").disabled = true;
+        field.value = "70";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        assert.equal(field.valueAsNumber, 25);
+        assert.deepEqual(calls, [["OnFormReset", 25]]);
+    } finally {
+        handle.dispose();
+    }
+});
+
+test("a range reset pending on an old form cannot change the new owner's value", async () => {
+    document.body.innerHTML =
+        '<form id="first"></form><form id="next"></form><input type="range" value="25" form="first">';
+    const field = document.querySelector("input");
+    const calls = [];
+    const handle = attachRangeReset(
+        field,
+        25,
+        { invokeMethodAsync: (...args) => calls.push(args) },
+        "OnFormReset",
+    );
+    try {
+        field.form.reset();
+        field.setAttribute("form", "next");
+        field.value = "70";
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        assert.equal(field.valueAsNumber, 70);
+        assert.deepEqual(calls, []);
+        field.form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        assert.deepEqual(calls, [["OnFormReset", 25]]);
+    } finally {
+        handle.dispose();
+    }
+});

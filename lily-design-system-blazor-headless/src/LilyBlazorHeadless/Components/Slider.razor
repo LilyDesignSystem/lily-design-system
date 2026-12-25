@@ -1,5 +1,5 @@
 @namespace LilyBlazorHeadless.Components
-@using System.Globalization
+@inherits RangeInputBase
 
 @*
     Slider component
@@ -16,30 +16,12 @@
         CssClass, AdditionalAttributes (spread onto the input; aria-valuetext goes here).
 *@
 
-<input class="@($"slider {CssClass}".Trim())" type="range" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" min="@Number(Lower)" max="@Number(Upper)" step="@Number(Step)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Bounded(Value)" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input @ref="Field" class="@($"slider {CssClass}".Trim())" type="range" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" min="@Number(Lower)" max="@Number(Upper)" step="@Number(Increment)" disabled="@Disabled" @attributes="AdditionalAttributes" @bind:get="Position" @bind:set="SetValueAsync" @bind:event="oninput" @bind:culture="System.Globalization.CultureInfo.InvariantCulture" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
-    [Parameter] public double Value { get; set; } = 50;
-    [Parameter] public EventCallback<double> ValueChanged { get; set; }
-    [Parameter] public double Min { get; set; } = 0;
-    [Parameter] public double Max { get; set; } = 100;
-    [Parameter] public double Step { get; set; } = 1;
-    [Parameter] public bool Disabled { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
-    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+    [Parameter] public bool Disabled { get; set; }
 
-    private static string Number(double value) => value.ToString(CultureInfo.InvariantCulture);
-
-    private double Lower => double.IsFinite(Min) ? Min : 0;
-    private double Upper => Math.Max(Lower, double.IsFinite(Max) ? Max : 100);
-    private double Bounded(double value) =>
-        double.IsFinite(value) ? Math.Clamp(value, Lower, Upper) : Lower / 2 + Upper / 2;
-
-    private async Task SetValueAsync(double value)
-    {
-        if (Disabled) return;
-        Value = Bounded(value);
-        await ValueChanged.InvokeAsync(Value);
-    }
+    protected override bool IsDisabled => Disabled || base.IsDisabled;
 }

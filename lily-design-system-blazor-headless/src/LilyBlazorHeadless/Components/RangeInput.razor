@@ -1,35 +1,14 @@
 @namespace LilyBlazorHeadless.Components
+@inherits RangeInputBase
 
 @*
     RangeInput component
     a slider input for selecting a value within a range <input type="range">
 *@
 
-<input class="@($"range-input {CssClass}".Trim())" type="range" min="@Lower.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Upper.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="@Step.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Bounded(Value)" @bind:set="SetValueAsync" @bind:event="oninput" />
+<input @ref="Field" class="@($"range-input {CssClass}".Trim())" type="range" min="@Number(Lower)" max="@Number(Upper)" step="@Number(Increment)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes" @bind:get="Position" @bind:set="SetValueAsync" @bind:event="oninput" @bind:culture="System.Globalization.CultureInfo.InvariantCulture" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
-    /// <summary>The current number.</summary>
-    [Parameter] public double Value { get; set; } = 50;
-    /// <summary>The lowest value (0, as Svelte).</summary>
-    [Parameter] public double Min { get; set; } = 0;
-    /// <summary>The highest value (100, as Svelte).</summary>
-    [Parameter] public double Max { get; set; } = 100;
-    /// <summary>The step between values (1, as Svelte).</summary>
-    [Parameter] public double Step { get; set; } = 1;
-    [Parameter] public EventCallback<double> ValueChanged { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
-    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
-
-    private double Lower => double.IsFinite(Min) ? Min : 0;
-    private double Upper => Math.Max(Lower, double.IsFinite(Max) ? Max : 100);
-    private double Bounded(double value) =>
-        double.IsFinite(value) ? Math.Clamp(value, Lower, Upper) : Lower / 2 + Upper / 2;
-
-    private async Task SetValueAsync(double value)
-    {
-        if (AdditionalAttributes?.TryGetValue("disabled", out var disabled) == true && disabled is not (null or false)) return;
-        Value = Bounded(value);
-        await ValueChanged.InvokeAsync(Value);
-    }
 }

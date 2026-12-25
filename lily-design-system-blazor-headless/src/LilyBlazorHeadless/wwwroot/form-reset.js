@@ -193,10 +193,24 @@ export function attachDecisionReset(root, dotnet, method) {
 // Blazor updates the live property. Keep the first position as the native
 // reset default and let the browser apply any later changes to the scale.
 export function attachRangeReset(field, initial, dotnet, method) {
+    // A render may have moved a pristine control while the module was loading.
+    // Changing defaultValue would then also change the live value.
+    const current = field.value;
     field.defaultValue = String(initial);
+    if (field.value !== current) field.value = current;
     const restore = () => {
         field.value = String(initial);
         return dotnet.invokeMethodAsync(method, field.valueAsNumber);
     };
-    return { dispose: afterFieldReset(field, restore, field) };
+    const stop = afterFieldReset(field, restore);
+    const edited = () => {
+        if (!field.matches(":disabled")) stop.takeReset();
+    };
+    field.addEventListener("input", edited);
+    return {
+        dispose() {
+            stop();
+            field.removeEventListener("input", edited);
+        },
+    };
 }
