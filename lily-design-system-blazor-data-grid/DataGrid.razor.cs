@@ -574,14 +574,14 @@ public partial class DataGrid : ComponentBase
 
     private void OnHeaderDragStart(DataGridColumn column)
     {
-        if (column.Movable) _draggingColumnId = column.Id;
+        _draggingColumnId = column.Movable ? column.Id : null;
     }
 
     private async Task OnHeaderDropAsync(DataGridColumn target)
     {
         var id = _draggingColumnId;
         _draggingColumnId = null;
-        if (id is null || id == target.Id) return;
+        if (id is null || id == target.Id || !target.Movable || !_visible.Any(c => c.Id == id && c.Movable)) return;
         var to = _visible.ToList().FindIndex(c => c.Id == target.Id);
         if (to >= 0) await MoveColumnAsync(id, to);
     }

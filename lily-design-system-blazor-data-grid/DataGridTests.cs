@@ -832,6 +832,32 @@ public class DataGridTests : TestContext
 
     private static readonly IReadOnlyList<DataGridRow> Rows3 = new[] { R(("a", "a1"), ("b", "b1"), ("c", "c1")) };
 
+    [Theory]
+    [InlineData("cancel")]
+    [InlineData("lock source")]
+    [InlineData("lock target")]
+    public void ColumnDragRejectsCancelledAndLockedMoves(string action)
+    {
+        var orders = new List<IReadOnlyList<string>>();
+        var cut = Render(MovableColumns, Rows3, p =>
+            p.Add(x => x.ColumnOrderChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, v => orders.Add(v))));
+        IElement Header(int col) => cut.Find($".data-table-head .data-table-th[data-col='{col}']");
+        Header(0).DragStart();
+        if (action == "cancel") Header(0).DragEnd();
+        else
+        {
+            var locked = action == "lock source" ? "a" : "b";
+            cut.SetParametersAndRender(p => p.Add(x => x.Columns, MovableColumns.Select(c => c with { Movable = c.Id != locked }).ToArray()));
+        }
+        Header(1).Drop();
+        Assert.Empty(orders);
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, MovableColumns));
+        Header(1).DragStart();
+        Header(0).Drop();
+        Header(2).Drop();
+        Assert.Equal(new[] { "b", "a", "c" }, Assert.Single(orders));
+    }
+
     [Fact]
     public void Section_8_41_Alt_ArrowRight_On_A_Movable_Header_Moves_The_Column_Reports_And_Announces()
     {

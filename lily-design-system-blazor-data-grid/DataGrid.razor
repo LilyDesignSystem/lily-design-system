@@ -161,7 +161,8 @@
                                      style="@CellStyle(column)"
                                      draggable="@(column.Movable ? "true" : null)"
                                      @ondragstart="@(() => OnHeaderDragStart(column))"
-                                     @ondragover:preventDefault="@column.Movable"
+                                     @ondragend="@(() => _draggingColumnId = null)"
+                                     @ondragover:preventDefault="@(column.Movable && _draggingColumnId is not null)"
                                      @ondrop="@(() => OnHeaderDropAsync(column))"
                                      @onfocusin="@(() => OnCellFocusIn(-1, headCol))">
                             @if (column.Sortable)
