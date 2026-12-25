@@ -1656,6 +1656,52 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void SelectRechecksGroupAvailabilityBeforeBlur()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var options = new DataGridOption[] { new("a", "Alpha"), new("b", "Beta", Group: "More"), new("c", "Gamma", Group: "More") };
+        var column = new DataGridColumn { Id = "s", Header = "Status", Type = DataGridCellType.Select, Options = options, Editable = true };
+        var cut = RenderEdit(edits, null, new[] { column }, new[] { R(("s", "a")) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("select.data-grid-cell-editor").Change("b");
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Options = options.Select(o => o with { Disabled = o.Id == "b" }).ToArray() } }));
+        cut.Find("select.data-grid-cell-editor").Blur();
+        Assert.Empty(edits);
+        Assert.Equal("true", cut.Find("select.data-grid-cell-editor").GetAttribute("aria-invalid"));
+        cut.Find("select.data-grid-cell-editor").Change("c");
+        cut.Find("select.data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Equal("c", Assert.Single(edits).Value);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ZoneChoicesAndErrorsFollowTheLiveColumn(bool remove)
+    {
+        var edits = new List<DataGridCellEdit>();
+        var zones = new DataGridOption[] { new("UTC", "Universal", Disabled: true), new("Asia/Tokyo", "Tokyo") };
+        var column = new DataGridColumn { Id = "start time", Header = "Start", Type = DataGridCellType.TimeZone, TimeZones = zones, Editable = true };
+        var cut = RenderEdit(edits, new DataGridLabels { InvalidValue = (_, _) => "Check zone" }, new[] { column }, new[] { R(("start time", null)) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        Assert.True(cut.Find("option[value='UTC']").HasAttribute("disabled"));
+        Assert.True(cut.Find("option[value='Asia/Tokyo']").HasAttribute("selected"));
+        cut.Find("input[type='time']").Input("09:30");
+        var updated = remove ? zones.Take(1).ToArray() : zones.Select(o => o with { Disabled = true }).ToArray();
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { TimeZones = updated } }));
+        cut.Find(".data-grid-zone-editor").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        var errorId = cut.Find(".data-grid-cell-error").Id;
+        Assert.Matches(@"^\S+$", errorId);
+        foreach (var control in cut.FindAll(".data-grid-cell-editor"))
+        {
+            Assert.Equal("true", control.GetAttribute("aria-invalid"));
+            Assert.Equal(errorId, control.GetAttribute("aria-describedby"));
+        }
+    }
+
+    [Fact]
     public void Section_8_89_Select_Edits_With_A_Native_Select_Grouped_Options_And_Reports_The_Id()
     {
         var edits = new List<DataGridCellEdit>();
@@ -1790,6 +1836,41 @@ public class DataGridTests : TestContext
         var without = Render(new[] { new DataGridColumn { Id = "t", Header = "T", Type = DataGridCellType.TimeZone, Sortable = true } }, rows,
             p => p.Add(x => x.Sort, new DataGridSort("t", DataGridSortDirection.Ascending)));
         Assert.Equal(new[] { "10:00", "13:00", "17:30" }, Times(without));
+    }
+
+    [Fact]
+    public void AddingZeroSecondsDoesNotCreateAnEditOrChangeStoredPrecisionOnZoneChange()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var column = new DataGridColumn { Id = "t", Header = "Start", Type = DataGridCellType.TimeZone, Editable = true, TimeZones = Zones };
+        var cut = RenderEdit(edits, null, new[] { column }, new[] { R(("t", new DataGridZonedTime("09:30", "Europe/London"))) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input[type='time']").Input("09:30:00");
+        cut.Find("input[type='time']").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input[type='time']").Input("09:30:00");
+        cut.Find(".data-grid-zone-editor").Change("America/New_York");
+        cut.Find(".data-grid-zone-editor").KeyDown(Key("Enter"));
+        Assert.Equal(new DataGridZonedTime("09:30", "America/New_York"), Assert.Single(edits).Value);
+    }
+
+    [Theory]
+    [InlineData("09:30:00", "09:30", false)]
+    [InlineData("09:30", "09:30:00", false)]
+    [InlineData("09:30", "09:30:01", true)]
+    public void TimeInputsOnlyReportRealChanges(string stored, string draft, bool changed)
+    {
+        var edits = new List<DataGridCellEdit>();
+        var column = new DataGridColumn { Id = "t", Header = "Start", Type = DataGridCellType.Time, Editable = true };
+        var cut = RenderEdit(edits, null, new[] { column }, new[] { R(("t", stored)) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input[type='time']").Input(draft);
+        cut.Find("input[type='time']").KeyDown(Key("Enter"));
+        if (changed) Assert.Equal(draft, Assert.Single(edits).Value);
+        else Assert.Empty(edits);
     }
 
     [Fact]

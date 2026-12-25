@@ -240,7 +240,7 @@
                                 @if (IsEditingCell(entry, column))
                                 {
                                     var editing = _editing!;
-                                    var errorId = $"{entry.Id}-{column.Id}-error";
+                                    var errorId = $"{EditorId}-error";
                                     var label = (column.Type == DataGridCellType.Formula ? Labels.FormulaEditor?.Invoke(column.Header) : null) ?? Labels.CellEditor?.Invoke(column.Header) ?? column.Header;
                                     @if (column.Editor == DataGridEditor.Person && column.PersonEditor is not null)
                                     {
@@ -258,12 +258,14 @@
                                                    @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true" />
                                             <select class="data-grid-cell-editor data-grid-zone-editor"
                                                     aria-label="@(Labels.TimeZone?.Invoke(column.Header) ?? column.Header)"
+                                                    aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
+                                                    aria-describedby="@(editing.Error is not null ? errorId : null)"
                                                     value="@editing.Zone"
                                                     @onchange="@(e => SetZone(e.Value?.ToString() ?? ""))"
                                                     @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true">
                                                 @foreach (var option in column.TimeZones ?? Array.Empty<DataGridOption>())
                                                 {
-                                                    <option value="@option.Id" selected="@(option.Id == editing.Zone)">@option.Label</option>
+                                                    <option value="@option.Id" disabled="@option.Disabled" selected="@(option.Id == editing.Zone)">@option.Label</option>
                                                 }
                                             </select>
                                         </span>

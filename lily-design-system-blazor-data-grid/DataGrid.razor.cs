@@ -778,7 +778,7 @@ public partial class DataGrid : ComponentBase
         if (column.Type == DataGridCellType.TimeZone)
         {
             var zoned = raw as DataGridZonedTime;
-            _editing = new Editing(entry.Id, column.Id, zoned?.Time ?? "", zoned?.TimeZone ?? column.TimeZones?.FirstOrDefault()?.Id ?? "", Original: raw);
+            _editing = new Editing(entry.Id, column.Id, zoned?.Time ?? "", zoned?.TimeZone ?? column.TimeZones?.FirstOrDefault(option => !option.Disabled)?.Id ?? "", Original: raw);
         }
         else
         {
@@ -799,6 +799,11 @@ public partial class DataGrid : ComponentBase
     {
         var draft = edit.Draft;
         if (column.Parse is not null) return column.Parse(draft, row);
+        // A native time input can add or omit zero seconds without changing the time.
+        if ((column.Type == DataGridCellType.TimeZone || column.Editor == DataGridEditor.Time)
+            && CellTypes.IsCivilTime(draft) && CellTypes.IsCivilTime(edit.InitialDraft)
+            && (draft == edit.InitialDraft + ":00" || edit.InitialDraft == draft + ":00"))
+            draft = edit.InitialDraft;
         if (column.Type == DataGridCellType.TimeZone) return draft.Length == 0 ? null : new DataGridZonedTime(draft, edit.Zone ?? "");
         var editor = column.Editor;
         if (editor == DataGridEditor.Number)
@@ -828,18 +833,26 @@ public partial class DataGrid : ComponentBase
     private async Task<bool> CommitValueAsync(Entry entry, DataGridColumn column, object? value)
     {
         var message = column.Validate?.Invoke(value, entry.Row);
+        var previous = HeldValue(column, entry.Row);
+        var changed = !SameValue(value, previous);
+        var unavailable = changed && (column.Type switch
+        {
+            DataGridCellType.Select or DataGridCellType.Radio => column.Options?.Any(o => o.Id == value as string && o.Disabled) == true,
+            DataGridCellType.TimeZone when value is DataGridZonedTime zoned && column.TimeZones is { } zones
+                => !zones.Any(o => o.Id == zoned.TimeZone && !o.Disabled),
+            _ => false,
+        });
         var invalidType = CellTypes.IsInvalidForType(column, value)
             || (column.Editor == DataGridEditor.Number && column.Parse is null && value is double number && !double.IsFinite(number));
-        if (message is not null || invalidType)
+        if (message is not null || invalidType || unavailable)
         {
             var text = message ?? Labels.InvalidValue?.Invoke(column.Header, TypeName(column) ?? "") ?? "";
             if (_editing is not null) _editing = _editing with { Error = text.Length > 0 ? text : null, Invalid = true };
             Announce(Labels.EditError?.Invoke(column.Header, text));
             return false;
         }
-        var previous = HeldValue(column, entry.Row);
         _editing = null;
-        if (!SameValue(value, previous))
+        if (changed)
         {
             _history = _history.Record(new EditRecord(entry.Id, column.Id, value, previous));
             await OnCellEdit.InvokeAsync(new DataGridCellEdit(entry.Id, entry.Row, column.Id, value, previous));
