@@ -99,11 +99,15 @@ describe("every component with a native control for a `value` model", () => {
             }
             const control = probe.form.querySelector<HTMLInputElement>(FIELD);
             const kind = control?.tagName === "TEXTAREA" ? "textarea" : control?.type;
+            const model = probe.fixture.componentInstance.value;
+            const numeric = typeof model === "function" && typeof model() === "number";
             const hasModel = typeof probe.fixture.componentInstance.value?.set === "function";
             probe.form.remove();
             if (!control || !kind || INITIAL[kind] === undefined || !hasModel) return;
 
-            const { form, fixture } = inForm(component, { value: INITIAL[kind] });
+            // A model that declares a number gets one; Slider reads text as no value.
+            const initial = numeric ? Number(INITIAL[kind]) : INITIAL[kind];
+            const { form, fixture } = inForm(component, { value: initial });
             const field = form.querySelector<HTMLInputElement>(FIELD)!;
             await settle(fixture);
 
