@@ -12,8 +12,8 @@ importers:
   .:
     devDependencies:
       '@lilydesignsystem/react-headless':
-        specifier: ^0.17.0
-        version: 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.18.0
+        version: 0.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -297,8 +297,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/react-headless@0.17.0':
-    resolution: {integrity: sha512-sZ8uwOqa4Mu4s7KI267mRg8DEjcpWtk9wvGu1Mk7eDueUDOhXyRuvQpwmnNDgq5TdHh6p/QoeVvNQZBo3OIoLg==}
+  '@lilydesignsystem/react-headless@0.18.0':
+    resolution: {integrity: sha512-lfgVehMzgUxXwbQstsl4rjNRFcF020CSn4PXQoSeWZo0SzjhRDk6Z4PPcYyWhLQ1wpsR8vT2ZOXgvB/lFBZx8Q==}
     engines: {node: '>=26'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -1362,7 +1362,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-headless@0.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

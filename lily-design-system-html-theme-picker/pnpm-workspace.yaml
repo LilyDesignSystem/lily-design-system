@@ -1,7 +1,7 @@
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@lilydesignsystem/html-headless@0.9.0'
+  - '@lilydesignsystem/html-headless@0.9.0 || 0.19.0'
   - '@lilydesignsystem/html-headless@0.10.0'
 # vite's optional esbuild peer resolves to 0.27.7 (below the
 # 0.28.1 GHSA fix) alongside a separately-patched 0.28.2 pulled in

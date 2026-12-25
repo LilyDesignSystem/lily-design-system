@@ -16,8 +16,8 @@ importers:
         version: 0.2.2
     devDependencies:
       '@lilydesignsystem/nunjucks-headless':
-        specifier: ^0.15.0
-        version: 0.15.0(nunjucks@3.2.4)
+        specifier: ^0.16.0
+        version: 0.16.0(nunjucks@3.2.4)
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
@@ -227,8 +227,8 @@ packages:
     resolution: {integrity: sha512-eCy0TvjuuyWjKWLhyiTNpNfS5DaJ07hvncVqsy2YQ0xMnXc5xOC0SzpFl7bZkOvgj/Z5RPUXwmHtjmJWQjA+cA==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/nunjucks-headless@0.15.0':
-    resolution: {integrity: sha512-cf9sgZGtZB7rsjZgMI4UfEEoz3zlAKW3PNrQCw5v4173qUznzXJXyCOnrAhrBbllm2n8p1hXjROPh8Me2z+Ljw==}
+  '@lilydesignsystem/nunjucks-headless@0.16.0':
+    resolution: {integrity: sha512-qMi7nDgoEBGFIhK4yKVAiDp4jXKYLQjnJVfsRYA/IKu8SLChODfJwiCSgcOiZN+zFm0+mYUo/erryEHftMoJOA==}
     engines: {node: '>=26'}
     peerDependencies:
       nunjucks: '>=3.0.0'
@@ -1167,7 +1167,7 @@ snapshots:
 
   '@lilydesignsystem/nunjucks-date-time-picker@0.2.2': {}
 
-  '@lilydesignsystem/nunjucks-headless@0.15.0(nunjucks@3.2.4)':
+  '@lilydesignsystem/nunjucks-headless@0.16.0(nunjucks@3.2.4)':
     optionalDependencies:
       nunjucks: 3.2.4
 

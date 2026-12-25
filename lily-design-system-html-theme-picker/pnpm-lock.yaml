@@ -12,8 +12,8 @@ importers:
   .:
     devDependencies:
       '@lilydesignsystem/html-headless':
-        specifier: ^0.18.0
-        version: 0.18.0
+        specifier: ^0.19.0
+        version: 0.19.0
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
@@ -216,8 +216,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/html-headless@0.18.0':
-    resolution: {integrity: sha512-oIMS/Vo/s9UCHjtbX+Y9L1kRv6n4PIPUatg1MFrjE1sqDMWKwgZHMRwwKbdhlhmYOegGRClxOsl9CFm5ghQK/g==}
+  '@lilydesignsystem/html-headless@0.19.0':
+    resolution: {integrity: sha512-v//Dm/FU9JrjFQ1pirBj7s/0J3W1lIqoo728Tk2FcAd1Ix2t4SCV4Pcq+R0hYrZBfc3L/CvQM5F3HKrh9y8ypQ==}
     engines: {node: '>=26'}
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -1129,7 +1129,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/html-headless@0.18.0': {}
+  '@lilydesignsystem/html-headless@0.19.0': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

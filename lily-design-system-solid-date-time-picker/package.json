@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.9",
-    "@lilydesignsystem/solid-headless": "^0.8.0",
+    "@lilydesignsystem/solid-headless": "^0.9.0",
     "@solidjs/babel-plugin": "^2.0.5",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",

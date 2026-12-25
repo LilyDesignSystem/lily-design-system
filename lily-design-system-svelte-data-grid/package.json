@@ -33,7 +33,7 @@
     "svelte": "^5.29.0"
   },
   "devDependencies": {
-    "@lilydesignsystem/svelte-headless": "^0.23.0",
+    "@lilydesignsystem/svelte-headless": "^0.24.0",
     "@playwright/test": "^1.66.1",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",

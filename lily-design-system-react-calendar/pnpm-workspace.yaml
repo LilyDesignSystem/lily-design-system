@@ -4,7 +4,7 @@ allowBuilds:
   "@parcel/watcher": true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@lilydesignsystem/react-headless@0.7.0'
+  - '@lilydesignsystem/react-headless@0.7.0 || 0.18.0'
   - '@lilydesignsystem/react-headless@0.8.0'
 # vite's optional esbuild peer resolves to 0.27.7 (below the
 # 0.28.1 GHSA fix) alongside a separately-patched 0.28.2 pulled in

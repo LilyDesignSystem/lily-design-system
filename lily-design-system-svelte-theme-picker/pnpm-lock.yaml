@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@lilydesignsystem/svelte-headless':
-        specifier: ^0.23.0
-        version: 0.23.0(svelte@5.63.0)
+        specifier: ^0.24.0
+        version: 0.24.0(svelte@5.63.0)
       '@sveltejs/kit':
         specifier: ^3.7.0
         version: 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6)
@@ -84,8 +84,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/svelte-headless@0.23.0':
-    resolution: {integrity: sha512-QhrToAnC2/imt9Dmeluyw0k+5I5g8qcfF8bvnWuRGLmdZ17gxbKNv3442JoZR9QHGmzPMX4zxwotkR+zf2Yoeg==}
+  '@lilydesignsystem/svelte-headless@0.24.0':
+    resolution: {integrity: sha512-G1QzAL8sU+EVv0HAEzhtT3YPR5htFY32DzRRtlbvsmVnVwCqLUATB/BFX/xvgCuPtgBgckS9I9wD+xBqvd8omw==}
     engines: {node: '>=26'}
     peerDependencies:
       svelte: ^5.29.0
@@ -849,7 +849,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0)':
+  '@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0)':
     dependencies:
       svelte: 5.63.0
 

@@ -14,8 +14,8 @@ importers:
   .:
     devDependencies:
       '@lilydesignsystem/vue-headless':
-        specifier: ^0.17.0
-        version: 0.17.0(vue@3.5.48(typescript@5.9.3))
+        specifier: ^0.18.0
+        version: 0.18.0(vue@3.5.48(typescript@5.9.3))
       '@vitejs/plugin-vue':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.4.6)(vue@3.5.48(typescript@5.9.3))
@@ -82,8 +82,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/vue-headless@0.17.0':
-    resolution: {integrity: sha512-aiT89T9H8n0jUJD3/MdUl0D31hgdH46O4FUCekDpSue4kcl/T3TUectEwMKiHB8LrFOVhizTYLmw34yXlw8H/g==}
+  '@lilydesignsystem/vue-headless@0.18.0':
+    resolution: {integrity: sha512-KvLXv5TKOSsGQbtvwpOnNWriDOpqtHZ3MfjOIQ6tkaTwnBPIveEYI58sD4N15L4KQ2TUogpizH7IoX0uQwmSQw==}
     engines: {node: '>=26'}
     peerDependencies:
       vue: ^3.4.0
@@ -821,7 +821,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/vue-headless@0.17.0(vue@3.5.48(typescript@5.9.3))':
+  '@lilydesignsystem/vue-headless@0.18.0(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 

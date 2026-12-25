@@ -35,7 +35,7 @@
     "vue": "^3.0.0"
   },
   "devDependencies": {
-    "@lilydesignsystem/vue-headless": "^0.17.0",
+    "@lilydesignsystem/vue-headless": "^0.18.0",
     "@testing-library/vue": "^8.1.0",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vue/test-utils": "^2.6.0",

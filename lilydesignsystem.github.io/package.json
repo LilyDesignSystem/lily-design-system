@@ -17,7 +17,7 @@
     "@lilydesignsystem/svelte-calendar": "^0.8.1",
     "@lilydesignsystem/svelte-data-grid": "^0.12.1",
     "@lilydesignsystem/svelte-gantt-chart": "^0.9.1",
-    "@lilydesignsystem/svelte-headless": "^0.23.0",
+    "@lilydesignsystem/svelte-headless": "^0.24.0",
     "@lilydesignsystem/svelte-kanban-board": "^0.9.1",
     "@lilydesignsystem/svelte-locale-translations": "^0.11.0",
     "@lilydesignsystem/svelte-markdown-editor": "^0.2.0",

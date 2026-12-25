@@ -5,7 +5,7 @@ allowBuilds:
   unrs-resolver: true
   better-sqlite3: true
 minimumReleaseAgeExclude:
-  - "@lilydesignsystem/vue-headless@0.7.0 || 0.8.0"
+  - "@lilydesignsystem/vue-headless@0.7.0 || 0.8.0 || 0.18.0"
   - vite@8.4.6
 overrides:
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.

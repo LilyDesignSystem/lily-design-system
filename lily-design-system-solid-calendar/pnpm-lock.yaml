@@ -14,14 +14,14 @@ importers:
     dependencies:
       '@lilydesignsystem/solid-date-time-picker':
         specifier: ^0.1.0
-        version: 0.1.1(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        version: 0.1.1(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
     devDependencies:
       '@babel/core':
         specifier: ^8.1.9
         version: 8.1.9
       '@lilydesignsystem/solid-headless':
-        specifier: ^0.8.0
-        version: 0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        specifier: ^0.9.0
+        version: 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/babel-plugin':
         specifier: ^2.0.5
         version: 2.0.5(@babel/core@8.1.9)
@@ -216,8 +216,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@lilydesignsystem/solid-headless@0.8.0':
-    resolution: {integrity: sha512-E1N5lHkW2LwYO0zEYFof+7ryMXGg0Sxw6mT68CAMYx8bvOQfN0WCQgo9XKDC3OidID1MtTnED3BD97lSZAeiaQ==}
+  '@lilydesignsystem/solid-headless@0.9.0':
+    resolution: {integrity: sha512-tIV6SWdLTbRuxfzfDwvar+A0a43YDVdtSMFD9r8CU8nftAmRbYIteWDDkZsuYwLVlnU/jfQKu4NalugZYZFbGA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@solidjs/web': ^2.0.0
@@ -1149,13 +1149,13 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/solid-date-time-picker@0.1.1(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-date-time-picker@0.1.1(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
-      '@lilydesignsystem/solid-headless': 0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@lilydesignsystem/solid-headless': 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
