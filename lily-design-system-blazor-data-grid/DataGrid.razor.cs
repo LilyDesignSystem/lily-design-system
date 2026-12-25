@@ -218,6 +218,7 @@ public partial class DataGrid : ComponentBase
         string? Error = null, bool Invalid = false, string? Locale = null, object? Original = null)
     {
         public string InitialDraft { get; } = Draft;
+        public object Session { get; } = new();
     }
     private Editing? _editing;
 
@@ -772,7 +773,7 @@ public partial class DataGrid : ComponentBase
         if (column.Type == DataGridCellType.TimeZone)
         {
             var zoned = raw as DataGridZonedTime;
-            _editing = new Editing(entry.Id, column.Id, zoned?.Time ?? "", zoned?.TimeZone ?? column.TimeZones?.FirstOrDefault()?.Id ?? "");
+            _editing = new Editing(entry.Id, column.Id, zoned?.Time ?? "", zoned?.TimeZone ?? column.TimeZones?.FirstOrDefault()?.Id ?? "", Original: raw);
         }
         else
         {
@@ -842,10 +843,12 @@ public partial class DataGrid : ComponentBase
         return true;
     }
 
-    private async Task CommitEditAsync()
+    private Task CommitEditAsync() => CommitEditAsync(null, null);
+
+    private async Task CommitEditAsync(object? session, object? choice)
     {
         var current = _editing;
-        if (current is null) return;
+        if (current is null || (session is not null && session != current.Session)) return;
         var entry = _entries.FirstOrDefault(e => e.Id == current.RowId);
         var column = _resolved.FirstOrDefault(c => c.Id == current.ColumnId);
         if (entry is null || column is null)
@@ -853,16 +856,41 @@ public partial class DataGrid : ComponentBase
             _editing = null;
             return;
         }
-        if (await CommitValueAsync(entry, column, ParseDraft(column, entry.Row, current))) _focusPending = true;
+        if (!IsEditable(column))
+        {
+            CancelEdit();
+            return;
+        }
+        if (!SameValue(current.Original, HeldValue(column, entry.Row)))
+        {
+            CancelEdit(conflict: true);
+            return;
+        }
+        var value = session is null ? ParseDraft(column, entry.Row, current) : choice;
+        if (await CommitValueAsync(entry, column, value)) _focusPending = true;
     }
 
-    private void CancelEdit()
+    private DataGridPersonEditorContext PersonEditorContext(object? value, object session)
+        => new(value, choice => _ = InvokeAsync(async () =>
+        {
+            await CommitEditAsync(session, choice);
+            StateHasChanged();
+        }), () => _ = InvokeAsync(() =>
+        {
+            if (_editing?.Session != session) return;
+            CancelEdit();
+            StateHasChanged();
+        }));
+
+    private void CancelEdit(bool conflict = false)
     {
         var current = _editing;
         if (current is null) return;
         _editing = null;
         var column = _resolved.FirstOrDefault(c => c.Id == current.ColumnId);
-        if (column is not null) Announce(Labels.EditCancelAnnouncement?.Invoke(column.Header));
+        if (column is not null)
+            Announce((conflict ? Labels.EditConflict?.Invoke(column.Header) : null)
+                ?? Labels.EditCancelAnnouncement?.Invoke(column.Header));
         _focusPending = true;
     }
 

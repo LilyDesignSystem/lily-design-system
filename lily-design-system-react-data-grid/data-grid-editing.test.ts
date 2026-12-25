@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import {
+    beginEdit,
     draftFor,
+    personActions,
     heldValue,
     isEditableColumn,
     isInvalidEdit,
@@ -10,6 +12,50 @@ import {
     parseLocaleNumber,
     sameValue,
 } from "./data-grid-editing";
+
+test("an open editor compares the original content, including changes made in place", () => {
+    const held = { name: "Ann" };
+    const edit = beginEdit({}, held);
+    expect(edit.matchesOriginal({ ...held })).toBe(true);
+    held.name = "Anne";
+    expect(edit.matchesOriginal(held)).toBe(false);
+    expect(edit.matchesOriginal(null)).toBe(false);
+    expect(edit.matchesOriginal('{"name":"Ann"}')).toBe(false);
+    expect(beginEdit({}, NaN).matchesOriginal(NaN)).toBe(true);
+    expect(beginEdit({}, 0).matchesOriginal(-0)).toBe(true);
+    expect(beginEdit({}, null).matchesOriginal(undefined)).toBe(false);
+    const circular: { self?: unknown } = {};
+    circular.self = circular;
+    expect(beginEdit({}, circular).matchesOriginal(circular)).toBe(true);
+    const opaque = { toJSON: () => undefined };
+    expect(beginEdit({}, opaque).matchesOriginal({ ...opaque })).toBe(false);
+});
+
+test("person callbacks follow the open edit through validation, never a replacement session", () => {
+    const column = { editor: "person", locale: "de" };
+    const original = { id: "a", name: "Ann" };
+    let current: ReturnType<typeof beginEdit> | null = beginEdit(column, original, "en");
+    expect(current.matchesOriginal({ ...original })).toBe(true);
+    expect(current.locale).toBe("de");
+    const results: unknown[] = [];
+    const actions = personActions(
+        current.session,
+        () => current,
+        ({ value }) => results.push(value),
+        () => results.push("cancel"),
+    );
+    current = { ...current, draft: "retry" };
+    actions.commit(null);
+    actions.cancel();
+    current = beginEdit({}, original, "fr");
+    expect(current.locale).toBe("fr");
+    actions.commit("stale");
+    actions.cancel();
+    current = null;
+    actions.commit("late");
+    actions.cancel();
+    expect(results).toEqual([null, "cancel"]);
+});
 
 describe("isEditableColumn", () => {
     test("only an editable column, and never a rollup, a file cell or a person cell with no editor", () => {

@@ -263,6 +263,8 @@ export type DataGridMessages = {
     rollupDescription?: (header: string) => string;
     /** Announced after an edit is cancelled with Escape. */
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (column header, the restored text). */
     undoAnnouncement?: (header: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (column header, the text). */

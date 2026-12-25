@@ -60,7 +60,9 @@ import {
     toggled,
 } from "./data-grid-state";
 import {
-    draftFor,
+    beginEdit,
+    type CellDraft,
+    personActions,
     numberInputType,
     heldValue,
     isEditableColumn,
@@ -320,6 +322,8 @@ export type DataGridLabels = {
     formulaEditor?: (header: string) => string;
     rollupDescription?: (header: string) => string;
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     editError?: (header: string, message: string) => string;
 };
 
@@ -1039,12 +1043,9 @@ function onFileInput(entry: Entry, column: DataGridColumn, event: Event): void {
 // Cell editing
 // ---------------------------------------------------------------
 
-type Editing = {
+type Editing = CellDraft & {
     rowId: string;
     columnId: string;
-    locale?: string;
-    draft: string;
-    zone?: string;
     error?: string;
     invalid?: boolean;
 };
@@ -1056,8 +1057,7 @@ function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
     editing.value = {
         rowId: entry.id,
         columnId: column.id,
-        locale: column.locale ?? props.locale,
-        ...draftFor(column, heldValue(column, entry.row, defaultAccessor), props.locale),
+        ...beginEdit(column, heldValue(column, entry.row, defaultAccessor), props.locale),
         ...(typed !== undefined ? { draft: typed } : {}),
     };
 }
@@ -1139,7 +1139,7 @@ function commitValue(entry: Entry, column: DataGridColumn, value: unknown): bool
     return true;
 }
 
-function commitEdit(): void {
+function commitEdit(choice?: { value: unknown }): void {
     const current = editing.value;
     if (!current) return;
     const entry = entries.value.find((e) => e.id === current.rowId);
@@ -1148,16 +1148,33 @@ function commitEdit(): void {
         editing.value = null;
         return;
     }
-    if (commitValue(entry, column, parseEdit(column, entry.row, current))) focusActiveCell();
+    if (!isEditableColumn(column)) {
+        cancelEdit();
+        return;
+    }
+    if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+        cancelEdit(true);
+        return;
+    }
+    const value = choice ? choice.value : parseEdit(column, entry.row, current);
+    if (commitValue(entry, column, value)) focusActiveCell();
 }
 
-function cancelEdit(): void {
+function cancelEdit(conflict = false): void {
     const current = editing.value;
     if (!current) return;
     editing.value = null;
     const column = columns.value.find((c) => c.id === current.columnId);
-    if (column) announce(props.labels.editCancelAnnouncement?.(column.header));
+    if (column)
+        announce(
+            (conflict ? props.labels.editConflict?.(column.header) : undefined) ??
+                props.labels.editCancelAnnouncement?.(column.header),
+        );
     focusActiveCell();
+}
+
+function personEditorActions(session: symbol) {
+    return personActions(session, () => editing.value, commitEdit, cancelEdit);
 }
 
 function onEditorKeydown(event: KeyboardEvent): void {
@@ -1854,14 +1871,7 @@ function entryById(id: string): Entry | undefined {
                                                         column,
                                                         pageEntries[item.index].row,
                                                     ).value,
-                                                    commit: (v: unknown) => {
-                                                        commitValue(
-                                                            pageEntries[item.index],
-                                                            column,
-                                                            v,
-                                                        );
-                                                    },
-                                                    cancel: cancelEdit,
+                                                    ...personEditorActions(editing.session),
                                                 })
                                             "
                                         />

@@ -435,6 +435,8 @@ public sealed record DataGridLabels
     public Func<string, string>? FormulaEditor { get; init; }
     public Func<string, string>? RollupDescription { get; init; }
     public Func<string, string>? EditCancelAnnouncement { get; init; }
+    /// <summary>The edited value changed externally. Falls back to EditCancelAnnouncement.</summary>
+    public Func<string, string>? EditConflict { get; init; }
     public Func<string, string, string>? EditError { get; init; }
 }
 

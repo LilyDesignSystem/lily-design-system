@@ -244,7 +244,7 @@
                                     var label = (column.Type == DataGridCellType.Formula ? Labels.FormulaEditor?.Invoke(column.Header) : null) ?? Labels.CellEditor?.Invoke(column.Header) ?? column.Header;
                                     @if (column.Editor == DataGridEditor.Person && column.PersonEditor is not null)
                                     {
-                                        @column.PersonEditor(new DataGridPersonEditorContext(ctx.Value, v => { _ = InvokeAsync(async () => { await CommitValueAsync(entry, column, v); StateHasChanged(); }); }, () => { CancelEdit(); StateHasChanged(); }))
+                                        @column.PersonEditor(PersonEditorContext(ctx.Value, editing.Session))
                                     }
                                     else if (column.Editor == DataGridEditor.TimeZone)
                                     {

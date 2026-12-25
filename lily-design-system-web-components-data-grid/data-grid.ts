@@ -71,7 +71,9 @@ import {
     toggled,
 } from "./data-grid-state.js";
 import {
-    draftFor,
+    beginEdit,
+    type CellDraft,
+    personActions,
     numberInputType,
     heldValue,
     isEditableColumn,
@@ -322,6 +324,8 @@ export type DataGridLabels = {
     formulaEditor?: (header: string) => string;
     rollupDescription?: (header: string) => string;
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     editError?: (header: string, message: string) => string;
 };
 
@@ -382,12 +386,9 @@ export type DataGridProps = {
 };
 
 type Entry = { row: DataGridRow; id: string };
-type Editing = {
+type Editing = CellDraft & {
     rowId: string;
     columnId: string;
-    locale?: string;
-    draft: string;
-    zone?: string;
     error?: string;
     invalid?: boolean;
 };
@@ -1321,8 +1322,7 @@ export class DataGrid extends HTMLElement {
         this.#editing = {
             rowId: entry.id,
             columnId: column.id,
-            locale: column.locale ?? this.locale,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale),
+            ...beginEdit(column, heldValue(column, entry.row, defaultAccessor), this.locale),
             ...(typed !== undefined ? { draft: typed } : {}),
         };
         this.#openedByTyping = typed !== undefined;
@@ -1419,7 +1419,7 @@ export class DataGrid extends HTMLElement {
         return true;
     }
 
-    #commitEdit(): void {
+    #commitEdit(choice?: { value: unknown }): void {
         const current = this.#editing;
         if (!current || this.#rendering) return;
         const entry = this.#entries.find((e) => e.id === current.rowId);
@@ -1429,15 +1429,28 @@ export class DataGrid extends HTMLElement {
             this.#render();
             return;
         }
-        this.#commitValue(entry, column, parseEdit(column, entry.row, current));
+        if (!isEditableColumn(column)) {
+            this.#cancelEdit();
+            return;
+        }
+        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+            this.#cancelEdit(true);
+            return;
+        }
+        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        this.#commitValue(entry, column, value);
     }
 
-    #cancelEdit(): void {
+    #cancelEdit(conflict = false): void {
         const current = this.#editing;
         if (!current) return;
         this.#editing = null;
         const column = this.#resolved.find((c) => c.id === current.columnId);
-        if (column) this.#announce(this.#labels.editCancelAnnouncement?.(column.header));
+        if (column)
+            this.#announce(
+                (conflict ? this.#labels.editConflict?.(column.header) : undefined) ??
+                    this.#labels.editCancelAnnouncement?.(column.header),
+            );
         this.#pendingFocus = "cell";
         this.#render();
     }
@@ -2294,8 +2307,12 @@ export class DataGrid extends HTMLElement {
                 const node = nodeOf(
                     column.personEditor({
                         value: ctx.value,
-                        commit: (v) => void this.#commitValue(entry, column, v),
-                        cancel: () => this.#cancelEdit(),
+                        ...personActions(
+                            editing.session,
+                            () => this.#editing,
+                            (choice) => this.#commitEdit(choice),
+                            () => this.#cancelEdit(),
+                        ),
                     }),
                 );
                 if (node) cell.append(node);

@@ -85,3 +85,30 @@ test("blur keeps a bad number for correction without adding a step to undo", asy
     await dose.press("Control+z");
     await expect(edits).toHaveCount(2);
 });
+
+for (const update of ["refresh", "lock"]) {
+    test(`a server ${update} stops the open edit without creating undo history`, async ({
+        page,
+    }) => {
+        const dose = page.locator(".data-table-body tr").first().locator(".data-table-td").last();
+        const editor = page.getByRole("textbox", { name: "Dose" });
+        const edits = page.locator("#edits li");
+        await dose.press("F2");
+        await editor.fill("2,5");
+        await page.getByLabel("Server update").selectOption(update);
+        await expect(editor).toBeFocused();
+        if (update === "lock") await editor.press("Enter");
+        else await editor.blur();
+        await expect(editor).toHaveCount(0);
+        await expect(dose).toBeFocused();
+        await expect(page.locator(".data-grid-status")).toHaveText(
+            update === "lock" ? "Dose edit cancelled" : "Dose changed elsewhere",
+        );
+        await expect(edits).toHaveCount(0);
+        await dose.press("Control+z");
+        await expect(edits).toHaveCount(0);
+        await dose.press("F2");
+        if (update === "lock") await expect(editor).toHaveCount(0);
+        else await expect(editor).toHaveValue("9");
+    });
+}

@@ -57,6 +57,63 @@ export function draftFor<Row>(
     return { draft: held === null || held === undefined ? "" : String(held) };
 }
 
+/** Identity survives draft changes and validation errors, but never another opening of the same cell. */
+export type CellDraft = {
+    session: symbol;
+    matchesOriginal: (value: unknown) => boolean;
+    locale?: string;
+    draft: string;
+    zone?: string;
+};
+
+// Compare plain objects by content as sameValue does, but capture that content before
+// a consumer can change a person, link or zoned time in place. Opaque values use identity.
+function objectSnapshot(value: object): unknown {
+    try {
+        return JSON.stringify(value) ?? value;
+    } catch {
+        return value;
+    }
+}
+
+function originalMatcher(original: unknown): CellDraft["matchesOriginal"] {
+    if (original === null || typeof original !== "object")
+        return (value) => original === value || Object.is(original, value);
+    const snapshot = objectSnapshot(original);
+    return (value) =>
+        value !== null && typeof value === "object" && objectSnapshot(value) === snapshot;
+}
+
+export function beginEdit<Row>(
+    column: EditableColumn<Row>,
+    original: unknown,
+    locale?: string,
+): CellDraft {
+    return {
+        session: Symbol(),
+        matchesOriginal: originalMatcher(original),
+        locale: column.locale ?? locale,
+        ...draftFor(column, original, locale),
+    };
+}
+
+/** A lookup may finish after cancellation or after a different editor has opened. */
+export function personActions(
+    session: symbol,
+    current: () => CellDraft | null,
+    commit: (choice: { value: unknown }) => void,
+    cancel: () => void,
+) {
+    return {
+        commit(value: unknown) {
+            if (current()?.session === session) commit({ value });
+        },
+        cancel() {
+            if (current()?.session === session) cancel();
+        },
+    };
+}
+
 /**
  * The value a draft means. A column's own `parse` wins; an empty number, date, time, select or zoned time is no value. A
  * number is read in the column's locale, else the grid's `locale` (`parseLocaleNumber`).

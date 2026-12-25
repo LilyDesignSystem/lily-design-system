@@ -82,7 +82,9 @@ import {
     toggled,
 } from "./data-grid-state";
 import {
-    draftFor,
+    beginEdit,
+    type CellDraft,
+    personActions,
     numberInputType,
     heldValue,
     isEditableColumn,
@@ -354,6 +356,8 @@ export type DataGridLabels = {
     rollupDescription?: (header: string) => string;
     /** Announced after an edit is cancelled with Escape. */
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (column header, the restored text). */
     undoAnnouncement?: (header: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (column header, the text). */
@@ -1189,12 +1193,9 @@ export function DataGrid(props: Props) {
     // Cell editing
     // ---------------------------------------------------------------
 
-    type Editing = {
+    type Editing = CellDraft & {
         rowId: string;
         columnId: string;
-        locale?: string;
-        draft: string;
-        zone?: string;
         error?: string;
         invalid?: boolean;
     };
@@ -1216,8 +1217,7 @@ export function DataGrid(props: Props) {
         setEditing({
             rowId: entry.id,
             columnId: column.id,
-            locale: column.locale ?? p.locale,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), p.locale),
+            ...beginEdit(column, heldValue(column, entry.row, defaultAccessor), p.locale),
             ...(typed !== undefined ? { draft: typed } : {}),
         });
     }
@@ -1307,7 +1307,7 @@ export function DataGrid(props: Props) {
         return true;
     }
 
-    function commitEdit(): void {
+    function commitEdit(choice?: { value: unknown }): void {
         const current = editingRef.current;
         if (!current) return;
         const entry = entries().find((e) => e.id === current.rowId);
@@ -1316,16 +1316,28 @@ export function DataGrid(props: Props) {
             setEditing(null);
             return;
         }
-        if (commitValue(entry, column, parseEdit(column, entry.row, current)))
-            pendingFocusRef.current = true;
+        if (!isEditableColumn(column)) {
+            cancelEdit();
+            return;
+        }
+        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+            cancelEdit(true);
+            return;
+        }
+        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        if (commitValue(entry, column, value)) pendingFocusRef.current = true;
     }
 
-    function cancelEdit(): void {
+    function cancelEdit(conflict = false): void {
         const current = editingRef.current;
         if (!current) return;
         setEditing(null);
         const column = columns().find((c) => c.id === current.columnId);
-        if (column) announce(p.labels.editCancelAnnouncement?.(column.header));
+        if (column)
+            announce(
+                (conflict ? p.labels.editConflict?.(column.header) : undefined) ??
+                    p.labels.editCancelAnnouncement?.(column.header),
+            );
         pendingFocusRef.current = true;
     }
 
@@ -1820,8 +1832,12 @@ export function DataGrid(props: Props) {
                     <>
                         {column.personEditor({
                             value: ctx.value,
-                            commit: (v: unknown) => void commitValue(entry, column, v),
-                            cancel: cancelEdit,
+                            ...personActions(
+                                editing()!.session,
+                                () => editingRef.current,
+                                commitEdit,
+                                cancelEdit,
+                            ),
                         })}
                     </>
                 );

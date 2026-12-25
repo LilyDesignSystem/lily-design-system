@@ -99,7 +99,9 @@ import {
     toggled,
 } from "./data-grid-state";
 import {
-    draftFor,
+    beginEdit,
+    type CellDraft,
+    personActions,
     numberInputType,
     heldValue,
     isEditableColumn,
@@ -360,6 +362,8 @@ export type DataGridLabels = {
     formulaEditor?: (header: string) => string;
     rollupDescription?: (header: string) => string;
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     editError?: (header: string, message: string) => string;
 };
 
@@ -376,12 +380,9 @@ export type DataGridFooterContext = {
 
 export type DataGridEntry = { row: DataGridRow; id: string };
 
-type Editing = {
+type Editing = CellDraft & {
     rowId: string;
     columnId: string;
-    locale?: string;
-    draft: string;
-    zone?: string;
     error?: string;
     invalid?: boolean;
 };
@@ -720,7 +721,7 @@ export class DataGridAttrs {
       @if (isEditingCell(entry, column)) {
         @let editing = editingState()!;
         @if (column.editor === 'person' && column.personEditor) {
-          <ng-container *ngTemplateOutlet="column.personEditor; context: { $implicit: personEditorContext(entry, column, ctx) }" />
+          <ng-container *ngTemplateOutlet="column.personEditor; context: { $implicit: personEditorContext(editing, ctx) }" />
         } @else if (column.editor === 'time-zone') {
           <span
             class="data-grid-zoned-editor"
@@ -1688,8 +1689,7 @@ export class DataGrid {
         this.editingState.set({
             rowId: entry.id,
             columnId: column.id,
-            locale: column.locale ?? this.locale(),
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale()),
+            ...beginEdit(column, heldValue(column, entry.row, defaultAccessor), this.locale()),
             ...(typed !== undefined ? { draft: typed } : {}),
         });
         afterNextRender(
@@ -1796,7 +1796,7 @@ export class DataGrid {
         return true;
     }
 
-    private commitEdit(): void {
+    private commitEdit(choice?: { value: unknown }): void {
         const current = this.editingState();
         if (!current) return;
         const entry = this.entries().find((e) => e.id === current.rowId);
@@ -1805,16 +1805,28 @@ export class DataGrid {
             this.editingState.set(null);
             return;
         }
-        if (this.commitValue(entry, column, parseEdit(column, entry.row, current)))
-            this.focusActiveCell();
+        if (!isEditableColumn(column)) {
+            this.cancelEdit();
+            return;
+        }
+        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+            this.cancelEdit(true);
+            return;
+        }
+        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        if (this.commitValue(entry, column, value)) this.focusActiveCell();
     }
 
-    private cancelEdit(): void {
+    private cancelEdit(conflict = false): void {
         const current = this.editingState();
         if (!current) return;
         this.editingState.set(null);
         const column = this.resolvedColumns().find((c) => c.id === current.columnId);
-        if (column) this.announce(this.labels().editCancelAnnouncement?.(column.header));
+        if (column)
+            this.announce(
+                (conflict ? this.labels().editConflict?.(column.header) : undefined) ??
+                    this.labels().editCancelAnnouncement?.(column.header),
+            );
         this.focusActiveCell();
     }
 
@@ -1872,14 +1884,17 @@ export class DataGrid {
     }
 
     protected personEditorContext(
-        entry: DataGridEntry,
-        column: DataGridColumn,
+        editing: Editing,
         ctx: DataGridCellContext,
     ): DataGridPersonEditorContext {
         return {
             value: ctx.value,
-            commit: (v: unknown) => void this.commitValue(entry, column, v),
-            cancel: () => this.cancelEdit(),
+            ...personActions(
+                editing.session,
+                () => this.editingState(),
+                (choice) => this.commitEdit(choice),
+                () => this.cancelEdit(),
+            ),
         };
     }
 

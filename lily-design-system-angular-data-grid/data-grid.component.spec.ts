@@ -15,7 +15,7 @@ import { DataGrid, type DataGridColumn, type DataGridLabels } from "./data-grid.
     <ng-template #empty><span class="e-text">Nobody here</span></ng-template>
     <ng-template #footer let-ctx><tr class="f-row"><td>{{ ctx.rows.length }} rows</td></tr></ng-template>
     <ng-template #totalFooter let-ctx><tr class="f-row"><td class="f-page">{{ ctx.rows.length }}</td><td class="f-all">{{ ctx.allRows.length }}</td><td class="f-sum">{{ ctx.aggregate("amount", "sum") }}</td></tr></ng-template>
-    <ng-template #personEditor let-ctx><button type="button" data-pick (click)="ctx.commit({ id: 'b', name: 'Bo' })">pick</button></ng-template>
+    <ng-template #personEditor let-ctx><button type="button" data-capture (click)="capture(ctx)">save</button><button type="button" data-pick (click)="ctx.commit({ id: 'b', name: 'Bo' })">pick</button></ng-template>
   `,
 })
 class Templates {
@@ -25,6 +25,7 @@ class Templates {
     readonly empty = viewChild.required<TemplateRef<unknown>>("empty");
     readonly footer = viewChild.required<TemplateRef<unknown>>("footer");
     readonly totalFooter = viewChild.required<TemplateRef<unknown>>("totalFooter");
+    capture = (_ctx: unknown) => {};
     readonly personEditor = viewChild.required<TemplateRef<unknown>>("personEditor");
 }
 
@@ -3053,6 +3054,89 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         expect(status()).toBe("Name changed since; not undone");
         await fireEvent.keyDown(cell(0, 0), { key: "y", ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+    });
+
+    test.each(["lock", "refresh"])(
+        "§8.160 rejects an open edit after a %s before parsing or recording it",
+        async (change) => {
+            const onCellEdit = vi.fn();
+            const parse = vi.fn(Number);
+            const column: DataGridColumn = {
+                id: "dose",
+                header: "Dose",
+                editor: "number",
+                editable: true,
+                parse,
+            };
+            const labels = {
+                editConflict: (header: string) => header + " changed",
+                editCancelAnnouncement: (header: string) => header + " cancelled",
+            };
+            const props = {
+                label: "G",
+                columns: [column],
+                rows: [{ dose: 7 }],
+                onCellEdit,
+                labels: labels,
+            };
+            const update =
+                change === "lock"
+                    ? { columns: [{ ...column, editable: false }] }
+                    : { rows: [{ dose: 9 }] };
+            const { rerender } = render(DataGrid, { props });
+            const editor = () =>
+                document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+            await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+            if (change === "lock") {
+                await fireEvent.input(editor(), { target: { value: "8" } });
+            }
+            await rerender(update);
+            if (change === "lock") {
+                await fireEvent.keyDown(editor(), { key: "Enter" });
+            } else {
+                await fireEvent.blur(editor());
+            }
+            expect(parse).not.toHaveBeenCalled();
+            expect(onCellEdit).not.toHaveBeenCalled();
+            expect(editor()).toBeNull();
+            expect(status()).toBe(change === "lock" ? "Dose cancelled" : "Dose changed");
+            await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
+            expect(onCellEdit).not.toHaveBeenCalled();
+        },
+    );
+
+    test("§8.161 a delayed person editor cannot commit or cancel a new edit of the same cell", async () => {
+        type Actions = { commit: (value: unknown) => void; cancel: () => void };
+        let active!: Actions;
+        tpl().capture = (ctx) => {
+            active = ctx as Actions;
+        };
+        const personEditor = tpl().personEditor() as never;
+        const onCellEdit = vi.fn();
+        const columns: DataGridColumn[] = [
+            { id: "p", header: "Person", type: "person", editable: true, personEditor },
+        ];
+        const props = { label: "G", columns, rows: [{ p: { id: "a", name: "Ann" } }], onCellEdit };
+        render(DataGrid, { props });
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        await fireEvent.click(document.querySelector("[data-capture]")!);
+        const old = active;
+        old.cancel();
+        settle();
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        await fireEvent.click(document.querySelector("[data-capture]")!);
+        const current = active;
+        expect(current).not.toBe(old);
+        const choice = { id: "b", name: "Bo" };
+        old.cancel();
+        old.commit(choice);
+        settle();
+        expect(onCellEdit).not.toHaveBeenCalled();
+        current.commit(choice);
+        current.commit(choice);
+        settle();
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(onCellEdit).toHaveBeenCalledWith(expect.objectContaining({ value: choice }));
     });
 
     test("§8.159 an undo is dropped when its column can no longer be edited", async () => {

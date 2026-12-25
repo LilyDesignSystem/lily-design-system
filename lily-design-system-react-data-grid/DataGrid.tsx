@@ -68,7 +68,9 @@ import {
     toggled,
 } from "./data-grid-state";
 import {
-    draftFor,
+    beginEdit,
+    type CellDraft,
+    personActions,
     numberInputType,
     heldValue,
     isEditableColumn,
@@ -340,6 +342,8 @@ export type DataGridLabels = {
     rollupDescription?: (header: string) => string;
     /** Announced after an edit is cancelled with Escape. */
     editCancelAnnouncement?: (header: string) => string;
+    /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
+    editConflict?: (header: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (column header, the restored text). */
     undoAnnouncement?: (header: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (column header, the text). */
@@ -1142,12 +1146,9 @@ export function DataGrid({
     // Cell editing
     // ---------------------------------------------------------------
 
-    type Editing = {
+    type Editing = CellDraft & {
         rowId: string;
         columnId: string;
-        locale?: string;
-        draft: string;
-        zone?: string;
         error?: string;
         invalid?: boolean;
     };
@@ -1162,12 +1163,11 @@ export function DataGrid({
 
     function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
         if (!isEditableColumn(column)) return;
-        const held = draftFor(column, heldValue(column, entry.row, defaultAccessor), locale);
+        const held = beginEdit(column, heldValue(column, entry.row, defaultAccessor), locale);
         openedByTypingRef.current = typed !== undefined;
         setEditing({
             rowId: entry.id,
             columnId: column.id,
-            locale: column.locale ?? locale,
             ...held,
             ...(typed !== undefined ? { draft: typed } : {}),
         });
@@ -1252,7 +1252,7 @@ export function DataGrid({
         return true;
     }
 
-    function commitEdit(): void {
+    function commitEdit(choice?: { value: unknown }): void {
         const current = editingRef.current;
         if (!current) return;
         const entry = entries.find((e) => e.id === current.rowId);
@@ -1261,18 +1261,42 @@ export function DataGrid({
             setEditing(null);
             return;
         }
-        if (commitValue(entry, column, parseEdit(column, entry.row, current)))
-            pendingFocusRef.current = true;
+        if (!isEditableColumn(column)) {
+            cancelEdit();
+            return;
+        }
+        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+            cancelEdit(true);
+            return;
+        }
+        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        if (commitValue(entry, column, value)) pendingFocusRef.current = true;
     }
 
-    function cancelEdit(): void {
+    function cancelEdit(conflict = false): void {
         const current = editingRef.current;
         if (!current) return;
         setEditing(null);
         const column = columns.find((c) => c.id === current.columnId);
-        if (column) announce(labels.editCancelAnnouncement?.(column.header));
+        if (column)
+            announce(
+                (conflict ? labels.editConflict?.(column.header) : undefined) ??
+                    labels.editCancelAnnouncement?.(column.header),
+            );
         pendingFocusRef.current = true;
     }
+
+    // A pending lookup must use the last committed props, even if its callback was saved before a refresh.
+    const liveEditor = React.useRef<{
+        commitEdit: typeof commitEdit;
+        cancelEdit: typeof cancelEdit;
+    } | null>(null);
+    React.useLayoutEffect(() => {
+        liveEditor.current = { commitEdit, cancelEdit };
+        return () => {
+            liveEditor.current = null;
+        };
+    });
 
     function onEditorKeydown(event: React.KeyboardEvent): void {
         // The editor owns its keys; none may reach the grid's own handler.
@@ -1755,8 +1779,12 @@ export function DataGrid({
                     <>
                         {column.personEditor({
                             value: ctx.value,
-                            commit: (v: unknown) => void commitValue(entry, column, v),
-                            cancel: cancelEdit,
+                            ...personActions(
+                                editing.session,
+                                () => editingRef.current,
+                                (choice) => liveEditor.current?.commitEdit(choice),
+                                () => liveEditor.current?.cancelEdit(),
+                            ),
                         })}
                     </>
                 );

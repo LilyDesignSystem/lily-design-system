@@ -2893,6 +2893,148 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
     });
 
+    test.each(["lock", "refresh"])(
+        "§8.160 rejects an open edit after a %s before parsing or recording it",
+        async (change) => {
+            const onCellEdit = vi.fn();
+            const parse = vi.fn(Number);
+            const column: DataGridColumn = {
+                id: "dose",
+                header: "Dose",
+                editor: "number",
+                editable: true,
+                parse,
+            };
+            const labels = {
+                editConflict: (header: string) => header + " changed",
+                editCancelAnnouncement: (header: string) => header + " cancelled",
+            };
+            const props = {
+                label: "G",
+                columns: [column],
+                rows: [{ dose: 7 }],
+                onCellEdit,
+                labels: labels,
+            };
+            const update =
+                change === "lock"
+                    ? { columns: [{ ...column, editable: false }] }
+                    : { rows: [{ dose: 9 }] };
+            const { rerender } = render(<DataGrid {...props} />);
+            const editor = () =>
+                document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+            await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+            if (change === "lock") {
+                await fireEvent.input(editor(), { target: { value: "8" } });
+            }
+            rerender(
+                <DataGrid
+                    {...props}
+                    {...update}
+                />,
+            );
+            if (change === "lock") {
+                await fireEvent.keyDown(editor(), { key: "Enter" });
+            } else {
+                await fireEvent.blur(editor());
+            }
+            expect(parse).not.toHaveBeenCalled();
+            expect(onCellEdit).not.toHaveBeenCalled();
+            expect(editor()).toBeNull();
+            expect(status()).toBe(change === "lock" ? "Dose cancelled" : "Dose changed");
+            await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
+            expect(onCellEdit).not.toHaveBeenCalled();
+        },
+    );
+
+    test.each(["unchanged", "locked", "refreshed", "mutated"])(
+        "§8.161 a pending lookup checks the latest props when the cell is %s",
+        async (change) => {
+            const original = { id: "a", name: "Ann" };
+            let choose!: (value: unknown) => void;
+            const column: DataGridColumn = {
+                id: "p",
+                header: "Person",
+                type: "person",
+                editable: true,
+                personEditor: ({ commit }) => {
+                    choose = commit;
+                    return <button type="button">Pick</button>;
+                },
+            };
+            const earlier = vi.fn();
+            const latest = vi.fn();
+            const { rerender } = render(
+                <DataGrid
+                    label="G"
+                    columns={[column]}
+                    rows={[{ p: original }]}
+                    onCellEdit={earlier}
+                />,
+            );
+            await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+            const complete = choose;
+            if (change === "mutated") original.name = "Anne";
+            const row = {
+                p:
+                    change === "mutated"
+                        ? original
+                        : { ...original, name: change === "refreshed" ? "Anne" : "Ann" },
+                team: "East",
+            };
+            rerender(
+                <DataGrid
+                    label="G"
+                    columns={[{ ...column, editable: change !== "locked" }]}
+                    rows={[row]}
+                    onCellEdit={latest}
+                />,
+            );
+            act(() => complete(null));
+            expect(earlier).not.toHaveBeenCalled();
+            if (change === "unchanged")
+                expect(latest).toHaveBeenCalledWith(
+                    expect.objectContaining({ row, value: null, previous: row.p }),
+                );
+            else expect(latest).not.toHaveBeenCalled();
+        },
+    );
+
+    test("§8.161 a delayed person editor cannot commit or cancel a new edit of the same cell", async () => {
+        type Actions = { commit: (value: unknown) => void; cancel: () => void };
+        let active!: Actions;
+        const personEditor = (ctx: Actions) => {
+            active = ctx;
+            return <button type="button">Pick</button>;
+        };
+        const onCellEdit = vi.fn();
+        const columns: DataGridColumn[] = [
+            { id: "p", header: "Person", type: "person", editable: true, personEditor },
+        ];
+        const props = { label: "G", columns, rows: [{ p: { id: "a", name: "Ann" } }], onCellEdit };
+        renderGrid(props);
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        const old = active;
+        act(() => {
+            old.cancel();
+        });
+        await fireEvent.keyDown(cell(0, 0), { key: "F2" });
+        const current = active;
+        expect(current).not.toBe(old);
+        const choice = { id: "b", name: "Bo" };
+        act(() => {
+            old.cancel();
+            old.commit(choice);
+        });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        act(() => {
+            current.commit(choice);
+            current.commit(choice);
+        });
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(onCellEdit).toHaveBeenCalledWith(expect.objectContaining({ value: choice }));
+    });
+
     test("§8.159 an undo is dropped when its column can no longer be edited", async () => {
         const onCellEdit = applies();
         const columns: DataGridColumn[] = [

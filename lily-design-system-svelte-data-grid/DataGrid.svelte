@@ -34,7 +34,9 @@
         toggled,
     } from "./data-grid-state";
     import {
-        draftFor,
+        beginEdit,
+        type CellDraft,
+        personActions,
         numberInputType,
         heldValue,
         isEditableColumn,
@@ -689,12 +691,9 @@
     // Cell editing
     // ---------------------------------------------------------------
 
-    type Editing = {
+    type Editing = CellDraft & {
         rowId: string;
         columnId: string;
-        locale?: string;
-        draft: string;
-        zone?: string;
         error?: string;
         invalid?: boolean;
     };
@@ -706,8 +705,7 @@
         editing = {
             rowId: entry.id,
             columnId: column.id,
-            locale: column.locale ?? locale,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), locale),
+            ...beginEdit(column, heldValue(column, entry.row, defaultAccessor), locale),
         };
     }
 
@@ -787,7 +785,7 @@
         );
     }
 
-    function commitEdit(): void {
+    function commitEdit(choice?: { value: unknown }): void {
         const current = editing;
         if (!current) return;
         const entry = entries.find((e) => e.id === current.rowId);
@@ -796,15 +794,28 @@
             editing = null;
             return;
         }
-        if (commitValue(entry, column, parseEdit(column, entry.row, current))) focusActiveCell();
+        if (!isEditableColumn(column)) {
+            cancelEdit();
+            return;
+        }
+        if (!current.matchesOriginal(heldValue(column, entry.row, defaultAccessor))) {
+            cancelEdit(true);
+            return;
+        }
+        const value = choice ? choice.value : parseEdit(column, entry.row, current);
+        if (commitValue(entry, column, value)) focusActiveCell();
     }
 
-    function cancelEdit(): void {
+    function cancelEdit(conflict = false): void {
         const current = editing;
         if (!current) return;
         editing = null;
         const column = columns.find((c) => c.id === current.columnId);
-        if (column) announce(labels.editCancelAnnouncement?.(column.header));
+        if (column)
+            announce(
+                (conflict ? labels.editConflict?.(column.header) : undefined) ??
+                    labels.editCancelAnnouncement?.(column.header),
+            );
         focusActiveCell();
     }
 
@@ -1208,10 +1219,7 @@
             {#if column.editor === "person" && column.personEditor}
                 {@render column.personEditor({
                     value: ctx.value,
-                    commit: (v: unknown) => {
-                        commitValue(entry, column, v);
-                    },
-                    cancel: cancelEdit,
+                    ...personActions(editing.session, () => editing, commitEdit, cancelEdit),
                 })}
             {:else if column.editor === "time-zone"}
                 <span

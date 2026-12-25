@@ -9,11 +9,12 @@
         { id: 1, name: "Bob", ward: "North", dose: 1.234 },
         { id: 2, name: "Alice", ward: "South", dose: 1.234e-7 },
     ]);
-    const columns: DataGridColumn[] = [
+    let editable = $state(true);
+    const columns: DataGridColumn[] = $derived([
         { id: "name", header: "Name", editable: true, editOnType: true },
         { id: "ward", header: "Ward" },
-        { id: "dose", header: "Dose", editable: true, editor: "number" },
-    ];
+        { id: "dose", header: "Dose", editable, editor: "number" },
+    ]);
     let edits: string[] = $state([]);
 </script>
 
@@ -25,6 +26,17 @@
     <option value="en">en</option>
     <option value="">Default</option>
 </select>
+<select
+    aria-label="Server update"
+    onchange={(event) => {
+        if (event.currentTarget.value === "lock") editable = false;
+        else rows = rows.map((row) => (row.id === 1 ? { ...row, dose: 9 } : row));
+    }}
+>
+    <option value="">None</option>
+    <option value="lock">Lock</option>
+    <option value="refresh">Refresh</option>
+</select>
 <DataGrid
     label="Patients"
     {locale}
@@ -33,6 +45,7 @@
         cellEditor: (header) => header,
         invalidValue: (header) => `${header} is invalid`,
         editError: (_, message) => message,
+        editConflict: (header) => `${header} changed elsewhere`,
         editAnnouncement: (header, value) => `${header} changed to ${value}`,
         editCancelAnnouncement: (header) => `${header} edit cancelled`,
         undoAnnouncement: (header, value) => `${header} restored to ${value}`,

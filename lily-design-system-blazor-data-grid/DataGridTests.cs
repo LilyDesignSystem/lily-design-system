@@ -880,6 +880,90 @@ public class DataGridTests : TestContext
             if (labels is not null) p.Add(x => x.Labels, labels);
         });
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Section_8_160_A_Lock_Or_Refresh_Stops_An_Edit_Before_Parsing(bool locked)
+    {
+        var edits = new List<DataGridCellEdit>();
+        var parsed = false;
+        var column = new DataGridColumn
+        {
+            Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number,
+            Parse = (text, _) => { parsed = true; return int.Parse(text); }
+        };
+        var labels = new DataGridLabels { EditCancelAnnouncement = h => $"{h} cancelled" };
+        var cut = RenderEdit(edits, labels, new[] { column }, new[] { R(("dose", 7)) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        if (locked)
+        {
+            cut.Find(".data-grid-cell-editor").Input("8");
+            cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Editable = false } }));
+            cut.Find(".data-grid-cell-editor").KeyDown(Key("Enter"));
+        }
+        else
+        {
+            cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("dose", 9)) }));
+            cut.Find(".data-grid-cell-editor").Blur();
+        }
+        Assert.False(parsed);
+        Assert.Empty(edits);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+        Assert.Equal("Dose cancelled", Status(cut));
+    }
+
+    [Fact]
+    public async Task Section_8_161_A_Person_Lookup_Cannot_Replace_A_Refresh()
+    {
+        var edits = new List<DataGridCellEdit>();
+        DataGridPersonEditorContext? active = null;
+        var column = new DataGridColumn
+        {
+            Id = "p", Header = "Person", Type = DataGridCellType.Person, Editable = true,
+            PersonEditor = ctx => b => { active = ctx; b.AddContent(0, "Pick"); }
+        };
+        var labels = new DataGridLabels { EditConflict = h => $"{h} changed" };
+        var cut = RenderEdit(edits, labels, new[] { column }, new[] { R(("p", new DataGridPerson("a", "Ann"))) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        var pending = Assert.IsType<DataGridPersonEditorContext>(active);
+        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", new DataGridPerson("c", "Cy"))) }));
+        await cut.InvokeAsync(() => pending.Commit(null));
+        Assert.Empty(edits);
+        Assert.Equal("Person changed", Status(cut));
+    }
+
+    [Fact]
+    public async Task Section_8_161_Delayed_Person_Results_Belong_To_One_Edit()
+    {
+        var edits = new List<DataGridCellEdit>();
+        DataGridPersonEditorContext? active = null;
+        var column = new DataGridColumn
+        {
+            Id = "p", Header = "Person", Type = DataGridCellType.Person, Editable = true,
+            PersonEditor = ctx => b => { active = ctx; b.AddContent(0, "Pick"); }
+        };
+        var cut = RenderEdit(edits, null, new[] { column }, new[] { R(("p", new DataGridPerson("a", "Ann"))) });
+        DataGridPersonEditorContext Open()
+        {
+            DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+            Press(DataCell(cut, 0, 0), "F2");
+            return Assert.IsType<DataGridPersonEditorContext>(active);
+        }
+        var old = Open();
+        await cut.InvokeAsync(old.Cancel);
+        var current = Open();
+        Assert.NotSame(old, current);
+        var choice = new DataGridPerson("b", "Bo");
+        await cut.InvokeAsync(old.Cancel);
+        await cut.InvokeAsync(() => old.Commit(choice));
+        Assert.Empty(edits);
+        await cut.InvokeAsync(() => current.Commit(choice));
+        await cut.InvokeAsync(() => current.Commit(choice));
+        Assert.Equal(choice, Assert.Single(edits).Value);
+    }
+
     [Fact]
     public void Section_8_47_F2_Opens_An_Editor_And_Enter_Commits_Through_OnCellEdit()
     {
