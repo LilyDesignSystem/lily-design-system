@@ -153,27 +153,27 @@
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "7", "month": "3", "day": "15"}, "day"],
+      "args": [{ "year": "7", "month": "3", "day": "15" }, "day"],
       "expected": "0007-03-15"
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "7", "month": "", "day": "15"}, "day"],
+      "args": [{ "year": "7", "month": "", "day": "15" }, "day"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "7", "month": "3", "day": ""}, "day"],
+      "args": [{ "year": "7", "month": "3", "day": "" }, "day"],
       "expected": ""
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "7", "month": "3", "day": ""}, "month"],
+      "args": [{ "year": "7", "month": "3", "day": "" }, "month"],
       "expected": "0007-03"
     },
     {
       "fn": "joinDateParts",
-      "args": [{"year": "7", "month": "bad", "day": "bad"}, "year"],
+      "args": [{ "year": "7", "month": "bad", "day": "bad" }, "year"],
       "expected": "0007"
     },
     {
@@ -661,6 +661,46 @@
       "fn": "quantityProblem",
       "args": ["1.000000000000000111022302462515654042363166809082031251", 1, 1],
       "expected": "above-maximum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-1.00000000000000011102230246251565404236316680908203125", -1, -1],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-1.000000000000000111022302462515654042363166809082031251", -1, -1],
+      "expected": "below-minimum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["0.999999999999999944488848768742172978818416595458984375", 1, 1],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["0.999999999999999944488848768742172978818416595458984374", 1, 1],
+      "expected": "below-minimum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1.234e-7", null, null],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["1E+21", null, 400],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["+0.0000001", 0, 0],
+      "expected": "above-maximum"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["-0.0000001", 0, 0],
+      "expected": "below-minimum"
     },
     {
       "fn": "canAddItem",
