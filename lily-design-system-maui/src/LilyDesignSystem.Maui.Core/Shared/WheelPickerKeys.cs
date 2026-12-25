@@ -75,19 +75,23 @@ public static class WheelPickerKeys
           unchecked(nowMs - previous.At) is >= 0 and <= TypeaheadResetMs ? previous.Prefix : "") + key, nowMs);
 
     /// <summary>The enabled option to move to for <paramref name="prefix"/>, or -1. A prefix of one repeated letter counts as that letter.</summary>
-    public static int TypeaheadIndex(IReadOnlyList<WheelPickerOption> options, int current, string prefix)
+    public static int TypeaheadIndex(IReadOnlyList<WheelPickerOption> options, int current, string prefix) =>
+        FindMatch(options.Count, current, prefix, i => options[i].Disabled ? null : options[i].Label);
+
+    // A listbox can supply labels lazily. A wheel omits disabled rows.
+    internal static int FindMatch(int count, int current, string prefix, Func<int, string?> labelAt)
     {
         var initials = prefix.Normalize(NormalizationForm.FormC).EnumerateRunes()
             .Select(initial => Fold(initial.ToString())).Where(initial => initial.Length > 0).ToArray();
-        if (initials.Length == 0 || options.Count == 0) return -1;
+        if (initials.Length == 0 || count <= 0) return -1;
         var cycle = initials.All(initial => initial == initials[0]);
         var needle = cycle ? initials[0] : Fold(prefix);
-        var startOffset = cycle ? 1 : 0;
-        var from = current < 0 ? -startOffset : current;
-        for (var step = 0; step < options.Count; step++)
+        var index = current >= 0 && current < count ? current : 0;
+        if (cycle && current >= 0 && current < count) index = (index + 1) % count;
+        for (var step = 0; step < count; step++)
         {
-            var index = ((from + startOffset + step) % options.Count + options.Count) % options.Count;
-            if (!options[index].Disabled && Fold(options[index].Label).StartsWith(needle, StringComparison.Ordinal)) return index;
+            if (labelAt(index) is { } label && Fold(label).StartsWith(needle, StringComparison.Ordinal)) return index;
+            index = (index + 1) % count;
         }
         return -1;
     }

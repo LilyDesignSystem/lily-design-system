@@ -150,7 +150,7 @@
 
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
-        if (Disabled) return;
+        if (Disabled || e.IsComposing) return;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (e.AltKey || e.CtrlKey || e.MetaKey) return;
         if (WheelPickerKeys.MoveKey(e.Key, Orientation, _rtl) is { } move)

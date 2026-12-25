@@ -311,6 +311,58 @@ public class ListboxTests : TestContext
         return (cut, moves);
     }
 
+    [Theory]
+    [InlineData("e", "Éclair", "East")]
+    [InlineData("𠮷", "𠮷野", "𠮷田")]
+    [InlineData("e\u0301", "Éclair", "East")]
+    public void No_selection_includes_the_first_match_and_repeated_initials_cycle(string key, string first, string second)
+    {
+        var (cut, moves) = Typeahead(active: -1, count: 2);
+        cut.SetParametersAndRender(p => p.Add(x => x.OptionLabel, (int i) => i == 0 ? first : second));
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
+        Assert.Equal(new[] { 0, 1 }, moves);
+    }
+
+    [Fact]
+    public void Missing_and_stale_cursors_do_not_activate_and_modified_keys_do_not_move()
+    {
+        var (cut, moves) = Typeahead(active: 5, count: 3);
+        var activated = new List<int>();
+        cut.SetParametersAndRender(p => p.Add(x => x.OnActivate, (int i) => activated.Add(i)));
+        var root = cut.Find(".listbox");
+        root.KeyDown(new KeyboardEventArgs { Key = "Enter" });
+        root.KeyDown(new KeyboardEventArgs { Key = " " });
+        root.KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
+        root.KeyDown(new KeyboardEventArgs { Key = "Home", CtrlKey = true });
+        root.KeyDown(new KeyboardEventArgs { Key = "Enter", AltKey = true });
+        root.KeyDown(new KeyboardEventArgs { Key = "ArrowUp", MetaKey = true });
+        root.KeyDown(new KeyboardEventArgs { Key = "Enter", IsComposing = true });
+        root.KeyDown(new KeyboardEventArgs { Key = "ArrowDown", IsComposing = true });
+        Assert.Empty(activated);
+        Assert.Equal(new[] { -1, 2 }, moves);
+    }
+
+    [Theory]
+    [InlineData("ArrowUp", 2)]
+    [InlineData("PageUp", 1)]
+    public void First_up_arrow_enters_at_the_end_while_paging_uses_the_supplied_step(string key, int expected)
+    {
+        var (cut, moves) = Typeahead(active: -1, count: 3);
+        cut.SetParametersAndRender(p => p.Add(x => x.PageSize, 1));
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
+        Assert.Equal(new[] { expected }, moves);
+    }
+
+    [Fact]
+    public void Large_page_steps_cannot_overflow_a_clamped_list()
+    {
+        var (cut, moves) = Typeahead(active: 2);
+        cut.SetParametersAndRender(p => p.Add(x => x.Clamp, true).Add(x => x.PageSize, int.MaxValue));
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
+        Assert.Equal(new[] { 3 }, moves);
+    }
+
     [Fact]
     public void Typeahead_repeating_one_letter_cycles_through_the_options_that_start_with_it()
     {

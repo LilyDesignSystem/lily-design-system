@@ -4,6 +4,20 @@ namespace LilyDesignSystem.Maui.Tests;
 
 public class WheelPickerKeysTests
 {
+    [Theory]
+    [InlineData("e", "Éclair", "East")]
+    [InlineData("e\u0301", "Éclair", "East")]
+    [InlineData("𠮷", "𠮷野", "𠮷田")]
+    [InlineData("가", "가방", "가을")]
+    public void TypeaheadIncludesTheFirstMatchBeforeCyclingByCharacter(string key, string first, string second)
+    {
+        WheelPickerOption[] options = [new("1", first), new("2", first, true), new("3", second)];
+        Assert.True(WheelPickerKeys.IsTypeaheadKey(key, false, false, false));
+        Assert.Equal(0, WheelPickerKeys.TypeaheadIndex(options, -1, key));
+        Assert.Equal(2, WheelPickerKeys.TypeaheadIndex(options, 0, key + key));
+        Assert.Equal(0, WheelPickerKeys.TypeaheadIndex(options, 2, key + key));
+    }
+
     [Fact]
     public void OversizedPagesStopAtEnabledEnds()
     {

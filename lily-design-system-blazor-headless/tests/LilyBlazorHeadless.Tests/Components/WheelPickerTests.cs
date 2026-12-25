@@ -27,6 +27,19 @@ public class WheelPickerTests : TestContext
         c.FindAll("[role=option]").FirstOrDefault(o => o.GetAttribute("aria-selected") == "true")?.TextContent;
 
     [Fact]
+    public void CompositionDoesNotChangeSelectionOrStartAPrefix()
+    {
+        var cut = Render();
+        foreach (var key in new[] { "ArrowUp", "End", "z" })
+        {
+            cut.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = key, IsComposing = true });
+            Assert.Equal("February", Selected(cut));
+        }
+        cut.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = "m" });
+        Assert.Equal("March", Selected(cut));
+    }
+
+    [Fact]
     public void VeryLargePagesStopAtTheFirstAndLastEnabledOptions()
     {
         var cut = Render(p => p.Add(x => x.PageSize, int.MaxValue).Add(x => x.Loop, true));

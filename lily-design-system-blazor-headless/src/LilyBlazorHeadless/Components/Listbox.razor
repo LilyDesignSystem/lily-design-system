@@ -119,7 +119,7 @@
     private bool IsActiveDescendant => Navigation == ActiveDescendant;
 
     private string? ActiveDescendantId
-        => IsActiveDescendant && ActiveIndex >= 0 && ActiveIndex < OptionCount && OptionId is not null
+        => IsActiveDescendant && HasCursor && OptionId is not null
             ? OptionId(ActiveIndex)
             : null;
 
@@ -134,68 +134,59 @@
         await ActiveIndexChanged.InvokeAsync(value);
     }
 
+    private bool HasCursor => ActiveIndex >= 0 && ActiveIndex < OptionCount;
+    private int PageStep => PageSize > 0 ? PageSize : 10;
+
     private Task MoveActiveAsync(int delta)
     {
-        if (OptionCount == 0) return Task.CompletedTask;
-        var next = ActiveIndex + delta;
+        if (OptionCount <= 0) return SetActiveIndexAsync(-1);
+        // Wide arithmetic keeps a large page step from wrapping before clamping.
+        var next = (HasCursor ? ActiveIndex : -1L) + delta;
         var result = Clamp
-            ? Math.Min(Math.Max(next, 0), OptionCount - 1)
+            ? Math.Clamp(next, 0, OptionCount - 1)
             : ((next % OptionCount) + OptionCount) % OptionCount;
-        return SetActiveIndexAsync(result);
+        return SetActiveIndexAsync((int)result);
     }
 
     private Task RunTypeaheadAsync(string character)
     {
-        if (OptionLabel is null || OptionCount == 0) return Task.CompletedTask;
-
+        if (OptionLabel is null || OptionCount <= 0) return Task.CompletedTask;
         var now = DateTimeOffset.UtcNow;
-        if (now - _typeaheadAt > TypeaheadWindow) _typeahead = "";
+        if (now < _typeaheadAt || now - _typeaheadAt > TypeaheadWindow) _typeahead = "";
         _typeaheadAt = now;
-
-        var lower = character.ToLowerInvariant();
-        var sameCharRun = _typeahead.Length == 0 || _typeahead.All(c => c == lower[0]);
-        _typeahead += lower;
-
-        var query = sameCharRun ? lower : _typeahead;
-        var anchor = ActiveIndex < 0 ? 0 : ActiveIndex;
-        var start = sameCharRun ? anchor + 1 : anchor;
-        for (var n = 0; n < OptionCount; n++)
-        {
-            var i = (start + n) % OptionCount;
-            if (OptionLabel(i).ToLowerInvariant().StartsWith(query, StringComparison.Ordinal))
-            {
-                return SetActiveIndexAsync(i);
-            }
-        }
-        return Task.CompletedTask;
+        _typeahead += character;
+        var match = WheelPickerKeys.FindMatch(OptionCount, ActiveIndex, _typeahead, OptionLabel);
+        return match < 0 ? Task.CompletedTask : SetActiveIndexAsync(match);
     }
 
     private async Task OnKeyDownAsync(KeyboardEventArgs args)
     {
-        if (!IsActiveDescendant) return;
+        if (!IsActiveDescendant || args.IsComposing || args.AltKey || args.CtrlKey || args.MetaKey) return;
         switch (args.Key)
         {
             case "ArrowDown":
                 await MoveActiveAsync(1);
                 break;
             case "ArrowUp":
-                await MoveActiveAsync(-1);
+                if (!HasCursor && OptionCount > 0) await SetActiveIndexAsync(OptionCount - 1);
+                else await MoveActiveAsync(-1);
                 break;
             case "Home":
                 await SetActiveIndexAsync(OptionCount > 0 ? 0 : -1);
                 break;
             case "End":
-                await SetActiveIndexAsync(OptionCount - 1);
+                await SetActiveIndexAsync(OptionCount > 0 ? OptionCount - 1 : -1);
                 break;
             case "PageDown":
-                await MoveActiveAsync(PageSize);
+                await MoveActiveAsync(PageStep);
                 break;
             case "PageUp":
-                await MoveActiveAsync(-PageSize);
+                await MoveActiveAsync(-PageStep);
                 break;
             case "Enter":
             case " ":
-                if (ActiveIndex >= 0) await OnActivate.InvokeAsync(ActiveIndex);
+                if (HasCursor) await OnActivate.InvokeAsync(ActiveIndex);
+                else await SetActiveIndexAsync(-1);
                 break;
             case "Escape":
                 await OnEscape.InvokeAsync();
@@ -204,7 +195,7 @@
                 await OnTabOut.InvokeAsync();
                 break;
             default:
-                if (Typeahead && args.Key.Length == 1 && !args.CtrlKey && !args.MetaKey && !args.AltKey)
+                if (Typeahead && WheelPickerKeys.IsTypeaheadKey(args.Key, args.CtrlKey, args.AltKey, args.MetaKey))
                 {
                     await RunTypeaheadAsync(args.Key);
                 }

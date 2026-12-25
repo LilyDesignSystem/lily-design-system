@@ -4,6 +4,46 @@
   "cases": [
     {
       "fn": "findTypeaheadMatch",
+      "args": [["Éclair", "East"], -1, "e"],
+      "expected": 0
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["Éclair", "East"], 0, "ée"],
+      "expected": 1
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["𠮷野", "𠮷田"], -1, "𠮷"],
+      "expected": 0
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["𠮷野", "𠮷田"], 0, "𠮷𠮷"],
+      "expected": 1
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["가방", "가을"], -1, "가"],
+      "expected": 0
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["가방", "가을"], 0, "가가"],
+      "expected": 1
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["Earth", "East", "Eagle"], -1, "ea"],
+      "expected": 0
+    },
+    {
+      "fn": "findTypeaheadMatch",
+      "args": [["Earth", "East", "Eagle"], 1, "ea"],
+      "expected": 1
+    },
+    {
+      "fn": "findTypeaheadMatch",
       "args": [["East", "North", "Eagle"], -1, "ea"],
       "expected": 0
     },
