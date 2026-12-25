@@ -796,6 +796,36 @@
       "fn": "stepStatus",
       "args": [0, 1.5],
       "throws": "index"
+    },
+    {
+      "fn": "canAddItem",
+      "args": [0, 0.5],
+      "throws": "limit"
+    },
+    {
+      "fn": "canAddItem",
+      "args": [-1, -1],
+      "throws": "count"
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [-1, 0],
+      "throws": "count"
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [1.5, 1],
+      "throws": "count"
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [0, -1],
+      "throws": "limit"
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [-1, -1],
+      "throws": "count"
     }
   ]
 }

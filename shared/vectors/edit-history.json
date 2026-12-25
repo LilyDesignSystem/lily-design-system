@@ -789,6 +789,175 @@
         },
         "skipped": null
       }
+    },
+    {
+      "fn": "undoEditCurrent",
+      "args": [
+        {
+          "undo": [
+            {
+              "ownerId": "row-1",
+              "fieldId": "name",
+              "value": "Ann",
+              "previous": "A"
+            },
+            {
+              "ownerId": "row-3",
+              "fieldId": "name",
+              "value": null,
+              "previous": "Cy"
+            }
+          ],
+          "redo": [
+            {
+              "ownerId": "row-2",
+              "fieldId": "name",
+              "value": "Bo",
+              "previous": "B"
+            }
+          ]
+        },
+        ""
+      ],
+      "expected": {
+        "history": {
+          "undo": [
+            {
+              "ownerId": "row-1",
+              "fieldId": "name",
+              "value": "Ann",
+              "previous": "A"
+            }
+          ],
+          "redo": [
+            {
+              "ownerId": "row-2",
+              "fieldId": "name",
+              "value": "Bo",
+              "previous": "B"
+            }
+          ]
+        },
+        "record": null,
+        "skipped": {
+          "ownerId": "row-3",
+          "fieldId": "name",
+          "value": null,
+          "previous": "Cy"
+        }
+      }
+    },
+    {
+      "fn": "redoEditCurrent",
+      "args": [
+        {
+          "undo": [
+            {
+              "ownerId": "row-2",
+              "fieldId": "name",
+              "value": "Bo",
+              "previous": "B"
+            }
+          ],
+          "redo": [
+            {
+              "ownerId": "row-1",
+              "fieldId": "name",
+              "value": "Ann",
+              "previous": "A"
+            },
+            {
+              "ownerId": "row-3",
+              "fieldId": "name",
+              "value": null,
+              "previous": "Cy"
+            }
+          ]
+        },
+        null
+      ],
+      "expected": {
+        "history": {
+          "undo": [
+            {
+              "ownerId": "row-2",
+              "fieldId": "name",
+              "value": "Bo",
+              "previous": "B"
+            }
+          ],
+          "redo": [
+            {
+              "ownerId": "row-1",
+              "fieldId": "name",
+              "value": "Ann",
+              "previous": "A"
+            }
+          ]
+        },
+        "record": null,
+        "skipped": {
+          "ownerId": "row-3",
+          "fieldId": "name",
+          "value": null,
+          "previous": "Cy"
+        }
+      }
+    },
+    {
+      "fn": "undoEditCurrent",
+      "args": [
+        {
+          "undo": [
+            {
+              "ownerId": "row-3",
+              "fieldId": "name",
+              "value": null,
+              "previous": "Cy"
+            }
+          ],
+          "redo": []
+        },
+        null
+      ],
+      "expected": {
+        "history": {
+          "undo": [],
+          "redo": [
+            {
+              "ownerId": "row-3",
+              "fieldId": "name",
+              "value": null,
+              "previous": "Cy"
+            }
+          ]
+        },
+        "record": {
+          "ownerId": "row-3",
+          "fieldId": "name",
+          "value": null,
+          "previous": "Cy"
+        },
+        "skipped": null
+      }
+    },
+    {
+      "fn": "redoEditCurrent",
+      "args": [
+        {
+          "undo": [],
+          "redo": []
+        },
+        null
+      ],
+      "expected": {
+        "history": {
+          "undo": [],
+          "redo": []
+        },
+        "record": null,
+        "skipped": null
+      }
     }
   ]
 }
