@@ -621,13 +621,13 @@ export class DataGridAttrs {
           </tr>
         </thead>
         <tbody lily-data-table-body>
-          @for (item of renderItems(); track item.kind === 'row' ? pageEntries()[item.index].id : item.key) {
+          @for (item of renderItems(); track item.key) {
             @if (item.kind === 'spacer') {
               <tr class="data-grid-spacer" aria-hidden="true" [attr.style]="'height:' + item.rows * (virtualize()?.rowHeight ?? 0) + 'px'">
                 <td [attr.colspan]="lastCol() + 1"></td>
               </tr>
             } @else {
-              @let entry = pageEntries()[item.index];
+              @let entry = item.entry;
               <tr
                 lily-data-table-row
                 [className]="rowClass()?.(entry.row) ?? ''"
@@ -1182,14 +1182,21 @@ export class DataGrid {
                 : undefined,
     );
 
-    protected readonly renderItems = computed(() =>
-        windowItems(
-            this.pageEntries().length,
+    protected readonly renderItems = computed(() => {
+        const entries = this.pageEntries();
+        // Angular tracks both old and new items during reconciliation. An old
+        // index can refer to another record or be past the end of the new page.
+        return windowItems(
+            entries.length,
             () => this.activeRow(),
             () => this.scrollTop(),
             this.virtualize(),
-        ),
-    );
+        ).map((item) => {
+            if (item.kind === "spacer") return item;
+            const entry = entries[item.index];
+            return { ...item, entry, key: `row:${entry.id}` };
+        });
+    });
 
     protected readonly scrollStyle = computed(() => {
         const v = this.virtualize();

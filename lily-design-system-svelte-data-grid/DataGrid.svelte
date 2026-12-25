@@ -1666,7 +1666,7 @@
                         </DataTableTD>
                     </DataTableRow>
                 {:else}
-                    {#each renderItems as item (item.kind === "row" ? pageEntries[item.index].id : item.key)}
+                    {#each renderItems as item (item.kind === "row" ? "row:" + pageEntries[item.index].id : item.key)}
                         {#if item.kind === "spacer"}
                             <tr
                                 class="data-grid-spacer"

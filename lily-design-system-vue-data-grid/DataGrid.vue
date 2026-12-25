@@ -1792,7 +1792,7 @@ function entryById(id: string): Entry | undefined {
                 <DataTableBody>
                     <template
                         v-for="item in renderItems"
-                        :key="item.kind === 'row' ? pageEntries[item.index].id : item.key"
+                        :key="item.kind === 'row' ? 'row:' + pageEntries[item.index].id : item.key"
                     >
                         <tr
                             v-if="item.kind === 'spacer'"

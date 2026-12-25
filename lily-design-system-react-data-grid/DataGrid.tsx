@@ -2133,7 +2133,7 @@ export function DataGrid({
                     const id = entry.id;
                     return (
                         <DataTableRow
-                            key={id}
+                            key={`row:${id}`}
                             className={rowClass?.(row)}
                             aria-selected={hasSelection ? isSelected(id) : undefined}
                             aria-rowindex={indexed ? pageStart + rowIndex + 2 : undefined}

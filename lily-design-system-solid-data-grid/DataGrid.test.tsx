@@ -1320,6 +1320,41 @@ describe("DataGrid — virtualize (§8.54–§8.56)", () => {
         expect(scroll.style.height).toBe("100px");
     });
 
+    test("§8.55 filtering after a deep scroll immediately shows the remaining match", async () => {
+        renderGrid({
+            label: "G",
+            columns: COLUMNS,
+            rows: BIG,
+            labels: LABELS,
+            virtualize: { rowHeight: 20, height: 100, overscan: 0 },
+        });
+        const scroll = document.querySelector<HTMLElement>(".data-grid-scroll")!;
+        scroll.scrollTop = 1000;
+        await fireEvent.scroll(scroll);
+        expect(bodyRows()[0].textContent).toContain("Row 50");
+        await fireEvent.input(document.querySelector(".data-grid-search")!, {
+            target: { value: "Row 199" },
+        });
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].textContent).toContain("Row 199");
+        expect(bodyRows()[0].getAttribute("aria-rowindex")).toBe("2");
+    });
+
+    test("§8.55 a caller's row id can match a spacer key", async () => {
+        renderGrid({
+            label: "G",
+            columns: COLUMNS,
+            rows: BIG,
+            rowId: (_row: unknown, i: number) => (i === 2 ? "spacer-4" : String(i)),
+            virtualize: { rowHeight: 20, height: 100, overscan: 0 },
+        });
+        const scroll = document.querySelector<HTMLElement>(".data-grid-scroll")!;
+        scroll.scrollTop = 20;
+        await fireEvent.scroll(scroll);
+        expect(bodyRows()).toHaveLength(5);
+        expect(bodyRows()[1].textContent).toContain("Row 2");
+    });
+
     test("§8.55 scrolling moves the window", async () => {
         renderGrid({
             label: "G",
