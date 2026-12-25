@@ -153,6 +153,66 @@
     },
     {
       "fn": "joinDateParts",
+      "args": [{"year": "7", "month": "3", "day": "15"}, "day"],
+      "expected": "0007-03-15"
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{"year": "7", "month": "", "day": "15"}, "day"],
+      "expected": ""
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{"year": "7", "month": "3", "day": ""}, "day"],
+      "expected": ""
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{"year": "7", "month": "3", "day": ""}, "month"],
+      "expected": "0007-03"
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{"year": "7", "month": "bad", "day": "bad"}, "year"],
+      "expected": "0007"
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["0007-03-15"],
+      "expected": true
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["0007-02-29"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["0004-02-29"],
+      "expected": true
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["0100-02-29"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["0400-02-29"],
+      "expected": true
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2026-03-15T00:00"],
+      "expected": false
+    },
+    {
+      "fn": "isCalendarDate",
+      "args": ["2026-03-15 "],
+      "expected": false
+    },
+    {
+      "fn": "joinDateParts",
       "args": [{ "year": "12345", "month": "1", "day": "2" }, "day"],
       "expected": ""
     },
