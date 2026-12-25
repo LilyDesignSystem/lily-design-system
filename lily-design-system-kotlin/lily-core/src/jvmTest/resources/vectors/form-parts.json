@@ -872,6 +872,41 @@
         0
       ],
       "expected": "below-minimum"
+    },
+    {
+      "fn": "canAddItem",
+      "args": [2147483646, 2147483647],
+      "expected": true
+    },
+    {
+      "fn": "canAddItem",
+      "args": [2147483647, 2147483647],
+      "expected": false
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [2147483647, 2147483647],
+      "expected": false
+    },
+    {
+      "fn": "canRemoveItem",
+      "args": [2147483647, 2147483646],
+      "expected": true
+    },
+    {
+      "fn": "stepStatus",
+      "args": [2147483646, 2147483647],
+      "expected": "finished"
+    },
+    {
+      "fn": "stepStatus",
+      "args": [2147483647, 2147483647],
+      "expected": "in-progress"
+    },
+    {
+      "fn": "stepStatus",
+      "args": [2147483647, 2147483646],
+      "expected": "waiting"
     }
   ]
 }
