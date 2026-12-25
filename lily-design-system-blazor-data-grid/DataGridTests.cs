@@ -1371,6 +1371,28 @@ public class DataGridTests : TestContext
         Assert.Single(Tabbable(cut));
     }
 
+    [Fact]
+    public async Task Filtering_After_Scrolling_To_The_End_Keeps_The_Matches_Visible()
+    {
+        JSInterop.Setup<double>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("scrollTop ??")).SetResult(3000);
+        var cut = Render(rows: ManyRows(200), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(20, 100, 0)));
+        await cut.Find(".data-grid-scroll").TriggerEventAsync("onscroll", EventArgs.Empty);
+        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "Row 199"));
+        Assert.Equal("Row 199", Text(Assert.Single(BodyRows(cut)).QuerySelector("[data-col='0']")!));
+    }
+
+    [Theory]
+    [InlineData(20, 100, -2, 5)]
+    [InlineData(20, 100, int.MaxValue, 10)]
+    [InlineData(0, 100, 1, 10)]
+    [InlineData(20, 0, 1, 10)]
+    public void Bad_Window_Parameters_Never_Hide_Visible_Rows(int rowHeight, int height, int overscan, int count)
+    {
+        var cut = Render(rows: ManyRows(10), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(rowHeight, height, overscan)));
+        Assert.Equal(count, BodyRows(cut).Count);
+        Assert.Equal("Row 00", Text(BodyRows(cut)[0].QuerySelector("[data-col='0']")!));
+    }
+
     // ---- Export (§8.67–§8.77, §8.116–§8.119) ----
 
     private static readonly DataGridLabels ExportLabels = new()

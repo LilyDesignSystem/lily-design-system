@@ -595,9 +595,14 @@ public partial class DataGrid : ComponentBase
     private IReadOnlyList<RenderItem> RenderItems()
     {
         var total = _pageEntries.Count;
-        if (Virtualize is not { } v) return Enumerable.Range(0, total).Select(i => new RenderItem(false, i, 0)).ToList();
-        var start = Math.Max(0, (int)Math.Floor(_scrollTop / v.RowHeight) - v.Overscan);
-        var end = Math.Min(total, (int)Math.Ceiling((_scrollTop + v.Height) / v.RowHeight) + v.Overscan);
+        if (Virtualize is not { RowHeight: > 0, Height: > 0 } v)
+            return Enumerable.Range(0, total).Select(i => new RenderItem(false, i, 0)).ToList();
+        // A new filter can shrink the page before the browser reports the new scroll offset.
+        var last = Math.Max(0, (double)total * v.RowHeight - v.Height);
+        var top = double.IsFinite(_scrollTop) ? Math.Clamp(_scrollTop, 0, last) : 0;
+        var overscan = Math.Max(0, v.Overscan);
+        var start = (int)Math.Max(0, Math.Floor(top / v.RowHeight) - overscan);
+        var end = (int)Math.Min(total, Math.Ceiling((top + v.Height) / v.RowHeight) + overscan);
         var indices = new SortedSet<int>();
         for (var i = start; i < end; i++) indices.Add(i);
         if (ActiveRow >= 0 && ActiveRow < total) indices.Add(ActiveRow);
@@ -628,8 +633,8 @@ public partial class DataGrid : ComponentBase
 
     private void RevealRow(int index)
     {
-        if (Virtualize is not { } v || index < 0) return;
-        var top = index * v.RowHeight;
+        if (Virtualize is not { RowHeight: > 0, Height: > 0 } v || index < 0) return;
+        var top = (double)index * v.RowHeight;
         var next = _scrollTop;
         if (top < _scrollTop) next = top;
         else if (top + v.RowHeight > _scrollTop + v.Height) next = top + v.RowHeight - v.Height;

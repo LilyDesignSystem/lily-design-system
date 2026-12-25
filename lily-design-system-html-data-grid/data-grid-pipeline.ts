@@ -172,9 +172,15 @@ export function windowItems(
     scrollTop: () => number,
     virtualize: { rowHeight: number; height: number; overscan?: number } | undefined,
 ): RenderItem[] {
-    if (!virtualize) return Array.from({ length: total }, (_, index) => ({ kind: "row", index }));
-    const overscan = virtualize.overscan ?? 3;
-    const top = scrollTop();
+    if (!virtualize || !validWindow(virtualize))
+        return Array.from({ length: total }, (_, index) => ({ kind: "row", index }));
+    const extra = virtualize.overscan ?? 3;
+    const overscan = Number.isFinite(extra) ? Math.max(0, Math.floor(extra)) : 0;
+    // A filter or page change can shrink the body before the browser has
+    // clamped scrollTop. Elastic scrolling can also put it outside the body.
+    const offset = scrollTop();
+    const last = Math.max(0, total * virtualize.rowHeight - virtualize.height);
+    const top = Number.isFinite(offset) ? Math.min(last, Math.max(0, offset)) : 0;
     const active = activeRow();
     const start = Math.max(0, Math.floor(top / virtualize.rowHeight) - overscan);
     const end = Math.min(
@@ -197,12 +203,17 @@ export function windowItems(
     return items;
 }
 
+function validWindow({ rowHeight, height }: { rowHeight: number; height: number }): boolean {
+    return Number.isFinite(rowHeight) && rowHeight > 0 && Number.isFinite(height) && height > 0;
+}
+
 /** The scroll offset that brings row `index` fully into view, or the current one when it already is. */
 export function scrollToReveal(
     index: number,
     scrollTop: number,
     virtualize: { rowHeight: number; height: number },
 ): number {
+    if (!validWindow(virtualize)) return scrollTop;
     const top = index * virtualize.rowHeight;
     if (top < scrollTop) return top;
     if (top + virtualize.rowHeight > scrollTop + virtualize.height)

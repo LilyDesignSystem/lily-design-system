@@ -386,6 +386,56 @@ describe("windowItems", () => {
             ),
         ).toHaveLength(3);
     });
+    test.each([
+        [2000, [2, 3, 4]],
+        [-200, [0, 1, 2]],
+        [Number.NaN, [0, 1, 2]],
+    ] as const)(
+        "keeps a full window after the result set shrinks or bounces at %s",
+        (top, expected) => {
+            const items = windowItems(
+                5,
+                () => -1,
+                () => top,
+                { rowHeight: 20, height: 60, overscan: 0 },
+            );
+            expect(items.flatMap((item) => (item.kind === "row" ? [item.index] : []))).toEqual(
+                expected,
+            );
+        },
+    );
+    test.each([-2, 1.75, NaN])(
+        "overscan %s cannot remove visible rows or create fractional indices",
+        (overscan) => {
+            const items = windowItems(
+                20,
+                () => -1,
+                () => 100,
+                { rowHeight: 20, height: 40, overscan },
+            );
+            const rows = items.flatMap((item) => (item.kind === "row" ? [item.index] : []));
+            expect(rows).toEqual(overscan > 0 ? [4, 5, 6, 7] : [5, 6]);
+        },
+    );
+    test.each([
+        [0, 30],
+        [10, 0],
+        [NaN, 30],
+        [10, Infinity],
+    ])("invalid dimensions %s by %s fall back to unwindowed rows", (rowHeight, height) => {
+        expect(
+            windowItems(
+                2,
+                () => -1,
+                () => 100,
+                { rowHeight, height },
+            ),
+        ).toEqual([
+            { kind: "row", index: 0 },
+            { kind: "row", index: 1 },
+        ]);
+    });
+
     test("no rows draws nothing", () => {
         expect(
             windowItems(
@@ -400,6 +450,9 @@ describe("windowItems", () => {
 
 describe("scrollToReveal", () => {
     const v = { rowHeight: 10, height: 50 };
+    test("invalid dimensions leave native scrolling alone", () => {
+        expect(scrollToReveal(10, 7, { ...v, rowHeight: 0 })).toBe(7);
+    });
     test("a row in view leaves the scroll alone", () => {
         expect(scrollToReveal(2, 0, v)).toBe(0);
     });

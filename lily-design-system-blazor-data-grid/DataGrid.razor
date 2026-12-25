@@ -82,7 +82,7 @@
         @* A scrollable region must be reachable by keyboard (WCAG 2.1.1). In grid mode a roving cell is already a tab stop, so only table mode makes the region one. *@
         <div id="@ScrollId" class="data-grid-scroll" role="region" aria-label="@Label"
              tabindex="@(IsGrid ? null : "0")"
-             style="@(Virtualize is { } vz ? $"height:{vz.Height}px;overflow:auto" : null)"
+             style="@(Virtualize is { RowHeight: > 0, Height: > 0 } vz ? $"height:{vz.Height}px;overflow:auto" : null)"
              @onscroll="OnScrollAsync">
             @TableFragment
         </div>
@@ -205,7 +205,7 @@
                 {
                     if (item.Spacer)
                     {
-                        <tr class="data-grid-spacer" aria-hidden="true" style="@($"height:{item.Rows * (Virtualize?.RowHeight ?? 0)}px")"><td colspan="@(LastCol + 1)"></td></tr>
+                        <tr class="data-grid-spacer" aria-hidden="true" style="@($"height:{(long)item.Rows * (Virtualize?.RowHeight ?? 0)}px")"><td colspan="@(LastCol + 1)"></td></tr>
                         continue;
                     }
                     var rowIndex = item.Index;
