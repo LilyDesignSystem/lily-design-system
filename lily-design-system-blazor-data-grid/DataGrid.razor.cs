@@ -214,7 +214,11 @@ public partial class DataGrid : ComponentBase
     private string? _draggingColumnId;
 
     /// <summary>The cell the person is editing.</summary>
-    private sealed record Editing(string RowId, string ColumnId, string Draft, string? Zone = null, string? Error = null, bool Invalid = false);
+    private sealed record Editing(string RowId, string ColumnId, string Draft, string? Zone = null,
+        string? Error = null, bool Invalid = false, string? Locale = null, object? Original = null)
+    {
+        public string InitialDraft { get; } = Draft;
+    }
     private Editing? _editing;
 
     private sealed record Entry(DataGridRow Row, string Id);
@@ -779,21 +783,25 @@ public partial class DataGrid : ComponentBase
                 : column.Editor == DataGridEditor.Number && !string.IsNullOrEmpty(numberLocale) && raw is double or float or decimal or int or long or short
                     ? CellTypes.NumberDraft(raw, numberLocale)
                 : Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
-            _editing = new Editing(entry.Id, column.Id, typed ?? text);
+            _editing = new Editing(entry.Id, column.Id, typed ?? text, Locale: numberLocale, Original: raw);
         }
         _caretAtEnd = typed is not null;
         _focusEditorPending = true;
     }
 
-    private static object? ParseDraft(DataGridColumn column, DataGridRow row, string draft, string? zone, string? locale)
+    private static object? ParseDraft(DataGridColumn column, DataGridRow row, Editing edit)
     {
+        var draft = edit.Draft;
         if (column.Parse is not null) return column.Parse(draft, row);
-        if (column.Type == DataGridCellType.TimeZone) return draft.Length == 0 ? null : new DataGridZonedTime(draft, zone ?? "");
+        if (column.Type == DataGridCellType.TimeZone) return draft.Length == 0 ? null : new DataGridZonedTime(draft, edit.Zone ?? "");
         var editor = column.Editor;
         if (editor == DataGridEditor.Number)
         {
             if (draft.Trim().Length == 0) return null;
-            return CellTypes.ParseLocaleNumber(draft, column.Locale ?? locale);
+            // A single's shortest decimal string can denote a different double. Keep the stored
+            // number and its precision when the editor still contains the original text.
+            if (draft == edit.InitialDraft && CellTypes.AsNumber(edit.Original) is not null) return edit.Original;
+            return CellTypes.ParseLocaleNumber(draft, edit.Locale);
         }
         if (editor is DataGridEditor.Date or DataGridEditor.Time or DataGridEditor.Select) return draft.Length == 0 ? null : draft;
         return draft;
@@ -814,7 +822,8 @@ public partial class DataGrid : ComponentBase
     private async Task<bool> CommitValueAsync(Entry entry, DataGridColumn column, object? value)
     {
         var message = column.Validate?.Invoke(value, entry.Row);
-        var invalidType = CellTypes.IsInvalidForType(column, value);
+        var invalidType = CellTypes.IsInvalidForType(column, value)
+            || (column.Editor == DataGridEditor.Number && column.Parse is null && value is double number && !double.IsFinite(number));
         if (message is not null || invalidType)
         {
             var text = message ?? Labels.InvalidValue?.Invoke(column.Header, TypeName(column) ?? "") ?? "";
@@ -844,7 +853,7 @@ public partial class DataGrid : ComponentBase
             _editing = null;
             return;
         }
-        if (await CommitValueAsync(entry, column, ParseDraft(column, entry.Row, current.Draft, current.Zone, Locale))) _focusPending = true;
+        if (await CommitValueAsync(entry, column, ParseDraft(column, entry.Row, current))) _focusPending = true;
     }
 
     private void CancelEdit()

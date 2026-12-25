@@ -3,6 +3,8 @@ import {
     draftFor,
     heldValue,
     isEditableColumn,
+    isInvalidEdit,
+    parseEdit,
     parseDraft,
     numberInputType,
     parseLocaleNumber,
@@ -202,11 +204,39 @@ describe("parseLocaleNumber (P80-T1)", () => {
 });
 
 describe("a number editor in a locale (P80-T1)", () => {
+    test("a changed column locale only applies to the next edit", () => {
+        const column = { editor: "number", locale: "en" };
+        expect(parseEdit(column, {}, { draft: "1,234", locale: "de" })).toBe(1.234);
+        expect(parseDraft(column, {}, "1,234")).toBe(1234);
+        expect(parseEdit({ ...column, locale: "de" }, {}, { draft: "1.234" })).toBe(1.234);
+    });
+    test("the built-in parser rejects non-finite results but accepts a cleared value and respects a custom parser", () => {
+        const column = { id: "dose", editor: "number" };
+        for (const text of ["oops", "1e+999", "-1e+999"])
+            expect(isInvalidEdit(column, parseDraft(column, {}, text, undefined, "de"))).toBe(true);
+        expect(isInvalidEdit(column, parseDraft(column, {}, "   "))).toBe(false);
+        expect(isInvalidEdit(column, 0)).toBe(false);
+        const custom = { ...column, parse: (draft: string) => ({ dose: draft }) };
+        const dose = parseDraft(custom, {}, "2 mg");
+        expect(isInvalidEdit(custom, dose)).toBe(false);
+        expect(isInvalidEdit({ ...custom, type: "number" }, dose)).toBe(true);
+        expect(isInvalidEdit({ id: "name" }, "Lee")).toBe(false);
+    });
     test("is a text box with a locale, the browser's number box without", () => {
         expect(numberInputType({}, "de")).toBe("text");
         expect(numberInputType({ locale: "fr" })).toBe("text");
         expect(numberInputType({})).toBe("number");
         expect(numberInputType({}, "")).toBe("number");
+    });
+    test("round trips the signed exponent notation emitted by the editor without grouping the mantissa", () => {
+        const column = { editor: "number" };
+        for (const locale of ["de", "en", "ar-EG", "fr"])
+            for (const value of [1e-7, 1e21, -1.234e-7, Number.MIN_VALUE, Number.MAX_VALUE]) {
+                const { draft } = draftFor(column, value, locale);
+                expect(parseDraft(column, {}, draft, undefined, locale), draft).toBe(value);
+            }
+        for (const bad of ["e+1", "1e+", "1.234.5e-2", "1e-2x", "1e--2", "1e+2e+3"])
+            expect(parseLocaleNumber(bad, "de"), bad).toBeNaN();
     });
     test("starts with the locale's decimal sign, and reads back as it was", () => {
         const column = { editor: "number" };

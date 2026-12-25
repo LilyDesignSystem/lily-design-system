@@ -523,6 +523,67 @@ describe("a number typed in the reader's language (P80-T1)", () => {
             expect.objectContaining({ columnId: "dose", value: 1.5, previous: 1.234 }),
         );
     });
+    test("P80-T1 keeps the opening locale until the number editor closes", () => {
+        const onCellEdit = vi.fn();
+        mount({
+            columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+            rows: [{ dose: 1.234 }],
+            onCellEdit,
+            locale: "de",
+        });
+        at(0, 0).focus();
+        key(at(0, 0), "F2");
+        const editor = () => grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        grid.locale = "en";
+        expect(editor().value).toBe("1,234");
+        key(editor(), "Enter");
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor()).toBeNull();
+    });
+
+    test("P80-T1 an untouched exponent is not an edit", () => {
+        const onCellEdit = vi.fn();
+        mount({
+            columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+            rows: [{ dose: 1.234e-7 }],
+            onCellEdit,
+            locale: "de",
+        });
+        at(0, 0).focus();
+        key(at(0, 0), "F2");
+        const editor = () => grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        expect(editor().value).toBe("1.234e-7");
+        key(editor(), "Enter");
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor()).toBeNull();
+    });
+
+    test("P80-T1 rejects invalid numbers without a column type and accepts a correction", () => {
+        const onCellEdit = vi.fn();
+        mount({
+            columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+            rows: [{ dose: 1.234 }],
+            onCellEdit,
+            locale: "de",
+        });
+        at(0, 0).focus();
+        key(at(0, 0), "F2");
+        const editor = () => grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        editor().value = "oops";
+        editor().dispatchEvent(new Event("input"));
+        key(editor(), "Enter");
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor().getAttribute("aria-invalid")).toBe("true");
+        expect(editor().value).toBe("oops");
+        editor().value = "2,5";
+        editor().dispatchEvent(new Event("input"));
+        key(editor(), "Enter");
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(onCellEdit).toHaveBeenCalledWith(
+            expect.objectContaining({ previous: 1.234, value: 2.5 }),
+        );
+    });
+
     test("P80-T1 without a locale, the number editor is the browser's number box", () => {
         mount({
             columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],

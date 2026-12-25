@@ -297,7 +297,7 @@
                                     else
                                     {
                                         <input id="@EditorId" class="data-grid-cell-editor"
-                                               type="@(column.Editor == DataGridEditor.Number ? CellTypes.NumberInputType(column, Locale) : column.Editor == DataGridEditor.Date ? "date" : column.Editor == DataGridEditor.Time ? "time" : "text")"
+                                               type="@(column.Editor == DataGridEditor.Number ? CellTypes.NumberInputType(editing.Locale) : column.Editor == DataGridEditor.Date ? "date" : column.Editor == DataGridEditor.Time ? "time" : "text")"
                                                step="@(column.Editor == DataGridEditor.Time ? "1" : null)"
                                                inputmode="@(column.Editor == DataGridEditor.Number ? "decimal" : null)"
                                                aria-label="@label"

@@ -591,7 +591,10 @@ public static class CellTypes
     /// "1,5" reaches <see cref="ParseLocaleNumber"/>; the browser's number box without one, as before.
     /// </summary>
     public static string NumberInputType(DataGridColumn column, string? locale)
-        => string.IsNullOrEmpty(column.Locale ?? locale) ? "number" : "text";
+        => NumberInputType(column.Locale ?? locale);
+
+    internal static string NumberInputType(string? locale)
+        => string.IsNullOrEmpty(locale) ? "number" : "text";
 
     /// <summary>A number as its editor starts in a locale: its shortest form with the locale's decimal sign; an exponent stays as it is.</summary>
     public static string NumberDraft(object value, string locale)
@@ -632,6 +635,9 @@ public static class CellTypes
             if (minus.Contains(lead)) sign = -1;
             body = body[lead.Length..];
         }
+        // NumberDraft emits the invariant mantissa and a signed exponent even when a point normally groups digits.
+        if (Regex.IsMatch(body, @"^[0-9]+(?:\.[0-9]+)?[eE][+-][0-9]+$"))
+            return sign * double.Parse(body, NumberStyles.Float, CultureInfo.InvariantCulture);
         if (body.Contains(decimalMark, StringComparison.Ordinal)) return ReadNumber(body, decimalMark, groups, sign);
         var whole = Grouped(body, groups);
         if (whole is not null && body.Length > 0) return sign * double.Parse(whole, CultureInfo.InvariantCulture);

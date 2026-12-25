@@ -38,7 +38,8 @@
         numberInputType,
         heldValue,
         isEditableColumn,
-        parseDraft,
+        isInvalidEdit,
+        parseEdit,
         sameValue,
     } from "./data-grid-editing";
     import { buildExportRows } from "./data-grid-export";
@@ -66,7 +67,6 @@
         type TypeaheadState,
     } from "./typeahead";
     import {
-        isInvalidForType,
         linkParts,
         resolveColumn,
         safeHref,
@@ -692,6 +692,7 @@
     type Editing = {
         rowId: string;
         columnId: string;
+        locale?: string;
         draft: string;
         zone?: string;
         error?: string;
@@ -705,6 +706,7 @@
         editing = {
             rowId: entry.id,
             columnId: column.id,
+            locale: column.locale ?? locale,
             ...draftFor(column, heldValue(column, entry.row, defaultAccessor), locale),
         };
     }
@@ -712,7 +714,7 @@
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidForType(column, value);
+        const invalidType = isInvalidEdit(column, value);
         if (message || invalidType) {
             const text = message ?? labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             if (editing) editing = { ...editing, error: text || undefined, invalid: true };
@@ -794,14 +796,7 @@
             editing = null;
             return;
         }
-        if (
-            commitValue(
-                entry,
-                column,
-                parseDraft(column, entry.row, current.draft, current.zone, locale),
-            )
-        )
-            focusActiveCell();
+        if (commitValue(entry, column, parseEdit(column, entry.row, current))) focusActiveCell();
     }
 
     function cancelEdit(): void {
@@ -1326,7 +1321,7 @@
                 <input
                     class="data-grid-cell-editor"
                     type={column.editor === "number"
-                        ? numberInputType(column, locale)
+                        ? numberInputType(editing)
                         : column.editor === "date"
                           ? "date"
                           : column.editor === "time"

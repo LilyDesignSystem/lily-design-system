@@ -4,7 +4,7 @@
  * and they are tested without a browser (tasks.md P12-T11). The component keeps the editor, focus, history and announcements.
  */
 
-import { isZonedTime, linkParts } from "./cell-types";
+import { isInvalidForType, isZonedTime, linkParts, type TypedColumn } from "./cell-types";
 
 export type EditableColumn<Row> = {
     type?: string;
@@ -68,14 +68,30 @@ export function parseDraft<Row>(
     zone?: string,
     locale?: string,
 ): unknown {
+    return parseEdit(column, row, { draft, zone, locale: column.locale ?? locale });
+}
+
+/** An open editor keeps the effective locale it started with, even if the grid or column changes locale. */
+export function parseEdit<Row>(
+    column: EditableColumn<Row>,
+    row: Row,
+    { draft, zone, locale }: { draft: string; zone?: string; locale?: string },
+): unknown {
     if (column.parse) return column.parse(draft, row);
     if (column.type === "time-zone")
         return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
     if (column.editor === "number")
-        return draft.trim() === "" ? null : parseLocaleNumber(draft, column.locale ?? locale);
+        return draft.trim() === "" ? null : parseLocaleNumber(draft, locale);
     if (column.editor === "date" || column.editor === "time" || column.editor === "select")
         return draft === "" ? null : draft;
     return draft;
+}
+
+/** The built-in number editor can fail even when its column has no explicit type. */
+export function isInvalidEdit(column: TypedColumn, value: unknown): boolean {
+    if (column.editor === "number" && !column.parse && value !== null && !Number.isFinite(value))
+        return true;
+    return isInvalidForType(column, value);
 }
 
 /** Whether two values are the same edit: identical, or objects (links, zoned times) with the same content. */
@@ -142,6 +158,9 @@ export function parseLocaleNumber(text: string, locale?: string): number {
         if (minus.includes(lead)) sign = -1;
         body = body.slice(lead.length);
     }
+    // numberDraft uses a point and an explicitly signed exponent in every locale.
+    // Read the whole literal at once so "1.234e-7" never groups as 1234 or rounds twice.
+    if (/^[0-9]+(?:\.[0-9]+)?[eE][+-][0-9]+$/.test(body)) return sign * Number(body);
     const grouped = (whole: string, marks: string[]): string | null => {
         let chunks = [whole];
         for (const mark of marks) chunks = chunks.flatMap((chunk) => chunk.split(mark));

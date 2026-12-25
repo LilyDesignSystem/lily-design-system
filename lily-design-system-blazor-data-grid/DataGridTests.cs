@@ -1005,6 +1005,116 @@ public class DataGridTests : TestContext
         Assert.Equal("number", plain.Find("input.data-grid-cell-editor").GetAttribute("type"));
     }
 
+    [Theory]
+    [InlineData(1.234, "en")]
+    [InlineData(1.234, null)]
+    [InlineData(1.234e-7, "de")]
+    [InlineData(1e+21, "de")]
+    public void P80_T1_An_Untouched_Number_Is_Not_An_Edit(double dose, string? nextLocale)
+    {
+        var columns = new[] { new DataGridColumn { Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number } };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(columns, new[] { R(("dose", dose)) }, p =>
+        {
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e)));
+            p.Add(x => x.Locale, "de");
+        });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.SetParametersAndRender(p => p.Add(x => x.Locale, nextLocale));
+        var input = cut.Find("input.data-grid-cell-editor");
+        Assert.Equal("text", input.GetAttribute("type"));
+        input.KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+    }
+
+    [Theory]
+    [InlineData(1.234f)]
+    [InlineData(-1.234e-7f)]
+    public void P80_T1_An_Untouched_Single_Keeps_Its_Original_Precision(float dose)
+    {
+        var columns = new[] { new DataGridColumn { Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number, Locale = "de" } };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(columns, new[] { R(("dose", dose)) }, p =>
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input.data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+    }
+
+    [Fact]
+    public void P80_T1_A_Custom_Parser_Still_Receives_The_Unchanged_Localized_Draft()
+    {
+        var column = new DataGridColumn
+        {
+            Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number,
+            Locale = "de", Parse = (text, _) => text + " mg"
+        };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(new[] { column }, new[] { R(("dose", 1.234f)) }, p =>
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input.data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Equal("1,234 mg", Assert.Single(edits).Value);
+    }
+
+    [Theory]
+    [InlineData("1E-07", 1e-7)]
+    [InlineData("1.234e-7", 1.234e-7)]
+    [InlineData("1E+21", 1e+21)]
+    public void P80_T1_An_Exponent_Reads_Back_With_An_Invariant_Mantissa(string text, double number)
+        => Assert.Equal(number, CellTypes.ParseLocaleNumber(text, "de"));
+
+    [Theory]
+    [InlineData("oops")]
+    [InlineData("1E+999")]
+    public void P80_T1_An_Untyped_Number_Editor_Rejects_Invalid_Input_And_Allows_Correction(string draft)
+    {
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(EditColumns, EditRows, p =>
+        {
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e)));
+            p.Add(x => x.Locale, "de");
+        });
+        DataCell(cut, 0, 1).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 1), "F2");
+        var input = cut.Find("input.data-grid-cell-editor");
+        input.Input(draft);
+        input.Blur();
+        Assert.Empty(edits);
+        Assert.Equal("true", input.GetAttribute("aria-invalid"));
+        Assert.Equal(draft, input.GetAttribute("value"));
+        input.Input("2,5");
+        input.KeyDown(Key("Enter"));
+        Assert.Equal(2.5, Assert.Single(edits).Value);
+    }
+
+    [Fact]
+    public void P80_T1_Changing_Column_Locale_Keeps_A_Typed_Draft_And_Clearing_Still_Reports_Null()
+    {
+        var column = new DataGridColumn { Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number, Locale = "de" };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(new[] { column }, new[] { R(("dose", 7)) }, p =>
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input.data-grid-cell-editor").Input("1,234");
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Locale = "en" } }));
+        cut.Find("input.data-grid-cell-editor").Blur();
+        Assert.Equal(1.234, Assert.Single(edits).Value);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        var input = cut.Find("input.data-grid-cell-editor");
+        input.Input(" ");
+        input.KeyDown(Key("Enter"));
+        Assert.Equal(2, edits.Count);
+        Assert.Null(edits[1].Value);
+    }
+
     [Fact]
     public void Section_8_48_Enter_On_An_Editable_Cell_Starts_Editing_Before_Row_Activation()
     {

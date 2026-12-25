@@ -68,7 +68,6 @@ import {
 import {
     aggregateValues,
     filesOf,
-    isInvalidForType,
     linkParts,
     peopleOf,
     personName,
@@ -104,7 +103,8 @@ import {
     numberInputType,
     heldValue,
     isEditableColumn,
-    parseDraft,
+    isInvalidEdit,
+    parseEdit,
     sameValue,
 } from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
@@ -379,6 +379,7 @@ export type DataGridEntry = { row: DataGridRow; id: string };
 type Editing = {
     rowId: string;
     columnId: string;
+    locale?: string;
     draft: string;
     zone?: string;
     error?: string;
@@ -774,7 +775,7 @@ export class DataGridAttrs {
         } @else {
           <input
             class="data-grid-cell-editor"
-            [type]="column.editor === 'number' ? numberInputType(column, locale()) : column.editor === 'date' ? 'date' : column.editor === 'time' ? 'time' : 'text'"
+            [type]="column.editor === 'number' ? numberInputType(editing) : column.editor === 'date' ? 'date' : column.editor === 'time' ? 'time' : 'text'"
             [attr.step]="column.editor === 'time' ? 1 : null"
             [attr.inputmode]="column.editor === 'number' ? 'decimal' : null"
             [attr.aria-label]="(column.type === 'formula' ? labels().formulaEditor?.(column.header) : undefined) ?? labels().cellEditor?.(column.header) ?? column.header"
@@ -1687,6 +1688,7 @@ export class DataGrid {
         this.editingState.set({
             rowId: entry.id,
             columnId: column.id,
+            locale: column.locale ?? this.locale(),
             ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale()),
             ...(typed !== undefined ? { draft: typed } : {}),
         });
@@ -1758,7 +1760,7 @@ export class DataGrid {
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     protected commitValue(entry: DataGridEntry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidForType(column, value);
+        const invalidType = isInvalidEdit(column, value);
         if (message || invalidType) {
             const text =
                 message ?? this.labels().invalidValue?.(column.header, column.type ?? "") ?? "";
@@ -1803,13 +1805,7 @@ export class DataGrid {
             this.editingState.set(null);
             return;
         }
-        if (
-            this.commitValue(
-                entry,
-                column,
-                parseDraft(column, entry.row, current.draft, current.zone, this.locale()),
-            )
-        )
+        if (this.commitValue(entry, column, parseEdit(column, entry.row, current)))
             this.focusActiveCell();
     }
 

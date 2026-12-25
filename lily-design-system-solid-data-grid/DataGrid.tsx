@@ -51,7 +51,6 @@ import {
 } from "./typeahead";
 import {
     aggregateValues,
-    isInvalidForType,
     linkParts,
     resolveColumn,
     filesOf,
@@ -87,7 +86,8 @@ import {
     numberInputType,
     heldValue,
     isEditableColumn,
-    parseDraft,
+    isInvalidEdit,
+    parseEdit,
     sameValue,
 } from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
@@ -1192,6 +1192,7 @@ export function DataGrid(props: Props) {
     type Editing = {
         rowId: string;
         columnId: string;
+        locale?: string;
         draft: string;
         zone?: string;
         error?: string;
@@ -1215,6 +1216,7 @@ export function DataGrid(props: Props) {
         setEditing({
             rowId: entry.id,
             columnId: column.id,
+            locale: column.locale ?? p.locale,
             ...draftFor(column, heldValue(column, entry.row, defaultAccessor), p.locale),
             ...(typed !== undefined ? { draft: typed } : {}),
         });
@@ -1271,7 +1273,7 @@ export function DataGrid(props: Props) {
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidForType(column, value);
+        const invalidType = isInvalidEdit(column, value);
         if (message || invalidType) {
             const text = message ?? p.labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             const current = editingRef.current;
@@ -1314,13 +1316,7 @@ export function DataGrid(props: Props) {
             setEditing(null);
             return;
         }
-        if (
-            commitValue(
-                entry,
-                column,
-                parseDraft(column, entry.row, current.draft, current.zone, p.locale),
-            )
-        )
+        if (commitValue(entry, column, parseEdit(column, entry.row, current)))
             pendingFocusRef.current = true;
     }
 
@@ -1933,7 +1929,7 @@ export function DataGrid(props: Props) {
                             ref={focusEditor}
                             type={
                                 column.editor === "number"
-                                    ? numberInputType(column, p.locale)
+                                    ? numberInputType(editing()!)
                                     : column.editor === "date"
                                       ? "date"
                                       : column.editor === "time"

@@ -41,7 +41,6 @@ import {
 import {
     aggregateValues,
     filesOf,
-    isInvalidForType,
     linkParts,
     peopleOf,
     personName,
@@ -76,7 +75,8 @@ import {
     numberInputType,
     heldValue,
     isEditableColumn,
-    parseDraft,
+    isInvalidEdit,
+    parseEdit,
     sameValue,
 } from "./data-grid-editing.js";
 import { buildExportRows } from "./data-grid-export.js";
@@ -385,6 +385,7 @@ type Entry = { row: DataGridRow; id: string };
 type Editing = {
     rowId: string;
     columnId: string;
+    locale?: string;
     draft: string;
     zone?: string;
     error?: string;
@@ -1320,6 +1321,7 @@ export class DataGrid extends HTMLElement {
         this.#editing = {
             rowId: entry.id,
             columnId: column.id,
+            locale: column.locale ?? this.locale,
             ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale),
             ...(typed !== undefined ? { draft: typed } : {}),
         };
@@ -1375,7 +1377,7 @@ export class DataGrid extends HTMLElement {
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     #commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
-        const invalidType = isInvalidForType(column, value);
+        const invalidType = isInvalidEdit(column, value);
         if (message || invalidType) {
             const text =
                 message ?? this.#labels.invalidValue?.(column.header, column.type ?? "") ?? "";
@@ -1427,11 +1429,7 @@ export class DataGrid extends HTMLElement {
             this.#render();
             return;
         }
-        this.#commitValue(
-            entry,
-            column,
-            parseDraft(column, entry.row, current.draft, current.zone, this.locale),
-        );
+        this.#commitValue(entry, column, parseEdit(column, entry.row, current));
     }
 
     #cancelEdit(): void {
@@ -2386,7 +2384,7 @@ export class DataGrid extends HTMLElement {
                 const input = el("input", "data-grid-cell-editor", {
                     type:
                         column.editor === "number"
-                            ? numberInputType(column, this.locale)
+                            ? numberInputType(editing)
                             : column.editor === "date"
                               ? "date"
                               : column.editor === "time"

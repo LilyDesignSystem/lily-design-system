@@ -4,19 +4,40 @@
     import DataGrid from "../../DataGrid.svelte";
     import type { DataGridColumn } from "../../DataGrid.svelte";
 
+    let locale = $state("de");
     let rows = $state([
-        { id: 1, name: "Bob", ward: "North" },
-        { id: 2, name: "Alice", ward: "South" },
+        { id: 1, name: "Bob", ward: "North", dose: 1.234 },
+        { id: 2, name: "Alice", ward: "South", dose: 1.234e-7 },
     ]);
     const columns: DataGridColumn[] = [
         { id: "name", header: "Name", editable: true, editOnType: true },
         { id: "ward", header: "Ward" },
+        { id: "dose", header: "Dose", editable: true, editor: "number" },
     ];
     let edits: string[] = $state([]);
 </script>
 
+<select
+    aria-label="Locale"
+    bind:value={locale}
+>
+    <option value="de">de</option>
+    <option value="en">en</option>
+    <option value="">Default</option>
+</select>
 <DataGrid
     label="Patients"
+    {locale}
+    messages={{
+        editCell: (header, name) => `Edit ${header} for ${name}`,
+        cellEditor: (header) => header,
+        invalidValue: (header) => `${header} is invalid`,
+        editError: (_, message) => message,
+        editAnnouncement: (header, value) => `${header} changed to ${value}`,
+        editCancelAnnouncement: (header) => `${header} edit cancelled`,
+        undoAnnouncement: (header, value) => `${header} restored to ${value}`,
+        redoAnnouncement: (header, value) => `${header} changed to ${value}`,
+    }}
     {columns}
     {rows}
     rowId={(row) => String(row.id)}

@@ -1211,6 +1211,74 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
         );
     });
 
+    test("P80-T1 keeps the opening locale until the number editor closes", async () => {
+        const onCellEdit = vi.fn();
+        const rows = [{ dose: 1.234 }];
+        const { rerender } = render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+                rows,
+                locale: "de",
+                onCellEdit,
+            },
+        });
+        await fireEvent.keyDown(cell(0), { key: "F2" });
+        const editor = () => document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        await rerender({ locale: "en" });
+        expect(editor().value).toBe("1,234");
+        await fireEvent.keyDown(editor(), { key: "Enter" });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor()).toBeNull();
+    });
+
+    test("P80-T1 an untouched exponent is not an edit", async () => {
+        const onCellEdit = vi.fn();
+        const rows = [{ dose: 1.234e-7 }];
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+                rows,
+                locale: "de",
+                onCellEdit,
+            },
+        });
+        await fireEvent.keyDown(cell(0), { key: "F2" });
+        const editor = () => document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        expect(editor().value).toBe("1.234e-7");
+        await fireEvent.keyDown(editor(), { key: "Enter" });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor()).toBeNull();
+    });
+
+    test("P80-T1 rejects invalid numbers without a column type and accepts a correction", async () => {
+        const onCellEdit = vi.fn();
+        const rows = [{ dose: 1.234 }];
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+                rows,
+                locale: "de",
+                onCellEdit,
+            },
+        });
+        await fireEvent.keyDown(cell(0), { key: "F2" });
+        const editor = () => document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        await fireEvent.input(editor(), { target: { value: "oops" } });
+        await fireEvent.keyDown(editor(), { key: "Enter" });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor().getAttribute("aria-invalid")).toBe("true");
+        expect(editor().value).toBe("oops");
+        await fireEvent.input(editor(), { target: { value: "2,5" } });
+        await fireEvent.keyDown(editor(), { key: "Enter" });
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(onCellEdit).toHaveBeenCalledWith(
+            expect.objectContaining({ previous: 1.234, value: 2.5 }),
+        );
+    });
+
     test("P80-T1 without a locale, the number editor is the browser's number box", async () => {
         render(DataGrid, { props: { label: "G", columns: EDIT_COLS, rows: EDIT_ROWS } });
         await fireEvent.keyDown(cell(1), { key: "F2" });

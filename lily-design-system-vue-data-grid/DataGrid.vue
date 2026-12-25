@@ -31,7 +31,6 @@ import {
 import {
     aggregateValues,
     filesOf,
-    isInvalidForType,
     linkParts,
     peopleOf,
     personName,
@@ -65,7 +64,8 @@ import {
     numberInputType,
     heldValue,
     isEditableColumn,
-    parseDraft,
+    isInvalidEdit,
+    parseEdit,
     sameValue,
 } from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
@@ -1042,6 +1042,7 @@ function onFileInput(entry: Entry, column: DataGridColumn, event: Event): void {
 type Editing = {
     rowId: string;
     columnId: string;
+    locale?: string;
     draft: string;
     zone?: string;
     error?: string;
@@ -1055,6 +1056,7 @@ function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
     editing.value = {
         rowId: entry.id,
         columnId: column.id,
+        locale: column.locale ?? props.locale,
         ...draftFor(column, heldValue(column, entry.row, defaultAccessor), props.locale),
         ...(typed !== undefined ? { draft: typed } : {}),
     };
@@ -1108,7 +1110,7 @@ function stepHistory(direction: "undo" | "redo"): void {
 /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
 function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
     const message = column.validate?.(value, entry.row);
-    const invalidType = isInvalidForType(column, value);
+    const invalidType = isInvalidEdit(column, value);
     if (message || invalidType) {
         const text = message ?? props.labels.invalidValue?.(column.header, column.type ?? "") ?? "";
         if (editing.value)
@@ -1146,14 +1148,7 @@ function commitEdit(): void {
         editing.value = null;
         return;
     }
-    if (
-        commitValue(
-            entry,
-            column,
-            parseDraft(column, entry.row, current.draft, current.zone, props.locale),
-        )
-    )
-        focusActiveCell();
+    if (commitValue(entry, column, parseEdit(column, entry.row, current))) focusActiveCell();
 }
 
 function cancelEdit(): void {
@@ -2000,7 +1995,7 @@ function entryById(id: string): Entry | undefined {
                                             class="data-grid-cell-editor"
                                             :type="
                                                 column.editor === 'number'
-                                                    ? numberInputType(column, props.locale)
+                                                    ? numberInputType(editing)
                                                     : column.editor === 'date'
                                                       ? 'date'
                                                       : column.editor === 'time'

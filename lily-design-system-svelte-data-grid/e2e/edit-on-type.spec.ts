@@ -39,3 +39,49 @@ test("composed text lands in the editor once", async ({ page }) => {
     await page.keyboard.press("Enter");
     await expect(page.locator("#edits li")).toHaveText(["田中"]);
 });
+
+test("an open number keeps its decimal sign and input type through locale changes", async ({
+    page,
+}) => {
+    const dose = page.locator(".data-table-body tr").first().locator(".data-table-td").last();
+    const editor = page.getByRole("textbox", { name: "Dose" });
+    await dose.press("F2");
+    await expect(editor).toHaveValue("1,234");
+    // A prop change without moving focus, as when the application changes language.
+    await page.getByLabel("Locale").selectOption("");
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue("1,234");
+    await page.getByLabel("Locale").selectOption("en");
+    await editor.press("Enter");
+    await expect(dose).toBeFocused();
+    await expect(page.locator("#edits li")).toHaveCount(0);
+    await dose.press("F2");
+    await expect(editor).toHaveValue("1.234");
+    await editor.press("Escape");
+});
+
+test("blur keeps a bad number for correction without adding a step to undo", async ({ page }) => {
+    const dose = page.locator(".data-table-body tr").last().locator(".data-table-td").last();
+    const edits = page.locator("#edits li");
+    const editor = page.getByRole("textbox", { name: "Dose" });
+    await dose.press("F2");
+    await expect(editor).toHaveValue("1.234e-7");
+    await editor.press("Enter");
+    await expect(dose).toBeFocused();
+    await expect(edits).toHaveCount(0);
+    await dose.press("F2");
+    await editor.fill("oops");
+    await editor.blur();
+    await expect(editor).toHaveAttribute("aria-invalid", "true");
+    await expect(editor).toHaveAccessibleDescription("Dose is invalid");
+    await expect(page.locator(".data-grid-status")).toHaveText("Dose is invalid");
+    await expect(editor).toHaveValue("oops");
+    await expect(edits).toHaveCount(0);
+    await editor.fill("2,5");
+    await editor.press("Enter");
+    await expect(edits).toHaveText(["2.5"]);
+    await dose.press("Control+z");
+    await expect(edits).toHaveText(["2.5", "1.234e-7"]);
+    await dose.press("Control+z");
+    await expect(edits).toHaveCount(2);
+});
