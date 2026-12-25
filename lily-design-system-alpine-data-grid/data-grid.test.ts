@@ -444,6 +444,37 @@ describe("coverage statement (§8.152)", () => {
 describe("the roving tab stop (§8.20)", () => {
     const tabStops = () => document.querySelectorAll('[data-row][data-col][tabindex="0"]');
 
+    test.each(["multiple", "none"] as const)(
+        "restoring a column keeps the tab stop on the same field with %s selection",
+        async (selectionMode) => {
+            await mount({ selectionMode });
+            const offset = selectionMode === "multiple" ? 1 : 0;
+            cell(0, offset + 2).focus();
+            await tick();
+            state().toggleColumn("age");
+            await tick();
+            expect([...tabStops()]).toEqual([cell(0, offset + 1)]);
+            state().toggleColumn("age");
+            await tick();
+            expect([...tabStops()]).toEqual([cell(0, offset + 2)]);
+            await press(cell(0, offset + 2), "ArrowLeft");
+            expect(document.activeElement).toBe(cell(0, offset + 1));
+        },
+    );
+
+    test("hiding the active column moves the tab stop to its visible neighbour", async () => {
+        await mount();
+        cell(0, 2).focus();
+        await tick();
+        state().toggleColumn("age");
+        await tick();
+        expect([...tabStops()]).toEqual([cell(0, 2)]);
+        expect(cell(0, 2).textContent?.trim()).toBe("Red");
+        state().toggleColumn("team");
+        await tick();
+        expect([...tabStops()]).toEqual([cell(0, 1)]);
+    });
+
     test("filtering away the active row leaves one tab stop, on the last row that remains", async () => {
         await mount();
         const last = document.querySelector('[data-row="4"][data-col="1"]') as HTMLElement;

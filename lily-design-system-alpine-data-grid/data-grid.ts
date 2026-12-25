@@ -287,12 +287,19 @@ export function createDataGrid(options: DataGridOptions) {
         toggleColumn(id: string): void {
             const col = this.columns.find((c: GridColumn) => c.id === id);
             if (!col?.hidable) return;
+            const field = this.visibleColumns[this.active.col - this.colOffset];
             this.hidden = this.hidden.includes(id)
                 ? this.hidden.filter((h: string) => h !== id)
                 : [...this.hidden, id];
+            // Follow the same field when an earlier column appears or disappears.
+            // If the active field was hidden, use its neighbour at the old position.
+            const next = this.visibleColumns.findIndex((c: GridColumn) => c.id === field?.id);
             this.active = {
                 row: this.active.row,
-                col: Math.min(this.active.col, Math.max(0, this.colCount - 1)),
+                col:
+                    next < 0
+                        ? Math.min(this.active.col, Math.max(0, this.colCount - 1))
+                        : next + this.colOffset,
             };
         },
 
