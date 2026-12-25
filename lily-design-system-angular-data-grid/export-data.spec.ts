@@ -82,6 +82,54 @@ describe("CSV and TSV (§8.57–§8.60)", () => {
 });
 
 describe("Excel .xlsx (§8.61–§8.65)", () => {
+    test("out-of-range UTC dates stay distinct from serial 1, including cached formula values", () => {
+        const day = new Date("1899-12-31T00:00:00Z");
+        const time = new Date("1899-12-31T23:59:59.999Z");
+        const sheet = unzip(
+            toXlsx({
+                headers: ["Date", "Copy"],
+                rows: [day, time, new Date("1900-01-01T00:00:00Z")].map((value, i) => [
+                    value,
+                    { formula: "=A" + (i + 2), result: value },
+                ]),
+            }),
+        )["xl/worksheets/sheet1.xml"];
+        expect(sheet).toContain(
+            '<c r="A2" t="inlineStr"><is><t xml:space="preserve">1899-12-31</t>',
+        );
+        expect(sheet).toContain('<c r="B2" t="str"><f>A2</f><v>1899-12-31</v>');
+        expect(sheet).toContain(
+            '<c r="A3" t="inlineStr"><is><t xml:space="preserve">1899-12-31T23:59:59.999Z</t>',
+        );
+        expect(sheet).toContain('<c r="B3" t="str"><f>A3</f><v>1899-12-31T23:59:59.999Z</v>');
+        expect(sheet).toContain('<c r="A4" s="1"><v>1</v>');
+        expect(sheet).toContain('<c r="B4" s="1"><f>A4</f><v>1</v>');
+    });
+
+    test("the last supported day is numeric and larger years retain the entire ISO date", () => {
+        const last = new Date("9999-12-31T00:00:00Z");
+        const next = new Date("+010000-01-01T00:00:00Z");
+        const sheet = unzip(toXlsx({ headers: ["D"], rows: [[last], [next]] }))[
+            "xl/worksheets/sheet1.xml"
+        ];
+        expect(sheet).toContain('<c r="A2" s="1"><v>2958465</v>');
+        expect(sheet).toContain(
+            '<c r="A3" t="inlineStr"><is><t xml:space="preserve">+010000-01-01</t>',
+        );
+        expect(cellText(next)).toBe("+010000-01-01");
+        expect(cellText(new Date("-000001-12-31T00:00:00Z"))).toBe("-000001-12-31");
+    });
+
+    test.each([
+        ["x".repeat(29) + "😀!", "x".repeat(29) + "😀"],
+        ["x".repeat(30) + "😀!", "x".repeat(30)],
+        ["x".repeat(29) + "'😀", "x".repeat(29)],
+    ])("sheet name truncation keeps complete characters in %s", (sheetName, expected) => {
+        const xml = unzip(toXlsx(TABLE, { sheetName }))["xl/workbook.xml"];
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        expect(doc.getElementsByTagName("sheet")[0].getAttribute("name")).toBe(expected);
+    });
+
     test("§8.61 columnName counts A…Z, AA…", () => {
         expect([0, 25, 26, 27, 51, 52, 701, 702].map(columnName)).toEqual([
             "A",

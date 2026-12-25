@@ -172,13 +172,13 @@ public static class ExportData
     private static double ExcelSerial(DateTime utc)
     {
         var serial = (utc - DateTime.UnixEpoch).TotalMilliseconds / 86_400_000d + 25_569d;
-        return serial >= 2 && serial < 61 ? serial - 1 : serial;
+        return serial < 61 ? serial - 1 : serial;
     }
 
     private static string SheetNameFor(string name)
     {
         var cleaned = Regex.Replace(Regex.Replace(name, @"[\[\]:*?/\\]", " "), @"\s+", " ").TrimStart('\'', ' ');
-        if (cleaned.Length > 31) cleaned = cleaned[..31];
+        if (cleaned.Length > 31) cleaned = cleaned[..(char.IsHighSurrogate(cleaned[30]) ? 30 : 31)];
         cleaned = cleaned.TrimEnd('\'', ' ');
         return cleaned.Length == 0 ? "Sheet1" : cleaned;
     }
@@ -210,6 +210,11 @@ public static class ExportData
         _ => null,
     };
 
+    // Serial 1 is 1900-01-01. Earlier dates stay as ISO text, including sub-millisecond ticks.
+    private static string EarlyDateText(DateTime utc) => utc.Ticks % TimeSpan.TicksPerMillisecond == 0
+        ? CellText(utc)
+        : utc.ToString("O", CultureInfo.InvariantCulture);
+
     /// <summary>A formula cell: the expression (without its leading <c>=</c>) and the result it last computed, cached.</summary>
     private static string FormulaXml(string reference, ExportFormula value)
     {
@@ -217,6 +222,8 @@ public static class ExportData
         var result = value.Result;
         if (AsUtc(result) is { } utc)
         {
+            if (utc.Year < 1900)
+                return $"<c r=\"{reference}\" t=\"str\"><f>{expression}</f><v>{EarlyDateText(utc)}</v></c>";
             var style = utc.TimeOfDay != TimeSpan.Zero ? 2 : 1;
             return $"<c r=\"{reference}\" s=\"{style}\"><f>{expression}</f><v>{Num(ExcelSerial(utc))}</v></c>";
         }
@@ -243,6 +250,7 @@ public static class ExportData
         var s = headerStyle ? " s=\"3\"" : "";
         if (AsUtc(value) is { } utc)
         {
+            if (utc.Year < 1900) return CellXml(reference, EarlyDateText(utc), headerStyle);
             var style = utc.TimeOfDay != TimeSpan.Zero ? 2 : 1;
             return $"<c r=\"{reference}\" s=\"{style}\"><v>{Num(ExcelSerial(utc))}</v></c>";
         }

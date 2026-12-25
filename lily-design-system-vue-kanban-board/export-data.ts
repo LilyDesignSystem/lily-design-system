@@ -77,7 +77,7 @@ export function cellText(value: unknown, safe = true): string {
         if (Number.isNaN(value.getTime())) return "";
         // A date at exactly UTC midnight is a civil date: write it without a time of day.
         const iso = value.toISOString();
-        return iso.endsWith("T00:00:00.000Z") ? iso.slice(0, 10) : iso;
+        return iso.endsWith("T00:00:00.000Z") ? iso.slice(0, iso.indexOf("T")) : iso;
     }
     if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
     if (typeof value === "boolean") return value ? "TRUE" : "FALSE";
@@ -168,13 +168,20 @@ export function columnName(index: number): string {
     return name;
 }
 
+// Keep unsupported dates as ISO text. A numeric serial for 1899-12-31
+// would alias 1900-01-01, and Excel dates end in year 9999.
+function isExcelDate(date: Date): boolean {
+    const year = date.getUTCFullYear();
+    return year >= 1900 && year <= 9999;
+}
+
 /** Days since 1899-12-30 (Excel's day 0, with its 1900 leap-year quirk absorbed), with the time of day as a fraction. */
 // 25,569 is the number of days from 1899-12-30 to the Unix epoch. Starting on 30 December rather than 1 January is what absorbs Excel's
 // belief that 1900 was a leap year, so serials are right for every date from March 1900 on. Before that, 1 January to 28 February
 // 1900, Excel has no phantom 29 February yet: its day 1 is 1 January, so those serials are one less.
 function excelSerial(date: Date): number {
     const serial = date.getTime() / 86_400_000 + 25_569;
-    return serial >= 2 && serial < 61 ? serial - 1 : serial;
+    return serial < 61 ? serial - 1 : serial;
 }
 
 // Excel refuses a sheet name over 31 characters, with any of `[ ] : * ? / \`, or with an apostrophe at either end, so those are cleaned rather than left to corrupt the file.
@@ -184,6 +191,8 @@ function sheetNameFor(name: string): string {
         .replace(/\s+/g, " ")
         .replace(/^[' ]+/, "")
         .slice(0, 31)
+        // The limit counts UTF-16 units. Drop a high surrogate left at the cut.
+        .replace(/[\uD800-\uDBFF]$/, "")
         .replace(/[' ]+$/, "");
     return cleaned || "Sheet1";
 }
@@ -216,6 +225,8 @@ function formulaXml(ref: string, value: ExportFormula): string {
         return `<c r="${ref}" t="b"><f>${expression}</f><v>${result ? 1 : 0}</v></c>`;
     // A cached date result gets the same date or date-and-time style as a plain date cell.
     if (result instanceof Date && !Number.isNaN(result.getTime())) {
+        if (!isExcelDate(result))
+            return `<c r="${ref}" t="str"><f>${expression}</f><v>${cellText(result)}</v></c>`;
         const timeOfDay = result.getTime() % 86_400_000 !== 0;
         return `<c r="${ref}" s="${timeOfDay ? 2 : 1}"><f>${expression}</f><v>${excelSerial(result)}</v></c>`;
     }
@@ -230,6 +241,7 @@ function cellXml(ref: string, value: unknown, headerStyle = false): string {
     const s = headerStyle ? ' s="3"' : "";
     if (value instanceof Date) {
         if (Number.isNaN(value.getTime())) return "";
+        if (!isExcelDate(value)) return cellXml(ref, cellText(value), headerStyle);
         // A date is stored as a serial number, shown by a date style: style 1 for a whole day (UTC midnight), 2 when it has a time of day.
         const timeOfDay = value.getTime() % 86_400_000 !== 0;
         return `<c r="${ref}" s="${timeOfDay ? 2 : 1}"><v>${excelSerial(value)}</v></c>`;

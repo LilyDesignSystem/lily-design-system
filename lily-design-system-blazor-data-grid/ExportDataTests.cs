@@ -91,6 +91,40 @@ public class ExportDataTests
         Assert.Contains("state=\"frozen\"", sheet);
     }
 
+    [Fact]
+    public void Dates_Before_Serial_One_Are_Iso_Text_Even_In_Formula_Caches()
+    {
+        var day = new System.DateOnly(1899, 12, 31);
+        var time = new System.DateTime(1899, 12, 31, 23, 59, 59, 999, System.DateTimeKind.Utc);
+        var first = day.AddDays(1);
+        var table = Table(new[] { "Date", "Copy" },
+            new object?[] { day, new ExportFormula("=A2", day) },
+            new object?[] { time, new ExportFormula("=A3", time) },
+            new object?[] { first, new ExportFormula("=A4", first) },
+            new object?[] { time.AddTicks(1), new ExportFormula("=A5", time.AddTicks(1)) });
+        var sheet = Unzip(ExportData.ToXlsx(table))["xl/worksheets/sheet1.xml"];
+        Assert.Contains("1899-12-31T23:59:59.9990001Z</t>", sheet);
+        Assert.Contains("<f>A5</f><v>1899-12-31T23:59:59.9990001Z</v>", sheet);
+        Assert.Contains("<c r=\"A2\" t=\"inlineStr\"><is><t xml:space=\"preserve\">1899-12-31</t>", sheet);
+        Assert.Contains("<c r=\"B2\" t=\"str\"><f>A2</f><v>1899-12-31</v>", sheet);
+        Assert.Contains("<c r=\"A3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">1899-12-31T23:59:59.999Z</t>", sheet);
+        Assert.Contains("<c r=\"B3\" t=\"str\"><f>A3</f><v>1899-12-31T23:59:59.999Z</v>", sheet);
+        Assert.Contains("<c r=\"A4\" s=\"1\"><v>1</v>", sheet);
+        Assert.Contains("<c r=\"B4\" s=\"1\"><f>A4</f><v>1</v>", sheet);
+    }
+
+    [Theory]
+    [InlineData(29, "😀!", "😀")]
+    [InlineData(30, "😀!", "")]
+    [InlineData(29, "'😀", "")]
+    public void Sheet_Names_Keep_Complete_Characters_At_The_Limit(int length, string tail, string kept)
+    {
+        var prefix = new string('x', length);
+        var xml = Unzip(ExportData.ToXlsx(Table(new[] { "a" }), prefix + tail))["xl/workbook.xml"];
+        var sheet = System.Xml.Linq.XDocument.Parse(xml).Descendants().Single(e => e.Name.LocalName == "sheet");
+        Assert.Equal(prefix + kept, sheet.Attribute("name")!.Value);
+    }
+
     [Theory]
     [InlineData(1900, 1, 1, 0, "1")]
     [InlineData(1900, 2, 28, 0, "59")]
