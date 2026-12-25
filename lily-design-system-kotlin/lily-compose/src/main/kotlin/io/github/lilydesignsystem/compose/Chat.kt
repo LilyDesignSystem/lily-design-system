@@ -81,7 +81,8 @@ public object ChatRules {
     public fun composerAction(text: String, busy: Boolean, disabled: Boolean): ChatComposerAction = when {
         disabled -> ChatComposerAction.None
         busy -> ChatComposerAction.Stop
-        text.isBlank() -> ChatComposerAction.None
+        // Use the same whitespace as the browser's String.trim().
+        text.all { it == '\uFEFF' || (it.isWhitespace() && it !in '\u001C'..'\u001F') } -> ChatComposerAction.None
         else -> ChatComposerAction.Send
     }
 

@@ -117,7 +117,7 @@ public enum QuantityProblem: String, Sendable {
 }
 
 // Match JavaScript trim on pasted input. Foundation includes next line and zero-width space but omits the byte order mark.
-private let quantityWhitespace = CharacterSet.whitespacesAndNewlines
+package let webWhitespace = CharacterSet.whitespacesAndNewlines
     .subtracting(CharacterSet(charactersIn: "\u{85}\u{200B}"))
     .union(CharacterSet(charactersIn: "\u{FEFF}"))
 
@@ -126,7 +126,7 @@ public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) thr
     if let min, !min.isFinite { throw .limit }
     if let max, !max.isFinite { throw .limit }
     if let min, let max, min > max { throw .limit }
-    let text = magnitude.trimmingCharacters(in: quantityWhitespace)
+    let text = magnitude.trimmingCharacters(in: webWhitespace)
     if text.isEmpty { return .empty }
     let unsigned = text.first == "+" || text.first == "-" ? text.dropFirst() : Substring(text)
     let halves = unsigned.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)

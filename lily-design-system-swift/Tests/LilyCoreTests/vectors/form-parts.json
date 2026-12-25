@@ -907,6 +907,36 @@
       "fn": "stepStatus",
       "args": [2147483647, 2147483646],
       "expected": "waiting"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\ufeff \u00a0", null, null],
+      "expected": "empty"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u0085", null, null],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u200b", null, null],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\ufeff1.25\ufeff", null, null],
+      "expected": null
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u001c", null, null],
+      "expected": "not-a-number"
+    },
+    {
+      "fn": "quantityProblem",
+      "args": ["\u3000\u2028\u2029", null, null],
+      "expected": "empty"
     }
   ]
 }

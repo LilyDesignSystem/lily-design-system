@@ -184,3 +184,10 @@ import Testing
     #expect(LilySemantics.fieldHint(description: " \u{00A0}", error: "入力してください", required: true, requiredLabel: "必須") == "入力してください\n必須")
     #expect(LilySemantics.fieldHint(description: "\t", error: " ", required: true, requiredLabel: "\n") == nil)
 }
+
+@Test func composerRecognizesTheSameBlankDraftsAsTheWeb() {
+    #expect(LilySemantics.chatComposerAction(text: "\u{FEFF} \u{00A0}", busy: false, disabled: false) == .none)
+    #expect(LilySemantics.chatComposerAction(text: "\u{0085}", busy: false, disabled: false) == .send)
+    #expect(LilySemantics.chatComposerAction(text: "\u{200B}", busy: false, disabled: false) == .send)
+    #expect(LilySemantics.chatComposerAction(text: "\u{FEFF}hello\u{FEFF}", busy: false, disabled: false) == .send)
+}

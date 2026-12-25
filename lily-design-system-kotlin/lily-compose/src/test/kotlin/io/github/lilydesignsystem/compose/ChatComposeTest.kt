@@ -46,6 +46,9 @@ class ChatComposeTest {
 
     @Test fun composerSendsTextStopsAReplyAndOtherwiseDoesNothing() {
         assertEquals(ChatComposerAction.Send, ChatRules.composerAction("Is it open?", busy = false, disabled = false))
+        assertEquals(ChatComposerAction.None, ChatRules.composerAction("\uFEFF \u00A0", busy = false, disabled = false))
+        assertEquals(ChatComposerAction.Send, ChatRules.composerAction("\u001C", busy = false, disabled = false))
+        assertEquals(ChatComposerAction.Send, ChatRules.composerAction("\uFEFFhello\uFEFF", busy = false, disabled = false))
         assertEquals(ChatComposerAction.None, ChatRules.composerAction(" \n\t", busy = false, disabled = false))
         assertEquals(ChatComposerAction.Stop, ChatRules.composerAction("", busy = true, disabled = false))
         assertEquals(ChatComposerAction.None, ChatRules.composerAction("Is it open?", busy = false, disabled = true))

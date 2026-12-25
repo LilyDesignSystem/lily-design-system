@@ -9,6 +9,7 @@
 // and Shift+Return breaks the line. The on-screen keyboard's Return breaks the line, as in the platform's own messaging apps:
 // the button sends.
 
+import LilyCore
 import SwiftUI
 
 /// What the chat composer's button does now.
@@ -32,7 +33,7 @@ extension LilySemantics {
     public static func chatComposerAction(text: String, busy: Bool, disabled: Bool) -> ChatComposerAction {
         if disabled { return .none }
         if busy { return .stop }
-        return text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .none : .send
+        return text.trimmingCharacters(in: webWhitespace).isEmpty ? .none : .send
     }
 
     /// Whether a hardware Return sends: not with Shift (a line break) or another modifier, and not while an input method is
