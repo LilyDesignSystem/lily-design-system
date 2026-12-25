@@ -1612,6 +1612,7 @@ export default function lily(Alpine) {
             "@keydown"(event) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                 if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
                 const options = Array.from(this.$el.querySelectorAll('[role="option"]'));
                 const target = menuTarget(
                     event.key,
@@ -1640,10 +1641,12 @@ export default function lily(Alpine) {
                 "@click"() {
                     this.choose(id);
                 },
-                "@keydown.enter.prevent"() {
-                    this.choose(id);
-                },
-                "@keydown.space.prevent"() {
+                "@keydown"(event) {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
+                    if (event.defaultPrevented || event.isComposing || event.keyCode === 229)
+                        return;
+                    event.preventDefault();
                     this.choose(id);
                 },
             };

@@ -45,6 +45,25 @@ ${Array.from({ length: 3 }, (_, i) => `  <div class="listbox-option" x-bind="opt
     expect(opts().map((o) => o.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
     expect(opts().map((o) => o.getAttribute("aria-selected"))).toEqual(["false", "false", "false"]);
   });
+  it("leaves selection and focus alone during composition, shortcuts and cancelled keys", async () => {
+    await mount("listbox");
+    const first = opts()[0];
+    first.focus();
+    for (const key of ["ArrowDown", "Enter", " "]) {
+      for (const mods of [{ isComposing: true }, { keyCode: 229 }, { ctrlKey: true }, {}]) {
+        const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...mods });
+        const cancelled = !Object.keys(mods).length;
+        if (cancelled) event.preventDefault();
+        first.dispatchEvent(event);
+        await tick();
+        expect(document.activeElement).toBe(first);
+        expect(first.getAttribute("aria-selected")).toBe("false");
+        expect(event.defaultPrevented).toBe(cancelled);
+      }
+    }
+    await press(first, " ");
+    expect(first.getAttribute("aria-selected")).toBe("true");
+  });
   it("arrows wrap and Home/End jump", async () => {
     await mount("listbox");
     opts()[0].focus();

@@ -64,3 +64,27 @@ describe("listbox option groups", () => {
         expect(document.activeElement).toBe(options[1]);
     });
 });
+
+it("keeps the tab stop during composition and after a cancelled arrow", () => {
+    const { document } = render(
+        "listbox",
+        { label: "Fruit" },
+        '<li role="option">A</li><li role="option">B</li>',
+    );
+    autoInit(document);
+    const first = document.querySelector('[role="option"]');
+    first.focus();
+    for (const isComposing of [true, false]) {
+        const event = new document.defaultView.KeyboardEvent("keydown", {
+            key: "ArrowDown",
+            bubbles: true,
+            cancelable: true,
+            isComposing,
+        });
+        if (!isComposing) event.preventDefault();
+        first.dispatchEvent(event);
+        expect(document.activeElement).toBe(first);
+        expect(first.tabIndex).toBe(0);
+        expect(event.defaultPrevented).toBe(!isComposing);
+    }
+});

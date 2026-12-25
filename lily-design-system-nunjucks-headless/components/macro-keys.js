@@ -522,6 +522,7 @@ export function attachListbox(root) {
     return listen(root, "keydown", (event) => {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
         const items = options();
         if (items.length === 0) return;
         const last = items.length - 1;

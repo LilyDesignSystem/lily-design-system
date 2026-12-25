@@ -44,6 +44,25 @@ async function keydown(selector, key, modifiers = {}) {
 }
 
 describe("ListboxController", function () {
+    it("starts with the first match and leaves cancelled and composing keys alone", async function () {
+        await open("?typeahead=true");
+        await browser.execute(() => {
+            document.querySelector("#opt-1").textContent = "Apricot";
+            const list = document.querySelector("#list");
+            list.addEventListener("keydown", (e) => e.preventDefault(), {
+                capture: true,
+                once: true,
+            });
+            list.dispatchEvent(new KeyboardEvent("keydown", { key: "End", cancelable: true }));
+        });
+        await keydown("#list", "ArrowDown", { isComposing: true });
+        await keydown("#list", "a");
+        await keydown("#list", "Enter", { isComposing: true });
+        await keydown("#list", "a");
+        expect((await calls()).activeIndex).toEqual([0, 1]);
+        expect((await calls()).activate).toEqual([]);
+    });
+
     it("does not move the cursor until setActiveIndex is called", async function () {
         await open();
         const c = await calls();

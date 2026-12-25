@@ -125,3 +125,23 @@ describe("Listbox", () => {
         expect(document.activeElement).toBe(options[2]);
     });
 });
+
+test("cancelled and composing arrows leave focus on the original option", () => {
+    const list = document.createElement("lily-listbox");
+    list.innerHTML = GROUPED_HTML;
+    document.body.append(list);
+    const first = list.querySelector<HTMLElement>('[role="option"]')!;
+    first.focus();
+    for (const isComposing of [true, false]) {
+        const event = new KeyboardEvent("keydown", {
+            key: "ArrowDown",
+            bubbles: true,
+            cancelable: true,
+            isComposing,
+        });
+        if (!isComposing) event.preventDefault();
+        first.dispatchEvent(event);
+        expect(document.activeElement).toBe(first);
+        expect(event.defaultPrevented).toBe(!isComposing);
+    }
+});

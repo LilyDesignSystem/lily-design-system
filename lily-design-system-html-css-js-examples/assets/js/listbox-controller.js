@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source 8c2ba3f0b3d90abe, text e901f40e89546599. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source b471a138664e6b65, text 129fd7ea9190a5e0. Do not edit.
 /**
  * ListboxController — shared WAI-ARIA APG listbox keyboard behaviour.
  *
@@ -212,8 +212,10 @@ function initialListboxState(activeIndex = -1) {
 
 /** `index` moved by `delta` among `count` options, clamped to the ends or wrapped. `count` must be positive. */
 function stepListboxIndex(index, delta, count, clamp) {
-    const next = index + delta;
-    return clamp ? Math.min(Math.max(next, 0), count - 1) : ((next % count) + count) % count;
+    if (clamp) return Math.min(Math.max(index + delta, 0), count - 1);
+    // Reduce the page before adding so even a large safe integer stays exact.
+    const next = index + (delta % count);
+    return ((next % count) + count) % count;
 }
 
 function rovingKeydown(state, key, count, focused) {
@@ -243,7 +245,10 @@ function activeDescendantKeydown(state, event, context, config) {
     const clamp = config.clamp ?? false;
     // If the option list shrank while an item was active, normalize before dispatch
     // so Enter/Space cannot activate a missing option and typeahead never throws.
-    const active = state.activeIndex >= 0 && state.activeIndex < count ? state.activeIndex : -1;
+    const active =
+        Number.isInteger(state.activeIndex) && state.activeIndex >= 0 && state.activeIndex < count
+            ? state.activeIndex
+            : -1;
     const normalized = active === state.activeIndex ? state : { ...state, activeIndex: active };
     const move = (delta) => {
         if (count === 0) {
@@ -265,12 +270,14 @@ function activeDescendantKeydown(state, event, context, config) {
         preventDefault: true,
         setActiveIndex: activeIndex,
     });
-    const pageSize = config.pageSize ?? 10;
+    const size = config.pageSize ?? 10;
+    const pageSize = Number.isSafeInteger(size) && size > 0 ? size : 10;
     switch (event.key) {
         case "ArrowDown":
             return move(1);
         case "ArrowUp":
-            return move(-1);
+            // No cursor yet. Enter from the bottom, as roving focus does.
+            return active < 0 && count > 0 ? jump(count - 1) : move(-1);
         case "Home":
             return jump(count ? 0 : -1);
         case "End":
@@ -301,7 +308,7 @@ function activeDescendantKeydown(state, event, context, config) {
         context.now ?? 0,
         config.typeaheadResetMs ?? LISTBOX_TYPEAHEAD_RESET_MS,
     );
-    const match = findTypeaheadMatch(labels, active < 0 ? 0 : active, typeahead.prefix);
+    const match = findTypeaheadMatch(labels, active, typeahead.prefix);
     if (match < 0) return { state: { ...normalized, typeahead }, preventDefault: false };
     return {
         state: { activeIndex: match, typeahead },
@@ -312,6 +319,15 @@ function activeDescendantKeydown(state, event, context, config) {
 
 /** The transition for one key press. Never mutates `state`. */
 function listboxKeydown(state, event, context, config = {}) {
+    // Leave input-method candidate navigation and keys handled by a child alone.
+    if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.nativeEvent?.isComposing ||
+        event.keyCode === 229 ||
+        event.nativeEvent?.keyCode === 229
+    )
+        return { state, preventDefault: false };
     // A key with Alt, Ctrl or Meta is the browser's: Alt+ArrowLeft is Back (tasks.md P69-T2).
     if (event.altKey || event.ctrlKey || event.metaKey) return { state, preventDefault: false };
     if ((config.navigation ?? "roving-focus") === "active-descendant") {
