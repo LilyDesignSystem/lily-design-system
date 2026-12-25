@@ -2100,6 +2100,144 @@
         40
       ],
       "throws": "middles"
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [1.7e308, 0, 1.5e308],
+        -1.7e308
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [1.5e308, 0, 1.7e308],
+        -1.7e308
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [1.5e308, 0, 1.5e308],
+        -1.7e308
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [1.7e308, -1.7e308, -1.6e308],
+        -1.7e308
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [30.25, 10.25, -9.75],
+        10.25
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "wheelIndexNearest",
+      "args": [
+        [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B",
+            "disabled": true
+          },
+          {
+            "value": "c",
+            "label": "C"
+          }
+        ],
+        [30.25, 10.25, -9.75],
+        10.24
+      ],
+      "expected": 2
     }
   ]
 }
