@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} を {text} に変更しました",
     "editInvalid": "{card}: {field} の値が無効です",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} を保存中",
+    "saveFailed": "{card}: {field} を保存できませんでした",
+    "savingTitle": "{title}: タイトルを保存中",
+    "saveTitleFailed": "{title}: タイトルを保存できませんでした",
     "fieldUndoAnnouncement": "{card}: {field} を {text} に戻しました",
     "fieldRedoAnnouncement": "{card}: {field} を再度 {text} に設定しました",
     "titleEditor": "タイトルを編集: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} を {text} に変更しました",
     "editInvalid": "{event}: {field} の値が無効です",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} を保存中",
+    "saveFailed": "{event}: {field} を保存できませんでした",
     "undoAnnouncement": "{event}: {field} を {text} に戻しました",
     "redoAnnouncement": "{event}: {field} を再度 {text} に設定しました"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} を {text} に変更しました",
     "editInvalid": "{task}: {field} の値が無効です",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} を保存中",
+    "saveFailed": "{task}: {field} を保存できませんでした",
     "undoAnnouncement": "{task}: {field} を {text} に戻しました",
     "redoAnnouncement": "{task}: {field} を再度 {text} に設定しました"
   },

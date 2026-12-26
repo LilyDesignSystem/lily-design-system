@@ -94,9 +94,9 @@ review.
 Not in a pack for any catalog: the labels that depend on how a locale writes dates (weekday names, day names, period titles, the Gantt
 column label, the date-time-picker labels).
 
-No catalog has a known label gap: the Gantt `criticalLabel` and the kanban `titleEditor` / `titleEditAnnouncement` reached all
-eight on 2026-10-18. `KNOWN_GAPS` in `bin/check-label-packs` is empty and the guard fails the build if one of the TypeScript
-ports loses a key. Svelte-only features that carry no label, such as the kanban `allowLaneChange` and the
+One gap is known (2026-12-26): the HTML and Web Components Gantt charts do not use `savingEdit` and `saveFailed` yet
+(tasks.md P89-T1b). `KNOWN_GAPS` in `bin/check-label-packs` lists it; the guard fails the build if one of the TypeScript ports
+loses any other key, or if a listed gap has closed. Svelte-only features that carry no label, such as the kanban `allowLaneChange` and the
 calendar `periodTitle` anchor argument, are not covered by this check.
 
 ## Plural forms

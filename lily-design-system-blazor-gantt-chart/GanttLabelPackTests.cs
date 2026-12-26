@@ -33,7 +33,7 @@ public class GanttLabelPackTests
             {
                 l.EditButton!(Task), l.DependencySummary!(new[] { "A", "B" }), l.DateAnnouncement!("T", "s", "e"), l.BaselineSummary!("T", new GanttBaseline("s", "e"), 2),
                 l.CollapseButton!(Task, true), l.CollapseButton!(Task, false), l.ExportAnnouncement!(DataGridExportFormat.Csv, 2, "f"), l.EditAnnouncement!("T", "F", "X"),
-                l.EditInvalid!("T", "F"), l.EditRefused!("T", "F", "M"), l.FieldUndoAnnouncement!("T", "F", "X"), l.FieldRedoAnnouncement!("T", "F", "X"),
+                l.EditInvalid!("T", "F"), l.EditRefused!("T", "F", "M"), l.SavingEdit!("C", "F"), l.SaveFailed!("C", "F"), l.FieldUndoAnnouncement!("T", "F", "X"), l.FieldRedoAnnouncement!("T", "F", "X"),
                 l.SearchAnnouncement!(1, 2), l.CopyAnnouncement!(2),
             };
             foreach (var type in new[] { "e2s", "s2s", "e2e", "s2e" }) outputs.Add(l.DependencyDetail!("A", type, 2));

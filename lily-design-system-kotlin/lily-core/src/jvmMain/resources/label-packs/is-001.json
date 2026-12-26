@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} breytt í {text}",
     "editInvalid": "{card}: gildið fyrir {field} er ógilt",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: vista {field}",
+    "saveFailed": "{card}: ekki tókst að vista {field}",
+    "savingTitle": "{title}: vista titilinn",
+    "saveTitleFailed": "{title}: ekki tókst að vista titilinn",
     "fieldUndoAnnouncement": "{card}: {field} fært aftur í {text}",
     "fieldRedoAnnouncement": "{card}: {field} stillt aftur á {text}",
     "titleEditor": "Breyta titli: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} breytt í {text}",
     "editInvalid": "{event}: gildið fyrir {field} er ógilt",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: vista {field}",
+    "saveFailed": "{event}: ekki tókst að vista {field}",
     "undoAnnouncement": "{event}: {field} fært aftur í {text}",
     "redoAnnouncement": "{event}: {field} stillt aftur á {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} breytt í {text}",
     "editInvalid": "{task}: gildið fyrir {field} er ógilt",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: vista {field}",
+    "saveFailed": "{task}: ekki tókst að vista {field}",
     "undoAnnouncement": "{task}: {field} fært aftur í {text}",
     "redoAnnouncement": "{task}: {field} stillt aftur á {text}"
   },

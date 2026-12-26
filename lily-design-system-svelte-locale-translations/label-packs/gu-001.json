@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} નું મૂલ્ય {text} કર્યું",
     "editInvalid": "{card}: {field} નું મૂલ્ય અમાન્ય છે",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} સાચવી રહ્યા છીએ",
+    "saveFailed": "{card}: {field} સાચવી શકાયું નથી",
+    "savingTitle": "{title}: શીર્ષક સાચવી રહ્યા છીએ",
+    "saveTitleFailed": "{title}: શીર્ષક સાચવી શકાયું નથી",
     "fieldUndoAnnouncement": "{card}: {field} પાછું {text} કર્યું",
     "fieldRedoAnnouncement": "{card}: {field} ફરીથી {text} પર સેટ કર્યું",
     "titleEditor": "શીર્ષક સંપાદિત કરો: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} નું મૂલ્ય {text} કર્યું",
     "editInvalid": "{event}: {field} નું મૂલ્ય અમાન્ય છે",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} સાચવી રહ્યા છીએ",
+    "saveFailed": "{event}: {field} સાચવી શકાયું નથી",
     "undoAnnouncement": "{event}: {field} પાછું {text} કર્યું",
     "redoAnnouncement": "{event}: {field} ફરીથી {text} પર સેટ કર્યું"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} નું મૂલ્ય {text} કર્યું",
     "editInvalid": "{task}: {field} નું મૂલ્ય અમાન્ય છે",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} સાચવી રહ્યા છીએ",
+    "saveFailed": "{task}: {field} સાચવી શકાયું નથી",
     "undoAnnouncement": "{task}: {field} પાછું {text} કર્યું",
     "redoAnnouncement": "{task}: {field} ફરીથી {text} પર સેટ કર્યું"
   },

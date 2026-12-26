@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} ਦਾ ਮੁੱਲ {text} ਕੀਤਾ ਗਿਆ",
     "editInvalid": "{card}: {field} ਦਾ ਮੁੱਲ ਗਲਤ ਹੈ",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ਨੂੰ ਸੰਭਾਲ ਰਹੇ ਹਾਂ",
+    "saveFailed": "{card}: {field} ਨੂੰ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ",
+    "savingTitle": "{title}: ਸਿਰਲੇਖ ਸੰਭਾਲ ਰਹੇ ਹਾਂ",
+    "saveTitleFailed": "{title}: ਸਿਰਲੇਖ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ",
     "fieldUndoAnnouncement": "{card}: {field} ਵਾਪਸ {text} ਕੀਤਾ ਗਿਆ",
     "fieldRedoAnnouncement": "{card}: {field} ਦੁਬਾਰਾ {text} ਉੱਤੇ ਸੈੱਟ ਕੀਤਾ ਗਿਆ",
     "titleEditor": "ਸਿਰਲੇਖ ਸੰਪਾਦਿਤ ਕਰੋ: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} ਦਾ ਮੁੱਲ {text} ਕੀਤਾ ਗਿਆ",
     "editInvalid": "{event}: {field} ਦਾ ਮੁੱਲ ਗਲਤ ਹੈ",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ਨੂੰ ਸੰਭਾਲ ਰਹੇ ਹਾਂ",
+    "saveFailed": "{event}: {field} ਨੂੰ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ",
     "undoAnnouncement": "{event}: {field} ਵਾਪਸ {text} ਕੀਤਾ ਗਿਆ",
     "redoAnnouncement": "{event}: {field} ਦੁਬਾਰਾ {text} ਉੱਤੇ ਸੈੱਟ ਕੀਤਾ ਗਿਆ"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} ਦਾ ਮੁੱਲ {text} ਕੀਤਾ ਗਿਆ",
     "editInvalid": "{task}: {field} ਦਾ ਮੁੱਲ ਗਲਤ ਹੈ",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ਨੂੰ ਸੰਭਾਲ ਰਹੇ ਹਾਂ",
+    "saveFailed": "{task}: {field} ਨੂੰ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ",
     "undoAnnouncement": "{task}: {field} ਵਾਪਸ {text} ਕੀਤਾ ਗਿਆ",
     "redoAnnouncement": "{task}: {field} ਦੁਬਾਰਾ {text} ਉੱਤੇ ਸੈੱਟ ਕੀਤਾ ਗਿਆ"
   },

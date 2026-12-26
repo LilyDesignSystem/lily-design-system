@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} diubah menjadi {text}",
     "editInvalid": "{card}: nilai {field} tidak valid",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: menyimpan {field}",
+    "saveFailed": "{card}: {field} tidak dapat disimpan",
+    "savingTitle": "{title}: menyimpan judul",
+    "saveTitleFailed": "{title}: judul tidak dapat disimpan",
     "fieldUndoAnnouncement": "{card}: {field} dikembalikan ke {text}",
     "fieldRedoAnnouncement": "{card}: {field} diatur kembali ke {text}",
     "titleEditor": "Edit judul: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} diubah menjadi {text}",
     "editInvalid": "{event}: nilai {field} tidak valid",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: menyimpan {field}",
+    "saveFailed": "{event}: {field} tidak dapat disimpan",
     "undoAnnouncement": "{event}: {field} dikembalikan ke {text}",
     "redoAnnouncement": "{event}: {field} diatur kembali ke {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} diubah menjadi {text}",
     "editInvalid": "{task}: nilai {field} tidak valid",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: menyimpan {field}",
+    "saveFailed": "{task}: {field} tidak dapat disimpan",
     "undoAnnouncement": "{task}: {field} dikembalikan ke {text}",
     "redoAnnouncement": "{task}: {field} diatur kembali ke {text}"
   },

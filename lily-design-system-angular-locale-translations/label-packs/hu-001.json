@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} módosítva erre: {text}",
     "editInvalid": "{card}: a(z) {field} értéke érvénytelen",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} mentése",
+    "saveFailed": "{card}: {field} nem menthető",
+    "savingTitle": "{title}: a cím mentése",
+    "saveTitleFailed": "{title}: a cím nem menthető",
     "fieldUndoAnnouncement": "{card}: {field} visszaállítva erre: {text}",
     "fieldRedoAnnouncement": "{card}: {field} újra beállítva erre: {text}",
     "titleEditor": "Cím szerkesztése: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} módosítva erre: {text}",
     "editInvalid": "{event}: a(z) {field} értéke érvénytelen",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} mentése",
+    "saveFailed": "{event}: {field} nem menthető",
     "undoAnnouncement": "{event}: {field} visszaállítva erre: {text}",
     "redoAnnouncement": "{event}: {field} újra beállítva erre: {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} módosítva erre: {text}",
     "editInvalid": "{task}: a(z) {field} értéke érvénytelen",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} mentése",
+    "saveFailed": "{task}: {field} nem menthető",
     "undoAnnouncement": "{task}: {field} visszaállítva erre: {text}",
     "redoAnnouncement": "{task}: {field} újra beállítva erre: {text}"
   },

@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} muutettu arvoon {text}",
     "editInvalid": "{card}: kentän {field} arvo ei kelpaa",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: tallennetaan kenttää {field}",
+    "saveFailed": "{card}: kenttää {field} ei voitu tallentaa",
+    "savingTitle": "{title}: tallennetaan otsikkoa",
+    "saveTitleFailed": "{title}: otsikkoa ei voitu tallentaa",
     "fieldUndoAnnouncement": "{card}: {field} palautettu arvoon {text}",
     "fieldRedoAnnouncement": "{card}: {field} asetettu uudelleen arvoon {text}",
     "titleEditor": "Muokkaa otsikkoa: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} muutettu arvoon {text}",
     "editInvalid": "{event}: kentän {field} arvo ei kelpaa",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: tallennetaan kenttää {field}",
+    "saveFailed": "{event}: kenttää {field} ei voitu tallentaa",
     "undoAnnouncement": "{event}: {field} palautettu arvoon {text}",
     "redoAnnouncement": "{event}: {field} asetettu uudelleen arvoon {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} muutettu arvoon {text}",
     "editInvalid": "{task}: kentän {field} arvo ei kelpaa",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: tallennetaan kenttää {field}",
+    "saveFailed": "{task}: kenttää {field} ei voitu tallentaa",
     "undoAnnouncement": "{task}: {field} palautettu arvoon {text}",
     "redoAnnouncement": "{task}: {field} asetettu uudelleen arvoon {text}"
   },

@@ -6,7 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- **Added:** a save that can fail. `FieldEditHandler` and `TitleEditHandler` save an edit; the field or title is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed` (`Labels.SaveTitleFailed` for a title), or your own reason from a `DataGridSaveException`. `OnFieldEdit` or `OnTitleEdit` is raised once the save has succeeded, and `Labels.SavingEdit` or `Labels.SavingTitle` is announced meanwhile (tasks.md P89-T1b).
+- **Added:** a save that can fail. `FieldEditHandler` and `TitleEditHandler` save an edit; the field or title is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed` (`Labels.SaveTitleFailed` for a title), or your own reason from a `DataGridSaveException`. `OnFieldEdit` or `OnTitleEdit` is raised once the save has succeeded, and `Labels.SavingEdit` or `Labels.SavingTitle` is announced meanwhile. All 64 label packs have the words (unreviewed drafts except English) (tasks.md P89-T1b).
 - **Fixed:** new cards arriving above the one being edited took the focus from its editor, and in Chromium saved the half-typed value. The editor keeps its draft and its focus, for a title too (P89-T1b).
 
 ## 0.9.1 — 2026-12-24

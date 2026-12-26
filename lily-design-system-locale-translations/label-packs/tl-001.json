@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: binago ang {field} sa {text}",
     "editInvalid": "{card}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: sine-save ang {field}",
+    "saveFailed": "{card}: hindi mai-save ang {field}",
+    "savingTitle": "{title}: sine-save ang pamagat",
+    "saveTitleFailed": "{title}: hindi mai-save ang pamagat",
     "fieldUndoAnnouncement": "{card}: ibinalik ang {field} sa {text}",
     "fieldRedoAnnouncement": "{card}: itinakda muli ang {field} sa {text}",
     "titleEditor": "I-edit ang pamagat: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: binago ang {field} sa {text}",
     "editInvalid": "{event}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: sine-save ang {field}",
+    "saveFailed": "{event}: hindi mai-save ang {field}",
     "undoAnnouncement": "{event}: ibinalik ang {field} sa {text}",
     "redoAnnouncement": "{event}: itinakda muli ang {field} sa {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: binago ang {field} sa {text}",
     "editInvalid": "{task}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: sine-save ang {field}",
+    "saveFailed": "{task}: hindi mai-save ang {field}",
     "undoAnnouncement": "{task}: ibinalik ang {field} sa {text}",
     "redoAnnouncement": "{task}: itinakda muli ang {field} sa {text}"
   },

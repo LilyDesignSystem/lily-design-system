@@ -264,7 +264,7 @@ experiences a product through its writing. See [lessons/smashing-magazine-design
 ## Acceptance criteria
 
 - [x] Every pack has the English pack's keys, none empty, and each string keeps exactly the placeholders English uses (`bin/check-label-packs`, in `bin/test`).
-- [x] The Svelte helpers and the five TypeScript ports still have every key a pack holds, with matching argument counts (same script; `KNOWN_GAPS` is empty).
+- [x] The Svelte helpers and the five TypeScript ports still have every key a pack holds, with matching argument counts (same script; `KNOWN_GAPS` lists what a port has not received yet, today the HTML and Web Components Gantt charts' `savingEdit` and `saveFailed`).
 - [x] Every Nunjucks package renders its macro with every pack and leaves no placeholder in a visible label (`*.label-pack.test.ts`).
 - [x] Every Blazor package builds its labels from every pack (`*LabelPackTests.cs`).
 - [x] `shared/label-pack.test.ts` and `shared/label-pack-nunjucks.test.ts` build every label from every pack.

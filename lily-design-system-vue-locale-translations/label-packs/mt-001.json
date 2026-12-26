@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} inbidel għal {text}",
     "editInvalid": "{card}: il-valur ta' {field} mhuwiex validu",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: qed jiġi ssejvjat {field}",
+    "saveFailed": "{card}: {field} ma setax jiġi ssejvjat",
+    "savingTitle": "{title}: qed jiġi ssejvjat it-titolu",
+    "saveTitleFailed": "{title}: it-titolu ma setax jiġi ssejvjat",
     "fieldUndoAnnouncement": "{card}: {field} reġa' ġie ripristinat għal {text}",
     "fieldRedoAnnouncement": "{card}: {field} reġa' ġie ssettjat għal {text}",
     "titleEditor": "Editja t-titolu: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} inbidel għal {text}",
     "editInvalid": "{event}: il-valur ta' {field} mhuwiex validu",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: qed jiġi ssejvjat {field}",
+    "saveFailed": "{event}: {field} ma setax jiġi ssejvjat",
     "undoAnnouncement": "{event}: {field} reġa' ġie ripristinat għal {text}",
     "redoAnnouncement": "{event}: {field} reġa' ġie ssettjat għal {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} inbidel għal {text}",
     "editInvalid": "{task}: il-valur ta' {field} mhuwiex validu",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: qed jiġi ssejvjat {field}",
+    "saveFailed": "{task}: {field} ma setax jiġi ssejvjat",
     "undoAnnouncement": "{task}: {field} reġa' ġie ripristinat għal {text}",
     "redoAnnouncement": "{task}: {field} reġa' ġie ssettjat għal {text}"
   },

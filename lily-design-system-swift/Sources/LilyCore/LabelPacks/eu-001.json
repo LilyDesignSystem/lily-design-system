@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} aldatu da: {text}",
     "editInvalid": "{card}: {field} eremuaren balioa ez da baliozkoa",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} gordetzen",
+    "saveFailed": "{card}: {field} ezin izan da gorde",
+    "savingTitle": "{title}: izenburua gordetzen",
+    "saveTitleFailed": "{title}: izenburua ezin izan da gorde",
     "fieldUndoAnnouncement": "{card}: {field} lehengoratu da: {text}",
     "fieldRedoAnnouncement": "{card}: {field} berriro ezarri da: {text}",
     "titleEditor": "Editatu izenburua: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} aldatu da: {text}",
     "editInvalid": "{event}: {field} eremuaren balioa ez da baliozkoa",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} gordetzen",
+    "saveFailed": "{event}: {field} ezin izan da gorde",
     "undoAnnouncement": "{event}: {field} lehengoratu da: {text}",
     "redoAnnouncement": "{event}: {field} berriro ezarri da: {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} aldatu da: {text}",
     "editInvalid": "{task}: {field} eremuaren balioa ez da baliozkoa",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} gordetzen",
+    "saveFailed": "{task}: {field} ezin izan da gorde",
     "undoAnnouncement": "{task}: {field} lehengoratu da: {text}",
     "redoAnnouncement": "{task}: {field} berriro ezarri da: {text}"
   },

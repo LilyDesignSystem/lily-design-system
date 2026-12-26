@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} পরিবর্তন করে {text} করা হয়েছে",
     "editInvalid": "{card}: {field}-এর মান বৈধ নয়",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} সংরক্ষণ করা হচ্ছে",
+    "saveFailed": "{card}: {field} সংরক্ষণ করা যায়নি",
+    "savingTitle": "{title}: শিরোনাম সংরক্ষণ করা হচ্ছে",
+    "saveTitleFailed": "{title}: শিরোনাম সংরক্ষণ করা যায়নি",
     "fieldUndoAnnouncement": "{card}: {field} আগের মান {text}-এ ফিরিয়ে আনা হয়েছে",
     "fieldRedoAnnouncement": "{card}: {field} আবার {text}-এ সেট করা হয়েছে",
     "titleEditor": "শিরোনাম সম্পাদনা করুন: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} পরিবর্তন করে {text} করা হয়েছে",
     "editInvalid": "{event}: {field}-এর মান বৈধ নয়",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} সংরক্ষণ করা হচ্ছে",
+    "saveFailed": "{event}: {field} সংরক্ষণ করা যায়নি",
     "undoAnnouncement": "{event}: {field} আগের মান {text}-এ ফিরিয়ে আনা হয়েছে",
     "redoAnnouncement": "{event}: {field} আবার {text}-এ সেট করা হয়েছে"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} পরিবর্তন করে {text} করা হয়েছে",
     "editInvalid": "{task}: {field}-এর মান বৈধ নয়",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} সংরক্ষণ করা হচ্ছে",
+    "saveFailed": "{task}: {field} সংরক্ষণ করা যায়নি",
     "undoAnnouncement": "{task}: {field} আগের মান {text}-এ ফিরিয়ে আনা হয়েছে",
     "redoAnnouncement": "{task}: {field} আবার {text}-এ সেট করা হয়েছে"
   },

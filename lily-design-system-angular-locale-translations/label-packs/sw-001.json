@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} imebadilishwa kuwa {text}",
     "editInvalid": "{card}: thamani ya {field} si halali",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: inahifadhi {field}",
+    "saveFailed": "{card}: {field} haikuweza kuhifadhiwa",
+    "savingTitle": "{title}: inahifadhi kichwa",
+    "saveTitleFailed": "{title}: kichwa hakikuweza kuhifadhiwa",
     "fieldUndoAnnouncement": "{card}: {field} imerejeshwa kuwa {text}",
     "fieldRedoAnnouncement": "{card}: {field} imewekwa tena kuwa {text}",
     "titleEditor": "Hariri kichwa: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} imebadilishwa kuwa {text}",
     "editInvalid": "{event}: thamani ya {field} si halali",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: inahifadhi {field}",
+    "saveFailed": "{event}: {field} haikuweza kuhifadhiwa",
     "undoAnnouncement": "{event}: {field} imerejeshwa kuwa {text}",
     "redoAnnouncement": "{event}: {field} imewekwa tena kuwa {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} imebadilishwa kuwa {text}",
     "editInvalid": "{task}: thamani ya {field} si halali",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: inahifadhi {field}",
+    "saveFailed": "{task}: {field} haikuweza kuhifadhiwa",
     "undoAnnouncement": "{task}: {field} imerejeshwa kuwa {text}",
     "redoAnnouncement": "{task}: {field} imewekwa tena kuwa {text}"
   },

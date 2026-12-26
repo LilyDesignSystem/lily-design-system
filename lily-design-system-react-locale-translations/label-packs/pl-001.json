@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} zmieniono na {text}",
     "editInvalid": "{card}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: zapisywanie pola {field}",
+    "saveFailed": "{card}: nie udało się zapisać pola {field}",
+    "savingTitle": "{title}: zapisywanie tytułu",
+    "saveTitleFailed": "{title}: nie udało się zapisać tytułu",
     "fieldUndoAnnouncement": "{card}: przywrócono {field}: {text}",
     "fieldRedoAnnouncement": "{card}: ponownie ustawiono {field}: {text}",
     "titleEditor": "Edytuj tytuł: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} zmieniono na {text}",
     "editInvalid": "{event}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: zapisywanie pola {field}",
+    "saveFailed": "{event}: nie udało się zapisać pola {field}",
     "undoAnnouncement": "{event}: przywrócono {field}: {text}",
     "redoAnnouncement": "{event}: ponownie ustawiono {field}: {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} zmieniono na {text}",
     "editInvalid": "{task}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: zapisywanie pola {field}",
+    "saveFailed": "{task}: nie udało się zapisać pola {field}",
     "undoAnnouncement": "{task}: przywrócono {field}: {text}",
     "redoAnnouncement": "{task}: ponownie ustawiono {field}: {text}"
   },

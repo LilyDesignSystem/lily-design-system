@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: đã đổi {field} thành {text}",
     "editInvalid": "{card}: giá trị của {field} không hợp lệ",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: đang lưu {field}",
+    "saveFailed": "{card}: không thể lưu {field}",
+    "savingTitle": "{title}: đang lưu tiêu đề",
+    "saveTitleFailed": "{title}: không thể lưu tiêu đề",
     "fieldUndoAnnouncement": "{card}: đã khôi phục {field} về {text}",
     "fieldRedoAnnouncement": "{card}: đã đặt lại {field} thành {text}",
     "titleEditor": "Sửa tiêu đề: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: đã đổi {field} thành {text}",
     "editInvalid": "{event}: giá trị của {field} không hợp lệ",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: đang lưu {field}",
+    "saveFailed": "{event}: không thể lưu {field}",
     "undoAnnouncement": "{event}: đã khôi phục {field} về {text}",
     "redoAnnouncement": "{event}: đã đặt lại {field} thành {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: đã đổi {field} thành {text}",
     "editInvalid": "{task}: giá trị của {field} không hợp lệ",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: đang lưu {field}",
+    "saveFailed": "{task}: không thể lưu {field}",
     "undoAnnouncement": "{task}: đã khôi phục {field} về {text}",
     "redoAnnouncement": "{task}: đã đặt lại {field} thành {text}"
   },

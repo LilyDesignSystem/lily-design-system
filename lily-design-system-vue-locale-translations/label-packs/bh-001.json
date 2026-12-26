@@ -149,6 +149,10 @@
     "editAnnouncement": "{card}: {field} के मान {text} कइल गइल",
     "editInvalid": "{card}: {field} के मान सही नइखे",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} के सहेजल जात बा",
+    "saveFailed": "{card}: {field} के ना सहेजल जा सकल",
+    "savingTitle": "{title}: शीर्षक सहेजल जात बा",
+    "saveTitleFailed": "{title}: शीर्षक ना सहेजल जा सकल",
     "fieldUndoAnnouncement": "{card}: {field} फेर से {text} कइल गइल",
     "fieldRedoAnnouncement": "{card}: {field} फेर से {text} पर रखल गइल",
     "titleEditor": "शीर्षक बदलीं: {title}",
@@ -191,6 +195,8 @@
     "editAnnouncement": "{event}: {field} के मान {text} कइल गइल",
     "editInvalid": "{event}: {field} के मान सही नइखे",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} के सहेजल जात बा",
+    "saveFailed": "{event}: {field} के ना सहेजल जा सकल",
     "undoAnnouncement": "{event}: {field} फेर से {text} कइल गइल",
     "redoAnnouncement": "{event}: {field} फेर से {text} पर रखल गइल"
   },
@@ -238,6 +244,8 @@
     "editAnnouncement": "{task}: {field} के मान {text} कइल गइल",
     "editInvalid": "{task}: {field} के मान सही नइखे",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} के सहेजल जात बा",
+    "saveFailed": "{task}: {field} के ना सहेजल जा सकल",
     "undoAnnouncement": "{task}: {field} फेर से {text} कइल गइल",
     "redoAnnouncement": "{task}: {field} फेर से {text} पर रखल गइल"
   },

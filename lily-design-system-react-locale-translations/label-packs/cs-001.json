@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} změněno na {text}",
     "editInvalid": "{card}: hodnota pole {field} není platná",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ukládá se {field}",
+    "saveFailed": "{card}: {field} se nepodařilo uložit",
+    "savingTitle": "{title}: ukládá se název",
+    "saveTitleFailed": "{title}: název se nepodařilo uložit",
     "fieldUndoAnnouncement": "{card}: {field} obnoveno na {text}",
     "fieldRedoAnnouncement": "{card}: {field} znovu nastaveno na {text}",
     "titleEditor": "Upravit název: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} změněno na {text}",
     "editInvalid": "{event}: hodnota pole {field} není platná",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ukládá se {field}",
+    "saveFailed": "{event}: {field} se nepodařilo uložit",
     "undoAnnouncement": "{event}: {field} obnoveno na {text}",
     "redoAnnouncement": "{event}: {field} znovu nastaveno na {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} změněno na {text}",
     "editInvalid": "{task}: hodnota pole {field} není platná",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ukládá se {field}",
+    "saveFailed": "{task}: {field} se nepodařilo uložit",
     "undoAnnouncement": "{task}: {field} obnoveno na {text}",
     "redoAnnouncement": "{task}: {field} znovu nastaveno na {text}"
   },

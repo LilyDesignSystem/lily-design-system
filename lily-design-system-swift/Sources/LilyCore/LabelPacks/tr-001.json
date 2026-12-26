@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} değeri {text} olarak değiştirildi",
     "editInvalid": "{card}: {field} için değer geçerli değil",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} kaydediliyor",
+    "saveFailed": "{card}: {field} kaydedilemedi",
+    "savingTitle": "{title}: başlık kaydediliyor",
+    "saveTitleFailed": "{title}: başlık kaydedilemedi",
     "fieldUndoAnnouncement": "{card}: {field} değeri {text} olarak geri yüklendi",
     "fieldRedoAnnouncement": "{card}: {field} değeri yeniden {text} olarak ayarlandı",
     "titleEditor": "Başlığı düzenle: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} değeri {text} olarak değiştirildi",
     "editInvalid": "{event}: {field} için değer geçerli değil",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} kaydediliyor",
+    "saveFailed": "{event}: {field} kaydedilemedi",
     "undoAnnouncement": "{event}: {field} değeri {text} olarak geri yüklendi",
     "redoAnnouncement": "{event}: {field} değeri yeniden {text} olarak ayarlandı"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} değeri {text} olarak değiştirildi",
     "editInvalid": "{task}: {field} için değer geçerli değil",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} kaydediliyor",
+    "saveFailed": "{task}: {field} kaydedilemedi",
     "undoAnnouncement": "{task}: {field} değeri {text} olarak geri yüklendi",
     "redoAnnouncement": "{task}: {field} değeri yeniden {text} olarak ayarlandı"
   },

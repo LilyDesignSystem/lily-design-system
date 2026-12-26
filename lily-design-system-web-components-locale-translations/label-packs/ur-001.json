@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} کو {text} میں تبدیل کیا گیا",
     "editInvalid": "{card}: {field} کی قدر درست نہیں",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} کو محفوظ کیا جا رہا ہے",
+    "saveFailed": "{card}: {field} کو محفوظ نہیں کیا جا سکا",
+    "savingTitle": "{title}: عنوان محفوظ کیا جا رہا ہے",
+    "saveTitleFailed": "{title}: عنوان محفوظ نہیں کیا جا سکا",
     "fieldUndoAnnouncement": "{card}: {field} واپس {text} کر دیا گیا",
     "fieldRedoAnnouncement": "{card}: {field} دوبارہ {text} پر سیٹ کیا گیا",
     "titleEditor": "عنوان میں ترمیم کریں: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} کو {text} میں تبدیل کیا گیا",
     "editInvalid": "{event}: {field} کی قدر درست نہیں",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} کو محفوظ کیا جا رہا ہے",
+    "saveFailed": "{event}: {field} کو محفوظ نہیں کیا جا سکا",
     "undoAnnouncement": "{event}: {field} واپس {text} کر دیا گیا",
     "redoAnnouncement": "{event}: {field} دوبارہ {text} پر سیٹ کیا گیا"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} کو {text} میں تبدیل کیا گیا",
     "editInvalid": "{task}: {field} کی قدر درست نہیں",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} کو محفوظ کیا جا رہا ہے",
+    "saveFailed": "{task}: {field} کو محفوظ نہیں کیا جا سکا",
     "undoAnnouncement": "{task}: {field} واپس {text} کر دیا گیا",
     "redoAnnouncement": "{task}: {field} دوبارہ {text} پر سیٹ کیا گیا"
   },

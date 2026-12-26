@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} a fost schimbat în {text}",
     "editInvalid": "{card}: valoarea pentru {field} nu este validă",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: se salvează {field}",
+    "saveFailed": "{card}: {field} nu a putut fi salvat",
+    "savingTitle": "{title}: se salvează titlul",
+    "saveTitleFailed": "{title}: titlul nu a putut fi salvat",
     "fieldUndoAnnouncement": "{card}: {field} a fost restabilit la {text}",
     "fieldRedoAnnouncement": "{card}: {field} a fost setat din nou la {text}",
     "titleEditor": "Editează titlul: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} a fost schimbat în {text}",
     "editInvalid": "{event}: valoarea pentru {field} nu este validă",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: se salvează {field}",
+    "saveFailed": "{event}: {field} nu a putut fi salvat",
     "undoAnnouncement": "{event}: {field} a fost restabilit la {text}",
     "redoAnnouncement": "{event}: {field} a fost setat din nou la {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} a fost schimbat în {text}",
     "editInvalid": "{task}: valoarea pentru {field} nu este validă",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: se salvează {field}",
+    "saveFailed": "{task}: {field} nu a putut fi salvat",
     "undoAnnouncement": "{task}: {field} a fost restabilit la {text}",
     "redoAnnouncement": "{task}: {field} a fost setat din nou la {text}"
   },

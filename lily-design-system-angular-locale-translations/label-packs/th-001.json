@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{card}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: กำลังบันทึก {field}",
+    "saveFailed": "{card}: ไม่สามารถบันทึก {field}",
+    "savingTitle": "{title}: กำลังบันทึกชื่อเรื่อง",
+    "saveTitleFailed": "{title}: ไม่สามารถบันทึกชื่อเรื่อง",
     "fieldUndoAnnouncement": "{card}: คืนค่า {field} เป็น {text} แล้ว",
     "fieldRedoAnnouncement": "{card}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว",
     "titleEditor": "แก้ไขชื่อเรื่อง: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{event}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: กำลังบันทึก {field}",
+    "saveFailed": "{event}: ไม่สามารถบันทึก {field}",
     "undoAnnouncement": "{event}: คืนค่า {field} เป็น {text} แล้ว",
     "redoAnnouncement": "{event}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{task}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: กำลังบันทึก {field}",
+    "saveFailed": "{task}: ไม่สามารถบันทึก {field}",
     "undoAnnouncement": "{task}: คืนค่า {field} เป็น {text} แล้ว",
     "redoAnnouncement": "{task}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว"
   },

@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}:{field} 已改為 {text}",
     "editInvalid": "{card}:{field} 嘅值無效",
     "editRefused": "{card}:{field}:{message}",
+    "savingEdit": "{card}:正在儲存 {field}",
+    "saveFailed": "{card}:{field} 儲存唔到",
+    "savingTitle": "{title}:正在儲存標題",
+    "saveTitleFailed": "{title}:標題儲存唔到",
     "fieldUndoAnnouncement": "{card}:{field} 已還原做 {text}",
     "fieldRedoAnnouncement": "{card}:{field} 已重新設定做 {text}",
     "titleEditor": "編輯標題:{title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}:{field} 已改為 {text}",
     "editInvalid": "{event}:{field} 嘅值無效",
     "editRefused": "{event}:{field}:{message}",
+    "savingEdit": "{event}:正在儲存 {field}",
+    "saveFailed": "{event}:{field} 儲存唔到",
     "undoAnnouncement": "{event}:{field} 已還原做 {text}",
     "redoAnnouncement": "{event}:{field} 已重新設定做 {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}:{field} 已改為 {text}",
     "editInvalid": "{task}:{field} 嘅值無效",
     "editRefused": "{task}:{field}:{message}",
+    "savingEdit": "{task}:正在儲存 {field}",
+    "saveFailed": "{task}:{field} 儲存唔到",
     "undoAnnouncement": "{task}:{field} 已還原做 {text}",
     "redoAnnouncement": "{task}:{field} 已重新設定做 {text}"
   },

@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: το πεδίο {field} άλλαξε σε {text}",
     "editInvalid": "{card}: η τιμή του πεδίου {field} δεν είναι έγκυρη",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: αποθήκευση του πεδίου {field}",
+    "saveFailed": "{card}: το πεδίο {field} δεν μπόρεσε να αποθηκευτεί",
+    "savingTitle": "{title}: αποθήκευση του τίτλου",
+    "saveTitleFailed": "{title}: ο τίτλος δεν μπόρεσε να αποθηκευτεί",
     "fieldUndoAnnouncement": "{card}: το πεδίο {field} επανήλθε σε {text}",
     "fieldRedoAnnouncement": "{card}: το πεδίο {field} ορίστηκε ξανά σε {text}",
     "titleEditor": "Επεξεργασία τίτλου: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: το πεδίο {field} άλλαξε σε {text}",
     "editInvalid": "{event}: η τιμή του πεδίου {field} δεν είναι έγκυρη",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: αποθήκευση του πεδίου {field}",
+    "saveFailed": "{event}: το πεδίο {field} δεν μπόρεσε να αποθηκευτεί",
     "undoAnnouncement": "{event}: το πεδίο {field} επανήλθε σε {text}",
     "redoAnnouncement": "{event}: το πεδίο {field} ορίστηκε ξανά σε {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: το πεδίο {field} άλλαξε σε {text}",
     "editInvalid": "{task}: η τιμή του πεδίου {field} δεν είναι έγκυρη",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: αποθήκευση του πεδίου {field}",
+    "saveFailed": "{task}: το πεδίο {field} δεν μπόρεσε να αποθηκευτεί",
     "undoAnnouncement": "{task}: το πεδίο {field} επανήλθε σε {text}",
     "redoAnnouncement": "{task}: το πεδίο {field} ορίστηκε ξανά σε {text}"
   },

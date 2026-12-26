@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{card}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} 저장 중",
+    "saveFailed": "{card}: {field}을(를) 저장하지 못했습니다",
+    "savingTitle": "{title}: 제목 저장 중",
+    "saveTitleFailed": "{title}: 제목을 저장하지 못했습니다",
     "fieldUndoAnnouncement": "{card}: {field}을(를) {text}(으)로 되돌렸습니다",
     "fieldRedoAnnouncement": "{card}: {field}을(를) 다시 {text}(으)로 설정했습니다",
     "titleEditor": "제목 편집: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{event}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} 저장 중",
+    "saveFailed": "{event}: {field}을(를) 저장하지 못했습니다",
     "undoAnnouncement": "{event}: {field}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{event}: {field}을(를) 다시 {text}(으)로 설정했습니다"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{task}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} 저장 중",
+    "saveFailed": "{task}: {field}을(를) 저장하지 못했습니다",
     "undoAnnouncement": "{task}: {field}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{task}: {field}을(를) 다시 {text}(으)로 설정했습니다"
   },

@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} שונה ל-{text}",
     "editInvalid": "{card}: הערך של {field} אינו תקין",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: שומר את {field}",
+    "saveFailed": "{card}: לא ניתן היה לשמור את {field}",
+    "savingTitle": "{title}: שומר את הכותרת",
+    "saveTitleFailed": "{title}: לא ניתן היה לשמור את הכותרת",
     "fieldUndoAnnouncement": "{card}: {field} שוחזר ל-{text}",
     "fieldRedoAnnouncement": "{card}: {field} הוגדר שוב ל-{text}",
     "titleEditor": "עריכת כותרת: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} שונה ל-{text}",
     "editInvalid": "{event}: הערך של {field} אינו תקין",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: שומר את {field}",
+    "saveFailed": "{event}: לא ניתן היה לשמור את {field}",
     "undoAnnouncement": "{event}: {field} שוחזר ל-{text}",
     "redoAnnouncement": "{event}: {field} הוגדר שוב ל-{text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} שונה ל-{text}",
     "editInvalid": "{task}: הערך של {field} אינו תקין",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: שומר את {field}",
+    "saveFailed": "{task}: לא ניתן היה לשמור את {field}",
     "undoAnnouncement": "{task}: {field} שוחזר ל-{text}",
     "redoAnnouncement": "{task}: {field} הוגדר שוב ל-{text}"
   },

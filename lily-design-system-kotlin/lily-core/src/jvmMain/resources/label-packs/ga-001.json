@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: athraíodh {field} go {text}",
     "editInvalid": "{card}: níl luach {field} bailí",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} á shábháil",
+    "saveFailed": "{card}: níorbh fhéidir {field} a shábháil",
+    "savingTitle": "{title}: an teideal á shábháil",
+    "saveTitleFailed": "{title}: níorbh fhéidir an teideal a shábháil",
     "fieldUndoAnnouncement": "{card}: athchóiríodh {field} go {text}",
     "fieldRedoAnnouncement": "{card}: socraíodh {field} arís go {text}",
     "titleEditor": "Cuir an teideal in eagar: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: athraíodh {field} go {text}",
     "editInvalid": "{event}: níl luach {field} bailí",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} á shábháil",
+    "saveFailed": "{event}: níorbh fhéidir {field} a shábháil",
     "undoAnnouncement": "{event}: athchóiríodh {field} go {text}",
     "redoAnnouncement": "{event}: socraíodh {field} arís go {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: athraíodh {field} go {text}",
     "editInvalid": "{task}: níl luach {field} bailí",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} á shábháil",
+    "saveFailed": "{task}: níorbh fhéidir {field} a shábháil",
     "undoAnnouncement": "{task}: athchóiríodh {field} go {text}",
     "redoAnnouncement": "{task}: socraíodh {field} arís go {text}"
   },

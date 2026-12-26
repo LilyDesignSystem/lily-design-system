@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} alterado para {text}",
     "editInvalid": "{card}: o valor de {field} não é válido",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: a guardar {field}",
+    "saveFailed": "{card}: não foi possível guardar {field}",
+    "savingTitle": "{title}: a guardar o título",
+    "saveTitleFailed": "{title}: não foi possível guardar o título",
     "fieldUndoAnnouncement": "{card}: {field} restaurado para {text}",
     "fieldRedoAnnouncement": "{card}: {field} definido novamente como {text}",
     "titleEditor": "Editar título: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} alterado para {text}",
     "editInvalid": "{event}: o valor de {field} não é válido",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: a guardar {field}",
+    "saveFailed": "{event}: não foi possível guardar {field}",
     "undoAnnouncement": "{event}: {field} restaurado para {text}",
     "redoAnnouncement": "{event}: {field} definido novamente como {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} alterado para {text}",
     "editInvalid": "{task}: o valor de {field} não é válido",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: a guardar {field}",
+    "saveFailed": "{task}: não foi possível guardar {field}",
     "undoAnnouncement": "{task}: {field} restaurado para {text}",
     "redoAnnouncement": "{task}: {field} definido novamente como {text}"
   },

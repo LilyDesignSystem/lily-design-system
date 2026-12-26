@@ -6,7 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- **Added:** a save that can fail. `FieldEditHandler` saves an edit; the field is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed`, or your own reason from a `DataGridSaveException`. `OnFieldEdit` is raised once the save has succeeded, and `Labels.SavingEdit` is announced meanwhile (tasks.md P89-T1b).
+- **Added:** a save that can fail. `FieldEditHandler` saves an edit; the field is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed`, or your own reason from a `DataGridSaveException`. `OnFieldEdit` is raised once the save has succeeded, and `Labels.SavingEdit` is announced meanwhile. All 64 label packs have the words (unreviewed drafts except English) (tasks.md P89-T1b).
 - **Fixed:** new events arriving above the one being edited took the focus from its editor, and in Chromium saved the half-typed value. The editor keeps its draft and its focus (P89-T1b).
 
 ## 0.8.1 — 2026-12-24

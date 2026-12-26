@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{card}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{card}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
+    "savingTitle": "{title}: ಶೀರ್ಷಿಕೆಯನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveTitleFailed": "{title}: ಶೀರ್ಷಿಕೆಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "fieldUndoAnnouncement": "{card}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "fieldRedoAnnouncement": "{card}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ",
     "titleEditor": "ಶೀರ್ಷಿಕೆ ಸಂಪಾದಿಸಿ: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{event}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{event}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "undoAnnouncement": "{event}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{event}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{task}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{task}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "undoAnnouncement": "{task}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{task}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ"
   },

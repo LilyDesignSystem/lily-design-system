@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: an canja {field} zuwa {text}",
     "editInvalid": "{card}: ƙimar {field} ba ta da inganci",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ana ajiye {field}",
+    "saveFailed": "{card}: ba a iya ajiye {field} ba",
+    "savingTitle": "{title}: ana ajiye take",
+    "saveTitleFailed": "{title}: ba a iya ajiye take ba",
     "fieldUndoAnnouncement": "{card}: an dawo da {field} zuwa {text}",
     "fieldRedoAnnouncement": "{card}: an sake saita {field} zuwa {text}",
     "titleEditor": "Gyara take: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: an canja {field} zuwa {text}",
     "editInvalid": "{event}: ƙimar {field} ba ta da inganci",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ana ajiye {field}",
+    "saveFailed": "{event}: ba a iya ajiye {field} ba",
     "undoAnnouncement": "{event}: an dawo da {field} zuwa {text}",
     "redoAnnouncement": "{event}: an sake saita {field} zuwa {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: an canja {field} zuwa {text}",
     "editInvalid": "{task}: ƙimar {field} ba ta da inganci",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ana ajiye {field}",
+    "saveFailed": "{task}: ba a iya ajiye {field} ba",
     "undoAnnouncement": "{task}: an dawo da {field} zuwa {text}",
     "redoAnnouncement": "{task}: an sake saita {field} zuwa {text}"
   },

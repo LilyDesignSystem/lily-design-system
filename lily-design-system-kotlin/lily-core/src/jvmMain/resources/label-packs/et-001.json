@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} muudetud: {text}",
     "editInvalid": "{card}: välja {field} väärtus ei kehti",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: välja {field} salvestatakse",
+    "saveFailed": "{card}: välja {field} ei õnnestunud salvestada",
+    "savingTitle": "{title}: pealkirja salvestatakse",
+    "saveTitleFailed": "{title}: pealkirja ei õnnestunud salvestada",
     "fieldUndoAnnouncement": "{card}: {field} taastatud: {text}",
     "fieldRedoAnnouncement": "{card}: {field} määratud uuesti: {text}",
     "titleEditor": "Muuda pealkirja: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} muudetud: {text}",
     "editInvalid": "{event}: välja {field} väärtus ei kehti",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: välja {field} salvestatakse",
+    "saveFailed": "{event}: välja {field} ei õnnestunud salvestada",
     "undoAnnouncement": "{event}: {field} taastatud: {text}",
     "redoAnnouncement": "{event}: {field} määratud uuesti: {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} muudetud: {text}",
     "editInvalid": "{task}: välja {field} väärtus ei kehti",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: välja {field} salvestatakse",
+    "saveFailed": "{task}: välja {field} ei õnnestunud salvestada",
     "undoAnnouncement": "{task}: {field} taastatud: {text}",
     "redoAnnouncement": "{task}: {field} määratud uuesti: {text}"
   },

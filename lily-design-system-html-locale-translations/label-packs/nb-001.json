@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} endret til {text}",
     "editInvalid": "{card}: verdien for {field} er ugyldig",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: lagrer {field}",
+    "saveFailed": "{card}: {field} kunne ikke lagres",
+    "savingTitle": "{title}: lagrer tittelen",
+    "saveTitleFailed": "{title}: tittelen kunne ikke lagres",
     "fieldUndoAnnouncement": "{card}: {field} gjenopprettet til {text}",
     "fieldRedoAnnouncement": "{card}: {field} satt på nytt til {text}",
     "titleEditor": "Rediger tittel: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} endret til {text}",
     "editInvalid": "{event}: verdien for {field} er ugyldig",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: lagrer {field}",
+    "saveFailed": "{event}: {field} kunne ikke lagres",
     "undoAnnouncement": "{event}: {field} gjenopprettet til {text}",
     "redoAnnouncement": "{event}: {field} satt på nytt til {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} endret til {text}",
     "editInvalid": "{task}: verdien for {field} er ugyldig",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: lagrer {field}",
+    "saveFailed": "{task}: {field} kunne ikke lagres",
     "undoAnnouncement": "{task}: {field} gjenopprettet til {text}",
     "redoAnnouncement": "{task}: {field} satt på nytt til {text}"
   },

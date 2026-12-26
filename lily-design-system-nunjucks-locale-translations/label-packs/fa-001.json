@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} به {text} تغییر کرد",
     "editInvalid": "{card}: مقدار {field} معتبر نیست",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: در حال ذخیرهٔ {field}",
+    "saveFailed": "{card}: {field} ذخیره نشد",
+    "savingTitle": "{title}: در حال ذخیرهٔ عنوان",
+    "saveTitleFailed": "{title}: عنوان ذخیره نشد",
     "fieldUndoAnnouncement": "{card}: {field} به {text} بازگردانده شد",
     "fieldRedoAnnouncement": "{card}: {field} دوباره روی {text} تنظیم شد",
     "titleEditor": "ویرایش عنوان: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} به {text} تغییر کرد",
     "editInvalid": "{event}: مقدار {field} معتبر نیست",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: در حال ذخیرهٔ {field}",
+    "saveFailed": "{event}: {field} ذخیره نشد",
     "undoAnnouncement": "{event}: {field} به {text} بازگردانده شد",
     "redoAnnouncement": "{event}: {field} دوباره روی {text} تنظیم شد"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} به {text} تغییر کرد",
     "editInvalid": "{task}: مقدار {field} معتبر نیست",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: در حال ذخیرهٔ {field}",
+    "saveFailed": "{task}: {field} ذخیره نشد",
     "undoAnnouncement": "{task}: {field} به {text} بازگردانده شد",
     "redoAnnouncement": "{task}: {field} دوباره روی {text} تنظیم شد"
   },

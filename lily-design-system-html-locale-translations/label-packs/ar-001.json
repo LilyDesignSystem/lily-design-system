@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: تم تغيير {field} إلى {text}",
     "editInvalid": "{card}: قيمة {field} غير صالحة",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: جارٍ حفظ {field}",
+    "saveFailed": "{card}: تعذّر حفظ {field}",
+    "savingTitle": "{title}: جارٍ حفظ العنوان",
+    "saveTitleFailed": "{title}: تعذّر حفظ العنوان",
     "fieldUndoAnnouncement": "{card}: أُعيد {field} إلى {text}",
     "fieldRedoAnnouncement": "{card}: عُيّن {field} مرة أخرى إلى {text}",
     "titleEditor": "تعديل العنوان: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: تم تغيير {field} إلى {text}",
     "editInvalid": "{event}: قيمة {field} غير صالحة",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: جارٍ حفظ {field}",
+    "saveFailed": "{event}: تعذّر حفظ {field}",
     "undoAnnouncement": "{event}: أُعيد {field} إلى {text}",
     "redoAnnouncement": "{event}: عُيّن {field} مرة أخرى إلى {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: تم تغيير {field} إلى {text}",
     "editInvalid": "{task}: قيمة {field} غير صالحة",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: جارٍ حفظ {field}",
+    "saveFailed": "{task}: تعذّر حفظ {field}",
     "undoAnnouncement": "{task}: أُعيد {field} إلى {text}",
     "redoAnnouncement": "{task}: عُيّن {field} مرة أخرى إلى {text}"
   },

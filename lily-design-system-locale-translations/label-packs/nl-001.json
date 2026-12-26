@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} gewijzigd in {text}",
     "editInvalid": "{card}: de waarde voor {field} is ongeldig",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} wordt opgeslagen",
+    "saveFailed": "{card}: {field} kon niet worden opgeslagen",
+    "savingTitle": "{title}: de titel wordt opgeslagen",
+    "saveTitleFailed": "{title}: de titel kon niet worden opgeslagen",
     "fieldUndoAnnouncement": "{card}: {field} hersteld naar {text}",
     "fieldRedoAnnouncement": "{card}: {field} opnieuw ingesteld op {text}",
     "titleEditor": "Titel bewerken: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} gewijzigd in {text}",
     "editInvalid": "{event}: de waarde voor {field} is ongeldig",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} wordt opgeslagen",
+    "saveFailed": "{event}: {field} kon niet worden opgeslagen",
     "undoAnnouncement": "{event}: {field} hersteld naar {text}",
     "redoAnnouncement": "{event}: {field} opnieuw ingesteld op {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} gewijzigd in {text}",
     "editInvalid": "{task}: de waarde voor {field} is ongeldig",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} wordt opgeslagen",
+    "saveFailed": "{task}: {field} kon niet worden opgeslagen",
     "undoAnnouncement": "{task}: {field} hersteld naar {text}",
     "redoAnnouncement": "{task}: {field} opnieuw ingesteld op {text}"
   },

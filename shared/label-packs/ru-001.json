@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: поле «{field}» изменено на {text}",
     "editInvalid": "{card}: недопустимое значение поля «{field}»",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: поле «{field}» сохраняется",
+    "saveFailed": "{card}: не удалось сохранить поле «{field}»",
+    "savingTitle": "{title}: заголовок сохраняется",
+    "saveTitleFailed": "{title}: не удалось сохранить заголовок",
     "fieldUndoAnnouncement": "{card}: поле «{field}» восстановлено: {text}",
     "fieldRedoAnnouncement": "{card}: поле «{field}» снова установлено: {text}",
     "titleEditor": "Изменить заголовок: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: поле «{field}» изменено на {text}",
     "editInvalid": "{event}: недопустимое значение поля «{field}»",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: поле «{field}» сохраняется",
+    "saveFailed": "{event}: не удалось сохранить поле «{field}»",
     "undoAnnouncement": "{event}: поле «{field}» восстановлено: {text}",
     "redoAnnouncement": "{event}: поле «{field}» снова установлено: {text}"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: поле «{field}» изменено на {text}",
     "editInvalid": "{task}: недопустимое значение поля «{field}»",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: поле «{field}» сохраняется",
+    "saveFailed": "{task}: не удалось сохранить поле «{field}»",
     "undoAnnouncement": "{task}: поле «{field}» восстановлено: {text}",
     "redoAnnouncement": "{task}: поле «{field}» снова установлено: {text}"
   },

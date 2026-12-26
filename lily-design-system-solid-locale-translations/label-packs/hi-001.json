@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} को {text} में बदला गया",
     "editInvalid": "{card}: {field} का मान मान्य नहीं है",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{card}: {field} को नहीं सहेजा जा सका",
+    "savingTitle": "{title}: शीर्षक सहेजा जा रहा है",
+    "saveTitleFailed": "{title}: शीर्षक नहीं सहेजा जा सका",
     "fieldUndoAnnouncement": "{card}: {field} को वापस {text} किया गया",
     "fieldRedoAnnouncement": "{card}: {field} को फिर से {text} पर सेट किया गया",
     "titleEditor": "शीर्षक संपादित करें: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} को {text} में बदला गया",
     "editInvalid": "{event}: {field} का मान मान्य नहीं है",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{event}: {field} को नहीं सहेजा जा सका",
     "undoAnnouncement": "{event}: {field} को वापस {text} किया गया",
     "redoAnnouncement": "{event}: {field} को फिर से {text} पर सेट किया गया"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} को {text} में बदला गया",
     "editInvalid": "{task}: {field} का मान मान्य नहीं है",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{task}: {field} को नहीं सहेजा जा सका",
     "undoAnnouncement": "{task}: {field} को वापस {text} किया गया",
     "redoAnnouncement": "{task}: {field} को फिर से {text} पर सेट किया गया"
   },

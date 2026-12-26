@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{card}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{card}: {field} ஐ சேமிக்க முடியவில்லை",
+    "savingTitle": "{title}: தலைப்பைச் சேமிக்கிறது",
+    "saveTitleFailed": "{title}: தலைப்பைச் சேமிக்க முடியவில்லை",
     "fieldUndoAnnouncement": "{card}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "fieldRedoAnnouncement": "{card}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது",
     "titleEditor": "தலைப்பைத் திருத்து: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{event}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{event}: {field} ஐ சேமிக்க முடியவில்லை",
     "undoAnnouncement": "{event}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{event}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{task}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{task}: {field} ஐ சேமிக்க முடியவில்லை",
     "undoAnnouncement": "{task}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{task}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது"
   },

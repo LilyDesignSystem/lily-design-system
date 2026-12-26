@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: chaidh {field} atharrachadh gu {text}",
     "editInvalid": "{card}: chan eil an luach airson {field} dligheach",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: a’ sàbhaladh {field}",
+    "saveFailed": "{card}: cha b’ urrainn {field} a shàbhaladh",
+    "savingTitle": "{title}: a’ sàbhaladh an tiotail",
+    "saveTitleFailed": "{title}: cha b’ urrainn an tiotal a shàbhaladh",
     "fieldUndoAnnouncement": "{card}: chaidh {field} aiseag gu {text}",
     "fieldRedoAnnouncement": "{card}: chaidh {field} a shuidheachadh a-rithist gu {text}",
     "titleEditor": "Deasaich an tiotal: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: chaidh {field} atharrachadh gu {text}",
     "editInvalid": "{event}: chan eil an luach airson {field} dligheach",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: a’ sàbhaladh {field}",
+    "saveFailed": "{event}: cha b’ urrainn {field} a shàbhaladh",
     "undoAnnouncement": "{event}: chaidh {field} aiseag gu {text}",
     "redoAnnouncement": "{event}: chaidh {field} a shuidheachadh a-rithist gu {text}"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: chaidh {field} atharrachadh gu {text}",
     "editInvalid": "{task}: chan eil an luach airson {field} dligheach",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: a’ sàbhaladh {field}",
+    "saveFailed": "{task}: cha b’ urrainn {field} a shàbhaladh",
     "undoAnnouncement": "{task}: chaidh {field} aiseag gu {text}",
     "redoAnnouncement": "{task}: chaidh {field} a shuidheachadh a-rithist gu {text}"
   },

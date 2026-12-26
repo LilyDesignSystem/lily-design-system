@@ -148,6 +148,10 @@
     "editAnnouncement": "{card}: {field} चे मूल्य {text} केले",
     "editInvalid": "{card}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} जतन करत आहे",
+    "saveFailed": "{card}: {field} जतन करता आले नाही",
+    "savingTitle": "{title}: शीर्षक जतन करत आहे",
+    "saveTitleFailed": "{title}: शीर्षक जतन करता आले नाही",
     "fieldUndoAnnouncement": "{card}: {field} पुन्हा {text} केले",
     "fieldRedoAnnouncement": "{card}: {field} पुन्हा {text} वर सेट केले",
     "titleEditor": "शीर्षक संपादित करा: {title}",
@@ -190,6 +194,8 @@
     "editAnnouncement": "{event}: {field} चे मूल्य {text} केले",
     "editInvalid": "{event}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} जतन करत आहे",
+    "saveFailed": "{event}: {field} जतन करता आले नाही",
     "undoAnnouncement": "{event}: {field} पुन्हा {text} केले",
     "redoAnnouncement": "{event}: {field} पुन्हा {text} वर सेट केले"
   },
@@ -237,6 +243,8 @@
     "editAnnouncement": "{task}: {field} चे मूल्य {text} केले",
     "editInvalid": "{task}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} जतन करत आहे",
+    "saveFailed": "{task}: {field} जतन करता आले नाही",
     "undoAnnouncement": "{task}: {field} पुन्हा {text} केले",
     "redoAnnouncement": "{task}: {field} पुन्हा {text} वर सेट केले"
   },

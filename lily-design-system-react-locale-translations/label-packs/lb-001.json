@@ -104,6 +104,10 @@
     "editAnnouncement": "{card}: {field} op {text} geännert",
     "editInvalid": "{card}: de Wäert fir {field} ass net gëlteg",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} gëtt gespäichert",
+    "saveFailed": "{card}: {field} konnt net gespäichert ginn",
+    "savingTitle": "{title}: den Titel gëtt gespäichert",
+    "saveTitleFailed": "{title}: den Titel konnt net gespäichert ginn",
     "fieldUndoAnnouncement": "{card}: {field} op {text} zréckgesat",
     "fieldRedoAnnouncement": "{card}: {field} nees op {text} gesat",
     "titleEditor": "Titel änneren: {title}",
@@ -146,6 +150,8 @@
     "editAnnouncement": "{event}: {field} op {text} geännert",
     "editInvalid": "{event}: de Wäert fir {field} ass net gëlteg",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} gëtt gespäichert",
+    "saveFailed": "{event}: {field} konnt net gespäichert ginn",
     "undoAnnouncement": "{event}: {field} op {text} zréckgesat",
     "redoAnnouncement": "{event}: {field} nees op {text} gesat"
   },
@@ -193,6 +199,8 @@
     "editAnnouncement": "{task}: {field} op {text} geännert",
     "editInvalid": "{task}: de Wäert fir {field} ass net gëlteg",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} gëtt gespäichert",
+    "saveFailed": "{task}: {field} konnt net gespäichert ginn",
     "undoAnnouncement": "{task}: {field} op {text} zréckgesat",
     "redoAnnouncement": "{task}: {field} nees op {text} gesat"
   },
