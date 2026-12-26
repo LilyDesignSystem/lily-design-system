@@ -216,9 +216,10 @@ calls, not two per comparison); filtering builds one lowercased search
 index per `rows`/`columns` change and reuses it across keystrokes,
 instead of reformatting every cell each time; selection membership is
 a `Set` derived from `selected`, not `selected.includes` per row. View
-state that is always replaced wholesale (`columnWidths`,
-`hiddenColumnIds`) is `$state.raw` — no deep proxy to build or read
-through.
+state that is always replaced wholesale (`hiddenColumnIds`) is `$state.raw` — no deep proxy to build or read
+through. `columnWidths` is the
+exception: deep state, so that a cell depends on its own column's
+width and no other (§8.185).
 
 **Consumer guidance: hold `rows` in `$state.raw`.** The grid reads
 `rows` but never mutates it. A consumer that holds its rows in plain
@@ -655,6 +656,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **What is said, and when** (§8.182). In server mode a search announces nothing until its rows arrive, that is until `rows`, `totalRows` or `busy` changes with `busy` and `failed` unset; it then announces `messages.pageStatus`, which holds the count. `filterAnnouncement` needs the size of the set without the search, which the grid does not know. Rows that arrive unasked are not announced.
 - **What the application is told** (§8.183). `onPageChange` is called once per change of page, the return to page 1 included. A sort restored from `storageKey` calls `onSortChange` in server mode, because the rows must be loaded in that order. A selectable or editable grid in server mode with no `rowId` warns in development.
 - **A width the person chose is kept** (§8.184, 2026-12-26, tasks.md P88-T6). A cell's `width` is only a preference: a browser squeezes a table whose columns do not all fit, so a resized column stayed as narrow as before while its handle announced the new width. A column resized by drag or key, or whose width came back from `storageKey`, now also has that width as its `min-width`, so the table grows and scrolls. A width the author gives stays a preference. A column is still never narrower than its longest word, and a table narrower than its container still shares out the spare room.
+- **A resize redraws one column** (§8.185, 2026-12-26, tasks.md P88-T6b). A step of a drag works out again only the cells of the column being resized. Measured in Chromium on an Apple M4 Max with every row drawn: 59 ms a step in place of 113 at 50 columns by 1,000 rows, 11 in place of 23 at 50 by 200. One CSS variable per column on the table was tried and declined: 97 ms, because every cell inherits the variable, so the browser styles the whole table again.
 - **Right-to-left.** The horizontal arrows are visual, so in a right-to-left layout (the nearest `dir`, else the computed direction) ArrowLeft goes to the next cell and ArrowRight to the previous, and Alt+Arrow moves a column the way the arrow points. Vertical keys, Home, End and the page keys do not change. The pure `isRtl` / `logicalKey` are exported.
 - **Labels.** `DataGridMessages` is the one bundle of every string. What each feature needs is listed in `CONTROL_LABELS` (labels that _name a control_) and `ANNOUNCEMENT_LABELS` (live-region messages), and `requiredLabels(features)` / `missingLabels(features, labels)` compute it, so an app can assert in a test that its bundle for a locale is complete. In development the grid logs once, naming the labels its features call for that `messages` leaves out (`warnMissingLabels={false}` silences it; it never logs in production). Lily has no English fallback: a missing label is a control with no name or an announcement never made. `sortAnnouncement` receives the ARIA token (`ascending`, `descending`, `none`), which the bundle turns into its own words.
 - **Row attributes.** `rowAttrs(row)` returns attributes spread onto each body row — the way to put test ids (`data-testid`), data attributes and other hooks on rows (`rowAttrs={(row) => ({ "data-testid": `row-${row.id}` })}`); `rowClass` does the same for classes, and a column's `cellAttrs` / `cellClass` for cells.

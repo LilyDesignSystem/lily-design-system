@@ -4746,10 +4746,12 @@ first, then the other nine data-grid catalogs.
       Chromium on an Apple M4 Max: every row drawn, a step of a drag takes about 103 ms (70 script, 33 layout), virtualized 2.5 ms;
       50 by 200 takes 20 ms and 10 by 1,000 takes 52 ms. Found on the way and fixed in all nine grids that resize: a resized column
       did not get wider when the columns did not all fit (§8.184).
-- [ ] **P88-T6b Column widths in CSS variables.** A drag in a grid that draws every row costs more than a frame (P88-T6). One variable
-      per column on the table, set once per step, took 44 ms in place of 103 at 50 by 1,000, 8 in place of 20 at 50 by 200. Svelte
-      first; then measure React, whose cells are drawn again anyway. Do not leak a grid's variables into a grid inside its cell.
-      Verify: the benchmark page `?resize=` of the Svelte grid's e2e harness.
+- [x] **P88-T6b Column widths in CSS variables.** Tried in Svelte and declined, 2026-12-26: once a resized column really moves (§8.184), the
+      variables took 97 ms a step in place of 113 at 50 by 1,000, because every cell inherits them and is styled again. Tracking each
+      column's width on its own took 59 (11 in place of 23 at 50 by 200) with the same markup, and is what shipped (§8.185).
+- [ ] **P88-T6c The same in Solid, and measure React.** Solid can track widths per column in the same way (a store in place of one signal).
+      React, Vue, Angular and the HTML grids draw every cell again on a step: measure them with the page `?resize=` of the Svelte grid's
+      e2e harness as the pattern, and change them only if a virtualized grid costs more than a frame.
 - [ ] **P88-T7 Grouping stays a non-goal; record why.** In the data-grid spec: a grouped or expandable grid is the APG
       treegrid pattern (`aria-level`, `aria-expanded`, `aria-setsize`, `aria-posinset`, its own keyboard model), to
       ship only with screen-reader sessions and an adopter asking.

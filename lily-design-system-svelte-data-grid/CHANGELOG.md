@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** resizing a column in a grid that draws every row takes about half the time per step (Svelte spec §8.185; tasks.md P88-T6b).
 - **Fixed:** resizing a column did nothing on screen when the columns were too wide to fit together. A resized column now also has its width as `min-width`, so the table scrolls (Svelte spec §8.184; tasks.md P88-T6).
 - **Added:** server mode. `processing="server"` shows `rows` as your server filtered, sorted and paged them, and `totalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (spec §8.180–§8.183; tasks.md P88-T1).
 - **Added:** `onPageChange(page)`, as the React grid has. `index.md` says when to use the default, `virtualize` or server mode, with measured numbers (tasks.md P88-T5).

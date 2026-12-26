@@ -265,10 +265,11 @@
         if (rootEl) return press.watch(rootEl);
     });
     let statusMessage = $state("");
+    // Deep state: a cell reads only its own column's width, so a step of a drag redraws one column and not the whole grid (§8.185).
+    let columnWidths = $state<Record<string, number>>({});
     // Always replaced wholesale, never mutated in place, so `$state.raw`:
     // no deep proxy to build or to read through. See spec/index.md §6.
     let hiddenColumnIds = $state.raw<Set<string>>(new Set());
-    let columnWidths = $state.raw<Record<string, number>>({});
     let focusedRow = $state(-1); // -1 = header row
     // The id of the row the roving position is on, so a sort, a filter or new rows keep it on the same record, not on
     // whatever row moves into the same position (§8.150). Not reactive: it follows focusedRow, it does not drive it.
@@ -664,7 +665,7 @@
     }
 
     function setWidth(column: DataGridColumn, width: number): void {
-        columnWidths = { ...columnWidths, [column.id]: clampWidth(width, MIN_COLUMN_WIDTH) };
+        columnWidths[column.id] = clampWidth(width, MIN_COLUMN_WIDTH);
     }
 
     function onResizeKeydown(column: DataGridColumn, event: KeyboardEvent): void {

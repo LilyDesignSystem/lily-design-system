@@ -233,6 +233,47 @@ describe("DataGrid — column resize (§8.8)", () => {
         await fireEvent.keyDown(handle, { key: "ArrowRight" });
         for (const style of styles()) expect(style).toMatch(/min-width: ?136px/);
     });
+
+    test("§8.185 resizing one column does not work out the other columns' cells again", async () => {
+        let read = 0;
+        const columns: DataGridColumn[] = [
+            { id: "name", header: "Name", resizable: true },
+            {
+                id: "age",
+                header: "Age",
+                get align() {
+                    read++;
+                    return undefined;
+                },
+            },
+        ];
+        const rows = Array.from({ length: 20 }, (_, i) => ({ name: `P${i}`, age: i }));
+        render(DataGrid, { props: { label: "Users", columns, rows, messages: LABELS } });
+        expect(read).toBeGreaterThan(20); // the count sees the cells
+        const handle = screen.getByRole("separator", { name: "Resize Name" });
+        await fireEvent.keyDown(handle, { key: "ArrowRight" });
+        read = 0;
+        await fireEvent.keyDown(handle, { key: "ArrowRight" });
+        expect(handle.getAttribute("aria-valuenow")).toBe("152");
+        expect(read).toBe(0);
+    });
+
+    test("§8.14 every width is saved, not only the first", async () => {
+        render(DataGrid, {
+            props: {
+                label: "Users",
+                columns: COLUMNS,
+                rows: ROWS,
+                messages: LABELS,
+                storageKey: "w",
+            },
+        });
+        const handle = screen.getByRole("separator", { name: "Resize Name" });
+        for (const width of [136, 152]) {
+            await fireEvent.keyDown(handle, { key: "ArrowRight" });
+            expect(localStorage.getItem("w")).toContain(`"columnWidths":{"name":${width}}`);
+        }
+    });
 });
 
 describe("DataGrid — column visibility (§8.9)", () => {
