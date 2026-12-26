@@ -2,6 +2,11 @@
   "module": "typeahead",
   "description": "isTypeaheadKey, nextTypeaheadState and findTypeaheadMatch from shared/typeahead.ts, and logicalKey from shared/direction.ts. Times are milliseconds; nextTypeaheadState is always called with an explicit resetMs.",
   "cases": [
+    { "fn": "logicalKey", "args": ["ArrowRight", false], "expected": "ArrowRight" },
+    { "fn": "logicalKey", "args": ["ArrowDown", true], "expected": "ArrowDown" },
+    { "fn": "logicalKey", "args": ["Home", true], "expected": "Home" },
+    { "fn": "logicalKey", "args": ["End", true], "expected": "End" },
+    { "fn": "logicalKey", "args": ["Tab", true], "expected": "Tab" },
     {
       "fn": "findTypeaheadMatch",
       "args": [["Éclair", "East"], -1, "e"],
