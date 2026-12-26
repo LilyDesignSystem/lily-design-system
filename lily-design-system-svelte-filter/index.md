@@ -66,6 +66,8 @@ npm install @lilydesignsystem/svelte-filter
 | `select`         | an option id     | equals, not equals, **is one of**, **is none of**, is empty, is not empty                                                                                                                  |
 | `boolean`        | —                | is true, is false, is empty, is not empty                                                                                                                                                  |
 
+In `toPredicate`, a row's date may be ISO text or a `Date`. A `Date` in a `date` or `partial-date` field is read as its UTC day, as the data grid reads one, and an invalid `Date` as no value. A `Date` made from local time can therefore be the day before or after the one you meant: hold a plain date as ISO text.
+
 A `partial-date` comparison has three answers: true, false, or cannot tell. Groups combine them by Kleene logic (`or` is true
 when one side is, `and` is false when one side is, `not` swaps true and false and leaves "cannot tell"), and a row passes only
 when the whole filter is true, in the predicate, SQL, MongoDB and OData alike. The outputs write it as plain text comparisons

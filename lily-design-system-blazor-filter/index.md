@@ -46,6 +46,8 @@ dotnet add package LilyDesignSystem.Blazor.Filter
 | `select`         | an option id     | equals, not equals, **is one of**, **is none of**, is empty, is not empty                                                                                    |
 | `boolean`        | —                | is true, is false, is empty, is not empty                                                                                                                    |
 
+In `ToPredicate`, a row's date may be ISO text, a `DateOnly`, a `DateTime` or a `DateTimeOffset`. The last two are read as the day they show on their own clock, with no time-zone conversion.
+
 A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices.
 
 ## Output

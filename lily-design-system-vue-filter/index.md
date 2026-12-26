@@ -68,6 +68,8 @@ const passes = computed(() => toPredicate(filter.value, fields)); // (row) => bo
 | `select`         | an option id     | equals, not equals, **is one of**, **is none of**, is empty, is not empty                                                                                    |
 | `boolean`        | —                | is true, is false, is empty, is not empty                                                                                                                    |
 
+In `toPredicate`, a row's date may be ISO text or a `Date`. A `Date` in a `date` or `partial-date` field is read as its UTC day, as the data grid reads one, and an invalid `Date` as no value. A `Date` made from local time can therefore be the day before or after the one you meant: hold a plain date as ISO text.
+
 A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices. With rows in the page, the data grid package's `columnFacets(rows, column, locale)` lists them, with counts: pass its `values` as the `options`.
 
 ## Output

@@ -460,4 +460,37 @@ public class FilterModelTests
             JsonNode.Parse("""{ "$or": [ { "age": null }, { "age": { "$lt": 1 } }, { "age": { "$gt": 5 } } ] }"""),
             FilterModel.ToMongo(Group("and", Rule("age", "not-between", 1d, 5d)), Fields)));
     }
+
+    // A row's date may be a DateOnly, a DateTime or a DateTimeOffset, and not only ISO text (tasks.md P88-T4c).
+    [Theory]
+    [InlineData(FilterFieldType.Date)]
+    [InlineData(FilterFieldType.PartialDate)]
+    public void A_date_cell_gives_the_same_rows_however_it_is_held(FilterFieldType type)
+    {
+        var fields = new[] { new FilterField { Id = "d", Label = "D", Type = type } };
+        var rules = new[]
+        {
+            Rule("d", Op.Equals, "2026-03-01"), Rule("d", Op.NotEquals, "2026-03-01"), Rule("d", Op.Gt, "2026-03-01"), Rule("d", Op.Gte, "2026-03-01"),
+            Rule("d", Op.Lt, "2026-03-01"), Rule("d", Op.Lte, "2026-03-01"), Rule("d", Op.Between, "2026-02-01", "2026-03-01"),
+            Rule("d", Op.NotBetween, "2026-02-01", "2026-03-01"), Rule("d", Op.IsEmpty), Rule("d", Op.IsNotEmpty),
+        };
+        foreach (var day in new[] { new System.DateOnly(2025, 12, 31), new System.DateOnly(2026, 2, 10), new System.DateOnly(2026, 3, 1), new System.DateOnly(2026, 3, 2), new System.DateOnly(99, 1, 1) })
+            foreach (var rule in rules)
+            {
+                var passes = FilterModel.ToPredicate(Group("and", rule), fields);
+                bool With(object cell) => passes(new Dictionary<string, object?> { ["d"] = cell });
+                var asText = With($"{day:yyyy-MM-dd}");
+                var late = day.ToDateTime(new System.TimeOnly(23, 59));
+                Assert.Equal((rule.Operator, asText), (rule.Operator, With(day)));
+                Assert.Equal((rule.Operator, asText), (rule.Operator, With(late)));
+                Assert.Equal((rule.Operator, asText), (rule.Operator, With(new System.DateTimeOffset(late, System.TimeSpan.FromHours(-5)))));
+            }
+    }
+
+    [Fact]
+    public void A_date_among_choices_is_known_by_its_ISO_text()
+    {
+        var fields = new[] { new FilterField { Id = "d", Label = "D", Type = FilterFieldType.Select, Options = new[] { new FilterOption("2026-03-01", "1 March") } } };
+        Assert.True(FilterModel.ToPredicate(Group("and", Rule("d", Op.In, L("2026-03-01"))), fields)(new Dictionary<string, object?> { ["d"] = new System.DateOnly(2026, 3, 1) }));
+    }
 }

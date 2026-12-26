@@ -372,9 +372,24 @@ public static class FilterModel
     private static double NumberOf(object? v)
         => TryNumber(v, out var d) ? d : v is string s && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ? parsed : double.NaN;
 
-    private static bool RuleMatches(FilterRule rule, FilterField field, IReadOnlyDictionary<string, object?> row)
+    // A row's value for a field. A date is its ISO text, which the comparisons need; the invariant culture writes "03/01/2026". A
+    // DateTime or DateTimeOffset in a date field is the day it shows on its own clock.
+    private static object? CellOf(FilterField field, IReadOnlyDictionary<string, object?> row)
     {
         row.TryGetValue(field.Id, out var raw);
+        var isDate = field.Type is FilterFieldType.Date or FilterFieldType.PartialDate;
+        return raw switch
+        {
+            DateOnly d => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            DateTime d when isDate => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            DateTimeOffset d when isDate => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            _ => raw,
+        };
+    }
+
+    private static bool RuleMatches(FilterRule rule, FilterField field, IReadOnlyDictionary<string, object?> row)
+    {
+        var raw = CellOf(field, row);
         var type = field.Type;
         var (op, value, value2) = (rule.Operator, rule.Value, rule.Value2);
         switch (op)
@@ -615,7 +630,7 @@ public static class FilterModel
                 var field = byId[rule.Field];
                 if (!IsPartialComparison(rule, field)) return RuleMatches(rule, field, row);
                 var rails = PartialDateRails(rule);
-                row.TryGetValue(field.Id, out var raw);
+                var raw = CellOf(field, row);
                 if (Holds(rails.WhenTrue, raw)) return true;
                 return Holds(rails.WhenFalse, raw) ? false : null;
             }

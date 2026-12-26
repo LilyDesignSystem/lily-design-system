@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-filter: source 748cb49ec0f67849, text 184422af48b88dec. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-filter: source fe1fb31ab4666c0c, text f480f9d7d5bde1b4. Do not edit.
 // search-text.ts
 function foldText(text) {
     return text
@@ -399,8 +399,14 @@ var isPartialComparison = (rule, field) =>
     rule.operator !== "is-not-empty";
 var asText = (v) => (v === null || v === void 0 ? "" : String(v));
 var isBlank = (v) => v === null || v === void 0 || v === "" || (Array.isArray(v) && v.length === 0);
-function ruleMatches(rule, field, row) {
+function cellOf(field, row) {
     const raw = row[field.id];
+    const type = fieldType(field);
+    if (!(raw instanceof Date) || (type !== "date" && type !== "partial-date")) return raw;
+    return Number.isNaN(raw.getTime()) ? null : raw.toISOString().slice(0, 10);
+}
+function ruleMatches(rule, field, row) {
+    const raw = cellOf(field, row);
     const type = fieldType(field);
     const { operator, value, value2 } = rule;
     switch (operator) {
@@ -460,7 +466,7 @@ function toPredicate(group, fields) {
             const field = byId.get(node.field);
             if (!isPartialComparison(node, field)) return ruleMatches(node, field, row);
             const rails = partialDateRails(node);
-            const raw = row[field.id];
+            const raw = cellOf(field, row);
             if (partialDateHolds(rails.whenTrue, raw)) return true;
             return partialDateHolds(rails.whenFalse, raw) ? false : null;
         }

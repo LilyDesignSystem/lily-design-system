@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: `toPredicate` compared a `Date` cell as its English text ("Sun Mar 01 2026 …"), so "on or after" passed every row and "before" none. A `Date` in a `date` or `partial-date` field is now its UTC day, and an invalid `Date` is no value (tasks.md P88-T4c). ISO text is read as before.
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
 
 ## 0.4.0 — 2026-12-16

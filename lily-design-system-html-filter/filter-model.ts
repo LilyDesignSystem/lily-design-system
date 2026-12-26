@@ -584,8 +584,19 @@ const asText = (v: unknown): string => (v === null || v === undefined ? "" : Str
 const isBlank = (v: unknown): boolean =>
     v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
 
-function ruleMatches(rule: FilterRule, field: FilterField, row: Record<string, unknown>): boolean {
+/**
+ * A row's value for a field. A `Date` in a date field is its ISO date, read as UTC as the data grid reads one, since as text it
+ * would be "Sun Mar 01 2026 …"; an invalid `Date` is no value.
+ */
+function cellOf(field: FilterField, row: Record<string, unknown>): unknown {
     const raw = row[field.id];
+    const type = fieldType(field);
+    if (!(raw instanceof Date) || (type !== "date" && type !== "partial-date")) return raw;
+    return Number.isNaN(raw.getTime()) ? null : raw.toISOString().slice(0, 10);
+}
+
+function ruleMatches(rule: FilterRule, field: FilterField, row: Record<string, unknown>): boolean {
+    const raw = cellOf(field, row);
     const type = fieldType(field);
     const { operator, value, value2 } = rule;
     switch (operator) {
@@ -660,7 +671,7 @@ export function toPredicate(
             const field = byId.get(node.field)!;
             if (!isPartialComparison(node, field)) return ruleMatches(node, field, row);
             const rails = partialDateRails(node);
-            const raw = row[field.id];
+            const raw = cellOf(field, row);
             if (partialDateHolds(rails.whenTrue, raw)) return true;
             return partialDateHolds(rails.whenFalse, raw) ? false : null;
         }

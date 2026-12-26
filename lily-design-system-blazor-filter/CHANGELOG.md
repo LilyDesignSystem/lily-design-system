@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Fixed: `FilterModel.ToPredicate` compared a `DateOnly`, `DateTime` or `DateTimeOffset` cell as "03/01/2026", so "on or after 1 January 2026" rejected 1 March 2026. It now compares the ISO date (tasks.md P88-T4c). ISO text is read as before.
+
 ## 0.4.0 — 2026-12-10
 
 - Fixed: SQL dropped rows with a missing value that the local predicate keeps, for negative conditions (such as "not equals")
