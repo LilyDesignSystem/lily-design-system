@@ -5,7 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Added:** `savingEdit` and `saveFailed` (a cell edit that is being saved, or was not) and `hiddenSort` (what orders the rows while that column is hidden) for the data grid, in all 64 packs (unreviewed drafts except English; tasks.md P89-T1, P100-T3).
+- **Added:** `savingEdit` and `saveFailed` (a cell edit that is being saved, or was not) and `hiddenSort` (what orders the rows while that column is hidden) for the data grid, with `columnMoveHint` and `columnMoveBlocked` (the keys that move a column, and that it cannot move further), in all 64 packs (unreviewed drafts except English; tasks.md P89-T1, P89-T2, P100-T3).
 
 ## 0.6.0 — 2026-12-10
 

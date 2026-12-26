@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} satırdan {matches} tanesi eşleşiyor",
     "selectionAnnouncement": "{count} seçildi",
     "columnMoveAnnouncement": "{header} sütunu {count} içinde {position}. konuma taşındı",
+    "columnMoveHint": "Alt (Mac'te Option) ve sol veya sağ ok tuşu bu sütunu taşır",
+    "columnMoveBlocked": "{header} sütunu daha fazla taşınamaz",
     "editCell": "{header} düzenle, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} değeri {value} olarak değiştirildi",

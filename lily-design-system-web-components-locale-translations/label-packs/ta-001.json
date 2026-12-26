@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} வரிசைகளில் {matches} பொருந்துகின்றன",
     "selectionAnnouncement": "{count} தேர்ந்தெடுக்கப்பட்டன",
     "columnMoveAnnouncement": "{header} நிலை {position} / {count} க்கு நகர்த்தப்பட்டது",
+    "columnMoveHint": "Alt (Mac இல் Option) மற்றும் இடது அல்லது வலது அம்புக்குறி விசை இந்த நெடுவரிசையை நகர்த்தும்",
+    "columnMoveBlocked": "{header} ஐ மேலும் நகர்த்த முடியாது",
     "editCell": "{header} ஐத் திருத்து, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} மதிப்பு {value} ஆக மாற்றப்பட்டது",

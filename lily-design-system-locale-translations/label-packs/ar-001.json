@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} من {total} صفًّا مطابق",
     "selectionAnnouncement": "تم تحديد {count}",
     "columnMoveAnnouncement": "نُقل العمود {header} إلى الموضع {position} من {count}",
+    "columnMoveHint": "Alt (Option على Mac) مع مفتاح السهم الأيسر أو الأيمن ينقل هذا العمود",
+    "columnMoveBlocked": "لا يمكن نقل {header} أبعد من ذلك",
     "editCell": "تعديل {header}، {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "تم تغيير {header} إلى {value}",

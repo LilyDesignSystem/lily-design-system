@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} ਕਤਾਰਾਂ ਵਿੱਚੋਂ {matches} ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ",
     "selectionAnnouncement": "{count} ਚੁਣੇ ਗਏ",
     "columnMoveAnnouncement": "{header} ਨੂੰ ਸਥਾਨ {position} / {count} ਉੱਤੇ ਲਿਜਾਇਆ ਗਿਆ",
+    "columnMoveHint": "Alt (Mac ਉੱਤੇ Option) ਅਤੇ ਖੱਬੀ ਜਾਂ ਸੱਜੀ ਤੀਰ ਕੁੰਜੀ ਇਸ ਕਾਲਮ ਨੂੰ ਖਿਸਕਾਉਂਦੀ ਹੈ",
+    "columnMoveBlocked": "{header} ਨੂੰ ਹੋਰ ਅੱਗੇ ਨਹੀਂ ਲਿਜਾਇਆ ਜਾ ਸਕਦਾ",
     "editCell": "{header} ਸੰਪਾਦਿਤ ਕਰੋ, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ਦਾ ਮੁੱਲ {value} ਕੀਤਾ ਗਿਆ",

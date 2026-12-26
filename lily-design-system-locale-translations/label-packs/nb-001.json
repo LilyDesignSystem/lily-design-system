@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} av {total} rader samsvarer",
     "selectionAnnouncement": "{count} valgt",
     "columnMoveAnnouncement": "{header} flyttet til posisjon {position} av {count}",
+    "columnMoveHint": "Alt (Tilvalg på Mac) og venstre eller høyre piltast flytter denne kolonnen",
+    "columnMoveBlocked": "{header} kan ikke flyttes lenger",
     "editCell": "Rediger {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} endret til {value}",

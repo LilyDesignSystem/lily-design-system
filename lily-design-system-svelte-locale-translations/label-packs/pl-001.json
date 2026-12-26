@@ -89,6 +89,8 @@
     "filterAnnouncement": "Pasuje wierszy: {matches} z {total}",
     "selectionAnnouncement": "Zaznaczono: {count}",
     "columnMoveAnnouncement": "Kolumna {header} przeniesiona na pozycję {position} z {count}",
+    "columnMoveHint": "Alt (Option na Macu) i strzałka w lewo lub w prawo przenoszą tę kolumnę",
+    "columnMoveBlocked": "Kolumny {header} nie można przenieść dalej",
     "editCell": "Edytuj: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} zmieniono na {value}",

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} van {total} rijen komen overeen",
     "selectionAnnouncement": "{count} geselecteerd",
     "columnMoveAnnouncement": "{header} verplaatst naar positie {position} van {count}",
+    "columnMoveHint": "Alt (Option op een Mac) en de pijl naar links of rechts verplaatsen deze kolom",
+    "columnMoveBlocked": "{header} kan niet verder worden verplaatst",
     "editCell": "{header} bewerken, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} gewijzigd in {value}",

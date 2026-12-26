@@ -436,6 +436,10 @@ public sealed record DataGridLabels
     /// <summary>Shown above the rows, and read with the table's description, while the column that orders the rows is hidden: (column header, direction). Without it no text says what orders them.</summary>
     public Func<string, DataGridSortDirection, string>? HiddenSort { get; init; }
     public Func<string, int, int, string>? ColumnMoveAnnouncement { get; init; }
+    /// <summary>Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so.</summary>
+    public string? ColumnMoveHint { get; init; }
+    /// <summary>Announced when a column is already at the end it was asked to move past: (header).</summary>
+    public Func<string, string>? ColumnMoveBlocked { get; init; }
     public Func<string, string, string>? EditCell { get; init; }
     public Func<string, string>? CellEditor { get; init; }
     public Func<string, string, string>? EditAnnouncement { get; init; }

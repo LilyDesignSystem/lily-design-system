@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total}টি সারির মধ্যে {matches}টি মিলেছে",
     "selectionAnnouncement": "{count}টি নির্বাচিত",
     "columnMoveAnnouncement": "{header} {count}-এর মধ্যে অবস্থান {position}-এ সরানো হয়েছে",
+    "columnMoveHint": "Alt (Mac-এ Option) এবং বাম বা ডান তীর কী দিয়ে এই কলাম সরানো যায়",
+    "columnMoveBlocked": "{header} আর সরানো যাবে না",
     "editCell": "{header} সম্পাদনা করুন, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} পরিবর্তন করে {value} করা হয়েছে",

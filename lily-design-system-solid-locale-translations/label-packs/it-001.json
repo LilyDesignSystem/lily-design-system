@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} righe su {total} corrispondono",
     "selectionAnnouncement": "{count} selezionate",
     "columnMoveAnnouncement": "{header} spostata alla posizione {position} di {count}",
+    "columnMoveHint": "Alt (Opzione su Mac) e freccia sinistra o destra spostano questa colonna",
+    "columnMoveBlocked": "{header} non può essere spostata oltre",
     "editCell": "Modifica {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} modificato in {value}",

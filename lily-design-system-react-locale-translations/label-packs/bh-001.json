@@ -90,6 +90,8 @@
     "filterAnnouncement": "{total} पंक्ति में से {matches} मेल खात बा",
     "selectionAnnouncement": "{count} चुनल गइल",
     "columnMoveAnnouncement": "{header} के जगह {position} / {count} पर ले जावल गइल",
+    "columnMoveHint": "Alt (Mac पर Option) आ बायाँ चाहे दायाँ तीर कुंजी से ई कॉलम खिसकेला",
+    "columnMoveBlocked": "{header} के अउरी आगे ना ले जाइल जा सकेला",
     "editCell": "{header} बदलीं, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} के मान {value} कइल गइल",

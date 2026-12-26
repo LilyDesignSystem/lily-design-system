@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} з {total} рядків збігаються",
     "selectionAnnouncement": "Вибрано: {count}",
     "columnMoveAnnouncement": "{header} переміщено на позицію {position} з {count}",
+    "columnMoveHint": "Alt (Option на Mac) і стрілка вліво або вправо переміщують цей стовпець",
+    "columnMoveBlocked": "{header} не можна перемістити далі",
     "editCell": "Редагувати {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} змінено на {value}",

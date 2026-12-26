@@ -89,6 +89,8 @@
     "filterAnnouncement": "Sobib {matches} / {total} rida",
     "selectionAnnouncement": "Valitud: {count}",
     "columnMoveAnnouncement": "Veerg {header} liigutatud kohale {position} / {count}",
+    "columnMoveHint": "Alt (Macis Option) ja vasak või parem nooleklahv liigutavad seda veergu",
+    "columnMoveBlocked": "Veergu {header} ei saa enam edasi liigutada",
     "editCell": "Muuda: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} muudetud: {value}",

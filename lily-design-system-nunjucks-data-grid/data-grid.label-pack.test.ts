@@ -41,6 +41,14 @@ afterEach(() => {
 });
 
 describe("data grid label pack", () => {
+    test("every label the grid calls is made a function, or a template would throw when it is called", () => {
+        const source = readFileSync(path.join(here, "data-grid.ts"), "utf8");
+        const type = /export type DataGridLabels = \{([\s\S]*?)\n\};/.exec(source)![1];
+        const called = [...type.matchAll(/^ {4}(\w+)\?: \(/gm)].map((m) => m[1]);
+        expect(called).toContain("columnMoveBlocked");
+        expect(called.filter((key) => !(key in FUNCTION_LABELS))).toEqual([]);
+    });
+
     test("English: the grid's labels name its controls and announce a sort", () => {
         const { macro } = nunjucksLabelsFor("data-grid", load("en-001"));
         document.body.innerHTML = render(macro);

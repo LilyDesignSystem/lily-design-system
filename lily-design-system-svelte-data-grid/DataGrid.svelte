@@ -379,6 +379,24 @@
         ) || undefined,
     );
 
+    /** The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2). */
+    const moveHintId = $derived(
+        isGrid &&
+            labels.columnMoveHint &&
+            visibleColumns.length > 1 &&
+            visibleColumns.some(isMovable)
+            ? `${gridId}-column-move-hint`
+            : undefined,
+    );
+    /** What a header is read with: what its rollup is, and which keys move it. */
+    function headerDescription(column: DataGridColumn): string | undefined {
+        const ids: string[] = [];
+        if (column.type === "rollup" && labels.rollupDescription)
+            ids.push(`${gridId}-${column.id}-description`);
+        if (moveHintId && isMovable(column)) ids.push(moveHintId);
+        return ids.join(" ") || undefined;
+    }
+
     const plan = $derived(pagePlan(sortedEntries.length, page, pageSize));
     const pageCount = $derived(plan.pageCount);
     const clampedPage = $derived(plan.page);
@@ -1109,6 +1127,7 @@
                 const delta = key === "ArrowRight" ? 1 : -1;
                 if (moveColumn(column.id, activeCol - colOffset + delta))
                     moveFocus(-1, activeCol + delta);
+                else announce(labels.columnMoveBlocked?.(column.header));
                 return;
             }
         }
@@ -1761,9 +1780,7 @@
                                 : undefined}
                             aria-sort={ariaSortFor(column)}
                             data-sort-order={sortOrderFor(column)}
-                            aria-describedby={column.type === "rollup" && labels.rollupDescription
-                                ? `${gridId}-${column.id}-description`
-                                : undefined}
+                            aria-describedby={headerDescription(column)}
                             style={cellStyle(column)}
                             draggable={isMovable(column) ? "true" : undefined}
                             ondragstart={(e: DragEvent) =>
@@ -2025,6 +2042,13 @@
             {hiddenSort.text}
         </p>
     {/each}
+    {#if moveHintId}
+        <!-- Hidden from everyone, and still read as a header's description. -->
+        <span
+            id={moveHintId}
+            hidden>{labels.columnMoveHint}</span
+        >
+    {/if}
 
     {#if scroll}
         <!-- A scrollable region must be reachable by keyboard (WCAG 2.1.1; axe `scrollable-region-focusable`).

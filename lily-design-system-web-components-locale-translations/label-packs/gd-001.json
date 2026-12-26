@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} à {total} sreath a’ freagairt",
     "selectionAnnouncement": "{count} air an taghadh",
     "columnMoveAnnouncement": "Chaidh {header} a ghluasad gu ionad {position} à {count}",
+    "columnMoveHint": "Gluaisidh Alt (Option air Mac) agus an t-saighead chlì no dheas an colbh seo",
+    "columnMoveBlocked": "Chan urrainn {header} gluasad nas fhaide",
     "editCell": "Deasaich {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Chaidh {header} atharrachadh gu {value}",

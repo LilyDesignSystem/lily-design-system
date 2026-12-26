@@ -89,6 +89,8 @@
     "filterAnnouncement": "Atitinka eilučių: {matches} iš {total}",
     "selectionAnnouncement": "Pasirinkta: {count}",
     "columnMoveAnnouncement": "Stulpelis {header} perkeltas į poziciją {position} iš {count}",
+    "columnMoveHint": "Alt („Mac“ – Option) ir rodyklė kairėn arba dešinėn perkelia šį stulpelį",
+    "columnMoveBlocked": "Stulpelio {header} toliau perkelti negalima",
     "editCell": "Redaguoti: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} pakeista į {value}",

@@ -89,6 +89,8 @@
     "filterAnnouncement": "Αντιστοιχούν {matches} από {total} γραμμές",
     "selectionAnnouncement": "Επιλέχθηκαν {count}",
     "columnMoveAnnouncement": "Η στήλη {header} μετακινήθηκε στη θέση {position} από {count}",
+    "columnMoveHint": "Alt (Option σε Mac) και αριστερό ή δεξί βέλος μετακινούν αυτή τη στήλη",
+    "columnMoveBlocked": "Η στήλη {header} δεν μπορεί να μετακινηθεί περισσότερο",
     "editCell": "Επεξεργασία: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Το πεδίο {header} άλλαξε σε {value}",

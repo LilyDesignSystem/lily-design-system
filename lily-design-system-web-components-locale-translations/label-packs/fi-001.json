@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} / {total} riviä täsmää",
     "selectionAnnouncement": "{count} valittu",
     "columnMoveAnnouncement": "Sarake {header} siirretty paikkaan {position} / {count}",
+    "columnMoveHint": "Alt (Macissa Optio) ja vasen tai oikea nuolinäppäin siirtävät tätä saraketta",
+    "columnMoveBlocked": "Saraketta {header} ei voi siirtää pidemmälle",
     "editCell": "Muokkaa: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} muutettu arvoon {value}",

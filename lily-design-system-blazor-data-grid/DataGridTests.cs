@@ -915,6 +915,36 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void Section_8_174_A_Movable_Header_Says_Which_Keys_Move_It_In_Words_That_Are_Not_On_Screen()
+    {
+        var columns = new[] { MovableColumns[0], MovableColumns[1] with { Type = DataGridCellType.Rollup, Aggregate = DataGridAggregate.Sum }, new DataGridColumn { Id = "c", Header = "C" } };
+        var labels = new DataGridLabels { ColumnMoveHint = "Alt and an arrow key", RollupDescription = _ => "A sum" };
+        string[][] Described(IRenderedComponent<DataGrid> cut) => cut.FindAll(".data-table-head .data-table-th")
+            .Select(th => (th.GetAttribute("aria-describedby") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(id => Text(cut.Find("#" + id))).ToArray()).ToArray();
+        var cut = Render(columns, Rows3, p => p.Add(x => x.Labels, labels));
+        Assert.Equal(new[] { new[] { "Alt and an arrow key" }, new[] { "A sum", "Alt and an arrow key" }, Array.Empty<string>() }, Described(cut));
+        Assert.True(cut.Find("#" + cut.Find(".data-table-th").GetAttribute("aria-describedby")).HasAttribute("hidden"));
+        // The keys do nothing in a plain table, or with one column, so neither says they do.
+        var table = Render(columns, Rows3, p => { p.Add(x => x.Labels, labels); p.Add(x => x.Mode, DataGridMode.Table); });
+        Assert.Equal(new[] { Array.Empty<string>(), new[] { "A sum" }, Array.Empty<string>() }, Described(table));
+        Assert.Equal(new[] { Array.Empty<string>() }, Described(Render(new[] { columns[0] }, Rows3, p => p.Add(x => x.Labels, labels))));
+    }
+
+    [Fact]
+    public void Section_8_175_Alt_Arrow_At_Either_End_Says_That_The_Column_Cannot_Move_Further()
+    {
+        var cut = Render(MovableColumns, Rows3, p => p.Add(x => x.Labels, new DataGridLabels { ColumnMoveAnnouncement = (h, pos, n) => $"{h} is column {pos} of {n}", ColumnMoveBlocked = h => $"{h} is at the end" }));
+        IElement Header() => cut.FindAll(".data-table-head .data-table-th").Single(th => Text(th) == "A");
+        Press(Header(), "ArrowLeft", alt: true);
+        Assert.Equal("A is at the end", Status(cut));
+        foreach (var says in new[] { "A is column 2 of 3", "A is column 3 of 3", "A is at the end" })
+        {
+            Press(Header(), "ArrowRight", alt: true);
+            Assert.Equal(says, Status(cut));
+        }
+    }
+
+    [Fact]
     public void Section_8_42_A_NonMovable_Header_Ignores_Alt_Arrows()
     {
         var cut = Render(Columns, Rows, p => { });

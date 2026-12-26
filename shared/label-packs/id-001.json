@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} dari {total} baris cocok",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dipindahkan ke posisi {position} dari {count}",
+    "columnMoveHint": "Alt (Option di Mac) dan tombol panah kiri atau kanan memindahkan kolom ini",
+    "columnMoveBlocked": "{header} tidak dapat dipindahkan lebih jauh",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} diubah menjadi {value}",

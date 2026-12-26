@@ -321,6 +321,10 @@ export type DataGridLabels = {
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     /** Announced after a column moves: (header, 1-based position among the visible columns, how many are visible). */
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     /** Accessible name of a cell's edit button: (column header, row label). Gates the button (for pointer and table-mode use). */
     editCell?: (header: string, rowLabel: string) => string;
     /** Accessible name of the cell editor's field. Defaults to the column header. */
@@ -861,6 +865,24 @@ export function DataGrid({
         [...(coverageLabel ? [`${gridId}-coverage`] : []), ...hiddenSorts.map((s) => s.id)].join(
             " ",
         ) || undefined;
+
+    /** The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2). */
+    const moveHintId =
+        isGrid &&
+        labels.columnMoveHint &&
+        visibleColumns.length > 1 &&
+        visibleColumns.some(isMovable)
+            ? `${gridId}-column-move-hint`
+            : undefined;
+    /** What a header is read with: what its rollup is, and which keys move it. */
+    function headerDescription(column: DataGridColumn): string | undefined {
+        const ids: string[] = [];
+        if (column.type === "rollup" && labels.rollupDescription)
+            ids.push(`${gridId}-${column.id}-description`);
+        const moveHint = moveHintId;
+        if (moveHint && isMovable(column)) ids.push(moveHint);
+        return ids.join(" ") || undefined;
+    }
 
     const {
         pageCount,
@@ -1637,6 +1659,7 @@ export function DataGrid({
                 const delta = key === "ArrowRight" ? 1 : -1;
                 if (moveColumn(column.id, activeCol - colOffset + delta))
                     moveFocus(-1, activeCol + delta);
+                else announce(labels.columnMoveBlocked?.(column.header));
                 return;
             }
         }
@@ -2269,11 +2292,7 @@ export function DataGrid({
                             }
                             aria-sort={ariaSortFor(column)}
                             data-sort-order={sortOrderFor(column)}
-                            aria-describedby={
-                                column.type === "rollup" && labels.rollupDescription
-                                    ? `${gridId}-${column.id}-description`
-                                    : undefined
-                            }
+                            aria-describedby={headerDescription(column)}
                             style={cellStyle(column)}
                         >
                             {column.sortable ? (
@@ -2655,6 +2674,15 @@ export function DataGrid({
                     {hiddenSort.text}
                 </p>
             ))}
+            {/* Hidden from everyone, and still read as a header's description. */}
+            {moveHintId ? (
+                <span
+                    id={moveHintId}
+                    hidden
+                >
+                    {labels.columnMoveHint}
+                </span>
+            ) : null}
             {scroll ? (
                 // A scrollable region must be reachable by keyboard (WCAG 2.1.1; axe `scrollable-region-focusable`).
                 // In grid mode a roving cell is already a tab stop, so only table mode makes the region one.

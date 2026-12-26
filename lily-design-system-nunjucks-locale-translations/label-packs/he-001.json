@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} מתוך {total} שורות תואמות",
     "selectionAnnouncement": "{count} נבחרו",
     "columnMoveAnnouncement": "{header} הועבר למיקום {position} מתוך {count}",
+    "columnMoveHint": "Alt (Option ב-Mac) עם חץ שמאלה או ימינה מזיז את העמודה הזו",
+    "columnMoveBlocked": "לא ניתן להזיז את {header} עוד",
     "editCell": "עריכת {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} שונה ל-{value}",

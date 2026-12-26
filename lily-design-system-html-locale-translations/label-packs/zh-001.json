@@ -89,6 +89,8 @@
     "filterAnnouncement": "共 {total} 行，{matches} 行匹配",
     "selectionAnnouncement": "已选择 {count} 项",
     "columnMoveAnnouncement": "已将{header}移到第 {position} 位，共 {count} 列",
+    "columnMoveHint": "Alt（Mac 上为 Option）加左右方向键可移动此列",
+    "columnMoveBlocked": "{header}无法再移动",
     "editCell": "编辑{header}，{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header}已更改为 {value}",

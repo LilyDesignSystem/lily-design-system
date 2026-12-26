@@ -45,6 +45,8 @@
     "filterAnnouncement": "{total} 行里厢有 {matches} 行合",
     "selectionAnnouncement": "选好 {count} 个",
     "columnMoveAnnouncement": "{header} 已经移到第 {position} 位,总共 {count} 位",
+    "columnMoveHint": "Alt(Mac 浪是 Option)加左右方向键移动迭个列",
+    "columnMoveBlocked": "{header} 勿能再移了",
     "editCell": "编辑 {header},{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} 已经改成 {value}",

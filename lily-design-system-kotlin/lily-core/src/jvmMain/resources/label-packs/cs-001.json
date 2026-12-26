@@ -89,6 +89,8 @@
     "filterAnnouncement": "Odpovídá řádků: {matches} z {total}",
     "selectionAnnouncement": "Vybráno: {count}",
     "columnMoveAnnouncement": "Sloupec {header} přesunut na pozici {position} z {count}",
+    "columnMoveHint": "Alt (na Macu Option) a šipka vlevo nebo vpravo přesune tento sloupec",
+    "columnMoveBlocked": "Sloupec {header} nelze přesunout dál",
     "editCell": "Upravit: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} změněno na {value}",

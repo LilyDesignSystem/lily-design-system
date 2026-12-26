@@ -423,6 +423,17 @@ public partial class DataGrid : ComponentBase
             ? Labels.HiddenSort(column.Header, Sort.Direction)
             : null;
     private string HiddenSortId => $"{_gridId}-hidden-sort-{Sort.ColumnId}";
+    /// <summary>The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2).</summary>
+    private string? MoveHintId
+        => IsGrid && !string.IsNullOrEmpty(Labels.ColumnMoveHint) && _visible.Count > 1 && _visible.Any(c => c.Movable) ? $"{_gridId}-column-move-hint" : null;
+    /// <summary>What a header is read with: what its rollup is, and which keys move it.</summary>
+    private string? HeaderDescription(DataGridColumn column)
+    {
+        var ids = new List<string>();
+        if (column.Type == DataGridCellType.Rollup && Labels.RollupDescription is not null) ids.Add($"{_gridId}-{column.Id}-description");
+        if (column.Movable && MoveHintId is { } hint) ids.Add(hint);
+        return ids.Count > 0 ? string.Join(" ", ids) : null;
+    }
     private string? DescribedBy
     {
         get
@@ -1229,6 +1240,7 @@ public partial class DataGrid : ComponentBase
             {
                 var delta = logical == "ArrowRight" ? 1 : -1;
                 if (await MoveColumnAsync(column.Id, ActiveCol - ColOffset + delta)) MoveFocus(-1, ActiveCol + delta);
+                else Announce(Labels.ColumnMoveBlocked?.Invoke(column.Header));
                 return;
             }
         }

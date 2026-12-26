@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} o {total} rows match",
     "selectionAnnouncement": "{count} selectit",
     "columnMoveAnnouncement": "{header} muived tae position {position} o {count}",
+    "columnMoveHint": "Alt (Option on a Mac) and the left or richt arrae key muives this column",
+    "columnMoveBlocked": "{header} cannae muive ony faurer",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} chynged tae {value}",

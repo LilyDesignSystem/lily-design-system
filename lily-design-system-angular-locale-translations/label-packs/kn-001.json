@@ -45,6 +45,8 @@
     "filterAnnouncement": "{total} ಸಾಲುಗಳಲ್ಲಿ {matches} ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ",
     "selectionAnnouncement": "{count} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ",
     "columnMoveAnnouncement": "{header} ಅನ್ನು {count} ರಲ್ಲಿ {position} ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ",
+    "columnMoveHint": "Alt (Mac ನಲ್ಲಿ Option) ಮತ್ತು ಎಡ ಅಥವಾ ಬಲ ಬಾಣದ ಕೀ ಈ ಕಾಲಮ್ ಅನ್ನು ಸರಿಸುತ್ತದೆ",
+    "columnMoveBlocked": "{header} ಅನ್ನು ಇನ್ನೂ ಮುಂದೆ ಸರಿಸಲಾಗುವುದಿಲ್ಲ",
     "editCell": "{header}, {rowLabel} ಸಂಪಾದಿಸಿ",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ಅನ್ನು {value} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",

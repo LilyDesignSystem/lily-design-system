@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} వరుసలలో {matches} సరిపోతున్నాయి",
     "selectionAnnouncement": "{count} ఎంచుకోబడ్డాయి",
     "columnMoveAnnouncement": "{header} స్థానం {position} / {count} కు తరలించబడింది",
+    "columnMoveHint": "Alt (Mac లో Option) మరియు ఎడమ లేదా కుడి బాణం కీ ఈ నిలువు వరుసను తరలిస్తుంది",
+    "columnMoveBlocked": "{header} ను ఇంకా తరలించలేము",
     "editCell": "{header} సవరించండి, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} విలువ {value} గా మార్చబడింది",

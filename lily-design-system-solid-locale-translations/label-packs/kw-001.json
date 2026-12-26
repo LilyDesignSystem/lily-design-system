@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} a {total} rew a gessenva",
     "selectionAnnouncement": "{count} dewisys",
     "columnMoveAnnouncement": "{header} gwaynys dhe savla {position} a {count}",
+    "columnMoveHint": "Alt (Option war Mac) ha’n seth kledh po dyghow a wra gwaya an goloven ma",
+    "columnMoveBlocked": "Ny yll {header} gwaya pella",
     "editCell": "Golya {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} chanjys dhe {value}",

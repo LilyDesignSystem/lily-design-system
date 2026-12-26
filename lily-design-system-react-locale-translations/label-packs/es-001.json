@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} de {total} filas coinciden",
     "selectionAnnouncement": "{count} seleccionadas",
     "columnMoveAnnouncement": "{header} se movió a la posición {position} de {count}",
+    "columnMoveHint": "Alt (Opción en Mac) y la flecha izquierda o derecha mueven esta columna",
+    "columnMoveBlocked": "{header} no se puede mover más",
     "editCell": "Editar {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} cambió a {value}",

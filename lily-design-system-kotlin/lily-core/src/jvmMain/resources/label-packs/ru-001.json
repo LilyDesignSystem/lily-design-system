@@ -89,6 +89,8 @@
     "filterAnnouncement": "Подходящих строк: {matches} из {total}",
     "selectionAnnouncement": "Выбрано: {count}",
     "columnMoveAnnouncement": "Столбец «{header}» перемещён на позицию {position} из {count}",
+    "columnMoveHint": "Alt (Option на Mac) и стрелка влево или вправо перемещают этот столбец",
+    "columnMoveBlocked": "Столбец «{header}» нельзя переместить дальше",
     "editCell": "Изменить: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Значение «{header}» изменено на {value}",

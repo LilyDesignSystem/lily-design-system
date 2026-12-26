@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} minn {total} ringieli jaqblu",
     "selectionAnnouncement": "{count} magħżula",
     "columnMoveAnnouncement": "{header} tmexxiet għall-pożizzjoni {position} minn {count}",
+    "columnMoveHint": "Alt (Option fuq Mac) u l-vleġġa tax-xellug jew tal-lemin imexxu din il-kolonna",
+    "columnMoveBlocked": "{header} ma tistax titmexxa aktar",
     "editCell": "Editja {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} inbidel għal {value}",

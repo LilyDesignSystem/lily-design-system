@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} от {total} реда съвпадат",
     "selectionAnnouncement": "Избрани: {count}",
     "columnMoveAnnouncement": "{header} е преместена на позиция {position} от {count}",
+    "columnMoveHint": "Alt (Option на Mac) и стрелка наляво или надясно премества тази колона",
+    "columnMoveBlocked": "{header} не може да бъде преместена по-нататък",
     "editCell": "Редактиране на {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} е променено на {value}",

@@ -224,6 +224,10 @@ export type DataGridMessages = {
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     /** Announced after a column moves: (header, 1-based position among the visible columns, how many are visible). */
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     /** Accessible name of a cell's edit button: (column header, row label). Gates the button (for pointer and table-mode use). */
     editCell?: (header: string, rowLabel: string) => string;
     /** Accessible name of the cell editor's field. Defaults to the column header. */

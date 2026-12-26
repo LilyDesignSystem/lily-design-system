@@ -89,6 +89,8 @@
     "filterAnnouncement": "Ujemajočih se vrstic: {matches} od {total}",
     "selectionAnnouncement": "Izbranih: {count}",
     "columnMoveAnnouncement": "Stolpec {header} premaknjen na mesto {position} od {count}",
+    "columnMoveHint": "Alt (Option v Macu) in puščica levo ali desno premakneta ta stolpec",
+    "columnMoveBlocked": "Stolpca {header} ni mogoče premakniti dlje",
     "editCell": "Uredi: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} spremenjeno v {value}",

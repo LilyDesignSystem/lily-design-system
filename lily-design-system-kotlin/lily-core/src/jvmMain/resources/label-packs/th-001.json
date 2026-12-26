@@ -45,6 +45,8 @@
     "filterAnnouncement": "ตรงกัน {matches} จาก {total} แถว",
     "selectionAnnouncement": "เลือกแล้ว {count}",
     "columnMoveAnnouncement": "ย้าย {header} ไปตำแหน่งที่ {position} จาก {count}",
+    "columnMoveHint": "Alt (Option บน Mac) และปุ่มลูกศรซ้ายหรือขวาใช้ย้ายคอลัมน์นี้",
+    "columnMoveBlocked": "ไม่สามารถย้าย {header} ต่อไปได้อีก",
     "editCell": "แก้ไข {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "เปลี่ยน {header} เป็น {value}",

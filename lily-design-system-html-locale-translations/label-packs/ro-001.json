@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} din {total} rânduri se potrivesc",
     "selectionAnnouncement": "{count} selectate",
     "columnMoveAnnouncement": "{header} a fost mutată pe poziția {position} din {count}",
+    "columnMoveHint": "Alt (Option pe Mac) și săgeata stânga sau dreapta mută această coloană",
+    "columnMoveBlocked": "{header} nu poate fi mutată mai departe",
     "editCell": "Editează {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} a fost schimbat în {value}",

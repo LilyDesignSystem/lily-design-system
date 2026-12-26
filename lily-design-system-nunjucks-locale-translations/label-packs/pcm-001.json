@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} for {total} rows match",
     "selectionAnnouncement": "{count} don select",
     "columnMoveAnnouncement": "Dem move {header} go position {position} for {count}",
+    "columnMoveHint": "Alt (Option for Mac) and di left or right arrow key dey move dis column",
+    "columnMoveBlocked": "{header} no fit move pass dis place",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Dem change {header} to {value}",

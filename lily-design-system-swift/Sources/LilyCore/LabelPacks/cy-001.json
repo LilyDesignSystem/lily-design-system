@@ -103,6 +103,8 @@
     "filterAnnouncement": "{matches} o {total} rhes yn cyfateb",
     "selectionAnnouncement": "{count} wedi'u dewis",
     "columnMoveAnnouncement": "Symudwyd {header} i safle {position} o {count}",
+    "columnMoveHint": "Mae Alt (Option ar Mac) a'r saeth chwith neu dde yn symud y golofn hon",
+    "columnMoveBlocked": "Ni ellir symud {header} ymhellach",
     "editCell": "Golygu {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Newidiwyd {header} i {value}",

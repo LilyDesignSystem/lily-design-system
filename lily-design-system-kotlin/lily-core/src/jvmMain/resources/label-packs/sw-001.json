@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} kati ya safu mlalo {total} zinalingana",
     "selectionAnnouncement": "{count} zimechaguliwa",
     "columnMoveAnnouncement": "{header} imehamishwa hadi nafasi ya {position} kati ya {count}",
+    "columnMoveHint": "Alt (Option kwenye Mac) na kitufe cha mshale wa kushoto au kulia huhamisha safu wima hii",
+    "columnMoveBlocked": "{header} haiwezi kuhamishwa zaidi",
     "editCell": "Hariri {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} imebadilishwa kuwa {value}",

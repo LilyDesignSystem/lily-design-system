@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} saka {total} larik cocog",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dipindhah menyang posisi {position} saka {count}",
+    "columnMoveHint": "Alt (Option ing Mac) lan tombol panah kiwa utawa tengen mindhah kolom iki",
+    "columnMoveBlocked": "{header} ora bisa dipindhah luwih adoh",
     "editCell": "Sunting {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} diowahi dadi {value}",

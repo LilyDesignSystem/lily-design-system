@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} sa {total} hilera ang tugma",
     "selectionAnnouncement": "{count} ang napili",
     "columnMoveAnnouncement": "Inilipat ang {header} sa posisyon {position} sa {count}",
+    "columnMoveHint": "Inililipat ng Alt (Option sa Mac) at ng kaliwa o kanang arrow key ang column na ito",
+    "columnMoveBlocked": "Hindi na mailipat pa ang {header}",
     "editCell": "I-edit ang {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Binago ang {header} sa {value}",

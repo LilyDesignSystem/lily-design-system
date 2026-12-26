@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} ຈາກ {total} ແຖວກົງກັນ",
     "selectionAnnouncement": "ເລືອກແລ້ວ {count}",
     "columnMoveAnnouncement": "ຍ້າຍ {header} ໄປຕຳແໜ່ງ {position} ຈາກ {count}",
+    "columnMoveHint": "Alt (Option ໃນ Mac) ແລະ ປຸ່ມລູກສອນຊ້າຍ ຫຼື ຂວາ ຍ້າຍຖັນນີ້",
+    "columnMoveBlocked": "{header} ບໍ່ສາມາດຍ້າຍຕໍ່ໄປໄດ້",
     "editCell": "ແກ້ໄຂ {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "ປ່ຽນ {header} ເປັນ {value}",

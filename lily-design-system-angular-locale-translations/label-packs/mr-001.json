@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} ओळींपैकी {matches} जुळतात",
     "selectionAnnouncement": "{count} निवडल्या",
     "columnMoveAnnouncement": "{header} स्थान {position} / {count} वर हलवला",
+    "columnMoveHint": "Alt (Mac वर Option) आणि डावी किंवा उजवी बाण कळ हा स्तंभ हलवते",
+    "columnMoveBlocked": "{header} आणखी पुढे हलवता येत नाही",
     "editCell": "{header} संपादित करा, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} चे मूल्य {value} केले",

@@ -89,6 +89,8 @@
     "filterAnnouncement": "Podudarnih redaka: {matches} od {total}",
     "selectionAnnouncement": "Odabrano: {count}",
     "columnMoveAnnouncement": "Stupac {header} premješten na položaj {position} od {count}",
+    "columnMoveHint": "Alt (Option na Macu) i strelica lijevo ili desno premještaju ovaj stupac",
+    "columnMoveBlocked": "Stupac {header} nije moguće premjestiti dalje",
     "editCell": "Uredi: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} promijenjeno u {value}",

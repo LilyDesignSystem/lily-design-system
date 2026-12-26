@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} errenkadatik {matches} bat datoz",
     "selectionAnnouncement": "{count} hautatuta",
     "columnMoveAnnouncement": "{header} zutabea {position}. posiziora mugitu da, {count} zutabetik",
+    "columnMoveHint": "Alt (Option Mac batean) eta ezkerreko edo eskuineko geziak zutabe hau mugitzen dute",
+    "columnMoveBlocked": "{header} zutabea ezin da gehiago mugitu",
     "editCell": "Editatu: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} aldatu da: {value}",

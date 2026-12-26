@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} trên {total} hàng khớp",
     "selectionAnnouncement": "Đã chọn {count}",
     "columnMoveAnnouncement": "Đã chuyển {header} đến vị trí {position} trên {count}",
+    "columnMoveHint": "Alt (Option trên máy Mac) và phím mũi tên trái hoặc phải di chuyển cột này",
+    "columnMoveBlocked": "Không thể di chuyển {header} xa hơn",
     "editCell": "Sửa {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Đã đổi {header} thành {value}",

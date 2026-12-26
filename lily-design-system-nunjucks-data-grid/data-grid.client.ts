@@ -53,6 +53,11 @@ export const FUNCTION_LABELS: Record<string, string[]> = {
     copyAnnouncement: ["rowCount"],
     undoAnnouncement: ["header", "text"],
     redoAnnouncement: ["header", "text"],
+    undoSkipped: ["header"],
+    editConflict: ["header"],
+    savingEdit: ["header"],
+    saveFailed: ["header"],
+    columnMoveBlocked: ["header"],
 };
 
 /** Labels whose wording depends on one argument: the value is an object keyed by that argument (its index here), as a label pack gives. */

@@ -1094,6 +1094,56 @@ describe("DataGrid — column reordering and pinned columns (§8.40–§8.46)", 
         expect(headers()).toEqual(["A", "B", "C"]);
     });
 
+    test("§8.174 a movable header says which keys move it, in words that are not on screen", () => {
+        const words = {
+            ...labels,
+            columnMoveHint: "Alt and an arrow key",
+            rollupDescription: () => "A sum",
+        };
+        const columns: DataGridColumn[] = [
+            cols[0],
+            { ...cols[1], type: "rollup", aggregate: "sum" },
+            cols[2],
+        ];
+        const heads = () => Array.from(document.querySelectorAll<HTMLElement>("thead th"));
+        const described = (th: HTMLElement) =>
+            (th.getAttribute("aria-describedby") ?? "")
+                .split(" ")
+                .filter(Boolean)
+                .map((id) => document.getElementById(id)!.textContent!.trim());
+        renderGrid({ label: "G", columns, rows: rows3, labels: words });
+        expect(heads().map(described)).toEqual([
+            ["Alt and an arrow key"],
+            ["A sum", "Alt and an arrow key"],
+            [],
+        ]);
+        expect(document.getElementById(heads()[0].getAttribute("aria-describedby")!)!.hidden).toBe(
+            true,
+        );
+        // The keys do nothing in a plain table, or with one column, so neither says they do.
+        document.body.replaceChildren();
+        renderGrid({ label: "G", columns, rows: rows3, labels: words, mode: "table" });
+        expect(heads().map(described)).toEqual([[], ["A sum"], []]);
+        document.body.replaceChildren();
+        renderGrid({ label: "G", columns: [cols[0]], rows: rows3, labels: words });
+        expect(heads().map(described)).toEqual([[]]);
+    });
+
+    test("§8.175 Alt+Arrow at either end says that the column cannot move further", () => {
+        const words = { ...labels, columnMoveBlocked: (h: string) => `${h} is at the end` };
+        const status = () => document.querySelector("[aria-live]")!.textContent!.trim();
+        renderGrid({ label: "G", columns: cols, rows: rows3, labels: words });
+        fireEvent.focus(header("A"));
+        fireEvent.keyDown(header("A"), { key: "ArrowLeft", altKey: true });
+        expect(status()).toBe("A is at the end");
+        expect(headers()).toEqual(["A", "B", "C"]);
+        for (const says of ["A is column 2 of 3", "A is column 3 of 3", "A is at the end"]) {
+            fireEvent.keyDown(header("A"), { key: "ArrowRight", altKey: true });
+            expect(status()).toBe(says);
+        }
+        expect(header("A").getAttribute("tabindex")).toBe("0");
+    });
+
     test("column drag cancellation leaves the next unrelated drop alone", async () => {
         const props = { label: "G", columns: cols, rows: rows3 };
         renderGrid(props);

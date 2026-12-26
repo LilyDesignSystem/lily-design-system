@@ -89,6 +89,8 @@
     "filterAnnouncement": "Zodpovedá riadkov: {matches} z {total}",
     "selectionAnnouncement": "Vybrané: {count}",
     "columnMoveAnnouncement": "Stĺpec {header} presunutý na pozíciu {position} z {count}",
+    "columnMoveHint": "Alt (na Macu Option) a šípka vľavo alebo vpravo presunú tento stĺpec",
+    "columnMoveBlocked": "Stĺpec {header} nemožno presunúť ďalej",
     "editCell": "Upraviť: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} zmenené na {value}",

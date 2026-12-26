@@ -4758,10 +4758,12 @@ yet. Svelte first, then the other nine data-grid catalogs.
 - [ ] **P89-T1b The same for the other boards.** The kanban board (field edits), calendar and Gantt chart also edit in place and
       do not wait for a promise. Give them the grid's behaviour (spec/data-grid §8.170 to §8.173): busy until the save settles, the
       draft or old value kept and the failure said when it does not. Svelte first, then the ports. Verify: the grid's tests, ported.
-- [ ] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
+- [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is
       on the header; the blocked move is announced once.
+      Done 2026-12-26 in the nine grids that move columns (spec §8.174, §8.175); the pack says "Alt (Option on a Mac)", as a server
+      cannot know the machine. The kanban board's and Gantt chart's own keys are not described yet.
 - [ ] **P89-T3 A list layout for narrow screens.** Research and decide: a rendering of the same grid state as a list
       (each row an item, each value labelled by its column), chosen by the consumer, beside today's
       `horizontal-scroller` answer. Record the decision, the screen-reader behaviour of each, and a 320px test.

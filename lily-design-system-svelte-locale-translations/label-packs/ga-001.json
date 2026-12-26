@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} as {total} ró ag teacht leis",
     "selectionAnnouncement": "{count} roghnaithe",
     "columnMoveAnnouncement": "Bogadh {header} go dtí an áit {position} as {count}",
+    "columnMoveHint": "Bogann Alt (Option ar Mac) agus an tsaighead chlé nó dheas an colún seo",
+    "columnMoveBlocked": "Ní féidir {header} a bhogadh níos faide",
     "editCell": "Cuir {header} in eagar, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Athraíodh {header} go {value}",

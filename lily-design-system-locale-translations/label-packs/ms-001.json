@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} daripada {total} baris sepadan",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dialihkan ke kedudukan {position} daripada {count}",
+    "columnMoveHint": "Alt (Option pada Mac) dan kekunci anak panah kiri atau kanan mengalihkan lajur ini",
+    "columnMoveBlocked": "{header} tidak boleh dialihkan lebih jauh",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} diubah kepada {value}",

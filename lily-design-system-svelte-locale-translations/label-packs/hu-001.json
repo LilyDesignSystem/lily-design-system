@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} sor egyezik a(z) {total} sorból",
     "selectionAnnouncement": "{count} kijelölve",
     "columnMoveAnnouncement": "{header} áthelyezve a(z) {position}. helyre ({count} közül)",
+    "columnMoveHint": "Az Alt (Macen Option) és a bal vagy jobb nyílbillentyű áthelyezi ezt az oszlopot",
+    "columnMoveBlocked": "{header} nem helyezhető tovább",
     "editCell": "{header} szerkesztése, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} módosítva erre: {value}",

@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} af {total} röðum samsvara",
     "selectionAnnouncement": "{count} valið",
     "columnMoveAnnouncement": "{header} fært í stöðu {position} af {count}",
+    "columnMoveHint": "Alt (Option á Mac) og vinstri eða hægri örvalykill færa þennan dálk",
+    "columnMoveBlocked": "{header} getur ekki færst lengra",
     "editCell": "Breyta {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} breytt í {value}",

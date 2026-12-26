@@ -80,6 +80,11 @@
     {
         <p class="data-grid-hidden-sort" id="@HiddenSortId">@hiddenSort</p>
     }
+    @if (MoveHintId is { } moveHint)
+    {
+        @* Hidden from everyone, and still read as a header's description. *@
+        <span id="@moveHint" hidden>@Labels.ColumnMoveHint</span>
+    }
 
     @if (Scroll)
     {
@@ -162,7 +167,7 @@
                                      data-align="@AlignName(column)" data-cell-type="@TypeName(column)" data-pinned="@PinnedName(column)"
                                      tabindex="@(IsGrid ? (ActiveRow == -1 && ActiveCol == headCol ? "0" : "-1") : null)"
                                      aria-sort="@AriaSortFor(column)"
-                                     aria-describedby="@(column.Type == DataGridCellType.Rollup && Labels.RollupDescription is not null ? $"{_gridId}-{column.Id}-description" : null)"
+                                     aria-describedby="@HeaderDescription(column)"
                                      style="@CellStyle(column)"
                                      draggable="@(column.Movable ? "true" : null)"
                                      @ondragstart="@(() => OnHeaderDragStart(column))"

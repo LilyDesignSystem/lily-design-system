@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} પંક્તિઓમાંથી {matches} મેળ ખાય છે",
     "selectionAnnouncement": "{count} પસંદ કર્યા",
     "columnMoveAnnouncement": "{header} સ્થાન {position} / {count} પર ખસેડ્યો",
+    "columnMoveHint": "Alt (Mac પર Option) અને ડાબી કે જમણી તીર કી આ કૉલમ ખસેડે છે",
+    "columnMoveBlocked": "{header} આગળ ખસેડી શકાતું નથી",
     "editCell": "{header} સંપાદિત કરો, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} નું મૂલ્ય {value} કર્યું",

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} von {total} Zeilen passen",
     "selectionAnnouncement": "{count} ausgewählt",
     "columnMoveAnnouncement": "{header} an Position {position} von {count} verschoben",
+    "columnMoveHint": "Alt (Option auf dem Mac) und die linke oder rechte Pfeiltaste verschieben diese Spalte",
+    "columnMoveBlocked": "{header} kann nicht weiter verschoben werden",
     "editCell": "{header} bearbeiten, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} geändert auf {value}",

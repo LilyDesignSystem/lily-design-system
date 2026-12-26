@@ -89,6 +89,8 @@
     "filterAnnouncement": "Atbilst rindas: {matches} no {total}",
     "selectionAnnouncement": "Atlasīts: {count}",
     "columnMoveAnnouncement": "Kolonna {header} pārvietota uz {position}. pozīciju no {count}",
+    "columnMoveHint": "Alt (Mac datorā Option) un kreisā vai labā bultiņa pārvieto šo kolonnu",
+    "columnMoveBlocked": "Kolonnu {header} nevar pārvietot tālāk",
     "editCell": "Rediģēt: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} mainīts uz {value}",

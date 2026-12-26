@@ -99,7 +99,7 @@ public class LabelPacksTests
             {
                 l.ColumnVisibilityOption!("H"), l.ResizeHandle!("H"), l.SelectRow!("R"), l.PageStatus!(1, 2, 3), l.PageAnnouncement!(1, 2),
                 l.SortAnnouncement!("H", DataGridSortDirection.Ascending), l.SortAnnouncement!("H", DataGridSortDirection.Descending), l.SortAnnouncement!("H", DataGridSortDirection.None),
-                l.HiddenSort!("H", DataGridSortDirection.Ascending), l.HiddenSort!("H", DataGridSortDirection.Descending), l.FilterAnnouncement!(1, 2), l.SelectionAnnouncement!(3), l.ColumnMoveAnnouncement!("H", 1, 2), l.EditCell!("H", "R"), l.CellEditor!("H"),
+                l.HiddenSort!("H", DataGridSortDirection.Ascending), l.HiddenSort!("H", DataGridSortDirection.Descending), l.FilterAnnouncement!(1, 2), l.SelectionAnnouncement!(3), l.ColumnMoveAnnouncement!("H", 1, 2), l.ColumnMoveHint!, l.ColumnMoveBlocked!("H"), l.EditCell!("H", "R"), l.CellEditor!("H"),
                 l.EditAnnouncement!("H", "V"), l.ExportAnnouncement!(DataGridExportFormat.Csv, 3, "f.csv"), l.CopyAnnouncement!(3), l.InvalidValue!("H", "number"),
                 l.OpensInNewTab!("T"), l.RadioGroup!("H", "R"), l.TimeZone!("H"), l.ExportUtcHeader!("H"), l.MorePeople!(2), l.RemoveFile!("n"), l.FileInput!("H", "R"),
                 l.FormulaEditor!("H"), l.RollupDescription!("H"), l.EditCancelAnnouncement!("H"), l.UndoAnnouncement!("H", "T"), l.RedoAnnouncement!("H", "T"), l.EditError!("H", "M"), l.SavingEdit!("H"), l.SaveFailed!("H"),

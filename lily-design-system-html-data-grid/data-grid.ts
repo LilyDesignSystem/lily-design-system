@@ -333,6 +333,10 @@ export type DataGridLabels = {
     /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
     editAnnouncement?: (header: string, value: string) => string;
@@ -1090,6 +1094,16 @@ export class DataGrid extends HTMLElement {
             id: `${this.#gridId}-hidden-sort-${key.column.id}`,
             text: text(key.column.header, key.direction),
         }));
+    }
+
+    /** The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2). */
+    #moveHintId(isGrid: boolean): string | null {
+        return isGrid &&
+            this.#labels.columnMoveHint &&
+            this.#visible.length > 1 &&
+            this.#visible.some((column) => this.#isMovable(column))
+            ? `${this.#gridId}-column-move-hint`
+            : null;
     }
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
@@ -1868,6 +1882,7 @@ export class DataGrid extends HTMLElement {
                 const delta = key === "ArrowRight" ? 1 : -1;
                 if (this.#moveColumn(column.id, activeCol - colOffset + delta))
                     this.#moveFocus(-1, activeCol + delta);
+                else this.#announce(this.#labels.columnMoveBlocked?.(column.header));
                 return;
             }
         }
@@ -2033,6 +2048,7 @@ export class DataGrid extends HTMLElement {
         const colOffset = this.#colOffset;
         this.#rendering = true;
         const hiddenSorts = this.#hiddenSorts();
+        const moveHintId = this.#moveHintId(isGrid);
 
         const root = el("div", `data-grid ${this.getAttribute("class") ?? ""}`.trim());
 
@@ -2214,9 +2230,12 @@ export class DataGrid extends HTMLElement {
                 "aria-sort": this.#ariaSortFor(column),
                 "data-sort-order": this.#sortOrderFor(column),
                 "aria-describedby":
-                    column.type === "rollup" && labels.rollupDescription
-                        ? `${this.#gridId}-${column.id}-description`
-                        : null,
+                    [
+                        ...(column.type === "rollup" && labels.rollupDescription
+                            ? [`${this.#gridId}-${column.id}-description`]
+                            : []),
+                        ...(moveHintId && this.#isMovable(column) ? [moveHintId] : []),
+                    ].join(" ") || null,
                 draggable: this.#isMovable(column) ? "true" : null,
             });
             this.#applyCellStyle(th, column);
@@ -2470,6 +2489,11 @@ export class DataGrid extends HTMLElement {
             );
         for (const { id, text } of hiddenSorts)
             root.append(el("p", "data-grid-hidden-sort", { id }, text));
+        // Hidden from everyone, and still read as a header's description.
+        if (moveHintId)
+            root.append(
+                el("span", undefined, { id: moveHintId, hidden: "" }, labels.columnMoveHint),
+            );
 
         // ---- Scroll region ----
         if (this.scrollable) {

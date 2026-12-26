@@ -214,6 +214,8 @@ public static class DataGridLabelPack
         FilterAnnouncement = pack.Fn<int, int>(H, "filterAnnouncement", (m, t) => new[] { ("matches", (object?)m), ("total", t) }),
         SelectionAnnouncement = pack.Fn<int>(H, "selectionAnnouncement", n => new[] { ("count", (object?)n) }),
         ColumnMoveAnnouncement = pack.Fn<string, int, int>(H, "columnMoveAnnouncement", (h, p, c) => new[] { ("header", (object?)h), ("position", p), ("count", c) }),
+        ColumnMoveHint = pack.Text(H, "columnMoveHint"),
+        ColumnMoveBlocked = pack.Fn<string>(H, "columnMoveBlocked", h => new[] { ("header", (object?)h) }),
         EditCell = pack.Fn<string, string>(H, "editCell", (h, r) => new[] { ("header", (object?)h), ("rowLabel", r) }),
         CellEditor = pack.Fn<string>(H, "cellEditor", h => new[] { ("header", (object?)h) }),
         EditAnnouncement = pack.Fn<string, string>(H, "editAnnouncement", (h, v) => new[] { ("header", (object?)h), ("value", v) }),

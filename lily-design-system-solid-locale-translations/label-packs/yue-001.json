@@ -45,6 +45,8 @@
     "filterAnnouncement": "{total} 行入面有 {matches} 行符合",
     "selectionAnnouncement": "已揀 {count} 項",
     "columnMoveAnnouncement": "{header} 已移到第 {position} 位,共 {count} 位",
+    "columnMoveHint": "Alt(Mac 用 Option)加左右方向鍵可以移動呢欄",
+    "columnMoveBlocked": "{header} 唔可以再移",
     "editCell": "編輯 {header},{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} 已改為 {value}",

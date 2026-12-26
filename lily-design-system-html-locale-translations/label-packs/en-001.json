@@ -102,6 +102,8 @@
     },
     "selectionAnnouncement": "{count} selected",
     "columnMoveAnnouncement": "{header} moved to position {position} of {count}",
+    "columnMoveHint": "Alt (Option on a Mac) and the left or right arrow key move this column",
+    "columnMoveBlocked": "{header} cannot move any further",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} changed to {value}",

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} ردیف از {total} مطابقت دارد",
     "selectionAnnouncement": "{count} مورد انتخاب شد",
     "columnMoveAnnouncement": "{header} به جایگاه {position} از {count} منتقل شد",
+    "columnMoveHint": "Alt (در مک Option) همراه با کلید جهت‌نمای چپ یا راست این ستون را جابه‌جا می‌کند",
+    "columnMoveBlocked": "{header} را نمی‌توان بیشتر جابه‌جا کرد",
     "editCell": "ویرایش {header}، {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} به {value} تغییر کرد",

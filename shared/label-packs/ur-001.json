@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} قطاروں میں سے {matches} مطابقت رکھتی ہیں",
     "selectionAnnouncement": "{count} منتخب",
     "columnMoveAnnouncement": "{header} کو {count} میں سے مقام {position} پر منتقل کیا گیا",
+    "columnMoveHint": "Alt (Mac پر Option) اور بائیں یا دائیں تیر کی کلید اس کالم کو منتقل کرتی ہے",
+    "columnMoveBlocked": "{header} کو مزید آگے منتقل نہیں کیا جا سکتا",
     "editCell": "{header} میں ترمیم کریں، {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} کو {value} میں تبدیل کیا گیا",

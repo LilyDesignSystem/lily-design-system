@@ -367,6 +367,10 @@ export type DataGridLabels = {
     /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
     editAnnouncement?: (header: string, value: string) => string;
@@ -527,6 +531,10 @@ export class DataGridAttrs {
       @for (hiddenSort of hiddenSorts(); track hiddenSort.id) {
         <p class="data-grid-hidden-sort" [id]="hiddenSort.id">{{ hiddenSort.text }}</p>
       }
+      @if (moveHintId(); as moveHint) {
+        <!-- Hidden from everyone, and still read as a header's description. -->
+        <span [id]="moveHint" hidden>{{ labels().columnMoveHint }}</span>
+      }
       @if (scroll()) {
         <!-- A scrollable region must be reachable by keyboard (WCAG 2.1.1); in grid mode a roving cell is already a tab stop. -->
         <div
@@ -614,7 +622,7 @@ export class DataGridAttrs {
                 [attr.tabindex]="isGrid() ? (activeRow() === -1 && activeCol() === colOffset() + i ? 0 : -1) : null"
                 [attr.aria-sort]="ariaSortFor(column)"
                 [attr.data-sort-order]="sortOrderFor(column)"
-                [attr.aria-describedby]="column.type === 'rollup' && labels().rollupDescription ? gridId + '-' + column.id + '-description' : null"
+                [attr.aria-describedby]="headerDescription(column)"
                 [attr.style]="cellStyle(column)"
                 [attr.draggable]="isMovable(column) ? 'true' : null"
                 (dragstart)="onHeaderDragStart(column, $event)"
@@ -1244,6 +1252,26 @@ export class DataGrid {
             text: text(key.column.header, key.direction),
         }));
     });
+
+    /** The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2). */
+    protected readonly moveHintId = computed(() => {
+        const visible = this.visibleColumns();
+        return this.isGrid() &&
+            this.labels().columnMoveHint &&
+            visible.length > 1 &&
+            visible.some((column) => this.isMovable(column))
+            ? `${this.gridId}-column-move-hint`
+            : null;
+    });
+    /** What a header is read with: what its rollup is, and which keys move it. */
+    protected headerDescription(column: DataGridColumn): string | null {
+        const ids: string[] = [];
+        if (column.type === "rollup" && this.labels().rollupDescription)
+            ids.push(`${this.gridId}-${column.id}-description`);
+        const moveHint = this.moveHintId();
+        if (moveHint && this.isMovable(column)) ids.push(moveHint);
+        return ids.join(" ") || null;
+    }
 
     private readonly plan = computed(() =>
         pagePlan(this.sortedEntries().length, this.page(), this.pageSize()),
@@ -2244,6 +2272,7 @@ export class DataGrid {
                 const delta = key === "ArrowRight" ? 1 : -1;
                 if (this.moveColumn(column.id, activeCol - colOffset + delta))
                     this.moveFocus(-1, activeCol + delta);
+                else this.announce(this.labels().columnMoveBlocked?.(column.header));
                 return;
             }
         }

@@ -72,6 +72,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         filterAnnouncement: ["#matches", "total"],
         selectionAnnouncement: ["count"],
         columnMoveAnnouncement: ["header", "position", "count"],
+        columnMoveBlocked: ["header"],
         editCell: ["header", "rowLabel"],
         cellEditor: ["header"],
         editAnnouncement: ["header", "value"],

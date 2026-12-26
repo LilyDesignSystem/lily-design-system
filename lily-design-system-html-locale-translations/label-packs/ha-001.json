@@ -89,6 +89,8 @@
     "filterAnnouncement": "Layuka {matches} cikin {total} sun yi daidai",
     "selectionAnnouncement": "An zaɓi {count}",
     "columnMoveAnnouncement": "An mayar da {header} zuwa matsayi na {position} cikin {count}",
+    "columnMoveHint": "Alt (Option a Mac) da maɓallin kibiya na hagu ko dama suna matsar da wannan ginshiƙi",
+    "columnMoveBlocked": "Ba za a iya ƙara matsar da {header} ba",
     "editCell": "Gyara {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "An canja {header} zuwa {value}",

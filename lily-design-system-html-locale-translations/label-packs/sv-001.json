@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} av {total} rader matchar",
     "selectionAnnouncement": "{count} markerade",
     "columnMoveAnnouncement": "{header} flyttad till position {position} av {count}",
+    "columnMoveHint": "Alt (Alternativ på Mac) och vänster eller höger piltangent flyttar den här kolumnen",
+    "columnMoveBlocked": "{header} kan inte flyttas längre",
     "editCell": "Redigera {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ändrad till {value}",
