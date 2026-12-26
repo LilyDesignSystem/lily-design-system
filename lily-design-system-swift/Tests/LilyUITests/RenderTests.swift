@@ -621,6 +621,24 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(stops == 1)
 }
 
+@Test func dateDraftKeepsAnEchoOnlyAtTheSamePrecision() {
+    var draft = DateFieldDraft()
+    draft.read("2024-02-29", at: .day)
+    #expect(draft.parts.day == "29")
+    draft.read("2024-02-29", at: .month)
+    #expect(draft.parts == DateParts())
+    draft.parts.month = "3"
+    draft.read("", at: .month)
+    #expect(draft.parts.month == "3")
+    draft.read("", at: .day)
+    #expect(draft.parts == DateParts())
+    draft.parts = DateParts(year: "7", month: "2", day: "3")
+    draft.read("0007-02-03", at: .day)
+    #expect(draft.parts.year == "7")
+    draft.read("1998", at: .year)
+    #expect(draft.parts == DateParts(year: "1998"))
+}
+
 @MainActor @Test func dateWarningsRequireSpokenLabelsOnlyForShownParts() {
     let labels: [DateFieldPart: String] = [.day: "\u{3000}", .month: "\t\u{00a0}", .year: "  年  "]
     #expect(DateField.warnings(precision: .day, labels: labels).count == 2)

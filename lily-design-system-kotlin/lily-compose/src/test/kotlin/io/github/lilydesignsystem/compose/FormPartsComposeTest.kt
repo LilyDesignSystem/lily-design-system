@@ -48,6 +48,39 @@ class FormPartsComposeTest {
         assertEquals("1949-02-03", value)
     }
 
+    @Test fun aPrecisionChangeReadsTheBoundValueEvenWhenItHasNotChanged() {
+        var value by mutableStateOf("2024-02-29")
+        var precision by mutableStateOf(DateFieldPrecision.Day)
+        rule.setContent { DateField("Date", parts, DateFieldOrder.Dmy, value, { value = it }, precision = precision) }
+        fun text(part: String) = rule.onNodeWithContentDescription("Date\n$part")
+            .fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+        assertEquals("29", text("Day"))
+        rule.runOnIdle { precision = DateFieldPrecision.Month }
+        assertEquals("", text("Month"))
+        assertEquals("", text("Year"))
+        assertEquals("2024-02-29", value)
+        rule.onNodeWithContentDescription("Date\nMonth").performTextInput("3")
+        assertEquals("3", text("Month"))
+        assertEquals("", value)
+        rule.runOnIdle { precision = DateFieldPrecision.Day }
+        assertEquals("", text("Day"))
+        assertEquals("", text("Month"))
+        rule.runOnIdle {
+            precision = DateFieldPrecision.Year
+            value = "1998"
+        }
+        assertEquals("1998", text("Year"))
+    }
+
+    @Test fun anEmptyModelDoesNotCarryPartialPartsIntoAnotherPrecision() {
+        var precision by mutableStateOf(DateFieldPrecision.Day)
+        rule.setContent { DateField("Date", parts, DateFieldOrder.Ymd, "", {}, precision = precision) }
+        val year = rule.onNodeWithContentDescription("Date\nYear")
+        year.performTextInput("7")
+        rule.runOnIdle { precision = DateFieldPrecision.Year }
+        assertEquals("", year.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+    }
+
     @Test fun aDateFieldWarnsForAMissingPartLabel() {
         assertEquals(2, dateFieldWarnings(DateFieldPrecision.Day, mapOf(DateFieldPart.Year to "Year")).size)
         assertEquals(0, dateFieldWarnings(DateFieldPrecision.Year, mapOf(DateFieldPart.Year to "Year")).size)

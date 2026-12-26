@@ -165,6 +165,46 @@ public class FormPartsControlTests
     }
 
     [Fact]
+    public void ReapplyingDateSettingsPreservesTheDraftAndItsEditingControl()
+    {
+        var field = new DateField { Order = "dmy" };
+        var day = field.PartEntries["day"];
+        day.Text = "7";
+        field.Order = "dmy";
+        field.Precision = "day";
+        Assert.Same(day, field.PartEntries["day"]);
+        Assert.Equal("7", day.Text);
+        field.Precision = "month";
+        Assert.Equal("", field.PartEntries["month"].Text);
+        field.Precision = "day";
+        Assert.Equal("", field.PartEntries["day"].Text);
+    }
+
+    [Fact]
+    public void AnInvalidDateSettingLeavesTheOriginalControlsUsable()
+    {
+        var field = new DateField { Value = "2024-02-29", Order = "dmy" };
+        var day = field.PartEntries["day"];
+        Assert.Throws<FormPartsException>(() => field.Order = "unknown");
+        Assert.Equal("dmy", field.Order);
+        Assert.Throws<FormPartsException>(() => field.Precision = "week");
+        Assert.Equal("day", field.Precision);
+        Assert.Same(day, field.PartEntries["day"]);
+        day.Text = "28";
+        Assert.Equal("2024-02-28", field.Value);
+    }
+
+    [Fact]
+    public void AnExternalDateFillsEntriesWithoutWritingAPaddedValueBack()
+    {
+        var field = new DateField { Value = "7-2-3" };
+        Assert.Equal("7-2-3", field.Value);
+        Assert.Equal("3", field.PartEntries["day"].Text);
+        field.PartEntries["day"].Text = "4";
+        Assert.Equal("0007-02-04", field.Value);
+    }
+
+    [Fact]
     public void ADatePartRemovedByPrecisionCannotChangeTheDate()
     {
         var field = new DateField { Value = "2020-12-31" };

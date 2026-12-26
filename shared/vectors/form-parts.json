@@ -1021,6 +1021,54 @@
         0
       ],
       "expected": "not-a-number"
-    }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024-02-29", "year"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024", "month"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024", "day"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["", "month"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["", "year"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "splitDateValue",
+      "args": ["2024-2-29", "month"],
+      "expected": { "year": "", "month": "", "day": "" }
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{ "year": "2024", "month": "2", "day": "" }, "year"],
+      "expected": "2024"
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{ "year": "2024", "month": "2", "day": "" }, "month"],
+      "expected": "2024-02"
+    },
+    {
+      "fn": "joinDateParts",
+      "args": [{ "year": "2024", "month": "2", "day": "" }, "day"],
+      "expected": ""
+    },
+    { "fn": "quantityProblem", "args": ["350.5", 0, 300], "expected": "above-maximum" },
+    { "fn": "quantityProblem", "args": ["350.5", 0, 660], "expected": null },
+    { "fn": "quantityProblem", "args": ["350.5", 0, null], "expected": null }
   ]
 }

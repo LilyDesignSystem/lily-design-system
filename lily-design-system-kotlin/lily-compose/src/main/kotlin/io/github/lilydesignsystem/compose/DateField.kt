@@ -56,9 +56,10 @@ public fun DateField(
 ) {
     val styles = LocalLilyTextStyles.current
     val decoration = LocalLilyDecoration.current
-    var parts by remember { mutableStateOf(splitDateValue(value, precision)) }
+    // An unfinished edit belongs to a single precision, even when the bound value stays empty.
+    var parts by remember(precision) { mutableStateOf(splitDateValue(value, precision)) }
     // A value set from outside fills the parts; one the parts produced leaves them as typed.
-    LaunchedEffect(value) { if (value != joinDateParts(parts, precision)) parts = splitDateValue(value, precision) }
+    LaunchedEffect(value, precision) { if (value != joinDateParts(parts, precision)) parts = splitDateValue(value, precision) }
     LaunchedEffect(precision, partLabels) { dateFieldWarnings(precision, partLabels).forEach { LilyWarnings.warn(it) } }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         BasicText(label, style = styles.body, modifier = Modifier.clearAndSetSemantics {})

@@ -5,6 +5,19 @@
 import LilyCore
 import SwiftUI
 
+// An incomplete edit and a cleared field both bind to "". Keep the edit only at its original precision.
+struct DateFieldDraft {
+    var parts = DateParts()
+    private var precision: DateFieldPrecision?
+
+    mutating func read(_ value: String, at next: DateFieldPrecision) {
+        if precision != next || value != joinDateParts(parts, next) {
+            parts = splitDateValue(value, next)
+        }
+        precision = next
+    }
+}
+
 public struct DateField: View {
     private let label: String
     private let labels: [DateFieldPart: String]
@@ -13,7 +26,7 @@ public struct DateField: View {
     private let description: String?
     private let error: String?
     @Binding private var value: String
-    @State private var parts = DateParts()
+    @State private var draft = DateFieldDraft()
 
     /// - Parameters:
     ///   - label: names the whole date ("Date of birth"); the group's accessibility label.
@@ -66,23 +79,22 @@ public struct DateField: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: label))
-        .onAppear {
-            parts = splitDateValue(value, precision)
+        .onChange(of: precision, initial: true) { _, next in
+            draft.read(value, at: next)
             LilySemantics.warn(Self.warnings(precision: precision, labels: labels))
         }
         .onChange(of: value) { _, next in
-            // A value set from outside fills the parts; one the parts produced leaves them as typed.
-            if next != joinDateParts(parts, precision) { parts = splitDateValue(next, precision) }
+            draft.read(next, at: precision)
         }
         .onChange(of: error, LilySemantics.errorChanged)
     }
 
     private func binding(_ part: DateFieldPart) -> Binding<String> {
         Binding(
-            get: { parts[part] },
+            get: { draft.parts[part] },
             set: { text in
-                parts[part] = String(text.prefix(part == .year ? 4 : 2))
-                value = joinDateParts(parts, precision)
+                draft.parts[part] = String(text.prefix(part == .year ? 4 : 2))
+                value = joinDateParts(draft.parts, precision)
             })
     }
 }

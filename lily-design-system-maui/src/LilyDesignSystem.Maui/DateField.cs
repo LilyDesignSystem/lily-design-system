@@ -39,7 +39,7 @@ public class DateField : VerticalStackLayout
         Children.Add(description);
         Children.Add(error);
         Children.Add(row);
-        Rebuild();
+        Rebuild(FormParts.DateSequence(order, precision));
     }
 
     /// <summary>Names the whole date ("Date of birth"); spoken before each part's label.</summary>
@@ -55,10 +55,31 @@ public class DateField : VerticalStackLayout
     public string? YearLabel { get => yearLabel; set { yearLabel = value; UpdateLabels(false); } }
 
     /// <summary>The order the reader writes a date in: "ymd", "dmy" or "mdy". The app's, never assumed.</summary>
-    public string Order { get => order; set { order = value; Rebuild(); } }
+    public string Order
+    {
+        get => order;
+        set
+        {
+            if (value == order) return;
+            var sequence = FormParts.DateSequence(value, precision);
+            order = value;
+            Rebuild(sequence);
+        }
+    }
 
     /// <summary>"day" (all three parts), "month" or "year".</summary>
-    public string Precision { get => precision; set { precision = value; parts = FormParts.SplitDateValue(Value, value); Rebuild(); } }
+    public string Precision
+    {
+        get => precision;
+        set
+        {
+            if (value == precision) return;
+            var sequence = FormParts.DateSequence(order, value);
+            parts = FormParts.SplitDateValue(Value, value);
+            precision = value;
+            Rebuild(sequence);
+        }
+    }
 
     /// <summary>Help text, such as an example date, spoken after each part's label.</summary>
     public string? Description { get => descriptionText; set { descriptionText = value; UpdateLabels(false); } }
@@ -101,13 +122,13 @@ public class DateField : VerticalStackLayout
         if (announce && IsLoaded) LilyAnnouncer.Announce(Error);
     }
 
-    private void Rebuild()
+    private void Rebuild(IReadOnlyList<string> sequence)
     {
         foreach (var entry in entries.Values) entry.TextChanged -= PartChanged;
         partLabels.Clear();
         row.Children.Clear();
         entries.Clear();
-        foreach (var part in FormParts.DateSequence(Order, Precision))
+        foreach (var part in sequence)
         {
             var entry = new Entry
             {
@@ -128,6 +149,8 @@ public class DateField : VerticalStackLayout
     private void PartChanged(object? sender, TextChangedEventArgs e)
     {
         var part = entries.First(pair => pair.Value == sender).Key;
+        // Filling the entries from Value also raises TextChanged. Only edits write back to the binding.
+        if (parts[part] == (e.NewTextValue ?? "")) return;
         parts = part switch
         {
             "year" => parts with { Year = e.NewTextValue ?? "" },
