@@ -23,7 +23,7 @@
 //   - components/date-field/index.md (canonical contract)
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
-import { followReset } from "../lib/after-form-reset.js";
+import { afterFieldReset } from "../lib/after-form-reset.js";
 import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 import { dateParts, dateSequence, join, split, type Part, type Parts } from "../lib/date-parts.js";
@@ -60,11 +60,11 @@ export class DateField extends HTMLElement {
     #errorEl: HTMLParagraphElement | null = null;
     #baseId = "";
     #initial: string | null = null;
-    #follow = followReset(() => this.#reflectValue());
+    #stopReset?: () => void;
 
     connectedCallback(): void {
         if (this.#built) {
-            this.#follow(this.#fieldset?.form ?? null);
+            this.#stopReset = afterFieldReset(this.#fieldset!, this.#reflectValue);
             return;
         }
         this.#built = true;
@@ -102,13 +102,16 @@ export class DateField extends HTMLElement {
 
         this.#initial = this.getAttribute("value");
         this.#sync("precision");
+        this.#stopReset = afterFieldReset(fieldset, this.#reflectValue);
     }
 
     disconnectedCallback(): void {
-        this.#follow(null);
+        this.#stopReset?.();
+        this.#stopReset = undefined;
     }
 
-    attributeChangedCallback(name: string): void {
+    attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
+        if (name === "precision" && oldValue === newValue) return;
         this.#sync(name);
     }
 
@@ -183,7 +186,6 @@ export class DateField extends HTMLElement {
             if (form === null) element.removeAttribute("form");
             else element.setAttribute("form", form);
         }
-        if (this.isConnected) this.#follow(fieldset.form);
         const name = this.getAttribute("name");
         const autocomplete = this.getAttribute("autocomplete");
         const required = this.hasAttribute("required");

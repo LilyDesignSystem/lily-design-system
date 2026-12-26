@@ -3,6 +3,7 @@
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
 import { computed, ref, useAttrs, useId, watch } from "vue";
+import { acceptQuantityEdit } from "./quantity-edit";
 import { useFormReset, useFormResetOf } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -71,6 +72,18 @@ const takeUnitReset = useFormResetOf(select, () => {
     unit.value = restored?.value ?? "";
     if (select.value) select.value.value = restored?.value ?? "";
 });
+
+function editMagnitude(event: Event) {
+    const field = event.currentTarget as HTMLInputElement;
+    if (acceptQuantityEdit(field, magnitude.value)) magnitude.value = field.value;
+}
+
+function editUnit(event: Event) {
+    const field = event.currentTarget as HTMLSelectElement;
+    if (!acceptQuantityEdit(field, chosen.value!.value)) return;
+    takeUnitReset();
+    unit.value = field.value;
+}
 </script>
 
 <template>
@@ -86,7 +99,7 @@ const takeUnitReset = useFormResetOf(select, () => {
             ref="number"
             :form="form"
             :value="magnitude"
-            @input="magnitude = ($event.target as HTMLInputElement).value"
+            @input="editMagnitude"
             class="quantity-input-div-magnitude"
             :name="name ? `${name}-magnitude` : undefined"
             type="number"
@@ -105,10 +118,7 @@ const takeUnitReset = useFormResetOf(select, () => {
                 ref="select"
                 :form="form"
                 :value="chosen?.value"
-                @change="
-                    takeUnitReset();
-                    unit = ($event.target as HTMLSelectElement).value;
-                "
+                @change="editUnit"
                 class="quantity-input-div-unit"
                 :name="name ? `${name}-unit` : undefined"
                 :required="required"

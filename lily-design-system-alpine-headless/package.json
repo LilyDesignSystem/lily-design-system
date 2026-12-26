@@ -71,6 +71,7 @@
     "clipboard-copy.js",
     "accordion-reset.js",
     "after-form-reset.js",
+    "quantity-limits.js",
     "menu-popup.js",
     "widget-keys.js",
     "page-check.js",

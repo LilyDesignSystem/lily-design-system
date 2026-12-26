@@ -10,7 +10,7 @@
 <div class="@($"quantity-input-div {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
     <label for="@($"{BaseId}-magnitude")">@MagnitudeLabel</label>
     <input class="quantity-input-div-magnitude" id="@($"{BaseId}-magnitude")" form="@Form" name="@(string.IsNullOrEmpty(Name) ? null : $"{Name}-magnitude")"
-           type="number" inputmode="decimal" min="@chosen?.Min" max="@chosen?.Max" step="@chosen?.Step"
+           type="number" inputmode="decimal" min="@Number(chosen?.Min)" max="@Number(chosen?.Max)" step="@Number(chosen?.Step)"
            @bind:get="Magnitude" @bind:set="SetMagnitudeAsync" @bind:event="oninput"
            aria-describedby="@(Units.Count == 1 ? $"{BaseId}-unit" : null)" required="@Required" disabled="@Disabled" />
     @if (Units.Count > 1)
@@ -60,6 +60,7 @@
 
     private readonly string _generatedId = $"quantity-input-div-{Guid.NewGuid():N}";
     private string BaseId => Id ?? _generatedId;
+    private static string? Number(decimal? value) => value?.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
     private async Task SetMagnitudeAsync(string? value)
     {
@@ -70,7 +71,7 @@
 
     private async Task SetUnitAsync(string? value)
     {
-        if (Disabled || (!string.IsNullOrEmpty(value) && !Units.Any(option => option.Value == value))) return;
+        if (Disabled || (value is not null && !Units.Any(option => option.Value == value))) return;
         Unit = value ?? "";
         await UnitChanged.InvokeAsync(Unit);
     }

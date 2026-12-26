@@ -211,3 +211,37 @@ test.each(["single", "empty", "multiple"])(
         }
     },
 );
+
+test.each(["disabled", "missing"])(
+    "ignores a queued edit when the field or choice is %s",
+    async (reason) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        try {
+            const group = form.appendChild(document.createElement("fieldset"));
+            render(Subject, {
+                target: group,
+                props: { ...base, name: "mass", magnitude: "350.5", unit: "[lb_av]" },
+            });
+            const amount = group.querySelector("input")!;
+            const unit = group.querySelector("select")!;
+            if (reason === "disabled") {
+                group.disabled = true;
+                await fireEvent.input(amount, { target: { value: "41" } });
+            }
+            const next = reason === "disabled" ? "kg" : "removed";
+            await fireEvent.change(unit, { target: { value: next } });
+            group.disabled = false;
+            expect([amount.value, unit.value, amount.max]).toEqual(["350.5", "[lb_av]", "660"]);
+            expect([...new FormData(form).values()]).toEqual(["350.5", "[lb_av]"]);
+            await fireEvent.change(unit, { target: { value: "kg" } });
+            expect([amount.value, unit.value, amount.max, amount.validity.rangeOverflow]).toEqual([
+                "350.5",
+                "kg",
+                "300",
+                true,
+            ]);
+        } finally {
+            form.remove();
+        }
+    },
+);

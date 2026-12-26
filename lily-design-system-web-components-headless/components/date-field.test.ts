@@ -211,3 +211,33 @@ test.each([false, true])(
         }
     },
 );
+
+test("reapplying the same precision keeps an unfinished date until precision really changes", () => {
+    const host = render(
+        `<lily-date-field label="Date" ${LABELS} precision="day"></lily-date-field>`,
+    );
+    const year = host.querySelector<HTMLInputElement>(".date-field-year")!;
+    type(year, "7");
+    host.setAttribute("precision", "day");
+    expect(year.value).toBe("7");
+    host.setAttribute("precision", "year");
+    expect(year.value).toBe("");
+});
+
+test("reflects a reset when the external form was inserted after upgrade", async () => {
+    const host = render(
+        `<lily-date-field label="Date" ${LABELS} value="2024-02-29" form="late"></lily-date-field>`,
+    );
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "late";
+    const day = host.querySelector<HTMLInputElement>(".date-field-day")!;
+    type(day, "3");
+    const replacement = document.createElement("form");
+    replacement.id = "late";
+    form.replaceWith(replacement);
+    expect(host.getAttribute("value")).toBe("2024-02-03");
+    replacement.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(day.value).toBe("29");
+    expect(host.getAttribute("value")).toBe("2024-02-29");
+});

@@ -10,6 +10,10 @@ With `name="weight"`, the form sends `weight-magnitude` and `weight-unit`. The u
 
 Changing the unit updates the number's limits and keeps the amount as entered. A reset restores the defaults from the `magnitude` and `unit` attributes. If that unit is unavailable, the first available unit supplies the limits and the submitted value. Cancelling the reset preserves the edit.
 
+Updating labels or unit limits keeps the active field focused. The number
+field also stays in place when the list changes to a single unit. The
+limits update before an `input` event bubbles to the form.
+
 ## Usage
 
 From the Storybook story, `components/quantity-input-div.stories.ts`.

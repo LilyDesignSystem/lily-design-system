@@ -103,6 +103,7 @@
 
     private async Task UpdateAsync(string part, string text)
     {
+        if (Disabled || !Shown.Contains(part)) return;
         _parts = new Dictionary<string, string>(_parts) { [part] = text };
         await SetValueAsync(Join(_parts, Shown));
     }

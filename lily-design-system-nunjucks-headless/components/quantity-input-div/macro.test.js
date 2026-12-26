@@ -151,3 +151,22 @@ it("keeps limits in sync with the selected unit across external resets and clean
     choose("g");
     expect(limits()).toEqual(["0", "300", "0.1", true, "420"]);
 });
+
+it("uses current option limits on input and observes edits to unit definitions until cleanup", async () => {
+    const { document } = render("quantity-input-div", { units, magnitude: "350.5", unit: "kg" });
+    const stops = autoInit(document);
+    const select = document.querySelector("select");
+    const amount = document.querySelector("input");
+    select.value = "[lb_av]";
+    select.dispatchEvent(new document.defaultView.Event("input", { bubbles: true }));
+    expect(amount.max).toBe("660");
+    const option = select.options[1];
+    option.dataset.max = "0";
+    option.removeAttribute("data-step");
+    await Promise.resolve();
+    expect([amount.value, amount.max, amount.step]).toEqual(["350.5", "0", ""]);
+    stops.forEach((stop) => stop());
+    option.dataset.max = "100";
+    await Promise.resolve();
+    expect(amount.max).toBe("0");
+});

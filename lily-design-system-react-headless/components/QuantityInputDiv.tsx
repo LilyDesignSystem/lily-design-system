@@ -3,6 +3,7 @@
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
 import React, { useId, useRef } from "react";
 import { useFollowedProp } from "./followed-prop";
+import { acceptQuantityEdit } from "./quantity-edit";
 import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -119,6 +120,7 @@ export default function QuantityInputDiv({
                 step={chosen?.step}
                 value={magnitude}
                 onChange={(event) => {
+                    if (!acceptQuantityEdit(event.currentTarget, magnitude)) return;
                     takeMagnitudeReset();
                     setMagnitude(event.target.value);
                     onMagnitudeChange?.(event.target.value);
@@ -138,6 +140,7 @@ export default function QuantityInputDiv({
                         name={name ? `${name}-unit` : undefined}
                         value={chosen?.value}
                         onChange={(event) => {
+                            if (!acceptQuantityEdit(event.currentTarget, available)) return;
                             takeUnitReset();
                             setUnit(event.target.value);
                             onUnitChange?.(event.target.value);

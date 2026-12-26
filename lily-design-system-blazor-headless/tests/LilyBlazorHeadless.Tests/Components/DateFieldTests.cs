@@ -19,6 +19,20 @@ public class DateFieldTests : TestContext
         cut.FindAll("input").Select(i => i.GetAttribute("class") ?? "").ToArray();
 
     [Fact]
+    public void A_disabled_date_ignores_late_input_and_preserves_its_previous_parts()
+    {
+        var changes = new List<string>();
+        var cut = Make(p => p.Add(x => x.Value, "2024-02-29").Add(x => x.ValueChanged, changes.Add));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Find(".date-field-day").Input("05");
+        Assert.Empty(changes);
+        Assert.Equal("2024-02-29", cut.Instance.Value);
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Find(".date-field-month").Input("03");
+        Assert.Equal(new[] { "2024-03-29" }, changes);
+    }
+
+    [Fact]
     public void Parent_updates_keep_partial_edits_until_a_new_date_is_supplied()
     {
         var cut = Make();

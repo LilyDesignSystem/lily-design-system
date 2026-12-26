@@ -3,6 +3,7 @@
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
 import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
+import { acceptQuantityEdit } from "./quantity-edit";
 import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -146,6 +147,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                 value={magnitude()}
                 defaultValue={magnitude()}
                 onInput={(event) => {
+                    if (!acceptQuantityEdit(event.currentTarget, magnitude())) return;
                     takeMagnitudeReset();
                     setMagnitude(event.target.value);
                     p.onMagnitudeChange?.(event.target.value);
@@ -164,6 +166,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                         name={p.name ? `${p.name}-unit` : undefined}
                         value={chosen()?.value}
                         onChange={(event) => {
+                            if (!acceptQuantityEdit(event.currentTarget, unit())) return;
                             takeUnitReset();
                             setUnit(event.target.value);
                             p.onUnitChange?.(event.target.value);

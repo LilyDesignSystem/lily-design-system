@@ -42,6 +42,7 @@ function isComponentSource(name) {
             "autosuggest-keys.ts",
             "button-countdown.ts",
             "date-parts.ts",
+            "quantity-edit.ts",
             "dial-keys.ts",
             "file-tree-keys.ts",
             "horizontal-scroll.ts",

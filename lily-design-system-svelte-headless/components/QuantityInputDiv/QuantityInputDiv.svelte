@@ -34,6 +34,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { resetEdits } from "../Form/isolated-reset";
+    import { acceptQuantityEdit } from "../quantity-edit";
     import { formOwner } from "../after-form-reset";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
@@ -164,6 +165,7 @@
         {form}
         value={magnitude}
         oninput={(event) => {
+            if (!acceptQuantityEdit(event.currentTarget, magnitude)) return;
             edits.record("magnitude");
             magnitude = event.currentTarget.value;
         }}
@@ -181,6 +183,7 @@
             {form}
             value={`${chosen!.value}`}
             onchange={(event) => {
+                if (!acceptQuantityEdit(event.currentTarget, chosen!.value)) return;
                 edits.record("unit");
                 unit = event.currentTarget.value;
             }}

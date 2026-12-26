@@ -222,3 +222,76 @@ test("malformed options do not break the remaining units or leave stale limits",
     expect([...new FormData(form).values()]).toEqual(["0"]);
     expect(host.querySelector("input")!.hasAttribute("min")).toBe(false);
 });
+
+function renderQuantity() {
+    document.body.innerHTML = `<lily-quantity-input-div units='${UNITS}' name="mass" magnitude="70" form="late"></lily-quantity-input-div>`;
+    const host = document.querySelector("lily-quantity-input-div") as QuantityInputDiv;
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "late";
+    return {
+        host,
+        form,
+        number: host.querySelector("input")!,
+        select: host.querySelector("select")!,
+    };
+}
+
+test("keeps the active fields while updating labels, form and limits", () => {
+    const { host, number, select, form } = renderQuantity();
+    number.focus();
+    number.value = "350.5";
+    host.setAttribute("magnitude-label", "Weight");
+    host.setAttribute("required", "");
+    expect(document.activeElement).toBe(number);
+    expect(number.labels![0].textContent).toBe("Weight");
+    expect(number.required).toBe(true);
+    select.focus();
+    select.value = "[lb_av]";
+    select.dispatchEvent(new Event("change"));
+    host.setAttribute("unit-label", "Measure");
+    const units = JSON.parse(UNITS);
+    units[1].max = 360;
+    host.setAttribute("units", JSON.stringify(units.reverse()));
+    expect(document.activeElement).toBe(select);
+    expect(select.labels![0].textContent).toBe("Measure");
+    expect([number.value, number.max, select.value]).toEqual(["350.5", "360", "[lb_av]"]);
+    expect([...new FormData(form).values()]).toEqual(["350.5", "[lb_av]"]);
+    host.setAttribute("form", "new");
+    expect(number.form).toBeNull();
+    expect(select.form).toBeNull();
+    expect([...new FormData(form)]).toEqual([]);
+});
+
+test("updates limits before input bubbles to a consumer", () => {
+    const { host, number, select } = renderQuantity();
+    const observed: string[] = [];
+    host.addEventListener("input", () => observed.push(number.max));
+    select.value = "[lb_av]";
+    select.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(observed).toEqual(["660"]);
+});
+
+test("a form inserted after upgrade can reset the unit and limits", async () => {
+    const { form, number, select } = renderQuantity();
+    select.value = "[lb_av]";
+    select.dispatchEvent(new Event("change"));
+    expect(number.max).toBe("660");
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect([select.value, number.max]).toEqual(["kg", "300"]);
+});
+
+test("a single unit can become a choice without replacing the magnitude editor", () => {
+    const { host, number, form } = renderQuantity();
+    number.focus();
+    number.value = "0";
+    host.setAttribute("units", JSON.stringify([{ value: "g", label: "grams", step: "any" }]));
+    expect(document.activeElement).toBe(number);
+    expect(number.getAttribute("aria-describedby")).toBe(host.querySelector("span")!.id);
+    expect([number.min, number.max, number.step]).toEqual(["", "", "any"]);
+    expect([...new FormData(form).values()]).toEqual(["0", "g"]);
+    host.setAttribute("units", UNITS);
+    expect(number.hasAttribute("aria-describedby")).toBe(false);
+    expect(document.activeElement).toBe(number);
+    expect([...new FormData(form).values()]).toEqual(["0", "kg"]);
+});

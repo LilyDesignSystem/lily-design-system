@@ -10,6 +10,7 @@ import {
     model,
     OnInit,
 } from "@angular/core";
+import { acceptQuantityEdit } from "./quantity-edit";
 import { restoreOnFormReset, restoreOnOwnFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -43,7 +44,7 @@ export interface QuantityUnit {
             [attr.max]="chosen()?.max ?? null"
             [attr.step]="chosen()?.step ?? null"
             [value]="magnitude()"
-            (input)="magnitude.set($any($event.target).value)"
+            (input)="editMagnitude($any($event.target))"
             [attr.aria-describedby]="units().length === 1 ? baseId() + '-unit' : null"
             [required]="required()"
             [disabled]="disabled()"
@@ -54,7 +55,7 @@ export interface QuantityUnit {
                 class="quantity-input-div-unit"
                 [id]="baseId() + '-unit'"
                 [attr.form]="form() ?? null" [attr.name]="name() ? name() + '-unit' : null"
-                (change)="takeUnitReset(); unit.set($any($event.target).value)"
+                (change)="editUnit($any($event.target))"
                 [required]="required()"
                 [disabled]="disabled()"
             >
@@ -105,7 +106,17 @@ export class QuantityInputDiv implements OnInit {
         () => this.units().find((u) => u.value === this.currentUnit()) ?? this.units()[0],
     );
 
-    protected readonly takeUnitReset: () => boolean;
+    private readonly takeUnitReset: () => boolean;
+
+    protected editMagnitude(field: HTMLInputElement): void {
+        if (acceptQuantityEdit(field, this.magnitude())) this.magnitude.set(field.value);
+    }
+
+    protected editUnit(field: HTMLSelectElement): void {
+        if (!acceptQuantityEdit(field, this.chosen()!.value)) return;
+        this.takeUnitReset();
+        this.unit.set(field.value);
+    }
 
     constructor() {
         effect(() => {

@@ -3,7 +3,7 @@
 // one unit, a labelled unit <select>; one unit is text linked by aria-describedby. Nothing is converted.
 // Attributes: label, magnitude-label, unit-label, units (a JSON array of { value, label, min?, max?, step? }), magnitude,
 //   unit, name, required, disabled, id (read once). Properties: magnitude, unit.
-import { followReset } from "../lib/after-form-reset.js";
+import { afterFieldReset } from "../lib/after-form-reset.js";
 import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -28,7 +28,7 @@ export class QuantityInputDiv extends HTMLElement {
     #number: HTMLInputElement | null = null;
     #select: HTMLSelectElement | null = null;
     #baseId = "";
-    #follow = followReset(() => this.#limit());
+    #stopReset?: () => void;
 
     #units(): Unit[] {
         try {
@@ -53,128 +53,133 @@ export class QuantityInputDiv extends HTMLElement {
             : (this.getAttribute("unit") ?? this.#units()[0]?.value ?? "");
     }
 
-    // A change to any attribute is shown (tasks.md P50-T28): the parts are built again. magnitude and unit are the defaults: an
-    // amount the person typed and a unit they chose stay, while that unit is still offered.
     static get observedAttributes(): string[] {
         return [...HANDLED].filter((name) => name !== "id").concat("class");
     }
 
-    attributeChangedCallback(): void {
-        const root = this.#root;
-        const number = this.#number;
-        if (!root || !number) return;
-        const typed = number.value !== number.defaultValue ? number.value : null;
-        const select = this.#select;
-        const chosen = select && !select.selectedOptions[0]?.defaultSelected ? select.value : null;
-        root.className = rootClassName(this, "quantity-input-div");
-        setOrRemove(root, "aria-label", this.getAttribute("label"));
-        root.replaceChildren();
-        this.#select = null;
-        this.#fill(root);
-        if (typed !== null) this.#number!.value = typed;
-        if (chosen !== null && this.#select) {
-            const option = Array.from((this.#select as HTMLSelectElement).options).find(
-                (o) => o.value === chosen,
-            );
-            if (option) option.selected = true;
-        }
-        if (this.isConnected) this.#follow(this.#number?.form ?? null);
-        this.#limit();
+    attributeChangedCallback(name: string, before: string | null, after: string | null): void {
+        if (this.#root && before !== after) this.#sync(name);
     }
 
     disconnectedCallback(): void {
-        this.#follow(null);
+        this.#stopReset?.();
+        this.#stopReset = undefined;
     }
 
     connectedCallback(): void {
-        if (this.#root) {
-            this.#follow(this.#number?.form ?? null);
-            this.#limit();
-            return;
-        }
-        this.#baseId = this.getAttribute("id") || nextId("lily-quantity-input-div");
-        if (this.hasAttribute("id")) this.removeAttribute("id");
+        if (!this.#root) {
+            this.#baseId = this.getAttribute("id") || nextId("lily-quantity-input-div");
+            this.removeAttribute("id");
+            const root = document.createElement("div");
+            root.setAttribute("role", "group");
+            passThroughAttributes(this, root, HANDLED);
 
-        const root = document.createElement("div");
-        root.className = rootClassName(this, "quantity-input-div");
-        root.setAttribute("role", "group");
-        setOrRemove(root, "aria-label", this.getAttribute("label"));
-        passThroughAttributes(this, root, HANDLED);
-        this.#fill(root);
-        this.#root = root;
-        this.appendChild(root);
-        this.#follow(this.#number?.form ?? null);
+            const label = document.createElement("label");
+            const number = document.createElement("input");
+            number.className = "quantity-input-div-magnitude";
+            number.id = label.htmlFor = this.#baseId + "-magnitude";
+            number.type = "number";
+            number.inputMode = "decimal";
+            root.append(label, number);
+            this.#number = number;
+            this.#root = root;
+            this.appendChild(root);
+            this.#sync("initial");
+        }
+        this.#stopReset = afterFieldReset(this.#number!, this.#limit);
         this.#limit();
     }
 
-    #fill(root: HTMLDivElement): void {
-        const baseId = this.#baseId;
-        const units = this.#units();
-        const name = this.getAttribute("name");
+    #field(field: HTMLInputElement | HTMLSelectElement, suffix: string): void {
         const form = this.getAttribute("form");
-        const required = this.hasAttribute("required");
-        const disabled = this.hasAttribute("disabled");
+        if (form === null) field.removeAttribute("form");
+        else field.setAttribute("form", form);
+        const name = this.getAttribute("name");
+        setOrRemove(field, "name", name ? name + "-" + suffix : null);
+        field.disabled = this.hasAttribute("disabled");
+        if (field.type !== "hidden") field.required = this.hasAttribute("required");
+    }
 
-        const label = document.createElement("label");
-        label.htmlFor = `${baseId}-magnitude`;
-        label.textContent = this.getAttribute("magnitude-label") ?? "";
-        const number = document.createElement("input");
-        if (form !== null) number.setAttribute("form", form);
-        number.className = "quantity-input-div-magnitude";
-        number.id = `${baseId}-magnitude`;
-        number.type = "number";
-        number.inputMode = "decimal";
-        if (name) number.name = `${name}-magnitude`;
-        number.defaultValue = this.getAttribute("magnitude") ?? "";
-        number.required = required;
-        number.disabled = disabled;
-        root.append(label, number);
+    // Keep the native editors in place across relabelling, validation and option updates.
+    #sync(changed: string): void {
+        const root = this.#root!;
+        const number = this.#number!;
+        root.className = rootClassName(this, "quantity-input-div");
+        setOrRemove(root, "aria-label", this.getAttribute("label"));
+        root.firstElementChild!.textContent = this.getAttribute("magnitude-label") ?? "";
+        this.#field(number, "magnitude");
+        if (changed === "initial" || changed === "magnitude") {
+            const pristine = number.value === number.defaultValue;
+            number.defaultValue = this.getAttribute("magnitude") ?? "";
+            if (pristine) number.value = number.defaultValue;
+        }
 
+        const units = this.#units();
         if (units.length > 1) {
-            const unitLabel = document.createElement("label");
-            unitLabel.htmlFor = `${baseId}-unit`;
-            unitLabel.textContent = this.getAttribute("unit-label") ?? "";
-            const select = document.createElement("select");
-            if (form !== null) select.setAttribute("form", form);
-            select.className = "quantity-input-div-unit";
-            select.id = `${baseId}-unit`;
-            if (name) select.name = `${name}-unit`;
-            const initial =
-                units.find((u) => u.value === this.getAttribute("unit"))?.value ?? units[0].value;
-            for (const u of units) {
-                const option = document.createElement("option");
-                option.value = u.value;
-                option.textContent = u.label;
-                option.defaultSelected = u.value === initial;
-                select.append(option);
+            if (!this.#select) {
+                this.#clearUnit();
+                const label = document.createElement("label");
+                const select = document.createElement("select");
+                select.className = "quantity-input-div-unit";
+                select.id = label.htmlFor = this.#baseId + "-unit";
+                select.addEventListener("input", this.#limit);
+                select.addEventListener("change", this.#limit);
+                root.append(label, select);
+                this.#select = select;
             }
-            select.required = required;
-            select.disabled = disabled;
-            select.addEventListener("change", () => this.#limit());
-            root.append(unitLabel, select);
-            this.#select = select;
-        } else if (units.length === 1) {
-            const unit = document.createElement("span");
-            unit.className = "quantity-input-div-unit";
-            unit.id = `${baseId}-unit`;
-            unit.textContent = units[0].label;
-            number.setAttribute("aria-describedby", unit.id);
-            root.append(unit);
-            if (name) {
-                const hidden = document.createElement("input");
-                if (form !== null) hidden.setAttribute("form", form);
-                hidden.type = "hidden";
-                hidden.name = `${name}-unit`;
-                hidden.value = units[0].value;
-                hidden.disabled = disabled;
-                root.append(hidden);
+            const select = this.#select;
+            select.previousElementSibling!.textContent = this.getAttribute("unit-label") ?? "";
+            this.#field(select, "unit");
+            if (changed === "initial" || changed === "units" || changed === "unit") {
+                const previous = select.options[select.selectedIndex];
+                const keep = previous && !previous.defaultSelected ? previous.value : null;
+                const initial =
+                    units.find((u) => u.value === this.getAttribute("unit")) ?? units[0];
+                const current = units.find((u) => u.value === keep) ?? initial;
+                select.replaceChildren(
+                    ...units.map(
+                        (u) =>
+                            new this.ownerDocument.defaultView!.Option(
+                                u.label,
+                                u.value,
+                                u === initial,
+                                u === current,
+                            ),
+                    ),
+                );
+            }
+        } else {
+            this.#clearUnit();
+            if (units.length === 1) {
+                const single = document.createElement("span");
+                single.className = "quantity-input-div-unit";
+                single.id = this.#baseId + "-unit";
+                single.textContent = units[0].label;
+                number.setAttribute("aria-describedby", single.id);
+                root.append(single);
+                if (this.getAttribute("name")) {
+                    const hidden = document.createElement("input");
+                    hidden.type = "hidden";
+                    hidden.value = units[0].value;
+                    this.#field(hidden, "unit");
+                    root.append(hidden);
+                }
             }
         }
-        this.#number = number;
+        this.#limit();
+    }
+
+    #clearUnit(): void {
+        this.#select?.removeEventListener("input", this.#limit);
+        this.#select?.removeEventListener("change", this.#limit);
+        this.#select = null;
+        const number = this.#number!;
+        number.removeAttribute("aria-describedby");
+        while (number.nextSibling) number.nextSibling.remove();
     }
 
     /** The number takes the limits of the unit chosen. */
-    #limit(): void {
+    #limit = (): void => {
         const units = this.#units();
         const chosen = units.find((u) => u.value === this.unit) ?? units[0];
         const number = this.#number;
@@ -184,5 +189,5 @@ export class QuantityInputDiv extends HTMLElement {
             if (value === undefined) number.removeAttribute(key);
             else number.setAttribute(key, String(value));
         }
-    }
+    };
 }

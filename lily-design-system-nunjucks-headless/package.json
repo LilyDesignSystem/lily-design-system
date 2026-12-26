@@ -82,6 +82,7 @@
     "components/composer-enter.js",
     "components/accordion-reset.js",
     "components/after-form-reset.js",
+    "components/quantity-limits.js",
     "components/wheel-picker.js",
     "components/text-length.js",
     "components/dialog-options.js",

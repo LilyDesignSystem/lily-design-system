@@ -69,4 +69,26 @@ describe("QuantityInputDiv", function () {
     it("each unit's limits sit on its option, for the consumer's script", async function () {
         expect(await $('option[value="[lb_av]"]').getAttribute("data-max")).toBe("660");
     });
+
+    it("supplies native constraints for the same amount in either unit", async function () {
+        const limits = await browser.execute(() => {
+            const amount = document.querySelector(".quantity-input-div-magnitude");
+            const select = document.querySelector(".quantity-input-div-unit");
+            amount.value = "350.5";
+            return Array.from(select.options, (option) => {
+                select.value = option.value;
+                for (const key of ["min", "max", "step"]) amount[key] = option.dataset[key];
+                return [
+                    select.value,
+                    amount.value,
+                    amount.validity.rangeOverflow,
+                    amount.validity.stepMismatch,
+                ];
+            });
+        });
+        expect(limits).toEqual([
+            ["kg", "350.5", true, false],
+            ["[lb_av]", "350.5", false, false],
+        ]);
+    });
 });

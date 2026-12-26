@@ -33,6 +33,32 @@ public class QuantityInputDivTests : TestContext
     }
 
     [Fact]
+    public void A_missing_selection_must_not_reset_the_unit_to_the_first_choice()
+    {
+        var changes = new List<string>();
+        var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "[lb_av]").Add(x => x.UnitChanged, changes.Add));
+        cut.Find("select").Change("");
+        Assert.Empty(changes);
+        Assert.Equal("[lb_av]", cut.Instance.Unit);
+        Assert.Equal("660", cut.Find("input").GetAttribute("max"));
+    }
+
+    [Fact]
+    public void Fractional_limits_use_html_numbers_regardless_of_the_app_culture()
+    {
+        var original = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("fr-FR");
+            var amount = Make([new QuantityUnit("m", "metres", -1.25m, 3.5m, 0.01m)]).Find("input");
+            Assert.Equal("-1.25", amount.GetAttribute("min"));
+            Assert.Equal("3.5", amount.GetAttribute("max"));
+            Assert.Equal("0.01", amount.GetAttribute("step"));
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = original; }
+    }
+
+    [Fact]
     public void A_late_change_cannot_select_a_removed_unit()
     {
         var changes = new List<string>();

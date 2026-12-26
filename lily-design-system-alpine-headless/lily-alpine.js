@@ -46,6 +46,7 @@ import { linkFieldMarkup } from "./field-control.js";
 
 import { watchAccordionReset } from "./accordion-reset.js";
 import { autosuggestKey } from "./autosuggest-keys.js";
+import { attachQuantityInput } from "./quantity-limits.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
@@ -2476,33 +2477,7 @@ export default function lily(Alpine) {
         let dispose;
         return {
             init() {
-                const amount = this.$el.querySelector("input.quantity-input-div-magnitude");
-                const unit = this.$el.querySelector("select.quantity-input-div-unit");
-                if (!amount || !unit) return;
-                const sync = () => {
-                    const option = unit.options[unit.selectedIndex];
-                    for (const key of ["min", "max", "step"]) {
-                        const limit = option?.getAttribute("data-" + key);
-                        if (limit == null) amount.removeAttribute(key);
-                        else amount.setAttribute(key, limit);
-                    }
-                };
-                sync();
-                unit.addEventListener("input", sync);
-                unit.addEventListener("change", sync);
-                const stopReset = afterFieldReset(unit, sync);
-                const observer = new MutationObserver(sync);
-                observer.observe(unit, {
-                    childList: true,
-                    subtree: true,
-                    attributeFilter: ["selected", "data-min", "data-max", "data-step"],
-                });
-                dispose = () => {
-                    observer.disconnect();
-                    stopReset();
-                    unit.removeEventListener("input", sync);
-                    unit.removeEventListener("change", sync);
-                };
+                dispose = attachQuantityInput(this.$el);
             },
             destroy() {
                 dispose?.();
