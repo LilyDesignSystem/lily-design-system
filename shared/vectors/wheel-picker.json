@@ -2,6 +2,150 @@
   "module": "wheel-picker",
   "description": "wheelMoveKey, wheelIndexNearest, nextWheelIndex, nextWheelPrefix and wheelTypeaheadIndex from shared/wheel-picker.ts. Labels avoid characters whose lower case depends on the locale (the module uses toLocaleLowerCase).",
   "cases": [
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "label": "A",
+            "value": "A",
+            "disabled": true
+          },
+          {
+            "label": "B",
+            "value": "B"
+          },
+          {
+            "label": "C",
+            "value": "C",
+            "disabled": true
+          },
+          {
+            "label": "D",
+            "value": "D"
+          },
+          {
+            "label": "E",
+            "value": "E",
+            "disabled": true
+          }
+        ],
+        4,
+        "Home",
+        {
+          "loop": true
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "label": "A",
+            "value": "A",
+            "disabled": true
+          },
+          {
+            "label": "B",
+            "value": "B"
+          },
+          {
+            "label": "C",
+            "value": "C",
+            "disabled": true
+          },
+          {
+            "label": "D",
+            "value": "D"
+          },
+          {
+            "label": "E",
+            "value": "E",
+            "disabled": true
+          }
+        ],
+        0,
+        "End",
+        {
+          "loop": true
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "label": "A",
+            "value": "A",
+            "disabled": true
+          },
+          {
+            "label": "B",
+            "value": "B"
+          },
+          {
+            "label": "C",
+            "value": "C",
+            "disabled": true
+          },
+          {
+            "label": "D",
+            "value": "D"
+          },
+          {
+            "label": "E",
+            "value": "E",
+            "disabled": true
+          }
+        ],
+        2,
+        "ArrowDown",
+        {
+          "loop": true
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "nextWheelIndex",
+      "args": [
+        [
+          {
+            "label": "A",
+            "value": "A",
+            "disabled": true
+          },
+          {
+            "label": "B",
+            "value": "B"
+          },
+          {
+            "label": "C",
+            "value": "C",
+            "disabled": true
+          },
+          {
+            "label": "D",
+            "value": "D"
+          },
+          {
+            "label": "E",
+            "value": "E",
+            "disabled": true
+          }
+        ],
+        2,
+        "ArrowUp",
+        {
+          "loop": true
+        }
+      ],
+      "expected": 3
+    },
     { "fn": "wheelMoveKey", "args": ["PageUp", "horizontal", true], "expected": "PageUp" },
     { "fn": "wheelMoveKey", "args": ["End", "horizontal", true], "expected": "End" },
     { "fn": "wheelMoveKey", "args": ["ArrowUp", "horizontal", true], "expected": null },
