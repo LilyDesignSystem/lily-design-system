@@ -162,6 +162,10 @@ public class GanttChartSlowSaveTests : TestContext
         Editor.KeyDown(Key("Enter"));
         Answer(s => s.SetResult());
         Assert.Equal("Bo", Button("owner").TextContent);
+        Assert.Equal("Owner is now Bo", Status); // the option's words, not its id (P89-T1d)
+        Undo();
+        Answer(s => s.SetResult());
+        Assert.Equal("Owner back to Ann", Status);
     }
 
     [Fact]

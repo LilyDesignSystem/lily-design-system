@@ -52,11 +52,15 @@ export function fieldValue(f: ResolvedField, values: FieldValues): unknown {
     return f.accessor ? f.accessor(row) : row[f.id];
 }
 
+/** The text `value` shows as in field `f`; empty when there is no value. */
+function shownText(f: ResolvedField, value: unknown, values: Record<string, unknown>): string {
+    if (value === null || value === undefined || value === "") return "";
+    return f.format ? f.format(value, values) : String(value);
+}
+
 /** The text a value shows as; empty when there is no value. */
 export function fieldText(f: ResolvedField, values: FieldValues): string {
-    const value = fieldValue(f, values);
-    if (value === null || value === undefined || value === "") return "";
-    return f.format ? f.format(value, values ?? {}) : String(value);
+    return shownText(f, fieldValue(f, values), values ?? {});
 }
 
 /** The text an editor starts with. */
@@ -80,7 +84,7 @@ export function parseDraft(f: ResolvedField, raw: Draft): unknown {
     return draft;
 }
 
-/** What committing a draft does: refused as invalid for the type, or accepted (and whether it differs from what was there). */
+/** What committing a draft does: refused as invalid for the type, or accepted (whether it differs from what was there, and `text`, the new value as it is shown). */
 export type EditOutcome =
     | { invalid: true; message?: string }
     | { invalid: false; value: unknown; previous: unknown; changed: boolean; text: string };
@@ -96,7 +100,8 @@ export function evaluateEdit(f: ResolvedField, values: FieldValues, raw: Draft):
         value,
         previous,
         changed: value !== previous,
-        text: value === null || value === undefined ? "" : String(value),
+        // As it will be shown (an option's label, a price with its currency), since this is what is announced (P89-T1d).
+        text: shownText(f, value, { ...values, [f.id]: value }),
     };
 }
 

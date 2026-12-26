@@ -1274,7 +1274,7 @@ public partial class GanttChart : ComponentBase
         if (!await SaveFieldAsync(edit, ResolveTaskLabel(task), field.Header)) return;
         _fieldHistory = step.History;
         await OnFieldEdit.InvokeAsync(edit);
-        var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
+        var text = TypedFields.TextOf(field, restored, task.Values);
         Announce((action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(ResolveTaskLabel(task), field.Header, text));
         _focusCellPending = true;
     }

@@ -154,11 +154,16 @@ internal static class TypedFields
     };
 
     /// <summary>The text a value shows as; empty when there is no value.</summary>
-    internal static string Text(DataGridColumn f, DataGridRow? values)
+    internal static string Text(DataGridColumn f, DataGridRow? values) => Shown(f, Value(f, values), values ?? new DataGridRow());
+
+    /// <summary>The text <paramref name="value"/> will show as once it is the field's value in <paramref name="values"/>: an option's label, a price with its currency.</summary>
+    internal static string TextOf(DataGridColumn f, object? value, DataGridRow? values)
+        => Shown(f, value, new DataGridRow(values ?? new DataGridRow()) { [f.Id] = value });
+
+    private static string Shown(DataGridColumn f, object? value, DataGridRow values)
     {
-        var value = Value(f, values);
         if (value is null or "") return "";
-        return f.Format is not null ? f.Format(value, values ?? new DataGridRow()) : Invariant(value);
+        return f.Format is not null ? f.Format(value, values) : Invariant(value);
     }
 
     /// <summary>The text an editor starts with.</summary>
@@ -212,7 +217,7 @@ internal static class TypedFields
         if (CellTypes.IsInvalidForType(f, value)) return new FieldEditOutcome(true);
         if (f.Validate?.Invoke(value, values ?? new DataGridRow()) is { } message) return new FieldEditOutcome(true, Message: message);
         var previous = Value(f, values);
-        return new FieldEditOutcome(false, value, previous, !SameValue(value, previous), value is null ? "" : Invariant(value));
+        return new FieldEditOutcome(false, value, previous, !SameValue(value, previous), TextOf(f, value, values));
     }
 
     /// <summary>One field for an export: typed values stay numbers, booleans and dates; everything else is the text shown.</summary>

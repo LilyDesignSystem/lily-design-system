@@ -134,6 +134,7 @@ describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
         expect(editor()!.value).toBe("b");
         await settle("resolve");
         expect(button("owner").textContent).toBe("Bo");
+        expect(status()).toBe("Owner is Bo"); // the option's words, not its id (P89-T1d)
         expect(asked).toHaveLength(2);
     });
 

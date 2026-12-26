@@ -10,6 +10,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
 - **Fixed:** in Chromium, Tab from one field's editor to the next closed the next one at once and lost the focus.
 - **Fixed:** the field that Tab opens after an edit starts from its value now. It started from the value it had before that edit, so a change the save itself made could be written over.
+- **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `messages.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
 
 ## 0.9.2 — 2026-12-25

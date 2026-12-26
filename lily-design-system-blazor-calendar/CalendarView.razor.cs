@@ -1147,7 +1147,7 @@ public partial class CalendarView : ComponentBase
         if (!await SaveFieldAsync(edit, EventTitle(calendarEvent), field.Header)) return;
         _fieldHistory = step.History;
         await OnFieldEdit.InvokeAsync(edit);
-        var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
+        var text = TypedFields.TextOf(field, restored, calendarEvent.Values);
         var message = (action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(EventTitle(calendarEvent), field.Header, text);
         if (message is not null) _statusMessage = message;
         _focusFieldPending = (calendarEvent.Id, field.Id);

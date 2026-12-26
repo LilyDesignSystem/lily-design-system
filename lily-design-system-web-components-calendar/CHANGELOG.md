@@ -10,6 +10,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
 - **Fixed:** in Chromium, new events arriving while someone was typing saved the half-typed value and closed the editor; in every browser the editor lost focus. The editor keeps its draft, its focus and its caret (P89-T1b).
 - **Fixed:** the words that say an edit was made arrived inside a new live region, which many screen readers do not read out. They are now put into it once it is there (P89-T1b).
+- **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `labels.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
 
 ## 0.7.3 — 2026-12-25
 

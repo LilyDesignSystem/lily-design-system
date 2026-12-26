@@ -1116,7 +1116,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
 
     test("§14.28 a select field edits through its options", async () => {
         const onFieldEdit = vi.fn();
-        render({ ...base, onFieldEdit });
+        render({ ...base, onFieldEdit, labels: EXPORT_LABELS });
         await fireEvent.click(
             rowOf("t2").querySelectorAll<HTMLElement>(".gantt-chart-field-button")[0],
         );
@@ -1129,6 +1129,10 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
             value: "b",
             previous: undefined,
         });
+        // The option's words, not its id (P89-T1d).
+        expect(document.querySelector(".gantt-chart-status")!.textContent).toBe(
+            "Build =x Owner is Bo",
+        );
     });
 
     test("§14.29 Escape cancels; an unchanged value reports nothing", async () => {

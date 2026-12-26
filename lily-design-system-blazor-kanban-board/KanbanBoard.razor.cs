@@ -1658,7 +1658,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (!await SaveFieldAsync(edit, ResolveCardLabel(card), field.Header)) return;
         _fieldHistory = step.History;
         await OnFieldEdit.InvokeAsync(edit);
-        var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
+        var text = TypedFields.TextOf(field, restored, card.Values);
         Announce((action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(ResolveCardLabel(card), field.Header, text));
         _focusCardPendingId = card.Id;
     }

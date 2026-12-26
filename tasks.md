@@ -4780,10 +4780,12 @@ yet. Svelte first, then the other nine data-grid catalogs.
       button that was pressed is gone. The three Nunjucks boards lose the click too (checked the same day, before and after P89-T1b).
       Check Web Components, which redraws the same way. Verify: a browser test that types in one field, clicks the next, and finds
       its editor open and focused.
-- [ ] **P89-T1d An accepted edit is announced as it is stored, not as it is shown.** `evaluateEdit` in `shared/typed-fields.ts` gives
+- [x] **P89-T1d An accepted edit is announced as it is stored, not as it is shown.** `evaluateEdit` in `shared/typed-fields.ts` gives
       `text` as `String(value)`, so choosing "Bo" in a select whose option id is `b` announces "b", and a price loses its currency;
       undo and redo already use `fieldText`. The Nunjucks boards do too since 2026-12-26. Fix it in the shared function for every
       kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
+      Done 2026-12-26 in the shared function and Blazor's `TypedFields`, where the undo and redo said the stored value too. A test in
+      every board of all nine catalogs, each failing without the fix.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

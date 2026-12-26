@@ -97,6 +97,26 @@ describe("typed-fields", () => {
         });
     });
 
+    test("P89-T1d evaluateEdit gives the new value as it is shown, not as it is stored", () => {
+        expect(evaluateEdit(by("owner"), { owner: "b" }, "a")).toMatchObject({
+            value: "a",
+            text: "Ann",
+        });
+        const [price] = resolveFields([
+            {
+                id: "price",
+                header: "Price",
+                type: "number",
+                format: (v, row) => `${String(v)} ${String(row.currency)}, ${String(row.price)}`,
+            },
+        ]);
+        // The format sees the record with the new value in it.
+        expect(evaluateEdit(price, { price: 1, currency: "EUR" }, "2")).toMatchObject({
+            text: "2 EUR, 2",
+        });
+        expect(evaluateEdit(price, { price: 1, currency: "EUR" }, "")).toMatchObject({ text: "" });
+    });
+
     test("exportFieldCell keeps numbers, booleans and dates typed and shows the rest as text; exportValue wins; exportable false is dropped", () => {
         expect(exportFieldCell(by("qty"), { qty: 3 })).toBe(3);
         expect(exportFieldCell(by("qty"), {})).toBeNull();
