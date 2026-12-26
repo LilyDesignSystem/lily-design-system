@@ -87,6 +87,8 @@ export {
     requiredLabels,
 } from "./label-coverage";
 export type { LabelFeatures, LabelKind } from "./label-coverage";
+export { columnFacets } from "./column-facets";
+export type { ColumnFacets, FacetValue } from "./column-facets";
 export { applyRowChanges } from "./row-changes";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes";
 export type { PendingRows } from "./data-grid-hold";

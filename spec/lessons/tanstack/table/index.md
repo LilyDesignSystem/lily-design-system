@@ -55,7 +55,7 @@ Nothing here is built yet. The tasks are in [tasks.md](../../../../tasks.md#phas
 | Editing, undo, export (CSV, TSV, Excel) | **Lily only**                                                                     |
 | Words in 64 languages                   | **Lily only** (label packs)                                                       |
 | Server-side processing                  | **TanStack only**; a Lily non-goal                                                |
-| Facets                                  | **TanStack only**                                                                 |
+| Facets                                  | Yes, `columnFacets` in the typed grids (P88-T4, 2026-12-26)                       |
 | Grouping, aggregation, expanding        | **TanStack only**; a Lily non-goal                                                |
 | Cell range selection, cell spanning     | **TanStack only**                                                                 |
 | Agent skills versioned in the package   | **TanStack only**; Lily's skills are separate packages                            |

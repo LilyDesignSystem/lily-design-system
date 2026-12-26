@@ -47,6 +47,8 @@ export {
 } from "./label-coverage.js";
 export type { LabelFeatures, LabelKind } from "./label-coverage.js";
 
+export { columnFacets } from "./column-facets.js";
+export type { ColumnFacets, FacetValue } from "./column-facets.js";
 export { applyRowChanges } from "./row-changes.js";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
 export type { PendingRows } from "./data-grid-hold.js";

@@ -18,6 +18,8 @@ import { pluralForm } from "./plural-form.js";
 export { DataGrid };
 export * from "./export-data.js";
 export * from "./cell-types.js";
+export { columnFacets } from "./column-facets.js";
+export type { ColumnFacets, FacetValue } from "./column-facets.js";
 export { applyRowChanges } from "./row-changes.js";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
 export type { DataGridColumn, DataGridLabels, DataGridRow, DataGridSort } from "./data-grid.js";

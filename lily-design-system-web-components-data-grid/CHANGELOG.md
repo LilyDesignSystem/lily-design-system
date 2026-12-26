@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `columnFacets(rows, column, locale)` lists a column's different values with their labels and counts, how many rows have none, and the lowest and highest of a number or date column, for building a filter menu (tasks.md P88-T4).
 - **Fixed:** a sort button, a checkbox, a resize handle, or a button or link of yours in a cell keeps the focus when the grid is drawn anew. Before, a mouse click on one dropped the focus to the page, and a column could be resized by only one key press at a time (tasks.md P89-T1h).
 - **Added:** `labels.columnMoveHint` tells a screen reader which keys move a column, on each movable header, and `labels.columnMoveBlocked` announces that a column is already at the end (tasks.md P89-T2).
 - **Added:** a save that can fail. The `onCellEdit` property may return a promise; the cell is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and shows `labels.saveFailed` or your own reason. `labels.savingEdit` is announced meanwhile (tasks.md P89-T1).

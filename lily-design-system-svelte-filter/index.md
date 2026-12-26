@@ -72,7 +72,7 @@ when the whole filter is true, in the predicate, SQL, MongoDB and OData alike. T
 against the rule's date cut to the row's length, so the column must hold the ISO text. Filters with no partial-date comparison
 are written exactly as before ([spec/lessons/openehr-rust](../spec/lessons/openehr-rust/index.md), item 5).
 
-A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices.
+A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices. With rows in the page, the data grid package's `columnFacets(rows, column, locale)` lists them, with counts: pass its `values` as the `options`.
 
 ## Output
 

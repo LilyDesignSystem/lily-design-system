@@ -4726,9 +4726,13 @@ first, then the other nine data-grid catalogs.
 - [ ] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
       for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
       TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort.
-- [ ] **P88-T4 Facets.** A pure `columnFacets(rows, column, locale)` in the shared pipeline: unique values with counts,
-      sorted with `Intl.Collator`, and the minimum and maximum of number and date columns; the `filter` helper can build
-      its menus from it. Verify: tests with Welsh and Swedish collation and with empty values.
+- [x] **P88-T4 Facets.** Done 2026-12-26 in the eight data grids with typed columns (§8.179): `columnFacets(rows, column, locale)` in
+      `shared/column-facets.ts` gives each different value with its label and count, in the column's own order, how many rows have
+      none, and the minimum and maximum of number and date columns. Its values can be a filter field's `options`, and a test checks
+      each count against the filter's own predicate. Tested with Welsh and Swedish collation and with empty values.
+- [ ] **P88-T4b Facets in Alpine and Blazor.** Alpine's grid has no column types, so it needs a version over `format` and
+      `compare` alone; Blazor's needs a C# `ColumnFacets` over its own cell types. Verify: the same cases as
+      `shared/column-facets.test.ts`.
 - [ ] **P88-T5 Client or server guide.** In the data-grid docs: when to use client processing, virtualization, or
       the server mode, with Lily's own render and scroll benchmark numbers.
 - [ ] **P88-T6 Measure column resizing** at 50 columns by 1,000 rows (every row drawn, and virtualized). Only if a drag

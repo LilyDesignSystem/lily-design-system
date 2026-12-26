@@ -68,7 +68,7 @@ const passes = computed(() => toPredicate(filter.value, fields)); // (row) => bo
 | `select`         | an option id     | equals, not equals, **is one of**, **is none of**, is empty, is not empty                                                                                    |
 | `boolean`        | —                | is true, is false, is empty, is not empty                                                                                                                    |
 
-A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices.
+A field's `operators` can restrict the list (`operators: ["gte", "lte"]` for a limit-only field), `column` names it in SQL / MongoDB / OData, and `options` supplies a `select`'s choices. With rows in the page, the data grid package's `columnFacets(rows, column, locale)` lists them, with counts: pass its `values` as the `options`.
 
 ## Output
 
