@@ -9512,6 +9512,20 @@
       ]
     },
     {
+      "name": "quantity-edit-utils",
+      "type": "registry:lib",
+      "title": "quantity-edit.ts",
+      "description": "Shared helper module quantity-edit.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/quantity-edit.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/quantity-edit.ts"
+        }
+      ]
+    },
+    {
       "name": "quantity-input-div",
       "type": "registry:component",
       "title": "QuantityInputDiv",
@@ -9520,7 +9534,8 @@
       "registryDependencies": [
         "@lily/dev-warning-utils",
         "@lily/followed-prop-utils",
-        "@lily/form-reset-utils"
+        "@lily/form-reset-utils",
+        "@lily/quantity-edit-utils"
       ],
       "categories": [
         "content"

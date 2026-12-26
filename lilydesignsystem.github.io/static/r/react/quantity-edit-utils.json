@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quantity-edit-utils",
+  "type": "registry:lib",
+  "title": "quantity-edit.ts",
+  "description": "Shared helper module quantity-edit.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/quantity-edit.ts",
+      "content": "/** A queued edit may arrive after a fieldset was disabled or a unit was removed.\n * Restore the model before the field can be submitted again. An option whose\n * value is the empty string still has a selected index. */\nexport function acceptQuantityEdit(\n    field: HTMLInputElement | HTMLSelectElement,\n    current: string,\n): boolean {\n    if (!field.matches(\":disabled\") && !(\"selectedIndex\" in field && field.selectedIndex < 0))\n        return true;\n    field.value = current;\n    return false;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/quantity-edit.ts"
+    }
+  ]
+}
