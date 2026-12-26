@@ -78,6 +78,41 @@ internal sealed class FieldSaves
         return left;
     }
 
+    // A mouse or finger leaves the editor as it presses another control, before that control's click has come. Closing the editor then
+    // would move the control from under the pointer, and the click would be lost (tasks.md P89-T1e). So the commit waits for the
+    // release: the browser sends the click straight after it, before anything is drawn again.
+    private static readonly string[] PressEvents = { "onmousedown", "onmouseup", "onmouseleave", "ondragstart", "oncontextmenu" };
+    private bool _pressed;
+    private bool _leftByPress;
+
+    /// <summary>Whether the root element is free to listen for presses: a consumer's own handler there replaces the component's.</summary>
+    internal static bool CanSeePresses(IReadOnlyDictionary<string, object>? attributes)
+        => attributes is null || !attributes.Keys.Any(name => PressEvents.Contains(name, StringComparer.OrdinalIgnoreCase));
+
+    /// <summary>An editor opened: nothing is left over from the one before.</summary>
+    internal void EditorOpened()
+    {
+        Failed = null;
+        EditorLeft = _pressed = _leftByPress = false;
+    }
+
+    internal void PressStarted() => _pressed = true;
+
+    /// <summary>The person left the editor. Returns whether the commit has to wait, because a press is why.</summary>
+    internal bool WaitsForRelease()
+    {
+        EditorLeft = true;
+        return _leftByPress = _pressed;
+    }
+
+    /// <summary>The press is over, by a release, a drag, a context menu or the pointer going elsewhere. Returns whether a commit is due.</summary>
+    internal bool PressEnded()
+    {
+        var due = _leftByPress;
+        _pressed = _leftByPress = false;
+        return due;
+    }
+
     /// <summary>
     /// Runs <paramref name="save"/> and waits; <paramref name="waiting"/> is called when it does not end at once. Returns whether it
     /// succeeded, and the reason to show when the handler gave one in a <see cref="DataGridSaveException"/>.

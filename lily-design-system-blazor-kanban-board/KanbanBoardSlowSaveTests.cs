@@ -313,4 +313,108 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.Equal("Mend", Assert.Single(made).Title);
         Assert.Equal(before, FocusMoves); // the person has moved on
     }
+
+    // ---- A press on another control while an editor is open (tasks.md P89-T1e) ----
+
+    private IElement Root => _cut.Find("#" + _cut.Find("div.kanban-board").Id);
+
+    [Fact]
+    public void P89_T1e_A_Press_On_Another_Field_Keeps_This_One_Open_Until_The_Release()
+    {
+        Mount(edit => { _asked.Add(edit); return Task.CompletedTask; });
+        Button("points").Click();
+        Editor.Input("8");
+        Button("owner").MouseDown();
+        Editor.Blur();
+        Assert.Empty(_asked);
+        Assert.NotNull(Field("points").QuerySelector("input")); // nothing has moved under the pointer
+        Button("owner").MouseUp();
+        Assert.Equal(8d, Assert.Single(_asked).Value);
+        Button("owner").Click();
+        Assert.NotNull(Field("owner").QuerySelector("select"));
+        Assert.Equal("8", Button("points").TextContent);
+    }
+
+    [Theory]
+    [InlineData("onmouseleave")]
+    [InlineData("oncontextmenu")]
+    [InlineData("ondragstart")]
+    public void P89_T1e_A_Press_That_Ends_Without_A_Click_Saves_Then(string end)
+    {
+        Mount();
+        Button("points").Click();
+        Editor.Input("8");
+        Root.MouseDown();
+        Editor.Blur();
+        Assert.Empty(_asked);
+        Root.TriggerEvent(end, end == "ondragstart" ? new DragEventArgs() : new MouseEventArgs());
+        Assert.Single(_asked);
+        Assert.Equal("Saving Points", Status);
+    }
+
+    [Fact]
+    public void P89_T1e_Leaving_Without_A_Press_Saves_At_Once_And_An_Old_Press_Is_Forgotten()
+    {
+        Mount();
+        Button("points").Click();
+        Root.MouseDown();
+        Editor.KeyDown(Key("Escape"));
+        Button("points").Click();
+        Editor.Input("8");
+        Root.MouseUp(); // the end of a press that did not leave the editor
+        Assert.Empty(_asked);
+        Editor.Blur();
+        Assert.Single(_asked);
+    }
+
+    [Fact]
+    public void P89_T1e_An_Editor_Opened_During_An_Old_Press_Is_Saved_At_Once()
+    {
+        Mount();
+        Button("points").Click();
+        Root.MouseDown();
+        Editor.KeyDown(Key("Escape"));
+        Button("points").Click();
+        Editor.Input("8");
+        Editor.Blur();
+        Assert.Single(_asked);
+    }
+
+    [Fact]
+    public void P89_T1e_The_Root_Listens_Only_While_An_Editor_Is_Open_And_Leaves_A_Consumers_Handler_Alone()
+    {
+        Mount();
+        Assert.False(Root.HasAttribute("blazor:onmousedown"));
+        Button("points").Click();
+        Assert.True(Root.HasAttribute("blazor:onmousedown"));
+        Assert.True(Root.HasAttribute("blazor:onmouseup"));
+        Editor.KeyDown(Key("Escape"));
+        Assert.False(Root.HasAttribute("blazor:onmouseup"));
+
+        var released = 0;
+        _cut.SetParametersAndRender(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
+        Button("points").Click();
+        Assert.False(Root.HasAttribute("blazor:onmousedown"));
+        Editor.Input("8");
+        Root.MouseUp();
+        Assert.Equal(1, released);
+        Editor.Blur();
+        Assert.Single(_asked);
+    }
+
+    [Fact]
+    public void P89_T1e_A_Press_Keeps_A_Title_Open_Until_The_Release()
+    {
+        var asked = new List<KanbanTitleEdit>();
+        Mount();
+        _cut.SetParametersAndRender(p => p.Add(x => x.TitleEditHandler, edit => { asked.Add(edit); return Task.CompletedTask; }));
+        _cut.FindAll(".kanban-board-card-title")[0].DoubleClick();
+        _cut.Find(".kanban-board-title-editor").Input("Mend it");
+        Button("owner").MouseDown();
+        _cut.Find(".kanban-board-title-editor").Blur();
+        Assert.Empty(asked);
+        Button("owner").MouseUp();
+        Assert.Equal("Mend it", Assert.Single(asked).Title);
+        Assert.Empty(_cut.FindAll(".kanban-board-title-editor"));
+    }
 }

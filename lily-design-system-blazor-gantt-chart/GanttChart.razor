@@ -35,7 +35,7 @@
     role="region"/"list"/"listitem".
 *@
 
-<div id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" @attributes="AdditionalAttributes">
+<div id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" @onmousedown="OnPress" @onmouseup="OnPressEnd" @onmouseleave="OnPressEnd" @oncontextmenu="OnPressEnd" @ondragstart="OnPressEnd" @attributes="AdditionalAttributes">
     @{ var parentIds = ParentIds; var collapsedNow = _collapsed; }
     @if (parentIds.Count > 0 && (Labels.ExpandAll is not null || Labels.CollapseAll is not null))
     {

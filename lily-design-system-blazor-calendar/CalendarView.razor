@@ -15,7 +15,7 @@
     attributes that flow through its @attributes).
 *@
 
-<div id="@RootId" class="@RootClass" @attributes="AdditionalAttributes">
+<div id="@RootId" class="@RootClass" @onmousedown="OnPress" @onmouseup="OnPressEnd" @onmouseleave="OnPressEnd" @oncontextmenu="OnPressEnd" @ondragstart="OnPressEnd" @attributes="AdditionalAttributes">
     @if (Labels.PeriodTitle is not null || Labels.PeriodTitleWithAnchor is not null || Labels.DayView is not null || Labels.WeekView is not null || Labels.FourWeekView is not null || Labels.MonthView is not null || Labels.AgendaView is not null)
     {
         <div class="calendar-view-toolbar">

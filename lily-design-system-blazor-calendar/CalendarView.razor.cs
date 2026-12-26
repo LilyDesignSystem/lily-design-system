@@ -707,10 +707,19 @@ public partial class CalendarView : ComponentBase
         return false;
     }
 
+    /// <summary>The root listens for presses only while an editor is open.</summary>
+    private bool SeesPresses => _fieldEditing is not null && FieldSaves.CanSeePresses(AdditionalAttributes);
+
+    private EventCallback OnPress => SeesPresses ? EventCallback.Factory.Create(this, _saves.PressStarted) : default;
+    private EventCallback OnPressEnd => SeesPresses ? EventCallback.Factory.Create(this, EndPressAsync) : default;
+
+    private Task EndPressAsync()
+        => !_saves.PressEnded() ? Task.CompletedTask : CommitFieldEditAsync(false);
+
     private Task OnFieldEditorBlurAsync()
     {
         if (_saves.HoldsBlur()) return Task.CompletedTask;
-        _saves.EditorLeft = true;
+        if (_saves.WaitsForRelease()) return Task.CompletedTask;
         return CommitFieldEditAsync(false);
     }
 
@@ -720,8 +729,7 @@ public partial class CalendarView : ComponentBase
     private void StartFieldEdit(CalendarEvent calendarEvent, DataGridColumn field)
     {
         if (!IsFieldEditable(field) || WaitsForSave()) return;
-        _saves.Failed = null;
-        _saves.EditorLeft = false;
+        _saves.EditorOpened();
         _fieldEditing = new FieldEditing(calendarEvent.Id, field.Id, TypedFields.Draft(field, calendarEvent.Values));
         _focusEditorPending = true;
     }

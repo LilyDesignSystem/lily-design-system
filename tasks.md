@@ -4787,10 +4787,12 @@ yet. Svelte first, then the other nine data-grid catalogs.
       kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
       Done 2026-12-26 in the shared function and Blazor's `TypedFields`, where the undo and redo said the stored value too. A test in
       every board of all nine catalogs, each failing without the fix.
-- [ ] **P89-T1e The same in the other seven boards.** Blazor's three boards lose the click with a mouse (Chromium with an instant
-      save, 2026-12-26; by touch it arrives); their editor state is on the server, so `edit-press.ts` does not fit as it is. The HTML and Web Components kanban boards and Gantt charts need the helper wired in, and their Web Components
-      patches (`bin/sync-web-components-helpers.patches/`) refreshed. Check the data grids with a held press too. Verify: a press held
-      for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
+- [ ] **P89-T1e The same in the other seven boards.** Blazor's three are done, 2026-12-26: the commit waits on the server for the
+      release, which the browser follows with the click before anything is drawn again (`FieldSaves` in `TypedFields.cs`; no script).
+      By mouse in Chromium, Firefox and WebKit and by touch in Chromium and WebKit; a test for each way a press ends, each failing
+      without its part of the fix. Left: the HTML and Web Components kanban boards and Gantt charts need `shared/edit-press.ts`
+      wired in, and their Web Components patches (`bin/sync-web-components-helpers.patches/`) refreshed. Check the data grids with a
+      held press too. Verify: a press held for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

@@ -9,6 +9,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Added:** a save that can fail. `FieldEditHandler` saves an edit; the field is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed`, or your own reason from a `DataGridSaveException`. `OnFieldEdit` is raised once the save has succeeded, and `Labels.SavingEdit` is announced meanwhile. All 64 label packs have the words (unreviewed drafts except English) (tasks.md P89-T1b).
 - **Fixed:** new tasks arriving above the one being edited took the focus from its editor, and in Chromium saved the half-typed value. The editor keeps its draft and its focus (P89-T1b).
 - **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `Labels.EditAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format, and so do the undo and redo announcements (tasks.md P89-T1d).
+- **Fixed:** a mouse click on another field or button while a field is being edited was lost: saving on the press moved the control before the button was released. The edit is saved on the release, just before the control acts. The component listens for this on its root element only while an editor is open, and not where you set your own `@onmousedown`, `@onmouseup`, `@onmouseleave`, `@oncontextmenu` or `@ondragstart` on it (tasks.md P89-T1e).
 
 ## 0.8.3 — 2026-12-24
 

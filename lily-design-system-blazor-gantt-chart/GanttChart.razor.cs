@@ -756,10 +756,19 @@ public partial class GanttChart : ComponentBase
         return false;
     }
 
+    /// <summary>The root listens for presses only while an editor is open.</summary>
+    private bool SeesPresses => _fieldEditing is not null && FieldSaves.CanSeePresses(AdditionalAttributes);
+
+    private EventCallback OnPress => SeesPresses ? EventCallback.Factory.Create(this, _saves.PressStarted) : default;
+    private EventCallback OnPressEnd => SeesPresses ? EventCallback.Factory.Create(this, EndPressAsync) : default;
+
+    private Task EndPressAsync()
+        => !_saves.PressEnded() ? Task.CompletedTask : CommitFieldEditAsync(false);
+
     private Task OnFieldEditorBlurAsync()
     {
         if (_saves.HoldsBlur()) return Task.CompletedTask;
-        _saves.EditorLeft = true;
+        if (_saves.WaitsForRelease()) return Task.CompletedTask;
         return CommitFieldEditAsync(false);
     }
 
@@ -769,8 +778,7 @@ public partial class GanttChart : ComponentBase
     private void StartFieldEdit(GanttTask task, DataGridColumn field)
     {
         if (!IsFieldEditable(field) || WaitsForSave()) return;
-        _saves.Failed = null;
-        _saves.EditorLeft = false;
+        _saves.EditorOpened();
         _editingTaskId = null;
         _fieldEditing = new FieldEditing(task.Id, field.Id, TypedFields.Draft(field, task.Values));
         _focusEditorPending = true;
@@ -1103,10 +1111,11 @@ public partial class GanttChart : ComponentBase
     /// <summary>Which edge of the dragged task's bar is being resized, or null for a whole-bar move.</summary>
     private string? _resizingEdge;
 
-    private void OnHandleDragStart(GanttTask task, string edge)
+    private Task OnHandleDragStart(GanttTask task, string edge)
     {
         _draggingTaskId = task.Id;
         _resizingEdge = edge;
+        return EndPressAsync(); // the root does not hear this drag
     }
 
     // ---- Zoom ----

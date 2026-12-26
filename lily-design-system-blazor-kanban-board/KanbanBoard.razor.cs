@@ -859,8 +859,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     {
         // A double click inside the open editor chooses a word.
         if (!IsTitleEditable(card) || _titleEditing?.CardId == card.Id || WaitsForSave()) return;
-        _saves.Failed = null;
-        _saves.EditorLeft = false;
+        _saves.EditorOpened();
         _openCardId = null;
         _moveActiveIndex = -1;
         _titleEditing = new TitleEditing(card.Id, ResolveCardLabel(card));
@@ -907,7 +906,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private Task OnTitleEditorBlurAsync()
     {
         if (_saves.HoldsBlur()) return Task.CompletedTask;
-        _saves.EditorLeft = true;
+        if (_saves.WaitsForRelease()) return Task.CompletedTask;
         return CommitTitleEditAsync(false);
     }
 
@@ -966,10 +965,19 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         return false;
     }
 
+    /// <summary>The root listens for presses only while an editor is open.</summary>
+    private bool SeesPresses => (_fieldEditing is not null || _titleEditing is not null) && FieldSaves.CanSeePresses(AdditionalAttributes);
+
+    private EventCallback OnPress => SeesPresses ? EventCallback.Factory.Create(this, _saves.PressStarted) : default;
+    private EventCallback OnPressEnd => SeesPresses ? EventCallback.Factory.Create(this, EndPressAsync) : default;
+
+    private Task EndPressAsync()
+        => !_saves.PressEnded() ? Task.CompletedTask : _titleEditing is not null ? CommitTitleEditAsync(false) : CommitFieldEditAsync(false);
+
     private Task OnFieldEditorBlurAsync()
     {
         if (_saves.HoldsBlur()) return Task.CompletedTask;
-        _saves.EditorLeft = true;
+        if (_saves.WaitsForRelease()) return Task.CompletedTask;
         return CommitFieldEditAsync(false);
     }
 
@@ -979,8 +987,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private void StartFieldEdit(KanbanCard card, DataGridColumn field)
     {
         if (!IsFieldEditable(field, card) || WaitsForSave()) return;
-        _saves.Failed = null;
-        _saves.EditorLeft = false;
+        _saves.EditorOpened();
         _openCardId = null;
         _moveActiveIndex = -1;
         _fieldEditing = new FieldEditing(card.Id, field.Id, TypedFields.Draft(field, card.Values));
