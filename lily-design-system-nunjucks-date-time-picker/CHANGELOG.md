@@ -6,6 +6,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.
+- **Fixed:** Initializing the picker again retires the previous controller. Buttons from an earlier month can no longer change the selection.
+
 ## 0.2.4 — 2026-12-25
 
 - **Fixed:** Recheck pending dates when validation rules change. Closing a picker that becomes read-only or disabled prevents an open dialog from committing changes.

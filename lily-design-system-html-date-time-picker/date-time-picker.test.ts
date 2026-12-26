@@ -1475,6 +1475,115 @@ describe("DateTimePicker — form reset", () => {
         return { form, el };
     }
 
+    test.each(["", "Europe/London"])(
+        "Cancel and Escape keep the chosen zone but form reset restores %j",
+        async (initial) => {
+            const changed = vi.fn();
+            const dateChanged = vi.fn();
+            const form = document.body.appendChild(document.createElement("form"));
+            const el = document.createElement("date-time-picker") as DateTimePicker;
+            for (const [key, value] of Object.entries(
+                base({
+                    name: "when",
+                    value: "2026-03-15",
+                    "time-zone": initial,
+                    "confirm-on-select": "false",
+                }),
+            ))
+                el.setAttribute(key, value);
+            el.labels = { ...LABELS, timeZone: "Zone" };
+            el.timeZones = ["Europe/London", "Asia/Tokyo"];
+            el.onTimeZoneChange = changed;
+            el.onChange = dateChanged;
+            form.append(el);
+            await open();
+            const select = el.querySelector<HTMLSelectElement>(
+                ".date-time-picker-time-zone-select",
+            )!;
+            const panel = el.querySelector<HTMLElement>(".date-time-picker-dialog")!;
+            const choose = (zone: string) => {
+                select.value = zone;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            };
+            const submitted = () => {
+                const data = new FormData(form);
+                return [data.get("when"), data.get("when-time-zone")];
+            };
+            el.querySelector<HTMLButtonElement>('[data-date="2026-03-20"]')!.click();
+            choose("Asia/Tokyo");
+            choose("Asia/Tokyo");
+            el.querySelector<HTMLButtonElement>(".date-time-picker-cancel")!.click();
+            expect(panel.hidden).toBe(true);
+            expect(submitted()).toEqual(["2026-03-15", "Asia/Tokyo"]);
+            el.querySelector<HTMLButtonElement>(".date-time-picker-button")!.click();
+            choose("");
+            panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+            expect(panel.hidden).toBe(true);
+            expect(submitted()).toEqual(["2026-03-15", ""]);
+            el.querySelector<HTMLButtonElement>(".date-time-picker-button")!.click();
+            choose("Asia/Tokyo");
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            await vi.advanceTimersByTimeAsync(1);
+            expect(panel.hidden).toBe(false);
+            expect(submitted()).toEqual(["2026-03-15", "Asia/Tokyo"]);
+            form.reset();
+            await vi.advanceTimersByTimeAsync(1);
+            expect(panel.hidden).toBe(true);
+            expect(submitted()).toEqual(["2026-03-15", initial]);
+            expect(select.value).toBe(initial);
+            expect(
+                el.querySelector(".date-time-picker")?.getAttribute("data-time-zone") ??
+                    el.getAttribute("data-time-zone"),
+            ).toBe(initial || null);
+            expect(changed.mock.calls).toEqual([["Asia/Tokyo"], [""], ["Asia/Tokyo"]]);
+            expect(dateChanged).not.toHaveBeenCalled();
+            el.remove();
+        },
+    );
+
+    test.each(["rebuild", "disconnect"])(
+        "retired controls cannot update the live picker after %s",
+        async (mode) => {
+            const onChange = vi.fn();
+            const onTimeZoneChange = vi.fn();
+            const el = mount(
+                base({ value: "2026-03-15", name: "when", "time-zone": "Europe/London" }),
+                {
+                    labels: { ...LABELS, timeZone: "Zone" },
+                    timeZones: ["Europe/London", "Asia/Tokyo"],
+                    onChange,
+                    onTimeZoneChange,
+                },
+            );
+            await open();
+            const oldDay = day("2026-03-20");
+            const oldField = field();
+            const oldZone = el.querySelector<HTMLSelectElement>(
+                ".date-time-picker-time-zone-select",
+            )!;
+            const oldTrigger = trigger();
+            if (mode === "rebuild") el.toggleAttribute("show-week-numbers", true);
+            else el.remove();
+            oldZone.value = "Asia/Tokyo";
+            oldZone.dispatchEvent(new Event("change", { bubbles: true }));
+            oldDay.click();
+            type(oldField, "24/03/2026");
+            blur(oldField);
+            oldTrigger.click();
+            if (mode === "disconnect") document.body.append(el);
+            await flush();
+            expect(onTimeZoneChange).not.toHaveBeenCalled();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(el.timeZone).toBe("Europe/London");
+            expect(el.value).toBe("2026-03-15");
+            expect(el.open).toBe(false);
+            await open();
+            day("2026-03-25").click();
+            expect(onChange).toHaveBeenCalledExactlyOnceWith("2026-03-25");
+        },
+    );
+
     test("a form reset restores the initial date in the field, the element and the form", async () => {
         const { form, el } = inForm();
         expect(new FormData(form).get("when")).toBe("2026-10-09");
@@ -1866,6 +1975,28 @@ describe("P98 form safety", () => {
         type(field(), "08/12/2026");
         press(field(), "Enter", { isComposing: true });
         press(field(), "Escape", { keyCode: 229 });
+        const editor = field();
+        for (const init of [
+            { key: "Enter", ctrlKey: true },
+            { key: "Enter", metaKey: true },
+            { key: "Escape", altKey: true },
+            { key: "ArrowDown", altKey: true, ctrlKey: true },
+        ]) {
+            const event = new KeyboardEvent("keydown", {
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            editor.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        const cancelled = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
+        cancelled.preventDefault();
+        editor.dispatchEvent(cancelled);
         expect(onChange).not.toHaveBeenCalled();
         expect(field().value).toBe("08/12/2026");
         press(field(), "Enter");
@@ -2039,6 +2170,50 @@ describe("P97: limits, today, weekday and week numbers", () => {
         document.querySelector(`.date-time-picker-${name}`) as HTMLButtonElement;
     const limit = () => document.querySelector(".date-time-picker-limit")?.textContent?.trim();
     const focused = () => (document.activeElement as HTMLElement).dataset.date;
+
+    test.each([
+        { altKey: true },
+        { ctrlKey: true },
+        { metaKey: true },
+        { isComposing: true },
+        { keyCode: 229 },
+    ])("the grid and dialog leave reserved keys alone (%j)", async (flags) => {
+        build({ value: "2026-03-18", confirmOnSelect: true });
+        await openPicker();
+        const start = document.activeElement!;
+        expect(focused()).toBe("2026-03-18");
+        for (const name of ["ArrowLeft", "Home", "PageDown", "Enter", " ", "Tab", "Escape"]) {
+            const event = new KeyboardEvent("keydown", {
+                key: name,
+                bubbles: true,
+                cancelable: true,
+                ...flags,
+            });
+            start.dispatchEvent(event);
+            await settled();
+            expect(event.defaultPrevented, name).toBe(false);
+            expect(document.activeElement, name).toBe(start);
+            expect(focused(), name).toBe("2026-03-18");
+        }
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-19");
+    });
+
+    test("a child can cancel calendar navigation, dismissal and focus movement", async () => {
+        build({ value: "2026-03-18", confirmOnSelect: true });
+        await openPicker();
+        const start = document.activeElement!;
+        for (const name of ["ArrowRight", "Tab", "Escape"]) {
+            start.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+            await key(name);
+            expect(document.activeElement).toBe(start);
+            expect(focused()).toBe("2026-03-18");
+        }
+        await key("Escape");
+        expect(document.querySelector(".date-time-picker-dialog")?.hasAttribute("hidden")).toBe(
+            true,
+        );
+    });
 
     test("§7.99 a key past max or min lands on the limit, says so, and the next key still moves", async () => {
         build({
@@ -2301,4 +2476,128 @@ describe("P97-T11: a press on the icon", () => {
         expect(trigger().getAttribute("aria-expanded")).toBe("false");
         picker.remove();
     });
+});
+
+test("hour, minute and meridiem changes are drafts until confirmed", () => {
+    const onChange = vi.fn();
+    const el = mount(base({ mode: "time", value: "01:30", locale: "en-US" }), {
+        labels: TIME_LABELS,
+        onChange,
+    });
+    el.hour12 = true;
+    el.minuteStep = 15;
+    el.confirmOnSelect = false;
+    const openTime = () => el.openDialog();
+    const current = () => el.value;
+    const panel = dialog();
+    const select = (unit: string, value: string) => {
+        const control = panel.querySelector<HTMLSelectElement>(".date-time-picker-" + unit)!;
+        control.value = value;
+        expect(control.value).toBe(value);
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    openTime();
+    select("hour", "11");
+    select("minute", "45");
+    select("meridiem", "pm");
+    expect(current()).toBe("01:30");
+    panel.querySelector<HTMLButtonElement>(".date-time-picker-cancel")!.click();
+    openTime();
+    expect(panel.querySelector<HTMLSelectElement>(".date-time-picker-minute")!.value).toBe("30");
+    expect(onChange).not.toHaveBeenCalled();
+    select("hour", "0");
+    select("minute", "15");
+    select("meridiem", "pm");
+    panel.querySelector<HTMLButtonElement>(".date-time-picker-confirm")!.click();
+    expect(current()).toBe("12:15");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("12:15");
+    el.hour12 = undefined;
+    el.confirmOnSelect = undefined;
+    expect(el.hour12).toBe(true);
+    expect(el.confirmOnSelect).toBe(false);
+});
+
+test("live input identifiers keep the external label attached without replacing a typed field", () => {
+    const el = mount(base({ value: "2026-03-15" }));
+    const input = field();
+    const original = el.fieldId;
+    const label = document.body.appendChild(document.createElement("label"));
+    label.htmlFor = "appointment";
+    input.focus();
+    type(input, "20/03");
+    el.inputId = label.htmlFor;
+    el.describedBy = "hint";
+    el.placeholder = "DD/MM/YYYY";
+    el.required = true;
+    expect(el.fieldId).toBe(label.htmlFor);
+    expect(label.control).toBe(input);
+    expect(input.getAttribute("aria-describedby")).toBe("hint");
+    expect(input.placeholder).toBe("DD/MM/YYYY");
+    expect(input.required).toBe(true);
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe("20/03");
+    el.inputId = "";
+    el.describedBy = undefined;
+    el.placeholder = undefined;
+    el.required = false;
+    expect(input.id).toBe(original);
+    expect(label.control).toBeNull();
+    expect(input.hasAttribute("aria-describedby")).toBe(false);
+    expect(input.placeholder).toBe("");
+    expect(input.required).toBe(false);
+});
+
+test("live constraints, names and time zone options keep the form in sync", () => {
+    const el = mount(base({ value: "2026-03-15" }), { labels: { ...LABELS, timeZone: "Zone" } });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.append(el);
+    el.name = "slot";
+    el.today = "2026-03-18";
+    el.min = "2026-03-12";
+    el.max = "2026-03-20";
+    el.firstDayOfWeek = 7;
+    el.showWeekNumbers = true;
+    el.confirmOnSelect = true;
+    el.timeZone = "Asia/Tokyo";
+    const zones = ["Asia/Tokyo"];
+    const names = { "Asia/Tokyo": "Tokyo" };
+    el.timeZones = zones;
+    el.timeZoneLabels = names;
+    zones.length = 0;
+    names["Asia/Tokyo"] = "changed";
+    el.timeZones!.pop();
+    el.timeZoneLabels["Asia/Tokyo"] = "changed again";
+    el.openDialog();
+    expect(el.firstDayOfWeek).toBe(0);
+    expect(el.confirmOnSelect).toBe(true);
+    expect(day("2026-03-18").hasAttribute("data-today")).toBe(true);
+    expect(day("2026-03-21").getAttribute("aria-disabled")).toBe("true");
+    expect(day("2026-03-11").getAttribute("aria-disabled")).toBe("true");
+    expect(el.timeZones).toEqual(["Asia/Tokyo"]);
+    expect(
+        el.querySelector("select.date-time-picker-time-zone-select option:checked")?.textContent,
+    ).toBe("Tokyo");
+    el.closeDialog(false);
+    el.readonly = true;
+    el.openDialog();
+    expect(el.open).toBe(false);
+    expect(new FormData(form).get("slot-time-zone")).toBe("Asia/Tokyo");
+    el.readonly = false;
+    el.disabled = true;
+    expect([...new FormData(form).keys()]).toEqual([]);
+    el.disabled = false;
+    el.min = undefined;
+    el.max = undefined;
+    el.today = undefined;
+    el.firstDayOfWeek = undefined;
+    el.showWeekNumbers = false;
+    el.name = "";
+    el.timeZones = undefined;
+    el.timeZoneLabels = undefined;
+    expect(el.timeZones).toBeUndefined();
+    expect(el.timeZoneLabels).toEqual({});
+    expect(new FormData(form).get("date-time")).toBe("2026-03-15");
+    el.openDialog();
+    expect(day("2026-03-21").hasAttribute("data-disabled")).toBe(false);
+    expect(day("2026-03-11").hasAttribute("data-disabled")).toBe(false);
 });

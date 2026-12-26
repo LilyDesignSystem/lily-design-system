@@ -916,6 +916,7 @@
     } from "./calendar-system";
     import { isRtl, logicalKey } from "./direction";
     import { afterFormReset } from "./after-form-reset";
+    import { pickerKeyAvailable } from "./date-time-keys";
 
     let {
         class: className = "",
@@ -1015,14 +1016,14 @@
     $effect(() => {
         if (!tooltipVisible) return;
         const onDocumentKeydown = (event: KeyboardEvent): void => {
-            if (event.key === "Escape") dismissed = true;
+            if (event.key === "Escape" && pickerKeyAvailable(event)) dismissed = true;
         };
         document.addEventListener("keydown", onDocumentKeydown);
         return () => document.removeEventListener("keydown", onDocumentKeydown);
     });
 
     function onButtonKeydown(event: KeyboardEvent): void {
-        if (event.key === "Escape" && tooltipVisible) dismissed = true;
+        if (event.key === "Escape" && pickerKeyAvailable(event) && tooltipVisible) dismissed = true;
     }
 
     /**
@@ -1641,6 +1642,7 @@
     }
 
     function onGridKeydown(event: KeyboardEvent): void {
+        if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
         switch (logicalKey(event.key, isRtl(gridEl))) {
             case "ArrowLeft":
@@ -1704,6 +1706,7 @@
     }
 
     function onDialogKeydown(event: KeyboardEvent): void {
+        if (!pickerKeyAvailable(event)) return;
         if (event.key === "Escape") {
             event.preventDefault();
             // Escape discards: `value` is untouched, so the field still
@@ -1711,7 +1714,7 @@
             closeDialog();
             return;
         }
-        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "Tab") return;
 
         // The trap. `aria-modal="true"` is a promise that focus cannot
         // reach the page behind the dialog, and it is a promise the browser
@@ -1784,7 +1787,7 @@
 
     function onFieldKeydown(event: KeyboardEvent): void {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (event.isComposing || event.keyCode === 229) return;
+        if (!pickerKeyAvailable(event, true)) return;
         if (event.key === "Enter") {
             event.preventDefault();
             resolveTyped();

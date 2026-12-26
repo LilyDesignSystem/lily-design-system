@@ -1202,8 +1202,14 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         };
     }
 
+    // Matches shared/date-time-keys.ts. Only the field uses Alt+Down.
+    private static bool PickerKeyAvailable(KeyboardEventArgs args, bool field = false)
+        => !args.IsComposing && !args.CtrlKey && !args.MetaKey
+            && (!args.AltKey || (field && args.Key == "ArrowDown"));
+
     private async Task OnGridKeyDownAsync(KeyboardEventArgs args)
     {
+        if (!PickerKeyAvailable(args)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
         switch (LogicalKey(args.Key, IsRightToLeft))
         {
@@ -1256,7 +1262,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private void OnDialogKeyDown(KeyboardEventArgs args)
     {
-        if (args.Key == "Escape") CloseDialog();
+        if (args.Key == "Escape" && PickerKeyAvailable(args)) CloseDialog();
     }
 
     /// <summary>
@@ -1365,7 +1371,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     private async Task OnFieldKeyDownAsync(KeyboardEventArgs args)
     {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (args.IsComposing) return;
+        if (!PickerKeyAvailable(args, field: true)) return;
         if (args.Key == "Enter")
         {
             await ResolveTypedAsync();
@@ -2038,7 +2044,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             + "if(!dialog||dialog.__lilyDateTimePickerTrap)return;"
             + "dialog.__lilyDateTimePickerTrap=true;"
             + "dialog.addEventListener('keydown',function(e){"
-            + "if(e.key!=='Tab'||e.ctrlKey||e.metaKey)return;"
+            + "if(e.key!=='Tab'||e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey)return;"
             + "var focusable=dialog.querySelectorAll('button:not([disabled]):not([tabindex=\"-1\"]), select:not([disabled])');"
             + "if(focusable.length===0)return;"
             + "e.preventDefault();"
@@ -2123,13 +2129,13 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     /// handled. Never moves focus, never prevents default.</summary>
     private void OnTipRootKeyDown(KeyboardEventArgs args)
     {
-        if (args.Key == "Escape" && TooltipVisible) _tipDismissed = true;
+        if (args.Key == "Escape" && PickerKeyAvailable(args) && TooltipVisible) _tipDismissed = true;
     }
 
     /// <summary>Escape dismisses a visible tooltip without moving focus.</summary>
     private void TipOnKeyDown(KeyboardEventArgs args)
     {
         _tipPointerDown = false;
-        if (args.Key == "Escape" && TooltipVisible) _tipDismissed = true;
+        if (args.Key == "Escape" && PickerKeyAvailable(args) && TooltipVisible) _tipDismissed = true;
     }
 }

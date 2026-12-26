@@ -1739,6 +1739,28 @@ describe("P98 form safety", () => {
             new KeyboardEvent("keydown", { key: "Escape", bubbles: true, keyCode: 229 }),
         );
         await flush();
+        const editor = field();
+        for (const init of [
+            { key: "Enter", ctrlKey: true },
+            { key: "Enter", metaKey: true },
+            { key: "Escape", altKey: true },
+            { key: "ArrowDown", altKey: true, ctrlKey: true },
+        ]) {
+            const event = new KeyboardEvent("keydown", {
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            editor.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        const cancelled = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
+        cancelled.preventDefault();
+        editor.dispatchEvent(cancelled);
         expect(onChange).not.toHaveBeenCalled();
         expect(field().value).toBe("08/12/2026");
         field().dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
@@ -1902,6 +1924,54 @@ describe("P97: limits, today, weekday and week numbers", () => {
         document.querySelector(`.date-time-picker-${name}`) as HTMLButtonElement;
     const limit = () => document.querySelector(".date-time-picker-limit")?.textContent?.trim();
     const focused = () => (document.activeElement as HTMLElement).dataset.date;
+
+    test.each([
+        { altKey: true },
+        { ctrlKey: true },
+        { metaKey: true },
+        { isComposing: true },
+        { keyCode: 229 },
+    ])("the grid and dialog leave reserved keys alone (%j)", async (flags) => {
+        build({ value: "2026-03-18", confirmOnSelect: true });
+        await openPicker();
+        // Vue ignores a bubbling event timestamped at or before the parent listener was attached.
+        await vi.advanceTimersByTimeAsync(1);
+        const start = document.activeElement!;
+        expect(focused()).toBe("2026-03-18");
+        for (const name of ["ArrowLeft", "Home", "PageDown", "Enter", " ", "Tab", "Escape"]) {
+            const event = new KeyboardEvent("keydown", {
+                key: name,
+                bubbles: true,
+                cancelable: true,
+                ...flags,
+            });
+            start.dispatchEvent(event);
+            await settled();
+            expect(event.defaultPrevented, name).toBe(false);
+            expect(document.activeElement, name).toBe(start);
+            expect(focused(), name).toBe("2026-03-18");
+        }
+        await key("ArrowRight");
+        expect(focused()).toBe("2026-03-19");
+    });
+
+    test("a child can cancel calendar navigation, dismissal and focus movement", async () => {
+        build({ value: "2026-03-18", confirmOnSelect: true });
+        await openPicker();
+        // Vue ignores a bubbling event timestamped at or before the parent listener was attached.
+        await vi.advanceTimersByTimeAsync(1);
+        const start = document.activeElement!;
+        for (const name of ["ArrowRight", "Tab", "Escape"]) {
+            start.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+            await key(name);
+            expect(document.activeElement).toBe(start);
+            expect(focused()).toBe("2026-03-18");
+        }
+        await key("Escape");
+        expect(document.querySelector(".date-time-picker-dialog")?.hasAttribute("hidden")).toBe(
+            true,
+        );
+    });
 
     test("§7.99 a key past max or min lands on the limit, says so, and the next key still moves", async () => {
         build({

@@ -24,6 +24,7 @@ import {
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
+import { pickerKeyAvailable } from "./date-time-keys";
 // Only the trigger button composes a headless primitive here. headless
 // `Dialog` renders `{open && <dialog ...>}` — the element is unmounted
 // on close, which would invalidate `dialogRef` and every ref this
@@ -290,7 +291,7 @@ function createPickerTooltip(button: () => HTMLButtonElement | undefined, open: 
     createEffect(visible, (isVisible) => {
         if (!isVisible) return;
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setDismissed(true);
+            if (event.key === "Escape" && pickerKeyAvailable(event)) setDismissed(true);
         };
         document.addEventListener("keydown", onKeyDown);
         return () => document.removeEventListener("keydown", onKeyDown);
@@ -321,7 +322,8 @@ function createPickerTooltip(button: () => HTMLButtonElement | undefined, open: 
         onButtonClick: () => setHoverButton(false),
         /** Call first in the button's keydown handler; never prevents default. */
         onButtonKeyDown: (event: KeyboardEvent) => {
-            if (event.key === "Escape" && untrack(visible)) setDismissed(true);
+            if (event.key === "Escape" && pickerKeyAvailable(event) && untrack(visible))
+                setDismissed(true);
         },
         tooltipProps: {
             onMouseEnter: () => setHoverTooltip(true),
@@ -1741,6 +1743,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function onGridKeydown(event: KeyboardEvent & { currentTarget: HTMLTableElement }): void {
+        if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
         switch (logicalKey(event.key, isRtl(gridRef.current))) {
             case "ArrowLeft":
@@ -1807,6 +1810,7 @@ export function DateTimePicker(props: Props): JSX.Element {
     }
 
     function onDialogKeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }): void {
+        if (!pickerKeyAvailable(event)) return;
         if (event.key === "Escape") {
             event.preventDefault();
             // Escape discards: `value` is untouched, so the field still
@@ -1814,7 +1818,7 @@ export function DateTimePicker(props: Props): JSX.Element {
             closeDialog();
             return;
         }
-        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "Tab") return;
 
         // The trap. `aria-modal="true"` is a promise that focus cannot
         // reach the page behind the dialog, and it is a promise the
@@ -1886,7 +1890,7 @@ export function DateTimePicker(props: Props): JSX.Element {
 
     function onFieldKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (event.isComposing || event.keyCode === 229) return;
+        if (!pickerKeyAvailable(event, true)) return;
         if (event.key === "Enter") {
             event.preventDefault();
             resolveTyped();

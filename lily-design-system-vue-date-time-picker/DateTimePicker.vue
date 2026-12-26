@@ -894,6 +894,7 @@ import {
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
+import { pickerKeyAvailable } from "./date-time-keys";
 // Only the trigger button composes a headless primitive here. Vue's
 // headless `Dialog` renders `v-if="open"<dialog ...>` — the element is
 // unmounted on close, which would invalidate `dialogEl` and every ref
@@ -1005,7 +1006,8 @@ function onTooltipButtonBlur(): void {
 }
 
 function onTooltipKeydown(event: KeyboardEvent): void {
-    if (event.key === "Escape" && tooltipVisible.value) dismissed.value = true;
+    if (event.key === "Escape" && pickerKeyAvailable(event) && tooltipVisible.value)
+        dismissed.value = true;
 }
 
 // WCAG 1.4.13: while the tooltip is visible, Escape dismisses it wherever
@@ -1013,7 +1015,7 @@ function onTooltipKeydown(event: KeyboardEvent): void {
 // exists only while visible; never preventDefault/stopPropagation, no
 // focus move. SSR-safe: watch callbacks run client-side only.
 function onTooltipDocumentKeydown(event: KeyboardEvent): void {
-    if (event.key === "Escape") dismissed.value = true;
+    if (event.key === "Escape" && pickerKeyAvailable(event)) dismissed.value = true;
 }
 let tooltipDocListening = false;
 function setTooltipDocListener(on: boolean): void {
@@ -1691,6 +1693,7 @@ function onTimeZoneChange(event: Event): void {
 }
 
 function onGridKeydown(event: KeyboardEvent): void {
+    if (!pickerKeyAvailable(event)) return;
     // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
     switch (logicalKey(event.key, isRtl(gridEl.value))) {
         case "ArrowLeft":
@@ -1754,6 +1757,7 @@ function focusables(): HTMLElement[] {
 }
 
 function onDialogKeydown(event: KeyboardEvent): void {
+    if (!pickerKeyAvailable(event)) return;
     if (event.key === "Escape") {
         event.preventDefault();
         // Escape discards: `value` is untouched, so the field still shows
@@ -1761,7 +1765,7 @@ function onDialogKeydown(event: KeyboardEvent): void {
         void closeDialog();
         return;
     }
-    if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "Tab") return;
 
     // The trap. `aria-modal="true"` is a promise that focus cannot reach
     // the page behind the dialog, and it is a promise the browser does
@@ -1837,7 +1841,7 @@ function resolveTyped(): void {
 
 function onFieldKeydown(event: KeyboardEvent): void {
     // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-    if (event.isComposing || event.keyCode === 229) return;
+    if (!pickerKeyAvailable(event, true)) return;
     if (event.key === "Enter") {
         event.preventDefault();
         resolveTyped();

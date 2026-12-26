@@ -45,6 +45,7 @@ import {
 } from "./calendar-system.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { afterFormReset } from "./after-form-reset.js";
+import { pickerKeyAvailable } from "./date-time-keys.js";
 
 // -----------------------------------------------------------------------
 // Types
@@ -1004,6 +1005,7 @@ export class DateTimePicker extends HTMLElement {
     // and the form currently listened to.
     #initialValue = "";
     #initialZone = "";
+    #renderController?: AbortController;
     #detachReset?: ReturnType<typeof afterFormReset>;
     #pendingDate = "";
     #pendingTime = "";
@@ -1034,7 +1036,7 @@ export class DateTimePicker extends HTMLElement {
     // propagation, and never moves focus.
     #tipDocListening = false;
     readonly #onTipDocKeydown = (event: KeyboardEvent): void => {
-        if (event.key === "Escape" && this.#tooltipVisible()) {
+        if (event.key === "Escape" && pickerKeyAvailable(event) && this.#tooltipVisible()) {
             this.#tipDismissed = true;
             this.#syncTooltip();
         }
@@ -1534,6 +1536,9 @@ export class DateTimePicker extends HTMLElement {
 
     attributeChangedCallback(name: string, _old: string | null, _value: string | null): void {
         switch (name) {
+            case "input-id":
+                if (this.#fieldEl) this.#fieldEl.id = this.inputId;
+                break;
             case "disabled":
             case "readonly":
                 if (this.disabled || this.readonly) {
@@ -1569,6 +1574,7 @@ export class DateTimePicker extends HTMLElement {
     }
 
     disconnectedCallback(): void {
+        this.#renderController?.abort();
         this.#detachReset?.();
         this.#detachReset = undefined;
         this.#resetTooltip();
@@ -1958,6 +1964,7 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #onGridKeydown = (event: KeyboardEvent): void => {
+        if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
         switch (logicalKey(event.key, isRtl(this.#tableEl))) {
             case "ArrowLeft":
@@ -2019,13 +2026,14 @@ export class DateTimePicker extends HTMLElement {
     }
 
     #onDialogKeydown = (event: KeyboardEvent): void => {
+        if (!pickerKeyAvailable(event)) return;
         if (event.key === "Escape") {
             event.preventDefault();
             // Escape discards: `value` is untouched.
             this.#closeDialog();
             return;
         }
-        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "Tab") return;
 
         // The trap. `aria-modal="true"` is a promise the browser does
         // not keep for us: an untrapped aria-modal dialog tells a screen
@@ -2142,7 +2150,7 @@ export class DateTimePicker extends HTMLElement {
 
     #onFieldKeydown = (event: KeyboardEvent): void => {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (event.isComposing || event.keyCode === 229) return;
+        if (!pickerKeyAvailable(event, true)) return;
         if (event.key === "Enter") {
             event.preventDefault();
             this.#resolveTyped();
@@ -2578,6 +2586,10 @@ export class DateTimePicker extends HTMLElement {
      */
     #render(): void {
         if (!this.isConnected) return;
+        // Retained controls from an older render must not change the current selection.
+        this.#renderController?.abort();
+        this.#renderController = new AbortController();
+        const { signal } = this.#renderController;
 
         this.#open = false;
         // Keep the text through locale and mode changes. #syncState rechecks it.
@@ -2620,9 +2632,9 @@ export class DateTimePicker extends HTMLElement {
         fieldEl.required = this.required;
         if (this.placeholder) fieldEl.placeholder = this.placeholder;
         if (this.describedBy) fieldEl.setAttribute("aria-describedby", this.describedBy);
-        fieldEl.addEventListener("input", this.#onFieldInput);
-        fieldEl.addEventListener("blur", this.#onFieldBlur);
-        fieldEl.addEventListener("keydown", this.#onFieldKeydown);
+        fieldEl.addEventListener("input", this.#onFieldInput, { signal });
+        fieldEl.addEventListener("blur", this.#onFieldBlur, { signal });
+        fieldEl.addEventListener("keydown", this.#onFieldKeydown, { signal });
         fieldWrap.appendChild(fieldEl);
 
         // Composes @lilydesignsystem/web-components-headless's
@@ -2640,8 +2652,10 @@ export class DateTimePicker extends HTMLElement {
         iconButtonHost.setAttribute("aria-controls", this.dialogId);
         if (this.disabled || this.readonly) iconButtonHost.setAttribute("disabled", "");
         iconButtonHost.appendChild(this.renderButtonContent());
-        iconButtonHost.addEventListener("click", () =>
-            this.#open ? this.#closeDialog() : this.openDialog(),
+        iconButtonHost.addEventListener(
+            "click",
+            () => (this.#open ? this.#closeDialog() : this.openDialog()),
+            { signal },
         );
         fieldWrap.appendChild(iconButtonHost);
 
@@ -2655,52 +2669,88 @@ export class DateTimePicker extends HTMLElement {
         tooltip.id = this.tooltipId;
         tooltip.setAttribute("hidden", "");
         tooltip.textContent = this.label;
-        tooltip.addEventListener("mouseenter", () => {
-            this.#hoverTooltip = true;
-            this.#syncTooltip();
-        });
-        tooltip.addEventListener("mouseleave", () => {
-            this.#hoverTooltip = false;
-            this.#syncTooltip();
-        });
+        tooltip.addEventListener(
+            "mouseenter",
+            () => {
+                this.#hoverTooltip = true;
+                this.#syncTooltip();
+            },
+            { signal },
+        );
+        tooltip.addEventListener(
+            "mouseleave",
+            () => {
+                this.#hoverTooltip = false;
+                this.#syncTooltip();
+            },
+            { signal },
+        );
         this.#tooltipEl = tooltip;
         // Pointer and focus listeners go on the <lily-icon-button> host: mouseenter
         // does not bubble but fires on the host itself; focusin/focusout bubble
         // up from the real inner <button>.
-        iconButtonHost.addEventListener("mouseenter", () => {
-            this.#hoverButton = true;
-            this.#tipDismissed = false;
-            this.#syncTooltip();
-        });
-        iconButtonHost.addEventListener("mouseleave", () => {
-            this.#hoverButton = false;
-            this.#syncTooltip();
-        });
-        iconButtonHost.addEventListener("click", () => {
-            this.#hoverButton = false;
-            this.#syncTooltip();
-        });
-        iconButtonHost.addEventListener("focusin", () => {
-            // Keyboard focus only: a mouse click also focuses the button in
-            // Chromium, and the tooltip should not stick after a click.
-            try {
-                this.#focusButton = this.#buttonEl?.matches(":focus-visible") ?? false;
-            } catch {
-                this.#focusButton = true; // engine without :focus-visible
-            }
-            this.#syncTooltip();
-        });
-        iconButtonHost.addEventListener("focusout", () => {
-            this.#focusButton = false;
-            this.#tipDismissed = false;
-            this.#syncTooltip();
-        });
-        iconButtonHost.addEventListener("keydown", (event: Event) => {
-            if ((event as KeyboardEvent).key === "Escape" && this.#tooltipVisible()) {
-                this.#tipDismissed = true;
+        iconButtonHost.addEventListener(
+            "mouseenter",
+            () => {
+                this.#hoverButton = true;
+                this.#tipDismissed = false;
                 this.#syncTooltip();
-            }
-        });
+            },
+            { signal },
+        );
+        iconButtonHost.addEventListener(
+            "mouseleave",
+            () => {
+                this.#hoverButton = false;
+                this.#syncTooltip();
+            },
+            { signal },
+        );
+        iconButtonHost.addEventListener(
+            "click",
+            () => {
+                this.#hoverButton = false;
+                this.#syncTooltip();
+            },
+            { signal },
+        );
+        iconButtonHost.addEventListener(
+            "focusin",
+            () => {
+                // Keyboard focus only: a mouse click also focuses the button in
+                // Chromium, and the tooltip should not stick after a click.
+                try {
+                    this.#focusButton = this.#buttonEl?.matches(":focus-visible") ?? false;
+                } catch {
+                    this.#focusButton = true; // engine without :focus-visible
+                }
+                this.#syncTooltip();
+            },
+            { signal },
+        );
+        iconButtonHost.addEventListener(
+            "focusout",
+            () => {
+                this.#focusButton = false;
+                this.#tipDismissed = false;
+                this.#syncTooltip();
+            },
+            { signal },
+        );
+        iconButtonHost.addEventListener(
+            "keydown",
+            (event: Event) => {
+                if (
+                    (event as KeyboardEvent).key === "Escape" &&
+                    pickerKeyAvailable(event as KeyboardEvent) &&
+                    this.#tooltipVisible()
+                ) {
+                    this.#tipDismissed = true;
+                    this.#syncTooltip();
+                }
+            },
+            { signal },
+        );
         fieldWrap.appendChild(tooltip);
 
         root.appendChild(fieldWrap);
@@ -2732,7 +2782,7 @@ export class DateTimePicker extends HTMLElement {
         dialogEl.setAttribute("aria-label", this.label);
         dialogEl.tabIndex = -1;
         dialogEl.hidden = true;
-        dialogEl.addEventListener("keydown", this.#onDialogKeydown);
+        dialogEl.addEventListener("keydown", this.#onDialogKeydown, { signal });
 
         if (labels.instructions) {
             // Spoken once when the dialog takes focus, via the dialog's
@@ -2767,7 +2817,7 @@ export class DateTimePicker extends HTMLElement {
             previousYear.className = "date-time-picker-previous-year";
             previousYear.setAttribute("aria-label", labels.previousYear);
             previousYear.appendChild(this.#glyphSpan("«"));
-            previousYear.addEventListener("click", () => this.#shiftYear(-1));
+            previousYear.addEventListener("click", () => this.#shiftYear(-1), { signal });
             header.appendChild(previousYear);
 
             const previousMonth = document.createElement("button");
@@ -2775,7 +2825,7 @@ export class DateTimePicker extends HTMLElement {
             previousMonth.className = "date-time-picker-previous-month";
             previousMonth.setAttribute("aria-label", labels.previousMonth);
             previousMonth.appendChild(this.#glyphSpan("‹"));
-            previousMonth.addEventListener("click", () => this.#shiftMonth(-1));
+            previousMonth.addEventListener("click", () => this.#shiftMonth(-1), { signal });
             header.appendChild(previousMonth);
 
             const previousWeek = document.createElement("button");
@@ -2783,7 +2833,7 @@ export class DateTimePicker extends HTMLElement {
             previousWeek.className = "date-time-picker-previous-week";
             previousWeek.setAttribute("aria-label", labels.previousWeek);
             previousWeek.appendChild(this.#glyphSpan("‹‹"));
-            previousWeek.addEventListener("click", () => this.#shiftDays(-7));
+            previousWeek.addEventListener("click", () => this.#shiftDays(-7), { signal });
             header.appendChild(previousWeek);
 
             const previousDay = document.createElement("button");
@@ -2791,7 +2841,7 @@ export class DateTimePicker extends HTMLElement {
             previousDay.className = "date-time-picker-previous-day";
             previousDay.setAttribute("aria-label", labels.previousDay);
             previousDay.appendChild(this.#glyphSpan("‹"));
-            previousDay.addEventListener("click", () => this.#shiftDays(-1));
+            previousDay.addEventListener("click", () => this.#shiftDays(-1), { signal });
             header.appendChild(previousDay);
 
             periodEl = document.createElement("span");
@@ -2805,7 +2855,7 @@ export class DateTimePicker extends HTMLElement {
             nextDay.className = "date-time-picker-next-day";
             nextDay.setAttribute("aria-label", labels.nextDay);
             nextDay.appendChild(this.#glyphSpan("›"));
-            nextDay.addEventListener("click", () => this.#shiftDays(1));
+            nextDay.addEventListener("click", () => this.#shiftDays(1), { signal });
             header.appendChild(nextDay);
 
             const nextWeek = document.createElement("button");
@@ -2813,7 +2863,7 @@ export class DateTimePicker extends HTMLElement {
             nextWeek.className = "date-time-picker-next-week";
             nextWeek.setAttribute("aria-label", labels.nextWeek);
             nextWeek.appendChild(this.#glyphSpan("››"));
-            nextWeek.addEventListener("click", () => this.#shiftDays(7));
+            nextWeek.addEventListener("click", () => this.#shiftDays(7), { signal });
             header.appendChild(nextWeek);
 
             const nextMonth = document.createElement("button");
@@ -2821,7 +2871,7 @@ export class DateTimePicker extends HTMLElement {
             nextMonth.className = "date-time-picker-next-month";
             nextMonth.setAttribute("aria-label", labels.nextMonth);
             nextMonth.appendChild(this.#glyphSpan("›"));
-            nextMonth.addEventListener("click", () => this.#shiftMonth(1));
+            nextMonth.addEventListener("click", () => this.#shiftMonth(1), { signal });
             header.appendChild(nextMonth);
 
             const nextYear = document.createElement("button");
@@ -2829,7 +2879,7 @@ export class DateTimePicker extends HTMLElement {
             nextYear.className = "date-time-picker-next-year";
             nextYear.setAttribute("aria-label", labels.nextYear);
             nextYear.appendChild(this.#glyphSpan("»"));
-            nextYear.addEventListener("click", () => this.#shiftYear(1));
+            nextYear.addEventListener("click", () => this.#shiftYear(1), { signal });
             header.appendChild(nextYear);
 
             dialogEl.appendChild(header);
@@ -2860,9 +2910,13 @@ export class DateTimePicker extends HTMLElement {
                 zoneSelect = document.createElement("select");
                 zoneSelect.className = "date-time-picker-time-zone-select";
                 zoneSelect.id = this.#timeZoneId;
-                zoneSelect.addEventListener("change", () => {
-                    this.#commitTimeZone(zoneSelect?.value ?? "");
-                });
+                zoneSelect.addEventListener(
+                    "change",
+                    () => {
+                        this.#commitTimeZone(zoneSelect?.value ?? "");
+                    },
+                    { signal },
+                );
                 zoneWrap.appendChild(zoneSelect);
 
                 dialogEl.appendChild(zoneWrap);
@@ -2879,9 +2933,13 @@ export class DateTimePicker extends HTMLElement {
                     monthSelect = document.createElement("select");
                     monthSelect.className = "date-time-picker-month-select";
                     monthSelect.id = this.#monthId;
-                    monthSelect.addEventListener("change", () => {
-                        this.#showMonth(monthSelect?.value ?? "");
-                    });
+                    monthSelect.addEventListener(
+                        "change",
+                        () => {
+                            this.#showMonth(monthSelect?.value ?? "");
+                        },
+                        { signal },
+                    );
                     wrap.append(label, monthSelect);
                 }
                 if (labels.year) {
@@ -2892,9 +2950,13 @@ export class DateTimePicker extends HTMLElement {
                     yearSelect = document.createElement("select");
                     yearSelect.className = "date-time-picker-year-select";
                     yearSelect.id = this.#yearId;
-                    yearSelect.addEventListener("change", () => {
-                        this.#chooseYear(yearSelect?.value ?? "");
-                    });
+                    yearSelect.addEventListener(
+                        "change",
+                        () => {
+                            this.#chooseYear(yearSelect?.value ?? "");
+                        },
+                        { signal },
+                    );
                     wrap.append(label, yearSelect);
                 }
                 dialogEl.appendChild(wrap);
@@ -2904,7 +2966,7 @@ export class DateTimePicker extends HTMLElement {
             tableEl.className = "date-time-picker-calendar";
             tableEl.setAttribute("role", "grid");
             tableEl.setAttribute("aria-labelledby", this.#periodId);
-            tableEl.addEventListener("keydown", this.#onGridKeydown);
+            tableEl.addEventListener("keydown", this.#onGridKeydown, { signal });
 
             const thead = document.createElement("thead");
             const headRow = document.createElement("tr");
@@ -2940,10 +3002,14 @@ export class DateTimePicker extends HTMLElement {
                     const button = document.createElement("button");
                     button.type = "button";
                     button.className = "date-time-picker-day";
-                    button.addEventListener("click", () => {
-                        const iso = button.dataset.date;
-                        if (iso) this.#selectDay(iso);
-                    });
+                    button.addEventListener(
+                        "click",
+                        () => {
+                            const iso = button.dataset.date;
+                            if (iso) this.#selectDay(iso);
+                        },
+                        { signal },
+                    );
                     td.appendChild(button);
                     tr.appendChild(td);
                     dayCells.push({ td, button });
@@ -2980,7 +3046,9 @@ export class DateTimePicker extends HTMLElement {
             hourSelect = document.createElement("select");
             hourSelect.className = "date-time-picker-hour";
             hourSelect.id = this.#hourId;
-            hourSelect.addEventListener("change", () => this.#setHour(Number(hourSelect!.value)));
+            hourSelect.addEventListener("change", () => this.#setHour(Number(hourSelect!.value)), {
+                signal,
+            });
             timeWrap.appendChild(hourSelect);
 
             const minuteLabel = document.createElement("label");
@@ -2992,8 +3060,10 @@ export class DateTimePicker extends HTMLElement {
             minuteSelect = document.createElement("select");
             minuteSelect.className = "date-time-picker-minute";
             minuteSelect.id = this.#minuteId;
-            minuteSelect.addEventListener("change", () =>
-                this.#setMinute(Number(minuteSelect!.value)),
+            minuteSelect.addEventListener(
+                "change",
+                () => this.#setMinute(Number(minuteSelect!.value)),
+                { signal },
             );
             timeWrap.appendChild(minuteSelect);
 
@@ -3007,8 +3077,10 @@ export class DateTimePicker extends HTMLElement {
                 meridiemSelect = document.createElement("select");
                 meridiemSelect.className = "date-time-picker-meridiem";
                 meridiemSelect.id = this.#meridiemId;
-                meridiemSelect.addEventListener("change", () =>
-                    this.#setMeridiem(meridiemSelect!.value === "pm"),
+                meridiemSelect.addEventListener(
+                    "change",
+                    () => this.#setMeridiem(meridiemSelect!.value === "pm"),
+                    { signal },
                 );
                 timeWrap.appendChild(meridiemSelect);
             }
@@ -3026,7 +3098,7 @@ export class DateTimePicker extends HTMLElement {
                 button.className = "date-time-picker-shortcut";
                 button.dataset.shortcutId = shortcut.id;
                 button.textContent = shortcut.label;
-                button.addEventListener("click", () => this.#applyShortcut(shortcut));
+                button.addEventListener("click", () => this.#applyShortcut(shortcut), { signal });
                 wrap.appendChild(button);
             }
             dialogEl.appendChild(wrap);
@@ -3040,7 +3112,7 @@ export class DateTimePicker extends HTMLElement {
             clearBtn.type = "button";
             clearBtn.className = "date-time-picker-clear";
             clearBtn.textContent = labels.clear;
-            clearBtn.addEventListener("click", () => this.#clear());
+            clearBtn.addEventListener("click", () => this.#clear(), { signal });
             footer.appendChild(clearBtn);
         }
 
@@ -3048,14 +3120,14 @@ export class DateTimePicker extends HTMLElement {
         cancelBtn.type = "button";
         cancelBtn.className = "date-time-picker-cancel";
         cancelBtn.textContent = labels.cancel;
-        cancelBtn.addEventListener("click", () => this.#closeDialog());
+        cancelBtn.addEventListener("click", () => this.#closeDialog(), { signal });
         footer.appendChild(cancelBtn);
 
         const confirmBtn = document.createElement("button");
         confirmBtn.type = "button";
         confirmBtn.className = "date-time-picker-confirm";
         confirmBtn.textContent = labels.confirm;
-        confirmBtn.addEventListener("click", () => this.#commit());
+        confirmBtn.addEventListener("click", () => this.#commit(), { signal });
         this.#confirmEl = confirmBtn;
         footer.appendChild(confirmBtn);
 

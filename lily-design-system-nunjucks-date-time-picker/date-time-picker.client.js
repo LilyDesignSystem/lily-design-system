@@ -51,6 +51,7 @@ import {
 const YEARS_EACH_WAY = 100;
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
+import { pickerKeyAvailable } from "./date-time-keys";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -734,16 +735,14 @@ export function nextDateTimePickerId() {
 // is over the button or the tooltip (hoverable, WCAG 1.4.13) or the
 // button has KEYBOARD focus (:focus-visible; a mouse click's focus does
 // not count). Never interferes with the picker's own keys or closing.
-// Idempotent: wiring the same tooltip twice replaces the first wiring.
+// Reinitializing a picker retires the previous controller, including this tooltip.
 // ---------------------------------------------------------------------
 
-const tooltipWirings = new WeakMap();
+const pickerWirings = new WeakMap();
 
 function wireTooltip(root, button, selector, popup) {
     const tooltip = root.querySelector(selector);
     if (!tooltip || !button || !popup) return () => {};
-    const previous = tooltipWirings.get(tooltip);
-    if (previous) previous();
 
     let hoverButton = false;
     let hoverTooltip = false;
@@ -756,7 +755,7 @@ function wireTooltip(root, button, selector, popup) {
     // or stopPropagation, never move focus.
     let docListening = false;
     const onDocumentKeydown = (event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && pickerKeyAvailable(event)) {
             dismissed = true;
             update();
         }
@@ -812,7 +811,8 @@ function wireTooltip(root, button, selector, popup) {
         update();
     };
     const onButtonKeydown = (event) => {
-        if (event.key === "Escape" && !tooltip.hidden) dismissed = true;
+        if (event.key === "Escape" && pickerKeyAvailable(event) && !tooltip.hidden)
+            dismissed = true;
         update();
     };
     const onButtonClick = () => {
@@ -850,9 +850,7 @@ function wireTooltip(root, button, selector, popup) {
             document.removeEventListener("keydown", onDocumentKeydown);
             docListening = false;
         }
-        if (tooltipWirings.get(tooltip) === destroy) tooltipWirings.delete(tooltip);
     };
-    tooltipWirings.set(tooltip, destroy);
     return destroy;
 }
 
@@ -896,12 +894,15 @@ export function initDateTimePicker(root, opts = {}) {
     };
     if (typeof document === "undefined" || !root) return noop;
 
+    pickerWirings.get(root)?.();
     const input = root.querySelector("[data-lily-date-time-picker-input]");
     const button = root.querySelector("[data-lily-date-time-picker-button]");
     const dialog = root.querySelector("[data-lily-date-time-picker-dialog]");
     const hiddenInput = root.querySelector("[data-lily-date-time-picker-hidden-input]");
     if (!input || !button || !dialog || !hiddenInput) return noop;
 
+    const controller = new input.ownerDocument.defaultView.AbortController();
+    const { signal } = controller;
     const dataAttr = (suffix) => root.getAttribute(`data-lily-date-time-picker-${suffix}`) || "";
 
     const mode = root.getAttribute("data-mode") || "date";
@@ -1358,7 +1359,6 @@ export function initDateTimePicker(root, opts = {}) {
                     dayButton.setAttribute("data-disabled", "");
                 }
                 dayButton.textContent = parsed ? String(calendarDay(isoDate, calendar)) : "";
-                dayButton.addEventListener("click", () => selectDay(isoDate));
                 td.appendChild(dayButton);
                 tr.appendChild(td);
             }
@@ -1822,6 +1822,7 @@ export function initDateTimePicker(root, opts = {}) {
     // -------------------------------------------------------------
 
     function onGridKeydown(event) {
+        if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
         switch (logicalKey(event.key, isRtl(calendarTable))) {
             case "ArrowLeft":
@@ -1891,13 +1892,14 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function onDialogKeydown(event) {
+        if (!pickerKeyAvailable(event)) return;
         if (event.key === "Escape") {
             event.preventDefault();
             // Escape discards: `value` is untouched.
             closeDialog();
             return;
         }
-        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "Tab") return;
         // Every Tab is moved here, not only those at the two ends: Safari's
         // Tab skips buttons, so it passed the last button without stopping
         // there and left the dialog.
@@ -1971,7 +1973,7 @@ export function initDateTimePicker(root, opts = {}) {
 
     function onFieldKeydown(event) {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (event.isComposing || event.keyCode === 229) return;
+        if (!pickerKeyAvailable(event, true)) return;
         if (event.key === "Enter") {
             event.preventDefault();
             resolveTyped();
@@ -2031,14 +2033,18 @@ export function initDateTimePicker(root, opts = {}) {
     }
 
     function wireShortcutButton(el) {
-        el.addEventListener("click", () => {
-            applyShortcut(
-                el.getAttribute("data-shortcut-id") || "",
-                el.hasAttribute("data-days") ? el.getAttribute("data-days") : undefined,
-                el.hasAttribute("data-months") ? el.getAttribute("data-months") : undefined,
-                el.getAttribute("data-date") || undefined,
-            );
-        });
+        el.addEventListener(
+            "click",
+            () => {
+                applyShortcut(
+                    el.getAttribute("data-shortcut-id") || "",
+                    el.hasAttribute("data-days") ? el.getAttribute("data-days") : undefined,
+                    el.hasAttribute("data-months") ? el.getAttribute("data-months") : undefined,
+                    el.getAttribute("data-date") || undefined,
+                );
+            },
+            { signal },
+        );
     }
 
     if (shortcutsContainer) {
@@ -2069,8 +2075,18 @@ export function initDateTimePicker(root, opts = {}) {
     // Wire everything else up
     // -------------------------------------------------------------
 
-    if (calendarTable) calendarTable.addEventListener("keydown", onGridKeydown);
-    dialog.addEventListener("keydown", onDialogKeydown);
+    // Paging replaces the day buttons. Listen on their stable container so discarded days
+    // can no longer select a date and the controller need not retain old grids.
+    gridBody?.addEventListener(
+        "click",
+        (event) => {
+            const day = event.target.closest?.(".date-time-picker-day[data-date]");
+            if (day && gridBody.contains(day)) selectDay(day.dataset.date);
+        },
+        { signal },
+    );
+    if (calendarTable) calendarTable.addEventListener("keydown", onGridKeydown, { signal });
+    dialog.addEventListener("keydown", onDialogKeydown, { signal });
     // A day click rebuilds the grid synchronously (renderGrid() replaces
     // every button, including the one just clicked) while the click event
     // is still bubbling. Once a node is removed from the document mid-
@@ -2079,35 +2095,47 @@ export function initDateTimePicker(root, opts = {}) {
     // handler below misfire and close the dialog it was just told to keep
     // open. Stopping propagation here means no click that originates
     // inside the dialog ever reaches that handler at all.
-    dialog.addEventListener("click", onDialogClick);
-    input.addEventListener("input", onInput);
-    input.addEventListener("blur", resolveTyped);
-    input.addEventListener("keydown", onFieldKeydown);
-    if (hourSelect) hourSelect.addEventListener("change", (e) => setHour(Number(e.target.value)));
+    dialog.addEventListener("click", onDialogClick, { signal });
+    input.addEventListener("input", onInput, { signal });
+    input.addEventListener("blur", resolveTyped, { signal });
+    input.addEventListener("keydown", onFieldKeydown, { signal });
+    if (hourSelect)
+        hourSelect.addEventListener("change", (e) => setHour(Number(e.target.value)), { signal });
     if (minuteSelect)
-        minuteSelect.addEventListener("change", (e) => setMinute(Number(e.target.value)));
+        minuteSelect.addEventListener("change", (e) => setMinute(Number(e.target.value)), {
+            signal,
+        });
     if (meridiemSelect)
-        meridiemSelect.addEventListener("change", (e) => setMeridiem(e.target.value === "pm"));
-    if (previousYearButton) previousYearButton.addEventListener("click", () => shiftYear(-1));
-    if (previousMonthButton) previousMonthButton.addEventListener("click", () => shiftMonth(-1));
-    if (previousWeekButton) previousWeekButton.addEventListener("click", () => shiftDays(-7));
-    if (previousDayButton) previousDayButton.addEventListener("click", () => shiftDays(-1));
-    if (nextDayButton) nextDayButton.addEventListener("click", () => shiftDays(1));
-    if (nextWeekButton) nextWeekButton.addEventListener("click", () => shiftDays(7));
-    if (nextMonthButton) nextMonthButton.addEventListener("click", () => shiftMonth(1));
-    if (nextYearButton) nextYearButton.addEventListener("click", () => shiftYear(1));
-    if (monthSelect) monthSelect.addEventListener("change", (e) => showMonth(e.target.value));
-    if (yearSelect) yearSelect.addEventListener("change", (e) => chooseYear(e.target.value));
-    if (zoneSelect) zoneSelect.addEventListener("change", (e) => onZoneChange(e.target.value));
-    if (clearButton) clearButton.addEventListener("click", clearValue);
-    if (cancelButton) cancelButton.addEventListener("click", () => closeDialog());
-    if (confirmButton) confirmButton.addEventListener("click", commit);
+        meridiemSelect.addEventListener("change", (e) => setMeridiem(e.target.value === "pm"), {
+            signal,
+        });
+    if (previousYearButton)
+        previousYearButton.addEventListener("click", () => shiftYear(-1), { signal });
+    if (previousMonthButton)
+        previousMonthButton.addEventListener("click", () => shiftMonth(-1), { signal });
+    if (previousWeekButton)
+        previousWeekButton.addEventListener("click", () => shiftDays(-7), { signal });
+    if (previousDayButton)
+        previousDayButton.addEventListener("click", () => shiftDays(-1), { signal });
+    if (nextDayButton) nextDayButton.addEventListener("click", () => shiftDays(1), { signal });
+    if (nextWeekButton) nextWeekButton.addEventListener("click", () => shiftDays(7), { signal });
+    if (nextMonthButton) nextMonthButton.addEventListener("click", () => shiftMonth(1), { signal });
+    if (nextYearButton) nextYearButton.addEventListener("click", () => shiftYear(1), { signal });
+    if (monthSelect)
+        monthSelect.addEventListener("change", (e) => showMonth(e.target.value), { signal });
+    if (yearSelect)
+        yearSelect.addEventListener("change", (e) => chooseYear(e.target.value), { signal });
+    if (zoneSelect)
+        zoneSelect.addEventListener("change", (e) => onZoneChange(e.target.value), { signal });
+    if (clearButton) clearButton.addEventListener("click", clearValue, { signal });
+    if (cancelButton) cancelButton.addEventListener("click", () => closeDialog(), { signal });
+    if (confirmButton) confirmButton.addEventListener("click", commit, { signal });
 
     function onTriggerClick() {
         if (state.open) closeDialog();
         else openDialog();
     }
-    button.addEventListener("click", onTriggerClick);
+    button.addEventListener("click", onTriggerClick, { signal });
 
     function onDocumentClick(event) {
         if (!state.open) return;
@@ -2123,7 +2151,7 @@ export function initDateTimePicker(root, opts = {}) {
         // already put it somewhere.
         if (!dialog.contains(target) && !button.contains(target)) closeDialog(false);
     }
-    document.addEventListener("click", onDocumentClick);
+    document.addEventListener("click", onDocumentClick, { signal });
 
     // -------------------------------------------------------------
     // First render
@@ -2175,25 +2203,31 @@ export function initDateTimePicker(root, opts = {}) {
           )
         : undefined;
 
+    function destroy() {
+        if (signal.aborted) return;
+        controller.abort();
+        locks.disconnect();
+        detachReset?.();
+        tooltipDestroy();
+        closeDialog(false);
+        pickerWirings.delete(root);
+    }
+    pickerWirings.set(root, destroy);
     return {
-        open: openDialog,
-        close: () => closeDialog(false),
-        commit,
-        clear: clearValue,
-        getValue: () => state.value,
-        destroy: () => {
-            locks.disconnect();
-            detachReset?.();
-            tooltipDestroy();
-            if (calendarTable) calendarTable.removeEventListener("keydown", onGridKeydown);
-            dialog.removeEventListener("keydown", onDialogKeydown);
-            dialog.removeEventListener("click", onDialogClick);
-            input.removeEventListener("input", onInput);
-            input.removeEventListener("blur", resolveTyped);
-            input.removeEventListener("keydown", onFieldKeydown);
-            button.removeEventListener("click", onTriggerClick);
-            document.removeEventListener("click", onDocumentClick);
+        open: () => {
+            if (!signal.aborted) openDialog();
         },
+        close: () => {
+            if (!signal.aborted) closeDialog(false);
+        },
+        commit: () => {
+            if (!signal.aborted) commit();
+        },
+        clear: () => {
+            if (!signal.aborted) clearValue();
+        },
+        getValue: () => state.value,
+        destroy,
     };
 }
 

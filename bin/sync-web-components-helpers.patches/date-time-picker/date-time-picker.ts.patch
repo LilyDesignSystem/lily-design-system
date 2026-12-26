@@ -29,10 +29,9 @@
  import {
      calendarAddMonths,
      calendarAddYears,
-@@ -35,7 +45,12 @@
- } from "./calendar-system.js";
- import { isRtl, logicalKey } from "./direction.js";
+@@ -37,6 +47,11 @@
  import { afterFormReset } from "./after-form-reset.js";
+ import { pickerKeyAvailable } from "./date-time-keys.js";
 
 +// -----------------------------------------------------------------------
 +// Types
@@ -42,7 +41,7 @@
  export type DateTimeMode = "date" | "time" | "datetime";
 
  /**
-@@ -1002,11 +1017,73 @@
+@@ -1004,11 +1019,73 @@
 
      readonly #baseId = nextDateTimePickerId();
 
@@ -63,7 +62,7 @@
 +    // propagation, and never moves focus.
 +    #tipDocListening = false;
 +    readonly #onTipDocKeydown = (event: KeyboardEvent): void => {
-+        if (event.key === "Escape" && this.#tooltipVisible()) {
++        if (event.key === "Escape" && pickerKeyAvailable(event) && this.#tooltipVisible()) {
 +            this.#tipDismissed = true;
 +            this.#syncTooltip();
 +        }
@@ -117,8 +116,8 @@
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
      #confirmEl: HTMLButtonElement | null = null;
-@@ -1494,7 +1571,7 @@
-     disconnectedCallback(): void {
+@@ -1500,7 +1577,7 @@
+         this.#renderController?.abort();
          this.#detachReset?.();
          this.#detachReset = undefined;
 -        this.#tooltip?.destroy();
@@ -126,7 +125,7 @@
          document.removeEventListener("click", this.#onDocumentClick);
      }
 
-@@ -2292,7 +2369,7 @@
+@@ -2300,7 +2377,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -135,8 +134,8 @@
 
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -2548,29 +2625,83 @@
-         fieldEl.addEventListener("keydown", this.#onFieldKeydown);
+@@ -2560,32 +2637,121 @@
+         fieldEl.addEventListener("keydown", this.#onFieldKeydown, { signal });
          fieldWrap.appendChild(fieldEl);
 
 -        const buttonEl = document.createElement("button");
@@ -148,7 +147,7 @@
 -        buttonEl.setAttribute("aria-controls", this.dialogId);
 -        buttonEl.disabled = this.disabled || this.readonly;
 -        buttonEl.appendChild(this.renderButtonContent());
--        buttonEl.addEventListener("click", () =>
+-        buttonEl.addEventListener(
 +        // Composes @lilydesignsystem/web-components-headless's
 +        // <lily-icon-button> for the trigger rather than hand-rolling a
 +        // <button>. base-class replaces its default "icon-button" class
@@ -164,8 +163,10 @@
 +        iconButtonHost.setAttribute("aria-controls", this.dialogId);
 +        if (this.disabled || this.readonly) iconButtonHost.setAttribute("disabled", "");
 +        iconButtonHost.appendChild(this.renderButtonContent());
-+        iconButtonHost.addEventListener("click", () =>
-             this.#open ? this.#closeDialog() : this.openDialog(),
++        iconButtonHost.addEventListener(
+             "click",
+             () => (this.#open ? this.#closeDialog() : this.openDialog()),
+             { signal },
          );
 -        fieldWrap.appendChild(buttonEl);
 -        this.#tooltip?.destroy();
@@ -175,9 +176,7 @@
 -            `${this.#baseId}-tooltip`,
 -            () => this.label,
 -            () => this.#open,
--        );
--        fieldWrap.appendChild(tooltip.el);
--        this.#tooltip = tooltip;
+-            signal,
 +        fieldWrap.appendChild(iconButtonHost);
 +
 +        // Tooltip: a purely visual sibling right after the trigger button. The
@@ -190,57 +189,95 @@
 +        tooltip.id = this.tooltipId;
 +        tooltip.setAttribute("hidden", "");
 +        tooltip.textContent = this.label;
-+        tooltip.addEventListener("mouseenter", () => {
-+            this.#hoverTooltip = true;
-+            this.#syncTooltip();
-+        });
-+        tooltip.addEventListener("mouseleave", () => {
-+            this.#hoverTooltip = false;
-+            this.#syncTooltip();
-+        });
++        tooltip.addEventListener(
++            "mouseenter",
++            () => {
++                this.#hoverTooltip = true;
++                this.#syncTooltip();
++            },
++            { signal },
+         );
+-        fieldWrap.appendChild(tooltip.el);
+-        this.#tooltip = tooltip;
++        tooltip.addEventListener(
++            "mouseleave",
++            () => {
++                this.#hoverTooltip = false;
++                this.#syncTooltip();
++            },
++            { signal },
++        );
 +        this.#tooltipEl = tooltip;
 +        // Pointer and focus listeners go on the <lily-icon-button> host: mouseenter
 +        // does not bubble but fires on the host itself; focusin/focusout bubble
 +        // up from the real inner <button>.
-+        iconButtonHost.addEventListener("mouseenter", () => {
-+            this.#hoverButton = true;
-+            this.#tipDismissed = false;
-+            this.#syncTooltip();
-+        });
-+        iconButtonHost.addEventListener("mouseleave", () => {
-+            this.#hoverButton = false;
-+            this.#syncTooltip();
-+        });
-+        iconButtonHost.addEventListener("click", () => {
-+            this.#hoverButton = false;
-+            this.#syncTooltip();
-+        });
-+        iconButtonHost.addEventListener("focusin", () => {
-+            // Keyboard focus only: a mouse click also focuses the button in
-+            // Chromium, and the tooltip should not stick after a click.
-+            try {
-+                this.#focusButton = this.#buttonEl?.matches(":focus-visible") ?? false;
-+            } catch {
-+                this.#focusButton = true; // engine without :focus-visible
-+            }
-+            this.#syncTooltip();
-+        });
-+        iconButtonHost.addEventListener("focusout", () => {
-+            this.#focusButton = false;
-+            this.#tipDismissed = false;
-+            this.#syncTooltip();
-+        });
-+        iconButtonHost.addEventListener("keydown", (event: Event) => {
-+            if ((event as KeyboardEvent).key === "Escape" && this.#tooltipVisible()) {
-+                this.#tipDismissed = true;
++        iconButtonHost.addEventListener(
++            "mouseenter",
++            () => {
++                this.#hoverButton = true;
++                this.#tipDismissed = false;
 +                this.#syncTooltip();
-+            }
-+        });
++            },
++            { signal },
++        );
++        iconButtonHost.addEventListener(
++            "mouseleave",
++            () => {
++                this.#hoverButton = false;
++                this.#syncTooltip();
++            },
++            { signal },
++        );
++        iconButtonHost.addEventListener(
++            "click",
++            () => {
++                this.#hoverButton = false;
++                this.#syncTooltip();
++            },
++            { signal },
++        );
++        iconButtonHost.addEventListener(
++            "focusin",
++            () => {
++                // Keyboard focus only: a mouse click also focuses the button in
++                // Chromium, and the tooltip should not stick after a click.
++                try {
++                    this.#focusButton = this.#buttonEl?.matches(":focus-visible") ?? false;
++                } catch {
++                    this.#focusButton = true; // engine without :focus-visible
++                }
++                this.#syncTooltip();
++            },
++            { signal },
++        );
++        iconButtonHost.addEventListener(
++            "focusout",
++            () => {
++                this.#focusButton = false;
++                this.#tipDismissed = false;
++                this.#syncTooltip();
++            },
++            { signal },
++        );
++        iconButtonHost.addEventListener(
++            "keydown",
++            (event: Event) => {
++                if (
++                    (event as KeyboardEvent).key === "Escape" &&
++                    pickerKeyAvailable(event as KeyboardEvent) &&
++                    this.#tooltipVisible()
++                ) {
++                    this.#tipDismissed = true;
++                    this.#syncTooltip();
++                }
++            },
++            { signal },
++        );
 +        fieldWrap.appendChild(tooltip);
 
          root.appendChild(fieldWrap);
 
-@@ -2933,7 +3064,6 @@
+@@ -2970,7 +3136,6 @@
 
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -248,7 +285,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2955,109 +3085,11 @@
+@@ -2992,141 +3157,11 @@
          this.#yearOptionsKey = "";
 
          this.replaceChildren(root);
@@ -270,9 +307,8 @@
 - * focus; Escape dismisses it without moving focus; never shown while the
 - * popup is open. Deliberately NOT linked with `aria-describedby`: the text
 - * duplicates the button's `aria-label`, so linking would announce the name
-- * twice. All listeners sit on the button and tooltip elements themselves,
-- * so they are discarded with the DOM and nothing needs removing on
-- * disconnect. `update()` is idempotent.
+- * twice. The render signal retires local listeners. destroy() removes
+- * the document listener when the tooltip is dismissed or replaced. `update()` is idempotent.
 - */
 -function createTooltip(
 -    button: HTMLButtonElement,
@@ -280,6 +316,7 @@
 -    id: string,
 -    getLabel: () => string,
 -    isOpen: () => boolean,
+-    signal: AbortSignal,
 -): { el: HTMLDivElement; update: () => void; destroy: () => void } {
 -    const el = document.createElement("div");
 -    el.className = className;
@@ -294,7 +331,7 @@
 -    // WCAG 1.4.13: Escape dismisses wherever focus is (pointer-only hover
 -    // has no focus on the button). Added only while visible.
 -    const onDocumentKeydown = (event: KeyboardEvent): void => {
--        if (event.key === "Escape") {
+-        if (event.key === "Escape" && pickerKeyAvailable(event)) {
 -            dismissed = true;
 -            update();
 -        }
@@ -316,49 +353,81 @@
 -            listening = true;
 -        } else if (!visible) destroy();
 -    };
--    button.addEventListener("mouseenter", () => {
--        hoverButton = true;
--        dismissed = false;
--        update();
--    });
--    button.addEventListener("mouseleave", () => {
--        hoverButton = false;
--        update();
--    });
--    button.addEventListener("focus", () => {
--        // Keyboard focus only: a mouse click also focuses the button in
--        // Chromium, and the tooltip should not stick after a click.
--        try {
--            focusButton = button.matches(":focus-visible");
--        } catch {
--            focusButton = true; // engine without :focus-visible — err towards showing
--        }
--        update();
--    });
--    button.addEventListener("blur", () => {
--        focusButton = false;
--        dismissed = false;
--        update();
--    });
--    button.addEventListener("keydown", (event: KeyboardEvent) => {
--        if (event.key === "Escape" && !el.hasAttribute("hidden")) {
--            dismissed = true;
+-    button.addEventListener(
+-        "mouseenter",
+-        () => {
+-            hoverButton = true;
+-            dismissed = false;
 -            update();
--        }
--    });
+-        },
+-        { signal },
+-    );
+-    button.addEventListener(
+-        "mouseleave",
+-        () => {
+-            hoverButton = false;
+-            update();
+-        },
+-        { signal },
+-    );
+-    button.addEventListener(
+-        "focus",
+-        () => {
+-            // Keyboard focus only: a mouse click also focuses the button in
+-            // Chromium, and the tooltip should not stick after a click.
+-            try {
+-                focusButton = button.matches(":focus-visible");
+-            } catch {
+-                focusButton = true; // engine without :focus-visible — err towards showing
+-            }
+-            update();
+-        },
+-        { signal },
+-    );
+-    button.addEventListener(
+-        "blur",
+-        () => {
+-            focusButton = false;
+-            dismissed = false;
+-            update();
+-        },
+-        { signal },
+-    );
+-    button.addEventListener(
+-        "keydown",
+-        (event: KeyboardEvent) => {
+-            if (event.key === "Escape" && pickerKeyAvailable(event) && !el.hasAttribute("hidden")) {
+-                dismissed = true;
+-                update();
+-            }
+-        },
+-        { signal },
+-    );
 -    // A click acts on the control, so the pointer hint gets out of the way.
--    button.addEventListener("click", () => {
--        hoverButton = false;
--        update();
--    });
--    el.addEventListener("mouseenter", () => {
--        hoverTooltip = true;
--        update();
--    });
--    el.addEventListener("mouseleave", () => {
--        hoverTooltip = false;
--        update();
--    });
+-    button.addEventListener(
+-        "click",
+-        () => {
+-            hoverButton = false;
+-            update();
+-        },
+-        { signal },
+-    );
+-    el.addEventListener(
+-        "mouseenter",
+-        () => {
+-            hoverTooltip = true;
+-            update();
+-        },
+-        { signal },
+-    );
+-    el.addEventListener(
+-        "mouseleave",
+-        () => {
+-            hoverTooltip = false;
+-            update();
+-        },
+-        { signal },
+-    );
 -    update();
 -    return { el, update, destroy };
 -}

@@ -192,6 +192,13 @@ from `Intl`, never a bundled table. Its structural labels are
 **required** with no English default. Escape in the field reverts a
 pending edit; closing the dialog returns focus to its opener.
 
+The field opens the dialog on Alt+Down. Leave other Alt combinations,
+Control and Meta shortcuts, and keys used for input method composition
+to the browser or input method. DOM handlers also respect an event
+already cancelled by a child control. Shift+Tab still moves backwards
+through the dialog, and Shift+PageUp and Shift+PageDown move by a year
+in the day grid.
+
 **Status (2026-09-04).** All eight buttons in the navigation header
 (previous/next year, month, week, day) and the time-zone select are
 shipped in every catalog's `date-time-picker` — the full canonical DOM

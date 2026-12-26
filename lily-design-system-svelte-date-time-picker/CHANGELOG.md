@@ -6,6 +6,7 @@ All notable changes to this package. Format follows
 
 ## Unreleased
 
+- **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
 
 ## 0.4.1 — 2026-12-25

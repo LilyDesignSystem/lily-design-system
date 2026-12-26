@@ -1803,6 +1803,7 @@ public class DateTimePickerTests : TestContext, IDisposable
         var cut = Render(p => p.Add(x => x.Value, "2026-03-18"));
         await OpenAsync(cut);
         var script = JSInterop.Invocations["eval"].Select(i => i.Arguments[0] as string).First(s => s!.Contains("__lilyDateTimePickerTrap"))!;
+        Assert.Contains("e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey", script);
         Assert.Contains("e.preventDefault();var n=focusable.length", script);
         Assert.Contains("if(document.activeElement===focusable[index])return;", script);
         Assert.DoesNotContain("active===last", script);
@@ -1947,9 +1948,34 @@ public class DateTimePickerTests : TestContext, IDisposable
         Field(cut).Input("08/12/2026");
         await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter", IsComposing = true });
         await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Escape", IsComposing = true });
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter", CtrlKey = true });
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Escape", AltKey = true });
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true, MetaKey = true });
+        Assert.True(Dialog(cut).HasAttribute("hidden"));
         Assert.Empty(changed);
         Assert.Equal("08/12/2026", Field(cut).GetAttribute("value"));
         await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
         Assert.Equal(["2026-12-08"], changed);
+    }
+
+    [Theory]
+    [InlineData(true, false, false, false)]
+    [InlineData(false, true, false, false)]
+    [InlineData(false, false, true, false)]
+    [InlineData(false, false, false, true)]
+    public async Task GridAndDialogLeaveBrowserAndCompositionKeysAlone(bool alt, bool ctrl, bool meta, bool composing)
+    {
+        var cut = await OpenAtAsync();
+        var grid = cut.Find("table.date-time-picker-calendar");
+        KeyboardEventArgs Key(string key) => new() { Key = key, AltKey = alt, CtrlKey = ctrl, MetaKey = meta, IsComposing = composing };
+        foreach (var key in new[] { "ArrowLeft", "Home", "PageDown", "Enter", " " })
+        {
+            await grid.KeyDownAsync(Key(key));
+            Assert.Equal("2026-03-15", CursorDate(cut));
+        }
+        await Dialog(cut).KeyDownAsync(Key("Escape"));
+        Assert.False(Dialog(cut).HasAttribute("hidden"));
+        await grid.KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
+        Assert.Equal("2026-03-16", CursorDate(cut));
     }
 }

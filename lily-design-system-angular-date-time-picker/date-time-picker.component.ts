@@ -47,6 +47,7 @@ import {
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
+import { pickerKeyAvailable } from "./date-time-keys";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -1559,7 +1560,8 @@ export class DateTimePicker {
     }
 
     protected onTooltipKeydown(event: KeyboardEvent): void {
-        if (event.key === "Escape" && this.tooltipVisible()) this.dismissed.set(true);
+        if (event.key === "Escape" && pickerKeyAvailable(event) && this.tooltipVisible())
+            this.dismissed.set(true);
     }
 
     // WCAG 1.4.13 "dismissable": while the tooltip is visible, Escape works
@@ -1569,7 +1571,7 @@ export class DateTimePicker {
     private readonly tooltipEscapeListener = effect((onCleanup) => {
         if (!this.tooltipVisible() || typeof document === "undefined") return;
         const onKey = (event: KeyboardEvent): void => {
-            if (event.key === "Escape") this.dismissed.set(true);
+            if (event.key === "Escape" && pickerKeyAvailable(event)) this.dismissed.set(true);
         };
         document.addEventListener("keydown", onKey);
         onCleanup(() => document.removeEventListener("keydown", onKey));
@@ -2331,6 +2333,7 @@ export class DateTimePicker {
     }
 
     protected onGridKeydown(event: KeyboardEvent): void {
+        if (!pickerKeyAvailable(event)) return;
         switch (logicalKey(event.key, isRtl(this.gridRef()?.nativeElement))) {
             case "ArrowLeft":
                 event.preventDefault();
@@ -2396,6 +2399,7 @@ export class DateTimePicker {
     }
 
     protected onDialogKeydown(event: KeyboardEvent): void {
+        if (!pickerKeyAvailable(event)) return;
         if (event.key === "Escape") {
             event.preventDefault();
             // Escape discards: `value` is untouched, so the field still shows
@@ -2403,7 +2407,7 @@ export class DateTimePicker {
             this.closeDialog();
             return;
         }
-        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "Tab") return;
 
         // The trap. `aria-modal="true"` is a promise that focus cannot reach
         // the page behind the dialog, and it is a promise the browser does
@@ -2478,7 +2482,7 @@ export class DateTimePicker {
 
     protected onFieldKeydown(event: KeyboardEvent): void {
         // While an input method composes, its keys are its own: Enter confirms the characters, Escape drops them (P98-T12).
-        if (event.isComposing || event.keyCode === 229) return;
+        if (!pickerKeyAvailable(event, true)) return;
         if (event.key === "Enter") {
             event.preventDefault();
             this.resolveTyped();
