@@ -41,6 +41,7 @@ export function start() {
     var announcement = dialog.querySelector(".session-timeout-announcement");
     var pageStatus = document.querySelector(".session-timeout-status");
     var stay = $("session-stay");
+    var renewal;
     var s = { ends: 0, ended: null, renewing: false, announced: {}, request: 0 };
 
     function remaining() {
@@ -67,6 +68,7 @@ export function start() {
         if (!open && dialog.open) dialog.close();
     }
     function startSession() {
+        clearTimeout(renewal);
         s.ends = Date.now() + SESSION_MS;
         s.ended = null;
         s.renewing = false;
@@ -77,6 +79,13 @@ export function start() {
         draw();
     }
     function tick() {
+        // Blazor can replace this page without unloading the document. Retire
+        // its timers before an old tick can update a later visit's dialog.
+        if (!dialog.isConnected) {
+            clearInterval(countdownTimer);
+            clearTimeout(renewal);
+            return;
+        }
         if (s.ended !== null) return;
         var r = remaining();
         if (r === 0) {
@@ -108,7 +117,8 @@ export function start() {
         announcement.textContent = "Asking to extend your session…";
         draw();
         var answer = RESPONSES[$("session-response").value];
-        setTimeout(function () {
+        renewal = setTimeout(function () {
+            if (!dialog.isConnected) return;
             if (asked !== s.request || s.ended !== null) return; // too late: the session ended first
             // The deadline decides, not the tick: a late or throttled tab can run this answer before the tick that says so.
             if (Date.now() >= s.ends) return tick();
@@ -142,6 +152,6 @@ export function start() {
     });
 
     startSession();
-    setInterval(tick, 1000);
+    var countdownTimer = setInterval(tick, 1000);
     document.querySelector(".session-timeout-example").setAttribute("data-session-ready", "");
 }
