@@ -767,7 +767,11 @@
             );
             if (task && next) {
                 event.preventDefault();
-                commitFieldEdit(() => void startFieldEdit(task, next));
+                commitFieldEdit(() => {
+                    // Looked up again: it starts from what the save left, not from what it began with.
+                    const now = taskById.get(task.id);
+                    if (now) void startFieldEdit(now, next);
+                });
             } else {
                 commitFieldEdit();
             }

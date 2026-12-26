@@ -36,10 +36,12 @@ function mount() {
     });
     const onFieldEdit = vi.fn((edit: Edit) => {
         asked.push(edit);
-        return new Promise((resolve, reject) => (answer = { resolve, reject })).then(async () => {
-            values = { ...values, [edit.fieldId]: edit.value };
-            await view.rerender(data());
-        });
+        return new Promise((resolve, reject) => (answer = { resolve, reject })).then(
+            async (server) => {
+                values = { ...values, [edit.fieldId]: edit.value, ...(server as object) };
+                await view.rerender(data());
+            },
+        );
     });
     const view = render(GanttChart, {
         props: {
@@ -160,6 +162,19 @@ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
         await settle("resolve");
         expect(editor()).toBeNull();
         expect(document.activeElement).toBe(document.body);
+    });
+
+    test("the next field opens with what the server has now, not with what it had before the save", async () => {
+        const { asked, settle } = mount();
+        await fireEvent.click(button("points"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(editor()));
+        await fireEvent.input(editor()!, { target: { value: "8" } });
+        await fireEvent.keyDown(editor()!, { key: "Tab" });
+        await settle("resolve", { owner: "b" }); // the save changed the owner too
+        await vi.waitFor(() => expect(field("owner").contains(editor())).toBe(true));
+        expect(editor()!.value).toBe("b");
+        await enter();
+        expect(asked).toHaveLength(1);
     });
 
     test("an undo that fails leaves the value, says so by the field, and is still there to try again", async () => {

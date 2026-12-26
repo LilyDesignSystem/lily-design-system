@@ -921,7 +921,11 @@
                 : undefined;
             if (card && next) {
                 event.preventDefault();
-                commitFieldEdit(() => void startFieldEdit(card, next));
+                commitFieldEdit(() => {
+                    // Looked up again: it starts from what the save left, not from what it began with.
+                    const now = effectiveCards.find((c) => c.id === card.id);
+                    if (now) void startFieldEdit(now, next);
+                });
             } else {
                 commitFieldEdit();
             }

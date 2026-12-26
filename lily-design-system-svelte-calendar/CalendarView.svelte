@@ -920,7 +920,11 @@
             );
             if (calendarEvent && next) {
                 event.preventDefault();
-                commitFieldEdit(() => void startFieldEdit(calendarEvent, next));
+                commitFieldEdit(() => {
+                    // Looked up again: it starts from what the save left, not from what it began with.
+                    const now = eventById.get(calendarEvent.id);
+                    if (now) void startFieldEdit(now, next);
+                });
             } else {
                 commitFieldEdit();
             }
