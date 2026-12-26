@@ -27,7 +27,11 @@ test("what the person enters reaches the form", async ({ page }) => {
     await page.getByRole("textbox", { name: "Full name" }).fill("Ada Lovelace");
     await page.getByRole("combobox", { name: "Clinic" }).selectOption("riverside");
     await page.getByRole("radio", { name: "Phone call" }).check();
-    await page.getByRole("switch", { name: "Reminders" }).click();
+    const reminders = page.getByRole("switch", { name: "Reminders" });
+    await reminders.click();
+    // The zoneless render follows the click. Check that change before starting the next one.
+    await expect(reminders).toHaveAttribute("aria-checked", "false");
+    await expect.poll(() => value(page)).toMatchObject({ reminders: false, consent: false });
     await page.getByRole("checkbox", { name: /I agree/ }).check();
     await expect
         .poll(() => value(page))
@@ -58,4 +62,24 @@ test("disabling the form disables the native controls", async ({ page }) => {
     await expect(page.getByRole("radio", { name: "Email" })).toBeDisabled();
     await page.getByRole("button", { name: "Unlock the form" }).click();
     await expect(page.getByRole("textbox", { name: "Full name" })).toBeEnabled();
+});
+
+test("consent follows its label and Space, and a locked form keeps the value", async ({ page }) => {
+    await page.goto("/angular-forms");
+    await page.waitForLoadState("networkidle");
+    const checkbox = page.getByRole("checkbox", { name: /I agree/ });
+    const label = page.getByText("I agree to be contacted about this appointment");
+    await label.click();
+    await expect(checkbox).toBeChecked();
+    await expect.poll(() => value(page)).toMatchObject({ consent: true });
+    await page.getByRole("button", { name: "Lock the form" }).click();
+    await expect(checkbox).toBeDisabled();
+    // Playwright waits for a label's associated control to become enabled.
+    await label.evaluate((element: HTMLLabelElement) => element.click());
+    await expect(checkbox).toBeChecked();
+    await page.getByRole("button", { name: "Unlock the form" }).click();
+    await expect(checkbox).toBeEnabled();
+    await checkbox.press("Space");
+    await expect(checkbox).not.toBeChecked();
+    await expect.poll(() => value(page)).toMatchObject({ consent: false });
 });

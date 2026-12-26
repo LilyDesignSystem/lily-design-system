@@ -5536,6 +5536,14 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Run of 2026-12-23 (`57bbf8ff33`): all of Blazor passed. Still failing: SvelteKit `task-board-drag` and `overlay-focus` (WebKit),
       Angular `focus-obscured` (Firefox) and `angular-forms`. Passed on a retry: SvelteKit `axe-catalog` on `file-dialog` (WebKit) and
       Angular `sortable-priorities` (Chromium and WebKit).
+      Investigated [run 51306043963](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/51306043963) on 2026-12-26.
+      The Blazor test advanced the SignalR clock past its 30-second server timeout. Only the session module now uses virtual time.
+      Chromium selected text when the drag began between lines of a wrapped title. The test starts on the first line and checks the drop target.
+      WebKit focuses a pressed button on Linux and leaves focus on the body on macOS. The overlay tests compare with a native press.
+      In Firefox the last Angular link was 130px tall, partly visible above a 64px bar. Both fixtures now check the whole target is covered before Tab.
+      Rapid Angular list moves could announce position 6 of 5. The page now checks bounds and renders before focus returns.
+      The Angular checkbox failure did not recur locally. Check the switch update before the checkbox and verify consent across all three engines.
+      Keep this open for two green weekly runs.
 - [x] **P99-T6 (P1) Open an issue when a scheduled workflow fails.** (built 2026-12-24; watch the first real one)
       The weekly suites were red for four weeks. Advice: one open issue per workflow, updated by later failures and closed by a
       green run. Add a daily check of the repository's versions against npm and NuGet. Verify: a forced failure opens one issue.

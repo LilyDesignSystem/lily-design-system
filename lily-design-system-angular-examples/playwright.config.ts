@@ -12,7 +12,7 @@ const port = e2ePort();
 
 // Specs that also run in Firefox and WebKit (P18-T1).
 const crossEngineSpecs =
-    /(responsive|focus-obscured|accessibility|disclosures|modals|hydration|composed-inputs|actions|tree-and-overflow|timeout-dialog|chat-interface|rail-nav|sortable-priorities)\.spec\.ts$/;
+    /(responsive|focus-obscured|accessibility|disclosures|modals|hydration|angular-forms|composed-inputs|actions|tree-and-overflow|timeout-dialog|chat-interface|rail-nav|sortable-priorities)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",

@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
+    Component,
+    inject,
+    signal,
+} from "@angular/core";
 import { BackLink } from "../components/BackLink";
 import { SortableList } from "../components/SortableList";
 import { SortableListItem } from "../components/SortableListItem";
@@ -49,6 +55,7 @@ import { SortableListItem } from "../components/SortableListItem";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class SortablePrioritiesPage {
+    private readonly changeDetector = inject(ChangeDetectorRef);
     protected readonly topics = signal([
         "My new tablets",
         "Trouble sleeping",
@@ -64,9 +71,13 @@ export default class SortablePrioritiesPage {
         const next = [...this.topics()];
         const from = next.indexOf(topic);
         const to = from + by;
+        if (from < 0 || to < 0 || to >= next.length) return;
         next.splice(from, 1);
         next.splice(to, 0, topic);
         this.topics.set(next);
         this.status.set(`${topic} moved to position ${to + 1} of ${next.length}.`);
+        // Finish moving the keyed row before the button restores focus. Otherwise a
+        // later render can detach it between the next Space keydown and keyup.
+        this.changeDetector.detectChanges();
     }
 }

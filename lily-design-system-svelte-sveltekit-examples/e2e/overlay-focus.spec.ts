@@ -4,17 +4,29 @@ import { test, expect, type Page } from "@playwright/test";
 // and <dialog> on a bare page, then Lily's popover, dropdown-menu, context-menu and dialog on /overlay-focus.
 //
 //   Escape, its own close control, or script: closed, focus back on the trigger (every engine, native and Lily).
-//   A press on another control: a popup closes and focus is on that control, except in WebKit, which does not focus a
-//     pressed button (the macOS convention), so focus is on <body>; a modal dialog stays open with focus inside.
+//   A press on another control: a popup closes and focus is on that control, except where the platform leaves focus on <body>
+//     (WebKit on macOS). A modal dialog stays open with focus inside.
 //   A press on plain text: a popup closes and focus is on <body>, Tab continuing from the press in Chromium and Firefox;
 //     a modal dialog stays open with focus inside.
 //
 // Lily moves no focus of its own on a pointer close: sending it to the trigger would scroll back and undo the press.
 
+// Linux WebKit focuses pressed buttons, macOS WebKit does not. Measure a press
+// outside any overlay with the same browser and require the exact same result.
+async function buttonFocus(page: Page, browserName: string, reason: string) {
+    if (reason !== "outside-focusable" || browserName !== "webkit") return "outside";
+    await page.setContent('<input autofocus><button id="control">Control</button>');
+    await page.locator("input").focus();
+    await page.locator("#control").click();
+    const active = await page.evaluate(() => document.activeElement?.tagName);
+    expect(["BODY", "BUTTON"]).toContain(active);
+    return active === "BUTTON" ? "outside" : "BODY";
+}
+
 function expected(
     kind: "popover" | "dialog",
     reason: string,
-    browserName: string,
+    pressed: string,
     trigger: string,
     inside: string,
 ): { open: boolean; focus: string } {
@@ -26,8 +38,7 @@ function expected(
     )
         return { open: false, focus: trigger };
     if (kind === "dialog") return { open: true, focus: inside };
-    if (reason === "outside-focusable")
-        return { open: false, focus: browserName === "webkit" ? "BODY" : "outside" };
+    if (reason === "outside-focusable") return { open: false, focus: pressed };
     return { open: false, focus: "BODY" };
 }
 const html = `<button id="before">Before</button>
@@ -49,11 +60,12 @@ const reasons = [
 for (const kind of ["popover", "dialog"] as const) {
     for (const reason of reasons) {
         test(`${kind} ${reason}`, async ({ page, browserName }) => {
+            const pressed = await buttonFocus(page, browserName, reason);
             await page.setContent(html);
             const trig = kind === "popover" ? "#pt" : "#dt";
             await page.focus(trig);
             await page.keyboard.press("Enter");
-            await page.waitForTimeout(100);
+            await expect(page.locator(kind === "popover" ? "#pop" : "#dlg")).toBeVisible();
             await page.focus(kind === "popover" ? "#pin" : "#din");
             if (reason === "escape") await page.keyboard.press("Escape");
             if (reason === "close-button") {
@@ -82,24 +94,27 @@ for (const kind of ["popover", "dialog"] as const) {
                         .boundingBox()
                         .then((b) => [b!.x + 50, b!.y + 100] as [number, number])),
                 );
-            await page.waitForTimeout(150);
-            const r = await page.evaluate(() => ({
-                active: document.activeElement?.id || document.activeElement?.tagName,
-                open:
-                    (document.getElementById("pop") as HTMLElement).matches(":popover-open") ||
-                    (document.getElementById("dlg") as HTMLDialogElement).open,
-            }));
+            const read = () =>
+                page.evaluate(() => ({
+                    active: document.activeElement?.id || document.activeElement?.tagName,
+                    open:
+                        (document.getElementById("pop") as HTMLElement).matches(":popover-open") ||
+                        (document.getElementById("dlg") as HTMLDialogElement).open,
+                }));
             const want = expected(
                 kind,
                 reason,
-                browserName,
+                pressed,
                 { popover: "pt", dialog: "dt" }[kind],
                 "inside",
             );
-            expect(r.open).toBe(want.open);
-            if (want.focus === "inside")
-                expect(["pin", "pclose", "din", "dclose", "dlg"]).toContain(r.active);
-            else expect(r.active).toBe(want.focus);
+            await expect.poll(read).toEqual({
+                open: want.open,
+                active:
+                    want.focus === "inside"
+                        ? expect.stringMatching(/^(din|dclose|dlg)$/)
+                        : want.focus,
+            });
         });
     }
 }
@@ -165,10 +180,11 @@ const overlays = {
 for (const [name, o] of Object.entries(overlays)) {
     for (const reason of ["escape", "close", "outside-focusable", "outside-nothing"] as const) {
         test(`component ${name} ${reason}`, async ({ page, browserName }) => {
+            const pressed = await buttonFocus(page, browserName, reason);
             await page.goto("/overlay-focus");
             await page.waitForLoadState("networkidle");
             await o.open(page);
-            await page.waitForTimeout(100);
+            await expect(page.locator(o.panel)).toBeVisible();
             if (reason === "escape") await page.keyboard.press("Escape");
             if (reason === "close") await o.close(page);
             const at = async (sel: string, dx = 5, dy = 5) => {
@@ -177,35 +193,37 @@ for (const [name, o] of Object.entries(overlays)) {
             };
             if (reason === "outside-focusable") await at("#overlay-focus-elsewhere");
             if (reason === "outside-nothing") await at(".overlay-focus-text", 40, 10);
-            await page.waitForTimeout(150);
-            const r = await page.evaluate(
-                ([trigger, panel]) => {
-                    const a = document.activeElement as HTMLElement | null;
-                    const p = document.querySelector(panel) as HTMLElement | null;
-                    const isOpen =
-                        !!p &&
-                        (p.matches("dialog")
-                            ? (p as HTMLDialogElement).open
-                            : p.matches(":popover-open"));
-                    const where =
-                        a === document.querySelector(trigger)
-                            ? "trigger"
-                            : p?.contains(a)
-                              ? "inside"
-                              : a?.id || a?.tagName;
-                    return { where, isOpen };
-                },
-                [o.trigger, o.panel],
-            );
+            const read = () =>
+                page.evaluate(
+                    ([trigger, panel]) => {
+                        const a = document.activeElement as HTMLElement | null;
+                        const p = document.querySelector(panel) as HTMLElement | null;
+                        const isOpen =
+                            !!p &&
+                            (p.matches("dialog")
+                                ? (p as HTMLDialogElement).open
+                                : p.matches(":popover-open"));
+                        const where =
+                            a === document.querySelector(trigger)
+                                ? "trigger"
+                                : p?.contains(a)
+                                  ? "inside"
+                                  : a?.id || a?.tagName;
+                        return { where, isOpen };
+                    },
+                    [o.trigger, o.panel],
+                );
             const want = expected(
                 name === "dialog" ? "dialog" : "popover",
                 reason,
-                browserName,
+                pressed,
                 "trigger",
                 "inside",
             );
-            expect(r.isOpen).toBe(want.open);
-            expect(r.where).toBe(want.focus === "outside" ? "overlay-focus-elsewhere" : want.focus);
+            await expect.poll(read).toEqual({
+                isOpen: want.open,
+                where: want.focus === "outside" ? "overlay-focus-elsewhere" : want.focus,
+            });
         });
     }
 }

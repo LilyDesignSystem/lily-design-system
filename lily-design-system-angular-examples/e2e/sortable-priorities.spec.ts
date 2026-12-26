@@ -50,10 +50,33 @@ test("focus stays on the move button, so repeated presses keep moving the item",
 
 test("each move is said in a polite status message", async ({ page }) => {
     await page.goto("/sortable-priorities");
-    // Nuxt renders on the server first: a key pressed before hydration reaches no handler.
+    // Angular renders on the server first: a key pressed before hydration reaches no handler.
     await page.waitForLoadState("networkidle");
     const status = page.getByRole("status");
     await expect(status).toHaveText("");
     await page.getByRole("button", { name: "Move Pain in my knee up" }).click();
     await expect(status).toHaveText("Pain in my knee moved to position 3 of 5.");
 });
+
+// Deliver both activations in one browser turn, before zoneless Angular can
+// refresh the end button. Repeated presses must never wrap or claim position 0.
+for (const direction of ["up", "down"] as const) {
+    test(`rapid moves stop at the ${direction} boundary`, async ({ page }) => {
+        await page.goto("/sortable-priorities");
+        await page.waitForLoadState("networkidle");
+        const topic = direction === "up" ? "Trouble sleeping" : "Pain in my knee";
+        const move = page.getByRole("button", { name: `Move ${topic} ${direction}` });
+        await move.focus();
+        await move.evaluate((button: HTMLButtonElement) => {
+            button.click();
+            button.click();
+        });
+        const position = direction === "up" ? 1 : 5;
+        await expect(topics(page).nth(position - 1)).toHaveText(topic);
+        await expect(page.getByRole("status")).toHaveText(
+            `${topic} moved to position ${position} of 5.`,
+        );
+        await expect(move).toBeFocused();
+        await expect(move).toHaveAttribute("aria-disabled", "true");
+    });
+}
