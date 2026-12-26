@@ -78,6 +78,7 @@ import {
     personActions,
     numberInputType,
     heldValue,
+    usesCellEditor,
     isEditableColumn,
     isInvalidEdit,
     parseEdit,
@@ -85,6 +86,8 @@ import {
 } from "./data-grid-editing.js";
 import { buildExportRows } from "./data-grid-export.js";
 import {
+    chooseRadio,
+    radioGroupName,
     enterCell,
     leaveCell,
     markEntered,
@@ -1327,7 +1330,7 @@ export class DataGrid extends HTMLElement {
     #openedByTyping = false;
 
     #startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
-        if (!isEditableColumn(column)) return;
+        if (!usesCellEditor(column)) return;
         this.#editing = {
             rowId: entry.id,
             columnId: column.id,
@@ -1423,8 +1426,11 @@ export class DataGrid extends HTMLElement {
                 ),
             );
         }
-        this.#pendingFocus = "cell";
-        this.#render();
+        // A radio is already a live editor. Rebuilding it here interrupts native arrow navigation.
+        if (column.type !== "radio") {
+            this.#pendingFocus = "cell";
+            this.#render();
+        }
         return true;
     }
 
@@ -1438,7 +1444,7 @@ export class DataGrid extends HTMLElement {
             this.#render();
             return;
         }
-        if (!isEditableColumn(column)) {
+        if (!usesCellEditor(column)) {
             this.#cancelEdit();
             return;
         }
@@ -1579,7 +1585,7 @@ export class DataGrid extends HTMLElement {
             return;
         const entry = this.#pageEntries[Number(cell.dataset.row)];
         const column = this.#visible[Number(cell.dataset.col) - this.#colOffset];
-        if (entry && column && isEditableColumn(column)) this.#startEdit(entry, column);
+        if (entry && column && usesCellEditor(column)) this.#startEdit(entry, column);
     }
 
     #onGridKeydown(event: KeyboardEvent): void {
@@ -1628,7 +1634,7 @@ export class DataGrid extends HTMLElement {
             if (
                 entry &&
                 column?.editOnType &&
-                isEditableColumn(column) &&
+                usesCellEditor(column) &&
                 (column.editor ?? "text") === "text" &&
                 (composing || isTypeaheadKey(event))
             ) {
@@ -1675,7 +1681,7 @@ export class DataGrid extends HTMLElement {
             case "F2": {
                 const entry = this.#pageEntries[Number(cell.dataset.row)];
                 const column = this.#visible[Number(cell.dataset.col) - colOffset];
-                if (target === cell && entry && column && isEditableColumn(column)) {
+                if (target === cell && entry && column && usesCellEditor(column)) {
                     event.preventDefault();
                     this.#startEdit(entry, column);
                 }
@@ -1687,7 +1693,7 @@ export class DataGrid extends HTMLElement {
                 if (event.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = this.#pageEntries[Number(cell.dataset.row)];
                     const column = this.#visible[Number(cell.dataset.col) - colOffset];
-                    if (entry && column && isEditableColumn(column)) {
+                    if (entry && column && usesCellEditor(column)) {
                         this.#startEdit(entry, column);
                         break;
                     }
@@ -2246,12 +2252,30 @@ export class DataGrid extends HTMLElement {
         const status = el("p", "data-grid-status", { "aria-live": "polite" }, this.#statusMessage);
         root.append(status);
 
+        // A consumer may synchronously replace rows after accepting a radio change.
+        const focused = this.ownerDocument.activeElement;
+        const radio =
+            focused instanceof HTMLInputElement &&
+            this.contains(focused) &&
+            focused.closest(".data-grid-radio-group")
+                ? focused
+                : null;
         this.replaceChildren(root);
         this.#rootEl = root;
         this.#statusEl = status;
         if (this.#virtualize && this.#scrollEl) this.#scrollEl.scrollTop = this.#scrollTop;
         this.#rendering = false;
         this.#normaliseWidgets();
+        if (radio && !this.#pendingFocus) {
+            for (const input of root.querySelectorAll<HTMLInputElement>(
+                ".data-grid-radio-group input",
+            )) {
+                if (input.name === radio.name && input.value === radio.value && !input.disabled) {
+                    input.focus({ preventScroll: true });
+                    break;
+                }
+            }
+        }
         this.#applyPendingFocus();
     }
 
@@ -2477,15 +2501,16 @@ export class DataGrid extends HTMLElement {
             for (const option of column.options ?? []) {
                 const input = el("input", undefined, {
                     type: "radio",
-                    name: `${this.#gridId}-${entry.id}-${column.id}`,
+                    name: radioGroupName(this.localName + "-" + this.#gridId, entry.id, column.id),
                     value: option.id,
                     disabled: option.disabled,
                     tabindex: isGrid ? -1 : null,
                 });
                 input.checked = ctx.value === option.id;
-                input.addEventListener(
-                    "change",
-                    () => void this.#commitValue(entry, column, option.id),
+                input.addEventListener("change", () =>
+                    chooseRadio(input, ctx.value, () =>
+                        this.#commitValue(entry, column, option.id),
+                    ),
                 );
                 fieldset.append(
                     el("label", "data-grid-radio-option", undefined, input, option.label),
@@ -2639,7 +2664,7 @@ export class DataGrid extends HTMLElement {
         } else {
             cell.append(ctx.formatted);
         }
-        if (isEditableColumn(column) && column.type !== "radio" && labels.editCell) {
+        if (usesCellEditor(column) && labels.editCell) {
             cell.append(
                 this.#button("data-grid-edit-button", null, () => this.#startEdit(entry, column), {
                     "data-grid-own": true,

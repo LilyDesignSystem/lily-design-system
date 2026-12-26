@@ -2029,6 +2029,82 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
         }
     });
 
+    const radioColumn: DataGridColumn = {
+        id: "p",
+        header: "Priority",
+        type: "radio",
+        editable: true,
+        options: [
+            { id: "lo", label: "Low" },
+            { id: "hi", label: "High" },
+            { id: "off", label: "Unavailable", disabled: true },
+        ],
+    };
+    const choices = (cell: Element) =>
+        Array.from(cell.querySelectorAll<HTMLInputElement>(".data-grid-radio-group input"));
+    test("radio cells keep separate native groups for ambiguous row and column IDs", async () => {
+        mount(
+            [
+                { ...radioColumn, id: "p" },
+                { ...radioColumn, id: "b-p" },
+            ],
+            [
+                { p: "lo", "b-p": "hi" },
+                { p: "hi", "b-p": "lo" },
+            ],
+            { rowId: (_row: unknown, i: number) => (i === 0 ? "a-b" : "a") },
+        );
+        const inputs = choices(document.body);
+        expect(new Set(inputs.map((r) => r.name)).size).toBe(4);
+        expect(inputs.filter((r) => r.checked)).toHaveLength(4);
+    });
+    test("radio cells enter at the checked option, leave native arrows alone and exit on Escape", async () => {
+        mount([radioColumn], [{ p: "hi" }]);
+        const cell = dataCell(0, 0);
+        cell.focus();
+        await fireEvent.keyDown(cell, { key: "Enter" });
+        expect(document.querySelector(".data-grid-cell-editor")).toBeNull();
+        const [lo, hi, off] = choices(cell);
+        expect(document.activeElement).toBe(hi);
+        expect(off.disabled).toBe(true);
+        const arrow = new KeyboardEvent("keydown", {
+            key: "ArrowLeft",
+            bubbles: true,
+            cancelable: true,
+        });
+        hi.dispatchEvent(arrow);
+        expect(arrow.defaultPrevented).toBe(false);
+        await fireEvent.keyDown(hi, { key: "Escape" });
+        expect(document.activeElement).toBe(cell);
+        expect(lo.tabIndex).toBe(-1);
+        expect(hi.tabIndex).toBe(-1);
+    });
+    test("radio cells have no separate editor on F2 or double click", async () => {
+        mount([radioColumn], [{ p: "lo" }]);
+        const cell = dataCell(0, 0);
+        cell.focus();
+        await fireEvent.keyDown(cell, { key: "F2" });
+        await fireEvent.dblClick(cell);
+        expect(document.querySelector(".data-grid-cell-editor")).toBeNull();
+        expect(choices(dataCell(0, 0))).toHaveLength(3);
+    });
+    test.each(["lo", null])(
+        "radio cells restore the stored choice %s after rejected validation",
+        async (p) => {
+            const onCellEdit = vi.fn();
+            mount([{ ...radioColumn, validate: () => "Unavailable" }], [{ p }], {
+                onCellEdit,
+                labels: { editError: (_h: string, m: string) => m },
+            });
+            const [lo, hi] = choices(dataCell(0, 0));
+            await fireEvent.click(hi);
+            expect(onCellEdit).not.toHaveBeenCalled();
+            expect(document.querySelector(".data-grid-status")!.textContent).toBe("Unavailable");
+            expect(hi.checked).toBe(false);
+            expect(lo.checked).toBe(p === "lo");
+        },
+    );
+
     test("§8.91 radio group: a fieldset with a legend, one radio per option, a name per row and column; change commits", async () => {
         const onCellEdit = vi.fn();
         const options = [

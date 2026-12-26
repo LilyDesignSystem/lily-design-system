@@ -1,6 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test } from "vitest";
-import { enterCell, leaveCell, markEntered, normaliseWidgets, widgetsIn } from "./data-grid-cells";
+import {
+    chooseRadio,
+    radioGroupName,
+    enterCell,
+    leaveCell,
+    markEntered,
+    normaliseWidgets,
+    widgetsIn,
+} from "./data-grid-cells";
 
 const grid = () => {
     document.body.innerHTML = `
@@ -62,5 +70,57 @@ describe("data grid cell widgets", () => {
         leaveCell(first);
         expect(first.getAttribute("data-grid-entered")).toBeNull();
         expect(tabs(first)).toEqual(["-1", "-1"]);
+    });
+});
+
+describe("native radio cells", () => {
+    function radios() {
+        const { first } = grid();
+        first.innerHTML =
+            '<fieldset class="data-grid-radio-group"><input type="radio" name="p" value="a"><input type="radio" name="p" value="b" checked></fieldset>';
+        const [a, b] = first.querySelectorAll<HTMLInputElement>("input");
+        return { first, a, b };
+    }
+    test("hyphen and percent sequences cannot merge groups", () => {
+        const names = [
+            ["a-b", "c"],
+            ["a", "b-c"],
+            ["a%2Db", "c"],
+        ].map(([row, col]) => radioGroupName("grid", row, col));
+        expect(new Set(names).size).toBe(3);
+        expect(radioGroupName("other", "a", "b-c")).not.toBe(names[1]);
+    });
+    test("entry prefers the checked enabled option", () => {
+        const { first, a, b } = radios();
+        expect(enterCell(first)).toBe(true);
+        expect(document.activeElement).toBe(b);
+        b.disabled = true;
+        expect(enterCell(first)).toBe(true);
+        expect(document.activeElement).toBe(a);
+    });
+    test("falls back when the browser refuses to focus a checked option", () => {
+        const { first, a, b } = radios();
+        b.focus = () => {};
+        expect(enterCell(first)).toBe(true);
+        expect(document.activeElement).toBe(a);
+    });
+    test("ignore detached, unchecked or disabled inputs and roll back refusals", () => {
+        const { first, a, b } = radios();
+        const unexpected = () => {
+            throw Error("stale change");
+        };
+        chooseRadio(a, "b", unexpected);
+        b.disabled = true;
+        chooseRadio(b, "a", unexpected);
+        b.disabled = false;
+        chooseRadio(b, "a", () => false);
+        expect(a.checked).toBe(true);
+        chooseRadio(a, null, () => false);
+        expect(a.checked).toBe(false);
+        b.checked = true;
+        chooseRadio(b, "a", () => true);
+        expect(b.checked).toBe(true);
+        first.remove();
+        chooseRadio(b, "a", unexpected);
     });
 });

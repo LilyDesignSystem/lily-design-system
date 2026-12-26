@@ -107,6 +107,7 @@ import {
     personActions,
     numberInputType,
     heldValue,
+    usesCellEditor,
     isEditableColumn,
     isInvalidEdit,
     parseEdit,
@@ -114,6 +115,8 @@ import {
 } from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
 import {
+    chooseRadio,
+    radioGroupName,
     enterCell,
     leaveCell,
     markEntered,
@@ -803,12 +806,12 @@ export class DataGridAttrs {
             <label class="data-grid-radio-option">
               <input
                 type="radio"
-                [name]="gridId + '-' + entry.id + '-' + column.id"
+                [name]="radioGroupName(gridId, entry.id, column.id)"
                 [value]="option.id"
                 [checked]="ctx.value === option.id"
                 [disabled]="option.disabled ?? false"
                 [attr.tabindex]="isGrid() ? -1 : null"
-                (change)="commitValue(entry, column, option.id)"
+                (change)="onRadioChange($event, entry, column, ctx.value, option.id)"
               />{{ option.label }}</label>
           }
         </fieldset>
@@ -1676,6 +1679,18 @@ export class DataGrid {
 
     /** Which cells the grid's edit model can edit; the template asks too. */
     protected readonly isEditable = isEditableColumn;
+    protected readonly radioGroupName = radioGroupName;
+    protected onRadioChange(
+        event: Event,
+        entry: DataGridEntry,
+        column: DataGridColumn,
+        previous: unknown,
+        id: string,
+    ): void {
+        chooseRadio(event.currentTarget as HTMLInputElement, previous, () =>
+            this.commitValue(entry, column, id),
+        );
+    }
 
     protected isEditingCell(entry: DataGridEntry, column: DataGridColumn): boolean {
         const e = this.editingState();
@@ -1683,7 +1698,7 @@ export class DataGrid {
     }
 
     protected startEdit(entry: DataGridEntry, column: DataGridColumn, typed?: string): void {
-        if (!this.isEditable(column)) return;
+        if (!usesCellEditor(column)) return;
         this.editingState.set({
             rowId: entry.id,
             columnId: column.id,
@@ -1803,7 +1818,7 @@ export class DataGrid {
             this.editingState.set(null);
             return;
         }
-        if (!isEditableColumn(column)) {
+        if (!usesCellEditor(column)) {
             this.cancelEdit();
             return;
         }
@@ -1972,7 +1987,7 @@ export class DataGrid {
             return;
         const entry = this.pageEntries()[Number(cell.dataset["row"])];
         const column = this.visibleColumns()[Number(cell.dataset["col"]) - this.colOffset()];
-        if (entry && column && this.isEditable(column)) this.startEdit(entry, column);
+        if (entry && column && usesCellEditor(column)) this.startEdit(entry, column);
     }
 
     private typeahead: TypeaheadState = { prefix: "", at: 0 };
@@ -2026,7 +2041,7 @@ export class DataGrid {
             if (
                 entry &&
                 column?.editOnType &&
-                this.isEditable(column) &&
+                usesCellEditor(column) &&
                 (column.editor ?? "text") === "text" &&
                 (composing || isTypeaheadKey(e))
             ) {
@@ -2073,7 +2088,7 @@ export class DataGrid {
             case "F2": {
                 const entry = this.pageEntries()[Number(cell.dataset["row"])];
                 const column = this.visibleColumns()[Number(cell.dataset["col"]) - colOffset];
-                if (target === cell && entry && column && this.isEditable(column)) {
+                if (target === cell && entry && column && usesCellEditor(column)) {
                     e.preventDefault();
                     this.startEdit(entry, column);
                 }
@@ -2085,7 +2100,7 @@ export class DataGrid {
                 if (e.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = this.pageEntries()[Number(cell.dataset["row"])];
                     const column = this.visibleColumns()[Number(cell.dataset["col"]) - colOffset];
-                    if (entry && column && this.isEditable(column)) {
+                    if (entry && column && usesCellEditor(column)) {
                         this.startEdit(entry, column);
                         break;
                     }

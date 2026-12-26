@@ -31,6 +31,11 @@ export function isEditableColumn<Row>(column: EditableColumn<Row>): boolean {
     return !(column.type === "person" && !column.personEditor);
 }
 
+/** Radio cells commit through their own inputs and still participate in undo. */
+export function usesCellEditor<Row>(column: EditableColumn<Row>): boolean {
+    return column.type !== "radio" && isEditableColumn(column);
+}
+
 /** The value the row holds: a formula column holds its expression, not the result the cell shows. */
 export function heldValue<Row, Column extends EditableColumn<Row>>(
     column: Column,

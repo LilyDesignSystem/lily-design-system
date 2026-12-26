@@ -41,6 +41,7 @@
         personActions,
         numberInputType,
         heldValue,
+        usesCellEditor,
         isEditableColumn,
         isInvalidEdit,
         parseEdit,
@@ -48,6 +49,8 @@
     } from "./data-grid-editing";
     import { buildExportRows } from "./data-grid-export";
     import {
+        chooseRadio,
+        radioGroupName,
         enterCell,
         leaveCell,
         markEntered,
@@ -690,7 +693,7 @@
     let editing = $state<Editing | null>(null);
 
     function startEdit(entry: Entry, column: DataGridColumn): void {
-        if (!isEditableColumn(column)) return;
+        if (!usesCellEditor(column)) return;
         editing = {
             rowId: entry.id,
             columnId: column.id,
@@ -783,7 +786,7 @@
             editing = null;
             return;
         }
-        if (!isEditableColumn(column)) {
+        if (!usesCellEditor(column)) {
             cancelEdit();
             return;
         }
@@ -916,7 +919,7 @@
             return;
         const entry = pageEntries[Number(cell.dataset.row)];
         const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-        if (entry && column && isEditableColumn(column)) startEdit(entry, column);
+        if (entry && column && usesCellEditor(column)) startEdit(entry, column);
     }
 
     const TYPEAHEAD_WINDOW_MS = 700;
@@ -963,7 +966,7 @@
             if (
                 entry &&
                 column?.editOnType &&
-                isEditableColumn(column) &&
+                usesCellEditor(column) &&
                 (column.editor ?? "text") === "text" &&
                 (composing || isTypeaheadKey(event))
             ) {
@@ -1019,7 +1022,7 @@
             case "F2": {
                 const entry = pageEntries[Number(cell.dataset.row)];
                 const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                if (target === cell && entry && column && isEditableColumn(column)) {
+                if (target === cell && entry && column && usesCellEditor(column)) {
                     event.preventDefault();
                     startEdit(entry, column);
                 }
@@ -1031,7 +1034,7 @@
                 if (event.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = pageEntries[Number(cell.dataset.row)];
                     const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                    if (entry && column && isEditableColumn(column)) {
+                    if (entry && column && usesCellEditor(column)) {
                         startEdit(entry, column);
                         break;
                     }
@@ -1233,9 +1236,7 @@
                         step="1"
                         aria-label={labels.cellEditor?.(column.header) ?? column.header}
                         aria-invalid={editing.error || editing.invalid ? "true" : undefined}
-                        aria-describedby={editing.error
-                            ? `${gridId}-editor-error`
-                            : undefined}
+                        aria-describedby={editing.error ? `${gridId}-editor-error` : undefined}
                         value={editing.draft}
                         oninput={(e: Event) => {
                             if (editing)
@@ -1376,12 +1377,15 @@
                     <label class="data-grid-radio-option">
                         <input
                             type="radio"
-                            name={`${gridId}-${entry.id}-${column.id}`}
+                            name={radioGroupName(gridId, entry.id, column.id)}
                             value={option.id}
                             checked={ctx.value === option.id}
                             disabled={option.disabled}
                             tabindex={isGrid ? -1 : undefined}
-                            onchange={() => commitValue(entry, column, option.id)}
+                            onchange={(e) =>
+                                chooseRadio(e.currentTarget as HTMLInputElement, ctx.value, () =>
+                                    commitValue(entry, column, option.id),
+                                )}
                         />{option.label}</label
                     >
                 {/each}
@@ -1401,7 +1405,7 @@
                     ctx,
                 )}{:else if column.type === "date" || column.type === "partial-date" || column.type === "time"}{#if ctx.formatted !== ""}<time
                         datetime={String(ctx.value)}>{ctx.formatted}</time
-                    >{/if}{:else}{ctx.formatted}{/if}{#if isEditableColumn(column) && column.type !== "radio" && labels.editCell}
+                    >{/if}{:else}{ctx.formatted}{/if}{#if usesCellEditor(column) && labels.editCell}
                 <button
                     type="button"
                     class="data-grid-edit-button"
@@ -1585,7 +1589,8 @@
                                 : undefined}
                             style={cellStyle(column)}
                             draggable={isMovable(column) ? "true" : undefined}
-                            ondragstart={(e: DragEvent) => columnDrag.start(column.id, e, e.currentTarget as HTMLElement)}
+                            ondragstart={(e: DragEvent) =>
+                                columnDrag.start(column.id, e, e.currentTarget as HTMLElement)}
                             ondragover={columnDrag.over}
                             ondrop={(e: DragEvent) => onHeaderDrop(column.id, e)}
                         >

@@ -5,6 +5,7 @@ import {
     personActions,
     heldValue,
     isEditableColumn,
+    usesCellEditor,
     isInvalidEdit,
     parseEdit,
     parseDraft,
@@ -91,6 +92,14 @@ test("person callbacks follow the open edit through validation, never a replacem
     actions.commit("late");
     actions.cancel();
     expect(results).toEqual([null, "cancel"]);
+});
+
+test("radio changes are editable for history but have no draft editor", () => {
+    const radio = { type: "radio", editable: true };
+    expect(isEditableColumn(radio)).toBe(true);
+    expect(usesCellEditor(radio)).toBe(false);
+    expect(usesCellEditor({ type: "select", editable: true })).toBe(true);
+    expect(usesCellEditor({ type: "select", editable: false })).toBe(false);
 });
 
 describe("isEditableColumn", () => {

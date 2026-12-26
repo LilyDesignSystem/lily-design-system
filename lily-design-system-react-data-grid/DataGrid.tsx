@@ -75,6 +75,7 @@ import {
     personActions,
     numberInputType,
     heldValue,
+    usesCellEditor,
     isEditableColumn,
     isInvalidEdit,
     parseEdit,
@@ -82,6 +83,8 @@ import {
 } from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
 import {
+    chooseRadio,
+    radioGroupName,
     enterCell,
     leaveCell,
     markEntered,
@@ -1153,7 +1156,7 @@ export function DataGrid({
     }
 
     function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
-        if (!isEditableColumn(column)) return;
+        if (!usesCellEditor(column)) return;
         const held = beginEdit(column, heldValue(column, entry.row, defaultAccessor), locale);
         openedByTypingRef.current = typed !== undefined;
         setEditing({
@@ -1252,7 +1255,7 @@ export function DataGrid({
             setEditing(null);
             return;
         }
-        if (!isEditableColumn(column)) {
+        if (!usesCellEditor(column)) {
             cancelEdit();
             return;
         }
@@ -1404,7 +1407,7 @@ export function DataGrid({
             return;
         const entry = pageEntries[Number(cell.dataset.row)];
         const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-        if (entry && column && isEditableColumn(column)) startEdit(entry, column);
+        if (entry && column && usesCellEditor(column)) startEdit(entry, column);
     }
 
     const TYPEAHEAD_WINDOW_MS = 700;
@@ -1451,7 +1454,7 @@ export function DataGrid({
             if (
                 entry &&
                 column?.editOnType &&
-                isEditableColumn(column) &&
+                usesCellEditor(column) &&
                 (column.editor ?? "text") === "text" &&
                 (composing || isTypeaheadKey(event))
             ) {
@@ -1503,7 +1506,7 @@ export function DataGrid({
             case "F2": {
                 const entry = pageEntries[Number(cell.dataset.row)];
                 const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                if (target === cell && entry && column && isEditableColumn(column)) {
+                if (target === cell && entry && column && usesCellEditor(column)) {
                     event.preventDefault();
                     startEdit(entry, column);
                 }
@@ -1515,7 +1518,7 @@ export function DataGrid({
                 if (event.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = pageEntries[Number(cell.dataset.row)];
                     const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                    if (entry && column && isEditableColumn(column)) {
+                    if (entry && column && usesCellEditor(column)) {
                         startEdit(entry, column);
                         break;
                     }
@@ -1934,12 +1937,16 @@ export function DataGrid({
                         >
                             <input
                                 type="radio"
-                                name={`${gridId}-${entry.id}-${column.id}`}
+                                name={radioGroupName(gridId, entry.id, column.id)}
                                 value={option.id}
                                 checked={ctx.value === option.id}
                                 disabled={option.disabled}
                                 tabIndex={isGrid ? -1 : undefined}
-                                onChange={() => commitValue(entry, column, option.id)}
+                                onChange={(e) =>
+                                    chooseRadio(e.currentTarget, ctx.value, () =>
+                                        commitValue(entry, column, option.id),
+                                    )
+                                }
                             />
                             {option.label}
                         </label>
@@ -1967,7 +1974,7 @@ export function DataGrid({
         return (
             <>
                 {shown}
-                {isEditableColumn(column) && column.type !== "radio" && labels.editCell && (
+                {usesCellEditor(column) && labels.editCell && (
                     <button
                         type="button"
                         className="data-grid-edit-button"

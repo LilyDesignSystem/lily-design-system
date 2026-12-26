@@ -40,6 +40,14 @@ export function enterCell(cell: Element): boolean {
     const widgets = widgetsIn(cell);
     if (widgets.length === 0) return false;
     markEntered(cell);
+    // Enter a native radio group at its current choice, falling back to the first enabled option.
+    const checked = widgets.find((widget) =>
+        widget.matches(".data-grid-radio-group input:checked:enabled"),
+    );
+    if (checked) {
+        checked.focus();
+        if (checked.matches(":focus")) return true;
+    }
     for (const widget of widgets) {
         widget.focus();
         if (widget.matches(":focus")) return true;
@@ -53,4 +61,24 @@ export function leaveCell(cell: Element): void {
     if (cell.getAttribute("data-grid-entered") !== "true") return;
     cell.removeAttribute("data-grid-entered");
     setWidgetTabindex(cell, "-1");
+}
+
+/** Escape separators in the row id so (a-b, c) and (a, b-c) cannot share a native group. */
+export function radioGroupName(gridId: string, rowId: string, columnId: string): string {
+    return `${gridId}-${rowId.replace(/%/g, "%25").replace(/-/g, "%2D")}-${columnId}`;
+}
+
+/** A browser has already toggled the group by the time change fires. Undo that
+ * native change on rejection without firing a second change or stealing focus. */
+export function chooseRadio(
+    input: HTMLInputElement,
+    previous: unknown,
+    commit: () => boolean,
+): void {
+    if (!input.isConnected || !input.checked || input.disabled) return;
+    if (commit()) return;
+    const group = input.closest("fieldset")!;
+    for (const radio of group.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
+        radio.checked = radio.value === previous;
+    }
 }

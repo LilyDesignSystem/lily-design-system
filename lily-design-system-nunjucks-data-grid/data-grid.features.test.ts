@@ -1258,3 +1258,138 @@ describe("column drag and editable files", () => {
         },
     );
 });
+
+describe("radio cells and paging", () => {
+    const renderRadios = (
+        columns: DataGridColumn[],
+        rows: Record<string, unknown>[],
+        props: Record<string, unknown> = {},
+    ) => mount({ columns, rows, ...props });
+    const dataCell = (row: number, col: number) =>
+        grid.querySelector<HTMLElement>(`tbody [data-row="${row}"][data-col="${col}"]`)!;
+    const radioColumn: DataGridColumn = {
+        id: "p",
+        header: "Priority",
+        type: "radio",
+        editable: true,
+        options: [
+            { id: "lo", label: "Low" },
+            { id: "hi", label: "High" },
+            { id: "off", label: "Unavailable", disabled: true },
+        ],
+    };
+    const choices = (cell: Element) =>
+        Array.from(cell.querySelectorAll<HTMLInputElement>(".data-grid-radio-group input"));
+    test("radio cells keep separate native groups for ambiguous row and column IDs", async () => {
+        renderRadios(
+            [
+                { ...radioColumn, id: "p" },
+                { ...radioColumn, id: "b-p" },
+            ],
+            [
+                { p: "lo", "b-p": "hi" },
+                { p: "hi", "b-p": "lo" },
+            ],
+            { rowId: (_row: unknown, i: number) => (i === 0 ? "a-b" : "a") },
+        );
+        const inputs = choices(document.body);
+        expect(new Set(inputs.map((r) => r.name)).size).toBe(4);
+        expect(inputs.filter((r) => r.checked)).toHaveLength(4);
+    });
+    test("radio cells enter at the checked option, leave native arrows alone and exit on Escape", async () => {
+        renderRadios([radioColumn], [{ p: "hi" }]);
+        const cell = dataCell(0, 0);
+        cell.focus();
+        key(cell, "Enter");
+        expect(document.querySelector(".data-grid-cell-editor")).toBeNull();
+        const [lo, hi, off] = choices(cell);
+        expect(document.activeElement).toBe(hi);
+        expect(off.disabled).toBe(true);
+        const arrow = new KeyboardEvent("keydown", {
+            key: "ArrowLeft",
+            bubbles: true,
+            cancelable: true,
+        });
+        hi.dispatchEvent(arrow);
+        expect(arrow.defaultPrevented).toBe(false);
+        key(hi, "Escape");
+        expect(document.activeElement).toBe(cell);
+        expect(lo.tabIndex).toBe(-1);
+        expect(hi.tabIndex).toBe(-1);
+    });
+    test("radio cells have no separate editor on F2 or double click", async () => {
+        renderRadios([radioColumn], [{ p: "lo" }]);
+        const cell = dataCell(0, 0);
+        cell.focus();
+        key(cell, "F2");
+        cell.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+        expect(document.querySelector(".data-grid-cell-editor")).toBeNull();
+        expect(choices(dataCell(0, 0))).toHaveLength(3);
+    });
+    test.each(["lo", null])(
+        "radio cells restore the stored choice %s after rejected validation",
+        (p) => {
+            const onCellEdit = vi.fn();
+            renderRadios([{ ...radioColumn, validate: () => "Unavailable" }], [{ p }], {
+                onCellEdit,
+                labels: { editError: (_h: string, m: string) => m },
+            });
+            const [lo, hi] = choices(dataCell(0, 0));
+            hi.click();
+            expect(onCellEdit).not.toHaveBeenCalled();
+            expect(document.querySelector(".data-grid-status")!.textContent).toBe("Unavailable");
+            expect(hi.checked).toBe(false);
+            expect(lo.checked).toBe(p === "lo");
+        },
+    );
+
+    test.each(["lock", "replace"])("radio cells discard delayed events after a %s", (action) => {
+        const onCellEdit = vi.fn(),
+            event = vi.fn();
+        renderRadios([radioColumn], [{ p: "lo" }], { onCellEdit });
+        grid.addEventListener("celledit", event);
+        const hi = choices(dataCell(0, 0))[1];
+        if (action === "lock") grid.columns = [{ ...radioColumn, editable: false }];
+        else grid.rows = [{ p: null }];
+        hi.checked = true;
+        hi.dispatchEvent(new Event("change", { bubbles: true }));
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(event).not.toHaveBeenCalled();
+    });
+    test("radio cells keep focus through a consumer refresh and record only accepted changes for undo", () => {
+        const onCellEdit = vi.fn(({ value }) => {
+            grid.rows = [{ p: value }];
+        });
+        renderRadios([radioColumn], [{ p: "lo" }], { onCellEdit });
+        const [lo, hi, off] = choices(dataCell(0, 0));
+        off.click();
+        lo.dispatchEvent(new Event("change", { bubbles: true }));
+        expect(onCellEdit).not.toHaveBeenCalled();
+        hi.focus();
+        hi.click();
+        expect(onCellEdit).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ value: "hi", previous: "lo" }),
+        );
+        const selected = choices(dataCell(0, 0))[1];
+        expect(document.activeElement).toBe(selected);
+        key(selected, "Escape");
+        key(dataCell(0, 0), "z", { ctrlKey: true });
+        expect(onCellEdit).toHaveBeenCalledTimes(2);
+        expect(choices(dataCell(0, 0))[0].checked).toBe(true);
+    });
+    test("a resized last page moves back once and updates row attributes", () => {
+        mount({
+            rows: WORLD,
+            pageSize: 1,
+            page: 3,
+            rowAttrs: (r: (typeof WORLD)[number]) => ({ "data-person": r.name }),
+            columns: [{ id: "name", header: "Name", cellAttrs: () => ({ "data-unit": "people" }) }],
+        });
+        grid.pageSize = 2;
+        expect(firstCol()).toEqual(["Alice Stone"]);
+        grid.querySelector<HTMLButtonElement>(".data-grid-page-previous")!.click();
+        expect(firstCol()).toEqual(["Zoë Müller", "Bob Stone"]);
+        expect(bodyRows()[1].dataset.person).toBe("Bob Stone");
+        expect(dataCell(1, 0).dataset.unit).toBe("people");
+    });
+});
