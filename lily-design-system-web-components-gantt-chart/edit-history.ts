@@ -36,16 +36,53 @@ export type EditStep = {
     skipped?: EditRecord;
 };
 
-/**
- * Equal values for undo: the same primitive (NaN equals NaN), two Dates at the same instant, or arrays and plain objects
- * whose JSON is the same.
- */
+/** Only plain data and arrays have comparable fields. Custom serializers and class instances use identity. */
+export function contentKeys(value: object): (string | symbol)[] | null {
+    const prototype = Object.getPrototypeOf(value);
+    if (!Array.isArray(value) && prototype !== null && prototype !== Object.prototype) return null;
+    if (typeof Reflect.get(value, "toJSON") === "function") return null;
+    return Reflect.ownKeys(value).filter((key) =>
+        Object.prototype.propertyIsEnumerable.call(value, key),
+    );
+}
+
+/** Compare dates by instant, plain data by content and opaque fields by identity. No serialization of consumer data. */
 export function sameValue(a: unknown, b: unknown): boolean {
     if (Object.is(a, b)) return true;
-    if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
-    if (typeof a === "object" && typeof b === "object" && a !== null && b !== null)
-        return JSON.stringify(a) === JSON.stringify(b);
-    return false;
+    const seen = new WeakMap<object, WeakSet<object>>();
+    function equal(left: unknown, right: unknown): boolean {
+        if (Object.is(left, right)) return true;
+        if (left instanceof Date && right instanceof Date)
+            return Object.is(left.getTime(), right.getTime());
+        if (
+            left === null ||
+            right === null ||
+            typeof left !== "object" ||
+            typeof right !== "object"
+        )
+            return false;
+        if (
+            Array.isArray(left)
+                ? !Array.isArray(right) || left.length !== right.length
+                : Array.isArray(right)
+        )
+            return false;
+
+        // Remember pairs, so cycles terminate and a shared child can still match two equivalent copies.
+        const matches = seen.get(left) ?? new WeakSet<object>();
+        if (matches.has(right)) return true;
+        matches.add(right);
+        seen.set(left, matches);
+
+        const keys = contentKeys(left);
+        if (!keys || keys.length !== contentKeys(right)?.length) return false;
+        return keys.every(
+            (key) =>
+                Object.prototype.propertyIsEnumerable.call(right, key) &&
+                equal(Reflect.get(left, key), Reflect.get(right, key)),
+        );
+    }
+    return equal(a, b);
 }
 
 /**

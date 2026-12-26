@@ -213,6 +213,66 @@ public class DataGridFeaturesTests : TestContext
     }
 
     [Fact]
+    public void UndoDoesNotOverwriteAnOutsideDecimalThatRoundsToTheRecordedDouble()
+    {
+        var (cut, row, edits) = EditedAge();
+        const decimal outside = 31.000000000000000000001m;
+        row["age"] = outside;
+        DataCell(cut, 0, 2).KeyDown(Key("z", ctrl: true));
+        Assert.Single(edits);
+        Assert.Equal(outside, row["age"]);
+        Assert.Equal("Age not undone", Status(cut));
+    }
+
+    [Fact]
+    public void AnOpenEditorDoesNotOverwriteAnAdjacentLargeInteger()
+    {
+        var rows = OneRow();
+        var edits = new List<DataGridCellEdit>();
+        rows[0]["age"] = 9007199254740992L;
+        var cut = Render(p => p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))), rows: rows);
+        DataCell(cut, 0, 2).FocusIn(new FocusEventArgs());
+        DataCell(cut, 0, 2).KeyDown(Key("F2"));
+        cut.Find(".data-grid-cell-editor").Input("42");
+        rows[0]["age"] = 9007199254740993L;
+        cut.Find(".data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+    }
+
+    public static TheoryData<object, object, bool> NumericEdits => new()
+    {
+        { 9007199254740992L, 9007199254740993L, true },
+        { 9007199254740993L, 9007199254740992d, true },
+        { 9007199254740992d, 9007199254740993L, true },
+        { ulong.MaxValue, ulong.MaxValue - 1m, true },
+        { 1m, 1.00000000000000000001m, true },
+        { 31, 31d, false },
+        { 0.1m, 0.1d, false },
+        { 1L << 60, (double)(1L << 60), false },
+        { 1m, 1L, false },
+        { 0.5f, 0.5d, false },
+        { 0m, double.Epsilon, true },
+        { decimal.MaxValue, double.MaxValue, true },
+    };
+
+    [Theory]
+    [MemberData(nameof(NumericEdits))]
+    public void ACustomParserKeepsThePrecisionOfTheStoredNumber(object previous, object parsed, bool changed)
+    {
+        var column = new DataGridColumn { Id = "n", Header = "Number", Type = DataGridCellType.Number, Editable = true, Parse = (_, _) => parsed };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(p => p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))),
+            columns: new[] { column }, rows: new[] { R(("n", previous)) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        DataCell(cut, 0, 0).KeyDown(Key("F2"));
+        cut.Find(".data-grid-cell-editor").Input("42");
+        cut.Find(".data-grid-cell-editor").KeyDown(Key("Enter"));
+        if (changed) Assert.Equal(parsed, Assert.Single(edits).Value);
+        else Assert.Empty(edits);
+    }
+
+    [Fact]
     public void Section_8_153_An_Undo_Is_Dropped_When_The_Cell_Changed_Since_The_Edit()
     {
         var (cut, row, edits) = EditedAge();

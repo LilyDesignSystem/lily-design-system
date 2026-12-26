@@ -824,7 +824,21 @@ public partial class DataGrid : ComponentBase
     private static bool SameValue(object? a, object? b)
     {
         if (a is null || b is null) return a is null && b is null;
-        if (CellTypes.AsNumber(a) is { } x && CellTypes.AsNumber(b) is { } y) return x == y;
+        // Adjacent long and decimal values can round to the same double. An edit, conflict
+        // check or undo must compare the original numbers before accepting that match.
+        if (CellTypes.AsNumber(a) is { } x && CellTypes.AsNumber(b) is { } y)
+        {
+            if (a is not (float or double) && b is not (float or double))
+                return Convert.ToDecimal(a, CultureInfo.InvariantCulture) == Convert.ToDecimal(b, CultureInfo.InvariantCulture);
+            if (x != y) return false;
+            if (a is float or double && b is float or double) return true;
+            var exact = Convert.ToDecimal(a is float or double ? b : a, CultureInfo.InvariantCulture);
+            // The equal double is within the range of the exact operand, hence fits Int128.
+            if (double.IsInteger(x)) return decimal.IsInteger(exact) && (Int128)x == (Int128)exact;
+            // Match the shortest round-trip text the number editor displays (for example 0.1).
+            return decimal.TryParse(x.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out var displayed)
+                && displayed == exact;
+        }
         if (a is string || b is string) return Equals(a, b);
         if (CellTypes.LinkParts(a) is { } la && CellTypes.LinkParts(b) is { } lb && a is DataGridLink && b is DataGridLink) return la == lb;
         if (a is IConvertible && b is IConvertible && a.GetType() == b.GetType()) return Equals(a, b);

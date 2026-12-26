@@ -1184,6 +1184,29 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
         expect(document.querySelector(".data-grid-status")!.textContent).toBe("Name is now Bea");
     });
 
+    test.each([
+        ["Set", new Set(["x"]), new Set(["y", "z"])],
+        ["Map", new Map([["a", "x"]]), new Map([["a", "y"]])],
+        ["BigInt field", { units: BigInt(1) }, { units: BigInt(2) }],
+    ] as const)("reports a custom %s edit on Enter", async (_, previous, value) => {
+        const onCellEdit = vi.fn();
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "item", header: "Item", editable: true, parse: () => value }],
+                rows: [{ item: previous }],
+                onCellEdit,
+            },
+        });
+        await fireEvent.keyDown(cell(0), { key: "F2" });
+        const input = screen.getByRole("textbox", { name: "Item" });
+        await fireEvent.input(input, { target: { value: "changed" } });
+        await fireEvent.keyDown(input, { key: "Enter" });
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(onCellEdit).toHaveBeenCalledWith(expect.objectContaining({ value, previous }));
+        expect(document.querySelector(".data-grid-cell-editor")).toBeNull();
+    });
+
     test("P80-T1 with a locale, the number editor is a text box that reads the reader's decimal sign", async () => {
         const onCellEdit = vi.fn();
         const rows = [{ dose: 1.234 }];
