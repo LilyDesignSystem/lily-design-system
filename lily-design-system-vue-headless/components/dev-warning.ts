@@ -70,6 +70,20 @@ export function warnDeprecated(
     );
 }
 
+/**
+ * Warn when a prop is passed under the name it had before a rename: `props` is what the component did not recognise. Without
+ * this it is spread onto the root element, and whatever it said is lost in silence.
+ */
+export function warnRenamedProp(
+    component: string,
+    from: string,
+    to: string,
+    props: Record<string, unknown>,
+): void {
+    if (!(from in props)) return;
+    warn(`${component} ignores ${from}: the prop is now called ${to}. Rename it.`, component);
+}
+
 /** Forget what has been printed. For tests. */
 export function resetDevWarnings(): void {
     printed.clear();

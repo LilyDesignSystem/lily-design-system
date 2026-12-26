@@ -192,7 +192,7 @@
         anchorDate: string;
         /** Events to place into day cells. */
         events?: CalendarEvent[];
-        /** Search, bindable: shows only the events whose text contains every word of it (any order, ignoring case and diacritics), in every view; the agenda wraps matches in `<mark class="calendar-view-match">`. Exports hold what the search leaves. Escape in the field clears it. Needs `labels.search` for the field; the prop works without. */
+        /** Search, bindable: shows only the events whose text contains every word of it (any order, ignoring case and diacritics), in every view; the agenda wraps matches in `<mark class="calendar-view-match">`. Exports hold what the search leaves. Escape in the field clears it. Needs `messages.search` for the field; the prop works without. */
         search?: string;
         /** Hides events for which it returns false (a category, owner or status filter). Combines with `search`; both must pass. */
         filter?: (event: CalendarEvent) => boolean;
@@ -227,7 +227,7 @@
         selectionMode?: "single" | "multiple" | "range";
         /** The picked days in `"multiple"` mode. Two-way bindable. */
         selectedDates?: string[];
-        /** Earliest pickable ISO date; earlier days get `aria-disabled`, Previous stops (`aria-disabled`, still focusable) once no earlier day exists, Today and keyboard moves are clamped to it, and `labels.rangeLimit` announces the stop. */
+        /** Earliest pickable ISO date; earlier days get `aria-disabled`, Previous stops (`aria-disabled`, still focusable) once no earlier day exists, Today and keyboard moves are clamped to it, and `messages.rangeLimit` announces the stop. */
         minDate?: string;
         /** Latest pickable ISO date; later days get `aria-disabled`, Next stops once no later day exists, and moves are clamped to it as for `minDate`. */
         maxDate?: string;
@@ -375,7 +375,8 @@
 </script>
 
 <script lang="ts">
-    import { tick, type Snippet } from "svelte";
+    import { tick, untrack, type Snippet } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
 
     let {
         class: className = "",
@@ -420,6 +421,9 @@
         day,
         ...restProps
     }: Props & { day?: Snippet<[DayArgs]> } = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("CalendarView", "labels", "messages", restProps));
 
     // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
     // across server requests while the browser started again at 1 (P86-T1).

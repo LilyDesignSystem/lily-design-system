@@ -190,7 +190,7 @@
 
         /**
          * Page links for the link picker (a home icon), which renders FIRST — leftmost — in the bar.
-         * Defined by the app; omitted or empty means no link picker (and `labels.link` is then unused).
+         * Defined by the app; omitted or empty means no link picker (and `messages.link` is then unused).
          */
         links?: LinkItem[];
         /** Extra LinkPicker props (e.g. `navigate`, `onNavigate`), spread after this bar's own. */
@@ -235,6 +235,8 @@
 </script>
 
 <script lang="ts">
+    import { untrack } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     let {
         class: className = "",
         messages: labels,
@@ -253,6 +255,9 @@
         shareProps = {},
         ...restProps
     }: Props = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("PickerBar", "labels", "messages", restProps));
 </script>
 
 <div

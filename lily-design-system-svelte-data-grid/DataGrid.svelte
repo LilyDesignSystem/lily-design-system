@@ -3,6 +3,7 @@
     module
 >
     import { untrack, type Snippet } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     import {
         copyToClipboard,
         downloadBlob,
@@ -221,6 +222,9 @@
         ...restProps
     }: Props = $props();
 
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("DataGrid", "labels", "messages", restProps));
+
     // Each column with its type's defaults filled in under its own props.
     const columns = $derived(columnsProp.map((c) => resolveColumn(c, locale, rows)));
 
@@ -274,7 +278,7 @@
         const controls = fresh.filter((m) => m.kind === "control").map((m) => m.key);
         const announcements = fresh.filter((m) => m.kind === "announcement").map((m) => m.key);
         console.warn(
-            `[data-grid] "${label}": labels left out — ` +
+            `[data-grid] "${label}": messages left out — ` +
                 [
                     controls.length ? `controls with no name: ${controls.join(", ")}` : "",
                     announcements.length ? `silent announcements: ${announcements.join(", ")}` : "",
@@ -800,7 +804,7 @@
 
     /**
      * Put an earlier cell value back, or re-apply it, through `onCellEdit`. Never over a later change (P80-T2, §8.153–§8.155):
-     * the cell must still hold what the step left, and its column still be editable (P98-T5), or the step is dropped and `labels.undoSkipped` is announced.
+     * the cell must still hold what the step left, and its column still be editable (P98-T5), or the step is dropped and `messages.undoSkipped` is announced.
      */
     function stepHistory(direction: "undo" | "redo"): void {
         const stack = direction === "undo" ? history.undo : history.redo;

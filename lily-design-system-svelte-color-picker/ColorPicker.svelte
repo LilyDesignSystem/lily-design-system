@@ -79,6 +79,7 @@
     // Headless: no CSS. Each swatch carries data-color and the --color-picker-swatch custom property, for the
     // consumer's CSS to paint. The one bundled asset is the Transparent button's decorative icon.
     import { untrack } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     import {
         CSS_NAMED_COLORS,
         TRANSPARENT,
@@ -110,6 +111,9 @@
         class: className = "",
         ...restProps
     }: Props = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("ColorPicker", "labels", "messages", restProps));
 
     // $props.id() is the same on the server and in the browser, so the ids hydrate (P86-T1).
     const instanceId = $props.id();

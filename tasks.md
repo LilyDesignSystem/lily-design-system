@@ -5552,9 +5552,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       jobs built the site. Fixed: ten calls pass `messages`; the calendar, grid, Gantt and kanban demos had lost their labels in
       silence, since the prop is optional there. The helpers, patient administration and worldwide tutorials (every language) and
       the Svelte label pack README taught the old prop. `bin/ci --job site-build` type-checks and prerenders the site in `ci.yml`.
-- [ ] **P99-T17 (P2) A renamed prop should fail loudly.** A Svelte helper given `labels` puts it in its rest props and renders
+- [x] **P99-T17 (P2) A renamed prop should fail loudly.** (done 2026-12-26) A Svelte helper given `labels` puts it in its rest props and renders
       `labels="[object Object]"` on the root, with no name on its controls. Advice: a development warning when `labels` is passed to
       a package that takes `messages`, for one minor release. Verify: a test per helper.
+      `warnRenamedProp` in `shared/dev-warning.ts`, called by all ten Svelte helpers that take `messages`, each with a
+      `renamed-prop.test.ts`. The data grid's and kanban board's own warnings still said `labels`; they say `messages` now.
 - [x] **P99-T18 (P1) Every unit test file runs.** (done 2026-12-24)
       Twenty test files in five Angular packages (`calendar`, `data-grid`, `gantt-chart`, `kanban-board`, `time-zone-picker`) and one in
       Nunjucks headless were outside their vitest `include`, so they had never run there. All passed once included.
@@ -5607,7 +5609,7 @@ install it, and take no code from it.
 - [x] **P100-T8 (P3) What `data-grid` costs a page.** Extend `bin/generate-import-sizes` to the grid-like Svelte helpers, minified and
       gzipped without the Svelte runtime. Then answer the question P88 left open: whether the grid is big enough to split. Verify:
       `--check` fails when a size moves.
-      Done 2026-12-26: 30.2 kB gzipped. Not split; the reason is in the Svelte spec and `BENCHMARKS.md`.
+      Done 2026-12-26: 30.6 kB gzipped. Not split; the reason is in the Svelte spec and `BENCHMARKS.md`.
 - [x] **P100-T9 (P3) "Symptom, cause, fix" in the data-grid docs.** For example: a control is missing (its label is not in `messages`);
       selection jumps after a refresh (no `rowId`); sorting is slow (`rows` in `$state`). Add a short manual check for custom cells: keyboard
       only, screen reader, 200% zoom, not colour alone. Verify: each symptom was reproduced once before it was written down.

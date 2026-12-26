@@ -23,7 +23,7 @@
         type ExportFormat,
     } from "./export-data";
     import { highlightSegments } from "./search-text";
-    import { warnMissingProp } from "./dev-warning";
+    import { warnMissingProp, warnRenamedProp } from "./dev-warning";
     import { edgeScroll } from "./drag-edge-scroll";
     import {
         applyOptimistic,
@@ -271,7 +271,7 @@
         /**
          * Called when a card moves to a new column, by pointer or the move menu. `toIndex` (0-based, in the visible column) is given only
          * when a pointer drop landed on a card. May return a promise: the card shows in its new column at once with `data-pending`
-         * and `aria-busy`, and goes back (announcing `labels.moveFailed`, calling `onMoveError`) if the promise rejects.
+         * and `aria-busy`, and goes back (announcing `messages.moveFailed`, calling `onMoveError`) if the promise rejects.
          */
         onMove?: (
             cardId: string,
@@ -298,7 +298,7 @@
         onSelectionChange?: (selected: string[]) => void;
         /** Text for the drag preview shown while dragging (one card, or the whole selection): `setDragImage` gets an element with this text (class `kanban-board-drag-preview`). */
         dragPreviewText?: (cards: KanbanCard[]) => string;
-        /** Remember successful moves so Ctrl/Cmd+Z (and `labels.undo`'s button) can take them back. A move that took several cards back out is one undo step. The undo calls `onMove` with the column the card came from. */
+        /** Remember successful moves so Ctrl/Cmd+Z (and `messages.undo`'s button) can take them back. A move that took several cards back out is one undo step. The undo calls `onMove` with the column the card came from. */
         undoable?: boolean;
         /** Columns can be reordered: drag a header onto another, or Alt+Shift+ArrowLeft/Right on any cell of the column. */
         movableColumns?: boolean;
@@ -320,7 +320,7 @@
         onAddCard?: (columnId: string) => void;
         /** Disable every mutating interaction: move menu, drag and reorder. Navigation still works. */
         readonly?: boolean;
-        /** Show `labels.search` as visible text beside the search field (`.kanban-board-search-label`), not only as its accessible name. The text is the same string, so the visible label is part of the name (WCAG 2.5.3). */
+        /** Show `messages.search` as visible text beside the search field (`.kanban-board-search-label`), not only as its accessible name. The text is the same string, so the visible label is part of the name (WCAG 2.5.3). */
         showSearchLabel?: boolean;
         /** How typed fields sit under a card's title. `compact` sets `data-field-layout="compact"` on the board so CSS can put each field's name and value on one line; the markup is the same either way. Default stacked. */
         fieldLayout?: "stacked" | "compact";
@@ -404,6 +404,9 @@
         columnFooter?: Snippet<[KanbanColumnContext]>;
     } = $props();
 
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("KanbanBoard", "labels", "messages", restProps));
+
     // Moving a card by touch (P81-T1, spec §16): native drag and drop does not start from a touch on most phones, and a
     // phone has no keyboard for Enter on the cell, so the Move button is the touch way to move a card. A board that can
     // move cards must name it.
@@ -411,9 +414,9 @@
         if (!readonly)
             warnMissingProp(
                 "KanbanBoard",
-                "labels.moveButton",
+                "messages.moveButton",
                 labels.moveButton,
-                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set labels.moveButton, or set readonly.",
+                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set messages.moveButton, or set readonly.",
             );
     });
 
@@ -1914,7 +1917,7 @@
                                                     >{card.flag}</span
                                                 >
                                             {/if}
-                                            <!-- Gated on labels.moveButton: an unnamed button is worse than
+                                            <!-- Gated on messages.moveButton: an unnamed button is worse than
                                      none, and Enter/Space on the cell opens the menu either way. -->
                                             {#if labels.moveButton && !readonly && !card.locked}
                                                 <IconButton

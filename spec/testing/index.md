@@ -505,6 +505,9 @@ for the developer, so it is English and exempt from the no-hardcoded-strings rul
   throws and the module is silent.
 - **Off switch:** `globalThis.lilyWarnings = false` silences every warning; `globalThis.lilyWarnings = { InternationalPatientSummarySection: false }`
   silences one component's (a map by component name; a name left out, or set to anything but `false`, still warns). Added 2026-11-21 (P42-T7).
+- **A renamed prop (2026-12-26, P99-T17):** `warnRenamedProp` reports a prop passed under its old name, which would otherwise land on the
+  root element in silence. The ten Svelte helpers whose `labels` became `messages` (P87-T5) call it before they read `messages`; each has a
+  `renamed-prop.test.ts`. Remove the calls one minor release after the first release that has them.
 - **Production cost:** silent, but about 275 minified bytes stay in a bundle, because the guard runs inside a function so that it
   cannot throw. Each component that warns adds its call, about 50 more minified bytes (esbuild, a 24-letter name).
 - **Coverage:** every interactive component with a required `label` in Svelte, React, Vue and Angular, 168 in all, less the

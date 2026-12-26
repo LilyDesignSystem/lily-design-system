@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
+- **Fixed:** the warning about missing words says `messages`, not the old `labels`.
 - **Fixed:** A saved view no longer hides a column that the person cannot show again.
 - **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
 - **Fixed:** Focus stays on its record when new rows change the order, and typing in the search field no longer loses its focus to the grid.

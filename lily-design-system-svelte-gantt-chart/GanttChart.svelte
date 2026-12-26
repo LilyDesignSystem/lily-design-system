@@ -255,13 +255,13 @@
         range: { start: string; end: string };
         /** Task data. */
         tasks: GanttTask[];
-        /** Column granularity. Bindable: the zoom buttons (shown when `labels.zoomIn` / `labels.zoomOut` name them) step it month ↔ week ↔ day. */
+        /** Column granularity. Bindable: the zoom buttons (shown when `messages.zoomIn` / `messages.zoomOut` name them) step it month ↔ week ↔ day. */
         timeUnit?: GanttTimeUnit;
         /** The selected task's id. Bindable. A click on a task's row or the `s` key on it selects (a second one deselects); the row gets `aria-selected` and `data-selected`. Parent rows can be selected too. */
         selectedTaskId?: string;
         /** Extra attributes on each task's row (for example `data-team`); merged after Lily's own. */
         taskAttrs?: (task: GanttTask) => Record<string, unknown>;
-        /** Ids of collapsed parent tasks. Two-way bindable; the collapse buttons, `labels.expandAll` and `labels.collapseAll` change it. */
+        /** Ids of collapsed parent tasks. Two-way bindable; the collapse buttons, `messages.expandAll` and `messages.collapseAll` change it. */
         collapsedTaskIds?: string[];
         /** Called with the task id when selection changes, or `undefined` when it clears. */
         onTaskSelect?: (taskId: string | undefined) => void;
@@ -284,9 +284,9 @@
         unavailable?: Unavailable[];
         /** Weekdays to shade (0 or 7 = Sunday, 1 = Monday … 6 = Saturday), for example `[0, 6]` or `[5, 6]`. Never defaulted: the weekend is the consumer's locale. Marks day columns `data-weekend` on the header and every cell; week and month columns are not marked. Shading itself is CSS. */
         weekends?: number[];
-        /** Draw an arrow from each predecessor's bar to its dependent task's, by the dependency's type (`e2s`, `s2s`, `s2e`, `e2e`). An `aria-hidden` SVG overlay: the dependencies stay available as text through `labels.dependencySummary`, so the arrows add to, never replace, the accessible description. Arrows are drawn only between rows that are rendered (a collapsed parent's children and a virtualized chart's off-screen rows have none). */
+        /** Draw an arrow from each predecessor's bar to its dependent task's, by the dependency's type (`e2s`, `s2s`, `s2e`, `e2e`). An `aria-hidden` SVG overlay: the dependencies stay available as text through `messages.dependencySummary`, so the arrows add to, never replace, the accessible description. Arrows are drawn only between rows that are rendered (a collapsed parent's children and a virtualized chart's off-screen rows have none). */
         dependencyArrows?: boolean;
-        /** Search, bindable: shows only the tasks whose text contains every word of it (any order, ignoring case and diacritics), plus their ancestors so the hierarchy stays readable; matches are wrapped in `<mark class="gantt-chart-match">`. While searching, collapsed parents show the matches under them. Escape in the field clears it. Needs `labels.search` for the field; the prop works without. */
+        /** Search, bindable: shows only the tasks whose text contains every word of it (any order, ignoring case and diacritics), plus their ancestors so the hierarchy stays readable; matches are wrapped in `<mark class="gantt-chart-match">`. While searching, collapsed parents show the matches under them. Escape in the field clears it. Needs `messages.search` for the field; the prop works without. */
         search?: string;
         /** Hides tasks for which it returns false (a status, owner or date filter). Combines with `search`; like a search match, a passing task keeps its ancestors. */
         filter?: (task: GanttTask) => boolean;
@@ -321,7 +321,8 @@
 </script>
 
 <script lang="ts">
-    import { tick } from "svelte";
+    import { untrack, tick } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
 
     let {
         class: className = "",
@@ -358,6 +359,9 @@
         virtualize = undefined,
         ...restProps
     }: Props = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("GanttChart", "labels", "messages", restProps));
 
     // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
     // across server requests while the browser started again at 1 (P86-T1).

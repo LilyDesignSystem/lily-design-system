@@ -636,7 +636,7 @@ Tests §8.117–§8.148.
 
 Criteria §8.162–§8.168, tasks.md P100-T1 to P100-T6.
 
-**Not split (P100-T8).** The grid adds 30.2 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
+**Not split (P100-T8).** The grid adds 30.6 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
 module, so splitting it would save nothing; only the export code (about 5 kB) could load later, and a copy that waits for a
 download can lose the click that permits it.
 

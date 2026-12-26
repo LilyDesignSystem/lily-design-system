@@ -1,6 +1,6 @@
 // Moving a card by touch (tasks.md P81-T1, spec §16). Native drag and drop does not start from a touch on most phones,
 // so the Move button is the touch way to move a card: a board that is not read-only warns, in development, when
-// labels.moveButton is missing. The button itself is exercised in KanbanBoard.test.ts (§8.11).
+// messages.moveButton is missing. The button itself is exercised in KanbanBoard.test.ts (§8.11).
 import { render } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import KanbanBoard from "./KanbanBoard.svelte";
@@ -21,10 +21,10 @@ beforeEach(() => {
 afterEach(() => warn.mockRestore());
 
 const moveWarnings = () =>
-    warn.mock.calls.filter((call: unknown[]) => String(call[0]).includes("labels.moveButton"));
+    warn.mock.calls.filter((call: unknown[]) => String(call[0]).includes("messages.moveButton"));
 
 describe("moving a card by touch (§16)", () => {
-    test("a board that can move cards warns when labels.moveButton is missing", () => {
+    test("a board that can move cards warns when messages.moveButton is missing", () => {
         render(KanbanBoard, { props: { label: "Sprint board", columns, cards } });
         expect(moveWarnings()).toHaveLength(1);
         expect(String(moveWarnings()[0][0])).toContain("touch");
@@ -35,7 +35,7 @@ describe("moving a card by touch (§16)", () => {
         expect(moveWarnings()).toHaveLength(0);
     });
 
-    test("a board with labels.moveButton does not warn, and each card has a named Move button", () => {
+    test("a board with messages.moveButton does not warn, and each card has a named Move button", () => {
         const { container } = render(KanbanBoard, {
             props: {
                 label: "Sprint board",

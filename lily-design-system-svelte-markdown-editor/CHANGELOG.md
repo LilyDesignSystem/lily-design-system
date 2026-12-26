@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
+
 ## 0.2.0 — 2026-12-16
 
 - **Breaking:** the `labels` prop is renamed `messages`, and its type `Labels` → `Messages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`.
