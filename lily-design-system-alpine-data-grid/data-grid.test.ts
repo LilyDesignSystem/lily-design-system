@@ -261,6 +261,34 @@ describe("pagination", () => {
         expect(document.querySelector(".data-grid-pager-status")?.textContent).toBe("2 of 3");
     });
 
+    test("previous and status use the displayed page after a page size change", async () => {
+        await mount({ pageSize: 1 });
+        state().goto(4);
+        await tick();
+        state().pageSize = 2;
+        await tick();
+        expect(names()).toEqual(["Éve"]);
+        expect(state().pageLabel).toBe("3 of 3");
+        const previous = document.querySelector<HTMLButtonElement>(".data-grid-pager-button")!;
+        previous.click();
+        await tick();
+        expect(names()).toEqual(["Carol", "Dave"]);
+        expect(state().pageLabel).toBe("2 of 3");
+    });
+    test("a shorter data set disables both paging directions on the only remaining page", async () => {
+        await mount({ pageSize: 2 });
+        state().goto(2);
+        await tick();
+        state().rows = ROWS.slice(0, 1);
+        await tick();
+        expect(state().pageLabel).toBe("1 of 1");
+        expect(
+            [...document.querySelectorAll<HTMLButtonElement>(".data-grid-pager-button")].map(
+                (b) => b.disabled,
+            ),
+        ).toEqual([true, true]);
+    });
+
     test("sorting and filtering return to the first page", async () => {
         await mount({ pageSize: 2 });
         state().goto(2);

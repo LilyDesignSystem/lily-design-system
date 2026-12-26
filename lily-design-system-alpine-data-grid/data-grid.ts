@@ -163,9 +163,13 @@ export function createDataGrid(options: DataGridOptions) {
                 ? Math.max(1, Math.ceil(this.sortedRows.length / this.pageSize))
                 : 1;
         },
+        // Rows and page size can change without a request to navigate.
+        get displayedPage(): number {
+            return Math.min(Math.max(0, this.page), this.pageCount - 1);
+        },
         get pageRows(): GridRow[] {
             if (this.pageSize <= 0) return this.sortedRows;
-            const start = Math.min(this.page, this.pageCount - 1) * this.pageSize;
+            const start = this.displayedPage * this.pageSize;
             return this.sortedRows.slice(start, start + this.pageSize);
         },
         get colOffset(): number {
@@ -258,7 +262,7 @@ export function createDataGrid(options: DataGridOptions) {
             this.$dispatch?.("lily:page", { page: this.page });
         },
         get pageLabel(): string {
-            return this.labels.pageStatus?.(this.page + 1, this.pageCount) ?? "";
+            return this.labels.pageStatus?.(this.displayedPage + 1, this.pageCount) ?? "";
         },
 
         // ---- selection --------------------------------------------------------------------------------------------

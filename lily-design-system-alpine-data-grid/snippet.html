@@ -220,8 +220,8 @@
       <button
         class="data-grid-pager-button"
         type="button"
-        :disabled="page === 0"
-        @click="goto(page - 1)"
+        :disabled="displayedPage === 0"
+        @click="goto(displayedPage - 1)"
         x-text="labels.previousPage"
       ></button>
       <span
@@ -231,8 +231,8 @@
       <button
         class="data-grid-pager-button"
         type="button"
-        :disabled="page >= pageCount - 1"
-        @click="goto(page + 1)"
+        :disabled="displayedPage >= pageCount - 1"
+        @click="goto(displayedPage + 1)"
         x-text="labels.nextPage"
       ></button>
     </div>
