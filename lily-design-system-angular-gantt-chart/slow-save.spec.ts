@@ -1,5 +1,5 @@
 /* A save that can fail (tasks.md P89-T1b): the data grid's contract (its spec §8.170 to §8.173) in this component. */
-import { Component, signal } from "@angular/core";
+import { ApplicationRef, Component, signal } from "@angular/core";
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
 import { fireEvent as send } from "@testing-library/dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -10,7 +10,11 @@ let shown: ComponentFixture<unknown> | undefined;
 afterEach(() => shown?.destroy());
 
 /** Lets promises, change detection and the focus that follows a render run. */
-const flush = () => new Promise((resolve) => setTimeout(resolve, 5));
+/** Until Angular has drawn what changed: a time alone is a guess, and a busy machine can miss it. */
+const flush = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await TestBed.inject(ApplicationRef).whenStable();
+};
 const fireEvent = new Proxy(
     {} as Record<
         "blur" | "change" | "click" | "dblClick" | "input" | "keyDown",
