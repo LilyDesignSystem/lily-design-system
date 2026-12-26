@@ -16,8 +16,10 @@
 #                                 --no-cache runs everything. Ends with a table of step, result and seconds, and writes
 #                                 .ci/receipt.json (git-ignored)
 #   bin/ci --verify-receipt        is there a clean green receipt (local or GitHub CI) for HEAD? (the publish gate)
-#   bin/ci --clean [mode]         a clean-room mode: runs a mode (default --full) in a fresh git worktree of HEAD,
-#                                 e.g. `bin/ci --clean --job verify` (tasks.md P24-T6)
+#   bin/ci --clean [--container [--platform P] [--target T] [--rebuild] [--cache-stores]] [mode]
+#                                 a clean-room mode: runs a mode (default --full) in a fresh git worktree of HEAD, or with
+#                                 --container (alias: bin/ci --container ...) inside a rootless Podman Linux container
+#                                 (--platform linux/amd64 by default; tasks.md P24-T6, spec/containerization-with-podman)
 #
 # Each function below is one job in .github/workflows/ci.yml, and ci.yml calls `bin/ci --job <name>` for it, so the local and
 # GitHub runs cannot drift: the YAML keeps only the setup (checkout, Node, pnpm, .NET, caches, Playwright browsers).
@@ -1219,6 +1221,227 @@ run_job() {
     "$fn" "$@"
 }
 
+# Pick the Containerfile target for a clean-room container run. Browser-backed jobs need Playwright's browsers
+# and Ubuntu Noble OS libraries (ci-browsers); everything else uses the smaller Debian Bookworm ci target.
+container_target_for_mode() {
+    local mode="${1:-}" job="${2:-}" arg
+    shift || true
+    case "$mode" in
+        --full)
+            echo ci-browsers
+            ;;
+        --changed)
+            for arg in "$@"; do
+                if [ "$arg" = "--with-e2e" ]; then
+                    echo ci-browsers
+                    return 0
+                fi
+            done
+            echo ci
+            ;;
+        --job)
+            case "$job" in
+                html-headless | example-smoke | accessibility-examples | eleventy-example | alpine-examples | example-browser-suites | site-browser-suite | lighthouse)
+                    echo ci-browsers
+                    ;;
+                headless)
+                    shift || true
+                    if [ "$#" -eq 0 ]; then
+                        echo ci-browsers
+                        return 0
+                    fi
+                    for arg in "$@"; do
+                        case "$arg" in
+                            lily-design-system-svelte-headless | lily-design-system-react-headless)
+                                echo ci-browsers
+                                return 0
+                                ;;
+                        esac
+                    done
+                    echo ci
+                    ;;
+                *)
+                    echo ci
+                    ;;
+            esac
+            ;;
+        *)
+            echo ci
+            ;;
+    esac
+}
+
+# Clean-room cleanup globals (accessed by EXIT trap under set -u).
+_CI_CLEAN_WORKTREE=""
+_CI_CLEAN_ENGINE=""
+_CI_CLEAN_CONTAINER=""
+_CI_CLEAN_EMPTY_CTX=""
+
+cleanup_clean_room() {
+    if [ -n "$_CI_CLEAN_WORKTREE" ]; then
+        git worktree remove --force "$_CI_CLEAN_WORKTREE" 2>/dev/null || true
+        rm -rf "$_CI_CLEAN_WORKTREE"
+    fi
+    if [ -n "$_CI_CLEAN_EMPTY_CTX" ]; then
+        rm -rf "$_CI_CLEAN_EMPTY_CTX"
+    fi
+    if [ -n "$_CI_CLEAN_ENGINE" ] && [ -n "$_CI_CLEAN_CONTAINER" ]; then
+        "$_CI_CLEAN_ENGINE" rm -f "$_CI_CLEAN_CONTAINER" >/dev/null 2>&1 || true
+    fi
+}
+
+clean_room() {
+    # Clean-room mode (tasks.md P24-T6, spec/containerization-with-podman): run a mode (default --full) in a fresh
+    # git worktree of HEAD, or with --container inside a rootless Podman Linux container (--platform linux/amd64
+    # by default). Nothing from the host working tree or warm node_modules is carried over, so a dependency missing
+    # from a lockfile fails here when a normal run hides it. Any receipt written inside the clean room is discarded.
+    local use_container="$1" explicit_container_opt=0
+    local platform="" target="" rebuild=0 cache_stores=0
+    shift
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --container)
+                use_container=1
+                shift
+                ;;
+            --platform)
+                [ -n "${2:-}" ] || usage
+                platform="$2"
+                explicit_container_opt=1
+                shift 2
+                ;;
+            --platform=)
+                usage
+                ;;
+            --platform=*)
+                platform="${1#--platform=}"
+                explicit_container_opt=1
+                shift
+                ;;
+            --target)
+                [ -n "${2:-}" ] || usage
+                target="$2"
+                explicit_container_opt=1
+                shift 2
+                ;;
+            --target=)
+                usage
+                ;;
+            --target=*)
+                target="${1#--target=}"
+                explicit_container_opt=1
+                shift
+                ;;
+            --rebuild)
+                rebuild=1
+                explicit_container_opt=1
+                shift
+                ;;
+            --cache-stores)
+                cache_stores=1
+                explicit_container_opt=1
+                shift
+                ;;
+            --smoke | --changed | --fast | --full | --job | --list)
+                break
+                ;;
+            *)
+                usage
+                ;;
+        esac
+    done
+    [ "$#" -eq 0 ] && set -- --full
+    case "$1" in --smoke | --changed | --fast | --full | --job | --list) ;; *) usage ;; esac
+    if [ "$explicit_container_opt" -eq 1 ] && [ "$use_container" -eq 0 ]; then
+        usage
+    fi
+    if [ -n "$target" ]; then
+        case "$target" in ci | ci-browsers) ;; *) usage ;; esac
+    fi
+
+    if [ "$use_container" -eq 0 ]; then
+        _CI_CLEAN_WORKTREE="$(mktemp -d -t ci-clean-XXXXXX)"
+        trap cleanup_clean_room EXIT
+        trap 'exit 130' INT TERM
+        echo "bin/ci: clean-room worktree of $(git rev-parse --short HEAD) at $_CI_CLEAN_WORKTREE"
+        git worktree add --quiet --detach "$_CI_CLEAN_WORKTREE" HEAD || exit 1
+        local result=0
+        (cd "$_CI_CLEAN_WORKTREE" && bin/ci "$@") || result=$?
+        exit "$result"
+    fi
+
+    local engine="${LILY_CONTAINER_ENGINE:-podman}"
+    platform="${platform:-${LILY_CI_PLATFORM:-linux/amd64}}"
+    target="${target:-$(container_target_for_mode "$@")}"
+    if ! command -v "$engine" >/dev/null 2>&1; then
+        echo "bin/ci --container: '$engine' is not installed (see spec/containerization-with-podman)" >&2
+        exit 1
+    fi
+    if ! "$engine" info >/dev/null 2>&1; then
+        echo "bin/ci --container: cannot reach '$engine' (on macOS, run '$engine machine start' first)" >&2
+        exit 1
+    fi
+    if [ ! -f "$top/Containerfile" ]; then
+        echo "bin/ci --container: missing $top/Containerfile" >&2
+        exit 1
+    fi
+
+    local cf_hash plat_slug image_tag latest_tag head_sha git_common_dir
+    cf_hash="$(shasum -a 1 "$top/Containerfile" | cut -c1-12)"
+    plat_slug="${platform//\//-}"
+    image_tag="localhost/lily-design-system-ci:${target}-${plat_slug}-${cf_hash}"
+    latest_tag="localhost/lily-design-system-ci:${target}-${plat_slug}"
+    head_sha="$(git rev-parse HEAD)"
+    git_common_dir="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
+
+    _CI_CLEAN_ENGINE="$engine"
+    _CI_CLEAN_CONTAINER="lily-ci-clean-$$-$(date +%s)"
+    trap cleanup_clean_room EXIT
+    trap 'exit 130' INT TERM
+
+    if [ "$rebuild" -eq 1 ] || ! "$engine" image exists "$image_tag" >/dev/null 2>&1; then
+        _CI_CLEAN_EMPTY_CTX="$(mktemp -d)"
+        echo "bin/ci: building $image_tag ($platform, target $target) from Containerfile"
+        "$engine" build --platform "$platform" --target "$target" -f "$top/Containerfile" -t "$image_tag" -t "$latest_tag" "$_CI_CLEAN_EMPTY_CTX" || exit 1
+    fi
+
+    local run_args=(
+        run --rm
+        --name "$_CI_CLEAN_CONTAINER"
+        --platform "$platform"
+        --shm-size=2g
+        -v "$git_common_dir:/host-git:ro"
+        -e CI=true
+        -e LILY_CI_HEAD_SHA="$head_sha"
+        -e LILY_CI_WORKERS="${LILY_CI_WORKERS:-4}"
+        -e VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-4}"
+        -e LILY_TEST_JOBS="${LILY_TEST_JOBS:-4}"
+    )
+    if [ "$cache_stores" -eq 1 ] || [ "${LILY_CI_CONTAINER_CACHE:-}" = "1" ]; then
+        run_args+=(
+            -e pnpm_config_store_dir=/var/cache/lily-ci/pnpm
+            -v lily-ci-pnpm-store:/var/cache/lily-ci/pnpm
+            -v lily-ci-nuget-cache:/var/cache/lily-ci/nuget
+        )
+    fi
+    if [ -n "${LILY_CI_ALLOW_CONSUMER_SMOKE:-}" ]; then
+        run_args+=(-e LILY_CI_ALLOW_CONSUMER_SMOKE="$LILY_CI_ALLOW_CONSUMER_SMOKE")
+    fi
+
+    echo "bin/ci: clean-room container ($platform, target $target) of $(git rev-parse --short "$head_sha") via $engine"
+    local result=0
+    "$engine" "${run_args[@]}" "$image_tag" bash -ceu '
+        git config --global --add safe.directory "*"
+        git config --global user.email "ci@lilydesignsystem.local"
+        git config --global user.name "Lily Clean-Room CI"
+        git clone --quiet --no-local /host-git /work
+        git -C /work checkout --quiet --detach "$LILY_CI_HEAD_SHA"
+        cd /work
+        exec ./bin/ci "$@"
+    ' -- "$@" || result=$?
+    exit "$result"
+}
+
 case "${1:-}" in
     --list)
         printf '%s\n' "${JOBS[@]}"
@@ -1298,26 +1521,12 @@ case "${1:-}" in
         exit "$failed"
         ;;
     --clean)
-        # Clean-room mode (tasks.md P24-T6): run a mode in a fresh git worktree of HEAD, with no node_modules, build
-        # output or untracked file carried over, so a dependency missing from a lockfile fails here when a normal run
-        # hides it. The mode is the rest of the arguments (default --full): `bin/ci --clean --job verify`, or --fast.
-        # The worktree is removed on any exit, Ctrl-C included. A --full run's receipt stays in the worktree and is
-        # discarded: the publish gate needs a receipt from the real checkout.
         shift
-        [ "$#" -eq 0 ] && set -- --full
-        case "$1" in --smoke | --changed | --fast | --full | --job | --list) ;; *) usage ;; esac
-        worktree_dir="$(mktemp -d -t ci-clean-XXXXXX)"
-        cleanup_worktree() {
-            git worktree remove --force "$worktree_dir" 2>/dev/null
-            rm -rf "$worktree_dir"
-        }
-        trap cleanup_worktree EXIT
-        trap 'exit 130' INT TERM
-        echo "bin/ci: clean-room worktree of $(git rev-parse --short HEAD) at $worktree_dir"
-        git worktree add --quiet --detach "$worktree_dir" HEAD || exit 1
-        result=0
-        (cd "$worktree_dir" && bin/ci "$@") || result=$?
-        exit "$result"
+        clean_room 0 "$@"
+        ;;
+    --container)
+        shift
+        clean_room 1 "$@"
         ;;
     --verify-receipt)
         check_receipt

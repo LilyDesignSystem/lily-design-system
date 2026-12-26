@@ -29,6 +29,7 @@ repo="$scratch/repo"
 fake="$scratch/fake"
 mkdir -p "$repo/bin" "$fake"
 cp "$top/bin/ci" "$top/bin/changed-files.mjs" "$top/bin/check-ci-green" "$repo/bin/"
+cp "$top/Containerfile" "$repo/Containerfile"
 cat > "$repo/bin/test" <<'EOF'
 #!/usr/bin/env bash
 exit "${FAKE_BIN_TEST_EXIT:-0}"
@@ -325,5 +326,162 @@ shared vitest off run
 $react vitest off run
 $locale vitest off related --run label-packs/vi-001.json label-pack.test.ts zone-names.test.ts
 EOF
+
+# 6. Clean-room mode (--clean worktree and --clean --container / --container with stand-in Podman).
+clean="$scratch/clean"
+git clone -q "$repo" "$clean"
+cd "$clean"
+git config user.email test@example.com
+git config user.name test
+git config commit.gpgsign false
+cat > bin/test <<'EOF'
+#!/usr/bin/env bash
+if [ -n "$(git status --porcelain)" ]; then
+    echo "dirty tree inside clean-room" >&2
+    exit 1
+fi
+if [ -e node_modules/ghost-pkg ]; then
+    echo "warm node_modules leaked into clean-room" >&2
+    exit 1
+fi
+if [ -f .require-ghost ]; then
+    test -f node_modules/ghost-pkg/index.js || { echo "missing ghost-pkg" >&2; exit 1; }
+fi
+exit "${FAKE_BIN_TEST_EXIT:-0}"
+EOF
+chmod +x bin/test
+git add -A
+git commit -q -m "clean-room baseline"
+
+mkdir -p node_modules/ghost-pkg
+echo "export default 1;" > node_modules/ghost-pkg/index.js
+echo "dirty" >> README.md
+
+# Host worktree clean-room ignores dirty files and warm node_modules.
+bin/ci --clean --smoke > "$scratch/log" 2>&1 || { cat "$scratch/log" >&2; fail "bin/ci --clean --smoke failed"; }
+grep -q "clean-room worktree" "$scratch/log" || fail "expected clean-room worktree banner"
+
+PODMAN_CALLS="$scratch/podman-calls"
+export PODMAN_CALLS
+cat > "$fake/podman" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$PODMAN_CALLS"
+sub="${1:-}"
+shift || true
+case "$sub" in
+    info) exit 0 ;;
+    image)
+        if [ "${1:-}" = "exists" ]; then exit "${FAKE_IMAGE_EXISTS:-1}"; fi
+        exit 1
+        ;;
+    build) exit 0 ;;
+    rm) exit 0 ;;
+    run)
+        mounted_git=""
+        head_sha=""
+        while [ "$#" -gt 0 ]; do
+            case "$1" in
+                -v)
+                    spec="$2"
+                    case "$spec" in
+                        *:/host-git:ro) mounted_git="${spec%:/host-git:ro}" ;;
+                    esac
+                    shift 2
+                    ;;
+                -e)
+                    case "$2" in
+                        LILY_CI_HEAD_SHA=*) head_sha="${2#LILY_CI_HEAD_SHA=}" ;;
+                    esac
+                    shift 2
+                    ;;
+                --name | --platform | --shm-size)
+                    shift 2
+                    ;;
+                --rm) shift ;;
+                --shm-size=* | --platform=* | --name=*) shift ;;
+                *) break ;;
+            esac
+        done
+        # Remaining args: <image> bash -ceu <script> -- <mode...>
+        shift 3
+        script="$1"
+        shift
+        [ "${1:-}" = "--" ] && shift
+        work_tmp="$(mktemp -d)"
+        home_tmp="$(mktemp -d)"
+        trap 'rm -rf "$work_tmp" "$home_tmp"' EXIT
+        patched="${script//\/host-git/$mounted_git}"
+        patched="${patched//\/work/$work_tmp}"
+        HOME="$home_tmp" GIT_CONFIG_NOSYSTEM=1 LILY_CI_HEAD_SHA="$head_sha" bash -ceu "$patched" -- "$@"
+        ;;
+    *) exit 1 ;;
+esac
+EOF
+chmod +x "$fake/podman"
+
+run_container() {
+    local expected="$1"
+    shift
+    : > "$PODMAN_CALLS"
+    local rc=0
+    LILY_CONTAINER_ENGINE="$fake/podman" "$@" > "$scratch/log" 2>&1 || rc=$?
+    [ "$rc" -eq "$expected" ] || { cat "$scratch/log" >&2; cat "$PODMAN_CALLS" >&2; fail "$* exited $rc, expected $expected"; }
+}
+
+# Builds when image is missing; defaults to linux/amd64 and target ci; isolates dirty files and warm node_modules.
+FAKE_IMAGE_EXISTS=1 run_container 0 bin/ci --clean --container --smoke
+grep -q "^build --platform linux/amd64 --target ci " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected default amd64 ci build"; }
+grep -q "^run .*-v /.*/\.git:/host-git:ro " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected read-only /host-git mount"; }
+
+# Skips build when image exists; --rebuild forces build.
+FAKE_IMAGE_EXISTS=0 run_container 0 bin/ci --container --smoke
+if grep -q "^build " "$PODMAN_CALLS"; then fail "built even though image existed"; fi
+FAKE_IMAGE_EXISTS=0 run_container 0 bin/ci --container --rebuild --smoke
+grep -q "^build --platform linux/amd64 --target ci " "$PODMAN_CALLS" || fail "--rebuild did not force build"
+
+# Auto-selection of ci-browsers vs ci targets.
+FAKE_IMAGE_EXISTS=1 run_container 0 bin/ci --container --list
+grep -q "^build --platform linux/amd64 --target ci " "$PODMAN_CALLS" || fail "expected --list to select ci target"
+# example-smoke directory does not exist in scratch repo, so check build line regardless of exit code.
+: > "$PODMAN_CALLS"
+LILY_CONTAINER_ENGINE="$fake/podman" FAKE_IMAGE_EXISTS=1 bin/ci --container --job example-smoke > "$scratch/log" 2>&1 || true
+grep -q "^build --platform linux/amd64 --target ci-browsers " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected example-smoke to select ci-browsers"; }
+: > "$PODMAN_CALLS"
+LILY_CONTAINER_ENGINE="$fake/podman" FAKE_IMAGE_EXISTS=1 bin/ci --container --job headless lily-design-system-svelte-headless > "$scratch/log" 2>&1 || true
+grep -q "^build --platform linux/amd64 --target ci-browsers " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected svelte-headless to select ci-browsers"; }
+: > "$PODMAN_CALLS"
+LILY_CONTAINER_ENGINE="$fake/podman" FAKE_IMAGE_EXISTS=1 bin/ci --container --job headless lily-design-system-nunjucks-headless > "$scratch/log" 2>&1 || true
+grep -q "^build --platform linux/amd64 --target ci " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected nunjucks-headless to select ci"; }
+: > "$PODMAN_CALLS"
+LILY_CONTAINER_ENGINE="$fake/podman" FAKE_IMAGE_EXISTS=1 bin/ci --container --changed --with-e2e > "$scratch/log" 2>&1 || true
+grep -q "^build --platform linux/amd64 --target ci-browsers " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected --changed --with-e2e to select ci-browsers"; }
+: > "$PODMAN_CALLS"
+LILY_CONTAINER_ENGINE="$fake/podman" FAKE_IMAGE_EXISTS=1 bin/ci --container > "$scratch/log" 2>&1 || true
+grep -q "^build --platform linux/amd64 --target ci-browsers " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected default --full to select ci-browsers"; }
+
+# Explicit --platform, --target and --cache-stores flags.
+FAKE_IMAGE_EXISTS=1 run_container 0 bin/ci --container --platform=linux/arm64 --target=ci --cache-stores --smoke
+grep -q "^build --platform linux/arm64 --target ci " "$PODMAN_CALLS" || { cat "$PODMAN_CALLS" >&2; fail "expected --platform=linux/arm64 override"; }
+grep -q "pnpm_config_store_dir=/var/cache/lily-ci/pnpm" "$PODMAN_CALLS" || fail "expected pnpm_config_store_dir env var"
+grep -q "lily-ci-pnpm-store:/var/cache/lily-ci/pnpm" "$PODMAN_CALLS" || fail "expected pnpm store cache volume"
+grep -q "lily-ci-nuget-cache:/var/cache/lily-ci/nuget" "$PODMAN_CALLS" || fail "expected nuget cache volume"
+
+# Invalid flag combinations exit 2.
+for bad in "--clean --rebuild --smoke" "--container --target=invalid --smoke" "--container --platform= --smoke"; do
+    rc=0
+    # shellcheck disable=SC2086
+    bin/ci $bad >/dev/null 2>&1 || rc=$?
+    [ "$rc" -eq 2 ] || fail "bin/ci $bad exited $rc, expected 2"
+done
+
+# Missing dependency hidden by warm local node_modules fails in clean-room container.
+git checkout -q -- README.md
+touch .require-ghost
+git add .require-ghost
+git commit -q -m "require unlisted ghost-pkg"
+[ -f node_modules/ghost-pkg/index.js ] || fail "expected warm ghost-pkg in outer checkout"
+FAKE_IMAGE_EXISTS=0 run_container 1 bin/ci --clean --container --smoke
+grep -q "missing ghost-pkg" "$scratch/log" || { cat "$scratch/log" >&2; fail "expected clean-room container to fail on missing ghost-pkg"; }
 
 echo "ci.test: OK"

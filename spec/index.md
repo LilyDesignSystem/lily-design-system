@@ -79,6 +79,7 @@ coding agents.
 - [android-kotlin](android-kotlin/index.md): Research and advice (2026-11-22) for Lily on Android: Jetpack Compose on `compose.foundation`, an optional Material 3 adapter, Maven Central publishing; what is declined.
 - [dotnet-maui](dotnet-maui/index.md): Lily for .NET MAUI (2026-11-26): native controls on `Microsoft.Maui.Controls` for the mobile subset, the full catalog through Blazor Hybrid, a pure C# core shared with Blazor; what "on par" means off HTML.
 - [local-ci](local-ci/index.md): Running verification and release locally rather than relying on GitHub Actions: a tiered `bin/ci`, hooks, run receipts, and the options not taken.
+- [containerization-with-podman](containerization-with-podman/index.md): Clean-room Linux CI execution with rootless Podman: the multi-stage root Containerfile, `linux/amd64` parity, read-only git ingestion, and multi-session host safety.
 - [citations](citations/index.md): Design systems Lily learns from, the NHS UK reference, Reuters Graphics influence.
 - [history](history/index.md): The dated, per-event record of releases and fixes (moved out of this file 2026-10-06 to keep it loadable).
 - [glossary](glossary/index.md): The words Lily uses for its own parts, one sentence each, the file that defines each, and the words not to use.

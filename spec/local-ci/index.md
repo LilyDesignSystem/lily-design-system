@@ -161,8 +161,11 @@ a stale worktree registered after an interrupted run. The first clean runs found
 - **`--fast` was not install-free.** Its Alpine generator step needs the root Prettier; it now skips, as `bin/test` does, when
   the root is not installed, and the lint job still runs it. `bin/test` inside `--fast` needs the root and docs-site installs.
 
-Still open: the Linux jobs in a container (`--platform linux/amd64`), and a deliberate missing lockfile entry to prove the
-check bites.
+Built, the container half (2026-12-26). `bin/ci --clean --container` (alias `bin/ci --container`) builds the root
+[`Containerfile`](../../Containerfile) (`ci` and `ci-browsers` targets) with rootless Podman on `--platform linux/amd64` by
+default, mounts the repository's `.git` directory read-only at `/host-git`, clones `HEAD` onto native Linux `/work`, and runs
+`./bin/ci` with no host `node_modules` or dirty working-tree files carried over. Full design, target matrix, multi-session
+host safety rules, and the missing-lockfile bite test: [containerization-with-podman](../containerization-with-podman/index.md).
 
 ### 7. A decision on a second forge's CI
 
@@ -278,6 +281,7 @@ Local verification now uses four tiers, leaving full uncached cross-framework an
 ## Related topics
 
 - [tooling](../tooling/index.md) — the `bin/` scripts and `bin/test`
+- [containerization-with-podman](../containerization-with-podman/index.md) — rootless Podman clean-room Linux CI container
 - [trusted-publishing](../trusted-publishing/index.md) — why publishing needs a CI identity
 - [testing](../testing/index.md) — the suites CI runs
 - [dependabot](../dependabot/index.md) — the other source of workflow runs

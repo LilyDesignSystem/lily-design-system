@@ -624,3 +624,13 @@ NHIS
 trackpads
 codefloe
 uall
+AppleHV
+Containerfile
+containerignore
+libicu
+mktemp
+Podman
+procps
+pwuser
+rootless
+VirtioFS
