@@ -17,6 +17,11 @@ system, with its reasoning.
 - **Added:** `selectAllScope="page"` limits select-all to the page. `labels.selectAll` may be a function of the row count, and the selection announcement is told how many selected rows a filter hides.
 - **Added:** `onViewRestore({ applied, dropped })` reports what a saved view applied and what was left out.
 - **Added:** `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of row changes and reports what it skipped.
+- **Fixed:** a click on a sort button, a checkbox or another row while a cell was being edited could be lost, or reach another record, because the edit was saved on the press. It is saved just before the control acts (tasks.md P89-T1f).
+- **Changed:** leaving a cell editor with Tab or a click no longer pulls the focus back to the cell. Enter and Escape still give it to the cell.
+- **Fixed:** typing in a text cell kept only the last letter, because each key selected the text again (tasks.md P89-T1f).
+- **Fixed:** sorting moved the values but not the row elements, so a row's checkbox, focus or widget could end up on another record. Rows now move with their record.
+- **Fixed:** after Enter, when the saved edit moved its row, the focus went to the record that took its place. It stays on the record that was edited.
 
 ## 0.1.3 — 2026-12-25
 

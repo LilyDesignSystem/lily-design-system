@@ -54,6 +54,7 @@
         isPendingSave,
         saveErrorText,
     } from "./data-grid-editing";
+    import { createEditPress } from "./edit-press";
     import { buildExportRows } from "./data-grid-export";
     import {
         chooseRadio,
@@ -238,6 +239,12 @@
     const isGrid = $derived(mode === "grid");
 
     let rootEl: HTMLDivElement | undefined = $state();
+
+    /** A press on another control of the grid leaves the editor; the edit is saved once its click has arrived (P89-T1f). */
+    const press = createEditPress();
+    $effect(() => {
+        if (rootEl) return press.watch(rootEl);
+    });
     let statusMessage = $state("");
     // Always replaced wholesale, never mutated in place, so `$state.raw`:
     // no deep proxy to build or to read through. See spec/index.md §6.
@@ -955,7 +962,7 @@
         );
     }
 
-    function commitEdit(choice?: { value: unknown }): void {
+    function commitEdit(choice?: { value: unknown }, refocus = true): void {
         const current = editing;
         if (!current) return;
         const entry = entries.find((e) => e.id === current.rowId);
@@ -965,19 +972,19 @@
             return;
         }
         if (!usesCellEditor(column)) {
-            cancelEdit();
+            cancelEdit(false, refocus);
             return;
         }
         const original = heldValue(column, entry.row, defaultAccessor);
         if (!current.matchesOriginal(original)) {
-            cancelEdit(true);
+            cancelEdit(true, refocus);
             return;
         }
         const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
-        if (commitValue(entry, column, value)) focusActiveCell();
+        if (commitValue(entry, column, value) && refocus) focusActiveCell();
     }
 
-    function cancelEdit(conflict = false): void {
+    function cancelEdit(conflict = false, refocus = true): void {
         const current = editing;
         // A save under way cannot be called back, so its editor waits for the answer.
         if (!current || waitsForSave()) return;
@@ -988,7 +995,19 @@
                 (conflict ? labels.editConflict?.(column.header) : undefined) ??
                     labels.editCancelAnnouncement?.(column.header),
             );
-        focusActiveCell();
+        if (refocus) focusActiveCell();
+    }
+
+    /** The person has left the editor: the edit is saved, and the focus stays where they went. When another window took it, it goes to the cell. */
+    function onEditorLeave(event: FocusEvent): void {
+        const to = event.relatedTarget as Node | null;
+        // The time-zone editor is two controls: moving between them is not leaving.
+        if (!editing || (event.currentTarget as HTMLElement).contains(to)) return;
+        const { session } = editing;
+        const refocus = !to && document.activeElement === event.target;
+        press.left(() => {
+            if (editing?.session === session) commitEdit(undefined, refocus);
+        });
     }
 
     function onEditorKeydown(event: KeyboardEvent): void {
@@ -1403,15 +1422,7 @@
                     class="data-grid-zoned-editor"
                     role="group"
                     aria-label={labels.cellEditor?.(column.header) ?? column.header}
-                    onfocusout={(e: FocusEvent) => {
-                        if (
-                            editing &&
-                            !(e.currentTarget as HTMLElement).contains(
-                                e.relatedTarget as Node | null,
-                            )
-                        )
-                            commitEdit();
-                    }}
+                    onfocusout={onEditorLeave}
                 >
                     <input
                         class="data-grid-cell-editor"
@@ -1484,9 +1495,7 @@
                             };
                     }}
                     onkeydown={onEditorKeydown}
-                    onblur={() => {
-                        if (editing) commitEdit();
-                    }}
+                    onblur={onEditorLeave}
                     use:focusEditor
                 >
                     <option value=""></option>
@@ -1542,9 +1551,7 @@
                             };
                     }}
                     onkeydown={onEditorKeydown}
-                    onblur={() => {
-                        if (editing) commitEdit();
-                    }}
+                    onblur={onEditorLeave}
                     use:focusEditor
                 />
             {/if}

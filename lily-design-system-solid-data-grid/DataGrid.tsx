@@ -102,6 +102,7 @@ import {
     isPendingSave,
     saveErrorText,
 } from "./data-grid-editing";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import { buildExportRows } from "./data-grid-export";
 import {
@@ -985,6 +986,13 @@ export function DataGrid(props: Props) {
     const renderItems = createMemo(() =>
         windowItems(shownRows(), activeRow, scrollTop, p.virtualize),
     );
+    // The key is kept in the item: `For` also works out the key of the item it drew before, and an index alone would by then
+    // name the record that has taken its place, so the rows would never move.
+    const keyedItems = createMemo(() =>
+        renderItems().map((item) =>
+            item.kind === "row" ? { ...item, key: `row:${pageEntries()[item.index]?.id}` } : item,
+        ),
+    );
 
     /** Bring a body row into the scroll region. */
     function revealRow(index: number): void {
@@ -1178,6 +1186,10 @@ export function DataGrid(props: Props) {
     const resize = createGridResize();
     onSettled(() => resize.stop);
 
+    /** A press on another control of the grid leaves the editor; the edit is saved once its click has arrived (P89-T1f). */
+    const press = createEditPress();
+    onSettled(() => press.watch(rootRef.current!));
+
     function onResizePointerDown(column: DataGridColumn, event: PointerEvent): void {
         resize.start(event, event.currentTarget as HTMLElement, widthFor(column), (width) =>
             setWidth(column, width),
@@ -1209,15 +1221,19 @@ export function DataGrid(props: Props) {
 
     // Focus is moved after the commit that makes the target cell the tab stop,
     // and only after a user action — mounting the grid never takes focus.
+    let focusWaits = false; // the record that is to have the focus has moved, and the roving position has yet to follow it
     createEffect(focusRequest, (request) => {
         if (!request) return;
-        untrack(() =>
+        untrack(() => {
+            const at = pageEntries().findIndex((entry) => entry.id === focusedRowIdRef.current);
+            focusWaits = at >= 0 && at !== focusedRow();
+            if (focusWaits) return;
             rootRef.current
                 ?.querySelector<HTMLElement>(
                     '.data-table-th[tabindex="0"], .data-table-td[tabindex="0"]',
                 )
-                ?.focus({ preventScroll: true }),
-        );
+                ?.focus({ preventScroll: true });
+        });
     });
 
     // When the rows on the page change, the roving position follows its record by id; a record that has left the page
@@ -1242,7 +1258,9 @@ export function DataGrid(props: Props) {
                 if (index < 0) return;
                 // A changed row's cells are drawn again, so its focus can be gone though it kept its place.
                 const lost = !rootRef.current?.contains(document.activeElement);
-                if (rowHadFocus && (lost || index !== focusedRow())) pendingFocusRef.current = true;
+                if (focusWaits || (rowHadFocus && (lost || index !== focusedRow())))
+                    pendingFocusRef.current = true;
+                focusWaits = false;
                 if (index === focusedRow()) return;
                 setFocusedRow(index);
             }),
@@ -1538,7 +1556,7 @@ export function DataGrid(props: Props) {
         );
     }
 
-    function commitEdit(choice?: { value: unknown }): void {
+    function commitEdit(choice?: { value: unknown }, refocus = true): void {
         const current = editingRef.current;
         if (!current) return;
         const entry = entries().find((e) => e.id === current.rowId);
@@ -1548,19 +1566,19 @@ export function DataGrid(props: Props) {
             return;
         }
         if (!usesCellEditor(column)) {
-            cancelEdit();
+            cancelEdit(false, refocus);
             return;
         }
         const original = heldValue(column, entry.row, defaultAccessor);
         if (!current.matchesOriginal(original)) {
-            cancelEdit(true);
+            cancelEdit(true, refocus);
             return;
         }
         const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
-        if (commitValue(entry, column, value)) pendingFocusRef.current = true;
+        if (commitValue(entry, column, value) && refocus) pendingFocusRef.current = true;
     }
 
-    function cancelEdit(conflict = false): void {
+    function cancelEdit(conflict = false, refocus = true): void {
         const current = editingRef.current;
         // A save under way cannot be called back, so its editor waits for the answer.
         if (!current || waitsForSave()) return;
@@ -1571,7 +1589,19 @@ export function DataGrid(props: Props) {
                 (conflict ? p.labels.editConflict?.(column.header) : undefined) ??
                     p.labels.editCancelAnnouncement?.(column.header),
             );
-        pendingFocusRef.current = true;
+        if (refocus) pendingFocusRef.current = true;
+    }
+
+    /** The person has left the editor: the edit is saved, and the focus stays where they went. When another window took it, it goes to the cell. */
+    function onEditorLeave(event: FocusEvent): void {
+        const to = event.relatedTarget as Node | null;
+        // The time-zone editor is two controls: moving between them is not leaving.
+        if (!editingRef.current || (event.currentTarget as HTMLElement).contains(to)) return;
+        const { session } = editingRef.current;
+        const refocus = !to && document.activeElement === event.target;
+        press.left(() => {
+            if (editingRef.current?.session === session) commitEdit(undefined, refocus);
+        });
     }
 
     function onEditorKeydown(event: KeyboardEvent): void {
@@ -1603,21 +1633,20 @@ export function DataGrid(props: Props) {
     const focusEditor = (node: HTMLInputElement | HTMLSelectElement | null): void => {
         editorEl = node;
     };
-    createEffect(
-        () => {
-            const e = editing();
-            return e ? `${e.rowId}\u0000${e.columnId}` : null;
-        },
-        (key) => {
-            const node = editorEl;
-            if (!key || !node?.isConnected) return;
-            node.focus();
-            if (openedByTyping && node instanceof HTMLInputElement && node.type === "text") {
-                node.setSelectionRange(node.value.length, node.value.length);
-            } else if (node instanceof HTMLInputElement && node.type === "text") node.select();
-            openedByTyping = false;
-        },
-    );
+    // A memo, so the effect runs when another cell opens and not on every key typed or error shown.
+    const editingKey = createMemo(() => {
+        const e = editing();
+        return e ? `${e.rowId}\u0000${e.columnId}` : null;
+    });
+    createEffect(editingKey, (key) => {
+        const node = editorEl;
+        if (!key || !node?.isConnected) return;
+        node.focus();
+        if (openedByTyping && node instanceof HTMLInputElement && node.type === "text") {
+            node.setSelectionRange(node.value.length, node.value.length);
+        } else if (node instanceof HTMLInputElement && node.type === "text") node.select();
+        openedByTyping = false;
+    });
 
     function activateFocusedCell(): void {
         if (activeCol() === 0 && hasSelection()) {
@@ -2055,9 +2084,7 @@ export function DataGrid(props: Props) {
                     return editing()?.error ? errorId : undefined;
                 },
                 onKeyDown: onEditorKeydown,
-                onBlur: () => {
-                    if (editingRef.current) commitEdit();
-                },
+                onBlur: onEditorLeave,
             };
             const groups = [
                 ...new Set(
@@ -2086,13 +2113,7 @@ export function DataGrid(props: Props) {
                             class="data-grid-zoned-editor"
                             role="group"
                             aria-label={p.labels.cellEditor?.(column.header) ?? column.header}
-                            onBlur={(e) => {
-                                if (
-                                    editingRef.current &&
-                                    !e.currentTarget.contains(e.relatedTarget as Node | null)
-                                )
-                                    commitEdit();
-                            }}
+                            onFocusOut={onEditorLeave}
                         >
                             <input
                                 class="data-grid-cell-editor"
@@ -2427,12 +2448,8 @@ export function DataGrid(props: Props) {
                 {/* Rows keyed by record id and cells by column id, so a cell's DOM (and its focus) survives a change of
                     focus, selection or order; each cell's state is read where it is used. */}
                 <For
-                    each={renderItems()}
-                    keyed={(item) =>
-                        item.kind === "spacer"
-                            ? item.key
-                            : `row:${untrack(pageEntries)[item.index]?.id}`
-                    }
+                    each={keyedItems()}
+                    keyed={(item) => item.key}
                 >
                     {(item) => {
                         const first = untrack(item);

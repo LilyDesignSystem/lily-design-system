@@ -87,6 +87,7 @@ import {
     isPendingSave,
     saveErrorText,
 } from "./data-grid-editing";
+import { createEditPress, type EditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import { buildExportRows } from "./data-grid-export";
 import {
@@ -652,6 +653,9 @@ export function DataGrid({
     const isGrid = mode === "grid";
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    /** A press on another control of the grid leaves the editor; the edit is saved once its click has arrived (P89-T1f). */
+    const pressRef = React.useRef<EditPress | null>(null);
+    React.useEffect(() => (pressRef.current = createEditPress()).watch(rootRef.current!), []);
     const [statusMessage, setStatusMessage] = React.useState("");
     const [hiddenColumnIds, setHiddenColumnIds] = React.useState<Set<string>>(() => new Set());
     const [columnWidths, setColumnWidths] = React.useState<Record<string, number>>({});
@@ -1156,6 +1160,9 @@ export function DataGrid({
     // and only after a user action — mounting the grid never takes focus.
     React.useEffect(() => {
         if (!pendingFocusRef.current) return;
+        // The record has moved (a saved edit re-sorted it, say): the effect below follows it, and the next commit moves the focus.
+        const at = pageEntries.findIndex((entry) => entry.id === focusedRowIdRef.current);
+        if (at >= 0 && at !== focusedRow) return;
         pendingFocusRef.current = false;
         rootRef.current
             ?.querySelector<HTMLElement>(
@@ -1467,7 +1474,7 @@ export function DataGrid({
         );
     }
 
-    function commitEdit(choice?: { value: unknown }): void {
+    function commitEdit(choice?: { value: unknown }, refocus = true): void {
         const current = editingRef.current;
         if (!current) return;
         const entry = entries.find((e) => e.id === current.rowId);
@@ -1477,19 +1484,19 @@ export function DataGrid({
             return;
         }
         if (!usesCellEditor(column)) {
-            cancelEdit();
+            cancelEdit(false, refocus);
             return;
         }
         const original = heldValue(column, entry.row, defaultAccessor);
         if (!current.matchesOriginal(original)) {
-            cancelEdit(true);
+            cancelEdit(true, refocus);
             return;
         }
         const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
-        if (commitValue(entry, column, value)) pendingFocusRef.current = true;
+        if (commitValue(entry, column, value) && refocus) pendingFocusRef.current = true;
     }
 
-    function cancelEdit(conflict = false): void {
+    function cancelEdit(conflict = false, refocus = true): void {
         const current = editingRef.current;
         // A save under way cannot be called back, so its editor waits for the answer.
         if (!current || waitsForSave()) return;
@@ -1500,7 +1507,7 @@ export function DataGrid({
                 (conflict ? labels.editConflict?.(column.header) : undefined) ??
                     labels.editCancelAnnouncement?.(column.header),
             );
-        pendingFocusRef.current = true;
+        if (refocus) pendingFocusRef.current = true;
     }
 
     // A pending lookup must use the last committed props, even if its callback was saved before a refresh.
@@ -1514,6 +1521,20 @@ export function DataGrid({
             liveEditor.current = null;
         };
     });
+
+    /** The person has left the editor: the edit is saved, and the focus stays where they went. When another window took it, it goes to the cell. */
+    function onEditorLeave(event: React.FocusEvent): void {
+        const to = event.relatedTarget as Node | null;
+        // The time-zone editor is two controls: moving between them is not leaving.
+        if (!editingRef.current || (event.currentTarget as HTMLElement).contains(to)) return;
+        const { session } = editingRef.current;
+        const refocus = !to && document.activeElement === event.target;
+        // The save can wait through a render, so it takes the latest functions.
+        pressRef.current!.left(() => {
+            if (editingRef.current?.session === session)
+                liveEditor.current?.commitEdit(undefined, refocus);
+        });
+    }
 
     function onEditorKeydown(event: React.KeyboardEvent): void {
         // The editor owns its keys; none may reach the grid's own handler.
@@ -1986,9 +2007,7 @@ export function DataGrid({
                 "aria-invalid": editing.error || editing.invalid ? ("true" as const) : undefined,
                 "aria-describedby": editing.error ? errorId : undefined,
                 onKeyDown: onEditorKeydown,
-                onBlur: () => {
-                    if (editingRef.current) commitEdit();
-                },
+                onBlur: onEditorLeave,
             };
             const groups = [
                 ...new Set(
@@ -2017,13 +2036,7 @@ export function DataGrid({
                             className="data-grid-zoned-editor"
                             role="group"
                             aria-label={labels.cellEditor?.(column.header) ?? column.header}
-                            onBlur={(e) => {
-                                if (
-                                    editingRef.current &&
-                                    !e.currentTarget.contains(e.relatedTarget as Node | null)
-                                )
-                                    commitEdit();
-                            }}
+                            onBlur={onEditorLeave}
                         >
                             <input
                                 className="data-grid-cell-editor"

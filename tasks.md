@@ -4791,8 +4791,18 @@ yet. Svelte first, then the other nine data-grid catalogs.
       release, which the browser follows with the click before anything is drawn again (`FieldSaves` in `TypedFields.cs`; no script).
       By mouse in Chromium, Firefox and WebKit and by touch in Chromium and WebKit; a test for each way a press ends, each failing
       without its part of the fix. Left: the HTML and Web Components kanban boards and Gantt charts need `shared/edit-press.ts`
-      wired in, and their Web Components patches (`bin/sync-web-components-helpers.patches/`) refreshed. Check the data grids with a
-      held press too. Verify: a press held for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
+      wired in, and their Web Components patches (`bin/sync-web-components-helpers.patches/`) refreshed. The data grids are P89-T1f.
+      Verify: a press held for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
+- [x] **P89-T1f Leaving a cell editor in the data grids.** Done 2026-12-26 in the seven JavaScript grids that edit (Alpine's has no
+      editor) and Web Components. Leaving an editor pulled the focus back to its cell, so what was typed next went nowhere; a click
+      made on the press was lost when the save re-sorted the rows, and always in HTML. Found on the way and fixed: in Solid, typing in
+      a text cell kept only the last letter, and sorting did not move the row elements; in Solid and React, Enter after an edit that
+      moved its row put the focus on another record. By mouse in Chromium, Firefox and WebKit, by touch in Chromium and WebKit; tests
+      in every package and `e2e/leave-editor.spec.ts` in Svelte's.
+- [ ] **P89-T1g The same in Blazor's data grid, and focus after a click in two others.** Blazor's grid still commits on the press and
+      calls the focus back (`OnEditorBlurAsync`, `_focusPending`); use `FieldSaves`'s press handling from P89-T1e. In the HTML, Nunjucks
+      and Web Components grids a mouse click on a sort button or a checkbox drops the focus to the page, as the table is drawn anew, and
+      in Solid's a click on a sort button does. Verify: held press and typing after Tab, in three browsers.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

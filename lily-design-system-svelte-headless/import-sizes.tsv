@@ -113,7 +113,7 @@ ConvertIntoDiv	642	409
 ConvertIntoUnitDiv	655	415
 ConvertIntoValueDiv	658	416
 CookieBanner	3919	1551
-CurrencyInput	6899	2666
+CurrencyInput	7317	2788
 DataFilterForm	968	551
 DataTable	5648	2350
 DataTableBody	643	409
@@ -122,7 +122,7 @@ DataTableHead	643	407
 DataTableRow	634	406
 DataTableTD	720	450
 DataTableTH	891	520
-DateField	7287	2783
+DateField	7292	2785
 DateInput	3276	1435
 DateRange	3459	1449
 DateTimeLocalInput	3324	1450
@@ -485,8 +485,8 @@ WarningText	997	551
 Watermark	1179	623
 WeekInput	3170	1396
 WheelPicker	10979	4051
-svelte-calendar	95357	24508
-svelte-data-grid	125438	31507
+svelte-calendar	95367	24510
+svelte-data-grid	126372	31736
 svelte-filter	32016	8645
-svelte-gantt-chart	145901	37362
-svelte-kanban-board	118219	29842
+svelte-gantt-chart	145911	37360
+svelte-kanban-board	118229	29842

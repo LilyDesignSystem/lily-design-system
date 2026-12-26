@@ -100,7 +100,9 @@ for (const update of ["refresh", "lock"]) {
         if (update === "lock") await editor.press("Enter");
         else await editor.blur();
         await expect(editor).toHaveCount(0);
-        await expect(dose).toBeFocused();
+        // Enter gives the focus to the cell; an editor that was left does not take it back (§8.176).
+        if (update === "lock") await expect(dose).toBeFocused();
+        else await expect(dose).not.toBeFocused();
         await expect(page.locator(".data-grid-status")).toHaveText(
             update === "lock" ? "Dose edit cancelled" : "Dose changed elsewhere",
         );

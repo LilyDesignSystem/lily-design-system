@@ -7,18 +7,18 @@
 export type EditPress = {
     /** Watch for presses in the component's root element. Returns the function that stops watching, which runs a save still waiting. */
     watch(host: HTMLElement): () => void;
-    /** The person has left the editor: `save` runs now, or, when a press in the component is why, once that press is over. */
-    left(save: () => void): void;
+    /** The person has left the editor: `save` runs now, or, when a press in the component is why, once that press is over; it is given the click, if that is what ended the press. */
+    left(save: (click?: Event) => void): void;
 };
 
 export function createEditPress(): EditPress {
     let pressed = false;
-    let waiting: (() => void) | null = null;
+    let waiting: ((click?: Event) => void) | null = null;
 
-    const finish = (): void => {
+    const finish = (click?: Event): void => {
         const save = waiting;
         waiting = null;
-        save?.();
+        save?.(click);
     };
 
     return {
@@ -30,7 +30,7 @@ export function createEditPress(): EditPress {
                 pressed = false;
                 for (const type of ends) page.removeEventListener(type, over, true);
                 // The click, if there is one, comes straight after the release, before any timer.
-                if (waiting) setTimeout(finish);
+                if (waiting) setTimeout(() => finish());
             };
             const down = (): void => {
                 pressed = true;

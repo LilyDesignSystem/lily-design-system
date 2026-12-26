@@ -20,6 +20,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Added:** The macro's `selectAllScope="page"` limits select-all to the page. `labels.selectAll` may be a template, `"Select all {rowCount} rows"`, and the selection announcement is told how many selected rows a filter hides.
 - **Added:** The `viewrestore` event (`detail` is `{ applied, dropped }`) reports what a saved view applied and what was left out.
 - **Added:** `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of row changes and reports what it skipped.
+- **Fixed:** a click on a sort button, a checkbox or another row while a cell was being edited could be lost, or reach another record, because the edit was saved on the press. It is saved just before the control acts (tasks.md P89-T1f).
+- **Changed:** leaving a cell editor with Tab or a click no longer pulls the focus back to the cell. Enter and Escape still give it to the cell.
+- **Fixed:** a page button or toolbar control keeps the focus when the grid is drawn anew.
 
 ## 0.11.3 — 2026-12-25
 

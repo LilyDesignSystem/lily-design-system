@@ -90,6 +90,7 @@ import {
     isPendingSave,
     saveErrorText,
 } from "./data-grid-editing.js";
+import { createEditPress } from "./edit-press.js";
 import { warnMissingProp } from "./dev-warning.js";
 import { buildExportRows } from "./data-grid-export.js";
 import {
@@ -490,6 +491,12 @@ function nodeOf(value: DataGridNode): Node | null {
 
 const FAILED_MESSAGE = ".data-grid-failed-message";
 
+/** The toolbar's and the page buttons' controls, which are drawn anew but stay in their order. */
+const controlsOutsideTable = (root: Element): HTMLElement[] =>
+    [...root.querySelectorAll<HTMLElement>("button, input, select")].filter(
+        (control) => !control.closest("table"),
+    );
+
 /** Custom-element class implementing `<lily-data-grid>`. */
 export class DataGrid extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -587,6 +594,11 @@ export class DataGrid extends HTMLElement {
     #rendering = false;
     #pendingFocus: "cell" | "editor" | "search" | null = null;
     #searchSelection: [number, number] | null = null;
+    /** A press on another control of the grid leaves the editor; the edit is saved once its click has arrived (P89-T1f). */
+    #press = createEditPress();
+    #stopPress: (() => void) | null = null;
+    /** Set while an edit is saved because the person left it: the focus is theirs, and may still be on its way to `to`. */
+    #leaving: { to: Element | null } | null = null;
 
     // Derived data.
     #resolved: DataGridColumn[] = [];
@@ -975,11 +987,14 @@ export class DataGrid extends HTMLElement {
     disconnectedCallback(): void {
         this.#resize.stop();
         this.#columnDrag.stop();
+        this.#stopPress?.();
+        this.#stopPress = null;
     }
 
     connectedCallback(): void {
         this.#restoreView();
         this.#render();
+        this.#stopPress ??= this.#press.watch(this);
     }
 
     attributeChangedCallback(): void {
@@ -1668,7 +1683,7 @@ export class DataGrid extends HTMLElement {
                 message ?? this.#labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             if (this.#editing) {
                 this.#editing = { ...this.#editing, error: text || undefined, invalid: true };
-                this.#pendingFocus = "editor";
+                if (!this.#leaving) this.#pendingFocus = "editor";
                 this.#announce(this.#labels.editError?.(column.header, text));
                 this.#render();
             } else this.#announce(this.#labels.editError?.(column.header, text));
@@ -1694,7 +1709,7 @@ export class DataGrid extends HTMLElement {
         else if (!this.#report(edit, column, saved)) return false;
         // A radio is already a live editor. Rebuilding it here interrupts native arrow navigation.
         if (column.type !== "radio") {
-            this.#pendingFocus = "cell";
+            if (!this.#leaving) this.#pendingFocus = "cell";
             this.#render();
         }
         return true;
@@ -1734,8 +1749,27 @@ export class DataGrid extends HTMLElement {
                 (conflict ? this.#labels.editConflict?.(column.header) : undefined) ??
                     this.#labels.editCancelAnnouncement?.(column.header),
             );
-        this.#pendingFocus = "cell";
+        if (!this.#leaving) this.#pendingFocus = "cell";
         this.#render();
+    }
+
+    /** The person has left the editor: the edit is saved, and the focus stays where they went. When another window took it, it goes to the cell. */
+    #onEditorLeave(event: FocusEvent): void {
+        const session = this.#editing?.session;
+        const to = event.relatedTarget as Element | null;
+        const refocus = !to && this.ownerDocument.activeElement === event.target;
+        this.#press.left((click) => {
+            const save = (): void => {
+                if (!session || this.#editing?.session !== session) return;
+                this.#leaving = refocus ? null : { to };
+                this.#commitEdit();
+                this.#leaving = null;
+            };
+            // A field taken off the page before its click is over never reports its change, so it goes first.
+            if ((click?.target as Element | undefined)?.closest("input, select, label"))
+                setTimeout(save);
+            else save();
+        });
     }
 
     #onEditorKeydown(event: KeyboardEvent): void {
@@ -2557,7 +2591,12 @@ export class DataGrid extends HTMLElement {
         root.append(status);
 
         // A consumer may synchronously replace rows after accepting a radio change.
-        const focused = this.ownerDocument.activeElement;
+        const to = this.#leaving?.to;
+        const focused = to && this.contains(to) ? to : this.ownerDocument.activeElement;
+        const outside =
+            focused && this.contains(focused)
+                ? controlsOutsideTable(this).indexOf(focused as HTMLElement)
+                : -1;
         const radio =
             focused instanceof HTMLInputElement &&
             this.contains(focused) &&
@@ -2614,6 +2653,8 @@ export class DataGrid extends HTMLElement {
             if (caret !== null && editor instanceof HTMLInputElement)
                 editor.setSelectionRange(caret, caretEnd);
         }
+        if (outside >= 0 && !this.#pendingFocus)
+            controlsOutsideTable(live)[outside]?.focus({ preventScroll: true });
         this.#applyPendingFocus();
 
         // Last, because a listener may change the grid at once.
@@ -2816,7 +2857,7 @@ export class DataGrid extends HTMLElement {
                 select.addEventListener("keydown", onKey);
                 group.addEventListener("focusout", (e) => {
                     if (current() && !group.contains(e.relatedTarget as Node | null))
-                        this.#commitEdit();
+                        this.#onEditorLeave(e);
                 });
                 group.append(time, select);
                 cell.append(group);
@@ -2856,8 +2897,8 @@ export class DataGrid extends HTMLElement {
                     else onDraft({ draft: select.value });
                 });
                 select.addEventListener("keydown", onKey);
-                select.addEventListener("blur", () => {
-                    if (current()) this.#commitEdit();
+                select.addEventListener("blur", (e) => {
+                    if (current()) this.#onEditorLeave(e);
                 });
                 cell.append(select);
             } else {
@@ -2880,8 +2921,8 @@ export class DataGrid extends HTMLElement {
                 input.value = editing.draft;
                 input.addEventListener("input", () => onDraft({ draft: input.value }));
                 input.addEventListener("keydown", onKey);
-                input.addEventListener("blur", () => {
-                    if (current()) this.#commitEdit();
+                input.addEventListener("blur", (e) => {
+                    if (current()) this.#onEditorLeave(e);
                 });
                 cell.append(input);
             }

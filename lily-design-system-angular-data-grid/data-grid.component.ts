@@ -119,6 +119,7 @@ import {
     isPendingSave,
     saveErrorText,
 } from "./data-grid-editing";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import { buildExportRows } from "./data-grid-export";
 import {
@@ -778,7 +779,7 @@ export class DataGridAttrs {
             class="data-grid-zoned-editor"
             role="group"
             [attr.aria-label]="labels().cellEditor?.(column.header) ?? column.header"
-            (focusout)="onZonedFocusout($event)"
+            (focusout)="onEditorLeave($event)"
           >
             <input
               class="data-grid-cell-editor"
@@ -815,7 +816,7 @@ export class DataGridAttrs {
             [attr.aria-disabled]="saving() ? 'true' : null"
             (change)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
-            (blur)="onEditorBlur()"
+            (blur)="onEditorLeave($event)"
           >
             <option value="" [selected]="editing.draft === ''"></option>
             @for (option of ungroupedOptions(column); track option.id) {
@@ -842,7 +843,7 @@ export class DataGridAttrs {
             [value]="editing.draft"
             (input)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
-            (blur)="onEditorBlur()"
+            (blur)="onEditorLeave($event)"
           />
         }
         @if (editing.error) {
@@ -1103,6 +1104,12 @@ export class DataGrid {
     protected readonly gridId = nextDataGridId();
     protected readonly minColumnWidth = MIN_COLUMN_WIDTH;
     private readonly rootRef = viewChild.required<ElementRef<HTMLDivElement>>("rootEl");
+
+    /** A press on another control of the grid leaves the editor; the edit is saved once its click has arrived (P89-T1f). */
+    private readonly press = createEditPress();
+    private readonly pressWatch = effect((onCleanup) =>
+        onCleanup(this.press.watch(this.rootRef().nativeElement)),
+    );
     private readonly scrollRef = viewChild<ElementRef<HTMLDivElement>>("scrollEl");
     private readonly injector = inject(Injector);
 
@@ -2055,7 +2062,7 @@ export class DataGrid {
         );
     }
 
-    private commitEdit(choice?: { value: unknown }): void {
+    private commitEdit(choice?: { value: unknown }, refocus = true): void {
         const current = this.editingState();
         if (!current) return;
         const entry = this.entries().find((e) => e.id === current.rowId);
@@ -2065,19 +2072,19 @@ export class DataGrid {
             return;
         }
         if (!usesCellEditor(column)) {
-            this.cancelEdit();
+            this.cancelEdit(false, refocus);
             return;
         }
         const original = heldValue(column, entry.row, defaultAccessor);
         if (!current.matchesOriginal(original)) {
-            this.cancelEdit(true);
+            this.cancelEdit(true, refocus);
             return;
         }
         const value = choice ? choice.value : parseEdit(column, entry.row, current, original);
-        if (this.commitValue(entry, column, value)) this.focusActiveCell();
+        if (this.commitValue(entry, column, value) && refocus) this.focusActiveCell();
     }
 
-    private cancelEdit(conflict = false): void {
+    private cancelEdit(conflict = false, refocus = true): void {
         const current = this.editingState();
         // A save under way cannot be called back, so its editor waits for the answer.
         if (!current || this.waitsForSave()) return;
@@ -2088,7 +2095,7 @@ export class DataGrid {
                 (conflict ? this.labels().editConflict?.(column.header) : undefined) ??
                     this.labels().editCancelAnnouncement?.(column.header),
             );
-        this.focusActiveCell();
+        if (refocus) this.focusActiveCell();
     }
 
     protected onEditorKeydown(event: Event): void {
@@ -2108,18 +2115,17 @@ export class DataGrid {
         }
     }
 
-    protected onEditorBlur(): void {
-        if (this.editingState()) this.commitEdit();
-    }
-
-    /** Focus leaving the time-zone editor's pair (not moving between its two controls) commits. */
-    protected onZonedFocusout(event: Event): void {
-        const e = event as FocusEvent;
-        if (
-            this.editingState() &&
-            !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null)
-        )
-            this.commitEdit();
+    /** The person has left the editor: the edit is saved, and the focus stays where they went. When another window took it, it goes to the cell. */
+    protected onEditorLeave(blur: Event): void {
+        const event = blur as FocusEvent;
+        const to = event.relatedTarget as Node | null;
+        const session = this.editingState()?.session;
+        // The time-zone editor is two controls: moving between them is not leaving.
+        if (!session || (event.currentTarget as HTMLElement).contains(to)) return;
+        const refocus = !to && document.activeElement === event.target;
+        this.press.left(() => {
+            if (this.editingState()?.session === session) this.commitEdit(undefined, refocus);
+        });
     }
 
     protected setDraft(event: Event): void {

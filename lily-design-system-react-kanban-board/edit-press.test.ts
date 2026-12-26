@@ -50,6 +50,21 @@ describe("edit-press (tasks.md P89-T1c)", () => {
         expect(log).toEqual(["save", "click"]); // once
     });
 
+    test("the save is told which click ended the press, and that none did", () => {
+        const told: (EventTarget | null | undefined)[] = [];
+        const tell = (click?: Event) => void told.push(click?.target);
+        fire(button, "mousedown");
+        press.left(tell);
+        fire(button, "mouseup");
+        fire(button, "click");
+        fire(button, "mousedown");
+        press.left(tell);
+        fire(outside, "mouseup");
+        vi.runAllTimers();
+        press.left(tell);
+        expect(told).toEqual([button, undefined, undefined]);
+    });
+
     test("a click still reaches a control that the save takes off the page", () => {
         fire(button, "mousedown");
         press.left(() => {
