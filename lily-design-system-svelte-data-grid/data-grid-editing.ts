@@ -12,6 +12,7 @@ import {
     type TypedColumn,
 } from "./cell-types";
 import { contentKeys, sameValue as sameHistoryValue } from "./edit-history";
+export { isPendingSave, saveErrorText } from "./edit-history";
 
 export type EditableColumn<Row> = {
     type?: string;
@@ -129,19 +130,6 @@ export function personActions(
             if (current()?.session === session) cancel();
         },
     };
-}
-
-/** What `onCellEdit` returned is a save still under way: a promise, or anything with a `then`. */
-export function isPendingSave(result: unknown): result is PromiseLike<unknown> {
-    return typeof (result as PromiseLike<unknown> | null | undefined)?.then === "function";
-}
-
-/**
- * The words for a save that failed: the reason when it is text, meant for the person, else `fallback`. An `Error`'s message is for
- * developers ("Failed to fetch"), in no particular language, so it is never shown.
- */
-export function saveErrorText(reason: unknown, fallback: string | undefined): string {
-    return typeof reason === "string" && reason.trim() !== "" ? reason : (fallback ?? "");
 }
 
 /**

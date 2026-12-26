@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
     EMPTY_HISTORY,
     HISTORY_LIMIT,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
@@ -115,5 +116,63 @@ describe("undo never overwrites a later change (P80-T2)", () => {
         expect(sameValue(["a"], ["b"])).toBe(false);
         expect(sameValue(Number.NaN, Number.NaN)).toBe(true);
         expect(sameValue(null, undefined)).toBe(false);
+    });
+});
+
+describe("handOverEdit (tasks.md P89-T1b)", () => {
+    /** Runs a hand-over and logs what the component is told, in order. */
+    const run = (call: () => unknown, gone = false) => {
+        const log: string[] = [];
+        let error: unknown;
+        let certain: boolean | undefined;
+        try {
+            certain = handOverEdit(
+                () => {
+                    log.push("call");
+                    return call();
+                },
+                {
+                    busy: (on) => log.push(on ? "busy" : "free"),
+                    waiting: () => log.push("waiting"),
+                    settle: (finish) => (gone ? log.push("gone") : finish()),
+                    saved: () => log.push("saved"),
+                    refused: (reason) => log.push(`refused ${reason}`),
+                },
+            );
+        } catch (thrown) {
+            error = thrown;
+        }
+        return { log, certain, error };
+    };
+
+    it("without a promise the edit is certain at once", () => {
+        expect(run(() => undefined)).toMatchObject({
+            log: ["busy", "call", "free", "saved"],
+            certain: true,
+        });
+    });
+
+    it("a promise is waited for, and its rejection refuses the edit", async () => {
+        const good = run(() => Promise.resolve());
+        expect(good).toMatchObject({ log: ["busy", "call", "waiting"], certain: false });
+        const bad = run(() => Promise.reject("Taken"));
+        await new Promise((r) => setTimeout(r));
+        expect(good.log.slice(3)).toEqual(["free", "saved"]);
+        expect(bad.log.slice(3)).toEqual(["free", "refused Taken"]);
+    });
+
+    it("a component that is gone hears no more", async () => {
+        const { log } = run(() => Promise.resolve(), true);
+        await new Promise((r) => setTimeout(r));
+        expect(log).toEqual(["busy", "call", "waiting", "gone"]);
+    });
+
+    it("an exception of the callback itself is passed on, and nothing is left busy", () => {
+        const bug = new Error("a bug");
+        const { log, error } = run(() => {
+            throw bug;
+        });
+        expect(error).toBe(bug);
+        expect(log).toEqual(["busy", "call", "free"]);
     });
 });

@@ -142,3 +142,59 @@ export function historyKey(event: {
     if (key === "y" && !event.shiftKey) return "redo";
     return null;
 }
+
+/** What an edit callback returned is a save still under way: a promise, or anything with a `then`. */
+export function isPendingSave(result: unknown): result is PromiseLike<unknown> {
+    return typeof (result as PromiseLike<unknown> | null | undefined)?.then === "function";
+}
+
+/**
+ * The words for a save that failed: the reason when it is text, meant for the person, else `fallback`. An `Error`'s message is for
+ * developers ("Failed to fetch"), in no particular language, so it is never shown.
+ */
+export function saveErrorText(reason: unknown, fallback: string | undefined): string {
+    return typeof reason === "string" && reason.trim() !== "" ? reason : (fallback ?? "");
+}
+
+/** What a component does around a save. See {@link handOverEdit}. */
+export type SaveHooks = {
+    /** The save began (`true`) or ended. Set before the callback runs, so a dialog it opens cannot commit the edit again. */
+    busy: (on: boolean) => void;
+    /** The callback returned a promise: say that the save is under way. */
+    waiting: () => void;
+    /** The promise settled: call `finish` unless the component is gone, and see to the focus. */
+    settle: (finish: () => void) => void;
+    /** The edit is certain. */
+    saved: () => void;
+    /** The promise rejected. The edit is not made. */
+    refused: (reason: unknown) => void;
+};
+
+/**
+ * Hands an edit to the consumer. `saved` runs once the edit is certain: at once, or when the promise that `call` returned resolves.
+ * Returns whether it is certain already. An exception `call` throws itself is a mistake in its code, not a failed save, and is passed on.
+ */
+export function handOverEdit(call: () => unknown, hooks: SaveHooks): boolean {
+    hooks.busy(true);
+    let result: unknown;
+    try {
+        result = call();
+    } finally {
+        if (!isPendingSave(result)) hooks.busy(false);
+    }
+    if (!isPendingSave(result)) {
+        hooks.saved();
+        return true;
+    }
+    hooks.waiting();
+    const settle = (finish: () => void): void =>
+        hooks.settle(() => {
+            hooks.busy(false);
+            finish();
+        });
+    result.then(
+        () => settle(hooks.saved),
+        (reason: unknown) => settle(() => hooks.refused(reason)),
+    );
+    return false;
+}
