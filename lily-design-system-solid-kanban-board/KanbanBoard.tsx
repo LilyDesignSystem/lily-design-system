@@ -1901,100 +1901,113 @@ export function KanbanBoard(props: Props) {
                 >
                     <KanbanTableHead>
                         <KanbanTableRow>
-                            {columns().map((column) => {
-                                const count = () => cardsByColumn().get(column.id)?.length ?? 0;
-                                const overLimit = () =>
-                                    column.wipLimit != null && count() > column.wipLimit;
-                                return (
-                                    <KanbanTableTH
-                                        draggable={p.movableColumns ? "true" : undefined}
-                                        onDragStart={
-                                            p.movableColumns
-                                                ? (e: DragEvent) => {
-                                                      draggingColumnIdRef.current = column.id;
-                                                      e.dataTransfer?.setData(
-                                                          "text/plain",
-                                                          column.id,
-                                                      );
-                                                  }
-                                                : undefined
-                                        }
-                                        onDragOver={
-                                            p.movableColumns
-                                                ? (e: DragEvent) => {
-                                                      if (draggingColumnIdRef.current)
-                                                          e.preventDefault();
-                                                  }
-                                                : undefined
-                                        }
-                                        onDrop={
-                                            p.movableColumns
-                                                ? (e: DragEvent) => onHeaderDrop(column.id, e)
-                                                : undefined
-                                        }
-                                        data-over-limit={attr(overLimit() ? "" : undefined)}
-                                        data-hidden-count={attr(
-                                            count() -
-                                                (shownByColumn().get(column.id)?.length ?? 0) >
-                                                0
-                                                ? count() -
-                                                      (shownByColumn().get(column.id)?.length ?? 0)
-                                                : undefined,
-                                        )}
-                                        data-collapsed={attr(
-                                            isCollapsed(column.id) ? "" : undefined,
-                                        )}
-                                        data-flag={attr(column.flag)}
-                                        data-accent={attr(column.accent)}
-                                    >
-                                        {p.labels.collapseColumn && (
-                                            <button
-                                                type="button"
-                                                class="kanban-board-collapse-button"
-                                                aria-expanded={attr(!isCollapsed(column.id))}
-                                                aria-label={p.labels.collapseColumn(
-                                                    column,
-                                                    isCollapsed(column.id),
-                                                )}
-                                                onClick={() => toggleCollapsed(column)}
-                                            >
-                                                {isCollapsed(column.id) ? "▸" : "▾"}
-                                            </button>
-                                        )}
-                                        {column.title}
-                                        {column.flag && (
-                                            <span class="kanban-board-column-flag">
-                                                {column.flag}
-                                            </span>
-                                        )}
-                                        {p.columnHeader?.({
-                                            column,
-                                            cards: cardsByColumn().get(column.id) ?? [],
-                                            count: count(),
-                                        })}
-                                        {p.labels.cardCount && (
-                                            <span class="kanban-board-count">
-                                                {p.labels.cardCount(count())}
-                                            </span>
-                                        )}
-                                        {overLimit() && p.labels.overLimit && (
-                                            <span class="kanban-board-wip-warning">
-                                                {p.labels.overLimit(count(), column.wipLimit ?? 0)}
-                                            </span>
-                                        )}
-                                        {p.labels.addCard && !p.readonly && (
-                                            <button
-                                                type="button"
-                                                class="kanban-board-add-button"
-                                                aria-label={p.labels.addCard(column)}
-                                                onClick={() => p.onAddCard?.(column.id)}
-                                            >
-                                                +
-                                            </button>
-                                        )}
-                                    </KanbanTableTH>
-                                );
-                            })}
+                            {/* Keyed by id, as the cards' cells are: new data makes new objects, and a part drawn anew would drop the focus of its
+                                buttons (tasks.md P89-T1i). */}
+                            <For
+                                each={columns()}
+                                keyed={(column) => column.id}
+                            >
+                                {(column) => {
+                                    const count = () =>
+                                        cardsByColumn().get(column().id)?.length ?? 0;
+                                    const overLimit = () =>
+                                        column().wipLimit != null && count() > column().wipLimit!;
+                                    return (
+                                        <KanbanTableTH
+                                            draggable={p.movableColumns ? "true" : undefined}
+                                            onDragStart={
+                                                p.movableColumns
+                                                    ? (e: DragEvent) => {
+                                                          draggingColumnIdRef.current = column().id;
+                                                          e.dataTransfer?.setData(
+                                                              "text/plain",
+                                                              column().id,
+                                                          );
+                                                      }
+                                                    : undefined
+                                            }
+                                            onDragOver={
+                                                p.movableColumns
+                                                    ? (e: DragEvent) => {
+                                                          if (draggingColumnIdRef.current)
+                                                              e.preventDefault();
+                                                      }
+                                                    : undefined
+                                            }
+                                            onDrop={
+                                                p.movableColumns
+                                                    ? (e: DragEvent) => onHeaderDrop(column().id, e)
+                                                    : undefined
+                                            }
+                                            data-over-limit={attr(overLimit() ? "" : undefined)}
+                                            data-hidden-count={attr(
+                                                count() -
+                                                    (shownByColumn().get(column().id)?.length ??
+                                                        0) >
+                                                    0
+                                                    ? count() -
+                                                          (shownByColumn().get(column().id)
+                                                              ?.length ?? 0)
+                                                    : undefined,
+                                            )}
+                                            data-collapsed={attr(
+                                                isCollapsed(column().id) ? "" : undefined,
+                                            )}
+                                            data-flag={attr(column().flag)}
+                                            data-accent={attr(column().accent)}
+                                        >
+                                            {p.labels.collapseColumn && (
+                                                <button
+                                                    type="button"
+                                                    class="kanban-board-collapse-button"
+                                                    aria-expanded={attr(!isCollapsed(column().id))}
+                                                    aria-label={p.labels.collapseColumn(
+                                                        column(),
+                                                        isCollapsed(column().id),
+                                                    )}
+                                                    onClick={() => toggleCollapsed(column())}
+                                                >
+                                                    {isCollapsed(column().id) ? "▸" : "▾"}
+                                                </button>
+                                            )}
+                                            {column().title}
+                                            {column().flag && (
+                                                <span class="kanban-board-column-flag">
+                                                    {column().flag}
+                                                </span>
+                                            )}
+                                            {p.columnHeader?.({
+                                                column: column(),
+                                                cards: cardsByColumn().get(column().id) ?? [],
+                                                count: count(),
+                                            })}
+                                            {p.labels.cardCount && (
+                                                <span class="kanban-board-count">
+                                                    {p.labels.cardCount(count())}
+                                                </span>
+                                            )}
+                                            {overLimit() && p.labels.overLimit && (
+                                                <span class="kanban-board-wip-warning">
+                                                    {p.labels.overLimit(
+                                                        count(),
+                                                        column().wipLimit ?? 0,
+                                                    )}
+                                                </span>
+                                            )}
+                                            {p.labels.addCard && !p.readonly && (
+                                                <button
+                                                    type="button"
+                                                    class="kanban-board-add-button"
+                                                    aria-label={p.labels.addCard(column())}
+                                                    onClick={() => p.onAddCard?.(column().id)}
+                                                >
+                                                    +
+                                                </button>
+                                            )}
+                                        </KanbanTableTH>
+                                    );
+                                }}
+                            </For>
                         </KanbanTableRow>
                     </KanbanTableHead>
                     <KanbanTableBody>
@@ -2074,11 +2087,19 @@ export function KanbanBoard(props: Props) {
                                         )}
                                         data-lane-id={attr(hasLanes() ? slot.laneId : undefined)}
                                     >
-                                        <For each={columns()}>
+                                        <For
+                                            each={columns()}
+                                            keyed={(column) => column.id}
+                                        >
                                             {(column, colIndex) => {
+                                                // The last card, while this cell's content is on its way out.
                                                 const cardNow = createMemo(() =>
                                                     cardAt(colIndex(), rowIndex),
                                                 );
+                                                const card = createMemo<KanbanCard>(
+                                                    (last) => cardNow() ?? last!,
+                                                );
+                                                const cardId = createMemo(() => cardNow()?.id);
                                                 return (
                                                     <KanbanTableTD
                                                         data-row={attr(rowIndex)}
@@ -2124,7 +2145,9 @@ export function KanbanBoard(props: Props) {
                                                         data-col={attr(colIndex())}
                                                         data-card-id={attr(cardNow()?.id)}
                                                         data-collapsed={attr(
-                                                            isCollapsed(column.id) ? "" : undefined,
+                                                            isCollapsed(column().id)
+                                                                ? ""
+                                                                : undefined,
                                                         )}
                                                         data-locked={attr(
                                                             cardNow()?.locked ? "" : undefined,
@@ -2140,13 +2163,13 @@ export function KanbanBoard(props: Props) {
                                                                 : undefined,
                                                         )}
                                                         data-flag={attr(cardNow()?.flag)}
-                                                        data-accent={attr(column.accent)}
+                                                        data-accent={attr(column().accent)}
                                                         data-empty={attr(
                                                             !cardNow() &&
                                                                 !hasLanes() &&
                                                                 rowIndex === 0 &&
                                                                 p.labels.emptyColumn &&
-                                                                isEmptyColumn(column)
+                                                                isEmptyColumn(column())
                                                                 ? ""
                                                                 : undefined,
                                                         )}
@@ -2179,7 +2202,7 @@ export function KanbanBoard(props: Props) {
                                                         onDragOver={(e: DragEvent) =>
                                                             onColumnDragOver(
                                                                 e,
-                                                                column,
+                                                                column(),
                                                                 rowIndex,
                                                                 colIndex(),
                                                             )
@@ -2189,16 +2212,16 @@ export function KanbanBoard(props: Props) {
                                                             setDropBlocked(false);
                                                         }}
                                                         onDrop={(e: DragEvent) =>
-                                                            onColumnDrop(column, rowIndex, e)
+                                                            onColumnDrop(column(), rowIndex, e)
                                                         }
                                                     >
                                                         {(() => {
-                                                            const card = cardNow();
-                                                            return (
-                                                                card &&
-                                                                untrack(() => (
-                                                                    <>
-                                                                        {/*
+                                                            // Rebuilt for another card, not for new data on this one.
+                                                            if (cardId() === undefined)
+                                                                return undefined;
+                                                            return untrack(() => (
+                                                                <>
+                                                                    {/*
                           The card title is a supplementary pointer-drag
                           handle inside an already-interactive gridcell
                           (role comes from the parent KanbanTableTD);
@@ -2206,425 +2229,252 @@ export function KanbanBoard(props: Props) {
                           paths, not the accessible one — see the
                           move-button/listbox below for that.
                         */}
-                                                                        <span
-                                                                            class="kanban-board-card-title"
-                                                                            draggable={
-                                                                                p.readonly ||
-                                                                                card.locked ||
-                                                                                card.draggable ===
-                                                                                    false ||
-                                                                                editingTitle()
-                                                                                    ?.cardId ===
-                                                                                    card.id
-                                                                                    ? undefined
-                                                                                    : "true"
-                                                                            }
-                                                                            onDragStart={(e) =>
-                                                                                onCardDragStart(
-                                                                                    card,
-                                                                                    e,
-                                                                                )
-                                                                            }
-                                                                            onDragEnd={
-                                                                                onCardDragEnd
-                                                                            }
-                                                                            onDblClick={() =>
-                                                                                startTitleEdit(card)
-                                                                            }
-                                                                        >
-                                                                            {editingTitle()
+                                                                    <span
+                                                                        class="kanban-board-card-title"
+                                                                        draggable={
+                                                                            p.readonly ||
+                                                                            card().locked ||
+                                                                            card().draggable ===
+                                                                                false ||
+                                                                            editingTitle()
                                                                                 ?.cardId ===
-                                                                            card.id ? (
-                                                                                <>
-                                                                                    <input
-                                                                                        class="kanban-board-title-editor"
-                                                                                        type="text"
-                                                                                        aria-label={
-                                                                                            p.labels
-                                                                                                .titleEditor
-                                                                                                ? p.labels.titleEditor(
-                                                                                                      p.cardLabel(
-                                                                                                          card,
-                                                                                                      ),
-                                                                                                  )
-                                                                                                : p.cardLabel(
-                                                                                                      card,
-                                                                                                  )
-                                                                                        }
-                                                                                        aria-invalid={attr(
-                                                                                            editingTitle()
-                                                                                                ?.error
-                                                                                                ? "true"
-                                                                                                : undefined,
-                                                                                        )}
-                                                                                        aria-describedby={attr(
-                                                                                            editingTitle()
-                                                                                                ?.error
-                                                                                                ? `${baseId}-title-error`
-                                                                                                : undefined,
-                                                                                        )}
-                                                                                        aria-busy={attr(
-                                                                                            isAt(
-                                                                                                saving(),
-                                                                                                card.id,
-                                                                                                TITLE,
-                                                                                            )
-                                                                                                ? "true"
-                                                                                                : undefined,
-                                                                                        )}
-                                                                                        readonly={
-                                                                                            !!saving()
-                                                                                        }
-                                                                                        value={
-                                                                                            editingTitle()!
-                                                                                                .draft
-                                                                                        }
-                                                                                        defaultValue={
-                                                                                            editingTitle()!
-                                                                                                .draft
-                                                                                        }
-                                                                                        onInput={(
-                                                                                            e,
-                                                                                        ) =>
-                                                                                            setEditingTitle(
-                                                                                                {
-                                                                                                    cardId: card.id,
-                                                                                                    draft: e
-                                                                                                        .currentTarget
-                                                                                                        .value,
-                                                                                                },
-                                                                                            )
-                                                                                        }
-                                                                                        onKeyDown={
-                                                                                            onTitleEditorKeyDown
-                                                                                        }
-                                                                                        onBlur={() => {
-                                                                                            if (
-                                                                                                !redrawing
-                                                                                            )
-                                                                                                press.left(
-                                                                                                    () =>
-                                                                                                        commitTitleEdit(
-                                                                                                            false,
-                                                                                                        ),
-                                                                                                );
-                                                                                        }}
-                                                                                    />
-                                                                                    <Show
-                                                                                        when={
-                                                                                            editingTitle()
-                                                                                                ?.error
-                                                                                        }
-                                                                                    >
-                                                                                        <span
-                                                                                            class="kanban-board-title-error"
-                                                                                            id={`${baseId}-title-error`}
-                                                                                        >
-                                                                                            {
-                                                                                                editingTitle()
-                                                                                                    ?.error
-                                                                                            }
-                                                                                        </span>
-                                                                                    </Show>
-                                                                                </>
-                                                                            ) : p.renderCard ? (
-                                                                                p.renderCard({
-                                                                                    card,
-                                                                                    label: p.cardLabel(
-                                                                                        card,
-                                                                                    ),
-                                                                                    column,
-                                                                                    pending:
-                                                                                        isPending(
-                                                                                            card.id,
-                                                                                        ),
-                                                                                })
-                                                                            ) : card.href ? (
-                                                                                <a
-                                                                                    class="kanban-board-card-link"
-                                                                                    href={card.href}
-                                                                                >
-                                                                                    {titleText(
-                                                                                        card,
+                                                                                card().id
+                                                                                ? undefined
+                                                                                : "true"
+                                                                        }
+                                                                        onDragStart={(e) =>
+                                                                            onCardDragStart(
+                                                                                card(),
+                                                                                e,
+                                                                            )
+                                                                        }
+                                                                        onDragEnd={onCardDragEnd}
+                                                                        onDblClick={() =>
+                                                                            startTitleEdit(card())
+                                                                        }
+                                                                    >
+                                                                        {editingTitle()?.cardId ===
+                                                                        card().id ? (
+                                                                            <>
+                                                                                <input
+                                                                                    class="kanban-board-title-editor"
+                                                                                    type="text"
+                                                                                    aria-label={
+                                                                                        p.labels
+                                                                                            .titleEditor
+                                                                                            ? p.labels.titleEditor(
+                                                                                                  p.cardLabel(
+                                                                                                      card(),
+                                                                                                  ),
+                                                                                              )
+                                                                                            : p.cardLabel(
+                                                                                                  card(),
+                                                                                              )
+                                                                                    }
+                                                                                    aria-invalid={attr(
+                                                                                        editingTitle()
+                                                                                            ?.error
+                                                                                            ? "true"
+                                                                                            : undefined,
                                                                                     )}
-                                                                                </a>
-                                                                            ) : (
-                                                                                titleText(card)
+                                                                                    aria-describedby={attr(
+                                                                                        editingTitle()
+                                                                                            ?.error
+                                                                                            ? `${baseId}-title-error`
+                                                                                            : undefined,
+                                                                                    )}
+                                                                                    aria-busy={attr(
+                                                                                        isAt(
+                                                                                            saving(),
+                                                                                            card()
+                                                                                                .id,
+                                                                                            TITLE,
+                                                                                        )
+                                                                                            ? "true"
+                                                                                            : undefined,
+                                                                                    )}
+                                                                                    readonly={
+                                                                                        !!saving()
+                                                                                    }
+                                                                                    value={
+                                                                                        editingTitle()!
+                                                                                            .draft
+                                                                                    }
+                                                                                    defaultValue={
+                                                                                        editingTitle()!
+                                                                                            .draft
+                                                                                    }
+                                                                                    onInput={(e) =>
+                                                                                        setEditingTitle(
+                                                                                            {
+                                                                                                cardId: card()
+                                                                                                    .id,
+                                                                                                draft: e
+                                                                                                    .currentTarget
+                                                                                                    .value,
+                                                                                            },
+                                                                                        )
+                                                                                    }
+                                                                                    onKeyDown={
+                                                                                        onTitleEditorKeyDown
+                                                                                    }
+                                                                                    onBlur={() => {
+                                                                                        if (
+                                                                                            !redrawing
+                                                                                        )
+                                                                                            press.left(
+                                                                                                () =>
+                                                                                                    commitTitleEdit(
+                                                                                                        false,
+                                                                                                    ),
+                                                                                            );
+                                                                                    }}
+                                                                                />
+                                                                                <Show
+                                                                                    when={
+                                                                                        editingTitle()
+                                                                                            ?.error
+                                                                                    }
+                                                                                >
+                                                                                    <span
+                                                                                        class="kanban-board-title-error"
+                                                                                        id={`${baseId}-title-error`}
+                                                                                    >
+                                                                                        {
+                                                                                            editingTitle()
+                                                                                                ?.error
+                                                                                        }
+                                                                                    </span>
+                                                                                </Show>
+                                                                            </>
+                                                                        ) : p.renderCard ? (
+                                                                            p.renderCard({
+                                                                                card: card(),
+                                                                                label: p.cardLabel(
+                                                                                    card(),
+                                                                                ),
+                                                                                column: column(),
+                                                                                pending: isPending(
+                                                                                    card().id,
+                                                                                ),
+                                                                            })
+                                                                        ) : card().href ? (
+                                                                            <a
+                                                                                class="kanban-board-card-link"
+                                                                                href={card().href}
+                                                                            >
+                                                                                {titleText(card())}
+                                                                            </a>
+                                                                        ) : (
+                                                                            titleText(card())
+                                                                        )}
+                                                                    </span>
+                                                                    {!p.renderCard &&
+                                                                        card().subtitle && (
+                                                                            <span class="kanban-board-card-subtitle">
+                                                                                {card().subtitle}
+                                                                            </span>
+                                                                        )}
+                                                                    {!p.renderCard &&
+                                                                    card().badges?.length ? (
+                                                                        <span class="kanban-board-card-badges">
+                                                                            {card().badges!.map(
+                                                                                (badge) => (
+                                                                                    <span class="kanban-board-card-badge">
+                                                                                        {badge}
+                                                                                    </span>
+                                                                                ),
                                                                             )}
                                                                         </span>
-                                                                        {!p.renderCard &&
-                                                                            card.subtitle && (
-                                                                                <span class="kanban-board-card-subtitle">
-                                                                                    {card.subtitle}
-                                                                                </span>
-                                                                            )}
-                                                                        {!p.renderCard &&
-                                                                        card.badges?.length ? (
-                                                                            <span class="kanban-board-card-badges">
-                                                                                {card.badges.map(
-                                                                                    (badge) => (
-                                                                                        <span class="kanban-board-card-badge">
-                                                                                            {badge}
-                                                                                        </span>
-                                                                                    ),
-                                                                                )}
-                                                                            </span>
-                                                                        ) : null}
-                                                                        {!p.renderCard &&
-                                                                            resolvedFields()
-                                                                                .length > 0 && (
-                                                                                <span class="kanban-board-card-fields">
-                                                                                    {resolvedFields().map(
-                                                                                        (f) => {
-                                                                                            // Rebuilt only when this field starts or stops editing, never on a keystroke in its editor.
-                                                                                            const editingThis =
-                                                                                                createMemo(
-                                                                                                    () =>
-                                                                                                        editing()
-                                                                                                            ?.cardId ===
-                                                                                                            card.id &&
-                                                                                                        editing()
-                                                                                                            ?.fieldId ===
-                                                                                                            f.id,
+                                                                    ) : null}
+                                                                    {!p.renderCard &&
+                                                                        resolvedFields().length >
+                                                                            0 && (
+                                                                            <span class="kanban-board-card-fields">
+                                                                                <For
+                                                                                    each={resolvedFields()}
+                                                                                    keyed={(f) =>
+                                                                                        f.id
+                                                                                    }
+                                                                                >
+                                                                                    {(f) => {
+                                                                                        // Rebuilt only when this field starts or stops editing, never on a keystroke in its editor.
+                                                                                        const editingThis =
+                                                                                            createMemo(
+                                                                                                () =>
+                                                                                                    editing()
+                                                                                                        ?.cardId ===
+                                                                                                        card()
+                                                                                                            .id &&
+                                                                                                    editing()
+                                                                                                        ?.fieldId ===
+                                                                                                        f()
+                                                                                                            .id,
+                                                                                            );
+                                                                                        // Read where they are drawn, so new data shows without a rebuild.
+                                                                                        const text =
+                                                                                            () =>
+                                                                                                fieldText(
+                                                                                                    f(),
+                                                                                                    card()
+                                                                                                        .values,
                                                                                                 );
-                                                                                            return (
-                                                                                                <>
-                                                                                                    {(() => {
-                                                                                                        editingThis();
-                                                                                                        return untrack(
-                                                                                                            () => {
-                                                                                                                const text =
-                                                                                                                    fieldText(
-                                                                                                                        f,
-                                                                                                                        card.values,
+                                                                                        const editable =
+                                                                                            () =>
+                                                                                                isFieldEditable(
+                                                                                                    f(),
+                                                                                                    card(),
+                                                                                                );
+                                                                                        const drawn =
+                                                                                            createMemo(
+                                                                                                () =>
+                                                                                                    text() !==
+                                                                                                        "" ||
+                                                                                                    editable(),
+                                                                                            );
+                                                                                        return (
+                                                                                            <>
+                                                                                                {(() => {
+                                                                                                    editingThis();
+                                                                                                    drawn();
+                                                                                                    return untrack(
+                                                                                                        () => {
+                                                                                                            const nameId = `${baseId}-fn-${card().id}-${f().id}`;
+                                                                                                            const valueId = `${baseId}-fv-${card().id}-${f().id}`;
+                                                                                                            if (
+                                                                                                                editing() &&
+                                                                                                                editing()!
+                                                                                                                    .cardId ===
+                                                                                                                    card()
+                                                                                                                        .id &&
+                                                                                                                editing()!
+                                                                                                                    .fieldId ===
+                                                                                                                    f()
+                                                                                                                        .id
+                                                                                                            ) {
+                                                                                                                const kind =
+                                                                                                                    editorKind(
+                                                                                                                        f(),
                                                                                                                     );
-                                                                                                                const editable =
-                                                                                                                    isFieldEditable(
-                                                                                                                        f,
-                                                                                                                        card,
-                                                                                                                    );
-                                                                                                                const nameId = `${baseId}-fn-${card.id}-${f.id}`;
-                                                                                                                const valueId = `${baseId}-fv-${card.id}-${f.id}`;
-                                                                                                                if (
-                                                                                                                    editing() &&
-                                                                                                                    editing()!
-                                                                                                                        .cardId ===
-                                                                                                                        card.id &&
-                                                                                                                    editing()!
-                                                                                                                        .fieldId ===
-                                                                                                                        f.id
-                                                                                                                ) {
-                                                                                                                    const kind =
-                                                                                                                        editorKind(
-                                                                                                                            f,
-                                                                                                                        );
-                                                                                                                    return (
-                                                                                                                        <span
-                                                                                                                            class="kanban-board-card-field"
-                                                                                                                            data-field={attr(
-                                                                                                                                f.id,
-                                                                                                                            )}
-                                                                                                                            aria-busy={attr(
-                                                                                                                                isAt(
-                                                                                                                                    saving(),
-                                                                                                                                    card.id,
-                                                                                                                                    f.id,
-                                                                                                                                )
-                                                                                                                                    ? "true"
-                                                                                                                                    : undefined,
-                                                                                                                            )}
-                                                                                                                            data-editing=""
-                                                                                                                        >
-                                                                                                                            <span
-                                                                                                                                class="kanban-board-card-field-name"
-                                                                                                                                id={
-                                                                                                                                    nameId
-                                                                                                                                }
-                                                                                                                            >
-                                                                                                                                {
-                                                                                                                                    f.header
-                                                                                                                                }
-                                                                                                                            </span>{" "}
-                                                                                                                            {kind ===
-                                                                                                                                "select" ||
-                                                                                                                            kind ===
-                                                                                                                                "radio" ? (
-                                                                                                                                <select
-                                                                                                                                    class="kanban-board-field-editor"
-                                                                                                                                    aria-label={
-                                                                                                                                        f.editLabel ??
-                                                                                                                                        f.header
-                                                                                                                                    }
-                                                                                                                                    aria-invalid={attr(
-                                                                                                                                        editing()!
-                                                                                                                                            .invalid
-                                                                                                                                            ? true
-                                                                                                                                            : undefined,
-                                                                                                                                    )}
-                                                                                                                                    aria-describedby={attr(
-                                                                                                                                        editing()
-                                                                                                                                            ?.error
-                                                                                                                                            ? `${baseId}-fe-${card.id}-${f.id}`
-                                                                                                                                            : undefined,
-                                                                                                                                    )}
-                                                                                                                                    value={String(
-                                                                                                                                        editing()!
-                                                                                                                                            .draft ??
-                                                                                                                                            "",
-                                                                                                                                    )}
-                                                                                                                                    aria-disabled={attr(
-                                                                                                                                        saving()
-                                                                                                                                            ? "true"
-                                                                                                                                            : undefined,
-                                                                                                                                    )}
-                                                                                                                                    onChange={(
-                                                                                                                                        e,
-                                                                                                                                    ) =>
-                                                                                                                                        onSelectChange(
-                                                                                                                                            e.currentTarget,
-                                                                                                                                        )
-                                                                                                                                    }
-                                                                                                                                    onKeyDown={
-                                                                                                                                        onEditorKeyDown
-                                                                                                                                    }
-                                                                                                                                    onBlur={() => {
-                                                                                                                                        if (
-                                                                                                                                            !redrawing
-                                                                                                                                        )
-                                                                                                                                            press.left(
-                                                                                                                                                () =>
-                                                                                                                                                    commitFieldEdit(),
-                                                                                                                                            );
-                                                                                                                                    }}
-                                                                                                                                >
-                                                                                                                                    <option value="" />
-                                                                                                                                    {(
-                                                                                                                                        f.options ??
-                                                                                                                                        []
-                                                                                                                                    ).map(
-                                                                                                                                        (
-                                                                                                                                            option,
-                                                                                                                                        ) => (
-                                                                                                                                            <option
-                                                                                                                                                value={
-                                                                                                                                                    option.id
-                                                                                                                                                }
-                                                                                                                                                disabled={
-                                                                                                                                                    option.disabled
-                                                                                                                                                }
-                                                                                                                                            >
-                                                                                                                                                {
-                                                                                                                                                    option.label
-                                                                                                                                                }
-                                                                                                                                            </option>
-                                                                                                                                        ),
-                                                                                                                                    )}
-                                                                                                                                </select>
-                                                                                                                            ) : (
-                                                                                                                                <input
-                                                                                                                                    class="kanban-board-field-editor"
-                                                                                                                                    aria-label={
-                                                                                                                                        f.editLabel ??
-                                                                                                                                        f.header
-                                                                                                                                    }
-                                                                                                                                    aria-invalid={attr(
-                                                                                                                                        editing()!
-                                                                                                                                            .invalid
-                                                                                                                                            ? true
-                                                                                                                                            : undefined,
-                                                                                                                                    )}
-                                                                                                                                    aria-describedby={attr(
-                                                                                                                                        editing()
-                                                                                                                                            ?.error
-                                                                                                                                            ? `${baseId}-fe-${card.id}-${f.id}`
-                                                                                                                                            : undefined,
-                                                                                                                                    )}
-                                                                                                                                    type={
-                                                                                                                                        kind ===
-                                                                                                                                        "number"
-                                                                                                                                            ? "number"
-                                                                                                                                            : kind ===
-                                                                                                                                                "date"
-                                                                                                                                              ? "date"
-                                                                                                                                              : kind ===
-                                                                                                                                                  "time"
-                                                                                                                                                ? "time"
-                                                                                                                                                : "text"
-                                                                                                                                    }
-                                                                                                                                    inputmode={
-                                                                                                                                        kind ===
-                                                                                                                                        "number"
-                                                                                                                                            ? "decimal"
-                                                                                                                                            : undefined
-                                                                                                                                    }
-                                                                                                                                    value={String(
-                                                                                                                                        editing()!
-                                                                                                                                            .draft ??
-                                                                                                                                            "",
-                                                                                                                                    )}
-                                                                                                                                    defaultValue={String(
-                                                                                                                                        editing()!
-                                                                                                                                            .draft ??
-                                                                                                                                            "",
-                                                                                                                                    )}
-                                                                                                                                    readonly={
-                                                                                                                                        !!saving()
-                                                                                                                                    }
-                                                                                                                                    onInput={(
-                                                                                                                                        e,
-                                                                                                                                    ) =>
-                                                                                                                                        setDraft(
-                                                                                                                                            e
-                                                                                                                                                .currentTarget
-                                                                                                                                                .value,
-                                                                                                                                        )
-                                                                                                                                    }
-                                                                                                                                    onKeyDown={
-                                                                                                                                        onEditorKeyDown
-                                                                                                                                    }
-                                                                                                                                    onBlur={() => {
-                                                                                                                                        if (
-                                                                                                                                            !redrawing
-                                                                                                                                        )
-                                                                                                                                            press.left(
-                                                                                                                                                () =>
-                                                                                                                                                    commitFieldEdit(),
-                                                                                                                                            );
-                                                                                                                                    }}
-                                                                                                                                />
-                                                                                                                            )}
-                                                                                                                            {fieldError(
-                                                                                                                                card.id,
-                                                                                                                                f.id,
-                                                                                                                            )}
-                                                                                                                        </span>
-                                                                                                                    );
-                                                                                                                }
-                                                                                                                if (
-                                                                                                                    text ===
-                                                                                                                        "" &&
-                                                                                                                    !editable
-                                                                                                                )
-                                                                                                                    return null;
                                                                                                                 return (
                                                                                                                     <span
                                                                                                                         class="kanban-board-card-field"
                                                                                                                         data-field={attr(
-                                                                                                                            f.id,
+                                                                                                                            f()
+                                                                                                                                .id,
                                                                                                                         )}
                                                                                                                         aria-busy={attr(
                                                                                                                             isAt(
                                                                                                                                 saving(),
-                                                                                                                                card.id,
-                                                                                                                                f.id,
+                                                                                                                                card()
+                                                                                                                                    .id,
+                                                                                                                                f()
+                                                                                                                                    .id,
                                                                                                                             )
                                                                                                                                 ? "true"
                                                                                                                                 : undefined,
                                                                                                                         )}
-                                                                                                                        data-type={attr(
-                                                                                                                            f.type ??
-                                                                                                                                "text",
-                                                                                                                        )}
+                                                                                                                        data-editing=""
                                                                                                                     >
                                                                                                                         <span
                                                                                                                             class="kanban-board-card-field-name"
@@ -2633,202 +2483,400 @@ export function KanbanBoard(props: Props) {
                                                                                                                             }
                                                                                                                         >
                                                                                                                             {
-                                                                                                                                f.header
+                                                                                                                                f()
+                                                                                                                                    .header
                                                                                                                             }
                                                                                                                         </span>{" "}
-                                                                                                                        {editable ? (
-                                                                                                                            <button
-                                                                                                                                type="button"
-                                                                                                                                class="kanban-board-field-button"
-                                                                                                                                id={
-                                                                                                                                    valueId
+                                                                                                                        {kind ===
+                                                                                                                            "select" ||
+                                                                                                                        kind ===
+                                                                                                                            "radio" ? (
+                                                                                                                            <select
+                                                                                                                                class="kanban-board-field-editor"
+                                                                                                                                aria-label={
+                                                                                                                                    f()
+                                                                                                                                        .editLabel ??
+                                                                                                                                    f()
+                                                                                                                                        .header
                                                                                                                                 }
-                                                                                                                                tabindex={
-                                                                                                                                    -1
-                                                                                                                                }
-                                                                                                                                aria-labelledby={`${nameId} ${valueId}`}
-                                                                                                                                onClick={() =>
-                                                                                                                                    startFieldEdit(
-                                                                                                                                        card,
-                                                                                                                                        f,
+                                                                                                                                aria-invalid={attr(
+                                                                                                                                    editing()!
+                                                                                                                                        .invalid
+                                                                                                                                        ? true
+                                                                                                                                        : undefined,
+                                                                                                                                )}
+                                                                                                                                aria-describedby={attr(
+                                                                                                                                    editing()
+                                                                                                                                        ?.error
+                                                                                                                                        ? `${baseId}-fe-${card().id}-${f().id}`
+                                                                                                                                        : undefined,
+                                                                                                                                )}
+                                                                                                                                value={String(
+                                                                                                                                    editing()!
+                                                                                                                                        .draft ??
+                                                                                                                                        "",
+                                                                                                                                )}
+                                                                                                                                aria-disabled={attr(
+                                                                                                                                    saving()
+                                                                                                                                        ? "true"
+                                                                                                                                        : undefined,
+                                                                                                                                )}
+                                                                                                                                onChange={(
+                                                                                                                                    e,
+                                                                                                                                ) =>
+                                                                                                                                    onSelectChange(
+                                                                                                                                        e.currentTarget,
                                                                                                                                     )
                                                                                                                                 }
+                                                                                                                                onKeyDown={
+                                                                                                                                    onEditorKeyDown
+                                                                                                                                }
+                                                                                                                                onBlur={() => {
+                                                                                                                                    if (
+                                                                                                                                        !redrawing
+                                                                                                                                    )
+                                                                                                                                        press.left(
+                                                                                                                                            () =>
+                                                                                                                                                commitFieldEdit(),
+                                                                                                                                        );
+                                                                                                                                }}
                                                                                                                             >
-                                                                                                                                {
-                                                                                                                                    text
-                                                                                                                                }
-                                                                                                                            </button>
+                                                                                                                                <option value="" />
+                                                                                                                                {(
+                                                                                                                                    f()
+                                                                                                                                        .options ??
+                                                                                                                                    []
+                                                                                                                                ).map(
+                                                                                                                                    (
+                                                                                                                                        option,
+                                                                                                                                    ) => (
+                                                                                                                                        <option
+                                                                                                                                            value={
+                                                                                                                                                option.id
+                                                                                                                                            }
+                                                                                                                                            disabled={
+                                                                                                                                                option.disabled
+                                                                                                                                            }
+                                                                                                                                        >
+                                                                                                                                            {
+                                                                                                                                                option.label
+                                                                                                                                            }
+                                                                                                                                        </option>
+                                                                                                                                    ),
+                                                                                                                                )}
+                                                                                                                            </select>
                                                                                                                         ) : (
-                                                                                                                            <span class="kanban-board-card-field-value">
-                                                                                                                                {
-                                                                                                                                    text
+                                                                                                                            <input
+                                                                                                                                class="kanban-board-field-editor"
+                                                                                                                                aria-label={
+                                                                                                                                    f()
+                                                                                                                                        .editLabel ??
+                                                                                                                                    f()
+                                                                                                                                        .header
                                                                                                                                 }
-                                                                                                                            </span>
+                                                                                                                                aria-invalid={attr(
+                                                                                                                                    editing()!
+                                                                                                                                        .invalid
+                                                                                                                                        ? true
+                                                                                                                                        : undefined,
+                                                                                                                                )}
+                                                                                                                                aria-describedby={attr(
+                                                                                                                                    editing()
+                                                                                                                                        ?.error
+                                                                                                                                        ? `${baseId}-fe-${card().id}-${f().id}`
+                                                                                                                                        : undefined,
+                                                                                                                                )}
+                                                                                                                                type={
+                                                                                                                                    kind ===
+                                                                                                                                    "number"
+                                                                                                                                        ? "number"
+                                                                                                                                        : kind ===
+                                                                                                                                            "date"
+                                                                                                                                          ? "date"
+                                                                                                                                          : kind ===
+                                                                                                                                              "time"
+                                                                                                                                            ? "time"
+                                                                                                                                            : "text"
+                                                                                                                                }
+                                                                                                                                inputmode={
+                                                                                                                                    kind ===
+                                                                                                                                    "number"
+                                                                                                                                        ? "decimal"
+                                                                                                                                        : undefined
+                                                                                                                                }
+                                                                                                                                value={String(
+                                                                                                                                    editing()!
+                                                                                                                                        .draft ??
+                                                                                                                                        "",
+                                                                                                                                )}
+                                                                                                                                defaultValue={String(
+                                                                                                                                    editing()!
+                                                                                                                                        .draft ??
+                                                                                                                                        "",
+                                                                                                                                )}
+                                                                                                                                readonly={
+                                                                                                                                    !!saving()
+                                                                                                                                }
+                                                                                                                                onInput={(
+                                                                                                                                    e,
+                                                                                                                                ) =>
+                                                                                                                                    setDraft(
+                                                                                                                                        e
+                                                                                                                                            .currentTarget
+                                                                                                                                            .value,
+                                                                                                                                    )
+                                                                                                                                }
+                                                                                                                                onKeyDown={
+                                                                                                                                    onEditorKeyDown
+                                                                                                                                }
+                                                                                                                                onBlur={() => {
+                                                                                                                                    if (
+                                                                                                                                        !redrawing
+                                                                                                                                    )
+                                                                                                                                        press.left(
+                                                                                                                                            () =>
+                                                                                                                                                commitFieldEdit(),
+                                                                                                                                        );
+                                                                                                                                }}
+                                                                                                                            />
                                                                                                                         )}
                                                                                                                         {fieldError(
-                                                                                                                            card.id,
-                                                                                                                            f.id,
+                                                                                                                            card()
+                                                                                                                                .id,
+                                                                                                                            f()
+                                                                                                                                .id,
                                                                                                                         )}
                                                                                                                     </span>
                                                                                                                 );
-                                                                                                            },
-                                                                                                        );
-                                                                                                    })()}
-                                                                                                </>
-                                                                                            );
-                                                                                        },
-                                                                                    )}
-                                                                                </span>
-                                                                            )}
-                                                                        {card.flag && (
-                                                                            <span
-                                                                                class="kanban-board-card-flag"
-                                                                                id={`${baseId}-flag-${card.id}`}
-                                                                            >
-                                                                                {card.flag}
+                                                                                                            }
+                                                                                                            if (
+                                                                                                                !drawn()
+                                                                                                            )
+                                                                                                                return null;
+                                                                                                            return (
+                                                                                                                <span
+                                                                                                                    class="kanban-board-card-field"
+                                                                                                                    data-field={attr(
+                                                                                                                        f()
+                                                                                                                            .id,
+                                                                                                                    )}
+                                                                                                                    aria-busy={attr(
+                                                                                                                        isAt(
+                                                                                                                            saving(),
+                                                                                                                            card()
+                                                                                                                                .id,
+                                                                                                                            f()
+                                                                                                                                .id,
+                                                                                                                        )
+                                                                                                                            ? "true"
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    data-type={attr(
+                                                                                                                        f()
+                                                                                                                            .type ??
+                                                                                                                            "text",
+                                                                                                                    )}
+                                                                                                                >
+                                                                                                                    <span
+                                                                                                                        class="kanban-board-card-field-name"
+                                                                                                                        id={
+                                                                                                                            nameId
+                                                                                                                        }
+                                                                                                                    >
+                                                                                                                        {
+                                                                                                                            f()
+                                                                                                                                .header
+                                                                                                                        }
+                                                                                                                    </span>{" "}
+                                                                                                                    {editable() ? (
+                                                                                                                        <button
+                                                                                                                            type="button"
+                                                                                                                            class="kanban-board-field-button"
+                                                                                                                            id={
+                                                                                                                                valueId
+                                                                                                                            }
+                                                                                                                            tabindex={
+                                                                                                                                -1
+                                                                                                                            }
+                                                                                                                            aria-labelledby={`${nameId} ${valueId}`}
+                                                                                                                            onClick={() =>
+                                                                                                                                startFieldEdit(
+                                                                                                                                    card(),
+                                                                                                                                    f(),
+                                                                                                                                )
+                                                                                                                            }
+                                                                                                                        >
+                                                                                                                            {text()}
+                                                                                                                        </button>
+                                                                                                                    ) : (
+                                                                                                                        <span class="kanban-board-card-field-value">
+                                                                                                                            {text()}
+                                                                                                                        </span>
+                                                                                                                    )}
+                                                                                                                    {fieldError(
+                                                                                                                        card()
+                                                                                                                            .id,
+                                                                                                                        f()
+                                                                                                                            .id,
+                                                                                                                    )}
+                                                                                                                </span>
+                                                                                                            );
+                                                                                                        },
+                                                                                                    );
+                                                                                                })()}
+                                                                                            </>
+                                                                                        );
+                                                                                    }}
+                                                                                </For>
                                                                             </span>
                                                                         )}
-                                                                        {/*
+                                                                    {card().flag && (
+                                                                        <span
+                                                                            class="kanban-board-card-flag"
+                                                                            id={`${baseId}-flag-${card().id}`}
+                                                                        >
+                                                                            {card().flag}
+                                                                        </span>
+                                                                    )}
+                                                                    {/*
                           Gated on labels.moveButton: an unnamed button is
                           worse than none, and Enter/Space on the cell opens
                           the menu either way.
                         */}
-                                                                        {p.labels.moveButton &&
-                                                                            !p.readonly &&
-                                                                            !card.locked && (
-                                                                                <IconButton
-                                                                                    baseClass="kanban-board-move-button"
-                                                                                    label={p.labels.moveButton(
-                                                                                        card,
-                                                                                    )}
-                                                                                    tabindex={-1}
-                                                                                    aria-haspopup="listbox"
-                                                                                    aria-expanded={attr(
-                                                                                        openCardId() ===
-                                                                                            card.id,
-                                                                                    )}
-                                                                                    aria-controls={
-                                                                                        openCardId() ===
-                                                                                        card.id
-                                                                                            ? moveListId()
-                                                                                            : undefined
-                                                                                    }
-                                                                                    onClick={() =>
-                                                                                        openCardId() ===
-                                                                                        card.id
-                                                                                            ? closeMoveMenu(
-                                                                                                  card.id,
-                                                                                              )
-                                                                                            : openMoveMenu(
-                                                                                                  card,
-                                                                                              )
-                                                                                    }
-                                                                                >
-                                                                                    ⇄
-                                                                                </IconButton>
-                                                                            )}
-                                                                        {openCardId() ===
-                                                                            card.id && (
-                                                                            <Listbox
-                                                                                ref={(el) =>
-                                                                                    (moveListRef.current =
-                                                                                        el)
+                                                                    {p.labels.moveButton &&
+                                                                        !p.readonly &&
+                                                                        !card().locked && (
+                                                                            <IconButton
+                                                                                baseClass="kanban-board-move-button"
+                                                                                label={p.labels.moveButton(
+                                                                                    card(),
+                                                                                )}
+                                                                                tabindex={-1}
+                                                                                aria-haspopup="listbox"
+                                                                                aria-expanded={attr(
+                                                                                    openCardId() ===
+                                                                                        card().id,
+                                                                                )}
+                                                                                aria-controls={
+                                                                                    openCardId() ===
+                                                                                    card().id
+                                                                                        ? moveListId()
+                                                                                        : undefined
                                                                                 }
-                                                                                as="ul"
-                                                                                id={moveListId()}
-                                                                                baseClass="kanban-board-move-list"
-                                                                                label={
-                                                                                    p.labels
-                                                                                        .moveMenuLabel ??
-                                                                                    p.cardLabel(
-                                                                                        card,
-                                                                                    )
-                                                                                }
-                                                                                navigation="active-descendant"
-                                                                                clamp
-                                                                                activeIndex={moveActiveIndex()}
-                                                                                onActiveIndexChange={
-                                                                                    setMoveActiveIndex
-                                                                                }
-                                                                                onActivate={(
-                                                                                    i: number,
-                                                                                ) =>
-                                                                                    moveCard(
-                                                                                        card,
-                                                                                        moveTargets(
-                                                                                            card,
-                                                                                        )[i],
-                                                                                    )
-                                                                                }
-                                                                                onEscape={() =>
-                                                                                    closeMoveMenu(
-                                                                                        card.id,
-                                                                                    )
-                                                                                }
-                                                                                onTabOut={() =>
-                                                                                    closeMoveMenu(
-                                                                                        card.id,
-                                                                                        false,
-                                                                                    )
+                                                                                onClick={() =>
+                                                                                    openCardId() ===
+                                                                                    card().id
+                                                                                        ? closeMoveMenu(
+                                                                                              card()
+                                                                                                  .id,
+                                                                                          )
+                                                                                        : openMoveMenu(
+                                                                                              card(),
+                                                                                          )
                                                                                 }
                                                                             >
-                                                                                {moveTargets(
-                                                                                    card,
-                                                                                ).map(
-                                                                                    (
-                                                                                        destination,
-                                                                                        i,
-                                                                                    ) => (
-                                                                                        <li
-                                                                                            class="kanban-board-move-option"
-                                                                                            id={moveOptionId(
-                                                                                                i,
-                                                                                            )}
-                                                                                            role="option"
-                                                                                            aria-selected={attr(
-                                                                                                destination.id ===
-                                                                                                    card.columnId,
-                                                                                            )}
-                                                                                            aria-disabled={attr(
-                                                                                                isRefused(
-                                                                                                    card,
-                                                                                                    destination,
-                                                                                                )
-                                                                                                    ? true
-                                                                                                    : undefined,
-                                                                                            )}
-                                                                                            data-active={attr(
-                                                                                                i ===
-                                                                                                    moveActiveIndex()
-                                                                                                    ? ""
-                                                                                                    : undefined,
-                                                                                            )}
-                                                                                            onClick={() =>
-                                                                                                moveCard(
-                                                                                                    card,
-                                                                                                    destination,
-                                                                                                )
-                                                                                            }
-                                                                                        >
-                                                                                            {
-                                                                                                destination.title
-                                                                                            }
-                                                                                        </li>
-                                                                                    ),
-                                                                                )}
-                                                                            </Listbox>
+                                                                                ⇄
+                                                                            </IconButton>
                                                                         )}
-                                                                    </>
-                                                                ))
-                                                            );
+                                                                    {openCardId() === card().id && (
+                                                                        <Listbox
+                                                                            ref={(el) =>
+                                                                                (moveListRef.current =
+                                                                                    el)
+                                                                            }
+                                                                            as="ul"
+                                                                            id={moveListId()}
+                                                                            baseClass="kanban-board-move-list"
+                                                                            label={
+                                                                                p.labels
+                                                                                    .moveMenuLabel ??
+                                                                                p.cardLabel(card())
+                                                                            }
+                                                                            navigation="active-descendant"
+                                                                            clamp
+                                                                            activeIndex={moveActiveIndex()}
+                                                                            onActiveIndexChange={
+                                                                                setMoveActiveIndex
+                                                                            }
+                                                                            onActivate={(
+                                                                                i: number,
+                                                                            ) =>
+                                                                                moveCard(
+                                                                                    card(),
+                                                                                    moveTargets(
+                                                                                        card(),
+                                                                                    )[i],
+                                                                                )
+                                                                            }
+                                                                            onEscape={() =>
+                                                                                closeMoveMenu(
+                                                                                    card().id,
+                                                                                )
+                                                                            }
+                                                                            onTabOut={() =>
+                                                                                closeMoveMenu(
+                                                                                    card().id,
+                                                                                    false,
+                                                                                )
+                                                                            }
+                                                                        >
+                                                                            {moveTargets(
+                                                                                card(),
+                                                                            ).map(
+                                                                                (
+                                                                                    destination,
+                                                                                    i,
+                                                                                ) => (
+                                                                                    <li
+                                                                                        class="kanban-board-move-option"
+                                                                                        id={moveOptionId(
+                                                                                            i,
+                                                                                        )}
+                                                                                        role="option"
+                                                                                        aria-selected={attr(
+                                                                                            destination.id ===
+                                                                                                card()
+                                                                                                    .columnId,
+                                                                                        )}
+                                                                                        aria-disabled={attr(
+                                                                                            isRefused(
+                                                                                                card(),
+                                                                                                destination,
+                                                                                            )
+                                                                                                ? true
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        data-active={attr(
+                                                                                            i ===
+                                                                                                moveActiveIndex()
+                                                                                                ? ""
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        onClick={() =>
+                                                                                            moveCard(
+                                                                                                card(),
+                                                                                                destination,
+                                                                                            )
+                                                                                        }
+                                                                                    >
+                                                                                        {
+                                                                                            destination.title
+                                                                                        }
+                                                                                    </li>
+                                                                                ),
+                                                                            )}
+                                                                        </Listbox>
+                                                                    )}
+                                                                </>
+                                                            ));
                                                         })()}
                                                         {!cardNow() &&
                                                             !hasLanes() &&
                                                             rowIndex === 0 &&
                                                             p.labels.emptyColumn &&
-                                                            isEmptyColumn(column) && (
+                                                            isEmptyColumn(column()) && (
                                                                 <span class="kanban-board-empty">
-                                                                    {p.labels.emptyColumn(column)}
+                                                                    {p.labels.emptyColumn(column())}
                                                                 </span>
                                                             )}
                                                     </KanbanTableTD>
@@ -2843,18 +2891,24 @@ export function KanbanBoard(props: Props) {
                     {p.columnFooter && (
                         <tfoot class="kanban-table-foot">
                             <tr class="kanban-table-row">
-                                {columns().map((column) => (
-                                    <td
-                                        class="kanban-table-td kanban-board-column-footer"
-                                        data-accent={attr(column.accent)}
-                                    >
-                                        {p.columnFooter!({
-                                            column,
-                                            cards: cardsByColumn().get(column.id) ?? [],
-                                            count: cardsByColumn().get(column.id)?.length ?? 0,
-                                        })}
-                                    </td>
-                                ))}
+                                <For
+                                    each={columns()}
+                                    keyed={(column) => column.id}
+                                >
+                                    {(column) => (
+                                        <td
+                                            class="kanban-table-td kanban-board-column-footer"
+                                            data-accent={attr(column().accent)}
+                                        >
+                                            {p.columnFooter!({
+                                                column: column(),
+                                                cards: cardsByColumn().get(column().id) ?? [],
+                                                count:
+                                                    cardsByColumn().get(column().id)?.length ?? 0,
+                                            })}
+                                        </td>
+                                    )}
+                                </For>
                             </tr>
                         </tfoot>
                     )}

@@ -10,6 +10,7 @@ system, with its reasoning.
 - **Fixed:** a typed field kept its old text, and its old editing state, when `tasks` changed.
 - **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `labels.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
 - **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press moved or redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1c).
+- **Fixed:** a new `range` or new `fields` no longer drop keyboard focus from a day's cell or a field's button, as long as that day or field is still shown (tasks.md P89-T1i).
 
 ## 0.1.3 — 2026-12-25
 

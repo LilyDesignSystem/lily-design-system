@@ -8,6 +8,7 @@ import {
     untrack,
     createMemo,
     onCleanup,
+    For,
     Show,
 } from "solid-js";
 import { withDefaults } from "./defaults";
@@ -1696,409 +1697,458 @@ export function CalendarView(props: Props) {
                         class="calendar-view-agenda"
                         aria-label={p.label}
                     >
-                        {agendaDays().map((d) => {
-                            const weekday = () => weekdayOf(d);
-                            const dayEvents = () => eventMap().get(d) ?? [];
-                            const isToday = () => p.today != null && d === p.today;
-                            const dayRanges = () => rangesFor(d);
-                            const disabled = () => disabledDay(d);
-                            return (
-                                <li
-                                    class="calendar-view-agenda-day"
-                                    data-date={attr(d)}
-                                    data-today={attr(isToday() ? "" : undefined)}
-                                    data-weekend={attr(isWeekend(weekday()) ? "" : undefined)}
-                                    data-range={attr(
-                                        dayRanges().length
-                                            ? dayRanges()
-                                                  .map((r) => r.kind ?? "range")
-                                                  .join(" ")
-                                            : undefined,
-                                    )}
-                                    aria-current={attr(isToday() ? "date" : undefined)}
-                                >
-                                    <time
-                                        class="calendar-view-agenda-date"
-                                        datetime={d}
-                                        data-visually-hidden={attr(p.agendaDate ? undefined : "")}
-                                        style={
-                                            p.agendaDate
-                                                ? undefined
-                                                : {
-                                                      position: "absolute",
-                                                      width: "1px",
-                                                      height: "1px",
-                                                      overflow: "hidden",
-                                                      "clip-path": "inset(50%)",
-                                                      "white-space": "nowrap",
-                                                  }
-                                        }
+                        <For each={agendaDays()}>
+                            {(d) => {
+                                const weekday = () => weekdayOf(d);
+                                const dayEvents = () => eventMap().get(d) ?? [];
+                                const isToday = () => p.today != null && d === p.today;
+                                const dayRanges = () => rangesFor(d);
+                                const disabled = () => disabledDay(d);
+                                return (
+                                    <li
+                                        class="calendar-view-agenda-day"
+                                        data-date={attr(d)}
+                                        data-today={attr(isToday() ? "" : undefined)}
+                                        data-weekend={attr(isWeekend(weekday()) ? "" : undefined)}
+                                        data-range={attr(
+                                            dayRanges().length
+                                                ? dayRanges()
+                                                      .map((r) => r.kind ?? "range")
+                                                      .join(" ")
+                                                : undefined,
+                                        )}
+                                        aria-current={attr(isToday() ? "date" : undefined)}
                                     >
-                                        {p.labels?.day?.(d, weekday(), false) ?? d}
-                                    </time>
-                                    {dayRanges().map(
-                                        (range) =>
-                                            range.label && (
-                                                <span class="calendar-view-range-label">
-                                                    {range.label}
-                                                </span>
-                                            ),
-                                    )}
-                                    {p.day ? (
-                                        p.day({
-                                            date: d,
-                                            events: dayEvents(),
-                                            visibleEvents:
-                                                p.maxEvents == null
-                                                    ? dayEvents()
-                                                    : dayEvents().slice(
-                                                          0,
-                                                          Math.max(0, p.maxEvents),
-                                                      ),
-                                            hiddenCount:
-                                                p.maxEvents == null
-                                                    ? 0
-                                                    : Math.max(
-                                                          0,
-                                                          dayEvents().length -
+                                        <time
+                                            class="calendar-view-agenda-date"
+                                            datetime={d}
+                                            data-visually-hidden={attr(
+                                                p.agendaDate ? undefined : "",
+                                            )}
+                                            style={
+                                                p.agendaDate
+                                                    ? undefined
+                                                    : {
+                                                          position: "absolute",
+                                                          width: "1px",
+                                                          height: "1px",
+                                                          overflow: "hidden",
+                                                          "clip-path": "inset(50%)",
+                                                          "white-space": "nowrap",
+                                                      }
+                                            }
+                                        >
+                                            {p.labels?.day?.(d, weekday(), false) ?? d}
+                                        </time>
+                                        {dayRanges().map(
+                                            (range) =>
+                                                range.label && (
+                                                    <span class="calendar-view-range-label">
+                                                        {range.label}
+                                                    </span>
+                                                ),
+                                        )}
+                                        {p.day ? (
+                                            p.day({
+                                                date: d,
+                                                events: dayEvents(),
+                                                visibleEvents:
+                                                    p.maxEvents == null
+                                                        ? dayEvents()
+                                                        : dayEvents().slice(
+                                                              0,
                                                               Math.max(0, p.maxEvents),
-                                                      ),
-                                            isToday: isToday(),
-                                            outsidePeriod: false,
-                                            selected: false,
-                                            disabled: disabled(),
-                                            inRange: false,
-                                            ranges: dayRanges(),
-                                            openEvent,
-                                            fieldText,
-                                            eventProps,
-                                        })
-                                    ) : dayEvents().length > 0 ? (
-                                        <ul class="calendar-view-agenda-events">
-                                            {dayEvents().map((calendarEvent) => (
-                                                <li data-event-key={calendarEvent.id}>
-                                                    <button
-                                                        type="button"
-                                                        class="calendar-view-event"
-                                                        onClick={() => openEvent(calendarEvent)}
-                                                    >
-                                                        {searching()
-                                                            ? highlightSegments(
-                                                                  eventTitle(calendarEvent),
-                                                                  search(),
-                                                              ).map((part, i) =>
-                                                                  part.match ? (
-                                                                      <Mark class="calendar-view-match">
-                                                                          {part.text}
-                                                                      </Mark>
-                                                                  ) : (
-                                                                      <>{part.text}</>
-                                                                  ),
-                                                              )
-                                                            : eventTitle(calendarEvent)}
-                                                    </button>
-                                                    {resolvedFields().length > 0 && (
-                                                        <span class="calendar-view-event-fields">
-                                                            {resolvedFields().map((f) => {
-                                                                // Rebuilt only when this item starts or stops editing, never on a keystroke in its editor.
-                                                                const editingThis = createMemo(
-                                                                    () =>
-                                                                        editing()?.eventId ===
-                                                                            calendarEvent.id &&
-                                                                        editing()?.fieldId === f.id,
-                                                                );
-                                                                return (
-                                                                    <>
-                                                                        {(() => {
-                                                                            editingThis();
-                                                                            return untrack(() => {
-                                                                                const text =
-                                                                                    eventFieldText(
-                                                                                        f,
-                                                                                        calendarEvent,
-                                                                                    );
-                                                                                const editable =
-                                                                                    isFieldEditable(
-                                                                                        f,
-                                                                                    );
-                                                                                const nameId = `${baseId}-fn-${calendarEvent.id}-${f.id}`;
-                                                                                const valueId = `${baseId}-fv-${calendarEvent.id}-${f.id}`;
-                                                                                if (
-                                                                                    editing() &&
-                                                                                    editing()!
-                                                                                        .eventId ===
-                                                                                        calendarEvent.id &&
-                                                                                    editing()!
-                                                                                        .fieldId ===
-                                                                                        f.id
-                                                                                ) {
-                                                                                    const kind =
-                                                                                        editorKind(
-                                                                                            f,
-                                                                                        );
-                                                                                    return (
-                                                                                        <span
-                                                                                            class="calendar-view-event-field"
-                                                                                            data-field={attr(
-                                                                                                f.id,
-                                                                                            )}
-                                                                                            aria-busy={attr(
-                                                                                                isAt(
-                                                                                                    saving(),
-                                                                                                    calendarEvent.id,
-                                                                                                    f.id,
-                                                                                                )
-                                                                                                    ? "true"
-                                                                                                    : undefined,
-                                                                                            )}
-                                                                                            data-editing=""
-                                                                                        >
-                                                                                            <span
-                                                                                                class="calendar-view-event-field-name"
-                                                                                                id={
-                                                                                                    nameId
-                                                                                                }
-                                                                                            >
-                                                                                                {
-                                                                                                    f.header
-                                                                                                }
-                                                                                            </span>{" "}
-                                                                                            {kind ===
-                                                                                                "select" ||
-                                                                                            kind ===
-                                                                                                "radio" ? (
-                                                                                                <select
-                                                                                                    class="calendar-view-field-editor"
-                                                                                                    aria-label={
-                                                                                                        f.editLabel ??
-                                                                                                        f.header
-                                                                                                    }
-                                                                                                    aria-invalid={attr(
-                                                                                                        editing()!
-                                                                                                            .invalid
-                                                                                                            ? true
-                                                                                                            : undefined,
-                                                                                                    )}
-                                                                                                    aria-describedby={attr(
-                                                                                                        editing()
-                                                                                                            ?.error
-                                                                                                            ? `${baseId}-fe-${calendarEvent.id}-${f.id}`
-                                                                                                            : undefined,
-                                                                                                    )}
-                                                                                                    value={String(
-                                                                                                        editing()!
-                                                                                                            .draft ??
-                                                                                                            "",
-                                                                                                    )}
-                                                                                                    aria-disabled={attr(
-                                                                                                        saving()
-                                                                                                            ? "true"
-                                                                                                            : undefined,
-                                                                                                    )}
-                                                                                                    onChange={(
-                                                                                                        e,
-                                                                                                    ) =>
-                                                                                                        onSelectChange(
-                                                                                                            e.currentTarget,
-                                                                                                        )
-                                                                                                    }
-                                                                                                    onKeyDown={
-                                                                                                        onFieldEditorKeyDown
-                                                                                                    }
-                                                                                                    onBlur={() => {
-                                                                                                        if (
-                                                                                                            !redrawing
-                                                                                                        )
-                                                                                                            press.left(
-                                                                                                                () =>
-                                                                                                                    commitFieldEdit(),
-                                                                                                            );
-                                                                                                    }}
-                                                                                                >
-                                                                                                    <option value="" />
-                                                                                                    {(
-                                                                                                        f.options ??
-                                                                                                        []
-                                                                                                    ).map(
-                                                                                                        (
-                                                                                                            option,
-                                                                                                        ) => (
-                                                                                                            <option
-                                                                                                                value={
-                                                                                                                    option.id
-                                                                                                                }
-                                                                                                                disabled={
-                                                                                                                    option.disabled
+                                                          ),
+                                                hiddenCount:
+                                                    p.maxEvents == null
+                                                        ? 0
+                                                        : Math.max(
+                                                              0,
+                                                              dayEvents().length -
+                                                                  Math.max(0, p.maxEvents),
+                                                          ),
+                                                isToday: isToday(),
+                                                outsidePeriod: false,
+                                                selected: false,
+                                                disabled: disabled(),
+                                                inRange: false,
+                                                ranges: dayRanges(),
+                                                openEvent,
+                                                fieldText,
+                                                eventProps,
+                                            })
+                                        ) : dayEvents().length > 0 ? (
+                                            <ul class="calendar-view-agenda-events">
+                                                <For
+                                                    each={dayEvents()}
+                                                    keyed={(calendarEvent) => calendarEvent.id}
+                                                >
+                                                    {(calendarEvent) => (
+                                                        <li data-event-key={calendarEvent().id}>
+                                                            <button
+                                                                type="button"
+                                                                class="calendar-view-event"
+                                                                onClick={() =>
+                                                                    openEvent(calendarEvent())
+                                                                }
+                                                            >
+                                                                {searching()
+                                                                    ? highlightSegments(
+                                                                          eventTitle(
+                                                                              calendarEvent(),
+                                                                          ),
+                                                                          search(),
+                                                                      ).map((part, i) =>
+                                                                          part.match ? (
+                                                                              <Mark class="calendar-view-match">
+                                                                                  {part.text}
+                                                                              </Mark>
+                                                                          ) : (
+                                                                              <>{part.text}</>
+                                                                          ),
+                                                                      )
+                                                                    : eventTitle(calendarEvent())}
+                                                            </button>
+                                                            {resolvedFields().length > 0 && (
+                                                                <span class="calendar-view-event-fields">
+                                                                    <For
+                                                                        each={resolvedFields()}
+                                                                        keyed={(f) => f.id}
+                                                                    >
+                                                                        {(f) => {
+                                                                            // Rebuilt only when this item starts or stops editing, never on a keystroke in its editor.
+                                                                            const editingThis =
+                                                                                createMemo(
+                                                                                    () =>
+                                                                                        editing()
+                                                                                            ?.eventId ===
+                                                                                            calendarEvent()
+                                                                                                .id &&
+                                                                                        editing()
+                                                                                            ?.fieldId ===
+                                                                                            f().id,
+                                                                                );
+                                                                            // Read where they are drawn, so new data shows without a rebuild.
+                                                                            const text = () =>
+                                                                                eventFieldText(
+                                                                                    f(),
+                                                                                    calendarEvent(),
+                                                                                );
+                                                                            const editable = () =>
+                                                                                isFieldEditable(
+                                                                                    f(),
+                                                                                );
+                                                                            const drawn =
+                                                                                createMemo(
+                                                                                    () =>
+                                                                                        text() !==
+                                                                                            "" ||
+                                                                                        editable(),
+                                                                                );
+                                                                            return (
+                                                                                <>
+                                                                                    {(() => {
+                                                                                        editingThis();
+                                                                                        drawn();
+                                                                                        return untrack(
+                                                                                            () => {
+                                                                                                const nameId = `${baseId}-fn-${calendarEvent().id}-${f().id}`;
+                                                                                                const valueId = `${baseId}-fv-${calendarEvent().id}-${f().id}`;
+                                                                                                if (
+                                                                                                    editing() &&
+                                                                                                    editing()!
+                                                                                                        .eventId ===
+                                                                                                        calendarEvent()
+                                                                                                            .id &&
+                                                                                                    editing()!
+                                                                                                        .fieldId ===
+                                                                                                        f()
+                                                                                                            .id
+                                                                                                ) {
+                                                                                                    const kind =
+                                                                                                        editorKind(
+                                                                                                            f(),
+                                                                                                        );
+                                                                                                    return (
+                                                                                                        <span
+                                                                                                            class="calendar-view-event-field"
+                                                                                                            data-field={attr(
+                                                                                                                f()
+                                                                                                                    .id,
+                                                                                                            )}
+                                                                                                            aria-busy={attr(
+                                                                                                                isAt(
+                                                                                                                    saving(),
+                                                                                                                    calendarEvent()
+                                                                                                                        .id,
+                                                                                                                    f()
+                                                                                                                        .id,
+                                                                                                                )
+                                                                                                                    ? "true"
+                                                                                                                    : undefined,
+                                                                                                            )}
+                                                                                                            data-editing=""
+                                                                                                        >
+                                                                                                            <span
+                                                                                                                class="calendar-view-event-field-name"
+                                                                                                                id={
+                                                                                                                    nameId
                                                                                                                 }
                                                                                                             >
                                                                                                                 {
-                                                                                                                    option.label
+                                                                                                                    f()
+                                                                                                                        .header
                                                                                                                 }
-                                                                                                            </option>
-                                                                                                        ),
-                                                                                                    )}
-                                                                                                </select>
-                                                                                            ) : (
-                                                                                                <input
-                                                                                                    class="calendar-view-field-editor"
-                                                                                                    aria-label={
-                                                                                                        f.editLabel ??
-                                                                                                        f.header
-                                                                                                    }
-                                                                                                    aria-invalid={attr(
-                                                                                                        editing()!
-                                                                                                            .invalid
-                                                                                                            ? true
-                                                                                                            : undefined,
-                                                                                                    )}
-                                                                                                    aria-describedby={attr(
-                                                                                                        editing()
-                                                                                                            ?.error
-                                                                                                            ? `${baseId}-fe-${calendarEvent.id}-${f.id}`
-                                                                                                            : undefined,
-                                                                                                    )}
-                                                                                                    type={
-                                                                                                        kind ===
-                                                                                                        "number"
-                                                                                                            ? "number"
-                                                                                                            : kind ===
-                                                                                                                "date"
-                                                                                                              ? "date"
-                                                                                                              : kind ===
-                                                                                                                  "time"
-                                                                                                                ? "time"
-                                                                                                                : "text"
-                                                                                                    }
-                                                                                                    inputmode={
-                                                                                                        kind ===
-                                                                                                        "number"
-                                                                                                            ? "decimal"
-                                                                                                            : undefined
-                                                                                                    }
-                                                                                                    value={String(
-                                                                                                        editing()!
-                                                                                                            .draft ??
-                                                                                                            "",
-                                                                                                    )}
-                                                                                                    defaultValue={String(
-                                                                                                        editing()!
-                                                                                                            .draft ??
-                                                                                                            "",
-                                                                                                    )}
-                                                                                                    readonly={
-                                                                                                        !!saving()
-                                                                                                    }
-                                                                                                    onInput={(
-                                                                                                        e,
-                                                                                                    ) =>
-                                                                                                        setDraft(
-                                                                                                            e
-                                                                                                                .currentTarget
-                                                                                                                .value,
-                                                                                                        )
-                                                                                                    }
-                                                                                                    onKeyDown={
-                                                                                                        onFieldEditorKeyDown
-                                                                                                    }
-                                                                                                    onBlur={() => {
-                                                                                                        if (
-                                                                                                            !redrawing
-                                                                                                        )
-                                                                                                            press.left(
-                                                                                                                () =>
-                                                                                                                    commitFieldEdit(),
-                                                                                                            );
-                                                                                                    }}
-                                                                                                />
-                                                                                            )}
-                                                                                            {fieldError(
-                                                                                                calendarEvent.id,
-                                                                                                f.id,
-                                                                                            )}
-                                                                                        </span>
-                                                                                    );
-                                                                                }
-                                                                                if (
-                                                                                    text === "" &&
-                                                                                    !editable
-                                                                                )
-                                                                                    return null;
-                                                                                return (
-                                                                                    <span
-                                                                                        class="calendar-view-event-field"
-                                                                                        data-field={attr(
-                                                                                            f.id,
-                                                                                        )}
-                                                                                        aria-busy={attr(
-                                                                                            isAt(
-                                                                                                saving(),
-                                                                                                calendarEvent.id,
-                                                                                                f.id,
-                                                                                            )
-                                                                                                ? "true"
-                                                                                                : undefined,
-                                                                                        )}
-                                                                                        data-type={attr(
-                                                                                            f.type ??
-                                                                                                "text",
-                                                                                        )}
-                                                                                    >
-                                                                                        <span
-                                                                                            class="calendar-view-event-field-name"
-                                                                                            id={
-                                                                                                nameId
-                                                                                            }
-                                                                                        >
-                                                                                            {
-                                                                                                f.header
-                                                                                            }
-                                                                                        </span>{" "}
-                                                                                        {editable ? (
-                                                                                            <button
-                                                                                                type="button"
-                                                                                                class="calendar-view-field-button"
-                                                                                                id={
-                                                                                                    valueId
+                                                                                                            </span>{" "}
+                                                                                                            {kind ===
+                                                                                                                "select" ||
+                                                                                                            kind ===
+                                                                                                                "radio" ? (
+                                                                                                                <select
+                                                                                                                    class="calendar-view-field-editor"
+                                                                                                                    aria-label={
+                                                                                                                        f()
+                                                                                                                            .editLabel ??
+                                                                                                                        f()
+                                                                                                                            .header
+                                                                                                                    }
+                                                                                                                    aria-invalid={attr(
+                                                                                                                        editing()!
+                                                                                                                            .invalid
+                                                                                                                            ? true
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    aria-describedby={attr(
+                                                                                                                        editing()
+                                                                                                                            ?.error
+                                                                                                                            ? `${baseId}-fe-${calendarEvent().id}-${f().id}`
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    value={String(
+                                                                                                                        editing()!
+                                                                                                                            .draft ??
+                                                                                                                            "",
+                                                                                                                    )}
+                                                                                                                    aria-disabled={attr(
+                                                                                                                        saving()
+                                                                                                                            ? "true"
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    onChange={(
+                                                                                                                        e,
+                                                                                                                    ) =>
+                                                                                                                        onSelectChange(
+                                                                                                                            e.currentTarget,
+                                                                                                                        )
+                                                                                                                    }
+                                                                                                                    onKeyDown={
+                                                                                                                        onFieldEditorKeyDown
+                                                                                                                    }
+                                                                                                                    onBlur={() => {
+                                                                                                                        if (
+                                                                                                                            !redrawing
+                                                                                                                        )
+                                                                                                                            press.left(
+                                                                                                                                () =>
+                                                                                                                                    commitFieldEdit(),
+                                                                                                                            );
+                                                                                                                    }}
+                                                                                                                >
+                                                                                                                    <option value="" />
+                                                                                                                    {(
+                                                                                                                        f()
+                                                                                                                            .options ??
+                                                                                                                        []
+                                                                                                                    ).map(
+                                                                                                                        (
+                                                                                                                            option,
+                                                                                                                        ) => (
+                                                                                                                            <option
+                                                                                                                                value={
+                                                                                                                                    option.id
+                                                                                                                                }
+                                                                                                                                disabled={
+                                                                                                                                    option.disabled
+                                                                                                                                }
+                                                                                                                            >
+                                                                                                                                {
+                                                                                                                                    option.label
+                                                                                                                                }
+                                                                                                                            </option>
+                                                                                                                        ),
+                                                                                                                    )}
+                                                                                                                </select>
+                                                                                                            ) : (
+                                                                                                                <input
+                                                                                                                    class="calendar-view-field-editor"
+                                                                                                                    aria-label={
+                                                                                                                        f()
+                                                                                                                            .editLabel ??
+                                                                                                                        f()
+                                                                                                                            .header
+                                                                                                                    }
+                                                                                                                    aria-invalid={attr(
+                                                                                                                        editing()!
+                                                                                                                            .invalid
+                                                                                                                            ? true
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    aria-describedby={attr(
+                                                                                                                        editing()
+                                                                                                                            ?.error
+                                                                                                                            ? `${baseId}-fe-${calendarEvent().id}-${f().id}`
+                                                                                                                            : undefined,
+                                                                                                                    )}
+                                                                                                                    type={
+                                                                                                                        kind ===
+                                                                                                                        "number"
+                                                                                                                            ? "number"
+                                                                                                                            : kind ===
+                                                                                                                                "date"
+                                                                                                                              ? "date"
+                                                                                                                              : kind ===
+                                                                                                                                  "time"
+                                                                                                                                ? "time"
+                                                                                                                                : "text"
+                                                                                                                    }
+                                                                                                                    inputmode={
+                                                                                                                        kind ===
+                                                                                                                        "number"
+                                                                                                                            ? "decimal"
+                                                                                                                            : undefined
+                                                                                                                    }
+                                                                                                                    value={String(
+                                                                                                                        editing()!
+                                                                                                                            .draft ??
+                                                                                                                            "",
+                                                                                                                    )}
+                                                                                                                    defaultValue={String(
+                                                                                                                        editing()!
+                                                                                                                            .draft ??
+                                                                                                                            "",
+                                                                                                                    )}
+                                                                                                                    readonly={
+                                                                                                                        !!saving()
+                                                                                                                    }
+                                                                                                                    onInput={(
+                                                                                                                        e,
+                                                                                                                    ) =>
+                                                                                                                        setDraft(
+                                                                                                                            e
+                                                                                                                                .currentTarget
+                                                                                                                                .value,
+                                                                                                                        )
+                                                                                                                    }
+                                                                                                                    onKeyDown={
+                                                                                                                        onFieldEditorKeyDown
+                                                                                                                    }
+                                                                                                                    onBlur={() => {
+                                                                                                                        if (
+                                                                                                                            !redrawing
+                                                                                                                        )
+                                                                                                                            press.left(
+                                                                                                                                () =>
+                                                                                                                                    commitFieldEdit(),
+                                                                                                                            );
+                                                                                                                    }}
+                                                                                                                />
+                                                                                                            )}
+                                                                                                            {fieldError(
+                                                                                                                calendarEvent()
+                                                                                                                    .id,
+                                                                                                                f()
+                                                                                                                    .id,
+                                                                                                            )}
+                                                                                                        </span>
+                                                                                                    );
                                                                                                 }
-                                                                                                aria-labelledby={`${nameId} ${valueId}`}
-                                                                                                onClick={() =>
-                                                                                                    startFieldEdit(
-                                                                                                        calendarEvent,
-                                                                                                        f,
-                                                                                                    )
-                                                                                                }
-                                                                                            >
-                                                                                                {
-                                                                                                    text
-                                                                                                }
-                                                                                            </button>
-                                                                                        ) : (
-                                                                                            <span class="calendar-view-event-field-value">
-                                                                                                {
-                                                                                                    text
-                                                                                                }
-                                                                                            </span>
-                                                                                        )}
-                                                                                        {fieldError(
-                                                                                            calendarEvent.id,
-                                                                                            f.id,
-                                                                                        )}
-                                                                                    </span>
-                                                                                );
-                                                                            });
-                                                                        })()}
-                                                                    </>
-                                                                );
-                                                            })}
-                                                        </span>
+                                                                                                if (
+                                                                                                    !drawn()
+                                                                                                )
+                                                                                                    return null;
+                                                                                                return (
+                                                                                                    <span
+                                                                                                        class="calendar-view-event-field"
+                                                                                                        data-field={attr(
+                                                                                                            f()
+                                                                                                                .id,
+                                                                                                        )}
+                                                                                                        aria-busy={attr(
+                                                                                                            isAt(
+                                                                                                                saving(),
+                                                                                                                calendarEvent()
+                                                                                                                    .id,
+                                                                                                                f()
+                                                                                                                    .id,
+                                                                                                            )
+                                                                                                                ? "true"
+                                                                                                                : undefined,
+                                                                                                        )}
+                                                                                                        data-type={attr(
+                                                                                                            f()
+                                                                                                                .type ??
+                                                                                                                "text",
+                                                                                                        )}
+                                                                                                    >
+                                                                                                        <span
+                                                                                                            class="calendar-view-event-field-name"
+                                                                                                            id={
+                                                                                                                nameId
+                                                                                                            }
+                                                                                                        >
+                                                                                                            {
+                                                                                                                f()
+                                                                                                                    .header
+                                                                                                            }
+                                                                                                        </span>{" "}
+                                                                                                        {editable() ? (
+                                                                                                            <button
+                                                                                                                type="button"
+                                                                                                                class="calendar-view-field-button"
+                                                                                                                id={
+                                                                                                                    valueId
+                                                                                                                }
+                                                                                                                aria-labelledby={`${nameId} ${valueId}`}
+                                                                                                                onClick={() =>
+                                                                                                                    startFieldEdit(
+                                                                                                                        calendarEvent(),
+                                                                                                                        f(),
+                                                                                                                    )
+                                                                                                                }
+                                                                                                            >
+                                                                                                                {text()}
+                                                                                                            </button>
+                                                                                                        ) : (
+                                                                                                            <span class="calendar-view-event-field-value">
+                                                                                                                {text()}
+                                                                                                            </span>
+                                                                                                        )}
+                                                                                                        {fieldError(
+                                                                                                            calendarEvent()
+                                                                                                                .id,
+                                                                                                            f()
+                                                                                                                .id,
+                                                                                                        )}
+                                                                                                    </span>
+                                                                                                );
+                                                                                            },
+                                                                                        );
+                                                                                    })()}
+                                                                                </>
+                                                                            );
+                                                                        }}
+                                                                    </For>
+                                                                </span>
+                                                            )}
+                                                        </li>
                                                     )}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : null}
-                                </li>
-                            );
-                        })}
+                                                </For>
+                                            </ul>
+                                        ) : null}
+                                    </li>
+                                );
+                            }}
+                        </For>
                     </ol>
                     {agendaDays().length === 0 && p.labels?.agendaEmpty && (
                         <p class="calendar-view-agenda-empty">{p.labels.agendaEmpty}</p>
@@ -2275,22 +2325,27 @@ export function CalendarView(props: Props) {
                                                     )}
                                                     {/* With no day render prop each event is a button in its day, as in the Angular, HTML, Nunjucks,
                                                         Blazor and Alpine catalogs, so a grid never hides events the agenda lists (tasks.md P51-T7). */}
-                                                    {dayEvents().map((calendarEvent) => (
-                                                        <button
-                                                            type="button"
-                                                            class="calendar-view-event"
-                                                            data-event-key={calendarEvent.id}
-                                                            {...(eventProps(
-                                                                calendarEvent,
-                                                            ) as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
-                                                            onClick={(e: MouseEvent) => {
-                                                                e.stopPropagation();
-                                                                openEvent(calendarEvent);
-                                                            }}
-                                                        >
-                                                            {eventTitle(calendarEvent)}
-                                                        </button>
-                                                    ))}
+                                                    <For
+                                                        each={dayEvents()}
+                                                        keyed={(calendarEvent) => calendarEvent.id}
+                                                    >
+                                                        {(calendarEvent) => (
+                                                            <button
+                                                                type="button"
+                                                                class="calendar-view-event"
+                                                                data-event-key={calendarEvent().id}
+                                                                {...(eventProps(
+                                                                    calendarEvent(),
+                                                                ) as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
+                                                                onClick={(e: MouseEvent) => {
+                                                                    e.stopPropagation();
+                                                                    openEvent(calendarEvent());
+                                                                }}
+                                                            >
+                                                                {eventTitle(calendarEvent())}
+                                                            </button>
+                                                        )}
+                                                    </For>
                                                 </>
                                             )}
                                         </CalendarTableTD>

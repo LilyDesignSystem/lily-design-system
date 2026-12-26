@@ -4807,10 +4807,11 @@ yet. Svelte first, then the other nine data-grid catalogs.
       Components grids every redraw dropped the focus of any control in a cell to the page: a sort button, a checkbox, an app's own
       button, and the resize handle, which so took one key press at a time. In Solid's, any new rows did so for the header's
       controls. By mouse and keyboard in Chromium, Firefox and WebKit; tests in the four packages, each failing without its part.
-- [ ] **P89-T1i The same in Solid's boards.** The kanban board, Gantt chart and calendar build their columns, days and fields with a
-      plain `.map` over a memo, as Solid's data grid built its header, so new data may draw them anew and drop the focus. Focus a
-      control in each, give the board new data, and see whether the control is still in the page; key the lists with `For` where it
-      is not. Read from the code, not run. Verify: in a browser and a test per board.
+- [x] **P89-T1i The same in Solid's boards.** Done 2026-12-26. New data dropped the focus in all three: in the kanban board from
+      fields (new cards) and from nearly every control (new columns), in the calendar from every event (new events), in the Gantt
+      chart from days and fields (a new range or field list). Columns, days, events and fields are now keyed by id, or by start date,
+      and read their values where they are drawn. A `keep-focus.test.tsx` in each board focuses every control in turn, and fails
+      without the fix; checked too in Chromium, Firefox and WebKit, with new data arriving on a focused button and mid-typing.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

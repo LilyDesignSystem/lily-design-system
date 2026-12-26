@@ -1488,74 +1488,86 @@ export function GanttChart(props: Props) {
                             <GanttTableTH scope="col">
                                 {p.labels.taskColumnHeader ?? ""}
                             </GanttTableTH>
-                            {resolvedFields().map((f) => (
-                                <GanttTableTH
-                                    scope="col"
-                                    data-field={attr(f.id)}
-                                >
-                                    {f.header}
-                                </GanttTableTH>
-                            ))}
-                            {columns().map((column, headIndex) => {
-                                const isToday = () => todayColumns()[headIndex];
-                                const colMarkers = () => markersAt(headIndex);
-                                return (
+                            {/* Keyed by id and by day, as the rows are by task: a new field list or range makes new objects, and a part
+                                drawn anew would drop the focus (tasks.md P89-T1i). */}
+                            <For
+                                each={resolvedFields()}
+                                keyed={(f) => f.id}
+                            >
+                                {(f) => (
                                     <GanttTableTH
                                         scope="col"
-                                        data-today={attr(isToday() ? "" : undefined)}
-                                        data-non-working={attr(
-                                            nonWorking()[headIndex] ? "" : undefined,
-                                        )}
-                                        data-weekend={attr(
-                                            weekendColumns()[headIndex] ? "" : undefined,
-                                        )}
-                                        data-unavailable={attr(
-                                            unavailableByColumn()[headIndex].all
-                                                ? unavailableKinds(
-                                                      unavailableByColumn()[headIndex].items,
-                                                  )
-                                                : undefined,
-                                        )}
-                                        data-partly-unavailable={attr(
-                                            !unavailableByColumn()[headIndex].all &&
-                                                unavailableByColumn()[headIndex].items.length
-                                                ? unavailableKinds(
-                                                      unavailableByColumn()[headIndex].items,
-                                                  )
-                                                : undefined,
-                                        )}
-                                        data-marker={attr(
-                                            colMarkers().length
-                                                ? colMarkers()
-                                                      .map((m) => m.kind ?? "marker")
-                                                      .join(" ")
-                                                : undefined,
-                                        )}
+                                        data-field={attr(f().id)}
                                     >
-                                        {p.labels.columnLabel?.(
-                                            column.start,
-                                            column.end,
-                                            timeUnit(),
-                                        ) ?? column.start}
-                                        {colMarkers().map(
-                                            (marker) =>
-                                                marker.label && (
-                                                    <span class="gantt-chart-marker-label">
-                                                        {marker.label}
-                                                    </span>
-                                                ),
-                                        )}
-                                        {unavailableByColumn()[headIndex].items.map(
-                                            (item) =>
-                                                item.label && (
-                                                    <span class="gantt-chart-unavailable-label">
-                                                        {item.label}
-                                                    </span>
-                                                ),
-                                        )}
+                                        {f().header}
                                     </GanttTableTH>
-                                );
-                            })}
+                                )}
+                            </For>
+                            <For
+                                each={columns()}
+                                keyed={(column) => column.start}
+                            >
+                                {(column, headIndex) => {
+                                    const isToday = () => todayColumns()[headIndex()];
+                                    const colMarkers = () => markersAt(headIndex());
+                                    return (
+                                        <GanttTableTH
+                                            scope="col"
+                                            data-today={attr(isToday() ? "" : undefined)}
+                                            data-non-working={attr(
+                                                nonWorking()[headIndex()] ? "" : undefined,
+                                            )}
+                                            data-weekend={attr(
+                                                weekendColumns()[headIndex()] ? "" : undefined,
+                                            )}
+                                            data-unavailable={attr(
+                                                unavailableByColumn()[headIndex()].all
+                                                    ? unavailableKinds(
+                                                          unavailableByColumn()[headIndex()].items,
+                                                      )
+                                                    : undefined,
+                                            )}
+                                            data-partly-unavailable={attr(
+                                                !unavailableByColumn()[headIndex()].all &&
+                                                    unavailableByColumn()[headIndex()].items.length
+                                                    ? unavailableKinds(
+                                                          unavailableByColumn()[headIndex()].items,
+                                                      )
+                                                    : undefined,
+                                            )}
+                                            data-marker={attr(
+                                                colMarkers().length
+                                                    ? colMarkers()
+                                                          .map((m) => m.kind ?? "marker")
+                                                          .join(" ")
+                                                    : undefined,
+                                            )}
+                                        >
+                                            {p.labels.columnLabel?.(
+                                                column().start,
+                                                column().end,
+                                                timeUnit(),
+                                            ) ?? column().start}
+                                            {colMarkers().map(
+                                                (marker) =>
+                                                    marker.label && (
+                                                        <span class="gantt-chart-marker-label">
+                                                            {marker.label}
+                                                        </span>
+                                                    ),
+                                            )}
+                                            {unavailableByColumn()[headIndex()].items.map(
+                                                (item) =>
+                                                    item.label && (
+                                                        <span class="gantt-chart-unavailable-label">
+                                                            {item.label}
+                                                        </span>
+                                                    ),
+                                            )}
+                                        </GanttTableTH>
+                                    );
+                                }}
+                            </For>
                         </GanttTableTr>
                     </GanttTableThead>
                     <GanttTableTbody>
@@ -1693,373 +1705,414 @@ export function GanttChart(props: Props) {
                                                         </span>
                                                     )}
                                             </GanttTableTH>
-                                            {resolvedFields().map((f) => {
-                                                // Rebuilt only when this item starts or stops editing, never on a keystroke in its editor.
-                                                const editingThis = createMemo(
-                                                    () =>
-                                                        editingField()?.taskId === row().task.id &&
-                                                        editingField()?.fieldId === f.id,
-                                                );
-                                                return (
-                                                    <>
-                                                        {(() => {
-                                                            editingThis();
-                                                            return untrack(() => {
-                                                                // Read where they are drawn, so new data shows without a rebuild.
-                                                                const text = () =>
-                                                                    fieldText(f, row().task.values);
-                                                                const editable = () =>
-                                                                    isFieldEditable(f);
-                                                                const nameId = `${baseId}-fn-${row().task.id}-${f.id}`;
-                                                                const valueId = `${baseId}-fv-${row().task.id}-${f.id}`;
-                                                                const kind = editorKind(f);
-                                                                return (
-                                                                    <GanttTableTD
-                                                                        data-field={attr(f.id)}
-                                                                        aria-busy={attr(
-                                                                            isAt(
-                                                                                saving(),
-                                                                                row().task.id,
-                                                                                f.id,
-                                                                            )
-                                                                                ? "true"
-                                                                                : undefined,
-                                                                        )}
-                                                                        data-type={attr(
-                                                                            f.type ?? "text",
-                                                                        )}
-                                                                        data-align={attr(f.align)}
-                                                                    >
-                                                                        {editingField() &&
-                                                                        editingField()!.taskId ===
-                                                                            row().task.id &&
-                                                                        editingField()!.fieldId ===
-                                                                            f.id ? (
-                                                                            kind === "select" ||
-                                                                            kind === "radio" ? (
-                                                                                <select
-                                                                                    class="gantt-chart-field-editor"
-                                                                                    aria-label={
-                                                                                        f.editLabel ??
-                                                                                        f.header
-                                                                                    }
-                                                                                    aria-invalid={attr(
-                                                                                        editingField()!
-                                                                                            .invalid
-                                                                                            ? true
-                                                                                            : undefined,
-                                                                                    )}
-                                                                                    aria-describedby={attr(
-                                                                                        editingField()
-                                                                                            ?.error
-                                                                                            ? `${baseId}-fe-${row().task.id}-${f.id}`
-                                                                                            : undefined,
-                                                                                    )}
-                                                                                    value={String(
-                                                                                        editingField()!
-                                                                                            .draft ??
-                                                                                            "",
-                                                                                    )}
-                                                                                    aria-disabled={attr(
-                                                                                        saving()
-                                                                                            ? "true"
-                                                                                            : undefined,
-                                                                                    )}
-                                                                                    onChange={(e) =>
-                                                                                        onSelectChange(
-                                                                                            e.currentTarget,
-                                                                                        )
-                                                                                    }
-                                                                                    onKeyDown={
-                                                                                        onFieldEditorKeyDown
-                                                                                    }
-                                                                                    onBlur={() =>
-                                                                                        press.left(
-                                                                                            () =>
-                                                                                                commitFieldEdit(),
-                                                                                        )
-                                                                                    }
-                                                                                >
-                                                                                    <option value="" />
-                                                                                    {(
-                                                                                        f.options ??
-                                                                                        []
-                                                                                    ).map(
-                                                                                        (
-                                                                                            option,
-                                                                                        ) => (
-                                                                                            <option
-                                                                                                value={
-                                                                                                    option.id
-                                                                                                }
-                                                                                                disabled={
-                                                                                                    option.disabled
-                                                                                                }
-                                                                                            >
-                                                                                                {
-                                                                                                    option.label
-                                                                                                }
-                                                                                            </option>
-                                                                                        ),
-                                                                                    )}
-                                                                                </select>
-                                                                            ) : (
-                                                                                <input
-                                                                                    class="gantt-chart-field-editor"
-                                                                                    aria-label={
-                                                                                        f.editLabel ??
-                                                                                        f.header
-                                                                                    }
-                                                                                    aria-invalid={attr(
-                                                                                        editingField()!
-                                                                                            .invalid
-                                                                                            ? true
-                                                                                            : undefined,
-                                                                                    )}
-                                                                                    aria-describedby={attr(
-                                                                                        editingField()
-                                                                                            ?.error
-                                                                                            ? `${baseId}-fe-${row().task.id}-${f.id}`
-                                                                                            : undefined,
-                                                                                    )}
-                                                                                    type={
-                                                                                        kind ===
-                                                                                        "number"
-                                                                                            ? "number"
-                                                                                            : kind ===
-                                                                                                "date"
-                                                                                              ? "date"
-                                                                                              : kind ===
-                                                                                                  "time"
-                                                                                                ? "time"
-                                                                                                : "text"
-                                                                                    }
-                                                                                    inputmode={
-                                                                                        kind ===
-                                                                                        "number"
-                                                                                            ? "decimal"
-                                                                                            : undefined
-                                                                                    }
-                                                                                    value={String(
-                                                                                        editingField()!
-                                                                                            .draft ??
-                                                                                            "",
-                                                                                    )}
-                                                                                    defaultValue={String(
-                                                                                        editingField()!
-                                                                                            .draft ??
-                                                                                            "",
-                                                                                    )}
-                                                                                    readonly={
-                                                                                        !!saving()
-                                                                                    }
-                                                                                    onInput={(e) =>
-                                                                                        setDraft(
-                                                                                            e
-                                                                                                .currentTarget
-                                                                                                .value,
-                                                                                        )
-                                                                                    }
-                                                                                    onKeyDown={
-                                                                                        onFieldEditorKeyDown
-                                                                                    }
-                                                                                    onBlur={() =>
-                                                                                        press.left(
-                                                                                            () =>
-                                                                                                commitFieldEdit(),
-                                                                                        )
-                                                                                    }
-                                                                                />
-                                                                            )
-                                                                        ) : editable() ? (
-                                                                            <>
-                                                                                <span
-                                                                                    id={nameId}
-                                                                                    hidden
-                                                                                >
-                                                                                    {f.header}
-                                                                                </span>
-                                                                                <button
-                                                                                    type="button"
-                                                                                    class="gantt-chart-field-button"
-                                                                                    id={valueId}
-                                                                                    tabindex={-1}
-                                                                                    aria-labelledby={`${nameId} ${valueId}`}
-                                                                                    onClick={() =>
-                                                                                        startFieldEdit(
-                                                                                            row()
-                                                                                                .task,
-                                                                                            f,
-                                                                                        )
-                                                                                    }
-                                                                                >
-                                                                                    {text()}
-                                                                                </button>
-                                                                            </>
-                                                                        ) : (
-                                                                            text()
-                                                                        )}
-                                                                        {fieldError(
-                                                                            row().task.id,
-                                                                            f.id,
-                                                                        )}
-                                                                    </GanttTableTD>
-                                                                );
-                                                            });
-                                                        })()}
-                                                    </>
-                                                );
-                                            })}
-                                            {columns().map((column, colIndex) => {
-                                                const inRange = () =>
-                                                    !!start() &&
-                                                    !!end() &&
-                                                    rangesOverlap(
-                                                        column.start,
-                                                        column.end,
-                                                        start(),
-                                                        end(),
+                                            <For
+                                                each={resolvedFields()}
+                                                keyed={(f) => f.id}
+                                            >
+                                                {(f) => {
+                                                    // Rebuilt only when this item starts or stops editing, never on a keystroke in its editor.
+                                                    const editingThis = createMemo(
+                                                        () =>
+                                                            editingField()?.taskId ===
+                                                                row().task.id &&
+                                                            editingField()?.fieldId === f().id,
                                                     );
-                                                const isMilestone = () =>
-                                                    inRange() && start() === end();
-                                                const isToday = () => todayColumns()[colIndex];
-                                                const isLeadingCell = () =>
-                                                    inRange() &&
-                                                    rangesOverlap(
-                                                        column.start,
-                                                        column.end,
-                                                        start(),
-                                                        start(),
-                                                    );
-                                                return (
-                                                    <GanttTableTD
-                                                        data-row={attr(rowIndex())}
-                                                        data-col={attr(colIndex)}
-                                                        active={
-                                                            activeRow() === rowIndex() &&
-                                                            activeCol() === colIndex
-                                                        }
-                                                        data-in-range={attr(
-                                                            inRange() ? "" : undefined,
-                                                        )}
-                                                        data-milestone={attr(
-                                                            isMilestone() ? "" : undefined,
-                                                        )}
-                                                        data-today={attr(
-                                                            isToday() ? "" : undefined,
-                                                        )}
-                                                        data-non-working={attr(
-                                                            nonWorking()[colIndex] ? "" : undefined,
-                                                        )}
-                                                        data-weekend={attr(
-                                                            weekendColumns()[colIndex]
-                                                                ? ""
-                                                                : undefined,
-                                                        )}
-                                                        data-unavailable={attr(
-                                                            unavailableByColumn()[colIndex].all
-                                                                ? unavailableKinds(
-                                                                      unavailableByColumn()[
-                                                                          colIndex
-                                                                      ].items,
-                                                                  )
-                                                                : undefined,
-                                                        )}
-                                                        data-partly-unavailable={attr(
-                                                            !unavailableByColumn()[colIndex].all &&
-                                                                unavailableByColumn()[colIndex]
-                                                                    .items.length
-                                                                ? unavailableKinds(
-                                                                      unavailableByColumn()[
-                                                                          colIndex
-                                                                      ].items,
-                                                                  )
-                                                                : undefined,
-                                                        )}
-                                                        data-marker={attr(
-                                                            markersAt(colIndex).length
-                                                                ? ""
-                                                                : undefined,
-                                                        )}
-                                                        aria-describedby={describedBy(
-                                                            row().task,
-                                                            deps().length > 0,
-                                                        )}
-                                                        data-baseline={attr(
-                                                            row().task.baseline &&
-                                                                rangesOverlap(
-                                                                    column.start,
-                                                                    column.end,
-                                                                    row().task.baseline!.start,
-                                                                    row().task.baseline!.end,
-                                                                )
-                                                                ? ""
-                                                                : undefined,
-                                                        )}
-                                                        onDragOver={onCellDragOver}
-                                                        onDrop={(e: DragEvent) =>
-                                                            onCellDrop(column, e)
-                                                        }
-                                                    >
-                                                        {isLeadingCell() && (
-                                                            <span
-                                                                class="gantt-chart-bar"
-                                                                data-percent-complete={attr(
-                                                                    row().task.percentComplete ??
-                                                                        undefined,
-                                                                )}
-                                                                draggable={
-                                                                    !row().hasChildren &&
-                                                                    !p.readonly
-                                                                        ? "true"
-                                                                        : "false"
-                                                                }
-                                                                onDragStart={(e) =>
-                                                                    onBarDragStart(row().task, e)
-                                                                }
-                                                            >
-                                                                {!row().hasChildren &&
-                                                                    !p.readonly && (
-                                                                        <span
-                                                                            class="gantt-chart-bar-handle gantt-chart-bar-handle-start"
-                                                                            draggable="true"
-                                                                            aria-hidden="true"
-                                                                            onDragStart={(e) =>
-                                                                                onHandleDragStart(
-                                                                                    row().task,
-                                                                                    "start",
-                                                                                    e,
+                                                    return (
+                                                        <>
+                                                            {(() => {
+                                                                editingThis();
+                                                                return untrack(() => {
+                                                                    // Read where they are drawn, so new data shows without a rebuild.
+                                                                    const text = () =>
+                                                                        fieldText(
+                                                                            f(),
+                                                                            row().task.values,
+                                                                        );
+                                                                    const editable = () =>
+                                                                        isFieldEditable(f());
+                                                                    const nameId = `${baseId}-fn-${row().task.id}-${f().id}`;
+                                                                    const valueId = `${baseId}-fv-${row().task.id}-${f().id}`;
+                                                                    const kind = editorKind(f());
+                                                                    return (
+                                                                        <GanttTableTD
+                                                                            data-field={attr(
+                                                                                f().id,
+                                                                            )}
+                                                                            aria-busy={attr(
+                                                                                isAt(
+                                                                                    saving(),
+                                                                                    row().task.id,
+                                                                                    f().id,
                                                                                 )
-                                                                            }
-                                                                        />
-                                                                    )}
-                                                            </span>
-                                                        )}
-                                                        {!row().hasChildren &&
-                                                            !p.readonly &&
-                                                            inRange() &&
-                                                            rangesOverlap(
-                                                                column.start,
-                                                                column.end,
-                                                                end(),
-                                                                end(),
-                                                            ) && (
+                                                                                    ? "true"
+                                                                                    : undefined,
+                                                                            )}
+                                                                            data-type={attr(
+                                                                                f().type ?? "text",
+                                                                            )}
+                                                                            data-align={attr(
+                                                                                f().align,
+                                                                            )}
+                                                                        >
+                                                                            {editingField() &&
+                                                                            editingField()!
+                                                                                .taskId ===
+                                                                                row().task.id &&
+                                                                            editingField()!
+                                                                                .fieldId ===
+                                                                                f().id ? (
+                                                                                kind === "select" ||
+                                                                                kind === "radio" ? (
+                                                                                    <select
+                                                                                        class="gantt-chart-field-editor"
+                                                                                        aria-label={
+                                                                                            f()
+                                                                                                .editLabel ??
+                                                                                            f()
+                                                                                                .header
+                                                                                        }
+                                                                                        aria-invalid={attr(
+                                                                                            editingField()!
+                                                                                                .invalid
+                                                                                                ? true
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        aria-describedby={attr(
+                                                                                            editingField()
+                                                                                                ?.error
+                                                                                                ? `${baseId}-fe-${row().task.id}-${f().id}`
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        value={String(
+                                                                                            editingField()!
+                                                                                                .draft ??
+                                                                                                "",
+                                                                                        )}
+                                                                                        aria-disabled={attr(
+                                                                                            saving()
+                                                                                                ? "true"
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        onChange={(
+                                                                                            e,
+                                                                                        ) =>
+                                                                                            onSelectChange(
+                                                                                                e.currentTarget,
+                                                                                            )
+                                                                                        }
+                                                                                        onKeyDown={
+                                                                                            onFieldEditorKeyDown
+                                                                                        }
+                                                                                        onBlur={() =>
+                                                                                            press.left(
+                                                                                                () =>
+                                                                                                    commitFieldEdit(),
+                                                                                            )
+                                                                                        }
+                                                                                    >
+                                                                                        <option value="" />
+                                                                                        {(
+                                                                                            f()
+                                                                                                .options ??
+                                                                                            []
+                                                                                        ).map(
+                                                                                            (
+                                                                                                option,
+                                                                                            ) => (
+                                                                                                <option
+                                                                                                    value={
+                                                                                                        option.id
+                                                                                                    }
+                                                                                                    disabled={
+                                                                                                        option.disabled
+                                                                                                    }
+                                                                                                >
+                                                                                                    {
+                                                                                                        option.label
+                                                                                                    }
+                                                                                                </option>
+                                                                                            ),
+                                                                                        )}
+                                                                                    </select>
+                                                                                ) : (
+                                                                                    <input
+                                                                                        class="gantt-chart-field-editor"
+                                                                                        aria-label={
+                                                                                            f()
+                                                                                                .editLabel ??
+                                                                                            f()
+                                                                                                .header
+                                                                                        }
+                                                                                        aria-invalid={attr(
+                                                                                            editingField()!
+                                                                                                .invalid
+                                                                                                ? true
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        aria-describedby={attr(
+                                                                                            editingField()
+                                                                                                ?.error
+                                                                                                ? `${baseId}-fe-${row().task.id}-${f().id}`
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        type={
+                                                                                            kind ===
+                                                                                            "number"
+                                                                                                ? "number"
+                                                                                                : kind ===
+                                                                                                    "date"
+                                                                                                  ? "date"
+                                                                                                  : kind ===
+                                                                                                      "time"
+                                                                                                    ? "time"
+                                                                                                    : "text"
+                                                                                        }
+                                                                                        inputmode={
+                                                                                            kind ===
+                                                                                            "number"
+                                                                                                ? "decimal"
+                                                                                                : undefined
+                                                                                        }
+                                                                                        value={String(
+                                                                                            editingField()!
+                                                                                                .draft ??
+                                                                                                "",
+                                                                                        )}
+                                                                                        defaultValue={String(
+                                                                                            editingField()!
+                                                                                                .draft ??
+                                                                                                "",
+                                                                                        )}
+                                                                                        readonly={
+                                                                                            !!saving()
+                                                                                        }
+                                                                                        onInput={(
+                                                                                            e,
+                                                                                        ) =>
+                                                                                            setDraft(
+                                                                                                e
+                                                                                                    .currentTarget
+                                                                                                    .value,
+                                                                                            )
+                                                                                        }
+                                                                                        onKeyDown={
+                                                                                            onFieldEditorKeyDown
+                                                                                        }
+                                                                                        onBlur={() =>
+                                                                                            press.left(
+                                                                                                () =>
+                                                                                                    commitFieldEdit(),
+                                                                                            )
+                                                                                        }
+                                                                                    />
+                                                                                )
+                                                                            ) : editable() ? (
+                                                                                <>
+                                                                                    <span
+                                                                                        id={nameId}
+                                                                                        hidden
+                                                                                    >
+                                                                                        {f().header}
+                                                                                    </span>
+                                                                                    <button
+                                                                                        type="button"
+                                                                                        class="gantt-chart-field-button"
+                                                                                        id={valueId}
+                                                                                        tabindex={
+                                                                                            -1
+                                                                                        }
+                                                                                        aria-labelledby={`${nameId} ${valueId}`}
+                                                                                        onClick={() =>
+                                                                                            startFieldEdit(
+                                                                                                row()
+                                                                                                    .task,
+                                                                                                f(),
+                                                                                            )
+                                                                                        }
+                                                                                    >
+                                                                                        {text()}
+                                                                                    </button>
+                                                                                </>
+                                                                            ) : (
+                                                                                text()
+                                                                            )}
+                                                                            {fieldError(
+                                                                                row().task.id,
+                                                                                f().id,
+                                                                            )}
+                                                                        </GanttTableTD>
+                                                                    );
+                                                                });
+                                                            })()}
+                                                        </>
+                                                    );
+                                                }}
+                                            </For>
+                                            <For
+                                                each={columns()}
+                                                keyed={(column) => column.start}
+                                            >
+                                                {(column, colIndex) => {
+                                                    const inRange = () =>
+                                                        !!start() &&
+                                                        !!end() &&
+                                                        rangesOverlap(
+                                                            column().start,
+                                                            column().end,
+                                                            start(),
+                                                            end(),
+                                                        );
+                                                    const isMilestone = () =>
+                                                        inRange() && start() === end();
+                                                    const isToday = () =>
+                                                        todayColumns()[colIndex()];
+                                                    const isLeadingCell = () =>
+                                                        inRange() &&
+                                                        rangesOverlap(
+                                                            column().start,
+                                                            column().end,
+                                                            start(),
+                                                            start(),
+                                                        );
+                                                    return (
+                                                        <GanttTableTD
+                                                            data-row={attr(rowIndex())}
+                                                            data-col={attr(colIndex())}
+                                                            active={
+                                                                activeRow() === rowIndex() &&
+                                                                activeCol() === colIndex()
+                                                            }
+                                                            data-in-range={attr(
+                                                                inRange() ? "" : undefined,
+                                                            )}
+                                                            data-milestone={attr(
+                                                                isMilestone() ? "" : undefined,
+                                                            )}
+                                                            data-today={attr(
+                                                                isToday() ? "" : undefined,
+                                                            )}
+                                                            data-non-working={attr(
+                                                                nonWorking()[colIndex()]
+                                                                    ? ""
+                                                                    : undefined,
+                                                            )}
+                                                            data-weekend={attr(
+                                                                weekendColumns()[colIndex()]
+                                                                    ? ""
+                                                                    : undefined,
+                                                            )}
+                                                            data-unavailable={attr(
+                                                                unavailableByColumn()[colIndex()]
+                                                                    .all
+                                                                    ? unavailableKinds(
+                                                                          unavailableByColumn()[
+                                                                              colIndex()
+                                                                          ].items,
+                                                                      )
+                                                                    : undefined,
+                                                            )}
+                                                            data-partly-unavailable={attr(
+                                                                !unavailableByColumn()[colIndex()]
+                                                                    .all &&
+                                                                    unavailableByColumn()[
+                                                                        colIndex()
+                                                                    ].items.length
+                                                                    ? unavailableKinds(
+                                                                          unavailableByColumn()[
+                                                                              colIndex()
+                                                                          ].items,
+                                                                      )
+                                                                    : undefined,
+                                                            )}
+                                                            data-marker={attr(
+                                                                markersAt(colIndex()).length
+                                                                    ? ""
+                                                                    : undefined,
+                                                            )}
+                                                            aria-describedby={describedBy(
+                                                                row().task,
+                                                                deps().length > 0,
+                                                            )}
+                                                            data-baseline={attr(
+                                                                row().task.baseline &&
+                                                                    rangesOverlap(
+                                                                        column().start,
+                                                                        column().end,
+                                                                        row().task.baseline!.start,
+                                                                        row().task.baseline!.end,
+                                                                    )
+                                                                    ? ""
+                                                                    : undefined,
+                                                            )}
+                                                            onDragOver={onCellDragOver}
+                                                            onDrop={(e: DragEvent) =>
+                                                                onCellDrop(column(), e)
+                                                            }
+                                                        >
+                                                            {isLeadingCell() && (
                                                                 <span
-                                                                    class="gantt-chart-bar-handle gantt-chart-bar-handle-end"
-                                                                    draggable="true"
-                                                                    aria-hidden="true"
+                                                                    class="gantt-chart-bar"
+                                                                    data-percent-complete={attr(
+                                                                        row().task
+                                                                            .percentComplete ??
+                                                                            undefined,
+                                                                    )}
+                                                                    draggable={
+                                                                        !row().hasChildren &&
+                                                                        !p.readonly
+                                                                            ? "true"
+                                                                            : "false"
+                                                                    }
                                                                     onDragStart={(e) =>
-                                                                        onHandleDragStart(
+                                                                        onBarDragStart(
                                                                             row().task,
-                                                                            "end",
                                                                             e,
                                                                         )
                                                                     }
-                                                                />
+                                                                >
+                                                                    {!row().hasChildren &&
+                                                                        !p.readonly && (
+                                                                            <span
+                                                                                class="gantt-chart-bar-handle gantt-chart-bar-handle-start"
+                                                                                draggable="true"
+                                                                                aria-hidden="true"
+                                                                                onDragStart={(e) =>
+                                                                                    onHandleDragStart(
+                                                                                        row().task,
+                                                                                        "start",
+                                                                                        e,
+                                                                                    )
+                                                                                }
+                                                                            />
+                                                                        )}
+                                                                </span>
                                                             )}
-                                                    </GanttTableTD>
-                                                );
-                                            })}
+                                                            {!row().hasChildren &&
+                                                                !p.readonly &&
+                                                                inRange() &&
+                                                                rangesOverlap(
+                                                                    column().start,
+                                                                    column().end,
+                                                                    end(),
+                                                                    end(),
+                                                                ) && (
+                                                                    <span
+                                                                        class="gantt-chart-bar-handle gantt-chart-bar-handle-end"
+                                                                        draggable="true"
+                                                                        aria-hidden="true"
+                                                                        onDragStart={(e) =>
+                                                                            onHandleDragStart(
+                                                                                row().task,
+                                                                                "end",
+                                                                                e,
+                                                                            )
+                                                                        }
+                                                                    />
+                                                                )}
+                                                        </GanttTableTD>
+                                                    );
+                                                }}
+                                            </For>
                                         </GanttTableTr>
                                         {editingTaskId() === row().task.id &&
                                             canEdit() &&
