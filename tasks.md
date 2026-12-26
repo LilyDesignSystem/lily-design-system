@@ -4717,11 +4717,11 @@ first, then the other nine data-grid catalogs.
       server that sorts and searches while the grid pages is server mode without `totalRows`. A search is announced when its rows
       arrive, not from the old ones. `DataGrid.server.test.ts`, and `e2e/server-mode.spec.ts` with a slow server in Chromium, Firefox
       and WebKit. The other nine grids are P88-T1b.
-- [ ] **P88-T1b Server mode in the other data grids.** React, Vue, Solid, Angular, HTML (and so Web Components), Nunjucks, Blazor and
-      Alpine, with the tests of `DataGrid.server.test.ts`. `rowTotal` in `shared/data-grid-pipeline.ts` is shared already.
-      Done 2026-12-26 in React, Solid, Vue and Angular, with the non-goals in their docs and `spec/helpers` corrected, and in HTML,
-      Web Components and Nunjucks, where a `rowId` set after `rows` is now used too. React, Solid, Vue and Angular are not yet tried
-      in a real browser. Left: Blazor and Alpine.
+- [x] **P88-T1b Server mode in the other data grids.** Done 2026-12-26 in React, Vue, Solid, Angular, HTML, Web Components, Nunjucks,
+      Blazor and Alpine, each with the tests of `DataGrid.server.test.ts`, and the non-goals in the docs and `spec/helpers` corrected.
+      Found on the way: a `rowId` set after `rows` was ignored in HTML, Web Components and Nunjucks, and Alpine numbered the rows of
+      every page from 2. Tried with a slow server in Chromium, Firefox and WebKit in Svelte, HTML, Web Components and Alpine; not yet
+      in a real browser in React, Vue, Solid, Angular, Nunjucks and Blazor. Blazor and Alpine do not warn of a missing `rowId`.
 - [ ] **P88-T2 Skills inside the packages.** Each Svelte package ships its `SKILL.md` in its npm `files`, versioned with
       it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
       package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists

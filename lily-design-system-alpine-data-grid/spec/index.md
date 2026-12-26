@@ -22,6 +22,10 @@ Living specification. Project-wide rules: [root spec](../../spec/index.md). The 
 - `labels.hiddenSort(header, "asc" | "desc")`: what orders the rows when that column is hidden (Svelte §8.166).
 - `hold()`, `release()` and `pendingRows`: rows stay in place while they are updated (Svelte §8.167); `applyRowChanges` (§8.168).
 
+- Server mode: `processing`, `totalRows`, `busy` and `lily:filter` (Svelte §8.180 to §8.183). **Differs from Svelte**: a missing `rowId` is
+  not warned of, because this package has no development warnings.
+- `aria-rowindex` counts from the row's place in the whole set, not on its page.
+
 ### Not built yet
 
 Inline cell editing and undo, column resize / reorder / pinning, row virtualization, the typed cell kinds (number, date, link,

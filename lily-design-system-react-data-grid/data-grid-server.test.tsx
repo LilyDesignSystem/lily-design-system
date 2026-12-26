@@ -210,6 +210,9 @@ describe("what is announced (§8.182)", () => {
         expect(status(container)).toBe("");
         rerender({ rows: [PAGE[1]], totalRows: 1, busy: false });
         expect(status(container)).toBe("Page 1 of 1 (1 rows)");
+        // A refresh nobody searched for.
+        rerender({ rows: PAGE, totalRows: 40 });
+        expect(status(container)).toBe("Page 1 of 1 (1 rows)");
     });
 
     test("the same for the column searched", async () => {

@@ -107,7 +107,7 @@
         {
             <nav class="data-grid-pagination" aria-label="@Labels.Pagination">
             <button type="button" class="data-grid-page-previous" disabled="@(ClampedPage <= 1)" @onclick="@(() => GoToPageAsync(ClampedPage - 1))">@Labels.PreviousPage</button>
-            <span class="data-grid-page-status">@Labels.PageStatus?.Invoke(ClampedPage, PageCount, _sorted.Count)</span>
+            <span class="data-grid-page-status">@Labels.PageStatus?.Invoke(ClampedPage, PageCount, Total)</span>
             <button type="button" class="data-grid-page-next" disabled="@(ClampedPage >= PageCount)" @onclick="@(() => GoToPageAsync(ClampedPage + 1))">@Labels.NextPage</button>
 </nav>
         }
@@ -115,7 +115,7 @@
         {
             <div class="data-grid-pagination">
             <button type="button" class="data-grid-page-previous" disabled="@(ClampedPage <= 1)" @onclick="@(() => GoToPageAsync(ClampedPage - 1))">@Labels.PreviousPage</button>
-            <span class="data-grid-page-status">@Labels.PageStatus?.Invoke(ClampedPage, PageCount, _sorted.Count)</span>
+            <span class="data-grid-page-status">@Labels.PageStatus?.Invoke(ClampedPage, PageCount, Total)</span>
             <button type="button" class="data-grid-page-next" disabled="@(ClampedPage >= PageCount)" @onclick="@(() => GoToPageAsync(ClampedPage + 1))">@Labels.NextPage</button>
 </div>
         }
