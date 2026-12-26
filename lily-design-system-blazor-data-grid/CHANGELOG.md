@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** leaving a cell editor with Tab or a click no longer calls the focus back to the cell. A click made while editing reaches the record it was made on, though the save re-sorts the rows: the edit is saved when the button is released. Enter after an edit that moves its row keeps the focus on that record in Firefox and Safari too (tasks.md P89-T1g).
 - **Added:** `Labels.ColumnMoveHint` tells a screen reader which keys move a column, on each movable header, and `Labels.ColumnMoveBlocked` announces that a column is already at the end (tasks.md P89-T2).
 - **Added:** a save that can fail. `CellEditHandler` saves an edit; the cell is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed`, or your own reason from a `DataGridSaveException`. `OnCellEdit` is raised once the save has succeeded, and `Labels.SavingEdit` is announced meanwhile (tasks.md P89-T1).
 - **Added:** the `Failed` parameter (a `RenderFragment`) takes your words when the rows could not be loaded. They replace every row and the empty row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows" (tasks.md P91-T1).

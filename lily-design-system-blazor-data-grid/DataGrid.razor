@@ -12,7 +12,7 @@
     Scroll is false), an optional pagination footer and the data-grid-status live region.
 *@
 
-<div id="@RootId" class="@RootClass" @attributes="AdditionalAttributes">
+<div id="@RootId" class="@RootClass" @onmousedown="OnPress" @onmouseup="OnPressEnd" @onmouseleave="OnPressEnd" @oncontextmenu="OnPressEnd" @ondragstart="OnPressEnd" @attributes="AdditionalAttributes">
     @if (Labels.Search is not null || HidableColumns.Count > 0 || HasExportButtons)
     {
         <div class="data-grid-toolbar">
@@ -231,12 +231,12 @@
                             <DataTableTD id="@CellId(rowIndex, 0)" data-row="@rowIndex" data-col="0"
                                          role="@(IsGrid ? "gridcell" : "cell")"
                                          tabindex="@(IsGrid ? (ActiveRow == rowIndex && ActiveCol == 0 ? "0" : "-1") : null)"
-                                         @onfocusin="@(() => OnCellFocusIn(rowIndex, 0))" @onfocusout="OnCellFocusOut">
+                                         @onfocusin="@(() => OnCellFocusIn(entry.Id, 0))" @onfocusout="OnCellFocusOut">
                                 <input type="@(SelectionMode == DataGridSelectionMode.Single ? "radio" : "checkbox")" data-grid-own
                                        tabindex="@(IsGrid ? "-1" : null)"
                                        aria-label="@Labels.SelectRow?.Invoke(RowLabelOf(entry))"
                                        checked="@rowSelected"
-                                       @onclick="@(args => ToggleRowAsync(PageStart + rowIndex, args.ShiftKey, args.CtrlKey || args.MetaKey))" />
+                                       @onclick="@(args => ToggleRowAsync(entry.Id, args.ShiftKey, args.CtrlKey || args.MetaKey))" />
                             </DataTableTD>
                         }
                         @for (var colIndex = 0; colIndex < _visible.Count; colIndex++)
@@ -437,13 +437,13 @@
                             @if (column.RowHeader)
                             {
                                 <DataTableTH CssClass="@cellClass" @attributes="attrs"
-                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))" @onfocusout="OnCellFocusOut"
+                                             @onfocusin="@(() => OnCellFocusIn(entry.Id, cellCol))" @onfocusout="OnCellFocusOut"
                                              @ondblclick="@(() => OnCellDoubleClickAsync(entry, column))">@body</DataTableTH>
                             }
                             else
                             {
                                 <DataTableTD CssClass="@cellClass" @attributes="attrs"
-                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))" @onfocusout="OnCellFocusOut"
+                                             @onfocusin="@(() => OnCellFocusIn(entry.Id, cellCol))" @onfocusout="OnCellFocusOut"
                                              @ondblclick="@(() => OnCellDoubleClickAsync(entry, column))">@body</DataTableTD>
                             }
                         }

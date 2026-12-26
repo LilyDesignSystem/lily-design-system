@@ -259,7 +259,15 @@ public partial class DataGrid : ComponentBase
     private (string Row, string Column)? _saving;
     // What a cell with no editor says when its save failed (a radio choice, an undo).
     private (string Row, string Column, string Text)? _saveError;
-    private bool _editorLeft; // the person moved on during a save, so the focus is not brought back
+    private bool _editorLeft; // the person moved on, so the focus is not brought back
+    private string? _focusIf; // focus the active cell after the next render, but only when this is true in the browser
+
+    // A mouse or finger leaves the editor as it presses another control, before that control's click has come. Closing the editor
+    // then would move the rows from under the pointer, and the click would be lost or reach another record (tasks.md P89-T1g). So the
+    // commit waits for the release: the browser sends the click straight after it, before anything is drawn again.
+    private static readonly string[] PressEvents = { "onmousedown", "onmouseup", "onmouseleave", "ondragstart", "oncontextmenu" };
+    private bool _pressed;
+    private bool _leftByPress;
 
     private sealed record Entry(DataGridRow Row, string Id);
 
@@ -551,6 +559,13 @@ public partial class DataGrid : ComponentBase
     }
 
     /// <summary><paramref name="index"/> is the row's position in the sorted entries, not on the current page.</summary>
+    /// <summary>The row is found by its record: the click can come after a saved edit has moved it.</summary>
+    private Task ToggleRowAsync(string id, bool shift, bool ctrlOrMeta)
+    {
+        var index = _sorted.ToList().FindIndex(e => e.Id == id);
+        return index < 0 ? Task.CompletedTask : ToggleRowAsync(index, shift, ctrlOrMeta);
+    }
+
     private async Task ToggleRowAsync(int index, bool shift = false, bool ctrlOrMeta = false)
     {
         var id = _sorted[index].Id;
@@ -898,7 +913,7 @@ public partial class DataGrid : ComponentBase
     {
         if (!IsEditable(column) || column.Type == DataGridCellType.Radio || WaitsForSave()) return;
         _saveError = null;
-        _editorLeft = false;
+        _editorLeft = _pressed = _leftByPress = false;
         // A formula's editor shows the expression the row holds, not the result.
         var raw = HeldValue(column, entry.Row);
         if (column.Type == DataGridCellType.TimeZone)
@@ -1109,15 +1124,43 @@ public partial class DataGrid : ComponentBase
             return;
         }
         var value = session is null ? ParseDraft(column, entry.Row, current) : choice;
-        var commit = CommitValueAsync(entry, column, value);
-        var waited = !commit.IsCompleted;
-        if (await commit) _focusPending = !(waited && _editorLeft);
+        if (await CommitValueAsync(entry, column, value)) FocusAfterEdit();
+    }
+
+    /// <summary>
+    /// Enter and Escape give the focus to the cell. A person who has left the editor keeps it where they went, unless another
+    /// window took it: then the cell has it on the way back.
+    /// </summary>
+    private void FocusAfterEdit()
+    {
+        if (_editorLeft) _focusIf = "!document.hasFocus()";
+        else _focusPending = true;
     }
 
     private Task OnEditorBlurAsync()
     {
         _editorLeft = true;
-        return CommitEditAsync();
+        _bodyHasFocus = false; // if it only moved to a cell, that cell's own focusin follows
+        _leftByPress = _pressed;
+        return _leftByPress ? Task.CompletedTask : CommitEditAsync();
+    }
+
+    /// <summary>
+    /// The root listens for presses only while an editor is open, and not where the consumer has a handler for one of these events
+    /// there, which replaces the component's.
+    /// </summary>
+    private bool SeesPresses => _editing is not null
+        && (AdditionalAttributes is null || !AdditionalAttributes.Keys.Any(name => PressEvents.Contains(name, StringComparer.OrdinalIgnoreCase)));
+
+    private EventCallback OnPress => SeesPresses ? EventCallback.Factory.Create(this, () => { _pressed = true; }) : default;
+    private EventCallback OnPressEnd => SeesPresses ? EventCallback.Factory.Create(this, EndPressAsync) : default;
+
+    /// <summary>The press is over, by a release, a drag, a context menu or the pointer going elsewhere: a commit that waited is due.</summary>
+    private Task EndPressAsync()
+    {
+        var due = _leftByPress;
+        _pressed = _leftByPress = false;
+        return due ? CommitEditAsync() : Task.CompletedTask;
     }
 
     private DataGridPersonEditorContext PersonEditorContext(object? value, object session)
@@ -1142,7 +1185,7 @@ public partial class DataGrid : ComponentBase
         if (column is not null)
             Announce((conflict ? Labels.EditConflict?.Invoke(column.Header) : null)
                 ?? Labels.EditCancelAnnouncement?.Invoke(column.Header));
-        _focusPending = true;
+        FocusAfterEdit();
     }
 
     private async Task OnEditorKeyDownAsync(KeyboardEventArgs args)
@@ -1192,6 +1235,16 @@ public partial class DataGrid : ComponentBase
         // Deferred to OnAfterRenderAsync: the JS-eval focus call must run AFTER the render that flips tabindex to "0" on
         // the new cell has been flushed to the client.
         _focusPending = true;
+    }
+
+    /// <summary>
+    /// The row is found by its record: Blazor gives the focus back to an open editor as it moves that editor's row, and the event
+    /// still comes from the cell as it was drawn before the move.
+    /// </summary>
+    private void OnCellFocusIn(string id, int col)
+    {
+        var row = _pageEntries.ToList().FindIndex(e => e.Id == id);
+        if (row >= 0) OnCellFocusIn(row, col);
     }
 
     /// <summary>The cursor follows focus however it arrives — a click, or a consumer's own focus().</summary>
@@ -1455,6 +1508,11 @@ public partial class DataGrid : ComponentBase
                 _focusPending = false;
                 await JS.InvokeVoidAsync("eval", $"document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})");
             }
+            else if (_focusIf is { } condition)
+            {
+                await JS.InvokeVoidAsync("eval", $"if({condition})document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})");
+            }
+            _focusIf = null;
             if (_indeterminateDirty && SelectionMode == DataGridSelectionMode.Multiple)
             {
                 _indeterminateDirty = false;

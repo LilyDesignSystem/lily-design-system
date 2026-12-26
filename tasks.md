@@ -4799,10 +4799,13 @@ yet. Svelte first, then the other nine data-grid catalogs.
       a text cell kept only the last letter, and sorting did not move the row elements; in Solid and React, Enter after an edit that
       moved its row put the focus on another record. By mouse in Chromium, Firefox and WebKit, by touch in Chromium and WebKit; tests
       in every package and `e2e/leave-editor.spec.ts` in Svelte's.
-- [ ] **P89-T1g The same in Blazor's data grid, and focus after a click in two others.** Blazor's grid still commits on the press and
-      calls the focus back (`OnEditorBlurAsync`, `_focusPending`); use `FieldSaves`'s press handling from P89-T1e. In the HTML, Nunjucks
-      and Web Components grids a mouse click on a sort button or a checkbox drops the focus to the page, as the table is drawn anew, and
-      in Solid's a click on a sort button does. Verify: held press and typing after Tab, in three browsers.
+- [x] **P89-T1g The same in Blazor's data grid.** Done 2026-12-26: the edit is saved on the release, the focus stays where the person
+      went, and a focus or checkbox event finds its row by record. The last also fixed an old fault: in Firefox and WebKit, Enter
+      after an edit that moved its row put the focus on another record. By mouse in Chromium, Firefox and WebKit and by touch in
+      Chromium and WebKit; a test for each part, each failing without it (the checkbox's in the browser only).
+- [ ] **P89-T1h Focus after a mouse click in four data grids.** In the HTML, Nunjucks and Web Components grids a mouse click on a sort
+      button or a checkbox drops the focus to the page, as the table is drawn anew, and in Solid's a click on a sort button does.
+      Verify: the focus is on the control after the click, in Chromium and Firefox (Safari does not focus a clicked button).
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is
