@@ -5471,8 +5471,8 @@ impact on release integrity, form data safety, data correctness, keyboard access
 - [x] **P98-T15 (P2) Reject numeric overflow (`Infinity`) in `shared/amount-text.ts`.**
       (done 2026-12-20 in `shared/amount-text.ts` and synced: checked `Number.isFinite` in `readAmount` and
       no-locale `readCurrencyText`. Cross-language `quantityProblem` + `shared/vectors/form-parts.json` overflow
-      vectors remain open in P98-T16.) Verify: `cd shared && pnpm exec vitest run amount-text.test.ts`.
-- [ ] **P98-T16 (P2) Remaining P2 reliability, UX, and cross-language items from the Codex audit.**
+      vectors are covered in P98-T16.) Verify: `cd shared && pnpm exec vitest run amount-text.test.ts`.
+- [x] **P98-T16 (P2) Remaining P2 reliability, UX, and cross-language items from the Codex audit.**
       Advice: (a) `CurrencyInput`: reformat committed values when `locale` or `currencyCode` changes while
       preserving unfinished drafts in their original parsing context; (b) `shared/form-parts.ts` +
       `shared/vectors/form-parts.json`: reject positive/negative overflow and verify Swift, Kotlin, and .NET
@@ -5481,8 +5481,9 @@ impact on release integrity, form data safety, data correctness, keyboard access
       update the stale `Dialog` `showModal()` rationale comment; (e) `shared/critical-path.ts`: replace queue
       shifting and linear search with a queue cursor and indegree counts; (f) add collator-reuse sorting
       benchmarks to `shared/benchmarks.bench.ts`. Verify: targeted regression tests plus benchmark output.
-      (a) locale done 2026-12-24: Svelte and React already rewrote a readable amount for a new `locale`; Vue, Solid, Angular, Web Components and
-      Blazor do now (Alpine's is fixed at start). Left: Svelte alone reads a draft again when `currencyCode` changes ("2.50" in JPY).
+      (a) Done 2026-12-26. React, Solid, Vue, Angular, Web Components, Svelte and Blazor recheck typed digits when
+      the currency changes. An unreadable draft keeps its original separators for parsing and range checks. For example,
+      French `1,234` entered in EUR still means 1.234 after selecting English and KWD. Alpine fixes its options at startup.
       (b), (d), (e) and (f) done 2026-12-24. (b) A magnitude too large to hold is `not-a-number`, unless a limit already refuses it. (d) A
       time zone applies at once and Cancel does not undo it: now written in the spec and each `index.md`. (e) `criticalPath` walks its own
       order as the queue. (f) `bin/benchmark` times three sorts of 10,000 rows.

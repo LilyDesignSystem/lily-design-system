@@ -7,6 +7,7 @@ import {
     formatAmountText,
     readAmount,
     readCurrencyText,
+    refreshCurrencyDraft,
     watchAmountRange,
 } from "./amount-text";
 
@@ -335,4 +336,33 @@ describe("limits (tasks.md P65-T18)", () => {
             }
         },
     );
+});
+
+describe("refreshCurrencyDraft", () => {
+    test("a currency change checks typed zeros and preserves the original digits", () => {
+        const draft = { text: "2.50", locale: "en-GB" };
+        const yen = refreshCurrencyDraft(draft, "en-GB", "JPY");
+        expect(yen).toEqual({ ...draft, value: undefined, invalid: "decimals" });
+        expect(refreshCurrencyDraft(yen, "en-GB", "EUR")).toEqual({ ...draft, value: 2.5 });
+    });
+
+    test("unreadable text keeps its source locale until a currency accepts it", () => {
+        const draft = { text: "1,234", locale: "fr-FR" };
+        const euro = refreshCurrencyDraft(draft, "en-GB", "EUR");
+        expect(euro).toEqual({ ...draft, value: undefined, invalid: "decimals" });
+        expect(refreshCurrencyDraft(euro, "en-GB", "KWD")).toEqual({
+            text: "1.234",
+            locale: "en-GB",
+            value: 1.234,
+        });
+    });
+
+    test("an incomplete invariant amount never becomes a grouped number on a locale switch", () => {
+        const draft = { text: "1,234", locale: undefined };
+        expect(refreshCurrencyDraft(draft, "en-GB", "GBP")).toEqual({
+            ...draft,
+            value: undefined,
+            invalid: "not-a-number",
+        });
+    });
 });

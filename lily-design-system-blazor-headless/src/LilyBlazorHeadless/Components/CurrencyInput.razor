@@ -47,7 +47,7 @@
     /// <summary>The largest amount.</summary>
     [Parameter] public double? Max { get; set; }
 
-    private string? OutOfRange => AmountText.RangeIssue(_text, Locale, Min, Max);
+    private string? OutOfRange => AmountText.RangeIssue(_text, _textLocale, Min, Max);
 
     /// <summary>The culture whose separators the text is read with; optional.</summary>
     [Parameter] public string? Locale { get; set; }
@@ -62,29 +62,51 @@
     private double? _seen;
     private bool _shown;
     private string? _locale;
+    private string? _textLocale;
+    private string? _code;
+    private bool _edited;
 
-    protected override void OnParametersSet()
+    protected override async Task OnParametersSetAsync()
     {
-        // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
-        if (_shown && Locale != _locale && _read is not null) _text = AmountText.Format(_read, Locale);
+        var changed = Locale != _locale || CurrencyCode != _code;
         _locale = Locale;
-        // Equals, not ==, so that NaN passed again is not taken for a change.
-        if (_shown && Nullable.Equals(Value, _seen)) return;
+        _code = CurrencyCode;
+        // A parent echo leaves the original digits intact, even when the currency changes with it.
+        var replace = !_shown || (!Nullable.Equals(Value, _seen) && !Nullable.Equals(Value, _read));
         _seen = Value;
-        if (_shown && Nullable.Equals(Value, _read)) return;
         _shown = true;
-        _read = Value;
-        _text = AmountText.Format(Value, Locale);
-        _invalid = null;
+        if (replace || !_edited)
+        {
+            if (replace) _read = Value;
+            _edited = false;
+            _textLocale = Locale;
+            _text = AmountText.Format(_read, Locale);
+            _invalid = null;
+            return;
+        }
+        if (!changed) return;
+
+        var previous = _read;
+        (_read, _invalid) = AmountText.Read(_text, _textLocale, CurrencyCode);
+        if (_read is not null && _textLocale != Locale)
+        {
+            _text = AmountText.Format(_read, Locale);
+            _textLocale = Locale;
+        }
+        if (!Nullable.Equals(previous, _read))
+        {
+            Value = _read;
+            await ValueChanged.InvokeAsync(_read);
+        }
     }
 
     private async Task OnChangeAsync(ChangeEventArgs e)
     {
+        _edited = true;
+        _textLocale = Locale;
         _text = $"{e.Value}";
-        var (value, invalid) = AmountText.Read(_text, Locale, CurrencyCode);
-        _read = value;
-        _invalid = invalid;
-        Value = value;
-        await ValueChanged.InvokeAsync(value);
+        (_read, _invalid) = AmountText.Read(_text, _textLocale, CurrencyCode);
+        Value = _read;
+        await ValueChanged.InvokeAsync(_read);
     }
 }

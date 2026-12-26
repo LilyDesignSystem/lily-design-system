@@ -370,3 +370,67 @@ test.each(["invalid", "readable", "immediate"])(
         }
     },
 );
+
+test("currency precision follows the draft and preserves its original decimal separator", () => {
+    const onChange = vi.fn();
+    const show = (code: string, locale: string) => (
+        <Subject
+            label="Amount"
+            currencyCode={code}
+            locale={locale}
+            max={10}
+            onChange={onChange}
+        />
+    );
+    const { rerender } = render(show("EUR", "en-GB"));
+    const field = screen.getByLabelText("Amount") as HTMLInputElement;
+    const amount = () => onChange.mock.lastCall?.[0];
+    fireEvent.change(field, { target: { value: "2.50" } });
+    expect(amount()).toBe(2.5);
+    rerender(show("JPY", "en-GB"));
+    expect(field.dataset.amountInvalid).toBe("decimals");
+    expect(field.value).toBe("2.50");
+    expect(amount()).toBeUndefined();
+    rerender(show("EUR", "en-GB"));
+    expect(amount()).toBe(2.5);
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(field.value).toBe("2.50");
+
+    rerender(show("EUR", "fr-FR"));
+    fireEvent.change(field, { target: { value: "1,234" } });
+    rerender(show("EUR", "en-GB"));
+    expect(field.value).toBe("1,234");
+    expect(amount()).toBeUndefined();
+    expect(field.dataset.amountOutOfRange).toBeUndefined();
+    rerender(show("KWD", "en-GB"));
+    expect(amount()).toBe(1.234);
+    expect(field.value).toBe("1.234");
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(onChange.mock.calls).toEqual([[2.5], [undefined], [2.5], [undefined], [1.234]]);
+});
+
+test("a controlled echo retains the draft and an outside amount supersedes it", () => {
+    const onChange = vi.fn();
+    const show = (currencyCode: string, value: number | undefined) => (
+        <React.StrictMode>
+            <Subject
+                label="Amount"
+                locale="en-GB"
+                currencyCode={currencyCode}
+                value={value}
+                onChange={onChange}
+            />
+        </React.StrictMode>
+    );
+    const { rerender } = render(show("EUR", 5));
+    const field = screen.getByLabelText("Amount") as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "2.50" } });
+    rerender(show("JPY", 2.5));
+    rerender(show("JPY", undefined));
+    expect(field.value).toBe("2.50");
+    expect(field.dataset.amountInvalid).toBe("decimals");
+    rerender(show("EUR", 12));
+    expect(field.value).toBe("12");
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(onChange.mock.calls).toEqual([[2.5], [undefined]]);
+});

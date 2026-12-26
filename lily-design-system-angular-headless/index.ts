@@ -488,7 +488,7 @@ export { WarningText } from "./components/WarningText";
 export { Watermark } from "./components/Watermark";
 export { WeekInput } from "./components/WeekInput";
 export { WheelPicker } from "./components/WheelPicker";
-export { AmountText, AmountRange } from "./components/amount-text";
+export { AmountText, CurrencyDraft, AmountRange } from "./components/amount-text";
 export { AutoResize } from "./components/auto-resize";
 export { ScrollspyOptions } from "./components/contents-nav-spy";
 export { FocusTarget, DialogFocus } from "./components/dialog-options";

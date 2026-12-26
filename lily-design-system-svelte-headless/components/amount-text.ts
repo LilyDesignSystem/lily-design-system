@@ -143,6 +143,21 @@ export function readCurrencyText(
         : { value: parsed };
 }
 
+/** The locale belongs to the text until it can be rewritten. "1,234" can mean 1.234 or 1234. */
+export type CurrencyDraft = { text: string; locale: string | undefined };
+
+/** Recheck the original digits against a new currency before changing their separators (P98-T16). */
+export function refreshCurrencyDraft(
+    draft: CurrencyDraft,
+    locale: string | undefined,
+    currencyCode: string,
+) {
+    const read = readCurrencyText(draft.text, draft.locale, currencyCode);
+    if (read.value === undefined || draft.locale === locale)
+        return { text: draft.text, locale: draft.locale, ...read };
+    return { text: formatAmountText(read.value, locale), locale, ...read };
+}
+
 export type AmountRange = {
     locale?: string;
     min?: number;

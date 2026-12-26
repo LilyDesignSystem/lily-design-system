@@ -39,7 +39,13 @@
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
 import { createEffect, createSignal, omit } from "solid-js";
-import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
+import {
+    type CurrencyDraft,
+    formatAmountText,
+    readCurrencyText,
+    refreshCurrencyDraft,
+    watchAmountRange,
+} from "./amount-text";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { attr } from "./attr";
@@ -97,6 +103,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     );
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
     // changes from outside to something the text does not already say.
+    const [draft, setDraft] = createSignal<CurrencyDraft | undefined>(undefined);
     const [text, setText] = createSignal(formatAmountText(p.value, p.locale));
     const [read, setRead] = createSignal<number | undefined>(p.value);
     const [invalid, setInvalid] = createSignal<"not-a-number" | "decimals" | undefined>(undefined);
@@ -109,13 +116,24 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             setRead(value);
             setText(formatAmountText(value, p.locale));
             setInvalid(undefined);
+            setDraft(undefined);
         },
     );
-    // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
     createEffect(
-        () => p.locale,
-        (locale) => {
-            if (read() !== undefined) setText(formatAmountText(read(), locale));
+        () => [p.locale, p.currencyCode] as const,
+        ([locale, code]) => {
+            const typed = draft();
+            if (!typed) {
+                setText(formatAmountText(read(), locale));
+                return;
+            }
+            const next = refreshCurrencyDraft(typed, locale, code);
+            const changed = !Object.is(next.value, read());
+            setDraft(next);
+            setText(next.text);
+            setInvalid(next.invalid);
+            setRead(next.value);
+            if (changed) p.onChange?.(next.value);
         },
     );
     let field!: HTMLInputElement;
@@ -127,6 +145,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             setRead(p.value);
             setText(formatAmountText(p.value, p.locale));
             setInvalid(undefined);
+            setDraft(undefined);
         },
         () => p.form as string | undefined,
     );
@@ -134,7 +153,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     createEffect(
         () => ({
             text: text(),
-            locale: p.locale,
+            locale: draft() ? draft()!.locale : p.locale,
             min: p.min,
             max: p.max,
             minError: p.minError,
@@ -146,6 +165,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
         takeReset();
         const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
+        setDraft({ text: event.currentTarget.value, locale: p.locale });
         setText(event.currentTarget.value);
         setRead(next.value);
         setInvalid(next.invalid);

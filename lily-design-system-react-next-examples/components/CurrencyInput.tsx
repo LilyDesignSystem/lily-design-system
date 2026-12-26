@@ -42,7 +42,12 @@
 import { useFormReset } from "./form-reset";
 import { resolveLabel } from "./resolve-label";
 import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
-import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
+import {
+    formatAmountText,
+    readCurrencyText,
+    refreshCurrencyDraft,
+    watchAmountRange,
+} from "./amount-text";
 
 export interface CurrencyInputProps {
     className?: string;
@@ -98,43 +103,53 @@ export default function CurrencyInput({
     useImperativeHandle(restProps.ref as React.Ref<HTMLInputElement>, () => field.current!, []);
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
     // changes from outside to something the text does not already say.
-    const [text, setText] = useState(formatAmountText(value, locale));
-    const [read, setRead] = useState<number | undefined>(value);
-    const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
     const initial = useRef(value);
+    const [base, setBase] = useState(value);
+    const [draft, setDraft] = useState<ReturnType<typeof refreshCurrencyDraft>>();
+    const [last, setLast] = useState({ locale, currencyCode });
+    const [seen, setSeen] = useState(value);
+    const reported = useRef(value);
     const takeReset = useFormReset(field, () => {
-        setText(formatAmountText(initial.current, locale));
-        setRead(initial.current);
-        setInvalid(undefined);
+        setBase(initial.current);
+        setDraft(undefined);
     });
-    const [lastLocale, setLastLocale] = useState(locale);
-    // The prop as last seen. Only a change of it is followed (an app that does not pass `value` back keeps the typed text),
-    // and a change back to an earlier value, such as an undo, is one (tasks.md P65-T5).
-    const [seen, setSeen] = useState<number | undefined>(value);
-    if (locale !== lastLocale) {
-        setLastLocale(locale);
-        if (!invalid && read !== undefined) setText(formatAmountText(read, locale));
-    }
+
+    // A parent echo acknowledges the last report. A different value replaces the edit.
+    const amount = draft ? draft.value : base;
     if (!Object.is(value, seen)) {
         setSeen(value);
-        if (!Object.is(value, read)) {
-            setRead(value);
-            setText(formatAmountText(value, locale));
-            setInvalid(undefined);
+        if (!Object.is(value, amount)) {
+            setBase(value);
+            setDraft(undefined);
         }
     }
-
+    if (last.locale !== locale || last.currencyCode !== currencyCode) {
+        setLast({ locale, currencyCode });
+        if (draft && (Object.is(value, seen) || Object.is(value, amount))) {
+            setDraft(refreshCurrencyDraft(draft, locale, currencyCode));
+        }
+    }
+    const text = draft ? draft.text : formatAmountText(base, locale);
+    const invalid = draft?.invalid;
+    const source = draft ? draft.locale : locale;
+    // Notify after commit, once per change in the parsed amount. Input itself reports synchronously.
+    useEffect(() => {
+        if (draft && !Object.is(reported.current, amount)) {
+            reported.current = amount;
+            onChange?.(amount);
+        }
+    }, [draft, amount, onChange]);
     useEffect(
-        () => watchAmountRange(field.current!, { locale, min, max, minError, maxError }),
-        [text, locale, min, max, minError, maxError],
+        () => watchAmountRange(field.current!, { locale: source, min, max, minError, maxError }),
+        [text, source, min, max, minError, maxError],
     );
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         takeReset();
-        const next = readCurrencyText(event.target.value, locale, currencyCode);
-        setText(event.target.value);
-        setRead(next.value);
-        setInvalid(next.invalid);
+        const text = event.target.value;
+        const next = readCurrencyText(text, locale, currencyCode);
+        setDraft({ text, locale, ...next });
+        reported.current = next.value;
         onChange?.(next.value);
     };
 

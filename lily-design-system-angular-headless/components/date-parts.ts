@@ -35,7 +35,7 @@ export function join(p: Parts, shown: Part[]): string {
 
 /** Only the displayed parts belong in form data. Unknown attributes fall back to ISO order. */
 export function dateParts(precision: string | null): Part[] {
-    return precision === "year" || precision === "month" ? PARTS[precision] : PARTS.day;
+    return [...PARTS[precision === "year" || precision === "month" ? precision : "day"]];
 }
 
 export function dateSequence(order: string | null, shown: Part[]): Part[] {

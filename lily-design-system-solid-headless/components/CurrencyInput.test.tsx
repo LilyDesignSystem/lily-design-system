@@ -432,3 +432,52 @@ test.each(["invalid", "readable", "immediate"])(
         }
     },
 );
+
+test("currency precision follows the draft and preserves its original decimal separator", () => {
+    const onChange = vi.fn();
+    const [code, setCode] = createSignal("EUR");
+    const [locale, setLocale] = createSignal("en-GB");
+    render(() => (
+        <Subject
+            label="Amount"
+            currencyCode={code()}
+            locale={locale()}
+            max={10}
+            onChange={onChange}
+        />
+    ));
+    const field = screen.getByLabelText("Amount") as HTMLInputElement;
+    const edit = (text: string) => {
+        field.value = text;
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        flush();
+    };
+    const amount = () => onChange.mock.lastCall?.[0];
+    edit("2.50");
+    expect(amount()).toBe(2.5);
+    setCode("JPY");
+    flush();
+    expect(field.dataset.amountInvalid).toBe("decimals");
+    expect(field.value).toBe("2.50");
+    expect(amount()).toBeUndefined();
+    setCode("EUR");
+    flush();
+    expect(amount()).toBe(2.5);
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(field.value).toBe("2.50");
+
+    setLocale("fr-FR");
+    flush();
+    edit("1,234");
+    setLocale("en-GB");
+    flush();
+    expect(field.value).toBe("1,234");
+    expect(amount()).toBeUndefined();
+    expect(field.dataset.amountOutOfRange).toBeUndefined();
+    setCode("KWD");
+    flush();
+    expect(amount()).toBe(1.234);
+    expect(field.value).toBe("1.234");
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(onChange.mock.calls).toEqual([[2.5], [undefined], [2.5], [undefined], [1.234]]);
+});

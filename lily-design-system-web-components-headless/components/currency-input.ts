@@ -30,7 +30,13 @@
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { afterFieldReset } from "../lib/after-form-reset.js";
-import { formatAmountText, readCurrencyText, watchAmountRange } from "../lib/amount-text.js";
+import {
+    type CurrencyDraft,
+    formatAmountText,
+    readCurrencyText,
+    refreshCurrencyDraft,
+    watchAmountRange,
+} from "../lib/amount-text.js";
 
 const HANDLED = new Set([
     "label",
@@ -46,50 +52,62 @@ const HANDLED = new Set([
 ]);
 
 export class CurrencyInput extends HTMLElement {
+    #draft?: CurrencyDraft;
     #input: HTMLInputElement | null = null;
-    #stop: (() => void) | null = null;
+    #stopRange?: () => void;
+    #reset?: ReturnType<typeof afterFieldReset>;
 
     // A change to label, value (the default), currency-code, min, max, required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
         return [...HANDLED, "class"];
     }
 
-    attributeChangedCallback(name: string, old: string | null): void {
+    attributeChangedCallback(name: string): void {
         const input = this.#input;
         if (!input) return;
-        const amount = name === "locale" ? this.#read(old).value : undefined;
+        // The browser has already reset the field even if the deferred reset callback is pending.
+        const reset = this.#reset?.takeReset();
+        if (reset) this.#draft = undefined;
+        const locale = this.getAttribute("locale") ?? undefined;
+        const code = this.getAttribute("currency-code");
         followInput(this, input, "currency-input", { range: true });
         input.defaultValue = this.#shown(this.getAttribute("value"));
-        // In a new locale typed text would read as another amount ("12,50" is 1250 in English), so it is written again
-        // (P98-T16). A field nobody has typed in already shows the new default.
-        if (amount !== undefined) {
-            const text = formatAmountText(amount, this.getAttribute("locale") ?? undefined);
-            if (input.value !== text) input.value = text;
+        // Leave a pristine input following its default. Only dirty values need rewriting.
+        if (this.#draft && (name === "locale" || name === "currency-code") && code) {
+            const next = refreshCurrencyDraft(this.#draft, locale, code);
+            this.#draft = next;
+            if (input.value !== next.text) input.value = next.text;
+            setOrRemove(input, "data-amount-invalid", next.invalid ?? null);
         }
-        setOrRemove(input, "data-currency-code", this.getAttribute("currency-code"));
+        if (reset) this.#validate();
+        setOrRemove(input, "data-currency-code", code);
         this.#watch();
     }
 
     // Holds the field to min and max, with min-error and max-error as the consumer's words (tasks.md P65-T18).
     #watch(): void {
-        this.#stop?.();
+        this.#stopRange?.();
         const limit = (name: string) => {
             const text = this.getAttribute(name);
             return text === null || text.trim() === "" ? undefined : Number(text);
         };
         const input = this.#input!;
-        const stopRange = watchAmountRange(input, {
-            locale: this.getAttribute("locale") ?? undefined,
+        this.#stopRange = watchAmountRange(input, {
+            locale: this.#source(),
             min: limit("min"),
             max: limit("max"),
             minError: this.getAttribute("min-error") ?? undefined,
             maxError: this.getAttribute("max-error") ?? undefined,
         });
-        const stopReset = afterFieldReset(input, () => this.#validate(), input);
-        this.#stop = () => {
-            stopReset();
-            stopRange();
-        };
+        this.#reset ??= afterFieldReset(
+            input,
+            () => {
+                this.#draft = undefined;
+                this.#validate();
+                this.#watch();
+            },
+            input,
+        );
     }
 
     #validate(): void {
@@ -97,8 +115,10 @@ export class CurrencyInput extends HTMLElement {
     }
 
     disconnectedCallback(): void {
-        this.#stop?.();
-        this.#stop = null;
+        this.#stopRange?.();
+        this.#stopRange = undefined;
+        this.#reset?.();
+        this.#reset = undefined;
     }
 
     connectedCallback(): void {
@@ -125,7 +145,13 @@ export class CurrencyInput extends HTMLElement {
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);
 
-        input.addEventListener("input", () => this.#validate());
+        input.addEventListener("input", () => {
+            const previous = this.#source();
+            const locale = this.getAttribute("locale") ?? undefined;
+            this.#draft = { text: input.value, locale };
+            this.#validate();
+            if (previous !== locale) this.#watch();
+        });
 
         this.appendChild(input);
         this.#input = input;
@@ -142,25 +168,32 @@ export class CurrencyInput extends HTMLElement {
             : value;
     }
 
-    #read(locale = this.getAttribute("locale")): {
+    #source(): string | undefined {
+        return this.#draft ? this.#draft.locale : (this.getAttribute("locale") ?? undefined);
+    }
+
+    #read(): {
         value: number | undefined;
         invalid?: "not-a-number" | "decimals";
     } {
         const text = this.#input?.value ?? this.getAttribute("value") ?? "";
-        return readCurrencyText(
-            text,
-            locale ?? undefined,
-            this.getAttribute("currency-code") ?? "",
-        );
+        const locale = this.#source();
+        const code = this.getAttribute("currency-code");
+        if (locale && !code) return { value: undefined };
+        return readCurrencyText(text, locale, code ?? "");
     }
 
     get value(): number | undefined {
+        this.#reset?.flush();
         return this.#read().value;
     }
 
     set value(v: number | undefined) {
         if (this.#input) {
-            this.#input.value = formatAmountText(v, this.getAttribute("locale") ?? undefined);
+            this.#reset?.takeReset();
+            const locale = this.getAttribute("locale") ?? undefined;
+            this.#input.value = formatAmountText(v, locale);
+            this.#draft = { text: this.#input.value, locale };
             this.#input.removeAttribute("data-amount-invalid");
             this.#watch();
         } else this.setAttribute("value", v === undefined ? "" : String(v));

@@ -162,3 +162,17 @@ test.each(["invalid", "readable", "immediate", "same"])(
         }
     },
 );
+
+test("a draft keeps its decimal separator until the currency accepts it", () => {
+    const { props, input, type } = setup("fr-FR", "EUR");
+    type("1,234");
+    props.locale = "en-GB";
+    flushSync();
+    expect(input.value).toBe("1,234");
+    expect(props.value).toBeUndefined();
+    props.currencyCode = "KWD";
+    flushSync();
+    expect(props.value).toBe(1.234);
+    expect(input.value).toBe("1.234");
+    expect(input.dataset.amountInvalid).toBeUndefined();
+});

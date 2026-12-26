@@ -30,7 +30,13 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { afterFormReset, formOwner } from "../after-form-reset";
     import { untrack } from "svelte";
-    import { formatAmountText, readCurrencyText, watchAmountRange } from "../amount-text";
+    import {
+        type CurrencyDraft,
+        formatAmountText,
+        readCurrencyText,
+        refreshCurrencyDraft,
+        watchAmountRange,
+    } from "../amount-text";
 
     let {
         class: className = "",
@@ -80,7 +86,7 @@
     let lastRead = initialValue;
     let lastLocale = untrack(() => locale);
     let lastCode = untrack(() => currencyCode);
-    let edited = false;
+    let draft = $state.raw<CurrencyDraft>();
 
     function readText(next: string) {
         text = next;
@@ -95,13 +101,17 @@
             lastRead = value;
             text = formatAmountText(value, locale);
             invalid = undefined;
-            edited = false;
-        } else {
-            if (locale !== lastLocale && invalid === undefined && value !== undefined) {
+            draft = undefined;
+        } else if (locale !== lastLocale || currencyCode !== lastCode) {
+            if (draft) {
+                const next = refreshCurrencyDraft(draft, locale, currencyCode);
+                draft = next;
+                text = next.text;
+                invalid = next.invalid;
+                value = lastRead = next.value;
+            } else if (value !== undefined) {
                 text = formatAmountText(value, locale);
             }
-            // A draft can have too many decimals for the newly selected currency.
-            if (edited && currencyCode !== lastCode) readText(text);
         }
         lastLocale = locale;
         lastCode = currencyCode;
@@ -111,7 +121,13 @@
     // After the DOM has the text, and again when it or a limit changes.
     $effect(() => {
         void text;
-        return watchAmountRange(field, { locale, min, max, minError, maxError });
+        return watchAmountRange(field, {
+            locale: draft ? draft.locale : locale,
+            min,
+            max,
+            minError,
+            maxError,
+        });
     });
 
     // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
@@ -122,7 +138,7 @@
             owner,
             () => {
                 if (field.value !== field.defaultValue) return;
-                edited = false;
+                draft = undefined;
                 readText(field.value);
             },
             field,
@@ -147,7 +163,7 @@
     defaultValue={defaultText}
     {...restProps}
     oninput={(event) => {
-        edited = true;
+        draft = { text: event.currentTarget.value, locale };
         readText(event.currentTarget.value);
         restProps.oninput?.(event);
     }}

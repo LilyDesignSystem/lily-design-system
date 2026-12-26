@@ -45,4 +45,18 @@ describe("CurrencyInput", function () {
         });
         expect(values).toEqual(["9,25", "12,50"]);
     });
+
+    it("keeps localized digits and trailing zeros in form data without submitting disabled fields", async function () {
+        const submitted = await browser.execute(() => {
+            const form = document.body.appendChild(document.createElement("form"));
+            const field = form.appendChild(document.querySelector(".currency-input"));
+            field.name = "amount";
+            field.dataset.currencyCode = "KWD";
+            field.value = "١٢٫٥٠٠";
+            const value = new FormData(form).get("amount");
+            field.disabled = true;
+            return [field.inputMode, field.type, value, new FormData(form).has("amount")];
+        });
+        expect(submitted).toEqual(["decimal", "text", "١٢٫٥٠٠", false]);
+    });
 });

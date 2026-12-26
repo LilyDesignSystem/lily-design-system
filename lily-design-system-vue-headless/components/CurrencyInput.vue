@@ -33,7 +33,13 @@
 //   - No locale formatting baked in — consumer chooses how to display
 
 import { ref, watch, watchEffect } from "vue";
-import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
+import {
+    type CurrencyDraft,
+    formatAmountText,
+    readCurrencyText,
+    refreshCurrencyDraft,
+    watchAmountRange,
+} from "./amount-text";
 import { useFormResetOf } from "./form-reset";
 
 const props = withDefaults(
@@ -86,10 +92,12 @@ const emit = defineEmits<{
 
 // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when modelValue
 // changes from outside to something the text does not already say.
+const draft = ref<CurrencyDraft>();
 const text = ref(formatAmountText(props.modelValue, props.locale));
 const invalid = ref<"not-a-number" | "decimals" | undefined>(undefined);
 let read: number | undefined = props.modelValue;
 useFormResetOf(field, () => {
+    draft.value = undefined;
     read = props.modelValue;
     text.value = formatAmountText(read, props.locale);
     invalid.value = undefined;
@@ -102,17 +110,27 @@ watch(
         // Runs only when modelValue changes, so an app that does not pass it back keeps the typed text, and a change back to
         // an earlier value, such as an undo, is followed (tasks.md P65-T5).
         if (Object.is(value, read)) return;
+        draft.value = undefined;
         read = value;
         text.value = formatAmountText(value, props.locale);
         invalid.value = undefined;
     },
 );
 
-// In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again (P98-T16).
 watch(
-    () => props.locale,
-    (locale) => {
-        if (read !== undefined) text.value = formatAmountText(read, locale);
+    () => [props.locale, props.currencyCode] as const,
+    ([locale, code]) => {
+        if (!draft.value) {
+            text.value = formatAmountText(read, locale);
+            return;
+        }
+        const next = refreshCurrencyDraft(draft.value, locale, code);
+        const changed = !Object.is(next.value, read);
+        draft.value = next;
+        text.value = next.text;
+        invalid.value = next.invalid;
+        read = next.value;
+        if (changed) emit("update:modelValue", next.value);
     },
 );
 
@@ -120,7 +138,8 @@ watch(
 watchEffect(
     (cleanup) => {
         void text.value;
-        const { locale, min, max, minError, maxError } = props;
+        const { min, max, minError, maxError } = props;
+        const locale = draft.value ? draft.value.locale : props.locale;
         if (field.value)
             cleanup(watchAmountRange(field.value, { locale, min, max, minError, maxError }));
     },
@@ -130,6 +149,7 @@ watchEffect(
 function onInput(event: Event) {
     const typed = (event.target as HTMLInputElement).value;
     const next = readCurrencyText(typed, props.locale, props.currencyCode);
+    draft.value = { text: typed, locale: props.locale };
     text.value = typed;
     read = next.value;
     invalid.value = next.invalid;

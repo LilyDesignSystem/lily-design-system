@@ -73,3 +73,13 @@ test("width limits apply only to the displayed parts and leave calendar checks t
     expect(join(parts, dateParts("month"))).toBe("0009-02");
     expect(join({ ...parts, day: "31" }, dateParts("day"))).toBe("0009-02-31");
 });
+
+test.each(["year", "month", "day", null])(
+    "a consumer changing its %s parts cannot change another field",
+    (precision) => {
+        const parts = dateParts(precision);
+        const expected = [...parts];
+        parts.pop();
+        expect(dateParts(precision)).toEqual(expected);
+    },
+);

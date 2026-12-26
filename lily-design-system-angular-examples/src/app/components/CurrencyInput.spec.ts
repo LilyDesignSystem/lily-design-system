@@ -225,3 +225,38 @@ test("a reset preserves the initial amount after a locale change", async () => {
         form.remove();
     }
 });
+
+test("currency precision follows the draft and preserves its original decimal separator", () => {
+    const fixture = create();
+    fixture.componentRef.setInput("locale", "en-GB");
+    fixture.componentRef.setInput("max", 10);
+    fixture.detectChanges();
+    const field = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+    const amount = () => fixture.componentInstance.amount();
+    type(fixture, "2.50");
+    expect(amount()).toBe(2.5);
+    fixture.componentRef.setInput("currencyCode", "JPY");
+    fixture.detectChanges();
+    expect(field.dataset["amountInvalid"]).toBe("decimals");
+    expect(field.value).toBe("2.50");
+    expect(amount()).toBeUndefined();
+    fixture.componentRef.setInput("currencyCode", "EUR");
+    fixture.detectChanges();
+    expect(amount()).toBe(2.5);
+    expect(field.dataset["amountInvalid"]).toBeUndefined();
+    expect(field.value).toBe("2.50");
+
+    fixture.componentRef.setInput("locale", "fr-FR");
+    fixture.detectChanges();
+    type(fixture, "1,234");
+    fixture.componentRef.setInput("locale", "en-GB");
+    fixture.detectChanges();
+    expect(field.value).toBe("1,234");
+    expect(amount()).toBeUndefined();
+    expect(field.dataset["amountOutOfRange"]).toBeUndefined();
+    fixture.componentRef.setInput("currencyCode", "KWD");
+    fixture.detectChanges();
+    expect(amount()).toBe(1.234);
+    expect(field.value).toBe("1.234");
+    expect(field.dataset["amountInvalid"]).toBeUndefined();
+});

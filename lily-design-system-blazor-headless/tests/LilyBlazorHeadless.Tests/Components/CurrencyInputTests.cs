@@ -297,4 +297,30 @@ public class CurrencyInputTests : TestContext
         Assert.Equal(5d, reported);
         Assert.False(cut.Find("input").HasAttribute("data-amount-invalid"));
     }
+
+    [Fact]
+    public void CurrencyPrecisionFollowsTheDraftAndPreservesItsDecimalSeparator()
+    {
+        var amounts = new List<double?>();
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR")
+            .Add(x => x.Locale, "en-GB").Add(x => x.Max, 10).Add(x => x.ValueChanged, v => amounts.Add(v)));
+        var field = cut.Find("input");
+        field.Change("2.50");
+        cut.SetParametersAndRender(p => p.Add(x => x.CurrencyCode, "JPY"));
+        Assert.Equal("decimals", field.GetAttribute("data-amount-invalid"));
+        Assert.Equal("2.50", field.GetAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.CurrencyCode, "EUR"));
+        Assert.False(field.HasAttribute("data-amount-invalid"));
+        Assert.Equal("2.50", field.GetAttribute("value"));
+
+        cut.SetParametersAndRender(p => p.Add(x => x.Locale, "fr-FR"));
+        field.Change("1,234");
+        cut.SetParametersAndRender(p => p.Add(x => x.Locale, "en-GB"));
+        Assert.False(field.HasAttribute("data-amount-out-of-range"));
+        Assert.Equal("1,234", field.GetAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.CurrencyCode, "KWD"));
+        Assert.Equal("1.234", field.GetAttribute("value"));
+        Assert.False(field.HasAttribute("data-amount-invalid"));
+        Assert.Equal(new double?[] { 2.5, null, 2.5, null, 1.234 }, amounts);
+    }
 }

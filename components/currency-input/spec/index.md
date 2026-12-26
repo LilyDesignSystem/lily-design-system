@@ -4,7 +4,7 @@ Single source of truth for spec-driven development of the Currency Input compone
 
 ## Goal
 
-Implement the Currency Input component: a locale-aware currency input with automatic formatting, symbols, separators.
+Read an amount using the selected locale and currency. The caller supplies any visible currency symbol.
 
 ## HTML Tag and CSS Class
 
@@ -26,6 +26,8 @@ Implement the Currency Input component: a locale-aware currency input with autom
 - [ ] `aria-label={label}` -- provides an accessible name describing the purpose of the currency input
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
+- [x] Recheck typed decimal places when the currency changes in ports with live currency selection.
+- [x] Preserve the original parsing locale of an unreadable draft across locale changes.
 - [ ] Tests pass in all implementations
 
 ## Implementation Status

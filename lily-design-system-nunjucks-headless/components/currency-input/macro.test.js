@@ -65,3 +65,26 @@ it("submits the original decimal comma on reset of the external form", () => {
     form.reset();
     expect(read()).toBe("12,50");
 });
+
+it("submits localized digits unchanged and restores the original precision on reset", () => {
+    const { document } = render("currency-input", {
+        label: "المبلغ",
+        currencyCode: "KWD",
+        name: "amount",
+        value: "١٢٫٥٠٠",
+        attributes: { form: "payment", dir: "rtl" },
+    });
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "payment";
+    const field = document.querySelector("input");
+    const amount = () => new document.defaultView.FormData(form).get("amount");
+    expect(field.form).toBe(form);
+    expect(field.getAttribute("aria-label")).toBe("المبلغ");
+    expect(field.dataset.currencyCode).toBe("KWD");
+    field.value = "١٫٢٣٤";
+    expect(amount()).toBe("١٫٢٣٤");
+    form.reset();
+    expect(amount()).toBe("١٢٫٥٠٠");
+    field.disabled = true;
+    expect(amount()).toBeNull();
+});

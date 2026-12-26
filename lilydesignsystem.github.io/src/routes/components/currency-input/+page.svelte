@@ -97,7 +97,8 @@
       <li><code>value</code>: number | undefined (default: <code>undefined</code>) -- current numeric value; bindable with two-way binding</li>
       <li><code>currencyCode</code>: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller</li>
       <li><code>locale</code>: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number</li>
-      <li>A change of <code>locale</code> rewrites a readable amount with the new separators, so the text reads back as the value; text that could not be read stays as typed (the Roadmaps audit, 2026-12-16)</li>
+      <li>In Svelte, React, Solid, Vue, Angular, Web Components and Blazor, changing the currency checks the typed digits again without converting the amount. With <code>locale="en-GB"</code>, switching from EUR to JPY flags <code>2.50</code> as <code>decimals</code>. Switching back restores the number 2.5 and keeps both decimal places on screen.</li>
+      <li>A locale change rewrites a readable amount using the new separators. Unreadable text keeps its original locale for parsing and range checks until the next edit or a successful conversion. For example, French <code>1,234</code> has too many decimal places for EUR. Switching to English and then KWD gives <code>1.234</code>, preserving the original decimal comma’s meaning.</li>
       <li><code>min</code>: number (optional) -- the smallest amount allowed</li>
       <li><code>max</code>: number (optional) -- the largest amount allowed</li>
       <li><code>minError</code>: string (optional) -- your words for an amount below <code>min</code>; not in Blazor</li>

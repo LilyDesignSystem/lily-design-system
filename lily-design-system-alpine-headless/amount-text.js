@@ -131,6 +131,20 @@ export function readCurrencyText(
         : { value: parsed };
 }
 
+/** The locale belongs to the text until it can be rewritten. "1,234" can mean 1.234 or 1234. */
+
+/** Recheck the original digits against a new currency before changing their separators (P98-T16). */
+export function refreshCurrencyDraft(
+    draft               ,
+    locale                    ,
+    currencyCode        ,
+) {
+    const read = readCurrencyText(draft.text, draft.locale, currencyCode);
+    if (read.value === undefined || draft.locale === locale)
+        return { text: draft.text, locale: draft.locale, ...read };
+    return { text: formatAmountText(read.value, locale), locale, ...read };
+}
+
 /** Which limit the typed text is beyond. Empty or unreadable text is beyond neither; the limits themselves are inside. */
 export function amountRangeIssue(text        , range             )                            {
     const { locale, min, max } = range;

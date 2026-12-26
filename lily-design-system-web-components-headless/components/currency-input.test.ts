@@ -276,3 +276,60 @@ test.each(["invalid", "readable", "immediate"])(
         }
     },
 );
+
+test("currency precision follows the draft and preserves its original decimal separator", () => {
+    const host = render(
+        '<lily-currency-input currency-code="EUR" locale="en-GB" max="10"></lily-currency-input>',
+    ) as HTMLElement & { value: number | undefined };
+    const field = host.querySelector("input") as HTMLInputElement;
+    const edit = (text: string) => {
+        field.value = text;
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const amount = () => host.value;
+    edit("2.50");
+    expect(amount()).toBe(2.5);
+    host.setAttribute("currency-code", "JPY");
+    expect(field.dataset.amountInvalid).toBe("decimals");
+    expect(field.value).toBe("2.50");
+    expect(amount()).toBeUndefined();
+    host.setAttribute("currency-code", "EUR");
+    expect(amount()).toBe(2.5);
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(field.value).toBe("2.50");
+
+    host.setAttribute("locale", "fr-FR");
+    edit("1,234");
+    host.setAttribute("locale", "en-GB");
+    expect(field.value).toBe("1,234");
+    expect(amount()).toBeUndefined();
+    expect(field.dataset.amountOutOfRange).toBeUndefined();
+    host.setAttribute("currency-code", "KWD");
+    expect(amount()).toBe(1.234);
+    expect(field.value).toBe("1.234");
+    expect(field.dataset.amountInvalid).toBeUndefined();
+});
+
+test("a currency change immediately after a reset cannot restore the old draft", () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    const host = document.createElement("lily-currency-input") as CurrencyInput;
+    host.setAttribute("currency-code", "EUR");
+    host.setAttribute("locale", "fr-FR");
+    host.setAttribute("value", "5");
+    form.append(host);
+    const field = host.querySelector("input")!;
+    field.value = "1,234";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+    form.reset();
+    host.setAttribute("locale", "en-GB");
+    expect(field.value).toBe("1,234");
+    expect(host.value).toBeUndefined();
+    form.reset();
+    host.setAttribute("currency-code", "KWD");
+    expect(field.value).toBe("5");
+    expect(host.value).toBe(5);
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    host.setAttribute("value", "6");
+    expect(host.value).toBe(6);
+});

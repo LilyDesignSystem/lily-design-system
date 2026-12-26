@@ -85,7 +85,7 @@ export type QuantityProblem = "empty" | "not-a-number" | "below-minimum" | "abov
 /**
  * What is wrong with a magnitude as typed, against its unit's limits, or null when nothing is. The number is written with a full
  * stop for its decimal mark, as an HTML number input gives it; a field that takes a locale's own mark converts it first. A
- * number too large to hold (over 308 digits) is "not-a-number", as an HTML number input treats it, unless it passes a limit.
+ * number too large to hold as a finite double is "not-a-number", as an HTML number input treats it, unless it passes a limit.
  */
 export function quantityProblem(
     magnitude: string,

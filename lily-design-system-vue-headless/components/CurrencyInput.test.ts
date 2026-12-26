@@ -272,3 +272,38 @@ test.each(["invalid", "readable", "immediate"])(
         }
     },
 );
+
+test("currency precision follows the draft and preserves its original decimal separator", async () => {
+    const { rerender, emitted } = render(Subject, {
+        props: {
+            label: "Amount",
+            currencyCode: "EUR",
+            locale: "en-GB",
+            max: 10,
+            modelValue: undefined,
+        },
+    });
+    const field = screen.getByLabelText("Amount") as HTMLInputElement;
+    const amount = () => (emitted("update:modelValue").at(-1) as unknown[])[0];
+    await fireEvent.update(field, "2.50");
+    expect(amount()).toBe(2.5);
+    await rerender({ currencyCode: "JPY", locale: "en-GB" });
+    expect(field.dataset.amountInvalid).toBe("decimals");
+    expect(field.value).toBe("2.50");
+    expect(amount()).toBeUndefined();
+    await rerender({ currencyCode: "EUR", locale: "en-GB" });
+    expect(amount()).toBe(2.5);
+    expect(field.dataset.amountInvalid).toBeUndefined();
+    expect(field.value).toBe("2.50");
+
+    await rerender({ currencyCode: "EUR", locale: "fr-FR" });
+    await fireEvent.update(field, "1,234");
+    await rerender({ currencyCode: "EUR", locale: "en-GB" });
+    expect(field.value).toBe("1,234");
+    expect(amount()).toBeUndefined();
+    expect(field.dataset.amountOutOfRange).toBeUndefined();
+    await rerender({ currencyCode: "KWD", locale: "en-GB" });
+    expect(amount()).toBe(1.234);
+    expect(field.value).toBe("1.234");
+    expect(field.dataset.amountInvalid).toBeUndefined();
+});

@@ -11,7 +11,13 @@ import {
     untracked,
     viewChild,
 } from "@angular/core";
-import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
+import {
+    type CurrencyDraft,
+    formatAmountText,
+    readCurrencyText,
+    refreshCurrencyDraft,
+    watchAmountRange,
+} from "./amount-text";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
 
@@ -113,7 +119,10 @@ export class CurrencyInput {
     /** Why the text could not be read, for data-amount-invalid. */
     protected readonly invalid = signal<"not-a-number" | "decimals" | undefined>(undefined);
 
+    private readonly draft = signal<CurrencyDraft | undefined>(undefined);
+
     protected read(text: string): void {
+        this.draft.set({ text, locale: this.locale() });
         this.value.set(text);
         this.updateAmount(text);
     }
@@ -137,30 +146,46 @@ export class CurrencyInput {
             this.value,
             0,
             undefined,
-            () => this.updateAmount(this.value() ?? ""),
+            () => {
+                this.draft.set(undefined);
+                this.updateAmount(this.value() ?? "");
+            },
             (text) => {
                 if (!text || initialLocale === this.locale()) return text;
                 const { value } = readCurrencyText(text, initialLocale, this.currencyCode());
                 return value === undefined ? text : formatAmountText(value, this.locale());
             },
         );
-        // In a new locale the text would read as another amount ("12,50" is 1250 in English), so it is written again. Text
-        // that changes together with the locale is the consumer's, already written for it (P98-T16).
-        let last: { text: string; locale: string | undefined } | undefined;
+        let last: { text: string; locale: string | undefined; code: string } | undefined;
         effect(() => {
-            const text = this.value();
+            const text = this.value() ?? "";
             const locale = this.locale();
-            if (last && locale !== last.locale && text === last.text) {
-                const { value } = readCurrencyText(text, last.locale, untracked(this.currencyCode));
-                if (value !== undefined) this.value.set(formatAmountText(value, locale));
+            const code = this.currencyCode();
+            const draft = untracked(this.draft);
+            if (draft && draft.text !== text) {
+                // New text from the consumer already belongs to the new locale.
+                this.draft.set(undefined);
+                this.updateAmount(text);
+            } else if (last && (locale !== last.locale || code !== last.code)) {
+                if (draft) {
+                    const next = refreshCurrencyDraft(draft, locale, code);
+                    this.draft.set(next);
+                    this.value.set(next.text);
+                    this.invalid.set(next.invalid);
+                    this.amount.set(next.value);
+                } else if (text === last.text && locale !== last.locale) {
+                    const { value } = readCurrencyText(text, last.locale, code);
+                    if (value !== undefined) this.value.set(formatAmountText(value, locale));
+                }
             }
-            last = { text: untracked(this.value), locale };
+            last = { text: untracked(this.value) ?? "", locale, code };
         });
         // After the DOM has the text, and again when it or a limit changes.
         afterRenderEffect((onCleanup) => {
             this.value();
+            const draft = this.draft();
             const range = {
-                locale: this.locale(),
+                locale: draft ? draft.locale : this.locale(),
                 min: this.min(),
                 max: this.max(),
                 minError: this.minError(),
