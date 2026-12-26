@@ -35,6 +35,8 @@ public class RangeInputBaseTests : TestContext
 
         await cut.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
+        cut.SetParametersAndRender(p => p.Add(x => x.AdditionalAttributes, new Dictionary<string, object>()));
+        cut.Find("input").Input("125");
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(100));
         Assert.Equal(new double[] { 180, 140.5 }, edits);
         Assert.Single(JSInterop.Invocations["dispose"]);

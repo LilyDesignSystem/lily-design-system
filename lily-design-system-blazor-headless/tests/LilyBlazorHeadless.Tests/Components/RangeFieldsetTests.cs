@@ -114,6 +114,113 @@ public class RangeFieldsetTests : TestContext
         Assert.Equal((25d, 75d), Assert.Single(changes));
     }
 
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    public async Task Reset_or_disposal_during_a_crossing_edit_prevents_the_stale_move(bool lower, bool dispose)
+    {
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 80)
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        await cut.InvokeAsync(async () =>
+        {
+            // MoveAsync yields once after showing the raw value and before clamping.
+            var pending = cut.FindAll("input")[lower ? 0 : 1].InputAsync(new ChangeEventArgs { Value = lower ? "95" : "5" });
+            if (dispose) await cut.Instance.DisposeAsync();
+            else await cut.Instance.OnFormReset(20, 80);
+            await pending;
+        });
+        Assert.Empty(changes);
+        if (!dispose) Assert.Equal(["20", "80"], cut.FindAll("input").Select(input => input.GetAttribute("value")));
+    }
+
+    [Fact]
+    public async Task A_reset_to_implicit_endpoints_keeps_both_bindings_unset()
+    {
+        var cut = Render(p => p.Add(x => x.Min, -5).Add(x => x.Max, 40)
+            .Add(x => x.MinimumChanged, _ => Assert.Fail("The implicit lower bound did not change."))
+            .Add(x => x.MaximumChanged, _ => Assert.Fail("The implicit upper bound did not change."))
+            .Add(x => x.OnChange, _ => Assert.Fail("The pair did not change.")));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(-5, 40));
+        Assert.Null(cut.Instance.Minimum);
+        Assert.Null(cut.Instance.Maximum);
+        Assert.Equal(["-5", "40"], cut.FindAll("input").Select(input => input.GetAttribute("value")));
+    }
+
+    [Fact]
+    public async Task Reset_that_only_changes_the_upper_thumb_publishes_one_pair()
+    {
+        var changes = new List<(double, double)>();
+        var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 60)
+            .Add(x => x.MinimumChanged, _ => Assert.Fail("The minimum did not change."))
+            .Add(x => x.OnChange, pair => changes.Add(pair)));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset(20, 80));
+        Assert.Equal((20d, 80d), Assert.Single(changes));
+        Assert.Equal(80, cut.Instance.Maximum);
+    }
+
+    [Theory]
+    [InlineData("minimum")]
+    [InlineData("maximum")]
+    [InlineData("pair")]
+    public async Task Disposing_from_a_reset_callback_stops_later_notifications(string stop)
+    {
+        var seen = new List<string>();
+        RangeFieldset? field = null;
+        async Task Notify(string name)
+        {
+            seen.Add(name);
+            if (stop == name) await field!.DisposeAsync();
+        }
+        var cut = Render(p => p.Add(x => x.Minimum, 30).Add(x => x.Maximum, 60)
+            .Add(x => x.MinimumChanged, EventCallback.Factory.Create<double?>(this, (double? _) => Notify("minimum")))
+            .Add(x => x.MaximumChanged, EventCallback.Factory.Create<double?>(this, (double? _) => Notify("maximum")))
+            .Add(x => x.OnChange, EventCallback.Factory.Create<(double, double)>(this, ((double, double) _) => Notify("pair"))));
+        field = cut.Instance;
+        await cut.InvokeAsync(() => field.OnFormReset(20, 80));
+        await cut.Find("input").InputAsync(new ChangeEventArgs { Value = "40" });
+        Assert.Equal(new[] { "minimum", "maximum", "pair" }.Take(seen.Count), seen);
+        Assert.Equal(stop, seen.Last());
+        Assert.Equal(20, field.Minimum);
+    }
+
+    [Theory]
+    [InlineData("maximum")]
+    [InlineData("pair")]
+    [InlineData("move")]
+    public async Task A_reset_from_a_callback_wins_over_the_earlier_operation(string step)
+    {
+        var changes = new List<(double, double)>();
+        RangeFieldset? field = null;
+        var cut = Render(p => p.Add(x => x.Minimum, 30).Add(x => x.Maximum, 60)
+            .Add(x => x.MaximumChanged, EventCallback.Factory.Create<double?>(this, (double? value) =>
+                value == 80 && step != "pair" ? field!.OnFormReset(25, 75) : Task.CompletedTask))
+            .Add(x => x.OnChange, EventCallback.Factory.Create<(double, double)>(this, pair =>
+            {
+                changes.Add(pair);
+                return step == "pair" && pair.Item2 == 80 ? field!.OnFormReset(25, 75) : Task.CompletedTask;
+            })));
+        field = cut.Instance;
+        if (step == "move") await cut.FindAll("input")[1].InputAsync(new ChangeEventArgs { Value = "80" });
+        else await cut.InvokeAsync(() => field.OnFormReset(20, 80));
+        Assert.Equal(step == "pair" ? new[] { (20d, 80d), (25d, 75d) } : new[] { (25d, 75d) }, changes);
+        Assert.Equal(["25", "75"], cut.FindAll("input").Select(input => input.GetAttribute("value")));
+    }
+
+    [Fact]
+    public async Task Disposing_from_a_move_callback_suppresses_the_pair_notification()
+    {
+        RangeFieldset? field = null;
+        var cut = Render(p => p.Add(x => x.Minimum, 30).Add(x => x.Maximum, 60)
+            .Add(x => x.MinimumChanged, EventCallback.Factory.Create<double?>(this, (double? _) => field!.DisposeAsync().AsTask()))
+            .Add(x => x.OnChange, _ => Assert.Fail("A disposed field sent a change.")));
+        field = cut.Instance;
+        await cut.Find("input").InputAsync(new ChangeEventArgs { Value = "35" });
+        Assert.Equal(35, field.Minimum);
+        Assert.Single(JSInterop.Invocations["dispose"]);
+    }
+
     private IRenderedComponent<RangeFieldset> Render(Action<ComponentParameterCollectionBuilder<RangeFieldset>>? more = null) =>
         RenderComponent<RangeFieldset>(p =>
         {
