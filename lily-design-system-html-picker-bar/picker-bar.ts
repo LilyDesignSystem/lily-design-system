@@ -309,7 +309,7 @@ export class PickerBar extends HTMLElement {
             this.setAttribute("themes", csv);
             return; // attributeChangedCallback will render
         }
-        this.#render();
+        if (this.#themePickerEl) this.#themePickerEl.themes = this.#themes;
     }
 
     get locales(): string[] {
@@ -322,7 +322,7 @@ export class PickerBar extends HTMLElement {
             this.setAttribute("locales", csv);
             return;
         }
-        this.#render();
+        if (this.#localePickerEl) this.#localePickerEl.locales = this.#locales;
     }
 
     get sizes(): string[] {
@@ -335,7 +335,7 @@ export class PickerBar extends HTMLElement {
             this.setAttribute("sizes", csv);
             return;
         }
-        this.#render();
+        if (this.#textSizePickerEl) this.#textSizePickerEl.sizes = this.#sizes;
     }
 
     get shareTargets(): ShareTarget[] {
@@ -457,19 +457,21 @@ export class PickerBar extends HTMLElement {
         switch (name) {
             case "themes":
                 this.#themes = value === null ? DEFAULT_THEMES : parseCsv(value);
-                this.#render();
+                if (this.#themePickerEl) this.#themePickerEl.themes = this.#themes;
                 break;
             case "locales":
                 this.#locales = value === null ? [] : parseCsv(value);
-                this.#render();
+                if (this.#localePickerEl) this.#localePickerEl.locales = this.#locales;
                 break;
             case "sizes":
                 this.#sizes = value === null ? DEFAULT_SIZES : parseCsv(value);
-                this.#render();
+                if (this.#textSizePickerEl) this.#textSizePickerEl.sizes = this.#sizes;
                 break;
             case "themes-url":
+                if (this.#themePickerEl) this.#themePickerEl.themesUrl = this.themesUrl;
+                break;
             case "class":
-                this.#render();
+                if (this.#rootEl) this.#rootEl.className = `picker-bar ${value ?? ""}`.trim();
                 break;
             default:
                 break;

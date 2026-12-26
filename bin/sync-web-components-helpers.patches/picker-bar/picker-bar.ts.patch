@@ -251,7 +251,7 @@
 -            return; // attributeChangedCallback will render
 +            return; // attributeChangedCallback applies it
          }
--        this.#render();
+-        if (this.#themePickerEl) this.#themePickerEl.themes = this.#themes;
 +        if (this.#themeEl) this.#themeEl.themes = this.#themes;
      }
  
@@ -260,7 +260,7 @@
              this.setAttribute("locales", csv);
              return;
          }
--        this.#render();
+-        if (this.#localePickerEl) this.#localePickerEl.locales = this.#locales;
 +        if (this.#localeEl) this.#localeEl.locales = this.#locales;
      }
  
@@ -275,7 +275,7 @@
              this.setAttribute("sizes", csv);
              return;
          }
--        this.#render();
+-        if (this.#textSizePickerEl) this.#textSizePickerEl.sizes = this.#sizes;
 +        if (this.#textSizeEl) this.#textSizeEl.sizes = this.#sizes;
 +    }
 +
@@ -488,7 +488,7 @@
          const themesAttr = this.getAttribute("themes");
          if (themesAttr !== null) this.#themes = parseCsv(themesAttr);
          const localesAttr = this.getAttribute("locales");
-@@ -450,54 +500,57 @@
+@@ -450,56 +500,57 @@
          const sizesAttr = this.getAttribute("sizes");
          if (sizesAttr !== null) this.#sizes = parseCsv(sizesAttr);
  
@@ -503,24 +503,26 @@
 +                break;
              case "themes":
 -                this.#themes = value === null ? DEFAULT_THEMES : parseCsv(value);
--                this.#render();
+-                if (this.#themePickerEl) this.#themePickerEl.themes = this.#themes;
 +                this.#themes = value === null ? [...DEFAULT_THEMES] : parseCsv(value);
 +                if (this.#themeEl) this.#themeEl.themes = this.#themes;
                  break;
              case "locales":
                  this.#locales = value === null ? [] : parseCsv(value);
--                this.#render();
+-                if (this.#localePickerEl) this.#localePickerEl.locales = this.#locales;
 +                if (this.#localeEl) this.#localeEl.locales = this.#locales;
                  break;
              case "sizes":
 -                this.#sizes = value === null ? DEFAULT_SIZES : parseCsv(value);
--                this.#render();
+-                if (this.#textSizePickerEl) this.#textSizePickerEl.sizes = this.#sizes;
 +                this.#sizes = value === null ? [...DEFAULT_SIZES] : parseCsv(value);
 +                if (this.#textSizeEl) this.#textSizeEl.sizes = this.#sizes;
                  break;
 -            case "themes-url":
+-                if (this.#themePickerEl) this.#themePickerEl.themesUrl = this.themesUrl;
+-                break;
              case "class":
--                this.#render();
+-                if (this.#rootEl) this.#rootEl.className = `picker-bar ${value ?? ""}`.trim();
 +                if (this.#rootEl) {
 +                    this.#rootEl.className = `picker-bar ${value ?? ""}`.trim();
 +                }
@@ -569,7 +571,7 @@
          // Only when the app names it: a client-side app can leave search out (tasks.md P28-T7).
          let searchEl: SearchPicker | null = null;
          if (this.#labels.search) {
-@@ -523,24 +576,12 @@
+@@ -525,24 +576,12 @@
          Object.assign(localeEl, this.#localeProps);
          root.appendChild(localeEl);
  
@@ -597,7 +599,7 @@
          textSizeEl.defaultValue = "normal";
          Object.assign(textSizeEl, this.#textSizeProps);
          root.appendChild(textSizeEl);
-@@ -551,20 +592,15 @@
+@@ -553,20 +592,15 @@
          Object.assign(shareEl, this.#shareProps);
          root.appendChild(shareEl);
  

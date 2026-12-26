@@ -392,3 +392,104 @@ describe("PickerBar — search is optional (tasks.md P28-T7)", () => {
         expect(tags[0]).toBe("theme-picker");
     });
 });
+
+describe("updates to a mounted picker bar", () => {
+    test.each(["class", "themes-url", "themes", "locales", "sizes"])(
+        "changing %s keeps the active share control mounted and focused",
+        (attribute) => {
+            const bar = mount();
+            const trigger = bar.querySelector<HTMLButtonElement>(".share-picker-button")!;
+            trigger.focus();
+            const values: Record<string, string> = {
+                class: "compact",
+                "themes-url": "/other.css",
+                themes: "light, dark",
+                locales: "es, fr",
+                sizes: "small, normal, large",
+            };
+            bar.setAttribute(attribute, values[attribute]);
+            expect(bar.querySelector(".share-picker-button")).toBe(trigger);
+            expect(document.activeElement).toBe(trigger);
+            bar.removeAttribute(attribute);
+            expect(document.activeElement).toBe(trigger);
+        },
+    );
+
+    test("CSV lists trim whitespace, omit empty entries and restore defaults on removal", () => {
+        const bar = mount();
+        bar.setAttribute("themes", " light , , dark ");
+        bar.setAttribute("locales", " es , , fr ");
+        bar.setAttribute("sizes", "small,, normal, large");
+        expect(bar.themes).toEqual(["light", "dark"]);
+        expect(bar.locales).toEqual(["es", "fr"]);
+        expect(bar.sizes).toEqual(["small", "normal", "large"]);
+        bar.removeAttribute("themes");
+        bar.removeAttribute("locales");
+        bar.removeAttribute("sizes");
+        expect(bar.themes).toEqual(DEFAULT_THEMES);
+        expect(bar.locales).toEqual([]);
+        expect(bar.sizes).toEqual(DEFAULT_SIZES);
+    });
+
+    test("reassigning the same lists leaves focus in an unrelated control", () => {
+        const bar = mount({ themes: ["dark"], sizes: ["normal"] });
+        const trigger = bar.querySelector<HTMLButtonElement>(".share-picker-button")!;
+        trigger.focus();
+        bar.themes = [...bar.themes];
+        bar.locales = [...bar.locales];
+        bar.sizes = [...bar.sizes];
+        expect(document.activeElement).toBe(trigger);
+    });
+});
+
+test("list snapshots are independent and empty theme and size lists restore the defaults", () => {
+    const bar = mount({ themes: ["dark"], sizes: ["small"], links: LINKS });
+    bar.links.pop();
+    bar.themes.push("light");
+    bar.locales.pop();
+    bar.sizes.pop();
+    expect(bar.links).toEqual(LINKS);
+    expect(bar.themes).toEqual(["dark"]);
+    expect(bar.locales).toEqual(LOCALES);
+    expect(bar.sizes).toEqual(["small"]);
+    bar.themes = [];
+    bar.sizes = [];
+    expect(bar.querySelector("theme-picker")).toHaveProperty("themes", DEFAULT_THEMES);
+    expect(bar.querySelector("text-size-picker")).toHaveProperty("sizes", DEFAULT_SIZES);
+});
+
+test("live picker options reach each child, including optional links and time zones", () => {
+    const bar = mount({ labels: { ...LABELS, link: "Pages", timeZone: "Time zone" } });
+    const onNavigate = vi.fn();
+    bar.links = LINKS;
+    bar.linkProps = { onNavigate };
+    bar.searchProps = { action: "/results" };
+    bar.themeProps = { storageKey: "example-theme" };
+    bar.localeProps = { storageKey: "example-language" };
+    bar.timeZoneProps = { locale: "en", zones: ["UTC"] };
+    bar.textSizeProps = { defaultValue: "small" };
+    bar.shareProps = { url: "https://example.org/" };
+    bar.shareTargets = [
+        { id: "email", label: "Email", href: (url: string) => "mailto:?body=" + url },
+    ];
+    expect(bar.labels.link).toBe("Pages");
+    expect(bar.linkPicker?.onNavigate).toBe(bar.linkProps.onNavigate);
+    const search = bar.querySelector("search-picker");
+    expect(search).toHaveProperty("action", bar.searchProps.action);
+    expect(bar.querySelector("theme-picker")).toHaveProperty(
+        "storageKey",
+        bar.themeProps.storageKey,
+    );
+    expect(bar.querySelector("locale-picker")).toHaveProperty(
+        "storageKey",
+        bar.localeProps.storageKey,
+    );
+    const timeZone = bar.querySelector("time-zone-picker");
+    expect(timeZone).toHaveProperty("zones", bar.timeZoneProps.zones);
+    expect(bar.querySelector("text-size-picker")).toHaveProperty(
+        "defaultValue",
+        bar.textSizeProps.defaultValue,
+    );
+    expect(bar.querySelector("share-picker")).toHaveProperty("url", bar.shareProps.url);
+    expect(bar.querySelector("share-picker")).toHaveProperty("targets", bar.shareTargets);
+});

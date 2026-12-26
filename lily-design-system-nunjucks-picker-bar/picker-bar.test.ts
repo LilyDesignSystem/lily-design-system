@@ -487,3 +487,26 @@ describe("PickerBar — search is optional (tasks.md P28-T7)", () => {
         ).toBe(true);
     });
 });
+
+test("missing and empty picker roots leave all optional controllers unset", () => {
+    const empty = {
+        link: null,
+        search: null,
+        theme: null,
+        locale: null,
+        timeZone: null,
+        textSize: null,
+        share: null,
+    };
+    expect(initPickerBar(document.createElement("div"))).toEqual(empty);
+    expect(initPickerBar(document.querySelector<HTMLElement>("#missing")!)).toEqual(empty);
+});
+
+test("autoInit does nothing during server rendering", () => {
+    vi.stubGlobal("document", undefined);
+    try {
+        expect(autoInit()).toEqual([]);
+    } finally {
+        vi.unstubAllGlobals();
+    }
+});
