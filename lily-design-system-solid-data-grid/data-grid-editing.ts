@@ -131,6 +131,19 @@ export function personActions(
     };
 }
 
+/** What `onCellEdit` returned is a save still under way: a promise, or anything with a `then`. */
+export function isPendingSave(result: unknown): result is PromiseLike<unknown> {
+    return typeof (result as PromiseLike<unknown> | null | undefined)?.then === "function";
+}
+
+/**
+ * The words for a save that failed: the reason when it is text, meant for the person, else `fallback`. An `Error`'s message is for
+ * developers ("Failed to fetch"), in no particular language, so it is never shown.
+ */
+export function saveErrorText(reason: unknown, fallback: string | undefined): string {
+    return typeof reason === "string" && reason.trim() !== "" ? reason : (fallback ?? "");
+}
+
 /**
  * The value a draft means. A column's own `parse` wins; an empty number, date, time, select or zoned time is no value. A
  * number is read in the column's locale, else the grid's `locale` (`parseLocaleNumber`).

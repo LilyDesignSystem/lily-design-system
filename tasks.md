@@ -4750,6 +4750,10 @@ yet. Svelte first, then the other nine data-grid catalogs.
       rejection, or `messages.saveFailed`) and announces it; a resolution commits and closes. Undo records only saves that
       succeeded. Verify: a test where a rejected save leaves the old value in `rows` and the draft in the editor, and one
       where a slow save cannot be committed twice.
+      Progress (2026-12-26): Svelte done (spec §8.170–§8.173, six tests, `e2e/slow-save.spec.ts`). Radio choices, undo and redo wait
+      and can fail too. An `Error`'s message is not shown, only text. Left: the other eight catalogs that edit (Alpine's grid does not),
+      then `savingEdit` and `saveFailed` in the 64 label packs as drafts. The kanban board, calendar and Gantt chart also edit in place
+      and do not wait for a promise.
 - [ ] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

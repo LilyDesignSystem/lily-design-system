@@ -56,7 +56,7 @@ a plain grid; cells with rich content, a slower device or another browser will d
 
 [import-sizes.tsv](lily-design-system-svelte-headless/import-sizes.tsv) has what importing one Svelte component alone adds to an
 application, minified and gzipped, without the Svelte runtime. The grid-like helpers are in it too. On 2026-12-26 the data grid
-cost 30.6 kB gzipped, the Gantt chart 36.3, the kanban board 28.7, the calendar 23.5 and the filter 8.6.
+cost 31.4 kB gzipped, the Gantt chart 36.3, the kanban board 28.7, the calendar 23.5 and the filter 8.6.
 
 The data grid is not split into parts (decided 2026-12-26, tasks.md P100-T8). Its template uses every module, so splitting the files
 would save nothing. Only the export code, about 5 kB, could load later, and a copy to the clipboard that has to wait for a download can

@@ -469,6 +469,17 @@ role="rowheader">`.
 - §8.159 An undo or redo whose column can no longer be edited is dropped like
   one whose cell changed since: nothing is reported, and `messages.undoSkipped`
   is announced when given (tasks.md P98-T5).
+- §8.170 When `onCellEdit` returns a promise, the cell is `aria-busy` and its
+  editor stays open and read-only until the promise settles. When it resolves,
+  the edit closes, joins the undo history and is announced; when it returns
+  anything else, that happens at once (tasks.md P89-T1).
+- §8.171 When it rejects, the editor keeps the draft with `aria-invalid` and the
+  reason: the rejection when it is text, else `messages.saveFailed`. It is
+  announced, is not in the undo history, and Enter tries again.
+- §8.172 One save runs at a time. Enter, blur, Escape, an edit of another cell and
+  an undo do nothing until it settles, and `messages.savingEdit` is announced.
+- §8.173 A radio choice, undo or redo that fails keeps the old value and shows the
+  reason in the cell. The undo or redo is still there to try again.
 - §8.33 The table sits in a `data-grid-scroll` region named by `label`
   unless `scroll` is `false`; the region is a tab stop only in table mode.
 - §8.34 `Enter` on a body cell without a widget, and a click outside any
@@ -615,6 +626,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 
 - `validate` and `aria-invalid` on a refused cell were already there; undo and redo are new.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onCellEdit`. `messages.undoAnnouncement(header, text)` / `messages.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **A save that can fail** (§8.170–§8.173, 2026-12-26, tasks.md P89-T1). A grid that closes an editor before the server has answered shows a value that may never have been stored. So `onCellEdit` may return a promise, and nothing says "saved" until it resolves. An `Error`'s message is not shown: it is for developers ("Failed to fetch") and in no particular language, so a consumer who wants the person to read the reason rejects with text. A save under way cannot be called back, so Escape waits too; a consumer whose server may never answer sets a time limit and rejects. The rejection is handled by the grid, so log it before passing it on. In development a failure with no words at all is reported (`messages.saveFailed`). `isPendingSave` and `saveErrorText` in `shared/data-grid-editing.ts` hold the rule. Svelte first; the other catalogs do not wait for a promise yet.
 - **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). The column must also still be editable (P98-T5, §8.159). Otherwise the row was changed since, by someone else or from outside, or the person may no longer edit it, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `messages.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; Blazor since 2026-12-24 (P98-T5); the Alpine grid has no undo.
 
 ## Defaults, locale, fields, labels and direction (0.10.0, 2026-10-17)
@@ -638,7 +650,7 @@ Tests §8.117–§8.148.
 
 Criteria §8.162–§8.168, tasks.md P100-T1 to P100-T6.
 
-**Not split (P100-T8).** The grid adds 30.6 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
+**Not split (P100-T8).** The grid adds 31.4 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
 module, so splitting it would save nothing; only the export code (about 5 kB) could load later, and a copy that waits for a
 download can lose the click that permits it.
 

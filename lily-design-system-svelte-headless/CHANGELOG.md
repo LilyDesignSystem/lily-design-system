@@ -5,7 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- **Added:** `import-sizes.tsv` also has the five grid-like helpers: `svelte-calendar`, `svelte-data-grid` (30.6 kB gzipped), `svelte-filter`, `svelte-gantt-chart` and `svelte-kanban-board`.
+- **Added:** `import-sizes.tsv` also has the five grid-like helpers: `svelte-calendar`, `svelte-data-grid` (31.4 kB gzipped), `svelte-filter`, `svelte-gantt-chart` and `svelte-kanban-board`.
 - **Changed:** importing one of four sliders alone costs more gzipped: `AngleSliderRangeInput` 302 bytes (1,789 to 2,091), `Dial` 92, `RangeInput` 84 and `Slider` 80. The code added keeps values on the native scale and steps, and through form resets and hydration.
 - **Changed:** the recorded import sizes were measured again with Vite 8.4.6, whose bundler moves most of them by a few bytes: `TreeMenu` is 360 bytes smaller gzipped (2,273 to 1,913), `Command` and `InternationalPatientSummary` 76 larger.
 - **Changed:** importing `CurrencyInput` alone costs 86 bytes more gzipped (2,554 to 2,640), and `DateField` 162 bytes less (2,936 to 2,774). `CurrencyInput` hands its field to the shared form reset code, so an edit made straight after a reset is kept; `DateField` uses that code too, in place of its own record of edits.
