@@ -161,6 +161,8 @@ lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-chec
 lily-design-system-nunjucks-headless/components/accordion-reset.js
 lily-design-system-nunjucks-headless/components/after-form-reset.js
 lily-design-system-nunjucks-headless/components/clipboard-button.js
+lily-design-system-alpine-headless/quantity-limits.js
+lily-design-system-nunjucks-headless/components/quantity-limits.js
 lily-design-system-nunjucks-headless/components/clipboard-copy.js
 # Written by bin/generate-core
 docs/core.md

@@ -540,6 +540,7 @@ unico
 Único
 unimportable
 unlayered
+unparseable
 unpiped
 unpopulatable
 Unresulted
@@ -635,3 +636,4 @@ procps
 pwuser
 rootless
 VirtioFS
+vidéo
