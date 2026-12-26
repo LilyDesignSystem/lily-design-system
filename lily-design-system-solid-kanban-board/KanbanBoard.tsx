@@ -8,6 +8,8 @@ import {
     onSettled,
     untrack,
     createMemo,
+    onCleanup,
+    Show,
 } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -54,11 +56,13 @@ import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -246,10 +250,18 @@ export type KanbanLabels = {
     titleEditor?: (cardTitle: string) => string;
     /** Announced after a title edit: (previous title, new title). */
     titleEditAnnouncement?: (previous: string, title: string) => string;
+    /** Announced when `onTitleEdit` returns a promise, and again when something is tried that has to wait for it: (the title it had). */
+    savingTitle?: (cardTitle: string) => string;
+    /** Shown by the title and announced when that promise rejects with no text of its own: (the title it had). */
+    saveTitleFailed?: (cardTitle: string) => string;
     /** Announced after a field edit: (card title, field header, the new text). */
     editAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced when a field's `validate` refuses a value: (card title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (cardTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `onFieldEdit` returns a promise, and again when something is tried that has to wait for it: (card title, field header). */
+    savingEdit?: (cardTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (card title, field header). */
+    saveFailed?: (cardTitle: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier field value back: (card title, field header, the restored text). */
     fieldUndoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies a field edit: (card title, field header, the text). */
@@ -355,10 +367,10 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange" | "child
     fields?: KanbanField[];
     /** Locale for number and date fields. Never defaulted. */
     locale?: string;
-    /** Called with each accepted field edit. The consumer updates `cards`. A field is editable only when this is set (and the board is not `readonly`). */
-    onFieldEdit?: (edit: KanbanFieldEdit) => void;
-    /** Makes card titles editable in place (double-click, or F2 on the card): Enter or leaving the field commits, Escape cancels, an empty title is refused. Lily changes nothing itself; the consumer renames the card. Not for cards with a link (`href`) or a `renderCard`, whose title is not plain text. */
-    onTitleEdit?: (edit: KanbanTitleEdit) => void;
+    /** Called with each accepted field edit. The consumer updates `cards`. A field is editable only when this is set (and the board is not `readonly`). Return a promise when the save can fail: the field is `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to give the person your own reason. */
+    onFieldEdit?: (edit: KanbanFieldEdit) => unknown;
+    /** Makes card titles editable in place (double-click, or F2 on the card): Enter or leaving the field commits, Escape cancels, an empty title is refused. Lily changes nothing itself; the consumer renames the card. Not for cards with a link (`href`) or a `renderCard`, whose title is not plain text. Return a promise when the save can fail, as for `onFieldEdit`. */
+    onTitleEdit?: (edit: KanbanTitleEdit) => unknown;
     /** Base of an export's file name (`.csv`, `.tsv` or `.xlsx` is added). Default `"kanban-board"`. */
     exportFilename?: string;
     /** What an export holds: `"view"` (default) is every card the search and filter leave, column by column; `"selected"` is only the selected cards. */
@@ -492,6 +504,7 @@ export function KanbanBoard(props: Props) {
         | { kind: "menu" }
         | { kind: "cell" }
         | { kind: "editor" }
+        | { kind: "edit"; cardId: string; fieldId: string }
         | { kind: "title-editor" }
         | { kind: "card"; id: string }
         | null;
@@ -714,7 +727,13 @@ export function KanbanBoard(props: Props) {
         !!p.onFieldEdit && !p.readonly && !card.locked && isEditableField(f);
 
     /** The field being edited, if any: the draft is the editor's text. A ref mirrors it so a blur that lands in the same event as Enter sees it cleared. */
-    type Editing = { cardId: string; fieldId: string; draft: Draft; invalid?: boolean };
+    type Editing = {
+        cardId: string;
+        fieldId: string;
+        draft: Draft;
+        invalid?: boolean;
+        error?: string;
+    };
     const [editing, setEditingState] = createSignal<Editing | null>(null);
     const editingRef: { current: Editing | null | null } = { current: null };
     function setEditing(next: Editing | null): void {
@@ -722,24 +741,149 @@ export function KanbanBoard(props: Props) {
         setEditingState(next);
     }
 
+    /** A field, and what it says when its save failed with no editor open (an undo). */
+    type SaveAt = { cardId: string; fieldId: string; error?: string };
+    // One save at a time, so its answer always has a field to go back to (P89-T1b). Handlers read the ref; the signal draws.
+    const savingRef: { current: SaveAt | null } = { current: null };
+    const [saving, setSavingState] = createSignal<SaveAt | null>(null);
+    const [saveError, setSaveError] = createSignal<SaveAt | null>(null);
+    function setSaving(next: SaveAt | null): void {
+        savingRef.current = next;
+        setSavingState(next);
+    }
+    const isAt = (at: SaveAt | null | undefined, cardId: string, fieldId: string): at is SaveAt =>
+        at?.cardId === cardId && at.fieldId === fieldId;
+    let gone = false;
+    onCleanup(() => {
+        gone = true;
+    });
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    function waitsForSave(): boolean {
+        const at = savingRef.current;
+        if (!at) return false;
+        const card = effectiveCards().find((c) => c.id === at.cardId);
+        const f = resolvedFields().find((x) => x.id === at.fieldId);
+        if (card && f) announce(p.labels.savingEdit?.(p.cardLabel(card), f.header));
+        else if (card) announce(p.labels.savingTitle?.(p.cardLabel(card)));
+        return true;
+    }
+
+    /**
+     * Hands an edit to `onFieldEdit`. `saved` runs once the edit is certain, and then `after`, unless the person has moved on from
+     * the editor while the save ran.
+     */
+    function report(
+        card: KanbanCard,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => void,
+        after?: () => void,
+    ): void {
+        const at = { cardId: card.id, fieldId: f.id };
+        setSaveError(null);
+        const certain = handOverEdit(() => p.onFieldEdit?.({ ...at, value, previous }), {
+            busy: (on) => setSaving(on ? at : null),
+            // Cleared first, so the same failure twice is announced twice.
+            waiting: () =>
+                setStatusMessage(p.labels.savingEdit?.(p.cardLabel(card), f.header) ?? ""),
+            settle: (finish) => settle(".kanban-board-field-editor", finish, after),
+            saved,
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    p.labels.saveFailed?.(p.cardLabel(card), f.header),
+                );
+                const current = editingRef.current;
+                if (current && isAt(current, at.cardId, at.fieldId))
+                    setEditing({ ...current, error: text, invalid: true });
+                else setSaveError({ ...at, error: text });
+                announce(
+                    text === reason
+                        ? (p.labels.editRefused?.(p.cardLabel(card), f.header, text) ?? text)
+                        : text,
+                );
+                warnMissingProp(
+                    "KanbanBoard",
+                    "labels.saveFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+    function settle(editor: string, finish: () => void, after?: () => void): void {
+        if (gone) return;
+        const inEditor = rootRef.current?.querySelector(editor) === document.activeElement;
+        finish();
+        if (inEditor && !editingRef.current && !editingTitleRef.current) after?.();
+    }
+
+    /** Typing in the editor answers its message. */
+    function setDraft(draft: Draft): void {
+        const current = editingRef.current;
+        if (!current) return;
+        setEditing({ cardId: current.cardId, fieldId: current.fieldId, draft });
+    }
+
+    /** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
+    function onSelectChange(select: HTMLSelectElement): void {
+        if (waitsForSave()) {
+            select.value = String(editingRef.current?.draft ?? "");
+            return;
+        }
+        setDraft(select.value);
+        commitAndFocus();
+    }
+
+    /** What a field says beside it when its save failed. */
+    const errorAt = (cardId: string, fieldId: string): string | undefined =>
+        [editing(), saveError()].find((x) => isAt(x, cardId, fieldId))?.error;
+    const fieldError = (cardId: string, fieldId: string) => (
+        <Show when={errorAt(cardId, fieldId)}>
+            <span
+                class="kanban-board-field-error"
+                id={`${baseId}-fe-${cardId}-${fieldId}`}
+            >
+                {errorAt(cardId, fieldId)}
+            </span>
+        </Show>
+    );
+
     function startFieldEdit(card: KanbanCard, f: ResolvedField): void {
-        if (!isFieldEditable(f, card)) return;
+        if (!isFieldEditable(f, card) || waitsForSave()) return;
+        setSaveError(null);
         setOpenCardId(null);
         setMoveActiveIndex(-1);
         setEditing({ cardId: card.id, fieldId: f.id, draft: draftOf(f, card.values) });
         pendingFocusRef.current = { kind: "editor" };
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    function commitFieldEdit(refocus = true): boolean {
+    /** Accept the edit and go back to the card. */
+    function commitAndFocus(): void {
         const current = editingRef.current;
-        if (!current) return true;
+        if (!current) return;
+        const { cardId } = current;
+        commitFieldEdit(() => {
+            pendingFocusRef.current = { kind: "card", id: cardId };
+        });
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    function commitFieldEdit(after?: () => void): void {
+        if (waitsForSave()) return;
+        const current = editingRef.current;
+        if (!current) return;
         const { cardId, fieldId, draft } = current;
         const card = effectiveCards().find((c) => c.id === cardId);
         const f = resolvedFields().find((x) => x.id === fieldId);
         if (!card || !f) {
             setEditing(null);
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, card.values, draft);
         if (outcome.invalid) {
@@ -749,28 +893,39 @@ export function KanbanBoard(props: Props) {
                     ? p.labels.editRefused?.(p.cardLabel(card), f.header, outcome.message)
                     : undefined) ?? p.labels.editInvalid?.(p.cardLabel(card), f.header),
             );
-            return false;
+            return;
         }
-        setEditing(null);
-        if (outcome.changed) {
-            historyRef.current = recordEdit(historyRef.current, {
-                ownerId: cardId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            p.onFieldEdit?.({ cardId, fieldId, value: outcome.value, previous: outcome.previous });
-            announce(p.labels.editAnnouncement?.(p.cardLabel(card), f.header, outcome.text));
+        if (!outcome.changed) {
+            setEditing(null);
+            return after?.();
         }
-        if (refocus) pendingFocusRef.current = { kind: "card", id: cardId };
-        return true;
+        const { value, previous, text } = outcome;
+        report(
+            card,
+            f,
+            value,
+            previous,
+            () => {
+                setEditing(null);
+                historyRef.current = recordEdit(historyRef.current, {
+                    ownerId: cardId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                announce(p.labels.editAnnouncement?.(p.cardLabel(card), f.header, text));
+            },
+            after,
+        );
     }
 
     // ---- In-place title editing (`onTitleEdit`) ----
 
     const isTitleEditable = (card: KanbanCard) =>
         !!p.onTitleEdit && !p.readonly && !card.locked && !card.href && !p.renderCard;
-    type EditingTitle = { cardId: string; draft: string };
+    type EditingTitle = { cardId: string; draft: string; error?: string };
+    /** What `saving` holds in place of a field's id while a title is saved. */
+    const TITLE = "";
     const [editingTitle, setEditingTitleState] = createSignal<EditingTitle | null>(null);
     const editingTitleRef: { current: EditingTitle | null | null } = { current: null };
     function setEditingTitle(next: EditingTitle | null): void {
@@ -779,7 +934,7 @@ export function KanbanBoard(props: Props) {
     }
 
     function startTitleEdit(card: KanbanCard): void {
-        if (!isTitleEditable(card)) return;
+        if (!isTitleEditable(card) || waitsForSave()) return;
         setOpenCardId(null);
         setMoveActiveIndex(-1);
         setEditingTitle({ cardId: card.id, draft: p.cardLabel(card) });
@@ -788,16 +943,41 @@ export function KanbanBoard(props: Props) {
 
     function commitTitleEdit(refocus = true): void {
         const current = editingTitleRef.current;
-        if (!current) return;
-        setEditingTitle(null);
-        const card = effectiveCards().find((c) => c.id === current.cardId);
+        if (!current || waitsForSave()) return;
+        const { cardId } = current;
+        const card = effectiveCards().find((c) => c.id === cardId);
         const title = current.draft.trim();
-        if (card && title !== "" && title !== p.cardLabel(card)) {
-            const previous = p.cardLabel(card);
-            p.onTitleEdit?.({ cardId: current.cardId, title, previous });
-            announce(p.labels.titleEditAnnouncement?.(previous, title));
+        const previous = card ? p.cardLabel(card) : title;
+        const after = (): void => {
+            if (refocus) pendingFocusRef.current = { kind: "card", id: cardId };
+        };
+        if (title === "" || title === previous) {
+            setEditingTitle(null);
+            return after();
         }
-        if (refocus) pendingFocusRef.current = { kind: "card", id: current.cardId };
+        setSaveError(null);
+        const certain = handOverEdit(() => p.onTitleEdit?.({ cardId, title, previous }), {
+            busy: (on) => setSaving(on ? { cardId, fieldId: TITLE } : null),
+            waiting: () => setStatusMessage(p.labels.savingTitle?.(previous) ?? ""),
+            settle: (finish) => settle(".kanban-board-title-editor", finish, after),
+            saved: () => {
+                setEditingTitle(null);
+                announce(p.labels.titleEditAnnouncement?.(previous, title));
+            },
+            refused: (reason) => {
+                const text = saveErrorText(reason, p.labels.saveTitleFailed?.(previous));
+                const now = editingTitleRef.current;
+                if (now?.cardId === cardId) setEditingTitle({ ...now, error: text });
+                announce(text);
+                warnMissingProp(
+                    "KanbanBoard",
+                    "labels.saveTitleFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+        if (certain) after();
     }
 
     function onTitleEditorKeyDown(event: KeyboardEvent): void {
@@ -809,6 +989,7 @@ export function KanbanBoard(props: Props) {
             commitTitleEdit();
         } else if (event.key === "Escape") {
             event.preventDefault();
+            if (waitsForSave()) return;
             const current = editingTitleRef.current;
             setEditingTitle(null);
             if (current) pendingFocusRef.current = { kind: "card", id: current.cardId };
@@ -822,6 +1003,7 @@ export function KanbanBoard(props: Props) {
     function stepHistory(direction: "undo" | "redo"): void {
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
+        if (waitsForSave()) return;
         const stack = direction === "undo" ? historyRef.current.undo : historyRef.current.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -838,32 +1020,36 @@ export function KanbanBoard(props: Props) {
             direction === "undo"
                 ? undoEdit(historyRef.current, now)
                 : redoEdit(historyRef.current, now);
-        historyRef.current = step.history;
         if (step.skipped) {
+            historyRef.current = step.history;
             if (card && f) announce(p.labels.fieldUndoSkipped?.(p.cardLabel(card), f.header));
             return;
         }
         if (!step.record || !card || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        p.onFieldEdit?.({ cardId: ownerId, fieldId, value: restored, previous: replaced });
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(card.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        announce(
-            (direction === "undo"
-                ? p.labels.fieldUndoAnnouncement
-                : p.labels.fieldRedoAnnouncement)?.(p.cardLabel(card), f.header, text),
-        );
+        report(card, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            historyRef.current = step.history;
+            announce(
+                (direction === "undo"
+                    ? p.labels.fieldUndoAnnouncement
+                    : p.labels.fieldRedoAnnouncement)?.(p.cardLabel(card), f.header, text),
+            );
+        });
     }
 
     function cancelFieldEdit(): void {
         const current = editingRef.current;
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || waitsForSave()) return;
         setEditing(null);
         pendingFocusRef.current = { kind: "card", id: current.cardId };
     }
@@ -875,7 +1061,7 @@ export function KanbanBoard(props: Props) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            commitFieldEdit();
+            commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             cancelFieldEdit();
@@ -892,9 +1078,13 @@ export function KanbanBoard(props: Props) {
                 : undefined;
             if (card && next) {
                 event.preventDefault();
-                if (commitFieldEdit(false)) startFieldEdit(card, next);
+                const { cardId } = current;
+                // Opened once the DOM is up to date, so it starts from what the save left, not from what it began with.
+                commitFieldEdit(() => {
+                    pendingFocusRef.current = { kind: "edit", cardId, fieldId: next.id };
+                });
             } else {
-                commitFieldEdit(false);
+                commitFieldEdit();
             }
         }
     }
@@ -1181,6 +1371,10 @@ export function KanbanBoard(props: Props) {
                 const editor = root.querySelector<HTMLInputElement>(".kanban-board-title-editor");
                 editor?.focus({ preventScroll: true });
                 editor?.select();
+            } else if (pending.kind === "edit") {
+                const card = effectiveCards().find((c) => c.id === pending.cardId);
+                const f = resolvedFields().find((x) => x.id === pending.fieldId);
+                if (card && f) startFieldEdit(card, f);
             } else if (pending.kind === "editor") {
                 const editor = root.querySelector<HTMLInputElement>(".kanban-board-field-editor");
                 editor?.focus({ preventScroll: true });
@@ -1209,6 +1403,31 @@ export function KanbanBoard(props: Props) {
             }
         });
     });
+
+    // New data draws the cards again, so an open editor is a new element without the focus it had, and Chromium blurs the old one as it
+    // goes. The focus and the caret are given back, and that blur commits nothing.
+    let redrawing = false;
+    createEffect(
+        () => {
+            effectiveCards();
+            const active = document.activeElement as HTMLInputElement | null;
+            redrawing =
+                !!rootRef.current?.contains(active) &&
+                !!active?.matches(".kanban-board-field-editor, .kanban-board-title-editor");
+            // A new object each time: an effect given the same value again does not run.
+            return { hadEditor: redrawing, caret: active?.selectionStart ?? null };
+        },
+        ({ hadEditor, caret }) => {
+            redrawing = false;
+            const root = rootRef.current;
+            if (!hadEditor || !root || root.contains(document.activeElement)) return;
+            const editor = root.querySelector<HTMLInputElement>(
+                ".kanban-board-field-editor, .kanban-board-title-editor",
+            );
+            editor?.focus({ preventScroll: true });
+            if (caret !== null) editor?.setSelectionRange(caret, caret);
+        },
+    );
 
     // ---------------------------------------------------------------
     // Pointer drag-and-drop (supplementary, never the only path)
@@ -2012,48 +2231,95 @@ export function KanbanBoard(props: Props) {
                                                                             {editingTitle()
                                                                                 ?.cardId ===
                                                                             card.id ? (
-                                                                                <input
-                                                                                    class="kanban-board-title-editor"
-                                                                                    type="text"
-                                                                                    aria-label={
-                                                                                        p.labels
-                                                                                            .titleEditor
-                                                                                            ? p.labels.titleEditor(
-                                                                                                  p.cardLabel(
+                                                                                <>
+                                                                                    <input
+                                                                                        class="kanban-board-title-editor"
+                                                                                        type="text"
+                                                                                        aria-label={
+                                                                                            p.labels
+                                                                                                .titleEditor
+                                                                                                ? p.labels.titleEditor(
+                                                                                                      p.cardLabel(
+                                                                                                          card,
+                                                                                                      ),
+                                                                                                  )
+                                                                                                : p.cardLabel(
                                                                                                       card,
-                                                                                                  ),
-                                                                                              )
-                                                                                            : p.cardLabel(
-                                                                                                  card,
-                                                                                              )
-                                                                                    }
-                                                                                    value={
-                                                                                        editingTitle()!
-                                                                                            .draft
-                                                                                    }
-                                                                                    defaultValue={
-                                                                                        editingTitle()!
-                                                                                            .draft
-                                                                                    }
-                                                                                    onInput={(e) =>
-                                                                                        setEditingTitle(
+                                                                                                  )
+                                                                                        }
+                                                                                        aria-invalid={attr(
+                                                                                            editingTitle()
+                                                                                                ?.error
+                                                                                                ? "true"
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        aria-describedby={attr(
+                                                                                            editingTitle()
+                                                                                                ?.error
+                                                                                                ? `${baseId}-title-error`
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        aria-busy={attr(
+                                                                                            isAt(
+                                                                                                saving(),
+                                                                                                card.id,
+                                                                                                TITLE,
+                                                                                            )
+                                                                                                ? "true"
+                                                                                                : undefined,
+                                                                                        )}
+                                                                                        readonly={
+                                                                                            !!saving()
+                                                                                        }
+                                                                                        value={
+                                                                                            editingTitle()!
+                                                                                                .draft
+                                                                                        }
+                                                                                        defaultValue={
+                                                                                            editingTitle()!
+                                                                                                .draft
+                                                                                        }
+                                                                                        onInput={(
+                                                                                            e,
+                                                                                        ) =>
+                                                                                            setEditingTitle(
+                                                                                                {
+                                                                                                    cardId: card.id,
+                                                                                                    draft: e
+                                                                                                        .currentTarget
+                                                                                                        .value,
+                                                                                                },
+                                                                                            )
+                                                                                        }
+                                                                                        onKeyDown={
+                                                                                            onTitleEditorKeyDown
+                                                                                        }
+                                                                                        onBlur={() => {
+                                                                                            if (
+                                                                                                !redrawing
+                                                                                            )
+                                                                                                commitTitleEdit(
+                                                                                                    false,
+                                                                                                );
+                                                                                        }}
+                                                                                    />
+                                                                                    <Show
+                                                                                        when={
+                                                                                            editingTitle()
+                                                                                                ?.error
+                                                                                        }
+                                                                                    >
+                                                                                        <span
+                                                                                            class="kanban-board-title-error"
+                                                                                            id={`${baseId}-title-error`}
+                                                                                        >
                                                                                             {
-                                                                                                cardId: card.id,
-                                                                                                draft: e
-                                                                                                    .currentTarget
-                                                                                                    .value,
-                                                                                            },
-                                                                                        )
-                                                                                    }
-                                                                                    onKeyDown={
-                                                                                        onTitleEditorKeyDown
-                                                                                    }
-                                                                                    onBlur={() =>
-                                                                                        commitTitleEdit(
-                                                                                            false,
-                                                                                        )
-                                                                                    }
-                                                                                />
+                                                                                                editingTitle()
+                                                                                                    ?.error
+                                                                                            }
+                                                                                        </span>
+                                                                                    </Show>
+                                                                                </>
                                                                             ) : p.renderCard ? (
                                                                                 p.renderCard({
                                                                                     card,
@@ -2151,6 +2417,15 @@ export function KanbanBoard(props: Props) {
                                                                                                                             data-field={attr(
                                                                                                                                 f.id,
                                                                                                                             )}
+                                                                                                                            aria-busy={attr(
+                                                                                                                                isAt(
+                                                                                                                                    saving(),
+                                                                                                                                    card.id,
+                                                                                                                                    f.id,
+                                                                                                                                )
+                                                                                                                                    ? "true"
+                                                                                                                                    : undefined,
+                                                                                                                            )}
                                                                                                                             data-editing=""
                                                                                                                         >
                                                                                                                             <span
@@ -2179,33 +2454,38 @@ export function KanbanBoard(props: Props) {
                                                                                                                                             ? true
                                                                                                                                             : undefined,
                                                                                                                                     )}
+                                                                                                                                    aria-describedby={attr(
+                                                                                                                                        editing()
+                                                                                                                                            ?.error
+                                                                                                                                            ? `${baseId}-fe-${card.id}-${f.id}`
+                                                                                                                                            : undefined,
+                                                                                                                                    )}
                                                                                                                                     value={String(
                                                                                                                                         editing()!
                                                                                                                                             .draft ??
                                                                                                                                             "",
                                                                                                                                     )}
+                                                                                                                                    aria-disabled={attr(
+                                                                                                                                        saving()
+                                                                                                                                            ? "true"
+                                                                                                                                            : undefined,
+                                                                                                                                    )}
                                                                                                                                     onChange={(
                                                                                                                                         e,
-                                                                                                                                    ) => {
-                                                                                                                                        setEditing(
-                                                                                                                                            {
-                                                                                                                                                ...editing()!,
-                                                                                                                                                draft: e
-                                                                                                                                                    .target
-                                                                                                                                                    .value,
-                                                                                                                                                invalid: false,
-                                                                                                                                            },
-                                                                                                                                        );
-                                                                                                                                        commitFieldEdit();
-                                                                                                                                    }}
+                                                                                                                                    ) =>
+                                                                                                                                        onSelectChange(
+                                                                                                                                            e.currentTarget,
+                                                                                                                                        )
+                                                                                                                                    }
                                                                                                                                     onKeyDown={
                                                                                                                                         onEditorKeyDown
                                                                                                                                     }
-                                                                                                                                    onBlur={() =>
-                                                                                                                                        commitFieldEdit(
-                                                                                                                                            false,
+                                                                                                                                    onBlur={() => {
+                                                                                                                                        if (
+                                                                                                                                            !redrawing
                                                                                                                                         )
-                                                                                                                                    }
+                                                                                                                                            commitFieldEdit();
+                                                                                                                                    }}
                                                                                                                                 >
                                                                                                                                     <option value="" />
                                                                                                                                     {(
@@ -2243,6 +2523,12 @@ export function KanbanBoard(props: Props) {
                                                                                                                                             ? true
                                                                                                                                             : undefined,
                                                                                                                                     )}
+                                                                                                                                    aria-describedby={attr(
+                                                                                                                                        editing()
+                                                                                                                                            ?.error
+                                                                                                                                            ? `${baseId}-fe-${card.id}-${f.id}`
+                                                                                                                                            : undefined,
+                                                                                                                                    )}
                                                                                                                                     type={
                                                                                                                                         kind ===
                                                                                                                                         "number"
@@ -2271,28 +2557,32 @@ export function KanbanBoard(props: Props) {
                                                                                                                                             .draft ??
                                                                                                                                             "",
                                                                                                                                     )}
+                                                                                                                                    readonly={
+                                                                                                                                        !!saving()
+                                                                                                                                    }
                                                                                                                                     onInput={(
                                                                                                                                         e,
                                                                                                                                     ) =>
-                                                                                                                                        setEditing(
-                                                                                                                                            {
-                                                                                                                                                ...editing()!,
-                                                                                                                                                draft: e
-                                                                                                                                                    .target
-                                                                                                                                                    .value,
-                                                                                                                                                invalid: false,
-                                                                                                                                            },
+                                                                                                                                        setDraft(
+                                                                                                                                            e
+                                                                                                                                                .currentTarget
+                                                                                                                                                .value,
                                                                                                                                         )
                                                                                                                                     }
                                                                                                                                     onKeyDown={
                                                                                                                                         onEditorKeyDown
                                                                                                                                     }
-                                                                                                                                    onBlur={() =>
-                                                                                                                                        commitFieldEdit(
-                                                                                                                                            false,
+                                                                                                                                    onBlur={() => {
+                                                                                                                                        if (
+                                                                                                                                            !redrawing
                                                                                                                                         )
-                                                                                                                                    }
+                                                                                                                                            commitFieldEdit();
+                                                                                                                                    }}
                                                                                                                                 />
+                                                                                                                            )}
+                                                                                                                            {fieldError(
+                                                                                                                                card.id,
+                                                                                                                                f.id,
                                                                                                                             )}
                                                                                                                         </span>
                                                                                                                     );
@@ -2308,6 +2598,15 @@ export function KanbanBoard(props: Props) {
                                                                                                                         class="kanban-board-card-field"
                                                                                                                         data-field={attr(
                                                                                                                             f.id,
+                                                                                                                        )}
+                                                                                                                        aria-busy={attr(
+                                                                                                                            isAt(
+                                                                                                                                saving(),
+                                                                                                                                card.id,
+                                                                                                                                f.id,
+                                                                                                                            )
+                                                                                                                                ? "true"
+                                                                                                                                : undefined,
                                                                                                                         )}
                                                                                                                         data-type={attr(
                                                                                                                             f.type ??
@@ -2352,6 +2651,10 @@ export function KanbanBoard(props: Props) {
                                                                                                                                     text
                                                                                                                                 }
                                                                                                                             </span>
+                                                                                                                        )}
+                                                                                                                        {fieldError(
+                                                                                                                            card.id,
+                                                                                                                            f.id,
                                                                                                                         )}
                                                                                                                     </span>
                                                                                                                 );

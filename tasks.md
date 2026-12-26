@@ -4761,8 +4761,11 @@ yet. Svelte first, then the other nine data-grid catalogs.
       Progress (2026-12-26): Svelte done for all three (`slow-save.test.ts` in each), kanban titles too; the logic is
       `handOverEdit` in `shared/edit-history.ts`. Checking it in Chromium showed that Tab from one field to the next closed the next
       editor, because Chromium sends a blur as the old one is removed; fixed in Svelte. React done too (it never had that blur; checked in three browsers). A field that Tab opens after a save must start
-      from the record as it is then, not as it was before the save (`slow-save.test` covers it). Left: Vue, Solid, Angular, HTML,
-      Nunjucks, Web Components and Blazor (check each for the same blur), then `savingEdit`, `saveFailed`, `savingTitle` and
+      from the record as it is then, not as it was before the save (`slow-save.test` covers it). Solid and Vue done, checked in the
+      same three browsers: Vue had the blur too, and calls the props `fieldEditHandler` and `titleEditHandler`, as an event cannot be
+      waited for; in Solid, new data had left the Gantt chart's typed fields unchanged and taken focus from an open kanban or
+      calendar editor, both fixed. Left: Angular, HTML, Nunjucks, Web Components and Blazor (check each for the blur and for new data
+      arriving while an editor is open), then `savingEdit`, `saveFailed`, `savingTitle` and
       `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow

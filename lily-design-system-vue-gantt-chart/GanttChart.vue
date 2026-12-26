@@ -97,6 +97,10 @@ export type GanttLabels = {
     editInvalid?: (taskLabel: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (task label, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (taskLabel: string, fieldHeader: string, message: string) => string;
+    /** Announced when `fieldEditHandler` returns a promise, and again when something is tried that has to wait for it: (task label, field header). */
+    savingEdit?: (taskLabel: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (task label, field header). */
+    saveFailed?: (taskLabel: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (task label, field header, the restored text). */
     undoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (task label, field header, the text). */
@@ -182,6 +186,12 @@ export type Props = {
     exportScope?: "all" | "visible";
     /** Called before the download with the finished file. Return `false` to skip the built-in download. */
     exportHandler?: (file: GanttExport) => boolean | void;
+    /**
+     * Called with each accepted field edit, after the `field-edit` event, for a save that can fail. Return a promise: the field is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to
+     * give the person your own reason. Setting it makes fields editable, as a `field-edit` listener does.
+     */
+    fieldEditHandler?: (edit: GanttFieldEdit) => unknown;
     /** Called before a copy puts text on the clipboard. Return `false` to take over (nothing is copied). The `copy` event fires first. */
     copyHandler?: (copy: { text: string; rowCount: number }) => boolean | void;
     /** Renders only the task rows in view (windowing). The chart gets a scroll area of `height` px; every row is assumed `rowHeight` px tall. */
@@ -289,13 +299,16 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds } from "./unavailable";
+import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -339,6 +352,7 @@ const props = withDefaults(defineProps<Props>(), {
     exportFilename: "gantt-chart",
     exportScope: "all",
     exportHandler: undefined,
+    fieldEditHandler: undefined,
     virtualize: undefined,
     taskLabel: undefined,
     labels: () => ({}),
@@ -376,8 +390,9 @@ const emit = defineEmits<{
 }>();
 
 // The listener's presence decides whether fields are editable, so it is read from the vnode.
-const hasFieldEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
+const hearsFieldEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
     ?.onFieldEdit;
+const hasFieldEdit = (): boolean => hearsFieldEdit || !!props.fieldEditHandler;
 
 const baseId = nextGanttChartId();
 const dependencyId = (taskId: string) => `${baseId}-deps-${taskId}`;
@@ -464,7 +479,7 @@ watch(search, (query) => {
 // Typed fields, inline editing, export
 // ---------------------------------------------------------------
 
-const isFieldEditable = (f: GanttField) => hasFieldEdit && !props.readonly && isEditableField(f);
+const isFieldEditable = (f: GanttField) => hasFieldEdit() && !props.readonly && isEditableField(f);
 const fieldText = (f: ResolvedField, task: GanttTask): string => fieldTextOf(f, task.values);
 const editorValue = (draft: Draft): string => String(draft ?? "");
 
@@ -474,12 +489,118 @@ const editingField = ref<{
     fieldId: string;
     draft: Draft;
     invalid?: boolean;
+    error?: string;
 } | null>(null);
 /** Accepted field edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `field-edit` like any edit. */
 let history: EditHistory = EMPTY_HISTORY;
 
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { taskId: string; fieldId: string; error?: string };
+// One save at a time, so its answer always has a field to go back to (P89-T1b).
+const saving = ref<SaveAt | null>(null);
+const saveError = ref<SaveAt | null>(null);
+const isAt = (at: SaveAt | null, taskId: string, fieldId: string): boolean =>
+    at?.taskId === taskId && at.fieldId === fieldId;
+
+/** Whether an edit has to wait for the save under way; says which one it waits for. */
+function waitsForSave(): boolean {
+    const at = saving.value;
+    if (!at) return false;
+    const task = taskById.value.get(at.taskId);
+    const f = resolvedFields.value.find((x) => x.id === at.fieldId);
+    if (task && f) announce(props.labels?.savingEdit?.(resolveTaskLabel(task), f.header));
+    return true;
+}
+
+/**
+ * Reports an edit: `field-edit`, then `fieldEditHandler`. `saved` runs once the edit is certain, and then `after`, unless the person
+ * has moved on from the editor while the save ran.
+ */
+function report(
+    task: GanttTask,
+    f: ResolvedField,
+    value: unknown,
+    previous: unknown,
+    saved: () => void,
+    after?: () => void,
+): void {
+    const at = { taskId: task.id, fieldId: f.id };
+    const edit = { ...at, value, previous };
+    saveError.value = null;
+    const save = (): unknown => {
+        emit("field-edit", edit);
+        return props.fieldEditHandler?.(edit);
+    };
+    const certain = handOverEdit(save, {
+        busy: (on) => (saving.value = on ? at : null),
+        // Cleared first, so the same failure twice is announced twice.
+        waiting: () =>
+            (statusMessage.value =
+                props.labels?.savingEdit?.(resolveTaskLabel(task), f.header) ?? ""),
+        settle: (finish) => settle(".gantt-chart-field-editor", finish, after),
+        saved,
+        refused: (reason) => {
+            const text = saveErrorText(
+                reason,
+                props.labels?.saveFailed?.(resolveTaskLabel(task), f.header),
+            );
+            if (editingField.value && isAt(editingField.value, at.taskId, at.fieldId))
+                editingField.value = { ...editingField.value, error: text, invalid: true };
+            else saveError.value = { ...at, error: text };
+            announce(
+                text === reason
+                    ? (props.labels?.editRefused?.(resolveTaskLabel(task), f.header, text) ?? text)
+                    : text,
+            );
+            warnMissingProp(
+                "GanttChart",
+                "labels.saveFailed",
+                text,
+                "A save failed and nothing says so.",
+            );
+        },
+    });
+    if (certain) after?.();
+}
+
+/** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+function settle(editor: string, finish: () => void, after?: () => void): void {
+    const root = rootEl.value;
+    if (!root) return;
+    const inEditor = root.querySelector(editor) === document.activeElement;
+    finish();
+    if (inEditor && !editingField.value) after?.();
+}
+
+/** Typing in the editor answers its message. */
+function setDraft(draft: Draft): void {
+    const current = editingField.value;
+    if (current) editingField.value = { taskId: current.taskId, fieldId: current.fieldId, draft };
+}
+
+/** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
+function onSelectChange(event: Event): void {
+    const select = event.currentTarget as HTMLSelectElement;
+    if (waitsForSave()) {
+        select.value = editorValue(editingField.value?.draft ?? "");
+        return;
+    }
+    setDraft(select.value);
+    commitAndFocus();
+}
+
+/** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
+function onEditorBlur(taskId: string, fieldId: string): void {
+    if (editingField.value && isAt(editingField.value, taskId, fieldId)) commitFieldEdit();
+}
+
+/** What a field says beside it when its save failed. */
+const fieldError = (taskId: string, fieldId: string): string | undefined =>
+    [editingField.value, saveError.value].find((at) => at && isAt(at, taskId, fieldId))?.error;
+
 async function startFieldEdit(task: GanttTask, f: ResolvedField): Promise<void> {
-    if (!isFieldEditable(f)) return;
+    if (!isFieldEditable(f) || waitsForSave()) return;
+    saveError.value = null;
     editingTaskId.value = null;
     editingField.value = { taskId: task.id, fieldId: f.id, draft: draftOf(f, task.values) };
     await nextTick();
@@ -495,16 +616,29 @@ async function startFieldEdit(task: GanttTask, f: ResolvedField): Promise<void> 
         editor.select();
 }
 
-/** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-function commitFieldEdit(): boolean {
+/** Accept the edit and go back to the cell. */
+function commitAndFocus(): void {
+    commitFieldEdit(() => void focusActiveCell());
+}
+
+/** Tab: open the next field once the consumer's data is back in the props, so it starts from what the save left. */
+async function openNext(taskId: string, next: ResolvedField): Promise<void> {
+    await nextTick();
+    const task = taskById.value.get(taskId);
+    if (task) void startFieldEdit(task, next);
+}
+
+/** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+function commitFieldEdit(after?: () => void): void {
+    if (waitsForSave()) return;
     const current = editingField.value;
-    if (!current) return true;
+    if (!current) return;
     const { taskId, fieldId, draft } = current;
     const task = taskById.value.get(taskId);
     const f = resolvedFields.value.find((x) => x.id === fieldId);
     if (!task || !f) {
         editingField.value = null;
-        return true;
+        return after?.();
     }
     const outcome = evaluateEdit(f, task.values, draft);
     if (outcome.invalid) {
@@ -514,26 +648,32 @@ function commitFieldEdit(): boolean {
                 ? props.labels?.editRefused?.(resolveTaskLabel(task), f.header, outcome.message)
                 : undefined) ?? props.labels?.editInvalid?.(resolveTaskLabel(task), f.header),
         );
-        return false;
+        return;
     }
-    editingField.value = null;
-    if (outcome.changed) {
-        history = recordEdit(history, {
-            ownerId: taskId,
-            fieldId,
-            value: outcome.value,
-            previous: outcome.previous,
-        });
-        emit("field-edit", { taskId, fieldId, value: outcome.value, previous: outcome.previous });
-        announce(props.labels?.editAnnouncement?.(resolveTaskLabel(task), f.header, outcome.text));
+    if (!outcome.changed) {
+        editingField.value = null;
+        return after?.();
     }
-    return true;
+    const { value, previous, text } = outcome;
+    report(
+        task,
+        f,
+        value,
+        previous,
+        () => {
+            editingField.value = null;
+            history = recordEdit(history, { ownerId: taskId, fieldId, value, previous });
+            announce(props.labels?.editAnnouncement?.(resolveTaskLabel(task), f.header, text));
+        },
+        after,
+    );
 }
 
 /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `field-edit`. */
 function stepHistory(direction: "undo" | "redo"): void {
     // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
     // (P98-T5), or the step is dropped.
+    if (waitsForSave()) return;
     const stack = direction === "undo" ? history.undo : history.redo;
     const top = stack[stack.length - 1];
     if (!top) return;
@@ -547,32 +687,35 @@ function stepHistory(direction: "undo" | "redo"): void {
               }
             : undefined;
     const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
-    history = step.history;
     if (step.skipped) {
+        history = step.history;
         if (task && f) announce(props.labels?.undoSkipped?.(resolveTaskLabel(task), f.header));
         return;
     }
     if (!step.record || !task || !f) return;
-    const { ownerId, fieldId, value, previous } = step.record;
+    const { fieldId, value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
-    emit("field-edit", { taskId: ownerId, fieldId, value: restored, previous: replaced });
     const text =
         restored === null || restored === undefined
             ? ""
             : f.format
               ? f.format(restored, { ...(task.values ?? {}), [fieldId]: restored })
               : String(restored);
-    announce(
-        (direction === "undo" ? props.labels?.undoAnnouncement : props.labels?.redoAnnouncement)?.(
-            resolveTaskLabel(task),
-            f.header,
-            text,
-        ),
-    );
+    report(task, f, restored, replaced, () => {
+        // A step whose save failed is still there to try again.
+        history = step.history;
+        announce(
+            (direction === "undo"
+                ? props.labels?.undoAnnouncement
+                : props.labels?.redoAnnouncement)?.(resolveTaskLabel(task), f.header, text),
+        );
+    });
 }
 
 function cancelFieldEdit(): void {
+    // A save under way cannot be called back, so its editor waits for the answer.
+    if (waitsForSave()) return;
     editingField.value = null;
     void focusActiveCell();
 }
@@ -584,7 +727,7 @@ function onFieldEditorKeydown(event: KeyboardEvent): void {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter") {
         event.preventDefault();
-        if (commitFieldEdit()) void focusActiveCell();
+        commitAndFocus();
     } else if (event.key === "Escape") {
         event.preventDefault();
         cancelFieldEdit();
@@ -599,7 +742,7 @@ function onFieldEditorKeydown(event: KeyboardEvent): void {
         );
         if (task && next) {
             event.preventDefault();
-            if (commitFieldEdit()) void startFieldEdit(task, next);
+            commitFieldEdit(() => void openNext(current.taskId, next));
         } else {
             commitFieldEdit();
         }
@@ -995,13 +1138,13 @@ function onGridKeydown(event: KeyboardEvent): void {
     if (!cell) return;
     // The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes forward.
     const key = logicalKey(event.key, isRtl(cell));
-    const historyAction = hasFieldEdit && !props.readonly ? historyKey(event) : null;
+    const historyAction = hasFieldEdit() && !props.readonly ? historyKey(event) : null;
     if (historyAction) {
         event.preventDefault();
         stepHistory(historyAction);
         return;
     }
-    if (event.key === "F2" && hasFieldEdit) {
+    if (event.key === "F2" && hasFieldEdit()) {
         // F2: edit the task's first editable field (the keyboard twin of clicking its value).
         const row = rows.value[activeRow.value];
         const first = resolvedFields.value.find(isFieldEditable);
@@ -1494,6 +1637,9 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                     v-for="f in resolvedFields"
                                     :key="f.id"
                                     :data-field="f.id"
+                                    :aria-busy="
+                                        isAt(saving, view.row.task.id, f.id) ? 'true' : undefined
+                                    "
                                     :data-type="f.type ?? 'text'"
                                     :data-align="f.align"
                                 >
@@ -1514,17 +1660,16 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                             :aria-invalid="
                                                 editingField.invalid ? 'true' : undefined
                                             "
-                                            :value="editorValue(editingField.draft)"
-                                            @change="
-                                                (e) => {
-                                                    editingField!.draft = (
-                                                        e.target as HTMLSelectElement
-                                                    ).value;
-                                                    if (commitFieldEdit()) void focusActiveCell();
-                                                }
+                                            :aria-describedby="
+                                                editingField.error
+                                                    ? `${baseId}-fe-${view.row.task.id}-${f.id}`
+                                                    : undefined
                                             "
+                                            :value="editorValue(editingField.draft)"
+                                            :aria-disabled="saving ? 'true' : undefined"
+                                            @change="onSelectChange"
                                             @keydown="onFieldEditorKeydown"
-                                            @blur="commitFieldEdit()"
+                                            @blur="onEditorBlur(view.row.task.id, f.id)"
                                         >
                                             <option value=""></option>
                                             <option
@@ -1543,6 +1688,11 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                             :aria-invalid="
                                                 editingField.invalid ? 'true' : undefined
                                             "
+                                            :aria-describedby="
+                                                editingField.error
+                                                    ? `${baseId}-fe-${view.row.task.id}-${f.id}`
+                                                    : undefined
+                                            "
                                             :type="
                                                 editorKind(f) === 'number'
                                                     ? 'number'
@@ -1556,16 +1706,13 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                                 editorKind(f) === 'number' ? 'decimal' : undefined
                                             "
                                             :value="editorValue(editingField.draft)"
+                                            :readonly="!!saving"
                                             @input="
-                                                (e) => {
-                                                    editingField!.draft = (
-                                                        e.target as HTMLInputElement
-                                                    ).value;
-                                                    editingField!.invalid = false;
-                                                }
+                                                (e) =>
+                                                    setDraft((e.target as HTMLInputElement).value)
                                             "
                                             @keydown="onFieldEditorKeydown"
-                                            @blur="commitFieldEdit()"
+                                            @blur="onEditorBlur(view.row.task.id, f.id)"
                                         />
                                     </template>
                                     <template v-else-if="isFieldEditable(f)">
@@ -1586,6 +1733,12 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                         </button>
                                     </template>
                                     <template v-else>{{ fieldText(f, view.row.task) }}</template>
+                                    <span
+                                        v-if="fieldError(view.row.task.id, f.id)"
+                                        :id="`${baseId}-fe-${view.row.task.id}-${f.id}`"
+                                        class="gantt-chart-field-error"
+                                        >{{ fieldError(view.row.task.id, f.id) }}</span
+                                    >
                                 </GanttTableTD>
                                 <GanttTableTD
                                     v-for="cell in view.cells"
