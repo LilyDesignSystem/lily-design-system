@@ -18,7 +18,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-kanban-board	115841	492266
 @lilydesignsystem/angular-link-picker	13497	53345
 @lilydesignsystem/angular-locale-picker	37095	132154
-@lilydesignsystem/angular-locale-translations	342998	1696900
+@lilydesignsystem/angular-locale-translations	378247	1815450
 @lilydesignsystem/angular-markdown-editor	16225	63647
 @lilydesignsystem/angular-menu-picker	11062	43966
 @lilydesignsystem/angular-motion-picker	16459	65108
@@ -42,7 +42,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-kanban-board	48341	181906
 @lilydesignsystem/html-link-picker	8633	27387
 @lilydesignsystem/html-locale-picker	23916	74324
-@lilydesignsystem/html-locale-translations	344819	1704015
+@lilydesignsystem/html-locale-translations	378248	1815399
 @lilydesignsystem/html-markdown-editor	10531	31458
 @lilydesignsystem/html-menu-picker	7630	23568
 @lilydesignsystem/html-motion-picker	10833	34879
@@ -67,7 +67,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/nunjucks-link-picker	8621	25745
 @lilydesignsystem/nunjucks-listbox-behavior	5013	13509
 @lilydesignsystem/nunjucks-locale-picker	22451	70492
-@lilydesignsystem/nunjucks-locale-translations	348062	1715196
+@lilydesignsystem/nunjucks-locale-translations	381472	1827434
 @lilydesignsystem/nunjucks-markdown-editor	9498	27381
 @lilydesignsystem/nunjucks-menu-picker	7402	21669
 @lilydesignsystem/nunjucks-motion-picker	9722	29982
@@ -91,7 +91,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-kanban-board	44881	176180
 @lilydesignsystem/react-link-picker	7641	22970
 @lilydesignsystem/react-locale-picker	20188	62653
-@lilydesignsystem/react-locale-translations	344812	1704028
+@lilydesignsystem/react-locale-translations	378246	1815412
 @lilydesignsystem/react-markdown-editor	9753	28411
 @lilydesignsystem/react-menu-picker	6790	19849
 @lilydesignsystem/react-motion-picker	8486	25449
@@ -115,7 +115,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-kanban-board	193148	1446720
 @lilydesignsystem/solid-link-picker	16460	68512
 @lilydesignsystem/solid-locale-picker	47191	166560
-@lilydesignsystem/solid-locale-translations	344812	1704028
+@lilydesignsystem/solid-locale-translations	378248	1815412
 @lilydesignsystem/solid-markdown-editor	19223	76249
 @lilydesignsystem/solid-menu-picker	13515	56047
 @lilydesignsystem/solid-motion-picker	19462	81659
@@ -139,7 +139,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-kanban-board	67851	253271
 @lilydesignsystem/svelte-link-picker	8446	26284
 @lilydesignsystem/svelte-locale-picker	23602	74994
-@lilydesignsystem/svelte-locale-translations	344809	1704040
+@lilydesignsystem/svelte-locale-translations	378261	1815453
 @lilydesignsystem/svelte-markdown-editor	11214	33758
 @lilydesignsystem/svelte-menu-picker	7376	21803
 @lilydesignsystem/svelte-motion-picker	10063	31581
@@ -164,7 +164,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-kanban-board	44722	146933
 @lilydesignsystem/vue-link-picker	7684	20069
 @lilydesignsystem/vue-locale-picker	19837	56735
-@lilydesignsystem/vue-locale-translations	344816	1704005
+@lilydesignsystem/vue-locale-translations	378246	1815389
 @lilydesignsystem/vue-markdown-editor	9743	26161
 @lilydesignsystem/vue-menu-picker	6710	17176
 @lilydesignsystem/vue-motion-picker	8471	22228
@@ -188,7 +188,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-kanban-board	47924	183905
 @lilydesignsystem/web-components-link-picker	8747	27893
 @lilydesignsystem/web-components-locale-picker	24851	78419
-@lilydesignsystem/web-components-locale-translations	344845	1704135
+@lilydesignsystem/web-components-locale-translations	378272	1815519
 @lilydesignsystem/web-components-markdown-editor	10600	31714
 @lilydesignsystem/web-components-menu-picker	7740	24052
 @lilydesignsystem/web-components-motion-picker	11931	38649
