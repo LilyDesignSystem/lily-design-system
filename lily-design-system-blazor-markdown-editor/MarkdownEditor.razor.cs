@@ -123,6 +123,7 @@ public partial class MarkdownEditor : ComponentBase
 
     private async Task OnToolbarKeyDownAsync(KeyboardEventArgs e, int index)
     {
+        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
         if (Disabled || e.IsComposing || e.Key is not ("ArrowRight" or "ArrowLeft" or "Home" or "End")) return;
         var rtl = false;
         if (e.Key is "ArrowRight" or "ArrowLeft")

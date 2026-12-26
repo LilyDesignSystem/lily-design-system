@@ -116,7 +116,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-link-picker	16460	68512
 @lilydesignsystem/solid-locale-picker	47191	166560
 @lilydesignsystem/solid-locale-translations	378248	1815412
-@lilydesignsystem/solid-markdown-editor	21804	84767
+@lilydesignsystem/solid-markdown-editor	21824	85020
 @lilydesignsystem/solid-menu-picker	13515	56047
 @lilydesignsystem/solid-motion-picker	19462	81659
 @lilydesignsystem/solid-org-editor	43191	160166
@@ -140,10 +140,10 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-link-picker	8446	26284
 @lilydesignsystem/svelte-locale-picker	23602	74994
 @lilydesignsystem/svelte-locale-translations	378261	1815453
-@lilydesignsystem/svelte-markdown-editor	11214	33758
+@lilydesignsystem/svelte-markdown-editor	13921	40813
 @lilydesignsystem/svelte-menu-picker	7376	21803
 @lilydesignsystem/svelte-motion-picker	10063	31581
-@lilydesignsystem/svelte-org-editor	18932	66705
+@lilydesignsystem/svelte-org-editor	21767	74149
 @lilydesignsystem/svelte-picker-bar	9214	32940
 @lilydesignsystem/svelte-record-editor	41108	154847
 @lilydesignsystem/svelte-search-picker	8494	26050

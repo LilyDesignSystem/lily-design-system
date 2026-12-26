@@ -270,6 +270,21 @@ public class MarkdownEditorTests : TestContext
     }
 
     [Fact]
+    public async Task ToolbarLeavesModifiedNavigationToTheBrowser()
+    {
+        var cut = Render();
+        foreach (var key in new[] { "ArrowRight", "End" })
+        {
+            await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = key, AltKey = true });
+            Assert.Equal("0", cut.FindAll("button")[0].GetAttribute("tabindex"));
+            await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = key, CtrlKey = true });
+            Assert.Equal("0", cut.FindAll("button")[0].GetAttribute("tabindex"));
+            await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = key, MetaKey = true });
+            Assert.Equal("0", cut.FindAll("button")[0].GetAttribute("tabindex"));
+        }
+    }
+
+    [Fact]
     public async Task ToolbarReadsInheritedDirectionWhenNoDirIsSet()
     {
         var cut = Render();

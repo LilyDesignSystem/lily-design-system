@@ -25,6 +25,7 @@ export function editorToolbarIndex(
     event               ,
     items                              ,
 )         {
+    if (event.altKey || event.ctrlKey || event.metaKey) return -1;
     const at = items.indexOf(event.target                     );
     if (at < 0 || unavailable(event) || items[at].matches(":disabled")) return -1;
     if (event.key === "Home") return 0;

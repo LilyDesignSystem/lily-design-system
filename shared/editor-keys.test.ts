@@ -51,6 +51,10 @@ test("toolbar arrows follow the live direction, while Home and End follow docume
     expect(editorToolbarIndex(press(bar, { key: "End" }), items)).toBe(-1);
     expect(editorToolbarIndex(press(items[0], { key: "End" }, true), items)).toBe(-1);
     expect(editorToolbarIndex(press(items[0], { key: "End", isComposing: true }), items)).toBe(-1);
+    for (const modifier of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+        for (const key of ["ArrowRight", "ArrowLeft", "Home", "End"])
+            expect(editorToolbarIndex(press(items[1], { key, ...modifier }), items)).toBe(-1);
+    }
     items[0].disabled = true;
     expect(move(0, "End")).toBe(-1);
 });
