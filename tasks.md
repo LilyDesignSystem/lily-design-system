@@ -4730,9 +4730,13 @@ first, then the other nine data-grid catalogs.
       `shared/column-facets.ts` gives each different value with its label and count, in the column's own order, how many rows have
       none, and the minimum and maximum of number and date columns. Its values can be a filter field's `options`, and a test checks
       each count against the filter's own predicate. Tested with Welsh and Swedish collation and with empty values.
-- [ ] **P88-T4b Facets in Alpine and Blazor.** Alpine's grid has no column types, so it needs a version over `format` and
-      `compare` alone; Blazor's needs a C# `ColumnFacets` over its own cell types. Verify: the same cases as
-      `shared/column-facets.test.ts`.
+- [x] **P88-T4b Facets in Blazor.** Done 2026-12-26: `DataGridFacets.Of`, with the cases of `shared/column-facets.test.ts`. Its text order
+      is the grid's, and that showed that Blazor's grid ignored the locale in a column with no type; fixed. Not in Alpine: its grid
+      has no column types and Alpine has no filter helper to give the choices to. Add it there when either arrives.
+- [ ] **P88-T4c (P1) Blazor's filter reads a real date wrongly.** `FilterModel.ToPredicate` compares cells as text, and a `DateOnly` or
+      `DateTime` becomes "03/01/2026": "on or after 2026-01-01" rejects 1 March 2026 and "before" accepts it (run 2026-12-26). Read
+      them as ISO dates everywhere the model turns a value into text. Check a JavaScript `Date` in the other catalogs' filter too.
+      Verify: each date operator over text, `DateOnly` and `DateTime` cells gives the same rows.
 - [ ] **P88-T5 Client or server guide.** In the data-grid docs: when to use client processing, virtualization, or
       the server mode, with Lily's own render and scroll benchmark numbers.
 - [ ] **P88-T6 Measure column resizing** at 50 columns by 1,000 rows (every row drawn, and virtualized). Only if a drag

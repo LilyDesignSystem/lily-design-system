@@ -416,7 +416,7 @@ public partial class DataGrid : ComponentBase
                     if (aMissing && bMissing) return a.i.CompareTo(b.i);
                     return (aMissing ? 1 : -1) * (Nulls == DataGridNulls.First ? -1 : 1);
                 }
-                var result = column.Compare is not null ? column.Compare(a.key, b.key) * dir : CellTypes.DefaultCompare(a.key, b.key) * dir;
+                var result = CellTypes.CompareValues(column, a.key, b.key, Locale) * dir;
                 return result != 0 ? result : a.i.CompareTo(b.i); // a stable sort
             });
             return keyed.Select(k => k.entry).ToList();

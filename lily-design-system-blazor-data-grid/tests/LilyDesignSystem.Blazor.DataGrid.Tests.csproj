@@ -36,6 +36,7 @@
     <Compile Include="..\DataGridLiveRowsTests.cs" />
     <Compile Include="..\DataGridSlowSaveTests.cs" />
     <Compile Include="..\DataGridLeaveEditorTests.cs" />
+    <Compile Include="..\ColumnFacetsTests.cs" />
     <Compile Include="..\LabelPacksTests.cs" />
     <Compile Include="..\PackFilesTests.cs" />
   </ItemGroup>

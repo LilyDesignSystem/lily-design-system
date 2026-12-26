@@ -603,6 +603,21 @@ public static class CellTypes
     }
 
     /// <summary>
+    /// Orders two values of a resolved column, as the grid sorts it: the column's own <c>Compare</c>, else text in the order of its
+    /// locale (the column's, else the grid's), with "Item 2" before "Item 10", else <see cref="DefaultCompare"/>. Dates and times held
+    /// as ISO text are in order already.
+    /// </summary>
+    public static int CompareValues(DataGridColumn column, object? a, object? b, string? gridLocale)
+    {
+        if (column.Compare is not null) return column.Compare(a, b);
+        var locale = column.Locale ?? gridLocale;
+        return a is string s && b is string t && !string.IsNullOrEmpty(locale)
+            && column.Type is not (DataGridCellType.Date or DataGridCellType.PartialDate or DataGridCellType.Time)
+            ? CultureOf(locale).CompareInfo.Compare(s, t, CompareOptions.NumericOrdering)
+            : DefaultCompare(a, b);
+    }
+
+    /// <summary>
     /// A number editor's input type (tasks.md P80-T1): a text box with a locale (the column's, else the grid's), so the reader's
     /// "1,5" reaches <see cref="ParseLocaleNumber"/>; the browser's number box without one, as before.
     /// </summary>

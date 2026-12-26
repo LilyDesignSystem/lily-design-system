@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `DataGridFacets.Of(rows, column, locale)` lists a column's different values with their labels and counts, how many rows have none, and the lowest and highest of a number or date column, for building a filter menu (tasks.md P88-T4b).
+- **Fixed:** a column with no `Type` ignored `Locale` when it sorted, so "Ärlig" came after "Zorn" in German and "Item 10" before "Item 2". It now sorts in the language's order, as the other catalogs do; without a `Locale` nothing changes (tasks.md P88-T4b).
 - **Fixed:** leaving a cell editor with Tab or a click no longer calls the focus back to the cell. A click made while editing reaches the record it was made on, though the save re-sorts the rows: the edit is saved when the button is released. Enter after an edit that moves its row keeps the focus on that record in Firefox and Safari too (tasks.md P89-T1g).
 - **Added:** `Labels.ColumnMoveHint` tells a screen reader which keys move a column, on each movable header, and `Labels.ColumnMoveBlocked` announces that a column is already at the end (tasks.md P89-T2).
 - **Added:** a save that can fail. `CellEditHandler` saves an edit; the cell is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed`, or your own reason from a `DataGridSaveException`. `OnCellEdit` is raised once the save has succeeded, and `Labels.SavingEdit` is announced meanwhile (tasks.md P89-T1).
