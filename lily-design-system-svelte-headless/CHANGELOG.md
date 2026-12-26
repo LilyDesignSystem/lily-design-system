@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** Importing `CurrencyInput` alone costs 122 more bytes gzipped (2,666 to 2,788). It remembers the locale of a pending edit to recheck the amount when the currency or locale changes.
 - **Added:** `import-sizes.tsv` also has the five grid-like helpers: `svelte-calendar`, `svelte-data-grid` (31.4 kB gzipped), `svelte-filter`, `svelte-gantt-chart` and `svelte-kanban-board`.
 - **Changed:** importing one of four sliders alone costs more gzipped: `AngleSliderRangeInput` 302 bytes (1,789 to 2,091), `Dial` 92, `RangeInput` 84 and `Slider` 80. The code added keeps values on the native scale and steps, and through form resets and hydration.
 - **Changed:** the recorded import sizes were measured again with Vite 8.4.6, whose bundler moves most of them by a few bytes: `TreeMenu` is 360 bytes smaller gzipped (2,273 to 1,913), `Command` and `InternationalPatientSummary` 76 larger.
