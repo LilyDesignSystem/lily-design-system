@@ -1,9 +1,15 @@
 // currency-input.test.js
 // CurrencyInput component test (vitest + jsdom + Alpine)
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { mount, tick } from "../test/mount.js";
 
 const el = () => document.querySelector("input.currency-input");
+const press = async (target, key, init = {}) => {
+    target.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
+    );
+    await tick();
+};
 const type = async (field, text) => {
     field.value = text;
     field.dispatchEvent(new Event("input", { bubbles: true }));
@@ -69,6 +75,27 @@ describe("CurrencyInput", () => {
         expect(el().validationMessage).toBe("High");
         expect(el().getAttribute("aria-invalid")).toBe("true");
     });
+    it("checks the selected currency's precision without stripping typed digits", async () => {
+        await mount(
+            "currency-input",
+            `<form><input class="currency-input" name="amount" value="١٢٫٥٠٠"
+        x-data="lilyCurrencyInput('KWD', 0, 20, { locale: 'ar-KW-u-nu-arab' })" x-bind="input" /></form>`,
+        );
+        const field = el();
+        await type(field, "١٫٢٣٤٥");
+        expect(field.dataset.amountInvalid).toBe("decimals");
+        expect(field.getAttribute("aria-invalid")).toBe("true");
+        expect(new FormData(field.form).get("amount")).toBe("١٫٢٣٤٥");
+        field.form.reset();
+        await tick();
+        await tick();
+        expect(field.value).toBe("١٢٫٥٠٠");
+        expect(field.dataset.amountInvalid).toBeUndefined();
+        expect(field.hasAttribute("aria-invalid")).toBe(false);
+        await type(field, "9".repeat(310));
+        expect(field.dataset.amountInvalid).toBe("not-a-number");
+        expect(field.dataset.amountOutOfRange).toBeUndefined();
+    });
     it("flags aria-invalid outside min and max", async () => {
         await mount("currency-input");
         await type(el(), "150");
@@ -83,26 +110,4 @@ describe("CurrencyInput", () => {
         );
         expect(el().hasAttribute("data-currency-code")).toBe(false);
     });
-});
-
-it("checks the selected currency's precision without stripping typed digits", async () => {
-    await mount(
-        "currency-input",
-        `<form><input class="currency-input" name="amount" value="١٢٫٥٠٠"
-            x-data="lilyCurrencyInput('KWD', 0, 20, { locale: 'ar-KW-u-nu-arab' })" x-bind="input" /></form>`,
-    );
-    const field = el();
-    await type(field, "١٫٢٣٤٥");
-    expect(field.dataset.amountInvalid).toBe("decimals");
-    expect(field.getAttribute("aria-invalid")).toBe("true");
-    expect(new FormData(field.form).get("amount")).toBe("١٫٢٣٤٥");
-    field.form.reset();
-    await tick();
-    await tick();
-    expect(field.value).toBe("١٢٫٥٠٠");
-    expect(field.dataset.amountInvalid).toBeUndefined();
-    expect(field.hasAttribute("aria-invalid")).toBe(false);
-    await type(field, "9".repeat(310));
-    expect(field.dataset.amountInvalid).toBe("not-a-number");
-    expect(field.dataset.amountOutOfRange).toBeUndefined();
 });

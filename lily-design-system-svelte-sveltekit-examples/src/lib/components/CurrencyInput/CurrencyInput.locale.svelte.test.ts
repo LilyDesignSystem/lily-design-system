@@ -176,3 +176,16 @@ test("a draft keeps its decimal separator until the currency accepts it", () => 
     expect(input.value).toBe("1.234");
     expect(input.dataset.amountInvalid).toBeUndefined();
 });
+
+test("an untouched field stays empty and reads its first edit with the new settings", () => {
+    const { props, input, type } = setup("en-GB", "JPY");
+    props.locale = "fr-FR";
+    props.currencyCode = "KWD";
+    flushSync();
+    expect(input.value).toBe("");
+    expect(props.value).toBeUndefined();
+    expect(input.dataset.amountInvalid).toBeUndefined();
+    type("1,234");
+    expect(props.value).toBe(1.234);
+    expect(input.value).toBe("1,234");
+});
