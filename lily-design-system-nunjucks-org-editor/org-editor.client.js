@@ -8,6 +8,7 @@
 //
 // Events: a bubbling `input` from the textarea, and `lily:valuechange`
 // (`detail: { value }`) on the root after every change.
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys.js";
 import { applyTool } from "./org-format.js";
 
 const SHORTCUTS = { b: "bold", i: "italic", u: "underline", k: "link" };
@@ -24,7 +25,7 @@ export function initOrgEditor(root) {
             ? undefined
             : root.dataset[name].split(/\s+/).filter(Boolean);
     const buttons = () => Array.from(toolbar.querySelectorAll("button"));
-    const locked = () => textarea.disabled || textarea.readOnly;
+    const locked = () => textarea.matches(":disabled") || textarea.readOnly;
     const shown = () => buttons().map((b) => b.dataset.tool);
 
     const emit = () =>
@@ -80,14 +81,8 @@ export function initOrgEditor(root) {
     };
     const onToolbarKeydown = (event) => {
         const items = buttons();
-        const at = items.indexOf(event.target);
-        if (at === -1) return;
-        let to = at;
-        if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-        else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-        else if (event.key === "Home") to = 0;
-        else if (event.key === "End") to = items.length - 1;
-        else return;
+        const to = editorToolbarIndex(event, items);
+        if (to < 0) return;
         event.preventDefault();
         items.forEach((b, i) => b.setAttribute("tabindex", i === to ? "0" : "-1"));
         items[to].focus();
@@ -98,7 +93,7 @@ export function initOrgEditor(root) {
         if (at !== -1) items.forEach((b, i) => b.setAttribute("tabindex", i === at ? "0" : "-1"));
     };
     const onTextKeydown = (event) => {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+        if (!isEditorShortcut(event)) return;
         const tool = SHORTCUTS[event.key.toLowerCase()];
         if (tool && shown().includes(tool)) {
             event.preventDefault();

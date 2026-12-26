@@ -89,6 +89,7 @@
     // The value is plain text, so it submits with a form, validates, and works without
     // JavaScript. Every name is consumer-supplied.
     import { untrack } from "svelte";
+    import { editorToolbarIndex, isEditorShortcut } from "./editor-keys.js";
     import { applyTool, TOOL_GROUPS, type ToolId as Tool } from "./org-format.js";
 
     // $props.id() is the same on the server and in the browser, so the default id hydrates (P86-T1).
@@ -197,7 +198,7 @@
     const SHORTCUTS: Record<string, Tool> = { b: "bold", i: "italic", u: "underline", k: "link" };
 
     function onkeydown(event: KeyboardEvent): void {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+        if (!isEditorShortcut(event)) return;
         const tool = SHORTCUTS[event.key.toLowerCase()];
         if (tool && shown.includes(tool)) {
             event.preventDefault();
@@ -211,14 +212,8 @@
 
     function ontoolbarkeydown(event: KeyboardEvent): void {
         const items = buttons();
-        const at = items.indexOf(event.target as HTMLButtonElement);
-        if (at === -1) return;
-        let to = at;
-        if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-        else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-        else if (event.key === "Home") to = 0;
-        else if (event.key === "End") to = items.length - 1;
-        else return;
+        const to = editorToolbarIndex(event, items);
+        if (to < 0) return;
         event.preventDefault();
         active = to;
         items[to]?.focus();

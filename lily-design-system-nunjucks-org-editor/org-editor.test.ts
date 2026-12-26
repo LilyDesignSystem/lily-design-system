@@ -502,3 +502,92 @@ describe("client", () => {
         expect(autoInit().length).toBe(2);
     });
 });
+
+describe("editor keyboard boundaries", () => {
+    test.each(["composition", "cancelled", "repeat"] as const)(
+        "leaves a %s formatting shortcut alone",
+        async (reason) => {
+            const { textarea } = mount();
+            const original = textarea.value;
+            textarea.setSelectionRange(0, 5);
+            const event = new KeyboardEvent("keydown", {
+                key: "b",
+                ctrlKey: true,
+                isComposing: reason === "composition",
+                repeat: reason === "repeat",
+                bubbles: true,
+                cancelable: true,
+            });
+            if (reason === "cancelled") event.preventDefault();
+            textarea.dispatchEvent(event);
+            expect(textarea.value).toBe(original);
+            expect(event.defaultPrevented).toBe(reason === "cancelled");
+        },
+    );
+
+    test("ArrowLeft moves forward in an inherited RTL toolbar", async () => {
+        const { textarea } = mount();
+        const root = textarea.parentElement!;
+        root.dir = "rtl";
+        const buttons = root.querySelectorAll("button");
+        buttons[0].focus();
+        buttons[0].dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }),
+        );
+        expect(document.activeElement).toBe(buttons[1]);
+    });
+});
+
+test("native insertText emits one input and restores the formatted selection", () => {
+    const { textarea, button } = mount();
+    const input = vi.fn();
+    textarea.addEventListener("input", input);
+    select(textarea, 0, 5);
+    const original = Object.getOwnPropertyDescriptor(document, "execCommand");
+    const insert = vi.fn((_command: string, _ui: boolean, value: string) => {
+        textarea.setRangeText(value);
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        return true;
+    });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: insert });
+    try {
+        button("Bold").click();
+        expect(insert).toHaveBeenCalledWith("insertText", false, "*hello* world");
+        expect(input).toHaveBeenCalledTimes(1);
+        expect(textarea.value).toBe("*hello* world");
+        expect(textarea.value.slice(textarea.selectionStart, textarea.selectionEnd)).toBe("hello");
+    } finally {
+        if (original) Object.defineProperty(document, "execCommand", original);
+        else Reflect.deleteProperty(document, "execCommand");
+    }
+});
+
+test("incomplete markup can be disposed and a missing heading level uses the default", () => {
+    const { root, button, textarea } = mount({}, false);
+    const toolbar = root.querySelector<HTMLElement>('[role="toolbar"]')!;
+    textarea.remove();
+    initOrgEditor(root)();
+    root.append(textarea);
+    delete root.dataset.headingLevel;
+    const dispose = initOrgEditor(root);
+    button("Bold").focus();
+    toolbar.click();
+    toolbar.dispatchEvent(new FocusEvent("focusin"));
+    expect(key(button("Bold"), { key: "Tab" }).defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(button("Bold"));
+    expect(textarea.value).toBe("hello world");
+    button("Heading").click();
+    expect(textarea.value).toBe("* hello world");
+    dispose();
+});
+
+test("delegated toolbar clicks respect disabled fieldsets", () => {
+    const { root, textarea, button } = mount();
+    const group = document.createElement("fieldset");
+    document.body.append(group);
+    group.append(root);
+    group.disabled = true;
+    select(textarea, 0, 5);
+    button("Bold").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(textarea.value).toBe("hello world");
+});

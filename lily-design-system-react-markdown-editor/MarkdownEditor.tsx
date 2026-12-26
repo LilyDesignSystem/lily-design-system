@@ -5,6 +5,7 @@
 // without JavaScript. Every name is consumer-supplied.
 
 import * as React from "react";
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys";
 import { applyTool, TOOL_IDS, type ToolId } from "./markdown-format";
 
 export type Labels = Partial<Record<ToolId, string>>;
@@ -154,7 +155,7 @@ export default function MarkdownEditor({
     }
 
     function onTextKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>): void {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+        if (!isEditorShortcut(event.nativeEvent)) return;
         const tool = SHORTCUTS[event.key.toLowerCase()];
         if (tool && shown.includes(tool)) {
             event.preventDefault();
@@ -166,14 +167,8 @@ export default function MarkdownEditor({
         const items = Array.from(
             toolbar.current?.querySelectorAll<HTMLButtonElement>("button") ?? [],
         );
-        const at = items.indexOf(event.target as HTMLButtonElement);
-        if (at === -1) return;
-        let to = at;
-        if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-        else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-        else if (event.key === "Home") to = 0;
-        else if (event.key === "End") to = items.length - 1;
-        else return;
+        const to = editorToolbarIndex(event.nativeEvent, items);
+        if (to < 0) return;
         event.preventDefault();
         setActive(to);
         items[to]?.focus();

@@ -496,4 +496,35 @@ public class OrgEditorTests : TestContext
         Assert.Empty(cut.FindAll("svg"));
         Assert.Equal(OrgFormat.ToolIds.Count, cut.FindAll("[data-icon]").Count);
     }
+
+    [Fact]
+    public async Task RightToLeftToolbarUsesVisualArrowsAndIgnoresComposition()
+    {
+        var cut = Render(p => p.AddUnmatched("dir", "rtl"));
+        await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowLeft" });
+        Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
+        await cut.FindAll("button")[1].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight", IsComposing = true });
+        Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
+        await cut.FindAll("button")[1].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
+        Assert.Equal("0", cut.FindAll("button")[0].GetAttribute("tabindex"));
+    }
+
+    [Fact]
+    public async Task ToolbarReadsInheritedDirectionWhenNoDirIsSet()
+    {
+        var cut = Render();
+        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true).SetResult(true);
+        await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowLeft" });
+        Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
+    }
+
+    [Fact]
+    public async Task ToolbarKeepsWorkingWhenDirectionLookupIsUnavailable()
+    {
+        var cut = Render();
+        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true)
+            .SetException(new Microsoft.JSInterop.JSException("Script execution blocked"));
+        await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
+        Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
+    }
 }

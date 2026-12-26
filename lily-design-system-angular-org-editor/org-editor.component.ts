@@ -20,6 +20,7 @@ import {
     viewChild,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys";
 import { applyTool, TOOL_GROUPS, TOOL_IDS, type ToolId } from "./org-format";
 
 export type Labels = Partial<Record<ToolId, string>>;
@@ -258,7 +259,7 @@ export class OrgEditor {
     }
 
     protected onTextKeydown(event: KeyboardEvent): void {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+        if (!isEditorShortcut(event)) return;
         const tool = SHORTCUTS[event.key.toLowerCase()];
         if (tool && this.shown().includes(tool)) {
             event.preventDefault();
@@ -270,14 +271,8 @@ export class OrgEditor {
         const items = Array.from(
             this.toolbar().nativeElement.querySelectorAll<HTMLButtonElement>("button"),
         );
-        const at = items.indexOf(event.target as HTMLButtonElement);
-        if (at === -1) return;
-        let to = at;
-        if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-        else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-        else if (event.key === "Home") to = 0;
-        else if (event.key === "End") to = items.length - 1;
-        else return;
+        const to = editorToolbarIndex(event, items);
+        if (to < 0) return;
         event.preventDefault();
         this.active.set(to);
         items[to]?.focus();

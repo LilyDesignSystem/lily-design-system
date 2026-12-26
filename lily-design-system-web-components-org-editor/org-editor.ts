@@ -19,6 +19,7 @@
  * Events: a bubbling `input` from the textarea, and `valuechange`
  * (`detail: { value }`) after every change, typed or from a tool.
  */
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys.js";
 import { applyTool, TOOL_GROUPS, TOOL_IDS, type ToolId } from "./org-format.js";
 
 export type Labels = Partial<Record<ToolId, string>>;
@@ -227,7 +228,10 @@ export class OrgEditor extends HTMLElement {
         if (label === null) bar.removeAttribute("aria-label");
         else bar.setAttribute("aria-label", label);
         const shown = this.#shown();
-        this.#active = Math.min(this.#active, Math.max(shown.length - 1, 0));
+        const hadFocus = bar.contains(bar.ownerDocument.activeElement);
+        const previous = bar.querySelector<HTMLElement>('[tabindex="0"]')?.dataset.tool;
+        const match = shown.findIndex((tool) => tool === previous);
+        this.#active = match >= 0 ? match : Math.min(this.#active, Math.max(shown.length - 1, 0));
         bar.replaceChildren(
             ...shown.map((tool, i) => {
                 const b = document.createElement("button");
@@ -239,12 +243,24 @@ export class OrgEditor extends HTMLElement {
                 b.tabIndex = i === this.#active ? 0 : -1;
                 b.disabled = this.disabled;
                 if (this.readOnly) b.setAttribute("aria-disabled", "true");
-                b.addEventListener("focus", () => (this.#active = i));
-                b.addEventListener("click", () => this.run(tool));
+                b.addEventListener("focus", () => {
+                    if (b.parentElement !== bar || this.#active === i) return;
+                    const previous = bar.children[this.#active] as HTMLButtonElement;
+                    previous.tabIndex = -1;
+                    b.tabIndex = 0;
+                    this.#active = i;
+                });
+                b.addEventListener("click", () => {
+                    if (b.isConnected && b.parentElement === bar) this.run(tool);
+                });
                 b.append(this.renderIcon(tool));
                 return b;
             }),
         );
+        if (hadFocus && !this.disabled) {
+            const next = bar.children[this.#active] as HTMLButtonElement | undefined;
+            (next ?? this.#textarea)?.focus();
+        }
     }
 
     /** Default tool icon: a bundled stroke SVG, `aria-hidden`. Override to replace it. */
@@ -270,7 +286,7 @@ export class OrgEditor extends HTMLElement {
     /** Apply a tool to the textarea's current selection. */
     run(tool: ToolId): void {
         const el = this.#textarea;
-        if (!el || this.disabled || this.readOnly) return;
+        if (!el || this.disabled || this.readOnly || el.matches(":disabled") || el.readOnly) return;
         const edit = applyTool(tool, el.value, el.selectionStart, el.selectionEnd, {
             headingLevel: this.headingLevel,
             todoKeywords: this.#list("todo-keywords"),
@@ -313,7 +329,7 @@ export class OrgEditor extends HTMLElement {
     }
 
     #onTextKeydown(event: KeyboardEvent): void {
-        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+        if (!isEditorShortcut(event)) return;
         const tool = SHORTCUTS[event.key.toLowerCase()];
         if (tool && this.#shown().includes(tool)) {
             event.preventDefault();
@@ -325,18 +341,10 @@ export class OrgEditor extends HTMLElement {
         const items = Array.from(
             this.#toolbar?.querySelectorAll<HTMLButtonElement>("button") ?? [],
         );
-        const at = items.indexOf(event.target as HTMLButtonElement);
-        if (at === -1) return;
-        let to = at;
-        if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-        else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-        else if (event.key === "Home") to = 0;
-        else if (event.key === "End") to = items.length - 1;
-        else return;
+        const to = editorToolbarIndex(event, items);
+        if (to < 0) return;
         event.preventDefault();
-        this.#active = to;
-        items.forEach((b, i) => (b.tabIndex = i === to ? 0 : -1));
-        items[to]?.focus();
+        items[to].focus();
     }
 }
 

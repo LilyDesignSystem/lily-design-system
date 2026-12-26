@@ -123,11 +123,31 @@ public partial class MarkdownEditor : ComponentBase
 
     private async Task OnToolbarKeyDownAsync(KeyboardEventArgs e, int index)
     {
+        if (Disabled || e.IsComposing || e.Key is not ("ArrowRight" or "ArrowLeft" or "Home" or "End")) return;
+        var rtl = false;
+        if (e.Key is "ArrowRight" or "ArrowLeft")
+        {
+            var dir = AdditionalAttributes?.FirstOrDefault(a => string.Equals(a.Key, "dir", StringComparison.OrdinalIgnoreCase)).Value as string;
+            rtl = string.Equals(dir, "rtl", StringComparison.OrdinalIgnoreCase);
+            if (!rtl && !string.Equals(dir, "ltr", StringComparison.OrdinalIgnoreCase))
+            {
+                // The page may supply direction through an ancestor or a stylesheet.
+                var id = JsonSerializer.Serialize(TextareaId);
+                try
+                {
+                    rtl = await JS.InvokeAsync<bool>("eval", $"(() => {{ const bar = document.getElementById({id})?.previousElementSibling; return !!bar && getComputedStyle(bar).direction === 'rtl'; }})()");
+                }
+                catch (JSDisconnectedException) { return; }
+                // If the browser blocks the lookup, retain the default arrow behavior.
+                catch (JSException) { rtl = false; }
+            }
+        }
         var last = Shown.Count - 1;
+        if (Disabled || index > last) return;
         var to = e.Key switch
         {
-            "ArrowRight" => Math.Min(index + 1, last),
-            "ArrowLeft" => Math.Max(index - 1, 0),
+            "ArrowRight" => rtl ? Math.Max(index - 1, 0) : Math.Min(index + 1, last),
+            "ArrowLeft" => rtl ? Math.Min(index + 1, last) : Math.Max(index - 1, 0),
             "Home" => 0,
             "End" => last,
             _ => -1,

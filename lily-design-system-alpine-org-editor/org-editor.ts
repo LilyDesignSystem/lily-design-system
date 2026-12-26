@@ -1,3 +1,4 @@
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys.js";
 import { applyTool, TOOL_GROUPS, TOOL_IDS, type ToolId } from "./org-format.js";
 
 export type OrgEditorLabels = Partial<Record<ToolId, string>>;
@@ -172,7 +173,7 @@ export function createOrgEditor(options: OrgEditorOptions = {}) {
             this: Ctx & { shown: ToolId[]; run(tool: ToolId): void },
             event: KeyboardEvent,
         ): void {
-            if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+            if (!isEditorShortcut(event)) return;
             const tool = SHORTCUTS[event.key.toLowerCase()];
             if (tool && this.shown.includes(tool)) {
                 event.preventDefault();
@@ -183,14 +184,8 @@ export function createOrgEditor(options: OrgEditorOptions = {}) {
         onToolbarKeydown(this: Ctx & { active: number }, event: KeyboardEvent): void {
             const bar = event.currentTarget as HTMLElement;
             const items = Array.from(bar.querySelectorAll<HTMLButtonElement>("button"));
-            const at = items.indexOf(event.target as HTMLButtonElement);
-            if (at === -1) return;
-            let to = at;
-            if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-            else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-            else if (event.key === "Home") to = 0;
-            else if (event.key === "End") to = items.length - 1;
-            else return;
+            const to = editorToolbarIndex(event, items);
+            if (to < 0) return;
             event.preventDefault();
             this.active = to;
             items[to]?.focus();

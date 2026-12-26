@@ -42,6 +42,7 @@ export function nextMarkdownEditorId(): string {
 // Slots: `icon` (scoped: { tool }) replaces a tool's icon.
 // Emits: `update:modelValue` and `change`, both with the new value.
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
+import { editorToolbarIndex, isEditorShortcut } from "./editor-keys";
 import { applyTool, TOOL_IDS } from "./markdown-format";
 
 const ICONS: Record<ToolId, string> = {
@@ -148,7 +149,7 @@ function run(tool: ToolId): void {
 const SHORTCUTS: Record<string, ToolId> = { b: "bold", i: "italic", k: "link" };
 
 function onTextKeydown(event: KeyboardEvent): void {
-    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+    if (!isEditorShortcut(event)) return;
     const tool = SHORTCUTS[event.key.toLowerCase()];
     if (tool && shown.value.includes(tool)) {
         event.preventDefault();
@@ -158,14 +159,8 @@ function onTextKeydown(event: KeyboardEvent): void {
 
 function onToolbarKeydown(event: KeyboardEvent): void {
     const items = Array.from(toolbar.value?.querySelectorAll<HTMLButtonElement>("button") ?? []);
-    const at = items.indexOf(event.target as HTMLButtonElement);
-    if (at === -1) return;
-    let to = at;
-    if (event.key === "ArrowRight") to = Math.min(at + 1, items.length - 1);
-    else if (event.key === "ArrowLeft") to = Math.max(at - 1, 0);
-    else if (event.key === "Home") to = 0;
-    else if (event.key === "End") to = items.length - 1;
-    else return;
+    const to = editorToolbarIndex(event, items);
+    if (to < 0) return;
     event.preventDefault();
     active.value = to;
     items[to]?.focus();

@@ -497,3 +497,38 @@ describe("icon slot", () => {
         expect(wrapper.findAll("[data-icon]").length).toBe(TOOL_IDS.length);
     });
 });
+
+describe("editor keyboard boundaries", () => {
+    it.each(["composition", "cancelled", "repeat"] as const)(
+        "leaves a %s formatting shortcut alone",
+        async (reason) => {
+            const { textarea } = setup();
+            const original = textarea.value;
+            textarea.setSelectionRange(0, 5);
+            const event = new KeyboardEvent("keydown", {
+                key: "b",
+                ctrlKey: true,
+                isComposing: reason === "composition",
+                repeat: reason === "repeat",
+                bubbles: true,
+                cancelable: true,
+            });
+            if (reason === "cancelled") event.preventDefault();
+            textarea.dispatchEvent(event);
+            expect(textarea.value).toBe(original);
+            expect(event.defaultPrevented).toBe(reason === "cancelled");
+        },
+    );
+
+    it("ArrowLeft moves forward in an inherited RTL toolbar", async () => {
+        const { textarea } = setup();
+        const root = textarea.parentElement!;
+        root.dir = "rtl";
+        const buttons = root.querySelectorAll("button");
+        buttons[0].focus();
+        buttons[0].dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }),
+        );
+        expect(document.activeElement).toBe(buttons[1]);
+    });
+});
