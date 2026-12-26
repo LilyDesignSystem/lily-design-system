@@ -904,9 +904,14 @@ shared_tests() {
 
 job_shared_tests() { step "shared-tests" shared_tests; }
 
-# The coverage floor (coverage-floor.tsv, spec/lessons/openehr-rust item 8): shared/, Svelte headless and Blazor headless may
-# not lose coverage, and a gain must be kept by lowering the floor. Measures only; writes nothing.
-job_coverage_floor() { step "coverage-floor" bin/coverage-report --floor-only; }
+# The local job checks every package. CI can split the same checks across runners.
+job_coverage_floor() {
+    if [ "$#" -eq 0 ]; then
+        step "coverage-floor" bin/coverage-report --floor-only
+    else
+        step "coverage-floor" bin/coverage-report --floor-only --only "$1"
+    fi
+}
 
 # --- the command line ---
 
@@ -1088,7 +1093,7 @@ unit_inputs() {
             echo $common $(ls -d "lily-design-system-$lane-"* 2>/dev/null)
             ;;
         sveltekit) echo $common lily-design-system-svelte-sveltekit-examples ;;
-        coverage) echo $common coverage-floor.tsv bin/coverage-report lily-design-system-svelte-headless lily-design-system-blazor-headless ;;
+        coverage) echo $common coverage-floor.tsv bin/coverage-report $(awk '/^[^#]/ && $1 != "shared" {print "lily-design-system-" $1}' coverage-floor.tsv) ;;
         dotnet) echo $common $(ls -d lily-design-system-blazor-* 2>/dev/null) ;;
         a11y-*) echo $common "${lane#a11y-}" ;;
         *) echo "" ;;

@@ -36,10 +36,14 @@ if [ -z "$message" ] && [ -z "$message_file" ]; then echo "commit-if-green: give
 
 coverage_keys=""
 if [ "$coverage" = auto ]; then
-    changed="$(git status --porcelain -- "${paths[@]}" | cut -c4-)"
+    changed="$(git status --porcelain --untracked-files=all -- "${paths[@]}" | cut -c4-)"
     keys=()
-    if printf '%s\n' "$changed" | grep -qE '^shared/.*\.(ts|js|mjs)$'; then keys+=(shared); fi
-    if printf '%s\n' "$changed" | grep -qE '^lily-design-system-svelte-headless/components/.*\.(ts|svelte)$'; then keys+=(svelte-headless); fi
+    if grep -qE '^shared/.*\.(ts|js|mjs|cjs)$' <<< "$changed"; then keys+=(shared); fi
+    for framework in svelte react vue solid web-components; do
+        if grep -qE "^lily-design-system-$framework-headless/components/.*\.(ts|tsx|svelte|vue)$" <<< "$changed"; then
+            keys+=("$framework-headless")
+        fi
+    done
     if printf '%s\n' "$changed" | grep -qE '^lily-design-system-blazor-headless/.*\.(cs|razor)$'; then keys+=(blazor-headless); fi
     if [ "${#keys[@]}" -gt 0 ]; then
         coverage_keys="$(IFS=,; echo "${keys[*]}")"

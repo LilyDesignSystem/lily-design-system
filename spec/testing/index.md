@@ -329,26 +329,23 @@ On 2026-11-19, the HTML controller fixture also passed with dispatched `keydown`
 and WebKit 27.2. For `𠮷`, `가` and decomposed `é`, a composing event kept the active option. Two subsequent presses
 moved to the other matching option and back. Testing candidate confirmation with an OS input method remains P39-T3.
 
-## Test coverage (2026-11-19, tasks.md P39-T5)
+## Test coverage (tasks.md P39-T5 and P99-T9)
 
-`bin/coverage-report` measures executable TypeScript and JavaScript in the shared modules and Svelte headless library,
-and C# in the Blazor headless library. The report is published in [`docs/coverage.md`](../../docs/coverage.md), with a
-badge on the repository index. All three suites are at 100% (measured 2026-11-30), and `coverage-floor.tsv` allows no uncovered line
-or branch in them.
+[`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/` and the Svelte, React, Vue,
+Solid, Web Components and Blazor headless catalogs. The badge in the repository index uses total covered lines divided by
+total measured lines. The remaining catalogs and helper packages still need floors (P99-T9).
 
-No other package is measured in CI. The audit of 2026-12-22 found 95.1% of lines and 93.8% of branches in React headless, 96.3% and
-90.6% in Vue headless, and 76.7% to 94.8% of branches in the helpers it measured
-([docs/audits/2026-12-22.md](../../docs/audits/2026-12-22.md)). Every package gets a floor at its current figure, which only rises
-(tasks.md P99-T9).
+Run `bin/ci --job coverage-floor` to check all measured packages or append a comma-separated list of keys from
+`coverage-floor.tsv` to check a subset. Each package has separate limits for uncovered lines and branches.
+An increase fails the check. A decrease also fails until `bin/coverage-report --update-floor` records the improvement.
+That command runs every suite, refuses regressions and regenerates the report and badge. A filtered run cannot change them.
 
-Run `pnpm coverage` from `shared/` for the fastest gate. Its Vitest configuration requires 100% of lines, branches, functions and
-statements. Direct tests exercise the
-pattern driver through production handlers and fixtures, cell-type behavior and wheel scrolling, including cleanup and
-disabled states.
-
-**Known flake (2026-11-24, P48-T7).** The property tests run with a fixed seed under `bin/coverage-report`, so `shared/` and Svelte
-headless measure the same each run. Blazor headless does not: 232 uncovered branches alone, sometimes 230 under load, cause
-unknown. Rerun the job alone; do not lower the floor for it.
+Run `pnpm coverage` in `shared/` for a faster check. Vitest requires 100% coverage of lines, branches, functions and
+statements. `shared/coverage-sources.mjs` lists executable modules independently of what the tests import and excludes
+test infrastructure by name. The reporter checks that every listed module appears in the shared summary. A web catalog
+can exclude an identical TypeScript copy only when the original belongs to this inventory. The standalone switch and
+combobox scripts count their generated sections in the original modules and test the remaining adapters directly.
+The coverage runner fixes the property test seed so repeated runs exercise the same branches.
 
 ## Mutation testing
 

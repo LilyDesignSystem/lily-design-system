@@ -1,28 +1,10 @@
 #!/usr/bin/env node
-// bin/coverage-report -- test coverage for the packages where the logic lives, as docs/coverage.md and a badge
-// (tasks.md P38-T9).
-//
-// Measures:
-//   shared/                              the pure modules every package copies (Vitest, @vitest/coverage-v8)
-//   lily-design-system-svelte-headless   the canonical headless catalog, its components/ (Vitest, @vitest/coverage-v8)
-//   lily-design-system-blazor-headless   the Blazor catalog (dotnet test, coverlet's XPlat Code Coverage)
-// and writes docs/coverage.md (lines, branches, functions and statements per package, the date) and
-// docs/coverage-badge.svg (lines over all three), which index.md shows. No coverage service: the numbers and the badge
-// are files in the repository, written by this script.
-//
-// Usage:
-//   bin/coverage-report                 run the three suites with coverage, write both files, and check the floor
-//   bin/coverage-report --update-floor  the same, then rewrite coverage-floor.tsv to what was just measured
-//   bin/coverage-report --floor-only [--only <key>[,<key>...]]
-//                                       measure and check the floor, writing nothing (bin/ci --job coverage-floor)
-//
-// The floor (coverage-floor.tsv, spec/lessons/openehr-rust item 8) is the uncovered lines and branches each package may
-// have. It only moves up: more uncovered than the floor fails, and fewer also fails until the floor is lowered with
-// --update-floor, so a gain is kept rather than spent later. 100% is a floor of 0.
-//
-// Not in bin/test: it runs three full test suites. Run it after a change that adds or removes tests or code paths,
-// and commit the two files with it.
+// bin/coverage-report — measure production sources and enforce coverage-floor.tsv.
+// Run without flags to refresh docs/coverage.md and its badge. --update-floor records
+// new packages and improvements. --floor-only [--only key,key] checks without writing.
 
+import { parseArgs } from "node:util";
+import { sharedSources } from "../shared/coverage-sources.mjs";
 import { execFileSync } from "node:child_process";
 import {
     existsSync,
@@ -44,6 +26,7 @@ const top = join(dirname(fileURLToPath(import.meta.url)), "..");
 // happen to run it. A copy that has drifted is not identical, so it stays measured here (and bin/test fails on the drift).
 function sharedCopies(dir) {
     const found = [];
+    const sources = new Set(sharedSources(join(top, "shared")));
     const walk = (rel) => {
         for (const name of readdirSync(join(top, dir, rel))) {
             const path = rel ? `${rel}/${name}` : name;
@@ -52,7 +35,7 @@ function sharedCopies(dir) {
             else if (/\.ts$/.test(name) && !/\.(test|stories|d)\.ts$/.test(name)) {
                 const source = join(top, "shared", name);
                 if (
-                    existsSync(source) &&
+                    sources.has(name) &&
                     readFileSync(source, "utf8") === readFileSync(join(top, dir, path), "utf8")
                 )
                     found.push(path);
@@ -67,6 +50,10 @@ function vitestCoverage(dir, include, exclude = []) {
     const cwd = join(top, dir);
     if (!existsSync(join(cwd, "node_modules", "@vitest", "coverage-v8"))) {
         execFileSync("pnpm", ["install", "--frozen-lockfile"], { cwd, stdio: "inherit" });
+    }
+    // The Web Components entry-point tests import the real package bundle.
+    if (dir === "lily-design-system-web-components-headless") {
+        execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
     }
     const args = [
         "vitest",
@@ -85,7 +72,9 @@ function vitestCoverage(dir, include, exclude = []) {
     // floor does not move by a branch or two from one run to the next.
     const env = { ...process.env, FAST_CHECK_SEED: "20261124" };
     if (!env.CI && !env.VITEST_MAX_WORKERS) {
-        env.VITEST_MAX_WORKERS = String(Math.max(2, Math.min(4, Math.floor(availableParallelism() / 4))));
+        env.VITEST_MAX_WORKERS = String(
+            Math.max(2, Math.min(4, Math.floor(availableParallelism() / 4))),
+        );
     }
     const vitestBin = join(cwd, "node_modules/.bin/vitest");
     const cmd = existsSync(vitestBin) ? vitestBin : "npx";
@@ -95,10 +84,14 @@ function vitestCoverage(dir, include, exclude = []) {
         stdio: ["ignore", "ignore", "inherit"],
         env,
     });
-    const total = JSON.parse(
+    const summary = JSON.parse(
         readFileSync(join(cwd, "reports/coverage/coverage-summary.json"), "utf8"),
-    ).total;
-    const pick = (k) => ({ covered: total[k].covered, total: total[k].total });
+    );
+    if (dir === "shared") {
+        const missing = sharedSources(cwd).filter((file) => !summary[join(cwd, file)]);
+        if (missing.length) fail("shared coverage omitted " + missing.join(", "));
+    }
+    const pick = (k) => summary.total?.[k];
     return {
         lines: pick("lines"),
         branches: pick("branches"),
@@ -143,19 +136,29 @@ function coverletCoverage(dir, project) {
     }
 }
 
+function catalog(key, name, extensions, exclude = []) {
+    const dir = "lily-design-system-" + key;
+    return {
+        key,
+        name: name + " headless",
+        run: () =>
+            vitestCoverage(dir, "components/**/*." + extensions, [
+                ...sharedCopies(dir),
+                ...exclude,
+            ]),
+    };
+}
+
 const PACKAGES = [
     { key: "shared", name: "shared/ (pure modules)", run: () => vitestCoverage("shared") },
-    {
-        key: "svelte-headless",
-        name: "Svelte headless",
-        run: () =>
-            vitestCoverage(
-                "lily-design-system-svelte-headless",
-                // Code only: each component directory also holds Markdown, which the coverage provider tries and fails to parse.
-                "components/**/*.{ts,svelte}",
-                sharedCopies("lily-design-system-svelte-headless"),
-            ),
-    },
+    catalog("svelte-headless", "Svelte", "{ts,svelte}"),
+    catalog("react-headless", "React", "{ts,tsx}"),
+    catalog("vue-headless", "Vue", "{ts,vue}"),
+    catalog("solid-headless", "Solid", "{ts,tsx}", [
+        "components/test-utils.ts",
+        "components/test-act.ts",
+    ]),
+    catalog("web-components-headless", "Web Components", "ts"),
     {
         key: "blazor-headless",
         name: "Blazor headless",
@@ -169,47 +172,99 @@ const PACKAGES = [
 
 const pct = (m) => (m && m.total ? (100 * m.covered) / m.total : null);
 const cell = (m) =>
-    m
+    m?.total
         ? `${pct(m).toFixed(1)}% (${m.covered.toLocaleString("en")} of ${m.total.toLocaleString("en")})`
         : "—";
 
-const onlyIndex = process.argv.indexOf("--only");
-const onlyEq = process.argv.find((a) => a.startsWith("--only="));
-let onlyRaw = null;
-if (onlyIndex >= 0) {
-    onlyRaw = process.argv[onlyIndex + 1];
-    if (!onlyRaw || onlyRaw.startsWith("--")) {
-        console.error("coverage-report: --only needs a key (shared, svelte-headless, blazor-headless)");
-        process.exit(2);
-    }
-} else if (onlyEq) {
-    onlyRaw = onlyEq.slice("--only=".length);
-}
-const writeDocs = !process.argv.includes("--floor-only");
-const updateFloor = process.argv.includes("--update-floor");
-let selectedPackages = PACKAGES;
-if (onlyRaw !== null) {
-    if (writeDocs || updateFloor) {
-        console.error(
-            "coverage-report: --only requires --floor-only so docs/coverage.md is never written from a partial run",
-        );
-        process.exit(2);
-    }
-    const keys = onlyRaw.split(",").filter(Boolean);
-    const valid = new Set(PACKAGES.map((p) => p.key));
-    for (const k of keys) {
-        if (!valid.has(k)) {
-            console.error(`coverage-report: unknown --only key '${k}' (valid: ${[...valid].join(", ")})`);
-            process.exit(2);
-        }
-    }
-    selectedPackages = PACKAGES.filter((p) => keys.includes(p.key));
+function fail(message, status = 1) {
+    console.error("coverage-report: " + message);
+    process.exit(status);
 }
 
-const rows = selectedPackages.map((p) => {
-    console.log(`coverage: ${p.name}`);
-    return { name: p.name, ...p.run() };
+let args;
+try {
+    args = parseArgs({
+        options: {
+            "floor-only": { type: "boolean" },
+            "update-floor": { type: "boolean" },
+            only: { type: "string", multiple: true },
+        },
+    }).values;
+} catch (error) {
+    fail(error.message, 2);
+}
+const writeDocs = !args["floor-only"];
+const updateFloor = args["update-floor"];
+if (updateFloor && !writeDocs) fail("--update-floor cannot be used with --floor-only", 2);
+const keys = args.only?.flatMap((value) => value.split(","));
+if (keys && writeDocs) fail("--only requires --floor-only", 2);
+const valid = new Set(PACKAGES.map((p) => p.key));
+for (const key of keys ?? []) {
+    if (!valid.has(key)) fail(`invalid --only key '${key}' (valid: ${[...valid].join(", ")})`, 2);
+}
+const selectedPackages = PACKAGES.filter((p) => !keys || keys.includes(p.key));
+
+const floorFile = join(top, "coverage-floor.tsv");
+const floor = new Map();
+if (existsSync(floorFile)) {
+    for (const row of readFileSync(floorFile, "utf8").split(/\r?\n/)) {
+        if (!row || row.startsWith("#")) continue;
+        const [key, ...counts] = row.split("\t");
+        if (
+            !valid.has(key) ||
+            floor.has(key) ||
+            counts.length !== 2 ||
+            !counts.every((n) => /^\d+$/.test(n) && Number.isSafeInteger(Number(n)))
+        ) {
+            fail("invalid or duplicate row in coverage-floor.tsv: " + row);
+        }
+        floor.set(key, { lines: Number(counts[0]), branches: Number(counts[1]) });
+    }
+} else if (!updateFloor) fail("no coverage-floor.tsv. Run bin/coverage-report --update-floor");
+
+const rows = selectedPackages.map(({ key, name, run }) => {
+    console.log(`coverage: ${name}`);
+    const result = run();
+    for (const kind of ["lines", "branches", "functions", "statements"]) {
+        const metric = result[kind];
+        if (metric === null && (kind === "functions" || kind === "statements")) continue;
+        if (
+            !Number.isSafeInteger(metric?.total) ||
+            !Number.isSafeInteger(metric?.covered) ||
+            metric.covered < 0 ||
+            metric.covered > metric.total ||
+            (kind === "lines" && !metric.total)
+        )
+            fail(`${key}: invalid ${kind} coverage`);
+    }
+    return { key, name, ...result };
 });
+
+const measured = rows.map(({ key, lines, branches }) => ({
+    key,
+    lines: lines.total - lines.covered,
+    branches: branches.total - branches.covered,
+}));
+const problems = [];
+for (const m of measured) {
+    const f = floor.get(m.key);
+    if (!f) {
+        if (!updateFloor) problems.push(`${m.key}: not in coverage-floor.tsv`);
+        continue;
+    }
+    for (const kind of ["lines", "branches"]) {
+        if (m[kind] > f[kind])
+            problems.push(`${m.key}: ${m[kind]} uncovered ${kind}, above the floor of ${f[kind]}`);
+        else if (!updateFloor && m[kind] < f[kind])
+            problems.push(
+                `${m.key}: ${m[kind]} uncovered ${kind}, below the floor of ${f[kind]}. Record the gain with --update-floor`,
+            );
+    }
+}
+if (problems.length) {
+    for (const p of problems) console.error("coverage floor: " + p);
+    process.exit(1);
+}
 
 const lines = rows.reduce(
     (a, r) => ({ covered: a.covered + r.lines.covered, total: a.total + r.lines.total }),
@@ -217,7 +272,6 @@ const lines = rows.reduce(
 );
 const overall = pct(lines);
 const date = new Date().toISOString().slice(0, 10);
-const sveltecopies = sharedCopies("lily-design-system-svelte-headless").length;
 
 const table = [
     "| Package | Lines | Branches | Functions | Statements |",
@@ -226,7 +280,7 @@ const table = [
         (r) =>
             `| ${r.name} | ${cell(r.lines)} | ${cell(r.branches)} | ${cell(r.functions)} | ${cell(r.statements)} |`,
     ),
-    `| **All three** | **${overall.toFixed(1)}%** (${lines.covered.toLocaleString("en")} of ${lines.total.toLocaleString("en")}) | | | |`,
+    `| **All measured packages** | **${overall.toFixed(1)}%** (${lines.covered.toLocaleString("en")} of ${lines.total.toLocaleString("en")}) | | | |`,
 ].join("\n");
 
 // Through the repo's Prettier, so docs/coverage.md passes format:check as written.
@@ -245,26 +299,27 @@ if (writeDocs) {
 
 <!-- Written by bin/coverage-report; run it again rather than editing. -->
 
-Measured ${date} by \`bin/coverage-report\`, which runs each suite with coverage on: Vitest with
-\`@vitest/coverage-v8\` for \`shared/\` and the Svelte headless catalog (its \`components/\`), and \`dotnet test\` with
-coverlet for the Blazor catalog. The badge in \`index.md\` is the lines figure over all three. The Svelte figure
-leaves out its byte-identical copies of \`shared/\` modules (${sveltecopies} files, such as \`search-text.ts\` and
-\`widget-keys.ts\`): they are measured once, in \`shared/\`, where their tests are.
+Measured ${date} by \`bin/coverage-report\`. The badge in \`index.md\` shows the percentage of measured lines covered across these packages.
 
 ${table}
 
-Why these three: \`shared/\` holds the logic every package copies (search, filter, export, keyboard machines,
-calendars), Svelte is the canonical catalog the others port, and Blazor is the one catalog in another language. The
-other catalogs run the same tests in their own framework (each catalog's suite counts are in
-[spec/testing](../spec/testing/index.md)); coverage for them is not measured yet.
+Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
+Each shared module is counted once. The runner includes modules even when no test imports them and checks each
+source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
+The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with coverlet, which reports lines and branches.
+
+\`coverage-floor.tsv\` records the maximum number of uncovered lines and branches per package. Check a single package
+with \`bin/coverage-report --floor-only --only react-headless\`. After improving coverage, run
+\`bin/coverage-report --update-floor\` to refresh the table, badge and floors. The command refuses increases in either
+uncovered count. [Testing](../spec/testing/index.md) describes the remaining catalogs and helpers.
 
 The shared suite exercises \`pattern-tester.ts\` directly through the same framework-neutral handlers that catalogs
 ship, and hands each of its runners broken and sabotaged widgets to check it rejects them. It also tests
 \`cell-types.ts\` directly, including links, civil dates and times, zones, aggregates and formulas.
 Its Vitest configuration enforces 100 percent line, branch, function and statement coverage whenever coverage is measured.
 
-Coverage says which lines a test ran, not that the test checked them: the mutation tests (\`bin/mutation-test\`) and
-the property tests (\`shared/*.property.test.ts\`) are the measure of how well \`shared/\` is checked.
+To check how well the tests detect defects, use the mutation tests (\`bin/mutation-test\`) and
+the property tests (\`shared/*.property.test.ts\`) in \`shared/\`.
 
 ---
 
@@ -294,19 +349,14 @@ Lily™ and Lily Design System™ are trademarks.
     );
 
     console.log(
-        `coverage: ${overall.toFixed(1)}% of lines over all three; wrote docs/coverage.md and docs/coverage-badge.svg`,
+        `coverage: ${overall.toFixed(1)}% of lines across ${rows.length} packages. Wrote docs/coverage.md and docs/coverage-badge.svg`,
     );
-} else console.log(`coverage: ${overall.toFixed(1)}% of lines over all three`);
+} else
+    console.log(
+        `coverage: ${overall.toFixed(1)}% of lines across ${rows.length} selected suite(s)`,
+    );
 
-// The floor: uncovered lines and branches per package, which may only fall.
-const floorFile = join(top, "coverage-floor.tsv");
-const uncovered = (m) => (m ? m.total - m.covered : null);
-const measured = rows.map((r) => ({
-    key: PACKAGES.find((p) => p.name === r.name).key,
-    lines: uncovered(r.lines),
-    branches: uncovered(r.branches),
-}));
-if (process.argv.includes("--update-floor")) {
+if (updateFloor) {
     writeFileSync(
         floorFile,
         [
@@ -317,42 +367,4 @@ if (process.argv.includes("--update-floor")) {
         ].join("\n") + "\n",
     );
     console.log("coverage: wrote coverage-floor.tsv");
-} else {
-    if (!existsSync(floorFile)) {
-        console.error("coverage: no coverage-floor.tsv; run bin/coverage-report --update-floor");
-        process.exit(1);
-    }
-    const floor = new Map(
-        readFileSync(floorFile, "utf8")
-            .split("\n")
-            .filter((line) => line && !line.startsWith("#"))
-            .map((line) => {
-                const [key, lines, branches] = line.split("\t");
-                return [key, { lines: Number(lines), branches: Number(branches) }];
-            }),
-    );
-    const problems = [];
-    for (const m of measured) {
-        const f = floor.get(m.key);
-        if (!f) {
-            problems.push(`${m.key}: not in coverage-floor.tsv`);
-            continue;
-        }
-        for (const kind of ["lines", "branches"]) {
-            if (m[kind] === null) continue;
-            if (m[kind] > f[kind])
-                problems.push(
-                    `${m.key}: ${m[kind]} uncovered ${kind}, above the floor of ${f[kind]}`,
-                );
-            else if (m[kind] < f[kind])
-                problems.push(
-                    `${m.key}: ${m[kind]} uncovered ${kind}, below the floor of ${f[kind]}: lower it with --update-floor`,
-                );
-        }
-    }
-    if (problems.length) {
-        for (const p of problems) console.error(`coverage floor: ${p}`);
-        process.exit(1);
-    }
-    console.log("coverage: every package is at its floor");
-}
+} else console.log("coverage: selected suites meet their floors");

@@ -1,0 +1,172 @@
+// Exercise the CLI in a small checkout. No dependency installation or real coverage run.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+
+function fixture(t) {
+    const root = mkdtempSync(join(tmpdir(), "lily-floor-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const write = (file, contents) => writeFileSync(join(root, file), contents, { mode: 0o755 });
+    const read = (file) => readFileSync(join(root, file), "utf8");
+    mkdirSync(join(root, "bin"));
+    copyFileSync(new URL("./coverage-report", import.meta.url), join(root, "bin/coverage-report"));
+    for (const name of [
+        "shared",
+        ...["svelte", "react", "solid", "vue", "web-components"].map(
+            (key) => "lily-design-system-" + key + "-headless",
+        ),
+    ]) {
+        for (const dir of ["components", "node_modules/@vitest/coverage-v8", "node_modules/.bin"])
+            mkdirSync(join(root, name, dir), { recursive: true });
+        write(
+            name + "/node_modules/.bin/vitest",
+            `#!/usr/bin/env node
+const fs = require("node:fs");
+const args = process.argv.slice(2);
+fs.appendFileSync("../args", JSON.stringify(args) + "\\n");
+const dir = args.find(a => a.startsWith("--coverage.reportsDirectory=")).split("=")[1];
+fs.mkdirSync(dir, { recursive: true });
+fs.copyFileSync("../summary.json", dir + "/coverage-summary.json");
+`,
+        );
+    }
+    copyFileSync(
+        new URL("../shared/coverage-sources.mjs", import.meta.url),
+        join(root, "shared/coverage-sources.mjs"),
+    );
+    write("args", "");
+    write("coverage-floor.tsv", "shared\t1\t0\nreact-headless\t1\t0\n");
+    const metric = { total: 5, covered: 4 };
+    function summary(lines = metric) {
+        const branches = { total: 0, covered: 0 };
+        write(
+            "summary.json",
+            JSON.stringify({ total: { lines, branches, functions: metric, statements: metric } }),
+        );
+    }
+    summary();
+    const invoke = (...args) =>
+        spawnSync(process.execPath, ["bin/coverage-report", ...args], {
+            cwd: root,
+            env: { ...process.env, PATH: join(root, "bin") + ":" + process.env.PATH },
+            encoding: "utf8",
+        });
+    const run = (...args) => invoke("--floor-only", ...args);
+    return { root, invoke, run, write, read, summary };
+}
+
+test("CI measures every package in the floor exactly once", () => {
+    const floor = readFileSync(new URL("../coverage-floor.tsv", import.meta.url), "utf8");
+    const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+    const job = workflow.split("\n  coverage-floor:")[1].split("\n    steps:")[0];
+    const groups = [...job.matchAll(/^ +- ([a-z,-]+)$/gm)].flatMap((match) => match[1].split(","));
+    const keys = floor
+        .split("\n")
+        .filter((row) => row && !row.startsWith("#"))
+        .map((row) => row.split("\t")[0]);
+    assert.deepEqual(groups.sort(), keys.sort());
+});
+
+test("updating the floor never writes a regression, even with a new package", (t) => {
+    const { root, invoke, write, read } = fixture(t);
+    mkdirSync(join(root, "lily-design-system-blazor-headless"));
+    mkdirSync(join(root, "docs"));
+    mkdirSync(join(root, "node_modules/.bin"), { recursive: true });
+    write("node_modules/.bin/prettier", "#!/bin/sh\ncat\n");
+    write("bin/pnpm", '#!/bin/sh\ntest "$1" = build\n');
+    write(
+        "bin/dotnet",
+        `#!/bin/sh
+for dir do :; done
+echo '<coverage lines-covered="4" lines-valid="5" branches-covered="1" branches-valid="2"/>' > "$dir/coverage.cobertura.xml"
+`,
+    );
+    const original = "blazor-headless\t1\t0\n";
+    write("coverage-floor.tsv", original);
+    write("docs/coverage.md", "previous");
+    const regression = invoke("--update-floor");
+    assert.equal(regression.status, 1);
+    assert.match(regression.stderr, /blazor-headless: 1 uncovered branches, above/);
+    assert.equal(read("coverage-floor.tsv"), original);
+    assert.equal(read("docs/coverage.md"), "previous");
+    write("coverage-floor.tsv", "blazor-headless\t2\t1\n");
+    const improvement = invoke("--update-floor");
+    assert.equal(improvement.status, 0, improvement.stderr);
+    assert.match(read("coverage-floor.tsv"), /blazor-headless\t1\t1\n/);
+    assert.match(read("coverage-floor.tsv"), /web-components-headless\t1\t0\n/);
+    assert.match(read("docs/coverage.md"), /80\.0%/);
+    assert.match(read("docs/coverage-badge.svg"), /coverage: 80%/);
+});
+
+test("invalid filters and conflicting modes never measure or update anything", (t) => {
+    const { run, read } = fixture(t);
+    for (const args of [
+        ["--only="],
+        ["--only", "shared,"],
+        ["--only", "unknown"],
+        ["--only", "shared", "--update-floor"],
+        ["--only", "shared", "--typo"],
+    ]) {
+        assert.equal(run(...args).status, 2, args.join(" "));
+    }
+    assert.equal(read("args"), "");
+});
+
+test("a filtered run needs only its catalog and excludes identical shared copies", (t) => {
+    const { run, read, write } = fixture(t);
+    for (const name of ["quantity-edit.ts", "different.ts"]) write("shared/" + name, "export {}");
+    write("lily-design-system-react-headless/components/quantity-edit.ts", "export {}");
+    write("lily-design-system-react-headless/components/different.ts", "export const drift = 1");
+    const result = run("--only=react-headless");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /React headless/);
+    assert.doesNotMatch(result.stdout, /all three|every package/);
+    const args = JSON.parse(read("args"));
+    assert.ok(args.includes("--coverage.include=components/**/*.{ts,tsx}"));
+    assert.ok(args.includes("--coverage.exclude=components/quantity-edit.ts"));
+    assert.ok(!args.includes("--coverage.exclude=components/different.ts"));
+});
+
+test("a floor catches lost coverage and requires improvements to be recorded", (t) => {
+    const { run, write } = fixture(t);
+    for (const [lines, expected] of [
+        [0, /above the floor/],
+        [2, /below the floor/],
+    ]) {
+        write("coverage-floor.tsv", "shared\t" + lines + "\t0\n");
+        const result = run("--only", "shared");
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, expected);
+    }
+});
+
+test("a green total cannot hide a never-imported production module", (t) => {
+    const { run, write } = fixture(t);
+    write("shared/never-imported.ts", "export const missed = () => 17;");
+    write("shared/example.test.ts", "export {};");
+    const result = run("--only", "shared");
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /shared coverage omitted never-imported\.ts/);
+    assert.doesNotMatch(result.stderr, /example\.test\.ts/);
+});
+
+test("malformed floors and missing or impossible counts cannot pass", (t) => {
+    const { run, write, summary } = fixture(t);
+    const valid = "shared\t1\t0\n";
+    for (const floor of ["shared\tNaN\t0\n", "shared\t1\n", valid + valid]) {
+        write("coverage-floor.tsv", floor);
+        const result = run("--only", "shared");
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /coverage-floor.tsv/);
+    }
+    write("coverage-floor.tsv", valid);
+    for (const lines of [{ total: 5 }, { total: 0, covered: 0 }, { total: 4, covered: 5 }]) {
+        summary(lines);
+        const result = run("--only", "shared");
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /invalid.*lines/i);
+    }
+});

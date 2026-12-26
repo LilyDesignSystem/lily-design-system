@@ -94,6 +94,17 @@ mkdir -p shared
 echo 'export const y = 1;' > shared/y.ts
 if FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 FAKE_COVERAGE_EXIT=1 bin/commit-if-green --coverage -m "cov fail" -- shared/y.ts > /dev/null 2>&1; then fail "failing --coverage committed"; fi
 [ "$(cat .coverage-args)" = "--floor-only --only shared" ] || fail "--coverage passed wrong args: $(cat .coverage-args)"
+catalog_files=()
+for item in react:tsx vue:vue solid:tsx web-components:ts; do
+    file="lily-design-system-${item%:*}-headless/components/QuantityInputDiv.${item#*:}"
+    mkdir -p "$(dirname "$file")"
+    echo 'export {}' > "$file"
+    catalog_files+=("$file")
+done
+if FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 FAKE_COVERAGE_EXIT=1 bin/commit-if-green --coverage -m "catalog fail" -- "${catalog_files[@]}" > /dev/null 2>&1; then
+    fail "a failing catalog floor allowed a commit"
+fi
+[ "$(cat .coverage-args)" = "--floor-only --only react-headless,vue-headless,solid-headless,web-components-headless" ] || fail "wrong catalog suites: $(cat .coverage-args)"
 FAKE_ESLINT_EXIT=0 FAKE_TEST_EXIT=0 FAKE_COVERAGE_EXIT=0 bin/commit-if-green --coverage -m "cov pass" -- shared/y.ts > /dev/null || fail "passing --coverage did not commit"
 git reset -q --hard HEAD~1
 rm -rf shared .coverage-args bin/coverage-report

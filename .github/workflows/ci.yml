@@ -624,9 +624,17 @@ jobs:
       - run: bin/ci --job shared-tests
 
   coverage-floor:
-    name: coverage floor (shared, Svelte headless, Blazor headless)
+    name: coverage floor (${{ matrix.suites }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suites:
+          - shared,svelte-headless,blazor-headless
+          - react-headless
+          - vue-headless,solid-headless
+          - web-components-headless
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -635,10 +643,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - uses: actions/setup-dotnet@v6
+      - if: contains(matrix.suites, 'blazor-headless')
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
-      - run: bin/ci --job coverage-floor
+      - run: bin/ci --job coverage-floor "${{ matrix.suites }}"
 
   site-build:
     name: docs site type check and build
