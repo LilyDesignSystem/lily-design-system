@@ -44,6 +44,7 @@ import {
 import { civilDateToDate } from "./cell-types.js";
 import { highlightSegments, matchesSearch } from "./search-text.js";
 import { isRtl, logicalKey } from "./direction.js";
+import { createEditPress } from "./edit-press.js";
 import { warnMissingProp } from "./dev-warning.js";
 import {
     EMPTY_HISTORY,
@@ -413,6 +414,9 @@ export class CalendarView extends HTMLElement {
     #saveError: SaveAt | null = null;
     /** Set while a redraw replaces the content: Chromium sends a blur when the open editor goes, and it must not commit. */
     #replacing = false;
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    #press = createEditPress();
+    #stopPress: (() => void) | null = null;
     /** The field being edited, if any: the draft is the editor's text, kept current by the editor's own events (no re-render per keystroke). */
     #editing: {
         eventId: string;
@@ -897,11 +901,14 @@ export class CalendarView extends HTMLElement {
     // ---- Lifecycle ----
 
     connectedCallback(): void {
+        this.#stopPress = this.#press.watch(this);
         this.#watchNarrow();
         this.#render();
     }
 
     disconnectedCallback(): void {
+        this.#stopPress?.();
+        this.#stopPress = null;
         this.#narrowQuery?.removeEventListener?.("change", this.#narrowListener);
         this.#narrowQuery = null;
     }
@@ -1263,7 +1270,7 @@ export class CalendarView extends HTMLElement {
 
     /** Leaving an editor commits it. */
     #onEditorBlur(): void {
-        if (!this.#replacing) this.#commitFieldEdit();
+        if (!this.#replacing) this.#press.left(() => this.#commitFieldEdit());
     }
 
     #startFieldEdit(calendarEvent: CalendarEvent, f: ResolvedField): void {
@@ -1554,7 +1561,13 @@ export class CalendarView extends HTMLElement {
             button.id = valueId;
             button.setAttribute("aria-labelledby", `${nameId} ${valueId}`);
             button.textContent = text;
-            button.addEventListener("click", () => this.#startFieldEdit(calendarEvent, f));
+            // The click can save another field first, so the event is read when it comes.
+            button.addEventListener("click", () =>
+                this.#startFieldEdit(
+                    this.#events.find((e) => e.id === calendarEvent.id) ?? calendarEvent,
+                    f,
+                ),
+            );
             span.appendChild(button);
         } else {
             const value = document.createElement("span");

@@ -55,7 +55,11 @@ function mount() {
             await new Promise((r) => setTimeout(r));
         });
     };
-    return { asked, settle, unmount: view.unmount };
+    const change = (next: Record<string, unknown>) => {
+        values = { ...values, ...next };
+        view.rerender(board());
+    };
+    return { asked, settle, change, unmount: view.unmount };
 }
 
 const field = (id: string) => document.querySelector<HTMLElement>(`td[data-field="${id}"]`)!;
@@ -74,6 +78,10 @@ const undo = () =>
         key: "z",
         ctrlKey: true,
     });
+
+/** One part of a mouse press, as the browser sends it. */
+const mouse = (target: Element, type: string) =>
+    act(() => void target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true })));
 
 describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
     test("the field is busy and its editor open until the save settles", async () => {
@@ -198,5 +206,33 @@ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
         await type("8");
         unmount();
         await expect(settle("reject")).resolves.toBeUndefined();
+    });
+
+    test("an edit that waited for a click knows the data that came meanwhile (P89-T1c)", async () => {
+        const { asked, change } = mount();
+        fireEvent.click(button("points"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(editor()));
+        fireEvent.change(editor()!, { target: { value: "8" } });
+        mouse(button("owner"), "mousedown");
+        act(() => editor()!.blur());
+        change({ points: 5 });
+        mouse(button("owner"), "mouseup");
+        mouse(button("owner"), "click");
+        expect(asked).toMatchObject([{ fieldId: "points", value: 8, previous: 5 }]);
+    });
+
+    test("a press on another field keeps this one open until its click has arrived (P89-T1c)", async () => {
+        const { asked } = mount();
+        fireEvent.click(button("points"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(editor()));
+        const other = button("owner");
+        mouse(other, "mousedown");
+        act(() => editor()!.blur());
+        await act(() => new Promise<void>((r) => setTimeout(r)));
+        expect(field("points").contains(editor())).toBe(true); // nothing has moved under the pointer
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        await vi.waitFor(() => expect(field("owner").contains(editor())).toBe(true));
+        expect(asked).toHaveLength(0);
     });
 });

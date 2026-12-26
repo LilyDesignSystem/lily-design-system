@@ -31,6 +31,7 @@ import {
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { createEditPress, type EditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -500,6 +501,9 @@ export function CalendarView({
     const rangeAnchor = React.useRef<string | null>(null);
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const pressRef = React.useRef<EditPress | null>(null);
+    React.useEffect(() => (pressRef.current = createEditPress()).watch(rootRef.current!), []);
     const [cursor, setCursor] = React.useState(anchorDate);
     const [statusMessage, setStatusMessage] = React.useState("");
     const focusPending = React.useRef(false);
@@ -1362,6 +1366,12 @@ export function CalendarView({
         if (message) setStatusMessage(message);
     }
 
+    // The save can wait through a render, so it takes the latest functions.
+    const leaveRef = React.useRef({ field: () => {} });
+    React.useEffect(() => {
+        leaveRef.current = { field: () => commitFieldEdit() };
+    });
+
     return (
         <div
             ref={rootRef}
@@ -1737,7 +1747,10 @@ export function CalendarView({
                                                                                         onFieldEditorKeyDown
                                                                                     }
                                                                                     onBlur={() =>
-                                                                                        commitFieldEdit()
+                                                                                        pressRef.current!.left(
+                                                                                            () =>
+                                                                                                leaveRef.current.field(),
+                                                                                        )
                                                                                     }
                                                                                 >
                                                                                     <option value="" />
@@ -1818,7 +1831,10 @@ export function CalendarView({
                                                                                         onFieldEditorKeyDown
                                                                                     }
                                                                                     onBlur={() =>
-                                                                                        commitFieldEdit()
+                                                                                        pressRef.current!.left(
+                                                                                            () =>
+                                                                                                leaveRef.current.field(),
+                                                                                        )
                                                                                     }
                                                                                 />
                                                                             )}

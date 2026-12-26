@@ -109,6 +109,10 @@ async function type(value: string) {
 const undo = () =>
     fireEvent.keyDown(document.querySelector("[data-card-id]")!, { key: "z", ctrlKey: true });
 
+/** One part of a mouse press, as the browser sends it. */
+const mouse = (target: Element, type: string) =>
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+
 describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
     test("the field is busy and its editor open until the save settles", async () => {
         const { asked, heard, settle } = await mount();
@@ -306,5 +310,29 @@ describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
         expect(title()).toBeNull();
         expect(status()).toBe("Fix it is now Mend it");
         expect(document.activeElement).toBe(card);
+        // A press on the card leaves the title, which closes once the press is over (P89-T1c).
+        await fireEvent.dblClick(card.querySelector(".kanban-board-card-title")!);
+        await vi.waitFor(() => expect(document.activeElement).toBe(title()));
+        mouse(card, "mousedown");
+        title()!.blur();
+        await new Promise((r) => setTimeout(r));
+        expect(title()).not.toBeNull();
+        mouse(card, "mouseup");
+        await vi.waitFor(() => expect(title()).toBeNull());
+    });
+
+    test("a press on another field keeps this one open until its click has arrived (P89-T1c)", async () => {
+        const { asked } = await mount();
+        await fireEvent.click(button("points"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(editor()));
+        const other = button("owner");
+        mouse(other, "mousedown");
+        editor()!.blur();
+        await new Promise((r) => setTimeout(r));
+        expect(field("points").contains(editor())).toBe(true); // nothing has moved under the pointer
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        await vi.waitFor(() => expect(field("owner").contains(editor())).toBe(true));
+        expect(asked).toHaveLength(0);
     });
 });

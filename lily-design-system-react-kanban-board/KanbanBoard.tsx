@@ -20,6 +20,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { createEditPress, type EditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
@@ -447,6 +448,9 @@ export function KanbanBoard({
     const moveListId = `${baseId}-move-list`;
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const pressRef = React.useRef<EditPress | null>(null);
+    React.useEffect(() => (pressRef.current = createEditPress()).watch(rootRef.current!), []);
     const [statusMessage, setStatusMessage] = React.useState("");
     const [focusedRow, setFocusedRow] = React.useState(0);
     const [focusedCol, setFocusedCol] = React.useState(0);
@@ -1665,6 +1669,12 @@ export function KanbanBoard({
         }
     }
 
+    // The save can wait through a render, so it takes the latest functions.
+    const leaveRef = React.useRef({ field: () => {}, title: () => {} });
+    React.useEffect(() => {
+        leaveRef.current = { field: () => commitFieldEdit(), title: () => commitTitleEdit(false) };
+    });
+
     return (
         <div
             ref={rootRef}
@@ -2109,7 +2119,10 @@ export function KanbanBoard({
                                                                             onTitleEditorKeyDown
                                                                         }
                                                                         onBlur={() =>
-                                                                            commitTitleEdit(false)
+                                                                            pressRef.current!.left(
+                                                                                () =>
+                                                                                    leaveRef.current.title(),
+                                                                            )
                                                                         }
                                                                     />
                                                                     {editingTitle.error && (
@@ -2245,7 +2258,10 @@ export function KanbanBoard({
                                                                                                 onEditorKeyDown
                                                                                             }
                                                                                             onBlur={() =>
-                                                                                                commitFieldEdit()
+                                                                                                pressRef.current!.left(
+                                                                                                    () =>
+                                                                                                        leaveRef.current.field(),
+                                                                                                )
                                                                                             }
                                                                                         >
                                                                                             <option value="" />
@@ -2329,7 +2345,10 @@ export function KanbanBoard({
                                                                                                 onEditorKeyDown
                                                                                             }
                                                                                             onBlur={() =>
-                                                                                                commitFieldEdit()
+                                                                                                pressRef.current!.left(
+                                                                                                    () =>
+                                                                                                        leaveRef.current.field(),
+                                                                                                )
                                                                                             }
                                                                                         />
                                                                                     )}

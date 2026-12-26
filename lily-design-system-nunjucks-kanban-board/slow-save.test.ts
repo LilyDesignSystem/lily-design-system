@@ -121,6 +121,10 @@ function type(value: string) {
 const undo = () =>
     key(document.querySelector('.kanban-table-td[data-row="0"]')!, "z", { ctrlKey: true });
 
+/** One part of a mouse press, as the browser sends it. */
+const mouse = (target: Element, type: string) =>
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+
 describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
     test("the field is busy and its editor open until the save settles", async () => {
         const { asked, settle, heard } = mount();
@@ -318,5 +322,28 @@ describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
         expect(status()).toBe("T is now Mend it");
         expect(handle("t").textContent).toBe("Mend it");
         expect(document.activeElement).toBe(handle("t").closest("td"));
+        // A press on the card leaves the title, which closes once the press is over (P89-T1c).
+        double(handle("t"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(title()));
+        mouse(handle("t"), "mousedown");
+        title()!.blur();
+        await new Promise((r) => setTimeout(r));
+        expect(title()).not.toBeNull();
+        mouse(handle("t"), "mouseup");
+        await vi.waitFor(() => expect(title()).toBeNull());
+    });
+
+    test("a press on another field keeps this one open until its click has arrived (P89-T1c)", async () => {
+        const { asked } = mount();
+        button("points").click();
+        const other = button("owner");
+        mouse(other, "mousedown");
+        editor()!.blur();
+        await new Promise((r) => setTimeout(r));
+        expect(field("points").contains(editor())).toBe(true); // nothing has moved under the pointer
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        await vi.waitFor(() => expect(field("owner").contains(editor())).toBe(true));
+        expect(asked).toHaveLength(0);
     });
 });

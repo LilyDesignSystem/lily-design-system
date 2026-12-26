@@ -9,6 +9,7 @@ system, with its reasoning.
 - **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
 - **Fixed:** when `cards` changed while a field or a title was being edited, the editor lost keyboard focus.
 - **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `labels.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
+- **Fixed:** a click on another field or button while a field or title is being edited was lost: saving on the press moved or redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1c).
 
 ## 0.1.3 — 2026-12-25
 

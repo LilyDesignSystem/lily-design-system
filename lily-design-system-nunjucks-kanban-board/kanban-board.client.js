@@ -52,6 +52,7 @@ import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -1506,6 +1507,9 @@ export function initKanbanBoard(root, opts = {}) {
     /** @type {{ cardId: string, fieldId: string, draft: unknown, editor: HTMLElement, button: HTMLElement } | null} */
     let editing = null;
 
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+
     /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
     /** @type {{ cardId: string, fieldId: string } | null} */
     let saving = null;
@@ -1692,7 +1696,7 @@ export function initKanbanBoard(root, opts = {}) {
                 commitAndFocus();
             });
         }
-        editor.addEventListener("blur", () => commitFieldEdit());
+        editor.addEventListener("blur", () => press.left(() => commitFieldEdit()));
         span.setAttribute("data-editing", "");
         button.replaceWith(editor);
         editor.focus({ preventScroll: true });
@@ -1937,7 +1941,7 @@ export function initKanbanBoard(root, opts = {}) {
             clearSaveError();
         });
         input.addEventListener("keydown", onTitleEditorKeydown);
-        input.addEventListener("blur", () => commitTitleEdit(false));
+        input.addEventListener("blur", () => press.left(() => commitTitleEdit(false)));
         handle.removeAttribute("draggable");
         handle.replaceChildren(input);
         titleEditing = { cardId, handle, input, original };
@@ -2124,6 +2128,7 @@ export function initKanbanBoard(root, opts = {}) {
 
     table.addEventListener("keydown", onGridKeydown);
     table.addEventListener("focusin", onGridFocusin);
+    const stopPress = press.watch(root);
     root.addEventListener("click", onRootClick);
     root.addEventListener("dblclick", onRootDblclick);
     root.addEventListener("focusout", onRootFocusOut);
@@ -2150,6 +2155,7 @@ export function initKanbanBoard(root, opts = {}) {
         columnOrder: columnIds,
         undo,
         destroy: () => {
+            stopPress();
             destroyed = true;
             menus.forEach((entry) => entry.keyboard.destroy());
             table.removeEventListener("keydown", onGridKeydown);

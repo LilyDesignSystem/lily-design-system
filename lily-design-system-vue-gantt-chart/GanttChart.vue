@@ -299,6 +299,7 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds } from "./unavailable";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -398,6 +399,15 @@ const baseId = nextGanttChartId();
 const dependencyId = (taskId: string) => `${baseId}-deps-${taskId}`;
 
 const rootEl = ref<HTMLDivElement | null>(null);
+/** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+const press = createEditPress();
+watch(
+    rootEl,
+    (el, _, onCleanup) => {
+        if (el) onCleanup(press.watch(el));
+    },
+    { flush: "post" },
+);
 const statusMessage = ref("");
 const collapsed = computed(() => new Set(collapsedTaskIds.value));
 const focusedRow = ref(0);
@@ -591,7 +601,9 @@ function onSelectChange(event: Event): void {
 
 /** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
 function onEditorBlur(taskId: string, fieldId: string): void {
-    if (editingField.value && isAt(editingField.value, taskId, fieldId)) commitFieldEdit();
+    press.left(() => {
+        if (editingField.value && isAt(editingField.value, taskId, fieldId)) commitFieldEdit();
+    });
 }
 
 /** What a field says beside it when its save failed. */

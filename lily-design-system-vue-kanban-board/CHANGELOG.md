@@ -9,6 +9,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Added:** a save that can fail. The `fieldEditHandler` and `titleEditHandler` props are called after `field-edit` and `title-edit` and may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`, and for a title `labels.savingTitle` and `labels.saveTitleFailed`; tasks.md P89-T1b).
 - **Fixed:** in Chromium, Tab from a field editor saved the edit but closed the next field and lost keyboard focus. The next field also starts from its value after the save, not before it.
 - **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `labels.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
+- **Fixed:** a click on another field or button while a field or title is being edited was lost: saving on the press moved or redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1c).
 
 ## 0.8.6 — 2026-12-25
 

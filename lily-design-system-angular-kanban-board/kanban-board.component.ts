@@ -41,6 +41,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
@@ -549,7 +550,7 @@ const TITLE = "";
                             [value]="et.draft"
                             (input)="onTitleEditorInput($event)"
                             (keydown)="onTitleEditorKeydown($event)"
-                            (blur)="commitTitleEdit(false)"
+                            (blur)="press.left(leaveTitle)"
                           />
                           @if (et.error) {
                             <span class="kanban-board-title-error" [id]="titleErrorId">{{ et.error }}</span>
@@ -600,7 +601,7 @@ const TITLE = "";
                                     [attr.aria-disabled]="saving() ? 'true' : null"
                                     (change)="onEditorSelectChange($event)"
                                     (keydown)="onEditorKeydown($event)"
-                                    (blur)="commitFieldEdit()"
+                                    (blur)="press.left(leaveField)"
                                   >
                                     <option value=""></option>
                                     @for (option of f.options ?? []; track option.id) {
@@ -619,7 +620,7 @@ const TITLE = "";
                                     [readOnly]="!!saving()"
                                     (input)="onEditorInput($event)"
                                     (keydown)="onEditorKeydown($event)"
-                                    (blur)="commitFieldEdit()"
+                                    (blur)="press.left(leaveField)"
                                   />
                                 }
                                 @if (fieldError(card.id, f.id); as error) {
@@ -885,6 +886,13 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
     }
 
     private readonly rootRef = viewChild.required<ElementRef<HTMLDivElement>>("rootEl");
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    protected readonly press = createEditPress();
+    protected readonly leaveField = () => this.commitFieldEdit();
+    protected readonly leaveTitle = () => this.commitTitleEdit(false);
+    private readonly pressWatch = effect((onCleanup) =>
+        onCleanup(this.press.watch(this.rootRef().nativeElement)),
+    );
     private readonly listRef = viewChild<Listbox>("moveListEl");
     private readonly scrollRef = viewChild<ElementRef<HTMLDivElement>>("scrollEl");
 

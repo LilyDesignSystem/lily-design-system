@@ -38,6 +38,7 @@ import {
 } from "./export-data";
 import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -475,6 +476,9 @@ export function initCalendarView(root, opts = {}) {
     /** The field being edited, if any: the draft is the editor's text, kept current by the editor's own events (no re-render per keystroke). */
     let editing = null;
 
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+
     /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
     let saving = null;
     /** The field whose save failed with no editor open (an undo), and why. */
@@ -801,7 +805,7 @@ export function initCalendarView(root, opts = {}) {
             editor.value = String(state.draft == null ? "" : state.draft);
             editor.addEventListener("keydown", onEditorKeydown);
             editor.addEventListener("blur", () => {
-                if (!replacing) commitFieldEdit();
+                if (!replacing) press.left(() => commitFieldEdit());
             });
             span.setAttribute("data-type", f.type || "text");
             span.appendChild(editor);
@@ -1527,11 +1531,13 @@ export function initCalendarView(root, opts = {}) {
     }
     root.addEventListener("keydown", onRootKeydown);
     table.addEventListener("keydown", onGridKeydown);
+    const stopPress = press.watch(root);
     root.addEventListener("click", onRootClick);
     render();
 
     return {
         destroy: () => {
+            stopPress();
             destroyed = true;
             table.removeEventListener("keydown", onGridKeydown);
             root.removeEventListener("click", onRootClick);

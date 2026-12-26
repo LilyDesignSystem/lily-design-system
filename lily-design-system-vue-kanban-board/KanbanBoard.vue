@@ -300,6 +300,7 @@ import {
     toClipboardText,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
@@ -459,6 +460,15 @@ const moveOptionId = (i: number) => `${baseId}-move-option-${i}`;
 const moveListId = `${baseId}-move-list`;
 
 const rootEl = ref<HTMLDivElement | null>(null);
+/** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+const press = createEditPress();
+watch(
+    rootEl,
+    (el, _, onCleanup) => {
+        if (el) onCleanup(press.watch(el));
+    },
+    { flush: "post" },
+);
 const statusMessage = ref("");
 const focusedRow = ref(0);
 const focusedCol = ref(0);
@@ -785,7 +795,9 @@ function onSelectChange(event: Event): void {
 
 /** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
 function onEditorBlur(cardId: string, fieldId: string): void {
-    if (editing.value && isAt(editing.value, cardId, fieldId)) commitFieldEdit();
+    press.left(() => {
+        if (editing.value && isAt(editing.value, cardId, fieldId)) commitFieldEdit();
+    });
 }
 
 /** What a field says beside it when its save failed. */
@@ -2058,7 +2070,7 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                 v-model="editingTitle.draft"
                                                 @input="editingTitle.error = undefined"
                                                 @keydown="onTitleEditorKeydown"
-                                                @blur="commitTitleEdit(false)"
+                                                @blur="press.left(() => commitTitleEdit(false))"
                                             />
                                             <span
                                                 v-if="editingTitle.error"

@@ -78,6 +78,10 @@ const undo = () =>
         ctrlKey: true,
     });
 
+/** One part of a mouse press, as the browser sends it. */
+const mouse = (target: Element, type: string) =>
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+
 describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
     test("the field is busy and its editor open until the save settles", async () => {
         const { asked, settle } = mount();
@@ -204,5 +208,20 @@ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
         await type("8");
         unmount();
         await expect(settle("reject")).resolves.toBeUndefined();
+    });
+
+    test("a press on another field keeps this one open until its click has arrived (P89-T1c)", async () => {
+        const { asked } = mount();
+        await fireEvent.click(button("points"));
+        await vi.waitFor(() => expect(document.activeElement).toBe(editor()));
+        const other = button("owner");
+        mouse(other, "mousedown");
+        editor()!.blur();
+        await new Promise((r) => setTimeout(r));
+        expect(field("points").contains(editor())).toBe(true); // nothing has moved under the pointer
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        await vi.waitFor(() => expect(field("owner").contains(editor())).toBe(true));
+        expect(asked).toHaveLength(0);
     });
 });

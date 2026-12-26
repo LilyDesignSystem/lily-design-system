@@ -10,6 +10,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
 - **Fixed:** in Chromium, `setEvents` while someone was typing threw an error part-way through the redraw. The editor keeps its draft and its focus (P89-T1b).
 - **Fixed:** after an edit, a select field was announced by its option's id instead of its label (P89-T1b).
+- **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press moved or redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1c).
 
 ## 0.7.5 — 2026-12-25
 

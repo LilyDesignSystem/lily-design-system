@@ -73,6 +73,7 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -497,7 +498,7 @@ type SaveAt = { taskId: string; fieldId: string; error?: string };
                           [attr.aria-disabled]="saving() ? 'true' : null"
                           (change)="onFieldEditorSelectChange($event)"
                           (keydown)="onFieldEditorKeydown($event)"
-                          (blur)="commitFieldEdit()"
+                          (blur)="press.left(leaveField)"
                         >
                           <option value=""></option>
                           @for (option of f.options ?? []; track option.id) {
@@ -516,7 +517,7 @@ type SaveAt = { taskId: string; fieldId: string; error?: string };
                           [readOnly]="!!saving()"
                           (input)="onFieldEditorInput($event)"
                           (keydown)="onFieldEditorKeydown($event)"
-                          (blur)="commitFieldEdit()"
+                          (blur)="press.left(leaveField)"
                         />
                       }
                     } @else if (editable) {
@@ -752,6 +753,12 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
     }
 
     private readonly rootRef = viewChild.required<ElementRef<HTMLDivElement>>("rootEl");
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    protected readonly press = createEditPress();
+    protected readonly leaveField = () => this.commitFieldEdit();
+    private readonly pressWatch = effect((onCleanup) =>
+        onCleanup(this.press.watch(this.rootRef().nativeElement)),
+    );
     private readonly scrollRef = viewChild<ElementRef<HTMLDivElement>>("scrollEl");
     private readonly cdr = inject(ChangeDetectorRef);
     private readonly injector = inject(Injector);

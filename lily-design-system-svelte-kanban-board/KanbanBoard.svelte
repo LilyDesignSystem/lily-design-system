@@ -23,6 +23,7 @@
         type ExportFormat,
     } from "./export-data";
     import { highlightSegments } from "./search-text";
+    import { createEditPress } from "./edit-press";
     import { warnMissingProp, warnRenamedProp } from "./dev-warning";
     import { edgeScroll } from "./drag-edge-scroll";
     import {
@@ -701,9 +702,17 @@
         else commitAndFocus();
     }
 
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+    $effect(() => {
+        if (rootEl) return press.watch(rootEl);
+    });
+
     /** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
     function onEditorBlur(cardId: string, fieldId: string): void {
-        if (editing?.cardId === cardId && editing.fieldId === fieldId) commitFieldEdit();
+        press.left(() => {
+            if (editing?.cardId === cardId && editing.fieldId === fieldId) commitFieldEdit();
+        });
     }
 
     /** Typing in the editor answers its message. */
@@ -1899,7 +1908,10 @@
                                                                 editingTitle.error = undefined;
                                                         }}
                                                         onkeydown={onTitleEditorKeydown}
-                                                        onblur={() => commitTitleEdit(false)}
+                                                        onblur={() =>
+                                                            press.left(() =>
+                                                                commitTitleEdit(false),
+                                                            )}
                                                     />
                                                     {#if editingTitle.error}
                                                         <span

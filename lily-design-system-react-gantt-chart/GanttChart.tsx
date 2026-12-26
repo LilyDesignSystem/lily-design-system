@@ -24,6 +24,7 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable";
+import { createEditPress, type EditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -366,6 +367,9 @@ export function GanttChart({
     const dependencyId = (taskId: string) => `${baseId}-deps-${taskId}`;
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const pressRef = React.useRef<EditPress | null>(null);
+    React.useEffect(() => (pressRef.current = createEditPress()).watch(rootRef.current!), []);
     const [statusMessage, setStatusMessage] = React.useState("");
     const [timeUnitState, setTimeUnitState] = React.useState<GanttTimeUnit>(timeUnitProp ?? "day");
     const timeUnit = timeUnitProp ?? timeUnitState;
@@ -1273,6 +1277,12 @@ export function GanttChart({
         }
     }
 
+    // The save can wait through a render, so it takes the latest functions.
+    const leaveRef = React.useRef({ field: () => {} });
+    React.useEffect(() => {
+        leaveRef.current = { field: () => commitFieldEdit() };
+    });
+
     return (
         <div
             ref={rootRef}
@@ -1673,7 +1683,11 @@ export function GanttChart({
                                                                     onSelectChange(e.target.value)
                                                                 }
                                                                 onKeyDown={onFieldEditorKeyDown}
-                                                                onBlur={() => commitFieldEdit()}
+                                                                onBlur={() =>
+                                                                    pressRef.current!.left(() =>
+                                                                        leaveRef.current.field(),
+                                                                    )
+                                                                }
                                                             >
                                                                 <option value="" />
                                                                 {(f.options ?? []).map((option) => (
@@ -1722,7 +1736,11 @@ export function GanttChart({
                                                                     setDraft(e.target.value)
                                                                 }
                                                                 onKeyDown={onFieldEditorKeyDown}
-                                                                onBlur={() => commitFieldEdit()}
+                                                                onBlur={() =>
+                                                                    pressRef.current!.left(() =>
+                                                                        leaveRef.current.field(),
+                                                                    )
+                                                                }
                                                             />
                                                         )
                                                     ) : editable ? (

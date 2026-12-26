@@ -15,7 +15,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-gantt-chart	130917	518955
 @lilydesignsystem/angular-headless	669224	5300564
 @lilydesignsystem/angular-headless-identifiers	84199	1693877
-@lilydesignsystem/angular-kanban-board	115841	492266
+@lilydesignsystem/angular-kanban-board	128615	542910
 @lilydesignsystem/angular-link-picker	13497	53345
 @lilydesignsystem/angular-locale-picker	37095	132154
 @lilydesignsystem/angular-locale-translations	378247	1815450
@@ -104,7 +104,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-text-size-picker	10389	32204
 @lilydesignsystem/react-theme-picker	19462	65282
 @lilydesignsystem/react-time-zone-picker	11815	37084
-@lilydesignsystem/solid-calendar	147462	819511
+@lilydesignsystem/solid-calendar	163846	902589
 @lilydesignsystem/solid-color-picker	35888	141541
 @lilydesignsystem/solid-data-grid	229475	984414
 @lilydesignsystem/solid-date-time-picker	105415	450314

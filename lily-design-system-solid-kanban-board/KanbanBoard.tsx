@@ -34,6 +34,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
@@ -753,6 +754,9 @@ export function KanbanBoard(props: Props) {
     }
     const isAt = (at: SaveAt | null | undefined, cardId: string, fieldId: string): at is SaveAt =>
         at?.cardId === cardId && at.fieldId === fieldId;
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+    onSettled(() => press.watch(rootRef.current!));
     let gone = false;
     onCleanup(() => {
         gone = true;
@@ -2298,8 +2302,11 @@ export function KanbanBoard(props: Props) {
                                                                                             if (
                                                                                                 !redrawing
                                                                                             )
-                                                                                                commitTitleEdit(
-                                                                                                    false,
+                                                                                                press.left(
+                                                                                                    () =>
+                                                                                                        commitTitleEdit(
+                                                                                                            false,
+                                                                                                        ),
                                                                                                 );
                                                                                         }}
                                                                                     />
@@ -2484,7 +2491,10 @@ export function KanbanBoard(props: Props) {
                                                                                                                                         if (
                                                                                                                                             !redrawing
                                                                                                                                         )
-                                                                                                                                            commitFieldEdit();
+                                                                                                                                            press.left(
+                                                                                                                                                () =>
+                                                                                                                                                    commitFieldEdit(),
+                                                                                                                                            );
                                                                                                                                     }}
                                                                                                                                 >
                                                                                                                                     <option value="" />
@@ -2576,7 +2586,10 @@ export function KanbanBoard(props: Props) {
                                                                                                                                         if (
                                                                                                                                             !redrawing
                                                                                                                                         )
-                                                                                                                                            commitFieldEdit();
+                                                                                                                                            press.left(
+                                                                                                                                                () =>
+                                                                                                                                                    commitFieldEdit(),
+                                                                                                                                            );
                                                                                                                                     }}
                                                                                                                                 />
                                                                                                                             )}

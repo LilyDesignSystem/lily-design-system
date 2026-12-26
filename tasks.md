@@ -4774,18 +4774,23 @@ yet. Svelte first, then the other nine data-grid catalogs.
       value, fixed. `savingEdit`, `saveFailed`, `savingTitle` and `saveTitleFailed` are in all
       64 label packs, 63 of them unreviewed drafts. Left: the HTML and Web Components Gantt chart (same fault; the Web Components
       patch needs refreshing with it, and `KNOWN_GAPS` in `bin/check-label-packs` lists its two labels until then). `onTaskChange` in the Gantt chart does not wait either.
-- [ ] **P89-T1c A click on the next field is lost.** In the HTML kanban board, calendar and Gantt chart, clicking another field's
-      button while an editor is open saves and closes the first editor but does not open the second, and focus goes to the page
-      (Chromium, Firefox and WebKit, 2026-12-26): leaving the editor redraws the content between the press and the release, so the
-      button that was pressed is gone. The three Nunjucks boards lose the click too (checked the same day, before and after P89-T1b).
-      Check Web Components, which redraws the same way. Verify: a browser test that types in one field, clicks the next, and finds
-      its editor open and focused.
+- [x] **P89-T1c A click on the next field is lost.** Clicking another field's button while an editor is open saved and closed the
+      first editor but did not open the second, and focus went to the page. The press takes focus from the editor, and closing it
+      moves the next field from under the pointer (every catalog) or redraws it (HTML, Web Components, the Nunjucks calendar), so by
+      the release the button is elsewhere or gone. An instant click in a test hides it; a press held for 120 ms shows it.
+      Done 2026-12-26 for 20 of the 27 boards: `shared/edit-press.ts` holds the save until the click arrives. Svelte, React, Vue,
+      Solid, Angular and Nunjucks (all three boards), and the HTML and Web Components calendars, by mouse and touch in Chromium,
+      Firefox and WebKit. A test in each board, each failing without the fix. The rest is P89-T1e.
 - [x] **P89-T1d An accepted edit is announced as it is stored, not as it is shown.** `evaluateEdit` in `shared/typed-fields.ts` gives
       `text` as `String(value)`, so choosing "Bo" in a select whose option id is `b` announces "b", and a price loses its currency;
       undo and redo already use `fieldText`. The Nunjucks boards do too since 2026-12-26. Fix it in the shared function for every
       kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
       Done 2026-12-26 in the shared function and Blazor's `TypedFields`, where the undo and redo said the stored value too. A test in
       every board of all nine catalogs, each failing without the fix.
+- [ ] **P89-T1e The same in the other seven boards.** Blazor's three boards lose the click with a mouse (Chromium with an instant
+      save, 2026-12-26; by touch it arrives); their editor state is on the server, so `edit-press.ts` does not fit as it is. The HTML and Web Components kanban boards and Gantt charts need the helper wired in, and their Web Components
+      patches (`bin/sync-web-components-helpers.patches/`) refreshed. Check the data grids with a held press too. Verify: a press held
+      for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

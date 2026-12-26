@@ -44,6 +44,7 @@ import {
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -1155,6 +1156,9 @@ export function CalendarView(props: Props) {
     }
     const isAt = (at: SaveAt | null | undefined, eventId: string, fieldId: string): at is SaveAt =>
         at?.eventId === eventId && at.fieldId === fieldId;
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+    onSettled(() => press.watch(rootRef.current!));
     let gone = false;
     onCleanup(() => {
         gone = true;
@@ -1905,7 +1909,10 @@ export function CalendarView(props: Props) {
                                                                                                         if (
                                                                                                             !redrawing
                                                                                                         )
-                                                                                                            commitFieldEdit();
+                                                                                                            press.left(
+                                                                                                                () =>
+                                                                                                                    commitFieldEdit(),
+                                                                                                            );
                                                                                                     }}
                                                                                                 >
                                                                                                     <option value="" />
@@ -1997,7 +2004,10 @@ export function CalendarView(props: Props) {
                                                                                                         if (
                                                                                                             !redrawing
                                                                                                         )
-                                                                                                            commitFieldEdit();
+                                                                                                            press.left(
+                                                                                                                () =>
+                                                                                                                    commitFieldEdit(),
+                                                                                                            );
                                                                                                     }}
                                                                                                 />
                                                                                             )}

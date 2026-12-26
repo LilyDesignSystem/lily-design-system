@@ -11,6 +11,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - **Fixed:** in Chromium, new events arriving while someone was typing saved the half-typed value and closed the editor; in every browser the editor lost focus. The editor keeps its draft, its focus and its caret (P89-T1b).
 - **Fixed:** the words that say an edit was made arrived inside a new live region, which many screen readers do not read out. They are now put into it once it is there (P89-T1b).
 - **Fixed:** an accepted field edit is announced as it is shown, not as it is stored: `labels.editAnnouncement` gets the option's label ("Bo", not its id "b") and a value with its own format (tasks.md P89-T1d).
+- **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press moved or redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1c).
 
 ## 0.7.3 — 2026-12-25
 

@@ -81,6 +81,7 @@ import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
 import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -1360,6 +1361,9 @@ export function initGanttChart(root, opts = {}) {
     /** @type {{ taskId: string, fieldId: string, draft: unknown, editor: HTMLElement, button: HTMLElement } | null} */
     let editingField = null;
 
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+
     /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
     /** @type {{ taskId: string, fieldId: string } | null} */
     let saving = null;
@@ -1543,7 +1547,7 @@ export function initGanttChart(root, opts = {}) {
                 commitAndFocus();
             });
         }
-        editor.addEventListener("blur", () => commitFieldEdit());
+        editor.addEventListener("blur", () => press.left(() => commitFieldEdit()));
         button.replaceWith(editor);
         editor.focus({ preventScroll: true });
         if (
@@ -1821,6 +1825,7 @@ export function initGanttChart(root, opts = {}) {
         else if (t.closest("[data-lily-gantt-chart-zoom-in]")) zoom(1);
         else if (t.closest("[data-lily-gantt-chart-zoom-out]")) zoom(-1);
     }
+    const stopPress = press.watch(root);
     root.addEventListener("click", onRootClick);
     if (virtualEl) virtualEl.addEventListener("scroll", onScroll);
 
@@ -1858,6 +1863,7 @@ export function initGanttChart(root, opts = {}) {
         getSelectedTaskId: selectedId,
         collapsedTaskIds,
         destroy: () => {
+            stopPress();
             destroyed = true;
             root.removeEventListener("click", onRootClick);
             if (virtualEl) virtualEl.removeEventListener("scroll", onScroll);

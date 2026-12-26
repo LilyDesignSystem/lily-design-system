@@ -49,6 +49,7 @@ import {
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -494,7 +495,7 @@ type SaveAt = { eventId: string; fieldId: string; error?: string };
                                       [attr.aria-disabled]="saving() ? 'true' : null"
                                       (change)="onEditorSelectChange($event)"
                                       (keydown)="onEditorKeydown($event)"
-                                      (blur)="commitFieldEdit()"
+                                      (blur)="press.left(leaveField)"
                                     >
                                       <option value=""></option>
                                       @for (option of f.options ?? []; track option.id) {
@@ -513,7 +514,7 @@ type SaveAt = { eventId: string; fieldId: string; error?: string };
                                       [readOnly]="!!saving()"
                                       (input)="onEditorInput($event)"
                                       (keydown)="onEditorKeydown($event)"
-                                      (blur)="commitFieldEdit()"
+                                      (blur)="press.left(leaveField)"
                                     />
                                   }
                                   @if (fieldError(event.id, f.id); as error) {
@@ -770,6 +771,12 @@ export class CalendarView implements AfterViewChecked {
     protected readonly baseId = nextCalendarViewId();
 
     private readonly rootRef = viewChild.required<ElementRef<HTMLDivElement>>("rootEl");
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    protected readonly press = createEditPress();
+    protected readonly leaveField = () => this.commitFieldEdit();
+    private readonly pressWatch = effect((onCleanup) =>
+        onCleanup(this.press.watch(this.rootRef().nativeElement)),
+    );
     private readonly cdr = inject(ChangeDetectorRef);
     private readonly injector = inject(Injector);
 

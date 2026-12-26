@@ -328,6 +328,7 @@
 
 <script lang="ts">
     import { untrack, tick } from "svelte";
+    import { createEditPress } from "./edit-press";
     import { warnMissingProp, warnRenamedProp } from "./dev-warning";
 
     let {
@@ -621,9 +622,18 @@
         else commitAndFocus();
     }
 
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+    $effect(() => {
+        if (rootEl) return press.watch(rootEl);
+    });
+
     /** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
     function onEditorBlur(taskId: string, fieldId: string): void {
-        if (editingField?.taskId === taskId && editingField.fieldId === fieldId) commitFieldEdit();
+        press.left(() => {
+            if (editingField?.taskId === taskId && editingField.fieldId === fieldId)
+                commitFieldEdit();
+        });
     }
 
     /** Typing in the editor answers its message. */

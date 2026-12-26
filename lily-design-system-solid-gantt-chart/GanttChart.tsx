@@ -38,6 +38,7 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable";
+import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
@@ -553,6 +554,9 @@ export function GanttChart(props: Props) {
     }
     const isAt = (at: SaveAt | null | undefined, taskId: string, fieldId: string): at is SaveAt =>
         at?.taskId === taskId && at.fieldId === fieldId;
+    /** A press on another control of this component leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    const press = createEditPress();
+    onSettled(() => press.watch(rootRef.current!));
     let gone = false;
     onCleanup(() => {
         gone = true;
@@ -1770,7 +1774,10 @@ export function GanttChart(props: Props) {
                                                                                         onFieldEditorKeyDown
                                                                                     }
                                                                                     onBlur={() =>
-                                                                                        commitFieldEdit()
+                                                                                        press.left(
+                                                                                            () =>
+                                                                                                commitFieldEdit(),
+                                                                                        )
                                                                                     }
                                                                                 >
                                                                                     <option value="" />
@@ -1857,7 +1864,10 @@ export function GanttChart(props: Props) {
                                                                                         onFieldEditorKeyDown
                                                                                     }
                                                                                     onBlur={() =>
-                                                                                        commitFieldEdit()
+                                                                                        press.left(
+                                                                                            () =>
+                                                                                                commitFieldEdit(),
+                                                                                        )
                                                                                     }
                                                                                 />
                                                                             )
