@@ -186,9 +186,7 @@ type Actor = keyof typeof ACTORS;
                     <option value="child" [selected]="actingFor() === 'child'">Ama Example (invented), your child</option>
                 </select>
             </p>
-            <!-- A plain div, as in the SvelteKit app: as a labelled section, this block made Firefox crash there while axe scanned
-                it (tasks.md P53-T5a). The h3 still names it. -->
-            <div class="registration-delegated" [attr.data-acting-for]="actingFor()">
+            <section class="registration-delegated" aria-labelledby="delegated-heading" [attr.data-acting-for]="actingFor()">
                 <h3 id="delegated-heading">{{ actor().heading }}</h3>
                 <dl class="registration-permission">
                     <div><dt>Who acts</dt><dd>Kofi Example (invented)</dd></div>
@@ -212,7 +210,7 @@ type Actor = keyof typeof ACTORS;
                 </p>
                 <h4>Future permission</h4>
                 <p class="registration-future">Only what is shared above, until 31 January 2027. You can stop it at any time.</p>
-            </div>
+            </section>
         </article>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

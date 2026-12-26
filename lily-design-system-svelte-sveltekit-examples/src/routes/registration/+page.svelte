@@ -234,10 +234,9 @@
             <option value="child">Ama Example (invented), your child</option>
         </select>
     </p>
-    <!-- A plain div: as a labelled <section>, this block made Firefox crash while axe scanned it after the search form had focus
-         (2026-12-01, tasks.md P53-T5a). The h3 still names it. -->
-    <div
+    <section
         class="registration-delegated"
+        aria-labelledby="delegated-heading"
         data-acting-for={actingFor}
     >
         <h3 id="delegated-heading">{ACTORS[actingFor].heading}</h3>
@@ -289,5 +288,5 @@
         <p class="registration-future">
             Only what is shared above, until 31 January 2027. You can stop it at any time.
         </p>
-    </div>
+    </section>
 </main>

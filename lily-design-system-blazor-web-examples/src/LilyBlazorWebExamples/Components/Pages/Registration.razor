@@ -54,9 +54,7 @@
         <option value="child">Ama Example (invented), your child</option>
     </select>
 </p>
-@* A plain div, as in the SvelteKit app: as a labelled section, this block made Firefox crash there while axe scanned it
-   (tasks.md P53-T5a). The h3 still names it. *@
-<div class="registration-delegated" data-acting-for="@actingFor">
+<section class="registration-delegated" aria-labelledby="delegated-heading" data-acting-for="@actingFor">
     <h3 id="delegated-heading">@(Child ? "Records for Ama Example (you are acting for them)" : "Your records")</h3>
     <dl class="registration-permission">
         <div><dt>Who acts</dt><dd>Kofi Example (invented)</dd></div>
@@ -74,7 +72,7 @@
     </p>
     <h4>Future permission</h4>
     <p class="registration-future">Only what is shared above, until 31 January 2027. You can stop it at any time.</p>
-</div>
+</section>
 
 @code {
     private record Person(string Key, string[] Names, int Year, int? Month, bool Provisional, string IdKind, string IdValue, string IdIssuer, string IdCheck, string? DuplicateOf = null);

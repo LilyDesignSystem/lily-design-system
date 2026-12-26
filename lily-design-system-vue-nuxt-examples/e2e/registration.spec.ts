@@ -40,6 +40,10 @@ test("switching to a dependent's record changes the heading and the confirmation
     await expect(section.getByRole("heading", { level: 3 })).toHaveText(
         "Records for Ama Example (you are acting for them)",
     );
+    // The section is named by its heading, so its name follows the person.
+    await expect(
+        page.getByRole("region", { name: "Records for Ama Example (you are acting for them)" }),
+    ).toHaveClass("registration-delegated");
     await section.getByRole("button", { name: "Share Ama Example's immunization record" }).click();
     await expect(section.getByRole("status")).toHaveText(
         "Shared Ama Example's immunization record with the school nurse (invented), for school entry, from 1 December 2026 to 31 January 2027.",
