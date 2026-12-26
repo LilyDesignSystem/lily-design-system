@@ -89,7 +89,8 @@ doesn't render (no baked-in English fallback).
 - **Sort**: single-column, tri-state (`ascending → descending → none`).
 - **Filter**: client-side, case-insensitive substring match.
 - **Selection**: `"none" | "single" | "multiple"`, controlled (`selected` / `onSelectionChange`) or uncontrolled (`defaultSelected`); `filter`, `sort` and `page` work the same way.
-- **Resize**: pointer drag or arrow keys on the column's resize handle.
+- **Resize**: pointer drag or arrow keys on the column's resize handle. A resized column keeps its width, so give a wide grid a scroller (the
+  themes do).
 - **Visibility**: hiding a column removes its cells from the DOM.
 - **Pagination**: via `pageSize`, by the grid or by your server (`processing`).
 - **Keyboard**: WAI-ARIA APG Grid roving-tabindex — arrows move

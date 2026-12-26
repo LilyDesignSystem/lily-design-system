@@ -644,6 +644,8 @@
         const parts: string[] = [];
         const width = widthFor(column);
         if (width) parts.push(`width:${width}px`);
+        // A width is only a wish to the browser, which squeezes a table whose columns do not all fit. One the person chose is kept.
+        if (columnWidths[column.id]) parts.push(`min-width:${width}px`);
         if (column.align) parts.push(`text-align:${column.align}`);
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
         const offset = pinnedOffset(visibleColumns, column, widthFor);

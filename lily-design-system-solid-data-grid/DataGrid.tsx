@@ -1222,6 +1222,8 @@ export function DataGrid(props: Props) {
         const style: Record<string, string> = {};
         const width = widthFor(column);
         if (width) style.width = `${width}px`;
+        // A width is only a wish to the browser, which squeezes a table whose columns do not all fit. One the person chose is kept.
+        if (columnWidths()[column.id]) style["min-width"] = `${width}px`;
         if (column.align) style["text-align"] = column.align;
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
         const offset = pinnedOffset(visibleColumns(), column, widthFor);
