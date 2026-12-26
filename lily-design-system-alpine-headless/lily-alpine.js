@@ -2471,6 +2471,45 @@ export default function lily(Alpine) {
         },
     }));
 
+    // QuantityInputDiv: apply the selected unit's native constraints without converting the number.
+    Alpine.data("lilyQuantityInputDiv", () => {
+        let dispose;
+        return {
+            init() {
+                const amount = this.$el.querySelector("input.quantity-input-div-magnitude");
+                const unit = this.$el.querySelector("select.quantity-input-div-unit");
+                if (!amount || !unit) return;
+                const sync = () => {
+                    const option = unit.options[unit.selectedIndex];
+                    for (const key of ["min", "max", "step"]) {
+                        const limit = option?.getAttribute("data-" + key);
+                        if (limit == null) amount.removeAttribute(key);
+                        else amount.setAttribute(key, limit);
+                    }
+                };
+                sync();
+                unit.addEventListener("input", sync);
+                unit.addEventListener("change", sync);
+                const stopReset = afterFieldReset(unit, sync);
+                const observer = new MutationObserver(sync);
+                observer.observe(unit, {
+                    childList: true,
+                    subtree: true,
+                    attributeFilter: ["selected", "data-min", "data-max", "data-step"],
+                });
+                dispose = () => {
+                    observer.disconnect();
+                    stopReset();
+                    unit.removeEventListener("input", sync);
+                    unit.removeEventListener("change", sync);
+                };
+            },
+            destroy() {
+                dispose?.();
+            },
+        };
+    });
+
     // CurrencyInput: a decimal text field. The text stays as typed and is read with options.locale's separators, never
     // filtered: removing a decimal comma would turn 12,50 into 1250. data-currency-code carries the code; unreadable text
     // sets data-amount-invalid; an amount beyond min or max sets data-amount-out-of-range, and options.minError or

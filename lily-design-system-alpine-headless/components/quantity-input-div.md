@@ -12,6 +12,7 @@ The markup to copy, as the package ships it.
 ```html
 <div
   class="quantity-input-div"
+  x-data="lilyQuantityInputDiv"
   role="group"
   aria-label="Weight"
 >
@@ -52,6 +53,14 @@ The markup to copy, as the package ships it.
   </select>
 </div>
 ```
+
+## Unit limits
+
+Set `data-min`, `data-max` and `data-step` on each option as needed.
+The plugin applies the selected option's limits to the number field on
+startup, on unit changes and after a form reset. It removes any limit
+the selected option omits and leaves the number as entered. For a single
+fixed unit, set the limits directly on the input.
 
 ## Keyboard
 

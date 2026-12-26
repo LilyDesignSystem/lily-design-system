@@ -735,6 +735,8 @@ for (const slug of STATIC) {
     const host = (markup.match(new RegExp(`<(\\w+)[^>]*class="${slug}[ "]`)) || [])[1];
     if (!host) throw new Error(`${slug}: no element with class ${slug}`);
     const x = STATIC_EXTRAS[slug] ?? {};
+    // Keep the source fields and option data identical to the plain HTML example.
+    if (x.data) markup = markup.replace(`class="${slug}"`, `class="${slug}" x-data="${x.data}"`);
     out(
         slug,
         "html",
