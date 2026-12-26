@@ -52,20 +52,20 @@
  import {
      copyToClipboard,
      downloadBlob,
-@@ -85,7 +89,9 @@
+@@ -88,7 +92,9 @@
      type ResolvedField,
  } from "./typed-fields.js";
-
+ 
 -const SVG_NS = "http://www.w3.org/2000/svg";
 +// ---------------------------------------------------------------------
 +// Types
 +// ---------------------------------------------------------------------
-
+ 
  /**
   * A typed field a card carries (an owner, a due date, an estimate): a bundle of display, sort and export defaults from
-@@ -172,8 +178,8 @@
+@@ -175,8 +181,8 @@
  export type KanbanColumnContext = { column: KanbanColumn; cards: KanbanCard[]; count: number };
-
+ 
  /**
 - * Every field is optional, but its presence gates the control it names —
 - * no baked-in English fallback, matching every other helper's
@@ -74,10 +74,10 @@
   * label-gating convention. See spec/index.md §5.
   */
  export type KanbanLabels = {
-@@ -280,64 +286,78 @@
+@@ -291,64 +297,78 @@
      maxRows: number;
  };
-
+ 
 -/** Detail of the `reordercard` event, paired with the `onReorder` property. */
 -export type KanbanBoardReorderDetail = {
 -    cardId: string;
@@ -170,10 +170,10 @@
      labels?: KanbanLabels;
      fields?: KanbanField[];
      locale?: string;
-@@ -356,7 +376,61 @@
+@@ -367,7 +387,61 @@
      return `kanban-board-${uid}`;
  }
-
+ 
 -const defaultCardLabel = (card: KanbanCard): string => card.title;
 +const HANDLED_ATTRS = new Set(["label", "caption", "class", "readonly", "search"]);
 +
@@ -230,13 +230,13 @@
 +// ---------------------------------------------------------------------
 +// Custom element
 +// ---------------------------------------------------------------------
-
- /** Custom-element class implementing `<lily-kanban-board>`. */
- export class KanbanBoard extends HTMLElement {
-@@ -364,9 +438,7 @@
+ 
+ /** A field, and what it says when its save failed with no editor open (an undo). */
+ type SaveAt = { cardId: string; fieldId: string; error?: string };
+@@ -382,9 +456,7 @@
          return ["label", "caption", "class", "readonly", "search"];
      }
-
+ 
 -    // Backing storage for property-only members (arrays of objects and
 -    // functions can't be attributes — the same rule `date-time-picker`'s
 -    // §4.3 documents for its own `labels`/`shortcuts`/callbacks).
@@ -244,7 +244,7 @@
      #columns: KanbanColumn[] = [];
      /** Columns in display order: those named in `columnOrder` first, the rest after in their own order. */
      #ordered(): KanbanColumn[] {
-@@ -379,23 +451,19 @@
+@@ -397,23 +469,19 @@
              .map((x) => x.c);
      }
      #cards: KanbanCard[] = [];
@@ -279,7 +279,7 @@
      #undoable = false;
      #onCopy?: (copy: { text: string; rowCount: number }) => boolean | void;
      #history: EditHistory = EMPTY_HISTORY;
-@@ -405,33 +473,31 @@
+@@ -423,33 +491,31 @@
      #undoBtn: HTMLButtonElement | null = null;
      #movableColumns = false;
      #columnOrder: string[] = [];
@@ -326,10 +326,10 @@
      #fields: KanbanField[] | undefined;
      #resolvedFields: ResolvedField[] = [];
      #locale: string | undefined;
-@@ -448,39 +514,25 @@
+@@ -478,39 +544,25 @@
      /** The cards a render shows, kept for export. */
      #exportCards: KanbanCard[] = [];
-
+ 
 -    // Rendered-DOM references.
 -    #rootEl: HTMLDivElement | null = null;
 -    #statusEl: HTMLParagraphElement | null = null;
@@ -362,9 +362,9 @@
 -    // Pointer drag-and-drop (supplementary, never the only path).
 +    #moveActiveIndex = -1;
      #draggingCardId: string | null = null;
-
+ 
      readonly #baseId = nextKanbanBoardId();
-
+ 
 +    // ---- Rendered-DOM references. Null/empty until #render() has run. ----
 +    #rootEl: HTMLDivElement | null = null;
 +    #tableEl: HTMLElement | null = null;
@@ -375,9 +375,9 @@
 +    #moveOptionEls = new Map<string, HTMLLIElement[]>(); // cardId -> li[]
 +
      // ---- Property accessors ----
-
+ 
      get label(): string {
-@@ -518,7 +570,7 @@
+@@ -548,7 +600,7 @@
          return this.#cardLabel;
      }
      set cardLabel(fn: ((card: KanbanCard) => string) | undefined) {
@@ -385,37 +385,37 @@
 +        this.#cardLabel = fn ?? ((card) => card.title);
          this.#render();
      }
-
-@@ -535,7 +587,7 @@
+ 
+@@ -565,7 +617,7 @@
          this.#onMove = fn;
      }
-
+ 
 -    /** Swimlanes: horizontal bands of rows. Each card sits in the lane named by `card.laneId` (the first lane when absent). A drop into another lane's cell changes the lane: `onMove` / `movecard` carry the lane id. */
 +    /** Swimlanes: horizontal bands of rows. Each card sits in the lane named by `card.laneId` (the first lane when absent). */
      get lanes(): KanbanLane[] | undefined {
          return this.#lanes ? [...this.#lanes] : undefined;
      }
-@@ -595,7 +647,7 @@
+@@ -625,7 +677,7 @@
          this.#render();
      }
-
+ 
 -    /** Column ids in display order; columns it does not name follow in their own order. `columnorderchange` / `onColumnOrderChange` report changes. */
 +    /** Column ids in display order; columns it does not name follow in their own order. */
      get columnOrder(): string[] {
          return [...this.#columnOrder];
      }
-@@ -627,7 +679,6 @@
+@@ -657,7 +709,6 @@
          this.#onReorder = fn;
      }
-
+ 
 -    /** Ids of collapsed columns: a collapsed column keeps its header and count but shows no cards. */
      get collapsedColumns(): string[] {
          return [...this.#collapsed];
      }
-@@ -636,13 +687,6 @@
+@@ -666,13 +717,6 @@
          this.#render();
      }
-
+ 
 -    get onCollapsedChange(): ((collapsedColumns: string[]) => void) | undefined {
 -        return this.#onCollapsedChange;
 -    }
@@ -426,10 +426,10 @@
      /** Ids of collapsed swimlanes: a collapsed lane keeps its header row (and count) but renders no card rows. */
      get collapsedLanes(): string[] {
          return [...this.#collapsedLanes];
-@@ -659,6 +703,13 @@
+@@ -689,6 +733,13 @@
          this.#onCollapsedLanesChange = fn;
      }
-
+ 
 +    get onCollapsedChange(): ((collapsedColumns: string[]) => void) | undefined {
 +        return this.#onCollapsedChange;
 +    }
@@ -440,24 +440,24 @@
      /** Typed fields shown under each card's title, read from `card.values`. Editable types edit in place (click the value, or F2 on the card for the first editable field; Tab moves to the next) when `onFieldEdit` is set or `editableFields` is on. */
      get fields(): KanbanField[] | undefined {
          return this.#fields ? [...this.#fields] : undefined;
-@@ -740,7 +791,6 @@
+@@ -770,7 +821,6 @@
          this.#onExport = fn;
      }
-
+ 
 -    /** Called with the column id when its add-card button is pressed; the consumer adds the card. */
      get onAddCard(): ((columnId: string) => void) | undefined {
          return this.#onAddCard;
      }
-@@ -748,8 +798,6 @@
+@@ -778,8 +828,6 @@
          this.#onAddCard = fn;
      }
-
+ 
 -    /** Veto a move (a hard WIP limit, a workflow rule). Refused columns show `aria-disabled` in the move menu. */
 -    /** Called when a card moves. `toIndex` is given only when a pointer drop landed on a card. */
      get moveHandler():
          | ((
                cardId: string,
-@@ -762,7 +810,7 @@
+@@ -792,7 +840,7 @@
      }
      /**
       * An async move: awaited when a card moves. The card shows in its new column at once with `data-pending` and `aria-busy`
@@ -466,47 +466,47 @@
       */
      set moveHandler(
          fn:
-@@ -786,7 +834,6 @@
+@@ -816,7 +864,6 @@
          this.#onMoveError = fn;
      }
-
+ 
 -    /** The columns a card may move to (its own column is always shown). The move menu offers only these; drops and keyboard moves elsewhere are refused. */
      get allowedColumns(): ((card: KanbanCard) => string[]) | undefined {
          return this.#allowedColumns;
      }
-@@ -795,7 +842,6 @@
+@@ -825,7 +872,6 @@
          this.#render();
      }
-
+ 
 -    /** Hides cards for which it returns false. Counts, WIP limits and over-limit warnings still use every card; a filtered column carries `data-hidden-count`. */
      get filter(): ((card: KanbanCard) => boolean) | undefined {
          return this.#filter;
      }
-@@ -804,7 +850,6 @@
+@@ -834,7 +880,6 @@
          this.#render();
      }
-
+ 
 -    /** Orders the cards shown within each column (a stable sort). */
      get compare(): ((a: KanbanCard, b: KanbanCard) => number) | undefined {
          return this.#compare;
      }
-@@ -813,7 +858,6 @@
+@@ -843,7 +888,6 @@
          this.#render();
      }
-
+ 
 -    /** Extra attributes on each card's cell (for example `data-priority`); merged after Lily's own. */
      get cardAttrs(): ((card: KanbanCard) => Record<string, string>) | undefined {
          return this.#cardAttrs;
      }
-@@ -894,7 +938,6 @@
+@@ -924,7 +968,6 @@
          this.#render();
      }
-
+ 
 -    /** Disable every mutating interaction: move menu, drag and reorder. Navigation still works. */
      get readonly(): boolean {
          return this.hasAttribute("readonly");
      }
-@@ -907,25 +950,16 @@
+@@ -937,25 +980,16 @@
          return { ...this.#labels };
      }
      set labels(v: KanbanLabels | undefined) {
@@ -514,7 +514,7 @@
 +        this.#labels = v ?? {};
          this.#render();
      }
-
+ 
 -    /** Is any card's move menu currently open? Read-only. */
 -    get moveMenuOpen(): boolean {
 -        return this.#openCardId !== null;
@@ -522,7 +522,7 @@
 -
 -    // ---- Public, overridable rendering hook ----
 +    // ---- Lifecycle ----
-
+ 
 -    /**
 -     * Build the content of a card's move-menu trigger button. Default: a
 -     * bundled swap-arrows SVG, `aria-hidden`, so the accessible name comes
@@ -537,7 +537,7 @@
          svg.setAttribute("class", "kanban-board-move-icon");
          svg.setAttribute("viewBox", "0 0 16 16");
          svg.setAttribute("width", "1rem");
-@@ -936,14 +970,12 @@
+@@ -966,14 +1000,12 @@
          svg.setAttribute("stroke-width", "1.6");
          svg.setAttribute("stroke-linecap", "round");
          svg.setAttribute("stroke-linejoin", "round");
@@ -547,13 +547,13 @@
          svg.appendChild(path);
          return svg;
      }
-
+ 
 -    // ---- Lifecycle ----
 -
      connectedCallback(): void {
          this.#render();
      }
-@@ -953,31 +985,22 @@
+@@ -983,31 +1015,22 @@
          oldValue?: string | null,
          newValue?: string | null,
      ): void {
@@ -598,12 +598,12 @@
 -        this.#moveController?.destroy();
 -        this.#moveController = null;
      }
-
+ 
      // ---- Derived data ----
-@@ -1094,57 +1117,12 @@
+@@ -1124,57 +1147,12 @@
                  ?.focus({ preventScroll: true });
      }
-
+ 
 -    #toggleCollapsed(column: KanbanColumn): void {
 -        this.#collapsed = this.#collapsed.includes(column.id)
 -            ? this.#collapsed.filter((id) => id !== column.id)
@@ -632,7 +632,7 @@
 +    #moveListId(cardId: string): string {
 +        return `${this.#baseId}-move-list-${cardId}`;
      }
-
+ 
 -    #toggleLane(lane: KanbanLane): void {
 -        this.#collapsedLanes = this.#collapsedLanes.includes(lane.id)
 -            ? this.#collapsedLanes.filter((id) => id !== lane.id)
@@ -660,20 +660,20 @@
 +    #moveOptionId(cardId: string, i: number): string {
 +        return `${this.#baseId}-move-option-${cardId}-${i}`;
      }
-
+ 
      #announce(message: string | undefined): void {
-@@ -1549,7 +1527,9 @@
+@@ -1768,7 +1746,9 @@
          this.#announce(this.#labels.exportAnnouncement?.(format, rows.length, filename));
      }
-
+ 
 -    // ---- Move (keyboard + pointer share this) ----
 +    // ---------------------------------------------------------------
 +    // Move menu (keyboard + pointer share this)
 +    // ---------------------------------------------------------------
-
+ 
      /**
       * Choosing the card's own column is not a move: the menu just closes.
-@@ -1607,16 +1587,11 @@
+@@ -1826,16 +1806,11 @@
          if (toLaneId !== undefined) this.#onMove?.(card.id, toColumn.id, toIndex, toLaneId);
          else if (toIndex === undefined) this.#onMove?.(card.id, toColumn.id);
          else this.#onMove?.(card.id, toColumn.id, toIndex);
@@ -693,10 +693,10 @@
          const result = this.#moveHandler
              ? toLaneId !== undefined
                  ? this.#moveHandler(card.id, toColumn.id, toIndex, toLaneId)
-@@ -1776,6 +1751,59 @@
+@@ -1995,6 +1970,59 @@
          }
      }
-
+ 
 +    #toggleLane(lane: KanbanLane): void {
 +        this.#collapsedLanes = this.#collapsedLanes.includes(lane.id)
 +            ? this.#collapsedLanes.filter((id) => id !== lane.id)
@@ -753,10 +753,10 @@
      #moveCard(card: KanbanCard, toColumn: KanbanColumn, toIndex?: number, toLaneId?: string): void {
          if (this.readonly || card.locked || card.id in this.#optimistic) return;
          const group = this.#movingGroup(card);
-@@ -1812,123 +1840,156 @@
+@@ -2031,123 +2059,156 @@
          return undefined;
      }
-
+ 
 -    /**
 -     * Move the roving cursor to a card and focus it: its move button, or its
 -     * cell when there is no button.
@@ -783,7 +783,7 @@
 +        this.#syncFocusState(previousRow, previousCol, false);
 +        this.#cardFocusTarget(cardId)?.focus({ preventScroll: true });
      }
-
+ 
      #openMoveMenu(card: KanbanCard): void {
          if (this.readonly || card.locked) return;
 -        // Only one move menu at a time; closing any other first also
@@ -870,7 +870,7 @@
 +        this.#syncMoveMenu(card.id);
 +        this.#moveListEls.get(card.id)?.focus({ preventScroll: true });
      }
-
+ 
 +    /** Close the open move menu, if any. Returns focus to ITS OWN card's move button — never a shared/last-mounted one (see spec/index.md §10). */
      #closeMoveMenu(refocus = true): void {
 -        if (this.#openCardId === null) return;
@@ -893,7 +893,7 @@
 +        this.#syncMoveMenu(cardId);
          if (refocus) this.#focusCard(cardId);
      }
-
+ 
 -    // ---- Pointer drag-and-drop (supplementary, never the only path) ----
 +    #moveActiveIndexBy(cardId: string, delta: number): void {
 +        const card = this.#cards.find((c) => c.id === cardId);
@@ -1000,7 +1000,7 @@
 +                break;
 +        }
 +    };
-
+ 
 -    #onCardDragStart(card: KanbanCard, event: DragEvent): void {
 +    // ---------------------------------------------------------------
 +    // Pointer drag-and-drop (supplementary, never the only path)
@@ -1010,31 +1010,31 @@
          if (card.locked) {
              event.preventDefault();
              return;
-@@ -1947,9 +2008,9 @@
+@@ -2166,9 +2227,9 @@
              event.dataTransfer.setDragImage(preview, 0, 0);
              setTimeout(() => preview.remove(), 0);
          }
 -    }
 +    };
-
+ 
 -    #onCardDragEnd(): void {
 +    #onCardDragEnd = (): void => {
          this.#draggingCardId = null;
          this.#dropBlocked = false;
          this.querySelectorAll("[data-drop-blocked]").forEach((el) =>
-@@ -1961,7 +2022,7 @@
+@@ -2180,7 +2241,7 @@
          this.querySelectorAll("[data-drop-target]").forEach((el) =>
              el.removeAttribute("data-drop-target"),
          );
 -    }
 +    };
-
+ 
      // ---- Column reordering ----
-
-@@ -1989,19 +2050,13 @@
+ 
+@@ -2208,19 +2269,13 @@
          return true;
      }
-
+ 
 -    #onColumnDragOver(
 -        event: DragEvent,
 -        td: HTMLElement,
@@ -1053,7 +1053,7 @@
          const blocked =
              !!card &&
              this.#isRefused(
-@@ -2011,7 +2066,6 @@
+@@ -2230,7 +2285,6 @@
                  this.#lanes && this.#lanes.length > 0 && overSlot ? overSlot.laneId : undefined,
              );
          this.#dropBlocked = blocked;
@@ -1061,13 +1061,13 @@
          this.querySelectorAll("[data-drop-target], [data-drop-blocked]").forEach((el) => {
              el.removeAttribute("data-drop-target");
              el.removeAttribute("data-drop-blocked");
-@@ -2024,13 +2078,12 @@
+@@ -2243,13 +2297,12 @@
          }
          event.preventDefault();
          if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
 -    }
 +    };
-
+ 
 -    #onColumnDrop(column: KanbanColumn, rowIndex: number, event: DragEvent): void {
 +    #onColumnDrop = (column: KanbanColumn, rowIndex: number, event: DragEvent): void => {
          event.preventDefault();
@@ -1077,7 +1077,7 @@
          this.#dropBlocked = false;
          this.querySelectorAll("[data-drop-target], [data-drop-blocked]").forEach((el) => {
              el.removeAttribute("data-drop-target");
-@@ -2072,13 +2125,6 @@
+@@ -2291,13 +2344,6 @@
              const from = shown.findIndex((c) => c.id === card.id);
              if (overCard && from >= 0 && from !== dropIndex) {
                  this.#onReorder?.(card.id, dropIndex);
@@ -1091,7 +1091,7 @@
                  this.#announce(
                      this.#labels.reorderAnnouncement?.(
                          this.#cardLabel(card),
-@@ -2090,44 +2136,49 @@
+@@ -2309,44 +2355,49 @@
              return;
          }
          this.#moveCard(card, column, overCard ? dropIndex : undefined, dropLane);
@@ -1099,7 +1099,7 @@
 -
 -    // ---- Roving-tabindex grid keyboard navigation (WAI-ARIA APG Grid pattern) ----
 +    };
-
+ 
 -    #setActiveCell(row: number, col: number): HTMLTableCellElement | undefined {
 -        const oldCell = this.#cellEls.get(`${this.#focusedRow}-${this.#focusedCol}`);
 -        oldCell?.setAttribute("tabindex", "-1");
@@ -1125,7 +1125,7 @@
 +            if (focusNewCell) next.focus({ preventScroll: true });
 +        }
      }
-
+ 
      #moveFocus(row: number, col: number, layout: Layout): void {
 -        const clampedCol = Math.min(Math.max(col, 0), Math.max(this.#ordered().length - 1, 0));
 -        const clampedRow = Math.min(Math.max(row, 0), Math.max(layout.maxRows - 1, 0));
@@ -1150,7 +1150,7 @@
 -        cell?.focus({ preventScroll: true });
 +        this.#syncFocusState(previousRow, previousCol, true);
      }
-
+ 
      /** The cursor follows focus however it arrives — a click, or a consumer's own focus(). */
 -    #onGridFocusin(event: FocusEvent): void {
 +    #onGridFocusin = (event: FocusEvent): void => {
@@ -1164,10 +1164,10 @@
 +        this.#focusedCol = Number(cell.dataset.col);
 +        this.#syncFocusState(previousRow, previousCol, false);
 +    };
-
+ 
      #reorderCard(delta: 1 | -1, layout: Layout): void {
          if (this.readonly) return;
-@@ -2143,26 +2194,15 @@
+@@ -2362,26 +2413,15 @@
          const toIndex = laneRow + delta;
          if (toIndex < 0 || toIndex >= total) return;
          this.#onReorder?.(card.id, toIndex);
@@ -1183,7 +1183,7 @@
          );
          this.#focusCard(card.id);
      }
-
+ 
 -    #onGridKeydown(event: KeyboardEvent): void {
 -        const target = event.target as HTMLElement;
 -        // The open move menu owns its own keys; letting them bubble here moved the
@@ -1197,7 +1197,7 @@
          if (!cell) return;
          const layout = this.#layout();
          const maxRows = layout.maxRows;
-@@ -2269,10 +2309,10 @@
+@@ -2488,10 +2528,10 @@
              !event.altKey &&
              (event.key === "x" || event.key === "X")
          ) {
@@ -1211,24 +1211,24 @@
              }
              return;
          }
-@@ -2317,9 +2357,11 @@
+@@ -2536,9 +2576,11 @@
              default:
                  break;
          }
 -    }
 +    };
-
+ 
 -    // ---- Rendering ----
 +    // ---------------------------------------------------------------
 +    // Rendering
 +    // ---------------------------------------------------------------
-
+ 
      /**
       * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
-@@ -2351,35 +2393,10 @@
+@@ -2575,35 +2617,10 @@
      #render(): void {
          if (!this.isConnected) return;
-
+ 
 -        // A structural rebuild cannot preserve the open move menu's DOM
 -        // (its list lives inside a <td> that is about to be replaced).
 -        this.#moveController?.destroy();
@@ -1261,10 +1261,10 @@
 -            table.appendChild(caption);
 -        }
 +        this.#moveActiveIndex = -1;
-
+ 
          const layout = this.#layout();
          const cardsByColumn = layout.cardsByColumn;
-@@ -2393,7 +2410,39 @@
+@@ -2617,7 +2634,39 @@
          }
          const maxRows = layout.maxRows;
          const hasLanes = !!this.#lanes && this.#lanes.length > 0;
@@ -1301,13 +1301,13 @@
 +        }
 +        table.addEventListener("keydown", this.#onGridKeydown);
 +        table.addEventListener("focusin", this.#onGridFocusin);
-
+ 
          if (this.#labels.search) {
              if (this.#showSearchLabel) {
-@@ -2425,24 +2474,15 @@
+@@ -2649,24 +2698,15 @@
              root.appendChild(input);
          }
-
+ 
 -        // Clamp the roving cursor to whatever the new data still has.
 -        this.#focusedCol = Math.min(
 -            Math.max(this.#focusedCol, 0),
@@ -1332,7 +1332,7 @@
              if (this.#movableColumns) {
                  th.setAttribute("draggable", "true");
                  th.addEventListener("dragstart", (event) => {
-@@ -2500,10 +2540,10 @@
+@@ -2724,10 +2764,10 @@
                  th.appendChild(span);
              }
              if (overLimit && this.#labels.overLimit) {
@@ -1347,7 +1347,7 @@
              }
              if (this.#labels.addCard && !this.readonly) {
                  const add = document.createElement("button");
-@@ -2524,13 +2564,11 @@
+@@ -2748,13 +2788,11 @@
                  th.appendChild(add);
              }
              headRow.appendChild(th);
@@ -1355,14 +1355,14 @@
 +        });
          thead.appendChild(headRow);
          table.appendChild(thead);
-
+ 
          const tbody = document.createElement("tbody");
 -        tbody.className = "kanban-table-body";
 -
          const windowIdx = this.#windowIndices(layout);
          this.#windowSig = windowIdx.join(",");
          const rowHeight = this.#virtualize?.rowHeight ?? 0;
-@@ -2552,7 +2590,6 @@
+@@ -2776,7 +2814,6 @@
              const item = layout.slots[slotIndex];
              if (item.kind === "lane") {
                  const laneRow = document.createElement("tr");
@@ -1370,7 +1370,7 @@
                  laneRow.setAttribute("data-lane-row", "");
                  const laneTh = document.createElement("th");
                  laneTh.className = "kanban-board-lane";
-@@ -2593,22 +2630,18 @@
+@@ -2817,22 +2854,18 @@
              }
              const rowIndex = item.rowIndex;
              const tr = document.createElement("tr");
@@ -1397,7 +1397,7 @@
                  if (column.accent) td.setAttribute("data-accent", column.accent);
                  if (card?.locked) td.setAttribute("data-locked", "");
                  if (card && this.#selectable && selectedSet.has(card.id)) {
-@@ -2640,15 +2673,15 @@
+@@ -2864,15 +2897,15 @@
                  ) {
                      td.setAttribute("data-empty", "");
                  }
@@ -1417,9 +1417,9 @@
                  );
                  if (card && this.#cardAttrs) {
                      for (const [name, value] of Object.entries(this.#cardAttrs(card)))
-@@ -2656,8 +2689,9 @@
+@@ -2880,8 +2913,9 @@
                  }
-
+ 
                  if (card) {
 -                    const titleSpan = document.createElement("span");
 -                    titleSpan.className = "kanban-board-card-title";
@@ -1429,7 +1429,7 @@
                      const editingThisTitle = this.#editingTitle?.cardId === card.id;
                      if (
                          !this.readonly &&
-@@ -2665,40 +2699,40 @@
+@@ -2889,27 +2923,27 @@
                          card.draggable !== false &&
                          !editingThisTitle
                      )
@@ -1451,45 +1451,47 @@
                                  ? this.#labels.titleEditor(this.#cardLabel(card))
                                  : this.#cardLabel(card),
                          );
--                        input.value = this.#editingTitle!.draft;
+                         const editing = this.#editingTitle!;
+-                        input.value = editing.draft;
++                        titleInput.value = editing.draft;
+                         if (this.#isAt(this.#saving, card.id, TITLE))
+-                            input.setAttribute("aria-busy", "true");
 -                        input.addEventListener("input", () => {
--                            if (this.#editingTitle) this.#editingTitle.draft = input.value;
-+                        titleInput.value = this.#editingTitle!.draft;
++                            titleInput.setAttribute("aria-busy", "true");
 +                        titleInput.addEventListener("input", () => {
-+                            if (this.#editingTitle) this.#editingTitle.draft = titleInput.value;
+                             answered();
+-                            editing.draft = input.value;
++                            editing.draft = titleInput.value;
                          });
 -                        input.addEventListener("keydown", (event) => {
--                            event.stopPropagation();
--                            if (event.isComposing || event.keyCode === 229) return;
--                            if (event.key === "Enter") {
--                                event.preventDefault();
-+                        titleInput.addEventListener("keydown", (e) => {
-+                            e.stopPropagation();
-+                            if (e.isComposing || e.keyCode === 229) return;
-+                            if (e.key === "Enter") {
-+                                e.preventDefault();
-                                 this.#commitTitleEdit();
--                            } else if (event.key === "Escape") {
--                                event.preventDefault();
-+                            } else if (e.key === "Escape") {
-+                                e.preventDefault();
-                                 const cardId = this.#editingTitle?.cardId;
-                                 this.#editingTitle = null;
-                                 this.#render();
++                        titleInput.addEventListener("keydown", (event) => {
+                             event.stopPropagation();
+                             if (event.isComposing || event.keyCode === 229) return;
+                             if (event.key === "Enter") {
+@@ -2924,18 +2958,18 @@
                                  if (cardId) this.#focusCard(cardId);
                              }
                          });
--                        input.addEventListener("blur", () => this.#commitTitleEdit(false));
+-                        input.addEventListener("blur", () => {
++                        titleInput.addEventListener("blur", () => {
+                             if (!this.#replacing) this.#commitTitleEdit(false);
+                         });
 -                        titleSpan.appendChild(input);
-+                        titleInput.addEventListener("blur", () => this.#commitTitleEdit(false));
 +                        cardSpan.appendChild(titleInput);
+                         const answered = this.#dressEditor(
+-                            input,
++                            titleInput,
+                             editing,
+                             `${this.#baseId}-title-error`,
+                             "kanban-board-title-error",
+                         );
                      } else if (this.renderCard) {
 -                        titleSpan.appendChild(
 +                        cardSpan.appendChild(
                              this.renderCard({
                                  card,
                                  label: this.#cardLabel(card),
-@@ -2711,15 +2745,15 @@
+@@ -2948,15 +2982,15 @@
                          link.className = "kanban-board-card-link";
                          link.href = card.href;
                          this.#fillTitle(link, card);
@@ -1511,7 +1513,7 @@
                      if (!this.renderCard) {
                          if (card.subtitle) {
                              const sub = document.createElement("span");
-@@ -2759,21 +2793,57 @@
+@@ -2996,21 +3030,57 @@
                      // Gated on labels.moveButton: an unnamed button is worse than
                      // none, and Enter/Space on the cell opens the menu either way.
                      if (this.#labels.moveButton && !this.readonly && !card.locked) {
@@ -1578,9 +1580,9 @@
 +                    this.#moveListEls.set(card.id, list);
 +                    this.#moveOptionEls.set(card.id, optionEls);
                  }
-
+ 
                  if (
-@@ -2791,7 +2861,6 @@
+@@ -3028,7 +3098,6 @@
                  tr.appendChild(td);
                  this.#cellEls.set(`${rowIndex}-${colIndex}`, td);
              });
@@ -1588,7 +1590,7 @@
              tbody.appendChild(tr);
          }
          if (this.#virtualize && layout.slots.length - 1 - previousIdx > 0)
-@@ -2799,12 +2868,10 @@
+@@ -3036,12 +3105,10 @@
          table.appendChild(tbody);
          if (this.renderColumnFooter) {
              const tfoot = document.createElement("tfoot");
@@ -1602,10 +1604,10 @@
                  if (column.accent) fcell.setAttribute("data-accent", column.accent);
                  const cardsAll = allByColumn.get(column.id) ?? [];
                  fcell.appendChild(
-@@ -2876,9 +2943,12 @@
-
-         const restoreFocus = this.#keepFocus();
+@@ -3115,9 +3182,12 @@
+         this.#replacing = true;
          this.replaceChildren(root);
+         this.#replacing = false;
 -        this.#rootEl = root;
 -        this.#statusEl = status;
 +        upgradeNestedCustomElements(root);

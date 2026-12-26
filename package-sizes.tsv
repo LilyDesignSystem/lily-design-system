@@ -31,7 +31,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-text-size-picker	17052	66173
 @lilydesignsystem/angular-theme-picker	37243	136357
 @lilydesignsystem/angular-time-zone-picker	25295	94014
-@lilydesignsystem/html-calendar	39233	145573
+@lilydesignsystem/html-calendar	45725	168347
 @lilydesignsystem/html-color-picker	14580	44244
 @lilydesignsystem/html-data-grid	58694	214461
 @lilydesignsystem/html-date-time-picker	33974	127264
@@ -39,7 +39,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-gantt-chart	51104	183493
 @lilydesignsystem/html-headless	465262	1889013
 @lilydesignsystem/html-headless-identifiers	28207	170264
-@lilydesignsystem/html-kanban-board	48341	181906
+@lilydesignsystem/html-kanban-board	54683	204178
 @lilydesignsystem/html-link-picker	8633	27387
 @lilydesignsystem/html-locale-picker	23916	74324
 @lilydesignsystem/html-locale-translations	378248	1815399
@@ -177,7 +177,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-text-size-picker	10266	27383
 @lilydesignsystem/vue-theme-picker	19761	57641
 @lilydesignsystem/vue-time-zone-picker	11764	33344
-@lilydesignsystem/web-components-calendar	39255	145683
+@lilydesignsystem/web-components-calendar	45760	168473
 @lilydesignsystem/web-components-color-picker	14665	44539
 @lilydesignsystem/web-components-data-grid	58428	212737
 @lilydesignsystem/web-components-date-time-picker	34848	130138
@@ -185,7 +185,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-gantt-chart	50562	182611
 @lilydesignsystem/web-components-headless	165559	997944
 @lilydesignsystem/web-components-headless-identifiers	33285	303525
-@lilydesignsystem/web-components-kanban-board	47924	183905
+@lilydesignsystem/web-components-kanban-board	54230	206223
 @lilydesignsystem/web-components-link-picker	8747	27893
 @lilydesignsystem/web-components-locale-picker	24851	78419
 @lilydesignsystem/web-components-locale-translations	378272	1815519

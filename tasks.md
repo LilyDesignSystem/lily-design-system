@@ -4765,9 +4765,16 @@ yet. Svelte first, then the other nine data-grid catalogs.
       same three browsers: Vue had the blur too, and calls the props `fieldEditHandler` and `titleEditHandler`, as an event cannot be
       waited for; in Solid, new data had left the Gantt chart's typed fields unchanged and taken focus from an open kanban or
       calendar editor, both fixed. Angular done: the inputs are `fieldEditHandler` and `titleEditHandler`, and its boards had the
-      same Chromium fault, fixed. Left: HTML, Nunjucks, Web Components and Blazor (check each for the blur and for new data
-      arriving while an editor is open), then `savingEdit`, `saveFailed`, `savingTitle` and
+      same Chromium fault, fixed. HTML and Web Components done for the kanban board and calendar, through the `onFieldEdit` and
+      `onTitleEdit` properties: in Chromium, new data arriving while someone typed had saved the half-typed value, fixed.
+      Left: their Gantt chart (same fault; the Web Components patch needs refreshing with it), Nunjucks and Blazor (check each for
+      the blur and for new data arriving while an editor is open), then `savingEdit`, `saveFailed`, `savingTitle` and
       `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
+- [ ] **P89-T1c A click on the next field is lost.** In the HTML kanban board, calendar and Gantt chart, clicking another field's
+      button while an editor is open saves and closes the first editor but does not open the second, and focus goes to the page
+      (Chromium, Firefox and WebKit, 2026-12-26): leaving the editor redraws the content between the press and the release, so the
+      button that was pressed is gone. Check Web Components and Nunjucks, which redraw the same way. Verify: a browser test that types in
+      one field, clicks the next, and finds its editor open and focused.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

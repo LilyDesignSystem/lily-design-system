@@ -58,13 +58,16 @@ import {
 import { isRtl, logicalKey } from "./direction.js";
 import { edgeScroll } from "./drag-edge-scroll.js";
 import { gridMove, pageStepFor } from "./grid-navigation.js";
+import { warnMissingProp } from "./dev-warning.js";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history.js";
 import {
@@ -214,10 +217,18 @@ export type KanbanLabels = {
     editInvalid?: (cardTitle: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (card title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (cardTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `onFieldEdit` returns a promise, and again when something is tried that has to wait for it: (card title, field header). */
+    savingEdit?: (cardTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (card title, field header). */
+    saveFailed?: (cardTitle: string, fieldHeader: string) => string;
     /** Accessible name of a card's title editor: (the card's current title). Defaults to the title. */
     titleEditor?: (cardTitle: string) => string;
     /** Announced after a title edit: (previous title, new title). */
     titleEditAnnouncement?: (previous: string, title: string) => string;
+    /** Announced when `onTitleEdit` returns a promise, and again when something is tried that has to wait for it: (the title it had). */
+    savingTitle?: (cardTitle: string) => string;
+    /** Shown by the title and announced when that promise rejects with no text of its own: (the title it had). */
+    saveTitleFailed?: (cardTitle: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier field value back: (card title, field header, the restored text). */
     fieldUndoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies a field edit: (card title, field header, the text). */
@@ -361,7 +372,7 @@ export type KanbanBoardProps = {
     labels?: KanbanLabels;
     fields?: KanbanField[];
     locale?: string;
-    onFieldEdit?: (edit: KanbanFieldEdit) => void;
+    onFieldEdit?: (edit: KanbanFieldEdit) => unknown;
     editableFields?: boolean;
     exportFilename?: string;
     exportScope?: "view" | "selected";
@@ -432,6 +443,13 @@ function clamp(n: number, min: number, max: number): number {
 // Custom element
 // ---------------------------------------------------------------------
 
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { cardId: string; fieldId: string; error?: string };
+/** What `#saving` holds in place of a field's id while a title is saved. */
+const TITLE = "";
+const EDITOR = ".kanban-board-field-editor, .kanban-board-title-editor";
+type Editor = HTMLInputElement | HTMLSelectElement;
+
 /** Custom-element class implementing `<lily-kanban-board>`. */
 export class KanbanBoard extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -501,16 +519,28 @@ export class KanbanBoard extends HTMLElement {
     #fields: KanbanField[] | undefined;
     #resolvedFields: ResolvedField[] = [];
     #locale: string | undefined;
-    #onFieldEdit: ((edit: KanbanFieldEdit) => void) | undefined;
+    #onFieldEdit: ((edit: KanbanFieldEdit) => unknown) | undefined;
     #editableFields = false;
-    #onTitleEdit: ((edit: KanbanTitleEdit) => void) | undefined;
+    #onTitleEdit: ((edit: KanbanTitleEdit) => unknown) | undefined;
     #editableTitles = false;
-    #editingTitle: { cardId: string; draft: string } | null = null;
+    #editingTitle: { cardId: string; draft: string; invalid?: boolean; error?: string } | null =
+        null;
     #exportFilename = "kanban-board";
     #exportScope: "view" | "selected" = "view";
     #onExport: ((file: KanbanExport) => boolean | void) | undefined;
+    /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
+    #saving: SaveAt | null = null;
+    #saveError: SaveAt | null = null;
+    /** Set while a redraw replaces the content: Chromium sends a blur when the open editor goes, and it must not commit. */
+    #replacing = false;
     /** The field being edited, if any: the draft is the editor's text, kept current by the editor's own events (no re-render per keystroke). */
-    #editing: { cardId: string; fieldId: string; draft: Draft; invalid?: boolean } | null = null;
+    #editing: {
+        cardId: string;
+        fieldId: string;
+        draft: Draft;
+        invalid?: boolean;
+        error?: string;
+    } | null = null;
     /** The cards a render shows, kept for export. */
     #exportCards: KanbanCard[] = [];
 
@@ -731,10 +761,10 @@ export class KanbanBoard extends HTMLElement {
     }
 
     /** Called with each accepted field edit; the consumer updates `cards`. Setting it turns field editing on. The `fieldedit` event reports the same edit. */
-    get onFieldEdit(): ((edit: KanbanFieldEdit) => void) | undefined {
+    get onFieldEdit(): ((edit: KanbanFieldEdit) => unknown) | undefined {
         return this.#onFieldEdit;
     }
-    set onFieldEdit(fn: ((edit: KanbanFieldEdit) => void) | undefined) {
+    set onFieldEdit(fn: ((edit: KanbanFieldEdit) => unknown) | undefined) {
         this.#onFieldEdit = fn;
         this.#render();
     }
@@ -749,10 +779,10 @@ export class KanbanBoard extends HTMLElement {
     }
 
     /** Called with each in-place title rename; the consumer renames the card. Setting it turns title editing on (double-click a title, or F2 on the card; Enter or leaving the field commits, Escape cancels, an empty title is refused). Not for cards with a link (`href`) or a `renderCard`. The `titleedit` event reports the same edit. */
-    get onTitleEdit(): ((edit: KanbanTitleEdit) => void) | undefined {
+    get onTitleEdit(): ((edit: KanbanTitleEdit) => unknown) | undefined {
         return this.#onTitleEdit;
     }
-    set onTitleEdit(fn: ((edit: KanbanTitleEdit) => void) | undefined) {
+    set onTitleEdit(fn: ((edit: KanbanTitleEdit) => unknown) | undefined) {
         this.#onTitleEdit = fn;
         this.#render();
     }
@@ -1160,7 +1190,7 @@ export class KanbanBoard extends HTMLElement {
     }
 
     #startTitleEdit(card: KanbanCard): void {
-        if (!this.#isTitleEditable(card)) return;
+        if (!this.#isTitleEditable(card) || this.#waitsForSave()) return;
         this.#editingTitle = { cardId: card.id, draft: this.#cardLabel(card) };
         this.#render();
         const editor = this.querySelector<HTMLInputElement>(".kanban-board-title-editor");
@@ -1170,14 +1200,21 @@ export class KanbanBoard extends HTMLElement {
 
     #commitTitleEdit(refocus = true): void {
         const current = this.#editingTitle;
-        if (!current) return;
-        this.#editingTitle = null;
-        const card = this.#findCard(current.cardId);
+        if (!current || this.#waitsForSave()) return;
+        const { cardId } = current;
+        const card = this.#findCard(cardId);
         const title = current.draft.trim();
-        if (card && title !== "" && title !== this.#cardLabel(card)) {
-            const previous = this.#cardLabel(card);
-            const edit: KanbanTitleEdit = { cardId: current.cardId, title, previous };
-            this.#onTitleEdit?.(edit);
+        const previous = card ? this.#cardLabel(card) : title;
+        const after = refocus ? () => this.#focusCard(cardId) : undefined;
+        if (title === "" || title === previous) {
+            this.#editingTitle = null;
+            this.#render();
+            return after?.();
+        }
+        this.#saveError = null;
+        const save = (): unknown => {
+            const edit: KanbanTitleEdit = { cardId, title, previous };
+            const result = this.#onTitleEdit?.(edit);
             this.dispatchEvent(
                 new CustomEvent<KanbanTitleEdit>("titleedit", {
                     detail: edit,
@@ -1185,15 +1222,182 @@ export class KanbanBoard extends HTMLElement {
                     composed: true,
                 }),
             );
-            this.#statusMessage =
-                this.#labels.titleEditAnnouncement?.(previous, title) ?? this.#statusMessage;
+            return result;
+        };
+        const certain = handOverEdit(save, {
+            busy: (on) => (this.#saving = on ? { cardId, fieldId: TITLE } : null),
+            waiting: () => this.#showSaving(this.#labels.savingTitle?.(previous)),
+            settle: (finish) => this.#settle(finish, after),
+            saved: () => {
+                this.#editingTitle = null;
+                this.#render();
+                this.#announce(this.#labels.titleEditAnnouncement?.(previous, title));
+            },
+            refused: (reason) => {
+                const text = saveErrorText(reason, this.#labels.saveTitleFailed?.(previous));
+                this.#editingTitle = { cardId, draft: current.draft, error: text, invalid: true };
+                this.#render();
+                this.#announce(text);
+                if (this.isConnected)
+                    warnMissingProp(
+                        "KanbanBoard",
+                        "labels.saveTitleFailed",
+                        text,
+                        "A save failed and nothing says so.",
+                    );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    #isAt(at: SaveAt | null, cardId: string, fieldId: string): boolean {
+        return at?.cardId === cardId && at.fieldId === fieldId;
+    }
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    #waitsForSave(): boolean {
+        const at = this.#saving;
+        if (!at) return false;
+        const card = this.#findCard(at.cardId);
+        const f = this.#resolvedFields.find((x) => x.id === at.fieldId);
+        if (card && f) this.#announce(this.#labels.savingEdit?.(this.#cardLabel(card), f.header));
+        else if (card) this.#announce(this.#labels.savingTitle?.(this.#cardLabel(card)));
+        return true;
+    }
+
+    /** Says that a save is under way, on the open editor itself: drawing it again would make a screen reader read it out anew. */
+    #showSaving(message: string | undefined): void {
+        // Cleared first, so the same failure twice is announced twice.
+        this.#statusMessage = message ?? "";
+        const status = this.querySelector(".kanban-board-status");
+        if (status) status.textContent = this.#statusMessage;
+        const at = this.#saving!;
+        const editor = this.querySelector<Editor>(EDITOR);
+        if (!editor || !(this.#editingTitle || this.#isAt(this.#editing, at.cardId, at.fieldId)))
+            return this.#render();
+        (editor.closest("[data-field]") ?? editor).setAttribute("aria-busy", "true");
+        this.#lock(editor);
+    }
+
+    #lock(editor: Editor): void {
+        if (editor instanceof HTMLInputElement) editor.readOnly = true;
+        else editor.setAttribute("aria-disabled", "true"); // a select has no read-only state
+    }
+
+    /**
+     * Puts on an editor what is known about its value: that it is invalid, why its save failed, and that a save is under way. The
+     * function returned takes the message away: called when the person changes the value.
+     */
+    #dressEditor(
+        editor: Editor,
+        state: { invalid?: boolean; error?: string },
+        errorId: string,
+        errorClass: string,
+    ): () => void {
+        if (this.#saving) this.#lock(editor);
+        if (state.invalid) editor.setAttribute("aria-invalid", "true");
+        const error = state.error ? this.#errorNode(state.error, errorId, errorClass) : null;
+        if (error) {
+            editor.setAttribute("aria-describedby", errorId);
+            editor.after(error);
         }
-        this.#render();
-        if (refocus) this.#focusCard(current.cardId);
+        return () => {
+            state.invalid = false;
+            state.error = undefined;
+            editor.removeAttribute("aria-invalid");
+            editor.removeAttribute("aria-describedby");
+            error?.remove();
+        };
+    }
+
+    #errorNode(text: string, id: string, className: string): HTMLElement {
+        const error = document.createElement("span");
+        error.className = className;
+        error.id = id;
+        error.textContent = text;
+        return error;
+    }
+
+    /**
+     * Reports an edit through `onFieldEdit` and the `fieldedit` event. `saved` runs once the edit is certain, and returns what to
+     * announce; `after` follows it, unless the person has left the editor while the save ran.
+     */
+    #report(
+        card: KanbanCard,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => string | undefined,
+        after?: () => void,
+    ): void {
+        const at = { cardId: card.id, fieldId: f.id };
+        const edit: KanbanFieldEdit = { ...at, value, previous };
+        this.#saveError = null;
+        const save = (): unknown => {
+            const result = this.#onFieldEdit?.(edit);
+            this.dispatchEvent(
+                new CustomEvent<KanbanFieldEdit>("fieldedit", {
+                    detail: edit,
+                    bubbles: true,
+                    composed: true,
+                }),
+            );
+            return result;
+        };
+        const certain = handOverEdit(save, {
+            busy: (on) => (this.#saving = on ? at : null),
+            waiting: () =>
+                this.#showSaving(this.#labels.savingEdit?.(this.#cardLabel(card), f.header)),
+            settle: (finish) => this.#settle(finish, after),
+            saved: () => {
+                const message = saved();
+                this.#render();
+                // After the redraw: a new live region that arrives with its words is not read out.
+                this.#announce(message);
+            },
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    this.#labels.saveFailed?.(this.#cardLabel(card), f.header),
+                );
+                if (this.#editing && this.#isAt(this.#editing, at.cardId, at.fieldId))
+                    this.#editing = { ...this.#editing, error: text, invalid: true };
+                else this.#saveError = { ...at, error: text };
+                this.#render();
+                this.#announce(
+                    text === reason
+                        ? (this.#labels.editRefused?.(this.#cardLabel(card), f.header, text) ??
+                              text)
+                        : text,
+                );
+                if (this.isConnected)
+                    warnMissingProp(
+                        "KanbanBoard",
+                        "labels.saveFailed",
+                        text,
+                        "A save failed and nothing says so.",
+                    );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: `after` only if the person is still in the editor. */
+    #settle(finish: () => void, after?: () => void): void {
+        const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+        const inEditor = this.contains(active) && !!active?.matches(EDITOR);
+        finish();
+        if (inEditor && !this.#editing && !this.#editingTitle) after?.();
+    }
+
+    /** Leaving an editor commits it. */
+    #onEditorBlur(): void {
+        if (!this.#replacing) this.#commitFieldEdit();
     }
 
     #startFieldEdit(card: KanbanCard, f: ResolvedField): void {
-        if (!this.#isFieldEditable(f, card)) return;
+        if (!this.#isFieldEditable(f, card) || this.#waitsForSave()) return;
+        this.#saveError = null;
         this.#editing = { cardId: card.id, fieldId: f.id, draft: draftOf(f, card.values) };
         this.#render();
         const editor = this.querySelector<HTMLInputElement>(".kanban-board-field-editor");
@@ -1208,17 +1412,24 @@ export class KanbanBoard extends HTMLElement {
             editor.select();
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    #commitFieldEdit(refocus = true): boolean {
+    /** Accept the edit and go back to the card. */
+    #commitAndFocus(): void {
+        if (!this.#editing) return;
+        const { cardId } = this.#editing;
+        this.#commitFieldEdit(() => this.#focusCard(cardId));
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    #commitFieldEdit(after?: () => void): void {
         const current = this.#editing;
-        if (!current) return true;
+        if (!current || this.#waitsForSave()) return;
         const { cardId, fieldId, draft } = current;
         const card = this.#findCard(cardId);
         const f = this.#resolvedFields.find((x) => x.id === fieldId);
         if (!card || !f) {
             this.#editing = null;
             this.#render();
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, card.values, draft);
         if (outcome.invalid) {
@@ -1232,41 +1443,36 @@ export class KanbanBoard extends HTMLElement {
             this.querySelector<HTMLElement>(".kanban-board-field-editor")?.focus({
                 preventScroll: true,
             });
-            return false;
+            return;
         }
-        this.#editing = null;
-        if (outcome.changed) {
-            this.#history = recordEdit(this.#history, {
-                ownerId: cardId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            const edit: KanbanFieldEdit = {
-                cardId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            };
-            this.#onFieldEdit?.(edit);
-            this.dispatchEvent(
-                new CustomEvent<KanbanFieldEdit>("fieldedit", {
-                    detail: edit,
-                    bubbles: true,
-                    composed: true,
-                }),
-            );
-            this.#statusMessage =
-                this.#labels.editAnnouncement?.(this.#cardLabel(card), f.header, outcome.text) ??
-                this.#statusMessage;
+        if (!outcome.changed) {
+            this.#editing = null;
+            this.#render();
+            return after?.();
         }
-        this.#render();
-        if (refocus) this.#focusCard(cardId);
-        return true;
+        const { value, previous, text } = outcome;
+        this.#report(
+            card,
+            f,
+            value,
+            previous,
+            () => {
+                this.#editing = null;
+                this.#history = recordEdit(this.#history, {
+                    ownerId: cardId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                return this.#labels.editAnnouncement?.(this.#cardLabel(card), f.header, text);
+            },
+            after,
+        );
     }
 
     /** Put an earlier field value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
+        if (this.#waitsForSave()) return;
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
@@ -1283,46 +1489,37 @@ export class KanbanBoard extends HTMLElement {
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);
-        this.#history = step.history;
         if (step.skipped) {
+            this.#history = step.history;
             if (card && f)
                 this.#announce(this.#labels.fieldUndoSkipped?.(this.#cardLabel(card), f.header));
             return;
         }
         if (!step.record || !card || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        const edit: KanbanFieldEdit = {
-            cardId: ownerId,
-            fieldId,
-            value: restored,
-            previous: replaced,
-        };
-        this.#onFieldEdit?.(edit);
-        this.dispatchEvent(
-            new CustomEvent<KanbanFieldEdit>("fieldedit", {
-                detail: edit,
-                bubbles: true,
-                composed: true,
-            }),
-        );
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(card.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        this.#announce(
-            (direction === "undo"
-                ? this.#labels.fieldUndoAnnouncement
-                : this.#labels.fieldRedoAnnouncement)?.(this.#cardLabel(card), f.header, text),
-        );
+        this.#report(card, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            this.#history = step.history;
+            return (
+                direction === "undo"
+                    ? this.#labels.fieldUndoAnnouncement
+                    : this.#labels.fieldRedoAnnouncement
+            )?.(this.#cardLabel(card), f.header, text);
+        });
     }
 
     #cancelFieldEdit(): void {
         const current = this.#editing;
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || this.#waitsForSave()) return;
         this.#editing = null;
         this.#render();
         this.#focusCard(current.cardId);
@@ -1335,7 +1532,7 @@ export class KanbanBoard extends HTMLElement {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            this.#commitFieldEdit();
+            this.#commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             this.#cancelFieldEdit();
@@ -1352,10 +1549,13 @@ export class KanbanBoard extends HTMLElement {
                 : undefined;
             if (card && next) {
                 event.preventDefault();
-                if (this.#commitFieldEdit(false))
-                    this.#startFieldEdit(this.#findCard(card.id) ?? card, next);
+                this.#commitFieldEdit(() => {
+                    // Looked up again, so the next field starts from what the save left.
+                    const now = this.#findCard(current.cardId);
+                    if (now) this.#startFieldEdit(now, next);
+                });
             } else {
-                this.#commitFieldEdit(false);
+                this.#commitFieldEdit();
             }
         }
     }
@@ -1383,6 +1583,7 @@ export class KanbanBoard extends HTMLElement {
     #fieldNode(card: KanbanCard, f: ResolvedField): HTMLElement | null {
         const text = fieldText(f, card.values);
         const editable = this.#isFieldEditable(f, card);
+        const errorId = `${this.#baseId}-fe-${card.id}-${f.id}`;
         const nameId = `${this.#baseId}-fn-${card.id}-${f.id}`;
         const valueId = `${this.#baseId}-fv-${card.id}-${f.id}`;
         const isEditing =
@@ -1391,6 +1592,7 @@ export class KanbanBoard extends HTMLElement {
         const span = document.createElement("span");
         span.className = "kanban-board-card-field";
         span.setAttribute("data-field", f.id);
+        if (this.#isAt(this.#saving, card.id, f.id)) span.setAttribute("aria-busy", "true");
         const name = document.createElement("span");
         name.className = "kanban-board-card-field-name";
         name.id = nameId;
@@ -1405,7 +1607,6 @@ export class KanbanBoard extends HTMLElement {
                 const select = document.createElement("select");
                 select.className = "kanban-board-field-editor";
                 select.setAttribute("aria-label", f.editLabel ?? f.header);
-                if (editing.invalid) select.setAttribute("aria-invalid", "true");
                 const blank = document.createElement("option");
                 blank.value = "";
                 select.appendChild(blank);
@@ -1419,16 +1620,27 @@ export class KanbanBoard extends HTMLElement {
                 select.value = String(editing.draft ?? "");
                 select.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
                 select.addEventListener("change", () => {
+                    // A select has no read-only state, so a choice made during a save is put back.
+                    if (this.#waitsForSave()) {
+                        select.value = String(editing.draft ?? "");
+                        return;
+                    }
+                    answered();
                     editing.draft = select.value;
-                    this.#commitFieldEdit();
+                    this.#commitAndFocus();
                 });
-                select.addEventListener("blur", () => this.#commitFieldEdit(false));
+                select.addEventListener("blur", () => this.#onEditorBlur());
                 span.appendChild(select);
+                const answered = this.#dressEditor(
+                    select,
+                    editing,
+                    errorId,
+                    "kanban-board-field-error",
+                );
             } else {
                 const input = document.createElement("input");
                 input.className = "kanban-board-field-editor";
                 input.setAttribute("aria-label", f.editLabel ?? f.header);
-                if (editing.invalid) input.setAttribute("aria-invalid", "true");
                 input.type =
                     kind === "number"
                         ? "number"
@@ -1440,13 +1652,18 @@ export class KanbanBoard extends HTMLElement {
                 if (kind === "number") input.setAttribute("inputmode", "decimal");
                 input.value = String(editing.draft ?? "");
                 input.addEventListener("input", () => {
+                    answered();
                     editing.draft = input.value;
-                    editing.invalid = false;
-                    input.removeAttribute("aria-invalid");
                 });
                 input.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
-                input.addEventListener("blur", () => this.#commitFieldEdit(false));
+                input.addEventListener("blur", () => this.#onEditorBlur());
                 span.appendChild(input);
+                const answered = this.#dressEditor(
+                    input,
+                    editing,
+                    errorId,
+                    "kanban-board-field-error",
+                );
             }
             return span;
         }
@@ -1467,6 +1684,8 @@ export class KanbanBoard extends HTMLElement {
             value.textContent = text;
             span.appendChild(value);
         }
+        const failed = this.#isAt(this.#saveError, card.id, f.id) && this.#saveError?.error;
+        if (failed) span.append(this.#errorNode(failed, errorId, "kanban-board-field-error"));
         return span;
     }
 
@@ -2378,7 +2597,12 @@ export class KanbanBoard extends HTMLElement {
         const caret = active instanceof HTMLInputElement ? active.selectionStart : null;
         return () => {
             const cursor = this.#cellEls.get(`${this.#focusedRow}-${this.#focusedCol}`);
-            const same = active === cell ? cursor : alike(cell ? cursor : this)[index];
+            // An open editor goes with its record, wherever new data has put it.
+            const same = active.matches(EDITOR)
+                ? this.querySelector(EDITOR)
+                : active === cell
+                  ? cursor
+                  : alike(cell ? cursor : this)[index];
             for (const target of [same, cursor]) {
                 if (!(target instanceof HTMLElement)) continue;
                 target.focus({ preventScroll: true });
@@ -2711,26 +2935,39 @@ export class KanbanBoard extends HTMLElement {
                                 ? this.#labels.titleEditor(this.#cardLabel(card))
                                 : this.#cardLabel(card),
                         );
-                        titleInput.value = this.#editingTitle!.draft;
+                        const editing = this.#editingTitle!;
+                        titleInput.value = editing.draft;
+                        if (this.#isAt(this.#saving, card.id, TITLE))
+                            titleInput.setAttribute("aria-busy", "true");
                         titleInput.addEventListener("input", () => {
-                            if (this.#editingTitle) this.#editingTitle.draft = titleInput.value;
+                            answered();
+                            editing.draft = titleInput.value;
                         });
-                        titleInput.addEventListener("keydown", (e) => {
-                            e.stopPropagation();
-                            if (e.isComposing || e.keyCode === 229) return;
-                            if (e.key === "Enter") {
-                                e.preventDefault();
+                        titleInput.addEventListener("keydown", (event) => {
+                            event.stopPropagation();
+                            if (event.isComposing || event.keyCode === 229) return;
+                            if (event.key === "Enter") {
+                                event.preventDefault();
                                 this.#commitTitleEdit();
-                            } else if (e.key === "Escape") {
-                                e.preventDefault();
+                            } else if (event.key === "Escape") {
+                                event.preventDefault();
+                                if (this.#waitsForSave()) return;
                                 const cardId = this.#editingTitle?.cardId;
                                 this.#editingTitle = null;
                                 this.#render();
                                 if (cardId) this.#focusCard(cardId);
                             }
                         });
-                        titleInput.addEventListener("blur", () => this.#commitTitleEdit(false));
+                        titleInput.addEventListener("blur", () => {
+                            if (!this.#replacing) this.#commitTitleEdit(false);
+                        });
                         cardSpan.appendChild(titleInput);
+                        const answered = this.#dressEditor(
+                            titleInput,
+                            editing,
+                            `${this.#baseId}-title-error`,
+                            "kanban-board-title-error",
+                        );
                     } else if (this.renderCard) {
                         cardSpan.appendChild(
                             this.renderCard({
@@ -2942,7 +3179,9 @@ export class KanbanBoard extends HTMLElement {
         root.appendChild(status);
 
         const restoreFocus = this.#keepFocus();
+        this.#replacing = true;
         this.replaceChildren(root);
+        this.#replacing = false;
         upgradeNestedCustomElements(root);
         if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
         restoreFocus();
