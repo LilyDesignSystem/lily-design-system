@@ -6,6 +6,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** server mode. `processing="server"` shows `rows` as your server filtered, sorted and paged them, and `totalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (Svelte spec §8.180–§8.183; tasks.md P88-T1b).
+- **Changed:** `pagechange` is no longer sent with 1 when a search changes and the page is 1 already.
+- **Fixed:** a `rowId` set after `rows` is used. The rows kept their positions as ids until `rows` or `columns` was set again.
 - **Added:** `columnFacets(rows, column, locale)` lists a column's different values with their labels and counts, how many rows have none, and the lowest and highest of a number or date column, for building a filter menu (tasks.md P88-T4).
 - **Fixed:** a sort button, a checkbox, a resize handle, or a button or link of yours in a cell keeps the focus when the grid is drawn anew. Before, a mouse click on one dropped the focus to the page, and a column could be resized by only one key press at a time (tasks.md P89-T1h).
 - **Added:** `labels.columnMoveHint` tells a screen reader which keys move a column, on each movable header, and `labels.columnMoveBlocked` announces that a column is already at the end (tasks.md P89-T2).

@@ -52,6 +52,7 @@ export type { ColumnFacets, FacetValue } from "./column-facets.js";
 export { applyRowChanges } from "./row-changes.js";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
 export type { PendingRows } from "./data-grid-hold.js";
+export type { DataGridProcessing } from "./data-grid-pipeline.js";
 export type {
     ViewStateDrop,
     ViewStateDropReason,

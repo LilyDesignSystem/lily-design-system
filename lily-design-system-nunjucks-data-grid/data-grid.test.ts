@@ -163,6 +163,32 @@ describe("0.10.0 macro parameters reach the interactive grid", () => {
         expect(first.hasAttribute("data-empty")).toBe(true);
         expect(first.textContent).toBe("—");
     });
+    test("one page the server loaded: the skeleton, the pager, the sort and the search all show it (P88-T1b)", () => {
+        document.body.innerHTML = renderWith(
+            'dataGrid(label, columns, rows, labels, selectionMode="none", pageSize=2, processing="server", totalRows=9, page=2, sort=sort, filter="z")',
+            {
+                rows: [
+                    { name: "Bea", email: "b@b" },
+                    { name: "Ann", email: "a@b" },
+                ],
+                labels: {
+                    search: "Search",
+                    pageStatus: "Page {page} of {pageCount}, {rowCount} rows",
+                },
+                sort: { columnId: "name", direction: "ascending" },
+            },
+        );
+        const shown = () => [...document.querySelectorAll("tbody tr td:first-child")];
+        expect(shown().map((cell) => cell.textContent)).toEqual(["Bea", "Ann"]);
+        const grid = initDataGrid(document.querySelector("[data-data-grid]")!)!;
+        expect(shown().map((cell) => cell.textContent!.trim())).toEqual(["Bea", "Ann"]);
+        expect(grid.querySelector(".data-grid-page-status")!.textContent).toBe(
+            "Page 2 of 5, 9 rows",
+        );
+        expect(grid.querySelector("[role=grid]")!.getAttribute("aria-rowcount")).toBe("10");
+        expect(grid.querySelector("th")!.getAttribute("aria-sort")).toBe("ascending");
+        expect(grid.querySelector<HTMLInputElement>("input[type=search]")!.value).toBe("z");
+    });
     test("the new label functions are template strings with placeholders", () => {
         const labels = resolveLabels({
             copyAnnouncement: "{rowCount} rows copied",

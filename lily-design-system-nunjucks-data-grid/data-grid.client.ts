@@ -12,7 +12,8 @@
  */
 
 import { DataGrid } from "./data-grid.js";
-import type { DataGridColumn, DataGridLabels } from "./data-grid.js";
+import type { DataGridColumn, DataGridLabels, DataGridSort } from "./data-grid.js";
+import type { DataGridProcessing } from "./data-grid-pipeline.js";
 import { pluralForm } from "./plural-form.js";
 
 export { DataGrid };
@@ -23,6 +24,7 @@ export type { ColumnFacets, FacetValue } from "./column-facets.js";
 export { applyRowChanges } from "./row-changes.js";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
 export type { DataGridColumn, DataGridLabels, DataGridRow, DataGridSort } from "./data-grid.js";
+export type { DataGridProcessing } from "./data-grid-pipeline.js";
 
 /** Label keys that are functions in the canonical contract, with their parameter names in call order. */
 export const FUNCTION_LABELS: Record<string, string[]> = {
@@ -131,6 +133,14 @@ type Config = {
     warnMissingLabels?: boolean;
     filterField?: string;
     virtualize?: { rowHeight: number; height: number; overscan?: number };
+    /** `"server"`: `rows` are already filtered, sorted and paged (§8.180). */
+    processing?: DataGridProcessing;
+    /** In server mode, how many rows the server found on every page (§8.181). */
+    totalRows?: number;
+    /** The view the rows were loaded for: the page, the sort and the search. */
+    page?: number;
+    sort?: DataGridSort;
+    filter?: string;
 };
 
 /** Replaces one `[data-data-grid]` root's skeleton with the interactive grid. Returns the element (or null if there is no config). */
@@ -165,6 +175,11 @@ export function initDataGrid(root: Element): DataGrid | null {
     grid.labels = resolveLabels(config.labels);
     if (config.filterField) grid.filterField = config.filterField;
     if (config.virtualize) grid.virtualize = config.virtualize;
+    if (config.processing) grid.processing = config.processing;
+    if (config.totalRows != null) grid.totalRows = config.totalRows;
+    if (config.page) grid.page = config.page;
+    if (config.sort) grid.sort = config.sort;
+    if (config.filter) grid.filter = config.filter;
     root.replaceChildren(grid);
     root.setAttribute("data-data-grid-ready", "");
     return grid;
