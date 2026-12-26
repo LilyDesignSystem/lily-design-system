@@ -276,6 +276,7 @@ globalThis.CustomEvent = dom.window.CustomEvent;
 globalThis.Node = dom.window.Node;
 globalThis.MutationObserver = dom.window.MutationObserver;
 globalThis.localStorage = dom.window.localStorage;
+globalThis.AbortController = dom.window.AbortController;
 Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
 
 const dtLabels = {
@@ -318,6 +319,7 @@ globalThis.CustomEvent = dom.window.CustomEvent;
 globalThis.Node = dom.window.Node;
 globalThis.MutationObserver = dom.window.MutationObserver;
 globalThis.localStorage = dom.window.localStorage;
+globalThis.AbortController = dom.window.AbortController;
 Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
 
 const dtLabels = {
