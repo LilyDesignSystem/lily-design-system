@@ -186,6 +186,14 @@ public partial class DataGrid : ComponentBase
     /// <summary>Raised after a cell edit is committed. The consumer updates <c>Rows</c>; the grid never mutates them.</summary>
     [Parameter] public EventCallback<DataGridCellEdit> OnCellEdit { get; set; }
 
+    /// <summary>
+    /// Saves an edit, for a save that can fail. While its task runs the cell is <c>aria-busy</c> and the editor stays open;
+    /// <see cref="OnCellEdit"/> is raised once it has succeeded. A task that faults or is cancelled keeps the draft and says so with
+    /// <c>Labels.SaveFailed</c>, or with your own reason when it throws <see cref="DataGridSaveException"/> (§8.170). Log other
+    /// exceptions yourself: the grid shows none of their text and does not pass them on.
+    /// </summary>
+    [Parameter] public Func<DataGridCellEdit, Task>? CellEditHandler { get; set; }
+
     /// <summary>`File` columns: raised with the files the person chose. Lily does not upload: the consumer does, then updates <c>Rows</c>.</summary>
     [Parameter] public EventCallback<DataGridFilesSelected> OnFilesSelected { get; set; }
 
@@ -247,6 +255,11 @@ public partial class DataGrid : ComponentBase
         public object Session { get; } = new();
     }
     private Editing? _editing;
+    // One save at a time, so its answer always has a cell to go back to (§8.170).
+    private (string Row, string Column)? _saving;
+    // What a cell with no editor says when its save failed (a radio choice, an undo).
+    private (string Row, string Column, string Text)? _saveError;
+    private bool _editorLeft; // the person moved on during a save, so the focus is not brought back
 
     private sealed record Entry(DataGridRow Row, string Id);
 
@@ -872,7 +885,9 @@ public partial class DataGrid : ComponentBase
 
     private void StartEdit(Entry entry, DataGridColumn column, string? typed = null)
     {
-        if (!IsEditable(column) || column.Type == DataGridCellType.Radio) return;
+        if (!IsEditable(column) || column.Type == DataGridCellType.Radio || WaitsForSave()) return;
+        _saveError = null;
+        _editorLeft = false;
         // A formula's editor shows the expression the row holds, not the result.
         var raw = HeldValue(column, entry.Row);
         if (column.Type == DataGridCellType.TimeZone)
@@ -943,9 +958,63 @@ public partial class DataGrid : ComponentBase
         return Equals(a, b);
     }
 
-    /// <summary>Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused.</summary>
+    /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
+    private bool WaitsForSave()
+    {
+        if (_saving is not { } at) return false;
+        if (_resolved.FirstOrDefault(c => c.Id == at.Column) is { } column) Announce(Labels.SavingEdit?.Invoke(column.Header));
+        return true;
+    }
+
+    /// <summary>Hands an edit to <see cref="CellEditHandler"/> and waits. Returns false when the save failed: the draft stays, and the cell says so.</summary>
+    private async Task<bool> SaveAsync(DataGridCellEdit edit, DataGridColumn column)
+    {
+        _saveError = null;
+        if (CellEditHandler is null) return true;
+        _saving = (edit.RowId, edit.ColumnId);
+        try
+        {
+            // An exception thrown before there is a task is a mistake in the code, not a failed save, and is passed on.
+            var save = CellEditHandler(edit);
+            if (!save.IsCompleted)
+            {
+                // Cleared first, so the same failure twice is announced twice.
+                _statusMessage = Labels.SavingEdit?.Invoke(column.Header) ?? "";
+                StateHasChanged();
+            }
+            try
+            {
+                await save;
+                return true;
+            }
+            catch (Exception reason)
+            {
+                RefuseSave(edit, column, (reason as DataGridSaveException)?.Reason);
+                return false;
+            }
+        }
+        finally
+        {
+            _saving = null;
+        }
+    }
+
+    private void RefuseSave(DataGridCellEdit edit, DataGridColumn column, string? reason)
+    {
+        var text = reason ?? Labels.SaveFailed?.Invoke(column.Header) ?? "";
+        if (_editing is { } current && current.RowId == edit.RowId && current.ColumnId == edit.ColumnId)
+            _editing = current with { Error = text.Length > 0 ? text : null, Invalid = true };
+        else _saveError = (edit.RowId, edit.ColumnId, text);
+        Announce(reason is null ? text : Labels.EditError?.Invoke(column.Header, reason) ?? reason);
+    }
+
+    private string? SaveErrorOf(Entry entry, DataGridColumn column)
+        => _saveError is { Text.Length: > 0 } failed && failed.Row == entry.Id && failed.Column == column.Id ? failed.Text : null;
+
+    /// <summary>Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused or could not be saved.</summary>
     private async Task<bool> CommitValueAsync(Entry entry, DataGridColumn column, object? value)
     {
+        if (WaitsForSave()) return false;
         var message = column.Validate?.Invoke(value, entry.Row);
         var previous = HeldValue(column, entry.Row);
         var changed = !SameValue(value, previous);
@@ -965,11 +1034,13 @@ public partial class DataGrid : ComponentBase
             Announce(Labels.EditError?.Invoke(column.Header, text));
             return false;
         }
+        var edit = new DataGridCellEdit(entry.Id, entry.Row, column.Id, value, previous);
+        if (changed && !await SaveAsync(edit, column)) return false;
         _editing = null;
         if (changed)
         {
             _history = _history.Record(new EditRecord(entry.Id, column.Id, value, previous));
-            await OnCellEdit.InvokeAsync(new DataGridCellEdit(entry.Id, entry.Row, column.Id, value, previous));
+            await OnCellEdit.InvokeAsync(edit);
             Announce(Labels.EditAnnouncement?.Invoke(column.Header, column.Format is not null ? column.Format(value, entry.Row) : Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""));
         }
         return true;
@@ -980,11 +1051,22 @@ public partial class DataGrid : ComponentBase
 
     private async Task ChooseRadioAsync(Entry entry, DataGridColumn column, string option, int row, int col)
     {
-        if (await CommitValueAsync(entry, column, option)) return;
+        var commit = CommitValueAsync(entry, column, option);
+        if (!commit.IsCompleted)
+        {
+            // Until the save has succeeded the choice is still the old one.
+            PutRadioBack();
+            StateHasChanged();
+        }
+        if (!await commit) PutRadioBack();
+
         // The browser toggled the group before change. Recreate the inputs so
         // Blazor writes the unchanged checked values back to the DOM.
-        _rejectedRadio = (entry.Id, column.Id, new object());
-        _focusRadioCell = CellId(row, col);
+        void PutRadioBack()
+        {
+            _rejectedRadio = (entry.Id, column.Id, new object());
+            _focusRadioCell = CellId(row, col);
+        }
     }
 
     private void OnRadioKeyDown(KeyboardEventArgs args, int row, int col)
@@ -1016,7 +1098,15 @@ public partial class DataGrid : ComponentBase
             return;
         }
         var value = session is null ? ParseDraft(column, entry.Row, current) : choice;
-        if (await CommitValueAsync(entry, column, value)) _focusPending = true;
+        var commit = CommitValueAsync(entry, column, value);
+        var waited = !commit.IsCompleted;
+        if (await commit) _focusPending = !(waited && _editorLeft);
+    }
+
+    private Task OnEditorBlurAsync()
+    {
+        _editorLeft = true;
+        return CommitEditAsync();
     }
 
     private DataGridPersonEditorContext PersonEditorContext(object? value, object session)
@@ -1034,7 +1124,8 @@ public partial class DataGrid : ComponentBase
     private void CancelEdit(bool conflict = false)
     {
         var current = _editing;
-        if (current is null) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (current is null || WaitsForSave()) return;
         _editing = null;
         var column = _resolved.FirstOrDefault(c => c.Id == current.ColumnId);
         if (column is not null)
@@ -1208,6 +1299,7 @@ public partial class DataGrid : ComponentBase
     /// <summary>Put an earlier cell value back (or re-apply one), reported through <c>OnCellEdit</c> like any edit: the consumer owns the data.</summary>
     private async Task StepHistoryAsync(string action)
     {
+        if (WaitsForSave()) return;
         var step = action == "undo" ? _history.UndoStep() : _history.RedoStep();
         if (step.Record is not { } record) return;
         var entry = _entries.FirstOrDefault(e => e.Id == record.OwnerId);
@@ -1221,11 +1313,18 @@ public partial class DataGrid : ComponentBase
             Announce(Labels.UndoSkipped?.Invoke(column.Header));
             return;
         }
-        _history = step.History;
-        if (entry is null || column is null) return;
+        if (entry is null || column is null)
+        {
+            _history = step.History;
+            return;
+        }
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;
-        await OnCellEdit.InvokeAsync(new DataGridCellEdit(entry.Id, entry.Row, column.Id, restored, replaced));
+        var edit = new DataGridCellEdit(entry.Id, entry.Row, column.Id, restored, replaced);
+        // A step whose save failed is still there to try again.
+        if (!await SaveAsync(edit, column)) return;
+        _history = step.History;
+        await OnCellEdit.InvokeAsync(edit);
         var text = column.Format is not null ? column.Format(restored, entry.Row) : Convert.ToString(restored, CultureInfo.InvariantCulture) ?? "";
         Announce((action == "undo" ? Labels.UndoAnnouncement : Labels.RedoAnnouncement)?.Invoke(column.Header, text));
         _focusPending = true;
@@ -1406,6 +1505,7 @@ public partial class DataGrid : ComponentBase
                 attrs["aria-readonly"] = "true";
             }
             if (IsEditingCell(entry, column)) attrs["data-editing"] = "";
+            if (_saving is { } saving && saving.Row == entry.Id && saving.Column == column.Id) attrs["aria-busy"] = "true";
         }
         var extra = column.CellAttrs?.Invoke(ctx);
         if (extra is not null) foreach (var (k, v) in extra) attrs[k] = v;

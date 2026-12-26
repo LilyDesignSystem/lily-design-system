@@ -259,6 +259,7 @@
                                                    aria-label="@(Labels.CellEditor?.Invoke(column.Header) ?? column.Header)"
                                                    aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                    aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                   readonly="@(_saving is not null)"
                                                    value="@editing.Draft"
                                                    @oninput="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                    @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true" />
@@ -266,6 +267,7 @@
                                                     aria-label="@(Labels.TimeZone?.Invoke(column.Header) ?? column.Header)"
                                                     aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                     aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                    aria-disabled="@(_saving is null ? null : "true")"
                                                     value="@editing.Zone"
                                                     @onchange="@(e => SetZone(e.Value?.ToString() ?? ""))"
                                                     @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true">
@@ -282,10 +284,11 @@
                                                 aria-label="@label"
                                                 aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                 aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                aria-disabled="@(_saving is null ? null : "true")"
                                                 value="@editing.Draft"
                                                 @onchange="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                 @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                @onblur="CommitEditAsync">
+                                                @onfocus="@(() => _editorLeft = false)" @onblur="OnEditorBlurAsync">
                                             <option value=""></option>
                                             @foreach (var option in (column.Options ?? Array.Empty<DataGridOption>()).Where(o => o.Group is null))
                                             {
@@ -311,10 +314,11 @@
                                                aria-label="@label"
                                                aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                               readonly="@(_saving is not null)"
                                                value="@editing.Draft"
                                                @oninput="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                               @onblur="CommitEditAsync" />
+                                               @onfocus="@(() => _editorLeft = false)" @onblur="OnEditorBlurAsync" />
                                     }
                                     @if (editing.Error is not null)
                                     {
@@ -419,6 +423,10 @@
                                                 aria-label="@Labels.EditCell(column.Header, RowLabelOf(entry))"
                                                 @onclick="@(() => StartEdit(entry, column))"></button>
                                     }
+                                }
+                                @if (SaveErrorOf(entry, column) is { } failure)
+                                {
+                                    <span class="data-grid-cell-error">@failure</span>
                                 }
                             </text>;
                             @if (column.RowHeader)
