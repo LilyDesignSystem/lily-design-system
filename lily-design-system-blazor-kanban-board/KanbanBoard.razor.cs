@@ -224,6 +224,10 @@ public sealed record KanbanLabels
     public Func<string, string, string>? EditInvalid { get; init; }
     /// <summary>Announced when a field's <c>Validate</c> refused the value: (card, field header, the reason).</summary>
     public Func<string, string, string, string>? EditRefused { get; init; }
+    /// <summary>Announced when <c>FieldEditHandler</c> starts a save, and again when something is tried that has to wait for it: (card title, field header).</summary>
+    public Func<string, string, string>? SavingEdit { get; init; }
+    /// <summary>Shown beside a field, and announced, when its save failed: (card title, field header).</summary>
+    public Func<string, string, string>? SaveFailed { get; init; }
     /// <summary>Announced after a field-edit undo: (card, field header, the restored text).</summary>
     public Func<string, string, string, string>? FieldUndoAnnouncement { get; init; }
     /// <summary>Announced after a field-edit redo: (card, field header, the re-applied text).</summary>
@@ -238,6 +242,13 @@ public sealed record KanbanLabels
 
     /// <summary>Announced after a title edit: (previous title, new title).</summary>
     public Func<string, string, string>? TitleEditAnnouncement { get; init; }
+
+    /// <summary>Announced when <c>TitleEditHandler</c> starts a save, and again when something is tried that has to wait for it: (the title it had).</summary>
+    public Func<string, string>? SavingTitle { get; init; }
+
+    /// <summary>Shown beside a title, and announced, when its save failed: (the title it had).</summary>
+    public Func<string, string>? SaveTitleFailed { get; init; }
+
     /// <summary>A button that puts the export (header row first, tab-separated) on the clipboard; needs <c>ExportHeaders</c>.</summary>
     public string? Copy { get; init; }
     /// <summary>Announced after a copy: (how many cards).</summary>
@@ -426,22 +437,38 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     /// <summary>
     /// Typed fields shown under each card's title, read from <c>card.Values</c>. A field is a <see cref="DataGridColumn"/>: its
     /// <c>Type</c> fills in the display, edit and export defaults as in the data grid. A field edits in place (click the value, or F2
-    /// on the card for the first editable field) when its <c>Editable</c> is set and <c>OnFieldEdit</c> has a handler.
+    /// on the card for the first editable field) when its <c>Editable</c> is set and <c>OnFieldEdit</c> or <c>FieldEditHandler</c> is given.
     /// </summary>
     [Parameter] public IReadOnlyList<DataGridColumn>? Fields { get; set; }
 
     /// <summary>Culture name (BCP 47) for number and date fields. Never defaulted.</summary>
     [Parameter] public string? Locale { get; set; }
 
-    /// <summary>Raised with each accepted field edit. The consumer updates <c>Cards</c>. Fields are editable only with a handler (and not <c>Readonly</c>).</summary>
+    /// <summary>Raised with each accepted field edit. The consumer updates <c>Cards</c>. Fields are editable only with this or <c>FieldEditHandler</c> (and not <c>Readonly</c>).</summary>
     [Parameter] public EventCallback<KanbanFieldEdit> OnFieldEdit { get; set; }
 
     /// <summary>
-    /// Makes card titles editable in place when it has a handler (double-click a title, or F2 on the card): Enter or leaving the
+    /// Saves a field edit, for a save that can fail. While its task runs the field is <c>aria-busy</c> and its editor stays open;
+    /// <see cref="OnFieldEdit"/> is raised once it has succeeded, and is where to update <c>Cards</c>. A task that faults or is cancelled
+    /// keeps the draft and says so with <c>Labels.SaveFailed</c>, or with your own reason when it throws <see cref="DataGridSaveException"/>.
+    /// Log other exceptions yourself: none of their text is shown, and they are not passed on.
+    /// </summary>
+    [Parameter] public Func<KanbanFieldEdit, Task>? FieldEditHandler { get; set; }
+
+    /// <summary>
+    /// Makes card titles editable in place when this or <c>TitleEditHandler</c> is given (double-click a title, or F2 on the card): Enter or leaving the
     /// field commits, Escape cancels, an empty title is refused. Lily changes nothing itself; the consumer renames the card.
     /// Not for cards with a link (<c>Href</c>) or a <c>CardTemplate</c>, whose title is not plain text.
     /// </summary>
     [Parameter] public EventCallback<KanbanTitleEdit> OnTitleEdit { get; set; }
+
+    /// <summary>
+    /// Saves a new title, for a save that can fail. While its task runs the title is <c>aria-busy</c> and its editor stays open;
+    /// <see cref="OnTitleEdit"/> is raised once it has succeeded, and is where to update <c>Cards</c>. A task that faults or is cancelled
+    /// keeps the draft and says so with <c>Labels.SaveTitleFailed</c>, or with your own reason when it throws <see cref="DataGridSaveException"/>.
+    /// Log other exceptions yourself: none of their text is shown, and they are not passed on.
+    /// </summary>
+    [Parameter] public Func<KanbanTitleEdit, Task>? TitleEditHandler { get; set; }
 
     /// <summary>The reading direction, "ltr" (default) or "rtl": in right-to-left the horizontal arrow keys swap. Blazor cannot read the DOM's <c>dir</c> without JS interop, so the consumer says.</summary>
     [Parameter] public string? Direction { get; set; }
@@ -797,11 +824,14 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         }
     }
 
+    private bool CanEditFields => OnFieldEdit.HasDelegate || FieldEditHandler is not null;
+    private bool CanEditTitles => OnTitleEdit.HasDelegate || TitleEditHandler is not null;
+
     private bool IsFieldEditable(DataGridColumn field, KanbanCard card)
-        => OnFieldEdit.HasDelegate && !Readonly && !card.Locked && TypedFields.IsEditable(field);
+        => CanEditFields && !Readonly && !card.Locked && TypedFields.IsEditable(field);
 
     /// <summary>The field being edited: the draft is the editor's text.</summary>
-    private sealed record FieldEditing(string CardId, string FieldId, string Draft, bool Invalid = false);
+    private sealed record FieldEditing(string CardId, string FieldId, string Draft, bool Invalid = false, string? Error = null);
 
     private EditHistory _fieldHistory = EditHistory.Empty;
     private Typeahead.State _typeahead = new("", 0);
@@ -812,18 +842,25 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     // ---- In-place title editing (OnTitleEdit) ----
 
-    private sealed record TitleEditing(string CardId, string Draft);
+    private sealed record TitleEditing(string CardId, string Draft, string? Error = null, bool Invalid = false);
+
+    /// <summary>What a save holds in place of a field's id while a title is saved.</summary>
+    private const string TitleField = "";
 
     private TitleEditing? _titleEditing;
     private bool _focusTitlePending;
     private string TitleEditorId => $"{_baseId}-title-editor";
+    private string TitleErrorId => $"{_baseId}-title-error";
 
     private bool IsTitleEditable(KanbanCard card)
-        => OnTitleEdit.HasDelegate && !Readonly && !card.Locked && card.Href is null && CardTemplate is null;
+        => CanEditTitles && !Readonly && !card.Locked && card.Href is null && CardTemplate is null;
 
     private void StartTitleEdit(KanbanCard card)
     {
-        if (!IsTitleEditable(card)) return;
+        // A double click inside the open editor chooses a word.
+        if (!IsTitleEditable(card) || _titleEditing?.CardId == card.Id || WaitsForSave()) return;
+        _saves.Failed = null;
+        _saves.EditorLeft = false;
         _openCardId = null;
         _moveActiveIndex = -1;
         _titleEditing = new TitleEditing(card.Id, ResolveCardLabel(card));
@@ -832,23 +869,46 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private void SetTitleDraft(string draft)
     {
-        if (_titleEditing is not null) _titleEditing = _titleEditing with { Draft = draft };
+        if (_titleEditing is not null) _titleEditing = _titleEditing with { Draft = draft, Error = null, Invalid = false };
     }
 
     private async Task CommitTitleEditAsync(bool refocus = true)
     {
         var current = _titleEditing;
-        if (current is null) return;
-        _titleEditing = null;
+        if (current is null || WaitsForSave()) return;
         var card = Cards.FirstOrDefault(c => c.Id == current.CardId);
         var title = current.Draft.Trim();
         if (card is not null && title.Length > 0 && title != ResolveCardLabel(card))
         {
-            var previous = ResolveCardLabel(card);
-            await OnTitleEdit.InvokeAsync(new KanbanTitleEdit(current.CardId, title, previous));
-            Announce(Labels.TitleEditAnnouncement?.Invoke(previous, title));
+            var edit = new KanbanTitleEdit(current.CardId, title, ResolveCardLabel(card));
+            var save = SaveTitleAsync(edit);
+            var waited = !save.IsCompleted;
+            if (!await save) return;
+            if (waited && _saves.EditorLeft) refocus = false;
+            _titleEditing = null;
+            await OnTitleEdit.InvokeAsync(edit);
+            Announce(Labels.TitleEditAnnouncement?.Invoke(edit.Previous, title));
         }
+        _titleEditing = null;
         if (refocus) _focusCardPendingId = current.CardId;
+    }
+
+    /// <summary>Hands a new title to <see cref="TitleEditHandler"/> and waits. Returns false when the save failed: the draft stays, and the title says so.</summary>
+    private async Task<bool> SaveTitleAsync(KanbanTitleEdit edit)
+    {
+        var (saved, reason) = await _saves.RunAsync(edit.CardId, TitleField, TitleEditHandler is null ? null : () => TitleEditHandler(edit), () => ShowSaving(edit.CardId, TitleField));
+        if (saved) return true;
+        var text = reason ?? Labels.SaveTitleFailed?.Invoke(edit.Previous) ?? "";
+        if (_titleEditing is not null) _titleEditing = _titleEditing with { Invalid = true, Error = text.Length > 0 ? text : null };
+        Announce(text);
+        return false;
+    }
+
+    private Task OnTitleEditorBlurAsync()
+    {
+        if (_saves.HoldsBlur()) return Task.CompletedTask;
+        _saves.EditorLeft = true;
+        return CommitTitleEditAsync(false);
     }
 
     private async Task OnTitleEditorKeyDownAsync(KeyboardEventArgs args)
@@ -858,6 +918,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (args.Key == "Enter") await CommitTitleEditAsync();
         else if (args.Key == "Escape")
         {
+            if (WaitsForSave()) return; // it cannot be called back
             var current = _titleEditing;
             _titleEditing = null;
             if (current is not null) _focusCardPendingId = current.CardId;
@@ -866,12 +927,60 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private string EditorId => $"{_baseId}-field-editor";
 
+    private readonly FieldSaves _saves = new();
+    private string FieldErrorId => $"{_baseId}-field-error";
+
+    /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
+    private bool WaitsForSave()
+    {
+        if (_saves.Saving is not { } at) return false;
+        Announce(SavingText(at.Owner, at.Field));
+        return true;
+    }
+
+    private string? SavingText(string ownerId, string fieldId)
+    {
+        var card = Cards.FirstOrDefault(c => c.Id == ownerId);
+        if (card is null) return null;
+        if (fieldId == TitleField) return Labels.SavingTitle?.Invoke(ResolveCardLabel(card));
+        return ResolvedFields.FirstOrDefault(f => f.Id == fieldId) is { } field ? Labels.SavingEdit?.Invoke(ResolveCardLabel(card), field.Header) : null;
+    }
+
+    /// <summary>A save under way is drawn at once. The words are cleared first, so the same failure twice is announced twice.</summary>
+    private void ShowSaving(string ownerId, string fieldId)
+    {
+        _statusMessage = SavingText(ownerId, fieldId) ?? "";
+        StateHasChanged();
+    }
+
+    /// <summary>Hands an edit to <see cref="FieldEditHandler"/> and waits. Returns false when the save failed: the draft stays, and the field says so.</summary>
+    private async Task<bool> SaveFieldAsync(KanbanFieldEdit edit, string title, string header)
+    {
+        var (saved, reason) = await _saves.RunAsync(edit.CardId, edit.FieldId, FieldEditHandler is null ? null : () => FieldEditHandler(edit), () => ShowSaving(edit.CardId, edit.FieldId));
+        if (saved) return true;
+        var text = reason ?? Labels.SaveFailed?.Invoke(title, header) ?? "";
+        if (_fieldEditing is { } current && current.CardId == edit.CardId && current.FieldId == edit.FieldId)
+            _fieldEditing = current with { Invalid = true, Error = text.Length > 0 ? text : null };
+        else _saves.Failed = (edit.CardId, edit.FieldId, text);
+        Announce(reason is null ? text : Labels.EditRefused?.Invoke(title, header, reason) ?? reason);
+        return false;
+    }
+
+    private Task OnFieldEditorBlurAsync()
+    {
+        if (_saves.HoldsBlur()) return Task.CompletedTask;
+        _saves.EditorLeft = true;
+        return CommitFieldEditAsync(false);
+    }
+
     private bool IsEditingField(KanbanCard card, DataGridColumn field)
         => _fieldEditing is { } e && e.CardId == card.Id && e.FieldId == field.Id;
 
     private void StartFieldEdit(KanbanCard card, DataGridColumn field)
     {
-        if (!IsFieldEditable(field, card)) return;
+        if (!IsFieldEditable(field, card) || WaitsForSave()) return;
+        _saves.Failed = null;
+        _saves.EditorLeft = false;
         _openCardId = null;
         _moveActiveIndex = -1;
         _fieldEditing = new FieldEditing(card.Id, field.Id, TypedFields.Draft(field, card.Values));
@@ -880,7 +989,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private void SetFieldDraft(string draft)
     {
-        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false };
+        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false, Error = null };
     }
 
     /// <summary>Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged.</summary>
@@ -888,6 +997,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     {
         var current = _fieldEditing;
         if (current is null) return true;
+        if (WaitsForSave()) return false;
         var card = Cards.FirstOrDefault(c => c.Id == current.CardId);
         var field = ResolvedFields.FirstOrDefault(x => x.Id == current.FieldId);
         if (card is null || field is null)
@@ -904,11 +1014,19 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
                 : Labels.EditInvalid?.Invoke(ResolveCardLabel(card), field.Header));
             return false;
         }
+        var edit = new KanbanFieldEdit(card.Id, field.Id, outcome.Value, outcome.Previous);
+        if (outcome.Changed)
+        {
+            var save = SaveFieldAsync(edit, ResolveCardLabel(card), field.Header);
+            var waited = !save.IsCompleted;
+            if (!await save) return false;
+            if (waited && _saves.EditorLeft) refocus = false;
+        }
         _fieldEditing = null;
         if (outcome.Changed)
         {
             _fieldHistory = _fieldHistory.Record(new EditRecord(card.Id, field.Id, outcome.Value, outcome.Previous));
-            await OnFieldEdit.InvokeAsync(new KanbanFieldEdit(card.Id, field.Id, outcome.Value, outcome.Previous));
+            await OnFieldEdit.InvokeAsync(edit);
             Announce(Labels.EditAnnouncement?.Invoke(ResolveCardLabel(card), field.Header, outcome.Text));
         }
         if (refocus) _focusCardPendingId = card.Id;
@@ -918,7 +1036,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private void CancelFieldEdit()
     {
         var current = _fieldEditing;
-        if (current is null) return;
+        if (current is null || WaitsForSave()) return; // a save under way cannot be called back
         _fieldEditing = null;
         _focusCardPendingId = current.CardId;
     }
@@ -932,8 +1050,26 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         else if (args.Key == "Escape") CancelFieldEdit();
     }
 
+    private async Task PutSelectBackAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e)e.value={JsonString(_fieldEditing?.Draft ?? "")};}})()");
+        }
+        catch
+        {
+            // ignore prerender / interop failure
+        }
+    }
+
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
     {
+        if (WaitsForSave())
+        {
+            // A select has no read-only state, so a choice made during a save is put back.
+            await PutSelectBackAsync();
+            return;
+        }
         SetFieldDraft(e.Value?.ToString() ?? "");
         await CommitFieldEditAsync();
     }
@@ -1458,6 +1594,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     /// </summary>
     protected override void OnParametersSet()
     {
+        _saves.KeepEditor(_fieldEditing is not null || _titleEditing is not null);
         var maxRows = BuildLayout().MaxRows;
         _focusedRow = Math.Min(Math.Max(_focusedRow, 0), Math.Max(maxRows - 1, 0));
         _focusedCol = Math.Min(Math.Max(_focusedCol, 0), Math.Max(Cols.Count - 1, 0));
@@ -1495,6 +1632,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     /// <summary>Put an earlier field value back (or re-apply one), reported through <c>OnFieldEdit</c> like any edit: the consumer owns the data.</summary>
     private async Task StepFieldHistoryAsync(string action)
     {
+        if (WaitsForSave()) return;
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
         var card = Cards.FirstOrDefault(c => c.Id == record.OwnerId);
@@ -1508,11 +1646,18 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             Announce(Labels.FieldUndoSkipped?.Invoke(ResolveCardLabel(card), field.Header));
             return;
         }
-        _fieldHistory = step.History;
-        if (card is null || field is null) return;
+        if (card is null || field is null)
+        {
+            _fieldHistory = step.History;
+            return;
+        }
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;
-        await OnFieldEdit.InvokeAsync(new KanbanFieldEdit(card.Id, field.Id, restored, replaced));
+        var edit = new KanbanFieldEdit(card.Id, field.Id, restored, replaced);
+        // A step whose save failed is still there to try again.
+        if (!await SaveFieldAsync(edit, ResolveCardLabel(card), field.Header)) return;
+        _fieldHistory = step.History;
+        await OnFieldEdit.InvokeAsync(edit);
         var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
         Announce((action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(ResolveCardLabel(card), field.Header, text));
         _focusCardPendingId = card.Id;
@@ -1538,7 +1683,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         var ctrlOrMeta = args.CtrlKey || args.MetaKey;
 
         var logical = GridMotion.LogicalKey(args.Key, Rtl);
-        var historyAction = OnFieldEdit.HasDelegate && !Readonly ? EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) : null;
+        var historyAction = CanEditFields && !Readonly ? EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) : null;
 
         // Ctrl/Cmd+Z undoes the last move while there is one, then the last field edit; Ctrl/Cmd+Shift+Z and Ctrl+Y redo field edits.
         if (Undoable && ctrlOrMeta && !args.AltKey && !args.ShiftKey && (args.Key == "z" || args.Key == "Z") && _undoStack.Count > 0)
@@ -1569,7 +1714,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             return;
         }
 
-        if (args.Key == "F2" && OnTitleEdit.HasDelegate)
+        if (args.Key == "F2" && CanEditTitles)
         {
             // F2 with title editing on: rename the card (its fields are edited by clicking them or Tab from the title).
             var renameCard = CardAt(layout, _focusedCol, _focusedRow);
@@ -1580,7 +1725,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             }
         }
 
-        if (args.Key == "F2" && OnFieldEdit.HasDelegate)
+        if (args.Key == "F2" && CanEditFields)
         {
             // F2: edit the card's first editable field (the keyboard twin of clicking its value).
             var editCard = CardAt(layout, _focusedCol, _focusedRow);
@@ -1663,6 +1808,11 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (await _saves.EditorLeftAfterRenderAsync(JS, _titleEditing is not null ? TitleEditorId : EditorId))
+        {
+            await (_titleEditing is not null ? OnTitleEditorBlurAsync() : OnFieldEditorBlurAsync());
+            StateHasChanged();
+        }
         if (firstRender && DragPreviewText is not null) await InstallDragPreviewListenerAsync();
         if (firstRender && !Readonly) await AttachEdgeScrollAsync();
         if (_scrollToPending is { } scrollTo)

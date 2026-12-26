@@ -173,15 +173,18 @@
                                                 {
                                                     var draft = _fieldEditing!.Draft;
                                                     var kind = TypedFields.EditorOf(field);
-                                                    <span class="calendar-view-event-field" data-field="@field.Id" data-editing="">
+                                                    <span class="calendar-view-event-field" data-field="@field.Id" data-editing="" aria-busy="@(_saves.IsSaving(ev.Id, field.Id) ? "true" : null)">
                                                         <span class="calendar-view-event-field-name" id="@nameId">@field.Header</span>@(" ")
                                                         @if (kind == DataGridEditor.Select)
                                                         {
                                                             <select id="@EditorId" class="calendar-view-field-editor" aria-label="@field.Header"
+                                                                    aria-invalid="@(_fieldEditing is { Invalid: true } ? "true" : null)"
+                                                                    aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                                                    aria-disabled="@(_saves.Saving is null ? null : "true")"
                                                                     value="@draft"
                                                                     @onchange="OnFieldSelectChangedAsync"
                                                                     @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                                    @onblur="@(() => CommitFieldEditAsync())">
+                                                                    @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync">
                                                                 <option value=""></option>
                                                                 @foreach (var option in field.Options ?? Array.Empty<DataGridOption>())
                                                                 {
@@ -196,16 +199,22 @@
                                                                    type="@(kind == DataGridEditor.Number ? "number" : kind == DataGridEditor.Date ? "date" : kind == DataGridEditor.Time ? "time" : "text")"
                                                                    inputmode="@(kind == DataGridEditor.Number ? "decimal" : null)"
                                                                    aria-label="@field.Header"
+                                                                   aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                                                   readonly="@(_saves.Saving is not null)"
                                                                    value="@draft"
                                                                    @oninput="@(e => SetFieldDraft(e.Value?.ToString() ?? ""))"
                                                                    @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                                   @onblur="@(() => CommitFieldEditAsync())" />
+                                                                   @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync" />
+                                                        }
+                                                        @if (_fieldEditing is { Error: { } failure })
+                                                        {
+                                                            <span class="calendar-view-field-error" id="@FieldErrorId">@failure</span>
                                                         }
                                                     </span>
                                                 }
                                                 else if (text.Length > 0 || editable)
                                                 {
-                                                    <span class="calendar-view-event-field" data-field="@field.Id" data-type="@field.Type.ToString().ToLowerInvariant()">
+                                                    <span class="calendar-view-event-field" data-field="@field.Id" data-type="@field.Type.ToString().ToLowerInvariant()" aria-busy="@(_saves.IsSaving(ev.Id, field.Id) ? "true" : null)">
                                                         <span class="calendar-view-event-field-name" id="@nameId">@field.Header</span>@(" ")
                                                         @if (editable)
                                                         {
@@ -215,6 +224,10 @@
                                                         else
                                                         {
                                                             <span class="calendar-view-event-field-value">@text</span>
+                                                        }
+                                                        @if (_saves.FailureOf(ev.Id, field.Id) is { } failed)
+                                                        {
+                                                            <span class="calendar-view-field-error">@failed</span>
                                                         }
                                                     </span>
                                                 }

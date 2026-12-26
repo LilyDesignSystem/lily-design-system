@@ -200,7 +200,7 @@
                         var editable = IsFieldEditable(field);
                         var nameId = $"{_baseId}-fn-{fieldTask.Id}-{field.Id}";
                         var valueId = $"{_baseId}-fv-{fieldTask.Id}-{field.Id}";
-                        <GanttTableTD role="gridcell" data-field="@field.Id" data-type="@field.Type.ToString().ToLowerInvariant()"
+                        <GanttTableTD role="gridcell" data-field="@field.Id" aria-busy="@(_saves.IsSaving(fieldTask.Id, field.Id) ? "true" : null)" data-type="@field.Type.ToString().ToLowerInvariant()"
                                       data-align="@(field.Align == DataGridAlign.Default ? null : field.Align.ToString().ToLowerInvariant())">
                             @if (IsEditingField(fieldTask, field))
                             {
@@ -209,10 +209,13 @@
                                 @if (kind == DataGridEditor.Select)
                                 {
                                     <select id="@EditorId" class="gantt-chart-field-editor" aria-label="@field.Header"
+                                            aria-invalid="@(_fieldEditing is { Invalid: true } ? "true" : null)"
+                                            aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                            aria-disabled="@(_saves.Saving is null ? null : "true")"
                                             value="@draft"
                                             @onchange="OnFieldSelectChangedAsync"
                                             @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                            @onblur="@(() => CommitFieldEditAsync())">
+                                            @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync">
                                         <option value=""></option>
                                         @foreach (var option in field.Options ?? Array.Empty<DataGridOption>())
                                         {
@@ -227,10 +230,16 @@
                                            type="@(kind == DataGridEditor.Number ? "number" : kind == DataGridEditor.Date ? "date" : kind == DataGridEditor.Time ? "time" : "text")"
                                            inputmode="@(kind == DataGridEditor.Number ? "decimal" : null)"
                                            aria-label="@field.Header"
+                                           aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                           readonly="@(_saves.Saving is not null)"
                                            value="@draft"
                                            @oninput="@(e => SetFieldDraft(e.Value?.ToString() ?? ""))"
                                            @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                           @onblur="@(() => CommitFieldEditAsync())" />
+                                           @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync" />
+                                }
+                                @if (_fieldEditing is { Error: { } failure })
+                                {
+                                    <span class="gantt-chart-field-error" id="@FieldErrorId">@failure</span>
                                 }
                             }
                             else if (editable)
@@ -242,6 +251,10 @@
                             else
                             {
                                 @text
+                            }
+                            @if (_saves.FailureOf(fieldTask.Id, field.Id) is { } failed)
+                            {
+                                <span class="gantt-chart-field-error">@failed</span>
                             }
                         </GanttTableTD>
                     }

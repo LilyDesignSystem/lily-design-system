@@ -196,6 +196,12 @@ public sealed record CalendarViewLabels
     /// <summary>Announced when a field's <c>Validate</c> refused the value: (event title, field header, the reason).</summary>
     public Func<string, string, string, string>? EditRefused { get; init; }
 
+    /// <summary>Announced when <c>FieldEditHandler</c> starts a save, and again when something is tried that has to wait for it: (event title, field header).</summary>
+    public Func<string, string, string>? SavingEdit { get; init; }
+
+    /// <summary>Shown beside a field, and announced, when its save failed: (event title, field header).</summary>
+    public Func<string, string, string>? SaveFailed { get; init; }
+
     /// <summary>Announced after a field-edit undo: (event title, field header, the restored text).</summary>
     public Func<string, string, string, string>? FieldUndoAnnouncement { get; init; }
 
@@ -310,12 +316,20 @@ public partial class CalendarView : ComponentBase
     /// <summary>
     /// Typed event fields, read from <c>event.Values</c>. A field is a <see cref="DataGridColumn"/>: its <c>Type</c> fills in the display, edit
     /// and export defaults as in the data grid. The agenda shows them after each event's title; the <c>Day</c> template gets <c>FieldText</c>.
-    /// A field edits in the agenda (click the value) when its <c>Editable</c> is set and <c>OnFieldEdit</c> has a handler.
+    /// A field edits in the agenda (click the value) when its <c>Editable</c> is set and <c>OnFieldEdit</c> or <c>FieldEditHandler</c> is given.
     /// </summary>
     [Parameter] public IReadOnlyList<DataGridColumn>? EventFields { get; set; }
 
-    /// <summary>Raised with each accepted field edit. The consumer updates <c>Events</c>. Fields are editable only with a handler.</summary>
+    /// <summary>Raised with each accepted field edit. The consumer updates <c>Events</c>. Fields are editable only with this or <c>FieldEditHandler</c>.</summary>
     [Parameter] public EventCallback<CalendarFieldEdit> OnFieldEdit { get; set; }
+
+    /// <summary>
+    /// Saves a field edit, for a save that can fail. While its task runs the field is <c>aria-busy</c> and its editor stays open;
+    /// <see cref="OnFieldEdit"/> is raised once it has succeeded, and is where to update <c>Events</c>. A task that faults or is cancelled
+    /// keeps the draft and says so with <c>Labels.SaveFailed</c>, or with your own reason when it throws <see cref="DataGridSaveException"/>.
+    /// Log other exceptions yourself: none of their text is shown, and they are not passed on.
+    /// </summary>
+    [Parameter] public Func<CalendarFieldEdit, Task>? FieldEditHandler { get; set; }
 
     /// <summary>The search text: shows only the events whose title and field text contain every word (any order, ignoring case and diacritics). Bindable: <c>@bind-SearchValue</c>.</summary>
     [Parameter] public string SearchValue { get; set; } = "";
@@ -631,7 +645,9 @@ public partial class CalendarView : ComponentBase
         }
     }
 
-    private bool IsFieldEditable(DataGridColumn field) => OnFieldEdit.HasDelegate && TypedFields.IsEditable(field);
+    private bool CanEditFields => OnFieldEdit.HasDelegate || FieldEditHandler is not null;
+
+    private bool IsFieldEditable(DataGridColumn field) => CanEditFields && TypedFields.IsEditable(field);
 
     private string FieldTextOf(CalendarEvent calendarEvent, string fieldId)
         => ResolvedFields.FirstOrDefault(f => f.Id == fieldId) is { } field ? TypedFields.Text(field, calendarEvent.Values) : "";
@@ -639,7 +655,7 @@ public partial class CalendarView : ComponentBase
     private static string EventTitle(CalendarEvent calendarEvent) => string.IsNullOrEmpty(calendarEvent.Title) ? calendarEvent.Id : calendarEvent.Title;
 
     /// <summary>The field being edited: the draft is the editor's text.</summary>
-    private sealed record FieldEditing(string EventId, string FieldId, string Draft, bool Invalid = false);
+    private sealed record FieldEditing(string EventId, string FieldId, string Draft, bool Invalid = false, string? Error = null);
 
     private FieldEditing? _fieldEditing;
     private bool _focusEditorPending;
@@ -648,19 +664,71 @@ public partial class CalendarView : ComponentBase
     private string EditorId => $"{_baseId}-field-editor";
     private string FieldButtonId(string eventId, string fieldId) => $"{_baseId}-fv-{eventId}-{fieldId}";
 
+    private readonly FieldSaves _saves = new();
+    private string FieldErrorId => $"{_baseId}-field-error";
+
+    private void Say(string? message)
+    {
+        if (!string.IsNullOrEmpty(message)) _statusMessage = message;
+    }
+
+    /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
+    private bool WaitsForSave()
+    {
+        if (_saves.Saving is not { } at) return false;
+        Say(SavingText(at.Owner, at.Field));
+        return true;
+    }
+
+    private string? SavingText(string ownerId, string fieldId)
+    {
+        var calendarEvent = Events.FirstOrDefault(c => c.Id == ownerId);
+        if (calendarEvent is null) return null;
+        return ResolvedFields.FirstOrDefault(f => f.Id == fieldId) is { } field ? Labels.SavingEdit?.Invoke(EventTitle(calendarEvent), field.Header) : null;
+    }
+
+    /// <summary>A save under way is drawn at once. The words are cleared first, so the same failure twice is announced twice.</summary>
+    private void ShowSaving(string ownerId, string fieldId)
+    {
+        _statusMessage = SavingText(ownerId, fieldId) ?? "";
+        StateHasChanged();
+    }
+
+    /// <summary>Hands an edit to <see cref="FieldEditHandler"/> and waits. Returns false when the save failed: the draft stays, and the field says so.</summary>
+    private async Task<bool> SaveFieldAsync(CalendarFieldEdit edit, string title, string header)
+    {
+        var (saved, reason) = await _saves.RunAsync(edit.EventId, edit.FieldId, FieldEditHandler is null ? null : () => FieldEditHandler(edit), () => ShowSaving(edit.EventId, edit.FieldId));
+        if (saved) return true;
+        var text = reason ?? Labels.SaveFailed?.Invoke(title, header) ?? "";
+        if (_fieldEditing is { } current && current.EventId == edit.EventId && current.FieldId == edit.FieldId)
+            _fieldEditing = current with { Invalid = true, Error = text.Length > 0 ? text : null };
+        else _saves.Failed = (edit.EventId, edit.FieldId, text);
+        Say(reason is null ? text : Labels.EditRefused?.Invoke(title, header, reason) ?? reason);
+        return false;
+    }
+
+    private Task OnFieldEditorBlurAsync()
+    {
+        if (_saves.HoldsBlur()) return Task.CompletedTask;
+        _saves.EditorLeft = true;
+        return CommitFieldEditAsync(false);
+    }
+
     private bool IsEditingField(CalendarEvent calendarEvent, DataGridColumn field)
         => _fieldEditing is { } e && e.EventId == calendarEvent.Id && e.FieldId == field.Id;
 
     private void StartFieldEdit(CalendarEvent calendarEvent, DataGridColumn field)
     {
-        if (!IsFieldEditable(field)) return;
+        if (!IsFieldEditable(field) || WaitsForSave()) return;
+        _saves.Failed = null;
+        _saves.EditorLeft = false;
         _fieldEditing = new FieldEditing(calendarEvent.Id, field.Id, TypedFields.Draft(field, calendarEvent.Values));
         _focusEditorPending = true;
     }
 
     private void SetFieldDraft(string draft)
     {
-        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false };
+        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false, Error = null };
     }
 
     /// <summary>Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged.</summary>
@@ -668,6 +736,7 @@ public partial class CalendarView : ComponentBase
     {
         var current = _fieldEditing;
         if (current is null) return true;
+        if (WaitsForSave()) return false;
         var calendarEvent = Events.FirstOrDefault(e => e.Id == current.EventId);
         var field = ResolvedFields.FirstOrDefault(x => x.Id == current.FieldId);
         if (calendarEvent is null || field is null)
@@ -685,11 +754,19 @@ public partial class CalendarView : ComponentBase
             if (message is not null) _statusMessage = message;
             return false;
         }
+        var edit = new CalendarFieldEdit(calendarEvent.Id, field.Id, outcome.Value, outcome.Previous);
+        if (outcome.Changed)
+        {
+            var save = SaveFieldAsync(edit, EventTitle(calendarEvent), field.Header);
+            var waited = !save.IsCompleted;
+            if (!await save) return false;
+            if (waited && _saves.EditorLeft) refocus = false;
+        }
         _fieldEditing = null;
         if (outcome.Changed)
         {
             _fieldHistory = _fieldHistory.Record(new EditRecord(calendarEvent.Id, field.Id, outcome.Value, outcome.Previous));
-            await OnFieldEdit.InvokeAsync(new CalendarFieldEdit(calendarEvent.Id, field.Id, outcome.Value, outcome.Previous));
+            await OnFieldEdit.InvokeAsync(edit);
             var message = Labels.EditAnnouncement?.Invoke(EventTitle(calendarEvent), field.Header, outcome.Text);
             if (message is not null) _statusMessage = message;
         }
@@ -700,7 +777,7 @@ public partial class CalendarView : ComponentBase
     private void CancelFieldEdit()
     {
         var current = _fieldEditing;
-        if (current is null) return;
+        if (current is null || WaitsForSave()) return; // a save under way cannot be called back
         _fieldEditing = null;
         _focusFieldPending = (current.EventId, current.FieldId);
     }
@@ -714,8 +791,26 @@ public partial class CalendarView : ComponentBase
         else if (args.Key == "Escape") CancelFieldEdit();
     }
 
+    private async Task PutSelectBackAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({System.Text.Json.JsonSerializer.Serialize(EditorId)});if(e)e.value={System.Text.Json.JsonSerializer.Serialize(_fieldEditing?.Draft ?? "")};}})()");
+        }
+        catch
+        {
+            // ignore prerender / interop failure
+        }
+    }
+
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
     {
+        if (WaitsForSave())
+        {
+            // A select has no read-only state, so a choice made during a save is put back.
+            await PutSelectBackAsync();
+            return;
+        }
         SetFieldDraft(e.Value?.ToString() ?? "");
         await CommitFieldEditAsync(true);
     }
@@ -1026,6 +1121,7 @@ public partial class CalendarView : ComponentBase
     /// <summary>Put an earlier field value back (or re-apply one), reported through <c>OnFieldEdit</c> like any edit: the consumer owns the data.</summary>
     private async Task StepFieldHistoryAsync(string action)
     {
+        if (WaitsForSave()) return;
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
         var calendarEvent = Events.FirstOrDefault(e => e.Id == record.OwnerId);
@@ -1039,11 +1135,18 @@ public partial class CalendarView : ComponentBase
             if (Labels.FieldUndoSkipped?.Invoke(EventTitle(calendarEvent), field.Header) is { } skipped) _statusMessage = skipped;
             return;
         }
-        _fieldHistory = step.History;
-        if (calendarEvent is null || field is null) return;
+        if (calendarEvent is null || field is null)
+        {
+            _fieldHistory = step.History;
+            return;
+        }
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;
-        await OnFieldEdit.InvokeAsync(new CalendarFieldEdit(calendarEvent.Id, field.Id, restored, replaced));
+        var edit = new CalendarFieldEdit(calendarEvent.Id, field.Id, restored, replaced);
+        // A step whose save failed is still there to try again.
+        if (!await SaveFieldAsync(edit, EventTitle(calendarEvent), field.Header)) return;
+        _fieldHistory = step.History;
+        await OnFieldEdit.InvokeAsync(edit);
         var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
         var message = (action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(EventTitle(calendarEvent), field.Header, text);
         if (message is not null) _statusMessage = message;
@@ -1053,7 +1156,7 @@ public partial class CalendarView : ComponentBase
     /// <summary>Undo / redo from the agenda, where focus sits in the list rather than the grid.</summary>
     private async Task OnAgendaKeyDownAsync(KeyboardEventArgs args)
     {
-        if (OnFieldEdit.HasDelegate && _fieldEditing is null && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } action)
+        if (CanEditFields && _fieldEditing is null && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } action)
             await StepFieldHistoryAsync(action);
     }
 
@@ -1066,7 +1169,7 @@ public partial class CalendarView : ComponentBase
         }
         // The horizontal arrows are visual: in a right-to-left layout ArrowLeft goes to the next day.
         var key = GridMotion.LogicalKey(args.Key, Rtl);
-        if (OnFieldEdit.HasDelegate && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } historyAction)
+        if (CanEditFields && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } historyAction)
         {
             await StepFieldHistoryAsync(historyAction);
             return;
@@ -1150,8 +1253,15 @@ public partial class CalendarView : ComponentBase
     // Focus — deferred to after render, like KanbanBoard.
     // -------------------------------------------------------------------
 
+    protected override void OnParametersSet() => _saves.KeepEditor(_fieldEditing is not null);
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (await _saves.EditorLeftAfterRenderAsync(JS, EditorId))
+        {
+            await OnFieldEditorBlurAsync();
+            StateHasChanged();
+        }
         if (_focusEditorPending)
         {
             _focusEditorPending = false;

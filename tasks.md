@@ -4768,10 +4768,11 @@ yet. Svelte first, then the other nine data-grid catalogs.
       same Chromium fault, fixed. HTML and Web Components done for the kanban board and calendar, through the `onFieldEdit` and
       `onTitleEdit` properties: in Chromium, new data arriving while someone typed had saved the half-typed value, fixed.
       Nunjucks done for all three, through the client options `onFieldEdit` and `onTitleEdit`: its calendar had thrown an error in
-      Chromium when `setEvents` ran while someone typed, fixed. Left: the HTML and Web Components Gantt chart (same fault; the
-      Web Components patch needs refreshing with it) and Blazor (check it for the blur and for new data arriving while an editor is
-      open), then `savingEdit`, `saveFailed`, `savingTitle` and
-      `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
+      Chromium when `setEvents` ran while someone typed, fixed. Blazor done for all three, as the grid does it:
+      `FieldEditHandler` and `TitleEditHandler` save, and `OnFieldEdit` and `OnTitleEdit` follow. Checked in a Blazor Server app
+      in the same three browsers: a record arriving above the one being edited took the focus, and in Chromium saved the half-typed
+      value, fixed. Left: the HTML and Web Components Gantt chart (same fault; the Web Components patch needs refreshing with it),
+      then `savingEdit`, `saveFailed`, `savingTitle` and `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
 - [ ] **P89-T1c A click on the next field is lost.** In the HTML kanban board, calendar and Gantt chart, clicking another field's
       button while an editor is open saves and closes the first editor but does not open the second, and focus goes to the page
       (Chromium, Firefox and WebKit, 2026-12-26): leaving the editor redraws the content between the press and the release, so the
