@@ -1,4 +1,4 @@
-# Lessons from EliteGrid (planned work)
+# Lessons from EliteGrid
 
 ## Summary
 
@@ -22,7 +22,8 @@ The useful part is its manual, which says what happens in the awkward cases: wha
 failed fetch or a filtered selection does. Asking the same questions of Lily's `data-grid` found **two defects and one
 gap**, each reproduced in the Svelte grid with a throwaway test on 2026-12-26 (items 1 to 3).
 
-Nothing here is built yet. The tasks are in
+Items 1 to 10 were built on 2026-12-26 in the `data-grid` packages and are not released yet; what follows describes the grid as it was
+reviewed. The items added to other plans are not built. The tasks, with what was done, are in
 [tasks.md](../../../tasks.md#phase-100--lessons-from-elitegrid-2026-12-26).
 
 ## Where Lily already stands

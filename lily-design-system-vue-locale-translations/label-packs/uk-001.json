@@ -38,6 +38,10 @@
       "descending": "Відсортовано за {header}, за спаданням",
       "none": "Сортування за {header} скасовано"
     },
+    "hiddenSort": {
+      "ascending": "Відсортовано за {header}, за зростанням. Цей стовпець приховано",
+      "descending": "Відсортовано за {header}, за спаданням. Цей стовпець приховано"
+    },
     "filterAnnouncement": "{matches} з {total} рядків збігаються",
     "selectionAnnouncement": "Вибрано: {count}",
     "columnMoveAnnouncement": "{header} переміщено на позицію {position} з {count}",

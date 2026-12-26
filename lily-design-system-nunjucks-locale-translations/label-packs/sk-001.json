@@ -82,6 +82,10 @@
       "descending": "Zoradené podľa: {header}, zostupne",
       "none": "Zoradenie podľa {header} bolo zrušené"
     },
+    "hiddenSort": {
+      "ascending": "Zoradené podľa: {header}, vzostupne. Tento stĺpec je skrytý",
+      "descending": "Zoradené podľa: {header}, zostupne. Tento stĺpec je skrytý"
+    },
     "filterAnnouncement": "Zodpovedá riadkov: {matches} z {total}",
     "selectionAnnouncement": "Vybrané: {count}",
     "columnMoveAnnouncement": "Stĺpec {header} presunutý na pozíciu {position} z {count}",

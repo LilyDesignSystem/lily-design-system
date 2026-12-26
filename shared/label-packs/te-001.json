@@ -82,6 +82,10 @@
       "descending": "{header} ప్రకారం క్రమబద్ధీకరించబడింది, అవరోహణ క్రమం",
       "none": "{header} ప్రకారం క్రమబద్ధీకరణ తీసివేయబడింది"
     },
+    "hiddenSort": {
+      "ascending": "{header} ప్రకారం క్రమబద్ధీకరించబడింది, ఆరోహణ క్రమం. ఈ నిలువు వరుస దాచబడింది",
+      "descending": "{header} ప్రకారం క్రమబద్ధీకరించబడింది, అవరోహణ క్రమం. ఈ నిలువు వరుస దాచబడింది"
+    },
     "filterAnnouncement": "{total} వరుసలలో {matches} సరిపోతున్నాయి",
     "selectionAnnouncement": "{count} ఎంచుకోబడ్డాయి",
     "columnMoveAnnouncement": "{header} స్థానం {position} / {count} కు తరలించబడింది",

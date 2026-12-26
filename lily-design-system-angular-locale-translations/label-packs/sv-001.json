@@ -82,6 +82,10 @@
       "descending": "Sorterat efter {header}, fallande",
       "none": "Sorteringen efter {header} har tagits bort"
     },
+    "hiddenSort": {
+      "ascending": "Sorterat efter {header}, stigande. Den här kolumnen är dold",
+      "descending": "Sorterat efter {header}, fallande. Den här kolumnen är dold"
+    },
     "filterAnnouncement": "{matches} av {total} rader matchar",
     "selectionAnnouncement": "{count} markerade",
     "columnMoveAnnouncement": "{header} flyttad till position {position} av {count}",

@@ -158,7 +158,8 @@ locale, undefined, { precision: 2 })`, because "4.5" claims less precision than 
   eye and the words for everyone.
 - Data that may be stale says when it was fetched and offers a Refresh button: "Updated <time datetime="2026-11-20T14:05">3
   minutes ago</time>". Refreshing never reorders rows under the user's focus or pointer; new rows arrive at the end of the
-  sort or after the user asks.
+  sort or after the user asks. In `data-grid`, `holdOrder` keeps the rows in place and `onPendingRows` counts what waits; a list that
+  updates by itself also needs a pause button (WCAG 2.2.2).
 - A derived score (a risk score, an early warning score, a wellness score) says what it is based on and when it was
   calculated, as text or in a `contextual-help` reachable by keyboard: "NEWS2 6, from observations at 14:00". How the score is
   calculated is yours; Lily shows it and computes nothing.

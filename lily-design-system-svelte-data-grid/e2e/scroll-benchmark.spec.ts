@@ -14,8 +14,22 @@ test.skip(!process.env.LILY_SCROLL_BENCH, "run with bin/benchmark --suite scroll
 test.describe.configure({ mode: "serial" });
 
 // mean: the mean frame interval in ms (16.7 at 60 Hz with nothing dropped), the figure bin/benchmark compares with its
-// baseline; p95: its 95th percentile; dropped: the share of frames longer than DROPPED.
-const results: Record<string, { mean: number; p95: number; dropped: number }> = {};
+// baseline; p95: its 95th percentile; dropped: the share of frames longer than DROPPED; runs: the mean of each third of the
+// frames. given, drawn, virtual and moved are the controls: bin/benchmark fails a case that drew no rows, was not windowed
+// when it should be, or did not scroll (tasks.md P100-T7).
+const results: Record<
+    string,
+    {
+        mean: number;
+        p95: number;
+        dropped: number;
+        runs: number[];
+        given: number;
+        drawn: number;
+        virtual: boolean;
+        moved: number;
+    }
+> = {};
 
 // Each size at full speed and with the CPU slowed four times (Chromium's throttling), nearer a mid-range phone.
 const cases = [1, 4].flatMap((slow) => [
@@ -34,9 +48,9 @@ for (const { rows, virtual, slow } of cases) {
             const cdp = await page.context().newCDPSession(page);
             await cdp.send("Emulation.setCPUThrottlingRate", { rate: slow });
         }
-        const times = await page.evaluate(
+        const { times, moved, drawn } = await page.evaluate(
             ({ virtual, STEP, FRAMES }) =>
-                new Promise<number[]>((resolve) => {
+                new Promise<{ times: number[]; moved: number; drawn: number }>((resolve) => {
                     const el = (
                         virtual
                             ? document.querySelector(".data-grid-scroll")
@@ -44,15 +58,25 @@ for (const { rows, virtual, slow } of cases) {
                     ) as HTMLElement;
                     const stamps: number[] = [];
                     let down = true;
+                    let moved = 0;
                     const frame = (t: number) => {
                         stamps.push(t);
                         // Back and forth, so a short grid is measured for as many frames as a long one.
                         if (down && el.scrollTop + el.clientHeight >= el.scrollHeight - 1)
                             down = false;
                         else if (!down && el.scrollTop <= 0) down = true;
+                        const from = el.scrollTop;
                         el.scrollTop += down ? STEP : -STEP;
+                        moved += Math.abs(el.scrollTop - from);
                         if (stamps.length <= FRAMES) requestAnimationFrame(frame);
-                        else resolve(stamps);
+                        else
+                            resolve({
+                                times: stamps,
+                                moved,
+                                drawn: document.querySelectorAll(
+                                    ".data-table-body .data-table-row:not(.data-grid-spacer)",
+                                ).length,
+                            });
                     };
                     // Two frames first, so the mount's own work is not counted.
                     requestAnimationFrame(() => requestAnimationFrame(frame));
@@ -63,11 +87,19 @@ for (const { rows, virtual, slow } of cases) {
         const sorted = [...gaps].sort((a, b) => a - b);
         const p95 = sorted[Math.floor(sorted.length * 0.95)];
         const dropped = gaps.filter((g) => g > DROPPED).length / gaps.length;
-        const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+        const meanOf = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+        const mean = meanOf(gaps);
+        const third = Math.ceil(gaps.length / 3);
+        const runs = [0, 1, 2].map((n) => meanOf(gaps.slice(n * third, (n + 1) * third)));
         results[name] = {
             mean: Number(mean.toFixed(2)),
             p95: Number(p95.toFixed(2)),
             dropped: Number(dropped.toFixed(3)),
+            runs,
+            given: rows,
+            drawn,
+            virtual,
+            moved,
         };
     });
 }

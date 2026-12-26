@@ -82,6 +82,10 @@
       "descending": "已按{header}降序排序",
       "none": "已取消按{header}排序"
     },
+    "hiddenSort": {
+      "ascending": "已按{header}升序排序。此列已隐藏",
+      "descending": "已按{header}降序排序。此列已隐藏"
+    },
     "filterAnnouncement": "共 {total} 行，{matches} 行匹配",
     "selectionAnnouncement": "已选择 {count} 项",
     "columnMoveAnnouncement": "已将{header}移到第 {position} 位，共 {count} 列",

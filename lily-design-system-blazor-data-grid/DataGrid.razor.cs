@@ -97,6 +97,22 @@ public partial class DataGrid : ComponentBase
     [Parameter] public IReadOnlyList<string> Selected { get; set; } = Array.Empty<string>();
     [Parameter] public EventCallback<IReadOnlyList<string>> SelectedChanged { get; set; }
 
+    /// <summary>What the select-all checkbox covers: every row the filter leaves, on every page (the default), or this page's rows.</summary>
+    [Parameter] public DataGridSelectAllScope SelectAllScope { get; set; } = DataGridSelectAllScope.All;
+
+    /// <summary>
+    /// Keep every row where it is while <c>Rows</c> changes: values change in place, and rows that arrive, would move or no longer pass the
+    /// filter wait until this is false again. A sort or search the person makes still applies at once; a new <c>RowFilter</c> waits. Needs a
+    /// <c>RowId</c> that reads a real key.
+    /// </summary>
+    [Parameter] public bool HoldOrder { get; set; }
+
+    /// <summary>Raised when what is waiting behind <c>HoldOrder</c> changes. All 0 when the hold ends.</summary>
+    [Parameter] public EventCallback<DataGridPendingRows> OnPendingRows { get; set; }
+
+    /// <summary>Raised when a saved view was found: which parts of it are now in force, and what was left out with the reason.</summary>
+    [Parameter] public EventCallback<DataGridViewStateReport> OnViewRestore { get; set; }
+
     /// <summary>Text filter. Bindable: <c>@bind-Filter</c>.</summary>
     [Parameter] public string Filter { get; set; } = "";
     [Parameter] public EventCallback<string> FilterChanged { get; set; }
@@ -205,6 +221,11 @@ public partial class DataGrid : ComponentBase
     /// <summary>The row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4).</summary>
     private string? _anchorId;
     private bool _focusPending;
+    // Whether a body cell holds the focus: a row that moves loses it, and it is put back on the record (§8.150).
+    private bool _bodyHasFocus;
+    private HeldRows.Order? _held;
+    private DataGridPendingRows _pending = DataGridPendingRows.None;
+    private DataGridPendingRows _reportedPending = DataGridPendingRows.None;
     private bool _focusEditorPending;
     private string? _focusRadioCell;
     private (string Row, string Column, object Key)? _rejectedRadio;
@@ -317,7 +338,10 @@ public partial class DataGrid : ComponentBase
             int Rank(string id) { var i = order.ToList().IndexOf(id); return i == -1 ? order.Count : i; }
             _ordered = _resolved.Select((c, i) => (c, i)).OrderBy(x => Rank(x.c.Id)).ThenBy(x => x.i).Select(x => x.c).ToList();
         }
-        _visible = _ordered.Where(c => !_hiddenColumnIds.Contains(c.Id)).ToList();
+        // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
+        _visible = Labels.ColumnVisibility is null
+            ? _ordered
+            : _ordered.Where(c => !(c.Hidable && _hiddenColumnIds.Contains(c.Id))).ToList();
 
         var terms = SearchText.Terms(Filter);
         var only = FilterField.Length > 0 ? _filterable.ToList().FindIndex(c => c.Id == FilterField) : -1;
@@ -329,12 +353,33 @@ public partial class DataGrid : ComponentBase
                     ? SearchText.MatchesFolded(_searchIndex[i][only], terms)
                     : terms.All(term => _searchIndex[i].Any(value => value.Contains(term, StringComparison.Ordinal)))))).ToList();
 
-        _sorted = _filtered;
+        _sorted = SortRows(_filtered);
+        _pending = DataGridPendingRows.None;
+        if (HoldOrder)
+            (_sorted, _held, _pending) = HeldRows.Hold(JsonSerializer.Serialize(new[] { Sort.ColumnId, Sort.Direction.ToString(), Filter, FilterField }), _held, _sorted, _entries, e => e.Id);
+        else _held = null;
+
+        _pageEntries = PageSize is { } size && size > 0 ? _sorted.Skip(PageStart).Take(size).ToList() : _sorted;
+        // The roving position follows its record by id; a record that has left the page leaves it where it is, clamped.
+        if (_focusedRowId is not null)
+        {
+            var index = _pageEntries.ToList().FindIndex(e => e.Id == _focusedRowId);
+            if (index >= 0 && index != _focusedRow)
+            {
+                _focusedRow = index;
+                if (_bodyHasFocus) _focusPending = true;
+            }
+        }
+    }
+
+    /// <summary>The rows in the current sort.</summary>
+    private IReadOnlyList<Entry> SortRows(IReadOnlyList<Entry> list)
+    {
         if (Sort.Direction != DataGridSortDirection.None && Sort.ColumnId.Length > 0 && _resolved.FirstOrDefault(c => c.Id == Sort.ColumnId) is { } column)
         {
             var dir = Sort.Direction == DataGridSortDirection.Ascending ? 1 : -1;
             // Read each sort key once, not twice per comparison; missing values sort last in both directions.
-            var keyed = _filtered.Select((entry, i) => (entry, i, key: CellFor(column, entry.Row).Value)).ToList();
+            var keyed = list.Select((entry, i) => (entry, i, key: CellFor(column, entry.Row).Value)).ToList();
             keyed.Sort((a, b) =>
             {
                 if (ReferenceEquals(a.key, b.key)) return a.i.CompareTo(b.i);
@@ -348,15 +393,26 @@ public partial class DataGrid : ComponentBase
                 var result = column.Compare is not null ? column.Compare(a.key, b.key) * dir : CellTypes.DefaultCompare(a.key, b.key) * dir;
                 return result != 0 ? result : a.i.CompareTo(b.i); // a stable sort
             });
-            _sorted = keyed.Select(k => k.entry).ToList();
+            return keyed.Select(k => k.entry).ToList();
         }
+        return list;
+    }
 
-        _pageEntries = PageSize is { } size && size > 0 ? _sorted.Skip(PageStart).Take(size).ToList() : _sorted;
-        // The roving position follows its record by id; a record that has left the page leaves it where it is, clamped.
-        if (_focusedRowId is not null)
+    /// <summary>The sorted column, when it is hidden and so has no header to say what orders the rows (P100-T3).</summary>
+    private string? HiddenSortText
+        => Labels.HiddenSort is not null && Sort.Direction != DataGridSortDirection.None
+            && _resolved.FirstOrDefault(c => c.Id == Sort.ColumnId) is { } column && !_visible.Contains(column)
+            ? Labels.HiddenSort(column.Header, Sort.Direction)
+            : null;
+    private string HiddenSortId => $"{_gridId}-hidden-sort-{Sort.ColumnId}";
+    private string? DescribedBy
+    {
+        get
         {
-            var index = _pageEntries.ToList().FindIndex(e => e.Id == _focusedRowId);
-            if (index >= 0) _focusedRow = index;
+            var ids = new List<string>();
+            if (!string.IsNullOrEmpty(CoverageLabel)) ids.Add(CoverageId);
+            if (HiddenSortText is not null) ids.Add(HiddenSortId);
+            return ids.Count > 0 ? string.Join(" ", ids) : null;
         }
     }
 
@@ -431,15 +487,38 @@ public partial class DataGrid : ComponentBase
     // -------------------------------------------------------------------
 
     private bool IsSelected(string id) => Selected.Contains(id);
-    private bool AllSelected => _sorted.Count > 0 && _sorted.All(e => Selected.Contains(e.Id));
-    private bool SomeSelected => !AllSelected && _sorted.Any(e => Selected.Contains(e.Id));
+    // The rows the select-all checkbox covers: every page of what the filter leaves, or this page.
+    private IReadOnlyList<Entry> SelectAllEntries => SelectAllScope == DataGridSelectAllScope.Page ? _pageEntries : _sorted;
+    private string? SelectAllName => Labels.SelectAllCount?.Invoke(SelectAllEntries.Count) ?? Labels.SelectAll;
+    private bool AllSelected
+    {
+        get
+        {
+            var set = SelectedSet;
+            return SelectAllEntries.Count > 0 && SelectAllEntries.All(e => set.Contains(e.Id));
+        }
+    }
+    private bool SomeSelected
+    {
+        get
+        {
+            var set = SelectedSet;
+            return !AllSelected && SelectAllEntries.Any(e => set.Contains(e.Id));
+        }
+    }
 
     private async Task SetSelectedAsync(IReadOnlyList<string> next)
     {
         Selected = next;
         _indeterminateDirty = true;
         await SelectedChanged.InvokeAsync(next);
-        Announce(Labels.SelectionAnnouncement?.Invoke(next.Count));
+        if (Labels.SelectionAnnouncementWithHidden is { } withHidden)
+        {
+            var chosen = next.ToHashSet();
+            var shown = _sorted.Select(e => e.Id).ToHashSet();
+            Announce(withHidden(next.Count, _entries.Count(e => chosen.Contains(e.Id) && !shown.Contains(e.Id))));
+        }
+        else Announce(Labels.SelectionAnnouncement?.Invoke(next.Count));
     }
 
     /// <summary><paramref name="index"/> is the row's position in the sorted entries, not on the current page.</summary>
@@ -471,8 +550,13 @@ public partial class DataGrid : ComponentBase
         _anchorId = id;
     }
 
+    /// <summary>Selects or clears the rows the checkbox covers; a selected row outside them (hidden by a filter, or on another page) is left as it was (P100-T2).</summary>
     private async Task ToggleSelectAllAsync()
-        => await SetSelectedAsync(AllSelected ? Array.Empty<string>() : _sorted.Select(e => e.Id).ToList());
+    {
+        var covered = SelectAllEntries.Select(e => e.Id).ToList();
+        var others = Selected.Except(covered).ToList();
+        await SetSelectedAsync(AllSelected ? others : others.Concat(covered).ToList());
+    }
 
     // -------------------------------------------------------------------
     // Column resize (keyboard), visibility, pagination
@@ -655,7 +739,15 @@ public partial class DataGrid : ComponentBase
     private IReadOnlyList<DataGridColumn> ExportColumns => _visible.Where(c => c.Exportable).ToList();
 
     private IReadOnlyList<Entry> ExportEntries
-        => ExportScope == DataGridExportScope.Selected ? _sorted.Where(e => Selected.Contains(e.Id)).ToList() : _sorted;
+    {
+        get
+        {
+            if (ExportScope != DataGridExportScope.Selected) return _sorted;
+            // What the person chose, also when a filter hides some of it (P100-T2).
+            var set = SelectedSet;
+            return SortRows(_entries.Where(e => set.Contains(e.Id)).ToList());
+        }
+    }
 
     /// <summary>One cell for an export: typed values stay typed, everything else is the text the grid shows.</summary>
     private object? ExportCell(DataGridColumn column, DataGridRow row)
@@ -1001,7 +1093,11 @@ public partial class DataGrid : ComponentBase
         _focusedRow = row;
         _focusedRowId = row >= 0 && row < _pageEntries.Count ? _pageEntries[row].Id : null;
         _focusedCol = col;
+        _bodyHasFocus = row >= 0;
     }
+
+    /// <summary>Focus has left a body cell; if it only moved to another, that cell's own focusin follows.</summary>
+    private void OnCellFocusOut() => _bodyHasFocus = false;
 
     private async Task ActivateFocusedCellAsync()
     {
@@ -1161,7 +1257,9 @@ public partial class DataGrid : ComponentBase
         {
             var raw = await JS.InvokeAsync<string?>("eval", $"localStorage.getItem({JsonString(StorageKey)})");
             // Checked entry by entry (P80-T5): one bad entry no longer costs the whole saved view.
-            var saved = DataGridViewStates.Read(raw, Columns.Select(c => c.Id).ToList(), StorageUpgrade);
+            var hidable = Columns.Count == 0 ? null : Columns.Where(c => c.Hidable && Labels.ColumnVisibility is not null).Select(c => c.Id).ToList();
+            var (saved, report) = DataGridViewStates.Check(raw, Columns.Select(c => c.Id).ToList(), hidable, StorageUpgrade);
+            if (report is not null) await OnViewRestore.InvokeAsync(report);
             if (saved is not null)
             {
                 _columnWidths.Clear();
@@ -1212,6 +1310,11 @@ public partial class DataGrid : ComponentBase
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await RestoreAsync();
+        if (_pending != _reportedPending)
+        {
+            _reportedPending = _pending;
+            await OnPendingRows.InvokeAsync(_pending);
+        }
         try
         {
             if (_scrollToPending is { } scrollTo)
@@ -1310,6 +1413,15 @@ public enum DataGridExportScope
 {
     /// <summary>Every row the filter leaves, in the current sort (not just the shown page).</summary>
     View,
-    /// <summary>Only the selected rows.</summary>
+    /// <summary>Every selected row and no other, also those the filter hides, in the current sort.</summary>
     Selected,
+}
+
+/// <summary>What the select-all checkbox covers.</summary>
+public enum DataGridSelectAllScope
+{
+    /// <summary>Every row the filter leaves, on every page.</summary>
+    All,
+    /// <summary>The rows on this page.</summary>
+    Page,
 }

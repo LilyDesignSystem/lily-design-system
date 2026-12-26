@@ -46,44 +46,43 @@ const ROWS_10K = rows(10_000);
 const ROWS_10K_NEXT = rows(10_000, 1);
 const VIRTUALIZE = { rowHeight: 32, height: 480 };
 
-type Case = { name: string; fn: () => Promise<void> | void; setup?: () => Promise<void> | void };
+// The two grids measured. Each case names the one it times, which is mounted once first to count the rows it draws: a case
+// whose grid is empty, or is not windowed, fails in bin/benchmark (tasks.md P100-T7).
+const FULL = { label: "Medicines", columns: COLUMNS, rows: ROWS_1K };
+const WINDOWED = { label: "Medicines", columns: COLUMNS, rows: ROWS_10K, virtualize: VIRTUALIZE };
+
+type Case = {
+    name: string;
+    props: typeof FULL & { virtualize?: typeof VIRTUALIZE };
+    fn: () => Promise<void> | void;
+    setup?: () => Promise<void> | void;
+};
 
 let rerender: ((props: Record<string, unknown>) => Promise<void>) | undefined;
 
 const CASES: Case[] = [
     {
         name: "mount, 1,000 rows",
+        props: FULL,
         fn: () => {
-            render(DataGrid, { props: { label: "Medicines", columns: COLUMNS, rows: ROWS_1K } });
+            render(DataGrid, { props: FULL });
             cleanup();
         },
     },
     {
         name: "mount, 10,000 rows, virtualized",
+        props: WINDOWED,
         fn: () => {
-            render(DataGrid, {
-                props: {
-                    label: "Medicines",
-                    columns: COLUMNS,
-                    rows: ROWS_10K,
-                    virtualize: VIRTUALIZE,
-                },
-            });
+            render(DataGrid, { props: WINDOWED });
             cleanup();
         },
     },
     {
         name: "sort ascending, descending and back, 10,000 rows, virtualized",
+        props: WINDOWED,
         setup: () => {
             cleanup();
-            render(DataGrid, {
-                props: {
-                    label: "Medicines",
-                    columns: COLUMNS,
-                    rows: ROWS_10K,
-                    virtualize: VIRTUALIZE,
-                },
-            });
+            render(DataGrid, { props: WINDOWED });
         },
         // Three clicks move the Dose sort through ascending, descending and none, so every iteration starts unsorted:
         // one click a time made the mean depend on which state the run happened to stop in.
@@ -96,16 +95,10 @@ const CASES: Case[] = [
     },
     {
         name: "replace every row, 10,000 rows, virtualized",
+        props: WINDOWED,
         setup: () => {
             cleanup();
-            const r = render(DataGrid, {
-                props: {
-                    label: "Medicines",
-                    columns: COLUMNS,
-                    rows: ROWS_10K,
-                    virtualize: VIRTUALIZE,
-                },
-            });
+            const r = render(DataGrid, { props: WINDOWED });
             rerender = async (props) => {
                 await r.rerender(props);
             };
@@ -118,26 +111,40 @@ const CASES: Case[] = [
 ];
 
 test("render benchmarks", { timeout: 600_000 }, async () => {
-    const results: Record<string, { mean: number; p99: number; samples: number }> = {};
-    for (const { name, fn, setup } of CASES) {
+    const results: Record<
+        string,
+        { mean: number; runs: number[]; given: number; drawn: number; virtual: boolean }
+    > = {};
+    for (const { name, props, fn, setup } of CASES) {
+        const control = render(DataGrid, { props });
+        const drawn = control.container.querySelectorAll(
+            ".data-table-body .data-table-row:not(.data-grid-spacer)",
+        ).length;
+        cleanup();
         if (setup) await setup();
-        const b = new Bench({ time: 1_000, warmupTime: 200, iterations: 10 });
-        b.add(name, fn);
-        await b.run();
-        // An aborted or failed task has no latency, so the result type is a union; read it as the fields used here.
-        const result = b.tasks[0].result as
-            | {
-                  latency?: { mean: number; p99?: number; max: number; samplesCount: number };
-                  error?: unknown;
-              }
-            | undefined;
-        const latency = result?.latency;
-        const error = result?.error;
-        if (!latency) throw new Error(`${name}: no result: ${String(error)}`);
+        const runs: number[] = [];
+        for (let run = 0; run < 3; run++) {
+            const b = new Bench({ time: 350, warmupTime: 70, iterations: 4 });
+            b.add(name, fn);
+            await b.run();
+            // An aborted or failed task has no latency, so the result type is a union; read it as the fields used here.
+            const result = b.tasks[0].result as
+                | {
+                      latency?: { mean: number };
+                      error?: unknown;
+                  }
+                | undefined;
+            const latency = result?.latency;
+            const error = result?.error;
+            if (!latency) throw new Error(`${name}: no result: ${String(error)}`);
+            runs.push(latency.mean);
+        }
         results[name] = {
-            mean: latency.mean,
-            p99: latency.p99 ?? latency.max,
-            samples: latency.samplesCount,
+            mean: runs.reduce((a, b) => a + b, 0) / runs.length,
+            runs,
+            given: props.rows.length,
+            drawn,
+            virtual: props.virtualize !== undefined,
         };
         cleanup();
     }

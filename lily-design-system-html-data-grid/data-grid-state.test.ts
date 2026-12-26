@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import {
     clampWidth,
+    hiddenSelectionCount,
     moveColumnOrder,
+    nextSelectAll,
     nextSelection,
     nextSort,
     pinnedOffset,
@@ -218,5 +220,20 @@ describe("clampWidth, pinnedOffset, toggled", () => {
         expect([...toggled(set, "b")]).toEqual(["a", "b"]);
         expect([...toggled(set, "a")]).toEqual([]);
         expect([...set]).toEqual(["a"]);
+    });
+});
+
+describe("selected rows a filter hides (P100-T2)", () => {
+    test("select-all adds the rows it covers and leaves the others selected", () => {
+        expect(nextSelectAll([], ["a", "b"])).toEqual(["a", "b"]);
+        expect(nextSelectAll(["b", "z"], ["a", "b"])).toEqual(["z", "a", "b"]);
+    });
+    test("with every covered row selected, it clears those and only those", () => {
+        expect(nextSelectAll(["a", "b"], ["a", "b"])).toEqual([]);
+        expect(nextSelectAll(["a", "z", "b"], ["a", "b"])).toEqual(["z"]);
+    });
+    test("the hidden count leaves out rows on show and ids that are no row's", () => {
+        expect(hiddenSelectionCount(["a", "b", "stale"], ["a", "b", "c"], ["b", "c"])).toBe(1);
+        expect(hiddenSelectionCount([], ["a"], [])).toBe(0);
     });
 });

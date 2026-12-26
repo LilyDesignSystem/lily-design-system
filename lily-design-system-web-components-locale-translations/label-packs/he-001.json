@@ -38,6 +38,10 @@
       "descending": "ממוין לפי {header}, בסדר יורד",
       "none": "המיון לפי {header} הוסר"
     },
+    "hiddenSort": {
+      "ascending": "ממוין לפי {header}, בסדר עולה. העמודה הזו מוסתרת",
+      "descending": "ממוין לפי {header}, בסדר יורד. העמודה הזו מוסתרת"
+    },
     "filterAnnouncement": "{matches} מתוך {total} שורות תואמות",
     "selectionAnnouncement": "{count} נבחרו",
     "columnMoveAnnouncement": "{header} הועבר למיקום {position} מתוך {count}",

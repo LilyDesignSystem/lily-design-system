@@ -82,6 +82,10 @@
       "descending": "Сортировка по столбцу «{header}», по убыванию",
       "none": "Сортировка по столбцу «{header}» отменена"
     },
+    "hiddenSort": {
+      "ascending": "Сортировка по столбцу «{header}», по возрастанию. Этот столбец скрыт",
+      "descending": "Сортировка по столбцу «{header}», по убыванию. Этот столбец скрыт"
+    },
     "filterAnnouncement": "Подходящих строк: {matches} из {total}",
     "selectionAnnouncement": "Выбрано: {count}",
     "columnMoveAnnouncement": "Столбец «{header}» перемещён на позицию {position} из {count}",

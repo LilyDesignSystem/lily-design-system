@@ -16,6 +16,10 @@
 // Timings depend on the machine, so the check is loose: it fails only when a case takes more than --tolerance times its
 // baseline (default 2). A baseline is only comparable on the machine that wrote it, which the file records.
 //
+// Each case runs three times; the slowest and fastest run are shown and recorded, and a case whose runs differ by more than
+// twice is marked UNEVEN: its mean says little. A data grid case fails unless the grid drew its rows, a virtualized one drew
+// fewer than it was given, and a scrolled one moved (bin/benchmark-controls.mjs, tasks.md P100-T7).
+//
 // Usage:
 //   bin/benchmark                      both suites; fails on a case slower than tolerance x baseline
 //   bin/benchmark --suite render       one suite (shared or render)
@@ -29,6 +33,7 @@ import { cpus, platform, arch } from "node:os";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { controlFailure, runSpread } from "./benchmark-controls.mjs";
 
 const top = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -56,6 +61,7 @@ const SUITES = {
             "render-benchmark-baseline.json",
         ),
         needs: "tinybench",
+        controls: { grid: true },
         before: buildHeadless,
     },
     scroll: {
@@ -67,6 +73,7 @@ const SUITES = {
             "scroll-benchmark-baseline.json",
         ),
         needs: "@playwright/test",
+        controls: { grid: true, scroll: true },
         before: buildHeadless,
         run: (dir) =>
             execFileSync(
@@ -101,6 +108,7 @@ for (const name of chosen) {
 const machine = `${cpus()[0]?.model ?? "unknown CPU"}, ${platform()} ${arch()}, Node ${process.versions.node}`;
 const ms = (v) => (v === undefined ? "-" : v < 0.01 ? v.toFixed(4) : v.toFixed(2));
 let failed = false;
+let slower = false;
 
 for (const name of chosen) {
     const suite = SUITES[name];
@@ -126,20 +134,32 @@ for (const name of chosen) {
     console.log(
         "case".padEnd(64),
         "mean ms".padStart(10),
+        "min".padStart(9),
+        "max".padStart(9),
         "baseline".padStart(10),
         "ratio".padStart(7),
     );
-    for (const [caseName, { mean, dropped }] of Object.entries(results)) {
-        const was = baseline.cases[caseName];
+    for (const [caseName, result] of Object.entries(results)) {
+        const { mean, dropped } = result;
+        // A baseline written before P100-T7 holds the mean alone.
+        const recorded = baseline.cases[caseName];
+        const was = typeof recorded === "object" ? recorded.mean : recorded;
+        const { min, max, uneven } = runSpread(result.runs);
+        const measuredNothing = controlFailure(result, suite.controls);
+        if (measuredNothing) failed = true;
         const ratio = was ? mean / was : undefined;
         const slow = ratio !== undefined && ratio > tolerance;
-        if (slow) failed = true;
+        if (slow) slower = true;
         console.log(
             caseName.padEnd(64),
             ms(mean).padStart(10),
+            ms(min).padStart(9),
+            ms(max).padStart(9),
             ms(was).padStart(10),
             (ratio === undefined ? "-" : ratio.toFixed(2)).padStart(7),
             slow ? "  SLOWER" : "",
+            uneven ? "  UNEVEN" : "",
+            measuredNothing ? `  NOTHING MEASURED: ${measuredNothing}` : "",
             dropped === undefined ? "" : `  ${(dropped * 100).toFixed(1)}% of frames dropped`,
         );
     }
@@ -148,21 +168,27 @@ for (const name of chosen) {
             `note: the baseline was written on ${baseline.machine}; this is ${machine}, so the ratios mean little.`,
         );
     }
-    if (update) {
+    if (update && !failed) {
+        const round = (v) => (v === undefined ? undefined : Number(v.toPrecision(4)));
         const cases = Object.fromEntries(
-            Object.entries(results).map(([caseName, { mean }]) => [
-                caseName,
-                Number(mean.toPrecision(4)),
-            ]),
+            Object.entries(results).map(([caseName, { mean, runs }]) => {
+                const { min, max } = runSpread(runs);
+                return [caseName, { mean: round(mean), min: round(min), max: round(max) }];
+            }),
         );
         writeFileSync(suite.baseline, JSON.stringify({ machine, cases }, null, 2) + "\n");
         console.log(`bin/benchmark: ${name} baseline written (${Object.keys(cases).length} cases)`);
     }
 }
 
-if (update) {
+if (failed) {
+    console.error(
+        "bin/benchmark: FAILED -- a data grid case measured nothing, so its time means nothing",
+    );
+    process.exit(1);
+} else if (update) {
     // written above
-} else if (failed) {
+} else if (slower) {
     console.error(
         `bin/benchmark: FAILED -- a case takes more than ${tolerance} times its baseline`,
     );

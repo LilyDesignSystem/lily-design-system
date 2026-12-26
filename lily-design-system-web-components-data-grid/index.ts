@@ -47,6 +47,16 @@ export {
 } from "./label-coverage.js";
 export type { LabelFeatures, LabelKind } from "./label-coverage.js";
 
+export { applyRowChanges } from "./row-changes.js";
+export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
+export type { PendingRows } from "./data-grid-hold.js";
+export type {
+    ViewStateDrop,
+    ViewStateDropReason,
+    ViewStatePart,
+    ViewStateReport,
+} from "./data-grid-view-state.js";
+
 if (typeof customElements !== "undefined" && !customElements.get("lily-data-grid")) {
     customElements.define("lily-data-grid", DataGrid);
 }

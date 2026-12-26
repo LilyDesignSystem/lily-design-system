@@ -11,16 +11,23 @@ Living specification. Project-wide rules: [root spec](../../spec/index.md). The 
 - Multi-column sort (click cycles ascending, descending, off; Shift adds a key), missing values last, ties in input order;
   `aria-sort` on sortable headers and `data-sort-order` while more than one key is set.
 - Text filter over the visible columns (every term, case and diacritics ignored, via the shared `search-text`).
-- `selectionMode` `none | single | multiple`; select-all covers the current page and shows a mixed state.
+- `selectionMode` `none | single | multiple`; select-all covers the current page and shows a mixed state;
+  `selectAllScope: "all"` covers every page the filter leaves. **Differs from Svelte**, whose default is `"all"`.
 - Pagination (`pageSize`), column visibility (`hidable`).
 - APG grid keyboard model (shared `grid-navigation`, `direction`) with a roving tabindex.
 - Export (shared `export-data`): CSV and TSV download, copy to clipboard, scopes `page | filtered | selected | all`.
-- Announcements through a polite live region: sort, filter count, copy result.
+- Announcements through a polite live region: sort, filter count, selection (`labels.selectionAnnouncement(selectedCount, hiddenCount)`),
+  copy result.
+- The `selected` export scope takes every selected row, whatever the filter (Svelte §8.164).
+- `labels.hiddenSort(header, "asc" | "desc")`: what orders the rows when that column is hidden (Svelte §8.166).
+- `hold()`, `release()` and `pendingRows`: rows stay in place while they are updated (Svelte §8.167); `applyRowChanges` (§8.168).
 
 ### Not built yet
 
 Inline cell editing and undo, column resize / reorder / pinning, row virtualization, the typed cell kinds (number, date, link,
-select, person, file, rollup, formula…), Excel export, row activation by click, `storageKey` persistence, `rowFilter`.
+select, person, file, rollup, formula…), Excel export, row activation by click, `storageKey` persistence (so no
+saved view to restore or report, Svelte §8.162 and §8.163), `rowFilter`. Without `hold()`, focus does not follow its record when new
+rows change the order.
 
 ## 2. Rules
 

@@ -38,6 +38,10 @@
       "descending": "照 {header} 排好序,从大到小",
       "none": "照 {header} 排序已经取消"
     },
+    "hiddenSort": {
+      "ascending": "照 {header} 排好序,从小到大。搿列藏起来了",
+      "descending": "照 {header} 排好序,从大到小。搿列藏起来了"
+    },
     "filterAnnouncement": "{total} 行里厢有 {matches} 行合",
     "selectionAnnouncement": "选好 {count} 个",
     "columnMoveAnnouncement": "{header} 已经移到第 {position} 位,总共 {count} 位",

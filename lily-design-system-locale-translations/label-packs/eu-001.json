@@ -82,6 +82,10 @@
       "descending": "{header} zutabearen arabera ordenatuta, beherantz",
       "none": "{header} zutabearen araberako ordena kendu da"
     },
+    "hiddenSort": {
+      "ascending": "{header} zutabearen arabera ordenatuta, gorantz. Zutabe hau ezkutatuta dago",
+      "descending": "{header} zutabearen arabera ordenatuta, beherantz. Zutabe hau ezkutatuta dago"
+    },
     "filterAnnouncement": "{total} errenkadatik {matches} bat datoz",
     "selectionAnnouncement": "{count} hautatuta",
     "columnMoveAnnouncement": "{header} zutabea {position}. posiziora mugitu da, {count} zutabetik",

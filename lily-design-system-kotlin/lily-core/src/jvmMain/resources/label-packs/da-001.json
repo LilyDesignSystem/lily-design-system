@@ -82,6 +82,10 @@
       "descending": "Sorteret efter {header}, faldende",
       "none": "Sorteringen efter {header} er fjernet"
     },
+    "hiddenSort": {
+      "ascending": "Sorteret efter {header}, stigende. Denne kolonne er skjult",
+      "descending": "Sorteret efter {header}, faldende. Denne kolonne er skjult"
+    },
     "filterAnnouncement": "{matches} af {total} rækker matcher",
     "selectionAnnouncement": "{count} markeret",
     "columnMoveAnnouncement": "{header} flyttet til position {position} af {count}",

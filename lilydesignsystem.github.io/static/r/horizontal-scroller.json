@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/horizontal-scroller/",
   "markdown": "https://lilydesignsystem.com/components/horizontal-scroller.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/horizontal-scroller/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/horizontal-scroller/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Table: a row that opens its details beneath it",
+      "path": "recipes/table/row-details.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html"
+    }
+  ]
 }

@@ -82,6 +82,10 @@
       "descending": "Đã sắp xếp theo {header}, giảm dần",
       "none": "Đã bỏ sắp xếp theo {header}"
     },
+    "hiddenSort": {
+      "ascending": "Đã sắp xếp theo {header}, tăng dần. Cột này đang bị ẩn",
+      "descending": "Đã sắp xếp theo {header}, giảm dần. Cột này đang bị ẩn"
+    },
     "filterAnnouncement": "{matches} trên {total} hàng khớp",
     "selectionAnnouncement": "Đã chọn {count}",
     "columnMoveAnnouncement": "Đã chuyển {header} đến vị trí {position} trên {count}",

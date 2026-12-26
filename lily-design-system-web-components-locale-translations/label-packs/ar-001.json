@@ -82,6 +82,10 @@
       "descending": "مرتّب حسب {header} تنازليًّا",
       "none": "أُزيل الترتيب حسب {header}"
     },
+    "hiddenSort": {
+      "ascending": "مرتّب حسب {header} تصاعديًّا. هذا العمود مخفيّ",
+      "descending": "مرتّب حسب {header} تنازليًّا. هذا العمود مخفيّ"
+    },
     "filterAnnouncement": "{matches} من {total} صفًّا مطابق",
     "selectionAnnouncement": "تم تحديد {count}",
     "columnMoveAnnouncement": "نُقل العمود {header} إلى الموضع {position} من {count}",

@@ -82,6 +82,10 @@
       "descending": "Сортирано по {header}, в низходящ ред",
       "none": "Сортирането по {header} е премахнато"
     },
+    "hiddenSort": {
+      "ascending": "Сортирано по {header}, във възходящ ред. Тази колона е скрита",
+      "descending": "Сортирано по {header}, в низходящ ред. Тази колона е скрита"
+    },
     "filterAnnouncement": "{matches} от {total} реда съвпадат",
     "selectionAnnouncement": "Избрани: {count}",
     "columnMoveAnnouncement": "{header} е преместена на позиция {position} от {count}",

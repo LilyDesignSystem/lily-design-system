@@ -15,6 +15,12 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
+- **Added:** `hold()`, `release()` and `pendingRows` keep rows in place while they are updated.
+- **Added:** `labels.hiddenSort` says what orders the rows when that column is hidden; `labels.selectionAnnouncement` announces the selection.
+- **Added:** `selectAllScope`, and `labels.selectAll` as a function of the row count.
+- **Added:** `applyRowChanges` applies a batch of row changes and reports what it skipped.
+
 ## 0.1.1 — 2026-12-25
 
 - **Fixed:** Excel exports preserve dates outside 1900–9999 as ISO text and keep whole Unicode characters when shortening worksheet names.

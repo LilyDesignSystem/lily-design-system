@@ -76,6 +76,10 @@
     {
         <p class="data-grid-coverage" id="@CoverageId">@CoverageLabel</p>
     }
+    @if (HiddenSortText is { } hiddenSort)
+    {
+        <p class="data-grid-hidden-sort" id="@HiddenSortId">@hiddenSort</p>
+    }
 
     @if (Scroll)
     {
@@ -120,7 +124,7 @@
     {
         var items = RenderItems();
         <DataTable Label="@Label" data-consumer-keys="true" role="@(IsGrid ? "grid" : "table")"
-                   aria-describedby="@(string.IsNullOrEmpty(CoverageLabel) ? null : CoverageId)"
+                   aria-describedby="@DescribedBy"
                    aria-rowcount="@(IsGrid ? RowCount?.ToString() : null)"
                    aria-busy="@(Busy ? "true" : null)"
                    @onkeydown="@(IsGrid ? OnGridKeyDownAsync : NoKeys)">
@@ -139,7 +143,7 @@
                             {
                                 <input id="@($"{_gridId}-select-all")" type="checkbox" data-grid-own
                                        tabindex="@(IsGrid ? "-1" : null)"
-                                       aria-label="@Labels.SelectAll"
+                                       aria-label="@SelectAllName"
                                        checked="@AllSelected"
                                        @onclick="ToggleSelectAllAsync" />
                             }
@@ -221,7 +225,7 @@
                             <DataTableTD id="@CellId(rowIndex, 0)" data-row="@rowIndex" data-col="0"
                                          role="@(IsGrid ? "gridcell" : "cell")"
                                          tabindex="@(IsGrid ? (ActiveRow == rowIndex && ActiveCol == 0 ? "0" : "-1") : null)"
-                                         @onfocusin="@(() => OnCellFocusIn(rowIndex, 0))">
+                                         @onfocusin="@(() => OnCellFocusIn(rowIndex, 0))" @onfocusout="OnCellFocusOut">
                                 <input type="@(SelectionMode == DataGridSelectionMode.Single ? "radio" : "checkbox")" data-grid-own
                                        tabindex="@(IsGrid ? "-1" : null)"
                                        aria-label="@Labels.SelectRow?.Invoke(RowLabelOf(entry))"
@@ -419,13 +423,13 @@
                             @if (column.RowHeader)
                             {
                                 <DataTableTH CssClass="@cellClass" @attributes="attrs"
-                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))"
+                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))" @onfocusout="OnCellFocusOut"
                                              @ondblclick="@(() => OnCellDoubleClickAsync(entry, column))">@body</DataTableTH>
                             }
                             else
                             {
                                 <DataTableTD CssClass="@cellClass" @attributes="attrs"
-                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))"
+                                             @onfocusin="@(() => OnCellFocusIn(cellRow, cellCol))" @onfocusout="OnCellFocusOut"
                                              @ondblclick="@(() => OnCellDoubleClickAsync(entry, column))">@body</DataTableTD>
                             }
                         }

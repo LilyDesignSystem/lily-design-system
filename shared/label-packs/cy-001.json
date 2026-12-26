@@ -96,6 +96,10 @@
       "descending": "Wedi'i drefnu yn ôl {header}, disgynnol",
       "none": "Tynnwyd y drefn yn ôl {header}"
     },
+    "hiddenSort": {
+      "ascending": "Wedi'i drefnu yn ôl {header}, esgynnol. Mae'r golofn hon wedi'i chuddio",
+      "descending": "Wedi'i drefnu yn ôl {header}, disgynnol. Mae'r golofn hon wedi'i chuddio"
+    },
     "filterAnnouncement": "{matches} o {total} rhes yn cyfateb",
     "selectionAnnouncement": "{count} wedi'u dewis",
     "columnMoveAnnouncement": "Symudwyd {header} i safle {position} o {count}",

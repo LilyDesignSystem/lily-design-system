@@ -35,6 +35,7 @@ const routes = [
     "/filter.html",
     "/whole-card-link.html",
     "/whole-item-link.html",
+    "/table-row-details.html",
     "/page-layout.html",
     "/task-management.html",
     "/timeline-and-cards.html",

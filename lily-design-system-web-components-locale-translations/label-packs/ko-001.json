@@ -82,6 +82,10 @@
       "descending": "{header} 기준 내림차순으로 정렬됨",
       "none": "{header} 기준 정렬이 해제됨"
     },
+    "hiddenSort": {
+      "ascending": "{header} 기준 오름차순으로 정렬됨. 이 열은 숨겨져 있습니다",
+      "descending": "{header} 기준 내림차순으로 정렬됨. 이 열은 숨겨져 있습니다"
+    },
     "filterAnnouncement": "{total}개 행 중 {matches}개 일치",
     "selectionAnnouncement": "{count}개 선택됨",
     "columnMoveAnnouncement": "{header} 열을 {count}개 중 {position}번째로 이동했습니다",

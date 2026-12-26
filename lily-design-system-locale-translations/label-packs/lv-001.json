@@ -82,6 +82,10 @@
       "descending": "Sakārtots pēc {header}, dilstošā secībā",
       "none": "Kārtošana pēc {header} noņemta"
     },
+    "hiddenSort": {
+      "ascending": "Sakārtots pēc {header}, augošā secībā. Šī kolonna ir paslēpta",
+      "descending": "Sakārtots pēc {header}, dilstošā secībā. Šī kolonna ir paslēpta"
+    },
     "filterAnnouncement": "Atbilst rindas: {matches} no {total}",
     "selectionAnnouncement": "Atlasīts: {count}",
     "columnMoveAnnouncement": "Kolonna {header} pārvietota uz {position}. pozīciju no {count}",

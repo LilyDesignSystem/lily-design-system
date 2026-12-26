@@ -4261,6 +4261,131 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="table-row-details">
+        <h2 id="table-row-details">Table: a row that opens its details beneath it</h2>
+        <p>Uses <a href="/components/table/">table</a>, <a href="/components/table-head/">table-head</a>, <a href="/components/table-body/">table-body</a>, <a href="/components/table-row/">table-row</a>, <a href="/components/table-th/">table-th</a>, <a href="/components/table-td/">table-td</a>, <a href="/components/button/">button</a>, <a href="/components/horizontal-scroller/">horizontal-scroller</a>. Tags: table, disclosure, details, expandable. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Table</code>, <code>TableHead</code>, <code>TableBody</code>, <code>TableRow</code>, <code>TableTH</code>, <code>TableTD</code>, <code>Button</code>, <code>HorizontalScroller</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Body cells</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/table-row-details.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/table-row-details.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Table: a row that opens its details beneath it markup"><code>&lt;!-- A row with a button that opens a second row straight after it (tasks.md P100-T10). The button&#x27;s aria-expanded says
+     whether it is open, and its name starts with its visible word and ends with the row it belongs to, so a list of
+     buttons is not &quot;Details, Details&quot;. The second row holds one cell across every column: colspan is the number of
+     columns, so change it when a column is added or hidden. A closed row is hidden, never only clipped, so nobody tabs
+     into it. Opening moves no focus: the details are the next thing read. This is a plain table, so Tab goes from button
+     to button and there are no arrow keys; in a role=&quot;grid&quot; table a cell across every column breaks the grid&#x27;s column
+     count. Keep which rows are open by record id, so sorting or a refresh does not open another record. The table is in
+     a horizontal-scroller, so on a narrow screen it scrolls and the page does not. Host provides: the rows, their words
+     and which are open. Emits: a click on the button, by pointer, Enter or Space. --&gt;
+&lt;div
+  class=&quot;horizontal-scroller&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Appointments&quot;
+  tabindex=&quot;0&quot;
+&gt;
+  &lt;table
+    class=&quot;table&quot;
+    aria-label=&quot;Appointments&quot;
+  &gt;
+    &lt;thead class=&quot;table-head&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Appointment
+        &lt;/th&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Date
+        &lt;/th&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          More
+        &lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class=&quot;table-body&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;row&quot;
+        &gt;
+          Physiotherapy
+        &lt;/th&gt;
+        &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-12&quot;&gt;12 January&lt;/time&gt;&lt;/td&gt;
+        &lt;td class=&quot;table-td&quot;&gt;
+          &lt;button
+            class=&quot;button&quot;
+            type=&quot;button&quot;
+            aria-expanded=&quot;true&quot;
+            aria-label=&quot;Details of Physiotherapy&quot;
+            aria-controls=&quot;appointment-1-details&quot;
+          &gt;
+            Details
+          &lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr
+        class=&quot;table-row&quot;
+        id=&quot;appointment-1-details&quot;
+      &gt;
+        &lt;td
+          class=&quot;table-td&quot;
+          colspan=&quot;3&quot;
+        &gt;
+          With Sam Okoro at Riverside Health Centre. Wear loose clothes.
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;row&quot;
+        &gt;
+          Eye test
+        &lt;/th&gt;
+        &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-20&quot;&gt;20 January&lt;/time&gt;&lt;/td&gt;
+        &lt;td class=&quot;table-td&quot;&gt;
+          &lt;button
+            class=&quot;button&quot;
+            type=&quot;button&quot;
+            aria-expanded=&quot;false&quot;
+            aria-label=&quot;Details of Eye test&quot;
+            aria-controls=&quot;appointment-2-details&quot;
+          &gt;
+            Details
+          &lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr
+        class=&quot;table-row&quot;
+        id=&quot;appointment-2-details&quot;
+        hidden
+      &gt;
+        &lt;td
+          class=&quot;table-td&quot;
+          colspan=&quot;3&quot;
+        &gt;
+          With Mei Tanaka at Four Elms Medical Centre. Bring your glasses.
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="tag-input-div-controlled-tags">
         <h2 id="tag-input-div-controlled-tags">Tag input: controlled, with rename, removal and tags in use</h2>
         <p>Uses <a href="/components/tag-input-div/">tag-input-div</a>, <a href="/components/tag-group/">tag-group</a>, <a href="/components/tag/">tag</a>, <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: tags, draft, rename, rejection, focus. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Source</a>.</p>

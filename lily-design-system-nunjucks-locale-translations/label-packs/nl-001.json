@@ -82,6 +82,10 @@
       "descending": "Gesorteerd op {header}, aflopend",
       "none": "Sortering op {header} verwijderd"
     },
+    "hiddenSort": {
+      "ascending": "Gesorteerd op {header}, oplopend. Deze kolom is verborgen",
+      "descending": "Gesorteerd op {header}, aflopend. Deze kolom is verborgen"
+    },
     "filterAnnouncement": "{matches} van {total} rijen komen overeen",
     "selectionAnnouncement": "{count} geselecteerd",
     "columnMoveAnnouncement": "{header} verplaatst naar positie {position} van {count}",

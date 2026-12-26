@@ -82,6 +82,10 @@
       "descending": "Ταξινόμηση κατά {header}, φθίνουσα",
       "none": "Η ταξινόμηση κατά {header} αφαιρέθηκε"
     },
+    "hiddenSort": {
+      "ascending": "Ταξινόμηση κατά {header}, αύξουσα. Αυτή η στήλη είναι κρυφή",
+      "descending": "Ταξινόμηση κατά {header}, φθίνουσα. Αυτή η στήλη είναι κρυφή"
+    },
     "filterAnnouncement": "Αντιστοιχούν {matches} από {total} γραμμές",
     "selectionAnnouncement": "Επιλέχθηκαν {count}",
     "columnMoveAnnouncement": "Η στήλη {header} μετακινήθηκε στη θέση {position} από {count}",

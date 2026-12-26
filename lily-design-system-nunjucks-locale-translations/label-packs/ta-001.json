@@ -82,6 +82,10 @@
       "descending": "{header} படி வரிசைப்படுத்தப்பட்டது, இறங்குவரிசை",
       "none": "{header} படி வரிசைப்படுத்தல் நீக்கப்பட்டது"
     },
+    "hiddenSort": {
+      "ascending": "{header} படி வரிசைப்படுத்தப்பட்டது, ஏறுவரிசை. இந்த நெடுவரிசை மறைக்கப்பட்டுள்ளது",
+      "descending": "{header} படி வரிசைப்படுத்தப்பட்டது, இறங்குவரிசை. இந்த நெடுவரிசை மறைக்கப்பட்டுள்ளது"
+    },
     "filterAnnouncement": "{total} வரிசைகளில் {matches} பொருந்துகின்றன",
     "selectionAnnouncement": "{count} தேர்ந்தெடுக்கப்பட்டன",
     "columnMoveAnnouncement": "{header} நிலை {position} / {count} க்கு நகர்த்தப்பட்டது",

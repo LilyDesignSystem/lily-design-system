@@ -82,6 +82,10 @@
       "descending": "{header} ਮੁਤਾਬਕ ਕ੍ਰਮਬੱਧ, ਘਟਦੇ ਕ੍ਰਮ ਵਿੱਚ",
       "none": "{header} ਮੁਤਾਬਕ ਕ੍ਰਮ ਹਟਾਇਆ ਗਿਆ"
     },
+    "hiddenSort": {
+      "ascending": "{header} ਮੁਤਾਬਕ ਕ੍ਰਮਬੱਧ, ਵਧਦੇ ਕ੍ਰਮ ਵਿੱਚ। ਇਹ ਕਾਲਮ ਲੁਕਿਆ ਹੋਇਆ ਹੈ",
+      "descending": "{header} ਮੁਤਾਬਕ ਕ੍ਰਮਬੱਧ, ਘਟਦੇ ਕ੍ਰਮ ਵਿੱਚ। ਇਹ ਕਾਲਮ ਲੁਕਿਆ ਹੋਇਆ ਹੈ"
+    },
     "filterAnnouncement": "{total} ਕਤਾਰਾਂ ਵਿੱਚੋਂ {matches} ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ",
     "selectionAnnouncement": "{count} ਚੁਣੇ ਗਏ",
     "columnMoveAnnouncement": "{header} ਨੂੰ ਸਥਾਨ {position} / {count} ਉੱਤੇ ਲਿਜਾਇਆ ਗਿਆ",

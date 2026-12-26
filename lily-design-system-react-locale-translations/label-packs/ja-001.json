@@ -82,6 +82,10 @@
       "descending": "{header} の降順で並べ替えました",
       "none": "{header} による並べ替えを解除しました"
     },
+    "hiddenSort": {
+      "ascending": "{header} の昇順で並べ替えました。この列は非表示です",
+      "descending": "{header} の降順で並べ替えました。この列は非表示です"
+    },
     "filterAnnouncement": "{total} 行中 {matches} 行が一致",
     "selectionAnnouncement": "{count} 件を選択",
     "columnMoveAnnouncement": "{header} を {count} 列中 {position} 番目に移動しました",

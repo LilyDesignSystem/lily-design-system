@@ -82,6 +82,10 @@
       "descending": "Sórtáilte de réir {header}, in ord íslitheach",
       "none": "Baineadh an sórtáil de réir {header}"
     },
+    "hiddenSort": {
+      "ascending": "Sórtáilte de réir {header}, in ord ardaitheach. Tá an colún seo i bhfolach",
+      "descending": "Sórtáilte de réir {header}, in ord íslitheach. Tá an colún seo i bhfolach"
+    },
     "filterAnnouncement": "{matches} as {total} ró ag teacht leis",
     "selectionAnnouncement": "{count} roghnaithe",
     "columnMoveAnnouncement": "Bogadh {header} go dtí an áit {position} as {count}",

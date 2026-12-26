@@ -1,9 +1,25 @@
 {
   "machine": "Apple M4 Max, darwin arm64, Node 26.8.1",
   "cases": {
-    "mount, 1,000 rows": 885.8,
-    "mount, 10,000 rows, virtualized": 18.5,
-    "sort ascending, descending and back, 10,000 rows, virtualized": 148.7,
-    "replace every row, 10,000 rows, virtualized": 13.32
+    "mount, 1,000 rows": {
+      "mean": 1001,
+      "min": 947.4,
+      "max": 1071
+    },
+    "mount, 10,000 rows, virtualized": {
+      "mean": 19.16,
+      "min": 18.79,
+      "max": 19.46
+    },
+    "sort ascending, descending and back, 10,000 rows, virtualized": {
+      "mean": 70.79,
+      "min": 54.43,
+      "max": 103.4
+    },
+    "replace every row, 10,000 rows, virtualized": {
+      "mean": 6.501,
+      "min": 6.344,
+      "max": 6.669
+    }
   }
 }

@@ -38,6 +38,10 @@
       "descending": "{header} ಪ್ರಕಾರ ವಿಂಗಡಿಸಲಾಗಿದೆ, ಇಳಿಕೆ ಕ್ರಮ",
       "none": "{header} ಪ್ರಕಾರ ವಿಂಗಡಣೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
     },
+    "hiddenSort": {
+      "ascending": "{header} ಪ್ರಕಾರ ವಿಂಗಡಿಸಲಾಗಿದೆ, ಏರಿಕೆ ಕ್ರಮ. ಈ ಕಾಲಮ್ ಮರೆಮಾಡಲಾಗಿದೆ",
+      "descending": "{header} ಪ್ರಕಾರ ವಿಂಗಡಿಸಲಾಗಿದೆ, ಇಳಿಕೆ ಕ್ರಮ. ಈ ಕಾಲಮ್ ಮರೆಮಾಡಲಾಗಿದೆ"
+    },
     "filterAnnouncement": "{total} ಸಾಲುಗಳಲ್ಲಿ {matches} ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ",
     "selectionAnnouncement": "{count} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ",
     "columnMoveAnnouncement": "{header} ಅನ್ನು {count} ರಲ್ಲಿ {position} ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ",

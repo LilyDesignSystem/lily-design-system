@@ -76,6 +76,15 @@ describe("client runtime", () => {
         expect(labels.selectAll).toBe("All");
         expect(labels.pageStatus!(2, 5, 40)).toBe("2/5");
     });
+
+    test("select-all may name how many rows it covers, and a hidden sort picks its direction (P100)", () => {
+        const labels = resolveLabels({
+            selectAll: "Select all {rowCount} rows",
+            hiddenSort: { ascending: "By {header}, up", descending: "By {header}, down" },
+        });
+        expect((labels.selectAll as (n: number) => string)(240)).toBe("Select all 240 rows");
+        expect(labels.hiddenSort!("Wait", "descending")).toBe("By Wait, down");
+    });
     test("autoInit replaces the skeleton with the interactive grid", () => {
         document.body.innerHTML = render();
         const grids = autoInit();

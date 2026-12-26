@@ -98,5 +98,9 @@
       <li><code>children</code>: slot (required) -- horizontally arranged content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html">Table: a row that opens its details beneath it</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

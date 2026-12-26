@@ -38,6 +38,10 @@
       "descending": "Disusun mengikut {header}, menurun",
       "none": "Susunan mengikut {header} dialih keluar"
     },
+    "hiddenSort": {
+      "ascending": "Disusun mengikut {header}, menaik. Lajur ini disembunyikan",
+      "descending": "Disusun mengikut {header}, menurun. Lajur ini disembunyikan"
+    },
     "filterAnnouncement": "{matches} daripada {total} baris sepadan",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dialihkan ke kedudukan {position} daripada {count}",

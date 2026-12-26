@@ -483,6 +483,10 @@ helper_packages_one() {
         echo "-- $d"
         (cd "$d" && pnpm install --frozen-lockfile --prefer-offline) && cached_build "$d" &&
             (cd "$d" && pnpm run check && pnpm run test) || return 1
+        # What a grid-like Svelte helper adds to an application (tasks.md P100-T8); the headless job checks every row too.
+        case "$d" in *-svelte-calendar | *-svelte-data-grid | *-svelte-filter | *-svelte-gantt-chart | *-svelte-kanban-board)
+            bin/generate-import-sizes --check --only "${d#lily-design-system-}" || return 1 ;;
+        esac
     done
 }
 

@@ -17,7 +17,7 @@ Alert	2009	882
 AlertDialog	8962	3189
 AllergyRecordList	3913	1694
 AllergyRecordListItem	5818	1475
-AngleSliderRangeInput	5096	2091
+AngleSliderRangeInput	5168	2128
 AnnouncementBanner	737	447
 Answer	714	440
 AreaChart	1090	579
@@ -67,7 +67,7 @@ Carousel	713	438
 Cascader	8991	3220
 Character	837	486
 CharacterCounter	2056	923
-ChatComposer	4151	1735
+ChatComposer	4236	1745
 ChatList	687	430
 ChatListItem	786	470
 ChatMessage	706	435
@@ -253,7 +253,7 @@ KbdShortcut	1538	738
 Label	730	451
 LightboxDialog	9997	3466
 LineChart	1090	580
-Listbox	9968	3680
+Listbox	10185	3718
 Loading	1105	589
 Mark	612	394
 Masonry	781	467
@@ -485,3 +485,8 @@ WarningText	997	551
 Watermark	1179	623
 WeekInput	3170	1396
 WheelPicker	10979	4051
+svelte-calendar	89872	23044
+svelte-data-grid	120989	30202
+svelte-filter	31440	8392
+svelte-gantt-chart	139777	35685
+svelte-kanban-board	111415	28448

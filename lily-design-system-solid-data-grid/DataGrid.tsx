@@ -71,13 +71,17 @@ import {
     pagePlan,
     resolveSortKeys,
     scrollToReveal,
+    shownColumns,
     sortEntries,
+    unseenSortKeys,
     windowItems,
     type RenderItem,
 } from "./data-grid-pipeline";
 import {
     clampWidth,
+    hiddenSelectionCount,
     moveColumnOrder,
+    nextSelectAll,
     nextSelection,
     nextSort,
     pinnedOffset,
@@ -105,7 +109,14 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
+import { holdEntries, NOTHING_PENDING, type HeldOrder, type PendingRows } from "./data-grid-hold";
+import {
+    restoreViewState,
+    saveViewState,
+    viewStateColumns,
+    type ViewStateReport,
+    type ViewStateUpgrade,
+} from "./data-grid-view-state";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 
@@ -305,7 +316,8 @@ export type DataGridLabels = {
     searchField?: string;
     /** The select's first option: search every column. */
     searchAllFields?: string;
-    selectAll?: string;
+    /** Accessible name of the select-all checkbox. As a function it is given how many rows the checkbox covers, so the name can say so: "Select all 240 rows". */
+    selectAll?: string | ((rowCount: number) => string);
     selectionColumn?: string;
     selectRow?: (rowLabel: string) => string;
     previousPage?: string;
@@ -314,7 +326,10 @@ export type DataGridLabels = {
     pageAnnouncement?: (page: number, pageCount: number) => string;
     sortAnnouncement?: (header: string, direction: DataGridSortDirection) => string;
     filterAnnouncement?: (matchCount: number, totalCount: number) => string;
-    selectionAnnouncement?: (selectedCount: number) => string;
+    /** Announced after a selection change: (how many rows are selected, how many of them a filter hides). */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
+    hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     /** Announced after a column moves: (header, 1-based position among the visible columns, how many are visible). */
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
     /** Accessible name of a cell's edit button: (column header, row label). Gates the button (for pointer and table-mode use). */
@@ -410,6 +425,8 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
     selected?: string[];
     /** Initial selection when uncontrolled. */
     defaultSelected?: string[];
+    /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
+    selectAllScope?: "all" | "page";
     /** Called with the new id list after every selection change. */
     onSelectionChange?: (ids: string[]) => void;
     /** Text filter. When supplied, the filter is controlled. */
@@ -449,6 +466,16 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
     storageUpgrade?: ViewStateUpgrade;
+    /** Called when a saved view was found: which parts of it are now in force, and what was left out with the reason. */
+    onViewRestore?: (report: ViewStateReport) => void;
+    /**
+     * Keep every row where it is while `rows` changes: values change in place, and rows that arrive, would move or no longer pass
+     * the filter wait until this is `false` again. A sort or search the person makes still applies at once; a new `rowFilter`
+     * waits. Needs a `rowId` that reads a real key. Default `false`.
+     */
+    holdOrder?: boolean;
+    /** Called when what is waiting behind `holdOrder` changes: how many rows would appear, move and leave. All 0 when the hold ends. */
+    onPendingRows?: (pending: PendingRows) => void;
     /** User-facing strings. See DataGridLabels — presence gates each control. */
     labels?: DataGridLabels;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -476,7 +503,7 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
     exportFormulas?: boolean;
     /** The file name without its extension. Default `"data-grid"`. */
     exportFilename?: string;
-    /** What an export holds: `"view"` (default) is every row the filter leaves, in the current sort and not just the shown page; `"selected"` is only the selected rows. Hidden columns are never exported. */
+    /** What an export holds: `"view"` (default) is every row the filter leaves, in the current sort and not just the shown page; `"selected"` is every selected row and no other, also those the filter hides, in the current sort. Hidden columns are never exported. */
     exportScope?: "view" | "selected";
     /** Called with the file before it is saved. Return `false` to keep the grid from saving it (to upload it, say). */
     onExport?: (file: DataGridExport) => boolean | void;
@@ -603,6 +630,10 @@ export function DataGrid(props: Props) {
         "onPageChange",
         "storageKey",
         "storageUpgrade",
+        "onViewRestore",
+        "holdOrder",
+        "onPendingRows",
+        "selectAllScope",
         "labels",
         "mode",
         "rowClass",
@@ -673,6 +704,7 @@ export function DataGrid(props: Props) {
         selection: p.selectionMode !== "none",
         pagination: !!p.pageSize,
         hidableColumns: columns().some((c) => c.hidable),
+        hiddenSort: columns().some((c) => c.hidable && c.sortable),
         resizableColumns: columns().some((c) => c.resizable),
         editing: !!p.onCellEdit,
         sorting: columns().some((c) => c.sortable),
@@ -725,8 +757,9 @@ export function DataGrid(props: Props) {
     const columnOrder = () => (p.columnOrder !== undefined ? p.columnOrder : columnOrderInner());
     // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
     const orderedColumns = createMemo(() => orderColumns(columns(), columnOrder()));
+    // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
     const visibleColumns = createMemo(() =>
-        orderedColumns().filter((c) => !hiddenColumnIds().has(c.id)),
+        shownColumns(orderedColumns(), hiddenColumnIds(), !!p.labels.columnVisibility),
     );
     /** A column the user can move: its own `movable`, else the grid's `movableColumns`. */
     const isMovable = (column: DataGridColumn): boolean => column.movable ?? p.movableColumns;
@@ -810,13 +843,60 @@ export function DataGrid(props: Props) {
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
     const sortKeys = createMemo(() => resolveSortKeys(sort(), thenBy(), columns()));
 
-    const sortedEntries = createMemo(() =>
-        sortEntries(filteredEntries(), sortKeys(), {
+    const sortRows = (list: Entry[]): Entry[] =>
+        sortEntries(list, sortKeys(), {
             read: (column, row) => cellFor(column, row).value,
             locale: p.locale,
             nulls: p.nulls,
-        }),
+        });
+    const liveEntries = createMemo(() => sortRows(filteredEntries()));
+
+    // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one
+    // reading to the next, and is not reactive: it follows the rows, it does not drive them.
+    const heldRef: { current: HeldOrder | null } = { current: null };
+    const shown = createMemo(() => {
+        const next = holdEntries({
+            hold: p.holdOrder ?? false,
+            key: JSON.stringify([sort(), thenBy(), filter(), filterField()]),
+            held: heldRef.current,
+            live: liveEntries(),
+            all: entries(),
+        });
+        heldRef.current = next.held;
+        return next;
+    });
+    const sortedEntries = () => shown().entries;
+    const reportedPending = { current: NOTHING_PENDING };
+    createEffect(
+        () => shown().pending,
+        (pending) =>
+            untrack(() => {
+                const last = reportedPending.current;
+                if (
+                    pending.added === last.added &&
+                    pending.moved === last.moved &&
+                    pending.leaving === last.leaving
+                )
+                    return;
+                reportedPending.current = pending;
+                p.onPendingRows?.(pending);
+            }),
     );
+
+    /** What orders the rows but has no header on screen to say so (P100-T3). */
+    const hiddenSorts = createMemo(() =>
+        p.labels.hiddenSort
+            ? unseenSortKeys(sortKeys(), visibleColumns()).map((key) => ({
+                  id: `${gridId}-hidden-sort-${key.column.id}`,
+                  text: p.labels.hiddenSort!(key.column.header, key.direction),
+              }))
+            : [],
+    );
+    const describedBy = () =>
+        [
+            ...(p.coverageLabel ? [`${gridId}-coverage`] : []),
+            ...hiddenSorts().map((s) => s.id),
+        ].join(" ") || undefined;
 
     const plan = () => pagePlan(sortedEntries().length, page(), p.pageSize);
     const pageCount = () => plan().pageCount;
@@ -866,10 +946,13 @@ export function DataGrid(props: Props) {
 
     // O(1) membership instead of `selected.includes` per row.
     const selectedSet = createMemo(() => new Set(selected()));
+    // The rows the select-all checkbox covers: every page of what the filter leaves, or this page.
+    const selectAllEntries = () => (p.selectAllScope === "page" ? pageEntries() : sortedEntries());
     const allSelected = () =>
-        sortedEntries().length > 0 && sortedEntries().every((entry) => selectedSet().has(entry.id));
+        selectAllEntries().length > 0 &&
+        selectAllEntries().every((entry) => selectedSet().has(entry.id));
     const someSelected = () =>
-        !allSelected() && sortedEntries().some((entry) => selectedSet().has(entry.id));
+        !allSelected() && selectAllEntries().some((entry) => selectedSet().has(entry.id));
 
     function announce(message: string | undefined): void {
         if (message) setStatusMessage(message);
@@ -960,7 +1043,16 @@ export function DataGrid(props: Props) {
     function setSelected(next: string[]): void {
         setSelectedState(next);
         p.onSelectionChange?.(next);
-        announce(p.labels.selectionAnnouncement?.(next.length));
+        announce(
+            p.labels.selectionAnnouncement?.(
+                next.length,
+                hiddenSelectionCount(
+                    next,
+                    entries().map((entry) => entry.id),
+                    sortedEntries().map((entry) => entry.id),
+                ),
+            ),
+        );
     }
 
     /** `index` is the row's position in `sortedEntries`, not on the current page. */
@@ -983,11 +1075,12 @@ export function DataGrid(props: Props) {
     }
 
     function toggleSelectAll(): void {
-        if (allSelected()) {
-            setSelected([]);
-        } else {
-            setSelected(sortedEntries().map((entry) => entry.id));
-        }
+        setSelected(
+            nextSelectAll(
+                selected(),
+                selectAllEntries().map((entry) => entry.id),
+            ),
+        );
     }
 
     // ---------------------------------------------------------------
@@ -1080,15 +1173,26 @@ export function DataGrid(props: Props) {
     // leaves the position where it is, clamped (§8.150). Declared after the focus effect above, so the focus it asks for
     // is taken on the next commit, once the record's cell is the tab stop.
     createEffect(
-        () => [pageEntries()],
-        () =>
+        () => {
+            pageEntries();
+            // Read before the rows move: moving a row in the document drops the focus inside it.
+            const active = document.activeElement;
+            // A new object each time: an effect given the same value again does not run.
+            return {
+                rowHadFocus:
+                    !!rootRef.current?.contains(active) && !!active?.closest(".data-table-body"),
+            };
+        },
+        ({ rowHadFocus }) =>
             untrack(() => {
                 const id = focusedRowIdRef.current;
                 if (id === null) return;
                 const index = pageEntries().findIndex((entry) => entry.id === id);
-                if (index < 0 || index === focusedRow()) return;
-                if (rootRef.current?.contains(document.activeElement))
-                    pendingFocusRef.current = true;
+                if (index < 0) return;
+                // A changed row's cells are drawn again, so its focus can be gone though it kept its place.
+                const lost = !rootRef.current?.contains(document.activeElement);
+                if (rowHadFocus && (lost || index !== focusedRow())) pendingFocusRef.current = true;
+                if (index === focusedRow()) return;
                 setFocusedRow(index);
             }),
     );
@@ -1133,9 +1237,10 @@ export function DataGrid(props: Props) {
     // ---------------------------------------------------------------
 
     const exportColumns = () => visibleColumns().filter((c) => c.exportable !== false);
+    // "selected" is what the person chose, also when a filter hides some of it (P100-T2).
     const exportEntries = () =>
         p.exportScope === "selected"
-            ? sortedEntries().filter((entry) => selectedSet().has(entry.id))
+            ? sortRows(entries().filter((entry) => selectedSet().has(entry.id)))
             : sortedEntries();
     const hasExportButtons = () =>
         !!(p.labels.exportCsv || p.labels.exportTsv || p.labels.exportExcel || p.labels.copy);
@@ -1598,10 +1703,12 @@ export function DataGrid(props: Props) {
         () =>
             untrack(() => {
                 if (!p.storageKey) return;
-                const saved = loadViewState<DataGridSort>(p.storageKey, {
-                    columnIds: p.columns.map((c) => c.id),
+                const restored = restoreViewState<DataGridSort>(p.storageKey, {
+                    ...viewStateColumns(p.columns, !!p.labels.columnVisibility),
                     upgrade: p.storageUpgrade,
                 });
+                if (restored) p.onViewRestore?.(restored.report);
+                const saved = restored?.view;
                 if (saved) {
                     if (saved.columnWidths) setColumnWidths(saved.columnWidths);
                     if (saved.hiddenColumnIds) setHiddenColumnIds(new Set(saved.hiddenColumnIds));
@@ -2034,7 +2141,7 @@ export function DataGrid(props: Props) {
             data-consumer-keys="true"
             caption={p.caption}
             role={isGrid() ? "grid" : "table"}
-            aria-describedby={p.coverageLabel ? `${gridId}-coverage` : undefined}
+            aria-describedby={describedBy()}
             aria-rowcount={attr(isGrid() ? rowCount() : undefined)}
             aria-busy={attr(p.busy ? "true" : undefined)}
             onKeyDown={isGrid() ? onGridKeydown : undefined}
@@ -2062,7 +2169,11 @@ export function DataGrid(props: Props) {
                                     type="checkbox"
                                     data-grid-own=""
                                     tabindex={isGrid() ? -1 : undefined}
-                                    aria-label={p.labels.selectAll}
+                                    aria-label={
+                                        typeof p.labels.selectAll === "function"
+                                            ? p.labels.selectAll(selectAllEntries().length)
+                                            : p.labels.selectAll
+                                    }
                                     checked={allSelected()}
                                     defaultChecked={allSelected()}
                                     // `indeterminate` is a JS-only DOM property, not an attribute.
@@ -2503,6 +2614,14 @@ export function DataGrid(props: Props) {
                     {p.coverageLabel}
                 </p>
             ) : null}
+            {hiddenSorts().map((hiddenSort) => (
+                <p
+                    class="data-grid-hidden-sort"
+                    id={hiddenSort.id}
+                >
+                    {hiddenSort.text}
+                </p>
+            ))}
             {p.scroll ? (
                 // A scrollable region must be reachable by keyboard (WCAG 2.1.1; axe `scrollable-region-focusable`).
                 // In grid mode a roving cell is already a tab stop, so only table mode makes the region one.

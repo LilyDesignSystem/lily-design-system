@@ -6,6 +6,15 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** A saved view no longer hides a column that the person cannot show again.
+- **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
+- **Fixed:** Focus stays on its record when new rows change the order, and typing in the search field no longer loses its focus to the grid.
+- **Added:** `holdOrder` keeps rows in place while they are updated, and `onPendingRows({ added, moved, leaving })` counts what waits.
+- **Added:** `messages.hiddenSort(header, direction)` says what orders the rows when that column is hidden.
+- **Added:** `selectAllScope="page"` limits select-all to the page. `messages.selectAll` may be a function of the row count, and the selection announcement is told how many selected rows a filter hides.
+- **Added:** `onViewRestore({ applied, dropped })` reports what a saved view applied and what was left out.
+- **Added:** `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of row changes and reports what it skipped.
+
 ## 0.12.2 — 2026-12-25
 
 - **Fixed:** Excel exports preserve dates outside 1900–9999 as ISO text and keep whole Unicode characters when shortening worksheet names.

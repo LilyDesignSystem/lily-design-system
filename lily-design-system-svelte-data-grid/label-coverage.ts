@@ -12,6 +12,8 @@ export type LabelFeatures = {
     pagination?: boolean;
     /** Some column is `hidable`. */
     hidableColumns?: boolean;
+    /** Some `hidable` column is `sortable`, so the rows can be ordered by a column that is not on screen. */
+    hiddenSort?: boolean;
     /** Some column is `resizable`. */
     resizableColumns?: boolean;
     /** Some column is editable (`onCellEdit` is set). */
@@ -35,9 +37,10 @@ export const CONTROL_LABELS = {
     exporting: ["export"],
 } as const;
 
-/** Labels that make an **announcement** through the live region: without one the change is silent. */
+/** Labels that make an **announcement**, or say what no control can: without one the change is silent. */
 export const ANNOUNCEMENT_LABELS = {
     sorting: ["sortAnnouncement"],
+    hiddenSort: ["hiddenSort"],
     search: ["filterAnnouncement"],
     selection: ["selectionAnnouncement"],
     pagination: ["pageAnnouncement"],

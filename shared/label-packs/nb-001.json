@@ -38,6 +38,10 @@
       "descending": "Sortert etter {header}, synkende",
       "none": "Sortering etter {header} fjernet"
     },
+    "hiddenSort": {
+      "ascending": "Sortert etter {header}, stigende. Denne kolonnen er skjult",
+      "descending": "Sortert etter {header}, synkende. Denne kolonnen er skjult"
+    },
     "filterAnnouncement": "{matches} av {total} rader samsvarer",
     "selectionAnnouncement": "{count} valgt",
     "columnMoveAnnouncement": "{header} flyttet til posisjon {position} av {count}",

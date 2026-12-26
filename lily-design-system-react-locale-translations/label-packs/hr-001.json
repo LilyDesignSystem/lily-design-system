@@ -82,6 +82,10 @@
       "descending": "Sortirano po: {header}, silazno",
       "none": "Sortiranje po {header} uklonjeno"
     },
+    "hiddenSort": {
+      "ascending": "Sortirano po: {header}, uzlazno. Ovaj je stupac skriven",
+      "descending": "Sortirano po: {header}, silazno. Ovaj je stupac skriven"
+    },
     "filterAnnouncement": "Podudarnih redaka: {matches} od {total}",
     "selectionAnnouncement": "Odabrano: {count}",
     "columnMoveAnnouncement": "Stupac {header} premješten na položaj {position} od {count}",

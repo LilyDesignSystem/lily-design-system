@@ -125,6 +125,8 @@ const specBody = specSource.slice(specSource.indexOf("= {", specStart) + 2, spec
 const SPEC = new Function(`return ${specBody}`)();
 // Labels a port has not received yet (none today). Add `"helper": ["key"]` here only while a Svelte feature is being ported.
 const KNOWN_GAPS = {};
+// Last arguments a helper always passes and the packs do not say. Making them optional in the type would only weaken it.
+const NOT_SAID = { "data-grid": { selectionAnnouncement: 1 } }; // how many selected rows a filter hides (tasks.md P100-T2)
 const MAIN = {
   svelte: { "data-grid": "DataGrid.svelte", "kanban-board": "KanbanBoard.svelte", calendar: "CalendarView.svelte", "gantt-chart": "GanttChart.svelte", filter: "Filter.svelte" },
   react: { "data-grid": "DataGrid.tsx", "kanban-board": "KanbanBoard.tsx", calendar: "CalendarView.tsx", "gantt-chart": "GanttChart.tsx", filter: "Filter.tsx" },
@@ -200,7 +202,8 @@ if (english) {
           const have = arityOf(props[key]);
           // A pack fills the arguments its SPEC names; a label may take more after them only if they are optional (P81-T2:
           // moveAnnouncement's position and total).
-          if (have !== null && (want.length < have.required || want.length > have.all))
+          const notSaid = NOT_SAID[helper]?.[key] ?? 0;
+          if (have !== null && (want.length + notSaid < have.required || want.length > have.all))
             errors.push(`${fw} ${helper}: "${key}" takes ${have.required === have.all ? have.all : `${have.required} to ${have.all}`} argument(s), the pack's SPEC names ${want.length}`);
         }
       }

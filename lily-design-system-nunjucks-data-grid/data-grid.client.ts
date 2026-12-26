@@ -18,6 +18,8 @@ import { pluralForm } from "./plural-form.js";
 export { DataGrid };
 export * from "./export-data.js";
 export * from "./cell-types.js";
+export { applyRowChanges } from "./row-changes.js";
+export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes.js";
 export type { DataGridColumn, DataGridLabels, DataGridRow, DataGridSort } from "./data-grid.js";
 
 /** Label keys that are functions in the canonical contract, with their parameter names in call order. */
@@ -29,7 +31,8 @@ export const FUNCTION_LABELS: Record<string, string[]> = {
     pageAnnouncement: ["page", "pageCount"],
     sortAnnouncement: ["header", "direction"],
     filterAnnouncement: ["matchCount", "totalCount"],
-    selectionAnnouncement: ["selectedCount"],
+    selectionAnnouncement: ["selectedCount", "hiddenCount"],
+    hiddenSort: ["header", "direction"],
     columnMoveAnnouncement: ["header", "position", "count"],
     editCell: ["header", "rowLabel"],
     cellEditor: ["header"],
@@ -53,7 +56,7 @@ export const FUNCTION_LABELS: Record<string, string[]> = {
 };
 
 /** Labels whose wording depends on one argument: the value is an object keyed by that argument (its index here), as a label pack gives. */
-const SELECT_LABELS: Record<string, number> = { sortAnnouncement: 1 };
+const SELECT_LABELS: Record<string, number> = { sortAnnouncement: 1, hiddenSort: 1 };
 
 /** The argument that chooses a plural form: the first of these the label has, as in shared/label-pack.ts. */
 const COUNTS = ["count", "selectedCount", "matchCount", "rowCount", "pageCount"];
@@ -70,7 +73,9 @@ export function resolveLabels(raw: Record<string, unknown> | undefined): DataGri
     const table = raw?.pluralCategories as string | undefined;
     for (const [key, value] of Object.entries(raw ?? {})) {
         if (key === "pluralCategories") continue;
-        const params = FUNCTION_LABELS[key];
+        // The select-all name is plain text, or a template when it says how many rows it covers.
+        const counted = key === "selectAll" && String(value).includes("{");
+        const params = counted ? ["rowCount"] : FUNCTION_LABELS[key];
         if (params && typeof value === "string") {
             out[key] = (...args: unknown[]) => fillArgs(value, params, args);
         } else if (params && key in SELECT_LABELS && value && typeof value === "object") {
@@ -99,6 +104,7 @@ type Config = {
     rows: Record<string, unknown>[];
     labels?: Record<string, unknown>;
     selectionMode?: string;
+    selectAllScope?: string;
     pageSize?: number;
     storageKey?: string;
     mode?: string;
@@ -131,6 +137,7 @@ export function initDataGrid(root: Element): DataGrid | null {
     grid.setAttribute("label", config.label);
     if (config.caption) grid.setAttribute("caption", config.caption);
     if (config.selectionMode) grid.setAttribute("selection-mode", config.selectionMode);
+    if (config.selectAllScope) grid.setAttribute("select-all-scope", config.selectAllScope);
     if (config.pageSize) grid.setAttribute("page-size", String(config.pageSize));
     if (config.storageKey) grid.setAttribute("storage-key", config.storageKey);
     if (config.mode) grid.setAttribute("mode", config.mode);

@@ -82,6 +82,10 @@
       "descending": "Posortowano według: {header}, malejąco",
       "none": "Usunięto sortowanie według: {header}"
     },
+    "hiddenSort": {
+      "ascending": "Posortowano według: {header}, rosnąco. Ta kolumna jest ukryta",
+      "descending": "Posortowano według: {header}, malejąco. Ta kolumna jest ukryta"
+    },
     "filterAnnouncement": "Pasuje wierszy: {matches} z {total}",
     "selectionAnnouncement": "Zaznaczono: {count}",
     "columnMoveAnnouncement": "Kolumna {header} przeniesiona na pozycję {position} z {count}",

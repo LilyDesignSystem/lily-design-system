@@ -47,6 +47,11 @@
       "title": "Table: a row on a wide screen, a card on a narrow one",
       "path": "recipes/table/narrow-cards.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html"
+    },
+    {
+      "title": "Table: a row that opens its details beneath it",
+      "path": "recipes/table/row-details.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html"
     }
   ]
 }

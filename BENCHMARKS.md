@@ -31,8 +31,12 @@ table: 1.29, 1.30, 1.28 and 1.04 times the hand-written markup.
 `bin/benchmark` also measures helper-scale pure logic and the Svelte data grid: search, filter and export over 10,000
 rows, the critical path of 1,000 tasks, type-ahead over 5,000 options, and data-grid mounting/sorting/replacement at
 1,000 full rows or 10,000 virtualized rows. Baselines live in `shared/benchmark-baseline.json` and beside the Svelte
-data-grid render benchmark. On the 2026-11-19 Apple M4 Max baseline, virtualizing 10,000 rows took about 18 ms while
-drawing 1,000 rows in full took about 890 ms. These machine-local comparisons do not run in CI.
+data-grid render benchmark. On the 2026-12-26 Apple M4 Max baseline, virtualizing 10,000 rows took about 19 ms while
+drawing 1,000 rows in full took about 1,000 ms. These machine-local comparisons do not run in CI.
+
+Each case runs three times. The slowest and fastest run are shown beside the mean, and a case whose runs differ by more than
+twice is marked `UNEVEN`: do not quote its mean. A data-grid case fails unless the grid drew its rows, a virtualized one drew fewer
+than it was given, and a scrolled one moved, so a grid that draws nothing cannot score well (`bin/benchmark-controls.mjs`).
 
 ### Scrolling the data grid
 
@@ -47,6 +51,16 @@ rows, bar one run's 0.7% at 24,000. With the CPU slowed four times, scrolling st
 24,000 rows drawn in full**: under 1% at 16,000 in one run of four, 2 to 4% at 24,000 and about 7% at 32,000. Virtualized,
 no frame was dropped at 100,000 rows. So virtualize a grid past about 10,000 rows. This measures a programmatic scroll of
 a plain grid; cells with rich content, a slower device or another browser will drop frames sooner.
+
+### What a component costs a page
+
+[import-sizes.tsv](lily-design-system-svelte-headless/import-sizes.tsv) has what importing one Svelte component alone adds to an
+application, minified and gzipped, without the Svelte runtime. The grid-like helpers are in it too. On 2026-12-26 the data grid
+cost 30.2 kB gzipped, the Gantt chart 35.7, the kanban board 28.4, the calendar 23.0 and the filter 8.4.
+
+The data grid is not split into parts (decided 2026-12-26, tasks.md P100-T8). Its template uses every module, so splitting the files
+would save nothing. Only the export code, about 5 kB, could load later, and a copy to the clipboard that has to wait for a download can
+lose the click that permits it.
 
 ### Package size
 

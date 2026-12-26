@@ -2,7 +2,8 @@
 // rendering and this holds the vocabulary (tasks.md P12-T11). `DataGrid.svelte` re-exports every name.
 import type { Snippet } from "svelte";
 import type { ExportFormat } from "./export-data";
-import type { ViewStateUpgrade } from "./data-grid-view-state";
+import type { PendingRows } from "./data-grid-hold";
+import type { ViewStateReport, ViewStateUpgrade } from "./data-grid-view-state";
 import type {
     DataGridAggregate,
     DataGridCellType,
@@ -205,7 +206,8 @@ export type DataGridMessages = {
     columnVisibility?: string;
     columnVisibilityOption?: (header: string) => string;
     resizeHandle?: (header: string) => string;
-    selectAll?: string;
+    /** Accessible name of the select-all checkbox. As a function it is given how many rows the checkbox covers, so the name can say so: "Select all 240 rows". */
+    selectAll?: string | ((rowCount: number) => string);
     selectionColumn?: string;
     selectRow?: (rowLabel: string) => string;
     /** Accessible name of the pager. When given, the pager is a labelled `<nav>` landmark (the headless `PaginationNav`); without it the pager is a plain `<div>`, as before. */
@@ -216,7 +218,10 @@ export type DataGridMessages = {
     pageAnnouncement?: (page: number, pageCount: number) => string;
     sortAnnouncement?: (header: string, direction: DataGridSortDirection) => string;
     filterAnnouncement?: (matchCount: number, totalCount: number) => string;
-    selectionAnnouncement?: (selectedCount: number) => string;
+    /** Announced after a selection change: (how many rows are selected, how many of them a filter hides). */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
+    hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     /** Announced after a column moves: (header, 1-based position among the visible columns, how many are visible). */
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
     /** Accessible name of a cell's edit button: (column header, row label). Gates the button (for pointer and table-mode use). */
@@ -301,6 +306,8 @@ export type Props = {
     selectionMode?: DataGridSelectionMode;
     /** Selected row ids. Two-way bindable. */
     selected?: string[];
+    /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
+    selectAllScope?: "all" | "page";
     /** Called with the new id list after every selection change. */
     onSelectionChange?: (ids: string[]) => void;
     /** Text filter. Two-way bindable. */
@@ -335,6 +342,16 @@ export type Props = {
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
     storageUpgrade?: ViewStateUpgrade;
+    /** Called when a saved view was found: which parts of it are now in force, and what was left out with the reason. */
+    onViewRestore?: (report: ViewStateReport) => void;
+    /**
+     * Keep every row where it is while `rows` changes: values change in place, and rows that arrive, would move or no longer pass
+     * the filter wait until this is `false` again. A sort or search the person makes still applies at once; a new `rowFilter`
+     * waits. Needs a `rowId` that reads a real key. Default `false`.
+     */
+    holdOrder?: boolean;
+    /** Called when what is waiting behind `holdOrder` changes: how many rows would appear, move and leave. All 0 when the hold ends. */
+    onPendingRows?: (pending: PendingRows) => void;
     /** User-facing strings. See DataGridMessages — presence gates each control. */
     messages?: DataGridMessages;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -371,7 +388,7 @@ export type Props = {
     exportFormulas?: boolean;
     /** The file name without its extension. Default `"data-grid"`. */
     exportFilename?: string;
-    /** What an export holds: `"view"` (default) is every row the filter leaves, in the current sort and not just the shown page; `"selected"` is only the selected rows. Hidden columns are never exported. */
+    /** What an export holds: `"view"` (default) is every row the filter leaves, in the current sort and not just the shown page; `"selected"` is every selected row and no other, also those the filter hides, in the current sort. Hidden columns are never exported. */
     exportScope?: "view" | "selected";
     /** Called before a copy puts text on the clipboard. Return `false` to take over (the grid then copies nothing). */
     onCopy?: (copy: { text: string; rowCount: number }) => boolean | void;

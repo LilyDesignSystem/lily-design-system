@@ -211,6 +211,132 @@ public sealed record DataGridViewState(
     IReadOnlyList<string>? ColumnOrder);
 
 /// <summary>
+/// One thing left out of a restored view. <c>Part</c> is <c>columnWidths</c>, <c>hiddenColumnIds</c>, <c>sort</c>, <c>columnOrder</c> or
+/// <c>view</c> (the whole view). <c>Reason</c> is <c>invalid</c> (not of the expected shape), <c>unknown-column</c> (the grid no longer has
+/// it), <c>not-hidable</c> (the person could not bring it back), <c>version</c> (saved by another version, with no usable upgrade) or
+/// <c>unreadable</c> (not a view at all). <c>ColumnId</c> is the column it was for, when there is one.
+/// </summary>
+public sealed record DataGridViewStateDrop(string Part, string Reason, string? ColumnId = null);
+
+/// <summary>What a restore did: the parts now in force, and what was left out with the reason (tasks.md P100-T6).</summary>
+public sealed record DataGridViewStateReport(IReadOnlyList<string> Applied, IReadOnlyList<DataGridViewStateDrop> Dropped);
+
+/// <summary>What ending a hold would do: rows that would appear, change place, and leave because the filter no longer lets them through.</summary>
+public sealed record DataGridPendingRows(int Added, int Moved, int Leaving)
+{
+    /// <summary>Nothing is waiting.</summary>
+    public static DataGridPendingRows None { get; } = new(0, 0, 0);
+}
+
+/// <summary>
+/// Holding a grid's order while its rows change (tasks.md P100-T4), as the TypeScript ports' <c>holdEntries</c>. Each row keeps its
+/// place and shows its new values; one that has arrived, would move, or no longer passes the filter waits, and is counted.
+/// </summary>
+internal static class HeldRows
+{
+    /// <summary>The order being held, and what the person had asked for (sort, filter) when it was taken.</summary>
+    public sealed record Order(string Key, IReadOnlyList<string> Ids);
+
+    /// <summary>
+    /// The entries to show, the order held, and what waits. A new <paramref name="key"/> (the person sorted or searched), or no held
+    /// row left, takes the live order at once. A row taken out of <paramref name="all"/> leaves at once.
+    /// </summary>
+    public static (IReadOnlyList<T> Entries, Order Held, DataGridPendingRows Pending) Hold<T>(string key, Order? held, IReadOnlyList<T> live, IReadOnlyList<T> all, Func<T, string> idOf)
+    {
+        var byId = new Dictionary<string, T>();
+        foreach (var entry in all) byId[idOf(entry)] = entry;
+        var kept = held is not null && held.Key == key ? held.Ids.Where(byId.ContainsKey).ToList() : new List<string>();
+        if (kept.Count == 0) return (live, new Order(key, live.Select(idOf).ToList()), DataGridPendingRows.None);
+        var place = new Dictionary<string, int>();
+        for (var i = 0; i < kept.Count; i++) place[kept[i]] = i;
+        var staying = live.Select(idOf).Where(place.ContainsKey).Select(id => place[id]).ToList();
+        return (kept.Select(id => byId[id]).ToList(), new Order(key, kept),
+            new DataGridPendingRows(live.Count - staying.Count, staying.Count - LongestRise(staying), kept.Count - staying.Count));
+    }
+
+    /// <summary>The most rows that can stay put while the rest move: the longest increasing run, not necessarily adjacent.</summary>
+    private static int LongestRise(IReadOnlyList<int> places)
+    {
+        var tails = new List<int>();
+        foreach (var place in places)
+        {
+            var at = tails.BinarySearch(place);
+            if (at < 0) at = ~at;
+            if (at == tails.Count) tails.Add(place);
+            else tails[at] = place;
+        }
+        return tails.Count;
+    }
+}
+
+/// <summary>A row change that was not made: <c>Change</c> is <c>add</c>, <c>update</c> or <c>remove</c>, <c>Index</c> its place in its own list, and <c>Reason</c> <c>unknown-id</c>, <c>duplicate-id</c> or <c>no-id</c>.</summary>
+public sealed record DataGridSkippedRowChange(string Change, int Index, string Reason, string? Id = null);
+
+/// <summary>The new rows (the same list when nothing changed), the ids changed, and what was skipped.</summary>
+public sealed record DataGridRowChangeResult(IReadOnlyList<DataGridRow> Rows, IReadOnlyList<string> Added, IReadOnlyList<string> Updated, IReadOnlyList<string> Removed, IReadOnlyList<DataGridSkippedRowChange> Skipped);
+
+/// <summary>
+/// Applying a batch of row changes (tasks.md P100-T5), as the TypeScript ports' <c>applyRowChanges</c>. Pure: the list passed in and
+/// its rows are never changed, and a bad entry is reported, not thrown.
+/// </summary>
+public static class DataGridRowChanges
+{
+    /// <summary>
+    /// <paramref name="rows"/> with removals, then updates (merged into their row), then additions (at the end) made.
+    /// <paramref name="rowId"/> reads a row's own id, never its position, and is also given the partial rows in <paramref name="update"/>.
+    /// </summary>
+    public static DataGridRowChangeResult Apply(IReadOnlyList<DataGridRow> rows, Func<DataGridRow, string?> rowId,
+        IEnumerable<DataGridRow>? add = null, IEnumerable<DataGridRow>? update = null, IEnumerable<string>? remove = null)
+    {
+        string? IdOf(DataGridRow? row)
+        {
+            if (row is null) return null;
+            try { return rowId(row) is { Length: > 0 } id ? id : null; }
+            catch { return null; } // rowId read a field this partial row does not carry
+        }
+        var skipped = new List<DataGridSkippedRowChange>();
+        var removed = new List<string>();
+        var updated = new List<string>();
+        var added = new List<string>();
+        var present = rows.Select(IdOf).Where(id => id is not null).Select(id => id!).ToHashSet();
+        var gone = new HashSet<string>();
+        foreach (var (id, i) in (remove ?? Array.Empty<string>()).Select((id, i) => (id, i)))
+        {
+            if (id is not null && present.Remove(id)) { gone.Add(id); removed.Add(id); }
+            else skipped.Add(new("remove", i, "unknown-id", id));
+        }
+        var patches = new Dictionary<string, List<DataGridRow>>();
+        foreach (var (patch, i) in (update ?? Array.Empty<DataGridRow>()).Select((row, i) => (row, i)))
+        {
+            if (IdOf(patch) is not { } id) skipped.Add(new("update", i, "no-id"));
+            else if (!present.Contains(id)) skipped.Add(new("update", i, "unknown-id", id));
+            else if (patches.TryGetValue(id, out var list)) list.Add(patch);
+            else { patches[id] = new() { patch }; updated.Add(id); }
+        }
+        var extra = new List<DataGridRow>();
+        foreach (var (row, i) in (add ?? Array.Empty<DataGridRow>()).Select((row, i) => (row, i)))
+        {
+            if (IdOf(row) is not { } id) skipped.Add(new("add", i, "no-id"));
+            else if (!present.Add(id)) skipped.Add(new("add", i, "duplicate-id", id));
+            else { added.Add(id); extra.Add(row); }
+        }
+        if (removed.Count + updated.Count + added.Count == 0) return new(rows, added, updated, removed, skipped);
+        var next = new List<DataGridRow>();
+        foreach (var row in rows)
+        {
+            var id = IdOf(row);
+            if (id is not null && gone.Contains(id)) continue;
+            if (id is null || !patches.TryGetValue(id, out var changes)) { next.Add(row); continue; }
+            var merged = new DataGridRow(row);
+            foreach (var change in changes) foreach (var (key, value) in change) merged[key] = value;
+            next.Add(merged);
+        }
+        next.AddRange(extra);
+        return new(next, added, updated, removed, skipped);
+    }
+}
+
+/// <summary>
 /// Reading a saved data grid view entry by entry (tasks.md P80-T5), as the TypeScript ports' <c>readViewState</c>. A width that
 /// is not a positive number, an entry for a column the grid no longer has, and a sort that is not <c>{ columnId, direction }</c>
 /// are dropped, and the rest is kept. A view from another version goes to the consumer's upgrade hook, or is ignored when there
@@ -235,41 +361,92 @@ public static class DataGridViewStates
     /// <param name="upgrade">Turns a view saved by another version (given its version, 0 when it has none) into today's shape, or null to ignore it.</param>
     public static DataGridViewState? Read(string? raw, IReadOnlyCollection<string>? columnIds = null, Func<JsonObject, int, JsonNode?>? upgrade = null)
     {
-        if (string.IsNullOrEmpty(raw)) return null;
+        return Check(raw, columnIds, null, upgrade).View;
+    }
+
+    /// <summary>
+    /// <see cref="Read"/>, with a report of what was applied and what was left out (null when nothing was saved). A hidden column that
+    /// is not in <paramref name="hidableIds"/> is dropped, because the person could not bring it back; null, none is.
+    /// </summary>
+    public static (DataGridViewState? View, DataGridViewStateReport? Report) Check(string? raw, IReadOnlyCollection<string>? columnIds, IReadOnlyCollection<string>? hidableIds, Func<JsonObject, int, JsonNode?>? upgrade = null)
+    {
+        if (string.IsNullOrEmpty(raw)) return (null, null);
+        static (DataGridViewState?, DataGridViewStateReport?) None(string reason)
+            => (null, new DataGridViewStateReport(Array.Empty<string>(), new[] { new DataGridViewStateDrop("view", reason) }));
         JsonObject? view;
         try
         {
             view = JsonNode.Parse(raw) as JsonObject;
-            if (view is null) return null;
+        }
+        catch
+        {
+            return None("unreadable");
+        }
+        if (view is null) return None("unreadable");
+        try
+        {
             var hasVersion = view.TryGetPropertyValue("version", out var versionNode) && versionNode is not null;
             var version = Number(versionNode) is { } n ? n : 0;
             if (version != Version)
             {
                 if (upgrade is not null) view = upgrade(view, (int)Math.Truncate(version)) as JsonObject;
-                else if (hasVersion) return null;
-                if (view is null) return null;
+                else if (hasVersion) return None("version");
+                if (view is null) return None("version");
             }
         }
         catch
         {
-            return null;
+            return None("version");
         }
+        var applied = new List<string>();
+        var dropped = new List<DataGridViewStateDrop>();
         var ids = columnIds is { Count: > 0 } ? new HashSet<string>(columnIds) : null;
-        bool Known(string? id) => id is not null && (ids is null || ids.Contains(id));
-        List<string>? IdList(JsonNode? node) => node is JsonArray list
-            ? list.Select(Text).Where(Known).Select(id => id!).Distinct().ToList()
-            : null;
+        // Whether an entry for this column may be used; when not, says why in the report.
+        bool Usable(string part, string? id, IReadOnlyCollection<string>? hidable = null)
+        {
+            var reason = id is null ? "invalid"
+                : ids is not null && !ids.Contains(id) ? "unknown-column"
+                : hidable is not null && !hidable.Contains(id) ? "not-hidable"
+                : null;
+            if (reason is not null) dropped.Add(new(part, reason, id));
+            return reason is null;
+        }
+        List<string>? IdList(string part, IReadOnlyCollection<string>? hidable = null)
+        {
+            if (view[part] is not { } node) return null;
+            if (node is not JsonArray list) { dropped.Add(new(part, "invalid")); return null; }
+            applied.Add(part);
+            return list.Select(Text).Distinct().Where(id => Usable(part, id, hidable)).Select(id => id!).ToList();
+        }
 
         var widths = new Dictionary<string, int>();
         if (view["columnWidths"] is JsonObject saved)
+        {
+            applied.Add("columnWidths");
             foreach (var (id, node) in saved)
-                if (Known(id) && Number(node) is { } width && double.IsFinite(width) && width > 0 && (int)Math.Round(width) > 0)
+            {
+                if (!Usable("columnWidths", id)) continue;
+                if (Number(node) is { } width && double.IsFinite(width) && width > 0 && (int)Math.Round(width) > 0)
                     widths[id] = (int)Math.Round(width);
+                else dropped.Add(new("columnWidths", "invalid", id));
+            }
+        }
+        else if (view["columnWidths"] is not null) dropped.Add(new("columnWidths", "invalid"));
+        var hidden = IdList("hiddenColumnIds", hidableIds);
         DataGridSort? sort = null;
-        if (view["sort"] is JsonObject s && Text(s["columnId"]) is { } columnId && Known(columnId)
-            && Text(s["direction"]) is { } direction && Directions.TryGetValue(direction, out var parsed))
-            sort = new DataGridSort(columnId, parsed);
-        return new DataGridViewState(widths, IdList(view["hiddenColumnIds"]), sort, IdList(view["columnOrder"]));
+        if (view["sort"] is JsonObject s && Text(s["direction"]) is { } direction && Directions.TryGetValue(direction, out var parsed))
+        {
+            // An unsorted grid saves an empty column id: nothing to apply, and nothing lost.
+            var columnId = Text(s["columnId"]);
+            if (columnId != "" && Usable("sort", columnId))
+            {
+                sort = new DataGridSort(columnId!, parsed);
+                applied.Add("sort");
+            }
+        }
+        else if (view["sort"] is not null) dropped.Add(new("sort", "invalid"));
+        var order = IdList("columnOrder");
+        return (new DataGridViewState(widths, hidden, sort, order), new DataGridViewStateReport(applied, dropped));
     }
 
     // By JSON kind, so a value an upgrade hook built from an int or a decimal reads as well as one parsed from text.

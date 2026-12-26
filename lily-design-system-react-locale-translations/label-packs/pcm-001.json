@@ -38,6 +38,10 @@
       "descending": "Dem arrange by {header}, go down",
       "none": "Dem comot di arrangement by {header}"
     },
+    "hiddenSort": {
+      "ascending": "Dem arrange by {header}, go up. Dem don hide dis column",
+      "descending": "Dem arrange by {header}, go down. Dem don hide dis column"
+    },
     "filterAnnouncement": "{matches} for {total} rows match",
     "selectionAnnouncement": "{count} don select",
     "columnMoveAnnouncement": "Dem move {header} go position {position} for {count}",

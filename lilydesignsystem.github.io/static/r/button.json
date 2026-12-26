@@ -189,6 +189,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
     },
     {
+      "title": "Table: a row that opens its details beneath it",
+      "path": "recipes/table/row-details.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html"
+    },
+    {
       "title": "Tag input: controlled, with rename, removal and tags in use",
       "path": "recipes/tag-input-div/controlled-tags.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"

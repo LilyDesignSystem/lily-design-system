@@ -18,6 +18,7 @@ const PAGES = [
     "/filter.html",
     "/whole-card-link.html",
     "/whole-item-link.html",
+    "/table-row-details.html",
     "/navigation-and-menus.html",
     "/page-layout.html",
     "/funding.html",

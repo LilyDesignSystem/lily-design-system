@@ -82,6 +82,10 @@
       "descending": "{header} नुसार क्रमवारी लावली, उतरत्या क्रमाने",
       "none": "{header} नुसार क्रमवारी काढली"
     },
+    "hiddenSort": {
+      "ascending": "{header} नुसार क्रमवारी लावली, चढत्या क्रमाने. हा स्तंभ लपवलेला आहे",
+      "descending": "{header} नुसार क्रमवारी लावली, उतरत्या क्रमाने. हा स्तंभ लपवलेला आहे"
+    },
     "filterAnnouncement": "{total} ओळींपैकी {matches} जुळतात",
     "selectionAnnouncement": "{count} निवडल्या",
     "columnMoveAnnouncement": "{header} स्थान {position} / {count} वर हलवला",

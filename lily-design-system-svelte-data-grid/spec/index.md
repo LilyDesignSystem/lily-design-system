@@ -110,6 +110,10 @@ cells are `<DataTableTH scope="row">`.
 | `page`              | `number`, bindable                                                                                                                                                                                                         | no       | `1`                                   |
 | `storageKey`        | `string`                                                                                                                                                                                                                   | no       | —                                     |
 | `storageUpgrade`    | `(saved, version) => unknown`                                                                                                                                                                                              | no       | —                                     |
+| `onViewRestore`     | `({ applied, dropped }) => void` — what a saved view put in force and what was left out, with the reason (§8.163)                                                                                                          | no       | —                                     |
+| `selectAllScope`    | `"all" \| "page"` — what the select-all checkbox covers (§8.165)                                                                                                                                                           | no       | `"all"`                               |
+| `holdOrder`         | `boolean` — rows stay where they are while `rows` changes (§8.167)                                                                                                                                                         | no       | `false`                               |
+| `onPendingRows`     | `({ added, moved, leaving }) => void` — how many rows wait while `holdOrder` is on (§8.167)                                                                                                                                | no       | —                                     |
 | `messages`          | `DataGridMessages`                                                                                                                                                                                                         | no       | `{}`                                  |
 | `mode`              | `"grid" \| "table"` — `"table"` is a plain sortable/filterable/pageable table with ordinary tab stops and no grid keyboard model (§6 "Table mode")                                                                         | no       | `"grid"`                              |
 | `rowClass`          | `(row) => string` — extra class on each body row                                                                                                                                                                           | no       | —                                     |
@@ -153,7 +157,9 @@ English fallback for any of them: `search`, `columnVisibility`,
 `pageStatus(page, pageCount, rowCount)`, `pageAnnouncement(page,
 pageCount)`, `sortAnnouncement(header,
 direction)`, `filterAnnouncement(matchCount, totalCount)`,
-`selectionAnnouncement(selectedCount)`.
+`selectionAnnouncement(selectedCount, hiddenCount)`,
+`hiddenSort(header, direction)`. `selectAll` is a string or a function of
+the number of rows it covers.
 
 ## 6. Behaviour
 
@@ -566,7 +572,7 @@ Tests §8.47–§8.56. Both were listed as non-goals in §9; the accessibility o
 
 Tests §8.57–§8.74 (`export-data.test.ts` and `DataGrid.test.ts`). The format code is `export-data.ts`, free of the grid and exported for reuse; the grid adds a thin layer of buttons.
 
-- **What is exported**: the visible columns, in display order, minus `exportable: false` ones; the rows the filter leaves, in the current sort, across **every page** (`exportScope="selected"`: only the selected rows). Hidden columns are never exported. A cell is its `column.exportValue(row)` when given; otherwise a number, boolean or `Date` as itself and anything else as the text the grid shows (so `format` applies to text, while numbers stay numbers in Excel and are never locale-formatted).
+- **What is exported**: the visible columns, in display order, minus `exportable: false` ones; the rows the filter leaves, in the current sort, across **every page** (`exportScope="selected"`: every selected row, whatever the filter, §8.164). Hidden columns are never exported. A cell is its `column.exportValue(row)` when given; otherwise a number, boolean or `Date` as itself and anything else as the text the grid shows (so `format` applies to text, while numbers stay numbers in Excel and are never locale-formatted).
 - **Buttons**: `messages.exportCsv`, `exportTsv`, `exportExcel` each gate one `button.data-grid-export-button[data-grid-export-format]` in `div.data-grid-export[role=group]` named by `messages.export`, inside the toolbar. They are disabled with no rows. After the file is built `onExport({ format, filename, rowCount, blob })` runs; returning `false` stops the save (to upload the blob, say); otherwise the file is saved through a temporary link and `messages.exportAnnouncement(format, rowCount, filename)` is announced. File name: `exportFilename` (default `data-grid`) plus the extension, never doubled, with `\/:*?"<>|` replaced.
 - **CSV / TSV** (RFC 4180): CRLF lines; a field is quoted when it holds the delimiter, a quote or a line break; quotes double. The grid's files start with a UTF-8 byte-order mark so Excel reads accents correctly (`bom` is off in the pure functions). **Formula injection**: a _string_ starting with `=`, `+`, `-`, `@`, tab or CR gets a leading `'` (`safe`, default on); numbers and booleans, being typed, are never touched.
 - **Excel**: a real .xlsx — a ZIP, stored without compression, of `[Content_Types].xml`, `_rels/.rels`, `xl/workbook.xml` (+ rels), `xl/styles.xml` and one worksheet; no dependency and a fixed ZIP timestamp, so the same table gives the same bytes. Text is an inline string (so `=1+1` stays text), numbers are numeric, booleans typed, dates from 1900 through 9999 use numeric serials with a date or date-time format, and empty cells are omitted. Dates outside that range use ISO text, including cached formula results. UTC midnight uses a date alone. The header row is bold and frozen; the sheet name is `exportFilename` cleaned of `[]:*?/\` and limited to 31 UTF-16 code units without cutting a surrogate pair. Verified against openpyxl.
@@ -625,3 +631,19 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Row attributes.** `rowAttrs(row)` returns attributes spread onto each body row — the way to put test ids (`data-testid`), data attributes and other hooks on rows (`rowAttrs={(row) => ({ "data-testid": `row-${row.id}` })}`); `rowClass` does the same for classes, and a column's `cellAttrs` / `cellClass` for cells.
 
 Tests §8.117–§8.148.
+
+## Saved views, selection and live rows (Phase 100)
+
+Criteria §8.162–§8.168, tasks.md P100-T1 to P100-T6.
+
+**Not split (P100-T8).** The grid adds 30.2 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
+module, so splitting it would save nothing; only the export code (about 5 kB) could load later, and a copy that waits for a
+download can lose the click that permits it.
+
+- **A saved view never hides a column for good** (§8.162, P100-T1). A hidden column in a saved view is dropped when the column is no longer `hidable`, or when `messages.columnVisibility` is missing, because then no control could bring it back. A column that is hidden and stops being `hidable` is shown again.
+- **What a restore did** (§8.163, P100-T6). `onViewRestore({ applied, dropped })` says which parts of the view saved under `storageKey` now apply and which were left out, each with its reason: `invalid`, `unknown-column`, `not-hidable`, `version` or `unreadable`. It is not called when nothing was saved.
+- **"Selected" means every selected row** (§8.164, P100-T2). With `exportScope="selected"`, export and copy take every selected row in the current sort, also those a filter hides. `messages.selectionAnnouncement(selectedCount, hiddenCount)` is told how many of the selected rows the filter hides. The label packs say only how many are selected, so write your own to say both.
+- **What select-all covers** (§8.165, P100-T2). Every row the filter leaves, on every page, unless `selectAllScope="page"` limits it to the page on screen. Rows it does not cover stay as they were. `messages.selectAll` may be a function of the row count, so its name can say how many rows it selects.
+- **Sorted by a hidden column** (§8.166, P100-T3). `messages.hiddenSort(header, direction)` gives a sentence shown above the rows (`p.data-grid-hidden-sort`) and read as part of the table's description, for each sorted column that is hidden. Without it, nothing on screen says what orders the rows.
+- **Rows that stay put while they are updated** (§8.167, P100-T4). With `holdOrder`, new rows change values in place. Rows that arrive, would move or no longer pass the filter wait, and a removed row leaves at once. `onPendingRows({ added, moved, leaving })` counts what waits. When the hold ends, the waiting rows take their places and focus stays on its record. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
+- **A batch of changes** (§8.168, P100-T5). `applyRowChanges(rows, { add, update, remove }, rowId)` makes a feed's changes in one step and returns `{ rows, added, updated, removed, skipped }`. A change it could not make is reported with its reason: `unknown-id`, `duplicate-id` or `no-id`. It never changes the rows you pass in.

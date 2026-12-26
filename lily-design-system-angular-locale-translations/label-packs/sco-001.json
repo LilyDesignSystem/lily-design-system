@@ -38,6 +38,10 @@
       "descending": "Sortit bi {header}, fawin",
       "none": "Sortin bi {header} taen awa"
     },
+    "hiddenSort": {
+      "ascending": "Sortit bi {header}, risin. This column is hidit",
+      "descending": "Sortit bi {header}, fawin. This column is hidit"
+    },
     "filterAnnouncement": "{matches} o {total} rows match",
     "selectionAnnouncement": "{count} selectit",
     "columnMoveAnnouncement": "{header} muived tae position {position} o {count}",

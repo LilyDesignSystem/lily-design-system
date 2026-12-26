@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// bin/generate-import-sizes — what importing one svelte-headless component costs an application (Roadmaps tracker,
+// bin/generate-import-sizes — what importing one svelte-headless component, or one grid-like helper, costs an application (Roadmaps tracker,
 // "Lily maintainers — Check an upgrade against a fresh editor build", 2026-12-17; tasks.md P96-T67).
 //
 // One Vite build per component, compiled for the browser and minified as an application's bundler would; the svelte
@@ -13,7 +13,10 @@
 // --check rebuilds and fails when a row is missing or a gzip size moved by more than 2% and 64 bytes, so a release states
 // what changed in its CHANGELOG.
 //
-// Usage: bin/generate-import-sizes [--check]
+// The grid-like helpers (data-grid, kanban-board, calendar, gantt-chart, filter) are measured the same way, each with the
+// headless components it draws, under their package's short name ("svelte-data-grid", tasks.md P100-T8).
+//
+// Usage: bin/generate-import-sizes [--check] [--only NAME]   (--only: one row, such as svelte-data-grid; with --check)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -26,6 +29,9 @@ const pkg = path.join(top, "lily-design-system-svelte-headless");
 const TSV = path.join(pkg, "import-sizes.tsv");
 const COLUMNS = ["component", "bytes", "gzip bytes"];
 const check = process.argv.includes("--check");
+const at = process.argv.indexOf("--only");
+const only = at >= 0 ? process.argv[at + 1] : null;
+if (only && !check) throw new Error("--only goes with --check: the file is always written whole");
 
 const require = createRequire(path.join(pkg, "package.json"));
 const { build } = await import(pathToFileURL(require.resolve("vite")).href);
@@ -42,6 +48,20 @@ const names = fs
     .map((e) => e.name)
     .sort();
 
+const HELPERS = {
+    "svelte-calendar": "CalendarView.svelte",
+    "svelte-data-grid": "DataGrid.svelte",
+    "svelte-filter": "Filter.svelte",
+    "svelte-gantt-chart": "GanttChart.svelte",
+    "svelte-kanban-board": "KanbanBoard.svelte",
+};
+const entryOf = (name) =>
+    HELPERS[name]
+        ? path.join(top, "lily-design-system-" + name, HELPERS[name])
+        : path.join(components, name, name + ".svelte");
+const all = [...names, ...Object.keys(HELPERS)];
+if (only && !all.includes(only)) throw new Error("--only: no component or helper named " + only);
+
 const gzip = (text) => zlib.gzipSync(Buffer.from(text, "utf-8"), { level: 9 }).length;
 
 // One build per component, so a shared chunk never carries another component's code into this one's count.
@@ -51,12 +71,21 @@ async function measure(name) {
         configFile: false,
         logLevel: "silent",
         plugins: [svelte({ compilerOptions: { dev: false }, emitCss: false })],
+        // A helper's headless components come from the source here, and its unused ones are left out, as in an application.
+        resolve: {
+            alias: [
+                {
+                    find: /^@lilydesignsystem\/(svelte-[a-z-]+)$/,
+                    replacement: path.join(top, "lily-design-system-$1", "index.ts"),
+                },
+            ],
+        },
         build: {
             write: false,
             minify: true,
             target: "es2022",
             lib: {
-                entry: { [name]: path.join(components, name, name + ".svelte") },
+                entry: { [name]: entryOf(name) },
                 formats: ["es"],
             },
             rollupOptions: { external: (id) => id === "svelte" || id.startsWith("svelte/") },
@@ -80,14 +109,15 @@ async function measure(name) {
 }
 
 const rows = [];
-for (let i = 0; i < names.length; i += 8)
-    rows.push(...(await Promise.all(names.slice(i, i + 8).map(measure))));
+const measured = only ? [only] : all;
+for (let i = 0; i < measured.length; i += 8)
+    rows.push(...(await Promise.all(measured.slice(i, i + 8).map(measure))));
 
 const text = [COLUMNS, ...rows].map((r) => r.join("\t")).join("\n") + "\n";
 if (!check) {
     fs.writeFileSync(TSV, text);
     console.log(
-        "generate-import-sizes: " + rows.length + " components in " + path.relative(top, TSV),
+        "generate-import-sizes: " + rows.length + " rows in " + path.relative(top, TSV),
     );
 } else {
     const recorded = new Map(
@@ -113,12 +143,12 @@ if (!check) {
             );
         recorded.delete(name);
     }
-    for (const name of recorded.keys())
+    for (const name of only ? [] : recorded.keys())
         failures.push(name + ": a row for a component that does not exist");
     if (failures.length) {
         for (const f of failures) console.error("Error: " + f);
         console.error("generate-import-sizes --check: FAILED (" + failures.length + ")");
         process.exit(1);
     }
-    console.log("generate-import-sizes --check: OK (" + rows.length + " components)");
+    console.log("generate-import-sizes --check: OK (" + rows.length + " rows)");
 }

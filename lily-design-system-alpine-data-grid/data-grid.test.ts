@@ -532,3 +532,114 @@ describe("the roving tab stop (§8.20)", () => {
         expect(tabStops()[0].getAttribute("data-row")).toBe("-1");
     });
 });
+
+describe("live rows, selection and hidden order (P100)", () => {
+    const described = () =>
+        (document.querySelector("table")!.getAttribute("aria-describedby") ?? "")
+            .split(" ")
+            .filter(Boolean)
+            .map((id) => document.getElementById(id)!.textContent)
+            .join(" ");
+    const selectAll = () => document.querySelector<HTMLInputElement>("thead input")!;
+
+    test("a selected export holds the selected rows the filter hides, in the current sort", async () => {
+        await mount({ exportScope: "selected" });
+        for (const id of ["e", "a", "b"]) state().toggleRow(id);
+        state().toggleSort(state().columns[1]);
+        state().setFilter("bob");
+        await tick();
+        expect(names()).toEqual(["bob"]);
+        expect(
+            state()
+                .exportTable()
+                .rows.map((r) => r[0]),
+        ).toEqual(["bob", "Alice", "Éve"]);
+    });
+
+    test("a selection change says how many rows are selected and how many the filter hides", async () => {
+        const selectionAnnouncement = (n: number, hidden: number) =>
+            n + " selected, " + hidden + " hidden";
+        await mount({ labels: { ...LABELS, selectionAnnouncement } });
+        state().toggleRow("a");
+        state().setFilter("bob");
+        selectAll().click();
+        await tick();
+        expect(state().selected).toEqual(["a", "b"]);
+        expect(document.querySelector(".data-grid-status")!.textContent).toBe(
+            "2 selected, 1 hidden",
+        );
+    });
+
+    test("selectAllScope sets what select-all covers, and its name can say how many", async () => {
+        const labels = { ...LABELS, selectAll: (n: number) => "Select " + n + " rows" };
+        await mount({ pageSize: 2, labels });
+        expect(selectAll().getAttribute("aria-label")).toBe("Select 2 rows");
+        await mount({ pageSize: 2, labels, selectAllScope: "all" });
+        expect(selectAll().getAttribute("aria-label")).toBe("Select 5 rows");
+        selectAll().click();
+        await tick();
+        expect(state().selected).toEqual(["a", "b", "c", "d", "e"]);
+    });
+
+    test("a hidden column that orders the rows is named in the description until it is shown", async () => {
+        const hiddenSort = (header: string, dir: string) => "Sorted by " + header + " " + dir;
+        await mount({ coverageLabel: "5 of 9", labels: { ...LABELS, hiddenSort } });
+        state().toggleSort(state().columns[1]);
+        await tick();
+        expect(described()).toBe("5 of 9");
+        state().toggleColumn("age");
+        await tick();
+        expect(described()).toBe("5 of 9 Sorted by Age asc");
+        state().toggleColumn("age");
+        await tick();
+        expect(described()).toBe("5 of 9");
+        expect(document.querySelector(".data-grid-hidden-sort")).toBeNull();
+    });
+
+    test("hold keeps each row in place and counts what waits; release applies it with the focus on its record", async () => {
+        await mount();
+        state().toggleSort(state().columns[1]);
+        await tick();
+        expect(names()).toEqual(["bob", "Alice", "Carol", "Éve", "Dave"]);
+        cell(0, 1).focus();
+        state().hold();
+        state().rows = [
+            ...ROWS.map((row) => (row.id === "b" ? { ...row, age: 99 } : row)),
+            { id: "f", name: "Fay", age: 1, team: "Red" },
+        ];
+        await tick();
+        expect(names()).toEqual(["bob", "Alice", "Carol", "Éve", "Dave"]);
+        expect(cell(0, 2).textContent).toBe("99");
+        expect(state().pendingRows).toEqual({ added: 1, moved: 1, leaving: 0 });
+        state().release();
+        await tick();
+        await tick();
+        expect(names()).toEqual(["Fay", "Alice", "Carol", "Éve", "bob", "Dave"]);
+        expect(state().pendingRows).toEqual({ added: 0, moved: 0, leaving: 0 });
+        expect(document.activeElement).toBe(cell(4, 1));
+    });
+
+    test("while held, the person's own sort applies at once and is held from then on", async () => {
+        await mount();
+        state().hold();
+        state().toggleSort(state().columns[0]);
+        state().toggleSort(state().columns[0]);
+        await tick();
+        expect(names()).toEqual(["Éve", "Dave", "Carol", "bob", "Alice"]);
+        state().rows = ROWS.map((row) => (row.id === "a" ? { ...row, name: "Zed" } : row));
+        await tick();
+        expect(names()).toEqual(["Éve", "Dave", "Carol", "bob", "Zed"]);
+    });
+
+    test("a hold taken before the rows came holds the first rows that do", async () => {
+        await mount({ rows: [] });
+        state().toggleSort(state().columns[0]);
+        state().hold();
+        state().rows = [ROWS[0], ROWS[1]];
+        await tick();
+        expect(names()).toEqual(["Alice", "bob"]);
+        state().rows = [{ ...ROWS[0], name: "Zed" }, ROWS[1]];
+        await tick();
+        expect(names()).toEqual(["Zed", "bob"]);
+    });
+});

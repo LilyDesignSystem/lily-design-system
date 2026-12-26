@@ -82,6 +82,10 @@
       "descending": "{header} के अनुसार अवरोही क्रम में क्रमबद्ध",
       "none": "{header} के अनुसार क्रम हटाया गया"
     },
+    "hiddenSort": {
+      "ascending": "{header} के अनुसार आरोही क्रम में क्रमबद्ध। यह कॉलम छिपा हुआ है",
+      "descending": "{header} के अनुसार अवरोही क्रम में क्रमबद्ध। यह कॉलम छिपा हुआ है"
+    },
     "filterAnnouncement": "{total} पंक्तियों में से {matches} मेल खाती हैं",
     "selectionAnnouncement": "{count} चुनी गईं",
     "columnMoveAnnouncement": "{header} को {count} में से स्थान {position} पर ले जाया गया",

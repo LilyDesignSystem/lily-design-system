@@ -82,6 +82,10 @@
       "descending": "{header} অনুযায়ী নিম্নক্রমে সাজানো হয়েছে",
       "none": "{header} অনুযায়ী ক্রম সরানো হয়েছে"
     },
+    "hiddenSort": {
+      "ascending": "{header} অনুযায়ী ঊর্ধ্বক্রমে সাজানো হয়েছে। এই কলামটি লুকানো আছে",
+      "descending": "{header} অনুযায়ী নিম্নক্রমে সাজানো হয়েছে। এই কলামটি লুকানো আছে"
+    },
     "filterAnnouncement": "{total}টি সারির মধ্যে {matches}টি মিলেছে",
     "selectionAnnouncement": "{count}টি নির্বাচিত",
     "columnMoveAnnouncement": "{header} {count}-এর মধ্যে অবস্থান {position}-এ সরানো হয়েছে",

@@ -38,6 +38,10 @@
       "descending": "Air a rèiteachadh a-rèir {header}, teàrnadh",
       "none": "Chaidh an rèiteachadh a-rèir {header} a thoirt air falbh"
     },
+    "hiddenSort": {
+      "ascending": "Air a rèiteachadh a-rèir {header}, dìreadh. Tha an colbh seo falaichte",
+      "descending": "Air a rèiteachadh a-rèir {header}, teàrnadh. Tha an colbh seo falaichte"
+    },
     "filterAnnouncement": "{matches} à {total} sreath a’ freagairt",
     "selectionAnnouncement": "{count} air an taghadh",
     "columnMoveAnnouncement": "Chaidh {header} a ghluasad gu ionad {position} à {count}",

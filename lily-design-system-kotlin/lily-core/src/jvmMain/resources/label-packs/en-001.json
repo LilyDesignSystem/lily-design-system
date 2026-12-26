@@ -92,6 +92,10 @@
       "descending": "Sorted by {header}, descending",
       "none": "Sorting by {header} removed"
     },
+    "hiddenSort": {
+      "ascending": "Sorted by {header}, ascending. This column is hidden",
+      "descending": "Sorted by {header}, descending. This column is hidden"
+    },
     "filterAnnouncement": {
       "one": "{matches} of {total} rows matches",
       "other": "{matches} of {total} rows match"

@@ -153,6 +153,18 @@ row, column }`; `format` still drives the filter.
 - **Labels.** `DataGridMessages` is the one bundle of every string. What each feature needs is listed in `CONTROL_LABELS` (labels that _name a control_) and `ANNOUNCEMENT_LABELS` (live-region messages), and `requiredLabels(features)` / `missingLabels(features, labels)` compute it, so an app can assert in a test that its bundle for a locale is complete. In development the grid logs once, naming the labels its features call for that `messages` leaves out (`warnMissingLabels={false}` silences it; it never logs in production). Lily has no English fallback: a missing label is a control with no name or an announcement never made. `sortAnnouncement` receives the ARIA token (`ascending`, `descending`, `none`), which the bundle turns into its own words.
 - **Row attributes.** `rowAttrs(row)` returns attributes spread onto each body row — the way to put test ids (`data-testid`), data attributes and other hooks on rows (`rowAttrs={(row) => ({ "data-testid": `row-${row.id}` })}`); `rowClass` does the same for classes, and a column's `cellAttrs` / `cellClass` for cells.
 
+## Saved views, selection and live rows (Phase 100)
+
+- **A saved view never hides a column for good** (§8.162, P100-T1). A hidden column in a saved view is dropped when the column is no longer `hidable`, or when `messages.columnVisibility` is missing, because then no control could bring it back. A column that is hidden and stops being `hidable` is shown again.
+- **What a restore did** (§8.163, P100-T6). `onViewRestore({ applied, dropped })` says which parts of the view saved under `storageKey` now apply and which were left out, each with its reason: `invalid`, `unknown-column`, `not-hidable`, `version` or `unreadable`. It is not called when nothing was saved.
+- **"Selected" means every selected row** (§8.164, P100-T2). With `exportScope="selected"`, export and copy take every selected row in the current sort, also those a filter hides. `messages.selectionAnnouncement(selectedCount, hiddenCount)` is told how many of the selected rows the filter hides. The label packs say only how many are selected, so write your own to say both.
+- **What select-all covers** (§8.165, P100-T2). Every row the filter leaves, on every page, unless `selectAllScope="page"` limits it to the page on screen. Rows it does not cover stay as they were. `messages.selectAll` may be a function of the row count, so its name can say how many rows it selects.
+- **Sorted by a hidden column** (§8.166, P100-T3). `messages.hiddenSort(header, direction)` gives a sentence shown above the rows (`p.data-grid-hidden-sort`) and read as part of the table's description, for each sorted column that is hidden. Without it, nothing on screen says what orders the rows.
+- **Rows that stay put while they are updated** (§8.167, P100-T4). With `holdOrder`, new rows change values in place. Rows that arrive, would move or no longer pass the filter wait, and a removed row leaves at once. `onPendingRows({ added, moved, leaving })` counts what waits. When the hold ends, the waiting rows take their places and focus stays on its record. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
+- **A batch of changes** (§8.168, P100-T5). `applyRowChanges(rows, { add, update, remove }, rowId)` makes a feed's changes in one step and returns `{ rows, added, updated, removed, skipped }`. A change it could not make is reported with its reason: `unknown-id`, `duplicate-id` or `no-id`. It never changes the rows you pass in.
+
+Example, with a pause button (WCAG 2.2.2) and one summary for each update: [`e2e/harness/LiveWaitingList.svelte`](e2e/harness/LiveWaitingList.svelte).
+
 ## Pager landmark (0.10.0)
 
 `messages.pagination` names the pager: it then renders as a `<nav>` landmark (the headless `PaginationNav`, keeping the `data-grid-pagination` class) instead of a plain `<div>`, so a screen-reader user can jump to it. Optional — without it nothing changes.
@@ -164,6 +176,26 @@ row, column }`; `format` still drives the filter.
 ## Export formulas and file columns
 
 `exportFormulas` (`.xlsx` only): a `formula` column's cells keep the live expression with the result cached, so a spreadsheet user keeps the formula; CSV and TSV always carry the result. A `file` column calls `onFilesSelected({ rowId, row, columnId, files })` with the `File` objects the person chose and `onFileRemove({ rowId, row, columnId, fileId })` when a remove button is pressed. Lily uploads nothing: the consumer does, then updates `rows`.
+
+## Symptom, cause, fix
+
+Each was reproduced in this package before it was written down (2026-12-26).
+
+| Symptom                                                 | Cause                                                                                              | Fix                                                                                                                                 |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| No search field, no row checkboxes, no Edit button      | The label that names the control is not in `messages`, and a control with no name is not rendered. | Add the label, or load a [label pack](../spec/label-packs/index.md). In development, the console names the labels that are missing. |
+| Another record becomes the selected one after a refresh | No `rowId`, so a row's id is its position, and a row added at the top moves every other one.       | `rowId={(row) => String(row.id)}`, reading a real key.                                                                              |
+| An edited cell goes back to its old value               | `onCellEdit` does not write to `rows`. The grid shows your data and never changes it.              | Write the value into `rows` in `onCellEdit`.                                                                                        |
+| Sorting thousands of rows is slow                       | `rows` is in `$state`, which wraps every row in a proxy. 20,000 rows took about twice as long.     | `let rows = $state.raw([...])`, replaced and not mutated.                                                                           |
+
+## Check your own cells by hand
+
+The grid's tests do not cover what a column's `cell` renders. Check each kind once:
+
+- **Keyboard only.** Reach the cell with the arrow keys, press Enter to go in, use every control, and press Escape to come back.
+- **Screen reader.** The cell is read with its column header, and each control in it says which row it is for.
+- **200% zoom.** Nothing in the cell is cut off or covers its neighbour.
+- **Not colour alone.** A status, a change or a warning is also in words, or in an icon with a text alternative.
 
 ## Non-goals (v1)
 

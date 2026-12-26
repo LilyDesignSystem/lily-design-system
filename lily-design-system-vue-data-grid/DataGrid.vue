@@ -50,12 +50,16 @@ import {
     pagePlan,
     resolveSortKeys,
     scrollToReveal,
+    shownColumns,
     sortEntries,
+    unseenSortKeys,
     windowItems,
 } from "./data-grid-pipeline";
 import {
     clampWidth,
+    hiddenSelectionCount,
     moveColumnOrder,
+    nextSelectAll,
     nextSelection,
     nextSort,
     pinnedOffset,
@@ -83,7 +87,14 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
+import { holdEntries, NOTHING_PENDING, type HeldOrder, type PendingRows } from "./data-grid-hold";
+import {
+    restoreViewState,
+    saveViewState,
+    viewStateColumns,
+    type ViewStateReport,
+    type ViewStateUpgrade,
+} from "./data-grid-view-state";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 
@@ -297,7 +308,8 @@ export type DataGridLabels = {
     columnVisibility?: string;
     columnVisibilityOption?: (header: string) => string;
     resizeHandle?: (header: string) => string;
-    selectAll?: string;
+    /** Accessible name of the select-all checkbox. As a function it is given how many rows the checkbox covers, so the name can say so: "Select all 240 rows". */
+    selectAll?: string | ((rowCount: number) => string);
     selectionColumn?: string;
     selectRow?: (rowLabel: string) => string;
     previousPage?: string;
@@ -306,7 +318,10 @@ export type DataGridLabels = {
     pageAnnouncement?: (page: number, pageCount: number) => string;
     sortAnnouncement?: (header: string, direction: DataGridSortDirection) => string;
     filterAnnouncement?: (matchCount: number, totalCount: number) => string;
-    selectionAnnouncement?: (selectedCount: number) => string;
+    /** Announced after a selection change: (how many rows are selected, how many of them a filter hides). */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
+    hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
@@ -357,12 +372,20 @@ export type Props = {
     rowId?: (row: DataGridRow, index: number) => string;
     /** Row selection mode. */
     selectionMode?: DataGridSelectionMode;
+    /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
+    selectAllScope?: "all" | "page";
     /** Rows per page. Unset disables pagination. */
     pageSize?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
     storageUpgrade?: ViewStateUpgrade;
+    /**
+     * Keep every row where it is while `rows` changes: values change in place, and rows that arrive, would move or no longer pass
+     * the filter wait until this is `false` again. A sort or search the person makes still applies at once; a new `rowFilter`
+     * waits. Needs a `rowId` that reads a real key. Default `false`. The `pending-rows` event says what is waiting.
+     */
+    holdOrder?: boolean;
     /** User-facing strings. */
     labels?: DataGridLabels;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -377,7 +400,7 @@ export type Props = {
     scroll?: boolean;
     /** The file name without its extension. Default `"data-grid"`. */
     exportFilename?: string;
-    /** What an export holds: `"view"` (default) or `"selected"`. */
+    /** What an export holds: `"view"` (default) is every row the filter leaves; `"selected"` is every selected row and no other, also those the filter hides. */
     exportScope?: "view" | "selected";
     /** `.xlsx` only: a `formula` column keeps the live expression with the result cached. */
     exportFormulas?: boolean;
@@ -462,9 +485,11 @@ const props = withDefaults(defineProps<Props>(), {
     copyHandler: undefined,
     rowId: (_row: DataGridRow, index: number) => String(index),
     selectionMode: "none",
+    selectAllScope: "all",
     pageSize: undefined,
     storageKey: undefined,
     storageUpgrade: undefined,
+    holdOrder: false,
     labels: () => ({}),
     mode: "grid",
     rowClass: undefined,
@@ -510,6 +535,10 @@ const emit = defineEmits<{
     (event: "row-activate", row: DataGridRow, id: string): void;
     (event: "export-file", file: DataGridExport): void;
     (event: "copy", copy: { text: string; rowCount: number }): void;
+    /** A saved view was found: which parts of it are now in force, and what was left out with the reason. */
+    (event: "view-restore", report: ViewStateReport): void;
+    /** What is waiting behind `holdOrder` changed: how many rows would appear, move and leave. All 0 when the hold ends. */
+    (event: "pending-rows", pending: PendingRows): void;
 }>();
 
 defineSlots<{
@@ -551,8 +580,9 @@ const colOffset = computed(() => (hasSelection.value ? 1 : 0));
 
 // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
 const orderedColumns = computed(() => orderColumns(columns.value, columnOrder.value));
+// A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
 const visibleColumns = computed(() =>
-    orderedColumns.value.filter((c) => !hiddenColumnIds.value.has(c.id)),
+    shownColumns(orderedColumns.value, hiddenColumnIds.value, !!props.labels.columnVisibility),
 );
 /** A column the user can move: its own `movable`, else the grid's `movableColumns`. */
 const isMovable = (column: DataGridColumn): boolean => column.movable ?? props.movableColumns;
@@ -562,6 +592,7 @@ const labelFeatures = computed<LabelFeatures>(() => ({
     selection: props.selectionMode !== "none",
     pagination: !!props.pageSize,
     hidableColumns: columns.value.some((c) => c.hidable),
+    hiddenSort: columns.value.some((c) => c.hidable && c.sortable),
     resizableColumns: columns.value.some((c) => c.resizable),
     editing: hasCellEdit,
     sorting: columns.value.some((c) => c.sortable),
@@ -663,12 +694,60 @@ const filteredEntries = computed(() =>
 /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
 const sortKeys = computed(() => resolveSortKeys(sort.value, thenBy.value, columns.value));
 
-const sortedEntries = computed(() =>
-    sortEntries(filteredEntries.value, sortKeys.value, {
+const sortRows = (list: Entry[]): Entry[] =>
+    sortEntries(list, sortKeys.value, {
         read: (column, row) => cellFor(column, row).value,
         locale: props.locale,
         nulls: props.nulls,
-    }),
+    });
+const liveEntries = computed(() => sortRows(filteredEntries.value));
+
+// `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one reading to
+// the next, and is not reactive: it follows the rows, it does not drive them.
+let held: HeldOrder | null = null;
+const shown = computed(() => {
+    const next = holdEntries({
+        hold: props.holdOrder,
+        key: JSON.stringify([sort.value, thenBy.value, filter.value, filterField.value]),
+        held,
+        live: liveEntries.value,
+        all: entries.value,
+    });
+    held = next.held;
+    return next;
+});
+const sortedEntries = computed(() => shown.value.entries);
+let reportedPending = NOTHING_PENDING;
+watch(
+    () => shown.value.pending,
+    (pending) => {
+        const last = reportedPending;
+        if (
+            pending.added === last.added &&
+            pending.moved === last.moved &&
+            pending.leaving === last.leaving
+        )
+            return;
+        reportedPending = pending;
+        emit("pending-rows", pending);
+    },
+);
+
+/** What orders the rows but has no header on screen to say so (P100-T3). */
+const hiddenSorts = computed(() =>
+    props.labels.hiddenSort
+        ? unseenSortKeys(sortKeys.value, visibleColumns.value).map((key) => ({
+              id: `${gridId}-hidden-sort-${key.column.id}`,
+              text: props.labels.hiddenSort!(key.column.header, key.direction),
+          }))
+        : [],
+);
+const describedBy = computed(
+    () =>
+        [
+            ...(props.coverageLabel ? [`${gridId}-coverage`] : []),
+            ...hiddenSorts.value.map((s) => s.id),
+        ].join(" ") || undefined,
 );
 
 const plan = computed(() => pagePlan(sortedEntries.value.length, page.value, props.pageSize));
@@ -726,14 +805,19 @@ function revealRow(index: number): void {
 
 // O(1) membership instead of `selected.includes` per row.
 const selectedSet = computed(() => new Set(selected.value));
+// The rows the select-all checkbox covers: every page of what the filter leaves, or this page.
+const selectAllEntries = computed(() =>
+    props.selectAllScope === "page" ? pageEntries.value : sortedEntries.value,
+);
 const allSelected = computed(
     () =>
-        sortedEntries.value.length > 0 &&
-        sortedEntries.value.every((entry) => selectedSet.value.has(entry.id)),
+        selectAllEntries.value.length > 0 &&
+        selectAllEntries.value.every((entry) => selectedSet.value.has(entry.id)),
 );
 const someSelected = computed(
     () =>
-        !allSelected.value && sortedEntries.value.some((entry) => selectedSet.value.has(entry.id)),
+        !allSelected.value &&
+        selectAllEntries.value.some((entry) => selectedSet.value.has(entry.id)),
 );
 
 function announce(message: string | undefined): void {
@@ -803,7 +887,16 @@ const isSelected = (id: string): boolean => selectedSet.value.has(id);
 
 function setSelected(next: string[]): void {
     selected.value = next;
-    announce(props.labels.selectionAnnouncement?.(next.length));
+    announce(
+        props.labels.selectionAnnouncement?.(
+            next.length,
+            hiddenSelectionCount(
+                next,
+                entries.value.map((entry) => entry.id),
+                sortedEntries.value.map((entry) => entry.id),
+            ),
+        ),
+    );
 }
 
 /** `index` is the row's position in `sortedEntries`, not on the current page. */
@@ -826,8 +919,12 @@ function toggleRow(
 }
 
 function toggleSelectAll(): void {
-    if (allSelected.value) setSelected([]);
-    else setSelected(sortedEntries.value.map((entry) => entry.id));
+    setSelected(
+        nextSelectAll(
+            selected.value,
+            selectAllEntries.value.map((entry) => entry.id),
+        ),
+    );
 }
 
 // ---------------------------------------------------------------
@@ -944,7 +1041,9 @@ watch(pageEntries, (entries) => {
     const index = entries.findIndex((entry) => entry.id === focusedRowId);
     if (index < 0 || index === focusedRow.value) return;
     focusedRow.value = index;
-    if (rootEl.value?.contains(document.activeElement)) focusActiveCell();
+    // Only when a row holds the focus: typing in the search box also moves rows.
+    const active = document.activeElement;
+    if (rootEl.value?.contains(active) && active?.closest(".data-table-body")) focusActiveCell();
 });
 
 function moveFocus(row: number, col: number): void {
@@ -960,9 +1059,10 @@ function moveFocus(row: number, col: number): void {
 // ---------------------------------------------------------------
 
 const exportColumns = computed(() => visibleColumns.value.filter((c) => c.exportable !== false));
+// "selected" is what the person chose, also when a filter hides some of it (P100-T2).
 const exportEntries = computed(() =>
     props.exportScope === "selected"
-        ? sortedEntries.value.filter((entry) => selectedSet.value.has(entry.id))
+        ? sortRows(entries.value.filter((entry) => selectedSet.value.has(entry.id)))
         : sortedEntries.value,
 );
 const hasExportButtons = computed(
@@ -1422,10 +1522,13 @@ function restoreView(): void {
     if (props.storageKey === restoredKey) return;
     restoredKey = props.storageKey;
     if (!props.storageKey) return;
-    const saved = loadViewState<DataGridSort>(props.storageKey, {
-        columnIds: props.columns.map((c) => c.id),
+    const restored = restoreViewState<DataGridSort>(props.storageKey, {
+        ...viewStateColumns(props.columns, !!props.labels.columnVisibility),
         upgrade: props.storageUpgrade,
     });
+    if (!restored) return;
+    emit("view-restore", restored.report);
+    const saved = restored.view;
     if (!saved) return;
     if (saved.columnWidths) columnWidths.value = saved.columnWidths;
     if (saved.hiddenColumnIds) hiddenColumnIds.value = new Set(saved.hiddenColumnIds);
@@ -1638,6 +1741,14 @@ function entryById(id: string): Entry | undefined {
         >
             {{ coverageLabel }}
         </p>
+        <p
+            v-for="hiddenSort in hiddenSorts"
+            :id="hiddenSort.id"
+            :key="hiddenSort.id"
+            class="data-grid-hidden-sort"
+        >
+            {{ hiddenSort.text }}
+        </p>
         <component
             :is="scroll ? 'div' : Passthrough"
             v-bind="
@@ -1665,7 +1776,7 @@ function entryById(id: string): Entry | undefined {
                 data-consumer-keys="true"
                 :caption="caption"
                 :role="isGrid ? 'grid' : 'table'"
-                :aria-describedby="coverageLabel ? `${gridId}-coverage` : undefined"
+                :aria-describedby="describedBy"
                 :aria-rowcount="isGrid ? rowCount : undefined"
                 :aria-busy="busy ? 'true' : undefined"
                 @keydown="isGrid ? onGridKeydown($event) : undefined"
@@ -1689,7 +1800,11 @@ function entryById(id: string): Entry | undefined {
                                 type="checkbox"
                                 data-grid-own
                                 :tabindex="isGrid ? -1 : undefined"
-                                :aria-label="labels.selectAll"
+                                :aria-label="
+                                    typeof labels.selectAll === 'function'
+                                        ? labels.selectAll(selectAllEntries.length)
+                                        : labels.selectAll
+                                "
                                 :checked="allSelected"
                                 :ref="setIndeterminate"
                                 @click="toggleSelectAll"

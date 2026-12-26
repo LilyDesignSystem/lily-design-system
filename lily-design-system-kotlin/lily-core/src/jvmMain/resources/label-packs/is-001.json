@@ -38,6 +38,10 @@
       "descending": "Raðað eftir {header}, lækkandi",
       "none": "Röðun eftir {header} fjarlægð"
     },
+    "hiddenSort": {
+      "ascending": "Raðað eftir {header}, hækkandi. Þessi dálkur er falinn",
+      "descending": "Raðað eftir {header}, lækkandi. Þessi dálkur er falinn"
+    },
     "filterAnnouncement": "{matches} af {total} röðum samsvara",
     "selectionAnnouncement": "{count} valið",
     "columnMoveAnnouncement": "{header} fært í stöðu {position} af {count}",

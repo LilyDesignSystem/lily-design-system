@@ -406,6 +406,8 @@ public sealed record DataGridLabels
     public Func<string, string>? ColumnVisibilityOption { get; init; }
     public Func<string, string>? ResizeHandle { get; init; }
     public string? SelectAll { get; init; }
+    /// <summary>The select-all checkbox's name built from how many rows it covers ("Select all 240 rows"). Used in place of <see cref="SelectAll"/> when set.</summary>
+    public Func<int, string>? SelectAllCount { get; init; }
     public string? SelectionColumn { get; init; }
     public Func<string, string>? SelectRow { get; init; }
     public string? PreviousPage { get; init; }
@@ -415,6 +417,10 @@ public sealed record DataGridLabels
     public Func<string, DataGridSortDirection, string>? SortAnnouncement { get; init; }
     public Func<int, int, string>? FilterAnnouncement { get; init; }
     public Func<int, string>? SelectionAnnouncement { get; init; }
+    /// <summary>Announced after a selection change: (how many rows are selected, how many of them a filter hides). Used in place of <see cref="SelectionAnnouncement"/> when set.</summary>
+    public Func<int, int, string>? SelectionAnnouncementWithHidden { get; init; }
+    /// <summary>Shown above the rows, and read with the table's description, while the column that orders the rows is hidden: (column header, direction). Without it no text says what orders them.</summary>
+    public Func<string, DataGridSortDirection, string>? HiddenSort { get; init; }
     public Func<string, int, int, string>? ColumnMoveAnnouncement { get; init; }
     public Func<string, string, string>? EditCell { get; init; }
     public Func<string, string>? CellEditor { get; init; }

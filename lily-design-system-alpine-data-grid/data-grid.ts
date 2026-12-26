@@ -8,6 +8,8 @@
  * row virtualization, and the typed cell kinds of the Svelte reference (see spec/index.md).
  */
 import { clampRoving } from "./data-grid-pipeline.js";
+import { holdEntries, NOTHING_PENDING } from "./data-grid-hold.js";
+import type { HeldOrder, PendingRows } from "./data-grid-hold.js";
 import { gridMove } from "./grid-navigation.js";
 import { isRtl } from "./direction.js";
 import { matchesSearch } from "./search-text.js";
@@ -41,7 +43,8 @@ export type DataGridLabels = {
     search?: string;
     /** Name of the pager group. */
     pagination?: string;
-    selectAll?: string;
+    /** Names the select-all checkbox; a function is given how many rows it covers ("Select these 25 rows"). */
+    selectAll?: string | ((rowCount: number) => string);
     selectRow?: (rowName: string) => string;
     sortButton?: (header: string) => string;
     previousPage?: string;
@@ -56,6 +59,10 @@ export type DataGridLabels = {
     copyFailed?: string;
     sortAnnouncement?: (header: string, dir: "asc" | "desc" | "none") => string;
     filterAnnouncement?: (rowCount: number) => string;
+    /** Announced after a selection change: how many rows are selected, and how many of them the filter hides. */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders them is hidden. */
+    hiddenSort?: (header: string, dir: "asc" | "desc") => string;
     /** Name of the column-visibility group. */
     columns?: string;
     toggleColumn?: (header: string) => string;
@@ -75,7 +82,9 @@ export type DataGridOptions = {
     locale?: string;
     labels?: DataGridLabels;
     exportFilename?: string;
-    /** Which rows an export or copy holds. Default "filtered". */
+    /** What the select-all checkbox covers: the rows on this page (default), or every row the filter leaves. */
+    selectAllScope?: "page" | "all";
+    /** Which rows an export or copy holds. Default "filtered"; "selected" is every selected row, also those the filter hides. */
     exportScope?: "page" | "filtered" | "selected" | "all";
     /** What the rows are a view of, in your words; shown above them and read as the table's description (§8.152). */
     coverageLabel?: string;
@@ -98,6 +107,7 @@ export function createDataGrid(options: DataGridOptions) {
         selectionMode: options.selectionMode ?? "none",
         pageSize: options.pageSize ?? 0,
         exportScope: options.exportScope ?? "filtered",
+        selectAllScope: options.selectAllScope ?? "page",
         coverageLabel: options.coverageLabel ?? "",
         filter: "",
         sort: [] as SortKey[],
@@ -107,6 +117,8 @@ export function createDataGrid(options: DataGridOptions) {
         /** The cell the keyboard is on: row -1 is the header row; col 0 is the selection column when there is one. */
         active: { row: -1, col: 0 } as Position,
         status: "",
+        /** The order being held while `rows` changes, or null: see `hold()`. */
+        held: null as HeldOrder | null,
 
         // ---- derived ----------------------------------------------------------------------------------------------
         get selectable(): boolean {
@@ -125,8 +137,13 @@ export function createDataGrid(options: DataGridOptions) {
                 ),
             );
         },
+        /** The rows to show: filtered and sorted, or in the held order. */
         get sortedRows(): GridRow[] {
-            const rows = this.filteredRows;
+            return this.held
+                ? this.heldView.entries.map((entry: { row: GridRow }) => entry.row)
+                : this.sortRows(this.filteredRows);
+        },
+        sortRows(rows: GridRow[]): GridRow[] {
             if (!this.sort.length) return rows;
             const keys = this.sort.map((k: SortKey) => ({
                 ...k,
@@ -179,16 +196,81 @@ export function createDataGrid(options: DataGridOptions) {
         get colCount(): number {
             return this.colOffset + this.visibleColumns.length;
         },
+        /** The rows the select-all checkbox covers. */
+        get selectAllRows(): GridRow[] {
+            return this.selectAllScope === "all" ? this.sortedRows : this.pageRows;
+        },
+        get selectAllName(): string | undefined {
+            const name = this.labels.selectAll;
+            return typeof name === "function" ? name(this.selectAllRows.length) : name;
+        },
         get allSelected(): boolean {
             return (
-                this.pageRows.length > 0 &&
-                this.pageRows.every((r: GridRow) => this.isSelected(this.id(r)))
+                this.selectAllRows.length > 0 &&
+                this.selectAllRows.every((r: GridRow) => this.isSelected(this.id(r)))
             );
         },
         get someSelected(): boolean {
             return (
-                !this.allSelected && this.pageRows.some((r: GridRow) => this.isSelected(this.id(r)))
+                !this.allSelected &&
+                this.selectAllRows.some((r: GridRow) => this.isSelected(this.id(r)))
             );
+        },
+        /** The sort keys whose column is hidden, so no header shows them, each with the consumer's words (P100-T3). */
+        get hiddenSorts(): { id: string; text: string }[] {
+            const label = this.labels.hiddenSort;
+            if (!label) return [];
+            return this.sort
+                .filter((k: SortKey) => this.hidden.includes(k.id))
+                .map((k: SortKey) => ({
+                    id: k.id,
+                    text: label(this.columns.find((c: GridColumn) => c.id === k.id).header, k.dir),
+                }));
+        },
+
+        // ---- live rows (P100-T4) ----------------------------------------------------------------------------------
+        get heldView(): ReturnType<typeof holdEntries<GridRow, { row: GridRow; id: string }>> {
+            const entry = (row: GridRow) => ({ row, id: this.id(row) });
+            return holdEntries({
+                hold: this.held !== null,
+                key: "",
+                held: this.held,
+                live: this.sortRows(this.filteredRows).map(entry),
+                all: this.rows.map(entry),
+            });
+        },
+        /** What waits behind the hold: rows that would appear, change place, and leave. All 0 when nothing is held. */
+        get pendingRows(): PendingRows {
+            return this.held ? this.heldView.pending : NOTHING_PENDING;
+        },
+        /** Keeps every row where it is while `rows` changes; a sort or search the person makes still applies at once. */
+        hold(): void {
+            this.held = {
+                key: "",
+                ids: this.sortRows(this.filteredRows).map((r: GridRow) => this.id(r)),
+            };
+        },
+        /** Applies what waited. The active cell, and the focus when it is in the rows, stay on the same record. */
+        release(): void {
+            const row = this.pageRows[this.roving.row];
+            const id = row && this.id(row);
+            const focused = Boolean(
+                this.$root?.querySelector(".data-table-body")?.contains(document.activeElement),
+            );
+            this.held = null;
+            const at = this.pageRows.findIndex((r: GridRow) => this.id(r) === id);
+            if (at < 0) return;
+            this.active = { row: at, col: this.active.col };
+            // The rows move after this, and a moved row loses the focus.
+            if (focused) this.$nextTick(() => this.focusCell());
+        },
+        /** Run by the snippet when the rows change: a hold with none of its rows left takes the order now shown. */
+        keepHold(): void {
+            if (!this.held) return;
+            const next = this.heldView.held as HeldOrder;
+            const ids = this.held.ids;
+            if (next.ids.length !== ids.length || next.ids.some((id, i) => id !== ids[i]))
+                this.held = next;
         },
 
         // ---- cells ------------------------------------------------------------------------------------------------
@@ -243,6 +325,7 @@ export function createDataGrid(options: DataGridOptions) {
                       : [...others, { id: col.id, dir: next }];
             this.sort = keys;
             this.page = 0;
+            if (this.held) this.hold();
             this.status = this.labels.sortAnnouncement?.(col.header, next) ?? "";
             this.$dispatch?.("lily:sort", { sort: [...this.sort] });
         },
@@ -251,6 +334,7 @@ export function createDataGrid(options: DataGridOptions) {
         setFilter(value: string): void {
             this.filter = value;
             this.page = 0;
+            if (this.held) this.hold();
             this.status = this.labels.filterAnnouncement?.(this.filteredRows.length) ?? "";
         },
         goto(page: number): void {
@@ -276,15 +360,25 @@ export function createDataGrid(options: DataGridOptions) {
                 this.selected = this.isSelected(id)
                     ? this.selected.filter((s: string) => s !== id)
                     : [...this.selected, id];
+            this.selectionChanged();
+        },
+        selectionChanged(): void {
+            const say = this.labels.selectionAnnouncement;
+            if (say) {
+                const shown = new Set(this.sortedRows.map((r: GridRow) => this.id(r)));
+                const hidden = this.rows
+                    .map((r: GridRow) => this.id(r))
+                    .filter((id: string) => this.isSelected(id) && !shown.has(id));
+                this.status = say(this.selected.length, hidden.length);
+            }
             this.$dispatch?.("lily:select", { selected: [...this.selected] });
         },
         toggleAll(): void {
             if (this.selectionMode !== "multiple") return;
-            const ids = this.pageRows.map((r: GridRow) => this.id(r));
-            this.selected = this.allSelected
-                ? this.selected.filter((s: string) => !ids.includes(s))
-                : [...new Set([...this.selected, ...ids])];
-            this.$dispatch?.("lily:select", { selected: [...this.selected] });
+            const ids = new Set(this.selectAllRows.map((r: GridRow) => this.id(r)));
+            const others = this.selected.filter((s: string) => !ids.has(s));
+            this.selected = this.allSelected ? others : [...others, ...ids];
+            this.selectionChanged();
         },
 
         // ---- columns ----------------------------------------------------------------------------------------------
@@ -314,8 +408,9 @@ export function createDataGrid(options: DataGridOptions) {
         ): GridRow[] {
             if (scope === "all") return this.rows;
             if (scope === "page") return this.pageRows;
+            // What the person chose, also when the filter hides some of it (P100-T2).
             if (scope === "selected")
-                return this.sortedRows.filter((r: GridRow) => this.isSelected(this.id(r)));
+                return this.sortRows(this.rows.filter((r: GridRow) => this.isSelected(this.id(r))));
             return this.sortedRows;
         },
         exportTable(scope?: "page" | "filtered" | "selected" | "all"): ExportTable {

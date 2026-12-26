@@ -1,9 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
+    checkViewState,
     loadViewState,
     readViewState,
+    restoreViewState,
     saveViewState,
+    viewStateColumns,
     VIEW_STATE_VERSION,
 } from "./data-grid-view-state";
 
@@ -147,5 +150,96 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
                 },
             ),
         ).toBeNull();
+    });
+});
+
+describe("a column is hidden only where the person can bring it back (P100-T1)", () => {
+    test("a saved hidden column that is not hidable is dropped, the others kept", () => {
+        const value = { version: 1, hiddenColumnIds: ["a", "b"] };
+        expect(checkViewState(value, { columnIds: ["a", "b"], hidableIds: ["a"] })).toEqual({
+            view: { hiddenColumnIds: ["a"] },
+            report: {
+                applied: ["hiddenColumnIds"],
+                dropped: [{ part: "hiddenColumnIds", reason: "not-hidable", columnId: "b" }],
+            },
+        });
+    });
+    test("a width, a sort and an order do not need the column to be hidable", () => {
+        const view = {
+            columnWidths: { b: 90 },
+            sort: { columnId: "b", direction: "ascending" },
+            columnOrder: ["b"],
+        };
+        expect(readViewState(view, { columnIds: ["b"], hidableIds: [] })).toEqual(view);
+    });
+});
+
+describe("the report of a restore (P100-T6)", () => {
+    const report = (value: unknown, options = {}) => checkViewState(value, options).report;
+    test("a view that is all valid drops nothing, and an unsorted grid is not a loss", () => {
+        expect(
+            report({
+                version: 1,
+                hiddenColumnIds: ["a"],
+                sort: { columnId: "", direction: "none" },
+            }),
+        ).toEqual({ applied: ["hiddenColumnIds"], dropped: [] });
+    });
+    test("each part of the wrong shape is named", () => {
+        expect(
+            report({ columnWidths: [80], hiddenColumnIds: "a", sort: "a", columnOrder: [7] })
+                .dropped,
+        ).toEqual([
+            { part: "columnWidths", reason: "invalid" },
+            { part: "hiddenColumnIds", reason: "invalid" },
+            { part: "sort", reason: "invalid" },
+            { part: "columnOrder", reason: "invalid" },
+        ]);
+        expect(report({ columnWidths: { a: -1 } }).dropped).toEqual([
+            { part: "columnWidths", reason: "invalid", columnId: "a" },
+        ]);
+    });
+    test("a column the grid no longer has is named, once", () => {
+        expect(report({ hiddenColumnIds: ["gone", "gone"] }, { columnIds: ["a"] }).dropped).toEqual(
+            [{ part: "hiddenColumnIds", reason: "unknown-column", columnId: "gone" }],
+        );
+    });
+    test("a whole view that cannot be read says why", () => {
+        const whole = (reason: string) => ({ applied: [], dropped: [{ part: "view", reason }] });
+        const upgrade = () => {
+            throw new Error("old");
+        };
+        expect(report([])).toEqual(whole("unreadable"));
+        expect(report({ version: 2 })).toEqual(whole("version"));
+        expect(report({ version: 2 }, { upgrade: () => null })).toEqual(whole("version"));
+        expect(report({ version: 2 }, { upgrade })).toEqual(whole("version"));
+    });
+    test("restoreViewState reports what storage held, and is null when it held nothing", () => {
+        expect(restoreViewState("k")).toBeNull();
+        localStorage.setItem("k", "{ not json");
+        expect(restoreViewState("k")).toEqual({
+            view: null,
+            report: { applied: [], dropped: [{ part: "view", reason: "unreadable" }] },
+        });
+        saveViewState("k", { hiddenColumnIds: ["a"] });
+        expect(restoreViewState("k")!.view).toEqual({ hiddenColumnIds: ["a"] });
+        vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+            throw new Error("blocked");
+        });
+        expect(restoreViewState("k")).toBeNull();
+    });
+});
+
+describe("viewStateColumns", () => {
+    const columns = [{ id: "a", hidable: true }, { id: "b" }];
+    test("lists the columns and which may be hidden, and rules nothing out before there are columns", () => {
+        expect(viewStateColumns(columns, true)).toEqual({
+            columnIds: ["a", "b"],
+            hidableIds: ["a"],
+        });
+        expect(viewStateColumns([], true)).toEqual({});
+    });
+    test("nothing may be hidden in a grid with no control to bring it back", () => {
+        expect(viewStateColumns(columns, false).hidableIds).toEqual([]);
     });
 });

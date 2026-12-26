@@ -6,6 +6,14 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** A saved view no longer hides a column that the person cannot show again.
+- **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
+- **Added:** `HoldOrder` keeps rows in place while they are updated, and `OnPendingRows` (`DataGridPendingRows`: `Added`, `Moved`, `Leaving`) counts what waits. Focus stays on its record when rows move.
+- **Added:** `Labels.HiddenSort(header, direction)` says what orders the rows when that column is hidden.
+- **Added:** `SelectAllScope="DataGridSelectAllScope.Page"` limits select-all to the page. `Labels.SelectAllCount` is a function of the row count, and `Labels.SelectionAnnouncementWithHidden(selectedCount, hiddenCount)` is told how many selected rows a filter hides.
+- **Added:** `OnViewRestore` (`DataGridViewStateReport`: `Applied`, `Dropped`) reports what a saved view applied and what was left out.
+- **Added:** `DataGridRowChanges.Apply(rows, rowId, add, update, remove)` applies a batch of row changes and reports what it skipped.
+
 ## 0.11.4 — 2026-12-25
 
 - **Fixed:** Excel exports preserve dates outside 1900–9999 as ISO text and keep whole Unicode characters when shortening worksheet names.

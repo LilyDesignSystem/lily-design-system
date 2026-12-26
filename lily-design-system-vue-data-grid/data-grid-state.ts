@@ -80,6 +80,29 @@ export function nextSelection(options: {
     return isSelected && selected.length === 1 ? [] : [id];
 }
 
+/**
+ * The selection after the select-all control is used. `ids` are the rows it covers: every row the filter leaves, or those on the
+ * page. When all of them are selected they are cleared, else all are added. A selected row outside them (hidden by a filter, or on
+ * another page) is left as it was: the control says nothing about it (tasks.md P100-T2).
+ */
+export function nextSelectAll(selected: readonly string[], ids: readonly string[]): string[] {
+    const covered = new Set(ids);
+    const others = selected.filter((id) => !covered.has(id));
+    const chosen = new Set(selected);
+    return ids.every((id) => chosen.has(id)) ? others : [...others, ...ids];
+}
+
+/** How many of the grid's rows are selected but not among the rows shown: those a filter hides. A stale id counts for nothing. */
+export function hiddenSelectionCount(
+    selected: readonly string[],
+    allIds: readonly string[],
+    shownIds: readonly string[],
+): number {
+    const shown = new Set(shownIds);
+    const chosen = new Set(selected);
+    return allIds.filter((id) => chosen.has(id) && !shown.has(id)).length;
+}
+
 /** Where a column goes when it is moved to a visible position: the new full order and the position it landed on, or `null`. */
 export function moveColumnOrder(
     visibleIds: readonly string[],

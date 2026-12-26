@@ -82,6 +82,10 @@
       "descending": "Rendezve {header} szerint, csökkenő sorrendben",
       "none": "A(z) {header} szerinti rendezés megszűnt"
     },
+    "hiddenSort": {
+      "ascending": "Rendezve {header} szerint, növekvő sorrendben. Ez az oszlop rejtett",
+      "descending": "Rendezve {header} szerint, csökkenő sorrendben. Ez az oszlop rejtett"
+    },
     "filterAnnouncement": "{matches} sor egyezik a(z) {total} sorból",
     "selectionAnnouncement": "{count} kijelölve",
     "columnMoveAnnouncement": "{header} áthelyezve a(z) {position}. helyre ({count} közül)",

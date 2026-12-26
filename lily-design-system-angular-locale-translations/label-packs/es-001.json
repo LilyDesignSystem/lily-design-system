@@ -82,6 +82,10 @@
       "descending": "Ordenado por {header}, descendente",
       "none": "Se quitó el orden por {header}"
     },
+    "hiddenSort": {
+      "ascending": "Ordenado por {header}, ascendente. Esta columna está oculta",
+      "descending": "Ordenado por {header}, descendente. Esta columna está oculta"
+    },
     "filterAnnouncement": "{matches} de {total} filas coinciden",
     "selectionAnnouncement": "{count} seleccionadas",
     "columnMoveAnnouncement": "{header} se movió a la posición {position} de {count}",

@@ -82,6 +82,10 @@
       "descending": "Rūšiuota pagal {header}, mažėjimo tvarka",
       "none": "Rūšiavimas pagal {header} pašalintas"
     },
+    "hiddenSort": {
+      "ascending": "Rūšiuota pagal {header}, didėjimo tvarka. Šis stulpelis paslėptas",
+      "descending": "Rūšiuota pagal {header}, mažėjimo tvarka. Šis stulpelis paslėptas"
+    },
     "filterAnnouncement": "Atitinka eilučių: {matches} iš {total}",
     "selectionAnnouncement": "Pasirinkta: {count}",
     "columnMoveAnnouncement": "Stulpelis {header} perkeltas į poziciją {position} iš {count}",

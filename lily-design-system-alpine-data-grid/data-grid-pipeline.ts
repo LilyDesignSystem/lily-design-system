@@ -23,6 +23,19 @@ export function orderColumns<Column extends { id: string }>(
 }
 
 /**
+ * The columns to draw. A column in `hiddenIds` is left out only while it is `hidable` and the grid shows the control that
+ * brings it back (`hasControl`): a column nobody can bring back is shown (tasks.md P100-T1).
+ */
+export function shownColumns<Column extends { id: string; hidable?: boolean }>(
+    columns: Column[],
+    hiddenIds: ReadonlySet<string>,
+    hasControl: boolean,
+): Column[] {
+    if (!hasControl || hiddenIds.size === 0) return columns;
+    return columns.filter((column) => !(column.hidable && hiddenIds.has(column.id)));
+}
+
+/**
  * Every word of the filter must appear in the row (any order, any cells). `index` holds one folded text per filterable cell
  * for each entry, in `columnIds` order. With a `field`, the words must all be in that column's cell; an unknown field means
  * the whole row. A `rowFilter` the application supplies is applied as well.
@@ -70,6 +83,23 @@ export function resolveSortKeys<Column extends { id: string }>(
             dir: k.direction === "ascending" ? 1 : k.direction === "descending" ? -1 : 0,
         }))
         .filter((k): k is SortKey<Column> => !!k.column && k.dir !== 0);
+}
+
+/**
+ * The sort keys whose column is not on screen, so no header can say what orders the rows and the grid must say it in words
+ * (tasks.md P100-T3). In the order they apply.
+ */
+export function unseenSortKeys<Column extends { id: string }>(
+    keys: readonly SortKey<Column>[],
+    visible: readonly Column[],
+): { column: Column; direction: "ascending" | "descending" }[] {
+    const seen = new Set(visible.map((column) => column.id));
+    return keys
+        .filter((key) => !seen.has(key.column.id))
+        .map((key) => ({
+            column: key.column,
+            direction: key.dir === 1 ? "ascending" : "descending",
+        }));
 }
 
 /**

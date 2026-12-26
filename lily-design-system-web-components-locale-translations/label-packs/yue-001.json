@@ -38,6 +38,10 @@
       "descending": "已按 {header} 排序,由大到小",
       "none": "已取消按 {header} 排序"
     },
+    "hiddenSort": {
+      "ascending": "已按 {header} 排序,由小到大。呢一欄隱藏咗",
+      "descending": "已按 {header} 排序,由大到小。呢一欄隱藏咗"
+    },
     "filterAnnouncement": "{total} 行入面有 {matches} 行符合",
     "selectionAnnouncement": "已揀 {count} 項",
     "columnMoveAnnouncement": "{header} 已移到第 {position} 位,共 {count} 位",

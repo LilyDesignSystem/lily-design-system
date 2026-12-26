@@ -82,6 +82,10 @@
       "descending": "Nach {header} absteigend sortiert",
       "none": "Sortierung nach {header} aufgehoben"
     },
+    "hiddenSort": {
+      "ascending": "Nach {header} aufsteigend sortiert. Diese Spalte ist ausgeblendet",
+      "descending": "Nach {header} absteigend sortiert. Diese Spalte ist ausgeblendet"
+    },
     "filterAnnouncement": "{matches} von {total} Zeilen passen",
     "selectionAnnouncement": "{count} ausgewählt",
     "columnMoveAnnouncement": "{header} an Position {position} von {count} verschoben",

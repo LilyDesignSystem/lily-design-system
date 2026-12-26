@@ -82,6 +82,10 @@
       "descending": "An jera bisa {header}, daga sama zuwa ƙasa",
       "none": "An cire jerawa bisa {header}"
     },
+    "hiddenSort": {
+      "ascending": "An jera bisa {header}, daga ƙasa zuwa sama. An ɓoye wannan ginshiƙi",
+      "descending": "An jera bisa {header}, daga sama zuwa ƙasa. An ɓoye wannan ginshiƙi"
+    },
     "filterAnnouncement": "Layuka {matches} cikin {total} sun yi daidai",
     "selectionAnnouncement": "An zaɓi {count}",
     "columnMoveAnnouncement": "An mayar da {header} zuwa matsayi na {position} cikin {count}",

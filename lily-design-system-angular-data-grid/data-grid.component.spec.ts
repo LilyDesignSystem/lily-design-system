@@ -54,7 +54,9 @@ function render(
             instance.rowActivate.subscribe((e) =>
                 (value as (row: unknown, id: string) => void)(e.row, e.id),
             );
-        } else if (key.startsWith("onUpdate:")) {
+        } else if (key === "onViewRestore") instance.viewRestore.subscribe(value as never);
+        else if (key === "onPendingRows") instance.pendingRows.subscribe(value as never);
+        else if (key.startsWith("onUpdate:")) {
             const name = key.slice("onUpdate:".length) as
                 "selected" | "columnOrder" | "filter" | "filterField" | "thenBy";
             (instance[name] as unknown as { subscribe: (fn: unknown) => void }).subscribe(value);
@@ -4250,7 +4252,13 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
             }),
         );
         render(DataGrid, {
-            props: { label: "G", columns: cols, rows: people, storageKey: "lily-p80-t5" },
+            props: {
+                label: "G",
+                columns: cols,
+                rows: people,
+                storageKey: "lily-p80-t5",
+                labels: LABELS,
+            },
         });
         await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
         expect(heads().some((h) => h.includes("Name"))).toBe(true);
@@ -4279,6 +4287,7 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
                 rows: people,
                 storageKey: "lily-p80-t5",
                 storageUpgrade,
+                labels: LABELS,
             },
         });
         await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
@@ -4509,5 +4518,191 @@ describe("column resize pointer ownership", () => {
             added.mockRestore();
             removed.mockRestore();
         }
+    });
+});
+
+describe("P100: what a saved view, a filter and live data may do to the rows", () => {
+    const KEY = "lily-p100";
+    const cols: DataGridColumn[] = [
+        { id: "name", header: "Name", sortable: true, filterable: true },
+        { id: "allergy", header: "Allergy", hidable: true },
+        { id: "wait", header: "Wait", sortable: true, hidable: true, type: "number" },
+    ];
+    const people = [
+        { id: "a", name: "Ann", allergy: "Latex", wait: 30 },
+        { id: "b", name: "Bo", allergy: "None", wait: 20 },
+        { id: "c", name: "Cy", allergy: "Nuts", wait: 10 },
+    ];
+    const rowId = (row: Record<string, unknown>) => String(row.id);
+    const heads = () =>
+        [...document.querySelectorAll(".data-table-head .data-table-th")]
+            .map((th) => th.textContent!.trim())
+            .filter(Boolean);
+    const names = () =>
+        bodyRows().map((row) => row.textContent!.match(/Ann|Bo|Cy|Di/)?.[0] ?? row.textContent);
+    const described = () =>
+        (document.querySelector('[role="grid"]')!.getAttribute("aria-describedby") ?? "")
+            .split(" ")
+            .map((id) => document.getElementById(id)?.textContent?.trim())
+            .join(" ");
+    const save = (view: object) =>
+        localStorage.setItem(KEY, JSON.stringify({ version: 1, ...view }));
+    const setup = (props: Record<string, unknown> = {}) =>
+        render(DataGrid, {
+            props: { label: "G", columns: cols, rows: people, rowId, labels: LABELS, ...props },
+        });
+    const header = () => document.querySelector<HTMLInputElement>(".data-table-head input")!;
+    const follow = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    test("P100-T1 a saved view does not hide a column that is no longer hidable", async () => {
+        save({ hiddenColumnIds: ["allergy", "wait"] });
+        const columns = cols.map((c) => (c.id === "allergy" ? { ...c, hidable: false } : c));
+        setup({ storageKey: KEY, columns });
+        await vi.waitFor(() => expect(heads()).toEqual(["Name", "Allergy"]));
+    });
+
+    test("P100-T1 nothing is hidden with no label for the control that would bring it back", async () => {
+        save({ hiddenColumnIds: ["allergy"] });
+        const onViewRestore = vi.fn();
+        setup({ storageKey: KEY, labels: {}, onViewRestore });
+        await vi.waitFor(() => expect(onViewRestore).toHaveBeenCalled());
+        expect(heads()).toEqual(["Name", "Allergy", "Wait"]);
+    });
+
+    test("P100-T6 onViewRestore says what was applied and why the rest was not", async () => {
+        save({ hiddenColumnIds: ["allergy", "gone"], columnWidths: { name: -1, wait: 90 } });
+        const onViewRestore = vi.fn();
+        setup({ storageKey: KEY, onViewRestore });
+        await vi.waitFor(() => expect(onViewRestore).toHaveBeenCalledTimes(1));
+        expect(onViewRestore).toHaveBeenCalledWith({
+            applied: ["columnWidths", "hiddenColumnIds"],
+            dropped: [
+                { part: "columnWidths", reason: "invalid", columnId: "name" },
+                { part: "hiddenColumnIds", reason: "unknown-column", columnId: "gone" },
+            ],
+        });
+    });
+
+    test("P100-T6 with nothing saved, onViewRestore is not called", async () => {
+        const onViewRestore = vi.fn();
+        setup({ storageKey: KEY, onViewRestore });
+        await vi.waitFor(() => expect(localStorage.getItem(KEY)).not.toBeNull());
+        expect(onViewRestore).not.toHaveBeenCalled();
+    });
+
+    test("P100-T2 selected rows a filter hides are exported, in the current sort", async () => {
+        const onExport = vi.fn((_file: { blob: Blob }) => false as const);
+        setup({
+            selectionMode: "multiple",
+            selected: ["a", "b", "c"],
+            filter: "bo",
+            exportScope: "selected",
+            sort: { columnId: "wait", direction: "ascending" },
+            exportHandler: onExport,
+            labels: { ...LABELS, export: "Export", exportCsv: "CSV" },
+        });
+        expect(names()).toEqual(["Bo"]);
+        await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+        await vi.waitFor(() => expect(onExport).toHaveBeenCalled());
+        const text = new TextDecoder().decode(await onExport.mock.calls[0][0].blob.arrayBuffer());
+        expect(text.match(/Ann|Bo|Cy/g)).toEqual(["Cy", "Bo", "Ann"]);
+    });
+
+    test("P100-T2 a selection change says how many selected rows the filter hides", async () => {
+        const selectionAnnouncement = vi.fn(() => "");
+        setup({
+            selectionMode: "multiple",
+            selected: ["a", "c"],
+            filter: "bo",
+            labels: { ...LABELS, selectionAnnouncement },
+        });
+        await fireEvent.click(bodyRows()[0].querySelector("input")!, { ctrlKey: true });
+        expect(selectionAnnouncement).toHaveBeenLastCalledWith(3, 2);
+    });
+
+    test("P100-T2 select-all leaves rows the filter hides as they were", async () => {
+        const onSelectionChange = vi.fn();
+        setup({
+            selectionMode: "multiple",
+            selected: ["a"],
+            filter: "bo",
+            "onUpdate:selected": onSelectionChange,
+        });
+        await fireEvent.click(header());
+        expect(onSelectionChange).toHaveBeenLastCalledWith(["a", "b"]);
+        await fireEvent.click(header());
+        expect(onSelectionChange).toHaveBeenLastCalledWith(["a"]);
+    });
+
+    test("P100-T2 selectAllScope sets what the checkbox covers, and its name can say how many", async () => {
+        const onSelectionChange = vi.fn();
+        const props = {
+            selectionMode: "multiple",
+            pageSize: 2,
+            "onUpdate:selected": onSelectionChange,
+            labels: { ...LABELS, selectAll: (count: number) => `Select ${count} rows` },
+        };
+        const { rerender } = setup(props);
+        expect(header().getAttribute("aria-label")).toBe("Select 3 rows");
+        await rerender({ selectAllScope: "page" });
+        expect(header().getAttribute("aria-label")).toBe("Select 2 rows");
+        await fireEvent.click(header());
+        expect(onSelectionChange).toHaveBeenLastCalledWith(["a", "b"]);
+        expect(header().checked).toBe(true);
+    });
+
+    test("P100-T3 a hidden column that orders the rows is named, and described, until it is shown", async () => {
+        const hiddenSort = (name: string, direction: string) => `Sorted by ${name}, ${direction}`;
+        save({ hiddenColumnIds: ["wait"], sort: { columnId: "wait", direction: "descending" } });
+        setup({ storageKey: KEY, coverageLabel: "3 of 9", labels: { ...LABELS, hiddenSort } });
+        await vi.waitFor(() => expect(described()).toBe("3 of 9 Sorted by Wait, descending"));
+        const toggle = screen.getByRole("checkbox", { name: "Show Wait", hidden: true });
+        await fireEvent.click(toggle);
+        expect(described()).toBe("3 of 9");
+        expect(document.querySelector(".data-grid-hidden-sort")).toBeNull();
+        await fireEvent.click(toggle);
+        expect(described()).toBe("3 of 9 Sorted by Wait, descending");
+    });
+
+    test("P100-T4 holdOrder keeps each row in place, counts what waits, then applies it", async () => {
+        const onPendingRows = vi.fn();
+        const { rerender } = setup({
+            holdOrder: true,
+            onPendingRows,
+            sort: { columnId: "wait", direction: "ascending" },
+        });
+        expect(names()).toEqual(["Cy", "Bo", "Ann"]);
+        const cell = bodyRows()[0].querySelector<HTMLElement>(".data-table-td")!;
+        cell.focus();
+        const rows = [
+            ...people.map((row) => (row.id === "c" ? { ...row, wait: 99 } : row)),
+            { id: "d", name: "Di", allergy: "None", wait: 1 },
+        ];
+        await rerender({ rows });
+        expect(names()).toEqual(["Cy", "Bo", "Ann"]);
+        expect(bodyRows()[0].textContent).toContain("99");
+        expect(onPendingRows).toHaveBeenLastCalledWith({ added: 1, moved: 1, leaving: 0 });
+        await rerender({ holdOrder: false });
+        expect(names()).toEqual(["Di", "Bo", "Ann", "Cy"]);
+        expect(onPendingRows).toHaveBeenLastCalledWith({ added: 0, moved: 0, leaving: 0 });
+        await follow();
+        expect(document.activeElement?.closest(".data-table-row")?.textContent).toContain("Cy");
+    });
+
+    test("a row that moves while the person types in the search box does not take their focus", async () => {
+        setup();
+        bodyRows()[2].querySelector<HTMLElement>(".data-table-td")!.focus();
+        const search = screen.getByRole("searchbox");
+        search.focus();
+        await fireEvent.input(search, { target: { value: "cy" } });
+        await follow();
+        expect(names()).toEqual(["Cy"]);
+        expect(document.activeElement).toBe(search);
+    });
+
+    test("P100-T4 a sort the person makes while held applies at once", async () => {
+        setup({ holdOrder: true });
+        await fireEvent.click(screen.getByRole("button", { name: "Wait" }));
+        expect(names()).toEqual(["Cy", "Bo", "Ann"]);
     });
 });

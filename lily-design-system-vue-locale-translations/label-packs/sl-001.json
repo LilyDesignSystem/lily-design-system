@@ -82,6 +82,10 @@
       "descending": "Razvrščeno po: {header}, padajoče",
       "none": "Razvrščanje po {header} je odstranjeno"
     },
+    "hiddenSort": {
+      "ascending": "Razvrščeno po: {header}, naraščajoče. Ta stolpec je skrit",
+      "descending": "Razvrščeno po: {header}, padajoče. Ta stolpec je skrit"
+    },
     "filterAnnouncement": "Ujemajočih se vrstic: {matches} od {total}",
     "selectionAnnouncement": "Izbranih: {count}",
     "columnMoveAnnouncement": "Stolpec {header} premaknjen na mesto {position} od {count}",

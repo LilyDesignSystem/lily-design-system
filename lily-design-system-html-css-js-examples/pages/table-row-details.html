@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Table row details — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <!-- The adopter's own mark. This one is a fictional organisation, drawn inline. -->
+      <a
+        href="index.html"
+        data-lily-logo
+      >
+        <svg
+          role="img"
+          aria-label="Example Organisation"
+          viewBox="0 0 160 40"
+          width="160"
+          height="40"
+        >
+          <rect
+            width="40"
+            height="40"
+            rx="8"
+            fill="currentColor"
+          ></rect>
+          <text
+            x="50"
+            y="27"
+            font-size="20"
+            font-family="system-ui, sans-serif"
+            fill="currentColor"
+          >
+            Example Org
+          </text>
+        </svg>
+      </a>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="table-row-details.html"
+              aria-current="page"
+              >Table row details</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <h1>Table row details</h1>
+      <p>
+        Each row's button opens a second row straight after it, in one cell across every column. The
+        button says whether it is open and names its row. Recipe: recipes/table/row-details.html.
+      </p>
+      <div
+        class="horizontal-scroller"
+        role="region"
+        aria-label="Appointments"
+        tabindex="0"
+      >
+        <table
+          class="table"
+          aria-label="Appointments"
+        >
+          <thead class="table-head">
+            <tr class="table-row">
+              <th
+                class="table-th"
+                scope="col"
+              >
+                Appointment
+              </th>
+              <th
+                class="table-th"
+                scope="col"
+              >
+                Date
+              </th>
+              <th
+                class="table-th"
+                scope="col"
+              >
+                More
+              </th>
+            </tr>
+          </thead>
+          <tbody class="table-body">
+            <tr class="table-row">
+              <th
+                class="table-th"
+                scope="row"
+              >
+                Physiotherapy
+              </th>
+              <td class="table-td"><time datetime="2027-01-12">12 January</time></td>
+              <td class="table-td">
+                <button
+                  class="button"
+                  type="button"
+                  aria-expanded="true"
+                  aria-label="Details of Physiotherapy"
+                  aria-controls="appointment-1-details"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr
+              class="table-row"
+              id="appointment-1-details"
+            >
+              <td
+                class="table-td"
+                colspan="3"
+              >
+                With Sam Okoro at Riverside Health Centre. Wear loose clothes.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <th
+                class="table-th"
+                scope="row"
+              >
+                Eye test
+              </th>
+              <td class="table-td"><time datetime="2027-01-20">20 January</time></td>
+              <td class="table-td">
+                <button
+                  class="button"
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="Details of Eye test"
+                  aria-controls="appointment-2-details"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr
+              class="table-row"
+              id="appointment-2-details"
+              hidden
+            >
+              <td
+                class="table-td"
+                colspan="3"
+              >
+                With Mei Tanaka at Four Elms Medical Centre. Bring your glasses.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <script
+      src="/assets/js/pages/table-row-details.js"
+      defer
+    ></script>
+  </body>
+</html>

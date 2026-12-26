@@ -93,6 +93,7 @@ tags: [form, required]
 | [skeleton/loading-list](skeleton/loading-list.html)                                   | A loading list: placeholders, one status message, then cards or an empty state                         |
 | [step-list/form-steps](step-list/form-steps.html)                                     | A form asked one step at a time: progress said in words, focus on each step's heading                  |
 | [table/narrow-cards](table/narrow-cards.html)                                         | A table row on a wide screen and its card on a narrow one                                              |
+| [table/row-details](table/row-details.html)                                           | A row whose button opens its details in a second row, across every column                              |
 | [collection-list/independent-actions](collection-list/independent-actions.html)       | A single-link card beside an item whose actions keep their own targets                                 |
 | [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html)     | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space          |
 | [button/staff-density](button/staff-density.html)                                     | Staff density: a 32px compact action beside a 40px standard one, and the staff type scale              |

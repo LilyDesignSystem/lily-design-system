@@ -82,6 +82,10 @@
       "descending": "Seřazeno podle: {header}, sestupně",
       "none": "Řazení podle {header} bylo zrušeno"
     },
+    "hiddenSort": {
+      "ascending": "Seřazeno podle: {header}, vzestupně. Tento sloupec je skrytý",
+      "descending": "Seřazeno podle: {header}, sestupně. Tento sloupec je skrytý"
+    },
     "filterAnnouncement": "Odpovídá řádků: {matches} z {total}",
     "selectionAnnouncement": "Vybráno: {count}",
     "columnMoveAnnouncement": "Sloupec {header} přesunut na pozici {position} z {count}",

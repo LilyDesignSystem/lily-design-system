@@ -82,6 +82,10 @@
       "descending": "{header} sütununa göre azalan sırada sıralandı",
       "none": "{header} sütununa göre sıralama kaldırıldı"
     },
+    "hiddenSort": {
+      "ascending": "{header} sütununa göre artan sırada sıralandı. Bu sütun gizli",
+      "descending": "{header} sütununa göre azalan sırada sıralandı. Bu sütun gizli"
+    },
     "filterAnnouncement": "{total} satırdan {matches} tanesi eşleşiyor",
     "selectionAnnouncement": "{count} seçildi",
     "columnMoveAnnouncement": "{header} sütunu {count} içinde {position}. konuma taşındı",

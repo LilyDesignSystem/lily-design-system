@@ -82,6 +82,10 @@
       "descending": "Diurutkan menurut {header}, turun",
       "none": "Pengurutan menurut {header} dihapus"
     },
+    "hiddenSort": {
+      "ascending": "Diurutkan menurut {header}, naik. Kolom ini disembunyikan",
+      "descending": "Diurutkan menurut {header}, turun. Kolom ini disembunyikan"
+    },
     "filterAnnouncement": "{matches} dari {total} baris cocok",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dipindahkan ke posisi {position} dari {count}",

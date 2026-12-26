@@ -38,6 +38,10 @@
       "descending": "Sortéiert no {header}, erofgaangend",
       "none": "D'Sortéierung no {header} ass ewechgeholl"
     },
+    "hiddenSort": {
+      "ascending": "Sortéiert no {header}, eropgaangend. Dës Kolonn ass verstoppt",
+      "descending": "Sortéiert no {header}, erofgaangend. Dës Kolonn ass verstoppt"
+    },
     "filterAnnouncement": "{matches} vun {total} Zeilen passen",
     "selectionAnnouncement": "{count} ausgewielt",
     "columnMoveAnnouncement": "{header} op Plaz {position} vun {count} geréckt",

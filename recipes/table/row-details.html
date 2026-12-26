@@ -1,0 +1,119 @@
+---
+title: "Table: a row that opens its details beneath it"
+components:
+  [table, table-head, table-body, table-row, table-th, table-td, button, horizontal-scroller]
+tags: [table, disclosure, details, expandable]
+built-against: ["@lilydesignsystem/html-headless@0.18.0", "@lilydesignsystem/themes@0.14.0"]
+imports: [Table, TableHead, TableBody, TableRow, TableTH, TableTD, Button, HorizontalScroller]
+theme-groups: [Header cells, Body cells, Button variants]
+keyboard-tests: [lily-design-system-html-css-js-examples/e2e/table-row-details.spec.ts]
+---
+
+<!-- A row with a button that opens a second row straight after it (tasks.md P100-T10). The button's aria-expanded says
+     whether it is open, and its name starts with its visible word and ends with the row it belongs to, so a list of
+     buttons is not "Details, Details". The second row holds one cell across every column: colspan is the number of
+     columns, so change it when a column is added or hidden. A closed row is hidden, never only clipped, so nobody tabs
+     into it. Opening moves no focus: the details are the next thing read. This is a plain table, so Tab goes from button
+     to button and there are no arrow keys; in a role="grid" table a cell across every column breaks the grid's column
+     count. Keep which rows are open by record id, so sorting or a refresh does not open another record. The table is in
+     a horizontal-scroller, so on a narrow screen it scrolls and the page does not. Host provides: the rows, their words
+     and which are open. Emits: a click on the button, by pointer, Enter or Space. -->
+<div
+  class="horizontal-scroller"
+  role="region"
+  aria-label="Appointments"
+  tabindex="0"
+>
+  <table
+    class="table"
+    aria-label="Appointments"
+  >
+    <thead class="table-head">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Appointment
+        </th>
+        <th
+          class="table-th"
+          scope="col"
+        >
+          Date
+        </th>
+        <th
+          class="table-th"
+          scope="col"
+        >
+          More
+        </th>
+      </tr>
+    </thead>
+    <tbody class="table-body">
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="row"
+        >
+          Physiotherapy
+        </th>
+        <td class="table-td"><time datetime="2027-01-12">12 January</time></td>
+        <td class="table-td">
+          <button
+            class="button"
+            type="button"
+            aria-expanded="true"
+            aria-label="Details of Physiotherapy"
+            aria-controls="appointment-1-details"
+          >
+            Details
+          </button>
+        </td>
+      </tr>
+      <tr
+        class="table-row"
+        id="appointment-1-details"
+      >
+        <td
+          class="table-td"
+          colspan="3"
+        >
+          With Sam Okoro at Riverside Health Centre. Wear loose clothes.
+        </td>
+      </tr>
+      <tr class="table-row">
+        <th
+          class="table-th"
+          scope="row"
+        >
+          Eye test
+        </th>
+        <td class="table-td"><time datetime="2027-01-20">20 January</time></td>
+        <td class="table-td">
+          <button
+            class="button"
+            type="button"
+            aria-expanded="false"
+            aria-label="Details of Eye test"
+            aria-controls="appointment-2-details"
+          >
+            Details
+          </button>
+        </td>
+      </tr>
+      <tr
+        class="table-row"
+        id="appointment-2-details"
+        hidden
+      >
+        <td
+          class="table-td"
+          colspan="3"
+        >
+          With Mei Tanaka at Four Elms Medical Centre. Bring your glasses.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

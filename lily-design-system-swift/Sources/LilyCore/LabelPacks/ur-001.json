@@ -82,6 +82,10 @@
       "descending": "{header} کے مطابق نزولی ترتیب میں",
       "none": "{header} کے مطابق ترتیب ہٹا دی گئی"
     },
+    "hiddenSort": {
+      "ascending": "{header} کے مطابق صعودی ترتیب میں۔ یہ کالم چھپا ہوا ہے",
+      "descending": "{header} کے مطابق نزولی ترتیب میں۔ یہ کالم چھپا ہوا ہے"
+    },
     "filterAnnouncement": "{total} قطاروں میں سے {matches} مطابقت رکھتی ہیں",
     "selectionAnnouncement": "{count} منتخب",
     "columnMoveAnnouncement": "{header} کو {count} میں سے مقام {position} پر منتقل کیا گیا",

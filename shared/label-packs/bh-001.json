@@ -83,6 +83,10 @@
       "descending": "{header} के हिसाब से क्रम में लगावल गइल, घटत क्रम में",
       "none": "{header} के हिसाब से क्रम हटावल गइल"
     },
+    "hiddenSort": {
+      "ascending": "{header} के हिसाब से क्रम में लगावल गइल, बढ़त क्रम में। ई स्तंभ छिपल बा",
+      "descending": "{header} के हिसाब से क्रम में लगावल गइल, घटत क्रम में। ई स्तंभ छिपल बा"
+    },
     "filterAnnouncement": "{total} पंक्ति में से {matches} मेल खात बा",
     "selectionAnnouncement": "{count} चुनल गइल",
     "columnMoveAnnouncement": "{header} के जगह {position} / {count} पर ले जावल गइल",

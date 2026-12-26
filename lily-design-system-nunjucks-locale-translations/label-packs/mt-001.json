@@ -82,6 +82,10 @@
       "descending": "Ordnat skont {header}, dixxendenti",
       "none": "Tneħħa l-ordni skont {header}"
     },
+    "hiddenSort": {
+      "ascending": "Ordnat skont {header}, axxendenti. Din il-kolonna hija moħbija",
+      "descending": "Ordnat skont {header}, dixxendenti. Din il-kolonna hija moħbija"
+    },
     "filterAnnouncement": "{matches} minn {total} ringieli jaqblu",
     "selectionAnnouncement": "{count} magħżula",
     "columnMoveAnnouncement": "{header} tmexxiet għall-pożizzjoni {position} minn {count}",

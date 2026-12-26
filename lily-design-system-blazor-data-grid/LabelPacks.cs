@@ -210,6 +210,7 @@ public static class DataGridLabelPack
         PageStatus = pack.Fn<int, int, int>(H, "pageStatus", (p, c, r) => new[] { ("page", (object?)p), ("pageCount", c), ("rowCount", r) }),
         PageAnnouncement = pack.Fn<int, int>(H, "pageAnnouncement", (p, c) => new[] { ("page", (object?)p), ("pageCount", c) }),
         SortAnnouncement = pack.Pick<string, DataGridSortDirection>(H, "sortAnnouncement", (_, d) => LabelPack.Id(d), (h, _) => new[] { ("header", (object?)h) }),
+        HiddenSort = pack.Pick<string, DataGridSortDirection>(H, "hiddenSort", (_, d) => LabelPack.Id(d), (h, _) => new[] { ("header", (object?)h) }),
         FilterAnnouncement = pack.Fn<int, int>(H, "filterAnnouncement", (m, t) => new[] { ("matches", (object?)m), ("total", t) }),
         SelectionAnnouncement = pack.Fn<int>(H, "selectionAnnouncement", n => new[] { ("count", (object?)n) }),
         ColumnMoveAnnouncement = pack.Fn<string, int, int>(H, "columnMoveAnnouncement", (h, p, c) => new[] { ("header", (object?)h), ("position", p), ("count", c) }),

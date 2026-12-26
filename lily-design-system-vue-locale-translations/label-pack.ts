@@ -68,6 +68,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         pageStatus: ["page", "pageCount", "#rowCount"],
         pageAnnouncement: ["page", "#pageCount"],
         sortAnnouncement: ["header", "@direction"],
+        hiddenSort: ["header", "@direction"],
         filterAnnouncement: ["#matches", "total"],
         selectionAnnouncement: ["count"],
         columnMoveAnnouncement: ["header", "position", "count"],

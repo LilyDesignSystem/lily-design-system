@@ -1008,7 +1008,12 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
                 sort: { columnId: "gone", direction: "ascending" },
             }),
         );
-        mount({ columns: cols, rows: people, storageKey: "lily-p80-t5" });
+        mount({
+            columns: cols,
+            rows: people,
+            labels: { columnVisibility: "Columns" },
+            storageKey: "lily-p80-t5",
+        });
         await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
         expect(heads().some((h) => h.includes("Name"))).toBe(true);
         expect(document.querySelector(".data-table-head")!.innerHTML).not.toContain("-5px");
@@ -1018,7 +1023,12 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
 
     test("unreadable saved text is ignored, without an error", async () => {
         localStorage.setItem("lily-p80-t5", "{ not json");
-        mount({ columns: cols, rows: people, storageKey: "lily-p80-t5" });
+        mount({
+            columns: cols,
+            rows: people,
+            labels: { columnVisibility: "Columns" },
+            storageKey: "lily-p80-t5",
+        });
         await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(true));
     });
 
@@ -1027,7 +1037,13 @@ describe("a saved view survives a change of shape (P80-T5)", () => {
         const storageUpgrade = vi.fn((saved: Record<string, unknown>) => ({
             hiddenColumnIds: saved["hidden"],
         }));
-        mount({ columns: cols, rows: people, storageKey: "lily-p80-t5", storageUpgrade });
+        mount({
+            columns: cols,
+            rows: people,
+            labels: { columnVisibility: "Columns" },
+            storageKey: "lily-p80-t5",
+            storageUpgrade,
+        });
         await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
         expect(storageUpgrade).toHaveBeenCalledWith({ hidden: ["email"] }, 0);
         await vi.waitFor(() =>

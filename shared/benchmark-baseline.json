@@ -1,18 +1,70 @@
 {
   "machine": "Apple M4 Max, darwin arm64, Node 26.8.1",
   "cases": {
-    "data grid, 10,000 rows: search: matchesSearch over every row": 10.28,
-    "data grid, 10,000 rows: search: highlightSegments on 1,000 rows": 11.21,
-    "data grid, 10,000 rows: filter: toPredicate built once, applied to every row": 6.047,
-    "data grid, 10,000 rows: sort: text with a locale's collator": 7.05,
-    "data grid, 10,000 rows: sort: text without a locale": 1.73,
-    "data grid, 10,000 rows: sort: numbers": 1.68,
-    "data grid, 10,000 rows: export: toCsv": 5.181,
-    "data grid, 10,000 rows: export: toXlsx": 27.6,
-    "Gantt chart, 1,000 tasks: criticalPath": 1.247,
-    "Gantt chart, 1,000 tasks: criticalPath, working days": 1.263,
-    "listbox, 5,000 options: type-ahead: findTypeaheadMatch with no match": 0.6929,
-    "listbox, 5,000 options: keys: 1,000 ArrowDown transitions": 0.01208,
-    "year of days: yearOfDaysCells for a leap year": 0.236
+    "data grid, 10,000 rows: search: matchesSearch over every row": {
+      "mean": 4.617,
+      "min": 4.533,
+      "max": 4.716
+    },
+    "data grid, 10,000 rows: search: highlightSegments on 1,000 rows": {
+      "mean": 8.515,
+      "min": 8.319,
+      "max": 8.725
+    },
+    "data grid, 10,000 rows: filter: toPredicate built once, applied to every row": {
+      "mean": 3.959,
+      "min": 3.827,
+      "max": 4.127
+    },
+    "data grid, 10,000 rows: sort: text with a locale's collator": {
+      "mean": 6.994,
+      "min": 6.809,
+      "max": 7.114
+    },
+    "data grid, 10,000 rows: sort: text without a locale": {
+      "mean": 1.841,
+      "min": 1.794,
+      "max": 1.879
+    },
+    "data grid, 10,000 rows: sort: numbers": {
+      "mean": 1.611,
+      "min": 1.563,
+      "max": 1.664
+    },
+    "data grid, 10,000 rows: export: toCsv": {
+      "mean": 3.865,
+      "min": 3.674,
+      "max": 3.997
+    },
+    "data grid, 10,000 rows: export: toXlsx": {
+      "mean": 28.6,
+      "min": 28.21,
+      "max": 29.16
+    },
+    "Gantt chart, 1,000 tasks: criticalPath": {
+      "mean": 0.9675,
+      "min": 0.9257,
+      "max": 0.9972
+    },
+    "Gantt chart, 1,000 tasks: criticalPath, working days": {
+      "mean": 1.269,
+      "min": 1.251,
+      "max": 1.29
+    },
+    "listbox, 5,000 options: type-ahead: findTypeaheadMatch with no match": {
+      "mean": 0.6616,
+      "min": 0.6545,
+      "max": 0.6727
+    },
+    "listbox, 5,000 options: keys: 1,000 ArrowDown transitions": {
+      "mean": 0.006734,
+      "min": 0.006528,
+      "max": 0.006993
+    },
+    "year of days: yearOfDaysCells for a leap year": {
+      "mean": 0.1664,
+      "min": 0.1646,
+      "max": 0.1692
+    }
   }
 }

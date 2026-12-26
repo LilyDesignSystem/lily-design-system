@@ -82,6 +82,10 @@
       "descending": "Sorteeritud veeru {header} järgi kahanevalt",
       "none": "Veeru {header} järgi sortimine eemaldatud"
     },
+    "hiddenSort": {
+      "ascending": "Sorteeritud veeru {header} järgi kasvavalt. See veerg on peidetud",
+      "descending": "Sorteeritud veeru {header} järgi kahanevalt. See veerg on peidetud"
+    },
     "filterAnnouncement": "Sobib {matches} / {total} rida",
     "selectionAnnouncement": "Valitud: {count}",
     "columnMoveAnnouncement": "Veerg {header} liigutatud kohale {position} / {count}",

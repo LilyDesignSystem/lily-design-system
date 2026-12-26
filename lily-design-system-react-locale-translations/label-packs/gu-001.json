@@ -82,6 +82,10 @@
       "descending": "{header} પ્રમાણે ગોઠવ્યું, ઉતરતા ક્રમમાં",
       "none": "{header} પ્રમાણેનો ક્રમ દૂર કર્યો"
     },
+    "hiddenSort": {
+      "ascending": "{header} પ્રમાણે ગોઠવ્યું, ચડતા ક્રમમાં. આ સ્તંભ છુપાયેલો છે",
+      "descending": "{header} પ્રમાણે ગોઠવ્યું, ઉતરતા ક્રમમાં. આ સ્તંભ છુપાયેલો છે"
+    },
     "filterAnnouncement": "{total} પંક્તિઓમાંથી {matches} મેળ ખાય છે",
     "selectionAnnouncement": "{count} પસંદ કર્યા",
     "columnMoveAnnouncement": "{header} સ્થાન {position} / {count} પર ખસેડ્યો",

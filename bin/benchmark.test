@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# bin/benchmark.test -- bin/benchmark refuses a grid case that measured nothing and marks uneven runs (tasks.md P100-T7).
+set -euo pipefail
+cd "$(dirname "$0")"
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { controlFailure, runSpread } from "./benchmark-controls.mjs";
+
+const grid = { grid: true };
+const scroll = { grid: true, scroll: true };
+assert.equal(controlFailure({ given: 0, drawn: 0 }, grid), "no rows were drawn");
+assert.equal(controlFailure({}, grid), "no row counts were recorded");
+assert.equal(controlFailure({ given: 1000, drawn: 1000 }, grid), null);
+assert.equal(controlFailure({ given: 1000, drawn: 10 }, grid), "10 of 1000 rows were drawn");
+assert.equal(controlFailure({ given: 1000, drawn: 20, virtual: true }, grid), null);
+assert.match(controlFailure({ given: 1000, drawn: 1000, virtual: true }, grid), /all 1000 rows/);
+assert.equal(controlFailure({ given: 9, drawn: 9, moved: 0 }, scroll), "the scroll did not move");
+assert.equal(controlFailure({ given: 9, drawn: 9, moved: 40 }, scroll), null);
+assert.equal(controlFailure({}), null);
+assert.deepEqual(runSpread([2, 1, 1.5]), { min: 1, max: 2, uneven: false });
+assert.deepEqual(runSpread([1, 2.1]), { min: 1, max: 2.1, uneven: true });
+assert.deepEqual(runSpread(undefined), { uneven: false });
+console.log("bin/benchmark.test: OK");
+JS

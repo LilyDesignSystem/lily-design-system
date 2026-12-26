@@ -181,19 +181,24 @@ group("year of days", () => {
 });
 
 test("benchmarks", { timeout: 600_000 }, async () => {
-    const results: Record<string, { mean: number; p99: number; samples: number }> = {};
+    const results: Record<string, { mean: number; runs: number[] }> = {};
     for (const [name, fn, iterations] of CASES) {
-        const b = new Bench({ time: 500, warmupTime: 100, iterations: iterations ?? 10 });
-        b.add(name, fn);
-        await b.run();
-        const latency = b.tasks[0].result?.latency;
-        const error = (b.tasks[0].result as { error?: unknown } | undefined)?.error;
-        if (!latency) throw new Error(`${name}: no result: ${String(error)}`);
-        results[name] = {
-            mean: latency.mean,
-            p99: latency.p99 ?? latency.max,
-            samples: latency.samplesCount,
-        };
+        // Three runs, so bin/benchmark can say when they disagree (tasks.md P100-T7).
+        const runs: number[] = [];
+        for (let run = 0; run < 3; run++) {
+            const b = new Bench({
+                time: 170,
+                warmupTime: 50,
+                iterations: Math.ceil((iterations ?? 10) / 3),
+            });
+            b.add(name, fn);
+            await b.run();
+            const latency = b.tasks[0].result?.latency;
+            const error = (b.tasks[0].result as { error?: unknown } | undefined)?.error;
+            if (!latency) throw new Error(`${name}: no result: ${String(error)}`);
+            runs.push(latency.mean);
+        }
+        results[name] = { mean: runs.reduce((a, b) => a + b, 0) / runs.length, runs };
     }
     mkdirSync("reports", { recursive: true });
     writeFileSync("reports/benchmark.json", JSON.stringify(results, null, 2) + "\n");

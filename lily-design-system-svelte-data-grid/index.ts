@@ -89,3 +89,12 @@ export {
     requiredLabels,
 } from "./label-coverage";
 export type { LabelFeatures, LabelKind } from "./label-coverage";
+export { applyRowChanges } from "./row-changes";
+export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes";
+export type { PendingRows } from "./data-grid-hold";
+export type {
+    ViewStateDrop,
+    ViewStateDropReason,
+    ViewStatePart,
+    ViewStateReport,
+} from "./data-grid-view-state";

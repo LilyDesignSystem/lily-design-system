@@ -23,13 +23,17 @@
         pagePlan,
         resolveSortKeys,
         scrollToReveal,
+        shownColumns,
         sortEntries,
+        unseenSortKeys,
         windowItems,
         type RenderItem,
     } from "./data-grid-pipeline";
     import {
         clampWidth,
+        hiddenSelectionCount,
         moveColumnOrder,
+        nextSelectAll,
         nextSelection,
         nextSort,
         pinnedOffset,
@@ -57,7 +61,8 @@
         normaliseWidgets,
         WIDGET_SELECTOR,
     } from "./data-grid-cells";
-    import { loadViewState, saveViewState } from "./data-grid-view-state";
+    import { holdEntries, NOTHING_PENDING, type HeldOrder } from "./data-grid-hold";
+    import { restoreViewState, saveViewState, viewStateColumns } from "./data-grid-view-state";
     import { missingLabels, type LabelFeatures } from "./label-coverage";
     import {
         EMPTY_HISTORY,
@@ -172,6 +177,7 @@
         selectionMode = "none",
         selected = $bindable<string[]>([]),
         onSelectionChange,
+        selectAllScope = "all",
         filter = $bindable(""),
         rowFilter = undefined,
         movableColumns = false,
@@ -188,6 +194,9 @@
         page = $bindable(1),
         storageKey,
         storageUpgrade,
+        onViewRestore,
+        holdOrder = false,
+        onPendingRows,
         messages: labels = {},
         mode = "grid",
         rowClass,
@@ -245,6 +254,7 @@
         selection: selectionMode !== "none",
         pagination: !!pageSize,
         hidableColumns: columns.some((c) => c.hidable),
+        hiddenSort: columns.some((c) => c.hidable && c.sortable),
         resizableColumns: columns.some((c) => c.resizable),
         editing: !!onCellEdit,
         sorting: columns.some((c) => c.sortable),
@@ -277,7 +287,10 @@
 
     // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
     const orderedColumns = $derived(orderColumns(columns, columnOrder));
-    const visibleColumns = $derived(orderedColumns.filter((c) => !hiddenColumnIds.has(c.id)));
+    // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
+    const visibleColumns = $derived(
+        shownColumns(orderedColumns, hiddenColumnIds, !!labels.columnVisibility),
+    );
     const hidableColumns = $derived(columns.filter((c) => c.hidable));
 
     // Each row's id is derived once, from its position in `rows`, so it
@@ -316,8 +329,48 @@
     /** The sort keys in order: the primary, then `thenBy`, each with a real, sortable column and a direction. */
     const sortKeys = $derived(resolveSortKeys(sort, thenBy, columns));
 
-    const sortedEntries = $derived(
+    const liveEntries = $derived(
         sortEntries(filteredEntries, sortKeys, { read: defaultAccessor, locale, nulls }),
+    );
+
+    // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one
+    // reading to the next, and is not reactive: it follows the rows, it does not drive them.
+    let held: HeldOrder | null = null;
+    const shown = $derived.by(() => {
+        const next = holdEntries({
+            hold: holdOrder,
+            key: JSON.stringify([sort, thenBy, filter, filterField]),
+            held,
+            live: liveEntries,
+            all: entries,
+        });
+        held = next.held;
+        return next;
+    });
+    const sortedEntries = $derived(shown.entries);
+
+    let reportedPending = NOTHING_PENDING;
+    $effect(() => {
+        const { added, moved, leaving } = shown.pending;
+        const last = reportedPending;
+        if (added === last.added && moved === last.moved && leaving === last.leaving) return;
+        reportedPending = { added, moved, leaving };
+        untrack(() => onPendingRows?.(reportedPending));
+    });
+
+    /** What orders the rows but has no header on screen to say so (P100-T3). */
+    const hiddenSorts = $derived(
+        labels.hiddenSort
+            ? unseenSortKeys(sortKeys, visibleColumns).map((key) => ({
+                  id: `${gridId}-hidden-sort-${key.column.id}`,
+                  text: labels.hiddenSort!(key.column.header, key.direction),
+              }))
+            : [],
+    );
+    const describedBy = $derived(
+        [...(coverageLabel ? [`${gridId}-coverage`] : []), ...hiddenSorts.map((s) => s.id)].join(
+            " ",
+        ) || undefined,
     );
 
     const plan = $derived(pagePlan(sortedEntries.length, page, pageSize));
@@ -376,11 +429,13 @@
 
     // O(1) membership instead of `selected.includes` per row.
     const selectedSet = $derived(new Set(selected));
+    // The rows the select-all checkbox covers: every page of what the filter leaves, or this page.
+    const selectAllEntries = $derived(selectAllScope === "page" ? pageEntries : sortedEntries);
     const allSelected = $derived(
-        sortedEntries.length > 0 && sortedEntries.every((entry) => selectedSet.has(entry.id)),
+        selectAllEntries.length > 0 && selectAllEntries.every((entry) => selectedSet.has(entry.id)),
     );
     const someSelected = $derived(
-        !allSelected && sortedEntries.some((entry) => selectedSet.has(entry.id)),
+        !allSelected && selectAllEntries.some((entry) => selectedSet.has(entry.id)),
     );
 
     function announce(message: string | undefined): void {
@@ -456,7 +511,16 @@
     function setSelected(next: string[]): void {
         selected = next;
         onSelectionChange?.(next);
-        announce(labels.selectionAnnouncement?.(next.length));
+        announce(
+            labels.selectionAnnouncement?.(
+                next.length,
+                hiddenSelectionCount(
+                    next,
+                    entries.map((entry) => entry.id),
+                    sortedEntries.map((entry) => entry.id),
+                ),
+            ),
+        );
     }
 
     /** `index` is the row's position in `sortedEntries`, not on the current page. */
@@ -479,11 +543,12 @@
     }
 
     function toggleSelectAll(): void {
-        if (allSelected) {
-            setSelected([]);
-        } else {
-            setSelected(sortedEntries.map((entry) => entry.id));
-        }
+        setSelected(
+            nextSelectAll(
+                selected,
+                selectAllEntries.map((entry) => entry.id),
+            ),
+        );
     }
 
     // ---------------------------------------------------------------
@@ -594,6 +659,14 @@
 
     // When the rows on the page change, the roving position follows its record by id. A record that is no longer on the
     // page leaves the position where it is, clamped, so the grid stays in the tab order (§8.150).
+    // Moving a row in the document drops the focus inside it, so whether a row held focus is read before the rows move.
+    let rowHadFocus = false;
+    $effect.pre(() => {
+        void pageEntries;
+        rowHadFocus =
+            !!document.activeElement?.closest(".data-table-body") &&
+            !!untrack(() => rootEl)?.contains(document.activeElement);
+    });
     $effect(() => {
         const entries = pageEntries;
         const id = focusedRowId;
@@ -601,8 +674,7 @@
         const index = entries.findIndex((entry) => entry.id === id);
         if (index < 0 || index === untrack(() => focusedRow)) return;
         focusedRow = index;
-        const root = untrack(() => rootEl);
-        if (root?.contains(document.activeElement)) focusActiveCell();
+        if (rowHadFocus) focusActiveCell();
     });
 
     function moveFocus(row: number, col: number): void {
@@ -618,9 +690,14 @@
     // ---------------------------------------------------------------
 
     const exportColumns = $derived(visibleColumns.filter((c) => c.exportable !== false));
+    // "selected" is what the person chose, also when a filter hides some of it (P100-T2).
     const exportEntries = $derived(
         exportScope === "selected"
-            ? sortedEntries.filter((entry) => selectedSet.has(entry.id))
+            ? sortEntries(
+                  entries.filter((entry) => selectedSet.has(entry.id)),
+                  sortKeys,
+                  { read: defaultAccessor, locale, nulls },
+              )
             : sortedEntries,
     );
     const hasExportButtons = $derived(
@@ -1054,10 +1131,13 @@
         if (storageKey === restoredKey) return;
         restoredKey = storageKey;
         if (!storageKey) return;
-        const saved = loadViewState<DataGridSort>(storageKey, {
-            columnIds: columns.map((c) => c.id),
+        const restored = restoreViewState<DataGridSort>(storageKey, {
+            ...viewStateColumns(columns, !!labels.columnVisibility),
             upgrade: storageUpgrade,
         });
+        if (!restored) return;
+        untrack(() => onViewRestore?.(restored.report));
+        const saved = restored.view;
         if (!saved) return;
         if (saved.columnWidths) columnWidths = saved.columnWidths;
         if (saved.hiddenColumnIds) hiddenColumnIds = new Set(saved.hiddenColumnIds);
@@ -1518,7 +1598,7 @@
             data-consumer-keys="true"
             {caption}
             role={isGrid ? "grid" : "table"}
-            aria-describedby={coverageLabel ? `${gridId}-coverage` : undefined}
+            aria-describedby={describedBy}
             aria-rowcount={isGrid ? rowCount : undefined}
             aria-busy={busy ? "true" : undefined}
             data-failed={failed ? "" : undefined}
@@ -1545,7 +1625,9 @@
                                     type="checkbox"
                                     data-grid-own
                                     tabindex={isGrid ? -1 : undefined}
-                                    aria-label={labels.selectAll}
+                                    aria-label={typeof labels.selectAll === "function"
+                                        ? labels.selectAll(selectAllEntries.length)
+                                        : labels.selectAll}
                                     checked={allSelected}
                                     use:indeterminateAction={someSelected}
                                     onclick={toggleSelectAll}
@@ -1825,6 +1907,14 @@
             {coverageLabel}
         </p>
     {/if}
+    {#each hiddenSorts as hiddenSort (hiddenSort.id)}
+        <p
+            class="data-grid-hidden-sort"
+            id={hiddenSort.id}
+        >
+            {hiddenSort.text}
+        </p>
+    {/each}
 
     {#if scroll}
         <!-- A scrollable region must be reachable by keyboard (WCAG 2.1.1; axe `scrollable-region-focusable`).

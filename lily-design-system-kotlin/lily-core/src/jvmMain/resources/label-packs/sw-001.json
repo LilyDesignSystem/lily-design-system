@@ -38,6 +38,10 @@
       "descending": "Imepangwa kwa {header}, kushuka",
       "none": "Upangaji kwa {header} umeondolewa"
     },
+    "hiddenSort": {
+      "ascending": "Imepangwa kwa {header}, kupanda. Safu wima hii imefichwa",
+      "descending": "Imepangwa kwa {header}, kushuka. Safu wima hii imefichwa"
+    },
     "filterAnnouncement": "{matches} kati ya safu mlalo {total} zinalingana",
     "selectionAnnouncement": "{count} zimechaguliwa",
     "columnMoveAnnouncement": "{header} imehamishwa hadi nafasi ya {position} kati ya {count}",

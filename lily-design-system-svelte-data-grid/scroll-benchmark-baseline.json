@@ -1,21 +1,85 @@
 {
   "machine": "Apple M4 Max, darwin arm64, Node 26.8.1",
   "cases": {
-    "scroll, 1,000 rows": 16.67,
-    "scroll, 4,000 rows": 16.67,
-    "scroll, 8,000 rows": 16.67,
-    "scroll, 16,000 rows": 16.67,
-    "scroll, 24,000 rows": 16.78,
-    "scroll, 32,000 rows": 16.67,
-    "scroll, 10,000 rows, virtualized": 16.67,
-    "scroll, 100,000 rows, virtualized": 16.67,
-    "scroll, 1,000 rows, CPU 4x slower": 16.67,
-    "scroll, 4,000 rows, CPU 4x slower": 16.67,
-    "scroll, 8,000 rows, CPU 4x slower": 16.67,
-    "scroll, 16,000 rows, CPU 4x slower": 16.67,
-    "scroll, 24,000 rows, CPU 4x slower": 17.67,
-    "scroll, 32,000 rows, CPU 4x slower": 17.89,
-    "scroll, 10,000 rows, virtualized, CPU 4x slower": 16.67,
-    "scroll, 100,000 rows, virtualized, CPU 4x slower": 16.67
+    "scroll, 1,000 rows": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 4,000 rows": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 8,000 rows": {
+      "mean": 16.67,
+      "min": 16.67,
+      "max": 16.67
+    },
+    "scroll, 16,000 rows": {
+      "mean": 16.67,
+      "min": 16.67,
+      "max": 16.67
+    },
+    "scroll, 24,000 rows": {
+      "mean": 16.78,
+      "min": 16.67,
+      "max": 17
+    },
+    "scroll, 32,000 rows": {
+      "mean": 17.67,
+      "min": 16.67,
+      "max": 19.67
+    },
+    "scroll, 10,000 rows, virtualized": {
+      "mean": 16.67,
+      "min": 16.67,
+      "max": 16.67
+    },
+    "scroll, 100,000 rows, virtualized": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 1,000 rows, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 4,000 rows, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.67,
+      "max": 16.67
+    },
+    "scroll, 8,000 rows, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 16,000 rows, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 24,000 rows, CPU 4x slower": {
+      "mean": 17.33,
+      "min": 16.66,
+      "max": 18.66
+    },
+    "scroll, 32,000 rows, CPU 4x slower": {
+      "mean": 17.67,
+      "min": 17,
+      "max": 18
+    },
+    "scroll, 10,000 rows, virtualized, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    },
+    "scroll, 100,000 rows, virtualized, CPU 4x slower": {
+      "mean": 16.67,
+      "min": 16.66,
+      "max": 16.67
+    }
   }
 }

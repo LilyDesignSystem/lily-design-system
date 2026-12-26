@@ -60,13 +60,17 @@ import {
     pagePlan,
     resolveSortKeys,
     scrollToReveal,
+    shownColumns,
     sortEntries,
+    unseenSortKeys,
     windowItems,
     type RenderItem,
 } from "./data-grid-pipeline.js";
 import {
     clampWidth,
+    hiddenSelectionCount,
     moveColumnOrder,
+    nextSelectAll,
     nextSelection,
     nextSort,
     pinnedOffset,
@@ -94,7 +98,19 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells.js";
-import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state.js";
+import {
+    holdEntries,
+    NOTHING_PENDING,
+    type HeldOrder,
+    type PendingRows,
+} from "./data-grid-hold.js";
+import {
+    restoreViewState,
+    saveViewState,
+    viewStateColumns,
+    type ViewStateReport,
+    type ViewStateUpgrade,
+} from "./data-grid-view-state.js";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 export type DataGridSort = { columnId: string; direction: DataGridSortDirection };
@@ -299,7 +315,8 @@ export type DataGridLabels = {
     columnVisibility?: string;
     columnVisibilityOption?: (header: string) => string;
     resizeHandle?: (header: string) => string;
-    selectAll?: string;
+    /** Accessible name of the select-all checkbox. As a function it is given how many rows the checkbox covers, so the name can say so: "Select all 240 rows". */
+    selectAll?: string | ((rowCount: number) => string);
     selectionColumn?: string;
     selectRow?: (rowLabel: string) => string;
     previousPage?: string;
@@ -308,7 +325,10 @@ export type DataGridLabels = {
     pageAnnouncement?: (page: number, pageCount: number) => string;
     sortAnnouncement?: (header: string, direction: DataGridSortDirection) => string;
     filterAnnouncement?: (matchCount: number, totalCount: number) => string;
-    selectionAnnouncement?: (selectedCount: number) => string;
+    /** Announced after a selection change: (how many rows are selected, how many of them a filter hides). */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
+    hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
@@ -354,6 +374,7 @@ export type DataGridProps = {
     rowId?: (row: DataGridRow, index: number) => string;
     selectionMode?: DataGridSelectionMode;
     selected?: string[];
+    selectAllScope?: "all" | "page";
     filter?: string;
     sort?: DataGridSort;
     columnOrder?: string[];
@@ -361,6 +382,7 @@ export type DataGridProps = {
     page?: number;
     storageKey?: string;
     storageUpgrade?: ViewStateUpgrade;
+    holdOrder?: boolean;
     labels?: DataGridLabels;
     mode?: "grid" | "table";
     rowClass?: (row: DataGridRow) => string;
@@ -453,6 +475,8 @@ export class DataGrid extends HTMLElement {
             "caption",
             "class",
             "selection-mode",
+            "select-all-scope",
+            "hold-order",
             "page-size",
             "page",
             "storage-key",
@@ -526,6 +550,10 @@ export class DataGrid extends HTMLElement {
     #statusMessage = "";
     #scrollTop = 0;
     readonly #columnDrag = createGridColumnDrag();
+    #held: HeldOrder | null = null; // the order `holdOrder` keeps, from one render to the next (P100-T4)
+    #pending: PendingRows = NOTHING_PENDING;
+    #reportedPending: PendingRows = NOTHING_PENDING;
+    #restoreReport: ViewStateReport | null = null; // sent once the restored view is on screen
     #restoredKey: string | undefined; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
     #rendering = false;
     #pendingFocus: "cell" | "editor" | "search" | null = null;
@@ -601,6 +629,24 @@ export class DataGrid extends HTMLElement {
     }
     set selectionMode(v: DataGridSelectionMode) {
         this.setAttribute("selection-mode", v);
+    }
+    /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
+    get selectAllScope(): "all" | "page" {
+        return this.getAttribute("select-all-scope") === "page" ? "page" : "all";
+    }
+    set selectAllScope(v: "all" | "page") {
+        this.setAttribute("select-all-scope", v);
+    }
+    /**
+     * Keep every row where it is while `rows` changes: values change in place, and rows that arrive, would move or no longer pass
+     * the filter wait until this is `false` again. A sort or search the person makes still applies at once; a new `rowFilter`
+     * waits. Needs a `rowId` that reads a real key. The `pendingrows` event says what is waiting.
+     */
+    get holdOrder(): boolean {
+        return this.hasAttribute("hold-order");
+    }
+    set holdOrder(v: boolean) {
+        this.toggleAttribute("hold-order", !!v);
     }
     get selected(): string[] {
         return [...this.#selected];
@@ -951,7 +997,8 @@ export class DataGrid extends HTMLElement {
             );
         }
         this.#ordered = orderColumns(this.#resolved, this.#columnOrder);
-        this.#visible = this.#ordered.filter((c) => !this.#hidden.has(c.id));
+        // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
+        this.#visible = shownColumns(this.#ordered, this.#hidden, !!this.#labels.columnVisibility);
 
         // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
         this.#filtered = filterRows(this.#entries, {
@@ -962,11 +1009,16 @@ export class DataGrid extends HTMLElement {
             rowFilter: this.#rowFilter,
         });
 
-        this.#sorted = sortEntries(this.#filtered, this.#sortKeys(), {
-            read: (column, row) => this.#cellFor(column, row).value,
-            locale,
-            nulls: this.nulls,
+        const shown = holdEntries({
+            hold: this.holdOrder,
+            key: JSON.stringify([this.#sort, this.#thenBy, this.#filter, this.#filterField]),
+            held: this.#held,
+            live: this.#sortRows(this.#filtered),
+            all: this.#entries,
         });
+        this.#sorted = shown.entries;
+        this.#held = shown.held;
+        this.#pending = shown.pending;
 
         const size = this.pageSize;
         this.#pageEntries = size
@@ -977,9 +1029,30 @@ export class DataGrid extends HTMLElement {
             const index = this.#pageEntries.findIndex((entry) => entry.id === this.#focusedRowId);
             if (index >= 0 && index !== this.#focusedRow) {
                 this.#focusedRow = index;
-                if (this.contains(document.activeElement)) this.#pendingFocus = "cell";
+                // Only when a row holds the focus: typing in the search box also moves rows.
+                const active = document.activeElement;
+                if (this.contains(active) && active?.closest(".data-table-body"))
+                    this.#pendingFocus = "cell";
             }
         }
+    }
+
+    #sortRows(list: Entry[]): Entry[] {
+        return sortEntries(list, this.#sortKeys(), {
+            read: (column, row) => this.#cellFor(column, row).value,
+            locale: this.locale,
+            nulls: this.nulls,
+        });
+    }
+
+    /** What orders the rows but has no header on screen to say so (P100-T3). */
+    #hiddenSorts(): { id: string; text: string }[] {
+        const text = this.#labels.hiddenSort;
+        if (!text) return [];
+        return unseenSortKeys(this.#sortKeys(), this.#visible).map((key) => ({
+            id: `${this.#gridId}-hidden-sort-${key.column.id}`,
+            text: text(key.column.header, key.direction),
+        }));
     }
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
@@ -1033,13 +1106,18 @@ export class DataGrid extends HTMLElement {
     #selectedSet(): Set<string> {
         return new Set(this.#selected);
     }
+    /** The rows the select-all checkbox covers: every page of what the filter leaves, or this page. */
+    #selectAllEntries(): Entry[] {
+        return this.selectAllScope === "page" ? this.#pageEntries : this.#sorted;
+    }
     #allSelected(): boolean {
         const set = this.#selectedSet();
-        return this.#sorted.length > 0 && this.#sorted.every((e) => set.has(e.id));
+        const covered = this.#selectAllEntries();
+        return covered.length > 0 && covered.every((e) => set.has(e.id));
     }
     #someSelected(): boolean {
         const set = this.#selectedSet();
-        return !this.#allSelected() && this.#sorted.some((e) => set.has(e.id));
+        return !this.#allSelected() && this.#selectAllEntries().some((e) => set.has(e.id));
     }
 
     // ---- Announce, events ----
@@ -1130,7 +1208,16 @@ export class DataGrid extends HTMLElement {
     #setSelected(next: string[]): void {
         this.#selected = next;
         this.#emit("selectionchange", [...next]);
-        this.#announce(this.#labels.selectionAnnouncement?.(next.length));
+        this.#announce(
+            this.#labels.selectionAnnouncement?.(
+                next.length,
+                hiddenSelectionCount(
+                    next,
+                    this.#entries.map((e) => e.id),
+                    this.#sorted.map((e) => e.id),
+                ),
+            ),
+        );
         this.#render();
     }
 
@@ -1154,7 +1241,12 @@ export class DataGrid extends HTMLElement {
     }
 
     #toggleSelectAll(): void {
-        this.#setSelected(this.#allSelected() ? [] : this.#sorted.map((e) => e.id));
+        this.#setSelected(
+            nextSelectAll(
+                this.#selected,
+                this.#selectAllEntries().map((e) => e.id),
+            ),
+        );
     }
 
     #goToPage(next: number): void {
@@ -1232,10 +1324,14 @@ export class DataGrid extends HTMLElement {
         if (key === this.#restoredKey) return;
         this.#restoredKey = key;
         if (!key) return;
-        const saved = loadViewState<DataGridSort>(key, {
-            columnIds: this.columns.map((c) => c.id),
+        // Labels are often set after the element is connected: until then, a hidden column is kept, and drawn (P100-T1).
+        const labelsGiven = Object.keys(this.#labels).length > 0;
+        const restored = restoreViewState<DataGridSort>(key, {
+            ...viewStateColumns(this.columns, !labelsGiven || !!this.#labels.columnVisibility),
             upgrade: this.#storageUpgrade,
         });
+        this.#restoreReport = restored?.report ?? null;
+        const saved = restored?.view;
         if (saved) {
             if (saved.columnWidths) this.#widths = saved.columnWidths;
             if (saved.hiddenColumnIds) this.#hidden = new Set(saved.hiddenColumnIds);
@@ -1284,8 +1380,9 @@ export class DataGrid extends HTMLElement {
 
     #exportEntries(): Entry[] {
         if (this.exportScope !== "selected") return this.#sorted;
+        // What the person chose, also when a filter hides some of it (P100-T2).
         const set = this.#selectedSet();
-        return this.#sorted.filter((e) => set.has(e.id));
+        return this.#sortRows(this.#entries.filter((e) => set.has(e.id)));
     }
 
     #buildExportTable(format: ExportFormat): { headers: string[]; rows: unknown[][] } {
@@ -1738,6 +1835,7 @@ export class DataGrid extends HTMLElement {
             selection: this.selectionMode !== "none",
             pagination: !!this.pageSize,
             hidableColumns: this.#resolved.some((c) => c.hidable),
+            hiddenSort: this.#resolved.some((c) => c.hidable && c.sortable),
             resizableColumns: this.#resolved.some((c) => c.resizable),
             editing: this.#resolved.some((c) => c.editable),
             sorting: this.#resolved.some((c) => c.sortable),
@@ -1777,6 +1875,7 @@ export class DataGrid extends HTMLElement {
         const isGrid = this.#isGrid;
         const colOffset = this.#colOffset;
         this.#rendering = true;
+        const hiddenSorts = this.#hiddenSorts();
 
         const root = el("div", `data-grid ${this.getAttribute("class") ?? ""}`.trim());
 
@@ -1883,7 +1982,11 @@ export class DataGrid extends HTMLElement {
         const table = el("table", "data-table", {
             role: isGrid ? "grid" : "table",
             "aria-label": this.label,
-            "aria-describedby": this.coverageLabel ? `${this.#gridId}-coverage` : null,
+            "aria-describedby":
+                [
+                    ...(this.coverageLabel ? [`${this.#gridId}-coverage`] : []),
+                    ...hiddenSorts.map((s) => s.id),
+                ].join(" ") || null,
             "aria-rowcount": isGrid && rowCount !== undefined ? rowCount : null,
             "aria-busy": this.busy ? "true" : null,
         });
@@ -1913,7 +2016,10 @@ export class DataGrid extends HTMLElement {
                     type: "checkbox",
                     "data-grid-own": true,
                     tabindex: isGrid ? -1 : null,
-                    "aria-label": labels.selectAll,
+                    "aria-label":
+                        typeof labels.selectAll === "function"
+                            ? labels.selectAll(this.#selectAllEntries().length)
+                            : labels.selectAll,
                 });
                 box.checked = this.#allSelected();
                 box.indeterminate = this.#someSelected();
@@ -2182,6 +2288,8 @@ export class DataGrid extends HTMLElement {
                     this.coverageLabel,
                 ),
             );
+        for (const { id, text } of hiddenSorts)
+            root.append(el("p", "data-grid-hidden-sort", { id }, text));
 
         // ---- Scroll region ----
         if (this.scrollable) {
@@ -2252,6 +2360,18 @@ export class DataGrid extends HTMLElement {
             focused.closest(".data-grid-radio-group")
                 ? focused
                 : null;
+        // The table is drawn anew each time, so the focus is given back to the cell or the search box that had it.
+        if (focused instanceof HTMLElement && this.contains(focused) && !this.#pendingFocus) {
+            if (focused.matches(".data-table-body [data-row][data-col]"))
+                this.#pendingFocus = "cell";
+            else if (focused instanceof HTMLInputElement && focused.matches(".data-grid-search")) {
+                this.#pendingFocus = "search";
+                this.#searchSelection = [
+                    focused.selectionStart ?? focused.value.length,
+                    focused.selectionEnd ?? focused.value.length,
+                ];
+            }
+        }
         this.replaceChildren(root);
         this.#rootEl = root;
         this.#statusEl = status;
@@ -2269,6 +2389,16 @@ export class DataGrid extends HTMLElement {
             }
         }
         this.#applyPendingFocus();
+
+        // Last, because a listener may change the grid at once.
+        const report = this.#restoreReport;
+        this.#restoreReport = null;
+        const { added, moved, leaving } = this.#pending;
+        const last = this.#reportedPending;
+        const changed = added !== last.added || moved !== last.moved || leaving !== last.leaving;
+        this.#reportedPending = this.#pending;
+        if (report) this.#emit<ViewStateReport>("viewrestore", report);
+        if (changed) this.#emit<PendingRows>("pendingrows", { added, moved, leaving });
     }
 
     #applyPendingFocus(): void {

@@ -90,12 +90,16 @@ import {
     pagePlan,
     resolveSortKeys,
     scrollToReveal,
+    shownColumns,
     sortEntries,
+    unseenSortKeys,
     windowItems,
 } from "./data-grid-pipeline";
 import {
     clampWidth,
+    hiddenSelectionCount,
     moveColumnOrder,
+    nextSelectAll,
     nextSelection,
     nextSort,
     pinnedOffset,
@@ -123,7 +127,14 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
+import { holdEntries, NOTHING_PENDING, type HeldOrder, type PendingRows } from "./data-grid-hold";
+import {
+    restoreViewState,
+    saveViewState,
+    viewStateColumns,
+    type ViewStateReport,
+    type ViewStateUpgrade,
+} from "./data-grid-view-state";
 
 /** A missing value: `null`, `undefined` or an empty string. */
 const isMissing = (value: unknown): boolean =>
@@ -338,7 +349,8 @@ export type DataGridLabels = {
     columnVisibility?: string;
     columnVisibilityOption?: (header: string) => string;
     resizeHandle?: (header: string) => string;
-    selectAll?: string;
+    /** Accessible name of the select-all checkbox. As a function it is given how many rows the checkbox covers, so the name can say so: "Select all 240 rows". */
+    selectAll?: string | ((rowCount: number) => string);
     selectionColumn?: string;
     selectRow?: (rowLabel: string) => string;
     previousPage?: string;
@@ -347,7 +359,10 @@ export type DataGridLabels = {
     pageAnnouncement?: (page: number, pageCount: number) => string;
     sortAnnouncement?: (header: string, direction: DataGridSortDirection) => string;
     filterAnnouncement?: (matchCount: number, totalCount: number) => string;
-    selectionAnnouncement?: (selectedCount: number) => string;
+    /** Announced after a selection change: (how many rows are selected, how many of them a filter hides). */
+    selectionAnnouncement?: (selectedCount: number, hiddenCount: number) => string;
+    /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
+    hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
@@ -498,6 +513,9 @@ export class DataGridAttrs {
       @if (coverageLabel()) {
         <p class="data-grid-coverage" [id]="gridId + '-coverage'">{{ coverageLabel() }}</p>
       }
+      @for (hiddenSort of hiddenSorts(); track hiddenSort.id) {
+        <p class="data-grid-hidden-sort" [id]="hiddenSort.id">{{ hiddenSort.text }}</p>
+      }
       @if (scroll()) {
         <!-- A scrollable region must be reachable by keyboard (WCAG 2.1.1); in grid mode a roving cell is already a tab stop. -->
         <div
@@ -564,7 +582,7 @@ export class DataGridAttrs {
                     type="checkbox"
                     data-grid-own
                     [attr.tabindex]="isGrid() ? -1 : null"
-                    [attr.aria-label]="labels().selectAll ?? null"
+                    [attr.aria-label]="selectAllName()"
                     [checked]="allSelected()"
                     [indeterminate]="someSelected()"
                     (click)="toggleSelectAll()"
@@ -935,12 +953,20 @@ export class DataGrid {
     );
     /** Row selection mode. */
     readonly selectionMode = input<DataGridSelectionMode>("none");
+    /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
+    readonly selectAllScope = input<"all" | "page">("all");
     /** Rows per page. Unset disables pagination. */
     readonly pageSize = input<number | undefined>(undefined);
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     readonly storageKey = input<string | undefined>(undefined);
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
     readonly storageUpgrade = input<ViewStateUpgrade | undefined>(undefined);
+    /**
+     * Keep every row where it is while `rows` changes: values change in place, and rows that arrive, would move or no longer pass
+     * the filter wait until this is `false` again. A sort or search the person makes still applies at once; a new `rowFilter`
+     * waits. Needs a `rowId` that reads a real key. The `pendingRows` output says what is waiting.
+     */
+    readonly holdOrder = input<boolean>(false);
     /** User-facing strings. */
     readonly labels = input<DataGridLabels>({});
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -965,7 +991,7 @@ export class DataGrid {
     readonly scroll = input<boolean>(true);
     /** The file name without its extension. Default `"data-grid"`. */
     readonly exportFilename = input<string>("data-grid");
-    /** What an export holds: `"view"` (default) or `"selected"`. */
+    /** What an export holds: `"view"` (default) is every row the filter leaves; `"selected"` is every selected row and no other, also those the filter hides. */
     readonly exportScope = input<"view" | "selected">("view");
     /** `.xlsx` only: a `formula` column keeps the live expression with the result cached. */
     readonly exportFormulas = input<boolean>(false);
@@ -1023,6 +1049,10 @@ export class DataGrid {
     readonly rowActivate = output<{ row: DataGridRow; id: string }>();
     readonly exportFile = output<DataGridExport>();
     readonly copy = output<{ text: string; rowCount: number }>();
+    /** A saved view was found: which parts of it are now in force, and what was left out with the reason. */
+    readonly viewRestore = output<ViewStateReport>();
+    /** What is waiting behind `holdOrder` changed: how many rows would appear, move and leave. All 0 when the hold ends. */
+    readonly pendingRows = output<PendingRows>();
 
     // ---- State ----
 
@@ -1060,8 +1090,13 @@ export class DataGrid {
     private readonly orderedColumns = computed(() =>
         orderColumns(this.resolvedColumns(), this.columnOrder()),
     );
+    // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
     protected readonly visibleColumns = computed(() =>
-        this.orderedColumns().filter((c) => !this.hiddenColumnIds().has(c.id)),
+        shownColumns(
+            this.orderedColumns(),
+            this.hiddenColumnIds(),
+            !!this.labels().columnVisibility,
+        ),
     );
     protected readonly hidableColumns = computed(() =>
         this.resolvedColumns().filter((c) => c.hidable),
@@ -1139,13 +1174,40 @@ export class DataGrid {
         resolveSortKeys(this.sort(), this.thenBy(), this.resolvedColumns()),
     );
 
-    protected readonly sortedEntries = computed(() =>
-        sortEntries(this.filteredEntries(), this.sortKeys(), {
+    private sortRows(list: DataGridEntry[]): DataGridEntry[] {
+        return sortEntries(list, this.sortKeys(), {
             read: (column, row) => this.cellFor(column, row).value,
             locale: this.locale(),
             nulls: this.nulls(),
-        }),
-    );
+        });
+    }
+    private readonly liveEntries = computed(() => this.sortRows(this.filteredEntries()));
+
+    // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one
+    // reading to the next, and is not a signal: it follows the rows, it does not drive them.
+    private held: HeldOrder | null = null;
+    private readonly shown = computed(() => {
+        const next = holdEntries({
+            hold: this.holdOrder(),
+            key: JSON.stringify([this.sort(), this.thenBy(), this.filter(), this.filterField()]),
+            held: this.held,
+            live: this.liveEntries(),
+            all: this.entries(),
+        });
+        this.held = next.held;
+        return next;
+    });
+    protected readonly sortedEntries = computed(() => this.shown().entries);
+
+    /** What orders the rows but has no header on screen to say so (P100-T3). */
+    protected readonly hiddenSorts = computed(() => {
+        const text = this.labels().hiddenSort;
+        if (!text) return [];
+        return unseenSortKeys(this.sortKeys(), this.visibleColumns()).map((key) => ({
+            id: `${this.gridId}-hidden-sort-${key.column.id}`,
+            text: text(key.column.header, key.direction),
+        }));
+    });
 
     private readonly plan = computed(() =>
         pagePlan(this.sortedEntries().length, this.page(), this.pageSize()),
@@ -1208,13 +1270,23 @@ export class DataGrid {
     });
 
     private readonly selectedSet = computed(() => new Set(this.selected()));
+    /** The rows the select-all checkbox covers: every page of what the filter leaves, or this page. */
+    private readonly selectAllEntries = computed(() =>
+        this.selectAllScope() === "page" ? this.pageEntries() : this.sortedEntries(),
+    );
+    protected readonly selectAllName = computed(() => {
+        const name = this.labels().selectAll;
+        return (typeof name === "function" ? name(this.selectAllEntries().length) : name) ?? null;
+    });
     protected readonly allSelected = computed(
         () =>
-            this.sortedEntries().length > 0 &&
-            this.sortedEntries().every((e) => this.selectedSet().has(e.id)),
+            this.selectAllEntries().length > 0 &&
+            this.selectAllEntries().every((e) => this.selectedSet().has(e.id)),
     );
     protected readonly someSelected = computed(
-        () => !this.allSelected() && this.sortedEntries().some((e) => this.selectedSet().has(e.id)),
+        () =>
+            !this.allSelected() &&
+            this.selectAllEntries().some((e) => this.selectedSet().has(e.id)),
     );
 
     protected readonly footerContext = computed<DataGridFooterContext>(() => ({
@@ -1237,9 +1309,10 @@ export class DataGrid {
     protected readonly exportColumns = computed(() =>
         this.visibleColumns().filter((c) => c.exportable !== false),
     );
+    // "selected" is what the person chose, also when a filter hides some of it (P100-T2).
     protected readonly exportEntries = computed(() =>
         this.exportScope() === "selected"
-            ? this.sortedEntries().filter((e) => this.selectedSet().has(e.id))
+            ? this.sortRows(this.entries().filter((e) => this.selectedSet().has(e.id)))
             : this.sortedEntries(),
     );
     protected readonly hasExportButtons = computed(() => {
@@ -1262,14 +1335,30 @@ export class DataGrid {
             const index = entries.findIndex((entry) => entry.id === id);
             if (index < 0 || index === untracked(() => this.focusedRow())) return;
             this.focusedRow.set(index);
-            if (this.rootRef().nativeElement.contains(document.activeElement))
+            // Only when a row holds the focus: typing in the search box also moves rows.
+            const active = document.activeElement;
+            if (
+                this.rootRef().nativeElement.contains(active) &&
+                active?.closest(".data-table-body")
+            )
                 this.focusActiveCell();
+        });
+        let reportedPending = NOTHING_PENDING;
+        effect(() => {
+            const { added, moved, leaving } = this.shown().pending;
+            const last = reportedPending;
+            if (added === last.added && moved === last.moved && leaving === last.leaving) return;
+            reportedPending = { added, moved, leaving };
+            this.pendingRows.emit(reportedPending);
         });
         // The headless `lily-data-table` root renders a plain <table>: give it the grid's role and counts.
         effect(() => {
             const root = this.rootRef().nativeElement;
             const grid = this.isGrid();
-            const coverage = this.coverageLabel();
+            const description = [
+                ...(this.coverageLabel() ? [`${this.gridId}-coverage`] : []),
+                ...this.hiddenSorts().map((s) => s.id),
+            ].join(" ");
             const count = this.rowCount();
             const busy = this.busy();
             this.sortedEntries();
@@ -1281,7 +1370,7 @@ export class DataGrid {
                     const table = root.querySelector<HTMLElement>("table.data-table");
                     if (!table) return;
                     table.setAttribute("role", grid ? "grid" : "table");
-                    if (coverage) table.setAttribute("aria-describedby", `${this.gridId}-coverage`);
+                    if (description) table.setAttribute("aria-describedby", description);
                     else table.removeAttribute("aria-describedby");
                     if (grid && count !== undefined)
                         table.setAttribute("aria-rowcount", String(count));
@@ -1302,6 +1391,7 @@ export class DataGrid {
                 selection: this.selectionMode() !== "none",
                 pagination: !!this.pageSize(),
                 hidableColumns: columns.some((c) => c.hidable),
+                hiddenSort: columns.some((c) => c.hidable && c.sortable),
                 resizableColumns: columns.some((c) => c.resizable),
                 editing: columns.some((c) => c.editable),
                 sorting: columns.some((c) => c.sortable),
@@ -1437,7 +1527,16 @@ export class DataGrid {
 
     private setSelected(next: string[]): void {
         this.selected.set(next);
-        this.announce(this.labels().selectionAnnouncement?.(next.length));
+        this.announce(
+            this.labels().selectionAnnouncement?.(
+                next.length,
+                hiddenSelectionCount(
+                    next,
+                    this.entries().map((e) => e.id),
+                    this.sortedEntries().map((e) => e.id),
+                ),
+            ),
+        );
     }
 
     protected onRowSelectClick(index: number, event: Event): void {
@@ -1465,8 +1564,12 @@ export class DataGrid {
     }
 
     protected toggleSelectAll(): void {
-        if (this.allSelected()) this.setSelected([]);
-        else this.setSelected(this.sortedEntries().map((e) => e.id));
+        this.setSelected(
+            nextSelectAll(
+                this.selected(),
+                this.selectAllEntries().map((e) => e.id),
+            ),
+        );
     }
 
     // ---- Column resize ----
@@ -2117,10 +2220,13 @@ export class DataGrid {
     // ---- Persistence ----
 
     private restoreView(key: string): void {
-        const saved = loadViewState<DataGridSort>(key, {
-            columnIds: this.columns().map((c) => c.id),
+        const restored = restoreViewState<DataGridSort>(key, {
+            ...viewStateColumns(this.columns(), !!this.labels().columnVisibility),
             upgrade: this.storageUpgrade(),
         });
+        if (!restored) return;
+        this.viewRestore.emit(restored.report);
+        const saved = restored.view;
         if (!saved) return;
         if (saved.columnWidths) this.columnWidths.set(saved.columnWidths);
         if (saved.hiddenColumnIds) this.hiddenColumnIds.set(new Set(saved.hiddenColumnIds));

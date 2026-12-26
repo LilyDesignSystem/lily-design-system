@@ -82,6 +82,10 @@
       "descending": "Sortat după {header}, descrescător",
       "none": "Sortarea după {header} a fost eliminată"
     },
+    "hiddenSort": {
+      "ascending": "Sortat după {header}, crescător. Această coloană este ascunsă",
+      "descending": "Sortat după {header}, descrescător. Această coloană este ascunsă"
+    },
     "filterAnnouncement": "{matches} din {total} rânduri se potrivesc",
     "selectionAnnouncement": "{count} selectate",
     "columnMoveAnnouncement": "{header} a fost mutată pe poziția {position} din {count}",

@@ -10,7 +10,8 @@
 <div
   class="data-grid"
   x-data="lilyDataGrid(gridOptions)"
-  x-id="['data-grid-coverage']"
+  x-id="['data-grid-coverage', 'data-grid-hidden-sort']"
+  x-effect="keepHold()"
 >
   <div class="data-grid-toolbar">
     <template x-if="labels.search">
@@ -81,12 +82,21 @@
       x-text="coverageLabel"
     ></p
   ></template>
+  <template
+    x-for="key in hiddenSorts"
+    :key="key.id"
+    ><p
+      class="data-grid-hidden-sort"
+      :id="$id('data-grid-hidden-sort', key.id)"
+      x-text="key.text"
+    ></p
+  ></template>
 
   <table
     class="data-table"
     role="grid"
     :aria-label="labels.grid"
-    :aria-describedby="coverageLabel ? $id('data-grid-coverage') : null"
+    :aria-describedby="[coverageLabel && $id('data-grid-coverage'), ...hiddenSorts.map(k => $id('data-grid-hidden-sort', k.id))].filter(Boolean).join(' ') || null"
     :aria-rowcount="sortedRows.length + 1"
     :aria-colcount="colCount"
     :aria-multiselectable="selectionMode === 'multiple' ? 'true' : null"
@@ -117,7 +127,7 @@
               <input
                 type="checkbox"
                 tabindex="-1"
-                :aria-label="labels.selectAll"
+                :aria-label="selectAllName"
                 :checked="allSelected"
                 x-effect="$el.indeterminate = someSelected"
                 @change="toggleAll()"

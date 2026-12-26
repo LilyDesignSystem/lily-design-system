@@ -82,6 +82,10 @@
       "descending": "Lajiteltu sarakkeen {header} mukaan laskevasti",
       "none": "Sarakkeen {header} mukainen lajittelu poistettu"
     },
+    "hiddenSort": {
+      "ascending": "Lajiteltu sarakkeen {header} mukaan nousevasti. Tämä sarake on piilotettu",
+      "descending": "Lajiteltu sarakkeen {header} mukaan laskevasti. Tämä sarake on piilotettu"
+    },
     "filterAnnouncement": "{matches} / {total} riviä täsmää",
     "selectionAnnouncement": "{count} valittu",
     "columnMoveAnnouncement": "Sarake {header} siirretty paikkaan {position} / {count}",

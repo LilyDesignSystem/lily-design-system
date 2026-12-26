@@ -38,6 +38,10 @@
       "descending": "តម្រៀបតាម {header} ពីធំទៅតូច",
       "none": "បានដកការតម្រៀបតាម {header} ចេញ"
     },
+    "hiddenSort": {
+      "ascending": "តម្រៀបតាម {header} ពីតូចទៅធំ។ ជួរឈរនេះត្រូវបានលាក់",
+      "descending": "តម្រៀបតាម {header} ពីធំទៅតូច។ ជួរឈរនេះត្រូវបានលាក់"
+    },
     "filterAnnouncement": "{matches} ក្នុងចំណោម {total} ជួរដេកត្រូវគ្នា",
     "selectionAnnouncement": "បានជ្រើសរើស {count}",
     "columnMoveAnnouncement": "បានផ្លាស់ប្តូរ {header} ទៅទីតាំង {position} នៃ {count}",

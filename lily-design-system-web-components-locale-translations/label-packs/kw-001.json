@@ -38,6 +38,10 @@
       "descending": "Rewlys herwydh {header}, ow koedha",
       "none": "Rewlyans herwydh {header} dihenys"
     },
+    "hiddenSort": {
+      "ascending": "Rewlys herwydh {header}, ow tevi. Kudhys yw an kolom ma",
+      "descending": "Rewlys herwydh {header}, ow koedha. Kudhys yw an kolom ma"
+    },
     "filterAnnouncement": "{matches} a {total} rew a gessenva",
     "selectionAnnouncement": "{count} dewisys",
     "columnMoveAnnouncement": "{header} gwaynys dhe savla {position} a {count}",

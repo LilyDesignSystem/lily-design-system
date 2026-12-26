@@ -6,7 +6,9 @@ import {
     pagePlan,
     resolveSortKeys,
     scrollToReveal,
+    shownColumns,
     sortEntries,
+    unseenSortKeys,
     windowItems,
     type PipelineEntry,
 } from "./data-grid-pipeline";
@@ -461,5 +463,33 @@ describe("scrollToReveal", () => {
     });
     test("a row below scrolls just far enough", () => {
         expect(scrollToReveal(9, 0, v)).toBe(50);
+    });
+});
+
+describe("shownColumns (P100-T1)", () => {
+    const columns = [{ id: "name" }, { id: "allergy" }, { id: "ward", hidable: true }];
+    const shown = (hidden: string[], control = true) =>
+        shownColumns(columns, new Set(hidden), control).map((c) => c.id);
+    test("a hidden column is left out only while the person can bring it back", () => {
+        expect(shown(["ward"])).toEqual(["name", "allergy"]);
+        expect(shown(["allergy"])).toEqual(["name", "allergy", "ward"]);
+        expect(shown(["ward"], false)).toEqual(["name", "allergy", "ward"]);
+        expect(shownColumns(columns, new Set(), true)).toBe(columns);
+    });
+});
+
+describe("unseenSortKeys (P100-T3)", () => {
+    test("names the sort keys with no header on screen, in order", () => {
+        const [a, b, c] = [{ id: "a" }, { id: "b" }, { id: "c" }];
+        const keys = [
+            { column: b, dir: -1 as const },
+            { column: a, dir: 1 as const },
+            { column: c, dir: 1 as const },
+        ];
+        expect(unseenSortKeys(keys, [a])).toEqual([
+            { column: b, direction: "descending" },
+            { column: c, direction: "ascending" },
+        ]);
+        expect(unseenSortKeys(keys, [a, b, c])).toEqual([]);
     });
 });

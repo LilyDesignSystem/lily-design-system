@@ -5562,46 +5562,60 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 
 ## Phase 100 — Lessons from EliteGrid (2026-12-26)
 
-From [spec/lessons/elitegrid.dev](spec/lessons/elitegrid.dev/index.md), in priority order. Nothing built yet. Svelte first, then
-the other data-grid catalogs. T1 to T3 were reproduced in the Svelte grid on 2026-12-26; check each port, since
+From [spec/lessons/elitegrid.dev](spec/lessons/elitegrid.dev/index.md), in priority order. All built 2026-12-26, not yet
+released. Svelte first, then the other data-grid catalogs. T1 to T3 were reproduced in the Svelte grid on 2026-12-26; check each port, since
 `shared/data-grid-view-state.ts` is common to them. EliteGrid's licence forbids using it to develop a competing product: do not
 install it, and take no code from it.
 
-- [ ] **P100-T1 (P1, defect) A saved view never hides a column the person cannot bring back.** A view saved while a column was
+- [x] **P100-T1 (P1, defect) A saved view never hides a column the person cannot bring back.** A view saved while a column was
       `hidable` still hides it after `hidable` is removed, and no control shows it again. Advice: `readViewState` takes the ids that may
       be hidden and drops the rest; the grid passes the `hidable` columns, and none when `messages.columnVisibility` is missing.
       Verify: a test for each of the two cases, failing before the fix; a column that is still `hidable` stays hidden.
-- [ ] **P100-T2 (P1, defect) "Selected" means every selected row.** With `exportScope="selected"` and a filter on, export and copy take
+      Done 2026-12-26: `shownColumns` and the restore rule in `shared/`, in every catalog but Alpine, which saves no view. A column hidden now that stops being
+      `hidable` is shown too.
+- [x] **P100-T2 (P1, defect) "Selected" means every selected row.** With `exportScope="selected"` and a filter on, export and copy take
       only the selected rows the filter shows: three selected, one copied. Advice: take them all, in the current sort, since the person
       chose them; pass the number hidden by the filter to `selectionAnnouncement`. Select-all covers every page: let
       `messages.selectAll` be a function of the count, and add `selectAllScope="page"`, deciding the default before 1.0. Verify: three
       selected and two filtered out exports three; the checkbox's name can say how many rows it selects.
-- [ ] **P100-T3 (P2) Say the order when the sorted column is hidden.** The rows keep the order and no header shows it. Advice: a
+      Done 2026-12-26: In all ten catalogs. `selectAllScope` defaults to `"all"`, as before; Alpine keeps its own `"page"`. Select-all leaves the rows a filter
+      hides as they were.
+- [x] **P100-T3 (P2) Say the order when the sorted column is hidden.** The rows keep the order and no header shows it. Advice: a
       `messages.hiddenSort(header, direction)` shown with the coverage statement and read as part of the table's description; a draft in
       all 64 label packs. Verify: the text appears when the sorted column is hidden, by hand or by a saved view, and goes when it is shown.
-- [ ] **P100-T4 (P2) Hold the order while rows arrive.** The healthcare guide says a refresh never reorders rows under the user's focus or
+      Done 2026-12-26: In all ten catalogs. The 64 drafts are unreviewed.
+- [x] **P100-T4 (P2) Hold the order while rows arrive.** The healthcare guide says a refresh never reorders rows under the user's focus or
       pointer; the grid sorts new `rows` at once. Advice: a prop (name to settle) that keeps rows where they are while their values
       change, reports how many are waiting, and applies them when the consumer says so. With it, an example of a live waiting list:
       a pause button (WCAG 2.2.2), changes said in words as well as colour, one summary announced, never each change. Verify: a changed
       value does not move its row; the waiting count is right; releasing applies the sort and focus stays on its record.
-- [ ] **P100-T5 (P2) `applyRowChanges(rows, { add, update, remove }, rowId)`.** A pure shared function that returns the new rows and what it
+      Done 2026-12-26: `holdOrder` and `onPendingRows`; in Alpine `hold()`, `release()` and `pendingRows`. Example: `e2e/harness/LiveWaitingList.svelte` in the Svelte
+      package, with `e2e/live-waiting-list.spec.ts` in three browsers. It is there and not in the SvelteKit app because that app uses
+      published packages. Testing it found that a moved row lost the focus, now fixed.
+- [x] **P100-T5 (P2) `applyRowChanges(rows, { add, update, remove }, rowId)`.** A pure shared function that returns the new rows and what it
       skipped, with the reason: unknown id, duplicate id, no id. An update is merged into its row. It never throws and never drops a
       change in silence. Verify: a test per reason, and a property test that rows nobody named come back unchanged and in order.
-- [ ] **P100-T6 (P3) A restored view reports what it left out.** `readViewState` drops invalid parts in silence. Advice: an
+      Done 2026-12-26: `shared/row-changes.ts`; `DataGridRowChanges.Apply` in Blazor.
+- [x] **P100-T6 (P3) A restored view reports what it left out.** `readViewState` drops invalid parts in silence. Advice: an
       `onViewRestore({ applied, dropped })` callback, each dropped part with its reason. Do it with T1. Verify: a test per reason; no call
       when nothing was saved.
-- [ ] **P100-T7 (P2) Benchmarks with controls.** In `bin/benchmark`: each grid case fails unless rows were drawn, the scroll moved, and
+      Done 2026-12-26: In every catalog but Alpine. Reasons: `invalid`, `unknown-column`, `not-hidable`, `version`, `unreadable`.
+- [x] **P100-T7 (P2) Benchmarks with controls.** In `bin/benchmark`: each grid case fails unless rows were drawn, the scroll moved, and
       a virtualized grid drew fewer rows than it was given; record the minimum and maximum, and mark a case whose runs differ by more
       than twice. Verify: a case pointed at an empty grid fails.
-- [ ] **P100-T8 (P3) What `data-grid` costs a page.** Extend `bin/generate-import-sizes` to the grid-like Svelte helpers, minified and
+      Done 2026-12-26: `bin/benchmark-controls.mjs`, tested by `bin/benchmark.test`. With an empty grid the render and scroll suites both fail.
+- [x] **P100-T8 (P3) What `data-grid` costs a page.** Extend `bin/generate-import-sizes` to the grid-like Svelte helpers, minified and
       gzipped without the Svelte runtime. Then answer the question P88 left open: whether the grid is big enough to split. Verify:
       `--check` fails when a size moves.
-- [ ] **P100-T9 (P3) "Symptom, cause, fix" in the data-grid docs.** For example: a control is missing (its label is not in `messages`);
+      Done 2026-12-26: 30.2 kB gzipped. Not split; the reason is in the Svelte spec and `BENCHMARKS.md`.
+- [x] **P100-T9 (P3) "Symptom, cause, fix" in the data-grid docs.** For example: a control is missing (its label is not in `messages`);
       selection jumps after a refresh (no `rowId`); sorting is slow (`rows` in `$state`). Add a short manual check for custom cells: keyboard
       only, screen reader, 200% zoom, not colour alone. Verify: each symptom was reproduced once before it was written down.
-- [ ] **P100-T10 (P3) Recipe: row details in a table.** `recipes/table/row-details.html`: a button with `aria-expanded`, named for its row,
+      Done 2026-12-26: In the Svelte package's `index.md`, linked from the others. Four symptoms, each reproduced in Svelte.
+- [x] **P100-T10 (P3) Recipe: row details in a table.** `recipes/table/row-details.html`: a button with `aria-expanded`, named for its row,
       and a row beneath whose cell spans every column. Not in `data-grid` until an adopter asks (P88-T7). Verify: `bin/check-recipes`, axe,
       a keyboard test, and 320px.
+      Done 2026-12-26: With `pages/table-row-details.html` and `e2e/table-row-details.spec.ts` in the HTML examples app.
 - Added to earlier tasks, with the detail in the lessons page: how to count a value list (P88-T4); what a new sort and a failed
   request do to the rows already loaded (P88-T1); `validate` returning a promise (P89-T1); rules for group totals and exports, if
   grouping is ever built (P88-T7); row moves in a filtered or sorted list (P89, later).

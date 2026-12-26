@@ -38,6 +38,10 @@
       "descending": "ຈັດຮຽງຕາມ {header}, ໃຫຍ່ຫານ້ອຍ",
       "none": "ເອົາການຈັດຮຽງຕາມ {header} ອອກແລ້ວ"
     },
+    "hiddenSort": {
+      "ascending": "ຈັດຮຽງຕາມ {header}, ນ້ອຍຫາໃຫຍ່ ຖັນນີ້ຖືກເຊື່ອງໄວ້",
+      "descending": "ຈັດຮຽງຕາມ {header}, ໃຫຍ່ຫານ້ອຍ ຖັນນີ້ຖືກເຊື່ອງໄວ້"
+    },
     "filterAnnouncement": "{matches} ຈາກ {total} ແຖວກົງກັນ",
     "selectionAnnouncement": "ເລືອກແລ້ວ {count}",
     "columnMoveAnnouncement": "ຍ້າຍ {header} ໄປຕຳແໜ່ງ {position} ຈາກ {count}",

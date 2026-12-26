@@ -82,6 +82,10 @@
       "descending": "Diurutake miturut {header}, saka gedhe menyang cilik",
       "none": "Urutan miturut {header} wis dicopot"
     },
+    "hiddenSort": {
+      "ascending": "Diurutake miturut {header}, saka cilik menyang gedhe. Kolom iki didhelikake",
+      "descending": "Diurutake miturut {header}, saka gedhe menyang cilik. Kolom iki didhelikake"
+    },
     "filterAnnouncement": "{matches} saka {total} larik cocog",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dipindhah menyang posisi {position} saka {count}",

@@ -82,6 +82,10 @@
       "descending": "Trié par {header}, ordre décroissant",
       "none": "Tri par {header} supprimé"
     },
+    "hiddenSort": {
+      "ascending": "Trié par {header}, ordre croissant. Cette colonne est masquée",
+      "descending": "Trié par {header}, ordre décroissant. Cette colonne est masquée"
+    },
     "filterAnnouncement": "{matches} lignes sur {total} correspondent",
     "selectionAnnouncement": "{count} sélectionnées",
     "columnMoveAnnouncement": "{header} déplacée à la position {position} sur {count}",

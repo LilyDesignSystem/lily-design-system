@@ -51,6 +51,15 @@ use a spreadsheet library instead.
 Bubbling `CustomEvent`s on the grid: `lily:sort` (`{ sort }`), `lily:page` (`{ page }`), `lily:select` (`{ selected }`),
 `lily:activate` (`{ id, row }`, Enter on a data cell).
 
+## Selection and live rows
+
+- `selectAllScope` is `"page"` (default) or `"all"`, every page the filter leaves. `labels.selectAll` may be a function of the number of rows
+  it covers. The `selected` export scope takes every selected row, also those a filter hides.
+- `hold()` keeps every row in place while `rows` changes. `pendingRows` (`{ added, moved, leaving }`) counts what waits, and `release()` puts the
+  waiting rows in their places. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
+- `labels.hiddenSort(header, direction)` is shown above the rows, and read with the table's description, when a sorted column is hidden.
+- `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of changes and returns what it skipped, with the reason.
+
 ## Keyboard
 
 Only the active cell is in the tab order. Arrows move; Home / End go to the row's ends (Ctrl or Cmd: the grid's corners);

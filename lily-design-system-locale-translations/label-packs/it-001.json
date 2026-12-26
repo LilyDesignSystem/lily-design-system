@@ -82,6 +82,10 @@
       "descending": "Ordinato per {header}, decrescente",
       "none": "Ordinamento per {header} rimosso"
     },
+    "hiddenSort": {
+      "ascending": "Ordinato per {header}, crescente. Questa colonna è nascosta",
+      "descending": "Ordinato per {header}, decrescente. Questa colonna è nascosta"
+    },
     "filterAnnouncement": "{matches} righe su {total} corrispondono",
     "selectionAnnouncement": "{count} selezionate",
     "columnMoveAnnouncement": "{header} spostata alla posizione {position} di {count}",

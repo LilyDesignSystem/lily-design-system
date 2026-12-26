@@ -82,6 +82,10 @@
       "descending": "مرتب‌شده بر اساس {header}، نزولی",
       "none": "مرتب‌سازی بر اساس {header} برداشته شد"
     },
+    "hiddenSort": {
+      "ascending": "مرتب‌شده بر اساس {header}، صعودی. این ستون پنهان است",
+      "descending": "مرتب‌شده بر اساس {header}، نزولی. این ستون پنهان است"
+    },
     "filterAnnouncement": "{matches} ردیف از {total} مطابقت دارد",
     "selectionAnnouncement": "{count} مورد انتخاب شد",
     "columnMoveAnnouncement": "{header} به جایگاه {position} از {count} منتقل شد",

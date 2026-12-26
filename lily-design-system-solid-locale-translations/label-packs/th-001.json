@@ -38,6 +38,10 @@
       "descending": "เรียงตาม {header} จากมากไปน้อย",
       "none": "ยกเลิกการเรียงตาม {header} แล้ว"
     },
+    "hiddenSort": {
+      "ascending": "เรียงตาม {header} จากน้อยไปมาก คอลัมน์นี้ถูกซ่อนอยู่",
+      "descending": "เรียงตาม {header} จากมากไปน้อย คอลัมน์นี้ถูกซ่อนอยู่"
+    },
     "filterAnnouncement": "ตรงกัน {matches} จาก {total} แถว",
     "selectionAnnouncement": "เลือกแล้ว {count}",
     "columnMoveAnnouncement": "ย้าย {header} ไปตำแหน่งที่ {position} จาก {count}",
