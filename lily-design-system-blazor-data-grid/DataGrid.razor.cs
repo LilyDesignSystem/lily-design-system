@@ -669,6 +669,8 @@ public partial class DataGrid : ComponentBase
     {
         var parts = new List<string>();
         if (WidthFor(column) is { } width && width > 0) parts.Add($"width:{width}px");
+        // A width is only a wish to the browser, which squeezes a table whose columns do not all fit. One the person chose is kept.
+        if (_columnWidths.TryGetValue(column.Id, out var chosen)) parts.Add($"min-width:{chosen}px");
         var align = column.Align switch { DataGridAlign.Start => "start", DataGridAlign.Center => "center", DataGridAlign.End => "end", _ => null };
         if (align is not null) parts.Add($"text-align:{align}");
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.

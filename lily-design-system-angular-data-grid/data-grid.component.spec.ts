@@ -318,6 +318,28 @@ describe("DataGrid — column resize (§8.8)", () => {
         await fireEvent.keyDown(handle, { key: "ArrowLeft" });
         expect(handle.getAttribute("aria-valuenow")).toBe("120");
     });
+
+    test("§8.184 a width the person chose is not squeezed; the author's width stays a preference", async () => {
+        render(DataGrid, {
+            props: {
+                label: "Users",
+                columns: COLUMNS.map((c) => ({ ...c, width: 120 })),
+                rows: ROWS,
+                labels: LABELS,
+            },
+        });
+        const handle = screen.getByRole("separator", { name: "Resize Name" });
+        const styles = () => {
+            const th = handle.closest("th")!;
+            const td = document.querySelector(
+                `tbody [data-row="0"][data-col="${th.dataset.col}"]`,
+            )!;
+            return [th, td].map((cell) => cell.getAttribute("style") ?? "");
+        };
+        for (const style of styles()) expect(style).not.toContain("min-width");
+        await fireEvent.keyDown(handle, { key: "ArrowRight" });
+        for (const style of styles()) expect(style).toMatch(/min-width: ?136px/);
+    });
 });
 
 describe("DataGrid — column visibility (§8.9)", () => {

@@ -270,6 +270,17 @@ public class DataGridTests : TestContext
         Assert.Contains("width:104px", cut.Find(".data-table-head .data-table-th[data-col='0']").GetAttribute("style"));
     }
 
+    [Fact]
+    public void Section_8_184_A_Width_The_Person_Chose_Is_Not_Squeezed_And_The_Authors_Stays_A_Preference()
+    {
+        var cut = Render(new[] { new DataGridColumn { Id = "name", Header = "Name", Resizable = true, Width = 120 } });
+        string Styles(string part) => cut.Find($"{part}[data-col='0']").GetAttribute("style") ?? "";
+        Assert.DoesNotContain("min-width", Styles(".data-table-th") + Styles(".data-table-body [data-row='0']"));
+        cut.Find("[role='separator']").KeyDown(Key("ArrowRight"));
+        Assert.Contains("min-width:136px", Styles(".data-table-th"));
+        Assert.Contains("min-width:136px", Styles(".data-table-body [data-row='0']"));
+    }
+
     [Theory]
     [InlineData(47, "ArrowLeft", "40")]
     [InlineData(int.MaxValue - 5, "ArrowRight", "2147483647")]

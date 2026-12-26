@@ -87,7 +87,8 @@ doesn't render (no baked-in English fallback).
 - **Sort**: single-column, tri-state (`ascending → descending → none`).
 - **Filter**: client-side, case-insensitive substring match.
 - **Selection**: `"none" | "single" | "multiple"`, two-way bindable.
-- **Resize**: pointer drag or arrow keys on the column's resize handle.
+- **Resize**: pointer drag or arrow keys on the column's resize handle. A resized column keeps its width, so give a wide grid a scroller (the
+  themes do).
 - **Visibility**: hiding a column removes its cells from the DOM.
 - **Pagination**: client-side, via `pageSize`.
 - **Keyboard**: WAI-ARIA APG Grid roving-tabindex — arrows move
@@ -190,6 +191,8 @@ What was measured (Apple M4 Max, a plain grid; [BENCHMARKS.md](../BENCHMARKS.md)
   the CPU slowed four times. Virtualized: none dropped at 100,000 rows.
 - **The grid's own work, in jsdom, which has no layout or paint.** Building 1,000 rows in full took about 1,000 ms and 10,000 virtualized
   rows about 19 ms. Three sorts of 10,000 virtualized rows took about 71 ms.
+- **Resizing a column, in Chromium.** 50 columns by 1,000 rows, every row drawn: each step of the drag takes about 100 ms, some 7 frames a
+  second. 50 columns by 200 rows take about 20 ms, and 1,000 virtualized rows about 3 ms.
 
 Rich cells and slower devices reach these limits sooner, so measure your own.
 

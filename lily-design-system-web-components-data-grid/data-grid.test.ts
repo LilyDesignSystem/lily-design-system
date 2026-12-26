@@ -207,6 +207,15 @@ describe("keyboard", () => {
                 .getAttribute("aria-valuenow"),
         ).toBe("136");
     });
+    test("§8.184 a width the person chose is not squeezed; the author's width stays a preference", () => {
+        mount({ columns: [{ id: "name", header: "Name", resizable: true, width: 120 }] });
+        const widths = () =>
+            [...grid.querySelectorAll<HTMLElement>("[data-col='0']")].map((c) => c.style.minWidth);
+        expect(new Set(widths())).toEqual(new Set([""]));
+        key(grid.querySelector<HTMLElement>(".data-grid-resize-handle")!, "ArrowRight");
+        expect(widths().length).toBeGreaterThan(1);
+        expect(new Set(widths())).toEqual(new Set(["136px"]));
+    });
     test("widgets in cells are not tab stops until the cell is entered", () => {
         mount({
             columns: [
