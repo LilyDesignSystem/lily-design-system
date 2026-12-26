@@ -35,5 +35,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/tool-bar-button/",
   "markdown": "https://lilydesignsystem.com/components/tool-bar-button.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tool-bar-button/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tool-bar-button/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Toolbar: hides on scroll, never from the keyboard",
+      "path": "recipes/tool-bar/hides-on-scroll.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html"
+    }
+  ]
 }

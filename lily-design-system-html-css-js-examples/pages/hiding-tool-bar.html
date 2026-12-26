@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Hiding toolbar — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/assets/css/pages/hiding-tool-bar.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <!-- The adopter's own mark. This one is a fictional organisation, drawn inline. -->
+      <a
+        href="index.html"
+        data-lily-logo
+      >
+        <svg
+          role="img"
+          aria-label="Example Organisation"
+          viewBox="0 0 160 40"
+          width="160"
+          height="40"
+        >
+          <rect
+            width="40"
+            height="40"
+            rx="8"
+            fill="currentColor"
+          ></rect>
+          <text
+            x="50"
+            y="27"
+            font-size="20"
+            font-family="system-ui, sans-serif"
+            fill="currentColor"
+          >
+            Example Org
+          </text>
+        </svg>
+      </a>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="hiding-tool-bar.html"
+              aria-current="page"
+              >Hiding toolbar</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <h1>Your physiotherapy appointment</h1>
+      <p>
+        The toolbar at the bottom goes when you scroll down and comes back when you scroll up. It
+        always shows while the keyboard is in it, and it never hides under reduced motion. Its
+        actions are also at the end of the page. Recipe: recipes/tool-bar/hides-on-scroll.html.
+      </p>
+      <section class="hiding-tool-bar-section">
+        <h2>Before your appointment</h2>
+        <p>
+          Bring a list of the medicines you take, with the dose of each one. Wear loose clothes and
+          shoes you can walk in. If you use glasses, a hearing aid or a stick, bring them too.
+        </p>
+      </section>
+      <section class="hiding-tool-bar-section">
+        <h2>When you arrive</h2>
+        <p>
+          Tell the front desk your name and the time of your appointment. You can wait with a
+          relative, a friend or a carer, and they can come in with you if you wish.
+        </p>
+      </section>
+      <section class="hiding-tool-bar-section">
+        <h2>During your appointment</h2>
+        <p>
+          The physiotherapist asks what you find hard and what you would like to do again. They may
+          ask you to stand, walk or lift your arms. Say at once if anything hurts.
+        </p>
+      </section>
+      <section class="hiding-tool-bar-section">
+        <h2>Your exercises</h2>
+        <p>
+          You leave with two or three exercises and how often to do them. Start with fewer than you
+          think you can manage. A little stiffness the next day is common, sharp pain is not.
+        </p>
+      </section>
+      <section class="hiding-tool-bar-section">
+        <h2>If you cannot come</h2>
+        <p>
+          Tell us as soon as you can, so that someone else can have the time. You can change the
+          appointment twice without calling the clinic.
+        </p>
+      </section>
+      <section class="hiding-tool-bar-section">
+        <h2>After your appointment</h2>
+        <p>
+          Your notes are ready within two days. If something in them looks wrong, ask for it to be
+          put right.
+        </p>
+      </section>
+      <section aria-labelledby="page-actions">
+        <h2 id="page-actions">Actions for this page</h2>
+        <button
+          class="button"
+          type="button"
+        >
+          Print
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Save for later
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Share
+        </button>
+      </section>
+      <div
+        class="tool-bar hiding-tool-bar"
+        role="toolbar"
+        aria-label="Page actions"
+      >
+        <button
+          class="tool-bar-button"
+          type="button"
+          tabindex="0"
+        >
+          Print
+        </button>
+        <button
+          class="tool-bar-button"
+          type="button"
+          tabindex="-1"
+        >
+          Save for later
+        </button>
+        <button
+          class="tool-bar-button"
+          type="button"
+          tabindex="-1"
+        >
+          Share
+        </button>
+      </div>
+    </main>
+    <script src="/assets/js/pages/hiding-tool-bar.js"></script>
+  </body>
+</html>

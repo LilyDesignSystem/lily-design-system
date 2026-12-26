@@ -88,6 +88,7 @@ tags: [form, required]
 | [footer/sticky-footer](footer/sticky-footer.html)                                     | A pinned footer with a form's actions: notices that scroll, empty collapses, the last field kept clear |
 | [sidebar/app-shell](sidebar/app-shell.html)                                           | Skip link, header, navigation in a foldable column or a drawer, main, sidebar and footer               |
 | [diff/record-comparison](diff/record-comparison.html)                                 | Two versions of a record: two labelled values per field and a choice, stacked when narrow              |
+| [tool-bar/hides-on-scroll](tool-bar/hides-on-scroll.html)                             | A fixed toolbar that goes on scroll, and never while the keyboard is in it                             |
 | [button/unsaved-changes](button/unsaved-changes.html)                                 | A bar of unsaved changes: a labelled region, one status line, focus kept through a retry               |
 | [summary-list/change-summary](summary-list/change-summary.html)                       | Terms with their own actions, and a list of named changes: added, removed and reordered                |
 | [skeleton/loading-list](skeleton/loading-list.html)                                   | A loading list: placeholders, one status message, then cards or an empty state                         |

@@ -50,6 +50,17 @@ The component queries focusable children via `button`, `[role='button']`, and `[
 - End: Move focus to last item
 - Tab: Enter/exit the toolbar
 
+## A toolbar that hides on scroll
+
+A toolbar the application fixes to the viewport may hide as the page scrolls. It must never hide from the keyboard:
+
+- It stays shown while the focus is inside it (`:focus-within`), and comes back when Tab reaches it.
+- Move it off screen; never `display: none`, `visibility: hidden` or `inert`, which take it from Tab and from a screen reader.
+- It never hides under reduced motion, or when it holds the only copy of an action.
+- Its height stays in `--lily-fixed-bar-block-end` (or `-start`) on the root, so no focused control sits behind it (WCAG 2.4.11).
+
+The scrolling and the CSS are the application's: see the recipe `recipes/tool-bar/hides-on-scroll.html`.
+
 ## ARIA
 
 - `role="toolbar"` -- identifies the container as a toolbar widget

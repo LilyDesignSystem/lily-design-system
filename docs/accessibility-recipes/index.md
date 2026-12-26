@@ -116,6 +116,23 @@ a focused control clear of it.
 
 Check: Tab through a long form; no focused field is hidden under the bar. WCAG 2.4.11 Focus Not Obscured (Minimum).
 
+## Hide a toolbar on scroll, never from the keyboard
+
+When a fixed toolbar goes as the page scrolls down. A script marks which way the page moves; the stylesheet hides the bar only
+when nobody is in it and motion is welcome. Move it, never `display: none`, so Tab and a screen reader still reach it.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .hiding-tool-bar[data-away]:not(:focus-within, :hover) {
+    translate: 0 100%;
+  }
+}
+```
+
+Check: scroll down until the bar goes, then press Tab until focus reaches it; it is back on screen at once. Do not hide a bar that
+holds the only copy of an action. WCAG 2.1.1 Keyboard, 2.4.11 Focus Not Obscured (Minimum). Recipe:
+[recipes/tool-bar/hides-on-scroll.html](../../recipes/tool-bar/hides-on-scroll.html).
+
 ## Make choice chips that stay in the form
 
 When options look like chips. Keep a real radio or checkbox in each label and hide it by clipping, never with

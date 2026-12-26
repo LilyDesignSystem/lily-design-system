@@ -20,6 +20,7 @@ const COMPOSED = [
     "/whole-card-link.html",
     "/whole-item-link.html",
     "/table-row-details.html",
+    "/hiding-tool-bar.html",
     "/navigation-and-menus.html",
     "/page-layout.html",
     "/funding.html",

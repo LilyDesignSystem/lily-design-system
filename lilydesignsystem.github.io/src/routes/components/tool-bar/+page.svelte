@@ -103,5 +103,9 @@
       <li><code>...restProps</code>: Any additional HTML attributes passed to the <code>&lt;div&gt;</code> element</li>
       <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html">Toolbar: hides on scroll, never from the keyboard</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

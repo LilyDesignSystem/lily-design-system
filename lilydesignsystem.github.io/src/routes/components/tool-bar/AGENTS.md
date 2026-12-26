@@ -25,6 +25,9 @@
 - Queries focusable items via `button`, `[role='button']`, and `[tabindex]` selectors
 - Uses reactive state for the toolbar element reference and two-way `this` binding for DOM access
 - Accessible name is set via `aria-label` from the `label` prop
+- A toolbar the application hides on scroll never hides from the keyboard: it stays shown while the focus is inside it, under reduced
+  motion, and when it holds the only copy of an action, and it is moved off screen, never `display: none`. Recipe:
+  `recipes/tool-bar/hides-on-scroll.html`
 
 ## ARIA
 

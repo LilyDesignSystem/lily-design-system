@@ -99,5 +99,9 @@
     <p>| <code>disabled</code>     | <code>boolean</code>       | <code>false</code>    | Whether the button is disabled                         |</p>
     <p>| <code>children</code>     | <code>slot</code>          | (required) | Button content                                         |</p>
     <p>| <code>...restProps</code> | HTML attributes |            | Additional attributes passed to the <code>&lt;button&gt;</code> element |</p>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html">Toolbar: hides on scroll, never from the keyboard</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

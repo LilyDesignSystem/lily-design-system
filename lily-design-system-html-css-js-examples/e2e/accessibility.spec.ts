@@ -122,6 +122,7 @@ const composedPages = [
     "/whole-card-link.html",
     "/whole-item-link.html",
     "/table-row-details.html",
+    "/hiding-tool-bar.html",
     "/file-upload-form.html",
     "/navigation-and-menus.html",
     "/page-layout.html",

@@ -4380,6 +4380,101 @@ Uses [toast](https://lilydesignsystem.com/components/toast/), [sonner](https://l
 </div>
 ```
 
+## Toolbar: hides on scroll, never from the keyboard
+
+Uses [tool-bar](https://lilydesignsystem.com/components/tool-bar/), [tool-bar-button](https://lilydesignsystem.com/components/tool-bar-button/). Tags: toolbar, scroll, fixed-bar, focus-not-obscured, motion. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.19.0`, `@lilydesignsystem/themes@0.17.0`
+- Public imports: `ToolBar`, `ToolBarButton`
+- Minimum theme groups: `Bars of buttons (action / menu / tab / task / tool)`, `Focus not obscured`
+- Keyboard tests: [`lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts)
+
+```html
+<!-- A toolbar fixed to the bottom of a long page, which goes as the reader scrolls down and comes back as they scroll up
+     (tasks.md P92-T4). A person who cannot scroll back for it, or cannot see it go, must not lose it, so:
+     - It stays shown while the focus is inside it (:focus-within). Tab into it and it comes back at once.
+     - It is moved, never display: none, visibility: hidden or inert, so it keeps its tab stop and a screen reader still
+       finds it. No page can tell that a screen reader is running, so do not try to.
+     - Under reduced motion, the system's or the motion-picker's, it never hides.
+     - Do not hide a toolbar that holds the only copy of an action. Give each action a second place in the page, as the
+       example page does at its end, or leave the bar shown.
+     - Its height is in --lily-fixed-bar-block-end on the root, hidden or not, so a focused control in the page is never
+       behind it (WCAG 2.2 SC 2.4.11).
+
+     The stylesheet:
+
+       .hiding-tool-bar {
+         position: fixed;
+         inset-inline: 0;
+         inset-block-end: 0;
+         z-index: 1;
+       }
+
+       /* The end of the page can scroll clear of the bar. */
+       body {
+         padding-block-end: var(--lily-fixed-bar-block-end, 0px);
+       }
+
+       /* Moved, not removed: it stays in the tab order and the accessibility tree. Under reduced motion it never moves. */
+       @media (prefers-reduced-motion: no-preference) {
+         :root:not([data-motion="reduce"]) .hiding-tool-bar {
+           transition: translate 0.2s;
+         }
+
+         :root:not([data-motion="reduce"]) .hiding-tool-bar[data-away]:not(:focus-within, :hover) {
+           translate: 0 100%;
+         }
+       }
+
+     The script, which only says which way the page moves:
+
+       const bar = document.querySelector(".hiding-tool-bar");
+       let last = window.scrollY;
+       new ResizeObserver(() => {
+         document.documentElement.style.setProperty("--lily-fixed-bar-block-end", bar.offsetHeight + "px");
+       }).observe(bar);
+       window.addEventListener(
+         "scroll",
+         () => {
+           const now = Math.max(0, window.scrollY); // Safari goes below 0 as it bounces
+           if (Math.abs(now - last) < 8) return;
+           bar.toggleAttribute("data-away", now > last);
+           last = now;
+         },
+         { passive: true },
+       );
+
+     The arrow keys, Home and End are tool-bar's own; plain HTML takes them from html-headless's tool-bar.html.
+     Example: /hiding-tool-bar.html in the HTML examples app. -->
+<div
+  class="tool-bar hiding-tool-bar"
+  role="toolbar"
+  aria-label="Page actions"
+>
+  <button
+    class="tool-bar-button"
+    type="button"
+    tabindex="0"
+  >
+    Print
+  </button>
+  <button
+    class="tool-bar-button"
+    type="button"
+    tabindex="-1"
+  >
+    Save for later
+  </button>
+  <button
+    class="tool-bar-button"
+    type="button"
+    tabindex="-1"
+  >
+    Share
+  </button>
+</div>
+```
+
 ## Tool call: ask before acting
 
 Uses [tool-call](https://lilydesignsystem.com/components/tool-call/), [tool-call-name](https://lilydesignsystem.com/components/tool-call-name/), [tool-call-status](https://lilydesignsystem.com/components/tool-call-status/), [tool-call-input](https://lilydesignsystem.com/components/tool-call-input/), [button-group](https://lilydesignsystem.com/components/button-group/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, permission, confirmation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html).

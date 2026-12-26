@@ -4679,6 +4679,106 @@ From GP practices&lt;/textarea
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="tool-bar-hides-on-scroll">
+        <h2 id="tool-bar-hides-on-scroll">Toolbar: hides on scroll, never from the keyboard</h2>
+        <p>Uses <a href="/components/tool-bar/">tool-bar</a>, <a href="/components/tool-bar-button/">tool-bar-button</a>. Tags: toolbar, scroll, fixed-bar, focus-not-obscured, motion. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.19.0</code>, <code>@lilydesignsystem/themes@0.17.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ToolBar</code>, <code>ToolBarButton</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Bars of buttons (action / menu / tab / task / tool)</code>, <code>Focus not obscured</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Toolbar: hides on scroll, never from the keyboard markup"><code>&lt;!-- A toolbar fixed to the bottom of a long page, which goes as the reader scrolls down and comes back as they scroll up
+     (tasks.md P92-T4). A person who cannot scroll back for it, or cannot see it go, must not lose it, so:
+     - It stays shown while the focus is inside it (:focus-within). Tab into it and it comes back at once.
+     - It is moved, never display: none, visibility: hidden or inert, so it keeps its tab stop and a screen reader still
+       finds it. No page can tell that a screen reader is running, so do not try to.
+     - Under reduced motion, the system&#x27;s or the motion-picker&#x27;s, it never hides.
+     - Do not hide a toolbar that holds the only copy of an action. Give each action a second place in the page, as the
+       example page does at its end, or leave the bar shown.
+     - Its height is in --lily-fixed-bar-block-end on the root, hidden or not, so a focused control in the page is never
+       behind it (WCAG 2.2 SC 2.4.11).
+
+     The stylesheet:
+
+       .hiding-tool-bar &#123;
+         position: fixed;
+         inset-inline: 0;
+         inset-block-end: 0;
+         z-index: 1;
+       &#125;
+
+       /* The end of the page can scroll clear of the bar. */
+       body &#123;
+         padding-block-end: var(--lily-fixed-bar-block-end, 0px);
+       &#125;
+
+       /* Moved, not removed: it stays in the tab order and the accessibility tree. Under reduced motion it never moves. */
+       @media (prefers-reduced-motion: no-preference) &#123;
+         :root:not([data-motion=&quot;reduce&quot;]) .hiding-tool-bar &#123;
+           transition: translate 0.2s;
+         &#125;
+
+         :root:not([data-motion=&quot;reduce&quot;]) .hiding-tool-bar[data-away]:not(:focus-within, :hover) &#123;
+           translate: 0 100%;
+         &#125;
+       &#125;
+
+     The script, which only says which way the page moves:
+
+       const bar = document.querySelector(&quot;.hiding-tool-bar&quot;);
+       let last = window.scrollY;
+       new ResizeObserver(() =&gt; &#123;
+         document.documentElement.style.setProperty(&quot;--lily-fixed-bar-block-end&quot;, bar.offsetHeight + &quot;px&quot;);
+       &#125;).observe(bar);
+       window.addEventListener(
+         &quot;scroll&quot;,
+         () =&gt; &#123;
+           const now = Math.max(0, window.scrollY); // Safari goes below 0 as it bounces
+           if (Math.abs(now - last) &lt; 8) return;
+           bar.toggleAttribute(&quot;data-away&quot;, now &gt; last);
+           last = now;
+         &#125;,
+         &#123; passive: true &#125;,
+       );
+
+     The arrow keys, Home and End are tool-bar&#x27;s own; plain HTML takes them from html-headless&#x27;s tool-bar.html.
+     Example: /hiding-tool-bar.html in the HTML examples app. --&gt;
+&lt;div
+  class=&quot;tool-bar hiding-tool-bar&quot;
+  role=&quot;toolbar&quot;
+  aria-label=&quot;Page actions&quot;
+&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;0&quot;
+  &gt;
+    Print
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Save for later
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Share
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="tool-call-permission-request">
         <h2 id="tool-call-permission-request">Tool call: ask before acting</h2>
         <p>Uses <a href="/components/tool-call/">tool-call</a>, <a href="/components/tool-call-name/">tool-call-name</a>, <a href="/components/tool-call-status/">tool-call-status</a>, <a href="/components/tool-call-input/">tool-call-input</a>, <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>. Tags: ai, agent, permission, confirmation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Source</a>.</p>

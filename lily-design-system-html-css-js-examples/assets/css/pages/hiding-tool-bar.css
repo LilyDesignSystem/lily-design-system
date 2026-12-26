@@ -1,0 +1,28 @@
+/* The hiding toolbar page (tasks.md P92-T4; recipes/tool-bar/hides-on-scroll.html). */
+.hiding-tool-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+}
+
+/* The end of the page can scroll clear of the bar. */
+body {
+  padding-block-end: var(--lily-fixed-bar-block-end, 0px);
+}
+
+/* Moved, not removed: it stays in the tab order and the accessibility tree. Under reduced motion it never moves. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .hiding-tool-bar {
+    transition: translate 0.2s;
+  }
+
+  :root:not([data-motion="reduce"]) .hiding-tool-bar[data-away]:not(:focus-within, :hover) {
+    translate: 0 100%;
+  }
+}
+
+/* Demonstration only: sections tall enough that the page scrolls. */
+.hiding-tool-bar-section {
+  min-block-size: 40vh;
+}
