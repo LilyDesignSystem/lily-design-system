@@ -14,7 +14,7 @@ import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
 import { createGridColumnDrag } from "./grid-column-drag";
-import { createGridResize } from "./grid-resize";
+import { createGridResize, resizeByKey } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
     EMPTY_HISTORY,
@@ -401,7 +401,6 @@ export function nextDataGridId(): string {
 }
 
 const MIN_COLUMN_WIDTH = 40;
-const RESIZE_STEP = 16;
 
 /** Default cell value reader: `row[column.id]`. */
 function defaultAccessor(column: DataGridColumn, row: DataGridRow): unknown {
@@ -868,17 +867,7 @@ function setWidth(column: DataGridColumn, width: number): void {
 }
 
 function onResizeKeydown(column: DataGridColumn, event: KeyboardEvent): void {
-    // The resize handle is its own tab stop outside the grid's roving-tabindex system — every key here
-    // must stop, or it bubbles into onGridKeydown and moves grid focus out from under the handle.
-    event.stopPropagation();
-    const current = widthFor(column) ?? 120;
-    if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setWidth(column, current + RESIZE_STEP);
-    } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setWidth(column, current - RESIZE_STEP);
-    }
+    resizeByKey(event, widthFor(column), (width) => setWidth(column, width));
 }
 
 const resize = createGridResize();

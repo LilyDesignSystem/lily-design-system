@@ -24,7 +24,7 @@ import { foldText, searchTerms } from "./search-text.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { gridMove } from "./grid-navigation.js";
 import { createGridColumnDrag } from "./grid-column-drag.js";
-import { createGridResize } from "./grid-resize.js";
+import { createGridResize, resizeByKey } from "./grid-resize.js";
 import { missingLabels, type LabelFeatures } from "./label-coverage.js";
 import {
     EMPTY_HISTORY,
@@ -399,7 +399,6 @@ type Editing = CellDraft & {
 };
 
 const MIN_COLUMN_WIDTH = 40;
-const RESIZE_STEP = 16;
 
 let uid = 0;
 /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
@@ -2003,18 +2002,11 @@ export class DataGrid extends HTMLElement {
                     "aria-valuemin": MIN_COLUMN_WIDTH,
                     tabindex: 0,
                 });
-                handle.addEventListener("keydown", (e) => {
-                    // The handle is its own tab stop outside the grid's roving-tabindex system — every key here must stop.
-                    e.stopPropagation();
-                    const current = this.#widthFor(column) ?? 120;
-                    if (e.key === "ArrowRight") {
-                        e.preventDefault();
-                        this.#setWidth(column, current + RESIZE_STEP);
-                    } else if (e.key === "ArrowLeft") {
-                        e.preventDefault();
-                        this.#setWidth(column, current - RESIZE_STEP);
-                    }
-                });
+                handle.addEventListener("keydown", (event) =>
+                    resizeByKey(event, this.#widthFor(column), (width) =>
+                        this.#setWidth(column, width),
+                    ),
+                );
                 handle.addEventListener("pointerdown", (event) => {
                     // Each width update replaces the header. Keep capture on the stable host.
                     this.#resize.start(

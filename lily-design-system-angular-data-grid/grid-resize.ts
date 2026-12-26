@@ -1,3 +1,20 @@
+import { isRtl, logicalKey } from "./direction";
+
+const RESIZE_STEP = 16;
+
+/** The separator is its own tab stop. Keep its keys out of grid navigation and only consume horizontal arrows. */
+export function resizeByKey(
+    event: Pick<KeyboardEvent, "key" | "currentTarget" | "stopPropagation" | "preventDefault">,
+    width: number | undefined,
+    setWidth: (width: number) => void,
+): void {
+    event.stopPropagation();
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const key = logicalKey(event.key, isRtl(event.currentTarget as Element));
+    setWidth((width ?? 120) + (key === "ArrowRight" ? RESIZE_STEP : -RESIZE_STEP));
+}
+
 /** A grid owns at most one column drag. A cancelled drag keeps the last width
  * the user saw. Use the handle's own window so grids inside frames work too. */
 export function createGridResize() {
@@ -14,6 +31,8 @@ export function createGridResize() {
         const view = handle.ownerDocument.defaultView;
         if (!view || detach || event.button !== 0) return;
         const { pointerId, clientX } = event;
+        // A width update can replace the handle while its host still owns capture.
+        const direction = isRtl(handle) ? -1 : 1;
         const initial = width ?? (handle.closest("th")?.getBoundingClientRect().width || 120);
         event.preventDefault();
         try {
@@ -23,7 +42,7 @@ export function createGridResize() {
             return;
         }
         const move = (e: PointerEvent) => {
-            if (e.pointerId === pointerId) setWidth(initial + (e.clientX - clientX));
+            if (e.pointerId === pointerId) setWidth(initial + direction * (e.clientX - clientX));
         };
         const end = (e: PointerEvent) => {
             if (e.pointerId === pointerId) stop();

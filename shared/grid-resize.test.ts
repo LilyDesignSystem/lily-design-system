@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, test, vi } from "vitest";
-import { createGridResize } from "./grid-resize";
+import { createGridResize, resizeByKey } from "./grid-resize";
 
 function down(button = 0) {
     return new PointerEvent("pointerdown", {
@@ -13,6 +13,49 @@ function down(button = 0) {
 function send(type: string, pointerId = 11) {
     window.dispatchEvent(new PointerEvent(type, { pointerId, clientX: 115 }));
 }
+
+test("resize keys stay on the handle and only horizontal arrows prevent the browser default", () => {
+    const handle = document.createElement("span");
+    const parent = document.createElement("div");
+    parent.append(handle);
+    parent.dir = "rtl";
+    handle.dir = "ltr";
+    const move = vi.fn();
+    const bubble = vi.fn();
+    parent.addEventListener("keydown", bubble);
+    handle.addEventListener("keydown", (event) => resizeByKey(event, undefined, move));
+    const press = (key: string) =>
+        handle.dispatchEvent(
+            new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+        );
+    expect(press("Tab")).toBe(true);
+    expect(press("ArrowDown")).toBe(true);
+    expect(press("ArrowLeft")).toBe(false);
+    handle.removeAttribute("dir");
+    expect(press("ArrowLeft")).toBe(false);
+    expect(press("ArrowRight")).toBe(false);
+    expect(move.mock.calls).toEqual([[104], [136], [104]]);
+    expect(bubble).not.toHaveBeenCalled();
+});
+
+test("RTL resize uses the handle direction even when another element holds capture", () => {
+    const resize = createGridResize();
+    const host = Object.assign(document.createElement("div"), {
+        setPointerCapture: vi.fn(),
+        dir: "ltr",
+    });
+    const table = document.createElement("table");
+    table.dir = "rtl";
+    const handle = document.createElement("span");
+    host.append(table);
+    table.append(handle);
+    const width = vi.fn();
+    resize.start(down(), handle, 140, width, host);
+    handle.remove();
+    send("pointermove");
+    send("pointerup");
+    expect(width.mock.calls).toEqual([[115]]);
+});
 
 test("the initiating pointer owns the drag until a matching release", () => {
     const resize = createGridResize();

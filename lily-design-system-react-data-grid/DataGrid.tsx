@@ -22,7 +22,7 @@ import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
 import { createGridColumnDrag } from "./grid-column-drag";
-import { createGridResize } from "./grid-resize";
+import { createGridResize, resizeByKey } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
     EMPTY_HISTORY,
@@ -499,7 +499,6 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
 };
 
 const MIN_COLUMN_WIDTH = 40;
-const RESIZE_STEP = 16;
 
 const DEFAULT_SORT: DataGridSort = { columnId: "", direction: "none" };
 const NO_ROWS: string[] = [];
@@ -983,19 +982,7 @@ export function DataGrid({
     }
 
     function onResizeKeydown(column: DataGridColumn, event: React.KeyboardEvent): void {
-        // The resize handle is its own tab stop outside the grid's
-        // roving-tabindex system (see spec/index.md §6) — every key here
-        // must stop, or it bubbles into onGridKeydown and moves grid focus
-        // out from under the handle the user is actually operating.
-        event.stopPropagation();
-        const current = widthFor(column) ?? 120;
-        if (event.key === "ArrowRight") {
-            event.preventDefault();
-            setWidth(column, current + RESIZE_STEP);
-        } else if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            setWidth(column, current - RESIZE_STEP);
-        }
+        resizeByKey(event, widthFor(column), (width) => setWidth(column, width));
     }
 
     const [resize] = React.useState(createGridResize);

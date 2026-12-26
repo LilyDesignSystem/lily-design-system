@@ -152,3 +152,27 @@ test("column resize stops on capture loss and accepts another drag and keyboard 
     await handle.press("ArrowRight");
     await expect(handle).toHaveAttribute("aria-valuenow", "146");
 });
+
+test("RTL resize follows the visible edge for mouse and keyboard", async ({ page }) => {
+    const handle = page.getByRole("separator", { name: "Resize Ward" });
+    // Exercise inherited CSS direction without an explicit dir on the handle.
+    await page.addStyleTag({
+        content: `
+            .data-grid { direction: rtl; }
+            .data-grid-resize-handle { display: inline-block; width: 24px; height: 24px; }
+        `,
+    });
+    const box = (await handle.boundingBox())!;
+    const x = Math.ceil(box.x) + 8;
+    const y = Math.ceil(box.y) + 8;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 40, y);
+    await page.mouse.up();
+    await expect(handle).toHaveAttribute("aria-valuenow", "160");
+    await handle.press("ArrowLeft");
+    await expect(handle).toHaveAttribute("aria-valuenow", "176");
+    await handle.press("ArrowRight");
+    await expect(handle).toHaveAttribute("aria-valuenow", "160");
+    await expect(handle).toBeFocused();
+});

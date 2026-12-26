@@ -281,6 +281,19 @@ public class DataGridTests : TestContext
         Assert.Contains($"width:{expected}px", cut.Find(".data-table-head .data-table-th").GetAttribute("style"));
     }
 
+    [Theory]
+    [InlineData("ArrowLeft", "136")]
+    [InlineData("ArrowRight", "104")]
+    public void RtlResizeUsesTheCurrentDirectionOnEachArrowPress(string key, string expected)
+    {
+        var cut = Render(configure: p => p.Add(x => x.Direction, "RTL"));
+        cut.Find("[role='separator']").KeyDown(Key(key));
+        Assert.Equal(expected, cut.Find("[role='separator']").GetAttribute("aria-valuenow"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Direction, "ltr"));
+        cut.Find("[role='separator']").KeyDown(Key(key));
+        Assert.Equal("120", cut.Find("[role='separator']").GetAttribute("aria-valuenow"));
+    }
+
     [Fact]
     public void Resizing_A_Pinned_Column_Can_Carry_The_Combined_Offset_Past_Int_MaxValue()
     {

@@ -233,7 +233,11 @@ fires `onSelectionChange` with the new id array.
 and, independently, `ArrowLeft`/`ArrowRight` when that handle itself
 is focused (its own tab stop, outside the grid's roving-tabindex
 system — a resize handle is not a grid cell). Width is clamped to a
-40px minimum either way. The pointer that starts the drag owns it until
+40px minimum either way. In a right-to-left grid, dragging left or
+pressing `ArrowLeft` widens the column. Dragging right or pressing
+`ArrowRight` narrows it. Each drag keeps the direction at pointer down,
+and each key press uses the current direction.
+The pointer that starts the drag owns it until
 release, cancellation, loss of capture, window blur or grid teardown.
 Other pointers cannot change the width or end that drag. Cancellation
 keeps the last applied width. A new drag starts from that width.

@@ -4220,8 +4220,39 @@ describe("column resize pointer ownership", () => {
             target.dispatchEvent(event);
             await nextTick();
         }
-        return { send, width, unmount };
+        return { send, width, unmount, handle };
     }
+
+    test("RTL resize follows the pointer and keeps the opening direction during a drag", async () => {
+        const { send, width, handle } = setupResize();
+        const root = handle().closest("table")!;
+        root.dir = "rtl";
+        await send("pointerdown", 1);
+        await send("pointermove", 1, 60);
+        expect(width()).toBe("160");
+        root.dir = "ltr";
+        await send("pointermove", 1, 80);
+        await send("pointerup", 1);
+        expect(width()).toBe("140");
+        await send("pointerdown", 1);
+        await send("pointermove", 1, 120);
+        await send("pointerup", 1);
+        expect(width()).toBe("160");
+    });
+
+    test("RTL resize reads the current direction on each arrow press", async () => {
+        const { width, handle } = setupResize();
+        const root = handle().closest("table")!;
+        const press = (key: string) => fireEvent.keyDown(handle(), { key });
+        root.dir = "rtl";
+        await press("ArrowLeft");
+        expect(width()).toBe("136");
+        await press("ArrowRight");
+        expect(width()).toBe("120");
+        root.dir = "ltr";
+        await press("ArrowRight");
+        expect(width()).toBe("136");
+    });
 
     test.each(["pointercancel", "lostpointercapture"])(
         "%s stops the drag and permits a fresh one",

@@ -52,7 +52,7 @@ import { foldText, searchTerms } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove } from "./grid-navigation";
 import { createGridColumnDrag } from "./grid-column-drag";
-import { createGridResize } from "./grid-resize";
+import { createGridResize, resizeByKey } from "./grid-resize";
 import { missingLabels, type LabelFeatures } from "./label-coverage";
 import {
     EMPTY_HISTORY,
@@ -394,7 +394,6 @@ type Editing = CellDraft & {
 };
 
 const MIN_COLUMN_WIDTH = 40;
-const RESIZE_STEP = 16;
 
 let uid = 0;
 /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
@@ -1496,17 +1495,9 @@ export class DataGrid {
     }
 
     protected onResizeKeydown(column: DataGridColumn, event: Event): void {
-        const e = event as KeyboardEvent;
-        // The resize handle is its own tab stop outside the grid's roving-tabindex system — every key here must stop.
-        e.stopPropagation();
-        const current = this.widthFor(column) ?? 120;
-        if (e.key === "ArrowRight") {
-            e.preventDefault();
-            this.setWidth(column, current + RESIZE_STEP);
-        } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            this.setWidth(column, current - RESIZE_STEP);
-        }
+        resizeByKey(event as KeyboardEvent, this.widthFor(column), (width) =>
+            this.setWidth(column, width),
+        );
     }
 
     private readonly resize = createGridResize();

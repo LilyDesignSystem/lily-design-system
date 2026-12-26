@@ -524,9 +524,10 @@ public partial class DataGrid : ComponentBase
 
     private async Task OnResizeKeyDownAsync(DataGridColumn column, KeyboardEventArgs args)
     {
-        if (args.Key is not ("ArrowRight" or "ArrowLeft")) return;
+        var key = GridMotion.LogicalKey(args.Key, Rtl);
+        if (key is not ("ArrowRight" or "ArrowLeft")) return;
         long current = WidthFor(column) ?? 120;
-        var delta = args.Key == "ArrowRight" ? ResizeStep : -ResizeStep;
+        var delta = key == "ArrowRight" ? ResizeStep : -ResizeStep;
         _columnWidths[column.Id] = (int)Math.Clamp(current + delta, MinColumnWidth, int.MaxValue);
         await PersistAsync();
     }
