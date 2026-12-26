@@ -3,6 +3,7 @@
 import type { Snippet } from "svelte";
 import type { ExportFormat } from "./export-data";
 import type { PendingRows } from "./data-grid-hold";
+import type { DataGridProcessing } from "./data-grid-pipeline";
 import type { ViewStateReport, ViewStateUpgrade } from "./data-grid-view-state";
 import type {
     DataGridAggregate,
@@ -346,6 +347,20 @@ export type Props = {
     pageSize?: number;
     /** Current 1-indexed page. Two-way bindable. */
     page?: number;
+    /** Called with the new page after every change the grid makes, including the return to page 1 when the search changes. */
+    onPageChange?: (page: number) => void;
+    /**
+     * Who filters, sorts and pages. `"client"` (default): the grid, over every row in `rows`. `"server"`: your server. The grid shows
+     * `rows` as given and in that order; the search, headers and pager only change `filter`, `filterField`, `sort`, `thenBy` and
+     * `page`, for you to load by. `rowFilter`, a column's `compare`, `nulls` and `holdOrder` then do nothing, and a selection,
+     * footer total or export covers only the rows loaded. Needs a `rowId` that reads a real key (§8.180).
+     */
+    processing?: DataGridProcessing;
+    /**
+     * In server mode, how many rows the server found on every page. It sets the pager and `aria-rowcount`, and says that `rows` is
+     * one page. Leave it out when `rows` is everything the server found: the grid then pages them itself.
+     */
+    totalRows?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */

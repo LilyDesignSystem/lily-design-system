@@ -158,6 +158,24 @@ export function sortEntries<
     return keyed.map((k) => k.entry);
 }
 
+/** Who filters, sorts and pages the rows: the grid (`"client"`), or the application's server (`"server"`, tasks.md P88-T1). */
+export type DataGridProcessing = "client" | "server";
+
+/**
+ * How many rows there are to page through, and whether `rows` is already one page of them. In server mode with `totalRows`, the
+ * rows are the page the server returned, so the grid cuts nothing. Without `totalRows` they are every row the server found, and
+ * the grid still pages them.
+ */
+export function rowTotal(
+    loaded: number,
+    processing: DataGridProcessing,
+    totalRows: number | undefined,
+): { total: number; onePage: boolean } {
+    return processing === "server" && totalRows !== undefined
+        ? { total: totalRows, onePage: true }
+        : { total: loaded, onePage: false };
+}
+
 /** The page the grid shows: the count of pages, the page clamped into range, and where it starts. No `pageSize` is one page. */
 export function pagePlan(
     total: number,

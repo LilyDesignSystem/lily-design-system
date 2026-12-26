@@ -23,6 +23,7 @@
         orderColumns,
         pagePlan,
         resolveSortKeys,
+        rowTotal,
         scrollToReveal,
         shownColumns,
         sortEntries,
@@ -139,6 +140,9 @@
     /** What counts as a widget inside a cell: something a person can operate. */
     const MIN_COLUMN_WIDTH = 40;
 
+    /** Default row id: the row's position in `rows`. */
+    const positionId = (_row: DataGridRow, index: number): string => String(index);
+
     /** Default cell value reader: `row[column.id]`. */
     function defaultAccessor(column: DataGridColumn, row: DataGridRow): unknown {
         return column.accessor ? column.accessor(row) : row[column.id];
@@ -177,7 +181,7 @@
         emptyValue = undefined,
         nulls = "last",
         warnMissingLabels = true,
-        rowId = (_row: DataGridRow, index: number) => String(index),
+        rowId = positionId,
         selectionMode = "none",
         selected = $bindable<string[]>([]),
         onSelectionChange,
@@ -196,6 +200,9 @@
         onColumnOrderChange,
         pageSize,
         page = $bindable(1),
+        onPageChange,
+        processing = "client",
+        totalRows,
         storageKey,
         storageUpgrade,
         onViewRestore,
@@ -227,6 +234,18 @@
 
     // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
     untrack(() => warnRenamedProp("DataGrid", "labels", "messages", restProps));
+
+    // The rows are filtered, sorted and paged by the application's server; the grid only asks (P88-T1).
+    const server = $derived(processing === "server");
+    $effect(() => {
+        if (server && (selectionMode !== "none" || onCellEdit))
+            warnMissingProp(
+                "DataGrid",
+                "rowId",
+                rowId === positionId ? undefined : "given",
+                'With processing="server", a row\'s position names another record on each page, so a selection or an edit would move to it.',
+            );
+    });
 
     // Each column with its type's defaults filled in under its own props.
     const columns = $derived(columnsProp.map((c) => resolveColumn(c, locale, rows)));
@@ -330,28 +349,31 @@
 
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
     const filteredEntries = $derived(
-        filterEntries(entries, {
-            terms: searchTerms(filter),
-            index: () => searchIndex,
-            columnIds: filterableColumns.map((c) => c.id),
-            field: filterField,
-            rowFilter,
-        }),
+        server
+            ? entries
+            : filterEntries(entries, {
+                  terms: searchTerms(filter),
+                  index: () => searchIndex,
+                  columnIds: filterableColumns.map((c) => c.id),
+                  field: filterField,
+                  rowFilter,
+              }),
     );
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real, sortable column and a direction. */
     const sortKeys = $derived(resolveSortKeys(sort, thenBy, columns));
 
-    const liveEntries = $derived(
-        sortEntries(filteredEntries, sortKeys, { read: defaultAccessor, locale, nulls }),
-    );
+    const inOrder = (list: Entry[]): Entry[] =>
+        server ? list : sortEntries(list, sortKeys, { read: defaultAccessor, locale, nulls });
+    const liveEntries = $derived(inOrder(filteredEntries));
 
     // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one
     // reading to the next, and is not reactive: it follows the rows, it does not drive them.
     let held: HeldOrder | null = null;
     const shown = $derived.by(() => {
         const next = holdEntries({
-            hold: holdOrder,
+            // A server's new order is an answer to what the person asked for, so it is never held back.
+            hold: holdOrder && !server,
             key: JSON.stringify([sort, thenBy, filter, filterField]),
             held,
             live: liveEntries,
@@ -404,12 +426,17 @@
         return ids.join(" ") || undefined;
     }
 
-    const plan = $derived(pagePlan(sortedEntries.length, page, pageSize));
+    const count = $derived(rowTotal(sortedEntries.length, processing, totalRows));
+    const plan = $derived(pagePlan(count.total, page, pageSize));
     const pageCount = $derived(plan.pageCount);
     const clampedPage = $derived(plan.page);
     const pageStart = $derived(plan.start);
+    // Where this page starts in `sortedEntries`: at the first, when the rows are one page already.
+    const sliceStart = $derived(count.onePage ? 0 : pageStart);
     const pageEntries = $derived(
-        pageSize ? sortedEntries.slice(pageStart, pageStart + pageSize) : sortedEntries,
+        pageSize && !count.onePage
+            ? sortedEntries.slice(sliceStart, sliceStart + pageSize)
+            : sortedEntries,
     );
 
     const lastCol = $derived(colOffset + visibleColumns.length - 1);
@@ -426,18 +453,16 @@
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
+    const indexed = $derived(!!pageSize || !!virtualize || count.onePage);
     const rowCount = $derived(
-        failed && (rowCountUnknown || pageSize || virtualize)
+        failed && (rowCountUnknown || indexed)
             ? 1
             : rowCountUnknown
               ? -1
-              : pageSize
-                ? sortedEntries.length + 1
-                : virtualize
-                  ? pageEntries.length + 1
-                  : undefined,
+              : indexed
+                ? count.total + 1
+                : undefined,
     );
-    const indexed = $derived(!!pageSize || !!virtualize);
 
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     let scrollTop = $state(0);
@@ -514,11 +539,33 @@
     // Filtering
     // ---------------------------------------------------------------
 
+    function setPage(next: number): void {
+        if (next === page) return;
+        page = next;
+        onPageChange?.(next);
+    }
+
+    /** A search was asked of the server, whose rows are not here yet, so nothing true can be said of it. */
+    let awaitingRows = false;
+
+    /** Say what the search found: at once, or in server mode when the rows arrive (§8.182). */
+    function announceFilter(): void {
+        if (server) awaitingRows = true;
+        else announce(labels.filterAnnouncement?.(filteredEntries.length, rows.length));
+    }
+    $effect(() => {
+        void rows;
+        void totalRows;
+        if (busy || failed || !awaitingRows) return;
+        awaitingRows = false;
+        untrack(() => announce(labels.pageStatus?.(clampedPage, pageCount, count.total)));
+    });
+
     function setFilter(value: string): void {
         filter = value;
-        page = 1;
+        setPage(1);
         onFilterChange?.(filter);
-        announce(labels.filterAnnouncement?.(filteredEntries.length, rows.length));
+        announceFilter();
     }
 
     function onFilterInput(event: Event): void {
@@ -556,7 +603,7 @@
         );
     }
 
-    /** `index` is the row's position in `sortedEntries`, not on the current page. */
+    /** `index` is the row's position in `sortedEntries`: `sliceStart` plus its place on the page. */
     function toggleRow(
         index: number,
         event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
@@ -646,7 +693,7 @@
     function goToPage(next: number): void {
         const target = Math.min(Math.max(next, 1), pageCount);
         if (target === clampedPage) return;
-        page = target;
+        setPage(target);
         announce(labels.pageAnnouncement?.(target, pageCount));
     }
 
@@ -726,11 +773,7 @@
     // "selected" is what the person chose, also when a filter hides some of it (P100-T2).
     const exportEntries = $derived(
         exportScope === "selected"
-            ? sortEntries(
-                  entries.filter((entry) => selectedSet.has(entry.id)),
-                  sortKeys,
-                  { read: defaultAccessor, locale, nulls },
-              )
+            ? inOrder(entries.filter((entry) => selectedSet.has(entry.id)))
             : sortedEntries,
     );
     const hasExportButtons = $derived(
@@ -1043,7 +1086,7 @@
             if (activeRow === -1) {
                 if (selectionMode === "multiple") toggleSelectAll();
             } else {
-                toggleRow(pageStart + activeRow);
+                toggleRow(sliceStart + activeRow);
             }
             return;
         }
@@ -1276,7 +1319,11 @@
         if (!saved) return;
         if (saved.columnWidths) columnWidths = saved.columnWidths;
         if (saved.hiddenColumnIds) hiddenColumnIds = new Set(saved.hiddenColumnIds);
-        if (saved.sort) sort = saved.sort;
+        if (saved.sort) {
+            sort = saved.sort;
+            // The rows must be loaded in this order; a grid that sorts them itself has nothing to ask for.
+            if (untrack(() => server)) untrack(() => onSortChange?.(sort));
+        }
         if (saved.columnOrder) columnOrder = saved.columnOrder;
     });
 
@@ -1302,7 +1349,7 @@
         {labels.previousPage}
     </button>
     <span class="data-grid-page-status"
-        >{labels.pageStatus?.(clampedPage, pageCount, sortedEntries.length)}</span
+        >{labels.pageStatus?.(clampedPage, pageCount, count.total)}</span
     >
     <button
         type="button"
@@ -1328,9 +1375,9 @@
                     value={filterField}
                     onchange={(e) => {
                         filterField = e.currentTarget.value;
-                        page = 1;
+                        setPage(1);
                         onFilterFieldChange?.(filterField);
-                        announce(labels.filterAnnouncement?.(filteredEntries.length, rows.length));
+                        announceFilter();
                     }}
                 >
                     <option value="">{labels.searchAllFields}</option>
@@ -1906,7 +1953,7 @@
                                             )}
                                             checked={isSelected(id)}
                                             onclick={(e: MouseEvent) =>
-                                                toggleRow(pageStart + rowIndex, e)}
+                                                toggleRow(sliceStart + rowIndex, e)}
                                         />
                                     </DataTableTD>
                                 {/if}

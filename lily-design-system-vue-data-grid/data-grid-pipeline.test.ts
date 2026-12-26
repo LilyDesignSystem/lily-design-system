@@ -5,6 +5,7 @@ import {
     orderColumns,
     pagePlan,
     resolveSortKeys,
+    rowTotal,
     scrollToReveal,
     shownColumns,
     sortEntries,
@@ -286,6 +287,20 @@ describe("pagePlan", () => {
     test("clamps the page into range", () => {
         expect(pagePlan(25, 99, 10)).toEqual({ pageCount: 3, page: 3, start: 20 });
         expect(pagePlan(25, -4, 10)).toEqual({ pageCount: 3, page: 1, start: 0 });
+    });
+});
+
+describe("rowTotal (P88-T1)", () => {
+    test("the grid pages every row it is given itself", () => {
+        expect(rowTotal(25, "client", undefined)).toEqual({ total: 25, onePage: false });
+        expect(rowTotal(25, "client", 400)).toEqual({ total: 25, onePage: false });
+    });
+    test("in server mode with a total, the rows are one page of it", () => {
+        expect(rowTotal(25, "server", 400)).toEqual({ total: 400, onePage: true });
+        expect(rowTotal(0, "server", 0)).toEqual({ total: 0, onePage: true });
+    });
+    test("in server mode with no total, the rows are all the server found", () => {
+        expect(rowTotal(25, "server", undefined)).toEqual({ total: 25, onePage: false });
     });
 });
 

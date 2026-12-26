@@ -176,6 +176,83 @@ Example, with a pause button (WCAG 2.2.2) and one summary for each update: [`e2e
 
 `search` (bindable; the field renders when `messages.search` names it) narrows the rows: every word must appear, in any order, ignoring case and diacritics. Every word must appear somewhere in the row (any order, any filterable cells), ignoring case and diacritics; `filterText` still sets a column's text. No match highlighting: cells are rendered by their cell type, so the grid marks nothing inside them. See spec §18.
 
+## Client, virtualized or server
+
+| Your rows                                                      | Use                                                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| All of them fit in one download, up to about 10,000            | The default. The grid filters, sorts and pages them; add `pageSize` if people prefer pages.      |
+| All of them fit in one download, past about 10,000 on one page | `virtualize`: only the rows in view are drawn.                                                   |
+| Too many to download, or the person may not hold them all      | `processing="server"`: your server filters, sorts and pages, and the grid shows what it returns. |
+
+What was measured (Apple M4 Max, a plain grid; [BENCHMARKS.md](../BENCHMARKS.md) has the method):
+
+- **Scrolling, in Chromium.** Every row drawn: no dropped frames to 16,000 rows, 2 to 4% dropped at 24,000 and about 7% at 32,000 with
+  the CPU slowed four times. Virtualized: none dropped at 100,000 rows.
+- **The grid's own work, in jsdom, which has no layout or paint.** Building 1,000 rows in full took about 1,000 ms and 10,000 virtualized
+  rows about 19 ms. Three sorts of 10,000 virtualized rows took about 71 ms.
+
+Rich cells and slower devices reach these limits sooner, so measure your own.
+
+### Server mode
+
+The grid never fetches. Bind what the person asks for, load by it, and give back one page and the total:
+
+```svelte
+<script lang="ts">
+  let filter = $state("");
+  let sort = $state({ columnId: "", direction: "none" });
+  let page = $state(1);
+  let rows = $state.raw([]);
+  let totalRows = $state(0);
+  let busy = $state(true);
+  let error = $state(false);
+
+  $effect(() => {
+    const request = new AbortController();
+    busy = true;
+    loadPatients({ filter, sort, page }, request.signal).then(
+      (answer) => {
+        ({ rows, totalRows } = answer);
+        busy = error = false;
+      },
+      () => {
+        if (request.signal.aborted) return; // a later question replaced this one
+        busy = false;
+        error = true;
+      },
+    );
+    return () => request.abort();
+  });
+</script>
+
+<DataGrid
+  label="Patients"
+  processing="server"
+  {columns}
+  {rows}
+  {totalRows}
+  {busy}
+  {messages}
+  rowId={(row) => String(row.id)}
+  pageSize={25}
+  bind:filter
+  bind:sort
+  bind:page
+  failed={error ? couldNotLoad : undefined}
+/>
+```
+
+- **Give `rowId`.** Without it a row's id is its place on the page, so a ticked row on page 1 is another person on page 2. The grid
+  warns in development.
+- **Set `busy` as soon as you ask.** The table is then `aria-busy`, and a search is announced only when its rows arrive, with
+  `messages.pageStatus`. `messages.filterAnnouncement` is not used: the grid does not know how many rows there are without the search.
+- **Drop late answers.** The signal above stops a slow answer to "a" replacing the answer to "ann". Wait for a pause in typing before you
+  ask, if each request costs much.
+- **Only the loaded page is here.** Select-all, a footer's totals, the exports and undo cover the rows in `rows`. Name select-all for the
+  page, take totals from the server, and return `false` from `onExport` or `onCopy` to export the whole set yourself.
+- **Leave `totalRows` out** when the server filters and sorts but returns every row it found: the grid then pages them.
+- `rowFilter`, a column's `compare`, `nulls` and `holdOrder` do nothing here. Those choices are the server's.
+
 ## Export formulas and file columns
 
 `exportFormulas` (`.xlsx` only): a `formula` column's cells keep the live expression with the result cached, so a spreadsheet user keeps the formula; CSV and TSV always carry the result. A `file` column calls `onFilesSelected({ rowId, row, columnId, files })` with the `File` objects the person chose and `onFileRemove({ rowId, row, columnId, fileId })` when a remove button is pressed. Lily uploads nothing: the consumer does, then updates `rows`.
@@ -202,7 +279,7 @@ The grid's tests do not cover what a column's `cell` renders. Check each kind on
 
 ## Non-goals (v1)
 
-Row grouping, server-side sort/filter/pagination, drag-to-reorder rows. (Virtualization, in-place editing, column reorder, pinning, aggregates and copy export, once listed here, have shipped.) See
+Row grouping, fetching data, drag-to-reorder rows. (Virtualization, in-place editing, column reorder, pinning, aggregates, copy export and server-side sort, filter and pagination, once listed here, have shipped.) See
 [spec/index.md §9](./spec/index.md#9-non-goals) for why each is out —
 mostly because it requires real layout/scroll ownership that conflicts
 with this package staying headless.

@@ -4,11 +4,13 @@ import Harness from "./Harness.svelte";
 import LeaveEditor from "./LeaveEditor.svelte";
 import LiveWaitingList from "./LiveWaitingList.svelte";
 import ScrollBench from "./ScrollBench.svelte";
+import ServerMode from "./ServerMode.svelte";
 import SlowSave from "./SlowSave.svelte";
 
 // ?edit-on-type mounts the editOnType grid (tasks.md P80-T3) on its own, so the widget page's tab order is unchanged.
 // ?leave-editor mounts a sorted grid whose saved edits move its rows (tasks.md P89-T1f).
 // ?live mounts the live waiting list (tasks.md P100-T4).
+// ?server mounts a grid whose rows a slow server filters, sorts and pages (tasks.md P88-T1).
 // ?slow-save mounts a grid whose saves take a while and can fail (tasks.md P89-T1).
 // ?scroll=<rows> mounts the scrolling benchmark's grid (tasks.md P75-T8).
 const params = new URLSearchParams(location.search);
@@ -22,5 +24,7 @@ const page = params.has("scroll")
           ? SlowSave
           : params.has("leave-editor")
             ? LeaveEditor
-            : Harness;
+            : params.has("server")
+              ? ServerMode
+              : Harness;
 mount(page, { target: document.getElementById("app")! });

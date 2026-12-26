@@ -4712,13 +4712,14 @@ Release:
 From [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md), in priority order. Nothing built yet. Svelte
 first, then the other nine data-grid catalogs.
 
-- [ ] **P88-T1 Server-side mode for `data-grid`.** A prop (name to settle with the P87-T5 naming pass, such as
-      `processing="server"`, or one per slice as MUI does, P89) that makes the grid stop filtering, sorting and paging `rows` itself while still emitting
-      `onSortChange`, `onThenByChange`, `onFilterChange` and the page change; `rows` is then the current page as
-      the server returned it, and `totalRows` sets `aria-rowcount` and the pager. `aria-busy` while the consumer says it is
-      loading. The pipeline skips its stages, so `data-grid-pipeline.ts` gains a test per stage. Verify: a test where a
-      sort click emits the change and leaves the row order alone; `aria-rowcount` equals `totalRows`; the pager reaches the
-      last page. Then remove server-side processing from the non-goals in the spec and `index.md`.
+- [x] **P88-T1 Server-side mode for `data-grid`.** Done 2026-12-26 in Svelte (§8.180 to §8.183): `processing="server"` with `totalRows`,
+      and a new `onPageChange`. One prop, not one per stage: sorting or searching one page of a larger set is a wrong answer, and a
+      server that sorts and searches while the grid pages is server mode without `totalRows`. A search is announced when its rows
+      arrive, not from the old ones. `DataGrid.server.test.ts`, and `e2e/server-mode.spec.ts` with a slow server in Chromium, Firefox
+      and WebKit. The other nine grids are P88-T1b.
+- [ ] **P88-T1b Server mode in the other data grids.** React, Vue, Solid, Angular, HTML (and so Web Components), Nunjucks, Blazor and
+      Alpine, with the tests of `DataGrid.server.test.ts`. `rowTotal` in `shared/data-grid-pipeline.ts` is shared already. Then take
+      "server-side sort/filter/pagination" off the non-goals in the React and Solid docs and `spec/helpers`.
 - [ ] **P88-T2 Skills inside the packages.** Each Svelte package ships its `SKILL.md` in its npm `files`, versioned with
       it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
       package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists
@@ -4737,8 +4738,8 @@ first, then the other nine data-grid catalogs.
       as text: "03/01/2026" in Blazor, "Sun Mar 01 2026" in JavaScript, where "on or after" passed every row and "before" none. A
       `Date` in a date field is now its UTC day, as in the data grid; a `DateOnly`, `DateTime` or `DateTimeOffset` its own ISO day.
       Every date operator is tested to give the same rows over each as over ISO text. The rule's own value was always ISO text.
-- [ ] **P88-T5 Client or server guide.** In the data-grid docs: when to use client processing, virtualization, or
-      the server mode, with Lily's own render and scroll benchmark numbers.
+- [x] **P88-T5 Client or server guide.** Done 2026-12-26 in the Svelte package's `index.md`, "Client, virtualized or server", with the
+      measured scroll and render numbers and what each measures. No first draw was timed in a browser, and it does not claim one.
 - [ ] **P88-T6 Measure column resizing** at 50 columns by 1,000 rows (every row drawn, and virtualized). Only if a drag
       costs more than a frame, move widths to CSS variables on the root, as TanStack's performant example does.
 - [ ] **P88-T7 Grouping stays a non-goal; record why.** In the data-grid spec: a grouped or expandable grid is the APG
