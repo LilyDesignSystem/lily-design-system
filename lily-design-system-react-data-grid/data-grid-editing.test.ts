@@ -231,6 +231,95 @@ describe("native time inputs may add or omit zero seconds", () => {
     });
 });
 
+describe("custom parsed cell values", () => {
+    class Token {
+        #id = 1;
+        toString() {
+            return String(this.#id);
+        }
+    }
+    test.each([
+        ["set", new Set(["x"]), new Set(["y"])],
+        ["map", new Map([["x", 1]]), new Map([["x", 2]])],
+        ["file", new File(["x"], "a"), new File(["x"], "a")],
+        ["class", new Token(), new Token()],
+        ["custom serialization", { toJSON: () => 1 }, { toJSON: () => 1 }],
+    ] as const)("%s values require the same instance at commit", (_, original, replacement) => {
+        const edit = beginEdit({}, original);
+        expect(edit.matchesOriginal(original)).toBe(true);
+        expect(edit.matchesOriginal(replacement)).toBe(false);
+        expect(sameValue(original, replacement)).toBe(false);
+        expect(sameValue({ part: original }, { part: original })).toBe(true);
+        expect(sameValue({ part: original }, { part: replacement })).toBe(false);
+    });
+
+    test("does not call consumer serialization hooks", () => {
+        const original = {
+            toJSON() {
+                throw new Error("unexpected serialization");
+            },
+        };
+        expect(sameValue(original, {})).toBe(false);
+        expect(beginEdit({}, original).matchesOriginal(original)).toBe(true);
+    });
+
+    test("nested bigint fields and dates compare by content even after reordering keys", () => {
+        const original = { units: BigInt(1), values: [new Date(10)] };
+        const edit = beginEdit({}, original);
+        const copy = { values: [new Date(10)], units: BigInt(1) };
+        expect(sameValue(original, copy)).toBe(true);
+        expect(edit.matchesOriginal(copy)).toBe(true);
+        original.units++;
+        expect(sameValue(original, copy)).toBe(false);
+        expect(edit.matchesOriginal(original)).toBe(false);
+        original.units--;
+        original.values[0].setTime(11);
+        expect(edit.matchesOriginal(original)).toBe(false);
+        expect(edit.matchesOriginal(copy)).toBe(true);
+        expect(sameValue(new Date(10), new Date(10).toISOString())).toBe(false);
+        expect(sameValue(new Date(10), {})).toBe(false);
+    });
+
+    test("keeps missing keys, sparse arrays, symbols and non-finite values distinct", () => {
+        const field = Symbol();
+        expect(sameValue({ [field]: 1 }, { [field]: 2 })).toBe(false);
+        expect(sameValue({ a: undefined }, {})).toBe(false);
+        expect(sameValue({ a: undefined }, { b: undefined })).toBe(false);
+        expect(sameValue([undefined], [null])).toBe(false);
+        expect(sameValue([NaN], [null])).toBe(false);
+        expect(sameValue([NaN], [NaN])).toBe(true);
+        expect(sameValue([Infinity], [-Infinity])).toBe(false);
+        expect(sameValue(Array(1), [])).toBe(false);
+        expect(sameValue(Array(1), [undefined])).toBe(false);
+        expect(sameValue([], {})).toBe(false);
+        expect(sameValue({}, [])).toBe(false);
+        const record = Object.assign(Object.create(null), { [field]: 3 });
+        expect(sameValue(record, { [field]: 3 })).toBe(true);
+        const original = { record, ["__proto__"]: "data" };
+        const edit = beginEdit({}, original);
+        expect(edit.matchesOriginal(original)).toBe(true);
+        record[field] = 4;
+        expect(edit.matchesOriginal(original)).toBe(false);
+    });
+
+    test("a cycle cannot hide an in-place change or prevent an unchanged commit", () => {
+        const cyclic = () => {
+            const value: { self?: unknown; name: string } = { name: "A" };
+            value.self = value;
+            return value;
+        };
+        const original = cyclic();
+        const edit = beginEdit({}, original);
+        const copy = cyclic();
+        expect(edit.matchesOriginal(copy)).toBe(true);
+        expect(sameValue(original, copy)).toBe(true);
+        original.name = "B";
+        expect(edit.matchesOriginal(original)).toBe(false);
+        expect(sameValue(original, copy)).toBe(false);
+        expect(edit.matchesOriginal(copy)).toBe(true);
+    });
+});
+
 describe("sameValue", () => {
     test("identical values", () => {
         expect(sameValue(1, 1)).toBe(true);

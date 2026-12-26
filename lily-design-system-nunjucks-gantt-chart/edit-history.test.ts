@@ -85,6 +85,24 @@ describe("undo never overwrites a later change (P80-T2)", () => {
         expect(step.skipped).toEqual(rec(1));
         expect(step.history).toEqual({ undo: [], redo: [] });
     });
+    it("skips undo and redo across replacements of opaque fields", () => {
+        const value = new Set(["a"]);
+        const previous = new Map([["b", 1]]);
+        const edit = { ...rec(1), previous, value };
+        const history = recordEdit(EMPTY_HISTORY, edit);
+        expect(undoEdit(history, { current: new Set(value) }).skipped).toBe(edit);
+        const undone = undoEdit(history, { current: value });
+        expect(undone.record).toBe(edit);
+        expect(redoEdit(undone.history, { current: new Map(previous) }).skipped).toBe(edit);
+        expect(redoEdit(undone.history, { current: previous }).record).toBe(edit);
+    });
+    it("checks nested bigints without serializing them", () => {
+        const value = { count: BigInt(3) };
+        const edit = { ...rec(1), value };
+        const history = recordEdit(EMPTY_HISTORY, edit);
+        expect(undoEdit(history, { current: { ...value } }).record).toBe(edit);
+        expect(undoEdit(history, { current: { count: BigInt(4) } }).skipped).toBe(edit);
+    });
     it("takes the consumer's equality", () => {
         const loose = (a: unknown, b: unknown) => String(a) === String(b);
         expect(

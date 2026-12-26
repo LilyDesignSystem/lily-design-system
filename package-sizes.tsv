@@ -7,7 +7,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/alpine-kanban-board	9154	29213
 @lilydesignsystem/alpine-markdown-editor	9665	27821
 @lilydesignsystem/alpine-org-editor	15756	54402
-@lilydesignsystem/angular-calendar	87440	374484
+@lilydesignsystem/angular-calendar	96259	408513
 @lilydesignsystem/angular-color-picker	24805	95268
 @lilydesignsystem/angular-data-grid	125850	532891
 @lilydesignsystem/angular-date-time-picker	71436	300689
@@ -104,7 +104,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-text-size-picker	10389	32204
 @lilydesignsystem/react-theme-picker	19462	65282
 @lilydesignsystem/react-time-zone-picker	11815	37084
-@lilydesignsystem/solid-calendar	133222	763610
+@lilydesignsystem/solid-calendar	147462	819511
 @lilydesignsystem/solid-color-picker	35888	141541
 @lilydesignsystem/solid-data-grid	197956	875527
 @lilydesignsystem/solid-date-time-picker	105415	450314
@@ -128,7 +128,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-text-size-picker	20839	86385
 @lilydesignsystem/solid-theme-picker	40592	150170
 @lilydesignsystem/solid-time-zone-picker	31873	117331
-@lilydesignsystem/svelte-calendar	50075	187767
+@lilydesignsystem/svelte-calendar	55466	205296
 @lilydesignsystem/svelte-color-picker	14494	47214
 @lilydesignsystem/svelte-data-grid	71070	259789
 @lilydesignsystem/svelte-date-time-picker	41009	141301
@@ -161,7 +161,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-gantt-chart	45400	149067
 @lilydesignsystem/vue-headless	199367	1087732
 @lilydesignsystem/vue-headless-identifiers	34868	325651
-@lilydesignsystem/vue-kanban-board	40643	135375
+@lilydesignsystem/vue-kanban-board	44722	146933
 @lilydesignsystem/vue-link-picker	7684	20069
 @lilydesignsystem/vue-locale-picker	19837	56735
 @lilydesignsystem/vue-locale-translations	344816	1704005

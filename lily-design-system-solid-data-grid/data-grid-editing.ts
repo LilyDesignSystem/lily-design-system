@@ -11,6 +11,7 @@ import {
     linkParts,
     type TypedColumn,
 } from "./cell-types";
+import { contentKeys, sameValue as sameHistoryValue } from "./edit-history";
 
 export type EditableColumn<Row> = {
     type?: string;
@@ -77,22 +78,27 @@ export type CellDraft = {
     zone?: string;
 };
 
-// Compare plain objects by content as sameValue does, but capture that content before
-// a consumer can change a person, link or zoned time in place. Opaque values use identity.
-function objectSnapshot(value: object): unknown {
-    try {
-        return JSON.stringify(value) ?? value;
-    } catch {
-        return value;
+// Preserve mutable content as it was at opening, including cycles. Opaque values keep their identity.
+function snapshot(value: unknown, seen: WeakMap<object, object>): unknown {
+    if (value === null || typeof value !== "object") return value;
+    if (value instanceof Date) return new Date(value.getTime());
+    if (seen.has(value)) return seen.get(value);
+    const keys = contentKeys(value);
+    if (!keys) return value;
+    const copy = Array.isArray(value) ? new Array(value.length) : Object.create(null);
+    seen.set(value, copy);
+    for (const key of keys) {
+        Object.defineProperty(copy, key, {
+            value: snapshot(Reflect.get(value, key), seen),
+            enumerable: true,
+        });
     }
+    return copy;
 }
 
 function originalMatcher(original: unknown): CellDraft["matchesOriginal"] {
-    if (original === null || typeof original !== "object")
-        return (value) => original === value || Object.is(original, value);
-    const snapshot = objectSnapshot(original);
-    return (value) =>
-        value !== null && typeof value === "object" && objectSnapshot(value) === snapshot;
+    const initial = snapshot(original, new WeakMap());
+    return (value) => sameValue(initial, value);
 }
 
 export function beginEdit<Row>(
@@ -190,16 +196,9 @@ export function isInvalidEdit(column: TypedColumn, value: unknown, previous?: un
     return isInvalidForType(column, value);
 }
 
-/** Whether two values are the same edit: identical, or objects (links, zoned times) with the same content. */
+/** Grid edits also treat the two signs of zero as the same number. */
 export function sameValue(a: unknown, b: unknown): boolean {
-    if (a === b) return true;
-    return (
-        typeof a === "object" &&
-        typeof b === "object" &&
-        a !== null &&
-        b !== null &&
-        JSON.stringify(a) === JSON.stringify(b)
-    );
+    return a === b || sameHistoryValue(a, b);
 }
 
 /**
