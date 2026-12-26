@@ -76,7 +76,10 @@ import {
     isInvalidEdit,
     parseEdit,
     sameValue,
+    isPendingSave,
+    saveErrorText,
 } from "./data-grid-editing";
+import { warnMissingProp } from "./dev-warning";
 import { buildExportRows } from "./data-grid-export";
 import {
     chooseRadio,
@@ -344,6 +347,11 @@ export type DataGridLabels = {
     editCancelAnnouncement?: (header: string) => string;
     /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
     editConflict?: (header: string) => string;
+    /** Announced when `cellEditHandler` returns a promise, and again when something is tried that has to wait for it: (column header). */
+    savingEdit?: (header: string) => string;
+    /** Shown in the cell and announced when that promise rejects with no text of its own: (column header). */
+    saveFailed?: (header: string) => string;
+    /** Announced when `validate` refuses a value, or a save fails with its own reason: (column header, the message). */
     editError?: (header: string, message: string) => string;
 };
 
@@ -406,6 +414,12 @@ export type Props = {
     exportFormulas?: boolean;
     /** Called with the file before it is saved. Return `false` to keep the grid from saving it. */
     exportHandler?: (file: DataGridExport) => boolean | void;
+    /**
+     * Called when a cell edit is committed, after the `cell-edit` event, for a save that can fail. Return a promise: the cell is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so (§8.170). Reject
+     * with text to give the person your own reason.
+     */
+    cellEditHandler?: (edit: DataGridCellEdit) => unknown;
     /** Called before a copy puts text on the clipboard. Return `false` to take over (nothing is copied). The `copy` event fires first. */
     copyHandler?: (copy: { text: string; rowCount: number }) => boolean | void;
     /** Renders only the rows in view, in a scroll region of `height` px (needs `scroll`). */
@@ -484,6 +498,7 @@ const props = withDefaults(defineProps<Props>(), {
     movableColumns: false,
     rowFilter: undefined,
     copyHandler: undefined,
+    cellEditHandler: undefined,
     rowId: (_row: DataGridRow, index: number) => String(index),
     selectionMode: "none",
     selectAllScope: "all",
@@ -562,8 +577,9 @@ const slots = defineSlots<{
 const hasRowActivate = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
     ?.onRowActivate;
 // Undo and redo only mean something when the consumer listens for edits, so the listener's presence is read from the vnode too.
-const hasCellEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
+const hearsCellEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
     ?.onCellEdit;
+const hasCellEdit = (): boolean => hearsCellEdit || !!props.cellEditHandler;
 
 // Each column with its type's defaults filled in under its own props.
 const columns = computed(() =>
@@ -600,7 +616,7 @@ const labelFeatures = computed<LabelFeatures>(() => ({
     hidableColumns: columns.value.some((c) => c.hidable),
     hiddenSort: columns.value.some((c) => c.hidable && c.sortable),
     resizableColumns: columns.value.some((c) => c.resizable),
-    editing: hasCellEdit,
+    editing: hasCellEdit(),
     sorting: columns.value.some((c) => c.sortable),
     search: !!props.labels.search,
     exporting: !!(
@@ -1159,8 +1175,75 @@ type Editing = CellDraft & {
 };
 const editing = ref<Editing | null>(null);
 
+/** A cell, and what it says when a save failed with no editor open (a radio choice, an undo). */
+type SaveAt = { rowId: string; columnId: string; text?: string };
+
+// One save at a time, so its answer always has a cell to go back to (§8.170).
+const saving = ref<SaveAt | null>(null);
+const saveError = ref<SaveAt | null>(null);
+
+const isAt = (at: SaveAt | Editing | null, rowId: string, columnId: string): boolean =>
+    at?.rowId === rowId && at.columnId === columnId;
+
+/** Whether an edit has to wait for the save under way; says which one it waits for. */
+function waitsForSave(): boolean {
+    const at = saving.value;
+    if (!at) return false;
+    const column = columns.value.find((c) => c.id === at.columnId);
+    if (column) announce(props.labels.savingEdit?.(column.header));
+    return true;
+}
+
+/**
+ * Reports an edit: `cell-edit`, then `cellEditHandler`. `saved` runs once it is certain: at once, or when the promise the handler returned resolves.
+ * Until then the cell is busy, and a rejection keeps the draft and says so. Returns whether it is certain already.
+ */
+function report(edit: DataGridCellEdit, column: DataGridColumn, saved: () => void): boolean {
+    const at = { rowId: edit.rowId, columnId: edit.columnId };
+    saveError.value = null;
+    // Set before the call: whatever it does (a dialog that takes the focus, say) must not commit the edit again.
+    saving.value = at;
+    let result: unknown;
+    try {
+        emit("cell-edit", edit);
+        result = props.cellEditHandler?.(edit);
+    } finally {
+        if (!isPendingSave(result)) saving.value = null;
+    }
+    if (!isPendingSave(result)) {
+        saved();
+        return true;
+    }
+    // Cleared first, so the same failure twice is announced twice.
+    statusMessage.value = props.labels.savingEdit?.(column.header) ?? "";
+    const settle = (finish: () => void): void => {
+        const root = rootEl.value;
+        if (!root) return; // the grid is gone
+        const inEditor = !!root.querySelector("[data-editing]")?.contains(document.activeElement);
+        saving.value = null;
+        finish();
+        if (inEditor && !editing.value) focusActiveCell();
+    };
+    result.then(
+        () => settle(saved),
+        (reason: unknown) => settle(() => refuseSave(at, column, reason)),
+    );
+    return false;
+}
+
+function refuseSave(at: SaveAt, column: DataGridColumn, reason: unknown): void {
+    const text = saveErrorText(reason, props.labels.saveFailed?.(column.header));
+    const current = editing.value;
+    if (current && isAt(current, at.rowId, at.columnId))
+        editing.value = { ...current, error: text || undefined, invalid: true };
+    else saveError.value = { ...at, text };
+    announce(text === reason ? (props.labels.editError?.(column.header, text) ?? text) : text);
+    warnMissingProp("DataGrid", "labels.saveFailed", text, "A save failed and nothing says so.");
+}
+
 function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
-    if (!usesCellEditor(column)) return;
+    if (!usesCellEditor(column) || waitsForSave()) return;
+    saveError.value = null;
     openedByTyping = typed !== undefined;
     editing.value = {
         rowId: entry.id,
@@ -1175,6 +1258,7 @@ let history: EditHistory = EMPTY_HISTORY;
 
 /** Put an earlier cell value back, or re-apply it, through `cell-edit`. */
 function stepHistory(direction: "undo" | "redo"): void {
+    if (waitsForSave()) return;
     // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be editable
     // (P98-T5), or the step is dropped.
     const stack = direction === "undo" ? history.undo : history.redo;
@@ -1190,8 +1274,8 @@ function stepHistory(direction: "undo" | "redo"): void {
               }
             : undefined;
     const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
-    history = step.history;
     if (step.skipped) {
+        history = step.history;
         if (column) announce(props.labels.undoSkipped?.(column.header));
         return;
     }
@@ -1199,24 +1283,33 @@ function stepHistory(direction: "undo" | "redo"): void {
     const { value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
-    emit("cell-edit", {
-        rowId: entry.id,
-        row: entry.row,
-        columnId: column.id,
-        value: restored,
-        previous: replaced,
-    });
-    const text = column.format ? column.format(restored, entry.row) : String(restored ?? "");
-    announce(
-        (direction === "undo" ? props.labels.undoAnnouncement : props.labels.redoAnnouncement)?.(
-            column.header,
-            text,
-        ),
+    report(
+        {
+            rowId: entry.id,
+            row: entry.row,
+            columnId: column.id,
+            value: restored,
+            previous: replaced,
+        },
+        column,
+        () => {
+            // Only now: a step whose save failed is still there to try again.
+            history = step.history;
+            const text = column.format
+                ? column.format(restored, entry.row)
+                : String(restored ?? "");
+            announce(
+                (direction === "undo"
+                    ? props.labels.undoAnnouncement
+                    : props.labels.redoAnnouncement)?.(column.header, text),
+            );
+        },
     );
 }
 
-/** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
+/** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused or still being saved. */
 function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
+    if (waitsForSave()) return false;
     const message = column.validate?.(value, entry.row);
     const previous = heldValue(column, entry.row, defaultAccessor);
     const invalidType = isInvalidEdit(column, value, previous);
@@ -1227,24 +1320,29 @@ function commitValue(entry: Entry, column: DataGridColumn, value: unknown): bool
         announce(props.labels.editError?.(column.header, text));
         return false;
     }
-    editing.value = null;
-    if (!sameValue(value, previous)) {
-        history = recordEdit(history, { ownerId: entry.id, fieldId: column.id, value, previous });
-        emit("cell-edit", {
-            rowId: entry.id,
-            row: entry.row,
-            columnId: column.id,
-            value,
-            previous,
-        });
-        announce(
-            props.labels.editAnnouncement?.(
-                column.header,
-                column.format ? column.format(value, entry.row) : String(value ?? ""),
-            ),
-        );
+    if (sameValue(value, previous)) {
+        editing.value = null;
+        return true;
     }
-    return true;
+    return report(
+        { rowId: entry.id, row: entry.row, columnId: column.id, value, previous },
+        column,
+        () => {
+            editing.value = null;
+            history = recordEdit(history, {
+                ownerId: entry.id,
+                fieldId: column.id,
+                value,
+                previous,
+            });
+            announce(
+                props.labels.editAnnouncement?.(
+                    column.header,
+                    column.format ? column.format(value, entry.row) : String(value ?? ""),
+                ),
+            );
+        },
+    );
 }
 
 function commitEdit(choice?: { value: unknown }): void {
@@ -1271,7 +1369,8 @@ function commitEdit(choice?: { value: unknown }): void {
 
 function cancelEdit(conflict = false): void {
     const current = editing.value;
-    if (!current) return;
+    // A save under way cannot be called back, so its editor waits for the answer.
+    if (!current || waitsForSave()) return;
     editing.value = null;
     const column = columns.value.find((c) => c.id === current.columnId);
     if (column)
@@ -1302,8 +1401,16 @@ function onEditorKeydown(event: KeyboardEvent): void {
     }
 }
 
+/** A select has no read-only state, so a choice made during a save is put back. */
+function chooseDraft(event: Event, held: "draft" | "zone"): void {
+    const select = event.target as HTMLSelectElement;
+    if (saving.value) select.value = editing.value?.[held] ?? "";
+    else if (held === "zone") setZone(select.value);
+    else setDraft(select.value);
+}
+
 function setDraft(draft: string): void {
-    if (editing.value)
+    if (editing.value && !saving.value)
         editing.value = { ...editing.value, draft, error: undefined, invalid: false };
 }
 
@@ -1431,7 +1538,7 @@ function onGridKeydown(event: KeyboardEvent): void {
             return;
         }
     }
-    const historyAction = hasCellEdit && target === cell ? historyKey(event) : null;
+    const historyAction = hasCellEdit() && target === cell ? historyKey(event) : null;
     if (historyAction) {
         event.preventDefault();
         stepHistory(historyAction);
@@ -1626,8 +1733,8 @@ function cellProps(
         "data-editable": isEditableColumn(column) ? "" : undefined,
         "data-readonly": column.type === "rollup" ? "" : undefined,
         "aria-readonly": column.type === "rollup" ? "true" : undefined,
-        "data-editing":
-            editing.value?.rowId === id && editing.value.columnId === column.id ? "" : undefined,
+        "data-editing": isAt(editing.value, id, column.id) ? "" : undefined,
+        "aria-busy": isAt(saving.value, id, column.id) ? "true" : undefined,
         role: isGrid.value ? "gridcell" : "cell",
         ...(isGrid.value ? { active: isActive } : { tabindex: undefined }),
         onDragover:
@@ -2032,6 +2139,7 @@ function entryById(id: string): Entry | undefined {
                                                         ? `${gridId}-editor-error`
                                                         : undefined
                                                 "
+                                                :readonly="!!saving"
                                                 :value="editing.draft"
                                                 @input="
                                                     setDraft(
@@ -2056,12 +2164,9 @@ function entryById(id: string): Entry | undefined {
                                                         ? `${gridId}-editor-error`
                                                         : undefined
                                                 "
+                                                :aria-disabled="saving ? 'true' : undefined"
                                                 :value="editing.zone"
-                                                @change="
-                                                    setZone(
-                                                        ($event.target as HTMLSelectElement).value,
-                                                    )
-                                                "
+                                                @change="chooseDraft($event, 'zone')"
                                                 @keydown="onEditorKeydown"
                                             >
                                                 <option
@@ -2090,10 +2195,9 @@ function entryById(id: string): Entry | undefined {
                                             :aria-describedby="
                                                 editing.error ? `${gridId}-editor-error` : undefined
                                             "
+                                            :aria-disabled="saving ? 'true' : undefined"
                                             :value="editing.draft"
-                                            @change="
-                                                setDraft(($event.target as HTMLSelectElement).value)
-                                            "
+                                            @change="chooseDraft($event, 'draft')"
                                             @keydown="onEditorKeydown"
                                             @blur="editing && commitEdit()"
                                         >
@@ -2159,6 +2263,7 @@ function entryById(id: string): Entry | undefined {
                                             :aria-describedby="
                                                 editing.error ? `${gridId}-editor-error` : undefined
                                             "
+                                            :readonly="!!saving"
                                             :value="editing.draft"
                                             @input="
                                                 setDraft(($event.target as HTMLInputElement).value)
@@ -2546,6 +2651,14 @@ function entryById(id: string): Entry | undefined {
                                             @click="startEdit(pageEntries[item.index], column)"
                                         ></button>
                                     </template>
+                                    <span
+                                        v-if="
+                                            saveError?.text &&
+                                            isAt(saveError, pageEntries[item.index].id, column.id)
+                                        "
+                                        class="data-grid-cell-error"
+                                        >{{ saveError.text }}</span
+                                    >
                                 </component>
                             </template>
                         </DataTableRow>

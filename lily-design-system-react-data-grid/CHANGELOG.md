@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a save that can fail. `onCellEdit` may return a promise; the cell is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and shows `labels.saveFailed` or your own reason. `labels.savingEdit` is announced meanwhile (tasks.md P89-T1).
+- **Changed:** an `onCellEdit` that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
 - **Added:** the `failed` prop (a node; `null`, `false` and `""` mean no failure) takes your words when the rows could not be loaded. They replace every row and the empty row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows" (tasks.md P91-T1).
 - **Fixed:** A saved view no longer hides a column that the person cannot show again.
 - **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
