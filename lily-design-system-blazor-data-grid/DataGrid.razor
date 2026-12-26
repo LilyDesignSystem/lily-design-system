@@ -127,6 +127,7 @@
                    aria-describedby="@DescribedBy"
                    aria-rowcount="@(IsGrid ? RowCount?.ToString() : null)"
                    aria-busy="@(Busy ? "true" : null)"
+                   data-failed="@(Failed is null ? null : "")"
                    @onkeydown="@(IsGrid ? OnGridKeyDownAsync : NoKeys)">
             @if (!string.IsNullOrEmpty(Caption))
             {
@@ -435,7 +436,15 @@
                         }
                     </DataTableRow>
                 }
-                @if (_pageEntries.Count == 0 && Empty is not null)
+                @if (Failed is not null)
+                {
+                    <DataTableRow CssClass="data-grid-failed-row">
+                        <DataTableTD CssClass="data-grid-failed" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")" tabindex="@(IsGrid ? "-1" : null)">
+                            <div class="data-grid-failed-message" role="alert">@Failed</div>
+                        </DataTableTD>
+                    </DataTableRow>
+                }
+                else if (_pageEntries.Count == 0 && Empty is not null)
                 {
                     <DataTableRow CssClass="data-grid-empty-row">
                         <DataTableTD CssClass="data-grid-empty" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")" tabindex="@(IsGrid ? "-1" : null)">@Empty</DataTableTD>

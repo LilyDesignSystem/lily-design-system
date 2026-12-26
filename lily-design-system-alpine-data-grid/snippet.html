@@ -97,9 +97,10 @@
     role="grid"
     :aria-label="labels.grid"
     :aria-describedby="[coverageLabel && $id('data-grid-coverage'), ...hiddenSorts.map(k => $id('data-grid-hidden-sort', k.id))].filter(Boolean).join(' ') || null"
-    :aria-rowcount="sortedRows.length + 1"
+    :aria-rowcount="failed ? 1 : sortedRows.length + 1"
     :aria-colcount="colCount"
     :aria-multiselectable="selectionMode === 'multiple' ? 'true' : null"
+    :data-failed="failed ? '' : null"
     @keydown="onKeydown($event)"
   >
     <template x-if="labels.caption"
@@ -168,7 +169,7 @@
     </thead>
     <tbody class="data-table-body">
       <template
-        x-for="(row, r) in pageRows"
+        x-for="(row, r) in shownRows"
         :key="id(row)"
       >
         <tr
@@ -211,10 +212,28 @@
           </template>
         </tr>
       </template>
+      <template x-if="failed">
+        <tr
+          class="data-table-row data-grid-failed-row"
+          role="row"
+        >
+          <td
+            class="data-table-td data-grid-failed"
+            role="gridcell"
+            :colspan="colCount"
+          >
+            <div
+              class="data-grid-failed-message"
+              role="alert"
+              x-text="failed"
+            ></div>
+          </td>
+        </tr>
+      </template>
     </tbody>
   </table>
 
-  <template x-if="labels.empty && pageRows.length === 0"
+  <template x-if="labels.empty && !failed && pageRows.length === 0"
     ><p
       class="data-grid-empty"
       x-text="labels.empty"

@@ -389,6 +389,7 @@ export type DataGridProps = {
     rowAttrs?: (row: DataGridRow) => Record<string, string>;
     onRowActivate?: (row: DataGridRow, id: string) => void;
     empty?: () => DataGridNode;
+    failed?: () => DataGridNode;
     footer?: (ctx: DataGridFooterContext) => DataGridNode;
     busy?: boolean;
     scrollable?: boolean;
@@ -467,6 +468,8 @@ function nodeOf(value: DataGridNode): Node | null {
     return typeof value === "string" ? document.createTextNode(value) : value;
 }
 
+const FAILED_MESSAGE = ".data-grid-failed-message";
+
 /** Custom-element class implementing `<lily-data-grid>`. */
 export class DataGrid extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -511,6 +514,9 @@ export class DataGrid extends HTMLElement {
     #storageUpgrade?: ViewStateUpgrade;
     #rowAttrs?: (row: DataGridRow) => Record<string, string>;
     #empty?: () => DataGridNode;
+    #failed?: () => DataGridNode;
+    /** The `failed` whose words are in the document now. */
+    #failedShown?: () => DataGridNode;
     #footer?: (ctx: DataGridFooterContext) => DataGridNode;
     #virtualize?: { rowHeight: number; height: number; overscan?: number };
     #rowFilter?: (row: DataGridRow) => boolean;
@@ -791,6 +797,18 @@ export class DataGrid extends HTMLElement {
     }
     set empty(fn: (() => DataGridNode) | undefined) {
         this.#empty = fn;
+        this.#render();
+    }
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156). Called once; set it again for new words, or to
+     * `undefined` when the rows are there.
+     */
+    get failed(): (() => DataGridNode) | undefined {
+        return this.#failed;
+    }
+    set failed(fn: (() => DataGridNode) | undefined) {
+        this.#failed = fn;
         this.#render();
     }
     get footer(): ((ctx: DataGridFooterContext) => DataGridNode) | undefined {
@@ -1089,13 +1107,12 @@ export class DataGrid extends HTMLElement {
     get #lastCol(): number {
         return this.#colOffset + this.#visible.length - 1;
     }
+    /** A grid whose rows could not be loaded shows none of them, whatever `rows` still holds. */
+    get #shownRows(): number {
+        return this.#failed ? 0 : this.#pageEntries.length;
+    }
     get #roving(): { row: number; col: number } {
-        return clampRoving(
-            this.#focusedRow,
-            this.#focusedCol,
-            this.#pageEntries.length,
-            this.#lastCol,
-        );
+        return clampRoving(this.#focusedRow, this.#focusedCol, this.#shownRows, this.#lastCol);
     }
     get #activeRow(): number {
         return this.#roving.row;
@@ -1356,7 +1373,7 @@ export class DataGrid extends HTMLElement {
 
     #renderItems(focusedRow?: number): RenderItem[] {
         return windowItems(
-            this.#pageEntries.length,
+            this.#shownRows,
             () => focusedRow ?? this.#activeRow,
             () => this.#scrollTop,
             this.#virtualize,
@@ -1971,13 +1988,16 @@ export class DataGrid extends HTMLElement {
         }
 
         // ---- Table ----
-        const rowCount = this.rowCountUnknown
-            ? -1
-            : this.pageSize
-              ? this.#sorted.length + 1
-              : this.#virtualize
-                ? this.#pageEntries.length + 1
-                : undefined;
+        const rowCount =
+            this.#failed && (this.rowCountUnknown || this.pageSize || this.#virtualize)
+                ? 1
+                : this.rowCountUnknown
+                  ? -1
+                  : this.pageSize
+                    ? this.#sorted.length + 1
+                    : this.#virtualize
+                      ? this.#pageEntries.length + 1
+                      : undefined;
         const indexed = !!this.pageSize || !!this.#virtualize;
         const table = el("table", "data-table", {
             role: isGrid ? "grid" : "table",
@@ -1989,6 +2009,7 @@ export class DataGrid extends HTMLElement {
                 ].join(" ") || null,
             "aria-rowcount": isGrid && rowCount !== undefined ? rowCount : null,
             "aria-busy": this.busy ? "true" : null,
+            "data-failed": this.#failed ? "" : null,
         });
         if (this.caption) table.append(el("caption", undefined, undefined, this.caption));
         if (isGrid) {
@@ -2254,7 +2275,24 @@ export class DataGrid extends HTMLElement {
         };
         if (this.#virtualize) updateWindow();
         else for (const item of this.#renderItems()) tbody.append(buildRow(item));
-        if (this.#pageEntries.length === 0 && this.#empty) {
+        // The same words stay where they are: see `#keepAlert`.
+        const sameWords =
+            this.#failed !== undefined &&
+            this.#failedShown === this.#failed &&
+            !!this.#rootEl?.querySelector(FAILED_MESSAGE);
+        this.#failedShown = this.#failed;
+        if (this.#failed) {
+            const content = sameWords ? null : nodeOf(this.#failed());
+            const message = el("div", "data-grid-failed-message", { role: "alert" });
+            if (content) message.append(content);
+            const td = el(
+                "td",
+                "data-table-td data-grid-failed",
+                { colspan: this.#lastCol + 1, role: isGrid ? "gridcell" : "cell" },
+                message,
+            );
+            tbody.append(el("tr", "data-table-row data-grid-failed-row", undefined, td));
+        } else if (this.#pageEntries.length === 0 && this.#empty) {
             const content = nodeOf(this.#empty());
             const td = el("td", "data-table-td data-grid-empty", {
                 colspan: this.#lastCol + 1,
@@ -2372,14 +2410,16 @@ export class DataGrid extends HTMLElement {
                 ];
             }
         }
-        this.replaceChildren(root);
-        this.#rootEl = root;
+        const live = this.#keepAlert(root, sameWords);
+        if (live !== root && this.scrollable)
+            this.#scrollEl = live.querySelector<HTMLElement>(".data-grid-scroll");
+        this.#rootEl = live;
         this.#statusEl = status;
         if (this.#virtualize && this.#scrollEl) this.#scrollEl.scrollTop = this.#scrollTop;
         this.#rendering = false;
         this.#normaliseWidgets();
         if (radio && !this.#pendingFocus) {
-            for (const input of root.querySelectorAll<HTMLInputElement>(
+            for (const input of live.querySelectorAll<HTMLInputElement>(
                 ".data-grid-radio-group input",
             )) {
                 if (input.name === radio.name && input.value === radio.value && !input.disabled) {
@@ -2399,6 +2439,50 @@ export class DataGrid extends HTMLElement {
         this.#reportedPending = this.#pending;
         if (report) this.#emit<ViewStateReport>("viewrestore", report);
         if (changed) this.#emit<PendingRows>("pendingrows", { added, moved, leaving });
+    }
+
+    /**
+     * Puts `root` in the document and returns the root now in use. A grid that stays failed keeps its alert, and only the
+     * parts beside it are the new ones: an alert taken out and put back is read out again, on every search key.
+     */
+    #keepAlert(root: HTMLElement, sameWords: boolean): HTMLElement {
+        const kept = this.#rootEl;
+        const alert = kept?.querySelector<HTMLElement>(FAILED_MESSAGE);
+        const drawn = root.querySelector<HTMLElement>(FAILED_MESSAGE);
+        if (kept && alert && drawn) {
+            const pairs: [HTMLElement, HTMLElement][] = [[alert, drawn]];
+            let [old, fresh] = pairs[0];
+            while (old !== kept && fresh !== root && old.parentElement && fresh.parentElement) {
+                old = old.parentElement;
+                fresh = fresh.parentElement;
+                pairs.push([old, fresh]);
+            }
+            const same = pairs.every(
+                ([a, b]) =>
+                    a.tagName === b.tagName && a.getAttribute("role") === b.getAttribute("role"),
+            );
+            if (old === kept && fresh === root && same) {
+                if (!sameWords) alert.replaceChildren(...drawn.childNodes);
+                pairs.forEach(([a, b], i) => {
+                    for (const name of a.getAttributeNames())
+                        if (!b.hasAttribute(name)) a.removeAttribute(name);
+                    for (const name of b.getAttributeNames())
+                        a.setAttribute(name, b.getAttribute(name)!);
+                    if (i === 0) return;
+                    const [inner, innerDrawn] = pairs[i - 1];
+                    const parts = [...b.childNodes];
+                    const at = parts.indexOf(innerDrawn);
+                    for (const node of [...a.childNodes]) if (node !== inner) node.remove();
+                    inner.before(...parts.slice(0, at));
+                    inner.after(...parts.slice(at + 1));
+                });
+                return kept;
+            }
+            // Drawn another way (a scroll region came or went): the words move to the new alert.
+            if (sameWords) drawn.append(...alert.childNodes);
+        }
+        this.replaceChildren(root);
+        return root;
     }
 
     #applyPendingFocus(): void {

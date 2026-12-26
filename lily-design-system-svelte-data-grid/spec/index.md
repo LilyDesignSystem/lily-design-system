@@ -460,6 +460,8 @@ role="rowheader">`.
   P91-T1).
 - §8.157 `failed` and `empty` never render together; with `failed`, a paged,
   virtual or unknown-count grid's `aria-rowcount` is 1, the header row.
+- §8.169 With `failed`, no body cell is there to hold the tab stop, so it is on the
+  header row, whatever `rows` still holds and whichever key is pressed.
 - §8.158 A Shift range runs from the row clicked before it, kept by its id, so
   sorting or filtering between the two clicks does not move the start to
   another row. When that row is no longer shown, a Shift click selects only the

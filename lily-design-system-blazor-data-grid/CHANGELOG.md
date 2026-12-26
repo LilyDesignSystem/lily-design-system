@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** the `Failed` parameter (a `RenderFragment`) takes your words when the rows could not be loaded. They replace every row and the empty row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows" (tasks.md P91-T1).
 - **Fixed:** A saved view no longer hides a column that the person cannot show again.
 - **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
 - **Added:** `HoldOrder` keeps rows in place while they are updated, and `OnPendingRows` (`DataGridPendingRows`: `Added`, `Moved`, `Leaving`) counts what waits. Focus stays on its record when rows move.

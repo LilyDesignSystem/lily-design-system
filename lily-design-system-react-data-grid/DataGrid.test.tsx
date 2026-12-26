@@ -819,6 +819,59 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         expect(bodyRows()).toHaveLength(0);
     });
 
+    const failed = <span className="x-text">Not loaded</span>;
+
+    test("§8.156 `failed` replaces every row and `empty`, in one alert", () => {
+        renderGrid({ ...{ label: "Users", columns: COLUMNS, rows: ROWS }, empty, failed });
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        expect(cell.querySelector('[role="alert"] .x-text')?.textContent).toBe("Not loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, and a paged grid counts only its header row", () => {
+        renderGrid({
+            ...{ label: "Users", columns: COLUMNS, rows: [], pageSize: 1, labels: LABELS },
+            empty,
+            failed,
+        });
+        expect(document.querySelector(".data-grid-empty")).toBeNull();
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        renderGrid({ ...{ label: "Users", columns: COLUMNS, rows: ROWS }, empty, failed });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
+    test("§8.156 the rows come back when `failed` is taken away; false and null are not a failure", () => {
+        const props = { label: "Users", columns: COLUMNS, rows: ROWS, empty };
+        const { rerender } = render(
+            <DataGrid
+                {...props}
+                failed={failed}
+            />,
+        );
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        for (const none of [undefined, null, false]) {
+            rerender(
+                <DataGrid
+                    {...props}
+                    failed={none}
+                />,
+            );
+            expect(document.querySelector(".data-grid-failed")).toBeNull();
+            expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
+            expect(bodyRows()).toHaveLength(2);
+        }
+    });
+
     test("§8.32 a `footer` render prop renders in a tfoot, and busy sets aria-busy", () => {
         renderGrid({ label: "Users", columns: COLUMNS, rows: ROWS, footer, busy: true });
         expect(document.querySelector("tfoot .f-row")?.textContent).toBe("2 rows");

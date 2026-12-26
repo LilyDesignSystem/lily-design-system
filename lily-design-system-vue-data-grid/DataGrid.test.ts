@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, within } from "@testing-library/vue";
-import { h, nextTick } from "vue";
+import { h, nextTick, ref } from "vue";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import DataGrid from "./DataGrid.vue";
@@ -864,6 +864,64 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         render(DataGrid, { props: { label: "Users", columns: COLUMNS, rows: [] } });
         expect(document.querySelector(".data-grid-empty")).toBeNull();
         expect(bodyRows()).toHaveLength(0);
+    });
+
+    const failed = () => h("span", { class: "x-text" }, "Not loaded");
+
+    test("§8.156 `failed` replaces every row and `empty`, in one alert", () => {
+        render(DataGrid, {
+            props: { label: "Users", columns: COLUMNS, rows: ROWS },
+            slots: { empty, failed },
+        });
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        expect(cell.querySelector('[role="alert"] .x-text')?.textContent).toBe("Not loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, and a paged grid counts only its header row", () => {
+        render(DataGrid, {
+            props: { label: "Users", columns: COLUMNS, rows: [], pageSize: 1, labels: LABELS },
+            slots: { empty, failed },
+        });
+        expect(document.querySelector(".data-grid-empty")).toBeNull();
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        render(DataGrid, {
+            props: { label: "Users", columns: COLUMNS, rows: ROWS },
+            slots: { empty, failed },
+        });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
+    test("§8.156 the rows, the count and the tab stop follow a `failed` slot that comes and goes", async () => {
+        const error = ref(false);
+        render({
+            setup: () => () =>
+                h(
+                    DataGrid,
+                    { label: "Users", columns: COLUMNS, rows: ROWS, pageSize: 5, labels: LABELS },
+                    error.value ? { empty, failed } : { empty },
+                ),
+        });
+        const table = document.querySelector(".data-table")!;
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        for (const failing of [true, false, true]) {
+            error.value = failing;
+            await nextTick();
+            expect(!!document.querySelector(".data-grid-failed")).toBe(failing);
+            expect(table.hasAttribute("data-failed")).toBe(failing);
+            expect(table.getAttribute("aria-rowcount")).toBe(failing ? "1" : "3");
+            expect(!!tabbableCells()[0].closest("thead")).toBe(failing);
+        }
     });
 
     test("§8.32 a footer snippet renders in a tfoot, and busy sets aria-busy", () => {

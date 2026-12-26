@@ -786,6 +786,33 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void Section_8_156_Failed_Replaces_Every_Row_And_Empty_In_One_Alert()
+    {
+        RenderFragment empty = b => b.AddContent(0, "Nobody here");
+        RenderFragment failed = b => b.AddContent(0, "Not loaded");
+        foreach (var rows in new[] { Array.Empty<DataGridRow>(), Rows })
+        {
+            var cut = Render(rows: rows, configure: p => { p.Add(x => x.Empty, empty); p.Add(x => x.Failed, failed); p.Add(x => x.PageSize, 1); p.Add(x => x.Labels, Labels); });
+            Assert.Single(cut.FindAll(".data-table-body .data-table-row"));
+            Assert.Equal("Not loaded", cut.Find(".data-grid-failed [role=alert]").TextContent);
+            Assert.Empty(cut.FindAll(".data-grid-empty"));
+            Assert.True(cut.Find("table").HasAttribute("data-failed"));
+            Assert.Equal("1", cut.Find("table").GetAttribute("aria-rowcount"));
+            cut.SetParametersAndRender(p => p.Add(x => x.Failed, (RenderFragment?)null));
+            Assert.Empty(cut.FindAll("[role=alert]"));
+            Assert.False(cut.Find("table").HasAttribute("data-failed"));
+        }
+    }
+
+    [Fact]
+    public void Section_8_169_A_Grid_That_Failed_Keeps_One_Tab_Stop_On_Its_Header_Row()
+    {
+        var cut = Render(configure: p => p.Add(x => x.Failed, (RenderFragment)(b => b.AddContent(0, "Not loaded"))));
+        Press(Tabbable(cut).Single(), "ArrowDown");
+        Assert.Equal("TH", Tabbable(cut).Single().TagName);
+    }
+
+    [Fact]
     public void Section_8_32_A_Footer_Renders_In_A_Tfoot_And_Busy_Sets_AriaBusy()
     {
         RenderFragment<DataGridFooterContext> footer = ctx => b => { b.OpenElement(0, "tr"); b.AddAttribute(1, "class", "f-row"); b.OpenElement(2, "td"); b.AddContent(3, $"{ctx.Rows.Count} rows"); b.CloseElement(); b.CloseElement(); };

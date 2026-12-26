@@ -724,7 +724,15 @@ export class DataGridAttrs {
               </tr>
             }
           }
-          @if (pageEntries().length === 0 && empty(); as emptyTemplate) {
+          @if (failed(); as failedTemplate) {
+            <tr lily-data-table-row className="data-grid-failed-row">
+              <td lily-data-table-td className="data-grid-failed" [attr.colspan]="lastCol() + 1" [attr.role]="isGrid() ? 'gridcell' : 'cell'">
+                <div class="data-grid-failed-message" role="alert">
+                  <ng-container *ngTemplateOutlet="failedTemplate" />
+                </div>
+              </td>
+            </tr>
+          } @else if (pageEntries().length === 0 && empty(); as emptyTemplate) {
             <tr lily-data-table-row className="data-grid-empty-row">
               <td lily-data-table-td className="data-grid-empty" [attr.colspan]="lastCol() + 1" [attr.role]="isGrid() ? 'gridcell' : 'cell'">
                 <ng-container *ngTemplateOutlet="emptyTemplate" />
@@ -981,6 +989,11 @@ export class DataGrid {
     readonly activateRows = input<boolean>(false);
     /** Shown in one row spanning every column when no row is to be shown. */
     readonly empty = input<TemplateRef<void> | undefined>(undefined);
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156).
+     */
+    readonly failed = input<TemplateRef<void> | undefined>(undefined);
     /** Rendered inside a `<tfoot>`: a template receiving `{ columns, rows }` as `$implicit`. */
     readonly footer = input<TemplateRef<{ $implicit: DataGridFooterContext }> | undefined>(
         undefined,
@@ -1225,27 +1238,27 @@ export class DataGrid {
         () => this.colOffset() + this.visibleColumns().length - 1,
     );
 
+    /** A grid whose rows could not be loaded shows none of them, whatever `rows` still holds. */
+    private readonly shownRows = computed(() => (this.failed() ? 0 : this.pageEntries().length));
+
     // The roving position clamped to the cells that exist now.
     private readonly roving = computed(() =>
-        clampRoving(
-            this.focusedRow(),
-            this.focusedCol(),
-            this.pageEntries().length,
-            this.lastCol(),
-        ),
+        clampRoving(this.focusedRow(), this.focusedCol(), this.shownRows(), this.lastCol()),
     );
     protected readonly activeRow = computed(() => this.roving().row);
     protected readonly activeCol = computed(() => this.roving().col);
 
     protected readonly indexed = computed(() => !!this.pageSize() || !!this.virtualize());
     private readonly rowCount = computed(() =>
-        this.rowCountUnknown()
-            ? -1
-            : this.pageSize()
-              ? this.sortedEntries().length + 1
-              : this.virtualize()
-                ? this.pageEntries().length + 1
-                : undefined,
+        this.failed() && (this.rowCountUnknown() || this.pageSize() || this.virtualize())
+            ? 1
+            : this.rowCountUnknown()
+              ? -1
+              : this.pageSize()
+                ? this.sortedEntries().length + 1
+                : this.virtualize()
+                  ? this.pageEntries().length + 1
+                  : undefined,
     );
 
     protected readonly renderItems = computed(() => {
@@ -1253,7 +1266,7 @@ export class DataGrid {
         // Angular tracks both old and new items during reconciliation. An old
         // index can refer to another record or be past the end of the new page.
         return windowItems(
-            entries.length,
+            this.shownRows(),
             () => this.activeRow(),
             () => this.scrollTop(),
             this.virtualize(),
@@ -1361,6 +1374,7 @@ export class DataGrid {
             ].join(" ");
             const count = this.rowCount();
             const busy = this.busy();
+            const failed = !!this.failed();
             this.sortedEntries();
             this.pageEntries();
             this.visibleColumns();
@@ -1377,6 +1391,7 @@ export class DataGrid {
                     else table.removeAttribute("aria-rowcount");
                     if (busy) table.setAttribute("aria-busy", "true");
                     else table.removeAttribute("aria-busy");
+                    table.toggleAttribute("data-failed", failed);
                 },
                 { injector: this.injector },
             );

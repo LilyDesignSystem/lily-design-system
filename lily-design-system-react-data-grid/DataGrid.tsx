@@ -474,6 +474,11 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
     onRowActivate?: (row: DataGridRow, id: string) => void;
     /** Shown in one row spanning every column when no row is to be shown. */
     empty?: React.ReactNode;
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156).
+     */
+    failed?: React.ReactNode;
     /** Rendered inside a `<tfoot>`. `rows` is the current page; `allRows` is every row that passes the filter, and `aggregate(columnId, kind)` reduces one column over `allRows` (a footer total that does not change with the page). */
     footer?: (ctx: {
         columns: DataGridColumn[];
@@ -604,6 +609,7 @@ export function DataGrid({
     rowAttrs,
     onRowActivate,
     empty,
+    failed,
     footer,
     busy = false,
     scroll = true,
@@ -861,29 +867,35 @@ export function DataGrid({
     // paging, or hiding a column can remove the cell focusedRow/focusedCol
     // name; without the clamp no cell would be tabbable and the grid would
     // drop out of the tab order (spec/index.md §8.20).
+    const hasFailed = failed !== undefined && failed !== null && failed !== false && failed !== "";
+    // A grid whose rows could not be loaded shows none of them, whatever `rows` still holds.
+    const shownRows = hasFailed ? 0 : pageEntries.length;
     const { row: activeRow, col: activeCol } = clampRoving(
         focusedRow,
         focusedCol,
-        pageEntries.length,
+        shownRows,
         lastCol,
     );
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
-    const rowCount = rowCountUnknown
-        ? -1
-        : pageSize
-          ? sortedEntries.length + 1
-          : virtualize
-            ? pageEntries.length + 1
-            : undefined;
+    const rowCount =
+        hasFailed && (rowCountUnknown || pageSize || virtualize)
+            ? 1
+            : rowCountUnknown
+              ? -1
+              : pageSize
+                ? sortedEntries.length + 1
+                : virtualize
+                  ? pageEntries.length + 1
+                  : undefined;
     const indexed = !!pageSize || !!virtualize;
 
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     const [scrollTop, setScrollTop] = React.useState(0);
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
     const renderItems = windowItems(
-        pageEntries.length,
+        shownRows,
         () => activeRow,
         () => scrollTop,
         virtualize,
@@ -2080,6 +2092,7 @@ export function DataGrid({
             aria-describedby={describedBy}
             aria-rowcount={isGrid ? rowCount : undefined}
             aria-busy={busy ? "true" : undefined}
+            data-failed={hasFailed ? "" : undefined}
             onKeyDown={isGrid ? onGridKeydown : undefined}
             onFocus={isGrid ? onGridFocus : undefined}
             onBlur={isGrid ? onGridBlur : undefined}
@@ -2328,18 +2341,38 @@ export function DataGrid({
                         </DataTableRow>
                     );
                 })}
-                {pageEntries.length === 0 && empty !== undefined && empty !== null && (
-                    <DataTableRow className="data-grid-empty-row">
+                {hasFailed && (
+                    <DataTableRow className="data-grid-failed-row">
                         <DataTableTD
-                            className="data-grid-empty"
+                            className="data-grid-failed"
                             colSpan={lastCol + 1}
                             role={isGrid ? "gridcell" : "cell"}
                             tabIndex={undefined}
                         >
-                            {empty}
+                            <div
+                                className="data-grid-failed-message"
+                                role="alert"
+                            >
+                                {failed}
+                            </div>
                         </DataTableTD>
                     </DataTableRow>
                 )}
+                {!hasFailed &&
+                    pageEntries.length === 0 &&
+                    empty !== undefined &&
+                    empty !== null && (
+                        <DataTableRow className="data-grid-empty-row">
+                            <DataTableTD
+                                className="data-grid-empty"
+                                colSpan={lastCol + 1}
+                                role={isGrid ? "gridcell" : "cell"}
+                                tabIndex={undefined}
+                            >
+                                {empty}
+                            </DataTableTD>
+                        </DataTableRow>
+                    )}
             </DataTableBody>
             {footer && (
                 <DataTableFoot>

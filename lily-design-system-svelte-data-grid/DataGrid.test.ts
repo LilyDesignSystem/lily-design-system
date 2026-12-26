@@ -905,6 +905,13 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
     });
 
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        render(DataGrid, { props: { label: "Users", columns: COLUMNS, rows: ROWS, failed } });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
     test("§8.157 a paged grid that failed counts only its header row", () => {
         render(DataGrid, {
             props: {

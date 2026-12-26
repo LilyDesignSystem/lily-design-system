@@ -391,7 +391,9 @@
     // paging, or hiding a column can remove the cell focusedRow/focusedCol
     // name; without the clamp no cell would be tabbable and the grid would
     // drop out of the tab order (spec/index.md §8.20).
-    const roving = $derived(clampRoving(focusedRow, focusedCol, pageEntries.length, lastCol));
+    const roving = $derived(
+        clampRoving(focusedRow, focusedCol, failed ? 0 : pageEntries.length, lastCol),
+    );
     const activeRow = $derived(roving.row);
     const activeCol = $derived(roving.col);
 

@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** With `failed` set while `rows` still held rows, a key press could leave the grid with no tab stop. It stays on the header row (spec §8.169).
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
 - **Fixed:** the warning about missing words says `messages`, not the old `labels`.
 - **Fixed:** A saved view no longer hides a column that the person cannot show again.

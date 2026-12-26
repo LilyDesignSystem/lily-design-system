@@ -4791,14 +4791,16 @@ Declined, with the reason in the lessons page: a Material Design theme, per-comp
 
 From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-16), in priority order. Nothing built yet.
 
-- [ ] **P91-T1 Failed is not empty.** `data-grid` gets a state for rows that could not be loaded (a `failed` snippet,
+- [x] **P91-T1 Failed is not empty.** (done 2026-12-26) `data-grid` gets a state for rows that could not be loaded (a `failed` snippet,
       or `error` text, named in the P87-T5 pass): it replaces the rows and the `empty` snippet, carries `role="alert"`
       once, and keeps the toolbar so a retry control can sit there; the grid never shows `empty` while it is set. The
       healthcare guide gets the rule for any check or list: a check that failed says it failed and what to do instead,
       never "none found". Svelte first, then the nine ports. Verify: a test that `failed` and `empty` never render
       together; the guide rule with OpenEMR #15827 as its source.
-      Progress (2026-12-16): Svelte done (`failed` snippet, spec §8.156–§8.157, three tests, the healthcare guide rule); the nine
-      ports remain.
+      Progress (2026-12-16): Svelte done (`failed` snippet, spec §8.156–§8.157, three tests, the healthcare guide rule).
+      Ports done 2026-12-26: React, Solid, Vue, Angular, HTML, Nunjucks, Web Components, Blazor and Alpine, each tested. The three grids
+      that draw themselves again on every change keep the alert in the document, so a search does not repeat it. Also fixed, Svelte
+      included: a key press could leave a failed grid that still held rows with no tab stop (§8.169).
 - [ ] **P91-T2 Patient flags in the banner.** In the `/patient-banner` example and the patient banner pattern: flags as
       text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
       expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag

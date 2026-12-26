@@ -1,5 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import {
+    children as resolveChildren,
     omit,
     createEffect,
     createSignal,
@@ -488,6 +489,11 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
     onRowActivate?: (row: DataGridRow, id: string) => void;
     /** Shown in one row spanning every column when no row is to be shown. */
     empty?: JSX.Element;
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156).
+     */
+    failed?: JSX.Element;
     /** Rendered inside a `<tfoot>`. `rows` is the current page; `allRows` is every row that passes the filter, and `aggregate(columnId, kind)` reduces one column over `allRows` (a footer total that does not change with the page). */
     footer?: (ctx: {
         columns: DataGridColumn[];
@@ -640,6 +646,7 @@ export function DataGrid(props: Props) {
         "rowAttrs",
         "onRowActivate",
         "empty",
+        "failed",
         "footer",
         "busy",
         "scroll",
@@ -908,31 +915,42 @@ export function DataGrid(props: Props) {
 
     const lastCol = () => colOffset() + visibleColumns().length - 1;
 
+    // Resolved once: reading a JSX prop builds its elements again.
+    const failed = resolveChildren(() => p.failed);
+    const hasFailed = createMemo(() => {
+        const words = failed();
+        return words !== undefined && words !== null && words !== false && words !== "";
+    });
+    // A grid whose rows could not be loaded shows none of them, whatever `rows` still holds.
+    const shownRows = () => (hasFailed() ? 0 : pageEntries().length);
+
     // The roving position clamped to the cells that exist now. Filtering,
     // paging, or hiding a column can remove the cell focusedRow/focusedCol
     // name; without the clamp no cell would be tabbable and the grid would
     // drop out of the tab order (spec/index.md §8.20).
-    const roving = () => clampRoving(focusedRow(), focusedCol(), pageEntries().length, lastCol());
+    const roving = () => clampRoving(focusedRow(), focusedCol(), shownRows(), lastCol());
     const activeRow = () => roving().row;
     const activeCol = () => roving().col;
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
     const rowCount = () =>
-        p.rowCountUnknown
-            ? -1
-            : p.pageSize
-              ? sortedEntries().length + 1
-              : p.virtualize
-                ? pageEntries().length + 1
-                : undefined;
+        hasFailed() && (p.rowCountUnknown || p.pageSize || p.virtualize)
+            ? 1
+            : p.rowCountUnknown
+              ? -1
+              : p.pageSize
+                ? sortedEntries().length + 1
+                : p.virtualize
+                  ? pageEntries().length + 1
+                  : undefined;
     const indexed = () => !!p.pageSize || !!p.virtualize;
 
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     const [scrollTop, setScrollTop] = createSignal(0);
     const scrollRef: { current: HTMLDivElement | null | null } = { current: null };
     const renderItems = createMemo(() =>
-        windowItems(pageEntries().length, activeRow, scrollTop, p.virtualize),
+        windowItems(shownRows(), activeRow, scrollTop, p.virtualize),
     );
 
     /** Bring a body row into the scroll region. */
@@ -2144,6 +2162,7 @@ export function DataGrid(props: Props) {
             aria-describedby={describedBy()}
             aria-rowcount={attr(isGrid() ? rowCount() : undefined)}
             aria-busy={attr(p.busy ? "true" : undefined)}
+            data-failed={attr(hasFailed() ? "" : undefined)}
             onKeyDown={isGrid() ? onGridKeydown : undefined}
             onFocusIn={isGrid() ? onGridFocus : undefined}
             onFocusOut={isGrid() ? onGridBlur : undefined}
@@ -2454,18 +2473,38 @@ export function DataGrid(props: Props) {
                         );
                     }}
                 </For>
-                {pageEntries().length === 0 && p.empty !== undefined && p.empty !== null && (
-                    <DataTableRow class="data-grid-empty-row">
+                {hasFailed() && (
+                    <DataTableRow class="data-grid-failed-row">
                         <DataTableTD
-                            class="data-grid-empty"
+                            class="data-grid-failed"
                             colspan={lastCol() + 1}
                             role={isGrid() ? "gridcell" : "cell"}
                             tabindex={undefined}
                         >
-                            {p.empty}
+                            <div
+                                class="data-grid-failed-message"
+                                role="alert"
+                            >
+                                {failed()}
+                            </div>
                         </DataTableTD>
                     </DataTableRow>
                 )}
+                {!hasFailed() &&
+                    pageEntries().length === 0 &&
+                    p.empty !== undefined &&
+                    p.empty !== null && (
+                        <DataTableRow class="data-grid-empty-row">
+                            <DataTableTD
+                                class="data-grid-empty"
+                                colspan={lastCol() + 1}
+                                role={isGrid() ? "gridcell" : "cell"}
+                                tabindex={undefined}
+                            >
+                                {p.empty}
+                            </DataTableTD>
+                        </DataTableRow>
+                    )}
             </DataTableBody>
             {p.footer && (
                 <DataTableFoot>

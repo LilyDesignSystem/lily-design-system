@@ -111,7 +111,7 @@ row, column }`; `format` still drives the filter.
   not navigated. Sort, filter, selection and paging work the same.
 - **Column options**: `headerCell` (header content), `rowHeader`
   (`<th scope="row">`), `align`, `cellClass`, `cellAttrs`; grid props
-  `rowClass`, `rowAttrs`, `empty`, `footer` (inside a `<tfoot>`), `busy`
+  `rowClass`, `rowAttrs`, `empty`, `failed`, `footer` (inside a `<tfoot>`), `busy`
   (`aria-busy`), and `scroll` (the named `data-grid-scroll` region, on by
   default).
 - **Sort order**: pass a column `compare`, e.g.
@@ -161,6 +161,7 @@ row, column }`; `format` still drives the filter.
 - **What a restore did** (§8.163, P100-T6). `onViewRestore({ applied, dropped })` says which parts of the view saved under `storageKey` now apply and which were left out, each with its reason: `invalid`, `unknown-column`, `not-hidable`, `version` or `unreadable`. It is not called when nothing was saved.
 - **"Selected" means every selected row** (§8.164, P100-T2). With `exportScope="selected"`, export and copy take every selected row in the current sort, also those a filter hides. `labels.selectionAnnouncement(selectedCount, hiddenCount)` is told how many of the selected rows the filter hides. The label packs say only how many are selected, so write your own to say both.
 - **What select-all covers** (§8.165, P100-T2). Every row the filter leaves, on every page, unless `selectAllScope="page"` limits it to the page on screen. Rows it does not cover stay as they were. `labels.selectAll` may be a function of the row count, so its name can say how many rows it selects.
+- **Rows that could not be loaded** (§8.156, §8.157, §8.169, P91-T1). The `failed` prop (a node; `null`, `false` and `""` mean no failure) takes your words when the rows could not be loaded. They replace every row and the empty row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows". The toolbar stays, so a retry control can sit there or in the words. The tab stop is on the header row until the rows are back.
 - **Sorted by a hidden column** (§8.166, P100-T3). `labels.hiddenSort(header, direction)` gives a sentence shown above the rows (`p.data-grid-hidden-sort`) and read as part of the table's description, for each sorted column that is hidden. Without it, nothing on screen says what orders the rows.
 - **Rows that stay put while they are updated** (§8.167, P100-T4). With `holdOrder`, new rows change values in place. Rows that arrive, would move or no longer pass the filter wait, and a removed row leaves at once. `onPendingRows({ added, moved, leaving })` counts what waits. When the hold ends, the waiting rows take their places and focus stays on its record. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
 - **A batch of changes** (§8.168, P100-T5). `applyRowChanges(rows, { add, update, remove }, rowId)` makes a feed's changes in one step and returns `{ rows, added, updated, removed, skipped }`. A change it could not make is reported with its reason: `unknown-id`, `duplicate-id` or `no-id`. It never changes the rows you pass in.

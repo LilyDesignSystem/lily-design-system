@@ -156,6 +156,9 @@ public partial class DataGrid : ComponentBase
     /// <summary>Shown in one row spanning every column when no row is to be shown.</summary>
     [Parameter] public RenderFragment? Empty { get; set; }
 
+    /// <summary>The consumer's words when the rows could not be loaded. They replace every row and <c>Empty</c>, in one role="alert": a load that failed is never shown as "no rows" (§8.156).</summary>
+    [Parameter] public RenderFragment? Failed { get; set; }
+
     /// <summary>Rendered inside a <c>&lt;tfoot&gt;</c>.</summary>
     [Parameter] public RenderFragment<DataGridFooterContext>? Footer { get; set; }
 
@@ -276,10 +279,12 @@ public partial class DataGrid : ComponentBase
     private int PageCount => PageSize is { } size && size > 0 ? Math.Max(1, (int)Math.Ceiling(_sorted.Count / (double)size)) : 1;
     private int ClampedPage => Math.Min(Math.Max(Page, 1), PageCount);
     private int PageStart => PageSize is { } size && size > 0 ? (ClampedPage - 1) * size : 0;
-    private int ActiveRow => Math.Max(-1, Math.Min(_focusedRow, _pageEntries.Count - 1));
+    // A grid whose rows could not be loaded shows none of them, whatever Rows still holds.
+    private int ShownRows => Failed is null ? _pageEntries.Count : 0;
+    private int ActiveRow => Math.Max(-1, Math.Min(_focusedRow, ShownRows - 1));
     private int ActiveCol => Math.Max(0, Math.Min(_focusedCol, LastCol));
     private bool Indexed => PageSize is not null || Virtualize is not null;
-    private int? RowCount => RowCountUnknown ? -1 : PageSize is not null ? _sorted.Count + 1 : Virtualize is not null ? _pageEntries.Count + 1 : null;
+    private int? RowCount => Failed is not null && (RowCountUnknown || Indexed) ? 1 : RowCountUnknown ? -1 : PageSize is not null ? _sorted.Count + 1 : Virtualize is not null ? _pageEntries.Count + 1 : null;
     private HashSet<string> SelectedSet => new(Selected);
     private bool HasExportButtons => Labels.Copy is not null || Labels.ExportCsv is not null || Labels.ExportTsv is not null || Labels.ExportExcel is not null;
     private IReadOnlyList<DataGridColumn> HidableColumns => _resolved.Where(c => c.Hidable).ToList();
@@ -681,7 +686,7 @@ public partial class DataGrid : ComponentBase
 
     private IReadOnlyList<RenderItem> RenderItems()
     {
-        var total = _pageEntries.Count;
+        var total = ShownRows;
         if (Virtualize is not { RowHeight: > 0, Height: > 0 } v)
             return Enumerable.Range(0, total).Select(i => new RenderItem(false, i, 0)).ToList();
         // A new filter can shrink the page before the browser reports the new scroll offset.

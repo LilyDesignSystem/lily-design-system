@@ -460,6 +460,7 @@ import {
     onMounted,
     ref,
     shallowRef,
+    onBeforeUpdate,
     watch,
 } from "vue";
 import {
@@ -541,8 +542,13 @@ const emit = defineEmits<{
     (event: "pending-rows", pending: PendingRows): void;
 }>();
 
-defineSlots<{
+const slots = defineSlots<{
     empty?: () => unknown;
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156).
+     */
+    failed?: () => unknown;
     /** `rows` is the current page; `allRows` is every row that passes the filter, and `aggregate(columnId, kind)` reduces one column over `allRows` (a footer total that does not change with the page). */
     footer?: (ctx: {
         columns: DataGridColumn[];
@@ -762,22 +768,32 @@ const pageEntries = computed(() =>
 
 const lastCol = computed(() => colOffset.value + visibleColumns.value.length - 1);
 
+// A slot that comes or goes re-renders the grid but does not invalidate a computed value, so it is read before each render.
+const hasFailed = ref(!!slots.failed);
+onBeforeUpdate(() => {
+    hasFailed.value = !!slots.failed;
+});
+// A grid whose rows could not be loaded shows none of them, whatever `rows` still holds.
+const shownRows = computed(() => (hasFailed.value ? 0 : pageEntries.value.length));
+
 // The roving position clamped to the cells that exist now.
 const roving = computed(() =>
-    clampRoving(focusedRow.value, focusedCol.value, pageEntries.value.length, lastCol.value),
+    clampRoving(focusedRow.value, focusedCol.value, shownRows.value, lastCol.value),
 );
 const activeRow = computed(() => roving.value.row);
 const activeCol = computed(() => roving.value.col);
 
 // Row position for assistive technology, only when the DOM holds a subset of the rows. Header row is 1.
 const rowCount = computed(() =>
-    props.rowCountUnknown
-        ? -1
-        : props.pageSize
-          ? sortedEntries.value.length + 1
-          : props.virtualize
-            ? pageEntries.value.length + 1
-            : undefined,
+    hasFailed.value && (props.rowCountUnknown || props.pageSize || props.virtualize)
+        ? 1
+        : props.rowCountUnknown
+          ? -1
+          : props.pageSize
+            ? sortedEntries.value.length + 1
+            : props.virtualize
+              ? pageEntries.value.length + 1
+              : undefined,
 );
 const indexed = computed(() => !!props.pageSize || !!props.virtualize);
 
@@ -786,7 +802,7 @@ const scrollTop = ref(0);
 const scrollEl = ref<HTMLDivElement | null>(null);
 const renderItems = computed(() =>
     windowItems(
-        pageEntries.value.length,
+        shownRows.value,
         () => activeRow.value,
         () => scrollTop.value,
         props.virtualize,
@@ -1779,6 +1795,7 @@ function entryById(id: string): Entry | undefined {
                 :aria-describedby="describedBy"
                 :aria-rowcount="isGrid ? rowCount : undefined"
                 :aria-busy="busy ? 'true' : undefined"
+                :data-failed="hasFailed ? '' : undefined"
                 @keydown="isGrid ? onGridKeydown($event) : undefined"
                 @focusin="isGrid ? onGridFocusin($event) : undefined"
                 @focusout="isGrid ? onGridFocusout($event) : undefined"
@@ -2534,7 +2551,25 @@ function entryById(id: string): Entry | undefined {
                         </DataTableRow>
                     </template>
                     <DataTableRow
-                        v-if="pageEntries.length === 0 && $slots.empty"
+                        v-if="hasFailed"
+                        class="data-grid-failed-row"
+                    >
+                        <DataTableTD
+                            class="data-grid-failed"
+                            :colspan="lastCol + 1"
+                            :role="isGrid ? 'gridcell' : 'cell'"
+                            :tabindex="undefined"
+                        >
+                            <div
+                                class="data-grid-failed-message"
+                                role="alert"
+                            >
+                                <slot name="failed" />
+                            </div>
+                        </DataTableTD>
+                    </DataTableRow>
+                    <DataTableRow
+                        v-else-if="pageEntries.length === 0 && $slots.empty"
                         class="data-grid-empty-row"
                     >
                         <DataTableTD

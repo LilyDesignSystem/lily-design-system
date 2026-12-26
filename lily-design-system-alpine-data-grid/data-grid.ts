@@ -88,6 +88,11 @@ export type DataGridOptions = {
     exportScope?: "page" | "filtered" | "selected" | "all";
     /** What the rows are a view of, in your words; shown above them and read as the table's description (§8.152). */
     coverageLabel?: string;
+    /**
+     * Your words when the rows could not be loaded. They replace every row and `labels.empty`, in one `role="alert"`: a load
+     * that failed is never shown as "no rows" (§8.156). Set `failed` back to `""` when the rows are there.
+     */
+    failed?: string;
 };
 
 type Position = { row: number; col: number };
@@ -109,6 +114,7 @@ export function createDataGrid(options: DataGridOptions) {
         exportScope: options.exportScope ?? "filtered",
         selectAllScope: options.selectAllScope ?? "page",
         coverageLabel: options.coverageLabel ?? "",
+        failed: options.failed ?? "",
         filter: "",
         sort: [] as SortKey[],
         page: 0,
@@ -188,6 +194,10 @@ export function createDataGrid(options: DataGridOptions) {
             if (this.pageSize <= 0) return this.sortedRows;
             const start = this.displayedPage * this.pageSize;
             return this.sortedRows.slice(start, start + this.pageSize);
+        },
+        /** The rows in the table: none while `failed` says that they could not be loaded. */
+        get shownRows(): GridRow[] {
+            return this.failed ? [] : this.pageRows;
         },
         get colOffset(): number {
             return this.selectable ? 1 : 0;
@@ -442,7 +452,7 @@ export function createDataGrid(options: DataGridOptions) {
             return clampRoving(
                 this.active.row,
                 this.active.col,
-                this.pageRows.length,
+                this.shownRows.length,
                 Math.max(0, this.colCount - 1),
             );
         },
@@ -465,7 +475,7 @@ export function createDataGrid(options: DataGridOptions) {
             const at = this.roving as Position;
             const move = gridMove(event, at, {
                 firstRow: -1,
-                lastRow: this.pageRows.length - 1,
+                lastRow: this.shownRows.length - 1,
                 lastCol: Math.max(0, this.colCount - 1),
                 pageStep: 10,
                 rtl: isRtl(this.$root),

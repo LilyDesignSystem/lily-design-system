@@ -13,6 +13,7 @@ import { DataGrid, type DataGridColumn, type DataGridLabels } from "./data-grid.
     <ng-template #widget let-ctx><span><a class="w-link" [href]="'#' + ctx.formatted">{{ ctx.formatted }}</a><input class="w-input" [value]="ctx.formatted" /></span></ng-template>
     <ng-template #headerCell let-column><span class="h-icon">★ {{ column.header }}</span></ng-template>
     <ng-template #empty><span class="e-text">Nobody here</span></ng-template>
+    <ng-template #failed><span class="x-text">Not loaded</span></ng-template>
     <ng-template #footer let-ctx><tr class="f-row"><td>{{ ctx.rows.length }} rows</td></tr></ng-template>
     <ng-template #totalFooter let-ctx><tr class="f-row"><td class="f-page">{{ ctx.rows.length }}</td><td class="f-all">{{ ctx.allRows.length }}</td><td class="f-sum">{{ ctx.aggregate("amount", "sum") }}</td></tr></ng-template>
     <ng-template #personEditor let-ctx><button type="button" data-capture (click)="capture(ctx)">save</button><button type="button" data-pick (click)="ctx.commit({ id: 'b', name: 'Bo' })">pick</button></ng-template>
@@ -23,6 +24,7 @@ class Templates {
     readonly widget = viewChild.required<TemplateRef<unknown>>("widget");
     readonly headerCell = viewChild.required<TemplateRef<unknown>>("headerCell");
     readonly empty = viewChild.required<TemplateRef<unknown>>("empty");
+    readonly failed = viewChild.required<TemplateRef<unknown>>("failed");
     readonly footer = viewChild.required<TemplateRef<unknown>>("footer");
     readonly totalFooter = viewChild.required<TemplateRef<unknown>>("totalFooter");
     capture = (_ctx: unknown) => {};
@@ -960,6 +962,59 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         render(DataGrid, { props: { label: "Users", columns: COLUMNS, rows: [] } });
         expect(document.querySelector(".data-grid-empty")).toBeNull();
         expect(bodyRows()).toHaveLength(0);
+    });
+
+    test("§8.156 `failed` replaces every row and `empty`, in one alert", () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: ROWS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        expect(cell.querySelector('[role="alert"] .x-text')?.textContent).toBe("Not loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, and a paged grid counts only its header row", () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: [], pageSize: 1, labels: LABELS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        expect(document.querySelector(".data-grid-empty")).toBeNull();
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: ROWS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
+    test("§8.156 the rows come back when `failed` is taken away", async () => {
+        const props = { label: "Users", columns: COLUMNS, rows: ROWS };
+        const { rerender } = render(DataGrid, { props: { ...props, failed: tpl().failed() } });
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        await rerender({ ...props, failed: undefined });
+        expect(document.querySelector(".data-grid-failed")).toBeNull();
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
+        expect(bodyRows()).toHaveLength(2);
     });
 
     test("§8.32 a footer snippet renders in a tfoot, and busy sets aria-busy", () => {

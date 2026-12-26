@@ -23,7 +23,7 @@ byte-for-byte copies of the Svelte modules (pure TypeScript) and ship with their
 
 - **Models.** `selected`, `filter`, `sort`, `columnOrder` and `page` are `defineModel`s (`v-model:selected` …); a change emits the matching `update:` event, controlled or not.
 - **Events.** `cell-edit`, `files-selected`, `file-remove`, `row-activate` and `export-file` replace the Svelte callbacks. `row-activate` is detected on the vnode (Enter on a cell with no widget activates its row only when a listener is attached, as in Svelte). `exportHandler` is a prop because it must return `false` to stop the save.
-- **Slots and render functions.** `empty` and `footer` are slots; a column's `cell`, `headerCell`, `avatar` and `personEditor` are functions returning a vnode, rendered through a small functional component.
+- **Slots and render functions.** `empty`, `failed` and `footer` are slots; a column's `cell`, `headerCell`, `avatar` and `personEditor` are functions returning a vnode, rendered through a small functional component.
 - **Cell cache.** Each cell's value and formatted text are read once per row object and column (reset when `columns` changes); the filter index, sort keys and rendered cells share it.
 - **Persistence.** `storageKey` restores widths, hidden columns and sort during setup and writes through a `watch` that runs immediately.
 - **Root.** The root `<div class="data-grid">` receives the consumer's `class` and attributes by fallthrough.
