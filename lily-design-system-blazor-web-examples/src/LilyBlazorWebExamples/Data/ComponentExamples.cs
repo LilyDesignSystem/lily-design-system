@@ -362,7 +362,7 @@ public static class ComponentExamples
         ["progress"] = new("html", "<progress\n  label=\"Uploading report.pdf\"\n  value=\"{73}\"\n  max=\"{100}\"\n/>\n", new List<ExampleVariant> { }),
         ["progress-bar"] = new("html", "<ProgressBar\n  label=\"Upload progress\"\n  value=\"{42}\"\n  max=\"{100}\"\n/>\n", new List<ExampleVariant> { }),
         ["progress-circle"] = new("html", "<ProgressCircle\n  label=\"Project completion\"\n  value=\"{75}\"\n  max=\"{100}\"\n>\n  <span>75%</span>\n</ProgressCircle>\n", new List<ExampleVariant> { }),
-        ["progress-spinner"] = new("html", "<div class=\"progress-spinner\" role=\"status\" aria-label=\"Loading\">⟳</div>\n", new List<ExampleVariant> { }),
+        ["progress-spinner"] = new("html", "<ProgressSpinner label=\"Searching patients\">\n  <ScreenReaderSpan>Searching patients</ScreenReaderSpan>\n</ProgressSpinner>\n", new List<ExampleVariant> { }),
         ["qr-code-image"] = new("html", "<QrCodeImage label=\"Scan to visit example.com\">\n  <svg><!-- QR code SVG paths --></svg>\n</QrCodeImage>\n", new List<ExampleVariant> { }),
         ["question"] = new("razor", "<Question>\n    Content\n</Question>\n", new List<ExampleVariant> { }),
         ["radio-group"] = new("html", "<fieldset legend=\"Do you know your NHS number?\">\n  <RadioGroup name=\"nhs-number-known\">\n    <RadioInput\n      label=\"Yes, I know my NHS number\"\n      value=\"yes\"\n    />\n    <RadioInput\n      label=\"No, I do not know my NHS number\"\n      value=\"no\"\n    />\n    <RadioInput\n      label=\"I am not sure\"\n      value=\"unsure\"\n    />\n  </RadioGroup>\n</fieldset>\n", new List<ExampleVariant> { }),

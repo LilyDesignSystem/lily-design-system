@@ -17,6 +17,8 @@
 - Uses `aria-live="polite"` to ensure screen readers announce the loading state without interruption
 - Provides `aria-label` for accessible naming of the loading state
 - Accepts an optional `children` slot for content inside (e.g., loading text)
+- Say what is loading in text inside, visible or in a `screen-reader-span`; never put the spinner inside `loading` or another live
+  region; see "Loading rule" in index.md
 - Spreads `restProps` for consumer customization
 
 ## ARIA

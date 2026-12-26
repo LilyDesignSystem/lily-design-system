@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>aria-label=&#123;label&#125;</code> -- provides an accessible name describing what process the progress bar represents</li>
-      <li>The <code>&lt;progress&gt;</code> element implicitly has <code>role="Progress"</code> with <code>aria-valuenow</code>, <code>aria-valuemin</code>, and <code>aria-valuemax</code> attributes managed by the browser</li>
+      <li>The <code>&lt;progress&gt;</code> element implicitly has <code>role="progressbar"</code> with <code>aria-valuenow</code>, <code>aria-valuemin</code>, and <code>aria-valuemax</code> attributes managed by the browser</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>

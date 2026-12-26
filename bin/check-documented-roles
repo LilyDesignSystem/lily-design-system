@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""bin/check-documented-roles — the ARIA in the component docs must be real, and a wait is announced once (tasks.md P92-T3).
+
+1. Every role="…" written in components/**/*.md is a role of WAI-ARIA 1.2 or 1.3 (or DPUB-ARIA, or Graphics-ARIA). A role that
+   does not exist, such as "Progress", is ignored by the browser, so copying it leaves the element with no role at all.
+2. No example puts one status region of the loading family inside another: <Loading> and <ProgressSpinner> are both
+   role="status", and a screen reader can read a nested one twice.
+"""
+
+import os
+import re
+import sys
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROLES = set("""
+alert alertdialog application article banner blockquote button caption cell checkbox code columnheader combobox comment
+complementary contentinfo definition deletion dialog directory document emphasis feed figure form generic grid gridcell group
+heading image img insertion link list listbox listitem log main mark marquee math menu menubar menuitem menuitemcheckbox
+menuitemradio meter navigation none note option paragraph presentation progressbar radio radiogroup region row rowgroup
+rowheader scrollbar search searchbox sectionfooter sectionheader separator slider spinbutton status strong subscript suggestion
+superscript switch tab table tablist tabpanel term textbox time timer toolbar tooltip tree treegrid treeitem
+""".split())
+STATUS = r"(?:Loading|ProgressSpinner)"
+
+
+def problems_in(path, text):
+    line_of = lambda at: text.count("\n", 0, at) + 1
+    for match in re.finditer(r'\brole="([^"{}<$…]+)"', text):
+        for role in match.group(1).split():
+            if role not in ROLES and not role.startswith(("doc-", "graphics-")):
+                yield f'{path}:{line_of(match.start())}: role="{role}" is not an ARIA role'
+    for match in re.finditer(rf"<({STATUS})\b[^>]*(?<!/)>(.*?)</\1>", text, re.S):
+        if re.search(rf"<{STATUS}\b", match.group(2)):
+            yield f"{path}:{line_of(match.start())}: a status region inside <{match.group(1)}>, which is one already"
+
+
+def main():
+    problems, files = [], 0
+    for folder, _, names in os.walk(os.path.join(TOP, "components")):
+        for name in sorted(names):
+            path = os.path.join(folder, name)
+            if not name.endswith(".md") or os.path.islink(path):
+                continue
+            files += 1
+            with open(path, encoding="utf-8") as f:
+                problems += problems_in(os.path.relpath(path, TOP), f.read())
+    if files < 1500:
+        problems.append(f"only {files} files were checked: the component docs were not found")
+    for problem in sorted(problems):
+        print(f"check-documented-roles: {problem}", file=sys.stderr)
+    if not problems:
+        print(f"check-documented-roles: OK ({files} files)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

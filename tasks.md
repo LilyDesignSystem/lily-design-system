@@ -4911,10 +4911,13 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
 - [ ] **P92-T2 A button group that does not clip.** A recipe: `button-group` or `tool-bar` whose items that do not fit
       move into a "More" `dropdown-menu`, keeping their names and order; at 320px and 400% zoom nothing is clipped or
       scrolled sideways. Decide whether `tool-bar` needs an overflow hook, or the recipe is enough. Verify: an e2e at 320px.
-- [ ] **P92-T3 Loading indicator rule.** In `loading` and `progress-circle` docs: what is loading is said in words, the
-      status is announced once (not on each frame), a decorative animated shape is `aria-hidden`, anything that animates
-      for more than five seconds stops under reduced motion or can be paused (WCAG 2.2.2). Verify: the docs, and a test that
-      `loading` carries one status region.
+- [x] **P92-T3 Loading indicator rule.** Done 2026-12-26: a "Loading rule" in the `loading`, `progress-spinner` and `progress-circle`
+      docs (words as text inside, said once, the shape is decoration, WCAG 2.2.2). Found and fixed on the way: `loading`'s own example
+      put a `ProgressSpinner`, a status region, inside a status region; the `progress` docs named a role `Progress` that does not
+      exist (the code is right); and three Svelte and Angular comments said the role is not rendered when it is.
+      `bin/check-documented-roles` (in `bin/test`) fails on the first two. Tests: `Loading.test.ts`, Svelte only.
+- [ ] **P92-T3b The `progress-spinner` demo breaks the rule.** `component-demos.ts` shows a bare `⟳` with an `aria-label` and no words.
+      Hide the glyph (`aria-hidden`) and add the words as text, in every example app, with their ARIA baselines.
 - [ ] **P92-T4 A toolbar that hides never hides from the keyboard.** A rule in `tool-bar`'s AGENTS.md and the fixed-bar
       docs: a toolbar the consumer hides on scroll stays shown while focus is inside it (`:focus-within`), under reduced
       motion, and when it holds the only copy of an action. From Compose's floating toolbar, which stays expanded under

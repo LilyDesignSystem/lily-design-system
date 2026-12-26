@@ -25,7 +25,9 @@ A progress spinner indicates an ongoing loading or processing state where the co
 Inline spinner while fetching search results:
 
 ```html
-<ProgressSpinner label="Searching patients" />
+<ProgressSpinner label="Searching patients">
+  <ScreenReaderSpan>Searching patients</ScreenReaderSpan>
+</ProgressSpinner>
 ```
 
 Spinner with visible loading text:
@@ -39,8 +41,20 @@ Spinner with visible loading text:
 Spinner inside a button area during form submission:
 
 ```html
-<ProgressSpinner label="Submitting form" />
+<ProgressSpinner label="Submitting form">
+  <ScreenReaderSpan>Submitting form</ScreenReaderSpan>
+</ProgressSpinner>
 ```
+
+## Loading rule
+
+- **Say what is loading, in words**: "Loading your appointments", as text inside, visible or in a `screen-reader-span`. A screen reader reads a live region's
+  content when it changes; an `aria-label` on an empty region may never be read.
+- **Say it once.** One status region for one wait. Do not put a live region inside another: `loading` and `progress-spinner` are both
+  `role="status"`, so use one of them. Do not change the words on each frame or at each percent.
+- **The moving shape is decoration.** A spinner, a morphing shape or a skeleton is `aria-hidden="true"`.
+- **It can stop.** Anything that moves for more than five seconds beside other content stops under
+  `prefers-reduced-motion: reduce` and `data-motion="reduce"`, or has a way to pause it (WCAG 2.2.2). The words stay.
 
 ## Keyboard Interactions
 

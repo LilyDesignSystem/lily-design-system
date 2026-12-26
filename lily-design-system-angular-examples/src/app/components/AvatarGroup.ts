@@ -23,7 +23,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
  *
  * Accessibility:
  *   - aria-label comes from `label` when given
- *   - This component does not render role="group"; pass role="group" on the host element (Angular has no rest props) so the label is announced
+ *   - role="group" is on the root, so a screen reader reads the label with it
  *
  * Internationalization:
  *   - No hardcoded user-facing strings

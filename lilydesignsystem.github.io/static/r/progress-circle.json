@@ -9,7 +9,7 @@
   "interactive": false,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
-    "`role=\"Progress\"` -- identifies the element as a progress indicator",
+    "`role=\"progressbar\"` -- identifies the element as a progress indicator",
     "`aria-label=\"...\"` -- provides an accessible name for the progress indicator",
     "`aria-valuenow` -- the current progress value",
     "`aria-valuemin` -- the minimum value of the progress range",

@@ -15,7 +15,7 @@ This headless component uses a `<div>` element with `role="status"` and `aria-li
 
 ## Props
 
-- `label`: string (default: "Loading") -- accessible label for the loading state
+- `label`: string (optional) -- the accessible name of the region; it has no default, and it does not replace the text inside
 - `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (optional) -- loading indicator content (text, spinner, etc.)
@@ -31,11 +31,17 @@ Page-level loading overlay:
 </Loading>
 ```
 
-Section loading with a spinner and descriptive text:
+Section loading with a decorative spinner and descriptive text (never a `ProgressSpinner`, which is a status region too):
 
 ```html
 <Loading label="Uploading file">
-  <ProgressSpinner label="Uploading" />
+  <svg
+    aria-hidden="true"
+    class="spinner"
+    viewBox="0 0 16 16"
+  >
+    …
+  </svg>
   <span>Uploading report.pdf...</span>
 </Loading>
 ```
@@ -45,6 +51,16 @@ Simple text-only loading indicator:
 ```html
 <Loading label="Fetching results">Fetching results...</Loading>
 ```
+
+## Loading rule
+
+- **Say what is loading, in words**: "Loading your appointments", as text inside the region. A screen reader reads a live region's
+  content when it changes; an `aria-label` on an empty region may never be read.
+- **Say it once.** One status region for one wait. Do not put a live region inside another: `loading` and `progress-spinner` are both
+  `role="status"`, so use one of them. Do not change the words on each frame or at each percent.
+- **The moving shape is decoration.** A spinner, a morphing shape or a skeleton is `aria-hidden="true"`.
+- **It can stop.** Anything that moves for more than five seconds beside other content stops under
+  `prefers-reduced-motion: reduce` and `data-motion="reduce"`, or has a way to pause it (WCAG 2.2.2). The words stay.
 
 ## With a button
 
@@ -65,7 +81,7 @@ For a button that is working, add this indicator or a changed label next to the 
 - Use Loading as a page-level or section-level indicator when content is being fetched, computed, or processed.
 - Use Loading to provide feedback during asynchronous operations such as API calls or route transitions.
 - Use Loading when the loading indicator needs to contain text, images, or animations as children.
-- Use Loading to wrap a ProgressSpinner with additional context text for larger content areas.
+- Use Loading to put a decorative spinner beside text for larger content areas.
 - Use Loading for full-page overlays while initial data is being retrieved.
 
 ## When Not to Use
@@ -101,7 +117,7 @@ The consumer provides all CSS styling. The component renders with a `.loading` c
 ## Advice
 
 - **Designers**: Provide clear visual feedback that something is happening. Use consistent loading indicators across the application. Consider skeleton screens for content-heavy pages.
-- **Developers**: Use `aria-live="polite"` to avoid interrupting screen reader users. Update the `label` prop to reflect the current loading context.
+- **Developers**: Use `aria-live="polite"` to avoid interrupting screen reader users. Change the text inside, not only the `label`, when what is loading changes: the text is what is read out.
 
 ## Related components
 

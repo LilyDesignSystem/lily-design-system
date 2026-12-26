@@ -10,7 +10,7 @@
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`aria-label={label}` -- provides an accessible name describing what process the progress bar represents",
-    "The `<progress>` element implicitly has `role=\"Progress\"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser"
+    "The `<progress>` element implicitly has `role=\"progressbar\"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser"
   ],
   "keyboard": [
     "No keyboard interactions — this is a passive element"

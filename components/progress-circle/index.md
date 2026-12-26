@@ -6,7 +6,7 @@ A progress circle indicates completion status using a `<div>` with ARIA Progress
 
 ## Implementation Notes
 
-- Renders a `<div>` with `role="Progress"` and full ARIA value attributes
+- Renders a `<div>` with `role="progressbar"` and full ARIA value attributes
 - Provides `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to communicate progress to screen readers
 - Accepts an optional `children` slot for content inside the circle (e.g., percentage text)
 - Uses `aria-label` for accessible naming
@@ -59,13 +59,22 @@ File upload card with circular indicator:
 </ProgressCircle>
 ```
 
+## Loading rule
+
+- **Say what is loading, in words**: the `label` names the task ("Uploading report.pdf"), and visible text gives the same.
+- **Say it once.** A `progressbar` is not a live region, so its steps are not announced. If the person must hear that the work has
+  ended, change the text of one `role="status"` element once, not at each percent. Do not put the circle inside that element.
+- **The moving shape is decoration.** An SVG ring inside is `aria-hidden="true"`; the number is text.
+- **It can stop.** Anything that moves for more than five seconds beside other content stops under
+  `prefers-reduced-motion: reduce` and `data-motion="reduce"`, or has a way to pause it (WCAG 2.2.2). The number stays.
+
 ## Keyboard Interactions
 
 None -- this component is a passive, read-only display.
 
 ## ARIA
 
-- `role="Progress"` -- identifies the element as a progress indicator
+- `role="progressbar"` -- identifies the element as a progress indicator
 - `aria-label="..."` -- provides an accessible name for the progress indicator
 - `aria-valuenow` -- the current progress value
 - `aria-valuemin` -- the minimum value of the progress range
@@ -95,7 +104,7 @@ The consumer provides all CSS styling. The component renders with a `.progress-c
 ## Testing
 
 - Verify the component renders a `<div>` element with class `progress-circle`
-- Verify role="Progress"` -- identifies the element as a progress indicator
+- Verify `role="progressbar"` -- identifies the element as a progress indicator
 - Verify aria-label="..."` -- provides an accessible name for the progress indicator
 - Verify pass-through attributes are applied
 
@@ -117,7 +126,7 @@ None known.
 ## References
 
 - WAI-ARIA Meter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
-- MDN `role="Progress"`: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Progress_role
+- MDN `role="progressbar"`: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role
 
 ---
 

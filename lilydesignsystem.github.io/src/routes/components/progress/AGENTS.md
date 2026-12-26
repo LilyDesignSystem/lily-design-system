@@ -22,7 +22,7 @@
 ## ARIA
 
 - `aria-label={label}` -- provides an accessible name describing what process the progress bar represents
-- The `<progress>` element implicitly has `role="Progress"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
+- The `<progress>` element implicitly has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
 
 ## Keyboard
 
@@ -39,7 +39,7 @@
 
 - [ ] Renders <progress> element with class="progress"
 - [ ] Has aria-label attribute
-- [ ] Has role="Progress"
+- [ ] Has the implicit role `progressbar`, with no `role` attribute
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 

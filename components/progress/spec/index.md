@@ -24,7 +24,7 @@ Implement the Progress component: a horizontal progress bar showing completion.
 
 - [ ] Renders <progress> with class="progress"
 - [ ] `aria-label={label}` -- provides an accessible name describing what process the progress bar represents
-- [ ] The `<progress>` element implicitly has `role="Progress"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
+- [ ] The `<progress>` element implicitly has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 - [ ] Tests pass in all implementations

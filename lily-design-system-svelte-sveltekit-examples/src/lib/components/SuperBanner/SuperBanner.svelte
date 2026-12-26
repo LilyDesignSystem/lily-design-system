@@ -21,7 +21,7 @@
     //
     // Accessibility:
     //   - aria-label comes from `label` when given
-    //   - This component does not render role="alert"; pass role="alert" through restProps only for an interruption the user must hear, as the accessibility rules reserve live regions for such content
+    //   - role="alert" is on the root, so it interrupts the reader: use it only for something they must hear at once, or set `live="polite"`
     //
     // Internationalization:
     //   - No hardcoded user-facing strings

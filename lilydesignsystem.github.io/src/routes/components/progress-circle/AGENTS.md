@@ -13,15 +13,17 @@
 
 ## Key Behaviors
 
-- Renders a `<div>` with `role="Progress"` and full ARIA value attributes
+- Renders a `<div>` with `role="progressbar"` and full ARIA value attributes
 - Provides `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to communicate progress to screen readers
 - Accepts an optional `children` slot for content inside the circle (e.g., percentage text)
 - Uses `aria-label` for accessible naming
+- Not a live region: announce the end of the work once, in one status element outside it; an SVG ring inside is `aria-hidden="true"`;
+  see "Loading rule" in index.md
 - Spreads `restProps` for consumer customization
 
 ## ARIA
 
-- `role="Progress"` -- identifies the element as a progress indicator
+- `role="progressbar"` -- identifies the element as a progress indicator
 - `aria-label="..."` -- provides an accessible name for the progress indicator
 - `aria-valuenow` -- the current progress value
 - `aria-valuemin` -- the minimum value of the progress range
@@ -44,7 +46,7 @@
 
 - [ ] Renders <div> element with class="progress-circle"
 - [ ] Has aria-label attribute
-- [ ] Has role="Progress"
+- [ ] Has role="progressbar"
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 
@@ -58,4 +60,4 @@ None known.
 - CSS class: .progress-circle in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/progress-circle.html
 - WAI-ARIA Meter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
-- MDN `role="Progress"`: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Progress_role
+- MDN `role="progressbar"`: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role

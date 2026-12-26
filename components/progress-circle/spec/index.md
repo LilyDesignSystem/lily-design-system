@@ -23,7 +23,7 @@ Implement the Progress Circle component: a circular progress indicator.
 ## Acceptance Criteria
 
 - [ ] Renders <div> with class="progress-circle"
-- [ ] `role="Progress"` -- identifies the element as a progress indicator
+- [ ] `role="progressbar"` -- identifies the element as a progress indicator
 - [ ] `aria-label="..."` -- provides an accessible name for the progress indicator
 - [ ] `aria-valuenow` -- the current progress value
 - [ ] `aria-valuemin` -- the minimum value of the progress range

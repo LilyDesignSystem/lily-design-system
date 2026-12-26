@@ -23,7 +23,8 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
  *
  * Accessibility:
  *   - aria-label comes from `label` when given
- *   - This component does not render role="status" or aria-live; pass role="status" on the host element (Angular has no rest props) so the change is announced politely
+ *   - role="status" with aria-live="polite": a screen reader reads the text inside when it changes
+ *   - One status region for one wait: a spinner inside is decoration, aria-hidden="true", never a ProgressSpinner
  *
  * Internationalization:
  *   - No hardcoded user-facing strings

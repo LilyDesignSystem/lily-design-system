@@ -367,7 +367,7 @@ export const componentExamples: Record<string, ComponentExample> = {
   "progress": {"usage":{"lang":"html","code":"<progress\n  label=\"Uploading report.pdf\"\n  value=\"{73}\"\n  max=\"{100}\"\n/>\n"}},
   "progress-bar": {"usage":{"lang":"html","code":"<ProgressBar\n  label=\"Upload progress\"\n  value=\"{42}\"\n  max=\"{100}\"\n/>\n"}},
   "progress-circle": {"usage":{"lang":"tsx","code":"<ProgressCircle\n  label=\"Upload\"\n  value={75}\n>\n  <span>75%</span>\n</ProgressCircle>\n"}},
-  "progress-spinner": {"usage":{"lang":"html","code":"<div class=\"progress-spinner\" role=\"status\" aria-label=\"Loading\">⟳</div>\n"}},
+  "progress-spinner": {"usage":{"lang":"html","code":"<ProgressSpinner label=\"Searching patients\">\n  <ScreenReaderSpan>Searching patients</ScreenReaderSpan>\n</ProgressSpinner>\n"}},
   "qr-code-image": {"usage":{"lang":"tsx","code":"<QrCodeImage label=\"Scan to visit example.com\">\n  <svg>{/* QR code SVG paths */}</svg>\n</QrCodeImage>\n"}},
   "question": {"usage":{"lang":"html","code":"<Question label=\"Sample FAQ question\">\n  <h3>What time does the clinic open?</h3>\n  <p>The clinic opens at 8:00 a.m. on weekdays.</p>\n</Question>\n"}},
   "radio-group": {"usage":{"lang":"tsx","code":"<RadioGroup label=\"Size\">\n  <label>\n    <input\n      type=\"radio\"\n      name=\"size\"\n      value=\"s\"\n    />{\" \"}\n    Small\n  </label>\n  <label>\n    <input\n      type=\"radio\"\n      name=\"size\"\n      value=\"m\"\n    />{\" \"}\n    Medium\n  </label>\n</RadioGroup>\n"}},

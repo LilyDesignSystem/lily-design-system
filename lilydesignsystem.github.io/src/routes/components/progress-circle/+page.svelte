@@ -83,7 +83,7 @@
     </ul>
     <h3>ARIA</h3>
     <ul>
-      <li><code>role="Progress"</code> -- identifies the element as a progress indicator</li>
+      <li><code>role="progressbar"</code> -- identifies the element as a progress indicator</li>
       <li><code>aria-label="..."</code> -- provides an accessible name for the progress indicator</li>
       <li><code>aria-valuenow</code> -- the current progress value</li>
       <li><code>aria-valuemin</code> -- the minimum value of the progress range</li>
