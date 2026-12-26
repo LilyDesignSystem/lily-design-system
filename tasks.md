@@ -4767,14 +4767,21 @@ yet. Svelte first, then the other nine data-grid catalogs.
       calendar editor, both fixed. Angular done: the inputs are `fieldEditHandler` and `titleEditHandler`, and its boards had the
       same Chromium fault, fixed. HTML and Web Components done for the kanban board and calendar, through the `onFieldEdit` and
       `onTitleEdit` properties: in Chromium, new data arriving while someone typed had saved the half-typed value, fixed.
-      Left: their Gantt chart (same fault; the Web Components patch needs refreshing with it), Nunjucks and Blazor (check each for
-      the blur and for new data arriving while an editor is open), then `savingEdit`, `saveFailed`, `savingTitle` and
+      Nunjucks done for all three, through the client options `onFieldEdit` and `onTitleEdit`: its calendar had thrown an error in
+      Chromium when `setEvents` ran while someone typed, fixed. Left: the HTML and Web Components Gantt chart (same fault; the
+      Web Components patch needs refreshing with it) and Blazor (check it for the blur and for new data arriving while an editor is
+      open), then `savingEdit`, `saveFailed`, `savingTitle` and
       `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
 - [ ] **P89-T1c A click on the next field is lost.** In the HTML kanban board, calendar and Gantt chart, clicking another field's
       button while an editor is open saves and closes the first editor but does not open the second, and focus goes to the page
       (Chromium, Firefox and WebKit, 2026-12-26): leaving the editor redraws the content between the press and the release, so the
-      button that was pressed is gone. Check Web Components and Nunjucks, which redraw the same way. Verify: a browser test that types in
-      one field, clicks the next, and finds its editor open and focused.
+      button that was pressed is gone. The three Nunjucks boards lose the click too (checked the same day, before and after P89-T1b).
+      Check Web Components, which redraws the same way. Verify: a browser test that types in one field, clicks the next, and finds
+      its editor open and focused.
+- [ ] **P89-T1d An accepted edit is announced as it is stored, not as it is shown.** `evaluateEdit` in `shared/typed-fields.ts` gives
+      `text` as `String(value)`, so choosing "Bo" in a select whose option id is `b` announces "b", and a price loses its currency;
+      undo and redo already use `fieldText`. The Nunjucks boards do too since 2026-12-26. Fix it in the shared function for every
+      kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

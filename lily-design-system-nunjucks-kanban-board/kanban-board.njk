@@ -184,6 +184,8 @@
        labels.editAnnouncement  — template string, tokens {card}, {field}, {value}.
        labels.editInvalid       — template string, tokens {card}, {field}.
        labels.editRefused       — template string, tokens {card}, {field}, {message} (a field's `validate` refused the value).
+       labels.savingEdit / labels.saveFailed — template strings, tokens {card}, {field}: said while `onFieldEdit`'s promise is
+                       awaited, and shown by the field and said when it rejects with no text of its own.
        labels.fieldUndoSkipped — a template string, tokens {card}, {field}: an undo dropped because the card was locked since
        labels.fieldUndoAnnouncement / labels.fieldRedoAnnouncement — template strings, tokens {card}, {field}, {value}.
        labels.copy              — plain string: a button that puts the export (header row first, tab-separated) on the clipboard.
@@ -194,7 +196,8 @@
                        cannot see a client listener, so this flag stands in for the other catalogs' `onTitleEdit`. The client's
                        `initKanbanBoard(root, { onTitleEdit })` reports each rename ({cardId, title, previous}) and fires `titleedit`.
                        labels.titleEditor — template, token {title}: the editor's accessible name; labels.titleEditAnnouncement —
-                       template, tokens {previous}, {title}.
+                       template, tokens {previous}, {title}. labels.savingTitle / labels.saveTitleFailed — templates, token {title}:
+                       the same as labels.savingEdit and labels.saveFailed, for `onTitleEdit`.
        Client options: onFieldEdit({cardId, fieldId, value, previous}), onExport(file) (return false to take over the download), onCopy({ text, rowCount }) (return false to take over the copy).
 
   Params (single `opts` object):
@@ -467,7 +470,7 @@
   {%- if labels.exportExcel -%}{%- set exportHtml = exportHtml ~ '<button type="button" class="kanban-board-export-button" data-kanban-export-format="xlsx"' ~ ('' if cards | length else ' disabled') ~ '>' ~ (labels.exportExcel | e) ~ '</button>' -%}{%- endif -%}
   {%- set exportHtml = exportHtml ~ '</div>' -%}
 {%- endif -%}
-{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, editableTitles: opts.editableTitles, exportFilename: opts.exportFilename | default("kanban-board"), exportScope: opts.exportScope | default("view"), columns: opts.columns, lanes: lanes, cards: cards, labels: { pluralCategories: labels.pluralCategories, laneCount: labels.laneCount, exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, fieldUndoSkipped: labels.fieldUndoSkipped, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement, titleEditor: labels.titleEditor, titleEditAnnouncement: labels.titleEditAnnouncement } } | dump) -%}
+{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, editableTitles: opts.editableTitles, exportFilename: opts.exportFilename | default("kanban-board"), exportScope: opts.exportScope | default("view"), columns: opts.columns, lanes: lanes, cards: cards, labels: { pluralCategories: labels.pluralCategories, laneCount: labels.laneCount, exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, savingEdit: labels.savingEdit, saveFailed: labels.saveFailed, savingTitle: labels.savingTitle, saveTitleFailed: labels.saveTitleFailed, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, fieldUndoSkipped: labels.fieldUndoSkipped, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement, titleEditor: labels.titleEditor, titleEditAnnouncement: labels.titleEditAnnouncement } } | dump) -%}
 {%- set undoHtml = ('<button type="button" class="kanban-board-undo-button" disabled data-lily-kanban-board-undo>' ~ (labels.undo | e) ~ '</button>') if (opts.undoable and labels.undo and not opts.readonly) else "" -%}
 <div
   class="kanban-board{% if opts.classes %} {{ opts.classes }}{% endif %}"

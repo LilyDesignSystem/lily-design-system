@@ -55,7 +55,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-theme-picker	25247	85050
 @lilydesignsystem/html-time-zone-picker	14451	44802
 @lilydesignsystem/locale-translations	345748	1708560
-@lilydesignsystem/nunjucks-calendar	28632	110975
+@lilydesignsystem/nunjucks-calendar	33171	128019
 @lilydesignsystem/nunjucks-color-picker	17052	51662
 @lilydesignsystem/nunjucks-data-grid	58079	211876
 @lilydesignsystem/nunjucks-date-time-picker	28413	109563
@@ -63,7 +63,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/nunjucks-gantt-chart	47349	173723
 @lilydesignsystem/nunjucks-headless	348564	1602321
 @lilydesignsystem/nunjucks-headless-identifiers	46825	392620
-@lilydesignsystem/nunjucks-kanban-board	41733	164624
+@lilydesignsystem/nunjucks-kanban-board	46616	181897
 @lilydesignsystem/nunjucks-link-picker	8621	25745
 @lilydesignsystem/nunjucks-listbox-behavior	5013	13509
 @lilydesignsystem/nunjucks-locale-picker	22451	70492
